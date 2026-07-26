@@ -72,6 +72,8 @@
 - 正規化の**値域と向き**——0〜100 の主張が全ケースで保たれるか、小さいほど良い量の反転が規定されているか、写像の節点が値域外の入力に対しても値域内へ落ちるか
 - **各公表尺度の到達可能域**（後述 §6 の教訓により追加）
 - **軸内ビュー・セル単位の到達可能域**（同、回E の教訓により追加）——各軸をビューとセルへ分解し、**構成上すべての FW で一定になるビュー／セル**がないか。一定のビューは名目重みを占めながら弁別幅を持たず、したがって測定ではない。順位を歪めない（全 FW 一律の下駄）ため公表尺度の検査では素通りする
+- **改訂が新設した主張の反例**（回H の教訓により追加）——直近改訂が追加した到達可能性・不可能性・一意性の主張を全列挙し、それぞれに反例を探す。「X は決して Y にならない」「Z は一意に決まる」「これらは可換である」の形の文は改訂の副産物として書かれやすく、書いた本人が反例を検査していない。回H はこの形で4件（§8.1 の「L は 100 にならない」、§7.2 の無条件「100 is attainable」、§4.1 の「4キーで選定は一意」、§7.1 の「三段の一様平均は可換」）を検出した
+- **公表尺度の帯・区間の被覆**（同）——合成値は連続量なので、整数で書かれた帯（例: 0–39 / 40–59）は境界に穴を持つ。**回D はこの検査を「隙間・重複なし ✔」と誤って通している**（整数値のみを想定した）。半開区間か丸め規則のいずれかが明記されているかを見る
 - **登録済み割当の下での閾値の到達可能性**（回G の教訓により追加）——閾値が信頼限界・最小標本数・最小件数で書かれている場合、実験プロトコルが与える n の下でそれが満たせるかを別途計算する。値域として妥当な閾値が、標本サイズに対して到達不能でありうる。回G は同型を2件検出した（セルあたり10〜20 run に対する最小 green 数10、片側下側信頼限界に対する95点閾値——後者は全 run 成功でも n ≥ 59 を要する）
 
 ### 3.3 adversarial（敵対的）
@@ -84,6 +86,8 @@
 - 改訂前には不可能だった新しいゲーミング経路
 
 この観点が最も高収量である（0.4 版で blocking 5件）。改訂内容を渡さないと機能しないので、プロンプトに毎回書き下すこと。
+
+**この観点は毎回2回走らせて和を取る**（回H の教訓、§6）。定義箇所と算術は列挙が機械的なので1回で足りるが、敵対的観点は探索的であり、1回の走行は探索の1サンプルにすぎない。回H の実測では2回目に新規13件（うち阻害1件・important 10件）が出た。
 
 ### 3.4 廃止した観点 — bilingual-parity（日英整合）
 
@@ -99,7 +103,7 @@
 
 ## 4. 実行方法
 
-Workflow ツールで3エージェントを並列実行する。スクリプトは以下を出発点とし、`REVISIONS` を毎回書き換える。
+Workflow ツールで**5エージェント**を並列実行する（3観点だが、arithmetic を2分割し adversarial を2回走らせる — §3.3、§6 の回H の教訓）。スクリプトは以下を出発点とし、`REVISIONS` を毎回書き換える。
 
 ```js
 export const meta = {
@@ -156,31 +160,50 @@ Verify every §X.Y / §NN-N cross-reference resolves to an existing AND contentu
 correct section. Answer in Japanese.`,
     { label: 'audit:definition-sites', phase: 'Audit', schema: FINDINGS }),
 
-  () => agent(`Read ${EN}. Re-derive every arithmetic claim and identity; do not trust any
-number the document asserts. Include: weight sums and subtotals; effective-weight table;
-composites in every branch of their conditional forms; cost estimates; power claims;
-normalization range AND direction for every view, including whether mapping nodes keep
-out-of-range inputs in range; for every published scale (each axis, AOI-total, AOI-core,
-each rank band) the ATTAINABLE range given all structural couplings between axes, not
-just the nominal range; and — pushing the same check DOWN TO THE WITHIN-AXIS LEVEL —
-whether any view or cell of any axis is CONSTANT BY CONSTRUCTION across frameworks
-(a constant carries nominal weight but zero discriminating width, so it is not a
-measurement). Separately, check every registered THRESHOLD against the SAMPLE SIZE the
-run allocation actually yields: a threshold written as a confidence bound, a minimum
-count, or a minimum green/submission count may be unreachable at the registered
-allocation even though its value is in range. Report any claim that does not follow.
-Answer in Japanese.`,
-    { label: 'audit:arithmetic', phase: 'Audit', schema: FINDINGS }),
+  // arithmetic は2つに割る（回H の教訓 §6）。1エージェントに全項目を載せると
+  // 出力トークン上限に当たり、部分結果ではなく全損する。
+  () => agent(`Read ${EN}. ARITHMETIC AUDIT, PART A — composites, weights, attainable
+ranges. Re-derive every claim; do not trust any number the document asserts. Cover:
+weight sums and subtotals; the effective-weight table and its per-cell design norm;
+composites in EVERY branch of their conditional forms (every demotion branch, the claimed
+ceilings, the rescale constant); normalization RANGE and DIRECTION for every view,
+including whether mapping nodes keep out-of-range inputs in range; for every published
+scale (each axis, AOI-total, AOI-core, and each rank band — check the bands for gaps and
+overlaps against REAL-VALUED scores) the ATTAINABLE range given all structural couplings
+between axes; and — pushing the same check DOWN TO THE WITHIN-AXIS LEVEL — whether any
+view or cell of any axis is CONSTANT BY CONSTRUCTION across frameworks. Separately,
+enumerate every ATTAINABILITY, IMPOSSIBILITY or UNIQUENESS claim the latest revision
+ADDED ("X is never scored at 100", "the keys leave exactly one selection", "the means
+commute") and try to refute each one.
+OUTPUT BUDGET: at most 25 findings, most severe first; 'problem' and 'fix' three sentences
+each. Answer in Japanese.`,
+    { label: 'audit:arithmetic-composites', phase: 'Audit', schema: FINDINGS }),
 
-  () => agent(`Read ${EN}. It was just revised: ${REVISIONS}. As an adversarial
-reviewer, hunt for consequences these changes created that the document has NOT
-accounted for: statements still assuming pre-revision behavior; incentives created or
-inverted; edge cases producing undefined or perverse results; new gaming routes.
-Answer in Japanese.`,
-    { label: 'audit:adversarial', phase: 'Audit', schema: FINDINGS }),
+  () => agent(`Read ${EN}. ARITHMETIC AUDIT, PART B — thresholds against sample size,
+allocation, cost. Check every registered THRESHOLD against the SAMPLE SIZE the run
+allocation actually yields: a threshold written as a confidence bound, a minimum count, or
+a minimum green/submission count may be unreachable at the registered allocation even
+though its value is in range, and **the sample size must be computed at the granularity
+the consuming rule aggregates at** (per cell, per cell x condition, per condition, or
+pooled — these differ). Verify the allocation section is self-consistent about its own
+unit. Re-derive every binomial / confidence-bound / power figure attached to a threshold,
+and the whole cost estimate. Check that every constant the thresholds depend on is itself
+registered.
+OUTPUT BUDGET: at most 25 findings, most severe first; 'problem' and 'fix' three sentences
+each. Answer in Japanese.`,
+    { label: 'audit:arithmetic-thresholds', phase: 'Audit', schema: FINDINGS }),
+
+  // adversarial は2回（§3.3）。同一プロンプトでも重複は6割程度にとどまる。
+  ...[1, 2].map(i => () => agent(`Read ${EN}. It was just revised: ${REVISIONS}. As an
+adversarial reviewer (pass ${i}), hunt for consequences these changes created that the
+document has NOT accounted for: statements still assuming pre-revision behavior;
+incentives created or inverted; edge cases producing undefined or perverse results; new
+gaming routes. Answer in Japanese.`,
+    { label: `audit:adversarial-${i}`, phase: 'Audit', schema: FINDINGS })),
 ])
 
-const dims = ['definition-sites', 'arithmetic', 'adversarial']
+const dims = ['definition-sites', 'arithmetic', 'arithmetic',
+              'adversarial', 'adversarial']
 const all = results.map((r, i) => ({ r, dim: dims[i] })).filter(x => x.r)
   .flatMap(x => (x.r.findings || []).map(f => ({ ...f, dimension: x.dim })))
 log(`監査完了: ${all.length} 件（blocking ${all.filter(f => f.severity === 'blocking').length}）`)
@@ -214,6 +237,7 @@ return { findings: all }
 | E | 0.6（回D 収束後） | **実装可能性**（整合性ではない。記録は `AOI-spec-0.6-implementability-review.ja.md`） | 12 | 段1阻害4 | トレースと成果物の結合が不在（B・D・F・T・R4/R5 が読む量が公開トレースから導出不能）、反転写像3件が未登録で V・K の25点が算出不能、降格再正規化に定義箇所なし、二値被覆の単調性が §5.2-R の Level 等重みにより破れる |
 | F | 0.6（回E 修正後） | 4観点（§3.1 双方向化・§3.2 軸内粒度を適用した初回。記録は `AOI-spec-0.6-consistency-audit.ja.md` §12） | 96 | blocking 18 | 単調性が依然破れる（R の平均母集団はトラップ行を支える4規範以下、silent_share の分母は全沈黙規範。`\|silent\| > 4` で診断追加が合成 −11.3点）、接触ファイル節点 0/10 が I-12 の修正後に到達不能で「100 到達可能」が偽、提出境界がエージェント方針依存で pass@1 が実質 eventual-green、§10-3 が tree_hash も全 submission 公開も規定していない |
 | G | 0.6（回F 96件 全件処理後） | 3観点（bilingual-parity 廃止後の初回。記録は同ファイル §19） | 117 | blocking 28（＋重要から3件引き上げ、重複を畳んで独立25件） | 乗数を trapped_share に変えた修正が §7.2 の再スケール導出・§7.1 の例示・§13-5 の開示に届かず（開示値が最大5倍ずれ）、n_K = 10 と θ_sat = 95 が登録済み割当の下で到達不能、軸降格が π の代入により「全滅するほど得」、非退化原則が s_min 分岐・n_K 規定と衝突 |
+| H | 0.6（回G 阻害25件の反映後） | 3観点（arithmetic を2分割、adversarial は事故により2回走行。記録は同ファイル §21） | 128 | blocking 20（重複を畳み重大度を改めて独立16件） | 回G が §8.1 に**新設した**「L は 100 にならない」が偽（50 ≤ AOI(0) ≤ 95 で L = H 単独 = 100 が到達し AOI-core = 100 は L 採点のまま成立）、降格原則「計器の失敗にのみ」が同じ段落に残る D の n_D 分岐と衝突、`gates.core` が core の定義変更により green 率ゲートへ退化、scaffold 同梱文書の `doc.open` 算入が C0 に第3の情報チャネルを開いた、AOI-core の罰則倍率が §7.2 自身の目的（相対重み不変）を満たさない |
 
 観点別内訳（blocking/important/minor）:
 
@@ -222,6 +246,7 @@ return { findings: all }
 | C | 5/14/7 | 1/8/7 | 0/0/4 | 5/8/5 |
 | F | 7/18/15 | 3/13/8 | 0/1/8 | 8/10/5 |
 | G | 8/19/7 | 9/20/10 | 廃止 | 11/21/12 |
+| H | 7/19/11 | 5/28/14 | 廃止 | 8/28/7（2回走行の和） |
 
 **記録の置き場所**: 手続きは本書が定め、各回の実施記録は `AOI-spec-<version>-consistency-audit.ja.md` に置く。上表は索引であり、指摘の全文は各回の記録側にある。本書に指摘本文を写せば、本書自身が扱う欠陥の再生産になる。
 
@@ -285,6 +310,32 @@ owner を欠いていたのは、降格時の再正規化・トレースと成�
 
 > **原則の昇格は既存規定の上書きではない。** 個別処置を一般原則へ昇格させたら、同型の既存分岐を逆引きし、原則が禁じたことを既存分岐が行っていないかを確認すること。
 
+### 検査は1回では被覆しない（回H の教訓）
+
+回H は事故により **adversarial 観点が同一プロンプトで2回走った**。結果は1回目31件・2回目34件で、**重複21件・新規13件**（新規のうち阻害1件・important 10件）だった。
+
+> **同一観点を複数回走らせることは冗長ではなく被覆である。**
+
+新規13件は些末ではない。2回目だけが見つけたものに、AOI-core の罰則倍率が §7.2 自身の目的（降格が罰則の相対重みを変えないこと）を満たしていないこと（AOI-core では和が 100/(100−w_P−W_dem)、罰則が π 倍で約12%希釈される）、K の非退化除外の論証が同じ改訂バッチで撤回された前提（`doc.open` は封印コーパスのみ）に依拠したままであること、A の Comprehension セル除外の根拠が事実として成り立たないことが含まれる。**いずれも1回目の adversarial と2つの arithmetic がすべて落とした。**
+
+したがって **adversarial は毎回2回走らせて和を取る**。定義箇所と算術は列挙が機械的なので1回で足りるが、敵対的観点は探索的であり、1回の走行は探索の1サンプルにすぎない。
+
+### 観点の粒度は検査項目数ではなく返却量で決める（回H の教訓）
+
+回H の初回実行で **arithmetic 観点が出力トークン上限（64,000）に当たり、0件返却で落ちた。** 検査項目を足し続けた結果である（重み・合成・全分岐・到達可能域・軸内粒度・閾値と標本サイズ・コスト）。観点を (A) 合成・重み・到達可能域 と (B) 閾値と標本サイズ・配分・コスト に分割し、**件数上限（各25件）と各欄の文数上限（3文）を prompt に明記**したところ両方が完走した。
+
+> **監査項目を足すときは、その観点が返しうる件数も一緒に見積もる。** 上限に当たった観点は部分結果ではなく**全損**する。
+
+### 修正が新設した「主張」の真偽を検査せよ（回H の教訓）
+
+回H の最重量指摘は、回G 対応が §8.1 に**新しく書いた文**が偽だったというものである。「100 到達は I_coverage = 1 かつ L 降格を要する」— 後半が偽で、L のガードは AOI(0) > 95 でしか H を落とさないので 50 ≤ AOI(0) ≤ 95 では L = H 単独 = 100 が到達し、AOI-core = 100 は L を採点したまま成立する。同型のものが §7.2 にもあった（無条件の「100 is attainable」）。
+
+従来の逆引き（§3.1）は「量」と「規則」を追い、消費側が名前で参照しているかを検査する。**修正が追加した命題そのものの真偽は、どの観点の検査対象にもなっていなかった。** §3.2 に次を加えた:
+
+> 直近改訂が**追加した**到達可能性・不可能性・一意性の主張を全列挙し、それぞれに反例を探せ。「X は決して Y にならない」「Z は一意に決まる」「A は B にのみ依存する」という形の文は、改訂の副産物として書かれやすく、書いた本人が反例を検査していない。
+
+回H ではこの形の主張が4つ破れた（§8.1 の「L は 100 にならない」、§7.2 の「100 is attainable」、§4.1 の「4キーで選定は一意」、§7.1 の「三段の一様平均は可換」）。
+
 ### 人手レビューとの分業
 
 自動監査と人手レビューは異なる欠陥を捕まえている。
@@ -298,10 +349,12 @@ owner を欠いていたのは、降格時の再正規化・トレースと成�
 
 ## 7. 未処理
 
-- **回G の阻害28件は照合済み・未修正**（記録は `AOI-spec-0.6-consistency-audit.ja.md` §19）。28件すべてを本文と照合して**全件成立**と判定し、うち2件は処方のみ退けた。重要から3件を阻害へ引き上げ、重複を畳んで**独立25件**が修正待ちである。仕様本体は本回ではまだ改訂していない（§6 の「記録は対象版を改訂する前にコミットする」に従う）。
-  - **修正の順序**: 25件のうち9件が §7.1／§7.2 の合成値まわりに集中しており（乗数の未伝播、罰則の π、到達可能域、非退化除外の凍結）、ここを先に閉じないと他の修正が同じ導出を二度触ることになる。次に §6.4 のパラメータ群（n_K・θ_sat・n_sub・agent step）、最後に観測層（exec.test のテスト集合、regression rate の母集団、green の二重定義）。
-  - **回G の重要57件・軽微29件は未照合。** 阻害へ引き上げた3件（GX-14・GX-21・GX-24）のみ照合済み。§5 のとおり処方を当てる前に各件の検証が要る。
-  - **回G 修正後の再監査（回H）は必須である。** 回F は阻害18件中14件（78%）が前回修正の帰結であることを示し、回G は独立25件中23件（**92%**）でそれを上回った。**この比率は監査を重ねても下がっていない**（§6 の回G の教訓）。段1（スキーマ凍結）は回H が収束するまで開かない。
+- **回H の独立16件（阻害）は照合済み・未修正**（記録は `AOI-spec-0.6-consistency-audit.ja.md` §21）。**全件成立**。1件は例示のみ不成立（HX-12）、1件は処方のみ不採用（HX-14）。仕様本体は未改訂である（§6 の「記録は対象版を改訂する前にコミットする」に従う）。
+  - **修正の順序**: (1) **§8.1／§7.2 の到達可能性の主張**（HA-01・HA-02・HX-B17 — L のガード3分岐を確定させないと §13-6 の漏れ開示も h_min の登録行も直せない）、(2) **降格原則と D の n_D**（HX-02 — 設計判断を伴う。ここが決まるまで §5.2-D・§5.2-K・§6.4 の3行が動かせない）、(3) **受入テストの位置分割の帰結**（HD-01・HX-04・HX-05・HX-07・HX-25 — `core[]`/`all[]`・green の外延・`gates.core`・§9-4 の凍結対象が同じ1つの決定に依存する）、(4) **scaffold 同梱文書の第3チャネル**（HX-08・HD-06・HX-B13・HX-B14・HX-23）、(5) **配分と閾値の粒度**（HA-23・HA-24・HA-25・HA-31・HA-32 — 配分単位を確定させてから閾値を再設定する。逆順にすると二度触る）、(6) 残りの定義箇所・開示。
+  - **回H の重要75件・軽微32件は未照合。** §5 のとおり処方を当てる前に各件の検証が要る。うち §21.6 で「判定」を付したものは照合済みである。
+  - **回I（回H 修正後の再監査）は必須である。** 回F 78%・回G 92%・回H **81%**（独立16件中13件が回G 対応の帰結）。**比率は3回連続で下がっていない。** 段1（スキーマ凍結）は再監査が収束するまで開かない。
+- **回G の重要57件・軽微29件は未照合・未処理**（記録は同ファイル §19）。回H が同型を再検出したものが少なくとも1件ある（§5.2-T の「all three of its views」＝ HD-35）。回H 分と併せて棚卸しすること。
+- **回G の阻害25件は全件処理済み**（§20）。回H はこの対応に対する再監査である。
 - **回F の96件は全件処理済み**（阻害18件は §13、important / minor 78件は §14・§15・§16・§18）。回G はこの対応に対する再監査である。
 - **回D の30件は全件処理済み**（第1次修正11件、第2次修正で N-1〜N-4・F-06・F_max、第3次修正で F-09〜F-25・F-30）。第2次・第3次修正に対する整合性の観点での再監査は**回F が併せて実施した**。
 - **回C の minor 23件は棚卸し不能として打ち切る。** 回F の実施時に確認したところ、指摘の全文はリポジトリにも git 履歴にも存在しない（0.4 / 0.5 は一度もコミットされておらず、`AOI-spec-0.4-consistency-audit.ja.md` に相当する記録ファイルも作られなかった）。§6 の上表に残る件数と要約が回C について現存する全てである。0.4 版由来の minor は 0.6 の監査で再検出される機会を3回（回D・E・F）経ているため、未検出のまま残っているものは 0.6 の文面には存在しないか、3回とも見落とされたかのいずれかである。

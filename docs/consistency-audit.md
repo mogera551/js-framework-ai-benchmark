@@ -45,14 +45,19 @@
 
 ### 3.1 definition-sites（定義箇所）
 
-§0.4 の表の各量、および表に**載っていない**量について:
+対象は **量と、量を作る操作**である（回E の教訓 §6）。値だけを見ると、再正規化・結合・受入・写像族・集計といった操作が所有者不在のまま通過する。§0.4 の表の各項目、および表に**載っていない**項目について:
 
-- その量に言及する全節を列挙する
-- 定義（式・閾値・算出規則）を述べている節が2つ以上ないか
+- その項目に言及する全節を列挙する
+- **多すぎ**: 定義（式・閾値・算出規則・手続き）を述べている節が2つ以上ないか
+- **少なすぎ**: 「§6.4 に登録する」「§7.1 による」と参照されているのに、**参照先に定義が存在しない**ものはないか。参照が実在節に解決することは定義の存在を意味しない——引用先を開いて定義の実在を確認する
 - 参照が定義を再記述していないか（将来ドリフトする種になる）
 - §X.Y / §NN-N の相互参照がすべて実在節に解決するか、かつ**内容的に正しい節か**（実在するが無関係な節を指す誤りが実際に発生した）
 
+**検査は双方向に行う。** 片方向（多すぎの検査）だけでは、参照先が実在節を指す限り「参照だけあって定義がない」状態が通過する。回D の F-04 と回E の I-05 は同型・別パラメータの同じ欠陥であり、後者は回D の後に混入したのではなく**初めから見落とされていた**。
+
 **値と規則の所有権分離**も検査する: §6.4 はパラメータの*値*を所有し、それを消費する*規則*は別節が所有する。レジストリの判定規則列が本文の式を再述していないか。
+
+**消費側の逆引き**も併せて行う: §6.4 の各行・新規に定義した各量について、それを消費する節を洗い出し、値や規則を再述せず**パラメータ名で参照している**ことを確認する。定義箇所表は「どこで定義されるか」を与えるが「どこが消費するか」を与えないため、この走査は表からは導けない。
 
 ### 3.2 arithmetic（算術）
 
@@ -62,8 +67,9 @@
 - 重みの合計、群小計、実効重み表の数値
 - コスト見積り（課題数 × 条件 × 言い換え × シード）
 - 検出力の主張（s_trap と n_min の関係など）
-- 正規化の**値域と向き**——0〜100 の主張が全ケースで保たれるか、小さいほど良い量の反転が規定されているか
+- 正規化の**値域と向き**——0〜100 の主張が全ケースで保たれるか、小さいほど良い量の反転が規定されているか、写像の節点が値域外の入力に対しても値域内へ落ちるか
 - **各公表尺度の到達可能域**（後述 §6 の教訓により追加）
+- **軸内ビュー・セル単位の到達可能域**（同、回E の教訓により追加）——各軸をビューとセルへ分解し、**構成上すべての FW で一定になるビュー／セル**がないか。一定のビューは名目重みを占めながら弁別幅を持たず、したがって測定ではない。順位を歪めない（全 FW 一律の下駄）ため公表尺度の検査では素通りする
 
 ### 3.3 bilingual-parity（日英整合）
 
@@ -124,19 +130,32 @@ phase('Audit')
 
 const results = await parallel([
   () => agent(`Read ${EN}. §0.4 declares every quantity has exactly ONE normative
-definition site. Audit that claim mechanically for each quantity in the §0.4 table AND
-for quantities absent from it. Flag: multiple definition sites; references that restate
-definitions; §X.Y cross-references that do not resolve or resolve to an unrelated
-section; registry rows (§6.4) that restate a rule owned elsewhere; numeric weights
-restated outside §7.1. Answer in Japanese.`,
+definition site. Audit that claim mechanically and BIDIRECTIONALLY, for each item in
+the §0.4 table AND for items absent from it.
+Direction 1 (too many): multiple definition sites; references that restate definitions;
+registry rows (§6.4) that restate a rule owned elsewhere; weights restated outside §7.1.
+Direction 2 (too few): anything REFERENCED as defined somewhere ("registered in §6.4",
+"per §7.1") for which NO definition exists at the cited site. A reference resolving to a
+real section is not evidence the definition is there — open the section and confirm.
+Cover OPERATIONS as well as values: <各版で列挙する。例: 降格再正規化・トレースと成果物
+の結合・カタログ受入・反転写像族とその節点・F のクラス統合・セル条件集計>.
+Do consumer-side reverse lookup: for each §6.4 row and each new quantity, find the
+sections that consume it and verify they name it by parameter name rather than restating
+its value or rule.
+Verify every §X.Y / §NN-N cross-reference resolves to an existing AND contentually
+correct section. Answer in Japanese.`,
     { label: 'audit:definition-sites', phase: 'Audit', schema: FINDINGS }),
 
-  () => agent(`Read ${EN}. Re-derive every arithmetic claim and identity. Include:
-weight sums and subtotals; effective-weight table; cost estimates; power claims;
-normalization range AND direction for every view; and — for every published scale
-(each axis, AOI-total, AOI-core, each rank band) — the ATTAINABLE range given all
-structural couplings between axes, not just the nominal range. Report any claim that
-does not follow. Answer in Japanese.`,
+  () => agent(`Read ${EN}. Re-derive every arithmetic claim and identity; do not trust any
+number the document asserts. Include: weight sums and subtotals; effective-weight table;
+composites in every branch of their conditional forms; cost estimates; power claims;
+normalization range AND direction for every view, including whether mapping nodes keep
+out-of-range inputs in range; for every published scale (each axis, AOI-total, AOI-core,
+each rank band) the ATTAINABLE range given all structural couplings between axes, not
+just the nominal range; and — pushing the same check DOWN TO THE WITHIN-AXIS LEVEL —
+whether any view or cell of any axis is CONSTANT BY CONSTRUCTION across frameworks
+(a constant carries nominal weight but zero discriminating width, so it is not a
+measurement). Report any claim that does not follow. Answer in Japanese.`,
     { label: 'audit:arithmetic', phase: 'Audit', schema: FINDINGS }),
 
   () => agent(`Compare ${EN} (normative) and ${JA} section by section. Report
@@ -184,8 +203,14 @@ return { findings: all }
 | C | 0.4 | 定義箇所・算術・日英・敵対的 | 64 | blocking 11 | 採点式のスケールが100倍ずれ、AOI-total が記述どおり計算不能、I_coverage の分母3通り、w_rt の逆インセンティブ、ランタイム診断がスキーマ上に不在 |
 | D | 0.6 | （外部監査。記録は `AOI-spec-0.6-consistency-audit.ja.md`） | 30 | 阻害3 | `I_coverage + silent_share = 1` が分母の非対称により不成立 → AOI-total が 118.1 に到達しうる、段階的被覆の残骸、記号 A の衝突 |
 | E | 0.6（回D 収束後） | **実装可能性**（整合性ではない。記録は `AOI-spec-0.6-implementability-review.ja.md`） | 12 | 段1阻害4 | トレースと成果物の結合が不在（B・D・F・T・R4/R5 が読む量が公開トレースから導出不能）、反転写像3件が未登録で V・K の25点が算出不能、降格再正規化に定義箇所なし、二値被覆の単調性が §5.2-R の Level 等重みにより破れる |
+| F | 0.6（回E 修正後） | 4観点（§3.1 双方向化・§3.2 軸内粒度を適用した初回。記録は `AOI-spec-0.6-consistency-audit.ja.md` §12） | 96 | blocking 18 | 単調性が依然破れる（R の平均母集団はトラップ行を支える4規範以下、silent_share の分母は全沈黙規範。`\|silent\| > 4` で診断追加が合成 −11.3点）、接触ファイル節点 0/10 が I-12 の修正後に到達不能で「100 到達可能」が偽、提出境界がエージェント方針依存で pass@1 が実質 eventual-green、§10-3 が tree_hash も全 submission 公開も規定していない |
 
-観点別内訳（回C）: definition-sites 5/14/7、arithmetic 1/8/7、bilingual-parity 0/0/4、adversarial 5/8/5（blocking/important/minor）。
+観点別内訳（blocking/important/minor）:
+
+| 回 | definition-sites | arithmetic | bilingual-parity | adversarial |
+|---|---|---|---|---|
+| C | 5/14/7 | 1/8/7 | 0/0/4 | 5/8/5 |
+| F | 7/18/15 | 3/13/8 | 0/1/8 | 8/10/5 |
 
 **記録の置き場所**: 手続きは本書が定め、各回の実施記録は `AOI-spec-<version>-consistency-audit.ja.md` に置く。上表は索引であり、指摘の全文は各回の記録側にある。本書に指摘本文を写せば、本書自身が扱う欠陥の再生産になる。
 
@@ -219,6 +244,18 @@ owner を欠いていたのは、降格時の再正規化・トレースと成�
 
 3つ目は到達可能域の粒度である。回Cは AOI-total の到達可能上限（88）を取りこぼし、教訓が §3.2 に追加された。回E の I-12 は同じ欠陥が**1軸の内部**で起きていた例である — 読解系課題は構成上ファイルを編集しないため、K の接触側が読解系セルで常に満点となり、K の名目15点に全 FW 共通の定数3.75点が含まれていた。順位を歪めないため整合監査では検出されにくいが、K の実効弁別幅は15点ではなく11.25点であった。**検査の粒度を公表尺度から軸内ビューまで下げること。構成上一定になるビューは値域を持たず、したがって測定ではない。**
 
+### 「収束」は観点に対して相対である（回F の教訓）
+
+回D は37件を処理して「v0.6 の整合監査は収束した」と記録した。回E が実装可能性を問うと12件、その修正へ整合監査を掛け直した回F が96件（blocking 18）。**回F の blocking 18件のうち14件は回E で触れた箇所またはその帰結である。**
+
+読み方を誤らないこと。件数の増加は文書の劣化ではなく、**検査の網が変わったことの反映**である。回F は §3.1 の双方向化と §3.2 の軸内粒度を初めて適用しており、定義箇所の blocking 7件のうち6件は新設した方向2（参照はあるが参照先に定義が無い）由来、算術の1件は新設した軸内到達可能域由来である。これらは回E で混入したのではなく、**それまでの検査が見る形を持っていなかった**。
+
+したがって:
+
+> **版公表の判断は「監査が0件になったこと」ではなく、「どの問いに対して0件なのか」を明示したうえで下す。** 新しい問いを立てるたびに欠陥が出るなら、収束の宣言は問いとセットでしか意味を持たない。
+
+もう1点。回F の最重要指摘（A-01 / X-03）は、回E の I-11 が集計規則を正しく直したにもかかわらず、**その規則が支える証明文の前提が別の理由で成立していなかった**という形をしている。§11.3-2 の「量が乗る集合を変えたら参照箇所を機械的に列挙せよ」を、**その量に依存する主張・証明**にまで広げること。消費側の逆引きは式だけでなく証明文にも要る。
+
 ### 人手レビューとの分業
 
 自動監査と人手レビューは異なる欠陥を捕まえている。
@@ -232,10 +269,12 @@ owner を欠いていたのは、降格時の再正規化・トレースと成�
 
 ## 7. 未処理
 
-- **回E の12件は全件反映済み**（記録は `AOI-spec-0.6-implementability-review.ja.md`）。**ただし再監査は未実施であり、これが段1（スキーマ凍結）の唯一の残作業である。** 修正は §2（スキーマ）・§6.4（レジストリ）・§7.2（合成値）という最もドリフトしやすい3領域に触れているため、優先度は高い。§4 のスクリプトの `REVISIONS` に回E の12件を書き下して走らせること。
-- **回D の30件は全件処理済み**（第1次修正11件、第2次修正で N-1〜N-4・F-06・F_max、第3次修正で F-09〜F-25・F-30）。回E は回D 収束後の文書を対象としており、回D の修正が本体に反映されていることと算術が閉じることを確認しているが、**整合性の観点での第2次・第3次修正の再監査そのものは未実施**のままである。上記の再監査で併せて処理すること。
-- **回C の minor 23件が未処理。** 0.4 版由来のため陳腐化している可能性があり、上記の再監査に合わせて棚卸しする。
-- **アーカイブ欠落**: 0.4 と 0.5 の中間版はアーカイブに失敗し失われた（`Move-Item` の成否を確認せず後続処理で削除）。ファイル移動は必ず実行後に一覧で確認すること。
+- **回F の blocking 18件は全件処理済み**（記録は `AOI-spec-0.6-consistency-audit.ja.md` §13）。18件すべてを本文と照合し、17件を成立と判定して修正、X-07 の3項のうち1項を理由付きで退けた。**残る important 42件・minor 36件は未処理。**
+  - **本対応に対する再々監査が段1（スキーマ凍結）の唯一の残作業である。** 回F は「blocking 18件のうち14件が回E の修正の帰結」を実証しており、今回の修正は前回より広い範囲（§2・§4・§5・§6・§7・§9・§10・§13）に触れている。`REVISIONS` には §13.1 の表をそのまま渡すこと。
+  - 回F の未照合90件のうち、blocking 18件は照合済み。important・minor の78件は依然として未照合であり、§5 のとおり処方を当てる前に各件の検証が要る。
+- **回D の30件は全件処理済み**（第1次修正11件、第2次修正で N-1〜N-4・F-06・F_max、第3次修正で F-09〜F-25・F-30）。第2次・第3次修正に対する整合性の観点での再監査は**回F が併せて実施した**。
+- **回C の minor 23件は棚卸し不能として打ち切る。** 回F の実施時に確認したところ、指摘の全文はリポジトリにも git 履歴にも存在しない（0.4 / 0.5 は一度もコミットされておらず、`AOI-spec-0.4-consistency-audit.ja.md` に相当する記録ファイルも作られなかった）。§6 の上表に残る件数と要約が回C について現存する全てである。0.4 版由来の minor は 0.6 の監査で再検出される機会を3回（回D・E・F）経ているため、未検出のまま残っているものは 0.6 の文面には存在しないか、3回とも見落とされたかのいずれかである。
+- **アーカイブ欠落**: 0.4 と 0.5 の中間版はアーカイブに失敗し失われた（`Move-Item` の成否を確認せず後続処理で削除）。ファイル移動は必ず実行後に一覧で確認すること。**より重要な帰結として、記録ファイルは対象版を改訂する前にコミットすること**——回C の指摘が失われたのは版のアーカイブ失敗ではなく、記録が最初からファイル化・コミットされていなかったためである（§6 の「記録の置き場所」はこの事故の後に定められた）。
 
 ---
 

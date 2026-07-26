@@ -642,6 +642,8 @@ F-16 は定義箇所を §0.3 に一本化したが、§4.3 l.263（両版）は
 
 **v0.6 の整合監査は収束した。** 検出37件（うち1件は誤検出として撤回）、未反映0件。
 
+> **【後日の追記】この収束は整合性という問いに対する収束であり、文書の完成を意味しない。** 回E（実装可能性・12件）と回F（本文書 §12・96件）がこの後に続く。回F は本節時点の文書に対してではなく、回E の修正を反映した文書に対して実施している。
+
 ### 11.3 本監査から得られた手続き上の知見
 
 [consistency-audit.md](consistency-audit.md) へ反映する価値のある3点を記録する。
@@ -649,3 +651,765 @@ F-16 は定義箇所を §0.3 に一本化したが、§4.3 l.263（両版）は
 1. **曖昧さの解消は、その曖昧さに寄生していた欠陥を露出させる。** F-22（pass@1 の尺度統一）は単独では表記の統一にすぎなかったが、明示された尺度に依拠する式（P_L1\*）の不整合を初めて可視化した。したがって尺度・単位・分母のような「基底の量」を確定させた直後は、その量の消費側を必ず再走査する。基底を明示する修正は、それ自体が新しい検査を可能にする
 2. **分母・定義域の変更は、値の変更より波及が広い。** F-01（分母の統一）は4箇所の追随漏れ（N-1〜N-4）を生み、うち N-3 は同じ欠陥構造を別の場所へ移動させていた。量そのものではなく**量が乗る集合**を変えたときは、その集合を参照する全箇所を機械的に列挙する
 3. **監査側の計数と出力読解も監査対象である。** 本監査は集計3件（総数・見出し数・表行数）と存在確認1件（10.3-d）を誤った。計数は再計算で、存在確認は切り詰めない出力で検証する
+
+---
+
+## 12. 追補 — 回F 再監査（2026-07-26）
+
+### 12.1 実施条件
+
+| 項目 | 内容 |
+|---|---|
+| 対象 | 回E（実装可能性レビュー）の12件と回D 第3次修正を反映した 0.6（コミット `79449ce`） |
+| 観点 | definition-sites / arithmetic / bilingual-parity / adversarial の4つを独立エージェントで並列 |
+| プロンプト | [consistency-audit.md](consistency-audit.md) §4 の強化版。§3.1 を双方向化（「定義が2つ以上ないか」に加えて**「参照先に定義が存在するか」**）し、対象を量から**量を作る操作**へ拡張、**消費側の逆引き**を追加。§3.2 に**軸内ビュー／セル単位の到達可能域**を追加 |
+| 改訂の申告 | 回E の I-01〜I-12 と回D 第3次修正の3件を全文で adversarial 観点へ渡した |
+
+**結果: 96件（阻害18・重要42・軽微36）。**
+
+| 観点 | 阻害 | 重要 | 軽微 | 計 |
+|---|---|---|---|---|
+| definition-sites | 7 | 18 | 15 | 40 |
+| arithmetic | 3 | 13 | 8 | 24 |
+| bilingual-parity | 0 | 1 | 8 | 9 |
+| adversarial | 8 | 10 | 5 | 23 |
+| **計** | **18** | **42** | **36** | **96** |
+
+**判定: 未収束。段1（スキーマ凍結）へ進めない。**
+
+回D は37件で収束したが、その収束は**整合性の観点に限った収束**であった。回E が別の問いを立てて12件を出し、その修正を対象に本回が18件の阻害を出した。件数は回D の初版監査（30件・阻害3）を上回る。
+
+### 12.2 最も重い所見 — 回E の修正が新たな帰結を生んでいる
+
+阻害18件のうち**14件が回E で触れた箇所またはその帰結**である。回D の教訓「修正が新たな不整合を生む」（§11.3-2）の再現であり、規模は前回より大きい。
+
+| 回E | 回F の阻害 | 内容 |
+|---|---|---|
+| I-01（トレース↔成果物の結合） | G-06・X-02 | §2.2 が「tree_hash は §10-3 が成果物を公開する鍵」と述べるが、**§10-3 は tree_hash にも鍵付き公開にも触れていない**。§10-3 が義務づけるのは final artifact のみで、P 系が読む index 1 の成果物は公開対象外。受入判定を運ぶイベントも無く、§2.4 の「第三者は任意の軸を再導出できる」は依然として偽 |
+| I-02（提出境界） | X-01・X-04 | 提出は「エージェントが完了と判断した時点」であり、それ以前に無制限の修復ループが回る。pass@1 は初手の正しさではなく**自己申告完了時点の正しさ**になり、§5.2-L が pass@1 を採る根拠（eventual-green では V が L に折り込まれる）が無効化された。「テスト実行の癖が pass@1 を決める」欠陥を避けた結果、**「提出の癖が pass@1 を決める」へ移動しただけ**。加えて梯子は no-progress で発火するため、C0 でも index 1 より前にヒントが入りうる |
+| I-04（構造化解答） | X-08 | 提出回数に上限がなく、受入結果がエージェントへ返るか否かも未規定。解答空間が小さい読解系は**再提出の総当たりで green を取れる** |
+| I-05・I-12（節点と K の再正規化） | A-02・X-06 | I-12 が接触側の集計セルを変更系のみに限定したのに、**§6.4 の接触ファイル節点 0/10 が据え置き**。変更系では接触ファイル数 ≥ 1 が構成上の下限なので x_floor = 0 は到達不能となり、§7.1 の「x_floor は到達可能な最良値」に反する。接触側の上限は 90、K ≤ 95 となり §7.2・§8.1 の「100 は到達可能」が偽になる。さらに測定可能セルのみで再正規化する規則は、**難セルで green ゼロなら脱落して K が上がる**逆インセンティブを開いた（D の n_D に相当する最小 green run 数が K に無い） |
+| I-06（降格再正規化） | G-04・X-07 | §5.2-D・§5.2-L のどちらも §7.2 を引かず、§5.2-L は定義の無い §5.2-D を指す。また 100/(100 − W_dem) は**残り軸の加重平均を代入するのと数学的に同値**で中立ではなく、F+B が除数の外にあるため**降格した FW ほど罰則が相対的に軽くなる** |
+| I-07（F のクラス統合） | X-05 | 傾きは単一化したが、**macro 率の母集団と集約規則が未定義**。§7.1 のセル条件規則は軸とビューに掛かる規則であり F・B は軸でもビューでもないため適用外で、F は run 比例集約となる。全 run の約半数を占めるトラップ行が F をほぼ決める |
+| I-10（カタログ受入） | X-03(b) | 再分類のたびに §4.1 のレベル配置を再導出する規定が、単調性証明の前提（残余項不変）を壊す |
+| I-11（二段平均） | A-01・X-03 | **後述。回F で最も重い** |
+
+### 12.3 A-01 / X-03 — I-11 の修正が問題を解ききっていない
+
+算術観点と敵対的観点が**独立に同じ欠陥へ到達した**。裏取りとして本文を照合し、成立を確認した。
+
+I-11 は §5.2-R のトラップ行集計を Level 等重みから「相異なる支持規範にわたり一様 → 各規範が支える Level にわたり一様」へ変更し、§5.2-I の単調性を回復させた。証明は次の形である。
+
+> 沈黙集合から1つ規範を落とすと、一様平均の項が1つ落ちる。その項は1を超えない。ゆえに損失は高々 w_R/|applicable|。
+
+**この論法が要求するのは「平均を取る母集団 = 沈黙集合」である。** ところが §5.2-R の一様平均は**トラップ行を支える相異なる規範**の上で取られ、§4.1 はトラップ行を4課題に固定している。したがって母集団は高々4規範であり、沈黙規範が5個以上ある FW では**部分標本上の平均**になる。
+
+R_effective は「4規範以下で測った R」に「全沈黙規範で数えた silent_share」を掛ける形であり、両者の母集団が一致しない。トラップ対象の規範を表面化させると §5.2-I の再分類規定によりトラップ集合が再導出され、別の規範が繰り上がって **R 自体が動く**。損失は w_R·r_j/|applicable| の形にならず、`silent_share × (R − R′)` の項が加わる。
+
+算術観点の反例（|silent| = S、|applicable| = N、最悪で R̄ = 1 → R̄′ = 0）:
+
+```
+Δ = [ w_I + w_R( R̄′(S−1) − R̄·S ) ] / N  →  (13 − 12S)/N     （S ≥ 2 で負）
+S = 6、N = 10 なら −5.9 点、§7.2 の再スケール 25/13 を掛けて合成 −11.3 点
+```
+
+**動くランタイム診断を1つ追加した FW が合成点を失う** — 二値被覆が排除するために導入された当のインセンティブ反転が、`|silent| > 4` で復活する。I-11 の反例が0.96点だったのに対し、こちらは1桁大きい。
+
+§7.1 の「差はちょうど w_I − w_R であり狭義不等号が必要十分」も同時に偽になる（必要なのは概ね `w_I > w_R·S`）。なお**トラップされていない**沈黙規範を表面化する場合は `Δ = [w_I − w_R·R̄]/N > 0` で単調性は保たれる。破れるのは**トラップ対象規範を表面化したとき**に限る。
+
+処方は2つの向きがある。(a) R_effective の第1段平均を全コア沈黙規範の上で取り直し（トラップされなかった規範の r_i に登録済みの代入規則を与える）、測定域と乗数域を厳密に一致させる。(b) §4.1 の「4課題固定」を沈黙規範数に連動させ、`S ≤ 4` を構造的に保証する。いずれにせよ §5.2-I・§5.3・§7.1 の3つの証明文を、実際に平均を取る母集団を明示した形へ書き換える必要がある。
+
+### 12.4 本文で裏取りした指摘
+
+§5 は「指摘を無批判に受け入れないこと」を定める。帰結の大きい6件について本文を照合し、いずれも成立することを確認した。**残る90件は未照合である。**
+
+| ID | 確認内容 |
+|---|---|
+| A-01 / X-03 | §5.2-R の一様平均が「行を支える相異なる沈黙規範」の上、§4.1 がトラップ行を4課題に固定、§5.2-I の denominator が |applicable| — 三者の照合により成立（12.3） |
+| A-02 | §7.1「x_floor is the best attainable value」、§6.4 接触ファイル節点 0/10、§5.2-K の接触側は変更系2セルのみ。§6.4 の Steps-to-Green 行は自ら `x_floor is 1 by construction` と書いており、同じ検討が接触ファイル行に及んでいない |
+| A-03 | §6.4 は `N_ex = 5` に「detects sensitivity < 80% with ~95% confidence at threshold」を付すが、p = 0.8 での全例合格確率は 0.8⁵ = 0.328、検出確率は 67%。全例合格則で95%を得るには N ≥ 14（0.8¹³ = 0.055、0.8¹⁴ = 0.044）。加えて §5.2-I(b) の N_ex は**宣言層 (b) にしか紐づかず**、得点を決める層 (a) の違反例数はどこにも登録されていない |
+| G-01 | §5.2-R が「Acceptance criteria（registry §6.4）: (i) unique-attribution rate ≥ 90%」と書くが、§6.4 の全30行に該当行なし（登録は n_min と κ_R のみ） |
+| G-03 | §5.2-T の2ビューのうち version-mixing rate だけが操作的定義を持ち、migration success rate は名前のみ。他の全軸のビューが定義を持つ中でこれだけが欠ける |
+| G-10 | §5.2-T は version-mixing rate を「fraction of runs」と定義しながら `T = ½ · migration success rate + ½ · (100 − version-mixing rate)` と書く。割合を100から引いており、§7.1 の complement 写像の再述がスケールごとドリフトしている（§5.2-V は `100 × (1 − rate)` と正しく書く） |
+
+### 12.5 指摘全文
+
+観点別・重大度別。ID は本回のみで有効。
+
+### 12.5.1 definition-sites（定義箇所） — 40件
+
+#### 阻害（blocking）7件
+
+**G-01｜R段階帰属の一意帰属率しきい値 90%(§5.2-R 受入基準(i))**
+
+- **箇所**: §5.2-R (L419)、§11-1 (L659)、§6.4 表 (L476-504)
+- **問題**: 【方向2】§5.2-R は「Acceptance criteria (Stage 4 pilot; registry §6.4): (i) unique-attribution rate ≥ 90%」と §6.4 に登録済みであると明示して引用するが、§6.4 の表を全行走査しても一意帰属率のパラメータ行は存在しない(登録があるのは n_min と κ_R のみ)。定義サイトはゼロ、digit の直書きが §5.2-R と §11-1 の 2 か所。§0.2-4「すべての数値定数・受入テスト・フォールバックは §6.4 に事前登録」に正面から違反し、しきい値未達時のフォールバックも未定義(§5.2-R のマージ順は n_min/κ_R 由来のものしか書かれていない)。
+- **処方案**: §6.4 に行を新設: a_uniq(一意帰属率下限)| 0.90 | Stage 4(合成トレース)| 下回った場合は §5.2-R の事前確定マージ順を適用。§5.2-R と §11-1 の「90%」を a_uniq に置換する。
+
+**G-02｜relevant document / gold documents(R2 の到達対象文書集合)**
+
+- **箇所**: §5.2-R R2行 (L401) と帰属規則 (L406)、§7.5「Push bundle gold coverage」(L593)、§13-6 (L694)、§4.5 (L283-289)
+- **問題**: 【方向2】R2 のプライマリビュー(reach rate of the relevant document)、R2 の失敗マーカー(the relevant document was never doc.open-ed)、§7.5 の診断(each task's gold documents)、§13-6 の交絡測定がすべて「タスクごとの正解文書集合」に依存する。しかしこの集合を定義・生成義務化する節が文書内に一つも無い。§4.5 のタスク成果物 (a)-(e) にも §12 Stage 2 の成果物列挙にも含まれない。§7.5 は既定義であるかのように「each task's gold documents」と参照しており、参照先が存在しない典型例。
+- **処方案**: §4.5 に成果物 (f) を追加:「gold document set — sealed corpus 内で当該タスクの norm を記述する doc_id 集合と、正版とみなす version_tag。R2 の recall 分母、R3 の precision 基準、§7.5 の push bundle 被覆率がこれを読む」。§5.2-R と §7.5 は名前のみ参照に書き換える。
+
+**G-03｜migration task success rate(T の採点ビュー 1/2)**
+
+- **箇所**: §5.2-T (L390)、§5.1 表 (L307)
+- **問題**: 【方向2】§0.4 は「T and its views | §5.2-T」と所有者を宣言するが、§5.2-T は名前を出すだけで、成功の定義(green か、どの snapshot か)、母集団、0-100 スケールへの載せ方のいずれも定義していない。V の3ビュー、K の2ビュー、L の H/Tτ、D_conv、I_coverage、A のゼロ介入完了率が全て操作的定義を持つのに対し、T の半分だけが定義不在のまま合成に入る。
+- **処方案**: §5.2-T に「migration success rate = §2.2 の run.end.status = green となった Migration run の割合 ×100。§7.1 の cell-and-condition 規則(Migration L2/L3 × C2/C3)で集計」と明記する。
+
+**G-04｜降格時の再正規化(§7.2 W_dem)という操作の所有者**
+
+- **箇所**: §7.2 (L542, L547)、§5.2-D (L388)、§5.2-L (L332)
+- **問題**: 【方向2】§0.4 は demotion renormalization を §7.2 の所有と宣言し、実際 W_dem の定義は §7.2 にしかない。しかし2つの消費側はどちらも §7.2 を引用しない。§5.2-L は「the composite is renormalized without it, exactly as for D (§5.2-D)」と §5.2-D を指すが、§5.2-D には「the total is renormalized without D」という一文しかなく再正規化の定義は無い。参照が実在する節に解決するのに、その節に定義が無いという指示どおりのパターン。
+- **処方案**: §5.2-D と §5.2-L の該当文を「降格された軸は §7.2 の集合 X に加わり、同節の 100/(100 − W_dem) 除算で再正規化される」に統一し、両方から §7.2 を引用する。
+
+**G-05｜版ごとに凍結される構成要素の一覧(freeze list)**
+
+- **箇所**: §9-4 (L636)、§2.1 (L137)、§7.6 (L597)、§3.4
+- **問題**: 【方向1+2】同じ一覧が3か所で別内容として述べられている。§2.1 は「components records the version of everything §9-4 freezes」と述べ harness / sealed corpus / retriever / catalog / tasks / weights / judge / tokenizer を列挙するが、§9-4 の列挙には harness も sealed corpus も含まれない(§3.4 の adversarial corpus も同様に未凍結)。§7.6 は第3の短縮版(weights, view weights, tasks, transfer anchors, catalog, registry)を出す。つまり参照が指す先に主張どおりの内容が無く、かつ再現性の中核である sealed corpus が凍結対象から抜け落ちている。
+- **処方案**: §9-4 を唯一の定義サイトとし、harness、sealed corpus、adversarial corpus を明示追加。§2.1 と §7.6 の列挙は削除し「§9-4 が凍結する全構成要素」と名前参照だけにする。
+
+**G-06｜tree_hash によるトレース↔アーティファクト結合と成果物公開規則**
+
+- **箇所**: §2.2 (L156)、§2.4 (L166)、§10-3 (L646)、§5.2-D (L388)
+- **問題**: 【方向2】§2.2 は「tree_hash is the key under which §10-3 publishes the artifact」と述べるが、§10-3 は「Preserve the traces (§2) and final artifacts of all runs; publish everything except the held-out portions」だけで、tree_hash にも鍵付き公開にも一切触れていない。さらに §10-3 が義務づけるのは final artifacts のみで、§2.4 の「Third parties can re-derive any axis from that set」および §5.2-P が読む first artifact(submission_index 1)は公開対象に入らない。§5.2-D も「Because final artifacts are published (§10-3)」と、そこに無い規則を §10-3 に帰している。
+- **処方案**: §10-3 を「§2.2 の全 artifact.snapshot を tree_hash を鍵として保存・公開する(held-out を除く)」に改め、§2.2/§2.4/§5.2-D は §10-3 を名前参照するだけにする。
+
+**G-07｜version stamp の構成要素(降格集合 / catalog@v / registry@v)**
+
+- **箇所**: §7.2 (L557)、§5.2-D (L388)、§7.2 (L547)、§7.6 (L604, L605, L606)
+- **問題**: 【方向2】§0.4 は version stamp を §7.2 の所有と宣言する。§7.2 の定義は AOI@YYYY-MM / {model set} / tasks@v / weights@v / judge@v。ところが §5.2-D は「the demotion noted in the version stamp」、§7.2 自身は「the demotion is carried in the version stamp (§5.2-D)」、§7.6 は「The set is part of the version stamp」と、定義に存在しないフィールドを3か所で参照する。加えて §7.6 の版間比較規則は core catalog と registry の同一性を要求するが、catalog@v も registry@v もスタンプに無く、スタンプだけでは §7.6 の判定が機械的に下せない。
+- **処方案**: §7.2 のスタンプ定義を AOI@YYYY-MM / {model set} / tasks@v / weights@v / judge@v / catalog@v / registry@v / demoted={…} に拡張する。§5.2-D・§7.6 は名前参照に留める。
+
+#### 重要（important）18件
+
+**G-08｜制約 w_I > w_R の依存先の列挙**
+
+- **箇所**: §7.1 (L531)、§7.2 (L540, L551)
+- **問題**: 【方向2】§7.1 は「Two rules depend on it and would silently break without it」と依存先を2つ(§5.2-I の単調性、§5.3 の補償論)に限定して列挙する。しかし第3の依存先が §7.2 にある:N_raw = w_I·c + w_R·r·(1−c) が [0, w_I] に収まり、rescale 係数 (w_I+w_R)/w_I が正しくなるのは w_I > w_R のときだけである。w_I ≤ w_R なら c=0, r=1 で N_raw = w_R となり、rescale 後に pair の名目配分 w_I+w_R を超え、合成が 100 を突破する。「必ず明示的に検査せよ」と読者に指示している当の列挙が不完全。
+- **処方案**: §7.1 の当該文を「Three rules depend on it」に改め、§7.2 の norm-handling rescale の上界(N_raw ≤ w_I)を第3の依存先として名指しする。
+
+**G-09｜silent norm を surfaced に変換したときの合成点差分(w_I/|applicable|, w_R/|applicable|)**
+
+- **箇所**: §5.2-I (L366)、§7.2 (L541, L551)
+- **問題**: 【方向1】§5.2-I は「converting one silent norm to a surfaced one always gains w_I / |applicable| and always loses at most w_R / |applicable|」と、合成点での増減を digit 相当の式で述べる。しかし §7.2 は同じ pair に (w_I+w_R)/w_I の rescale をかけるため、実際の合成増分は (w_I+w_R)/w_I 倍(v0.6 値で 25/13 倍)になる。不等号の向きは保存されるので結論は生き残るが、§5.2-I が述べる量そのものは §7.2 の規則を反映しない古い値であり、§13-5 が読者に勧める「arithmetic を自分でやる」行為が誤った数値を出す。§0.4 が禁じる「参照側が定義を再述して食い違う」パターンそのもの。
+- **処方案**: §5.2-I の当該文を rescale 前の pair 内寄与であると明示するか、(w_I+w_R)/w_I 倍を §7.2 参照つきで付す。
+
+**G-10｜complement-of-a-rate 反転写像の適用(T の式)**
+
+- **箇所**: §7.1 (L514)、§5.2-T (L390)、§5.2-V (L342)
+- **問題**: 【方向1】§7.1 は complement 写像を所有し「each states the resulting expression at its own definition site」と各サイトへ委譲する。ところが2つの消費側で式のスケールが食い違う。§5.2-V は regression rate を割合として regression score = 100 × (1 − regression rate) と書き正しい。§5.2-T は version-mixing rate を「fraction of runs mixing…」と割合で定義しながら T = ½ · migration success rate + ½ · (100 − version-mixing rate) と書いており、割合を 100 から引いている。migration success rate も割合なら ½ 倍が 0-100 に載らない。同一写像の再述が実際にドリフトしている。
+- **処方案**: §5.2-T を T = ½ × (migration success rate ×100) + ½ × 100 × (1 − version-mixing rate) に修正し、§7.1 の写像名を引用する。
+
+**G-11｜P / pass@1 の cell・condition 集計規則**
+
+- **箇所**: §5.2-P (L313)、§7.1 (L519)、§5.2-L (L317)、§7.3 (L563)
+- **問題**: 【方向2】§7.1 の cell-and-condition 規則は「Unless a view's own definition site says otherwise」と条件つきで適用される。§5.2-P は「the fraction of runs whose first artifact is green」としか書かず、cell 単位で集計するとも run プールで集計するとも述べておらず、§7.1 を引用もしない。Generation は L1 に2タスク(1セル)、L2・L3 に各1タスクなので、run プールと cell 一様平均で P の値が変わる。この曖昧さは AOI(τ) 曲線、H、τ₅₀、S₅₀ 判定、P_L1、S_C0/S_C1 に伝播する。
+- **処方案**: §5.2-P に「pass@1 は §7.1 の cell-and-condition 規則で Generation セル一様に集計する」(または run プールである旨)を明記する。
+
+**G-12｜「絶対 knot を percentile より優先する理由」の所在**
+
+- **箇所**: §7.1 (L516)、§6.4 tokenizer_id 行 (L483)、§6.3 (L470)
+- **問題**: 【方向2】§7.1 は「Absolute knots rather than panel percentiles, for the reason §6.3 gives for B: a percentile estimated from 4–6 FWs is a step function of 1/n」と §6.3 を典拠にする。§6.3 全文を確認したが percentile も step function of 1/n も一切登場しない。この論拠は §6.4 の B transfer function 行にしか無い。同じ誤参照が §6.4 の tokenizer_id 行にもあり「which percentile ranks used to absorb (§6.3)」と、§6.3 が論じていない percentile ranks を §6.3 に帰している。実在するが内容的に無関係な節への参照が2件。
+- **処方案**: 両方の「(§6.3)」を「(§6.4 の B transfer function 行)」に修正する。あるいは論拠を §6.3 本文へ移し §6.4 側を参照だけにする。
+
+**G-13｜gate 集計に使う cell weight(type × level uniform)**
+
+- **箇所**: §6.1 (L448)、§5.2-A (L392)、§7.1 (L519)、§7.6 (L601)
+- **問題**: 【方向2】§6.1 は「weighted by the same fixed cell weights as A (type × level uniform, §5.2-A)」と §5.2-A を典拠にする。しかし §5.2-A は「aggregated over all 15 cells … by the cell-and-condition rule of §7.1」としか書かず、「type × level uniform」という規則を述べていない。その規則が実在するのは §7.1(Cells are the type × level cells of §4.1 / Uniform rather than run-proportional weighting)。§7.6 も同じ語句を §5.2-A 経由で使う。参照が実在の節に解決するが定義がそこに無い。
+- **処方案**: §6.1 と §7.6 の典拠を §7.1 に付け替えるか、§5.2-A に「cell weight は §7.1 の type × level 一様」を一度だけ明記して両者がそれを参照する。
+
+**G-14｜catalog acceptance の Example validity チェック**
+
+- **箇所**: §5.2-I (L384)、§6.4 表、§11-4 (L662)
+- **問題**: 【方向2】§0.4 は catalog acceptance を §5.2-I の所有と宣言し、§5.2-I は2つの自動チェックを定義する。Classification validity には sens_min という登録しきい値と再分類という事前確定の救済がある。一方 Example validity(すべての violation example が主張どおりの behavior-level failure を起こし、reference implementation が同じ behavior test を通る)には、しきい値も、失敗時のフォールバックも定義されていない。§0.2-4 と §11 の建付け(すべての受入テストが基準とフォールバックを持つ)を満たさない唯一の受入テスト。
+- **処方案**: §5.2-I に Example validity の失敗時処理(当該 norm を core から一時除外し |applicable| から外す等)を事前確定で追記し、必要なら §6.4 に判定しきい値を登録する。
+
+**G-15｜κ_R(blinded double judgment の一致しきい値)の消費者とフォールバック**
+
+- **箇所**: §6.4 κ_R 行 (L487)、§5.2-R (L419)、§5.2-I (L364)、§4.5-d (L288)
+- **問題**: 【方向2】κ_R は3つの手続きに消費される。(1) §5.2-R の R4/R5 判定、(2) §5.2-I の runtime diagnosis ルート(「settled by blinded double judgment at κ ≥ κ_R, as for R4/R5」)、(3) §4.5-d の out-of-class ペア判定(「adjudicated equivalent under blinded double judgment」)。しかし §6.4 の κ_R 行が定める決定規則は「below κ_R, R4+R5 merge to R45」のみで、(2) が κ_R を割ったときの処理は未定義(surfaced 判定が下せない=I_coverage が計算できない)、(3) はしきい値の指定すら無い。
+- **処方案**: §6.4 κ_R 行の決定規則に (2)(3) の分岐を追記する(例:(2) 未達なら当該 norm は static ルートのみで判定、(3) 未達なら当該ペアを pair set から除外)。§4.5-d は κ_R を名指しで参照する。
+
+**G-16｜F の borrowed/invented 分類器と T の version-mixing 分類器(測定器の conformance test)**
+
+- **箇所**: §6.2 (L463-466)、§5.2-T (L390)、§2.4 (L166)、§7.3 (L563)
+- **問題**: 【方向2】§2.4 は「F's borrowed and invented API rates, T's code version-mixing rate … all read the artifact」と、これらが人手/自動の判定器であることを明示する。§0.2-3 と §9-2 の原則により測定器は自前の conformance test を要するはずだが、F と T の分類器には conformance test も判定者一致基準も定義が無い(D の judge と I の2ルートには存在する)。加えて §7.3 は「This is the third recursive application of §0.2-3 to a measurement instrument, after the I conformance test and the D judge conformance test」と測定器を3個に数え上げており、この列挙が F・T の分類器を落としている。
+- **処方案**: F と T の分類器に conformance test(κ による二重判定または合成例に対する感度/特異度)を §6.2 / §5.2-T に定義し §6.4 にしきい値を登録するか、§7.3 の列挙文を「conformance test を持つ測定器は3つ」ではなく正確な数に改める。
+
+**G-17｜§7.5 の補助ビュー一覧(auxiliary views の所有)**
+
+- **箇所**: §7.5 (L577-593)、§5.2-R (L417)、§7.3 (L561)、§5.2-L (L321, L328, L334)、§5.2-K (L348)
+- **問題**: 【方向2】§0.4 は auxiliary views を §7.5 の所有と宣言するが、他節が §7.5 を典拠に公開を約束している診断が §7.5 の表に無い。§5.2-R は「Per-level and per-norm chain survival, the per-stage rates, and the distinct-norm count are published alongside R (§7.5)」と明示的に §7.5 を引用するが、§7.5 にあるのは Trap level spread(レベルと distinct-norm count)のみで、per-level/per-norm chain survival と per-stage rates の行は存在しない。同様に §7.3 の P residual、§5.2-L の H の生符号値・2区間の傾き・AUC、§5.2-K の他タスク型の K、§5.2-R の ambiguous attributions と unaided share も §7.5 に行が無い。
+- **処方案**: §7.5 の表に上記の行を追加し、各節は §7.5 を名前参照するだけにする。
+
+**G-18｜R1_gap**
+
+- **箇所**: §0.4 表 (L87)、§7.5 (L583)、§2.3 (L162)
+- **問題**: 【方向1+2】§0.4 は R1_gap を §7.5 の所有と明記する。ところが §7.5 の行は「recovery rate after ladder step 1 (§2.3)」と §2.3 に差し戻し、§2.3 は同じ語句で「The auxiliary metric R1_gap (recovery rate after ladder step 1) is derived from the same trace」と述べる。定義サイトが実質2つあり、しかも §0.4 の指定と §7.5 の記述が互いに逆を指す循環。さらにどちらのサイトも recovery の分子・分母(green 到達か、chain 生存か、母集団は ladder step 1 を受けた trap run 全体か)を定義しておらず、操作的定義が存在しない。
+- **処方案**: 定義を §7.5 に一本化し(分子・分母を明記)、§2.3 は「R1_gap(§7.5)」と名前参照のみにする。
+
+**G-19｜P_L1**
+
+- **箇所**: §5.2-P (L313)、§7.3 (L561)、§0.4 表 (L86)
+- **問題**: 【方向1】§0.4 は P_L1 を §7.3 の所有と宣言する。しかし §5.2-P も「the C0 success rate on Level 1 generation tasks is aggregated separately as P_L1」と完全な定義を述べており、§7.3 も「P_L1 (the C0 success rate on Level 1 generation tasks)」と同じ定義を再述する。参照が定義を再述する典型的ドリフト種で、しかも所有者でない側が先に定義を出している。
+- **処方案**: §5.2-P を「Level 1 generation の C0 成功率は P_L1 として別集計される(§7.3)」という名前参照に縮約する。
+
+**G-20｜silent_share の定義式**
+
+- **箇所**: §5.2-I (L371-373)、§5.3 (L430-431)
+- **問題**: 【方向1】§0.4 は silent_share を §5.2-I の所有とし、§5.2-I が silent_share = |silent| / |applicable| と I_coverage + silent_share = 1 を定義する。§5.3 は「(§5.2-I)」と出典を付けながらコードブロック内で silent_share = |silent norms| / |applicable norms| を再掲しており、表記も微妙に異なる(|silent| と |silent norms|)。§5.2-I 自身が「The identity is load-bearing, not decorative」と述べる恒等式の分母定義が2か所に置かれている状態は、まさに §0.4 が防ごうとしたドリフト種。
+- **処方案**: §5.3 のコードブロックから silent_share の式を削除し、R_effective = R × silent_share(§5.2-I)だけを残す。
+
+**G-21｜§7.5 Norm coverage profile の4シェア分割**
+
+- **箇所**: §7.5 (L591)、§5.2-I (L359-364)
+- **問題**: 【方向2】§7.5 は「the four shares over applicable norms — statically enforced / runtime-diagnosed / silent / structurally excluded, summing to 1 (§5.2-I)」と、§5.2-I を典拠に4分割が排他かつ網羅であると主張する。しかし §5.2-I の surfaced 判定は「a norm counts as surfaced if it passes either conformance test」であり、static と runtime の両方を通過する norm を排除する規則が無い。両ルート成立時にどちらのシェアに数えるかのタイブレークが所有者側に存在せず、和が 1 を超えうる。
+- **処方案**: §5.2-I に「両ルートが成立する場合、診断用の分類では statically enforced を優先する」旨のタイブレークを1文追加し、§7.5 はそれを参照する。
+
+**G-22｜D の降格スコープ(index version 単位か FW 単位か)**
+
+- **箇所**: §5.2-D (L388)、§5.2-L (L332)、§7.2 (L547)
+- **問題**: 【方向1】§5.2-D の fallback は「D is demoted to an unscored diagnostic for that index version」と版単位で述べる。§5.2-L は「demoted … for that FW」と FW 単位、§7.2 は「X is the set of axes demoted … for the framework in question」と FW 単位で定義する。実際 §5.2-D の2条件は性質が違い、judge conformance 失敗は版全体、n_D 未達は FW ごとである。同一操作のスコープが3か所で2通りに述べられており、W_dem の計算対象が機械的に確定しない。
+- **処方案**: §5.2-D を「judge conformance 失敗は当該版の全 FW、n_D 未達は当該 FW のみ。いずれも §7.2 の X に入る」と条件別に書き分ける。
+
+**G-23｜アーティファクト公開規則**
+
+- **箇所**: §2.4 (L166)、§10-3 (L646)、§0.4 表
+- **問題**: 【方向1】トレースと成果物の公開規則が §2.4(Publication Rules)と §10-3 の2か所で独立に定義されている。両者は範囲が食い違う(§2.4 は「all traces except held-out … together with the artifacts they bind by tree_hash and the catalog acceptance record」、§10-3 は「traces and final artifacts of all runs; publish everything except the held-out portions」)。さらに §0.4 の表にはこの量の行が一つも無く、所有者が宣言されていない。
+- **処方案**: §0.4 に「Publication rules | §2.4」の行を追加し、§10-3 を §2.4 への名前参照に縮約する。
+
+**G-24｜アーティファクト選択(どの artifact.snapshot を読むか)**
+
+- **箇所**: §2.2 (L156)、§5.2-D (L386)、§5.2-T (L390)、§5.2-R (L403-404)、§6.2 (L466)、§6.3 (L470)
+- **問題**: 【方向2】§2.2 は artifact 選択を2つだけ定義する(first artifact = §5.2-P、final artifact = §6.3)。しかし §2.4 が「read the artifact」と列挙する消費者のうち D(the artifact belongs to the reference equivalence class)、T(code version-mixing rate)、R4/R5 は、どの submission_index の snapshot を読むかを述べていない。F だけが「final artifacts, §2.2」と明示する。複数 snapshot がある run で値が一意に定まらない。
+- **処方案**: §2.2 の submission boundary 段落に「特に断らない限り、artifact を読む軸は最高 index の snapshot を読む」という既定を1行追加し、§5.2-D/-T/-R はそれを参照する。
+
+**G-25｜gate 発火しきい値(one half)および2ゲート同時発火時の cap**
+
+- **箇所**: §6.1 (L448, L450, L452-457)、§6.4
+- **問題**: 【方向1+2】§6.1 は「A gate fires when the cell-weighted share of failing runs exceeds one half」と数値定数 ½ を直書きする。この定数は §6.4 に登録されておらず、§0.2-4(すべての数値定数を §6.4 に登録)に違反する(§6.1 が §6.4 に委ねているのは cap 値のみ)。加えて boot ゲートと core ゲートが同時に発火した場合にどちらの cap を適用するかが未定義で、§6.1 の「A fired gate caps the composite once」は単一発火しか想定していない。
+- **処方案**: §6.4 に g_fire(ゲート発火閾値, 0.5)を登録し §6.1 は名前参照にする。§6.1 に「複数のゲートが発火した場合は最小の cap を適用する」を追記する。
+
+#### 軽微（minor）15件
+
+**G-26｜押し込み予算グリッド 0 / 8k / 32k の digit**
+
+- **箇所**: §3.2 (L183)、§3.5 (L207)、§5.2-L (L321, L324)、§6.4 τ_cap 行 (L500)、§7.3 (L563)、§7.5 (L588)
+- **問題**: 【方向1】§0.4 は条件定義を §3.1-3.2 の所有とするが、押し込み予算の digit が6か所に散在する。特に §5.2-L の H = (AOI(32k) − AOI(0)) / (100 − AOI(0)) は 32k をハードコードし、§6.4 は τ_cap = 32k を「the top of the measured band in §3.2」として二重に持つ。§3.2 の帯域を変更すると5か所が同時に陳腐化する。§0.4 が重みに課した「digit で書かない」規律が条件定数には及んでいない。
+- **処方案**: §5.2-L の H を AOI(τ_max) − AOI(0) の形に書き換え、τ_max を §6.4 に登録(値は §3.2 由来)して他サイトは記号参照にする。
+
+**G-27｜Tτ 写像の式**
+
+- **箇所**: §5.2-L (L324)、§7.1 (L515)
+- **問題**: 【方向1】§0.4 は normalization and inversion maps を §7.1 の所有、Tτ を §5.2-L の所有と二重に割り当てている。実際 §5.2-L は Tτ = 100 × (1 − min(τ₅₀, τ_cap) / τ_cap) と閉じた式を書き、§7.1 は「Tτ (§5.2-L) is this same map with x_floor = 0 and x_cap = τ_cap」と bounded-linear の実例として再記述する。両者は現状一致するが、bounded-linear 写像を改訂すると §5.2-L の式だけが取り残される。
+- **処方案**: §5.2-L から閉じた式を削除し「Tτ = §7.1 の bounded-linear 反転を τ₅₀ に x_floor=0, x_cap=τ_cap で適用したもの。τ₅₀=∞ は τ_cap 扱い」に置換する。
+
+**G-28｜error observation rate の定義と呼称**
+
+- **箇所**: §4.4 (L279)、§5.2-V (L339)
+- **問題**: 【方向1】§0.4 は error observation rate を §5.2-V の所有とする。しかし §4.4 も「the harness emits exactly one inject.localized per injected error, with correct = false … so the denominator is the injection count」と分母を独立に定義しており、定義の実質が2か所にある。加えて §4.4 はこれを「V's localization precision」と呼ぶが、§5.2-V の式(injected errors localized / total injected)は recall 形であり、§5.2-R が R2=recall / R3=precision と使い分けているのと矛盾する。
+- **処方案**: §4.4 は inject.localized の発行規則だけを残し、分母の言明と「precision」の語を削除して「error observation rate(§5.2-V)の分母となる」に改める。
+
+**G-29｜residual norm surface の layer-(a) 限定規則**
+
+- **箇所**: §0.3 (L46)、§4.3 (L270)、§5.3 (L436)
+- **問題**: 【方向1】§0.4 は residual norm surface を §0.3 の所有とする。ところが同じ限定規則(core かつ silent のみ、layer-(b) は trap 対象外かつ乗数外)が §0.3、§4.3 冒頭、§5.3 の「Both domains are layer (a)」の3か所で独立に述べられている。いずれも定義を再述しており、trap 抽出域と乗数域の一致という load-bearing な主張が3回書かれている。
+- **処方案**: §0.3 を唯一の定義サイトとし、§4.3 と §5.3 は「residual norm surface(§0.3)から抽出/を乗数とする」という名前参照に縮約する。
+
+**G-30｜hint ladder の3ステップ内容**
+
+- **箇所**: §2.3 (L160)、§5.2-R unlock 表 (L408-413)
+- **問題**: 【方向1】§0.4 は hint ladder を §2.3 の所有とする。§5.2-R の unlock 表は「1 — documentation entry point / 2 — relevant API hint / 3 — version correction」と各ステップの内容を再述しており、ladder 内容を変更すると2か所の同期が必要になる。§0.4 の「参照は読みやすさのために定義を想起するときサイトを名指しする」に照らしても、ここは内容全体の再掲。
+- **処方案**: unlock 表の左列を「1 / 2 / 3(§2.3 のステップ番号)」に縮約する。
+
+**G-31｜§11 要約表による規則の再述**
+
+- **箇所**: §11-1 (L659)、§11-4 (L662)、§11-6 (L664)、§11-8 (L666)
+- **問題**: 【方向1】§11 の表が他節所有の規則を digit・数式ごと再述している。#1 は「unique-attribution ≥90%」、#6 は「P_L1* = 100 × S_C0 / S_C1」という §7.3 所有の数式、#4 は catalog acceptance の2チェックと救済、#8 は §7.5/§6.4 所有の決定規則を全文再述する。すべて将来のドリフト種で、#1 は既に §6.4 未登録という欠陥と結びついている。
+- **処方案**: §11 の Resolution 欄を「所有節へのポインタ + 登録パラメータ名」に統一し、式と数値を落とす。
+
+**G-32｜§6.4 レジストリ行による他節所有規則の再述**
+
+- **箇所**: §6.4 F 行 (L479)、B 行 (L480)、Intra-axis view weights 行 (L504)、N_ex 行 (L485)
+- **問題**: 【方向1】§0.4 は「Registry rows cite the consuming rule and never restate it」と定める。F 行は §6.2 所有の関数形(linear in the summed macro rate)を再述、B 行は §6.3 所有の関数形(piecewise-linear in absolute FW-specific token count)を再述、Intra-axis 行は §5.2-R 所有の集計規則(uniform over distinct anchoring norms, then over the levels each anchors)と §5.2-K 所有のセル一覧を再述、N_ex 行は sens_min の値 0.8 を「sensitivity < 80%」と digit で再掲する。
+- **処方案**: 各行の記述を「値 + 消費規則へのポインタ」に縮約する(例: B 行の Provisional 欄は knot 値のみ、関数形は §6.3 参照)。
+
+**G-33｜public / held-out 分割規則**
+
+- **箇所**: §4.1 (L244)、§9-1 (L633)、§0.3 (L51)、§0.4 表
+- **問題**: 【方向1】「各タスクは public と held-out の2変種を持ち版ごとにローテーションする」という同一規則が §4.1 の括弧書きと §9-1 でほぼ同文で2回定義されている。§0.4 の表にはこの規則の行が無く、所有者が宣言されていない(§4.5-d は「split public / held-out per §9-1」と §9-1 を所有者扱いする)。
+- **処方案**: §0.4 に「Public / held-out split and rotation | §9-1」の行を追加し、§4.1 の括弧書きを「(§9-1)」に縮約する。
+
+**G-34｜unhinted phase(R1 判定の観測窓)**
+
+- **箇所**: §2.3 (L162)、§5.2-R R1 行 (L400)、§5.2-R 帰属規則 (L406)
+- **問題**: 【方向2】R1 の唯一の行動マーカーが「absence of retrieval.query during the unhinted phase」であるにもかかわらず、unhinted phase の定義がどこにもない(最初の hint.given より前か、run 開始から N_stall ステップか等)。R1 は本仕様が rate-limiting と位置づける段階であり、その判定窓が未定義のままでは帰属が機械的に確定しない。
+- **処方案**: §2.3 に「unhinted phase = run 開始から最初の hint.given イベントまで(hint.given が無い run では run 全体)」を1行定義し、§5.2-R は参照のみにする。
+
+**G-35｜軸スコアのスケール宣言(s_I, s_R と R・I_coverage の関係)**
+
+- **箇所**: §5.2-R (L415)、§5.2-I (L371)、§5.3 (L430)、§7.2 (L540, L551)、§7.1 (L512)
+- **問題**: 【方向2】§5.2-R は R を「the fraction of all trap runs that pass all five stages」と割合で定義し、§5.2-I は I_coverage を比として定義する。一方 §7.2 の式は s_I/100、s_R/100 を用い、導出文で「Writing c for I_coverage and r for R/100」と R が 0-100 上にあることを前提とする。§7.1 の「every axis score is normalized to 0–100」が両者を橋渡ししているが、s_I = 100 × I_coverage、s_R = R_effective(0-100)という対応をどの節も明示していない。
+- **処方案**: §7.1 か §7.2 に「s_I = 100 × I_coverage、s_R = R_effective(R は 0-100 上の chain survival)」の1行を追加する。
+
+**G-36｜§7.5 effective-weight table の worked example**
+
+- **箇所**: §7.5 (L586)
+- **問題**: 【方向1】§0.4 が digit 保持を認めた唯一の例だが、内部整合に2点の緩みがある。(1) 設計規範は「no cell's total effective weight may exceed twice its uniform task share」と cell 単位で書かれているのに、例は Modification の2セル分を合算した 16.25 を 2セル分の 12.5 と比べている。(2) 合計 16.25 は V と K のみで、Modification セルが担う A(全15セル一様、2/15 × w_A)の寄与を含まない。同じ行が「empirical s(i,c) for the remaining axes published after Stage 5」と述べており、規範判定を部分和で行っている。
+- **処方案**: 規範を「no cell group's…」に改めるか、例を1セルあたりに割り直す。A の寄与が例に含まれない旨を明記する。
+
+**G-37｜§2.1 の「publication stamp is read off these fields」**
+
+- **箇所**: §2.1 (L137)、§7.2 (L557)
+- **問題**: 【方向2】§2.1 は「the publication stamp of §7.2 is read off these fields」と components を指すが、§7.2 のスタンプ構成要素のうち AOI@YYYY-MM は run.index_version、{model set} は run.model にあり、components の外にある。参照が指す範囲とスタンプの構成が一致しない。
+- **処方案**: 「read off these fields」を「read off the run header (index_version, model, components)」に修正する。
+
+**G-38｜「15 cells / 16 tasks」の digit**
+
+- **箇所**: §4.1 (L244)、§5.2-A (L392)、§7.5 (L586)、§10 (L649)、§12 Stage 2 (L675)
+- **問題**: 【方向1】§0.4 は task matrix を §4.1 の所有とするが、セル数・タスク数の digit が5か所に散在する(§5.2-A「all 15 cells」、§7.5「the 16-task matrix」、§10「the 16-task matrix」、§12「15 cells / 16 tasks」)。行列を変更すると4か所が同時に陳腐化する。
+- **処方案**: §4.1 以外は「§4.1 の全セル」「§4.1 の task matrix」と記号参照にする。
+
+**G-39｜C-mix 条件の定義**
+
+- **箇所**: §3.2 表 (L186)、§3.5 Condition 箇条 (L207)、§0.4 表 (L65, L66)
+- **問題**: 【方向1】§0.4 は C-mix を §3.1-3.2 の所有、Δ_mix と pull-suppression rate を §3.5 の所有と分けている。しかし C-mix の条件そのもの(push = generic entry-point document set truncated to 8k, machine-verified to contain none of the trap-target norms, frozen and published per version; pull = clean; unscored)は §3.5 にしか無く、§3.2 の表行と合わせて条件定義が2か所に分割されている。
+- **処方案**: §0.4 の C-mix 行を「§3.2(表)+ §3.5(詳細)」と明示するか、§3.5 の Condition 箇条を §3.2 に移す。
+
+**G-40｜§3.5 の「≥5 seeds each」と tokenizer_id の消費側名称**
+
+- **箇所**: §3.5 (L208)、§10-1 (L644)、§6.3 (L470)、§6.4 tokenizer_id 行 (L483)
+- **問題**: 【方向1+consumer側】(1) §0.4 は run allocation を §10 の所有とするが、§3.5 が「≥5 seeds each」と割当 digit を直書きしている。(2) §6.4 は tokenizer_id をパラメータ名として登録しているが、唯一の消費側である §6.3 はパラメータ名を使わず「a fixed, model-independent tokenizer (registry §6.4)」と値の説明を再述している(§0.4 の「consuming sections name the parameter and never restate its value」に反する)。
+- **処方案**: §3.5 を「§10-1 の割当に従う」に改める。§6.3 を「tokenizer_id(§6.4)で計数する」に改める。
+
+### 12.5.2 arithmetic（算術） — 24件
+
+#### 阻害（blocking）3件
+
+**A-01｜I→surfaced 変換の単調性保証（gain = w_I/|applicable|、loss ≤ w_R/|applicable|）および「R の測定域と R_effective の定義域が exactly 一致する」という主張**
+
+- **箇所**: AOI-spec-0.6.md §5.2-I（"The loss bound holds because R's trap row is averaged uniformly over the distinct norms anchoring it … that term cannot exceed 1"）、§5.3（"coincide … exactly rather than approximately"）、§7.1（"the loss is w_R · 1 … strict inequality is both necessary and sufficient"）、§5.2-R（Aggregation over the trap row）
+- **問題**: 証明が「R の一様平均の添字集合 = silent 集合」を前提にしているが、実際は違う。§5.2-R は R を『trap row を anchor する distinct silent norms』上の一様平均と定義し、§4.1 は trap row を4タスクに固定しているので anchor 集合 A は |A| ≤ 4。一方 silent_share の分母は core silent norm 全体 S（§5.2-I）。よって対の寄与は正しくは [w_I·k + w_R·R̄_A·S]/N であり、silent 集合から1項を落とす形になっていない。S > 4 のとき trap 対象になっている norm を surfaced 化すると trap セットが再導出され（§5.2-I の reclassification 規定どおり）、Δ = [w_I + w_R(R̄_{A'}(S−1) − R̄_A·S)]/N。最悪ケース R̄_A = 1、R̄_{A'} = 0 で Δ = (13 − 12S)/N となり S ≥ 2 で負。S = 6、N = 10 なら −5.9点、§7.2 の rescale (25/13) を掛けて −11.3 合成点。つまり §5.2-I が binary coverage を採用してまで排除したはずの「動く診断を出すと点を失う」誘因反転が、S > 4 で復活する。付随して §7.1 の「差はちょうど w_I − w_R であり strict inequality が必要十分」も偽（必要十分なのは w_I > w_R·S）。なお trap されていない silent norm を surfaced 化する場合は Δ = [w_I − w_R·R̄_A]/N > 0 で単調性は保たれるので、破れるのは trap 対象 norm の変換時に限る。
+- **処方案**: 二択のいずれかを明記する。(a) R_effective を Σ_{i ∈ silent} r_i / |applicable| と定義し直し（＝R の第1段平均を全 core silent norm 上に取り、trap されなかった silent norm の r_i に登録済みの代入規則を与える）、証明文の添字集合を silent 集合に一致させる。(b) trap タスク数を |silent| に一致させ S ≤ 4 を構造的に保証する（§4.1 の「4タスク固定」を上限ではなく silent 数連動に変更）。いずれにせよ §5.2-I・§5.3・§7.1 の3か所の証明文を、実際に平均を取る母集団を明示した形に書き換える。
+
+**A-02｜touched-file 正規化ノット x_floor / x_cap = 0 / 10、および K の touch view・K・AOI-total / AOI-core の到達可能上限**
+
+- **箇所**: AOI-spec-0.6.md §6.4（touched-file knots 行）、§7.1（"x_floor is the best attainable value of the quantity, so a view at its floor scores 100"）、§5.2-K、§7.2（"so 100 is attainable"）、§8.1（"100 is reachable in principle"）
+- **問題**: §7.1 は x_floor を「その量の到達可能な最良値」と規定している。しかし I-12 の修正で touch side の集計セルは Modification L3 / L4 のみに限定された（Comprehension は touched-file が構造的に0だから除外、という理由づけ）。Modification は「既存コードに機能追加・仕様変更」なので touched-file ≥ 1 が構造的下限であり、0 は到達不能。ノットが 0/10 のままなので touch view の到達最大は 100×(10−1)/10 = 90。したがって K = ½·100 + ½·90 ≤ 95、AOI-total ≤ 100 − 15×0.05 = 99.25、AOI-core ≤ 100 − 0.75×100/90 = 99.17。§7.2 の「100 is attainable」と §8.1 の「100 is reachable in principle」はいずれも偽になる。I-12 の修正は定数セルを取り除いたが、その定数に合わせて置かれていたノットを直していない＝修正が未完了。
+- **処方案**: touched-file の x_floor を 1（Modification セルでの構造的最小値）に変更する。すると score = 100×(10−x)/9 となり x=1 で 100 が到達可能。§6.4 の当該行の根拠文「anchored exactly as the pull-token knots」も、pull-token の 0 と違って floor が構造的に 1 であることを明記して書き分ける。合わせて §7.2 / §8.1 の「100 到達可能」主張が K のノットに依存することを注記する。
+
+**A-03｜N_ex = 5（宣言 norm あたりの違反例数）の検出力主張「detects sensitivity < 80% with ~95% confidence at threshold」、および core（layer a）norm に対する違反例数の未登録**
+
+- **箇所**: AOI-spec-0.6.md §6.4（N_ex 行）、§5.2-I（(b) の "≥N_ex violation examples"、および sens_min の適合テスト表）
+- **問題**: 数値が合わない。真の感度 p = 0.8 のとき「5例すべてを flag」を合格条件とすると合格確率は 0.8^5 = 0.32768、すなわち閾値ちょうどでの検出確率は 1 − 0.32768 = 0.672（67%）で95%にはるかに届かない。「5例中4例以上」を合格条件と読んでも合格確率は 5·0.8⁴·0.2 + 0.8⁵ = 0.737、検出確率 26%。全例合格ルールで検出確率95%を得るには 0.8^N ≤ 0.05、すなわち N ≥ 14（0.8^13 = 0.055、0.8^14 = 0.044）。逆向きに読んでも 5/5 合格時の片側95%下限は 0.05^(1/5) = 0.549 で、感度 0.8 の保証にならない。さらに致命的なのは、N_ex が §5.2-I(b)（FW 宣言の layer b）にしか紐づいていない点。sens_min = 0.8 の適合テストは catalog acceptance の classification validity として core（layer a、唯一得点に入る層）にも適用されるのに、core norm あたりの違反例数はどこにも登録されていない。得点を決める層の適合テストに標本サイズが無い。
+- **処方案**: N_ex を 14 以上（全例合格ルールなら 14、余裕を見て 15）に引き上げるか、検出力主張を実際の値（N=5 なら閾値での検出確率67%、95%下限0.55）に書き換える。同時に §6.4 に core norm あたりの違反例数を別パラメータとして登録し（layer a と layer b で値が異なってよい）、§5.2-I の適合テスト表に sens_min の分母がどちらの例数かを明記する。specificity 側（reference implementation 上の false positive ゼロ）についても標本数を登録する。
+
+#### 重要（important）13件
+
+**A-04｜rescale 後の R_effective および I の実効重み（w_R·(w_I+w_R)/w_I = 23.08、w_I·(w_I+w_R)/w_I = 25）**
+
+- **箇所**: AOI-spec-0.6.md §7.2（"R_effective, for instance, occupies its §7.1 weight of AOI-total and that weight × 100/(100 − w_P) of AOI-core"）、§7.6（"R_effective's weight (§7.1) of AOI-total's 100 points … is not a same-task comparison"）
+- **問題**: §7.2 の norm-handling rescale は N = (w_I+w_R)·N_raw/w_I = (25/13)·N_raw なので、∂AOI-total/∂(s_R/100) = (25/13)×12 = 23.08、∂AOI-total/∂(s_I/100) = (25/13)×13 = 25。すなわち rescale 後の R_effective の限界重みは名目 12 ではなく 23.08、I は 13 ではなく 25。ところが §7.2 の括弧書きと §7.6 は rescale が無かったかのように名目重み 12 をそのまま引用している。§7.6 は「同一タスク比較でない部分の大きさを報告せよ」と規定する箇所なので、非同一タスク比率をおよそ半分に過小申告することになる。なお c=0, r=1 のとき対の寄与は 23.08点で V の 20点を上回り、§13-5 の「w_R/w_I = 12/13 の割合を得る」（0.923×25 = 23.08）とは整合している——矛盾しているのは §7.2 と §7.6 の側。
+- **処方案**: §7.2 の括弧書きと §7.6 の当該箇所を、rescale 後の実効重み w_R·(w_I+w_R)/w_I（v0.6 で 23.08点、AOI-core ではさらに ×100/(100−w_P) で 25.6点）に書き換える。§7.1 の重み表にも「名目重みと rescale 後の実効重み」の対応を1行足す。
+
+**A-05｜P_L1* = 100 × S_C0 / S_C1 の値域と定義域**
+
+- **箇所**: AOI-spec-0.6.md §7.3（"P_L1* = 100 × S_C0 / S_C1 — … carried onto the same 0–100 scale as P_L1 itself"）、§6.4（θ_sat 行）
+- **問題**: 0–100 に載るという主張が保証されていない。(1) 上限：S_C1 < S_C0 のとき（＝文書が悪化させる場合。§5.2-L はまさにその可能性を H の負値ガードとして明示的に想定している）P_L1* > 100 となり、公表スケールを外れる。clamp の規定が無い。(2) 定義：S_C1 = 0 で未定義（ゼロ除算）。しかもこの fallback が発動するのは「タスクプールの過半が cross-FW で saturation に失敗した」ときであり、それはまさに S_C1 が小さい枝。つまり分母が最も小さく不安定な条件でだけ使われる比を、無ガードで公表スケールに載せている。(3) S_C0 / S_C1 が「median pass@1」と定義されているが、pass@1 自体が既に run 上の率なので、何の中央値かが未指定。
+- **処方案**: P_L1* = clamp(100 × S_C0 / S_C1, 0, 100) と明示し、S_C1 が下限（例えば θ_sat とは別に登録する s_floor）を下回るタスクは P_L1* プールから除外する規則を §6.4 に登録する。S_C1 = 0 のタスクの扱い（除外）を明記する。S_C0 / S_C1 の中央値を取る母集団（paraphrase variant 上か、タスク上か）を §7.3 で定義する。
+
+**A-06｜A の zero-intervention completion rate の Comprehension セル（15セル中2セル）における弁別幅**
+
+- **箇所**: AOI-spec-0.6.md §5.2-A（"aggregated over all 15 cells"）、§2.3（no-progress = latest exec.test の failed[] のエントリ数が N_stall 連続ステップ縮まらないこと）、§4.5-e
+- **問題**: §7.1 の cell 一様集計により Comprehension L2/L3 が A の重みの 2/15 を占めるが、その2セルでは介入チャネルが構成上動かない。no-progress 判定は exec.test の failed[] を読むところ、Comprehension タスクの提出物は構造化回答であり、受入テストは §2.2 により artifact.snapshot の「後」に harness が回す。実行中に agent 側の failed[] が生じないので、(i) exec.test が一度も出なければ ladder は永久に発火せず A は単なる green 率に退化する、(ii) リポジトリ既存テストが全通で failed[] = 0 なら「0 は縮まっていない」ため N_stall 後に必ず発火する——どちらに転んでも「介入なしで green に到達した率」を測っていない。K で I-12 が修正したのと同型の欠陥（構成上定数な成分が名目重みだけ持つ）が A に残っている。
+- **処方案**: §2.3 の no-progress 判定を Comprehension タスク向けに定義するか（例：submission 前の自己検証イベントが無い task type では ladder を無効化）、A の集計対象セルから Comprehension を外して残り13セルで重みを再正規化する（§5.2-K が touch side に対して行った処置と同じ形）。どちらを採るにせよ §5.2-A に「A のセル集合」を明記する。
+
+**A-07｜hint ladder の注入トークンと C0 / C1 の押し込み予算 τ（AOI(τ) 曲線の制御変数）の関係**
+
+- **箇所**: AOI-spec-0.6.md §2.3（ladder は (1) 文書エントリポイントへのポインタ →(2) 該当 API のヒント →(3) バージョン訂正 を注入）、§3.1–3.2（C0: τ=0/pull none、C1: τ∈{8k,32k}/pull none）、§5.2-L、§5.2-A（"derived from runs under all scored conditions"）
+- **問題**: ladder 注入は定義上 push（context への情報注入）だが、C0 と C1 でこれが発火した場合の扱いがどこにも書かれていない。(1) C0（τ=0）では τ=0 という条件そのものが破れる。(2) C1 では実効 τ が公称予算を超え、AOI(τ) 曲線が未知の τ で測られたことになる。曲線の縦軸は pass@1（最初の artifact）だが、agent は submission 前に exec.test で反復できるので ladder 発火が最初の artifact に先行しうる。(3) C0/C1 は pull = none なので「文書エントリポイントへのポインタ」を渡してもアクセス先が無く、ladder step 1 は構成上無効な介入になる。Generation セルは4条件のうち3条件（C0, C1@8k, C1@32k）が no-pull なので、A の当該セル内条件重みの ¾ が「設計どおりに機能しない介入チャネル」の上で測られる。
+- **処方案**: §2.3 に「ladder は pull が有効な条件（C2/C3）でのみ発火する」または「C0/C1 では ladder を無効化し、当該 run は A の分母に intervention 無しとして入る」と明記する。C1 で発火を許す設計を採るなら、注入トークンを τ に算入するか、ladder 発火 run を AOI(τ) 曲線の母集団から除外する規則を §5.2-L に追加する。
+
+**A-08｜K の context side の Comprehension L2 / L3 セル（context side の重みの ½、K の ¼、合成 3.75点）における弁別幅**
+
+- **箇所**: AOI-spec-0.6.md §5.2-K（"the context side over all four K cells (Comprehension L2, Comprehension L3, Modification L3, Modification L4)"）、§2.2（doc.open のペイロードは doc_id / version_tag / tokens）
+- **問題**: I-12 の修正は touch side にしか適用されていない。context side は「pull token consumption ＝ doc.open された文書の総トークン」と定義され、doc.open は version_tag を持つことから sealed corpus の文書を指す（リポジトリのファイル読みではない）。Comprehension タスクは「既存コードの挙動説明と影響範囲特定」であり、対象は corpus ではなくリポジトリなので、フレームワーク文書を一切引かずに回答できる run が構成上ありうる。その場合 context 値 = 0 → 正規化スコア 100 に張り付き、全 FW で定数になる。すなわち touch side で潰した欠陥の鏡像が context side に残っている可能性を、仕様は検証していない。さらに、もしリポジトリのファイル読みも doc.open として記録されるなら、context side は Comprehension セルと Modification セルで異なる量（コード読み vs 文書引き）を混ぜて中央値を取っていることになる。
+- **処方案**: (a) doc.open が corpus 文書のみを記録するのか作業ツリーのファイルも記録するのかを §2.2 で明示し、(b) Comprehension セルの context side が全 FW で floor に張り付かないこと（＝各 Comprehension タスクが framework 文書の参照を必要とすること）をタスク設計要件として §4.5 に登録するか、張り付くなら context side の集計セルからも Comprehension を外して Modification 2セルで重みを再正規化する。
+
+**A-09｜Steps to Green の母集団（green run のみか全 run か）と、その view が V の重みの ½（合成10点）を占めること**
+
+- **箇所**: AOI-spec-0.6.md §5.2-V（"Steps to Green = number of iterations from the first exec.test to all-pass"）、§7.1（cell and condition aggregation: "take the median for counts"）、§5.2-K（対比：K は "the median over green runs within a cell" と明示）
+- **問題**: green に到達しなかった run には all-pass が存在せず Steps to Green は未定義。K は「green run 上の中央値」と母集団を明示しているのに V は何も言っていない。green run のみなら生存者バイアス（滅多に green にならないが速い FW が V の最大重み view で満点を取る）、全 run なら未定義値をどう扱うか（∞? x_cap で clip?）が未規定。加えて §2.2 は artifact.snapshot の後に harness が受入テストを回すと定めているので、自分では一度もテストを回さずに提出して当たった run は exec.test が1回だけ発生し Steps to Green = 1 → 満点になる。「収束が速い」と「検証を一度もしていない」が同じ値になる。
+- **処方案**: §5.2-V に Steps to Green の母集団を明記する（K と同じく green run 上の中央値とし、non-green run は x_cap 相当として別途カウントするなら、その規則を §6.4 に登録する）。harness が提出後に回す受入テストを exec.test の計数から除外するか、agent 自身が発火させた exec.test のみを数えると明記する。あわせて green 率が低い FW での中央値の最小標本数（D の n_D に相当）を登録する。
+
+**A-10｜Steps-to-Green ノット x_cap = 10 の較正根拠と、それによる view の実効レンジ**
+
+- **箇所**: AOI-spec-0.6.md §6.4（Steps-to-Green knots 行："x_cap is set once so that clipping touches a minority of runs (provisionally the first panel's 90th percentile of Steps to Green)"）、§6.4（pull-token knots 行："putting the median FW near 50 so discrimination is centred on the panel"）、§7.1
+- **問題**: アンカーの取り方が K のノットと不整合。K の pull-token / touched-file は「パネル中央値の2倍を x_cap」＝中央 FW が 50 点に来るよう設計されている（明示的に "discrimination is centred" と書かれている）。ところが Steps-to-Green は「run 分布の90パーセンタイル」でアンカーされる。しかし §7.1 の集計はまず (cell × condition) 内で中央値を取ってから写像を掛けるので、run 分布の P90 に置いた x_cap はセル中央値をほぼ絶対に clip しない。例えば run 中央値3・P90=10 なら、セル中央値は概ね2〜5、スコアは 100×(10−x)/9 で 89〜56 の帯にしか乗らない。すなわち V の最大重み view（合成10点）が実質 55〜90 の狭帯域でしか弁別せず、0 は到達不能、中央 FW は 50 ではなく ≈78 に来る。
+- **処方案**: Steps-to-Green の x_cap も他の2つと同じく「初回パネルのセル中央値の cross-FW 中央値の2倍」でアンカーし、§6.4 の当該行の根拠文（run の90パーセンタイル）を差し替える。または「x_cap は run 分布に対して設定するが、写像は run 単位に適用してから中央値を取る」と集計順序を §7.1 で明示的に変更する（どちらの順序を採るかを決める）。
+
+**A-11｜demotion 可能な軸の集合 X ⊆ {D, L} と、「Nothing else is demotable」という主張**
+
+- **箇所**: AOI-spec-0.6.md §7.2（"Nothing else is demotable — I is condition-independent and always computable, and R_effective is scored 0 rather than demoted"）、§5.2-K（"the median over green runs within a cell"）、§6.4（n_D は D にのみ登録）
+- **問題**: K は green run 上の中央値として定義されており、あるセルで green run が1本も出なければ未定義になる。V の Steps to Green も同様（上記所見）。T の migration success rate は率なので定義はされるが、version-mixing rate は green artifact を読む必要がある。つまり I 以外の「常に計算可能」性は論証されていない。特に cap_core が発火する FW（C2 run の過半が core テスト不合格）は green run がほとんど無く、K の中央値が数本の artifact に載る。D にだけ n_D = 10 の最小 green run 数が登録され、K / V には同種の下限も fallback も無い。この状態で未定義セルが出ると、§7.2 の共通除数（100 − w_P − W_dem）が対応する経路が存在しない。
+- **処方案**: K と V（および T の code 側 view）にも最小 green run 数を §6.4 に登録し、下回ったセルはセル重みを残りセルに再正規化する規則（§5.2-K が touch side に対して既に持っている形）を各定義箇所に書く。全セルが下回った場合の軸単位 fallback を定め、X の定義を {D, L} から拡張するか、K/V/T は demotable ではないことを構成的に論証する。
+
+**A-12｜§7.6 の「バージョン内 cross-FW 比較が有効でないのは R, A, I の3軸だけ」という宣言**
+
+- **箇所**: AOI-spec-0.6.md §7.6（"cross-FW comparisons are valid for every published value except R, A, and I"）、§5.2-L（H / Tτ の識別可能性ガード）、§5.2-D（qualify した条件上の等重み平均、n_D）
+- **問題**: L と D も FW ごとに計器が変わる。L：Tτ は AOI(0) ≥ S₅₀ = 50 で識別不能になる。S₅₀ が pass@1 スケールの50点なので、C0 pass@1 が50%以上の FW（主要フレームワークでは十分ありうる）は全て L = H のみで採点され、そうでない FW は L = ½H + ½Tτ。同一バージョン内で L が2種類の式で計算される。D：C0 と C2 のうち n_D = 10 を満たした条件だけの等重み平均なので、低 P の FW は C2 のみ、高 P の FW は C0+C2 になり、これも計器が異なる。§7.6 は「demotion」を第4の例外として挙げるが、それは軸まるごと落ちた場合だけで、軸内の成分・条件が FW ごとに欠ける場合を覆っていない。
+- **処方案**: §7.6 のバージョン内例外リストに L（成分集合が FW 依存）と D（条件集合が FW 依存）を追加し、それぞれ annotate された成分構成を version stamp と同様に報告義務にする。あるいは §7.2 の demotion 例外の記述を「軸の demotion および軸内成分の非識別」を両方含むよう一般化する。
+
+**A-13｜D の Generation L1 セル（D のセル重みの 1/3、合成 2.67点）の弁別幅、および L1 タスクの M_neq = 10（既知非等価ペア）の構成可能性**
+
+- **箇所**: AOI-spec-0.6.md §5.2-D、§7.3（"L1 tasks keep design difficulty below the noise floor"）、§4.5-d（"Known-inequivalent pairs are drawn from green artifacts of genuinely different approaches"）、§6.4（M_eq / M_neq = 10 / 10、"pairs per task"）
+- **問題**: §4.2 により D の測定タスクは Generation（L1×2タスク、L2、L3）で、§7.1 のセル一様集計により L1 セルが D の 1/3 を占める。ところが §7.3 は L1 タスクについて「設計難度がノイズフロア以下」であることを自らの前提として宣言している。設計難度が消えるということは解空間が潰れるということで、AST 正規化後の reference equivalence class が事実上すべての green artifact を吸収する。つまり D の L1 セルは全 FW で ≈100 の定数になりうる。P_L1 には saturation test（θ_sat）というガードがあるのに、同じ L1 タスクを使う D には対応するガードが無い。同じ前提から、L1 タスクについて「genuinely different approaches の green artifact から作る非等価ペア10組」は構成不能である可能性が高く、M_neq = 10 が per task 要件として満たせない。
+- **処方案**: D の集計セルから Generation L1 を外す（K が touch side で Comprehension を外したのと同型の処置）か、D にも L1 saturation に相当するガード（equivalence-class entropy が下限を下回るセルの除外）を §6.4 に登録する。M_eq / M_neq は per task ではなく「L2 以上のタスクについて per task」と限定するか、L1 タスクを D judge の適合テスト用ペアセットの供給源から除外する。
+
+**A-14｜B（boilerplate tax）の下側ノット＝初回パネル中央値（deduction 0）による、パネル下半分での弁別幅ゼロ**
+
+- **箇所**: AOI-spec-0.6.md §6.3、§6.4（B transfer function 行、および F transfer function 行の "a slope that puts the median at the ceiling would clip every FW at or above the median to the same deduction and destroy F's discrimination over the half of the panel that matters most"）
+- **問題**: §6.4 は F について「中央値を天井に置くとパネルの半分が同一の減点に潰れて弁別が壊れる」と明示的に論じている。B にはその鏡像がそのまま存在する：下側ノットが中央値・そこで deduction 0・ノット外は clip なので、パネルの下半分は全員ちょうど 0 点で、B は下半分に対して弁別幅を一切持たない（4〜6 FW のパネルなら2〜3 FW が同値）。上側は中央値の2倍で B_max = 5 に clip されるので、B が実際に弁別するのは中央値〜2倍の帯に入る FW だけ。§6.4 は「B は同輩比の冗長さを罰する」と意図を述べるだけで、この弁別喪失には触れていない（F については触れている）。
+- **処方案**: §6.4 の B transfer function 行に、下半分が構成上 deduction 0 で潰れること、および B の実効弁別域が [median, 2×median] に限られることを、F の記述と対称に明記する。弁別を回復したいなら下側ノットを中央値ではなく初回パネルの最小値または第1四分位に置く（ただし絶対アンカーの再定義は §7.6 の比較基準を切り替えるので、その旨も記す）。
+
+**A-15｜s_min = 0.05（R が測定される最小 silent_share）が share floor として機能する条件**
+
+- **箇所**: AOI-spec-0.6.md §6.4（s_min 行："A share floor, not a count floor — 0.05 caps the forgone R_effective at 5% of its weight"）、§5.3（"Putting the floor on a count instead would be a different quantity and would cut discontinuously"）
+- **問題**: |applicable| = N とすると silent_share < 0.05 ⟺ |silent| < 0.05N。N ≤ 20 では 0.05N ≤ 1 なので、この条件は |silent| = 0 と同値になる。そして |silent| = 0 なら R_effective = R × 0 = 0 で、floor が無くても自動的に 0。すなわち core catalog の applicable norm 数が20以下である限り s_min は一切発火せず、§5.3 が「count floor は不連続に切るから share floor にした」と長く論じた区別は空振りになる。§5.2-I の core norm の例示（list identity、disposal/cleanup、async races、version boundaries、その他）から N が20を超える規模とは読めず、§6.4 にも §12 Stage 2 にも catalog の最小サイズは登録されていない。「forgone R_effective を重みの5%に抑える」という主張自体は正しい（0.05 × w_R = 0.6点）が、抑える対象が存在しない。
+- **処方案**: core catalog の applicable norm 数の想定規模（または最小規模）を §6.4 に登録し、その規模で s_min = 0.05 が実際に発火しうるかを確認する。N ≤ 20 が想定なら、s_min を count floor（例：|silent| = 0 のときのみ）に率直に書き直すか、s_min を発火しうる値（N=10 なら 0.15 = 1norm 相当以上）に設定し直し、§5.3 の share-vs-count 論証を実際の catalog 規模に即して書き換える。
+
+**A-16｜AOI-total = 100 の到達条件と、R が測定される条件の両立**
+
+- **箇所**: AOI-spec-0.6.md §7.2（N_raw ∈ [0, w_I]、rescale の導出）、§8.1（"Every band is attainable"）、§5.3 / §6.4（s_min）
+- **問題**: N_raw = w_I·c + w_R·r(1−c) は c < 1 のとき w_R·r(1−c) ≤ w_R(1−c) < w_I(1−c) より N_raw < w_I が厳密に成り立つので、N_raw = w_I ⟺ c = 1。すなわち合成が 100 に届くのは I_coverage = 1 のときだけで、そのとき silent_share = 0 < s_min = 0.05 となり §5.3 により R は「not measurable」と注記され R_effective = 0。したがって公表スケールの最上端は、9軸のうち本仕様が最も新規性を主張する軸が定義されない構成でのみ到達可能。§8.1 の「すべてのバンドが到達可能」は形式的には真（最上バンドは 90 以上なので空ではない）だが、100 という上端が「R 未測定」構成に固有であることはどこにも書かれていない。
+- **処方案**: §7.2 または §8.1 に、AOI 合成の 100 が I_coverage = 1（したがって R 未測定）の構成でのみ到達される点を注記する。R が測定される（silent_share ≥ s_min）FW の到達上限 = 100 − (25/13)(w_I − w_R·r)·silent_share を上限式として示すと、rank band の意味が読者に正しく伝わる。
+
+#### 軽微（minor）8件
+
+**A-17｜θ_D / θ'_D = 0.05 / 0.02 と M_eq / M_neq = 10 / 10（per task）の粒度整合**
+
+- **箇所**: AOI-spec-0.6.md §6.4（θ_D / θ'_D 行、M_eq / M_neq 行）、§5.2-D、§4.5-d
+- **問題**: M_eq / M_neq は「pairs per task」と登録されている。タスク単位で判定するなら、10ペアで表せる誤り率の粒度は 0.1 刻みなので θ_D = 0.05 は「0/10（誤り0）」としか満たせず、θ'_D = 0.02 も同様に誤り0と同値になる。さらに §5.2-D は既知等価ペアを in-class と out-of-class に分けて別々に測ると規定しているので、クラスあたり5ペア＝粒度 0.2 になりうる。加えて判定は「held-out 側で」行うので、公開/held-out の分割比が未登録のまま標本がさらに半減する。逆に16タスク分をプールして判定するなら held-out 側で概ね80ペア（粒度0.0125）となり閾値は意味を持つが、仕様は per task 判定かプール判定かを述べていない。
+- **処方案**: §5.2-D に「FN / FP 率はタスク横断でプールした held-out ペアセット上で評価する」と集計単位を明記し、§6.4 に公開/held-out の分割比を登録する。per task 判定を意図しているなら、θ_D / θ'_D を実際に表現可能な値（0.1 / 0.1）に直すか M_eq / M_neq を引き上げる。
+
+**A-18｜率として定義された view の点数化（version-mixing rate、error observation rate、migration success rate）**
+
+- **箇所**: AOI-spec-0.6.md §5.2-T（"T = ½ · migration success rate + ½ · (100 − version-mixing rate)"）、§5.2-V（"regression score = 100 × (1 − regression rate)" と "+ ¼ · error observation rate"）、§7.1（"mapped to its complement on the 0–100 scale"）
+- **問題**: §7.1 の規定は 100×(1−p) だが、§5.2-T は「100 − version-mixing rate」と書いており、version-mixing rate は同節で「fraction of runs」と定義されている。fraction のまま 100 から引くと常に 99〜100 になる。同様に error observation rate は「localized / total injected」＝比として定義されたまま 0–100 の合成に直接足されている（migration success rate も同じ）。単位変換 ×100 を明示しているのは V の regression score だけ。§0.4 の「量ごとに規範的定義箇所は唯一」という方針からすると、率→点の変換をどこが所有するのかが定まっていない。
+- **処方案**: §7.1 の complement 写像を「p ∈ [0,1] に対し 100×(1−p)」と式で固定し、§5.2-T を「½ · 100×migration success rate + ½ · 100×(1 − version-mixing rate)」、§5.2-V の error observation rate を「100×(localized/injected)」に書き換える。または §5.2 の各定義箇所で当該量を最初から点（0–100）で定義し、§7.1 は写像だけを持つ形に統一する。
+
+**A-19｜§7.5 effective-weight table の worked example（16.25点 vs 12.5点）と、"exact before measurement for V and K" という限定**
+
+- **箇所**: AOI-spec-0.6.md §7.5（Effective-weight table 行）、§5.2-A（A は type × level 一様の固定セル重み）、§6.1
+- **問題**: 算術自体は正しい：¼·20 = 5、½·½·15 = 3.75、½·1·15 = 7.5、合計 16.25。均等タスク配分は 2/16 = 12.5% = 12.5点、その2倍 = 25 なので規範内。ただし2点の不整合がある。(1) A のセル重みも §5.2-A で「type × level 一様（全15セル）」と凍結済みなので測定前に厳密に計算可能（Modification 2セルで 5 × 2/15 = 0.67点）。にもかかわらず本文は「exact before measurement for V and K」とし、例からも A を落としている。含めれば 16.92点で、規範（25点）内という結論は変わらないが、「厳密に計算できる軸」の列挙が誤り。(2) 規範は「no cell's total effective weight」と単数セルで書かれているのに、例は Modification 2セル分の合計 16.25 を2セル分の配分 12.5 と比べている。セル単位で計算すると各 8.125点 vs 6.25点（2倍 = 12.5）で、こちらも規範内だが、規範文と例の粒度が一致していない。
+- **処方案**: 「exact before measurement」の対象に A を加え、例の内訳に A の 5 × 2/15 = 0.67 を含める。規範文を「セル単位」か「view を供給するセル群単位」かどちらかに揃え、例の比較もその粒度に合わせる。
+
+**A-20｜両ゲート（boot と core）が同時に発火した場合の cap（cap_boot = 20 / cap_core = 50）**
+
+- **箇所**: AOI-spec-0.6.md §6.1（"A fired gate caps the composite once"、cap 表）、§6.4（cap_boot / cap_core 行）
+- **問題**: 表は2条件それぞれに cap を割り当てているが、両方が発火したときにどちらを適用するかが書かれていない。「once（一度だけ）」とあるので二重適用でないことは分かるが、min(20, 50) = 20 なのか、boot 優先なのか、規則が無い。ビルドが通らない FW は core テストも落ちるのが普通なので、この同時発火は例外ケースではなく標準ケース。
+- **処方案**: §6.1 に「複数のゲートが発火した場合は最小の cap を適用する」と1文を追加する（v0.6 の値では cap_boot = 20）。
+
+**A-21｜実行コスト見積り（約34組合せ、約500 run / FW×model、5,000 run、MVP は約1/3、Stage 4 追加分 10–15%）**
+
+- **箇所**: AOI-spec-0.6.md §10（Cost estimate）、§10-1（"≥5 runs with different seeds (10 recommended)"）、§3.5（C-mix: Generation と Trap、各 ≥5 seeds）
+- **問題**: 主要な算術はすべて検算で一致する：条件×タスク組合せ = Generation 4タスク×4条件(C0, C1@8k, C1@32k, C2) + Repair 2×1 + Migration 2×2 + Comprehension 2×1 + Trap 4×2 + Modification 2×1 = 16+2+4+2+8+2 = 34。34×2×5 = 340。trap 追加 4×2×2×10 = 160。合計 500。500×5×2 = 5,000。trap 総 run 240/500 = 48%（§6.1・§7.1 の「run 予算の約半分」と整合）。MVP（type あたり1タスク）は 11組合せ×2×5 = 110 + trap 追加 40 = 150 で 500 の 30% ≒ 1/3。ここまでは正しい。問題は2点。(1) 見積りが「5 seeds」下限で書かれており、同じ §10-1 が推奨する 10 seeds では 34×2×10 = 680 に trap 追加（s_trap = 15 なので +5 seeds ×4×2×2 = 80）で約760、5 FW×2 model で約7,600 となる。公表される headline 5,000 は推奨構成の約2/3。(2) Stage 4 追加分「10–15%」は C-mix だけで超えうる：§10-1 の per-paraphrase 配分に従えば Generation 4 + Trap 4 = 8タスク × 2 paraphrase × 5 seeds = 80 run = 500 の16%。
+- **処方案**: 見積りに「5 seeds 下限構成」と明記し、10 seeds 推奨構成での数値（約760 / FW×model、約7,600）を併記する。§3.5 の C-mix 実行仕様に paraphrase 数を明記し（1 paraphrase なら40 run = 8%で 10–15% に収まる）、Stage 4 追加分の内訳を示す。
+
+**A-22｜n_min = 20 の適用単位、および s_trap を「power calculation」と呼ぶこと**
+
+- **箇所**: AOI-spec-0.6.md §6.4（n_min 行「per-stage R observations per FW」、s_trap 行「fixed now (power calculation)」）、§5.2-R（criterion (ii)「per FW **and per scored condition**」、"sized by a chain-survival power calculation"）
+- **問題**: (1) 単位の不一致：§6.4 の n_min 行は「per FW」としか書いていないが、§5.2-R の受入基準 (ii) は「per FW かつ per scored condition（C2 と C3 を別々に）」。s_trap 行だけが「The denominator is per scored condition」と補っている。(2) s_trap の算術自体は正しい：p₁p₂p₃p₄ = 0.4×0.8³ = 0.2048、0.2048×8 = 1.6384、20/1.6384 = 12.21、切り上げて15。条件あたり trap run = 4タスク×2 paraphrase×15 = 120、120×0.2048 = 24.6 ≥ 20 で基準を満たす。ただしこれは期待観測数の充足計算であって power calculation ではない（有意水準も検出したい効果量も無い）。n_min = 20 の段階別率は p̂ = 0.5 で標準誤差 0.112、95% CI ±21.9点という幅になる。(3) 加えてこの計算は、R2 が unaided run でしか観測できない（ladder step 1 で失効する）ことを織り込んでいない：R1 通過分 48 run のうち step 1 注入を受けたものは R2 の分母から落ちる。
+- **処方案**: §6.4 の n_min 行に「per FW かつ per scored condition」を明記する。s_trap 行と §5.2-R の「power calculation」を「期待観測数の充足計算」に言い換えるか、実際に α / 検出したい段階別率差を登録して power calculation にする。ladder 注入による R2 分母の目減りを計画仮定に含めるか、含めない旨を注記する。
+
+**A-23｜§7.5 Norm coverage profile の4区分（statically enforced / runtime-diagnosed / silent / structurally excluded）が「1 に合計する」という主張**
+
+- **箇所**: AOI-spec-0.6.md §7.5（Norm coverage profile 行）、§5.2-I（surfaced の2経路："A norm counts as surfaced if it passes either conformance test"）
+- **問題**: §5.2-I の2経路は排他ではない（"either route" は論理和）。lint が違反例を flag し、かつ開発モード実行時に診断も出る norm は両方の経路を通る。その場合4区分は排他的分割にならず、statically enforced と runtime-diagnosed が二重計上されて合計が1を超える。診断用の profile とはいえ「summing to 1」と明記されている。
+- **処方案**: 区分を「static のみ / runtime のみ / 両方 / silent / structurally excluded」の5排他区分にするか、「static（runtime を兼ねる場合を含む）／runtime のみ／silent／structurally excluded」と優先順位を定めて排他化する。§7.5 の当該行に排他性の根拠を1文添える。
+
+**A-24｜F_max = 5 の登録根拠「bounds F so the composite cannot fall below the floor of §7.2」**
+
+- **箇所**: AOI-spec-0.6.md §6.4（F_max 行）、§7.2（"`clamp` applies the §6.1 gate caps from above **and** a floor of 0 from below"）
+- **問題**: 根拠が循環している。§7.2 は clamp が下限0を与えると明記しているので、F_max が無くても合成値が rank table を外れることはない。F_max の実質的な役割は「軸外減点が公表スケールに占める割合の上限」であって、レンジ保証ではない。B_max = 5 の根拠「matches F_max, so neither penalty dominates the other by construction」も、F と B の生の分布が同じスケールである保証が無いまま対称性だけを根拠にしている。
+- **処方案**: F_max / B_max の登録根拠を「軸外減点が合成の 5% を超えないようにするため（F+B で最大10点）」と実質的な理由に書き換え、レンジ保証は §7.2 の clamp が担うと相互参照する。
+
+### 12.5.3 bilingual-parity（日英整合） — 9件
+
+#### 重要（important）1件
+
+**J-01｜R 段帰属の受入基準 (i) の検証統計量（一意帰属率 / 帰属正解率）**
+
+- **箇所**: §5.2-R 受入基準 — EN L419 / JA L419
+- **問題**: EN は「(i) unique-attribution rate ≥ 90%, validated against synthetic traces with known planted failure stages」＝一意帰属率そのものを合成トレースで検証する、と述べる。JA は「(i) 一意帰属率 ≥90%。既知の失敗段を仕込んだ合成トレース…に対する帰属正解率で検証する」となっており、EN に存在しない別量「帰属正解率」を検証統計量として導入している。一意帰属率（単一段に帰属できた割合）と帰属正解率（仕込んだ段を正しく当てた割合）は異なる量であり、しかも JA §11-1（L659）は「合成トレースでの一意帰属率 ≥90%」と書いているため、JA 内部でも定義箇所と参照箇所が食い違う。§0.4 の「すべての量は規範的定義箇所をちょうど1つ持つ」に反する。
+- **処方案**: JA を「(i) 既知の失敗段を仕込んだ合成トレース（§4.4 の注入インフラで構築）に対する一意帰属率 ≥90%」とし、「帰属正解率」という語を削除する。
+
+#### 軽微（minor）8件
+
+**J-02｜C-mix の run 配分（≥5 seeds each）**
+
+- **箇所**: §3.5 実行 — EN L208 / JA L208
+- **問題**: EN「**Execution**: Stage 4 pilot only, on Generation and Trap tasks, ≥5 seeds each」に対し JA は「**実行**: 段4パイロットのみ。生成系とトラップ系の課題で各シード ≥5。」。「各シード ≥5」は「シードが5以上」としか読めず、「課題ごとにシードを変えた試行を5件以上」という run 配分の規定になっていない。JA §10-1（L644）は同じ内容を「シードを変えた試行 ≥5」と正しく書いており、表現が不整合。
+- **処方案**: JA を「生成系とトラップ系の課題で、各課題につきシードを変えた試行 ≥5」に修正する。
+
+**J-03｜silent_share の式表記（濃度記法 |·|）**
+
+- **箇所**: §5.3 数式ブロック — EN L431 / JA L431
+- **問題**: EN は §5.2-I（L372）で `silent_share = |silent| / |applicable|`、§5.3（L431）で `silent_share = |silent norms| / |applicable norms|` と、いずれも濃度記法を保っている。JA は §5.2-I で「|無告知| / |適用可能|」、§5.3 で「無告知規範数 / 適用可能規範数」と記法が割れている。§5.2-I が |適用可能| を「両比率の分母であり、他の何の分母でもない」と明示的に定義しているため、同一記号で書かれないと §5.3 の分母が同一であること（§7.2 の再スケール導出の前提）が読み取れない。
+- **処方案**: JA §5.3 の式を `silent_share = |無告知| / |適用可能|` に統一する。
+
+**J-04｜用語「封印コーパス」「固定 retriever」**
+
+- **箇所**: §2.1 本文（components の説明）— JA L137
+- **問題**: JA §0.3 の用語表は「封印コーパス」「固定 retriever」と定義しているが、§2.1 の components 列挙だけ「封止コーパス」「固定リトリーバ」と別表記になっている。EN は sealed corpus / fixed retriever で一貫。ここは §9-4 が版ごとに凍結する対象を同定する箇所であるため、用語ずれは凍結対象の同定を曖昧にする（§0.4 の定義箇所一元化にも反する）。
+- **処方案**: JA §2.1 を「封印コーパス」「固定 retriever」へ統一する。
+
+**J-05｜版スタンプ（version stamp）**
+
+- **箇所**: §7.2 — EN L557 / JA L557
+- **問題**: 版スタンプの規範的定義箇所である §7.2 で、JA だけ「版印字は `AOI@YYYY-MM / …`」と表記している。JA の他箇所は一貫して「版スタンプ」（§5.2-D L388、§7.2 L547、§7.6 L604、§9-4 L636）。EN は当該行も参照側も version stamp。定義箇所だけ文書内で他に現れない語が使われている。
+- **処方案**: JA §7.2 を「版スタンプは `AOI@YYYY-MM / {model set} / tasks@v / weights@v / judge@v`。」に修正する。
+
+**J-06｜実効重み表 s(i,c) の集計規則凍結の根拠参照（§5.2）**
+
+- **箇所**: §7.5 実効重み表の行 — EN L586 / JA L586
+- **問題**: EN「Exact before measurement for V and K (aggregation rules frozen, §5.2)」の §5.2 参照が JA では脱落し「V・K は集計規則凍結により測定前から厳密に算出でき」となっている。文書全体で唯一の §参照不一致であり、V・K の集計規則がどこで凍結されているかの追跡が切れる。
+- **処方案**: JA を「V・K は集計規則が凍結されている（§5.2）ため、測定前から厳密に算出でき」とする。
+
+**J-07｜L の2成分ガードの対称性**
+
+- **箇所**: §5.2-L — EN L326 / JA L326
+- **問題**: EN「Both components carry an identifiability guard, and they are symmetric:」の後半「and they are symmetric」が JA「H と Tτ にはそれぞれ識別可能性のガードを置く。」で脱落。H 側ガードと Tτ 側ガードが対称に扱われる（＝どちらが落ちても同じ「単独採点→両方落ちれば降格」規則が適用される）という主張が JA では明示されず、直後の降格規則の根拠が弱まる。
+- **処方案**: JA を「H と Tτ にはそれぞれ識別可能性のガードを置く。両者は対称である:」とする。
+
+**J-08｜階梯段が R 段の観測を無効化する規則における「段」の指示対象**
+
+- **箇所**: §5.2-R 段帰属 — EN L406 / JA L406
+- **問題**: EN「they act only as unlockers, and each supplies part of what a stage measures, so it invalidates observation of that stage」の each は「階梯の各段」を指す。JA「階梯は解除器としてのみ働くが、各段はある段が測る内容の一部を供給するため、その段の観測を無効化し」では、同一文中で 段 が階梯段と R 段の双方に使われ、「各段」の指示対象が確定しない。直後の解除表の読み方に関わる規範文であるため、曖昧さが残る。
+- **処方案**: JA を「階梯の各段は解除器としてのみ働くが、各階梯段は R のある段が測る内容の一部を供給するため、その R 段の観測を無効化し」等、指示対象を明示した表現にする。
+
+**J-09｜目的宣言（測定対象の主語と正解条件）**
+
+- **箇所**: §0.1 — EN L14 / JA L14
+- **問題**: EN は「whether **the framework can drive AI to converge**, without human intervention, on code that works and follows the framework's norms」と、(a) 主語がフレームワークであること、(b) 「動く」と「そのフレームワークの規範に従う」が並列条件であること、を明示する。JA は「**人間の介在なしに、規範通りに動くコードへ収束させられるか**」で主語が省略され、2条件も「規範通りに動く」へ圧縮されている。本指標の中核主張（被験者は FW）が、次段落まで保留される形になる。
+- **処方案**: JA を「フレームワークが、人間の介在なしに AI を、動作し、かつそのフレームワークの規範に従うコードへ収束させられるか」とする。
+
+### 12.5.4 adversarial（敵対的） — 23件
+
+#### 阻害（blocking）8件
+
+**X-01｜pass@1（§5.2-P）と AOI(τ) 曲線（§5.2-L）の意味**
+
+- **箇所**: AOI-spec-0.6.md §2.2「Submissions and artifacts」/ §5.2-P / §5.2-L(L317) / §5.1 表の P 行 / §7.5 FPSR 行
+- **問題**: I-02 は「最初の成果物」を submission index 1 に固定したが、submission はエージェントが「完了と判断した時点」であり、それ以前に exec.build / exec.test による無制限の修復ループが回る。したがって pass@1 は「初手の正しさ」ではなく「自己申告完了時点の正しさ」＝実質 eventual-green になった。§5.2-L は『eventual-green にすると修復能力が曲線を持ち上げ V が L に折り込まれる。だから pass@1 を採る』と明示しており、その根拠が改訂で無効化されている（曲線の切片 P も同様に汚染）。§5.1 の「Bare correctness with no documents」、§7.5 FPSR の「repair-permitting conditions C2/C3 — 修復が可能だが使われなかった場合」も陳腐化（C0 でも修復は可能になったので C0/C2 の区別が消えた）。さらに提出タイミングはエージェント方針であり、§0.3 が『エージェントは計測器であって被験体ではない』と定めるものに主要指標が依存する。提出方針は §9-4 の凍結リストにも §10-2 のハーネス統制条件にも入っていない。防いだはずの『テスト実行習慣が pass@1 を決める』欠陥は、『提出習慣が pass@1 を決める』に移動しただけ。
+- **処方案**: 提出プロトコルを規範化する。例: index 1 はハーネスが「最初の生成完了時点（exec.test 実行 0 回）」で自動採取し、以降の自己申告提出は index 2 以降とする。または pass@1 を『index 1 かつ先行 exec.test が 0 件の run』に限定し、それ以外は欠測として扱う。あわせて提出方針・提出回数上限を §9-4 の凍結対象と §10-2 の統制対象に追加し、§5.2-L の理由付け・§5.1 の P 説明・§7.5 FPSR の定義文を新しい境界定義に同期させる。
+
+**X-02｜submission ごとの受入テスト判定／公開成果物集合（trace–artifact binding）**
+
+- **箇所**: AOI-spec-0.6.md §2.2 イベント表 / §2.4 / §10-3
+- **問題**: スキーマには artifact.snapshot(submission_index, tree_hash, files[], answer) と run.end.status（最高 index の合否のみ）しかなく、index 1 の受入テスト合否を記録するイベントが存在しない。pass@1、AOI(τ) 曲線、S_C0 / S_C1、P_L1、θ_sat 判定はすべて index 1 の合否を必要とするのに、公開トレースから再導出できない。§2.4 の『第三者は任意の軸を再導出できる』は成立しない。さらに §2.4 は「トレースが tree_hash で束ねる成果物を公開」と書き、§10-3 は「final artifacts of all runs」しか保存・公開しないと書いており正面から矛盾する。final だけなら index 1 の成果物が失われ、P 系の再検証は原理的に不可能になる。
+- **処方案**: acceptance 判定を観測層に載せる（例: `exec.accept` イベントに submission_index / core[] / all[] の合否、または artifact.snapshot に verdict フィールドを追加）。§10-3 を『全 submission の成果物を tree_hash 鍵で保存・公開』に改め、§2.4 と語を一致させる。
+
+**X-03｜silent→surfaced 変換の単調性上界 w_R/|applicable|（§5.2-I）と w_I > w_R 制約（§7.1）**
+
+- **箇所**: AOI-spec-0.6.md §5.2-I（二値化の段落・再分類の段落）/ §5.2-R「Aggregation over the trap row」/ §7.1 制約段落
+- **問題**: I-11 の上界は二重に破れる。(a) R の平均母集団は『行を支える distinct な沈黙規範』＝罠 4 タスクが張る最大 4 規範だが、silent_share の分子は applicable 中の全沈黙規範。沈黙規範が 5 個以上ある FW では R は沈黙集合の部分標本上の平均であり、『沈黙集合から 1 個抜けると一様平均の 1 項が抜ける』という論法が成立しない。罠規範を surfaced にすると別の規範が罠集合へ繰り上がり R 自体が動くため、損失は容易に上界を超える（m=10, |applicable|=20, R 0.9→0.3 なら損失 0.315·w_R に対し利得 0.05·w_I）。(b) I-10 は再分類のたびに §4.1 の罠レベル配置を『同じ公開規則で再導出』すると定めた。再導出は残った規範の出題レベル＝難度を変えるので、残余項 S_i 不変という上界の前提が壊れる。§7.1 自身が『余裕は 1 点でこの事例が使い切る』と書いており、いずれの経路でも『動く診断を出荷すると composite が下がる』という §5.2-I が防ごうとした逆転が復活する。
+- **処方案**: (i) R_effective を『罠が張られた規範の平均 ×(罠規範数/|applicable|)』と定義し直して測定域と乗数域を厳密一致させるか、(ii) 上界の主張を「罠集合＝沈黙集合かつ配置不変の場合に限る」と条件付きに書き換え、条件が成り立たない FW では単調性を主張しない旨を §5.2-I・§7.1・§13 に明記する。加えて再分類時は既存罠タスクを再利用し残余規範のレベル再配置を禁じる（配置凍結）ことを §5.2-I の再分類段落に追加する。
+
+**X-04｜C0 / C1 の情報供給量（τ 予算）と AOI(0) = P の構成的恒等式**
+
+- **箇所**: AOI-spec-0.6.md §2.3 ヒント梯子 / §3.2 条件表 / §5.2-L / §5.2-P
+- **問題**: 梯子は no-progress でのみ発火し、条件による抑制が書かれていない。提出境界の導入で index 1 は『エージェントが完了と判断した時点』まで後ろ倒しされうるため、梯子ステップ 1〜3（文書入口ポインタ・関連 API ヒント・バージョン訂正）が index 1 より前に注入されうる。すると C0（push 0 / pull none）で文書由来情報が入った成果物が pass@1 として採点され、『文書なしの素の正しさ』も AOI(0)=P の恒等式も崩れる。C1 では梯子内容が τ 予算外の追加供給になり、曲線の横軸が供給情報量を bound しなくなる（L と τ₅₀ の識別性議論 §3.3 の前提も崩れる）。改訂前は『最初にテストしたツリー』が事実上早期に確定していたため露呈しなかった穴が、境界の後ろ倒しで開いた。
+- **処方案**: §2.3 に条件依存の発火規則を明記する。最小案は『初回 submission までは梯子を発火させない』、次点は『梯子注入が発生した run は pass@1 を欠測扱いとし、A では非完了として残す』。あわせて §3.2 の条件定義に、梯子注入を τ 予算に含めるか否かを規範として書く。
+
+**X-05｜F（confident-error penalty）の母集団と集約規則**
+
+- **箇所**: AOI-spec-0.6.md §6.2 / §7.1「Cell and condition aggregation」/ §3.2（C3 の F observation）/ §4.5-e
+- **問題**: I-07 は傾き φ を単一化したが、macro rate の母集団（どのタスク型・どの条件の final artifact を数えるか）と集約規則を定義していない。§7.1 の cell/condition 一様平均は『axis score とそれを構成する view』に掛かる規則で、F と B は軸でも view でもないため適用外。結果 F は run 比例集約となり、§10 の配分で全 run の約半数を占める trap 行が F をほぼ決める。§7.1 自身が『拡大した罠配分に 1 行が view を決めさせないため』一様化したと述べているのに、composite から直接引かれる F がその保護の外にある。さらに I-04 で Comprehension も artifact.snapshot を出すようになったため、コードを一行も書かない成果物が macro rate の分母に入り機械的に F を希釈する。C3（敵対コーパス）成果物の混入比率も未規定で、F が R3 の測る対象（汚染文書への感受性）を二重計上する余地がある。
+- **処方案**: §6.2 に F（および B）の母集団と集約規則を明記する: 対象タスク型を列挙して Comprehension を除外、(cell × condition) ごとの macro rate → 条件一様 → セル一様、という §7.1 の規則を F/B にも明示的に適用すると宣言する。C2 のみか C2+C3 かも規範として固定する。
+
+**X-06｜K のセル再正規化（context 側 4 セル / touch 側 2 セル）**
+
+- **箇所**: AOI-spec-0.6.md §5.2-K / §6.4「Intra-axis view weights」行 / §5.2-D の n_D と対比
+- **問題**: I-12 は『各側は測定可能なセルのみで集約し、重みをその集合上で再正規化する』と定めたが、各側の値は『セル内 green run の中央値』である。あるセルで green が 0 なら測定不能となりセルが脱落し、残りのセルの重みが上がる。touch 側は Modification L3/L4 の 2 セルしかないので、難しい L4 を全滅させた FW は L3 の値が touch 側 100% になり K が上がる — 『難セルで全敗するほど K が良くなる』という逆インセンティブで、D の n_D に相当する最小 green run 閾値が存在しない。加えて §6.4 は ¼/¼/¼/¼ と ½/½ を固定値として登録しており、FW ごとに動く再正規化と矛盾する（値は §6.4 が所有するという §0.4 の原則にも抵触）。
+- **処方案**: n_K（セルあたり最小 green run 数）を §6.4 に登録し、下回るセルは『測定不能として脱落』ではなく score 0 として集約に残す（またはその FW の K 自体を demote して X に加える）。§6.4 の行を『名目重み ¼ / ½。測定可能セル上で再正規化し、再正規化が生じた FW は注記』と書き換える。
+
+**X-07｜demotion 再正規化 100/(100 − W_dem) の中立性と L の識別性ガード**
+
+- **箇所**: AOI-spec-0.6.md §7.2「Demotion renormalization」/ §5.2-L 末尾 / §6.4 h_min・S₅₀
+- **問題**: 再正規化は demote された軸に『その FW の残り軸の加重平均』を代入するのと数学的に同値であり、中立ではない。L のガードは AOI(0)（＝C0 pass@1）が高いほど発火する: AOI(0) ≥ S₅₀=50 で Tτ 不可識別、100 − AOI(0) < h_min=5 で H も不可識別 → L 全体が demote。つまり高 P（人気）FW ほど L を落として残り軸を 100/(100−w_L) 倍でき、AOI-core が排除したはずの P がガード経由で AOI-core を押し上げる。§5.2-L は『不可識別成分を満点で置換すると境界で L が半レンジ跳ぶので demote にした』と述べるが、再正規化はその跳びを再現・拡大する（残り軸で 90 点中 60 点の FW は L=10 のとき 61、demote で 66.7 と、AOI(0) が 94→96 に動くだけで +5.7 点）。さらに F+B は再正規化の外側で定額控除されるため、demote された FW ほど罰則の相対的重みが軽くなる（X={D,L} の AOI-core で最大 1.39 倍の希釈）— 誤り率の高い FW が demote で得をする。
+- **処方案**: (a) demotion 時の代入方式を明示的に選択して §7.2 に理由付きで固定する（残り軸平均の暗黙代入か、保守的既定値での採点か）。(b) 少なくともガード境界での composite 不連続量を §7.5 の診断として公表する。(c) F+B を再正規化の内側で引く（罰則も同じ除数で割る）よう §7.2 の式を修正し、『AOI-core では罰則が相対的に軽い』という既存の注記を demotion にも拡張する。
+
+**X-08｜Comprehension の green 判定（構造化解答 §4.5-e）と submission 回数**
+
+- **箇所**: AOI-spec-0.6.md §4.5-e / §2.2 / §5.2-K / §9-1,§9-3
+- **問題**: submission 回数に上限がなく、提出のたびにハーネスが受入テストを走らせる。受入結果がエージェントに返るか否かも未規定。解答が『固定語彙の分類＋ファイル/シンボル参照集合』である Comprehension は解答空間が小さいため、再提出による総当たりで green を得る経路が開く。総当たりで green になった run は doc.open がほぼ 0 なので、K の context 側 4 セルのうち 2 セル（Comprehension L2/L3）が満点近くになり、K は green run 限定の中央値なので母集団が『当たった run』だけに選択バイアスされる。green は A・§6.1 ゲート・composite にも波及する。加えて固定語彙ラベルは記憶が極めて効くため、§9-3 の言い換え変異による汎化テストが Comprehension では機能しない（言い換えても正解ラベルは不変）。
+- **処方案**: (a) Comprehension は index 1 のみで green を判定する（またはグローバルに submission 上限 n_sub を §6.4 に登録）、(b) 受入テスト結果をエージェントに返さないことを §2.2 に明記、(c) held-out 変異では語彙・解答鍵を別集合にすることを §9-1/§4.5-e に規定する。
+
+#### 重要（important）10件
+
+**X-09｜R（chain survival）の条件集約（C2 と C3 の合成規則）**
+
+- **箇所**: AOI-spec-0.6.md §5.2-R（trap row 集約）/ §7.1 cell and condition aggregation / §6.4 intra-axis view weights 行
+- **問題**: I-11 は罠行の集約を『distinct 規範一様 → 各規範が張るレベル一様』の二段平均に書き換えたが、条件（C2 / C3）の段が消えている。§7.1 の既定規則は『(cell×condition) → 条件一様 → セル一様』だが、その適用除外として名指しされているのは K のみで、R は自分の定義サイトで独自集約を宣言しているため既定規則が適用されるのか否かが曖昧。一方 §5.2-R の受入基準 (ii) と §6.4 の s_trap は『per scored condition』を前提にしており、条件別レートの存在は仮定されている。C3 は敵対コーパスで系統的に難しいので、run 比例プールと条件一様平均では R の値が変わる。
+- **処方案**: §5.2-R の集約規則を三段に書き直す:（run → 規範×レベル×条件のチェーン生存率）→ 条件一様 → レベル一様 → 規範一様、あるいは条件一様を最外に置く、のいずれかを選んで明記し、§6.4 の該当行と §7.1 の適用除外リスト（現在 K のみ）に R を追加する。
+
+**X-10｜aborted / 未提出 run の全指標での扱い**
+
+- **箇所**: AOI-spec-0.6.md §2.2 run.end.status / §5.2-A / §5.2-R / §6.1 / §6.2 / §6.3 / §10-1
+- **問題**: I-02 は status の値域に aborted を新設し『snapshot が無い run は提出されておらず green ではない』と定めたが、他章はどこもこの状態を扱っていない。未定義事項: (1) aborted / 未提出 run は A の分母『every scored run』に入るのか、(2) R の分母『all trap runs』に入るのか、(3) pass@1 の分母に入るのか（index 1 が存在しない）、(4) §6.1 のゲートは run.end.gates から評価されるが未提出 run の gates.core は未定義であり、『失敗 run のセル加重シェアが 1/2 超』の計算が定義不能、(5) §10-1 の『各構成で 5 run 以上』に対して aborted 分を再実行するのかどうか。さらに F と B は成果物を読むため、未提出 run は自動的に母集団から抜ける — エージェントが完了と判断できた run だけで罰則が測られ、迷走を誘発する FW ほど自分の『良い run』だけで F/B を評価されるという系統バイアスが生じる。
+- **処方案**: §2.2 に aborted / 未提出 run の各分母への帰属を 1 段落で規範化する（推奨: A・R・pass@1 の分母に非完了として算入、ゲートは fail 扱い、F/B は『提出率』を §7.5 の診断として併記して母集団バイアスを可視化、aborted の再実行方針を §10-1 に明記）。
+
+**X-11｜P / AOI(τ) におけるセル・条件集約（§7.1 新規則との衝突）**
+
+- **箇所**: AOI-spec-0.6.md §7.1「Cell and condition aggregation」/ §5.2-P / §5.2-L / §7.3 P_L1
+- **問題**: I-09 の新既定規則は『条件一様平均 → セル一様平均』で、例外として名指しされているのは K のみ。しかし (1) §7.1 は『C1 の 2 つの予算点を 2 条件と数える』と明記しており、これを既定規則どおり条件一様平均すると AOI(8k) と AOI(32k) が 1 つに潰れ、AOI(τ) 曲線・H・τ₅₀ が定義不能になる。(2) §5.2-P は pass@1 を『runs の割合』（run 比例）と定義しており、既定規則のセル一様（Generation L1 の 2 タスクは 1 セル重みを分け合う）と食い違う。L1 が run 比例なら 1/2、セル一様なら 1/3 の重みとなり P・P_L1・θ_sat 除外の効き方が変わる。(3) A では Generation セルが C0/C1-8k/C1-32k/C2 の 4 条件を持つため、push 供給下の run が A の Generation 寄与の半分を占めることになるが、この帰結は §5.2-A に書かれていない。
+- **処方案**: §7.1 の適用除外リストに L（曲線は τ ごとに分離、条件平均を取らない）と P を明記し、§5.2-P に pass@1 のセル内・セル間集約（run 比例かセル一様か）を規範として書く。§5.2-A には C1 の 2 予算点が Generation セルで 2 条件分の重みを持つ帰結を注記する。
+
+**X-12｜run header の components ブロック（§9-4 凍結リストとの対応）**
+
+- **箇所**: AOI-spec-0.6.md §2.1(L124-137) / §9-4 / §2.4
+- **問題**: §2.1 は『components は §9-4 が凍結する全てのバージョンを記録する』と主張するが、実際のフィールドは harness / corpus / retriever / catalog / tasks / weights / judge / tokenizer の 8 個で、§9-4 の凍結リストにある calibration registry（§6.4）、transfer functions、hint-ladder parameters、execution mode（§3.6）、C-mix 文書集合、trap level placement、intra-axis view weights を含まない。とくに registry 版の欠落は致命的で、sens_min・τ_cap・各 knot・s_min などが分からなければ §2.4 が保証する『第三者による任意軸の再導出』はできない（同じトレースが registry 版次第で別スコアを生む）。主張とフィールドが食い違ったままなので、実装者はどちらに従うべきか判断できない。
+- **処方案**: components に registry / transfers / ladder / mode / cmix / placement / view_weights を追加するか、§2.1 の文言を『§9-4 のうち以下を記録する』に弱め、記録しない凍結物は版単位の公開記録（§2.4）で参照する旨を明記する。§2.4 の再導出保証も『トレース＋成果物＋acceptance record＋registry 版』の集合に対する主張へ書き換える。
+
+**X-13｜version stamp（§7.2）と demotion set**
+
+- **箇所**: AOI-spec-0.6.md §7.2(L547, L557) / §5.2-D / §7.6 第 4 例外
+- **問題**: I-06 は『demotion は version stamp に載せる』(§7.2)、§7.6 は『demotion set は version stamp の一部』と書くが、§7.2 が規範として定義する stamp の書式は `AOI@YYYY-MM / {model set} / tasks@v / weights@v / judge@v` のままで demotion の欄が無い。加えて demotion は FW 単位（L のガード、D の n_D）で決まる量なのに version stamp は版単位の識別子であり、FW ごとに異なる値を版のスタンプに載せることは構造的にできない。§5.2-D の judge 失格による demotion は版全体、n_D による demotion は FW 個別という 2 種類が同じ語で扱われている点も未整理。
+- **処方案**: stamp の書式に demotion 欄を追加するか（例 `… / judge@v / demoted:{D,L}`）、demotion set を『FW ごとの公開値に付随する注記』として §7.2 に別立てで定義する。あわせて §5.2-D の 2 種類の demotion（版全体 / FW 個別）を用語で区別し、§7.6 第 4 例外がどちらを指すか明示する。
+
+**X-14｜catalog acceptance による再分類 → 罠レベル再導出（I-10）とステージ順序**
+
+- **箇所**: AOI-spec-0.6.md §5.2-I（catalog acceptance 段落）/ §4.1 / §12 Stage 2・Stage 4 / §5.3 s_min / §5.2-A / §6.1
+- **問題**: 2 つの帰結が未処理。(1) 再分類後に『§4.1 の罠レベル配置を同じ公開規則で再導出』すると、新しいレベルに置かれた罠タスク（プロンプト・参照実装・受入テスト・言い換え変異・等価ペア集合）を Stage 4 入口で新規作成する必要がある。しかしタスク一式は §12 Stage 2 の成果物であり、Stage 4 は『新たな設計判断をしない』と明記されている（§0.2-4 の事前登録原則にも抵触）。(2) 再分類が silent_share を s_min 未満に落とすと §5.3 により罠セルは実行されないが、A は『15 セル全体で一様集約』、§6.1 のゲート母集団は『A と同じ固定セル重み』と定義されており、4 セルが欠けたときの重み再正規化が定義されていない。
+- **処方案**: 再導出の対象を『既存タスクの再割り当てのみ（新規オーサリングを伴わない範囲）』に限定する規則を §5.2-I に書くか、Stage 2 で全レベル分の罠タスクを事前作成しておき Stage 4 は選択だけを行う設計に変える。あわせて §5.2-A と §6.1 に『罠セルが実行されない FW ではセル重みを残り 11 セルで再正規化する』旨を明記する。
+
+**X-15｜罠行の二段平均における規範ごとの実効重み**
+
+- **箇所**: AOI-spec-0.6.md §5.2-R（trap row 集約）/ §4.1（配置規則）/ §7.5 Trap level spread / §7.6 R 例外
+- **問題**: I-11 で最外の一様平均が『distinct な支持規範』単位になったため、1 レベルしか張れない規範と 3 レベルを張る規範が同じ 1/2 の重みを持つ。§4.1 の配置規則は『distinct level 最大化、同点は低レベル優先』なので、単一レベルしか許さない規範は低レベル（易しい罠）に置かれやすい。結果として R の重みが構造的に易しいレベルへ寄り、しかもその偏りは FW ごとに異なる（§7.6 の『R は same-task 比較ではない』例外を実質的に拡大する）。§7.5 の Trap level spread は『レベルの散らばりと distinct 規範数』しか公開せず、規範ごとの実効重みを出さないため読者が偏りを検算できない。
+- **処方案**: §7.5 の Trap level spread に『規範 ID × 張るレベル × 実効重み』の表を追加し、§7.6 の R 例外に『重み配分がレベル分布に依存する』ことを明記する。もしくは二段平均の内側・外側の順序（規範一様→レベル一様）が意図する不変量を §5.2-R に一文で述べ、レベル偏りを許容する理由を明示する。
+
+**X-16｜梯子発火＝チェーン失敗（I-08）と no-progress 判定**
+
+- **箇所**: AOI-spec-0.6.md §5.2-R（R-total 分母）/ §2.3 no-progress トリガ / §5.2-A
+- **問題**: no-progress は『最新 exec.test の failed[] のエントリ数が N_stall 連続で縮まないこと』で定義される。exec.test を出さないエージェント（またはテスト実行を促さない FW ワークフロー）では green 距離が定義されず、梯子は原理的に発火しない。I-08 で『梯子を要した run はチェーン失敗』が確定したので、exec.test を抑制することが R と A の両方を改善する明確な戦略になった。指標が測りたいのは規範到達性であって『テストを回さない癖』ではない。exec.test が 0 回の run に対する N_stall 判定も未定義（無限に stall とみなすのか、判定不能なのか）。
+- **処方案**: §2.3 に『exec.test が一度も発生していない場合は経過ステップ数（またはトークン/ターン数）で no-progress を判定する』という代替トリガを規範化し、テスト未実行を梯子回避の抜け道にしない。あわせて §7.5 に『run あたり exec.test 実行回数の分布』を診断として追加し、抑制の有無を可視化する。
+
+**X-17｜Steps to Green（§5.2-V）の母集団と『all-pass』の意味**
+
+- **箇所**: AOI-spec-0.6.md §5.2-V(1) / §2.2 green 定義 / §0.3 用語表 / §7.1 集約規則
+- **問題**: §5.2-V は Steps to Green を『最初の exec.test から all-pass までの exec.test 実行回数』と定義するが、I-02 以降の green は『最高 index の snapshot で受入テストが全通過』であり、エージェント自身の exec.test 全通過とは別物になった。両者が食い違う run（自前テストは通るが受入テストは落ちる／逆）で Steps to Green が何を数えるのか未定義。green に到達しなかった run の Steps to Green も未定義で、もし green run 限定なら失敗の多い FW ほど収束が速く見える（K と同じ選択バイアス）。I-09 の新集約規則は『count は中央値』と述べるだけで run 母集団を規定していないため、この穴を塞いでいない。加えて §0.3 の green 定義（受入テスト全通過）は §2.2 が追加した『snapshot が無ければ green でない』を反映しておらず、定義サイト（§0.4 では §0.3 が所有）が陳腐化している。
+- **処方案**: §5.2-V の 'all-pass' を『受入テストが全通過した submission に対応する時点』と定義し直し、green 未達 run の扱い（x_cap でクリップして算入する等）を明記する。§0.3 の green 行に提出要件を反映するか、green の定義サイトを §2.2 に移して §0.4 の表を更新する。
+
+**X-18｜|applicable|（I_coverage / silent_share の分母）がゼロまたは極小の場合**
+
+- **箇所**: AOI-spec-0.6.md §5.2-I（両シェアの定義）/ §7.2（norm-handling 項 N）/ §5.3 s_min
+- **問題**: applicable = layer(a) − not-applicable と定義されるが、これが 0 になる FW（全コア規範が not applicable）の扱いが無い。I_coverage も silent_share も 0/0 で未定義になり、恒等式 I_coverage + silent_share = 1 が破れ、N（= (w_I+w_R)·N_raw/w_I）も未定義となって composite 全体が計算不能になる。§7.2 は『I は条件非依存で常に計算可能だから demote 対象外』と明記しており、この主張が偽になる。|applicable| が 1〜3 の場合も、I_coverage が 0 / 0.5 / 1 の粗い階段関数になり、silent_share と s_min=0.05 の比較が事実上『沈黙規範が 1 個でもあれば R を測る』に退化するが、その帰結（4 罠タスクを 1 規範で張る、§7.4 の CI が n=1）も書かれていない。
+- **処方案**: §5.2-I に『|applicable| = 0 の FW は I を測定不能とし、パネル外（§5.2-A の not measurable と同様）または X に I を加えた再正規化を行う』という分岐を追加し、§7.2 の『I は常に計算可能』を条件付きに修正する。|applicable| の最小値（例 n_app）を §6.4 に登録し、下回る場合の注記を義務化する。
+
+#### 軽微（minor）5件
+
+**X-19｜P_L1* = 100 × S_C0 / S_C1（§7.3）**
+
+- **箇所**: AOI-spec-0.6.md §7.3 / §11-6 / §6.4 θ_sat
+- **問題**: 代替指標 P_L1* は S_C1 が小さいときに発動する（プールの過半が飽和テストに落ちる＝文書を与えても green にならない状況）にもかかわらず、S_C1 を分母に置くため発動条件下でこそ不安定になる。S_C1 = 0 で未定義、S_C1 が小さいと分散が爆発する。さらに §5.2-L が明示的に想定する『文書が有害（AOI(32k) < AOI(0)）』な FW では S_C0 > S_C1 となり P_L1* > 100 となるが、§7.3 は『P_L1 と同じ 0–100 尺度に載せる』と主張しており矛盾する。
+- **処方案**: P_L1* に下限ガード（S_C1 < s_floor なら P_L1 unidentifiable と注記）と上限クリップ（min(100, …)）を §7.3 に書き、s_floor を §6.4 に登録する。§11-6 のフォールバック記述も同期させる。
+
+**X-20｜成果物を読む量と submission index の束縛（§2.4 の列挙）**
+
+- **箇所**: AOI-spec-0.6.md §2.4 / §5.2-D / §5.2-T / §5.2-R(R4,R5) / §6.2 / §6.3
+- **問題**: I-01 は §2.4 で『成果物を読む量』を B・D・F・T・R4/R5 と列挙したが、どの submission index の成果物を読むかを束縛しているのは B と F（final）および P（first）だけ。D の『the artifact』、T の code version-mixing rate、R4/R5 の適用正しさ・過剰適用は index が未指定のまま。とくに R4/R5 を final artifact で判定すると、R1 は『無介入フェーズの挙動』という早期の観測、R4/R5 は最終状態の観測となり、1 本のチェーンが異なる時点を混在させることになる（途中で誤適用し最後に直した run が R4 を通過する）。
+- **処方案**: §2.4 の列挙に各量が読む snapshot index を併記し（例: D=final, T=final, R4/R5=最初の梯子注入前の最終 snapshot 等）、各定義サイト（§5.2-D / §5.2-T / §5.2-R）にも同じ束縛を書く。
+
+**X-21｜touched-file の x_floor = 0（§6.4）と 100 点の到達可能性**
+
+- **箇所**: AOI-spec-0.6.md §6.4（touched-file knots 行）/ §7.1 bounded-linear inversion / §7.2 norm-handling rescale / §8.1
+- **問題**: §7.1 は『x_floor はその量の達成可能な最良値であり、floor にある view は 100 点』と定めるが、touch 側の唯一のセルは Modification L3/L4 であり、機能追加で 0 ファイル編集の green は構造的に存在しない。したがって touch 側は最良でも 100×(10−1)/10 = 90 程度が上限で、K も 100 に到達できず、AOI-total/AOI-core も 100 に到達しない。これは §7.2 の norm-handling rescale が『名目配分のうち到達不能な部分は尺度誤差だから補正する』として作った原則、および §8.1 の『すべての帯が到達可能』という主張に反する。Steps-to-Green の x_floor が『1 が構成上の最小』と根拠付きで置かれているのと非対称。
+- **処方案**: touched-file の x_floor を『当該セルの参照実装が触れるファイル数』など達成可能な最良値に置き換える（セル依存なら §6.4 に表として登録）。または §7.1 の『floor は達成可能な最良値』という原則の例外であることを §6.4 の行に明記し、到達不能分を §7.5 の実効重み表で公表する。
+
+**X-22｜F の合算 macro rate の値域と飽和**
+
+- **箇所**: AOI-spec-0.6.md §6.2 / §6.4（F transfer function 行）
+- **問題**: I-07 で macro_borrowed + macro_invented を単一の傾きに通す形になったため、スコアが読む量の値域は [0,2] になり『share of final artifacts（成果物の割合）』という §6.2 の記述と一致しなくなった（両クラスの誤りを持つ成果物は 2 回数えられるので、成果物単位の率ではなく (成果物,クラス) 対の率）。また §6.4 は φ を『初回公開時の中央値 FW が F_max の半分を失う』ように設定するので、合算率が中央値の 2 倍の FW は F_max に張り付く。誤り率の分布は裾が長いため、§6.4 が『中央値を天井に置くと中央値以上の半分が識別できなくなる』として避けた識別力喪失が、上位の悪い側で現実に起きる。
+- **処方案**: §6.2 の説明文を合算量の定義（(成果物, クラス) 対の率、値域 [0,2]）に合わせて書き直し、§6.4 の φ 決定則に『第 90 パーセンタイル FW が F_max に達しないこと』などの飽和制約を追記する。
+
+**X-23｜§0.4 定義サイト表の網羅性と行数**
+
+- **箇所**: AOI-spec-0.6.md §0.4(L60-90) / §2.4 / §9-4 / §7.4 / §4.4
+- **問題**: 実際の行数は 29 で、ROUND D 第 3 波の記述（31→30）と一致しない。また未登録の所有量が残る: §2.4（公開集合。I-01 で成果物・acceptance record を追加した規範）、§9-4（凍結リスト。I-03 で §2.1 の components が実質的に参照するようになった）、§7.4（分散分解。I-11 が『§7.4 の CI は distinct-norm 数で計算済み』と参照するが、§7.4 本文にその記述は存在せず、1 規範が 4 レベルを張る場合は n=1 で CI が計算不能）、§4.4（error observation rate の分母を定める注入プロトコル）。参照先に無い内容を参照している §5.2-R の一文は §0.4 の原則（参照は独自内容を持たない）そのものの違反。
+- **処方案**: §0.4 に §2.4 / §9-4 / §7.4 / §4.4 の行を追加して行数を実体に合わせ、§7.4 に『罠行の CI は distinct 支持規範数で計算する。distinct 規範数が 1 の場合は CI を報告せず注記する』を明記して §5.2-R の参照を成立させる。日本語版 AOI-spec-0.6.ja.md にも同一の同期が必要。
+
+### 12.6 本回から得られた手続き上の知見
+
+1. **双方向検査は初回で効いた。** 定義箇所の阻害7件のうち6件（G-01・G-02・G-03・G-04・G-06・G-07）が**方向2**——「参照はあるが参照先に定義が無い」——である。回E の教訓 2 から追加した検査で、従来の片方向検査では原理的に検出できなかった。回E の I-05 が回D の F-04 と同型の再発だったのと同じく、これらも**回E で混入したのではなく初めから存在していた**可能性が高い。
+
+2. **軸内到達可能域の検査も初回で効いた。** A-02（接触ファイル節点）は §3.2 に追加した「軸内ビュー／セル単位の到達可能域」がそのまま捕まえたものである。回C は AOI-total の到達可能上限を、回E は K の定数項を取りこぼした。粒度を下げるたびに同型の欠陥が1つ出ている。
+
+3. **独立観点の重複は精度の証拠として扱える。** A-01 と X-03 は算術と敵対的が独立に同じ欠陥へ到達した。§3 が観点を独立エージェントに割り当てる設計の根拠がここにある——同一エージェントなら片方を見た時点で他方を再検査しない。
+
+4. **「収束」は観点に対して相対である。** 回D は37件で「収束した」と記録したが、それは整合性という問いに対する収束であった。回E が実装可能性を問うと12件、その修正に整合監査を掛けると本回の96件。**新しい問いを立てるたびに欠陥が出る構造は、文書の品質ではなく検査の網の形を示している。** したがって版公表の判断は「監査が0件になったこと」ではなく、**どの問いに対して0件なのかを明示したうえで**下すべきである。§8 が未決としている「版公表時に監査結果を併記するか」は、この意味で併記の側に理がある。
+
+5. **修正の波及検査は、修正した量の消費側だけでなく、その量を使う証明文にも及ぶ。** A-01 は I-11 が集計規則を直したにもかかわらず、その規則が支える証明文（§5.2-I・§5.3・§7.1 の3か所）の前提が別の理由で成り立たないことを見落としていた例である。§11.3-2 の「量が乗る集合を変えたら参照箇所を機械的に列挙する」を、**その量に依存する主張・証明**にまで広げること。
+
+---
+
+## 13. 追補 — 回F の阻害18件への対応（2026-07-26）
+
+### 13.1 判定と結果
+
+**18件すべてを本文と照合した。17件は成立、X-07 は3項のうち1項が不成立。全18件を両版へ反映済み。**
+
+| ID | 判定 | 反映先 |
+|---|---|---|
+| A-01 / X-03 | 成立 | §4.1（規範固有配置）・§5.2-R（平均母集団の明示）・§5.3（乗数＝トラップ比率）・§5.2-I（証明の書き換え）・§7.1（依存3規定の名指し）・§6.4 |
+| A-02 | 成立 | §6.4 接触ファイル節点 0/10 → **1/10** |
+| A-03 | 成立 | §6.4 N_ex 5 → **14**、検出力文を実値へ。N_ex を両層へ適用（§5.2-I）、特異度標本を明記 |
+| G-01 | 成立 | §6.4 に `a_uniq` を新設、90% の直書き4箇所を除去 |
+| G-02 | 成立 | §4.5 に **(f) gold 文書集合**、§5.2-R R2・§5.2-T・§7.5 から名前参照 |
+| G-03 | 成立 | §5.2-T に移行系成功率の操作的定義（`run.end.status = green` の割合 ×100） |
+| G-04 | 成立 | §5.2-D・§5.2-L が §7.2 の集合 X と除数を引く形へ |
+| G-05 | 成立 | §9-4 に harness・封止コーパス・敵対的コーパス・提出プロトコルを追加し**唯一の一覧**と宣言。§2.1・§7.6 を名前参照へ |
+| G-06 / X-02 | 成立 | §2.2 に `exec.accept`、§10-3 を全 snapshot の `tree_hash` 鍵保存・公開＋受入記録へ |
+| G-07 | 成立 | 版スタンプに `catalog@v / registry@v / demoted={…}` |
+| X-01 / X-04 | 成立 | §5.2-P に**一発勝負の窓**（C0/C1 は index 1 まで `exec.*`・`hint.given` 禁止）、§2.3 に梯子抑止 |
+| X-05 | 成立 | §6.2 に F/B の母集団（コード産出型・C2 のみ・読解系除外・C3 は診断値）と §7.1 規則の明示適用 |
+| X-06 | 成立 | §6.4 に `n_K`。下回るセルは脱落ではなく 0 点。片側全滅で K を降格し X ⊆ {D, L, K} |
+| X-07 | **(a) 不成立 / (b)(c) 成立** | (c) ペナルティに π を適用（§7.2）。(b) §13-6 で開示 + §7.5 にガード境界の不連続量 |
+| X-08 | 成立 | §6.4 に `n_sub`、受入判定をエージェントへ返さない旨、読解系は index 1 のみで green、held-out は語彙・正答鍵を別集合（§4.5-e） |
+
+### 13.2 X-07(a) を退ける理由
+
+「再正規化は残り軸の加重平均を代入するのと数学的に同値」は**正しい**。`Σ_s × 100/(100 − W_dem)` は各降格軸に `100·Σ_s/W_s` を代入した場合と厳密に一致することを確認した。しかし「ゆえに中立ではなく欠陥」は従わない。処方が求める「明示的な選択と理由付け」は §7.2 に既に存在し（測定起因の到達不能に救済があり設計起因に無いのは内的不整合になる、という論証）、同値性の指摘は**記述の改善**であって阻害の解消ではない。ただし発見に委ねるべき性質ではないため、§7.2 に「これは中立ではなく代入である」と明記した — important 相当としての処理である。
+
+### 13.3 A-01 の処方を両案とも採らなかった理由
+
+監査は (a) R_effective を全コア沈黙規範上の和へ、または (b) トラップ課題数を \|silent\| 連動へ、の二択を挙げた。**どちらも単独では不十分**である。乗数をトラップ域へ揃えても（(a) のゼロ代入版 = 採用した形）、**X-03(b) の「再分類ごとにレベル配置を再導出する」規定が残る限り上限は破れる** — 1規範を表面化させたとき残余規範の出題レベルが動けば全 xⱼ が変わり、`Σ' − Σ ≥ −1` が成立しない。(b) は課題数を \|silent\| に連動させるが、\|silent\| が大きい FW でコストが発散する。
+
+採ったのは**3規定の同時変更**である。
+
+1. **§4.1 配置を規範固有に** — 各コア沈黙規範の「トラップ可能 Level 集合」を段2で公表し、課題はそこにのみ置く。選択は決定的な同点処理を持つ argmax
+2. **§5.3 乗数をトラップ比率に** — 未トラップ沈黙規範はゼロ代入（証拠が無い規範に加点しない）
+3. **§5.2-R 平均母集団を明示** — 「R はトラップ規範にわたる平均であって沈黙集合にわたる平均ではない」
+
+これにより上限は**和についての言明**になり、3ケース（未トラップ／代替なし／代替繰り上がり）すべてで `Δ·N = w_I − w_R·xⱼ ≥ 1 > 0` が無条件に成立する。副産物として §7.1 の「差はちょうど w_I − w_R であり狭義不等号が必要十分」が**真に戻った**（回F が偽と指摘したとおり、修正前は偽であった）。
+
+### 13.4 再検証した算術
+
+| 項目 | 結果 |
+|---|---|
+| X = {D, L, K} の AOI-total 天井 | W_dem = 33、π = 1.4925、(25+10+20+7+5) × π = **100.00** ✔ |
+| 同 AOI-core 天井 | 除数 100 − 10 − 33 = 57、(25+20+7+5) × 100/57 = **100.00** ✔ |
+| 接触側の上限（節点 1/10、x = 1） | **100.0** ✔ K ≤ 95 が解消し §7.2・§8.1 の「100 到達可能」が真に戻る |
+| N_ex = 14 | 0.8¹⁴ = **0.04398**（閾値での棄却 ~95%）、片側95%下限 0.05^(1/14) = **0.8074** ≥ sens_min ✔ |
+| N_ex = 5（撤回した値） | 0.8⁵ = 0.32768（棄却67%）、下限 0.5493 — 回F の算術と一致 ✔ |
+| 再スケール後の限界重み（A-04） | I = **25.00**、R_effective = **23.08**、AOI-core では 25.64 ✔ |
+| 日英パリティ | 734/734行、見出し50個同一行、§0.4 32行・§6.4 31行・§2.2 14行が一致、新規トークン10種の出現数一致 ✔ |
+
+### 13.5 未処理
+
+- **important 42件・minor 36件は未着手。**
+- **本対応に対する再々監査は未実施。** 回F は「阻害18件のうち14件が前回修正の帰結」を実証しており、今回は前回より広い範囲（§2・§4・§5・§6・§7・§9・§10・§13）に触れている。**再々監査なしに段1へ進めてはならない。**
+- 再々監査の `REVISIONS` には本節 13.1 の表をそのまま渡すこと。とくに (i) 一発勝負の窓が A・D の C0 推定へ与える帰結、(ii) 提出プロトコル凍結と §10-2 の統制条件の整合、(iii) X ⊆ {D, L, K} の拡大が §7.6 の第4例外と §8.1 の帯到達可能性へ与える帰結、(iv) F の母集団を C2 のみに限定したことと §3.2 の C3 主測定列の整合、を明示的に問うこと。

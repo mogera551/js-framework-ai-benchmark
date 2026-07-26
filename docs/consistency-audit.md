@@ -59,6 +59,8 @@
 
 **消費側の逆引き**も併せて行う: §6.4 の各行・新規に定義した各量について、それを消費する節を洗い出し、値や規則を再述せず**パラメータ名で参照している**ことを確認する。定義箇所表は「どこで定義されるか」を与えるが「どこが消費するか」を与えないため、この走査は表からは導けない。
 
+逆引きの対象は式だけではない。**その量が現れる証明・開示節・上限主張まで列挙する**（回F の教訓、回G が同じ形で再発）。列挙は名前検索では足りない——量が**別名で書かれている出現**を落とすからである。回G の最重量指摘は、`silent_share` が §7.2 の導出に `(1 − c)` と書かれていたために、名前で引いた反映先リストから漏れていた事例である。したがって量ごとに別名（`silent_share` = `1 − I_coverage` = `(1 − c)`）を列挙してから検索すること。
+
 ### 3.2 arithmetic（算術）
 
 文書が主張する計算・恒等式をすべて再導出する。
@@ -70,6 +72,7 @@
 - 正規化の**値域と向き**——0〜100 の主張が全ケースで保たれるか、小さいほど良い量の反転が規定されているか、写像の節点が値域外の入力に対しても値域内へ落ちるか
 - **各公表尺度の到達可能域**（後述 §6 の教訓により追加）
 - **軸内ビュー・セル単位の到達可能域**（同、回E の教訓により追加）——各軸をビューとセルへ分解し、**構成上すべての FW で一定になるビュー／セル**がないか。一定のビューは名目重みを占めながら弁別幅を持たず、したがって測定ではない。順位を歪めない（全 FW 一律の下駄）ため公表尺度の検査では素通りする
+- **登録済み割当の下での閾値の到達可能性**（回G の教訓により追加）——閾値が信頼限界・最小標本数・最小件数で書かれている場合、実験プロトコルが与える n の下でそれが満たせるかを別途計算する。値域として妥当な閾値が、標本サイズに対して到達不能でありうる。回G は同型を2件検出した（セルあたり10〜20 run に対する最小 green 数10、片側下側信頼限界に対する95点閾値——後者は全 run 成功でも n ≥ 59 を要する）
 
 ### 3.3 adversarial（敵対的）
 
@@ -146,7 +149,9 @@ Cover OPERATIONS as well as values: <各版で列挙する。例: 降格再正�
 の結合・カタログ受入・反転写像族とその節点・F のクラス統合・セル条件集計>.
 Do consumer-side reverse lookup: for each §6.4 row and each new quantity, find the
 sections that consume it and verify they name it by parameter name rather than restating
-its value or rule.
+its value or rule. Extend the lookup beyond formulas to PROOFS, DISCLOSURE sections, and
+UPPER-BOUND claims that rest on the quantity, and enumerate the quantity's ALIASES before
+searching — an occurrence written as a substituted expression will not match its name.
 Verify every §X.Y / §NN-N cross-reference resolves to an existing AND contentually
 correct section. Answer in Japanese.`,
     { label: 'audit:definition-sites', phase: 'Audit', schema: FINDINGS }),
@@ -160,7 +165,11 @@ each rank band) the ATTAINABLE range given all structural couplings between axes
 just the nominal range; and — pushing the same check DOWN TO THE WITHIN-AXIS LEVEL —
 whether any view or cell of any axis is CONSTANT BY CONSTRUCTION across frameworks
 (a constant carries nominal weight but zero discriminating width, so it is not a
-measurement). Report any claim that does not follow. Answer in Japanese.`,
+measurement). Separately, check every registered THRESHOLD against the SAMPLE SIZE the
+run allocation actually yields: a threshold written as a confidence bound, a minimum
+count, or a minimum green/submission count may be unreachable at the registered
+allocation even though its value is in range. Report any claim that does not follow.
+Answer in Japanese.`,
     { label: 'audit:arithmetic', phase: 'Audit', schema: FINDINGS }),
 
   () => agent(`Read ${EN}. It was just revised: ${REVISIONS}. As an adversarial
@@ -204,6 +213,7 @@ return { findings: all }
 | D | 0.6 | （外部監査。記録は `AOI-spec-0.6-consistency-audit.ja.md`） | 30 | 阻害3 | `I_coverage + silent_share = 1` が分母の非対称により不成立 → AOI-total が 118.1 に到達しうる、段階的被覆の残骸、記号 A の衝突 |
 | E | 0.6（回D 収束後） | **実装可能性**（整合性ではない。記録は `AOI-spec-0.6-implementability-review.ja.md`） | 12 | 段1阻害4 | トレースと成果物の結合が不在（B・D・F・T・R4/R5 が読む量が公開トレースから導出不能）、反転写像3件が未登録で V・K の25点が算出不能、降格再正規化に定義箇所なし、二値被覆の単調性が §5.2-R の Level 等重みにより破れる |
 | F | 0.6（回E 修正後） | 4観点（§3.1 双方向化・§3.2 軸内粒度を適用した初回。記録は `AOI-spec-0.6-consistency-audit.ja.md` §12） | 96 | blocking 18 | 単調性が依然破れる（R の平均母集団はトラップ行を支える4規範以下、silent_share の分母は全沈黙規範。`\|silent\| > 4` で診断追加が合成 −11.3点）、接触ファイル節点 0/10 が I-12 の修正後に到達不能で「100 到達可能」が偽、提出境界がエージェント方針依存で pass@1 が実質 eventual-green、§10-3 が tree_hash も全 submission 公開も規定していない |
+| G | 0.6（回F 96件 全件処理後） | 3観点（bilingual-parity 廃止後の初回。記録は同ファイル §19） | 117 | blocking 28（＋重要から3件引き上げ、重複を畳んで独立25件） | 乗数を trapped_share に変えた修正が §7.2 の再スケール導出・§7.1 の例示・§13-5 の開示に届かず（開示値が最大5倍ずれ）、n_K = 10 と θ_sat = 95 が登録済み割当の下で到達不能、軸降格が π の代入により「全滅するほど得」、非退化原則が s_min 分岐・n_K 規定と衝突 |
 
 観点別内訳（blocking/important/minor）:
 
@@ -211,6 +221,7 @@ return { findings: all }
 |---|---|---|---|---|
 | C | 5/14/7 | 1/8/7 | 0/0/4 | 5/8/5 |
 | F | 7/18/15 | 3/13/8 | 0/1/8 | 8/10/5 |
+| G | 8/19/7 | 9/20/10 | 廃止 | 11/21/12 |
 
 **記録の置き場所**: 手続きは本書が定め、各回の実施記録は `AOI-spec-<version>-consistency-audit.ja.md` に置く。上表は索引であり、指摘の全文は各回の記録側にある。本書に指摘本文を写せば、本書自身が扱う欠陥の再生産になる。
 
@@ -256,6 +267,24 @@ owner を欠いていたのは、降格時の再正規化・トレースと成�
 
 もう1点。回F の最重要指摘（A-01 / X-03）は、回E の I-11 が集計規則を正しく直したにもかかわらず、**その規則が支える証明文の前提が別の理由で成立していなかった**という形をしている。§11.3-2 の「量が乗る集合を変えたら参照箇所を機械的に列挙せよ」を、**その量に依存する主張・証明**にまで広げること。消費側の逆引きは式だけでなく証明文にも要る。
 
+### 教訓は、それを書いたバッチ自身には適用されない（回G の教訓）
+
+回F の教訓5（§12.6）は「量が乗る集合を変えたら、その量に依存する**主張・証明**まで機械的に列挙せよ」と述べた。**その教訓を書いた当の回F 対応が、§7.2 の再スケール導出を列挙し損ねていた。** 回G の最重量指摘（3観点が独立に検出）がこれである。
+
+原因は検索の形にある。反映先の列挙は量の**名前**で行われたが、§7.2 の導出は同じ量を `(1 − c)` と**代入した形**で書いていた。名前で引く限り、代入形の出現は永久に見つからない。§3.1 に別名の列挙を義務づけたのはこのためである。
+
+一般化すると:
+
+> **知見を文書化することと適用することは別の作業である。** 教訓を §6 に書き足した回と、その教訓を初めて適用できる回は、同じ回ではない。
+
+もう一点。回G の独立25件のうち **23件が回F 以降の修正の帰結**であり、0.6 当初から残っていたのは2件にすぎない。回F が記録した比率は阻害18件中14件（78%）、回G は **92%** である。**修正が新たな不整合を生む率は、監査を重ねても下がっていない。** これは「収束したから公表してよい」という判断が、修正の直後には決して成立しないことを意味する。§2 の「改訂の直後に走らせること」は、回数を重ねても緩められない。
+
+### 新設した一般原則は既存の分岐と衝突する（回G の教訓）
+
+回G の阻害には、§7.1 に新設した非退化原則（§15.1）と既存規定の衝突が3件含まれる — s_min 分岐が生む FW 固有のセル除外（原則は per-FW 除外を禁じている）、n_K 未達で全 FW が 0 点になったセルの分散ゼロを「構成上の定数」と区別できないこと、§7.5 の「測定前に厳密」の主張が経験的除外により偽になること。
+
+> **原則の昇格は既存規定の上書きではない。** 個別処置を一般原則へ昇格させたら、同型の既存分岐を逆引きし、原則が禁じたことを既存分岐が行っていないかを確認すること。
+
 ### 人手レビューとの分業
 
 自動監査と人手レビューは異なる欠陥を捕まえている。
@@ -269,9 +298,11 @@ owner を欠いていたのは、降格時の再正規化・トレースと成�
 
 ## 7. 未処理
 
-- **回F の blocking 18件は全件処理済み**（記録は `AOI-spec-0.6-consistency-audit.ja.md` §13）。18件すべてを本文と照合し、17件を成立と判定して修正、X-07 の3項のうち1項を理由付きで退けた。**残る important 42件・minor 36件は未処理。**
-  - **本対応に対する再々監査が段1（スキーマ凍結）の唯一の残作業である。** 回F は「blocking 18件のうち14件が回E の修正の帰結」を実証しており、今回の修正は前回より広い範囲（§2・§4・§5・§6・§7・§9・§10・§13）に触れている。`REVISIONS` には §13.1 の表をそのまま渡すこと。
-  - 回F の未照合90件のうち、blocking 18件は照合済み。important・minor の78件は依然として未照合であり、§5 のとおり処方を当てる前に各件の検証が要る。
+- **回G の阻害28件は照合済み・未修正**（記録は `AOI-spec-0.6-consistency-audit.ja.md` §19）。28件すべてを本文と照合して**全件成立**と判定し、うち2件は処方のみ退けた。重要から3件を阻害へ引き上げ、重複を畳んで**独立25件**が修正待ちである。仕様本体は本回ではまだ改訂していない（§6 の「記録は対象版を改訂する前にコミットする」に従う）。
+  - **修正の順序**: 25件のうち9件が §7.1／§7.2 の合成値まわりに集中しており（乗数の未伝播、罰則の π、到達可能域、非退化除外の凍結）、ここを先に閉じないと他の修正が同じ導出を二度触ることになる。次に §6.4 のパラメータ群（n_K・θ_sat・n_sub・agent step）、最後に観測層（exec.test のテスト集合、regression rate の母集団、green の二重定義）。
+  - **回G の重要57件・軽微29件は未照合。** 阻害へ引き上げた3件（GX-14・GX-21・GX-24）のみ照合済み。§5 のとおり処方を当てる前に各件の検証が要る。
+  - **回G 修正後の再監査（回H）は必須である。** 回F は阻害18件中14件（78%）が前回修正の帰結であることを示し、回G は独立25件中23件（**92%**）でそれを上回った。**この比率は監査を重ねても下がっていない**（§6 の回G の教訓）。段1（スキーマ凍結）は回H が収束するまで開かない。
+- **回F の96件は全件処理済み**（阻害18件は §13、important / minor 78件は §14・§15・§16・§18）。回G はこの対応に対する再監査である。
 - **回D の30件は全件処理済み**（第1次修正11件、第2次修正で N-1〜N-4・F-06・F_max、第3次修正で F-09〜F-25・F-30）。第2次・第3次修正に対する整合性の観点での再監査は**回F が併せて実施した**。
 - **回C の minor 23件は棚卸し不能として打ち切る。** 回F の実施時に確認したところ、指摘の全文はリポジトリにも git 履歴にも存在しない（0.4 / 0.5 は一度もコミットされておらず、`AOI-spec-0.4-consistency-audit.ja.md` に相当する記録ファイルも作られなかった）。§6 の上表に残る件数と要約が回C について現存する全てである。0.4 版由来の minor は 0.6 の監査で再検出される機会を3回（回D・E・F）経ているため、未検出のまま残っているものは 0.6 の文面には存在しないか、3回とも見落とされたかのいずれかである。
 - **アーカイブ欠落**: 0.4 と 0.5 の中間版はアーカイブに失敗し失われた（`Move-Item` の成否を確認せず後続処理で削除）。ファイル移動は必ず実行後に一覧で確認すること。**より重要な帰結として、記録ファイルは対象版を改訂する前にコミットすること**——回C の指摘が失われたのは版のアーカイブ失敗ではなく、記録が最初からファイル化・コミットされていなかったためである（§6 の「記録の置き場所」はこの事故の後に定められた）。

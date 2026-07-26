@@ -3,7 +3,7 @@
 **Version**: 0.6
 **Date**: 2026-07-26
 **Status**: Design proposal (not yet implemented). This edition is canonical and supersedes all earlier design documents.
-**Language**: English (normative). Japanese edition: [AOI-spec-0.6.ja.md](AOI-spec-0.6.ja.md)
+**Language**: English. Single edition — the parallel Japanese edition maintained through v0.6 has been withdrawn, and this is the same discipline §0.4 imposes on quantities applied to the document itself: two editions are two definition sites for every normative statement in it, and a revision that reaches one and not the other produces exactly the drift §0.4 exists to prevent.
 
 ---
 

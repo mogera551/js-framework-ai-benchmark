@@ -1,10 +1,10 @@
 # AOI 仕様 — 整合監査
 
 **種別**: 保守用作業文書（仕様本体ではない）
-**対象**: `AOI-spec-<version>.md` および `.ja.md`
+**対象**: `AOI-spec-<version>.md`（単一版。日本語版は 0.6 で廃止した — §3.3）
 **最終更新**: 2026-07-26
 
-本書は英語版を持たない。仕様本体（正文=英語 + 日本語版）と違い、本書は保守者向けの手順書であり、二言語化すれば本書自身が扱う欠陥——同じ内容が複数箇所にあり片方だけ改訂される——を再生産するからである。
+本書は日本語のみで記述する。本書は保守者向けの手順書であり、二言語化すれば本書自身が扱う欠陥——同じ内容が複数箇所にあり片方だけ改訂される——を再生産するからである。**0.6 をもって仕様本体も同じ理由で単一版（英語）にした**（§3.4）。したがって文書集合の全体が単一版になっており、突き合わせるべき第2版はどこにも存在しない。
 
 ---
 
@@ -39,7 +39,7 @@
 
 ---
 
-## 3. 4つの観点
+## 3. 3つの観点
 
 各観点を独立エージェントに並列で担当させる。独立性が要点である——同一エージェントに全観点を渡すと、自分が直前に確認した箇所を再検査しなくなる。
 
@@ -71,11 +71,7 @@
 - **各公表尺度の到達可能域**（後述 §6 の教訓により追加）
 - **軸内ビュー・セル単位の到達可能域**（同、回E の教訓により追加）——各軸をビューとセルへ分解し、**構成上すべての FW で一定になるビュー／セル**がないか。一定のビューは名目重みを占めながら弁別幅を持たず、したがって測定ではない。順位を歪めない（全 FW 一律の下駄）ため公表尺度の検査では素通りする
 
-### 3.3 bilingual-parity（日英整合）
-
-正文（英語）と日本語版を節ごとに突き合わせる。規範的言明・式・閾値・表の行・レジストリ項目が両方に同じ意味で存在するか。文体差は対象外。
-
-### 3.4 adversarial（敵対的）
+### 3.3 adversarial（敵対的）
 
 直近の改訂内容を明示的に渡したうえで、**その改訂が生んだ帰結で文書が手当てしていないもの**を探させる。
 
@@ -86,21 +82,30 @@
 
 この観点が最も高収量である（0.4 版で blocking 5件）。改訂内容を渡さないと機能しないので、プロンプトに毎回書き下すこと。
 
+### 3.4 廃止した観点 — bilingual-parity（日英整合）
+
+**0.6 で仕様の日本語版を廃止したため、この観点は廃止した。** 突き合わせる第2版が存在しない。
+
+廃止の理由を記録する。本観点は回A〜回F を通じて欠陥を出し続けた（回B 53件中の大半、回D の F-26〜F-30、回F の J-01〜J-09）が、**それらはすべて「同じ規範的言明が2箇所にあり、改訂が片方にしか適用されない」型**であり、§1 が本監査の存在理由として挙げる欠陥型そのものである。二版を保つことは、仕様の全規範的言明について定義箇所を2つ持つことに等しい。§0.4 が量に課す規律を文書自身へ適用すれば、二版体制は §0.4 違反である。
+
+**廃止直前の実測がそれを裏付けた。** 削除前の全トークン照合で、日本語版 §5.2-D が G-04 の修正（降格を §7.2 の集合 X と除数で定義する）を受け取っていないことが判明した。回F の blocking 修正が英語版にのみ適用され、日本語版に取り残されていた — 本観点が捕まえるべき欠陥が、本観点を廃止する直前まで実在していた。単一版にすればこの型は構造的に発生しない。
+
+過去の実施記録に残る本観点の指摘件数と、記録中の「日英パリティ 759/759行」等の検証記述は、**当時の事実の記録として残す**。
+
 ---
 
 ## 4. 実行方法
 
-Workflow ツールで4エージェントを並列実行する。スクリプトは以下を出発点とし、`REVISIONS` を毎回書き換える。
+Workflow ツールで3エージェントを並列実行する。スクリプトは以下を出発点とし、`REVISIONS` を毎回書き換える。
 
 ```js
 export const meta = {
   name: 'consistency-audit',
-  description: 'AOI 仕様の整合監査（定義箇所・算術・日英・敵対的）',
+  description: 'AOI 仕様の整合監査（定義箇所・算術・敵対的）',
   phases: [{ title: 'Audit' }],
 }
 
 const EN = '<path>/AOI-spec-<ver>.md'
-const JA = '<path>/AOI-spec-<ver>.ja.md'
 
 // ← 毎回書き換える。直近改訂で何を変えたかを列挙する
 const REVISIONS = `(i) ...; (ii) ...; (iii) ...`
@@ -158,11 +163,6 @@ whether any view or cell of any axis is CONSTANT BY CONSTRUCTION across framewor
 measurement). Report any claim that does not follow. Answer in Japanese.`,
     { label: 'audit:arithmetic', phase: 'Audit', schema: FINDINGS }),
 
-  () => agent(`Compare ${EN} (normative) and ${JA} section by section. Report
-substantive divergences only: missing content, differing numbers, meaning drift,
-mismatched section numbering. Answer in Japanese.`,
-    { label: 'audit:bilingual-parity', phase: 'Audit', schema: FINDINGS }),
-
   () => agent(`Read ${EN}. It was just revised: ${REVISIONS}. As an adversarial
 reviewer, hunt for consequences these changes created that the document has NOT
 accounted for: statements still assuming pre-revision behavior; incentives created or
@@ -171,7 +171,7 @@ Answer in Japanese.`,
     { label: 'audit:adversarial', phase: 'Audit', schema: FINDINGS }),
 ])
 
-const dims = ['definition-sites', 'arithmetic', 'bilingual-parity', 'adversarial']
+const dims = ['definition-sites', 'arithmetic', 'adversarial']
 const all = results.map((r, i) => ({ r, dim: dims[i] })).filter(x => x.r)
   .flatMap(x => (x.r.findings || []).map(f => ({ ...f, dimension: x.dim })))
 log(`監査完了: ${all.length} 件（blocking ${all.filter(f => f.severity === 'blocking').length}）`)

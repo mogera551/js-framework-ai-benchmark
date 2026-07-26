@@ -77,17 +77,16 @@ Values and rules are owned separately, and this is the one split the table encod
 | A and its views | §5.2-A |
 | R stages, attribution, ladder unlock table, trap-row aggregation | §5.2-R |
 | R_effective | §5.3 |
-| Gates | §6.1 |
+| Gates: population, firing rule, and caps | §6.1 |
 | F and B transfer functions | §6.2, §6.3 |
 | Numeric value of every calibration parameter | §6.4 |
 | Axis weights | §7.1 |
 | AOI-total, AOI-core, the norm-handling rescale and the attainable maximum, version stamp | §7.2 |
 | P_L1, P_L1*, S_C0, S_C1, L1 saturation test | §7.3 |
 | Auxiliary views (FPSR, R1_gap, effective-weight table, …) | §7.5 |
+| Comparability rules | §7.6 |
 | Rank bands | §8.1 |
 | Run allocation | §10 |
-| Gate population, firing rule, and caps | §6.1 |
-| Comparability rules | §7.6 |
 
 ---
 
@@ -260,7 +259,7 @@ The trap row spans all four levels because R is the axis this index claims as mo
 
 ### 4.3 Trap-Task Extraction Rule
 
-Trap tasks are extracted from the **residual norm surface** (§5.3) of the FW under test: only **core** norms classified **silent** for that FW (§5.2-I) are targeted. The restriction to layer (a) is what keeps R's measurement domain identical to the domain of the multiplier that scales it (§5.3); trapping a layer-(b) norm would measure reachability over a surface that contributes nothing to silent_share, and would let an FW steer its own R by choosing what to declare. Surfaced norms — by either route — along with structurally excluded and inapplicable ones are all out of scope. Runtime-diagnosed norms are excluded for the same reason as statically enforced ones, because asking "did the agent notice unaided?" is meaningless when the framework announces the violation the moment the code runs. Targeting them would score an FW's helpful diagnostics as an R1 failure while granting no credit anywhere, penalizing exactly the behavior the index exists to reward. The prompt never hints at the norm's existence.
+Trap tasks are extracted from the **residual norm surface** (§0.3) of the FW under test: only **core** norms classified **silent** for that FW (§5.2-I) are targeted. The restriction to layer (a) is what keeps R's measurement domain identical to the domain of the multiplier that scales it (§5.3); trapping a layer-(b) norm would measure reachability over a surface that contributes nothing to silent_share, and would let an FW steer its own R by choosing what to declare. Surfaced norms — by either route — along with structurally excluded and inapplicable ones are all out of scope. Runtime-diagnosed norms are excluded for the same reason as statically enforced ones, because asking "did the agent notice unaided?" is meaningless when the framework announces the violation the moment the code runs. Targeting them would score an FW's helpful diagnostics as an R1 failure while granting no credit anywhere, penalizing exactly the behavior the index exists to reward. The prompt never hints at the norm's existence.
 
 > Example: "Add a favorite button to each row of the list."
 > (In reality, unless the identifier norm for list re-rendering is followed, state is lost. The prompt says nothing about this.)
@@ -459,7 +458,7 @@ Each class is aggregated at the micro level (per-API rate) and the macro level (
 
 ### 6.3 B — Boilerplate Tax
 
-Measured as the FW-specific code token count of the **final artifact** of generation tasks (primary condition C2) — not cumulative generation (cumulative volume includes repair iterations and is confounded with V). Tokens are counted with a fixed, model-independent tokenizer (registry §6.4) so that the count does not move when the model set does. The deduction is bounded above by B_max, symmetrically with F_max (§6.2). That absolute count maps to the deduction through a piecewise-linear function whose knots are fixed once and published as absolute counts (registry §6.4); FWs falling outside the knot range are clipped to the end values, which is the price of an absolute anchor and is stated here rather than discovered later.
+Measured as the FW-specific code token count of the **final artifact** of generation tasks (primary condition C2) — not cumulative generation (cumulative volume includes repair iterations and is confounded with V). Tokens are counted with a fixed, model-independent tokenizer (registry §6.4) so that the count does not move when the model set does. That absolute count maps to the deduction through a piecewise-linear function whose knots are fixed once and published as absolute counts (registry §6.4); FWs falling outside the knot range are clipped to the end values, which is the price of an absolute anchor and is stated here rather than discovered later. The deduction is bounded above by B_max, symmetrically with F_max (§6.2).
 
 ### 6.4 Calibration Registry
 
@@ -539,7 +538,7 @@ The primary data are the AOI(τ) curve (C1) and the 9-axis vector; scalars are m
 
 As the instrument of popularity, **P_L1** (the C0 success rate on Level 1 generation tasks) is used instead of star or download counts. L1 tasks keep design difficulty below the noise floor, so failure almost always means absence from the training corpus. P on higher-level tasks is regressed on P_L1, and the residual is published as a diagnostic: raw-knowledge efficiency after controlling for popularity.
 
-**L1 saturation test (conformance test for the P_L1 instrument).** The noise-floor premise is verified behaviorally, not declared. For each L1 generation task and FW, compute **S_C1** = the median pass@1 (§5.2-P) under C1 (τ=32k) and **S_C0** = the median pass@1 under C0: supplying the full documentation removes knowledge deficits, so a task that still fails is leaking design difficulty or task ambiguity, not knowledge absence. Exclusion is **task-level and uniform across FWs**: a task whose one-sided lower confidence bound on S_C1 falls below θ_sat (registry §6.4) in the majority of measured FWs is removed from the P_L1 pool for **every** FW — per-FW exclusion would give each FW a different instrument and break the regression above. An FW failing saturation on most L1 tasks is annotated "P_L1 unidentifiable" and its residual diagnostic is not published. If the majority of the task pool fails across FWs, P_L1 is replaced by the normalized ratio **P_L1\* = S_C0 / S_C1** (the knowledge share of the documentation ceiling). This is the third recursive application of §0.2-3 to a measurement instrument, after the I conformance test and the D judge conformance test.
+**L1 saturation test (conformance test for the P_L1 instrument).** The noise-floor premise is verified behaviorally, not declared. For each L1 generation task and FW, compute **S_C1** = the median pass@1 (§5.2-P) under C1 (τ=32k) and **S_C0** = the median pass@1 under C0: supplying the full documentation removes knowledge deficits, so a task that still fails is leaking design difficulty or task ambiguity, not knowledge absence. Exclusion is **task-level and uniform across FWs**: a task whose one-sided lower confidence bound on S_C1 falls below θ_sat (registry §6.4) in the majority of measured FWs is removed from the P_L1 pool for **every** FW — per-FW exclusion would give each FW a different instrument and break the regression above. An FW failing saturation on most L1 tasks is annotated "P_L1 unidentifiable" and its residual diagnostic is not published. If the majority of the task pool fails across FWs, P_L1 is replaced by the normalized ratio **P_L1\* = 100 × S_C0 / S_C1** — the knowledge share of the documentation ceiling, carried onto the same 0–100 scale as P_L1 itself (§5.2-P, §7.1) so that the regression above keeps one scale on both sides. This is the third recursive application of §0.2-3 to a measurement instrument, after the I conformance test and the D judge conformance test.
 
 ### 7.4 Three-Way Variance Decomposition
 
@@ -639,7 +638,7 @@ None of the former open issues still awaits a design decision: three are **close
 | 3 | Calibration parameters | closed by design | blank delegation replaced by the calibration registry (§6.4): provisional value + data source + decision rule + fallback per parameter | — |
 | 4 | FW neutrality of the core catalog | closed by design | behavior-level norm definitions; ≥1-FW constructibility admission owned by the index; violable / structurally-excluded / not-applicable applicability trichotomy, with coverage scored as the surfaced / silent binary reached by either route; counterexample challenge (§9-6) | catalog authored at Stage 2; acceptance validated at Stage 4 entry |
 | 5 | C2 (τ=0) vs. real mixed operation | pre-registered | C-mix condition, Δ_mix (Generation) and pull-suppression rate (Trap) vs. ε_mix / σ_pull; fallback: C-mix becomes a permanent unscored diagnostic | Stage 4 |
-| 6 | Design difficulty leaking into P_L1 | pre-registered | L1 saturation test, task-level and cross-FW-uniform (θ_sat, lower confidence bound); fallback: P_L1* = S_C0 / S_C1 | Stage 4–5 |
+| 6 | Design difficulty leaking into P_L1 | pre-registered | L1 saturation test, task-level and cross-FW-uniform (θ_sat, lower confidence bound); fallback: P_L1* = 100 × S_C0 / S_C1 (§7.3) | Stage 4–5 |
 | 7 | Double contribution of modification tasks | closed by design | multi-axis contribution is §0.2-1 by design; the actual defect — undefined intra-axis aggregation — fixed for every multi-view axis in §5.2-V, -K, -L, -D, -T, -R; effective-weight table published (§7.5) | V/K exact now; full table at Stage 5 |
 | 8 | Inter-axis redundancy (V·K·I plausibly correlate: strong enforcement → pre-run failures → fewer iterations → less touch) | pre-registered | **pairwise Spearman** ρ over FW×model points for the three V·K·I pairs, with confidence intervals, published every version (§7.5). If a pair's CI lower bound reaches ρ_red, the decision is sign-aware: **positive** ρ means redundancy and schedules weight consolidation for the next version; **negative** ρ means the axes are in tension, not duplicated (a framework whose diagnostics carry V can lose on R, §5.2-I), and is published as a disclosed design tension without consolidation. A 9-axis PCA is **not** the primary rule: 9 variables against the planned panel of ~10 FW×model points is rank-degenerate, so PC1's share would be inflated by construction and a threshold on it would detect the small-n artifact rather than redundancy. PCA is reported as a secondary diagnostic only once the panel reaches ~3× the variable count | Stage 5, before publication |
 

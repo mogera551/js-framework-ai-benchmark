@@ -6815,3 +6815,1545 @@ HX-01〜HX-31 が1回目、HX-B8 以降が2回目の新規分13件（重複21件
 - **回K（§28・§29・本回への再監査）は必須のまま。** `REVISIONS` には §28 の21判断・§29 の9判断に加えて**本回の15判断**を書き下すこと。§29.7 の重点質問候補3項目に次を加える: (d) σ_pull の 60% が新しい腕（40/60）の下で「p₁ ≥ 0.25 でのみ閉じうる」ことと §3.5 の判定規則の関係、(e) §7.5 の新設3行（Catalog reproduction failures・Shipped-test edits・Gate evidence）と宣言元（§5.2-I・§2.2・§7.6）の相互参照が循環なく閉じているか、(f) uniform task share の版一様基底と罠不実行分岐（75/12）が §7.5 の per-FW 判定枝・e_cap 行と無矛盾か、(g) θ'_D の「直下の表現可能値」代入が §0.2-4 の事前登録と整合するか。
 - **修正が新たな不整合を生む率は回K で測る**（回F 78%〜回J 89% と5回連続下がっていない）。本回は §7.5 表・§6.4 の10行・§7.6 の4項に編集が集中しており、回K の観点配分はそこへ寄せる。
 - **本記録は反映と同じコミットに含める**（§28.7 の規定を踏襲）。
+
+## 31. 追補 — 回K 再監査（2026-07-30 実施／07-31 記録）
+
+### 31.1 実施条件
+
+| 項目 | 内容 |
+|---|---|
+| 対象 | `AOI-spec-0.6.md`（929行、回J 阻害47件への対応（§28）＋registry-format 追補（§29）＋非阻害171件の解消（§30）の反映後 = commit 05f2a21） |
+| 観点 | **6観点・10エージェント**。従来5観点（definition-sites / arithmetic 2分割 / registry-format / adversarial 2回 / 重点質問2本）に加え、**publication-targets を単独観点として新設**（§30.5-1 の教訓「公表宣言は宛先の行名まで特定して初めて検査可能」を単独の網にした。§7.5 全行の双方向照合・§7.5/§6.4/消費節の循環検査・§7.6 全項）。registry-format は §29.6-1 の実測に従い**最初から行範囲2分割**（1〜25 / 26〜49） |
+| `REVISIONS` | §28 の21判断・§29 の9判断・§30 の15判断（**計45設計判断**）と各バッチの機械的処置を3バッチ構成で全エージェントに配布 |
+| 重点質問 | **14項目を7＋7で2本に分割**。A = §28.7 の7項目（質問3は JR2-14 が先に回答済みのため除外）、B = §29.7 の3項目(a)〜(c)＋§30.6 の4項目(d)〜(g)。各項目に判定（consistent / inconsistent / undetermined）を構造化出力で返させた |
+| 件数上限 | definition-sites 45 / arithmetic 40・40 / registry 各40 / adversarial 各45 / publication-targets 40 / 重点質問 各30 |
+| 実行 | Workflow で並列。**adversarial 2回目が64k出力トークン上限で全損**（3文×45件の予算でも超過）→ 出力予算を総量指定（30件・各欄2文・引用禁止）に絞って再走し完走（23件）。**再開時の接頭辞キャッシュにより、編集点以降の publication-targets・重点質問A・重点質問B も同一プロンプトで再走された** — 回H の事故的2回走行と同型であり、和を取って記録した（§31.7-2） |
+
+### 31.2 結果
+
+| 観点 | 件数 | blocking | important | minor | 上限 |
+|---|---|---|---|---|---|
+| definition-sites | 18 | 3 | 8 | 7 | 45 |
+| arithmetic A（合成・重み・到達可能域・新設主張） | 12 | 1 | 4 | 7 | 40 |
+| arithmetic B（閾値と標本・配分・コスト） | 12 | 0 | 5 | 7 | 40 |
+| registry-format A（行1〜25） | 15 | 1 | 7 | 7 | 40 |
+| registry-format B（行26〜49） | 12 | 1 | 4 | 7 | 40 |
+| adversarial 1回目 | 30 | 4 | 12 | 14 | 45 |
+| adversarial 2回目（絞り再走） | 23 | 3 | 11 | 9 | 30 |
+| publication-targets 第1走 | 18 | 2 | 10 | 6 | 40 |
+| publication-targets 第2走 | 23 | 2 | 6 | 15 | 40 |
+| 重点質問A 第1走 / 第2走 | 17 / 15 | 1 / 1 | 6 / 6 | 10 / 8 | 30 |
+| 重点質問B 第1走 / 第2走 | 7 / 11 | 0 / 0 | 3 / 5 | 4 / 6 | 30 |
+| **記録件数（延べ13走行）** | **213** | **19** | **87** | **107** | |
+
+**どの走行も上限に張り付かなかった** — 回I は6本中5本、回J は8本中2本が張り付いた。件数が「上限」ではなく「実測」で返ったのは全観点同時では初めてである。
+
+重点質問の判定（2走の和。どちらかの走で inconsistent なら inconsistent）は **consistent 6 / inconsistent 8**。**回I の11項目・回J の15項目で通算 26/26 が阻害級だった連続記録が、初めて破れた**（§31.5）。
+
+観点をまたぐ重複を畳み、重大度を再判定した後の**独立 blocking は15件**（§31.4）。**15件のうち、§28・§29・§30 の修正が触れた箇所またはその帰結であるものは15件（100%）**。回F 78%・回G 92%・回H 81%・回I 92%・回J 89% に続き、**修正が新たな不整合を生む率は6回連続で下がっていない**。段1（スキーマ凍結）を開ける条件は満たされていない。
+
+§27.4 と同じく、**本節は重複の畳み込みと重大度の再判定までであり、各件を本文と照合した成立/不成立の判定は次バッチで行う**（§5 のとおり、指摘は無批判に受け入れない）。
+
+### 31.3 最も重い所見 — 一意性の主張は、反例を閉じても反例クラスが残る
+
+**KA-01 / KX-01 / KX-31 / KF1-01 / KF1-18（阻害、3観点・5走行が独立に検出。重点質問 Q7(a) も両走 inconsistent）。** §4.1 の trap 選定キーは「キー1〜4＋接頭辞規則で選定は一意」と主張するが、**キーが規範↔水準の対応（ペアリング）を符号化しない**ため全順序ではない。反例: silent = {A: L1・L2 可, B: L1・L2 可, C: L3, D: L4}・T_max = 4 のとき、{(A,1),(B,2),(C,3),(D,4)} と {(A,2),(B,1),(C,3),(D,4)} は、被覆水準数（キー1）・規範数（キー2）・整列水準列（キー3 = [1,2,3,4]）・整列規範ID列（キー4 = [A,B,C,D]）の**4キー全てで同値**の別選定である。凍結される選定が作問者の暗黙の裁量に落ちるという、この節が排除すると自称する状態がそのまま残る。
+
+これは同じ一意性主張の**3回目の反証**である。回H は「4キーで選定は一意」を偽と判定し（長さの異なる列の比較が未定義）、回J #6 への対応（§28 判断6）は反例を作り直して**接頭辞規則を足し**、「これで順序は全順序」と書いた。回K が見たのは、接頭辞規則が**不等長の列しか救わない**こと — 等長でペアリングだけが異なる候補は依然として同値のままである。**各修正は発見された反例インスタンスを閉じたが、反例クラス（キーの写像が単射でないこと）を閉じていない。** 処方はどの検出でも一致している: (規範ID, 水準) 対の整列列を比較する第5キー（またはキー3・4のその形への置換）で写像を単射にすること。手続き上の教訓は §31.7-6 に一般化する。
+
+**対をなす所見**として、公表宣言の宛先不在が独立阻害3件を占める（D judge の per-FW 率・K ノットのセル別中央値と除外数・κ_R の5消費手続の実測κ）。§30.5-1 が「公表宣言は宛先の行名まで特定せよ」と教訓化した**その§30 自身の判断13・4(b) が、宛先の無い宣言を新設した**形であり、「教訓は、それを書いたバッチ自身には適用されない」（回G の教訓）の再演である。新設した publication-targets 観点がこの3件のうち3件すべてを検出しており、観点の新設は機能した。
+
+### 31.4 阻害の判定
+
+観点をまたぐ重複を畳んだ**独立15件**（重要から昇格4件を含む）。各件の帰属（どのバッチの帰結か）を付す。
+
+| # | 内容 | 検出 | 帰属 |
+|---|---|---|---|
+| 1 | **§4.1 選定キーが全順序でない**（ペアリング交換の同値、3回目の反証） | KA-01・KX-01・KX-31・KF1-01・KF1-18、Q7(a) | §28 判断6 が「全順序になった」と新設した主張 |
+| 2 | **D judge per-FW 率の公表行が §7.5 に無い**（§4.5-d・§5.2-D の2宣言が宙に浮く） | KD-01・KP-01・KP-19、KF1 Q6 第2走 | §28 判断13 の帰結 |
+| 3 | **K ノットのセル別中央値・n_K 除外数の公表行が §7.5 に無い** | KD-02・KP-02 | §30 判断4(b) の帰結 |
+| 4 | **κ_R の5消費手続の実測κのうち §7.5 に公表行があるのは2つ**（版全体で I の経路を落とす実行時ルートκに公表先が無い） | KD-05・KP-10・KP-20 | §28 判断18・処置43 の帰結 |
+| 5 | **版スタンプの14フィールドが「スタンプに記録」3主張を表現できない**（θ'_D 代入・slice_model・diff@v）。S29 判断2 が確立した原則（スタンプが表現できない前提は §7.5 へ）を同じバッチ群が3箇所で破った | KD-03・KD-04・KR-04・KR-05・KX-35・KP-07・KP-39・KF2-01・KF2-08、KF2 Q7 | §28 判断8・15、§30 判断5 の帰結 |
+| 6 | **M_eq/M_neq 行が θ_D/θ'_D の登録値を数字で再掲**（書式基準 (c) の現存事例。§0.4 の「discharged」宣言と矛盾） | KR-01 | §30 判断6 の編集の帰結 |
+| 7 | **n_sub 行の (iv) が偽**（「百超の green 到達 run」— 提出分布を形成できるのは C2 のみで床配分60 run、分解能主張も不成立） | KR-16 | §28 処置20 が埋めた (iv) |
+| 8 | **build-consumed documentation が罠規範の R1 逆転を再開する**（§5.2-R の「罠規範への唯一の経路はコーパス」前提と §3.6 の「第3クラスは罠行でも情報を保持」が矛盾。規範を書き下した FW が書かない FW より低く採点される逆転 — §3.1 の除去が防ぐと宣言した当のもの — が第3クラス経由で復活し、R 側では開示も価格付けもない） | KX-02・KX-32・KF1-20、KF1 Q4 | §28 判断10 の帰結 |
+| 9 | **σ_pull の腕サイズが pilot の n_trap の関数で、細い行では (iv) の全数値が不成立**（n_trap=2 で閉域 s ≤ 0.14、n_trap=1 で空。p₁ 感度は登録したが n_trap 感度が未登録 — 同じ行の「空の閉じ分岐」の第3経路） | KX-03・KA-14・KX-44・KF2-10 | §30 判断1 の帰結 |
+| 10 | **N_idle カウンタのヒント注入後リセットが未定義で、run_limit の310コール導出が導出不能**（リセット無しなら注入条件が恒真、有りなら1提出間隔が 3×N_idle＋枯渇後区間で、どちらも n_sub×N_idle と一致しない） | KX-04・KX-34 | 梯子の空隙は既存だが、310導出は §29 判断3 が新設 |
+| 11 | **gates.boot の run 終了時ビルドが未提出 run を boot 失敗と読む**（編集途中のツリーは通常ビルド不能。難所セルで未提出率が g_fire を超えると cap_boot=20 が「未完了」に発火し、破局キャップが難易度キャップに転化 — §6.1 自身が禁じる転化） | KX-33 | §28 処置25 の帰結 |
+| 12 | **［昇格］§7.5 D judge 行の「40·n_FW held-out equivalent pairs on L2/L3」が2.5〜5倍過大**（実際は 16·n_FW、クラス別 8·n_FW。10タスクプールのクラス別値の誤流用。結論は正しい数でも生き残るが数値が偽 — JR2-08 と同型） | KA-02・KA-17・KP-03・KP-21 | §28 判断13 の帰結 |
+| 13 | **［昇格］§7.5 の「n_lev = 1 は即 e_cap 違反」が自行のシェア定義と矛盾**（n_lev=1∧n_trap≥2 では上限 24.52 > 23.58 で違反しない。違反確定は n_lev=1∧n_trap=1 のみ。「唯一の複数タスクセル」も §4.1 が許す複数タスク罠セルと矛盾 — n_trap→n_lev 訂正時の逆向きの混同） | KA-04・KA-15・KF1-03、KF1 Q3 | §28 処置26（n_lev 新設）の帰結 |
+| 14 | **［昇格］e_cap 行の「the one case, the trap row」が §7.5・view-weights 行と矛盾**（報告専用類は現在 trap 行と Generation セルの2分岐。同じ §6.4 表の2行が外延で食い違う） | KR-07・KP-04・KP-23・KF2-02・KF2-09、KF2 Q6 第1走 | §30 判断3 の帰結 |
+| 15 | **［昇格］shipped-test 述語の import グラフ解決器が未登録**（動的 import・バンドラ別名・TS パスマップで結果がツールチェーン依存。B/K/F の採点母集団を未登録の計器が決める — §0.2-4 への自己違反。diff_id を登録した §28 判断8 と同じ理由がここには適用されていない） | KF1-05・KF1-22、KF1 Q5 | §28 処置29 の帰結 |
+
+昇格4件（#12〜#15）の理由: #12 は公表値の数値が偽（回J で JR2-08 を阻害とした基準）、#13・#14 は文書が自分の主張と矛盾（阻害の定義そのもの）、#15 は記述どおりに算出不能（回E の実装可能性阻害の基準）。
+
+**独立に検出された指摘は独立に修正できるとは限らない**（§28.6-2）の適用: #2・#3・#4（§7.5 の行新設3件）は #5（スタンプ vs registry@v の方針確定）と**同時に**処理するのが安い — #5 の解が「§7.5 の診断へ移す」側なら、新設する行の設計が4件分まとまる。#13・#14 は §7.5 実効重み表の同じ段落と §6.4 の同じ2行を触る。#9 は #1 と独立だが、σ_pull 行はこれで**3版連続の改訂対象**になるため、n_trap 感度と p₁ 感度を1回の書き直しで併記すること。
+
+### 31.5 重点質問の判定
+
+**通算 26/26 阻害級の連続が破れた。** 判定は2走の和（どちらかが inconsistent なら inconsistent）。
+
+**重点質問A（§28.7 の7項目）— consistent 1 / inconsistent 6**
+
+| # | 質問 | 判定 | 要旨 |
+|---|---|---|---|
+| 1 | σ_pull=60% と ε_mix=25 は §3.5 の連言の下で同時に閉じうるか | **consistent ×2** | 両側の検算が全一致（Δ側閉域 ≈3点、σ側 s≤0.320）。互いに素な run 集合上の独立統計で同時成立領域は非空。ただし同時成立確率（最良の真実下でも ≈24%）は未定量化（KF1-13） |
+| 2 | 新設3行は §0.4 の書式・4チェックリストに入ったか。帯境界の「重み由来」分類は正しいか | **inconsistent ×2** | 3行とも4項目書式に適合、49行・(iv)44・免除5の計数も正確。**帯境界の「重み由来」分類が誤り** — 帯は fixed now の構造定数で、第4リスト（登録値変更）に帯境界も cap 対も無く、境界改訂者のチェックリストが存在しない |
+| 3 | n_lev は全セル計数に届いたか。逆方向の誤りは無いか | **inconsistent ×2** | §6.1・§7.1・§7.5・§7.6 は到達し算術一致。**§6.2 には n_lev が一度も現れず**、§7.6 F項の出典引用「(§4.1, §6.2)」が空参照。逆方向の混同が実在: §7.5「n_lev=1 は即違反」（阻害#13）、g_fire 行の「セル30 run」（2タスクセルは60） |
+| 4 | build-consumed 第3区分は §2.2・§3.1・§7.5・§9-6・§13-7 と整合するか。新しい誘因は | **inconsistent ×2** | §3.1・§7.5・§9-6・§13-7 は整合。**§2.2 doc.open 行が2クラス語彙のまま**で第3区分のファイルが doc.open を発するか決定不能。**R1 逆転が第3クラス経由で復活**（阻害#8）。K 非課金の誘因自体は開示済みだが、ビルドへ擬似依存を仕込む経路を争う書式が無い |
+| 5 | shipped-test 除外述語は全消費先で機械的に評価可能か。全ツールチェーンで決定可能か | **inconsistent ×2** | 消費サイト側は名前参照で機械的。**述語自体に4穴**: import 解決器が未登録（阻害#15）、復帰条項が B/K/F の3消費者限定で T/D/R4R5 に洗浄経路が残る、エージェント作成テストの除外が述語から導出できない、import 復帰の不動点規則が未定義 |
+| 6 | D judge のパネル横断プールは §11-2・§12 段4・§10 と整合するか | **1走 consistent・2走 inconsistent → inconsistent** | プール算術（20×pool / 25×pool）・§10 の260対/FW・400解は全て検算一致。割れたのは per-FW 率の §7.5 公表先欠落（阻害#2）と Stage 4「(a) Single-FW」配置ラベルを質問の射程に含めるか |
+| 7 | 新設4主張の反例 | **inconsistent ×2** | (a) キー3接頭辞規則 — **反例あり**（阻害#1）。(b) clamp-then-median-then-map — **成立**（クランプ後は写像がアフィンで平均と可換、§5.2-K の反転を正確に除去。検算一致）。(c) d_min 片側上限 — 実質受領（§11-9 の列挙に第4の非発火状態が漏れ）。(d) §7.3 の3分岐 — **第4の未定義状態あり**（分岐(2)(3)の S_C1 に FW 横断縮約が無く、FW 間で s_floor をまたぐと母集団が未定義） |
+
+**重点質問B（§29.7 (a)〜(c)＋§30.6 (d)〜(g)）— consistent 5 / inconsistent 2**
+
+| # | 質問 | 判定 | 要旨 |
+|---|---|---|---|
+| 1 | Δ_mix の率再定義は §3.5 の 2.5点刻み・40 run・fallback の per-FW 公表と整合するか | **consistent ×2** | 2.5点格子は率読みでこそ真（40 run で 100/40）。fallback 連鎖（§3.5→§10-1→§10→§7.5）が実在し数値一致。「median」残存の全数走査でゼロ。腕形状の条件付き（floor 40 対 推奨80）と変種非対称は指摘として記録 |
+| 2 | run_limit の310コール導出は梯子が上限を与えない run に何を主張しているか | **consistent ×2** | 310 = n_sub×N_idle＋n_sub、600≈2×310 とも正確。非有界クラス（C0/C1/Comprehension/枯渇後)への扱いは行が「run_limit が唯一の天井、マージンを与える」と自認し、Stage 4 再導出が担保。§2.3 の「counts that stretch」だけが過大表現（KF2-04） |
+| 3 | §7.5 の較正注記2件・e_cap 失敗枝・view-weights の名指しは循環なく閉じるか | **consistent ×2** | 3連鎖とも規則を実体で述べる節（§2.3・§7.5）で終端し循環なし。「fourteen fields」「all thirteen」の計数も §7.2 実列挙と一致 |
+| 4 | σ_pull の p₁ 感度は §3.5 の判定規則と整合するか。低 p₁ の分岐は定義されているか | **consistent ×2** | 全数値検算一致（0.2500・0.4113・0.320・0.044・空）。低 p₁ は区間規則により自動的に閉じず fallback へ — 未定義状態なし。n_trap 感度の未登録（阻害#9）と not-decidable の明文欠落は指摘として記録 |
+| 5 | §7.5 新設3行と宣言元（§5.2-I・§2.2・§7.6）は循環なく閉じるか | **consistent ×2** | 3行とも宣言側と内容一致・循環なし。Shipped-test edits 行の「this is the published destination it names」だけが誇張（§2.2 は §7.5 を名指していない — 片方向参照、KF2-05） |
+| 6 | uniform task share の版一様基底と 75/12 分岐は §7.5 の per-FW 判定枝・e_cap 行と無矛盾か | **1走 inconsistent・2走 consistent → inconsistent** | 6.25・12.50・11.99・1.80×・2.46× は全再導出一致。版一様基底と自前基底分岐の共存も「配賦可能総量自体が縮む」理由づけで両立。割れたのは e_cap 行の「the one case」外延矛盾（阻害#14）を質問の射程に含めるか |
+| 7 | θ'_D の「直下の表現可能値」代入は §0.2-4 の事前登録と整合するか | **inconsistent ×2** | 事前登録性そのものは成立（決定的な登録済み関数・Stage 4 入場前確定・保守側固定）。**「版スタンプに記録」が §7.2 の14フィールド閉列挙と矛盾**（阻害#5）— S29 判断2 が同型の注記をスタンプから §7.5 へ移した先例の逆扱い |
+
+**通った質問と落ちた質問の分布は観点の機械性ではなく、直近バッチの作業の種類で割れている。** 通った6項目（A-Q1、B-Q1〜Q5）はいずれも**バッチが数値を独立に再検算しながら書き直した領域**（σ_pull/ε_mix の再導出・Δ_mix の率化・run_limit の再導出・較正注記の連鎖・§7.5 新設行の相互参照）である。落ちた8項目はいずれも**バッチが構造を新設した領域**（第3区分・述語・キー・チェックリスト分類・n_lev 展開・プール化）に阻害級の残欠がある。算術の書き直しは収束し始めたが、構造の新設は従来と同じ率で漏れる — §31.7-3 に一般化する。
+
+なお、**2走で判定が割れたのは両群とも Q6 の1問ずつで、割れの向きは逆**（A-Q6 は第1走 consistent→第2走 inconsistent、B-Q6 は第1走 inconsistent→第2走 consistent）。どちらの走も算術は同一の結論で、割れたのは「隣接する欠落・矛盾を質問の射程に含めるか」の読みである（§31.7-2）。
+
+### 31.6 指摘全文
+
+延べ213件。ID は KD（definition-sites）・KA（arithmetic）・KR（registry-format）・KX（adversarial）・KP（publication-targets）・KF1/KF2（重点質問）。重複あり（畳み込みは §31.4）。
+
+#### definition-sites（KD-01〜18）
+
+**KD-01（blocking）D判定器のper-FW適合率(FN/FP)** — C:\Users\kikuzawa\Documents\git\js-framework-ai-benchmark\docs\AOI-spec-0.6.md §4.5-d(L354)・§5.2-D(L481)・§7.5(L783)
+
+§4.5-dと§5.2-Dの2箇所が「per-framework rates published beside it (§7.5)」と明言するが、§7.5の「D judge FN / FP rates」行はpooled・タスク種別・Generationレベル別の内訳しか名指しで持たず、フレームワーク別の率を運ぶ行が存在しない。S28決定13が要求した公開量が§7.5側に実装されていない、方向2(参照先に定義なし)の欠落である。同行はremoval/replenishment countsは追加済みなので、この行だけが更新から漏れた形。
+
+処方: §7.5「D judge FN / FP rates」行に「per-framework(pooledの横に併記)」の一句を追加する。S29が行った『§7.5参照を実体化する』処置と同型の修正で足りる。§4.5-d・§5.2-D側の文言は変更不要。
+
+**KD-02（blocking）Kノット読取りの背後のper-cell中央値とn_K除外数** — AOI-spec-0.6.md §6.4 doc.openノット行(L628)・touched-fileノット行(L629)・§7.5(L763-798)
+
+doc.openトークン・ノット行は「a framework × cell below n_K greens contributes nothing and the exclusion count is published, and the per-cell medians are published beside the pooled cross-FW one (§7.5)」と述べ、touched-file行も同じ形成規則を参照するが、§7.5にはノット読取りのper-cell中央値・プール中央値・除外数を運ぶ行が一切ない(Effective context consumptionはC2のdoc.open総量のみ)。S30決定4(b)が約束した公開先が作られていない方向2の欠落で、S30が新設した3行(Catalog reproduction failures/Shipped-test edits/Gate evidence)に含め忘れられている。
+
+処方: §7.5に「K knot inputs」等の行を新設し、スライスでのFW×セル別green中央値、n_K未満で除外されたFW×セルの数、プールされたcross-FW中央値を名指しで運ばせる。両ノット行は行名の参照に変える。
+
+**KD-03（blocking）θ'_Dの次表現可能値への代入記録(プール縮小分岐)** — AOI-spec-0.6.md §4.5-d(L354)・§7.2版スタンプ(L735)・§2.3(L194)
+
+§4.5-dはθ'_Dがグリッドを外れた場合「the substitution is recorded with the version stamp beside the pool that produced it」とするが、§7.2はスタンプを14フィールドに限定列挙し、代入値やプールサイズを表現できるフィールドは存在しない。S29決定2はまさに同じ理由(「スタンプの14フィールドでは表現できない」)で§2.3の較正注記をスタンプから§7.5へ移しており、本箇所はその原則と正面から矛盾する。ルールの前提条件をスタンプが表現できない状態は§7.2自身が「読者が信用で受け取るしかない」と断じる欠陥である。
+
+処方: S29決定2と同じ処置を取り、代入の事実・代入後の実効値・その時のプールサイズを§7.5(D judge FN/FP rates行の横が自然)で公開する形に書き換える。あるいはスタンプに新フィールドを加えるなら§7.2の14フィールド列挙と§7.6の「all thirteen」の算術を同時に改訂する。どちらか一方に統一しないと2定義サイトの漂流になる。
+
+**KD-04（important）diff_id・slice_modelの「版スタンプに記名」と§7.6の`diff@v`条件** — AOI-spec-0.6.md §6.4 n_FW行(L595)・diff_id行(L596)・§7.6(L814)・§7.2(L735)
+
+diff_id行とslice_model(n_FW行内)は「named in the version stamp」と主張し、§7.6は誤り観測率の版間比較を「`diff@v` agrees」、Kの比較を「slice model agrees」に条件付けるが、§7.2の14フィールドにdiffフィールドもslice_modelフィールドも存在しない。registry@vが§6.4全体を包含するため間接的には運ばれるが、それはレジストリ全体の同一性というより粗い条件であり、§7.6が求めるフィールド単位の機械的判定はスタンプから実行できない——§7.2自身が「スタンプが表現できない前提条件のルールは信用で受け取るしかない」と述べる状態である。tokenizer_idだけはtokenizer@vが実在し整合している。
+
+処方: 両行の「named in the version stamp」を「§6.4の一部としてregistry@vに凍結」と書き換え、§7.6の2条件を「registry@vのdiff_id/slice_model項が一致すること」と表現し直すか、逆にスタンプにdiff@v・slice_model@vを追加して§7.2の列挙(14→16)と§7.6の「all thirteen」を連動改訂する。いずれにせよ表現可能性を1箇所に揃える。
+
+**KD-05（important）κ_Rの測定値公開(5消費手続のうち§7.5行は2つのみ)** — AOI-spec-0.6.md §6.4 κ_R行(L602)・§7.5 Classifier agreement行(L778)
+
+κ_R行は「The measured κ is published with the N it was measured on (§7.5)」と5消費手続(§5.2-RのR4/R5判定、§5.2-I実行時ルート、§4.5-dペア候補プール、§6.2の2分類器)全体について述べるが、§7.5の該当行「Classifier agreement」はborrowed/invented分類器とversion-mixing分類器の2つしか名指しで運ばない。R4/R5合意κ、実行時ルートのパネルプールκ、ペア候補プールκには公開行がなく、方向2の欠落。特に実行時ルートκは版全体でIの経路を落とす判定なのに測定値の公開先がない。
+
+処方: §7.5「Classifier agreement」行を「κ_Rの5消費手続すべての測定κとN」を運ぶ行に拡張するか、R per-stage行(R4/R5)とD judge行(ペアプール)とNorm coverage profile行(実行時ルート)に各κを追記する。κ_R行の一文はその行名を指すように直す。
+
+**KD-06（important）n_lev(トラップ行セル数)の§6.2への帰属** — AOI-spec-0.6.md §4.1(L309)・§7.6 F項(L808)・§6.2(L573)
+
+§4.1は「the cell counts of §6.1, §6.2, §7.5 and §7.6 are counts of levels」と主張し、§7.6のF項は「the FW-specific trap cells are n_lev (§4.1, §6.2)」と§6.2を出典に引くが、§6.2本文にはn_levという記号もトラップ行のセル数の言明も一切現れない(grepで§6.2内0件)。S28機械項目の「§6.2で使用」が実装されておらず、参照が空を指す方向2の欠落。§6.1・§7.1・§7.5・§7.6側は実在する。
+
+処方: §6.2の集約段落(「The same aggregation applies to B」の近傍)に「Fの母集団のうちトラップ行はn_levセル(§4.1)」の一文を加えるか、§7.6と§4.1の出典列挙から§6.2を外す。前者がS28決定の意図に合う。
+
+**KD-07（important）出荷テスト除外述語のimport-graph逆例外の適用範囲** — AOI-spec-0.6.md §2.2(L180-182)
+
+§2.2は出荷テストファイルを6つの読者(Kのtouch、Bのトークン数、Fの母集団、Tの分類器、Dの等価判定、R4/R5の範囲)から除外するが、「非テストモジュールがimportする出荷テストファイルは除外しない」の逆例外は「B, K's touch side or F」の3つしか名指ししない。実装をテストパスに隠しimportで参照する洗浄経路に対し、T・D・R4/R5がそのファイルを読むのか読まないのかが未定義になり、同一アーティファクトの同一ファイルが量ごとに別の集合になる。意図的な非対称(意味読者はトークンを数えない)だとしても、その旨がどこにも述べられていない。
+
+処方: 逆例外の一文に適用範囲を明示する:「非テストモジュールがimportするファイルはB・K・Fについて除外を解かれ、T・D・R4/R5については依然除外される(あるいは6者すべてで解かれる)」のいずれかを§2.2に書く。選んだ側の理由(意味判定はimportされた実装も読むべき/読まぬべき)を一文添える。
+
+**KD-08（important）θ_sat行に残る40走行プール推定量の比較算術** — AOI-spec-0.6.md §6.4 θ_sat行(L616)・§7.3(L743)
+
+S29決定5は推定量擁護論を§7.3へ移し行の(iv)を到達可能性数値に限定したはずだが、行は依然「40/40 bounds at 92.8 and five failures still clear at 75.5 … 34/40 bounds at 72.5」という40走行プール推定量との比較——§7.3が一字一句同じ数値(92.8は除く)で行う擁護論——を保持しており、同一算術が2サイトに生きている方向1の重複。この対は実際に一度同時漂流した(両サイトとも『6失敗が通る』誤りを持ちS30で両方修正された)実績があり、再発リスクが実証済み。
+
+処方: θ_sat行の当該文を「プール推定量との差は§7.3が示す」と行名参照に置換し、行には登録推定量(worse-variant 20走行)での86.1/78.4/71.7と10シード時74.1の到達可能性数値だけを残す。§7.3側は現状のまま所有サイトとする。
+
+**KD-09（important）ε_mix値の§11-5への数字再掲** — AOI-spec-0.6.md §11-5(L882)・§0.4チェックリスト(L62-68)
+
+§11-5は「the mixed-operation gap within ε_mix — 25 points, two and a half rank bands — … a framework 24 points under C2 … passes」とε_mixの登録値を数字で再掲し、さらに「2.5ランクバンド」でバンド境界にも結合した派生値を書くが、§11-5は§0.4の4チェックリストのいずれにも載っていない。ε_mix再登録(この行は既に5→25と一度動いた)またはバンド境界改訂で§11-5が黙って陳腐化する、§0.4が禁じる形の数字散在。
+
+処方: §11-5の数字を「ε_mix(§6.4)以内」と記号参照へ置換するか、値例示を残すなら§0.4の第4リスト(レジストリ値で動く箇所)にε_mix→§11-5を追加する。「two and a half rank bands」はバンド境界行にも依存するためどちらにせよ削るのが安全。
+
+**KD-10（important）§7.1のclamp-then-median実例に埋まる暫定Kノット数字** — AOI-spec-0.6.md §7.1(L663)・§6.4 doc.openノット行(L628)・§0.4チェックリスト
+
+§7.1の順序固定の実例は「x_cap = 20,000」と5,000/60,000/32,500/12,500/37.5の派生数字を書くが、このノットは設計上Stage 4でスライス中央値の2倍として読み直される値であり、数字の陳腐化が確定している。§0.4の再重み付けリストは§7.1について反例と名目対限界表しか挙げず、レジストリ値リストにもノット→§7.1実例の項がないため、どのチェックリストもこの実例に到達しない。
+
+処方: 実例を記号(x_cap、2x_cap/3等)で書き直すか、v0.6例示と明記した上で§0.4の第4リストに「Kノット改訂は§7.1のクランプ実例を動かす」を追加する。ノット行側は変更不要。
+
+**KD-11（important）§0.4第4チェックリスト(レジストリ値)の欠落項** — AOI-spec-0.6.md §0.4(L62, L68)・§8.1(L826-833)・§5.2-L(L405-413)
+
+第4リストはT_max/n_app・n_core_max/n_para/n_sub/n_FWの5パラメータのみで、h_min(§8.1の99.5と95=85/100/100の格子言明、§5.2-Lの分岐順序を動かす)、cap_boot/cap_core とバンド境界(§8.1の『cap_coreはAssistedに落ちる』と§6.1の回復上限を動かす)が載っていない。さらに第1リスト(再重み付け)が「§8.1のランクバンド表と§6.4のcap行」を含むが、バンド境界もcapも重みでは動かないレジストリ値であり、分類が誤っている。チェックリスト自体が§0.4の主要成果物なので、欠落はそのまま将来の无检查改訂経路になる。
+
+処方: 第4リストに「h_minは§8.1のL採点最大値と§5.2-Lの分岐表を動かす」「cap対とバンド境界は§8.1のcapped記述と§6.1の回復上限を動かす」を追記し、第1リストから§8.1バンド表・cap行の項を第4リストへ移す。h_min行が既に記録するS₅₀との対依存はそのままでよい。
+
+**KD-12（minor）特異度上限0.259の3サイト数字** — AOI-spec-0.6.md §5.2-I(L450)・§7.5 Norm coverage profile行(L789)・§7.6 I項(L807)・§0.4第3リスト(L66)
+
+1−0.05^(1/10)=0.259の数字が所有サイト§5.2-Iに加え§7.5と§7.6にも書かれているが、§0.4のタスク行列チェックリストは「§5.2-I's specificity bound」しか挙げないため、行列変更でnが動いた場合(§5.2-I自身が『hold-outでnが動けば再導出』と定める)に§7.5・§7.6の2コピーが取り残される。3サイトとも現在は一致しており矛盾ではないが、チェックリスト外の派生数字コピーは§0.4が自ら禁じる形。
+
+処方: §7.5・§7.6の0.259を「§5.2-Iが登録する上限」と記号的参照にするか、§0.4第3リストに「§7.5のNorm coverage profileと§7.6のI項の上限数字」を追記する。前者の方が§0.4の原則に合う。
+
+**KD-13（minor）§9-3の汚染指標(public/held-outスコア差)の§0.4表への未登録** — AOI-spec-0.6.md §9-3(L854)・§0.4表(L70-109)
+
+S30が§9-3に新設した読み(public変異の率−held-out変異の率をパラフレーズ分散と並べて読む汚染指標)は新しい定義済み量だが、§0.4の定義サイト表には§9-1・§9-2・§9-4・§9-6の行があるのに§9-3の行がない。方向2の軽度欠落で、新設量が表に載らないのは『量の列挙自体が量である』という§7.3の原則の§0.4版違反。
+
+処方: §0.4表に「Contamination indicator (public/held-out score gap) — §9-3」の行を追加する。§4.5-eが同条項に受入条件を建てているため、参照可能な行があると検証もしやすい。
+
+**KD-14（minor）N_ex超過分の違反例の公開先** — AOI-spec-0.6.md §5.2-I(L442)・§7.5
+
+S30決定7に基づき「Examples authored beyond the count are published as diagnostics」とあるが、公開先のサイト名がなく、§7.5にも超過例を運ぶ行がない。他のほぼ全ての公開約束が§7.5の行名か§2.4の公開集合に着地するのに対し、この一つだけ宙に浮いている。
+
+処方: §5.2-Iの当該文に「(§2.4の受入記録とともに)」か「(§7.5)」の着地先を明記し、§7.5を選ぶならNorm coverage profile行に超過例数を追記する。
+
+**KD-15（minor）§3.5が参照する2条件のdoc.open総量** — AOI-spec-0.6.md §3.5(L250)・§7.5 Effective context consumption行(L768)
+
+§3.5は片チャネル欠落の押下げ幅を「the doc.open totals published for the two conditions」で有界と述べるが、公開されるdoc.open総量は§7.5の「Effective context consumption … under C2」だけで、C-mix側(およびC1側)の総量を運ぶ行がない。トレース自体は公開されるため再導出は可能だが、名指しの公開行に依存する形で書かれた上界主張の着地先が存在しない。
+
+処方: §7.5のEffective context consumption行を「C2、およびC-mixが走る版ではC-mix(§3.5)」に広げるか、§3.5側を「公開トレースから導出可能なdoc.open総量」と言い換える。
+
+**KD-16（minor）§3.6分類の3クラス化と旧2クラス呼称の残存** — AOI-spec-0.6.md §0.4表(L78)・§9-4(L855)
+
+§3.6はcode/documentation/build-consumed documentationの3クラスを定義し§9-6も第3クラスへの移動を扱うが、§0.4表の行名と§9-4の凍結リストは依然「scaffold code / documentation classification」という2クラス時代の呼称のままで、第3クラスがどこにも名指しで凍結されていない。「the classification」が包含すると読めなくはないが、凍結リストの項目名と実際の規則の形が食い違う別名残存。
+
+処方: §0.4表と§9-4の該当句を「scaffold file classification (code / documentation / build-consumed documentation)」に改める。§9-6は既に3クラスを名指ししているので変更不要。
+
+**KD-17（minor）§7.4の「達成クラスタ数」の§7.5での別名公開** — AOI-spec-0.6.md §7.4(L759)・§7.5 Trap coverage行(L790)
+
+§7.4は「§7.5 publishes the achieved cluster count per framework」と述べるが、§7.5側は同じ量を「the trapped-norm count m」の名でTrap coverage行に運んでおり、「cluster count」の名では見つからない。同一量の別名一致であり実害は小さいが、本監査の別名探索でしか繋がらない参照。
+
+処方: §7.5のTrap coverage行のmに「(= §7.4の区間が載る클러スタ数)」の一句を添えるか、§7.4側を「trapped-norm count m (§7.5)」と書き換えて名前を揃える。
+
+**KD-18（minor）run_limit行の「C1(32k)」数字** — AOI-spec-0.6.md §6.4 run_limit行(L635)・τ_max/τ_cap行(L626)
+
+τ_maxは「§3.2の変更が両消費者に届くよう数字でなくパラメータとして登録」されたのに、run_limit行の訂正説明は「the C1(32k) push bundle」と帯上端を数字で書いている。JR-40は登録値からの計算を許すが、これは計算結果でなく他行の登録値の数字再掲であり、帯改訂時にこの行だけが取り残される。
+
+処方: 「C1(τ_max)」と記号表記に改める。導出中の『約62コール』はτ_maxから計算される値なのでそのままでよいが、帯改訂で動く旨は行が既に持つStage 4再導出条項が拾う。
+
+#### arithmetic A＋B（KA。KA-01〜12 が A＝合成・重み・到達可能域・新設主張、KA-13〜24 が B＝閾値と標本・配分・コスト）
+
+**KA-01（blocking）§4.1 選択キー1–4+接頭辞規則(全順序性・一意性主張)** — docs/AOI-spec-0.6.md §4.1 (行309–311)
+
+キー3・4はレベル列とノルムID列を別々にソートして比較するため、ノルム↔レベルの割当だけが異なる相異なる候補集合が4キー全てで同値になり得る。例: silent={A,B,C,D}が各々{L1,L2}を許しT_max=4のとき、{(A,1),(B,1),(C,1),(D,2)}と{(A,1),(B,1),(C,2),(D,1)}など4候補はキー1=2レベル、キー2=4ノルム、キー3=[1,1,1,2]、キー4=[A,B,C,D]で完全に一致する。よってS28が追加した「接頭辞規則が順序を全順序にし選択がwell-definedになる」は反証され、凍結されるtrap選択が再び著者裁量に落ちる(接頭辞規則は長さの異なる列しか救わない)。
+
+処方: (ノルムID, レベル)対をソートした列を辞書式比較する第5キーを追加する(またはキー3・4をその対列比較に置換する)。§4.1に反例を差し替えて記載し、§9-4で凍結される選択の決定性を回復する。再分類後の制約付き再選択も同じキーで走るため、そちらの一意性も同時に確認する。
+
+**KA-02（important）40·n_FW(D judge行のL2/L3保留側等価ペア数)** — docs/AOI-spec-0.6.md §7.5 D judge FN/FP行 (行783)
+
+保留側等価ペアはタスクあたり8(クラスあたり4)なので、Generation L2/L3の2タスクでは一FWあたり16、パネル合計は16·n_FW=80(レベル単位なら8·n_FW=40)にしかならず、記載の40·n_FW=200は実際の2.5倍。pair_holdout行の「10タスク合計でクラスあたり40/FW」との混同とみられる。結論(閾値がグリッドに乗る)自体は生き残る: 0.05×80=4、レベル単位0.05×40=2、θ'_D側も0.02×(5·2·n_FW)=1で整数。
+
+処方: 括弧内を「16·n_FW(レベルあたり8·n_FW)held-out equivalent pairs on L2/L3」に訂正する。クラス別に測るFN率の粒度(クラスあたり4·n_FWずつ)も一言添えると検算可能になる。
+
+**KA-03（important）touched-file x_floor=1の根拠(「0に固定すると90で頭打ち」)** — docs/AOI-spec-0.6.md §6.4 touched-file knots行 (行629)
+
+同じ行が直前で「shipped-test除外後は空のタッチ集合(0ファイル)でgreenに到達し得る」と根拠を書き換えたのに、「x_floor=0なら100は到達不能になり90が上限」という反実仮想文が残っている。x_floor=0なら空集合(x=0)は100に写像されるため、行自身が構成した事例においてこの文は算術的に偽であり、S30が導入した書き換えと同一行内で矛盾する。
+
+処方: 根拠を「空集合という稀な経路に頼らず、通常の1ファイル編集でも100に到達可能であることがx_floor=1の理由」と書き直し、cap-at-90の主張は「編集を要するタスクに限れば」と限定するか削除する。
+
+**KA-04（important）「n_lev=1は即座にe_cap違反」とセルのタスク数条項** — docs/AOI-spec-0.6.md §7.5 effective-weight表 (行784)
+
+同じ行が定義した「セルのuniform share=タスク数×一様タスクシェア」をtrap行に適用すると、n_lev=1でもn_trap≥2ならシェアは12.26以上・上限24.52以上になり、E=23.08+A分≈23.58は違反しない——違反が確定するのはn_trap=n_lev=1のときだけで、「an n_lev=1 condition」は不正確。さらに「Generation L1が2タスクで他のセルは1タスク」という条項の前提は、§4.1/§7.1が明示する「同一レベルの2つのtrapタスクがセル重みを分け合う」場合と矛盾する。
+
+処方: タスク数条項がtrap行の多タスクセルにも適用されることを明記し、直ちに違反するのはn_trap=n_lev=1の場合と訂正する。n_lev=1・n_trap≥2の扱い(シェアが倍増して違反しない)も一文で開示する。
+
+**KA-05（important）s_trap=15(式の出力13)とtrapブロック240/200/196/224のマージン方針** — docs/AOI-spec-0.6.md §6.4 s_trap行・T_max行 (行604, 620)、§10 (行868)
+
+規範とされる式⌈n_min/(0.2048·n_trap·n_para)⌉はn_trap=4で⌈12.2⌉=13を与えるが登録値は15(「with margin」)、一方n_trap=2/1/8のブロック200/196/224はマージンなしの式値25/49/7で計算されており、マージンが登録点にだけ存在する。素の式値では期待観測数は20.5/20.1とn_min=20ぎりぎりで、(iv)の「約8回に1回外す」はn_trap=T_maxのみ成立し、細い行では約45–50%外れる——「n_minを固定するためsが逆比例で上がる」という正当化が細い行で空洞化する。§10の520/516等のコスト数字はこのマージンなし値に依存している。
+
+処方: マージンを式自体に組み込む(係数か+2シード等)か、全n_trapでマージンなしに統一して(iv)の外れ確率をn_trapの関数として開示する。いずれの場合も§10のトラップブロックとコスト系列を選んだ方針で再計算する。
+
+**KA-06（minor）75/12(trap行非実行FWの自前基準、シェア6.25・cap12.50)** — docs/AOI-spec-0.6.md §7.5 effective-weight表 (行784)
+
+同じ段落が「分母は常にバージョンの16タスク——FW自身の分母は緩い側であり、per-FW分母は per-framework instrument になる」と最厳側を採った直後に、trap行非実行FWにだけ自前分母12を与える。分子75(R_effがどのセルにも載らない)は必然だが、75/16=4.69(cap9.38)の方が厳しい継続であり、分母12の選択は「One population needs its own basis」と宣言されるだけで最厳側原則との衝突が調停されていない。
+
+処方: 分母16を維持して75/16とするか、12を採る理由(実行タスク集合との整合)を最厳側原則の明示的例外として一文で正当化する。どちらにせよ6.25/12.50の数字は選択に追随させる。
+
+**KA-07（minor）σ_pull p1感度の「1グリッドステップ」(s≤0.044)** — docs/AOI-spec-0.6.md §6.4 σ_pull行 (行615)
+
+比のグリッド幅は(1/40)/p̂で、1/16=0.0625はp1=0.4に固有。p1=0.25では幅0.1であり、0.044はどちらのグリッドでも1ステップ未満(0.70ステップ)で、格子上で閉じるのはs=0のみ。「one grid step」は過大表現で、グリッド自体が計画仮定に依存することも読み取れない。
+
+処方: 「閉域はグリッド上でs=0の一点のみ(1ステップ未満)」に訂正し、ステップ幅がp1依存((1/40)/p1)であることを注記する。
+
+**KA-08（minor）「発火したゲートはcompositeを50点以上動かす」** — docs/AOI-spec-0.6.md §7.6 gates項 (行809)
+
+capは上書きであり移動量の上限は100−cap(cap_bootで80、cap_coreで50)、下限はゼロに近い——capの直上にいるFWは数点しか動かない。「moves a composite by 50 points or more」は一般命題としては偽。
+
+処方: 「最大でcap_coreなら50点、cap_bootなら80点動かし得る」等の上限表現に改める。
+
+**KA-09（minor）g_fire (iv)のtrapセル30 runsと最小ステップ1/450** — docs/AOI-spec-0.6.md §6.4 g_fire行 (行603)
+
+「各trapセルはn_para×s_trap=30」はn_lev=n_trapの場合のみで、§7.1が明示する2タスク同居セルは60 runsを持ち、最小ステップは1/(15×60)。偶数性(セル率が½に正確に乗る)は60でも保たれるので表現可能性の結論は生き残るが、行が挙げた反例修正(Gen L1の2タスク)と同型のケースを自行内で見落としている。
+
+処方: 「1タスクのtrapセルで30、同一レベルに2タスクが載るセルで60」と場合分けを追記し、最小ステップの数字も対応させる。
+
+**KA-10（minor）κ_R行の「最小登録プール≈70メッセージ」とN_ex×n_app下限** — docs/AOI-spec-0.6.md §6.4 κ_R行 (行602)
+
+消費者(2)の登録標本は「パネル全体の applicable core のメッセージ集合をプール」なので最小でも≈70·n_FW≈350であり、70は一FWの下限にすぎない(70でSEを見積もるのは保守側なので結論は保たれるが、粒度の記述が自行の登録と食い違う)。また「少なくともN_ex×n_app/FW」はすべての適用ノルムが判定可能なランタイムメッセージを発する前提であり、診断を発しないノルムはメッセージを供給しないため下限保証としては成立しない。
+
+処方: 「一FWあたりの下限≈70、登録プールはそのパネル合算」と粒度を訂正し、メッセージを発しないノルムはκ判定なしにルート不通過となる旨を一文添える。
+
+**KA-11（minor）「shipped数を超えてクラスあたり2ペア」のサープラス** — docs/AOI-spec-0.6.md §10 (行868)
+
+§6.4のM_eq行が登録するのはout-of-classクラスのみのサープラス(タスクあたりM_eq/2+2候補)で、in-classは正規化器の変換から構成され除去経路がなくサープラスを要しない。§10の「at least two per class per task」は両クラスに読め、登録と食い違う。
+
+処方: 「out-of-classにつきタスクあたり2候補」に揃える。
+
+**KA-12（minor）「AOI-core=100はすべてのscored axisが実測値を持つ」** — docs/AOI-spec-0.6.md §8.1 (行827)
+
+同節が2段落前に認める通り、天井ではI_coverage=1→silent_share=0でRはnot-measurable、R_effectiveは§5.3の連続性による0であり「measured value」ではない。demotionなしという主張は正しいが、字義通りにはR_effectiveについて成り立たず、同一セクション内で緊張がある。
+
+処方: 「demotionなしで達成される(R_effectiveは連続性による0として計上)」と限定を書き加える。
+
+**KA-13（important）σ_pull = 60%(片側95%上界)の閉域 s ≤ 0.320** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 σ_pull行(615行)/ §3.5(252行)
+
+行の(iv)は SE_rel を計画仮定 p=0.4 に固定した式(上界 = 0.4113 + 0.5888·s)で閉域 s ≤ 0.320(格子約5歩)を導くが、観測レートで SE を評価する通常のデルタ法実装では C-mix 腕の分散項が 0.4(1−s) で増大し、数値検算で s=0.25 の上界は 0.6062、s=0.32 では 0.6591 となり、実際の閉域は s ≲ 0.24(約4歩)に縮む。§3.5 の判定規則「pull-suppression の片側95%上界」はどちらの SE 規約で計算するかを登録しておらず、(iv) の到達可能域は s ∈ (0.24, 0.32] で自身の不等式の反対側に落ちる。この行自身が掲げる「閾値を導出式の丸めで書かない」規則の SE 評価点版の再発である。
+
+処方: SE の評価点規約(観測レートによるデルタ法か、計画レート固定式か)を σ_pull 行に登録する。観測レート版を採るなら閉域を s ≲ 0.24(約4歩)に再導出して (iv) を書き直す。計画固定式を採るならそれが真の95%上界でないことを p1 感度の段と同様に一文で開示する。
+
+**KA-14（important）σ_pull の腕サイズ 40/60(pilot FW の n_trap 依存)** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 σ_pull行(615行)/ §3.5(252行)/ §11-5(882行)
+
+チェックは版あたり1回、pilot FW の腕でのみ実行されるが、腕サイズは pilot FW 自身の n_trap の関数である: n_trap=2 では腕 20/50 で s=0 の上界 0.533、閉域 s ≤ 0.14 に縮み、n_trap=1 では腕 10/49 で s=0 の上界 0.699 > 60% となり閉域が空になる(数値検算済み)。行は p1 感度(0.25→s≤0.044、0.2→空)を登録しながら、同じ機構で分岐を空にする n_trap 感度を登録していない。この行は過去2回「空の閉じ分岐」で改訂されており、同型の欠陥が第三の経路で残っている。
+
+処方: n_trap 感度を p1 感度と並べて行に登録する(n_trap=3 で s≤0.25、2 で s≤0.14、1 で空、をそのまま書く)。あるいは §11-5 の pilot 枠を n_trap = T_max の FW に限定する条件を登録し、細い行の pilot ではチェックが Δ_mix のみで閉じる旨を §3.5 に追記する。
+
+**KA-15（important）e_cap のセル一様シェア(タスク数条項)と n_lev=1 breach 条件** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §7.5 effective-weight 表行(784行)
+
+「Generation L1 が行列で唯一の複数タスクセル」という条項は §4.1・§7.1 の「選択が同一レベルに2つのトラップタスクを置けばその2つがセル重みを分け合う」と矛盾する(n_trap > n_lev のトラップセルは複数タスクセルである)。その帰結として「n_lev=1 なら即 breach」も自身のシェア定義と食い違う: n_lev=1∧n_trap=2 ではセルのシェアが 2×6.13=12.26、上限 24.52 に対し E = 23.08+0.5 = 23.58 で breach しない。breach が weights だけで決まるのは実際には n_lev=1∧n_trap=1 の場合のみである。
+
+処方: タスク数条項を「Generation L1 とトラップセル(セル内タスク数 = そのレベルに置かれた選択ペア数)」に拡張する。breach 条件を n_lev=1∧n_trap=1 に書き直し、n_lev=1∧n_trap≥2 と n_lev=2 の各組合せを同じ算術で再検査して結果を行に載せる。§7.6 のトラップ行シェア記述も n_lev と n_trap の両方で読むことを一文で確認する。
+
+**KA-16（important）s_trap の criterion (ii) miss 率(n_trap < T_max)** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 s_trap行(620行)/ n_min行(601行)/ §10(868行)
+
+(iv) の「計画仮定どおりでも約8分の1で外す」(検算: 12.4%)は、式の 12.2 に margin を載せた登録値 15 の n_trap=T_max のみで成立する。細い行では §10 が裸の切上げ値(s=17/25/49)で費用計上しており、条件あたり期待観測は 20.9/20.5/20.1 対 n_min=20 で、正確二項計算の miss 率は n_trap=3 で 37.5%、2 で 41.3%、1 で 45.3% に達する。「n_min を固定して守る対価として s が上がる」という行の記述は、細い行では基準達成がほぼコイントスであることを隠している。
+
+処方: 式を「切上げ + T_max 時と同等の margin」(例: n_trap=2 で s=28、1 で s=54 程度、追加 12〜20 run)に改めるか、per-n_trap の miss 率(38〜45%)を (iv) に登録して merge fallback がその頻度で発火する旨を明示する。§10 の n_trap 別費用(200/196)も選んだ側に合わせて更新する。
+
+**KA-17（important）D judge の L2/L3 別グリッド「40 · n_FW 保留同値ペア」** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §7.5 D judge FN/FP 行(783行)
+
+「panel-pooled の per-level グリッドは閾値に十分(L2/L3 だけで 40·n_FW 保留同値ペア)」の数字は全10タスクプールのクラス別値(40/FW)の誤流用で、Generation L2/L3 は2タスクなので実際は 1FWあたり 16(クラス別 8)、panel-pooled で 80(クラス別 40)であり、主張の 200 は2.5〜5倍過大である。結論自体は正しい数でも生き残る(θ_D = 2/40 がクラス別 pooled で厳密に格子上、θ'_D は L2/L3 の非同値 50 ペアで 1/50 厳密)が、まさに本監査が対象とする「消費規則の集計粒度と違う粒度で数えた標本数」の誤りである。
+
+処方: 数字を 16·n_FW(クラス別 8·n_FW = 40 pooled)に訂正する。θ_D = 2/40、θ'_D = 1/50 が L2/L3 グリッド上でも厳密に表現可能であることをその数で書き直す。ついでに L1 側(2タスク、同じ 16·n_FW)の格子も併記して per-level 全行を検算可能にする。
+
+**KA-18（minor）κ_R 消費者(2)の最小プール「≈70 メッセージ」** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 κ_R行(602行)/ §5.2-I ルート表(453行)
+
+同じ行が消費者(2)の N_κ を「パネル全体の applicable core のメッセージ集合を pooled した全体」と登録しながら、判定分解能の議論では最小プールを「1FWの5規範フロアで ≈70 メッセージ」とする。pooled 登録の最小は N_ex × n_app × n_FW ≈ 350 で、κ の SE は約 0.04 となり、行の「0.06〜0.09」は per-FW 部分標本の数字である。結論(点推定で 0.7 と 0.5 を分離できる)は a fortiori 成立するが、行の最小プール記述が自身の登録と矛盾している。
+
+処方: 最小プールを pooled の ≈350(= N_ex × n_app × n_FW)に書き直し、SE 範囲を再計算する(≈0.04〜0.05)。70 という数字を残すなら「per-FW 公表値の分解能」とラベルを付け替える。
+
+**KA-19（minor）M_neq = 10 の「強制」主張** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 M_eq/M_neq行(613行)
+
+「θ'_D = 0.02 が保留数を50の倍数に要求し、故に M_neq は10の倍数で最小の10が強制される」は per-FW 格子(5·M_neq ≡ 0 mod 50)を要求した場合のみ成立する。conformance 判定は §5.2-D により panel-pooled のみで行われ(per-FW レートは公表されるが判定されない)、pooled 格子(25·M_neq ≡ 0 mod 50)だけなら M_neq = 2 で足りる。M_eq 側では「4でも足りるが8は標本購入」と正直に分離したのと非対称である。
+
+処方: 強制の根拠を「公表される per-FW レートも閾値格子上に置くという本行自身の要求」と明示するか、M_eq の 8 と同様に「pooled には 2 で足り、10 は per-FW 表現可能性の購入」と再分類する。
+
+**KA-20（minor）θ'_D pool-shrink の「直下の表現可能値で判定」分岐** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §4.5-d(354行)
+
+誤り数は整数なので、奇数プール(例: 9タスク、225ペア)で「FP率 ≤ 0.02」はもともと「誤り ≤ ⌊4.5⌋ = 4」を意味し、「直下の表現可能値 4/225 で判定」は判定を一切変えない空文である。version stamp への置換記録も no-op の記録になる。保守側という方向の主張は正しいが、分岐として登録する内容がない。
+
+処方: 分岐を「整数切り捨ての形式化であり、判定結果は『レート ≤ θ'_D』の直接適用と同一」と明記するか、stamp 記録を落として off-grid の注記のみ残す。θ_D 側の「あらゆるプールで表現可能」も同じ理由で実質的に無条件であることを一文添えると読者の検算が楽になる。
+
+**KA-21（minor）ε_mix の腕サイズ「約40ずつ」と Δ_mix の variant 非対称** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 ε_mix行(614行)/ §3.5(250-252行)
+
+C-mix 腕は常に推奨配分の 40 run(4タスク×1変種×10 seed)だが、比較腕(C2/C1(8k) の Generation)は floor で 40、推奨で 80 run であり、「独立に推定された約40 run ずつの差」は floor の場合のみ正確(推奨では半幅 19.0 点、保守方向)。また C-mix 腕は1変種、比較腕は2変種 pooled で、batch 3 が σ_pull に施した variant-matching が Δ_mix には適用も開示もされておらず、paraphrase 難度差が比較腕にだけ入る。数値上 ε_mix = 25 の到達可能性は両ケースで保たれる。
+
+処方: (iv) に比較腕の配分分岐(floor 40 / 推奨 80、半幅 22 / 19 点)を書く。Δ_mix の比較腕も同一変種に variant-match するか、しない理由と paraphrase 混入の方向を §3.5 に一文で開示する。
+
+**KA-22（minor）g_fire (iv) のトラップセル run 数「n_para × s_trap = 30」** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 g_fire行(603行)
+
+トラップセルの run 数はセル内タスク数×n_para×s_trap であり、30 はセル1タスク(n_lev = n_trap)の場合のみ。2規範が同一レベルに置かれればそのセルは 60 run になる。偶数性(n_para=2 起因)と最小ステップ 1/450 の結論はどの構成でも生き残るが、per-cell run 数の記述が §4.1 の許す n_lev < n_trap の場合を落としており、§7.5 で同根の誤り(唯一の複数タスクセル)と揃って現れている。
+
+処方: 「各トラップセルはセル内タスク数 × n_para × s_trap run(登録値では1タスクセルで 30)」と書き直す。偶数性の議論が n_para = 2 由来でタスク数に依らないことを一語添える。
+
+**KA-23（minor）トラップ行の run 予算シェア「roughly half」** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.1(552行)/ §6.2(573行)/ §7.1(707行)対 §10(868行)
+
+§10 は 43%(floor)/30%(推奨)、n_trap=1 で 38%/26% と登録し「セル重み付けする節は数字でなく理由を引く」と主張するが、§6.1・§6.2・§7.1 の3箇所は現に『roughly half the run budget』という数字的主張を書いており、推奨配分では 30% で「約半分」は成り立たない。§10 の自己開示とその3節の本文が食い違っている。
+
+処方: 3節の「roughly half」を「§10 の floor 構成で最大 43%」への名前参照か、数字を含まない「不釣り合いに大きい」等の表現に置換する。§0.4 の配分チェックリストにこの3箇所を載せて次の配分改訂で追随させる。
+
+**KA-24（minor）n_sub (iv) の「百超の green 到達 run」** — c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/docs/AOI-spec-0.6.md §6.4 n_sub行(636行)
+
+10% 基準の分解能主張は pilot の green 到達 run 数 k に対し 1/k であり、「Generation と Repair のセルが両配分で優に百超を供給」は floor では総 run 180(Generation 160 + Repair 20)のうち 55% 超が green に到達するという未登録の green 率仮定に依存する。他行の (iv) が配分のみから到達可能性を導くのに対し、この行だけ結果(green 率)に条件付きの主張を無条件の形で書いている。低 P の pilot FW では基準が 1 ポイント未満に解像しない可能性が残る。
+
+処方: 主張を「green 到達 run 数 k に対し分解能 1/k、k > 100 は green 率 >55%(floor)/>28%(推奨)を要する」と条件付きで書き直す。または N_stall・N_idle と同様に、分解能が足りない場合の枝(値を保守側に丸めて §7.5 に注記)を行に名指しで足す。
+
+#### registry-format A＋B（KR。KR-01〜15 が行1〜25、KR-16〜27 が行26〜49）
+
+**KR-01（blocking）M_eq / M_neq (行25, line 613)** — M_eq / M_neq (pairs per task)
+
+決定則セルが別行の登録値を数字で再掲している: "four itself would do it (2 held out per class per task, a per-framework twenty per class over the ten-task pool, on which 0.05 = 1/20 sits exactly)" および "θ'_D = 0.02 needs the held-out count in multiples of 50, hence M_neq in multiples of 10, of which 10 is the least"。0.05 と 0.02 は直上の θ_D / θ'_D 行の登録値であり、適用裁定が禁じる「別の行の登録値を数字として再掲」の現存事例。§0.4 は N_idle / run_limit / n_sub の同型の循環を「discharged」と宣言しており、その宣言と矛盾する(基準 c)。なお pair_holdout 行(行23)は同じ論点を "That both judge thresholds land exactly on those grids ... is the θ_D row's (iv)" とシンボルで書き分けており、この行だけが違反
+
+処方: 0.05 / 0.02 の数字を θ_D / θ'_D のシンボル参照に置換する(例: "on which θ_D sits exactly as 1/20" → "on which θ_D sits exactly on the grid (its row)"、"θ'_D = 0.02 needs ..." → "θ'_D needs the held-out count in multiples the θ'_D row states, hence M_neq in multiples of 10")。θ_D 側が動いた場合にこの行が黙って stale になる経路を断つ
+
+**KR-02（important）F transfer function (行3, line 591)** — F transfer function
+
+決定則の制約文 "subject to the constraint that the highest-scoring FW of the first panel still falls at or below F_max" が二重に不正確。(1) F_max(5点)以下に収まるのは FW ではなくその控除額であり、被制約量が省略されている。(2) 束縛するのは合成スコア最高の FW ではなく合算マクロ率最大の FW — 同じ行が直後に "φ is the largest slope satisfying it, F_max / (top rate) in the conflict case" と書いており、"highest-scoring" は "top rate" と別の対象を指し得る。登録された決定則の中核制約が曖昧(基準 e 相当の決定則欠陥)
+
+処方: "subject to the constraint that the deduction of the FW with the highest summed macro rate of the first panel still falls at or below F_max" のように、被制約量(控除額)と最大化対象(合算マクロ率)を明示する
+
+**KR-03（important）slice_model (行7, line 595)** — n_FW / n_model (panel size) and slice_model
+
+値セル "slice_model = the panel model at the median capability level" は登録値 n_model = 2 のもとで一意に定まらない — 2 要素に中央値要素は存在せず、タイブレークも「capability level」を判定する手続き・データ源も未登録。バージョン全体の定数(2つの K ノットと excluded@v)を決めるモデルの指名がこの行の登録理由なのに、指名規則自体が登録割当(n_model = 2)で評価不能。(iv) 型の点検(登録値のもとで定義が成立するか)がこの指名に適用されていない
+
+処方: 偶数 n_model のタイブレークを登録する(例: "the panel model at the median capability level, the lower of the two at n_model = 2")か、capability 順位の決定手続きと合わせて slice_model を直接名指しで凍結する
+
+**KR-04（important）slice_model (行7, line 595)** — n_FW / n_model (panel size) and slice_model
+
+"slice_model = the panel model at the median capability level, named in the version stamp" — §7.2 のスタンプは 14 フィールドを normative に列挙し("The version stamp carries fourteen fields")、slice_model を指名するフィールドは存在しない。{model set} はパネル全モデルを並べるだけでどれがスライスモデルかを表現できない。§7.2 自身が "A rule whose precondition the stamp cannot express is a rule a reader has to take on trust" と述べ、§2.3 は同種の注記をスタンプが表現できないことを理由に §7.5 送りにしている。行の参照先(スタンプ)が参照内容を含まない — 「分岐参照が当該分岐を含まない節を指名する」型の欠陥のスタンプ版
+
+処方: §7.2 のスタンプに slice-model フィールドを追加して 15 フィールドに改める(§7.6 の K 比較条件が機械的に適用可能になる)か、行の文言を "carried in registry@v" に改めて §7.6 の K 条件も registry@v 経由に書き直す
+
+**KR-05（important）diff_id (行8, line 596)** — diff_id (the differ that decides §4.4's localization predicate)
+
+値セル "a fixed line differ with rename and move detection, whitespace-sensitive, named in the version stamp" と (iv) "two versions sharing `diff@v` localize the same edits, which §7.6 conditions the cross-version comparability of the error observation rate on" が参照する `diff@v` は、§7.2 が normative に列挙する 14 フィールドのどれでもない(§7.6 の該当箇条も同じ実在しないフィールドを参照)。バッチ1新設行であり、スタンプ側の更新が伴っていない。参照先がフィールドを含まない
+
+処方: §7.2 のスタンプ列挙に diff@v を追加する(合わせて §7.6 の「all thirteen of them」の計数を更新)か、diff_id 行と §7.6 を registry@v 経由の条件に書き直す
+
+**KR-06（important）κ_R (行14, line 602)** — κ_R (blinded double-judgment agreement)
+
+点推定採用の根拠 "every failure branch here is a version-level demotion or an unsettled route — a destructive consequence the design takes on measured disagreement, not on sampling noise" が、同じ行が列挙した 5 分岐のうち 2 つで偽。消費者(1) §5.2-R の分岐は事前コミットされたステージ統合(R4+R5→R45)であり降格でも route 未確定でもなく、消費者(4) §6.2 は "Failure demotes nothing — F and B are not axes" "that leniency is the right direction for a penalty" と明記する診断化で「destructive」の逆。消費節の分岐内容の誤記述(基準 a/b)であり、点推定という登録判断の根拠文が事実に反する
+
+処方: 文言を「破壊的分岐(§4.5-d の版全体降格、§5.2-I・§5.2-T の route 未確定)を持つ消費者がある」に弱め、§5.2-R の統合と §6.2 の診断化がより軽い分岐であることを認めた上で点推定の論証を立て直す
+
+**KR-07（important）e_cap (行20, line 608)** — e_cap (per-cell effective-weight bound)
+
+"What a breach does — and the one case, the trap row, where it is reported rather than acted on — is §7.5's" — 「報告のみで作動しない」ケースを 1 件(trap row)と数えるが、§7.5 は "The Generation-cell breach above is in that class too" と Generation セル分岐を同じクラスに置き、同じ表の view-weights 行(行49)も "§7.5's trap-row and Generation-cell branches, are reported there and never trigger this rule" と 2 件を挙げる。最新バッチ編集行でありながら、消費節の分岐構造に対して stale な計数(基準 a/b)。皮肉にも同じ行の (iv) 自身が "§7.5's Generation-cell branch shows the certification false" と当該分岐に言及している
+
+処方: "the one case, the trap row" を "the per-framework cases — §7.5's trap-row and Generation-cell branches — where it is reported rather than acted on" に改め、view-weights 行および §7.5 と計数を一致させる
+
+**KR-08（important）n_para (行21, line 609)** — n_para (paraphrase variants per task)
+
+"Raising it multiplies the run count and relaxes every one of those thresholds proportionally" — 直前に列挙した 5 量のうち θ_sat について偽。θ_sat の登録推定量は「worse variant の 20 走に対する片側 95% Clopper-Pearson 下界」(θ_sat 行・§7.3・§10-1 のcarve-outは変種あたり20シード)であり、n_para を上げても変種内標本は 20 のままで閾値到達性は緩まない — worse-of-n_para 変種の下界はむしろ確率的に厳しくなる。worse-variant 推定量導入前(40 走プール読み時代)の記述の残骸で、θ_sat 行が明示的に退けた読みをこの行が再主張している(基準 b: 他節/他行が所有する推定量と矛盾)
+
+処方: θ_sat をこの文の適用対象から外す — 例: "relaxes the n_K / n_T / n_D floors and s_trap proportionally; θ_sat's per-variant sample is set by §10-1's carve-out and does not move with n_para"
+
+**KR-09（minor）g_fire (行15, line 603)** — g_fire (gate firing threshold)
+
+(iv) が "the core gate takes 15 cells, the boot gate 13 with the Comprehension cells removed (§6.1), and both fall to 15 − (T_max − n_lev) and 13 − (T_max − n_lev) as the trap row thins, to 11 and 9 where it does not run at all" とゲート母集団を詳述するが、同じ行が一句前に "the populations, the renormalization and the caps are all §6.1's, which this row names rather than restates" と約束している。§0.4 が h_min の旧欠陥として挙げた「再掲しないと約束した一句後に再掲」の同型(基準 b)。1/2 の表現可能性の証明には各セルの走行数が偶数であること(n_para = 2 から構造的に従う)で足り、ゲート別のセル数遷移の書き下しは §6.1 の母集団規則の再掲に踏み込んでいる
+
+処方: (iv) を「n_para = 2 により全セルの走行数が偶数で、どのゲート母集団でも一様平均は 1/2 に正確に到達できる;最小刻みは満杯 trap 行で 1/(15×30) ≈ 0.0022」まで縮め、母集団の構成・遷移は §6.1 の名指しに留める
+
+**KR-10（minor）n_FW / n_model (行7, line 595)** — n_FW / n_model (panel size) and slice_model
+
+"Registered because six other rows are functions of it" に対し、消費者列挙は "The consumers are d_min's resolution, ρ_red's Fisher standard error, the two K knot rows and the pooled sample of §4.5-d's conformance test" の 5 行(d_min、ρ_red、K ノット2行、§4.5-d 標本)で、§4.5-d 標本を pair_holdout と θ_D の 2 行に数えない限り 6 にならない(その読みは本文に書かれていない)。さらに κ_R 行も "at least 80 · n_FW across the panel" と n_FW を読むが列挙にない。計数と列挙の不一致(この仕様が §0.4 で自ら禁じる「count と list の drift」)
+
+処方: 列挙を行単位に書き直して計数と一致させる(d_min / ρ_red / doc.open ノット / touched-file ノット / pair_holdout / θ_D で 6、κ_R を加えるなら 7 に計数を更新)
+
+**KR-11（minor）κ_R (行14, line 602)** — κ_R (blinded double-judgment agreement)
+
+"the ≈70-message minimum of consumer (2) at one framework's five-norm floor" — 「five-norm floor」は n_app 行の登録値 5 の語形での再掲。≈70 は N_ex × n_app の導出値として裁定上許容されるが、"five" は別行の登録値そのものであり、n_app が動けばこの句は黙って stale になる(禁止則の文言は「数字 (digit)」だが、防ごうとしている drift は同一)
+
+処方: "at one framework's n_app-norm floor (≈ N_ex × n_app = 70 messages)" のようにシンボルで書き、導出値のみ数字で残す
+
+**KR-12（minor）M_eq / M_neq (行25, line 613)** — M_eq / M_neq (pairs per task)
+
+(iii) の欠落: 登録カウント(exact な M_eq / M_neq)をタスクが供給できなくなったときに発火する分岐(§4.5-d の replenish / "a task that cannot be replenished is not used" / κ_R 未達時の out-of-class 級 not-measurable 分岐)を、どの節が持つかこの行は指名していない。冒頭の "out-of-class equivalent pairs mandatory (§4.5-d)" ほか §4.5-d への引用はあるが、閾値未達時の分岐指名としては書かれていない(基準 e)。同表の非構造行は N_ex("falls to §5.2-I's defective-core-example one")のように分岐名を明示している
+
+処方: 決定則セルに一句追加: "the branch a task that cannot supply the counts falls to — replenishment, exclusion, or the unsettled out-of-class class — is §4.5-d's"
+
+**KR-13（minor）cap_boot / cap_core (行1, line 589)** — cap_boot / cap_core (gate caps, §6.1)
+
+校正元 "Stage 4 single-FW pilot; cross-FW order check at Stage 5" のうち Stage 4 単一FWパイロット側に、20 / 50 という値を決定・確認する統計も決定則も書かれていない。Stage 5 の順序チェックは §6.1 の回復規則に接続されているが、Stage 4 側は空の委任に近く、§6.4 前文が禁じる「naming a source that cannot supply the statistic」(供給する統計が規定されていない源の指名)に抵触し得る(基準 e)
+
+処方: Stage 4 パイロットが読む統計と判定(例: パイロットの非ゲートセル分布に対しキャップが通常難度帯に食い込まないことの確認)を一文で登録するか、校正元を "fixed now; cross-FW order check at Stage 5" に改める
+
+**KR-14（minor）s_floor (行22, line 610)** — s_floor (minimum S_C1 for a task to enter the P_L1* pool)
+
+校正元 "Stage 4 single-FW pilot, on the observed S_C1 distribution over the L1 generation tasks" を消費する決定則が行内にない。Sizing は割当由来の粒度論証("it moves in steps of 2.5 points, s_floor sits on that grid, and 2.5/20 is the eighth" — 算術自体は再導出で正しい)のみで完結しており、観測 S_C1 分布が 20 という値をどう動かす・確認するのかの規則が欠落(基準 e)。N_stall / N_idle が分布に 10% 基準を接続しているのと対照的
+
+処方: 観測分布に対する判定規則(例: 分布の下裾が 20 を下回る割合が一定超なら次版の改定候補として記録)を登録するか、校正元を "fixed now (granularity); confirmed at Stage 4" に改める
+
+**KR-15（minor）(監査カバレッジ注記 — 違反ではない)** — rows 1–25 walk (lines 589–613)
+
+パート A の網羅確認: 表のデータ行は正確に 49(lines 589–637)。行 1–25 を順に走査し、上記以外の行 — 2 (rank band boundaries), 4 (B transfer), 5 (F_max), 6 (B_max), 9 (tokenizer_id), 10 (N_stall), 11 (N_idle), 12 (N_ex), 13 (n_min), 16 (T_max), 17 (s_base), 18 (τ_mix), 19 (n_core_max), 23 (pair_holdout), 24 (θ_D/θ'_D) — は 4 項目に適合。免除行 τ_mix(18)・n_para(21)は正しく (iv) 非携行、範囲内の非免除 23 行はすべて (iv) 携行。範囲内の数値検算はすべて一致: N_ex の二項算術 (0.8^14=0.0440, 0.05^(1/14)=0.807, 0.05^(1/5)=0.549)、行1のバンド算術(cap_boot=20∈[0,40), cap_core=50∈[40,60)、双方 <60、旧主張の誤差 10 点)、g_fire の 1/450≈0.0022、T_max の 240/200/196/224、n_min の「約 1/8」(期待 24.6, SD 4.4)、s_floor の 2.5 点格子と 1/8、pair_holdout/θ_D/M_eq の 40/50 格子。指名された分岐は指名節にすべて実在(N_stall/N_idle→§2.3 line 194、N_ex→§5.2-I、n_min→§5.2-R、s_floor→§7.3、θ_D→§5.2-D、cap 回復→§6.1 line 564、e_cap→§7.5)し、行が内容を抱えて空洞化した消費節は範囲内に無し。範囲内に (iv) の算術誤りは無し(θ_sat・a_uniq・σ_pull の Clopper-Pearson 検算対象行は 26–49 でパート B の範囲)。発見件数は予算 40 未満であり、あふれた違反行はない
+
+処方: 対応不要(パート B が行 26–49 を同じ手順で走査すること)
+
+**KR-16（blocking）n_sub の (iv) 到達可能性算術** — n_sub (maximum submissions per run, §2.2)
+
+(iv) が「the single-FW pilot's Generation and Repair cells supply well over a hundred green-reaching runs at either allocation of §10-1, so the criterion is expressible to better than a percentage point」と主張するが、再導出すると偽。提出回数分布を形成できるのは複数回提出が可能な C2 走行のみ(§2.2 が C0/C1 を index 1 までの one-shot と規定、§4.2 で Repair は C2 のみ、Generation は C0/C1/C2)。床配分では Generation C2 = 4 task × n_para × s_base = 40 走行、Repair C2 = 20 走行で合計 60 走行にすぎず、green 到達分はさらにその部分集合。よって「well over a hundred green-reaching runs」は床配分で成立せず、分解能は良くても 1/60 ≈ 1.7 ポイントで「better than a percentage point」も偽。推奨配分でも 120 走行が上限で green 率 85% 超を仮定しない限り 100 に届かない。
+
+処方: (iv) を C2 のみの green 到達標本で再計算し、床配分での実際の分解能(≈1.7 ポイント以上)を正直に記載するか、標本に含める cell(Migration・Modification・trap の C2/C3 など)を明示的に広げて算術を作り直す。
+
+**KR-17（important）p₁ = 0.4(s_trap 行の登録済みプランニング仮定)** — σ_pull (pull-suppression rate)
+
+(iv) が「At the p₁ = 0.4 firing rate the s_trap row registers as its planning assumption, the delta-method standard error of the ratio is ρ̂ · √(0.6/(40 × 0.4) + 0.6/(60 × 0.4))」と、他行(s_trap)が登録する p₁ = 0.4 を数字のまま繰り返し記載(0.6 = 1−p₁ も 2 箇所)。適用裁定は「他行の登録値を数字で再記載すること」を禁止しており、N_idle 行が示す規律(The figures are named and not repeated)にも反する。s_trap のプランニング仮定を再較正するとこの行の (iv) 全体が黙って陳腐化する。なお「the 60 variant-matched trap runs」は §3.5 も同じ導出数 60 を持つ重複でもある。
+
+処方: p₁ を記号のまま参照し(例: at the p₁ the s_trap row registers)、導出結果の数値(0.2500 ρ̂ 等)のみを記載する。60 走行は §3.5 が腕を固定する旨の参照に置き換える。
+
+**KR-18（important）40 走行プール推定量の比較算術(92.8 / 75.5 / 72.5)** — θ_sat (L1 saturation threshold)
+
+行は「the estimator, the sample it is computed on and the side of the interval are §7.3's, and this row names them rather than holding them」と宣言した直後に、「The same figures do not hold of a 40-run pooled estimator, where 40/40 bounds at 92.8 and five failures still clear the threshold at 75.5 — … 34/40 bounds at 72.5」と §7.3 所有の推定量比較を展開する。§7.3 自身が同一の算術(35/40 bounds at 75.5 and 34/40 at 72.5)を既に保持しており、同じ導出数値が二箇所に立つのは §0.4 が禁じるドリフトの形そのもの(数値は両所とも検証の結果正しいが、改訂時に片方だけ動く)。
+
+処方: この行には worse-variant 推定量での到達可能性(20/20=86.1、19/20=78.4、18/20=71.7)のみを残し、プール推定量との差異は §7.3 を名指しする参照に置き換える。
+
+**KR-19（important）分岐内容の括弧書き 1 箇所** — n_D (min green runs per condition for D)
+
+「A C0 side that misses the floor is the expected case rather than the anomaly, §5.2-D's exclude-and-renormalize absorbs it (D estimated on C2 alone, annotated)」の括弧内が、床を割ったときに軸へ何が起きるかという §5.2-D 所有の分岐内容の記述になっている。§5.2-D は同内容(excluded from the scored estimate and annotated / if exactly one qualifies, the axis is that one, annotated)を自ら保持しており、§0.4 の「A row that explains what happens to a cell, a view or an axis when a floor is missed has taken over a consuming section's rule」に該当。
+
+処方: 括弧書き「(D estimated on C2 alone, annotated)」を削除し、分岐は §5.2-D の名指しのみとする。
+
+**KR-20（important）n_FW = 5(n_FW/n_model 行の登録値、2 箇所)** — d_min / d_near
+
+(iv) が「At n_FW = 5 the sample standard deviation has 4 degrees of freedom」「at n_FW = 5, exclusion takes an observed ŝ below 5/2.37 = 2.11 points」と、n_FW / n_model 行が登録する値 5 を数字のまま 2 回記載。適用裁定が禁じる「他行の登録値の数字による再記載」に該当し、同表内の ρ_red 行は同じ依存を「at the registered panel size」と記号的に処理して規範形を示している。パネル変更時にこの行の数字が黙って陳腐化する。
+
+処方: 「at the registered n_FW」と書き換え、導出結果(4 自由度、2.37 ŝ、2.11 ポイント)のみ数値で残す。χ² 値(0.711)・区間係数(0.60 ŝ–2.87 ŝ)自体は検証の結果正しい。
+
+**KR-21（minor）別パネルでの要求の記載欠落 1 件** — d_min / d_near
+
+n_FW / n_model 行(行 7)の (iv) は「both rows state what a different panel would require」と主張するが、この行には別パネルサイズでの要求を述べる箇所が存在しない(ρ_red 行は n_panel = 8 / 18 の数値を実際に持つ)。行 7 の相互参照がこの行では満たされておらず、パネル変更時にこの行を再点検する導線が欠ける。
+
+処方: この行に別パネルでの帰結を一句追加する(例: n_FW が変われば自由度と χ² 係数が変わり排除閾値 2.11 が動く旨)か、行 7 の「both rows」の主張を ρ_red のみに修正する。
+
+**KR-22（minor）§6.3 所有の百分位棄却論の再記述** — `doc.open` token knots x_floor / x_cap
+
+「A one-time reading frozen as an absolute count is not the percentile function §6.3 rejects: what that argument refuses is a knot that remains a per-panel percentile and re-imports each panel's 1/n_FW step noise forever」が、§6.3 所有の論拠の内容を書き下している。同表の B transfer 行は同じ依存を「An absolute anchor rather than a percentile function, for the reason §6.3 states — and at §6.3's stated price」と名指しのみで処理しており、規範形と不整合。四項目(値・導出・分岐節名・算術)のいずれでもない設計弁明が行に残っている。
+
+処方: 「for the reason §6.3 states」の名指し形に短縮し、論拠の内容(1/n_FW ステップノイズ等)は §6.3 に委ねる。
+
+**KR-23（minor）§7.1 のクランプ挙動の記述 1 箇所** — touched-file knots x_floor / x_cap
+
+「a task whose feature is itself tests (§4.1 puts "adding tests" in L3) can go green on excluded edits alone and present an empty union, which the clamp then reads at the floor and scores 100」が、空 union を x_floor に切り上げて 100 と採点するという §7.1 所有の bounded-linear マップ(クランプ)の挙動内容を、当該節を名指しせずに記述している(この文で名指しされているのは §2.2 と §4.1 のみ)。
+
+処方: 「which §7.1's map reads at the floor」のように所有節を名指しするか、挙動記述を削って x_floor = 1 の選定理由(100 の到達可能性)のみを残す。
+
+**KR-24（minor）§7.2 の rescale 係数式 (w_I + w_R)/w_I** — n_app (min applicable core norms for I to be scored)
+
+「(w_I + w_R)/n_app is post-rescale, while … §7.2 multiplies the pair by (w_I + w_R)/w_I」と、§0.4 の表が §7.2 に帰属させる norm-handling rescale の係数式を書き下している。同表の F_max 行は同じ依存を「the factors … are §7.2's, and this row names them rather than writing the expression out — writing it out was this row holding a consuming section's rule」と自ら是正済みであり、この行はその基準に反する(記号式なので数字の陳腐化はしないが、rescale 規則自体の改訂で式が陳腐化する)。
+
+処方: 係数式を「§7.2 の rescale 係数」と名指しに置き換え、下端の閉形式は post-rescale である旨と §7.2 参照で表すか、閉形式の帰属を §7.2/§7.5 側に移す。
+
+**KR-25（minor）区間の側の重複記載(値セル 2 行)** — ε_mix / σ_pull(値セル)
+
+ε_mix の値セル「25 points, on the two-sided 95% interval for |Δ_mix| (§3.5)」、σ_pull の値セル「60%, on the one-sided 95% upper bound (§3.5)」は、§3.5 の決定規則が自ら保持する区間の側(the two-sided 95% interval … and the one-sided 95% upper bound)の再記載。監査項目 (b) が明示する「interval side」の重複であり、同表の ρ_red 行は「(the side and level of the interval the decision reads are §11-8's)」と側を消費節に返す規範形を示し、§0.4 も ρ_red の one-sided reading を §11-8 へ移したと記す。サイト名 (§3.5) 付き再掲のため許容再掲(recall)とも読めるが、ρ_red の処理と非対称。
+
+処方: ρ_red 行の形に揃え「(the side of the interval the decision reads is §3.5's)」とするか、意図的な再掲であることを §0.4 の許容再掲として明示する。
+
+**KR-26（minor）§2.3 のステップ単位定義の詳細再記述** — run_limit (resource ceiling)
+
+(iv) 冒頭の「§2.3's step unit counts every agent tool invocation — the productive calls that emit their own events and the residual reads the `agent.step` event exists to record alike」は、§0.4 が §2.3 に帰属させる単位の定義内容(§2.3: one agent step being one tool invocation the agent makes …)のかなり詳細な再記述。サイトは名指しされており §2.3 側も空でないため許容再掲の範囲内とも読めるが、emitter 区分まで書き下すのは再掲としては過剰で、§2.3 の単位改訂時にこの行が古い区分を保持し得る。
+
+処方: 「§2.3's step unit — every agent tool invocation — の下で」程度の名指し+最小限の想起に短縮し、productive / residual の区分説明は削る。
+
+**KR-27（minor）検証完了報告(違反なしの確認事項)** — 行 26–49 全体
+
+依頼された横断検査の結果報告: (1) 分岐参照の実在 — 対象 24 行が (iii) で名指しする全節(§3.5 の fallback と not-decidable/not-applicable、§7.3 の三分岐と多数決規則、§5.2-D/-I/-K/-L/-R/-T、§5.3 の二分岐、§7.1、§7.5 の view-weight 失敗分岐、§11-8 の sign-aware 分岐、§11-9 の非発火三状態、§2.2/§2.3)に分岐内容が実在し、行が抱え込んで消費節が空になっている例は無い。(2) Clopper-Pearson 数値検証 — θ_sat 行(20/20=86.09, 19/20=78.39, 18/20=71.74, 40/40=92.78, 35/40=75.50, 34/40=72.53, 10/10=74.11, 95 には n≥59)、a_uniq 行(18/20→0.717、369/400→0.8968 で 0.90 未達、370/400→0.8997 で未達、最小クリアは 371/400→0.9025)は全て正確。ρ_red の Fisher 算術(0.39/0.94/0.83/0.86/0.76)、σ_pull の delta 法(0.2500 ρ̂、0.4113+0.5888s、閉域 0.320、p₁=0.25 で 0.582/0.044、p₁=0.2 で 0.672・空分岐、20% には約 200 走行)、ε_mix(SE 0.112、22 ポイント、0.013/0.987、閉域 3 ポイント、770 走行)、s_trap(24.6 観測、SD 4.4、約 1/8)、d_min(χ²=0.711、2.37ŝ、0.60–2.87ŝ、2.11)、S₅₀/h_min の 5/3 グリッドと 1.25/3 も再導出で一致。(iv) の算術誤りは n_sub の 1 件のみ。(3) (iv) の欠落は無し — 免除 3 行(τ_max/τ_cap と 2 つの K knot 行)は正しく (iv) を持たず、非免除 21 行は全て (iv) を持つ。件数は 40 件の予算内に収まっており、割愛した違反行は無い。
+
+処方: 対応不要(確認記録)。
+
+#### adversarial 1回目＋2回目（KX。KX-01〜30 が1回目、KX-31〜53 が2回目＝再走・上限30）
+
+**KX-01（blocking）罠選択の辞書式順序(キー1–4+接頭辞規則)** — docs/AOI-spec-0.6.md §4.1(行309–311)
+
+接頭辞規則を足しても順序は全順序にならない。同じノルム集合・同じレベル多重集合で対応付けだけが異なる候補(例:A・BともにL1とL2を許容するとき {(A,L1),(B,L2)} と {(A,L2),(B,L1)})は、被覆レベル数・ノルム数・整列レベル列・整列ノルムID列の4キーすべてで一致しタイが残る。凍結される選択がタスク作成者の裁量に落ちるという、キーが排除すると自称する状態がそのまま再現する。
+
+処方: 第5キーとして「(ノルムID,レベル)ペアの整列列の辞書式比較」を登録し、ペアリング自体を比較対象にする。「順序を全にする」という§4.1の主張を第5キー込みで書き直す。§0.4のタスク行列チェックリストへの波及(pair_holdout等の(iv))も確認する。
+
+**KX-02（blocking）build-consumed documentation と R1 帰属の逆転** — §3.6・§3.1・§5.2-R・§13-7
+
+§3.1が罠セルで足場文書を除去する理由は「ノルムを書き残したFWが書かなかったFWより低く採点される逆転」の防止だが、build-consumed documentation は全条件でツリーに残り、作業ツリー読取りとして自由に読める。沈黙ノルムの記述がそこにあると、エージェントはクエリなしで正しく適用し R1失敗→連鎖失敗となり、除去が閉じたはずの逆転がこの第三クラス経由で再開する。§3.6の「開示で払い、スコアでは払わない」という主張は罠行については偽で(Rで払う)、§13-7もτ=0の残余しか記録していない。
+
+処方: 凍結時に build-consumed ファイルへ罠対象ノルムの記述が含まれないことを機械照合する(C-mix文書集合の既存検査と同型)。含まれる場合は当該ノルムをその版の罠対象から外すか、逆転の向きを§7.6のR項に記録する。少なくとも§13-7にR側の逆転を明記し、§3.6の「開示でのみ払う」文言を修正する。
+
+**KX-03（blocking）σ_pull の腕サイズ(60/40走)** — §3.5・§6.4 σ_pull行・s_trap行
+
+C2腕=n_trap×s_trap=60走は n_trap=T_max の場合のみで、s_trap は登録式で逆比例に増えるため n_trap=2 で50走、n_trap=1 で49走、C-mix側罠腕も40走から20/10走に縮む。(iv)の SE_rel=0.2500、閉域 s≤0.320、p1感度の全数値が部分行では成立しない。部分行への分岐は「行が全く走らない」場合の not-applicable しか登録されておらず、到達可能な状態で登録算術が誤る。
+
+処方: σ_pull行の(iv)を腕サイズを n_trap の関数として書き直し、n_trap=1..4 の各点の閉域を登録する。閉域が空になる範囲ではパイロットFWの行が細い場合の第三状態(not-decidable相当)を§3.5に登録する。§0.4第4チェックリストに s_trap→σ_pull の依存を追加する。
+
+**KX-04（blocking）N_idle カウンタのリセット規則** — §2.3・§6.4 run_limit行
+
+「N_idle歩以内に提出なし」のトリガーは提出でリセットされると明記されるが、ヒント注入後にリセットされるかが未定義。リセットされないなら初回検出以降は条件が恒真となり3段が即時連続注入されて梯子が崩壊し、リセットされるなら1提出間隔は最大3×N_idle+梯子露出後の無限区間になる。run_limitの(iv)は「提出間はn_sub×N_idle以内」というどちらとも一致しない算術で310コールを導出している。
+
+処方: §2.3に「hint.given は無提出区間のカウンタをリセットする」ことを明記する。run_limit行の(iv)を確定後の正しい上界(n_sub×N_idle+3段分+露出後区間)で再導出する。N_stall の連続提出カウンタも注入時の扱いを同時に固定する。
+
+**KX-05（important）C-mix 下の梯子発火とクエリ計測窓** — §2.3・§3.5
+
+§2.3はC0/C1(発火せず)とC2/C3(発火)のみを定め、C-mixとC-obsでの梯子の可否が未定義。pull-suppression率はC-mixとC2のretrieval.query発火率の比だが、C2側では梯子ステップ1(文書入口の提示)がクエリを誘発しうるのにC-mix側の体制が不明で、両腕が同一体制である保証がない。さらにどちらの腕の発火率も unhinted phase に限定されておらず、注入後のクエリが比を汚染する。
+
+処方: §2.3にC-mix(およびC-obs)での梯子方針を明記し、両腕を同一体制に揃える。§3.5の発火率をR1と同じ「unhinted phase 内の retrieval.query」に限定する。σ_pull行の(iv)をその窓の走数で再確認する。
+
+**KX-06（important）ε_mix の(iv)腕形状とΔ_mixの変種不整合** — §6.4 ε_mix行・§3.5
+
+「約40走ずつの2率の差」はC-mix腕の形状(4課題×1変種×10種)を比較腕に読み込んだもので、σ_pull行が自行について明示的に訂正した同型の誤りが残っている(C2/C1(8k)腕は推奨で4課題×2変種×10種=80走)。さらにΔ_mixは1変種の率と2変種プール率の比較で、C-mixがどちらの変種を走るかも未登録。σ_pull側で行った変種マッチングがGeneration側に及んでいない。
+
+処方: (iv)を実際の腕サイズ(40対80)で再導出し、半幅と閾値25の関係を確認する。C-mixが走る変種を登録し、Δ_mixの比較腕を同一変種に限定するか、変種混合の向きと大きさを開示する。
+
+**KX-07（important）Δ_mix の保守性主張(C1押し下げの向き)** — §3.5(行250)
+
+「押し下げられたC1は最大値を過大にしないので|Δ_mix|を偽に小さくできない」は、C-mixが最大値を下回る分岐で逆向きになる。Δ_mix<0のとき、C1の押し下げはmaxを下げ、|Δ_mix|を縮めて検査を偽に閉じさせる。§5.2-Lが「文書が悪化させる」場合を明示的に想定する以上、この分岐は空でない。
+
+処方: 主張を「Δ_mix≥0の分岐でのみ保守的、負の分岐では逆向きで doc.open 総量により大きさを限定して開示」に書き直す。あるいは負の分岐ではC2のみを比較腕とする片側規則を登録する。
+
+**KX-08（important）cap_core 回復規則の上界と半開バンド** — §6.1・§6.4 cap行・§8.1
+
+回復規則の上界「第2最下バンドの上端」=60は、半開バンド[40,60)の外であり第3最下バンド[60,70)の要素。cap_coreを60へ引き上げると「両capは第3最下バンドの底より下」という(iv)と「第3バンド以上のcapは破局capでない」という§6.1自身の議論の両方に矛盾する。境界値の帰属が半開性で反転する編集起因のバグ。
+
+処方: 上界を「第2最下バンドの上端未満(strictly below)」と明記するか、合成値グリッド上の最大到達値で上界を登録する。cap行の(iv)に半開性の注記を加える。
+
+**KX-09（important）shipped-test 除外の import-graph 解除条項の射程** — §2.2(行182)
+
+非テストモジュールが import する shipped test ファイルは B・Kのtouch・F からのみ除外解除され、Tのversion-mixing分類・Dの等価判定・R4/R5の範囲では除外されたまま。実装をテストパスに置いて import する経路は、トークンとAPI捏造では価格付けされるが、旧API混在(T)・規範の誤適用/過適用(R4/R5)・等価クラス操作(D)には不可視。§2.2自身が除外を6消費者に広げた直後に、解除側だけ3消費者に絞る非対称を作っている。
+
+処方: import-graph 条項を6消費者すべてに揃える(importされるshippedテストファイルはT・D・R4/R5の読取りにも含める)。非対称を残すなら理由を明記し、§7.5のShipped-test edits行にimportされたテストファイル数を追加する。
+
+**KX-10（important）エージェント作成テストファイルの完全除外** — §2.2・§7.5 Shipped-test edits行
+
+除外述語は「shippedランナーが実行しcoreランナーが実行しないファイル」を含むため、エージェントが新規作成したテスト実行ファイルはF・B・K・T・D・R4/R5すべてから除外される。捏造APIや冗長トークンを新規テストファイルへ振り向ける経路をどの節も価格付けせず、新設の§7.5行は既存shippedファイルへの gen.edit のみを公表するため診断にも映らない。
+
+処方: §7.5の当該行に「新規作成されたテスト実行対象ファイルの数とトークン量」を追加する。新規テストファイル中の invented API 率を診断として別掲する。除外がL3の「テスト追加」報酬と両立する範囲を§2.2に一文で限定する。
+
+**KX-11（important）版レベルプール化κ・プール化判定の外部性** — §5.2-I runtime route・§5.2-D・§4.5-d
+
+κと判定をパネル全体でプールした結果、1FWの診断文言(または特異なイディオムのペア群)が版全体のruntime路を未確定にし、あるいはDを全FW一斉降格させうる。静的路中心でGeneration greensの少ないFWにとって自損は小さく、runtime路依存のライバルのIや全FWのDを道連れにする非対称な損得が生じるが、どの節も価格付け・防御しない(per-FW率の公表のみ)。
+
+処方: プール化κ失敗時に、寄与最大のFWの集合を除いた再計算を診断として公表し、失敗の集中を可視化する。§7.6のIとDの注記に「失敗は版一様だが原因は非一様でありうる」を追記する。除外つき再判定は次版の改定候補として記録する。
+
+**KX-12（important）doc.openトークンknotの空入力fallback** — §6.4 doc.openノット行・§12・§0.4
+
+x_capはスライスの「セルごとgreen中央値(n_K未満は除外)」のクロスFW中央値の2倍だが、床配分(セル10走、n_K=5は50%green率要求)で全FW×セルが除外されて入力が空になる状態が排除されていない。空ならKに点尺度が生じず、d_min検査もKの文脈側で計算不能になるが、行にfallbackがない。しかも§0.4はこの行を「閾値を外しようがない」として(iii)(iv)免除5行に数えており、免除理由がデータ由来knotには成り立たない。
+
+処方: 「寄与するFW×セルが一定数未満ならknotは登録された既定値に落ちる」分岐を行に登録する。§0.4の免除列挙からこの行を外すか免除理由を書き直す。除外カウントの公表は分岐の代わりにならないことを明記する。
+
+**KX-13（important）床配分維持の根拠(特異度標本)** — §7.1(行680)・§10-1
+
+全ペア除外セルが床配分を維持する根拠として「その参照実装は§5.2-Iの特異度標本に残る」を挙げるが、特異度標本は10のコード生成課題でComprehensionを明示除外している。同段落自身が「このケースはComprehensionで現実的」と名指しするため、名指しされた当のケースで根拠の半分が偽。§10-1にも同じ文言が複製されている。
+
+処方: Comprehensionについては根拠をcore gate(§6.1)のみに縮める。特異度標本への言及を「コード生成課題のセルの場合」に限定する。§10-1の対応文も同時に修正する。
+
+**KX-14（important）mode凍結不能時のFWの帰結** — §3.6(行266)・§12
+
+共同除去がビルドかcore実行を壊すと「modeは凍結できず版に記録する」とあるが、そのFWがどうなるか(not measurable か、パネル除外か、旧mode継続か)が未定義。§5.2-Aの「計測不能」列挙のような受け皿がない。相互依存する文書ファイルを持つ足場を出荷すれば、FW側が計測から離脱できる経路にもなる。
+
+処方: 凍結不能FWは§5.2-Aのハーネス不能と同じ「ランキング外・not measurable」と明記する。あるいは全文書ファイルをbuild-consumed扱いにして凍結を成立させる保守分岐を登録する。§12のStage 4順序にこの帰結を反映する。
+
+**KX-15（important）N_ex 厳密化と余剰例の非代替** — §5.2-I・§6.4 N_ex行
+
+N_exが「ちょうど」になり余剰例が診断限定となった結果、1例の欠陥が修理不能なら、有効な余剰例が存在してもノルムは版から全FW一様に除外される。§4.5-dのペア集合には補充が登録されているのに、違反例には同型の補充路がなく、欠陥1例で|applicable|が全FWで動く不釣り合いが生じる。
+
+処方: 「欠陥例はStage 2/3作成済みの余剰から補充し、補充後の集合をconformance標本とする」分岐をN_ex行と§5.2-Iに登録する(§4.5-dと同じ制約)。補充数は§7.5に公表する。
+
+**KX-16（important）再選択(空きスロット充填)のargmax手続き** — §4.1(行311)・§5.2-I
+
+空きスロットの再充填は「残候補に対する同じ辞書式規則」とあるが、規則は完全な候補集合へのargmaxとして定義されており、固定ペア制約下のスロット充填にどう適用するか(キーを追加分に適用するか固定分との和集合に適用するか)が未定義。複数スロットが同時に空くと二つの読みは異なる選択を返しうる。§5.2-Iの単調性上界はこの手続きの決定性に依存する。
+
+処方: 「固定ペアを含むという制約下で、和集合に対する同じ辞書式argmaxを取る」と明記する。単調性議論がこの読みに依存することを§5.2-Iに注記する。
+
+**KX-17（minor）K文脈側縮退の残存文** — §5.2-K(行435)
+
+「縮退はタスクと各scaffoldの出荷物の両方の事実」と改定した直後に、旧文「Whether that happens is a fact about the tasks, not about the specification」が残り同一段落内で矛盾する。doc.openがFW出荷文書を数える改定(§2.2)前の前提の残骸。
+
+処方: 旧文を削除するか「tasks and scaffolds」に揃える。d_min判定への委譲はそのまま維持できる。
+
+**KX-18（minor）rename検出の類似度閾値** — §4.4・§6.4 diff_id行
+
+リネーム+大規模編集のファイルは、differの類似度閾値次第で「span追跡」と「削除+追加(全injection局所化)」の間で判定が反転し、Vの誤り観測率という採点対象を動かす。この閾値はdiff_idという道具名の内部にあり、§0.2-4の「全数値定数の登録」に対して未登録。
+
+処方: diff_id行にrename検出の類似度閾値と主要オプションを数値で登録する。§7.5のLocalization over-count行に「rename追跡/削除+追加として読まれたファイル数」を追加する。
+
+**KX-19（minor）削除型injectionの端点span** — §4.4(行341)
+
+削除型のspanは「除去箇所を挟む生存2行のペア」だが、ファイル先頭・末尾での削除には片側の生存行が存在せず未定義。生存行自体への変更(挿入でなく編集)が交差に数えられるかも読みが割れる。
+
+処方: 端点は「存在する側の1行またはファイル境界」と定義を補う。「ペアのいずれかの行に触れるhunkは交差」と明記し、過大計上はformatting-only診断で覆う。
+
+**KX-20（minor）n_min行の単位記述(R1プールの欠落)** — §6.4 n_min行・§5.2-R
+
+行は「単位は§5.2-R基準(ii)=C2とC3別々」と述べるが、§5.2-RはR1だけプール標本で基準(ii)を満たすと明示しており、行の再述はR1の例外を含まず不正確。行が消費節の規則を誤って再述する状態は§0.4が禁じる形そのもの。
+
+処方: 行に「R1はプール(§5.2-R)」の一句を加えるか、単位を「§5.2-Rの定める単位」と名指しのみに縮める。
+
+**KX-21（minor）§4.5-d冒頭のpooled記述** — §4.5-d(行354前半)
+
+節前半の「judgeの合否はheld-out側でpooled across tasksで決める」からパネルのFW横断プールが脱落しており、同節後半とθ_D行が確立した「タスクとパネル両方でプール」と節内で食い違う。batch 1の変更が節内最初の言及に届いていない。
+
+処方: 「pooled across tasks and across the panel's frameworks」に揃える。
+
+**KX-22（minor）e_cap分母の版一様宣言とper-FW分岐** — §7.5 効果重み表
+
+「分母は版のフル行列16でFW自身の値は決して使わない」と宣言した直後に、罠行が走らないFWだけ75点/12課題(上限12.50)というFW自身の基底を登録し、宣言と分岐が文面上矛盾する。また部分行(n_lev=1..3)のFWは16基底に留まるため、§5.3の分岐を跨ぐ瞬間に上限が12.26→12.50へ不連続に緩む。
+
+処方: 宣言を「例外は§5.3で罠行が走らない集団のみ」と明示的に限定する。部分行FWは16基底である旨を一文で確認し、この不連続を§7.5の不連続診断の対象に加える。
+
+**KX-23（minor）e_capの「重みのみ違反」クラスの空性** — §6.4 view-weights行・§7.5
+
+Stage 4重み改定のトリガーを「重みだけでサイズが決まる違反」に限定したが、Dは常にgreen数プール、R_effectiveは常にn_lev依存なので、DまたはRを載せるセルのshareはすべて結果依存になる。残る「重みのみ」のセル(V/K/T/Aのみ)は上限に遠く、fallback「重みを改定して満たすまで」は事実上発火不能で規範は開示専用になるが、行はそれを述べない。
+
+処方: view-weights行に「登録値ではこのクラスの違反は構成上ほぼ生じない」と注記しfallbackの空性を開示する。Dのプール規則のセル一様化を次版候補として§13に記録する。
+
+**KX-24（minor）κ_R候補プールの下限(80対100)** — §6.4 κ_R行・M_eq行・§10
+
+M_eq行と§10は候補最小をタスクあたりM_eq/2+2=10(FWあたり100)と登録するが、κ_R行は「少なくともFWあたり80」と出荷数を下限に書いており、行自身が訂正したと述べる「出荷数の取り違え」の弱い形が残る。
+
+処方: κ_R行の下限を100(=10×10)に更新し、M_eq行の余剰登録を名指しする。
+
+**KX-25（minor）S₅₀行のτ₅₀グリッド主張** — §6.4 S₅₀行
+
+「τ₅₀が読まれる予算では0.42ポイントに分解能が上がる」とあるが、carve-outが細かくするのはτ_max点のみで、τ₅₀は0→8k→32kの補間で読まれ多くの場合8k以下の区間(分解能5/3)で決まる。主張はτ₅₀がτ_max付近で決まる場合にしか成り立たない。
+
+処方: 「τ_max点においては」と限定するか、補間が読む2グリッド点の分解能(5/3と0.42)を併記する。
+
+**KX-26（minor）再現検定の確率性によるI+R同時損失** — §5.2-I・§7.5 Catalog reproduction failures行
+
+境界感度(s≈0.95)の確率的経路はStage 4再実行で約51%の確率でall-flagを落とし、surfaced→silent再分類→I低下かつ罠行に入らずtrapped_shareゼロ代入(R増えず)という、検定の確率性だけで生じる片務的損失になる。「稀」の定量化はあるが、この同時損失が常にFWに不利な向きであることと大きさはどこにも開示されていない。
+
+処方: §7.5の当該行に、再分類が合成値に与えた向きと大きさ(I側・R側)を併記する。境界路への確認再試行を次版改定候補として§13に記録する。
+
+**KX-27（minor）σ_pull検査の閉可能性と作為誘因** — §3.5・§6.4 σ_pull行・§11-5
+
+検査の閉可能性はパイロットFWの罠行のR1発火率(p1)に依存し、p1は罠プロンプトの作文(検索誘発性)とパイロットFW選定というインデックス側の選択で動く。σ_pull行はp1感度を登録したが、検査を閉じられる方向にこの2選択が働く誘因はどの節も価格付けしない。
+
+処方: パイロットFWの選定基準を§11-5または§12に登録する。罠プロンプトの検索誘発性が§9-6の反例路の対象であることを注記する。
+
+**KX-28（minor）悪い方変種選択後のCP被覆** — §7.3・§6.4 θ_sat行
+
+判定は観測上悪い方の変種20走にCP下限を取るが、2変種から観測最小を選んでから95%片側限界を計算する操作は、選択効果によりその変種の母率に対する被覆が名目95%を下回る。プール率の下限としては保守だが、行と節は選択された変種の母率の95%下限として扱い、選択を価格付けしていない。
+
+処方: 「プール率に対する保守的下限」としてのみ主張し、選択変種の母率に関する被覆主張を落とす。あるいは各変種97.5%片側(Bonferroni)の選択肢を注記する。
+
+**KX-29（minor）§6.1 cap表の構造破壊** — §6.1(行556–562)
+
+cap表の2行の間にComprehension boot gateの段落が挟まり、ヘッダなしの1行表を含む2つの断片に分断されている。編集で段落が表中に挿入された痕跡であり、機械可読な表として壊れている。
+
+処方: 段落を表の外へ移し、cap表をヘッダ付きの2行表1つに戻す。
+
+**KX-30（minor）§0.4第4チェックリストの欠落依存** — §0.4(行68)
+
+登録値変更のチェックリスト(第4リスト)は5パラメータを列挙するが、s_trap/n_min→σ_pullの腕サイズ(60走)、N_ex→κ_R行のメッセージ集合最小(N_ex×n_app)とsens_min行の(iv)という、今回のbatchが自ら作った依存が載っていない。リストは「その種の改定が作業すべきチェックリスト」を自認するため、欠落はそのまま将来のstale経路になる。
+
+処方: s_trap・n_min・N_exの3項目を第4リストに追加し、それぞれの被影響行を名指しする。
+
+**KX-31（blocking）罠選択の辞書式順序(キー3–4)** — §4.1 選択規則
+
+接頭辞規則は不等長列のみを解決した。等長で異なる候補が全4キー同値になり得る(A・Bが共にL1・L2を許容する場合、{(A,L1),(B,L2)}と{(A,L2),(B,L1)}はレベル列[1,2]・規範ID列[A,B]が完全一致)。選択は依然として全順序でなくwell-definedでない。
+
+処方: 第5キー((norm,level)ペア列そのものの辞書式比較など)を§4.1に追加登録し、順序が全順序であることを示す。
+
+**KX-32（blocking）build-consumed文書×R1帰属** — §3.6 / §3.1 / §5.2-R
+
+§5.2-Rは「罠セルではコーパスが規範への唯一の経路」を前提とするが、build-consumed文書は罠セルでも樹に残る。沈黙規範をそこに記述したFWはエージェントがクエリなしで規範を適用してR1失敗に帰属され、§3.1の除去が防ぐはずの逆転(規範を書いたFWが書かないFWより低評価)が第三分類経由で再侵入する。
+
+処方: §5.2-Rの前提文にbuild-consumed残余を明記し、罠対象規範がbuild-consumedファイルに記述される場合の帰属規則(注記・不採点等)を登録。§13-7にこの波及を追記。
+
+**KX-33（blocking）gates.boot(run終了時ビルド)** — §6.1 / §2.2
+
+未提出・abort運転のワーキングツリーは編集途中で通常ビルド不能であり、run終了時ビルドはそれをboot失敗と読む。難所セルで未提出率がg_fireを超えるとcap_boot(20)が「未完了」に発火し、旧規則のcap_core(50)より厳しい破滅キャップが通常難度に転化する — §6.1自身が禁じる転化。
+
+処方: 未提出runのboot判定を最終提出時点のツリーか初期ツリーに限定する分岐を登録するか、未提出runはcore gateのみで評価すると明記。
+
+**KX-34（important）run_limit≈310導出とはしご枯渇** — §6.4 run_limit行 / §2.3
+
+導出「n_sub×N_idle+n_sub」は各提出間隔がN_idleで有界と仮定するが、§2.3の新しい枯渇終端規則により第3段以降の間隔は無限定でrun_limitのみが上限。またヒント注入後にN_idleカウンタがリセットされるかの起点定義がなく、310という数自体が導出できない。
+
+処方: §2.3にトリガ間隔の起点(提出・注入でリセット)を定義し、(iv)を「枯渇後の伸長はマージンが吸収する」形で再導出。
+
+**KX-35（important）θ'_D下方代替の記録先** — §4.5-d
+
+プール縮小時の閾値代替を「version stampに記録」とするが、§7.2のスタンプは14フィールドを列挙しており閾値代替を表現できない。batch2がまさに同じ理由で§2.3のはしご注記をスタンプから§7.5へ移した欠陥を、batch3-5が再導入した。
+
+処方: 記録先を§7.5の診断(D judge行の隣)に変更し、スタンプへの言及を削除。
+
+**KX-36（important）Δ_mixの変種不一致・腕サイズ** — §3.5 / §6.4 ε_mix行
+
+σ_pullはvariant-matchedに修正されたがΔ_mixは未対応: C-mix腕は1変種40run、比較腕C2/C1は2変種プール(推奨80run)で、変種難度差がΔ_mixに混入する。ε_mix(iv)の「約40runずつ」も比較腕の実配分と不一致で登録算術が陳腐。
+
+処方: 比較腕もC-mixと同一変種に限定するか、変種混合を開示し(iv)を実腕サイズで再導出。
+
+**KX-37（important）runtime経路κのパネルプール** — §5.2-I 経路表 / §6.4 κ_R行
+
+版レベルプール化は「自FWが経路を落とす」誘因を除去せず増幅する: 静的執行中心のFWは自診断文言を劣化させてもほぼ無損失で、runtime依存の競合のI被覆を版全体で落とせる(サボタージュ・レバー)。またサンプル下限N_ex×n_appは全適用規範がruntimeメッセージを発する前提で、静的中心パネルではκのSE弁護(0.06–0.09)が成り立たない。
+
+処方: FW別メッセージ寄与を層別公表し、単一FW寄与の除去でκが閾値を跨ぐ場合の分岐を登録。SE弁護を実メッセージ数の関数で書き直す。
+
+**KX-38（important）N_ex超過例の標本選択** — §5.2-I / §6.4 N_ex行
+
+exactly化により「超過分は診断」となったが、有効例がN_exを超えるときどの14例が適合標本になるかの選択規則が未登録。選択次第でall-flag判定(=surfaced/silent、ひいては罠行とI)が動く自由度を、exactly規則自身が作った。
+
+処方: 標本選択を決定的規則(著作順・例ID順等)で登録し§9-4で凍結。M_eqの候補余剰登録と同じ扱いにする。
+
+**KX-39（important）罠タスクの妥当性ホールドアウト** — §5.2-I カタログ受入 / §4.1
+
+参照実装が挙動テストに落ちたタスクは「全FW一律に版から除外」だが、罠タスクは単一FW専用でこの一律条項は何も名指さない。空いたスロットの扱い(制約付き再選択は再分類時のみ登録)、規範の状態(選択済みだが未測定のxⱼ)が未定義。
+
+処方: 罠タスク無効化を再分類と同じ制約付き再選択+untrapped-silent(0代入)に落とす分岐を§4.1/§5.3に登録。
+
+**KX-40（important）はしご較正注記と版間比較** — §2.3 / §7.5 / §7.6
+
+「提出トリガ不信頼」「早期発火」の注記はハーネス挙動(A・Rの母集団形成)を変えるのに§7.5診断のみに置かれ、§7.6の版間比較規則はスタンプ一致だけを機械的に読む。スタンプ全13フィールド同一でもはしご構成が異なる2版が「比較可能」と判定される。
+
+処方: §7.6のA・Rおよび複合値の版間条件に、両版の較正注記の一致を追加。
+
+**KX-41（important）θ'_D奇数プール代替の退化** — §4.5-d
+
+プール1(25ペア)では0.02未満の表現可能値が0しかなく零エラー閾値に退化 — プール化が回避するために存在する状態そのもの。「not used」・一律ホールドアウト分岐でプールが縮む下限は未登録。
+
+処方: プール下限を登録し、下回った場合は§5.2-Dの計器分岐(版デモーション)に接続する。
+
+**KX-42（important）shipped-test述語第3節** — §2.2
+
+「shippedテストランナーが実行しcoreランナーが実行しないファイル」はrun内でエージェントが作為可能: テストグロブに合致する新規ファイルに実装を置き、非テストモジュールから未importのエントリにすればB・K接触・Fから除外される。§7.5のShipped-test edits行は既存shippedファイルへの編集しか捕捉しない。
+
+処方: 第3節をタスク凍結時のランナー実行集合に固定し、run内で新たに実行対象となったファイルの件数・トークン量を同行で公表。
+
+**KX-43（important）Kノット中央値の空分岐** — §6.4 doc.openノット行
+
+スライスで全FW×セルがn_K未満だとクロスFW中央値が形成できず、ノット未定義→K視点尺度が存在せず→d_min検定不能。行は部分的除外(除外数公表)しか扱っておらず、供給ゼロの分岐がない。
+
+処方: 供給ゼロ時の分岐(暫定ノット・K文脈側の版内注記等)を登録する。
+
+**KX-44（important）σ_pullチェックの未登録自由度** — §3.5 / §6.4 σ_pull行 / §11-5
+
+(a)C-mixが走らせる変種の選択規則が未登録で両腕を動かす。(b)パイロットFWのスロット選定も未登録で、罠行なしFWを選べば版のσ_pull検定は空になる。(c)(iv)の40/60腕はn_trap=T_max前提で、パイロットのn_trap<4なら導出が再び陳腐化する — 同行が2度修正した欠陥の再演。
+
+処方: 変種選定基準とパイロットFW選定基準を登録し、(iv)をn_trapの関数として書く。
+
+**KX-45（minor）cap回復上限60と半開バンド** — §6.1 / §6.4 capペア行
+
+引上げ上限「第2下位バンドの上端」=60だが、バンドは半開でcap=60は第3下位[60,70)に落ちる。根拠(第3下位以上は破滅キャップでない)が禁じる値を上限の文言自体が許している。
+
+処方: 上限を「第2下位バンド内の最大値(60未満、厳密不等号)」と明記。
+
+**KX-46（minor）削除型注入のスパン** — §4.4
+
+「除去元の両側の生存行の組」はファイル先頭・末尾での削除(片側に生存行がない)で未定義。
+
+処方: 片側欠落時は存在する側の行またはファイル境界をスパンとする規則を追記。
+
+**KX-47（minor）C-mix文書集合の検証時点** — §3.5 / §12
+
+「罠対象規範を含まない」機械検証はStage 3凍結時だが、Stage 4入口の再分類・再選択で新たに罠化した規範が凍結済み集合に含まれ得る。フォールバック(全FW常設)時に検証対象がパネル全FWの和集合になるかも未記載。
+
+処方: Stage 4入口の再選択後に再検証する分岐と、フォールバック時の和集合検証を登録。
+
+**KX-48（minor）d_nearの「共通値」統計量** — §6.4 d_min/d_near行 / §7.1
+
+分散が非零のとき「common value」がどの統計量(クロスFW平均か中央値か)かが未定義のままd_near判定(上端から10点以内)を行う。
+
+処方: クロスFW中央値等に固定して行に登録。
+
+**KX-49（minor）EOR分母の再述** — §2.2 / §5.2-V
+
+batch3-10は分母を§5.2-Vに一本化したが、§2.2は依然「§4.4の注入数で、ハーネスが開始前に固定」と内容を再述し出典も§4.4を指す — 「どちらも分母を再述しない」宣言と矛盾する三重定義の残滓。
+
+処方: §2.2の当該文を§5.2-Vへの名前参照に置換。
+
+**KX-50（minor）θ_sat除外のStage 5パネル判定** — §7.3 / §6.4 θ_sat行
+
+過半数除外は採点対象パネル自身のデータでStage 5に決まり、§7.1がパネル基準除外に対して挙げる反対理由(各FWが判定の持ち分を持つ)がそのまま当てはまるのに、§7.1はθ_satを先例として引用するだけで緊張を精査していない。診断限定ゆえ実害は小さい。
+
+処方: §7.3にパネル判定である旨と§7.1の反対理由の及ぶ範囲を開示。
+
+**KX-51（minor）σ_pull行の「1/16グリッド」** — §6.4 σ_pull行
+
+抑制率sの標本グリッドはC-mix腕1/40・C2腕1/60の比から生じ、1/16グリッドに対応しない。「約5ステップ」の根拠が導出不能。
+
+処方: グリッドを実腕サイズから再導出するか近似である旨を明記。
+
+**KX-52（minor）§10コストのn_trap=3欠落** — §10 コスト見積
+
+床コストは560/520/516/320(n_trap=4/2/1/0)で列挙されるが、n_trapは1…T_maxの量でn_trap=3(≈524)が欠落。関数としての登録主張と点列挙が揃っていない。
+
+処方: n_trap=3の点を追加するか、s_trap式からの一般式で書く。
+
+**KX-53（minor）§9-3ギャップとGeneration L1** — §9-3
+
+汚染指標は「1タスクごと」に定義されるが、読み取る統計量は§7.1の(cell×condition)率で、2タスクを共有するGeneration L1セルでは1タスクの率が定義されない。
+
+処方: 読み取り粒度をタスク×条件の率に改め、多タスクセルの扱いを明記。
+
+#### publication-targets 第1走＋第2走（KP。KP-01〜18 が第1走、KP-19〜41 が第2走）
+
+##### 第1走
+
+**KP-01（blocking）D判定器FN/FP率のFW別内訳** — §7.5「D judge FN / FP rates」行
+
+§4.5-d(354行)と§5.2-D(481行)はいずれも「per-framework rates are published beside the pooled ones (§7.5)」と宣言しており、バッチ1決定13も per-FW 率の§7.5公表を要求している。しかし当該行が実際に持つ内訳は pooled/タスク種別/Generation内レベル別のみで、FW別の内訳がどこにもない。宣言に対応する行内容が欠落しており、掃引(2)の「宣言はあるが行がない」ケースそのものである。
+
+処方: 行の内訳列挙に「per framework(FW別、pooled値の横に併記)」を追加する。§4.5-d・§5.2-Dの宣言文はそのまま維持できる。追加時に、FW別グリッド(1FWあたり保持クラス毎40対・非等価50対)で閾値が表現可能であることは pair_holdout 行の(iv)が既に保証している旨を名指しすればよい。
+
+**KP-02（blocking）K knotのセル別中央値とn_K除外数** — §7.5「Non-degeneracy evidence」行(該当行の欠落)
+
+§6.4のdoc.open knots行(628行)は「a framework × cell below n_K greens contributes nothing and the exclusion count is published, and the per-cell medians are published beside the pooled cross-FW one (§7.5)」と宣言し、touched-file knots行もこれを参照継承している(バッチ3決定4(b))。しかし§7.5にこの量を運ぶ行が存在しない。「Non-degeneracy evidence」行はd_min判定対象ペアのセル値・ŝ・実効nに範囲が限定されており、knot形成用のセル別中央値・pooled中央値・n_K除外数は別の量である。
+
+処方: §7.5に「K knot slice medians」等の行を新設し、FW×セル別のgreen中央値、pooled cross-FW中央値、n_K未達で寄与しなかったFW×セルの除外数を、両knot行(doc.open・touched-file)を出所として運ぶ。あるいはNon-degeneracy evidence行の範囲をknot形成入力まで明示的に拡張する。いずれの場合もknot行側の(§7.5)参照が実在する行を指すようにする。
+
+**KP-03（important）レベル別グリッドの対数「40 · n_FW」** — §7.5「D judge FN / FP rates」行
+
+「the panel-pooled per-level grids stay fine enough for the thresholds (40 · n_FW held-out equivalent pairs on L2/L3 alone)」は誤算である。1FW・1タスクの保持等価対はM_eq×pair_holdout=8(クラス毎4)であり、Generation L2/L3は各1タスクなので、L2/L3合計はFWあたり16対・パネルpooledで16·n_FW=80(クラス毎8·n_FW=40)にしかならない。40·n_FW=200という数字は10タスク全プールのFWあたりクラス毎40を誤ってn_FW倍したもので、実際の2.5倍である。
+
+処方: 「8 · n_FW held-out equivalent pairs per class on L2/L3(登録パネルで40)」に訂正する。結論自体は生き残る:θ_D=0.05はクラス毎40上で2/40、θ'_D=0.02はL2/L3の非等価5·2·n_FW=50上で1/50として正確に表現可能なので、その訂正後の算術を書く。数字はpair_holdout行の登録値から計算されたものである旨(JR-40の許容形)を保つ。
+
+**KP-04（important）e_cap違反の「報告のみ」ケース数** — §7.5「Effective-weight table」行(×§6.4 e_cap行の三角)
+
+§6.4のe_cap行は「What a breach does — and the one case, the trap row, where it is reported rather than acted on — is §7.5's」と、報告のみで発動しないケースを「trap行の一つ」と記す。しかし§7.5側は改訂後、Generation セル違反(D pooling起因、1.80×/2.46×)も同クラスに入れ、さらに「大きさがFW別量で決まる違反すべて」という一般基準で括っており、view-weights行も「§7.5's trap-row and Generation-cell branches」と複数形で名指す。e_cap行だけがバッチ1時点の単一ケース記述のまま取り残され、参照連鎖の終端(§7.5)の現行内容と食い違っている。
+
+処方: e_cap行の当該句を「— and the class of breaches, the trap-row and Generation-cell cases among them, that are reported rather than acted on —」のように、§7.5が現に定める一般基準(weightsのみで大きさが決まる違反だけが改訂トリガ)を名指しする形に改める。ケースの列挙自体は§7.5の所有に残し、行は基準の名前だけを持つ。view-weights行の表現と揃えて三者の記述を一致させる。
+
+**KP-05（important）trap行1セル時のe_cap違反判定** — §7.5「Effective-weight table」行
+
+「a framework whose silent set fills only one trap cell puts R's whole rescaled weight ... plus its share of A on that cell, which breaches the norm outright」および「that breach is an n_lev = 1 condition」は、同じ行が自分で定義した「セルの一様シェアはタスク数×一様タスクシェア」と矛盾する。§4.1は「二つのnormが同一レベルに置かれればn_trap=2でn_lev=1」を明示的に許すので、n_lev=1でもセル内タスク数が2以上なら上限は2×6.13×2=24.52となり、23.08+0.5=23.58は違反しない。違反が確実なのは(n_lev=1かつセル内1タスク)の場合だけで、「n_lev=1条件」という言明は撤回済みの「n_trap≤2条件」と同型の不正確さである。
+
+処方: 違反条件を「n_lev = 1 かつその唯一のセルが1タスクのとき(share 6.13、bound 12.26に対し23.58)」と書き直し、同一レベル複数タスクのケースでは上限がタスク数倍されて違反しない旨を一文添える。「two trap cells ... 11.99」の計算にも各セル1タスクという前提を明記する。いずれもFW別測定量として報告のみ(改訂トリガ外)である現行の扱いは変えない。
+
+**KP-06（important）view weight w_H / w_Tτ の数字直書き** — §7.6「L and D vary in instrument」項
+
+当該項は「L is scored from ½H + ½Tτ」と分数を直書きしている。§6.4のview-weights行は「this is the only site that writes these values as digits」と宣言し、バッチ1機械項目で§5.2-V/-K/-L/-Tから数字を除去してシンボル化した(w_H・w_Tτ等)のに、§7.6のこの箇所だけが取り残された。view weightsはStage 4で確定(改訂されうる)であり、§0.4の「reweightingで動く」列挙リストにもこの項は入っていないため、改訂時に静かに陳腐化する数字である。
+
+処方: 「L is scored from w_H·H + w_Tτ·Tτ, from one component alone, or not at all」とシンボル表記に改める。値の唯一の所在が§6.4の最終行であることは§5.2-Lの現行文と同じ形で暗黙に保たれる。あわせて文書全体をgrepし、view weightの分数直書きが他に残っていないことを確認する。
+
+**KP-07（important）diff@v / slice_model のスタンプ表現** — §7.6「Across versions」項
+
+本項は誤り観測率の版間比較を「versions whose diff@v agrees」に条件付け、§6.4のdiff_id行も「two versions sharing diff@v」と書くが、§7.2が列挙する版スタンプ14フィールドにdiff@vは存在しない。同様にn_FW行はslice_modelを「named in the version stamp」とするが、これもフィールドにない(K比較条件が読む値)。§7.2自身が「A rule whose precondition the stamp cannot express is a rule a reader has to take on trust」と述べ、バッチ2決定2は§2.3の同種の主張をまさにこの理由で撤回しており、同じ欠陥が二箇所で再生産されている。
+
+処方: 選択肢は二つで、どちらかに統一する:(a)diff_idとslice_modelはいずれも§6.4の値なのでregistry@vが包摂すると明記し、「diff@v」「named in the version stamp」の表現を「registry@vの一部(§6.4のdiff_id / slice_model行)」に改める、(b)§7.2のスタンプにフィールドを追加し14→16に数え直す。(a)が最小変更であり、版間比較条件は「registry@vが一致、少なくともdiff_id / slice_model行が一致」と書ける。§4.5-dのθ'_D代替値の「recorded with the version stamp」も同時に点検する。
+
+**KP-08（important）τ₅₀のS₅₀一致条件・D_convのjudge@v条件** — §7.6「Across versions」項
+
+本項は「τ₅₀ against the fixed S₅₀」を絶対定義ビューとして定義とexcluded@v不変のみを条件に版間比較可能とするが、S₅₀行は「any re-derivation is Stage 5 ... a re-derivation against measured curve levels waits for Stage 5」と再導出を予定しており、S₅₀はレジストリ値である。同じ項がSteps to Greenのスコアにはn_sub一致という明示条件を与えた(knotがレジストリ値だから)のに、まったく並行なτ₅₀×S₅₀には与えていない。またD_convはjudge@vという登録済み計器に依存するのに、「Two of them rest on a registered instrument」の列挙(diff_id・slice_model)から漏れている。
+
+処方: Steps to Greenと同じ形で「τ₅₀ scores are comparable only across versions whose S₅₀ agrees」を追加する。「Two of them」を「Three of them」に改め、D_convをjudge@v一致条件付きで列挙に加える(§5.2-Dの「第三者は任意のjudge版で再導出できる」がこの条件の緩和経路であることも一言添えられる)。S₅₀の再導出が起きた版では旧版とのτ₅₀比較が壊れる旨をS₅₀行側からも§7.6に名指しさせる。
+
+**KP-09（important）Dの「identifiability guard」境界** — §7.5「Threshold-boundary discontinuity」行
+
+本行は冒頭で「L's and D's identifiability guards (§5.2-L, §5.2-D), where the composite is computed with the axis scored and with it demoted」とDをFW別降格境界として列挙する。しかし現行規則ではDの降格は判定器のconformance失敗による版全体降格のみで(§7.2:X⊆{D,L}だがD入りは版一律)、FW別に「近傍に座る」境界はn_Dフロア(スコア0)であり、それは同じ行が別途列挙済みである。「The floors were added when those three stopped demoting」と自ら書きながら、D-for-want-of-greensが降格だった改訂前の残骸が冒頭句に残っている。
+
+処方: 冒頭句を「L's identifiability guards (§5.2-L)」に限定し、Dはn_D フロア(0との差分)と版全体降格(スタンプのdemotedで表現され、FW別境界ではない)に分けて記す。Dの版全体降格はFWが近傍に座る量ではないので、この行の対象から外すか「版一律のためFW別診断の対象外」と明記する。§7.2の三フロア非降格の記述と表現を揃える。
+
+**KP-10（important）測定κの公表先(5消費者分)** — §7.5「Classifier agreement」行
+
+§6.4のκ_R行は「The measured κ is published with the N it was measured on (§7.5)」と宣言し、消費手続きは5つ(§5.2-RのR4/R5判定、§5.2-Iのruntime route、§4.5-dの候補プール、§6.2の2分類器)ある。しかし§7.5でκを運ぶのは「Classifier agreement」行のみで、その範囲はborrowed/invented分類器とversion-mixing分類器の2つに限定されている。I runtime routeのパネルpooledメッセージ集合上のκ、R4/R5の二重判定κ、§4.5-d候補プール上のκは公表先の行を持たない。
+
+処方: 「Classifier agreement」行を「Blinded double-judgment agreement」等に改名・拡張し、κ_R行が列挙する5消費者すべての測定κを、各々の測定N(§6.4の per-procedure 登録)とともに運ぶ。§6.2の2分類器についてはFW別診断κという現行の粒度記述を保つ。あるいはD judge行・R per-stage行にそれぞれの κ を分置し、κ_R行の(§7.5)参照が全消費者について実在する行を指すことを確認する。
+
+**KP-11（important）版内比較の例外列挙(F・B・ゲート)** — §7.6「Within a version」冒頭項および「The exception propagates to the composites」項
+
+冒頭項は「cross-FW comparisons are valid for every published value except R, A, and I ... and L and D」と例外を5軸に限るが、直後のF/B項は「two frameworks' deductions are comparable only alongside the submission rates」と条件付き比較を宣言し、ゲート項も母集団例外を宣言しており、冒頭の全称文と矛盾する。またcomposites項の「AOI-total and AOI-core contain all three exceptions — R_effective, A, I」は、同じく合成値に入るFの trap セルシェア(n_lev セル分)・F/Bの提出母集団条件・ゲートキャップの伝播を数えていない。列挙がF/B・ゲート項の追加(バッチ1決定・バッチ3決定11)前の形のままである。
+
+処方: 冒頭項を「except R, A and I on same-task grounds, L and D on same-instrument grounds, and F, B and the gates on population grounds」と改め、下の項数と一致させる。composites項には「Fのtrap行シェアとゲートの母集団例外も合成値に伝播する(Bはsame-taskだが提出率条件は残る)」旨の一文を追加し、「their sum」の対象を明示的に広げる。降格(第五例外)との番号付け(fourth/fifth)も再点検する。
+
+**KP-12（important）「A fired gate moves a composite by 50 points or more」** — §7.6「The gates carry the same population exception」項
+
+この文は二重に問題がある。第一にキャップは上から適用される(§7.2のclamp、§6.1)ので、移動量は「キャップ前の値−cap」であり、キャップ前が55ならcap_core=50への移動は5点、キャップ前がcap以下なら0点で、「50点以上」は一般には偽である。第二に「50」はcap_coreの登録値の数字直書きであり、§0.4の「消費側はパラメータを名指しし値を再掲しない」に反する(§0.4の数字許容リストにこの項はない)。
+
+処方: 「a fired gate can move a composite by up to the distance from its uncapped value to cap_boot or cap_core (§6.4) — the largest single discontinuity in the composite」のように、方向と上限を名前で述べる形に改める。50という数字は削り、cap行の名指しに置き換える。「largest single discontinuity」という定性的主張は保ってよい(それがこの項の存在理由なので)。
+
+**KP-13（minor）除外・補充数の出所引用** — §7.5「D judge FN / FP rates」行
+
+行末の「The out-of-class removal and replenishment counts are published beside the rates (§4.5-d)」は§4.5-dを出所として引くが、§4.5-dには除去(判定不一致対の離脱)と補充の機構はあっても、その件数を公表するという宣言はない。公表の定義site はこの§7.5行自身であり、引用は機構の所有元を指しているに過ぎない。掃引(1)の「出所が実際にこの公表を宣言しているか」に対して、厳密には否である。
+
+処方: 引用を「the removals and replenishment §4.5-d defines」のように機構への参照であることが読める形に改めるか、§4.5-dに「removal and replenishment counts are published (§7.5)」の一文を追加して双方向を閉じる。後者ならバッチ3決定12(D判定行の横に件数公表+下方バイアス注記)の宣言側も完備する。下方バイアス注記自体は行に既にあり変更不要。
+
+**KP-14（minor）変種別飽和率の表記(S_C1⁻)** — §7.5「L1 saturation rate」行
+
+「and per paraphrase variant within it (S_C1⁻ beside the task-level rate)」は、§7.3の宣言「§7.5 publishes S_C1 per variant beside the task-level rate」と微妙にずれる。S_C1⁻は悪い方の変種の率のみを指す名前であり、括弧書きは「変種別=S_C1⁻」と読めてしまうが、片方の言い回しに担われた失敗を見せるには両変種の率が要る。また判定が読むのはS_C1⁻のClopper-Pearson下界であり、率そのものとの区別も行内で曖昧である。
+
+処方: 「per paraphrase variant within it — both variants' rates, the worse of which is S_C1⁻ and whose one-sided 95% lower bound the verdict reads (§7.3)」の形に改める。これで§7.3の宣言(per variant)と判定統計(下界)の両方に一致する。S_C1⁻という記号の定義siteが§7.3であることは名指しのまま保つ。
+
+**KP-15（minor）C-mix/C1のdoc.open合計** — §7.5「Effective context consumption」行
+
+§3.5は Generation 側の第三チャネル差の大きさについて「the magnitude is bounded by the doc.open totals published for the two conditions」と述べるが、§7.5でdoc.open合計を運ぶ「Effective context consumption」行は「under C2 (§5.2-K)」に限定されている。C-mixおよびC1のdoc.open合計を運ぶ行はなく、この境界主張は公表データで検証できない。宣言(公表される)に対応する行内容が欠けている軽度のケースである。
+
+処方: 「Effective context consumption」行を「doc.open token total under C2; under C-mix and C1 beside it where §3.5's bound is read against them (§3.5)」と拡張する。あるいはΔ_mix行にC-mix側のdoc.open合計を併記する旨を加える。どちらでも§3.5の「published」が実在の行を指すようになる。
+
+**KP-16（minor）0.259の第二の数字site** — §7.5「Norm coverage profile」行
+
+本行は「0.259 at the ten-implementation specificity sample §5.2-I registers」と数値を再掲する。境界の所有は§5.2-I(一般形 1−0.05^(1/n)、hold-outでnが動けば再導出)であり、§0.4のタスク行列チェックリストが列挙するのは「§5.2-I's specificity bound」のみで、§7.5のこの複製は列挙されていない。hold-outでnが12→10と動いた前歴が示すとおり、この複製は次にnが動いたとき静かに陳腐化する。
+
+処方: 「the one-sided false-positive bound §5.2-I registers for the ten-implementation sample」と数字を落として名指しにするのが最小修正である。数字を残すなら、§0.4のタスク行列リストに「§7.5のNorm coverage profileの境界値」を追加してチェックリストの網羅を回復する。前者が§0.4の原則(参照は定義を再掲しない)に忠実である。
+
+**KP-17（minor）「the published destination it names」** — §7.5「Shipped-test edits」行
+
+行は「§2.2 excludes the files ..., not the edits from the record, and this is the published destination it names」と、§2.2がこの公表先を名指ししていると主張する。しかし§2.2の実文は「an edit to a shipped test is still recorded as gen.edit and published as a diagnostic」であり、§7.5への名指しはない。行の新設(バッチ3)時に宣言側の参照が張られなかった片方向参照である。
+
+処方: §2.2の当該文を「published as a diagnostic (§7.5)」に改めて双方向を閉じるのが最小修正である。あるいは行側の文言を「the published destination for the record §2.2 keeps」のように、§2.2が名指ししているという主張を落とす形に弱める。前者が掃引(2)の規約(宣言→行の対応)に沿う。
+
+**KP-18（minor）N_ex超過分の違反例の公表先** — §7.5(欠落行:N_ex surplus examples)
+
+§5.2-Iは「Examples authored beyond the count are published as diagnostics and are not part of the conformance sample」と宣言し(バッチ3決定7:超過例は診断として公表)、しかし公表先を名指ししておらず、§7.5にも対応する行がない。カタログとともに公表されると読む余地はあるが、§9-4の凍結リストにも§2.4の公表集合にも「超過例」は明示されていない。診断の公表先が§7.5の表である文書の規約からすると、宙に浮いた公表宣言である。
+
+処方: §5.2-Iの当該文に公表先を名指しさせる:「published as diagnostics with the catalog acceptance record (§2.4)」とするか、§7.5に小行(例:Norm catalog surplus examples)を追加する。前者ならacceptance recordの内容列挙(§5.2-I末尾)に超過例を加える。いずれかで「published」が検証可能な場所を指すようにする。
+
+##### 第2走（キャッシュ再開の再走）
+
+**KP-19（blocking）D判定器のFW別FN/FP率** — §7.5「D judge FN / FP rates」行
+
+§4.5-d と §5.2-D の双方が「the per-framework rates are published beside the pooled ones (§7.5)」と宣言しており、これはS28決定13(クロスパネル化に伴うFW別率の§7.5公表)そのものである。しかし§7.5の当該行はプール値・タスク種別・Generation内レベル別の内訳のみを掲げ、FW別内訳を運んでいない。バージョン全体のD降格を決める計器の公表約束が、行の後続改稿で脱落した回帰である。
+
+処方: 行に「FW別FN/FP率(プール値の傍らに公表)」を追加する。あるいはS28決定13の意図を再確認し、§4.5-d・§5.2-Dの二つの宣言文と行の内容を1対1に揃える。宣言だけ残して行を欠くのは§0.4が禁じる片側改稿の典型なので、必ず行側を直す。
+
+**KP-20（blocking）κ_R 5消費手続それぞれの実測κ** — §7.5「Classifier agreement」行
+
+§6.4のκ_R行は5消費手続すべてについて「The measured κ is published with the N it was measured on (§7.5)」と宣言するが、§7.5で実測κを運ぶ行は§6.2の2分類器(borrowed/invented・version-mixing)のみである。R4/R5の盲検二重判定(§5.2-R基準(iii))、§5.2-I実行時ルート(バージョン一律の経路確定を決める)、§4.5-d候補プールの実測κに公表先の行がない。特に実行時ルートのκは§7.6がIのバージョン間比較条件に使う量であり、その根拠値が公表物のどこにも載らない。
+
+処方: Classifier agreement行を5消費手続に拡張し、各κをその測定N(κ_R行のN_κ)とともに列挙する。または「Judged-instrument agreement」行を新設してR4/R5・runtimeルート・ペアプールのκを収容する。κ_R行の(§7.5)宣言と行の対応を消費手続単位で1対1にする。
+
+**KP-21（important）Generation L2/L3の保留同値ペア数(40·n_FW)** — §7.5「D judge FN / FP rates」行
+
+行は「the panel-pooled per-level grids stay fine enough for the thresholds (40 · n_FW held-out equivalent pairs on L2/L3 alone)」と書くが、pair_holdout行の登録算術ではタスク当たりクラス当たり保留4ペア、L2/L3は2タスクなのでFW当たりクラス当たり8、パネル合算でクラス当たり8·n_FW=40にすぎない。40·n_FWは10タスクプール全体のクラス当たり数(FW当たり40)を誤ってL2/L3に転記したもので、n_FW倍(5倍)過大である。結論自体(θ_D=2/40、θ'_D=1/50が格子上)は正しい数でも生き残るが、支える数字が誤り。
+
+処方: 「8·n_FW per class(両クラス合計16·n_FW、非同値側は5×2×n_FW=50)」に訂正する。あわせてθ_D=0.05=2/40、θ'_D=0.02=1/50が訂正後の格子上に乗ることを一行で示す。pair_holdout行の(iv)を導出元として名指しし、数字の重複を避ける。
+
+**KP-22（important）Lのビュー重みの数字表記(½H+½Tτ)** — §7.6 L・D同一計器例外項目
+
+S28機械項目でビュー内重みは記号化され、§6.4最終行(view weights行)が「this is the only site that writes these values as digits」と登録された。しかし§7.6のL・D項目は「L is scored from ½H + ½Tτ」と数字で再記述しており、Stage 4の重み確定時に§7.6だけが古い数字を残す——§0.4が名指しで禁じたドリフト経路が一箇所復活している。§5.2-L自身は正しくw_H・w_Tτの記号形に改まっているため、この項目だけが取り残しである。
+
+処方: 「w_H·H + w_Tτ·Tτ(記号は§5.2-L、値は§6.4)」の記号表記に改める。§0.4の再重み付けチェックリストにこの項目が載っていないことも確認し、数字を残すなら載せ、載せないなら数字を消す(後者が登録規則に合致)。
+
+**KP-23（important）e_cap違反の「報告のみ」ケース数(§6.4行の陳腐化)** — §7.5「Effective-weight table」行(§6.4 e_cap行との三角)
+
+S30決定3の適用後、§7.5本行と§6.4ビュー重み行は「報告のみで改定トリガでない」ケースをトラップ行とGenerationセルの2件と定める(「§7.5's trap-row and Generation-cell branches」)。しかし§6.4のe_cap行は依然「the one case, the trap row, where it is reported rather than acted on」と1件のみを名指しし、後段でも「the trap-row case are §7.5's」と単数で書く。ルール保有側(§7.5)と参照側(e_cap行)が件数で食い違い、参照連鎖の一端が改定前の内容で終端している。
+
+処方: e_cap行の当該2箇所を「the per-framework cases — §7.5's trap-row and Generation-cell branches」とビュー重み行と同じ複数形の名指しに揃える。e_cap行は件数を数えず「per-framework量に依存する違反は§7.5の側で報告される」とだけ書く形にすれば、今後ケースが増えても陳腐化しない。
+
+**KP-24（important）床除去後n<2の「untestable」状態の区別** — §7.5「Non-degeneracy evidence」行
+
+§7.1は「a pair left with fewer than two frameworks … `excluded@v` records it as untestable, the same third state §11-9's fallback and §7.5's evidence row already distinguish from tested-and-kept」と主張する。しかし本行が区別して列挙するのは「the pairs the slice does not run are listed as untested」のみで、スライスは走ったが床(n_K/n_T/n_D)の除去で有効n<2となった対はtested-and-keptと区別されない。§11-9の3状態列挙(分散あり・区間跨ぎ・スライス未実行)にもこの状態は現れず、§7.1の「already distinguish」は両参照先で偽である。
+
+処方: 行に「床除去後に有効n<2で検定不能(untestable)となった対」を第4の状態として明記し、slice未実行のuntestedと区別してラベルする。§11-9の非発火ケース列挙も「四つの状態」に改めるか、untestableをuntestedの下位区分として吸収する。§7.1の文言はその修正後の実態を指すよう確認する。
+
+**KP-25（important）D_convのバージョン間比較条件(judge@v)** — §7.6 バージョン間比較(Across versions)項目
+
+項目は「Two of them rest on a registered instrument as well as on a definition」として誤差観測率(diff_id)とK(slice_model)にのみ計器一致条件を付すが、同じ比較可能リストに載るD_convは登録計器judge@vが決める値である。§4.5-d自身がペアセットを回転させない理由を「判定器の実測FN/FP率のバージョン間比較性」に置いており、計器がビューの値を決めるという点で前二者と同型である。「二つ」という数え上げが不足し、D_convのjudge@v条件が欠落している。
+
+処方: 「Three of them」とし、D_convに「judge@vが一致する(少なくとも両版で判定器がコンフォーマンスを通過し、実測FN/FP率が公表されている)版とのみ比較可能」を追記する。§7.2の「third parties can re-derive D under any judge version」を緩和根拠に使うなら、その旨をこの項目に明記する。
+
+**KP-26（important）版内比較の例外列挙(F・B・ゲートの欠落)** — §7.6 版内(Within a version)項目
+
+冒頭は「cross-FW comparisons are valid for every published value except R, A, and I … and L and D」と5つのみを例外とするが、直後のF/B項目は「comparable only alongside the submission rates they were computed on」とし、ゲート項目も母集団例外を宣言する——つまりF・B・ゲートも無条件には比較可能でない。登録簿の冒頭列挙が自分自身の後続項目と矛盾しており、「declared, not left to the reader」という§7.6の目的に反する。
+
+処方: 冒頭文を「例外はR/A/I(同一課題)とL/D(同一計器)に加え、F・B・ゲートが弱い形の同一課題例外と提出率・母集団条件を負う」と後続項目に一致する形に改める。あるいは冒頭を「軸の例外」と明示的にスコープし、控除とゲートは別文で予告する。
+
+**KP-27（minor）τ₅₀スコアのS₅₀一致条件** — §7.6 バージョン間比較(Across versions)項目
+
+項目は「τ₅₀ against the fixed S₅₀」を無条件比較可能に数えるが、§6.4のS₅₀行はStage 5での再導出(「any re-derivation is Stage 5」)を明示的に登録しており、版をまたいでS₅₀が動けば同じ名前の別スケールになる。Steps to Greenには同型の理由でn_sub一致条件が付いたのに、τ₅₀には並行条件がない。
+
+処方: 「τ₅₀の生値は比較可能だが、S₅₀に対する到達判定はS₅₀が一致する版に限る」をSteps to Greenのn_sub条件と同じ形式で追記する。
+
+**KP-28（minor）シップテスト編集の公表先参照(「§2.2が名指し」)** — §7.5「Shipped-test edits」行
+
+行は「§2.2 excludes the files … and this is the published destination it names」と書くが、§2.2の該当文は「an edit to a shipped test is still recorded as gen.edit and published as a diagnostic」とだけ述べ、§7.5を名指ししていない。新設行が実在しない相互参照を主張しており、厳密読みでは宣言元主張が偽。
+
+処方: §2.2の当該文末に「(§7.5)」を加える(最小修正)か、行の「it names」を「§2.2が予告する公表の宛先が本行である」という非断定形に改める。
+
+**KP-29（minor）ゲート別・セル別失敗シェアの宣言元** — §7.5「Gate evidence」行
+
+この公表を宣言するのは§7.6ゲート項目のみで、ゲートの母集団・発火規則を所有する§6.1には公表文が一切ない。他のほぼ全行が所有セクションからの宣言で給されるのと非対称で、§6.1の改定がこの行に届かない構造になっている。
+
+処方: §6.1に「per-gate, per-cell failing shares are published (§7.5)」の一文を置く。比較可能性登録簿(§7.6)は宣言の複製元でなく読者への条件宣言に留める。
+
+**KP-30（minor）「発火ゲートは50点以上動かす」** — §7.6 ゲート項目
+
+上限適用の移動量は未上限の合成値との差であり0〜(100−cap)の範囲を取るため、「A fired gate moves a composite by 50 points or more」は一般には偽である(52点がcap_core=50に潰れれば移動は2点)。さらに50はcap_coreから導かれる数字だが、§0.4の第4チェックリスト(§6.4値の変更で動く箇所)に§7.6ゲート項目は載っておらず、キャップ再校正で黙って陳腐化する。
+
+処方: 「最大で100−cap_boot(80点)まで、cap_coreでも最大50点動かし得る」等の上限表現に改めるか、数字を消して「合成値を2最低バンドに落とす」とだけ書く。数字を残す場合は§0.4の第4リストにこの項目を追加する。
+
+**KP-31（minor）e_cap違反の帰結の時点(冒頭文の無条件形)** — §7.5「Effective-weight table」行
+
+行冒頭は無条件に「a breach triggers view-weight revision in the next version」とするが、§6.4ビュー重み行は重みのみで大きさが決まる違反をStage 4で「revised until it holds」とし、次版送りは充足不能ケースと実測(FW別)ケースに限る。行内後段の限定(「The revision trigger above applies to breaches whose size is fixed by the weights alone」)で救われるものの、冒頭文単独ではStage 4規則と矛盾する読みを許す。
+
+処方: 冒頭文を「重みのみで決まる違反はStage 4の確定時に改定(§6.4)、充足不能と実測違反は公表のうえ次版の改定候補(本行後段)」と分岐込みに改める。
+
+**KP-32（minor）特異度上限0.259の桁写しと公表粒度** — §7.5「Norm coverage profile」行
+
+導出値0.259が§5.2-I・本行・§7.6のI項目の3箇所に数字で現れる一方、§5.2-Iは「hold-outでnが動けば1−0.05^(1/n)を再導出して公表」と登録しており、行と§7.6の写しは陳腐化し得る(§0.4のタスク行列チェックリストは§5.2-Iの束縛しか挙げない)。また§5.2-Iが定める「per route and framework」の公表粒度が本行に書かれていない。
+
+処方: 本行と§7.6は「1−0.05^(1/n)、v0.6のn=10で0.259(§5.2-I)」の参照形にし、本行に「ルート別・FW別」の粒度を明記する。§0.4の行列チェックリストに二つの写し(または参照化後の消滅)を反映する。
+
+**KP-33（minor）P残差のP_L1*置換・終端非公表分岐** — §7.5「P residual」行
+
+行は「the residual of higher-level P regressed on P_L1 (§7.3)」とだけ書くが、§7.3の順序規則では分岐(2)でP_L1がP_L1*に置換され、分岐(3)では「the P residual diagnostic is not published」(S28決定12の終端分岐)。行の記述は分岐(1)のみを写しており、置換分岐では文字どおりには誤りになる。
+
+処方: 「P_L1(§7.3の分岐によりP_L1*)への回帰残差。§7.3の終端分岐では公表されない」と分岐込みの参照形に改める。
+
+**KP-34（minor）R1ステージ率の条件プール粒度** — §7.5「R per-stage and per-norm detail」行
+
+§5.2-Rは「R1の per-stage rate は published pooled (§7.5)」とC2/C3プールでの公表を定めるが、行は「the per-stage rates」とだけ書き、R1のみ条件プールという粒度差を写していない。
+
+処方: 行に「(R1は§5.2-Rの規則によりC2/C3プールで報告、他ステージは条件別)」を添える。
+
+**KP-35（minor）C-mix比較腕のdoc.open総量** — §7.5「Effective context consumption」行
+
+§3.5はGeneration側の regime 差の大きさを「bounded by the doc.open totals published for the two conditions」とするが、doc.open総量を運ぶ行はC2限定で、C-mix(またはC1)側の総量を公表する行が存在しない。宣言に対応する行の欠落である。
+
+処方: doc.open総量の行をC-mixパイロット腕に拡張する(「per FW; C2、およびC-mixパイロットでは両腕」)か、§3.5の当該文を実在する公表物(C2のみ)に合わせて書き直す。
+
+**KP-36（minor）N_ex超過分の違反例の公表先** — §7.5「Norm coverage profile」行(最寄り行)
+
+§5.2-I(S30決定7)は「Examples authored beyond the count are published as diagnostics」とするが、公表先を名指しせず、§7.5にも超過例数を運ぶ行がない。掃引(2)の基準では宣言に行が対応していない。
+
+処方: カタログ受入記録(§2.4)に載るならその旨を§5.2-Iに明記し、§7.5診断として出すなら「per norm: 超過違反例数」を既存のカタログ系行に追加する。
+
+**KP-37（minor）中間指数green・最終非greenの割合の宣言元** — §7.5「Submission and green rates」行
+
+行は「the share of runs green at some intermediate index but not at their highest」を公表するが、この公表を宣言する条文が§0.3にも§5.2-Vにもない(逆方向の欠落:宣言元なき行内容)。§0.3は状態の区別のみ、§5.2-Vは読み方のみを定める。
+
+処方: §0.3のgreen行末尾か§5.2-VのSteps to Green項に「この割合は公表される(§7.5)」の一文を置き、行を参照形にする。
+
+**KP-38（minor）Dガードのper-FW境界扱い** — §7.5「Threshold-boundary discontinuity」行
+
+行は「L's and D's identifiability guards」をFW別境界診断として並べるが、§7.2は「L's guards are the only per-FW source」とし、Dの降格は判定器不合格によるバージョン一律である。Dの閾値(θ_D/θ'_D)境界をFW別の不連続として扱う書き方は、改定前(per-FW降格)の挙動を引きずる読みを許す。
+
+処方: D側を「判定器コンフォーマンス境界はバージョン一律の不連続として一度だけ報告し、FW別境界はn_D床のみ」と行内で区別する。
+
+**KP-39（minor）θ'_Dオフグリッド代替値の記録先(バージョンスタンプ)** — §7.5「D judge FN / FP rates」行(関連: §4.5-d)
+
+§4.5-d(S30決定5)はプール縮小時の代替閾値を「recorded with the version stamp beside the pool that produced it」とするが、§7.2はスタンプを14フィールドの閉列挙とし、S29決定2は同型の注記(§2.3の梯子注記)を「スタンプの14フィールドでは表現できない」として撤回・§7.5送りにした。同じ表現不能の緊張がここに残っている。
+
+処方: 記録先を「バージョンの診断(本行の傍ら)」に付け替える(S29決定2と同じ処置)か、「スタンプに随伴する公表物」を明示的に定義してそこに置く。
+
+**KP-40（minor）T・Fの分類器未確定時のバージョン間条件** — §7.6 バージョン間比較(Across versions)項目
+
+S28決定18でIには「ルート未確定の版とは比較不能」の条件が登録されたが、同じκ_R未達で構成が変わるT(version-mixingビューが落ち移行成功率のみで採点、§5.2-T)とF(κ未達クラスが控除0、§6.2)には並行するバージョン間条件がない。片方だけ条件化するのは同型の欠落である。
+
+処方: バージョン間項目に「Tは分類器の確定状態が、Fは各クラスのκ確定状態が一致する版とのみ比較可能」を一文で追記する。
+
+**KP-41（minor）Aのトラップ行シェアの0端点** — §7.6 A項目
+
+F項目はS30決定11どおり「0 when the row does not run」の端点を持ち、ゲート項目も「none at all under §5.3's branches」を持つが、A項目のレンジ「one cell in ten to four in thirteen」は§5.3分岐でトラップ行が走らない場合(シェア0、母集団は9セルに再正規化)を書いていない。三つの並行項目のうちAだけ端点が欠ける。
+
+処方: A項目に「行が走らない場合は0で、Aは残る9セルに再正規化される(§5.2-I・§7.1)」を追記し、F・ゲート項目と書式を揃える。
+
+#### 重点質問A — §28.7 の7項目（KF1。KF1-01〜17 が第1走、KF1-18〜32 が第2走）
+
+##### 第1走
+
+**質問1 — 判定 consistent**
+
+§3.5の判定は連言(|Δ_mix|の両側95%区間⊆ε_mix かつ pull抑制の片側95%上限≤σ_pull)。両側を再導出した。Δ側: SE=√(2·0.25/40)=0.1118(11.2点)、半幅1.96×11.2≈21.9点なので成立域は観測|Δ̂|≤25−22≈3点、すなわち2.5点格子上の{0, ±2.5}のみ(ε_mix行の記述と一致)。σ_pull側: 上限=1−ρ̂(1−1.645×0.25)=0.4113+0.5888s、≤0.60 ⇔ s≤(0.60−0.4113)/0.5888=0.3206(行の0.320と一致)。p₁=0.25でSE=√(0.75/10+0.75/15)=0.3536→上限0.582+0.418s、閉域s≤0.044、p₁=0.2で上限0.672>0.60で空——いずれも行の登録どおり検算一致。両条件は異なる観測量(Generation側とTrap側)への独立制約なので同時成立領域は非空(例: Δ̂=0, ŝ=0.19)であり、両立は可能。矛盾はない。片側のみ成立する領域は(|Δ̂|≤3, ŝ>0.320)と(|Δ̂|>3, ŝ≤0.320)で、後者が圧倒的に大きい: 真のギャップ0・真の抑制0という最良の世界でもΔ側の成立確率は≈26%(P(|Δ̂|≤2.5), SE11.2点)、s側は≈90%なので、「σ_pull側のみ成立」≈67%が最頻の帰結であり、その場合は連言全体が落ちて恒久フォールバック(パネル800ラン)へ行く。文書はこの領域を挙動としては単一の「otherwise the fallback applies」で網羅し(未定義状態はない)、両量とも§7.5で公表されるので形式的には整合。ただし連言の同時成立確率はどこにも定量化されておらず、各行の(iv)は自側の閉域非空性のみを導出している——findingとして記載した。
+
+**質問2 — 判定 inconsistent**
+
+3行とも§6.4に存在し4項目形式を満たす: バンド境界行(L590)は値90/80/70/60/40・fixed now・§8.1名指し・(iv)あり; n_FW/n_model/slice_model行(L595)は(iv)で6消費行との依存を記載; diff_id行(L596)は器具行として(iv)(「閾値が載らないので到達不能はない」)を持つ。§0.4の計数を実際に数えた: 表は49データ行、免除5行(τ_mix, n_para, τ_max/τ_cap, K knot2行)はいずれも(iv)を持たず、残44行はすべて(iv)を持つ——計数は正しい。チェックリスト側: n_FW/n_modelは第4リストに正しく登場(d_min分解能・ρ_red SE・§4.5-dプール・§10パネル合計)。diff_idはどのリストにも無いが、diff_id変更で動く「数字」は他所に存在しない(§7.6は名前参照のみ)ので欠落は正当。しかしバンド境界は第1リスト「Moved by a reweighting」に「§8.1's rank band table and the cap row of §6.4」として分類されており、これは誤り: 境界はfixed nowの構造定数でw₁…w₉の関数ではなく、リウェイトでは1点も動かない(重み依存なのは別掲の§8.1 L-scored maximum=100−w_P·h_min/100=99.5のみ)。バンド表とcap行(iv)の照合が動くのは境界またはキャップという登記値の改訂であり、それは第4リスト(登記値変更)の種別だが、第4リストは境界行を含まない。境界改訂者が第4リストを辿ると§8.1表とcap行(iv)の再点検に到達せず、境界行自身が警告する「false (iv) standing」がまさに再発しうる。行レベルの相互参照(境界行⇄cap行)が部分的に緩和するが、分類自体は不整合。
+
+**質問3 — 判定 inconsistent**
+
+grepでn_levの全出現(L79, 309, 457, 550, 603, 637, 663, 784, 798, 806, 808, 809)を確認した。到達状況: §6.1(L550)明示✓、§7.1(L663)明示✓、§7.5(L784実効重み行, L798 Gate evidence)明示✓、§7.6(A項L806・F項L808・ゲート項L809)明示✓。数値検算も整合: A母集団=9非トラップセル+n_lev(n_lev=4で13、1で10)✓、F母集団=9+n_lev(1/10〜4/13)✓、ゲート母集団15−(T_max−n_lev)/13−(T_max−n_lev)✓、n_lev=2セルの11.99=23.08/2+5/11=11.995✓。ただし§6.2自体にはn_levが一度も現れない(セル数の数字も述べないので直接矛盾はしないが、§7.6のF項が「(§4.1, §6.2)」とn_levの記載箇所のように引くのは空引用)。逆エラー(タスク数が正しい所へのn_lev代入)は実在する: (1)§7.5実効重み行の「silent集合が1トラップセルしか埋めないFWは即e_cap違反」は、同じ行自身の規定「セルの一様シェア=タスク数×6.13」により、そのセルに2タスク以上(n_lev=1, n_trap≥2)が座るとbound=2×12.26=24.52>23.58(=23.08+5/10)で違反しない——違反条件は「n_lev=1かつ当該セル1タスク(n_trap=1)」であり、n_trap≤2をn_lev=1に「訂正」した際に逆側の混同が残った。同行の「the other cells one」「the only multi-task cell in the matrix」も、§4.1が明示的に許す複数タスク・トラップセルと矛盾。(2)g_fire行(iv)の「each trap cell holds n_para × s_trap = 30」は1セル1タスクかつn_trap=T_maxの前提でのみ正しい(2タスクセルは60ラン、n_trap<T_maxならs_trap自体が25/49に上がる)。偶数性という結論は生き残るが、数字はセル数とタスク数の混同を引き継いでいる。
+
+**質問4 — 判定 inconsistent**
+
+§3.1(L212)は第3クラスを残余として命名✓、§7.5のunpriced prose行(L794)は「build-consumed文書ファイルの全トークン数」を計上✓、§9-6(L857)はbuild生存を受理条件から外し、認容された反証を(buildが通れば)documentation・(通らなければ)build-consumed documentationへ送る✓、§13-7(L915)は第3の配置を「reclassifyでも消せないもの」として記録✓——この4箇所は§3.6と整合する。不整合は§2.2のdoc.open行(L167): 「a documentation file the FW's own scaffold places there is [a doc.open]」「classification of scaffold files into code and documentation」と2クラスの語彙のままで、§3.6の「build-consumed documentationは文書だがdoc.open不可」と、build-consumed文書ファイルの読取がdoc.openを発するか否かについて正反対の答えを与える。イベント型の規範的定義サイトは§2.2なので、§0.4の一義的定義規律の下では古い側が勝つ形になり、Kの文脈側トークン合計とagent.step発火(doc.openを発する呼出はagent.stepを発しない)の両方に波及する。インセンティブについて: 「全条件で木に残る+doc.open不可+K非課金」の組合せはC2でREADMEが払うK価格を免れるが、これは§3.6が「開示で支払い、スコアでは支払わない」、§13-7が「τ=0は回復しない」と明記し、§7.5が全トークン量をFW別に公表するので、「文書が値付けしていない新しいインセンティブ」ではなく「値付けしないことを開示済みのインセンティブ」。唯一未記録なのは、buildへ擬似依存を仕込んで意図的に第3クラス化する経路で、§9-6の反証ルートはファイルを第3クラスへ送るだけ(ゲーマーの望む着地点)であり、擬似依存自体を争う書式が存在しない。
+
+**質問5 — 判定 inconsistent**
+
+述語(§2.2 L182)は(a)公表されたshippedテストパス、(b)登録差分器diff_idのrename/move検出で到達するファイル、(c)shippedランナーが実行しcoreランナーが実行しないファイル、の3節。消費サイト(§0.3の等価類「less its shipped test files」、§4.5-cの分割、§5.2-T/-D/-Rの各除外、K/B/Fの母集団)はいずれも同一集合を名前参照しており、集合が一度計算できれば全サイトで機械的に適用できる——サイト側の評価可能性は成立。しかし述語自体に4つの穴がある。(1)復帰条項「非テストモジュールがimportするshippedテストファイルはB・K touch・Fから除外しない」は「artifactのimportグラフ」で決めるとするが、diff_id・tokenizer_idが登録されているのと対照的にimportグラフ解決器は§6.4に登録されていない。JSツールチェーンでは動的import・バンドラのエイリアス・TSパスマッピングで結果が解決器依存になり、採点量(B/K/Fの母集団)を未登録の器具が決める——本文書自身の§0.2-4規律への違反。よって「全FWのツールチェーンで決定可能」という主張は現状の登録では担保されない。(2)復帰の到達先がB・K touch・Fの3つだけで、T(version-mixing分類)・D(等価判定)・R4/R5には及ばない: 実装コードをテストパスに置きsrcからimportすれば、B/K/Fには課金される一方、旧API混入はTから、非正準性はDから構造的に見えない。「implementation wearing a test path」という同文の診断と非対称。(3)「エージェントが作成したテストファイルは除外される」は、shippedランナーがそのファイルを実行する場合(節c)しか述語から従わない。別ランナーやグロブ外の新テストは課金され、L3の「adding tests」に対する逆インセンティブが部分的に復活する——述べられた帰結が述語から導出できない。(4)importで復帰したファイルが「非テストモジュール」として更に他のテストファイルを復帰させるかの不動点規則が未定義(src→testA→testBの連鎖でtestBの地位が決まらない)。
+
+**質問6 — 判定 consistent**
+
+§11-2(L879)は「held-out pairs pooled across tasks and across the panel's frameworks」で§4.5-d・§5.2-D・θ_D行と一致。プール算術を再導出した: 保持出し=M_eq/4=4対/クラス/タスク→1FWで40/クラス(10タスク)、パネルで40·n_FW=200; θ_D=0.05=2/40=10/200で両粒度とも格子上✓。非等価は5/タスク→50/FW・250/パネル、θ'_D=0.02=1/50=5/250✓。プール縮小分岐: プールサイズpで等価保持出し=20×p(0.05×20p=p、常に整数=常に可展)、非等価=25×p(0.02×25p=0.5p、奇数pで格子外→「下側の最近接可展値」で判定=誤り上限に対し保守側)——§4.5-d末尾の記述と一致し、縮小はStage 4入場前(§5.2-I・§12)なので結果選択もない✓。§12 Stage 2はパネルn_FW分のペアセットとout-of-classサープラスの著作を明記✓。§10(L868)のコスト: 260対/FW=10×(16+10)✓、80 out-of-class/FW×n_FW=400独立著作解✓、サープラス「タスクあたり+2」はM_eq行の「≥M_eq/2+2候補/タスク」と一致✓。残る緩みは2点のみ(いずれもminor): §12 Stage 4の「(a) Single-FW」見出しの下にD judge conformanceが列挙されているが、その標本はパネル横断の著作物(§6.4ソース(5)、ランは不要なので実行可能だが見出しと標本粒度が食い違う); κ_R行の候補プール下界「at least 80 per framework」はM_eq行の登録サープラスが保証する≥100/FWより弱い(双方とも下界として真だが不揃い)。
+
+**質問7 — 判定 inconsistent**
+
+(a)キー3のプレフィックス規則は列長比較を全順序化するだけで、選択の一意性は依然破れる。キーは(1)水準数(2)規範数(3)ソート済み水準列(4)ソート済み規範ID列であり、規範↔水準の対応を符号化しない。反例: silent={A:{L1,L2}, B:{L1,L2}, C:{L3}, D:{L4}}、T_max=4。{(A,1),(B,2),(C,3),(D,4)}と{(A,2),(B,1),(C,3),(D,4)}は4キー全てで同値(水準列[1,2,3,4]、規範列[A,B,C,D])だが異なる選択で、Aを罠にかける水準が変わりxⱼ・難易度・公表データが動く。「keys 3–4 fix the selection」(§4.1)は偽。(b)clamp-then-median-then-mapは検算の結果、§5.2-Kの逆転を実際に除去する: 5,000/60,000はclamp後5,000/20,000→平均12,500→スコア37.5となり、失敗セル(x_cap=20,000計上)側と同点。「未達成が冗長な達成に勝つ」ケースは消え弱単調性が成立し、clampは単調なのでセル中央値と可換、touch側x_floor=1(空和→100)とも整合——この項は整合。(c)d_minの算術は検算一致(χ²₀.₀₅,₄=0.711、√(4/0.711)=2.372、5/2.372=2.108≈2.11点)。§7.1は片側上限判定・straddle保持・effective n再計算・2FW未満untestableを規定し、§11-9の「非発火はペア保持」がその保守側を受ける——実質的には受領されている。ただし§11-9の「三状態」枚挙は不完全: (i)分散は決定的にd_min未満だがd_near条件不成立(共通値が床=共有失敗)という第4の非発火状態、(ii)スライスが走るセルでフロア除去によりFWが2未満になるuntestable経路(§7.1はこれを「同じ第3状態」と呼ぶが、§11-9の第3状態の文言「the slice does not run that cell at all」は字義上これを覆わない)。(d)第4の同時ケースが実在する: 分岐(2)のs_floorフィルタと分岐(3)のトリガはS_C1というFW別量に依存するのに、横断集約規則がない。分岐(1)は「測定FWの過半」と明記する一方、(2)(3)は無指定なので、FW1はタスクAがs_floor以上・FW2はどのタスクも未達という観測で、「P_L1*はバージョン水準・FW横断一様」という同節の明言と「FW2には母集団が存在しない」が衝突し、分岐が機械的に実行できない。
+
+**KF1-01（blocking）トラップ選択の辞書式キー(1)–(4)+プレフィックス規則** — AOI-spec-0.6.md §4.1 (L309)
+
+キーが規範↔水準の対応(ペアリング)を符号化しないため全順序でない。silent={A:{L1,L2},B:{L1,L2},C:{L3},D:{L4}}, T_max=4で{(A,1),(B,2),(C,3),(D,4)}と{(A,2),(B,1),(C,3),(D,4)}は4キー全てで同値だが異なる選択。「keys 3–4 fix the selection」は偽で、凍結される選択が著作者の暗黙の恣意に落ちる——本節が防ぐと明言する欠陥そのもの。
+
+処方: 第5キーとして「ソート済み(規範ID, 水準)対の列」の比較を追加する(規範ID順に各規範の水準列を連結して比較でも可)。これでペアリング交換の同値類が解け、順序が候補集合上で全順序になる。
+
+**KF1-02（important）s_floor(P_L1*プール所属)のFW横断規則** — AOI-spec-0.6.md §7.3 (L745)
+
+分岐(2)「S_C1がs_floorに達するタスク」と分岐(3)「どのタスクも達しない」はFW別量S_C1に依存するのに横断集約規則がない。分岐(1)は「測定FWの過半」を明記するのと非対称。FW間でs_floor達成が割れた場合、「P_L1*はバージョン水準・FW横断一様」という同節の明言と矛盾し、機械的に実行できない。
+
+処方: 分岐(1)と同型のFW横断規則(例: 過半のFWでS_C1≥s_floorのタスクをプールに残す、タイはプール残留)を登録し、全FWで空になる場合のみ分岐(3)へ落とす、と明記する。
+
+**KF1-03（important）e_cap違反条件のn_lev=1判定** — AOI-spec-0.6.md §7.5 実効重み表行 (L784)
+
+「1トラップセルなら即違反(23.58>12.26)」は、同じ行自身の「セルの一様シェア=タスク数×6.13」により、そのセルに2タスク以上が座る場合(n_lev=1, n_trap≥2)bound=24.52>23.58で成立しない。違反条件はn_lev=1かつn_trap=1。同行の「the other cells one」「the only multi-task cell in the matrix」も§4.1が許す複数タスク・トラップセルと矛盾——n_trap→n_lev訂正の際の逆向きの混同。
+
+処方: 違反条件を「n_lev=1かつ当該セルのタスク数1」に書き直し、「唯一の複数タスクセル」の文言をトラップ行(n_trap>n_lev)にも及ぶよう一般化する。
+
+**KF1-04（important）doc.openイベントの対象クラス** — AOI-spec-0.6.md §2.2 doc.open行 (L167)
+
+行は「code and documentation」の2クラス語彙のままで「scaffoldの文書ファイルはdoc.openである」と述べ、§3.6の第3クラス(build-consumed documentation=文書だがdoc.open不可)と正反対。イベント型の規範的定義サイトは§2.2なので§0.4の規律上は古い側が勝つ形になり、Kの文脈側トークン合計とagent.step発火の両方が両義的になる。
+
+処方: doc.open行に「§3.6がbuild-consumed documentationに分類したファイルはdoc.open不可(codeと同扱い)」の一文を追加し、「into code and documentation」を三クラスの分類への参照に改める。
+
+**KF1-05（important）importグラフ解決器(shippedテスト復帰条項)** — AOI-spec-0.6.md §2.2 (L182)
+
+「非テストモジュールがimportするshippedテストファイルはB/K/Fから除外しない」はartifactのimportグラフで決めるとするが、diff_id・tokenizer_idと違い解決器が§6.4に未登録。動的import・バンドラエイリアス・TSパスマップで結果がツールチェーン依存になり、採点量(B/K/F母集団)を未登録の器具が決める——§0.2-4への自己違反であり、全FWでの決定可能性が担保されない。
+
+処方: importgraph_id(静的解決の規約: 対象構文、動的importの扱い、エイリアス解決の可否)を§6.4に登録し、バージョンスタンプに載せる。
+
+**KF1-06（important）復帰条項の到達範囲(B/K/FのみでT/D/R4/R5に及ばない)** — AOI-spec-0.6.md §2.2 (L182)、§5.2-T/-D/-R
+
+非テストモジュールがimportするテストファイル=「implementation wearing a test path」はB・K touch・Fにのみ復帰し、Tのversion-mixing分類・Dの等価判定・R4/R5スコープからは除外されたまま。旧API実装や非正準実装をテストパスに置きsrcからimportするとT・Dから構造的に見えないロンダリング経路が残る。
+
+処方: 復帰条項の到達先を「artifactを読む全採点量」に揃える(少なくともTとDを追加)か、非対称を意図として§13に開示する。
+
+**KF1-07（important）エージェント作成テストファイルの除外** — AOI-spec-0.6.md §2.2 (L182)
+
+「A test file the agent creates is excluded, which it must be」は、shippedランナーがそのファイルを実行する場合(述語の節c)しか述語から従わない。別ランナー・グロブ外の新テストは課金され、L3「adding tests」への逆インセンティブが部分的に復活する——述べられた帰結が述語から導出できない。
+
+処方: 作成テストの認定規則を追加する(例: shippedランナーのマニフェスト拡張に載るファイル、または登録された判定規約によるテスト判定)。
+
+**KF1-08（minor）§11-9非発火「三状態」の枚挙** — AOI-spec-0.6.md §11-9 (L886)、§7.1 (L678)
+
+非発火には少なくとも第4の状態(分散は決定的にd_min未満だがd_near条件不成立=床での共有失敗)があり、さらにフロア除去でFWが2未満になるuntestable経路は§7.1が「同じ第3状態」と呼ぶが§11-9の第3状態の文言「スライスがそのセルを走らせない」では覆われない。保守方向の受領自体は成立しているが枚挙が破れている。
+
+処方: §11-9の状態列挙に「d_near不成立で保持」と「フロア起因のuntestable」を追加(または『三状態』を『非発火の全状態』に緩める)。
+
+**KF1-09（minor）import復帰の不動点規則** — AOI-spec-0.6.md §2.2 (L182)
+
+復帰したテストファイルが「非テストモジュール」として更に他のテストファイルを復帰させるか未定義(src→testA→testBの連鎖でtestBの地位が決まらない)。
+
+処方: 「非テストモジュール=基底除外集合(節a–c)に属さないモジュール」と明記して1パスに固定するか、最小不動点を取ると明記する。
+
+**KF1-10（minor）ランクバンド境界のチェックリスト分類** — AOI-spec-0.6.md §0.4 第1リスト (L62) / 第4リスト (L68)
+
+「§8.1's rank band table and the cap row」が『Moved by a reweighting』に分類されているが、境界90/80/70/60/40はfixed nowの構造定数で重みの関数ではない。動くのは境界・キャップという登記値の改訂(第4リスト種別)であり、第4リストは境界行を含まないため、境界改訂者のチェックリストが存在しない——境界行自身が警告するfalse-(iv)再発の経路。
+
+処方: 当該項目を第1リストから第4リストへ移し、「Rank band boundaries move §8.1's table and the cap row's (iv)」の形で登録する。
+
+**KF1-11（minor）g_fire (iv)のトラップセル・ラン数30** — AOI-spec-0.6.md §6.4 g_fire行 (L603)
+
+「each trap cell holds n_para × s_trap = 30」は1セル1タスクかつn_trap=T_maxの前提でのみ正しい。2タスクのセルは60ラン、n_trap<T_maxではs_trapが25/49に上がる。偶数性の結論は生きるが、数字がセル数とタスク数の混同を残している。
+
+処方: 「タスクあたりn_para×s_trapラン、セルはその座るタスク数倍(いずれも偶数)」と書き直す。
+
+**KF1-12（minor）「roughly half」の引用状況** — AOI-spec-0.6.md §10 (L868) vs §6.1 (L552), §6.2 (L573), §7.1 (L663, L707)
+
+§10は「セル重み付けする節は数字ではなく理由を引く(§6.1, §6.2, §7.1)」と主張するが、当該3節はいずれも「roughly half the run budget」という数字を明記している(grepで確認)。主張が偽であり、§10自身が43%/30%(床/推奨)に訂正した数字の陳腐化がそのまま残っている。
+
+処方: 3節の「roughly half」を「§10の記載する割合」への名前参照に置換するか、§10の当該主張を削除する。
+
+**KF1-13（minor）σ_pull×ε_mix連言の同時成立確率** — AOI-spec-0.6.md §3.5 (L252), §6.4 ε_mix/σ_pull行 (L614–615)
+
+各行の(iv)は自側の閉域非空性のみ導出し、連言は未分析。真のギャップ0・抑制0の最良の世界でもΔ側成立≈26%(|Δ̂|≤2.5、SE11.2点)×s側≈90%で同時成立≈24%にとどまり、最頻の帰結(≈67%)は「s側のみ成立→フォールバック(恒久診断化、パネル800ラン)」。閉じないことが乖離の証拠でないのに、記録はどちらの連言肢で落ちたかも区別しない。
+
+処方: §3.5に、フォールバック時にどちらの条件が落ちたかを記録する一文と、連言が最良の真実下でも閉じにくい(≈1/4)旨の開示を追加する。
+
+**KF1-14（minor）tokenizer_idの消費者記述** — AOI-spec-0.6.md §6.4 tokenizer_id行 (L597)
+
+「Two consumers: §6.3のトークン数と§3.6のコメント・文字列リテラル散文の計数」とあるが、§3.6は同じtokenizerで「build-consumed documentationファイルの全トークン数」も数える。行の消費者記述が不完全で、部分的な再記述が§0.4の禁じるドリフトを起こしている。
+
+処方: §3.6側の記述を「§3.6の計数(§7.5のunpriced prose行が公表する両量)」の名前参照に改める。
+
+**KF1-15（minor）κ_R行のout-of-class候補プール下界** — AOI-spec-0.6.md §6.4 κ_R行 (L602) vs M_eq行 (L613)
+
+κ_R行は「at least 80 per framework」とするが、M_eq行が登録するサープラス(タスクあたり≥M_eq/2+2=10候補)からは≥100/FWが従う。双方とも下界として真だが不揃いで、登録サープラスを反映していない。
+
+処方: κ_R行の下界を「少なくとも(M_eq/2+2)×10 = 100/FW」に揃える。
+
+**KF1-16（minor）D judge conformanceのStage 4配置** — AOI-spec-0.6.md §12 Stage 4 (L897)
+
+「(a) Single-FW」の列挙にD judge conformanceが入っているが、その標本は§4.5-d/§6.4/§11-2が定めるパネル横断の保持出しペア(著作物、ソース(5))。ラン不要なので実行可能だが、見出しと標本粒度が食い違い、単一FW標本での判定(旧誤り)への回帰を招く読みを許す。
+
+処方: D judge conformanceを(a)の列挙から出し、「著作物ベースの版横断チェック(パネル全FWのペアセットで実施)」として別掲する。
+
+**KF1-17（minor）§7.6 F項のn_lev出典引用** — AOI-spec-0.6.md §7.6 (L808) vs §6.2 (L573)
+
+F項は「the FW-specific trap cells are n_lev (§4.1, §6.2)」と引くが、§6.2にはn_levが一度も現れない(grepで確認)。空引用であり、§4.1のみが正しい出典。
+
+処方: 引用を(§4.1)に修正するか、§6.2のFの集約段落にn_levへの名前参照を1つ追加する。
+
+##### 第2走（キャッシュ再開の再走）
+
+**質問1 — 判定 consistent**
+
+両側を数値で再導出した。σ_pull側: バッチ3の変種一致腕はC-mix=40ラン、C2=n_trap×s_trap=4×15=60ラン(同一変種)。p1=0.4でSE_rel=√(0.6/(40×0.4)+0.6/(60×0.4))=√0.0625=0.2500(行の記載と一致)。上側95%限界=1−ρ̂(1−1.645×0.25)=0.41125+0.58875s(行の0.4113+0.5888と一致)。60%はs≤(0.60−0.4113)/0.5888=0.3205で閉じる(1/16グリッド約5歩、記載一致)。p1=0.25でSE_rel=√0.125=0.3536、限界0.582+0.418s、閉域s≤0.044、p1=0.2で限界0.672>0.60で空(いずれも行の登録数値と一致)。ε_mix側: 40/40腕で半幅1.96×√(2×0.25/40)≈21.9点、25点は観測ギャップ≈3.1点まで閉じる(2.5点グリッドの{0,2.5})。二つの統計はGeneration/Trapの互いに素なラン集合上の独立統計なので、連言は同時に閉じ得る(|Δ̂|≤3 かつ s≤0.320 は実現可能)— 主質問には整合。片側のみ閉じる領域は大きい(Δ側の閉域は0–100レンジのうち≈3点、σ側は0–1のうち≈0.32で、閉に関与する観測空間の大半が片側のみの領域)。文書はこの領域を量化していないが、(a)連言不成立は§3.5の単一フォールバックが受け、両量ともFW別に§7.5で公表されるためどちらの連言肢が落ちたかは登録閾値から再導出可能、(b)σ側の縮退状態(not-decidable/not-applicable/trap行なしはΔ_mix単独で閉じる/p1感度崩壊では「何を観測しても閉じない」ことを記録)は明示的な登録分岐を持ち、§11-5も閉じた場合の証明内容が粗い対であることを明記する。よって整合。ただし所見として: ε_mix行(614行)の「約40ランずつ」は比較腕(C1(8k)/C2のGeneration)がfloor配分(4×2×5=40)の場合のみ正確で、§3.5がC-mix腕に明示登録する推奨配分をパイロットの常設腕にも適用すると80ランとなり閉域は≈6点(保守方向の齟齬)。またσ_pull行が受けた変種一致補正のΔ_mix版が存在しない(C-mix腕は1変種、比較腕は2変種プール)ことは未開示。
+
+**質問2 — 判定 inconsistent**
+
+形式面は検証して整合: §6.4テーブルを数え上げると正確に49データ行であり、(iv)を持つ行は44、免除5行(τ_mix=606行、n_para=609行、τ_max/τ_cap=626行、doc.openトークンknot=628行、touched-file knot=629行)はいずれも(iv)ラベルを持たない — §0.4(60行)の計数どおり。3新行はいずれも4項目形式を満たす: バンド境界行(590行)は(i)値90/80/70/60/40、(ii)fixed now、(iii)§8.1名指し、(iv)「複合値は連続なので全境界が表現可能+cap行との相互チェック」;n_FW/n_model/slice_model行(595行)は(iv)でn_panel=10がρ_red・d_minの導出基盤であることを明記;diff_id行(596行)は「閾値が載らないので到達不能はない」という計器行の修正(iv)形式で、§0.4自身が(diff_id, tokenizer_id)を名指ししてこの形式を認めている。しかしチェックリスト帰属が誤り: バンド境界はレジストリ値であって荷重から導出されない(90/80/70/60/40はどのwにも依存しない)のに、第1リスト『Moved by a reweighting』(62行)に「§8.1's rank band table and the cap row of §6.4 that is checked against it」が置かれている。荷重改定はバンド表もcap行の(iv)(cap 20/50のバンド内位置)も動かさない。一方、これらを実際に動かす改定種 — §6.4レジストリ値の変更 — の第4リスト(68行)はT_max, n_app/n_core_max, n_para, n_sub, n_FW/n_modelのみを列挙し、バンド境界もcap対も含まない。バンド行自身が「境界を動かしてcap行を再点検しないと偽の(iv)が残る — 実際にそれが起きた」と語る失敗経路が、まさにその改定種のチェックリストで拾えない。よって『バンド境界を荷重由来と分類したこと』は誤りで、判定は不整合(重要)。なおdiff_idがどのチェックリストにも載らないのは正当(他所にdiff_id依存の数字例が存在しないため)であり、n_FW/n_modelは第4リストに正しく載っている。
+
+**質問3 — 判定 inconsistent**
+
+n_levの全出現をgrepで列挙した: §0.4(79)、§4.1(309)、§5.2-I(457)、§6.1(550)、g_fire行(603)、view weights行(637)、§7.1(663)、§7.5(784, 798)、§7.6(806, 808, 809)。算術は各所で再導出して一致: §6.1/g_fire行のゲート母集団15−(T_max−n_lev)と13−(T_max−n_lev)、trap行停止時の11/9;§7.5のA母集団13(n_lev=4)/11(n_lev=2)/10(n_lev=1);§7.6のA・Fのシェア範囲1/10〜4/13(F母集団=15−2Comprehension=13、n_lev=1で非trapコード9セル+1=10 — 両端点とも正しい)。しかし『全消費地点到達』は偽: §6.2本文(566–577行)にはn_levが一度も現れない。にもかかわらず§4.1(309行)と§7.1(663行)は「§6.1, §6.2, §7.5, §7.6のセル数はタスク数でなくレベル数(n_lev)である」と主張し、§7.6のF項(808行)は「the FW-specific trap cells are n_lev (§4.1, §6.2)」と§6.2を出典として引用する — §6.2自身はセル数を一切記載しないので主張は空虚で、引用は誤りである(§6.2の再正規化『over the cells that did run』は名指しなしでも機能するが、2箇所の相互参照が実体のない記載を指す)。逆置換(n_trapが正しい箇所へのn_lev混入)は34箇所のn_trap出現を全数点検して発見なし — s_trapの公式(620行)、T_maxのブロック費用(604行)、§10の配分・費用(863, 868行)、§3.5の60ラン(251行)はすべてタスク数n_trapを正しく使っている。逆方向の残存として、g_fire行(603行)の「each trap cell holds n_para × s_trap = 30」はn_trap=n_levの場合のみ正確で、2タスクが同一レベルに載るセルは60ランを持つ(偶数性と最小ステップの結論は生き残るが、記載された算術はセル=1タスクを暗黙仮定)。判定: n_levの§6.2不達と誤引用により不整合(程度は軽微〜重要)。
+
+**質問4 — 判定 inconsistent**
+
+第3類の主要地点は相互に整合することを確認した: §3.6(262–266行)がper-file→jointの順序付き検証と第3類の定義(木に残る・doc.open不可・全トークンが未価格プロズに計上)を持ち、§3.1(212行)が残余を命名し、§7.5(794行)が「build-consumed documentationに分類された全ファイルの全トークン数」を計上し、§9-6(857行)はビルド生存を受理条件から外して documentation/build-consumed への二経路再分類を定め、§13-7(915行)が第3配置を「再分類でも消せないもの」として記録する — バッチ1決定10の全要素が実装されている。しかし2点で不整合: (1) §2.2のdoc.open行(167行)は「The classification of scaffold files into code and documentation」と二分法の表現のままで第3類を名指しせず、「scaffoldが置くdocumentationファイルはdoc.openでありscaffold=trueを持つ」と規定する。build-consumed documentationという名のファイルはこの文面上『documentationファイル』と読めるがdoc.open不可(§3.6のみが規定)であり、§2.2単独の読者には決定不能 — §0.4の一義的定義site原則に照らして表現が更新されていない。(2) 未価格の新誘因は実在し、しかもRの側で開示されていない: §3.6(264行)は「build-consumedモジュール内のガイドはC0, C1, trap行の下でも情報を保持する」と明言するが、§5.2-R(501行)は「the only route to a trapped norm is the corpus, and the absence of a query means the agent did not go looking」という前提を無条件のまま維持している。silentノルムをbuild-consumedプロズに記述したFWのエージェントはクエリなしでノルムに到達して適用でき、その走行はR1帰属で連鎖失敗となる — 『ノルムを書き下したFWが書かなかったFWより低く採点される』という、§3.1(214行)のtrapセル除去がまさに防ぐと宣言した逆転が第3類経由で復活する。§3.6/§13-7の開示はK・τ=0側のみで、R側の逆転は開示・価格付けとも欠落。さらにC2下でも第3類はdoc.open不可なのでKの文脈費用からも免れ、通常のdocumentationをビルドに取り込ませるだけでスコア上厳密に有利になる(こちらは§3.6が開示済み)。
+
+**質問5 — 判定 inconsistent**
+
+述語(§2.2, 182行)=(a)タスクと共に公表されたshippedテストパス、(b)登録差分器diff_idのrename/move検出で到達するファイル、(c)shippedテストランナーが実行しcore ランナーが実行しない任意のファイル、に加えて逆除外(non-testモジュールがimportするshippedテストファイルは除外しない)。消費地点の点検: §4.5-c(分割はFW×タスク毎に公表・§9-4凍結)、§0.3(49行、等価類は『less shipped test files』)、§5.2-T(483行)、§5.2-D(481行)、§5.2-R(501行、R4/R5)— いずれも§2.2を名指しし、集合が一意に決まれば各地点の演算は機械的。しかし述語自体に3つの穴がある: (1) 逆除外はB・Kのtouch側・Fの3消費者に限定されており(182行の明文)、同じartifactを読むT・D・R4/R5には及ばない。§2.2自身が除外の消費者を6つ(K, B, F, T, D, R4/R5)列挙しているのに、洗浄防止条項は旧3消費者のみを守る — 旧APIコードや過剰適用をテストパスのファイルに置きnon-testモジュールからimportすれば、Tの版混入分類・Dの等価判定・R4/R5の適用範囲判定から正確に逃れられる。バッチ1が拡張で加えた3消費者に対してこそ経路が開いたまま。 (2) 『エージェントが作成したテストファイルは除外される』は、shippedランナーのマニフェスト(glob)が新ファイルに届く場合のみ(c)経由で機械的に成立する。bespokeな形で書かれた新テストは除外されずK/B/Fに課金され、『新テストへの課金は逆誘因を復活させるから除外しなければならない』という記載された帰結を述語が届けない。 (3) 『artifactのimport graphと2つのランナーのマニフェストから決定される』という決定可能性の主張は、import解決がツールチェーン依存(tsconfig/バンドラのエイリアス、SFC等の非JSモジュール、動的import)である点を吸収していない。この解決器はスコア量(B/K/Fの母集団)を決める計器なのに、diff_id・tokenizer_idと異なりレジストリ行も適合試験もなく、§7.3の計器列挙(747行)にも§13にも現れない — §3.6の分類は『適合試験のない判断』として明示的に記録されているのと対照的。よって『全FWのツールチェーンで決定可能』は確立されておらず、判定は不整合。
+
+**質問6 — 判定 inconsistent**
+
+算術は全て再導出して一致: pair_holdout行(611行)— 10タスク×M_eq16=160等価ペア/FW、½保留で80、クラス毎4×10=40/FW、パネル40·n_FW;M_neq10→50保留/FW、50·n_FW。θ_D行(612行)— 0.05=2/40(FW)=2n_FW/40n_FW(プール)、0.02=1/50が両スケールでグリッド上。§11-2(879行)は『pooled across tasks and across the panel's frameworks』とκ_R分岐を明記し§5.2-D(481行)・§4.5-d(354行)と一致。§12 Stage 2(895行)はn_FW全FW分のペアセットとout-of-class候補余剰の著述を要求し、θ_D/θ'_Dのプール縮小分岐(354行: 20×pool/25×poolグリッド、奇数poolでは下側の表現可能値、Stage 4入口前に縮小)も§4.5-dに登録済み。§10(868行)— 10×(16+10)=260ペア/FW、out-of-class 80解/FW×n_FW=5で『400 independently authored solutions across the registered panel』— パネル全体の著述費用として正しく計上。不整合は2点: (1) §5.2-D(481行)と§4.5-d(354行)は共に『per-framework rates are published beside the pooled ones (§7.5)』と約束するが、§7.5のD judge FN/FP行(783行)はpooled・タスク型別・Generation内レベル別・除去/補充カウントのみを列挙し、FW別内訳を含まない — バッチ2が他所で『§7.5参照の実体化』として修正した欠陥類型がこの行に残存しており、2つの規範的約束が公表先を持たない。 (2) §12 Stage 4(a)(897行)は『(a) Single-FW: execute the pre-registered checks (§11) — …D judge conformance…』とD判定をSingle-FW節に列挙するが、その判定標本はパネルプールのauthored artifacts(θ_D行の較正元: 『a single-FW sample would have decided a version-wide demotion』、§6.4前文のソース(5))であり、Single-FWパイロットのデータではない。データ自体はStage 2著述物なので実行可能性に矛盾はないが、配置ラベルが判定の粒度と食い違う(軽微)。
+
+**質問7 — 判定 inconsistent**
+
+4件を個別に検証した。(a) 鍵3のprefix則 — 不整合、反例あり: silent = {A: L1·L2可, B: L1·L2可, C: L3のみ, D: L4のみ}、T_max=4のとき、{(A,L1),(B,L2),(C,L3),(D,L4)}と{(A,L2),(B,L1),(C,L3),(D,L4)}は鍵1(4レベル)・鍵2(4ノルム)・鍵3([1,2,3,4])・鍵4([A,B,C,D])の全てで同値だが別集合。鍵4がノルムID列であって(norm,level)対の列でないため、候補→キー組の写像が単射でなく、prefix則が列比較を全順序化しても候補上の順序は全順序にならない。選択は一意でなく、§4.1自身が排したはずの『凍結選択が作問者に委ねられる』状態が実現可能。(b) clamp-then-median-then-map — 整合: clamp後の値は[x_floor, x_cap]内にあり、bounded-linear写像はその区間で厳密にアフィンなので、平均と写像が可換(map∘mean=mean∘map)。したがってn_K/n_T床のユニットが『clamped raw値x_capで参加』することは『セルスコア0を平均に置く』ことと厳密に一致し、§5.2-Kの「0点でとどまり脱落しない」規則を正確に復元する。worked exampleも検算一致: (5,000+clamp(60,000))/2=12,500→37.5、(5,000+20,000)/2=12,500→37.5で両者が並び、clamp無しの32,500→0という逆転(冗長成功が未達成に劣後)が消える。rate viewはclamp不要([0,1]既存+アフィン)も正しい。(c) d_min — ほぼ整合: √(4/χ²₀.₀₅,₄)=√(4/0.711)=2.372、5/2.372=2.11点を検算一致。§11-9(886行)は『the test ran and its interval straddled d_min』を非発火3状態の一つとして明示的に受領しており、保守側は受け取られている。ただし列挙は第4の非発火状態 — 上限がd_min未満だが共通値が尺度の底にありd_near条件で保持される場合(§7.1が『床でのゼロ分散は共有された失敗』として明確に保持を定める)— を欠く(軽微な列挙漏れ)。effective nでのχ²因子再計算・2FW未満はuntestableという規定も整合。(d) §7.3の3分岐 — 不整合: 分岐順序(除外→2タスク未満でP_L1*→s_floor全滅で両者非計測)は事象空間を被覆するが、分岐(2)のプール所属(S_C1≥s_floor)と分岐(3)の発火条件が読むS_C1は§7.3の定義上タスク×FW毎の統計であり、分岐(1)が明示するcross-FW多数決に相当する縮約が(2)(3)には登録されていない。同じ段落が『poolとP_L1/P_L1*の選択はversion-levelかつcross-FW-uniform』と宣言するため、あるタスクのS_C1がFW間でs_floorをまたぐパネルではプール所属が未定義 — 第4の未定義状態が実在する。総合判定: 不整合((a)と(d)が実質的、(b)は整合、(c)は軽微な漏れのみ)。
+
+**KF1-18（blocking）trap選択の辞書式順序(鍵1〜4+prefix則)** — docs/AOI-spec-0.6.md §4.1 (309行)
+
+鍵4が『ソートされたノルムID列』であって(norm, level)対の列でないため、順序が候補集合上で全順序にならない。反例: silent={A:{L1,L2}, B:{L1,L2}, C:{L3}, D:{L4}}, T_max=4で{(A,1),(B,2),(C,3),(D,4)}と{(A,2),(B,1),(C,3),(D,4)}は4鍵全てで同値。prefix則は列比較の部分性のみを直し、割当の曖昧性を直さない。凍結選択の一意性(§9-4凍結・§7.6予見可能性の前提)が破れる。
+
+処方: 鍵4を『ソートされた(norm ID, level)対の列』の比較に変更する(または鍵5として対列比較を追加する)。これで候補→キーの写像が単射になり選択が一意化する。
+
+**KF1-19（important）rank band boundaries(90/80/70/60/40)のチェックリスト帰属** — docs/AOI-spec-0.6.md §0.4 (62行・68行)、§6.4 (589–590行)
+
+バンド境界は荷重から導出されないのに『Moved by a reweighting』(第1リスト)に『§8.1's rank band table and the cap row』が置かれ、レジストリ値変更の第4リストにはバンド境界もcap対も載っていない。境界改定=レジストリ値変更がcap行の(iv)を偽にする経路(バンド行自身が過去に起きたと語る失敗)を、対応する改定種のチェックリストが拾えない。
+
+処方: 第4リストに『Rank band boundaries → §8.1の表・§6.4 cap行の(iv)・§8.1のcapped-band記述』のエントリを追加し(cap_boot/cap_coreの変更も同様に)、第1リストからはrank band tableを外すか、荷重依存の§8.1記述(99.5等)のみに限定する。
+
+**KF1-20（important）『the only route to a trapped norm is the corpus』の前提 vs build-consumed documentation残余** — docs/AOI-spec-0.6.md §5.2-R (501行)、§3.6 (264行)、§3.1 (214行)
+
+§3.6はbuild-consumedモジュール内のガイドが『C0, C1, trap行の下でも情報を保持する』と明言するのに、§5.2-Rの帰属前提は無条件のまま。silentノルムをbuild-consumedプロズに記述したFWのエージェントはクエリなしにノルムへ到達・適用でき、R1帰属で連鎖失敗となる — 『書き下したFWが書かないFWより低く採点される』という§3.1のtrapセル除去がまさに防ぐと宣言した逆転が第3類経由で復活し、R側では開示も価格付けもされていない(§3.6/§13-7の開示はτ=0とKの側のみ)。
+
+処方: §5.2-Rの前提文に残余の限定(『corpus以外の経路はbuild-consumed残余の分だけ残る』)を追記し、§7.5の未価格プロズ量をR帰属の読解条件として§5.2-R/§7.6のR項に接続する。可能なら『trap対象ノルムがbuild-consumed残余に記述されているか』の機械チェックをtrap選択の適格条件に追加する。
+
+**KF1-21（important）shippedテストのimport-graph逆除外の消費者範囲** — docs/AOI-spec-0.6.md §2.2 (182行)
+
+『non-testモジュールがimportするshippedテストファイルは除外しない』はB・Kのtouch側・Fの3消費者のみに明記され、同じ除外集合を読むT(版混入)・D(等価判定)・R4/R5(適用範囲)には及ばない。テストパスのファイルに実装や旧APIコードを置きnon-testからimportすれば、バッチ1が拡張で守ったはずの3消費者からこそ正確に逃れられる(洗浄経路の残存)。
+
+処方: 逆除外を除外の6消費者すべて(K, B, F, T, D, R4/R5)に適用するよう182行の条項を一般化する(『non-testモジュールがimportするファイルはいかなるscored readingからも除外されない』)。
+
+**KF1-22（important）import-graph解決器(未登録計器)** — docs/AOI-spec-0.6.md §2.2 (182行)、§7.3 (747行)、§6.4
+
+『artifactのimport graphから決定』という判定は、エイリアス解決・SFC等の非JSモジュール・動的importなどツールチェーン依存の解決器を要するが、この解決器はdiff_id・tokenizer_idと異なりレジストリに登録されず、適合試験もなく、§7.3の計器列挙にも§13の未解決記録にも現れない。B/K/Fの母集団を決めるスコア決定計器が無記名のまま。
+
+処方: §6.4にresolver_id行(固定解決器、version stampに記名、§7.6の比較可能性条件)を追加するか、少なくとも§7.3の『適合試験のない判断』として§3.6分類と並べて記録し§13に開放課題として登録する。
+
+**KF1-23（important）D judgeのFW別FN/FP率の公表先** — docs/AOI-spec-0.6.md §7.5 (783行) vs §4.5-d (354行)・§5.2-D (481行)
+
+§4.5-dと§5.2-Dは共に『per-framework rates are published beside the pooled ones (§7.5)』と約束するが、§7.5のD judge行はpooled・タスク型別・Generation内レベル別・除去/補充カウントのみでFW別内訳を持たない。バッチ2が『§7.5参照の実体化』として他所で修正した欠陥類型の残存。
+
+処方: §7.5のD judge FN/FP行に『and per framework』の内訳を追加する(パネルプール判定の妥当性をFW別に点検可能にするという§4.5-dの趣旨どおり)。
+
+**KF1-24（important）s_floor判定のcross-FW縮約** — docs/AOI-spec-0.6.md §7.3 (745行)、§6.4 s_floor行 (610行)
+
+分岐(2)のP_L1*プール所属(S_C1≥s_floor)と分岐(3)の発火条件が読むS_C1はタスク×FW毎の統計だが、分岐(1)の『測定FWの過半数』に相当するcross-FW縮約が(2)(3)には未登録。同段落は『poolと分岐選択はversion-level・cross-FW-uniform』と宣言するため、S_C1がFW間でs_floorをまたぐ場合のプール所属が未定義。
+
+処方: 分岐(1)と同型のcross-FW規則(例: 過半数のFWでS_C1≥s_floorのタスクがプールに入る、タイはプールに残す)を§7.3に登録し、s_floor行の(ii)から名指しする。
+
+**KF1-25（minor）n_levの§6.2への到達** — docs/AOI-spec-0.6.md §6.2 (566–577行) vs §4.1 (309行)・§7.1 (663行)・§7.6 (808行)
+
+§4.1と§7.1は『§6.1, §6.2, §7.5, §7.6のセル数はn_levの数え上げ』と主張し、§7.6のF項は『trap cells are n_lev (§4.1, §6.2)』と§6.2を出典に引くが、§6.2本文にはn_levが一度も現れず、セル数の記載自体がない。主張は空虚で引用は誤り。
+
+処方: §6.2のtrapセル言及箇所に『trap行はn_levセルを供給する(§4.1)』の一文を追加するか、§4.1/§7.1/§7.6の列挙から§6.2を外す。
+
+**KF1-26（minor）g_fire行のtrapセル毎ラン数(n_para × s_trap = 30)** — docs/AOI-spec-0.6.md §6.4 g_fire行 (603行)
+
+『each trap cell holds n_para × s_trap = 30』はn_trap=n_lev(セル=1タスク)の場合のみ正確。2タスクが同一レベルに載るセルは60ランを持つ。偶数性と『最小ステップはより細かい』という結論は生き残るが、記載算術が§4.1自身の許すn_trap>n_levの場合を吸収していない。
+
+処方: 『each trap cell holds (そのレベルのタスク数) × n_para × s_trap runs — 30 at one task per level — and every count remains even』の形に書き換える。
+
+**KF1-27（minor）§2.2 doc.open行の二分法表現と第3類** — docs/AOI-spec-0.6.md §2.2 (167行) vs §3.6 (264行)
+
+doc.open行は『code と documentation への分類』のままで第3類を名指しせず、『scaffoldが置くdocumentationファイルはdoc.open』と規定する。build-consumed documentationという名のファイルは文面上documentationと読めるがdoc.open不可(§3.6のみが規定)で、§2.2単独では決定不能。
+
+処方: 167行の分類言及を『code, documentation and build-consumed documentation (§3.6)』とし、第3類はdoc.open対象外であることを一句で名指しする(規則の再述はしない)。
+
+**KF1-28（minor）エージェント作成テストファイルの除外** — docs/AOI-spec-0.6.md §2.2 (182行)
+
+『A test file the agent creates is excluded』は、shippedランナーのマニフェスト(glob)が新ファイルに届く場合のみ述語(c)経由で成立する。globに合致しないbespokeな新テストは除外されずK/B/Fに課金され、『新テストへの課金は逆誘因を復活させる』という記載された帰結を述語が完全には届けない。
+
+処方: 帰結文を『shippedランナーのマニフェストが到達する新規テストファイルは除外される』と正確化し、マニフェスト外の新テストの扱い(課金されること、その量が§7.5のShipped-test edits行の隣に公表されること)を明記する。
+
+**KF1-29（minor）D judge conformanceのStage 4配置ラベル** — docs/AOI-spec-0.6.md §12 Stage 4(a) (897行) vs §6.4 θ_D行 (612行)
+
+Stage 4(a)『Single-FW』節にD judge conformanceが列挙されるが、その判定標本はパネルプールのauthored artifacts(ソース5)であり、single-FWパイロットのデータでも『single-FW-decidable registry parameters』でもない。データはStage 2著述物なので実行可能だが、節ラベルが判定粒度と食い違う。
+
+処方: 897行でD judge conformanceを『(a)の実行時点で行うがソース(5)のパネル横断authored標本上の判定である』と注記するか、(a)(b)と並ぶ第3項として分離する。
+
+**KF1-30（minor）§11-9の非発火状態の列挙** — docs/AOI-spec-0.6.md §11-9 (886行) vs §7.1 (678行)
+
+非発火を『分散を発見/区間がd_minをまたぐ/sliceが走らない』の3状態と列挙するが、第4の非発火状態 — 上限がd_min未満でも共通値が尺度の底にあり d_near条件で保持される場合(§7.1が明確に保持と定める共有失敗)— が列挙から漏れている。
+
+処方: 886行の列挙に『the test ran, dispersion fell below d_min, but the common value sat at the floor (kept by d_near)』を第4状態として追加する。
+
+**KF1-31（minor）ε_mix行(iv)の比較腕ラン数『約40ランずつ』** — docs/AOI-spec-0.6.md §6.4 ε_mix行 (614行)、§3.5 (250–252行)、§10-1 (863行)
+
+比較腕(C1(8k)/C2のGeneration)の40ランはfloor配分(4×2×5)の場合のみ正確。§3.5はC-mix腕に推奨配分を明示登録する一方、パイロットの常設腕がfloorか推奨かは未登録で、推奨なら比較腕は80ラン・半幅≈19点・閉域≈6点となる(保守方向だが(iv)の算術が条件付き)。σ_pull行は同型の齟齬を是正済みなのに、この行は未是正。
+
+処方: パイロットの常設腕の配分(floor)を§10-1または§3.5に登録し、ε_mix行の(iv)を『C-mix 40ラン(推奨・1変種) 対 比較腕40ラン(floor・2変種)』と腕ごとに明記する。
+
+**KF1-32（minor）Δ_mixの腕間パラフレーズ変種不一致** — docs/AOI-spec-0.6.md §3.5 (250–252行)
+
+σ_pullは変種一致(同一変種のC2 trapラン)に是正されたが、Δ_mixのC-mix腕は1変種、比較腕(C1(8k)/C2)は2変種プールのままで、§7.3自身が認めるパラフレーズ難易度差がΔ_mixに混入し得る。max選択バイアスは開示済みだが、この不一致は未開示。
+
+処方: 比較腕をC-mix腕と同一変種のランに制限する(σ_pullと同じ是正)か、少なくとも不一致とその向き・上界(変種別pass@1差、§7.5公表)を§3.5に一文で開示する。
+
+#### 重点質問B — §29.7 の3項目＋§30.6 の4項目（KF2。KF2-01〜07 が第1走、KF2-08〜18 が第2走）
+
+##### 第1走
+
+**質問1 — 判定 consistent**
+
+再導出:§3.5実行節の刻み幅は4 Generationタスク×1バリアント×s_base推奨10=40走、プール率の刻み=100/40=2.5ポイントで一致(この主張は率としてのみ成立し、中央値では無意味なので、率への再定義と整合)。トラップ側も4×1×10=40走で「the trap side reaches 40 runs」と一致。ε_mix行(iv)の算術も再計算で一致:SE=√(2×0.25/40)=0.1118、半幅1.96×0.1118≈21.9≈22ポイント、ε_mix=25で閉じるのは|観測差|≤約3.1ポイント(2.5刻みで表現可能)。フォールバックのper-FW公表連鎖は §3.5(フォールバック文)→§10-1(80走=8タスク×1バリアント×10シードを登録)→§10(80·n_panel≈800、80/560=14%)→§7.5行(per FW・恒久公表、not-applicable/not-decidableの区別)まで実在し数値も一致。「median」残存の全数確認(grep 40箇所):Δ_mixに触れるのは§3.5の訂正記録文(「A rate and not a median」「'median score'」の過去形引用)のみで、§10の「Aggregate by medians」は集計一般規則でありΔ_mixには及ばない(§3.5がプール率として定義済み)。残存なし。ただし ε_mix行の「about 40 runs each」は比較アーム(C1(8k)/C2)の母集団を固定しておらず(採点配分はn_para=2で推奨時80走、Δ_mixにはσ_pullのようなバリアント整合規定がない)、σ_pull行自身が同型の誤りを訂正したと記録している――方向は保守的(アーム拡大→区間縮小→閉域拡大)なので判定はconsistentとし、findingに記録。
+
+**質問2 — 判定 consistent**
+
+算術は全て成立:n_sub×N_idle+n_sub=10×30+10=310 ✓、600/310=1.94≒「roughly twice」✓、600×約3,300≈2,000,000トークン ✓、累積文脈読みの反例2,000,000/32,000=62.5≈62呼 ✓。導出が上界を主張しているのは「C2/C3・Comprehension外・ladder-paced(各提出間隔がN_idle以内に収まる形)」だけであり、C0/C1(§2.3によりladder不発火、ただしindex 1以降ループはn_subまで開いている)、Comprehension(index 1提出で走行終了、それまでは無拘束)、および3段目以降のC2/C3(exhaustion後は注入なし)には導出上の上界は存在しない。行はこれを自認しており(「run_limit is the only ceiling those runs have」「that margin is what the unbounded runs are given」)、「roughly 2x」はそれら走行の必要量に対する導出結果ではなく310形に対する比で、未拘束走行の保護はStage 4再導出(「収束途中を切るなら引き上げる」)が担う――構造として首尾一貫。§2.3の終端規則(3段目以降注入なし・run_limitまで継続)は挙動上の空隙を閉じ、§5.2-Rのunlock表がstep 3で頭打ちである点とも整合。ただし§2.3の「run_limit's own derivation counts that stretch (§6.4)」は過大表現:行はそのstretchを数量化しておらず、310形の上のマージン(約290呼)に割り当てているだけ(finding、minor)。
+
+**質問3 — 判定 consistent**
+
+(1)提出トリガ不能注記:N_stall行は「branchは§2.3の」と名指しのみ→§2.3が規則を実体で保持(n_sub未満に10%基準を満たす値なし→unreliable注記+ladderはN_idle単独発火、注記は§7.5診断で公表、スタンプは§7.2の14フィールドで表現不能)→§7.5 Agent steps行が「§2.3の2つの較正注記をここで公表する」と受ける。終端は§2.3で規則実体があり、循環なし。「fourteen fields」は§7.2の実列挙(14個)と一致し、§7.6の「all thirteen ... every field but the date」も14−日付=13で整合。(2)早期発火注記:N_idle行→§2.3(run_limit呼数上限未満に解なし→early-fire注記+捕捉率を§7.5公表)→§7.5行、同様に終端・循環なし。(3)e_cap失敗分枝:e_cap行は値(=2)のみ保持し「breach処理・分枝算術・トラップ行例は§7.5の」と名指し→§7.5が規範(セル実効重み≤e_cap×uniform share)、失敗分枝(Stage 4整定で満たす割当が無ければbreach公表+norm annotated unmetで出荷)、per-FWサイズbreachのreported-only扱いを実体で述べる。(4)view-weights行:判定規則(weights単独で決まるbreachに限定、per-FW事例は非トリガ)を自ら述べ、fallback(Stage 4で改訂)と終端分枝は§7.5を名指し→§7.5に実体あり。weights単独限定は§6.4側(view-weights行)と§7.5側の双方に書かれている。全連鎖が規則を実体で述べる節で終端し、相互委譲の循環はない。
+
+**質問4 — 判定 consistent**
+
+算術の全再計算が一致:p1=0.4、n=40/60でSE_rel=√(0.6/(40·0.4)+0.6/(60·0.4))=√0.0625=0.2500 ✓;片側95%上界=1−ρ̂(1−1.645·0.25)=0.41125+0.58875s(記載0.4113+0.5888·s)✓;s=0で0.4113 ✓;閉域s≤(0.60−0.41125)/0.58875=0.3205 ✓;比のグリッドはC2アームが計画値24/60のとき比=k/16なので1/16、0.3205内に5刻み(0.3125まで)✓。p1=0.25:SE_rel=√(0.75/10+0.75/15)=0.3536、界0.582、閉域s≤0.044 ✓。p1=0.2:SE_rel=√(0.8/8+0.8/12)=0.4082、s=0で0.672、閉域は空 ✓。§3.5の決定規則は「観測データ上の片側95%上界≤σ_pull」という区間ベース規則なので、観測p1が低ければSEが膨らみ上界は自動的にσ_pullを越え、closingは不成立→「Otherwise the fallback applies」(C-mix恒久診断化・per-FW公表・§10-1登録の80走配分)が発火する。すなわち低p1に固有の未定義状態は生じず、感度の登録は規則の変更ではなく開示であり整合。p_C2=0(not-decidable)とトラップ行不存在(not-applicable+Δ_mix単独判定)の分枝も定義済み。s_trap行がp1=0.4を「楽観側」と自認する点とも一貫(閉じない公算を設計が引き受けている)。唯一の緩みは「which the record then says」の公表先が§7.5に行として明名されていないこと(finding、minor)。
+
+**質問5 — 判定 consistent**
+
+(1)Catalog reproduction failures:§5.2-Iは2箇所で「再現失敗数をper FWで§7.5公表」と宣言し、検査と再分類規則を自ら所有。§7.5行は「同定と方向(silent→surfaced / surfaced→silent)つき」でこれを包含し「tests and the reclassification they trigger are §5.2-I's; this row is the count that section publishes」と正しく委譲。行→§5.2-I(規則)、§5.2-I→§7.5(公表)で終端、循環なし、内容一致。surfaced→silent側の「untrapped silent norm+原因ラベル」もTrap coverage行に実在。(2)Gate evidence:宣言側は§7.6のゲート項(「§7.5 publishes the per-gate, per-cell failing shares so a reader can see which cells carried the crossing」)で、行は同一内容+「§7.6のゲート項はcapped compositeを本行・n_lev・提出率と並べて読む」と相互参照。発火規則・母集団・renormalizationは§6.1所有で行は名指しのみ。終端§6.1/§7.6、循環なし、一致。(3)Shipped-test edits:規則側は§2.2が実体保持(除外はファイルに対してで編集の記録は残る、import-graph条項)し、行の内容(gen.editの件数・トークン量、import-graph条項による価格付け)も一致。ただし§2.2の当該文(182行)は「published as a diagnostic」とだけ述べ§7.5を名指ししておらず、行の「this is the published destination it names」は文字通りには裏づけがない――内容上の循環・不一致ではなく参照の非対称なのでconsistentとし、findingに記録。
+
+**質問6 — 判定 inconsistent**
+
+数値は全て再導出で一致する:限界重み和=100+w_R(w_I+w_R)/w_I=100+12·25/13=123.0769;Iのセル配賦E(c,I)=0なので配賦可能総量=123.08−25=98.08;uniform task share=98.08/16=6.13、上限=e_cap(2)×6.13=12.26 ✓。トラップ行不走の枠:R_effectiveの23.0769もどのセルにも載らないので配賦可能総量=123.0769−25−23.0769=75.0000ちょうど、タスク数16−4=12、share=75/12=6.25 ✓、cap=2×6.25=12.50 ✓。own-basis例示98.08/13=7.54(bound 15.09)、Gen L2の11.05=10/3+10/3+w_D/2+5/13(6.13の1.80倍)と15.05(2.46倍)、2トラップセル時23.08/2+5/11=11.99(残り0.27)も全て一致。version-uniform分母16(厳格側)とトラップ行不走時のown-basis(75/12)の共存も、後者では配賦可能総量自体が縮み同一基底で読む前提が壊れるという理由づけで両立し、per-FWサイズのbreachをreported-onlyとする§7.5の分枝とも整合。しかしe_cap行の決定規則欄「the one case, the trap row, where it is reported rather than acted on」は、§7.5の「The trap row is not the only case to watch」およびview-weights行の「§7.5's trap-row and Generation-cell branches ... never trigger this rule」と矛盾する:reported-onlyの類は「サイズがper-FW量(n_levやgreen分布)で決まるbreach」という性質で定義され、少なくとも2例ある。同じ§6.4表の2行が免除類の外延で食い違うため、この一点においてinconsistent(それ以外の算術・分枝は全て整合)。
+
+**質問7 — 判定 inconsistent**
+
+実体面は整合する:保有equivalentペアはper task per class 4(M_eq/4)なのでパネルpool時20×pool、θ_D=0.05なら許容誤り数=0.05·20·pool=poolで常に整数(全プールサイズで表現可能)✓;non-equivalentは5×n_FW×pool=25×poolで0.02·25·pool=0.5·pool、奇数プールでグリッド外 ✓。代替値は「下側の最近表現可能値」で誤り上限に対し厳格側=保守方向が固定され、縮小はStage 4入場以前(適合判定の前)に確定するので結果で分枝を選ばない。規則は登録済み定数(0.02、M_neq、pair_holdout、n_FW=5)と実現プールサイズの決定的関数であり、§5.2-Iのspecificity bound(「hold-outでnが動けば再導出し公表」)という既存の先例に並ぶ扱いとして、§0.2-4の趣旨(事前登録・機械的評価)には適合する――「実現プールで動く閾値」も、方向・時点・関数形が事前固定なら事前登録された閾値と言える。しかし「the substitution is recorded with the version stamp beside the pool that produced it」は§7.2と矛盾する:スタンプは14フィールドに閉じて列挙され、registry@vが運ぶのは登録値0.02であって代替後の実効値(例:4/(25·9))やプールサイズを表現するフィールドは存在しない。本文書自身が同型の主張を§2.3で撤回済みである(ladder較正注記を「stampの14フィールドは表現できない」として§7.5診断へ移した)のに、θ'_Dのsubstitutionには同じ基準が適用されていない。記録手段の指定が文書自身の規則と先例に反するためinconsistent。修正は記録先を§7.5診断またはacceptance recordに変えること。
+
+**KF2-01（important）θ'_D(プール縮小時の代替閾値の記録先)** — §4.5-d(354行付近)「the substitution is recorded with the version stamp beside the pool that produced it」
+
+§7.2のversion stampは14フィールドに閉じて列挙されており、代替後の実効閾値やプールサイズを表現できるフィールドが無い。§2.3は同型の較正注記について「stampの14フィールドは表現できない」として§7.5診断へ公表先を移しており(batch-2決定2の先例)、同じ基準がここに適用されていない。
+
+処方: 記録先を「§7.5の診断(例:D judge FN/FP rates行の傍)またはacceptance record」に変更し、stampへの言及を削除する。§2.3の扱いと同じ文型にする。
+
+**KF2-02（important）e_cap(reported-only事例の列挙)** — §6.4 e_cap行(608行)決定規則欄「the one case, the trap row, where it is reported rather than acted on」
+
+§7.5は「The trap row is not the only case to watch」と明言し、Generation-cell(D pooling)breachも同じreported-only類に置く。view-weights行(637行)も「§7.5's trap-row and Generation-cell branches ... never trigger this rule」と複数形で書く。同じ§6.4表内の2行が免除類の外延で食い違い、registryだけを読む読者はGeneration-cell breachをversion-uniform重み改訂のトリガと誤読しうる。
+
+処方: e_cap行の当該句を「サイズがper-FW量で決まるbreach(トラップ行とGeneration-cellの両分枝)はreported-only」と性質ベースに書き換えるか、少なくとも2事例を名指しする。
+
+**KF2-03（important）ε_mix / Δ_mix(比較アームの母集団)** — §6.4 ε_mix行(614行)「two independently estimated rates of about 40 runs each」および§3.5判定量(1)(251行)
+
+C-mixアームは40走(4×1×10)だが、比較アーム(C1(8k)/C2のGeneration)は採点配分でn_para=2バリアントを含み、推奨配分なら80走・floorなら40走で、§3.5はΔ_mixのアームにバリアント整合を規定していない(pull-suppressionには規定済みで、その理由として「one variant against a mix of two」を自ら挙げている)。σ_pull行(iv)が「earlier 'about 40 runs each' read the C-mix shape onto a C2 arm half again as large」と自認した同型の誤りがΔ_mix側に残存。方向は保守的(アーム拡大→区間縮小→閉域拡大)だが、登録算術が実アームに対応していない。
+
+処方: §3.5でΔ_mixの比較アームの母集団(走数と、バリアント整合の有無)を明記し、ε_mix行(iv)のSE算術を実アーム(例:40対80)で再導出するか、pull-suppressionと同じバリアント整合を登録する。
+
+**KF2-04（minor）run_limit(ladder-exhaustion後のstretchの扱い)** — §2.3(192行)「run_limit's own derivation counts that stretch (§6.4)」
+
+§6.4 run_limit行(635行)はそのstretchを数量化しておらず、310呼のladder-paced形の上のマージン(600−310≈290呼)に割り当てているだけ(「that margin is what the unbounded runs are given」)。「counts(数える)」は行が実際に行っていることより強い。
+
+処方: §2.3を「run_limitの導出はそのstretchをマージンとして覆う(§6.4)」等に弱めるか、run_limit行に明示的な数量割当を追加する。
+
+**KF2-05（minor）Shipped-test edits(公表先の名指し)** — §2.2(182行)「an edit to a shipped test is still recorded as `gen.edit` and published as a diagnostic」
+
+§7.5のShipped-test edits行(797行)は「this is the published destination it names」と主張するが、§2.2の当該文は§7.5を名指ししていない。参照を実在させる(batch方針「making §7.5 references real」)が片側で未完。
+
+処方: §2.2の当該文に「(§7.5)」を追記する。
+
+**KF2-06（minor）C-mixフォールバック配分(登録者の帰属)** — §7.5 Δ_mix / pull-suppression rate行(787行)「on the allocation §3.5 registers for that branch and §10 costs」
+
+§3.5自身は「the 80 runs §10 costs and registers as the fallback branch of §10-1」と述べ、§10-1も「its allocation is registered here」と明言する。つまり登録者は§10-1であり、§7.5行の「§3.5 registers」は帰属を取り違えている(§0.4が禁じる所有権のドリフト)。
+
+処方: §7.5行を「the allocation §10-1 registers and §10 costs」に修正する。
+
+**KF2-07（minor）σ_pull(低p1時の記録の公表先)** — §6.4 σ_pull行(615行)「a pilot whose trap rows fire well under the s_trap row's assumption cannot close this check whatever it observes, which the record then says」
+
+「the record then says」に対応する公表先が明名されていない。§7.5のΔ_mix/pull-suppression行はper-FWの率とnot-applicable/not-decidableの2状態を運ぶが、「観測p1が低く閉域が空だった」という注記の行は存在しない。
+
+処方: §7.5のΔ_mix/pull-suppression行に「計画発火率を下回りチェックが構造的に閉じ得なかった場合の注記」を追加し、σ_pull行はそれを名指しする。
+
+##### 第2走（キャッシュ再開の再走）
+
+**質問1 — 判定 consistent**
+
+レート再定義は3点とも整合する。(1) 2.5点グリッド: §3.5実行節(L250)の「4 Generationタスク×1変種×s_base推奨(10)」=40運転で、プールされたレートはちょうど100/40=2.5点刻みで動く。むしろレート読みこそがこのグリッド主張を真にする(4タスクのメディアンでは2.5点刻みにならない)。トラップ側40運転(4×10)も一致。(2) 40運転算術: ε_mix行(L614)のSE=√(2×0.25/40)=0.112、半幅1.96×0.112≈22点、ε_mix=25で観測ギャップ約3点まで閉じる——全て再計算で一致し、2.5点グリッドで表現可能。比較腕(C2 Generation)はフロア配分で4タスク×2変種×5シード=40運転となり「about 40 runs each」はフロアで正確(推奨では80になるが保守方向)。(3) フォールバックのper-FW公表: §3.5(L252)→§7.5のΔ_mix/pull-suppression行(L787「published per FW and permanently...on the allocation §3.5 registers for that branch and §10 costs」)→§10-1の登録ブランチ(80運転/FW×モデル)→§10のコスト計上(80·n_panel≈800、14%=80/560)と連鎖が閉じる。(4) メディアン残存: 「median」の全出現を検索した結果、Δ_mixに触れるのはL251の「A rate and not a median, and the change is a correction」という訂正宣言のみで、§3.5定義・条件行・τ_mix行(L606)・§10(L868「arm-to-arm rate comparison」)のいずれにもメディアン読みは残っていない。§11-5(L882)もレート読み。残る軽微な非対称はC-mix腕が1変種、比較腕が2変種プールである点(σ_pull側はvariant-matchedに修正されたのにΔ_mix側は未対処・未開示)で、findingsに記載。
+
+**質問2 — 判定 consistent**
+
+run_limit行(L635)の導出を再計算: n_sub×N_idle+n_sub=10×30+10=310で「約310」は正確。600/310=1.94で「roughly twice over」も正確。導出が主張する範囲は明示的に限定されている——310は「C2/C3のComprehension以外のladder-paced運転」の形状であり、C0・C1・Comprehension・ladder枯渇後については「run_limit is the only ceiling those runs have; 600 covers the ladder-paced shape roughly twice over, and that margin is what the unbounded runs are given」と、上限導出ではなく残余マージンの割当だと自認している。つまり非有界クラスへの「約2倍マージン」は算術としては真(600≈2×310)だが、それらの運転の必要量に対する十分性主張ではなく、Stage 4での再導出(「raising any that truncate runs which were converging」)が担保である。§2.3の枯渇終端規則(L192「After the third step the ladder is exhausted...the run continues to run_limit, which is the only ceiling it has left — run_limit's own derivation counts that stretch」)はrun_limit行と相互参照し、C0/C1では梯子不発火(L192)、Comprehensionはindex 1で終了(§2.2)という各条件の扱いもrun_limit行の条件分割と一致する。ギャップは参照レベルでは閉じている。ただし§2.3の「counts that stretch」は誇張——導出は当該stretchを算術的に数えておらず、マージンを与えているだけ(findingsに記載)。またトークン天井2,000,000≈600×3,300+バンドル1回計上も整合。
+
+**質問3 — 判定 consistent**
+
+3本の連鎖はいずれも循環なく、規則を実際に記述する節で終端する。(1) 較正注記: §2.3(L194)が規則の唯一の所有者(「this section's branch and not the registry's」)として両分岐——N_stall不成立→submission-trigger unreliable注記+N_idle単独発火、N_idle不成立→early-fire注記+捕捉率公表——を記述し、公表先として§7.5を名指す(スタンプ非表現性の理由も§7.2の14フィールド列挙と整合)。§7.5のAgent steps行(L780)は「The two calibration annotations of §2.3 are published here as well」として両注記を正確に受け、§6.4のN_stall/N_idle行(L598-599)は「the branch...are §2.3's」と名指しのみで規則を保持しない。終端=§2.3、循環なし。(2) e_cap失敗分岐: §6.4 e_cap行(L608)は§7.5を名指し、§7.5(L784)が実際に規則を記述する——breach→次版のview-weight改定、Stage 4決着で満たす割当なし→「the version ships with the breach published per cell and the norm annotated unmet」。終端=§7.5。(3) view-weights行(L637)は「judged on the breaches whose size the weights alone fix」とper-FWケース(trap行・Generation列)の除外を両側(§6.4側とL784の「The revision trigger above applies to breaches whose size is fixed by the weights alone」)で一致して記述し、no-assignment分岐は§7.5を名指す。終端あり。唯一の欠陥はe_cap行の「the one case, the trap row」という記述で、§7.5は現在per-FWの報告のみケースをtrap行とGeneration列の2種持つため古い(findingsに重要度importantで記載)。連鎖の終端・非循環という問いには「整合」。
+
+**質問4 — 判定 consistent**
+
+σ_pull行(L615)の算術を全て再計算して一致を確認: p₁=0.4でSE_rel=√(0.6/(40×0.4)+0.6/(60×0.4))=√0.0625=0.2500(正確)、上界=1−ρ̂(1−1.645×0.25)=0.41125+0.58875s≈0.4113+0.5888s、閉域s≤(0.60−0.41125)/0.58875=0.3206≈0.320。C2腕が計画値24/60に着地するときρ̂=k/16なので「1/16グリッドの約5歩」(0.320/0.0625=5.1)も正確。p₁=0.25: SE_rel=√0.125=0.3536、s=0で上界0.5816≈0.582、閉域s≤0.0440。p₁=0.2: SE_rel=0.4082、s=0で上界0.6716≈0.672>0.60で空。全て文書の数値と一致。§3.5の判定規則との整合: 低p₁では上側95%界がσ_pullを超え検査は閉じない→§3.5の通常フォールバック(C-mix恒久診断化、per-FW公表、§10-1登録の80運転配分)が発火する。この分岐は完全に定義済みで、行は「a pilot whose trap rows fire well under the s_trap row's assumption cannot close this check whatever it observes, which the record then says」と原因注記も規定する。つまり感度の登録と§3.5の分岐は矛盾しない。残る隙間は2つ(findings): パイロットのC2発火率が0の場合(not-decidable、p₁→0の極限)の版レベル判定が明文化されていない(not-applicableは「Δ_mix単独で閉じる」と明記されるのに対し)。また行はp₁感度のみ登録し、n_trap感度を登録していない——検査はパイロットFWの腕で行われ、n_trap=1ならC-mix腕は10運転でSE_rel≈0.425、p₁=0.4でも閉域が空になる。
+
+**質問5 — 判定 consistent**
+
+3行とも宣言側と実質的に一致し、循環はない。(1) Catalog reproduction failures(L796): §5.2-I(L477)が「The count of entries that fail to reproduce is published per framework (§7.5)」と2回宣言し、行は同じ帰結文(「R rests on a measurement domain fixed later than it should have been」)を反復しつつ検査と再分類の所有を§5.2-Iに返す。行が公表する内容(同一性+方向)は宣言(カウント)より豊かだが矛盾ではなく、方向別の扱い(silent→surfaced/surfaced→silent)も§5.2-Iの記述と一致。(2) Shipped-test edits(L797): §2.2(L182)の「The exclusion is on the files, not on the edits: an edit to a shipped test is still recorded as gen.edit and published as a diagnostic」と内容一致し、import-graph条項(non-testモジュールがimportするテストファイルは除外しない)も§2.2に実在。ただし行の「this is the published destination it names」は誇張——§2.2は「published as a diagnostic」と言うのみで§7.5を名指していない(finding、minor)。(3) Gate evidence(L798): §7.6のゲート項(L809)「§7.5 publishes the per-gate, per-cell failing shares so a reader can see which cells carried the crossing」と字句レベルで一致し、読み合わせ対象(capped値+n_lev+提出率)も両側一致。規則の所有は§6.1で、§6.1→値の定義、§7.6→比較条件、§7.5→公表という分担に循環なし。付随して§7.6の「A fired gate moves a composite by 50 points or more」は一般には偽(capは50/20に制限するのであり移動量は非cap値依存)でfindingに記載(minor)。
+
+**質問6 — 判定 consistent**
+
+全数値を再導出して一致を確認。周辺重み和=100+w_R(w_I+w_R)/w_I−w_R…正しくは各軸周辺の和=75(その他7軸)+25(I周辺)+300/13(R周辺23.0769)=123.0769≈123.08(§7.1と一致)。通常基準: 分配可能総量=123.0769−25(Iはどのセルにも乗らない)=98.0769≈98.08、uniform task share=98.08/16=6.130≈6.13、上限=e_cap×6.13=12.26。トラップ不走行ブランチ: R_effectiveの23.08もどのセルにも乗らないので75点(=V20+K15+D8+T7+A5+L10+P10)、タスク数16−4=12、share=75/12=6.25、cap=2×6.25=12.50——両方とも正確に再現。分岐算術も検証: n_lev=2で23.0769/2+5/11=11.993≈11.99(余裕0.27)、Generation L2は10/3+10/3+4+5/13=11.05(1.80倍)、green集中で3.33+3.33+8+0.385=15.05(2.46倍)——全て一致し、e_cap=2超過の判定と整合。「denominator is...never a framework's own」と自基準ブランチの緊張は「One population needs its own basis」で明示的にカーブアウトされており、根拠も妥当(トラップ不走行では23.08がどこにも乗らず16基準の共有は総量と不整合になる。なお16基準を機械的に適用するとshare 75/16=4.69でセル平均と乖離し無意味)。per-FW判定ブランチ(報告のみ・改定トリガー外)はview-weights行(L637)と§7.5(L784)の両側で「weights aloneで大きさが決まる違反のみが版一律改定を駆動」と一致。e_cap行自体は値と§7.5名指しの点で整合だが、「the one case, the trap row」という記述が§7.5の現状(trap行+Generation列の2ケース+自基準母集団)に対して古い(Q3と共有のfinding)。
+
+**質問7 — 判定 inconsistent**
+
+二つの下位質問のうち前半は整合、後半が不整合。(1) 事前登録との整合: 成立する。グリッド算術を再検証——保有側は各タスク・各クラスM_eq/4=4対(equivalent)とM_neq/2=5対(non-equivalent)なので、プールPタスク・n_FW=5でパネル合算はequivalent 20P、non-equivalent 25P。θ_D=0.05は0.05×20P=P(常に整数)で全プールサイズで表現可能、θ'_D=0.02は0.02×25P=0.5PでPが奇数のとき格子から外れる——文書の主張どおり。「次に表現可能な下の値」(例: P=9で4/225=0.0178<0.02)はエラー上限に対し厳格側=保守方向で正しい。規則は決定的な登録済み関数であり、プール縮小は§5.2-Iの受入検査と§4.5-dのnot-used分岐という機械的検査でStage 4入口以前に確定し、「before the conformance verdict, so the substitution selects no branch on results」の順序保証がある。s_trapが登録式としてn_trapに応じて動く前例もあり、§0.2-4の趣旨(結果を見た後の設計判断の排除)に反しない。(2) 版スタンプ記録の十分性: 不整合。L354は「the substitution is recorded with the version stamp beside the pool that produced it」とするが、§7.2(L735)のスタンプは14フィールドを閉列挙し(index_version/モデル集合/10コンポーネント/excluded@v/demoted)、しきい値代替を表現するフィールドは存在しない。§7.2自身が「A rule whose precondition the stamp cannot express is a rule a reader has to take on trust」と規範を述べ、まさに同じ根拠でBatch 2は§2.3の較正注記を「carried in the stamp, whose fourteen fields...cannot express it」としてスタンプから§7.5診断に移した。θ'_D代替は同型の注記なのに逆の扱いを受けており、§7.5のD judge FN/FP行(L783)も代替値を公表項目に含まない(除去・補充カウントのみ)。tasks@v+registry@vから導出可能ではあるが、導出可能性は表現可能性の代替にならないというのが§2.3前例の立場。記録先を§7.5(D judge行)に移すか、スタンプ仕様を変える必要がある。
+
+**KF2-08（important）θ'_D(次に表現可能な下の値への代替の記録先)** — §4.5-d(L354)/ §7.2 スタンプ列挙(L735)/ §7.5 D judge行(L783)
+
+「the substitution is recorded with the version stamp beside the pool that produced it」とあるが、§7.2のスタンプは14フィールドの閉列挙でしきい値代替を表現できない。§2.3の較正注記はまさにこの理由(「whose fourteen fields...cannot express it」)でスタンプから§7.5に移された(Batch 2決定2)のに、同型の注記が逆の扱いになっている。§7.5のD judge行も代替値を公表しない。
+
+処方: 記録先を§7.5のD judge FN/FP行(またはNon-degeneracy evidence同様の専用行)に変更し、§4.5-dの文言を「published with the version's diagnostics (§7.5)」型に揃える。もしくはスタンプに実効しきい値フィールドを追加し§7.2の列挙を更新する。
+
+**KF2-09（important）e_cap(§6.4行の分岐記述)** — §6.4 e_cap行(L608)vs §7.5 effective-weight table(L784)
+
+行は「the one case, the trap row, where it is reported rather than acted on」と報告のみケースを1件と記述するが、§7.5は現在per-FWの報告のみブランチをtrap行とGeneration列の2種持ち、さらにトラップ不走行の自基準母集団(75/12)もある。view-weights行(L637)は「trap-row and Generation-cell branches」と両方名指しており、e_cap行だけが古い。
+
+処方: e_cap行の当該句を「the per-framework cases — the trap-row and Generation-cell branches — where breaches are reported rather than acted on」に更新する。
+
+**KF2-10（important）σ_pull(n_trap感度の未登録)** — §6.4 σ_pull行(L615)/ §3.5(L250-252)
+
+行はp₁感度(0.25で閉域s≤0.044、0.2で空)を登録したが、腕のサイズ自体がn_trapの関数であることは未登録。C-mix腕は10×n_trap運転(§3.5はs_base推奨のみ)、C2腕はn_trap×s_trap≈49〜60。n_trap=1ならC-mix腕は10運転でSE_rel=√(0.6/(10×0.4)+0.6/(49×0.4))≈0.425となり、p₁=0.4の計画仮定どおりでも上界(s=0で0.699)>0.60で閉域が空。検査はパイロットFWの腕で1回だけ行われるため、パイロットのトラップ行が薄いだけで検査は閉じ得ない。
+
+処方: σ_pull行に(p₁感度と並べて)n_trap依存の算術を追記するか、§11-5のパイロット枠の選定条件としてn_trap=T_maxを登録する。
+
+**KF2-11（important）diff@v / slice_model(スタンプでの表現可能性)** — §7.6(L814)/ §6.4 diff_id行(L596)・n_FW行(L595)vs §7.2 スタンプ列挙(L735)
+
+§7.6は誤差観測レートの版間比較可能性を「versions whose `diff@v` agrees」に条件付け、diff_id行も「named in the version stamp」とするが、§7.2の14フィールドにdiff@vは存在しない(tokenizer@vはある)。slice_modelも「named in the version stamp」と主張するが対応フィールドがない。registry@vに包含され導出可能ではあるが、§7.2自身の「スタンプが前提条件を表現できない規則は信用で読むしかない」という規範に反する。
+
+処方: diff_idとslice_modelはregistry@vに包含される旨に文言を改める(「carried inside registry@v」)か、スタンプにフィールドを追加して§7.2の列挙(14→16)と§7.6の「all thirteen」を更新する。
+
+**KF2-12（important）Δ_mix(腕間のパラフレーズ変種非対称)** — §3.5(L250-251)
+
+C-mix腕は1変種のみ走るが、比較腕(C1(8k)/C2のプールされたpass@1)は2変種をプールする。pull-suppression側はBatch 3でvariant-matched(同一変種のC2トラップ運転60)に修正されたのに、Δ_mix側は同じ非対称が残り、開示もない。さらにC-mixがどちらの変種を走らせるかの選択規則がどこにも登録されていない(pull-suppression側の記述は確定した変種の存在を前提にしている)。
+
+処方: C-mixの変種選択規則(例: 変種ID最小、凍結・公表)を§3.5に登録し、Δ_mixの比較腕を同一変種に制限するか、変種混合との比較であることをmax選択バイアスと同様に開示する。
+
+**KF2-13（minor）C-mixフォールバック配分(80運転/FW×モデル)** — §3.5(L252)/ §10(L868)
+
+「80 runs each」「14% of the floor」はn_trap=T_maxの場合(4 Gen+4 Trap×10シード)であり、トラップ行が薄い/走らないFWでは60/40運転等に減る。§10は本体コストでは「upper ends」と限定するのに、フォールバック配分では限定しない。
+
+処方: §3.5と§10のフォールバック配分に「n_trap=T_maxの場合の上端であり、トラップ行の薄いFWでは4+n_trapタスク分」という限定を1文添える。
+
+**KF2-14（minor）pull-suppression not-decidable(パイロットでの版レベル分岐)** — §3.5(L251-252)
+
+パイロットFW自身がトラップ行を持たない場合(not-applicable)は「版の検査はΔ_mix単独で閉じる」と明記されるが、パイロットのC2発火率が0の場合(not-decidable)の版レベル判定は書かれていない。σ_pull条件が評価不能→閉じない→フォールバック、という読みは可能だが明文がない。
+
+処方: §3.5の判定規則に「パイロットの測定がnot-decidableの場合、σ_pull条件は満たされないものとしてフォールバックが適用される(または閉じ方をΔ_mix単独に切り替える)」の一文を追加する。
+
+**KF2-15（minor）ゲートの移動量表現** — §7.6 ゲート項(L809)
+
+「A fired gate moves a composite by 50 points or more」は一般には偽。ゲートはcap_core=50/cap_boot=20で上から制限するのであり、移動量は非cap値に依存する(非cap値55なら移動は5点)。
+
+処方: 「a fired gate caps the composite at 50 or 20 points, a movement that can exceed 50 points」等、cap値と移動量を区別する表現に改める。
+
+**KF2-16（minor）Shipped-test edits行の宣言参照** — §7.5(L797)vs §2.2(L182)
+
+行は「this is the published destination it names」とするが、§2.2は「recorded as gen.edit and published as a diagnostic」と述べるのみで§7.5を名指していない(exec.testイベントの方は(§7.5)を名指している)。
+
+処方: §2.2の当該文に「(§7.5)」を追記するか、§7.5行の文言を「the published destination §2.2 commits to」に弱める。
+
+**KF2-17（minor）run_limit(枯渇後stretchの「counts」)** — §2.3(L192)vs §6.4 run_limit行(L635)
+
+§2.3は「run_limit's own derivation counts that stretch」とするが、run_limit行の導出は310をladder-paced形状に対して導き、枯渇後・C0/C1/Comprehensionには残余マージン(600≈2×310)を「与える」だけで、当該stretchを算術的に数えてはいない。
+
+処方: §2.3の文言を「run_limit's own derivation prices that stretch as its margin (§6.4)」等、マージン割当であることが分かる表現に改める。
+
+**KF2-18（minor）ε_mix(「about 40 runs each」)** — §6.4 ε_mix行(L614)
+
+C-mix腕は常に40運転だが、比較腕(C2 Generation)はフロアで40・推奨で80運転であり、「about 40 runs each」はフロア時のみ正確。推奨では半幅≈19点に縮み保守方向ではあるが、登録算術としては腕サイズの条件を明示していない。
+
+処方: 「about 40 runs each at the floor allocation (the C2 arm doubles at the recommendation, tightening the interval)」と配分条件を一句添える。
+
+### 31.7 本回から得られた手続き上の知見
+
+1. **出力予算は「件数×文数」ではなく総量で指定する。** adversarial 2回目は45件・各欄3文の予算で64k出力上限に当たり全損した（回H の教訓「上限に当たった観点は部分結果ではなく全損する」の再演 — 件数上限を守っても各欄の密度で超過する）。30件・各欄2文・引用禁止・欄の語数上限を明記した再走は23件で完走した。予算には「総出力が上限に収まること」を明示的な制約として書き、長い引用を節番号の名指しに置き換えさせること。
+2. **resume の接頭辞キャッシュは「編集点以降の全呼び出し」を再走する。** adversarial 2回目のプロンプトだけを編集して再開したところ、並列配列でそれより後にある publication-targets・重点質問A・重点質問B も同一プロンプトで再走された。回H の事故的2回走行と同型として和を取った。副産物が2つある。(a) **同一プロンプト再走の新規収量は機械寄りの観点でも実在する**（publication-targets 第2走は κ_R 公表先を blocking に引き上げ、宣言元なき行内容・T/F の版間条件・untestable 第4状態など第1走に無い指摘を8件以上返した）— 「1回の走行は探索の1サンプル」は adversarial に限らない。(b) **重点質問の判定は2走で1問ずつ、逆向きに割れた**。どちらの走も算術は同一の結論であり、割れたのは「隣接する欠落を質問の射程に含めるか」の読みである。重点質問には**合格条件（何が確認されれば consistent か、どの範囲の欠陥で inconsistent に落とすか）を質問文に書く**こと。判定の粒度を質問者が固定しなければ、verdict は指摘集合ではなく読みの関数になる。
+3. **重点質問が初めて通った（6/14）。通過の分布は「バッチの作業の種類」で割れている。** 通った6項目は全て、直近バッチが**数値を独立に再検算しながら書き直した領域**（再導出・率化・連鎖の実在化）。落ちた8項目は全て、バッチが**構造を新設した領域**（区分・述語・キー・チェックリスト分類・記号の展開・プール化）。回J までの 26/26 は「未処理リストは必ず阻害を指す」と読めたが、正確には「**算術は書き直しの中で検算されるが、構造は書き直しの中で検証されない**」である。新設構造には、新設主張の反例探索（§3.2)と同格の「新設構造の全消費先列挙」を対応バッチ自身に課すこと。
+4. **公表宣言の宛先不在が独立阻害3件を占め、うち2件は §30.5-1 がこの型を教訓化した §30 自身が新設した。** 「教訓は、それを書いたバッチ自身には適用されない」（回G）の再演。publication-targets を単独観点に立てた判断は正しかった — 3件とも新観点が検出し（2件はこの観点だけが blocking と判定）、既存観点は definition-sites が2件を並行検出したにとどまる。**規範を新設した回にその規範への準拠を単独観点として立てる**（§3.4）の適用対象に、「公表宣言→行名」規範を加える。
+5. **「表現媒体の容量」も規範新設時の全数適用対象である。** S29 判断2 は「版スタンプの14フィールドが表現できない前提は §7.5 へ移す」という原則を確立したが、同じバッチ群が「スタンプに記録」と書いた3箇所（θ'_D 代入・slice_model・diff@v）には適用されなかった。定数の異表記（§28.6-3）・構成の言い換え（§29.6-5）に続き、**「スタンプに記録/記名」という句の全出現を列挙してから、フィールド列挙と突き合わせる**こと。§7.2 自身が「スタンプが表現できない前提条件の規則は信用で受け取るしかない」と書いており、照合は機械的にできる。
+6. **一意性・全順序の主張には、反例の不在ではなく構成的な論証を付ける。** §4.1 の「選定は一意」は回H・回J・回K で3回反証され、各修正は発見された反例インスタンス（列の未定義比較・不等長列）を閉じたが、反例クラス（候補→キー組の写像が単射でないこと）を閉じなかった。キーの族が全順序を与えることの論証は「キー組から候補が一意に復元できるか」という単射性の検査に還元でき、これは反例探索より強い。**「Z は一意に決まる」と書くときは、一意性が従う理由（単射性・全順序性）を同じ文で示すこと** — 示せないなら主張ではなく期待である。
+
+### 31.8 未処理
+
+- **回K の独立阻害15件への対応が次バッチである。** 着手前に指摘間依存を洗い出すこと（§28.6-2）。既知の依存: #2・#3・#4（§7.5 の行新設3件）は #5（スタンプ vs registry@v の方針確定）と同時に設計する。#13・#14 は §7.5 実効重み表の同じ段落と §6.4 の同じ2行。#9 の σ_pull 行書き直しは p₁ 感度・n_trap 感度を1回で併記。#1 の第5キーは §9-4 の凍結・§5.2-I の単調性上界・pair_holdout の (iv) への波及確認を含む。
+- **非阻害（延べ important 87・minor 107、うち阻害へ昇格4件と再走間重複を含む）は阻害対応後に照合する。** 実数は対応バッチで数え直す（§30 が「225件」を171件に数え直したのと同じ手続き）。回G〜回J の実測により、既存観点分は阻害対応との網の重なりで相当数の既解消が見込めるが、**publication-targets 分は §30.5-1 型（宣言⇄行）の網で、阻害対応が §7.5 を触るため既解消率は例外的に高くなる見込み** — 逆に registry-format 分は今回も単独バッチで処理する（§26.6-1）。
+- **回L（回K 対応への再監査）は必須。** `REVISIONS` には回K 対応の設計判断を全て書き下す。重点質問の候補: (a) 第5キー（対列比較）の単射性論証は成立しているか、(b) gates.boot の未提出 run 分岐は §2.2・§13-9 の「提出差し控えは証拠隠しにならない」と整合するか、(c) スタンプ拡張 or registry@v 統一の選択が §7.6 の全比較条件と「all thirteen」計数に届いたか、(d) §7.5 に新設する行（per-FW 率・K ノット入力・κ 一覧）の宣言元との1対1、(e) σ_pull 行の n_trap 感度登録後に §11-5 のパイロット条件は整合するか、(f) build-consumed の R1 帰属規則が §5.2-R・§13-7・§7.6 に届いたか。**質問文には合格条件を書く**（§31.7-2）。
+- **重点質問の運用を変更する**: 回L から、各質問に「consistent の条件」を1文で明記する。
+- **修正が新たな不整合を生む率は 15/15（100%）**。回F 78%・回G 92%・回H 81%・回I 92%・回J 89%・回K 100% と6回連続で下がっていない。**段1（スキーマ凍結）は開かない。** ただし率の分子の性質が変わりつつある — 回K の阻害15件のうち数値の偽は2件（#7・#12）で、回J の「登録算術の崩壊が大半」から「構造新設の未接続が大半」へ移っている（§31.7-3）。
+- **本記録は単独コミットとする**（監査記録の慣例。対応バッチは反映と同じコミットに記録を含める — §28.7 の規定はそちらに適用される）。

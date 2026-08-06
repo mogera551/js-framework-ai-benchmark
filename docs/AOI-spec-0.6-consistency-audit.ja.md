@@ -16519,3 +16519,6494 @@ e_cap 行と view-weights 行はともに「a breach whose size is fixed by a pe
   - **重点質問（構造側）**: (1) **(iii) 性質の3生成子は50行すべてについて一意に判定するか**——*合格条件*に「各生成子について、それを満たす行と満たさない行を各1つ、生成子の文言だけから示せること」と「39 + 3 + 2 + 6 = 50 を本文から再現できること」。(2) **§6.1 の core ゲート母集団除外は、公表済み開始リポジトリを持つ全タスクについて判定可能か**——*合格条件*に「除外されるセルと残るセルの一覧が本文の規則だけから決まること」。(3) **§0.4 と §8.2 の正規表現を実行した件数が本文に書かれているか**（本回は §42.4 に書き、仕様本文には書いていない——その是非を含めて問う）。(4) **F と B の縮退分岐は3状態すべてに値を返すか**（率ゼロ・成果物ゼロ・両成立）。(5) **§36.7 Q5（全50行の導出の向き）の5回目**——回N が n_min で3例目を出したので継続する。(6) **§33.7-3 の9回目**（新設構造の消費先対応表は全数か）——本回は §42.4 に検索語つきで書いたので、**同じ検索語を再実行して差分を見ること**。
   - **列挙型の合格条件には「その列挙が全数であること」を必ず入れる**（§37.8-3）。
 - **修正が新たな不整合を生む率は、回O が測る。** 回K 100%・回L 70%・回M 100%・回N 80%。**段1（スキーマ凍結）は開かない**: 本回の編集は §2.2 のイベント表1行（`exec.build` の公表宣言撤回）と散文に限られ、**スキーマ版は `aoi-trace/0.6` のまま**である。ただし **evidential の判定基準を変えたことは `run.end.checkpoints[]` の `evidential` の意味を変える**ので、§2.1 の基準（旧版に対して書かれた消費者が新しいトレースを誤って読むか）に照らせば**次にスキーマ版を上げるときの理由として記録する**——本版は未実装であり、公表済みトレースは存在しない。
+
+---
+
+## 43. 追補 — 回O 再監査（§42 への再監査、2026-08-06 実施／08-07 記録）
+
+### 43.1 実施条件
+
+| 項目 | 内容 |
+|---|---|
+| 対象 | `AOI-spec-0.6.md`（949行、§42 の反映後 = commit 28f7525）。§6.4 は50データ行（601〜650行）、§7.5 は34データ行、§11 は9データ行で、いずれも §0.4 の宣言と一致することを本節の記録者が独立に確認した |
+| 観点 | **7観点・20エージェント**（§42.7 の観点配分どおり）。definition-sites 1・**arithmetic 3分割（A / B1 / B2）**・registry-format 行範囲2分割・adversarial 2回・publication-targets 2（行側／宣言側）・**new-structure 6本**・**重点質問 4本** |
+| arithmetic の3分割 | §41.7-4 が既定にした A（合成・重み・到達可能域・新設主張の反例・撤回済み主張の残存）／B1（登録閾値 対 §10 配分が与える標本サイズ、消費規則が集約する粒度で取る）／B2（§42.4 検証表の全数再実行・コスト再導出・較正元50行走査）。**回N で B が出力上限により全損したことへの対処であり、本回は3本とも完走した** |
+| new-structure の6分割 | §42.7 の指定どおり、§42 が新設した6構造に1本ずつ割った — (1) (iii) 義務性質の3生成子と境界、(2) §6.1 の帯所属回復規則と core ゲート母集団除外、(3) evidential の formatting-only 判定、(4) §2.3 の右打ち切り fallback と4項の解決順序、(5) 位置参照規則の正規表現化と射程拡大、(6) n_T の2消費者化と F・B の対称化 |
+| 重点質問の4分割 | §42.7 の**算術側4問を1本**、**構造側 Q1（(iii) 性質 × 全50行）と Q5（全50行の導出の向き、5回目）をそれぞれ単独の本**に立て、残る Q2・Q3・Q4・Q6 を1本にまとめた。単独に立てた根拠は §4 の運用（1項目が「全 N 行 × 1性質」の機械的照合である場合は単独の本にする） |
+| `REVISIONS` | §42 の全文（記録ファイル 16377〜16521行）を各エージェントに読ませた — §42.1 の判定と6サブバッチの触れた節、§42.2 の**設計判断14件**、§42.3 の個別反映、§42.4 の**検証表（検索語と件数つき）**、§42.5 の**自己検出8件**、§42.6 の知見。あわせて §42 が新設した6構造を prompt 内に列挙した |
+| 節番号の出所 | **§41.7-7 の運用どおり、`REVISIONS` の冒頭に「§38〜§42 は記録ファイルの節であって仕様の節ではない。仕様の最終節は §13 と Appendix A である」を明記した。** 回N で1エージェントを潰した混同は本回では発生していない |
+| 重点質問 | §42.7 の**合格条件つき10項目（算術側4・構造側6）**（§31.7-2 の運用は9回連続）。verdict（consistent / inconsistent / undetermined）・reasoning・findings の構造化出力 |
+| 件数上限 | definition-sites 40 / arithmetic A 40・B1 25・B2 25 / registry 各35 / adversarial 各40 / publication-targets 各30 / new-structure 各30 / 重点質問 各30 |
+| 返却量の規律 | §41.7-4 の指定どおり「掃引はツール呼び出しで行い、成果物は構造化出力にのみ置け。中間作業の表を答えに再現するな。problem と fix は各3文まで。掃引が終わったら直ちに StructuredOutput を呼べ」を**全20本の prompt に明記した** |
+| 実行 | Workflow で並列。**第1走で3本が全損し、resume したところ20本全数が再走行して2走になった**（§43.1-1） |
+
+**43.1-1 事故 — resume がキャッシュを再生せず、20本全数が再走行して2走になった。** 第1走は20本のうち **17本が完了し、3本（definition-sites・publication-targets 宣言側・重点質問 構造側）が失われた**。うち1本は API のストリーム停止、2本は例外である（3本は部分結果を残さず、journal にも result 行が無いことを確認した）。同一スクリプト・同一 `resumeFromRunId` で resume したところ、**完了済み17本もキャッシュから再生されず、20本すべてが新しく走った**。
+
+**結果として本回は回M と同じ「同一プロンプト2走」になった。** 記録は**第2走（20本完走・全損0）を回O の正規の走行**とし、第1走17本は補助走行として §43.7 に全文を残す。**第1走を破棄しないのは §37.1-1 と同じ理由であり、本回はその理由が回M より強く出た** — **独立 blocking 76件のうち 18件は第1走だけが検出しており、3本欠けた第1走のほうが完走した第2走より多くの独立項目に到達している**（65 対 58、§43.8-1）。
+
+**回M との違いはモデルが同じことである。** 回M の2走はモデルが違い（Fable 5 と Opus 5）、§37.8-2 は「走行を増やすなら、まずモデルを変える」を1点の実測として記録した。**本回は同一モデル・同一プロンプトの2走であり、回H の adversarial 二重走行（§6「検査は1回では被覆しない」）を7観点20本の規模で測り直したことになる。** その実測は §43.8-1 に置いた。
+
+**運用上の注意**: **workflow の resume は、失われた走行だけを再走行する手段として当てにできない。** 本回は完走17本ぶんの費用（第1走 4.45M トークン・20.2時間、第2走 4.03M トークン・0.9時間）を二重に払っている。被覆の利益に転じたが、意図しない経路である。
+
+### 43.2 結果
+
+| 観点 | 第2走（正規） | blocking | important | minor | 第1走 | 上限 |
+|---|---|---|---|---|---|---|
+| definition-sites | 21 | 5 | 13 | 3 | **（全損）** | 40 |
+| arithmetic A（合成・到達可能域・新設主張・撤回済み主張） | 19 | 4 | 11 | 4 | 19（5/10/4） | 40 |
+| arithmetic B1（閾値 対 標本サイズ） | 12 | 3 | 6 | 3 | 13（5/6/2） | 25 |
+| arithmetic B2（検証表の再実行・コスト・較正元） | 15 | 4 | 7 | 4 | 12（3/7/2） | 25 |
+| registry-format A（行1〜25） | 25 | 6 | 13 | 6 | 25（3/15/7） | 35 |
+| registry-format B（行26〜50） | 14 | 2 | 8 | 4 | 21（4/8/9） | 35 |
+| adversarial 1 | 26 | 6 | 16 | 4 | 23（4/12/7） | 40 |
+| adversarial 2 | 23 | 6 | 14 | 3 | 28（8/17/3） | 40 |
+| publication-targets（宣言側） | 24 | 9 | 10 | 5 | **（全損）** | 30 |
+| publication-targets（行側） | 17 | 5 | 9 | 3 | 17（3/13/1） | 30 |
+| new-structure 1（(iii) 義務性質） | 17 | 5 | 8 | 4 | 23（8/10/5） | 30 |
+| new-structure 2（§6.1 のゲート） | 28 | 8 | 18 | 2 | 28（7/16/5） | 30 |
+| new-structure 3（evidential） | 23 | 8 | 12 | 3 | 28（11/13/4） | 30 |
+| new-structure 4（§2.3 の右打ち切り） | 20 | 5 | 9 | 6 | 25（9/12/4） | 30 |
+| new-structure 5（位置参照規則） | 28 | 12 | 12 | 4 | 26（14/11/1） | 30 |
+| new-structure 6（n_T と F・B） | 20 | 6 | 11 | 3 | 21（5/10/6） | 30 |
+| 重点質問（算術側 Q1〜Q4） | 13 | 3 | 10 | 0 | 13（3/6/4） | 30 |
+| 重点質問 Q1 単独（(iii) 性質 × 50行） | 14 | 5 | 8 | 1 | 9（5/3/1） | 30 |
+| 重点質問 Q5 単独（導出の向き、5回目） | 15 | 2 | 10 | 3 | 22（3/12/7） | 30 |
+| 重点質問（構造側 Q2・Q3・Q4・Q6） | 19 | 7 | 10 | 2 | **（全損）** | 30 |
+| **記録件数** | **393** | **111** | **215** | **67** | **353**（100/181/72） | |
+
+**どの走行も上限に張り付かなかった**（回K・回L・回M・回N に続き5回連続）。**第2走の全損は0件**。延べ件数は2走合計で **746件**（blocking 211・important 396・minor 139）である。
+
+**new-structure 6本だけで blocking 44件（第2走の40%）を出した。** 20本中6本である。回N は15本中3本で blocking 22件（32%）を出しており、§41.7-8 の「対応バッチが新設した構造の数だけ本を立てる」は2回連続で最高収量の配分だった。**第1走ではこの比率がさらに高く、6本で 54/100 = 54% である。**
+
+**観点あたりの blocking 率が最も高いのは new-structure 5（位置参照規則）で、第2走 12/28、第1走 14/26 である。** 規則を正規表現化して射程を広げた構造が、その規則自身の違反を最も多く抱えていた。
+
+### 43.3 最も重い所見 — 件数の再記は、位置参照と同じ脆さを持ちながら正規表現で捕まらない
+
+**独立 blocking のうち最多の検出を集めたのは、ゲート母集団を空にする事由の件数が 3・4・5 の三通りに割れていることである（両走・7観点・延べ13検出）。**
+
+§42 の判断13(a) は core ゲートの母集団除外を**第5の事由**として §6.1 に足し、同節を「**Five cases produce it**」に書き換えた。ところが:
+
+- **§6.1 自身の同じ段落に「listed three of the four」「much the commoner of the four」が残っている**（2箇所）。
+- **§0.4 は「as one of the four cases that empty a gate population」と書く。** この文は n_core_min が (iii) を負うことの**唯一の実証論拠**であり、根拠文が偽のまま帰属が立っている。
+- **§6.4 の n_core_min 行も「§6.1 counts that removal as one of the four cases」と書く。**
+- **§7.5 の threshold-boundary discontinuity 行は「§6.1 calls it the most frequent of the three that produce a renormalization」と書く。** 「三」は §6.1 のどの版にも存在しない数である。
+
+**この2件（§0.4 と n_core_min 行）は §42 が自分で5に増やした直後に「4」として新規に書き起こしたものである。** 旧版に "four cases" は §6.1 の1箇所しかなかった。**同一バッチの第1サブバッチ（§0.4 の性質）が書いた数を、第5サブバッチ（checkpoint 述語）が動かし、第1サブバッチに戻らなかった。**
+
+**教訓の位置づけが重要である。** §42 は位置参照を正規表現で捕まえる規則を §0.4 に登録し、射程を「他節の列挙の要素」まで広げた。**件数の再記は位置参照とまったく同じ脆さを持つ**——他節の列挙を外側から数え、その列挙が伸びると黙って偽になる——のに、**登録された正規表現の4選択肢はどれも `one of the four cases` を返さない。** §0.4 が「a row-count check can only return a verdict against a declared count」と書いて §7.5 の行数宣言を導入した当の節が、他節の列挙については同じ規律を自分に課していない。
+
+**次に重いのは、evidential 判定の中心語 `formatting-only` が仕様のどこにも定義されていないことである（両走・4観点・延べ7検出）。** §42 の判断13(b) は evidential を「登録済み differ が formatting-only と報告しない変更ハンクを1つ以上持つ」に強め、根拠を「新しい計器を買わない — diff_id は §4.4 のためにすでに登録され、§7.5 は formatting-only ハンクのシェアを既に公表している」に置いた。実際には:
+
+- **diff_id 行が登録する計器の性質は「a fixed line differ with rename and move detection, whitespace-sensitive, at a rename-detection similarity threshold of 50% of the file's lines」だけで、formatting-only 分類器も、その判別規則も、その閾値も登録していない。**
+- **登録済みの性質 `whitespace-sensitive`（空白差を変更として報告する）は formatting-only 分類と正面から衝突する。** 書かれたとおりに実装すれば、閉じたと宣言した最安経路（空白1文字）がそのまま生き残る。
+- **§7.5 が既に公表しているシェアは母集団が違う** — Localization over-count 行は「per FW and Repair cell」の「localizing ハンクのうち formatting-only のシェア」であり、全型・全チェックポイントに掛かる evidential 判定を一切測っていない。
+- **§0.2-4 は採点量を決める計器の事前登録を無条件に要求する**ので、両ゲート（合成の最大の不連続）が版の登録していない計器特性の上に乗っている。
+
+**そのうえで、判定を強めた向きの裏返しが開いた（第2走 adversarial 1 が単独検出）。** formatting-only の編集しかしなかった run は evidential なチェックポイントを1つも持たず、§2.2 の fallback により開始木の判定を取る。開始木は §3.6 の凍結時検査によりビルドが保証されているので、**`gates.boot` を無条件に通る。** したがってビルドできない枠組の agent は**整形のみを行うことで cap_boot(20) を回避し cap_core(50) だけを受けられ**、§6.1 の「If both gates fire, the smaller cap applies」により合成で30点得をする。同節の「A framework that does not build fails every checkpoint of every run」は改訂後は偽である。**この経路は判断13(b) が閉じようとした経路の鏡像であり、判定を強めたこと自体が作った。**
+
+**第3は、§42.4 の検証表そのものが再現しないことである（両走・3検出）。** §42.4 は §41.7-2 の教訓を受けて「規則が掲げる各選択肢について走らせたか／何件返したかを1行ずつ書く」を本回から始めた表である。
+
+- **「正規化後 33種・延べ121」「33種すべてが §7.5 の34行の見出しに完全一致で解決する」「行名では名指されていない行は3行」の3文は同時に成立しない** — 33 + 3 = 36 > 34。実測は31種で、31 + 3 = 34 でちょうど閉じる。**宣言どうしが算術的に矛盾しており、検算義務を導入した最初の適用でそれが破れている。**
+- **序数掃引の「61件」は §0.4 に登録された正規表現を実行すると49件しか返らない。** しかも §42.4 の語句説明は名詞8種しか挙げておらず、登録された10種（`lists?`・`columns?` を含む）と一致していない。
+- **逆引き表の件数は6語中4語が、行数でもオカレンス数でも再現しない**（`unaided` 9対35/19、`anchored` 4対10/6、`first panel` 11対21/12、`three floors` 7対8/8）。同じ §42.4 の上段はオカレンス数を使っており、**1つの検証表の中で2つの計数単位が混在している。**
+- **掃引語1（28件）の判定「生きた行参照3件、残りは表への参照・撤回引用・数え上げ」も誤りで、表参照でも撤回引用でもない生きた位置参照が最低6件残る**（§0.4 の `two bullets above`、§6.4 の `the column above`、§7.6 のバレット参照3件、**§8.2 item 7 の直後の `the six items above`**）。最後の1件は §42 が本回書き換えた文の隣であり、§42.6-6 の「掃引を自バッチの成果物に当てた」という主張と矛盾する。
+
+**第4は、性質（(iii) 義務）が3回連続で最大の欠陥源であり続けていることである。** §40 判断1 が導入し、回N が独立 blocking 9件で撃ち、§42 判断1〜3 が判別基準と生成子(c)の境界を書き直した。回O が返したのは:
+
+- **n_para の (iii) 免除が生成子(c)により不成立**（5検出）。免除の根拠文は「no measurement reads it as a bar」＝生成子(a)の否定だけで、生成子(c)に触れていない。ところが **g_fire 行の (iv) が n_para との制約を明示的に登録しており、§0.4 自身の registry-value list が n_para の改訂者を g_fire へ送っている。**
+- **h_min ↔ S₅₀ の対制約に (iii) の宛先が無く、h_min 行が「it is a property of the pair and of no consuming section」と明言している**（7検出）。生成子(c)そのものなので、性質は「some other section has to say what follows」を要求する。**しかも第2走は §5.2-L が実は処分を登録していること（「Should a recalibration put S₅₀ above 100 − h_min, the ordering reverses and the branch appears」）を指摘しており、行の「of no consuming section」は事実としても偽である。**
+- **s_base の沈黙が2つの生成子で崩れる**（4検出）。s_base 行の較正欄「fixed now; revisited if a registered check needs more」は生成子(a)第2肢の逐語であり、n_K 行は s_base との到達可能性制約を明記している。
+- **生成子(c)の境界（同一性による導出）が判定を割る**（3検出）。文言は「one value *is* another by registration」だが、列挙された5件のうち `Steps-to-Green knot = n_sub + 1` は同一値ではなく関数値であり、文言どおりなら制約側に落ちて (iii) を負う——ところが §0.4 は同じ行を「(iii) does not arise」宣言2行の一つに数えている。**同一の行が、境界の文言では義務側、帰属では非義務側になる。** 加えて **`n_core_max = 1/s_min` は同じ記述を満たす第6の導出で、列挙に入っていない。**
+- **生成子(c)は制約の両側のうちどちらが (iii) を負うかを決めない**（1検出）。§0.4 は pair_holdout と rank band boundaries には「制約を自分の (iv) に書いていない側」にも負わせ、s_base・F_max には同じ読みを当てていない。
+- **n_core_min の (iii) が §4.5-c に存在しない分岐を名指している**（3検出）。§4.5-c の "not used" は第4制約（cross-framework equivalence）にのみ掛かり、しかも同節が射程を「the twelve framework-independent scored tasks alone」に明示して閉じているので、**罠タスクには構造的に届かない。**
+
+> **§42.6-3 は「性質を書くときは、判別基準・各生成子の境界・全対象への適用結果の3つを同時に書く」と結論した。回O が示したのは4つ目である — 生成子どうしが独立でなければならない。** 本回の欠陥の多くは「ある行を生成子(a)で免除し、生成子(c)には当てなかった」型であり、3つの生成子を**選言**として書いて免除を**1つの生成子の否定**で与えられる形が原因である。免除は3生成子すべての否定でしか与えられない。
+
+
+### 43.4 阻害の判定 — 延べ211件を畳んで独立76件
+
+**2走の blocking 延べ211件（第2走111・第1走100）を型で畳むと独立76件である。** 下表の「検出」は両走を通じた延べ検出数、「観点」はそれを独立に出した観点の数である。**帰属欄は「§42 のどの判断／個別反映の帰結か」で、判定できないものは「回N 以前」と書いた。**
+
+**本回は指摘スキーマに帰属欄を必須項目として置かなかった**（§37.1 は回M でそれを必須にしていた）。下表の帰属は記録者が指摘本文と §42 の記録を突き合わせて事後に付けたもので、**エージェントに書かせた回M・回N の帰属より弱い**。これは本回の手続き上の欠落であり、§43.8-4 に記録した。
+
+#### 構造(1) — §0.4 の (iii) 義務性質（8件）
+
+| # | 内容 | 検出 | 観点 | 帰属 |
+|---|---|---|---|---|
+| O-C01 | n_para の (iii) 免除が生成子(c)により不成立（g_fire 行の (iv) が制約を明記し、§0.4 の registry-value list が n_para 改訂者を g_fire へ送っている）。免除の根拠は生成子(a)の否定のみ | 5 | 4 | §42 判断1・判断5 |
+| O-C02 | h_min ↔ S₅₀ の対制約に (iii) の宛先が無い。h_min 行が「of no consuming section」と明言するが、**§5.2-L は実際に処分を登録している**ので行の主張自体が偽 | 7 | 5 | 回N 以前（§42 が判断1 で50行に当てた際に見落とした） |
+| O-C03 | s_base の沈黙が生成子(a)第2肢（「revisited if a registered check needs more」）と生成子(c)（n_K・n_T・n_D の到達可能性）の両方で崩れる | 4 | 3 | §42 判断1 |
+| O-C04 | 生成子(c)の境界が同一性で書かれ、`Steps-to-Green knot = n_sub + 1` が関数値なので制約側に落ちる — 同じ行を §0.4 は「(iii) does not arise」宣言側に数える。判定が両答 | 3 | 3 | §42 判断3 |
+| O-C05 | 導出の列挙が全数でない — `n_core_max = 1/s_min` が同じ記述を満たす第6の導出。あわせて §0.4 の registry-value list に s_min の項が存在しない | 2 | 2 | §42 判断3 |
+| O-C06 | 生成子(c)が「制約の両側のうちどちらの行が (iii) を負うか」を決めない。pair_holdout・rank band boundaries と s_base・F_max で逆の判定 | 1 | 1 | §42 判断3 |
+| O-C07 | 沈黙6行の「on that ground」が単一の根拠を主張するが、実際は4種類（分類境界2・計器2・導出1・配分単位1）。§0.4 自身が3文後にそれを認めている | 1 | 1 | §42 判断1 |
+| O-C08 | resolver_id を「diff_id's shape」と書くが、diff_id の shape は「閾値を登録する」と定義されており、resolver_id 行の (iv) は「No threshold rests on it」。§0.4 自身が3文後に矛盾を書く | 1 | 1 | §42 判断1（回N N39 の同型3例目） |
+
+#### 構造(2) — §6.1 の帯所属回復規則と core ゲート母集団除外（11件）
+
+| # | 内容 | 検出 | 観点 | 帰属 |
+|---|---|---|---|---|
+| O-C09 | **ゲート母集団を空にする事由の件数が 3・4・5 に割れる**（§6.1 自身2箇所・§0.4・n_core_min 行・§7.5 threshold-boundary 行）。§0.4 の当該文は n_core_min の (iii) 帰属の唯一の実証論拠 | **13** | **7** | §42 判断13(a)（数を5に増やした側）と判断1（4のまま書いた側）の衝突 |
+| O-C10 | 除外の forcing 論証が同一段落で自己矛盾 — 「nearly zero」と「exactly 6/12」は両立せず、`new_regressions` が測る事象がある以上 6セルの失敗シェアは構成上0でない。「provably unfirable」が偽 | 4 | 4 | §42 判断13(a) |
+| O-C11 | 同じ論法を boot ゲートに当てると全セルで母集団を失う（§3.6 の凍結時検査が開始木のビルドを保証する）。boot 側が免れる理由が本文に無い | 1 | 1 | §42 判断13(a) |
+| O-C12 | 除外条件が authoring 依存で本文の規則からは決まらない。§4.5-c は開始リポジトリが core assertion を1つ以上通すことを要求しておらず、「6 of the fifteen cells」が導出できない | 1 | 1 | §42 判断13(a) |
+| O-C13 | Comprehension 例外の根拠「2セルでは g_fire を超えられない」が15セル母集団でのみ真。除外後に再正規化されると n_lev = 1 で 2/3 = 0.667 > g_fire | 1 | 1 | §42 判断13(a) |
+| O-C14 | 「the one case of the five that is per-gate」が自節の列挙に反証される — 第1事由（Comprehension が boot 母集団を離れる）も per-gate | 1 | 1 | §42 判断13(a) |
+| O-C15 | 帯所属回復規則の前件が境界改訂に限定され、**cap 側の改訂で帯を外れる場合を捕まえない**（cap_boot 20→45 は順序を保ったまま帯を外れる） | 1 | 1 | §42 判断6 |
+| O-C16 | 両制約が同時に破れる改訂（cap_boot 20→55）に対する規則選択が未定義。「where both left」条項は「両方の cap が帯を出た場合」であって「両方の制約が破れた場合」を覆わない | 1 | 1 | §42 判断6 |
+| O-C17 | cap 行が順序制約の発火条件を「the pair or §8.1's boundaries are revised」と書くのに対し、§6.1 は本回「not where one moves a band boundary」と明示的に撤回。**一つの規則が二箇所で正反対の発火条件を持つ** | 1 | 1 | §42 判断6 |
+| O-C18 | §7.1 と §10-1 が除外前の母集団で書かれたまま（「its C2 runs stay in the core gate's population」が除外6セルについて偽）。floor allocation の下限論証が当該セルで失効 | 1 | 1 | §42 判断13(a) |
+| O-C19 | §8.1 の最上位帯分岐が composite ごとの境界を要求する（AOI-total は 99.5、AOI-core は 100）のに、rank 表は3列で composite 別の境界も空帯報告も表現できない | 1 | 1 | §42 判断6 |
+
+#### 構造(3) — §2.2 の evidential = formatting-only 判定（10件）
+
+| # | 内容 | 検出 | 観点 | 帰属 |
+|---|---|---|---|---|
+| O-C20 | **`formatting-only` が仕様のどこにも定義されていない。** diff_id 行は分類器も判別規則も閾値も登録せず、登録済みの `whitespace-sensitive` と正面から衝突する。§0.2-4 の計器事前登録要求に違反 | **7** | **4** | §42 判断13(b) |
+| O-C21 | **裏返しが開いた** — formatting-only の編集しかしなかった run は evidential チェックポイントを持たず開始木の判定を取り、開始木はビルドが保証されるので `gates.boot` を無条件に通る。整形のみで cap_boot を回避し合成30点を得る | 1 | 1 | §42 判断13(b) |
+| O-C22 | 価格の母集団が誤り — Steps to Green は Repair L2/L3 の2セルでしか測られず、ゲート母集団は全15セル。**13セルで価格は厳密に0**。さらに緑未到達 run は x_cap で0点固定なので、経路を使う当の母集団で価格が0 | 5 | 4 | §42 判断13(c) |
+| O-C23 | 価格の数値が誤り — `100/(2·n_sub)` は同じ登録行が定義するセル中央値の最小分解能であり、1提出の価格は `100/n_sub` = 10点。合成への効果は「well under a point」ではなく **0.5 × 20/100 × 10 = ちょうど 1.0点** | 2 | 1 | §42 判断13(c) |
+| O-C24 | §13-9 が撤回済みの述語（「the tree differs from the one the run started from」）を逐語で保持し、かつ「priced rather than closed」を残す。§2.2 は同じ経路について「bounded rather than closed」と書いており正面から矛盾 | 3 | 3 | §42 判断13(b)(c) |
+| O-C25 | シップ済みテストファイル経由の無償飽和経路 — §2.2 の除外述語が6読み取りから外す集合に非 formatting の1行を入れれば、1点も払わず evidential チェックポイントを製造できる | 1 | 1 | §42 判断13(b) |
+| O-C26 | 第3種（run 終了）チェックポイントの**内容**は agent が選べる（時刻が harness 側であるだけ）。「the honest reading in any case」は証明すべきことを仮定しており、最安経路の価格は0 | 1 | 1 | §42 判断13(c) |
+| O-C27 | `run.end.checkpoints[].evidential` の意味変更が §2.1 の列挙にも「検査したが発火しない」記載にも無い。§2.1 自身が exec.test の前例でその記載義務を課している。監査記録に書いただけでは要求を満たさない | 1 | 1 | §42 判断13(b) |
+| O-C28 | §6.1 の「提出時刻からの独立性」主張が3度目も過大 — 13(b) の制限は checkpoint の**対象の内容**に対する制限であって時刻に対する制限ではない。敷居が「編集0」から「非 formatting ハンク1個」に上がっただけ | 1 | 1 | §42 判断13(b) |
+| O-C29 | 「§7.5 は formatting-only ハンクのシェアを既に公表している」が偽 — 唯一その量を持つ Localization over-count 行は Repair セル限定・localizing ハンク限定で、evidential 判定の母集団を測っていない | 1 | 1 | §42 判断13(b) |
+
+#### 構造(4) — §2.3 の右打ち切り fallback と4項の解決順序（11件）
+
+| # | 内容 | 検出 | 観点 | 帰属 |
+|---|---|---|---|---|
+| O-C30 | **fallback が読む発火シェアと登録された中断シェア 10% の母集団が構成上互いに素。** 10% は「無介助で緑に達した run」上の量、発火シェアは「トリガが発火した run」の量。健全な梯子でも常に超えるので binding 記録が既定状態に退化する | 5 | 4 | §42 判断10 |
+| O-C31 | **N_idle の注記分岐が到達不能。** 条件は「登録値が自分の範囲の最大」だが run_limit (iv) の束縛 (n_sub+3)·N_idle + n_sub ≤ 600 は N_idle ≤ 45 を許し、右打ち切りにより30から上げられない。§42 が撤回した空分岐と同型のものが同じ段落に再生 | 6 | 5 | §42 判断10 |
+| O-C32 | N_stall 行・N_idle 行の (iii) が **§2.3 から撤回された分岐**（「when no value satisfies the rule below」）を名指し続けている。§2.3 は「the censoring above makes both unreachable」と明記 | 4 | 3 | §42 判断10 |
+| O-C33 | §7.6 が撤回済みの判定条件（「the early-fire annotation records that no value below run_limit's ceiling met the rule」）を逐語で保持 | 2 | 2 | §42 判断10・判断11 |
+| O-C34 | fallback が読む信号がトレース・スキーマから同定できない。`hint.given` のペイロードは `ladder_step, kind` だけで、どちらのトリガが発火したかのフィールドが無く、`kind` の定義も無い | 1 | 1 | §42 判断10 |
+| O-C35 | N_stall を n_sub − 1 に切り下げて再検査した結果が判定規則を満たさない場合の分岐が無い。n_sub = 2 なら N_stall = 1 となり、§2.3 自身が退化と名指す状態に停止する | 1 | 1 | §42 判断10 |
+| O-C36 | N_idle 行が「The two rows are sized against each other and moving either re-opens the other」と相互再開を断言し、§2.3 の「循環は一方向に切った」と正面から矛盾 | 1 | 1 | §42 判断10 |
+| O-C37 | 下限が n_sub 専用。同じ論拠（判定規則の母集団が cap の射程より狭い）は N_stall・N_idle にそのまま当たり、右打ち切りのぶん両者のほうが強く効く | 1 | 1 | §42 判断10 |
+| O-C38 | 判定規則（下げる）と fallback（登録値が立つ）が同一パスで反対の結論を出しうるのに優先関係が未登録 | 1 | 1 | §42 判断10 |
+| O-C39 | N_idle の (iv) の上側担保が循環 — 「run_limit の天井に収まる」の天井が N_idle から導かれ、常に1.5倍に設定されるので任意の N_idle で成立し、30 を上から縛らない | 1 | 1 | 回N 以前 |
+| O-C40 | N_stall 行が §2.3 の右打ち切り規則とその理由を復唱したうえで、同じ文の後半で「これは §2.3 のものであって本行は名指すだけだ」と宣言している | 1 | 1 | §42 判断10 |
+
+#### 構造(5) — 位置参照規則の正規表現化と射程拡大（8件）
+
+| # | 内容 | 検出 | 観点 | 帰属 |
+|---|---|---|---|---|
+| O-C41 | **生きた位置参照が全文に多数残存。** §0.4 自身の `the four checklists above`、§8.2 item 7 の `the six items above`、**§2.3 の本バッチ新設2件**（`the last of the three rows`・`the third`）、§7.6 のバレット参照3件、§8.1 の `the second of the two`・`the first`、§6.4 tokenizer_id 行の `the first three of the list §2.2 gives`、§3.6 の `the second of that row's two figures`、§0.4 の `two bullets above`、§6.4 の `the column above` | 11 | 5 | §42 判断/個別 N7〜N10（掃引が完了していない） |
+| O-C42 | 射程文の名詞集合（rows / items / members）と登録正規表現の名詞集合（rows, bands, bullets, items, lists, tables, exceptions, states, procedures, columns）が**双方向にずれている**。射程が新設した「members of an enumeration」に対応する語が1語も無い | 1 | 1 | §42 個別 N7〜N10 |
+| O-C43 | §0.4 が規則の対象として名指す7語形のうち **`two below` がどの選択肢にも一致しない**。literal 列挙の欠陥を述べた直後に、置き換えた正規表現が自節の列挙を満たしていない | 1 | 1 | §42 個別 N7〜N10 |
+| O-C44 | 登録した第2義務（掃引を主張する文は選択肢ごとに走らせた件数を書く）が**仕様本文で一度も履行されていない**。義務の文言は「a sentence in this document」であり、監査記録は this document ではない | 1 | 1 | §42 個別 N7〜N10 |
+| O-C45 | §8.2 が「同じ2義務を引き受けた」と称するが書かれているのは1つだけで、しかも §8.2 には射程文が存在しないので第1義務（射程を広げる改訂は式を広げる）が定義上空虚 | 2 | 1 | §42 個別 N7〜N10 |
+| O-C46 | §8.2 の14項目が式の語彙外に置かれた報告義務を少なくとも6件取り逃がしている（§8.1 の帯空報告、§7.6 の3件、§5.3、§10）。うち3件は §7.6 由来で、同節から4項目を個別に立てているリストが取りこぼしている | 1 | 1 | §42 個別 N7〜N10 |
+| O-C47 | §7.6 のバレット規則は「never by an ordinal」と序数だけを禁じ、§0.4 は「by its position」と above/below を含む位置一般を禁じる。§0.4 の射程文の「list」と「enumeration」の区別が仕様のどこにも定義されておらず、自節参照の可否が反転する | 1 | 1 | §42 個別 N7〜N10 |
+| O-C48 | 位置参照の承認された代替（件数参照）がドリフトしている — version stamp のフィールド数が §7.2「fourteen」・§2.3「fourteen」・§7.6 の隣接バレットで「fourteen」と「**thirteen**」。§7.6 が自節内で自己矛盾 | 1 | 1 | 回N 以前 |
+
+#### 構造(6) — n_T の2消費者化と F・B の対称化（7件）
+
+| # | 内容 | 検出 | 観点 | 帰属 |
+|---|---|---|---|---|
+| O-C49 | §5.2-T だけが n_T の単位を **submissions**（提出回数）で書き、行の見出しと §5.2-V は **submitted runs**。n_sub = 10 なので floor 配分での提出回数上限は100で、n_T = 5 は 5% にしかならず、行の (iv)「At 5 it asks for 50% at the floor」が第1消費者側で崩れる | 1 | 1 | 回N 以前（判断12 が「サイジング論証は同一」と述べた根拠） |
+| O-C50 | n_T の第2消費者への追随が §7.1 L676 と §7.4 L774 に届いていない（両文とも `(§5.2-K, §5.2-T)` のまま）。§42.4 の逆引き表は両節を追随済みと書いている | 1 | 1 | §42 判断12 |
+| O-C51 | **B の縮退分岐が「中央値が0」の1状態しか登録していない。** §6.2 は F について「成果物ゼロのパネルでは率は0ではなく未定義で、"is 0" と書いた規則は発火しない」と第2状態を登録したのに、B 側にそれが無い。判断8 の対称化が F 側で追加した状態を B 側で欠く | 2 | 2 | §42 判断8 |
+| O-C52 | B transfer 行に (ii) が無く、中央値をどの枠組の上で取るかが未登録。F transfer 行の (ii) は明示的に「§6.2 が定める母集団」に閉じているので借りられない。5社中3社が成果物ゼロのパネルで公表値が読みで変わる | 1 | 1 | §42 判断8 |
+| O-C53 | §6.3 が「the lower knot at **the first panel's** median」と旧語を残す。判断8(e) が「較正を供給した最初のパネル」に改めた語形に、繰り延べ分岐を所有する当の節が追随していない | 1 | 1 | §42 判断8 |
+| O-C54 | F transfer 行の決定規則欄に `first-publication` / `the first panel` が3箇所残る（較正欄は訂正済み）。うち1件は φ を決める制約の評価対象パネルを固定するので、繰り延べ後に φ が一意に読めない | 1 | 1 | §42 判断8 |
+| O-C55 | §7.5 micro API-error rates 行が φ と B のノット対**そのもの**を運ぶと書いており、§0.4 の「§6.4 が登録値を所有し、消費節は値を再述しない」に対する登録値の第2公表サイトになっている | 1 | 1 | §42 判断8(e) |
+
+#### 既存観点が単独で出したもの（21件）
+
+| # | 内容 | 検出 | 観点 | 帰属 |
+|---|---|---|---|---|
+| O-C56 | **d_min の格子論証が「率ビュー」全体に当たらない。** D_conv は green run、V の regression rate と T の version-mixing rate は submitted run を分母とするので枠組ごとに格子が違う。**スライスがその存在理由として名指す当の対（D × Generation L1）が格子に乗らない** | 4 | 3 | §42 個別 N47 |
+| O-C57 | Generation L1 の刻みが 100/20 ではない。§7.1 は単位を (view, cell) 対と定め §12 はスライスを2条件で走らせるので、刻みは 100/(2×20) = 2.5点、最小非ゼロ標本SDは 1.118点で実効カット 2.11点を下回る | 1 | 1 | §42 個別 N47 |
+| O-C58 | d_min の除外集合が「パネル収集前に凍結」と書かれるが、スライスは15セル中5セルしか走らせないので残り10セルでは計算不能。§6.4 前文の「source 6 still applies to everything the slice cannot see」と両立しない | 1 | 1 | 回N 以前 |
+| O-C59 | d_min 行の較正欄が blank delegation の第2形（供給できない源を名指す）— スライスが供給するのは比較される ŝ の側だけ。あわせて (ii) が欠落し、5点・10点を置いた設計判断が行内に無い。§42 が n_core_max・s_min・n_app で直した型の第4例 | 1 | 1 | 回N 以前 |
+| O-C60 | **unlock table が絞る段は2段ではなく3段。** step 2・step 3 の行がともに「R4, R5」なので R3 も全 draw では数えられず、無介助分だけなら 120 × 0.5 × 0.32 = 19.2 で n_min = 20 に届かない。step 1 止まりのシェアは登録されていない | 3 | 3 | §42 個別 N48 |
+| O-C61 | §10-1 が罠側だけを cell 単位で書き（「trap cells use the enlarged allocation s_trap」）、s_trap 行の見出し（per trap **task**）および同行が撤回済みと書く旧読みと矛盾する。cell 読みでは罠ブロックが半分になり s_trap・T_max・n_min・σ_pull・§10 が全部崩れる | 1 | 1 | 回N 以前 |
+| O-C62 | n_min の上側根拠「trap block = 12·n_min runs、so raising this floor raises the block in proportion」が偽。s_trap 行は余裕を**総数**として登録しているのでブロックは 240 で固定であり、12·n_min は登録値における恒等式にすぎない。上側の拘束が存在しない | 1 | 1 | §42 個別 N45 |
+| O-C63 | s_trap 行の R1 側要求「about a twelfth of that」が誤り。行自身の式で R1 は u ≥ 1/12、R2 は u ≥ 5/12 なので、1/12 は 5/12 の「a twelfth」ではなく約5分の1 | 1 | 1 | §42 個別 N48 |
+| O-C64 | **§42.4 の「33種・延べ121」が算術的に不可能**（33 + 3 = 36 > 34）。実測31種で 31 + 3 = 34 が閉じる。検算義務を導入した最初の適用で宣言どうしが矛盾 | 3 | 2 | §42 の §42.4 自身 |
+| O-C65 | §42.4 の序数掃引「61件」が登録正規表現の実行結果（49件）と一致せず、語句説明の名詞8種も登録された10種と一致しない | 1 | 1 | §42 の §42.4 自身 |
+| O-C66 | §42.4 の逆引き表が6語中4語について行数でもオカレンス数でも再現せず、同じ表内でオカレンス数と行数の2単位が混在している | 1 | 1 | §42 の §42.4 自身 |
+| O-C67 | §42.4 の掃引語1の判定（「生きた行参照3件、残りは表参照・撤回引用・数え上げ」）が誤りで、生きた位置参照が最低6件残る。うち1件は §42 が本回書き換えた §8.2 item 7 の直後 | 1 | 1 | §42 の §42.4 自身 |
+| O-C68 | §6.1 の帯所属回復規則が出す move / breach 記録が、名指した §7.5 gate evidence 行に着地していない（行は版レベル所見を「ちょうど2件」と明記して閉じている）。§8.1 の帯空記録に至っては宛先が無い | 3 | 2 | §42 判断6 |
+| O-C69 | §2.2 復帰第2肢の量化対象が「run が編集・作成したモジュール」なので、動的 import を慣用する枠組では scaffold の1行編集で発火する／逆に discovery が届くパスへの新規作成では発火しない。判断14 が閉じた洗浄経路が一段内側で再開 | 2 | 2 | §42 判断14 |
+| O-C70 | §5.2-T が error observation rate の分母を「the injection count of §4.4」と書く。§2.2 はまさにこの語形を「2サイト受け渡しの第3のサイト」として撤回済みで、定義箇所は §5.2-V。撤回された語が第4のサイトで復活 | 1 | 1 | §42 判断12 |
+| O-C71 | §5.2-V が「§5.2-T's claim that none of V's three views can be left without a population」を現在形で引くが、§5.2-T は本回それを「Two of V's three views need no such floor and the third does」に訂正済み | 2 | 2 | §42 判断12 |
+| O-C72 | θ_D / θ'_D の較正欄が値を供給できない源（Stage 4 authored artifacts）を名指す blank delegation。同行の (iv) は 0.05 / 0.02 が先に意図された設計値でプールがそれに合わせて寸法されたと書く。あわせて (ii) が欠落。さらに (iii) が1つ足りない（プール縮小で閾値が格子を外れる状態の分岐 §4.5-d を名指していない） | 2 | 2 | 回N 以前 |
+| O-C73 | cap_boot / cap_core 行の (ii) が実質欠落。(iv) の帯所属制約は 10/30・25/55 など多数の対も満たすので 20/50 の導出になっておらず、直後の rank band boundaries 行が「A constraint satisfied by both candidates cannot be a derivation of one of them」と自ら書いた論法がそのまま当たる | 1 | 1 | 回N 以前 |
+| O-C74 | s_min の (iv) が構成上空虚 — 「較正範囲全体で s_min · \|applicable\| ≤ 1」は n_core_max = 1/s_min により**任意の s_min で恒真**。許容範囲そのものが値の関数であり、§42.6-4（母集団が値の関数）の一段上の型 | 1 | 1 | 回N 以前 |
+| O-C75 | T_max の較正欄が「construct coverage vs. budget」と権衡を掲げるのに、同行の (iv) が「罠ブロックは n_trap に対して平坦（どの n_trap でも240 run）」を証明して予算側を自ら消している。**最大値として登録された量に上限側の根拠が一つも無い** | 1 | 1 | 回N 以前 |
+| O-C76 | n_min の (ii) が罠ブロックを「12 · n_min runs **per framework**」と書くのに対し §10 は同じ 240 を **per framework × model** で述べ、n_model = 2 なので枠組あたりは 480 = 24·n_min。数字はすべて一致し、欠陥は係数 n_model のぶんの単位ずれに限局している（O-C62 とは同じ行の別の欠陥） | 1 | 1 | §42 個別 N45 |
+
+**帰属の集計**: **§42 の帰結が 64件、回N 以前から存在するものが 12件 = 64/76 = 84%。** 回K 100%・回L 70%・回M 100%・回N 80% に続く。**§42 は阻害バッチ（回N の blocking 49件への対応）であり、§41.7-1 が反証した「阻害バッチは非阻害バッチの5倍の率で新しい阻害を生む」ではなく、§42.7 が予告したとおり「構造を新設したか」が予測子である** — §42 は6構造を新設し、そのうち5構造が O-C01〜O-C55 の55件（独立76件の72%）を生んだ。
+
+**判断別の内訳**: 判断1〜3（(iii) 性質）8件、判断6（帯所属）5件、判断8（F・B 対称化）5件、判断10（右打ち切り）10件、判断12（n_T）4件、判断13（ゲートと evidential）17件、判断14（復帰第2肢）1件、個別 N7〜N10（掃引語）7件、個別 N45・N47・N48（算術）6件、§42.4 の検証表自身 4件。**判断13 が単独で17件（22%）である** — §42.1 の表では第5バッチ（checkpoint 述語の3度目）が3件しか処理していない最小のバッチだった。
+
+### 43.5 重点質問の判定 — 第2走 0/10
+
+| 問 | 内容 | 第2走 | 第1走 |
+|---|---|---|---|
+| 算術 Q1 | d_min の格子論証（0.447×刻み 対 実効カット 2.11点）と格子に乗るビューの列挙の全数性 | **inconsistent** | inconsistent |
+| 算術 Q2 | s_trap の u₀ = 0.5 は R1・R2 の両方に十分か（120·u·p₁ ≥ n_min、240·u ≥ n_min、12·n_min の n_para 約分） | **inconsistent** | inconsistent |
+| 算術 Q3 | n_min の上側根拠（12·n_min run）は §10 のコスト表と整合するか | **inconsistent** | **consistent** |
+| 算術 Q4 | Δ_mix の残差符号の主張は折り返し区間の両分岐で正しいか | **inconsistent** | **consistent** |
+| 構造 Q1 | (iii) 性質の3生成子は50行すべてについて一意に判定するか（合格条件: 各生成子について満たす行と満たさない行を各1つ／39+3+2+6=50 の再現／導出列挙の全数性） | **inconsistent** | inconsistent |
+| 構造 Q2 | §6.1 の core ゲート母集団除外は、公表済み開始リポジトリを持つ全タスクについて判定可能か（合格条件: 除外セルと残るセルの一覧が本文の規則だけから決まること） | **inconsistent** | （全損） |
+| 構造 Q3 | §0.4 と §8.2 の正規表現を実行した件数が本文に書かれているか | **inconsistent** | （全損） |
+| 構造 Q4 | F と B の縮退分岐は3状態すべてに値を返すか（率ゼロ・成果物ゼロ・両成立） | **inconsistent** | （全損） |
+| 構造 Q5 | 全50行の導出の向き（5回目） | **inconsistent** | inconsistent |
+| 構造 Q6 | 新設構造の消費先対応表は全数か（§42.4 の検索語を再実行して差分を見る、9回目） | **inconsistent** | （全損） |
+
+**第2走は 0/10。consistent が1つも出ないのは回N（0/7）に続き2回連続で、通算は回I 11/11・回J 15/15 が阻害級、回K 6/14・回L 2/7・回M 6/18 が consistent、回N 0/7、回O 0/10 である。**
+
+**§41.7-5 の指定「未処理リストを書くときは算術側を最低2問入れること」は履行され、§42.7 が算術側を4問立てた。その4問も全部 inconsistent である。** §31.7-3（算術は書き直しの中で検算されるが構造はされない）は本回の実測では成立しない — **算術側4問と構造側6問の通過率は同じ 0 である。**
+
+**ただし、算術側の2問（Q3・Q4）は2走で判定が割れた。構造側は割れていない**（両走が担当した Q1・Q5 はどちらも inconsistent）。**割れた原因は再導出の不一致ではなく、両走が同じ算術を再現したうえで「何を質問の射程に入れるか」が違ったことである。**
+
+- **Q3（n_min の上側根拠 対 §10 のコスト表）**: **両走とも §10 のコスト列を全点再導出して完全に一致させている**（34 task×condition、floor 560 = 260+60+240、推奨 800、罠比 43% / 30%、MVP 64%、撤回列 316/560 = 56.4% まで含めて両走が同じ数を出した）。**12·n_min = 240 が §10 の罠ブロックと一致することも両走が確認している。** 第2走が inconsistent とした理由は**単位**である — n_min の (ii) は「12 · n_min runs **per framework**」と書くが、§10 は同じ 240 を「per framework × model」で述べ、n_model = 2 なので枠組あたりのブロックは 480 = 24·n_min になる。**数字はすべて合い、欠陥は係数 n_model のぶんの単位ずれに限局している。** 第1走はこの単位を照合していない。**第2走の判定を採る。**
+- **Q4（Δ_mix の残差符号）**: **両走とも「符号の主張は折り返し区間の両分岐で文字どおり正しい」と結論しており、そこは一致している。** 第2走が inconsistent としたのは符号ではなく、(1) 二つの残差が同一の max に逆符号で作用するので実測 max の偏りの向きが定まらないのに §3.5 が Δ_mix < 0 の同じ分岐について Execution 箇条で「closing に向かう」・Judged quantities 箇条で「|Δ_mix| を広げる」と反対向きの結論を書き突き合わせる文が無いこと、(2) C1 側は `doc.open` 総数で上界を持つが C2 側に登録された大きさの上界が無いこと、(3) **判断9 が登録した第3の一致条件は「no `exec.*` event ... may precede it」なのに、§7.5 が公表するのは `exec.test` の起動シェアだけで、`exec.build` による事前検証を排除できない** — したがって「at a share of zero the three arms are matched in fact」が成立しないこと、(4) 「縮む」側は残差が |Δ_mix| より小さい場合にのみ真で零点を越えれば再び広がるという条件が書かれていないこと、である。**(3) は判断9 の中心的な担保に対する指摘であり、第1走はこれを出していない。第2走の判定を採る。**
+
+> **重点質問の verdict が走行間で割れるのは、再導出の不一致ではなく射程の不一致による。** 本回の2問はどちらも、両走が同じ算術を同じ値まで再現したうえで、一方が「主張された式」だけを見て consistent とし、他方が「その式が乗る単位」「その主張を支える観測」まで見て inconsistent とした。**算術側の合格条件には「主張の単位と、その主張を担保する公表量が主張の射程を覆っていること」を明示的に含めること。** §37.8-1 は別モデル2走の差の大半が「重大度の較正」にあると記録したが、**同一モデル2走の差は射程の取り方にある。**
+
+
+### 43.6 指摘全文 — 第2走（正規走行、20本・393件）
+
+**件数上限にはどの走行も達していない。** 以下は返却順ではなく重大度順に並べ替えてある。
+
+#### 43.6.1 definition-sites（O2D-01〜O2D-21）
+
+**O2D-01（blocking）cap_boot / cap_core の順序制約（cap_boot ≤ cap_core）の発火条件**
+
+*位置*: AOI-spec-0.6.md L601（§6.4 cap_boot / cap_core 行）対 L574（§6.1）
+
+§6.4 の cap 行は順序制約について「what changes is that it is **evaluated when the pair or §8.1's boundaries are revised**, which is a registration-time check on the revised values, and §6.1 owns what a failed check does」と書くが、§6.1 は本回の改訂で「the rule fires only where a revision moves a cap — **not where one moves a band boundary, which the earlier form of this sentence also named and which cannot break an ordering between two values neither of which it touches**」と、境界改訂で発火するという読みを明示的に撤回している。判断6は §6.1 側だけを直し、同じ規則を再記していた §6.4 の消費行に追随させなかった。結果、一つの規則が二箇所で正反対の発火条件を持つ。
+
+**処方**: cap 行の当該節を「順序制約は cap の対が改訂されたときに登録時検査され、境界の移動では破れない（§6.1）」に直し、§8.1 の境界への言及を順序制約からは外す。境界改訂で発火するのは §6.1 の帯所属規則であることを cap 行の (iii) に別建てで書く。
+
+**O2D-02（blocking）ゲート母集団を空にする事由の件数（4 対 5）**
+
+*位置*: AOI-spec-0.6.md L557（§6.1）対 L60（§0.4）・L645（§6.4 n_core_min 行）
+
+§6.1 は本回「**Five cases produce it, and what the argument below closes is the evidence rather than the enumeration**」と第5事由（開始リポジトリが既に core assertion を通すセル）を追加したが、§0.4 は依然「as one of the **four** cases that empty a gate population」と書き、§6.4 の n_core_min 行も「§6.1 counts that removal as one of the **four** cases that empty a gate population」と書く。他節の列挙の件数を二箇所で再記しており、判断13(a) が第5事由を作った時点で両方が陳腐化した。§0.4 自身が「a row-count check can only return a verdict against a declared count」と言う対象そのものである。
+
+**処方**: §0.4 と n_core_min 行の「four cases」を「§6.1 が数える事由の一つ」と件数を書かない形に直す（件数は §6.1 だけが持つ）。もしくは両方を five に直したうえで、§0.4 の位置参照規則と同じく「他節の列挙の件数は再記しない」を明記する。
+
+**O2D-03（blocking）N_idle の fallback「firing early」注記の発火条件**
+
+*位置*: AOI-spec-0.6.md L199（§2.3）対 L612（§6.4 N_idle 行）・L648（run_limit 行）
+
+§2.3 は注記分岐の条件を「for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling」と書くが、run_limit の (iv) は同じ束縛を「(n_sub + 3) × N_idle ... plus the n_sub submissions themselves, **about 400 tool calls at the registered values**」（上限600）とし、N_idle 行自身が「that bound sits inside run_limit's tool-call ceiling **with room to spare**」と書く。登録値では 13·N_idle + n_sub ≤ 600 が N_idle ≤ 45 を許すので 30 は「largest」ではなく、決定規則は右打ち切りで引き上げられず、n_sub も引き下げしかできない（引き下げは上限をさらに緩める）。判断10 が到達不能な二分岐を置き換えた先で、N_idle 側の分岐が同じ理由でなお発火不能である。
+
+**処方**: N_idle 側の条件を「登録値が run_limit の天井の下で許す最大値である」ではなく、実際に観測できる信号（発火シェアが登録中断シェアを超え、かつ次版で引き上げるほかない状態）で書き直すか、run_limit の天井から導かれる上界を N_idle の登録値と一致させる。いずれにせよ N_idle 行の「with room to spare」と §2.3 の「already the largest」が同時に真になれないことを解消する。
+
+**O2D-04（blocking）S₅₀ と h_min の対制約（S₅₀ < 100 − h_min）の (iii)**
+
+*位置*: AOI-spec-0.6.md L637（§6.4 h_min 行）・L630（S₅₀ 行）対 L60（§0.4 生成子(c)）
+
+h_min 行は「**One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section**: S₅₀ < 100 − h_min at the registered values, and §5.2-L's ordering — and the non-existence of a Tτ-alone branch — holds only while that inequality does」と書く。これは §0.4 の生成子(c)「a **constraint between two independently registered values** ... which a revision to either side can break」そのものであり（B_max = F_max 型の導出ではない。両値は独立に登録されている）、両行とも (iii) を持たず、沈黙6行・免除3行・宣言2行のいずれにも入っていない。判断7 が pair_holdout ↔ M_eq に §4.5-d を与えた同じ形が、この対だけ未処理で残り、§0.4 の「残る39行はいずれも消費節の分岐を名指している」が両行について偽になる。
+
+**処方**: S₅₀ 行と h_min 行の双方に (iii) を置き、不等式が破れたときの回復規則の所有者（分岐の存在自体が変わるのだから §5.2-L が自然）を名指す。§0.4 の生成子(c)の帰属を50行に当て直し、39/3/2/6 の内訳を再計数する。
+
+**O2D-05（blocking）error observation rate の分母の定義箇所**
+
+*位置*: AOI-spec-0.6.md L490（§5.2-T）対 L193（§2.2）・L429（§5.2-V）
+
+本回書き換えた §5.2-T の文が「the **error observation rate** has a denominator the harness fixes before the run (**the injection count of §4.4**)」と書く。§2.2 はまさにこの語形を撤回済みとして記録している——「**The denominator is named and not restated here, and naming §4.4 for it was the third site in a two-site handoff** — §4.4 delegates it to §5.2-V explicitly, so a third section describing it as "the injection count of §4.4" put the quantity back where neither owner had left it」。定義箇所は §5.2-V（「The denominator is defined here, because §4.4 delegates it here」）であり、§5.2-T は撤回された語をそのまま第4のサイトで復活させている。
+
+**処方**: §5.2-T の当該括弧を「§5.2-V が定義する分母（走行前に harness が固定する）」に置換し、§4.4 を分母の出所として名指さない。判断12 で触れた文であるため、同一バッチの他の書き換え箇所にも同じ語形が入っていないか掃引する。
+
+**O2D-06（important）V の三ビューと母集団に関する §5.2-T の主張への参照**
+
+*位置*: AOI-spec-0.6.md L430（§5.2-V regression rate）対 L490（§5.2-T）
+
+§5.2-V は現在形で「**§5.2-T's claim that none of V's three views can be left without a population** is true of Steps to Green, ... and false of this one」と、他節が今も持っている主張として引用する。しかし §5.2-T は本回「**Two of V's three views need no such floor and the third does, which is narrower again than the "V needs no such floor" this passage carried**」に訂正済みで、引用された主張はもはや存在しない。他節の性質を断定する参照が、その節を開くと偽になる型（(§9-4)・(§2.4) 型検査の対象）である。
+
+**処方**: §5.2-V の当該文を「§5.2-T は三ビューのうち二つが floor を要さず、このビューだけが要すると述べる」に直し、撤回済みの主張を現在形で引かない。撤回跡を残すなら「§5.2-T が撤回した旧主張」と明示する。
+
+**O2D-07（important）帯所属回復規則の記録先（§6.1 の第2規則・§8.1 の帯空化）**
+
+*位置*: AOI-spec-0.6.md L576（§6.1）・L847（§8.1）対 L813（§7.5 gate evidence 行）
+
+§6.1 は新設した帯所属規則について「Where the revision leaves the band itself empty, no re-registration is available and the version records the breach ... **The move, or the record, is published in §7.5's gate evidence row**」と宣言するが、その行は「**Two version-level gate findings land here as well**: the record §6.1 makes when a **revision breaks the cap ordering** and no value in the permitted range restores it, and the finding §6.4's g_fire row makes ...」と順序破れの記録しか掲げていない。§8.1 の新分岐「the version records the breach and reports the band as empty for that composite」に至っては公表先の指定が無い。判断6 が作った二つの記録が、§2.4・§7.2 が処分する「宛先の無い義務」になっている。
+
+**処方**: §7.5 の gate evidence 行に「帯所属規則が発火した再登録、または再登録不能で記録した破れ」を第3の版レベル所見として追加する。§8.1 の Closed-loop 帯空化の記録にも行を名指した宛先（gate evidence 行か non-degeneracy evidence 行）を与える。
+
+**O2D-08（important）unaided share u の R1 側要求（s_trap の第5計画仮定）**
+
+*位置*: AOI-spec-0.6.md L633（§6.4 s_trap 行）
+
+「At the registered total the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, so criterion (ii) needs **u ≥ 5/12 on the R2 side** and **about a twelfth of that** on the pooled R1 side」。行自身の式で計算すると R2 側は 2×60×u×0.4 = 48u ≥ 20 → u ≥ 5/12、R1 側は 2×2×60×u = 240u ≥ 20 → u ≥ 1/12 である。1/12 は 5/12 の「a twelfth of that」（= 5/144）ではなく5分の1であり、絶対値としての 1/12 を「of that」で相対化したために要求が5倍緩く書かれている。
+
+**処方**: 「about a twelfth of that」を「u ≥ 1/12、すなわち R2 側要求の約5分の1」に直す。u₀ = 0.5 が両側を通ることは変わらないので値は動かないが、実測 u が要求を下回ったかの判定に使う数が現状は再現しない。
+
+**O2D-09（important）§12 Stage 4(b) のスライス走行数（80 / 80·n_FW）の導出**
+
+*位置*: AOI-spec-0.6.md L68（§0.4 allocation list）対 L917（§12 Stage 4(b)）
+
+§0.4 の allocation list は「**§12 Stage 4(b)'s slice run counts, 80 per framework and 80 · n_FW, which are s_base × n_para × the slice's task count**」と書くが、§12 はスライスを「6 tasks × n_para × s_base plus the C0 arm's 2 × n_para × s_base, which is **80 runs per framework**」と定義しており、task count は6、s_base × n_para × 6 = 60 である。80 になるのは (task × condition) の8組を数えたときだけで、§0.4 の再記した導出は §12 の数字を再現しない。checklist が改訂者に渡す算術が誤っている。
+
+**処方**: §0.4 の当該句を「s_base × n_para × スライスの (task × condition) 組数」に直すか、導出を書かずに §12 Stage 4(b) を名指すだけにする（同 list の他項が採る形）。
+
+**O2D-10（important）掃引報告義務（選択肢ごとの実行と件数）**
+
+*位置*: AOI-spec-0.6.md L64・L862–866（§0.4 と §8.2）
+
+§0.4 は「**a sentence in this document claiming a sweep states which alternatives were run and what each returned, rather than a single total** ... §8.2's report-composition item carries the same two obligations for its own expression」を登録するが、本文で掃引を主張している文は依然として単一の総数しか書いていない——§8.2 は「The three literals it replaces ... **passed over eight obligations in this document**」、§0.4 は「the correction notes still standing account for about **sixteen references across ten rows and sentences**」。義務を登録した二節が、その義務を自分の掃引主張で果たしていない（件数は監査記録 §42.4 にしかない）。
+
+**処方**: §0.4 と §8.2 の掃引主張を、登録した正規表現の選択肢ごとに「実行の有無と返した件数」を並べる形に書き換える。仕様本文に置けないなら、義務を「公表される監査記録に選択肢別の件数を書く」に限定して、本文の総数記述が違反にならないよう射程を直す。
+
+**O2D-11（important）位置参照規則（リストの項目）— §8.2 自身の違反**
+
+*位置*: AOI-spec-0.6.md L862（§8.2 item 7）
+
+§8.2 item 7 が「**a report composed of the six items above** satisfies each of those obligations nowhere」と、自節のリストの項目(1)〜(6)を位置で名指す。§0.4 の規則は「**The rule applies to the rows of every table, the items of every list, and the members of an enumeration another section owns**」で、登録された正規表現 `items?\s+(above|below)` にも一致する。項目が一つ挿入された瞬間に偽になる形であり、§42.5-2 が §0.4 自身について検出したのと同じ「規則を書いた節が違反者」の型が §8.2 に残っている。
+
+**処方**: 「the six items above」を「(1)〜(6) が列挙する内容」ではなく、項目の内容で名指す表現（例：curve・composites・radar・R bars・diagnosis・trace link の六項目）に置換する。掃引を §8.2 自身の item 7 本文に当て直す。
+
+**O2D-12（important）位置参照規則（バレット）— §7.6 自身の違反**
+
+*位置*: AOI-spec-0.6.md L819・L830（§7.6）対 L820（§7.6 の自己登録規則）
+
+§7.6 は L820 で「**the bullets of this list are referred to by the value they qualify and never by an ordinal** ... and the rule covers references from other sections as much as references from inside the list」と登録しながら、同じリスト内で L819「because **the bullets below** declare all three」、L830「stating it only in **the bullet above** would have left this list contradicting it」「K is the fourth and is not in **the list above** at all」と位置参照を使っている。§0.4 の正規表現 `bullets?\s+(above|below)` と `\b(fourth)\b[^.]{0,30}?\blists?\b` の双方に一致し、いずれも本回の掃引で返ったはずの語形である。
+
+**処方**: 「the bullets below」を「R・A・I・F/B・ゲート・六読み取りの各バレット」、「the bullet above」を当該バレットが限定する値の名（six readings のバレット等）に置換する。§7.6 のバレット規則を「ordinal」だけでなく位置語全般に広げ、§0.4 の正規表現と射程を一致させる。
+
+**O2D-13（important）他節の列挙への序数参照（rank band boundaries 行の二制約）**
+
+*位置*: AOI-spec-0.6.md L847（§8.1）対 L602（§6.4 rank band boundaries 行）
+
+§8.1 が「What happens when a revision to a boundary leaves a composite's Closed-loop band unreachable is this section's branch, and **it is the second of the two the rank band boundaries row names**」と、§6.4 の行が持つ二つの分岐を序数で指す。§0.4 の規則は「the members of an enumeration another section owns, by its position」を明示的に禁じ、その規則違反者として §8.1 を名指した実例（§7.6 の "§7.6's fifth exception"）まで記録している。行が分岐を並べ替えれば偽になる参照が、規則を課した側の節に残っている。
+
+**処方**: 「the second of the two」を分岐の内容で名指す（「Closed-loop 帯が到達不能になる場合の分岐」）。同時に §6.4 の rank band boundaries 行側も §8.1 を序数でなく内容で名指しているか確認する。
+
+**O2D-14（important）版間比較で登録値に依存する量の列挙（§7.6「四つ／五つ」）**
+
+*位置*: AOI-spec-0.6.md L830（§7.6 Across versions バレット）
+
+冒頭で「**Four of the views listed rest on a registered value as well as on a definition, a fifth quantity outside the list rests on one in the same way**」と宣言し、続けて「The fourth listed view is Steps to Green」と数えながら、本文では「**K is the fourth and is not in the list above at all**」、さらに「**A fifth rests on an instrument in the same way and had no clause here at all**」（六読み取り）と数え直している。前者の数え方では listed=4（EOR・τ₅₀・D_conv・Steps to Green）＋outside=1、後者では K が第4・六読み取りが第5となり、Steps to Green が系列から落ちる。同一バレット内で二つの互換しない計数が走っており、このバレット自身が「the enumeration-against-itself this list has corrected twice already」と呼ぶ型である。
+
+**処方**: 計数を一本化する——listed 側4件（EOR・τ₅₀・D_conv・Steps to Green）と outside 側2件（K・六読み取り）を別々に宣言し、本文の「the fourth」「a fifth」を各量の名前に置換する。件数を書くなら、その件数を本文の項目と機械的に突き合わせられる形にする。
+
+**O2D-15（important）d_min の格子論証（格子に乗るビューの列挙）**
+
+*位置*: AOI-spec-0.6.md L647（§6.4 d_min / d_near 行）対 L486・L691（§5.2-D・§7.1）
+
+d_min 行は「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a 100/10-point grid and Generation L1 one on a 100/20-point grid ... **On every view whose cell value lies on such a grid — the rate views, and the touch side at one file** — the test therefore excludes only where all five values coincide」と、刻みを**割当**（n_para × s_base）から導いて列挙する。しかし本テストが実際に当たる3対のうち D × Generation L1 の値は §7.1 が「D_conv restricted to the Generation L1 runs of the condition」と定めるもので、D_conv = P(… | green) は分母が**緑走行数**であり割当ではない。刻みは 100/20 でも版前に既知でもなく、決定的な1対がどちらの regime にあるかを本文の記述だけからは決められない。
+
+**処方**: 列挙を「割当を分母とする率ビュー」と「緑・提出を条件とする率ビュー（D_conv、K の各側）」に分け、後者の刻みが枠組ごとに動くこと（したがって 4.47 / 2.24 の論証が当たらないこと）を書く。D × Generation L1 について、実効カット 2.11 点に対する最小非ゼロ標準偏差を緑走行数の関数として登録する。
+
+**O2D-16（important）diff_id が (iii) を負わない根拠**
+
+*位置*: AOI-spec-0.6.md L60（§0.4）対 L608（§6.4 diff_id 行）
+
+§0.4 の沈黙判定は「diff_id registers a numeric threshold and no state arises in which it is unmet, the rename-detection similarity being a boundary that *partitions* edits — **§4.4 defines the localization verdict on both sides of it**, no check in this table is run against it, and no other registered value stands in a constraint with it」と、消費節を §4.4 一つだけ挙げて結論している。しかし本回 diff_id には第2消費者が加わり、行自身が「**Two predicates read this instrument and the second was added after this row was written**: §4.4's localization predicate, and §2.2's test for an **evidential** harness build checkpoint」と書く。性質を50行に当て直したと宣言した節が、この行については新しい消費者に当て直していない。
+
+**処方**: §0.4 の diff_id 段落に §2.2 の evidential 述語を加え、「§2.2 も formatting-only 境界の両側に処分を定義している（evidential / not evidential）」ことを沈黙の根拠として明記する。同様に resolver_id の沈黙根拠が §2.2 の6読み取り全体を覆っているかも確認する。
+
+**O2D-17（important）(iii) を負う39行という宣言の検査可能性**
+
+*位置*: AOI-spec-0.6.md L60（§0.4）対 L601–650（§6.4）
+
+§0.4 は「**thirty-nine carry a (iii)**, three are exempt from it by the exemption above, two carry the "(iii) does not arise" declaration, and six are silent — 39 + 3 + 2 + 6 = 50」と宣言するが、表を機械的に走らせると「(iii)」ラベルを持つ行は14行、うち実際に分岐を掲げるのは9行（rank band boundaries・F transfer・B transfer・n_FW/n_model・pair_holdout・M_eq/M_neq・doc.open 知識・touched-file 知識・n_core_min）にすぎない。残り30行の (iii) は無標の散文であり、§0.4 が (iv) について「a row-count check can only return a verdict against a declared count」と要求する形の検査が (iii) については成立しない（§42.4 自身が10行を本文を開いて確認したと記している）。
+
+**処方**: (iii) を負う39行に (iv) と同じ **(iii)** ラベルを付けるか、少なくとも「(iii) の所在は行内に太字ラベルで示す」を §0.4 の書式規定に加える。ラベル化しない方針を採るなら、39という数は機械検査できない旨を宣言と同じ場所に書く。
+
+**O2D-18（important）N_ex と sens_min の対制約（0.05^(1/N_ex) ≥ sens_min）の (iii)**
+
+*位置*: AOI-spec-0.6.md L613（N_ex 行）・L631（sens_min 行）対 L60（§0.4 生成子(c)）
+
+N_ex 行は「the one-sided 95% lower bound on a passing route is **0.05^(1/N_ex) = 0.807 ≥ sens_min**」と両登録値の間の不等式を掲げ、sens_min 行は「**The value is chosen jointly with N_ex and neither is meaningful alone**」と書く。これは §0.4 の生成子(c)（独立に登録された2値の間の制約で、いずれの改訂も破りうる）に当たり、§0.4 の registry-value list も「the pair being chosen jointly, each row's (iv) reading the other's value」と認めているが、どちらの行もこの制約に対する (iii) を持たない。両行の (iii) は生成子(a)（examples 不足・route の分類失敗）だけを覆っている。
+
+**処方**: どちらか一方の行（または両方）に、不等式が破れたときに §5.2-I が何をするか（テストの検出力が sens_min を支持しなくなった版の扱い）を名指す (iii) を置く。導出とみなすなら、どちらが従属側かを B_max = F_max と同じ形で登録し、§0.4 の生成子(c) 境界の例示に加える。
+
+**O2D-19（minor）位置参照規則（他節ではなく自節のバレット）— §3.5**
+
+*位置*: AOI-spec-0.6.md L259（§3.5 Decision rule バレット）
+
+「The cost is a function of each framework's own n_trap and not a constant, and writing it as one was the same confusion of a full row for the general case **this section corrects two bullets above**」。§0.4 の規則が射程を「the items of every list」に広げた後であり、登録正規表現 `bullets?\s+(above|below)` に一致する生きた位置参照である。§42.5-5 が §2.2・§0.4 の同型3件を自己検出しながら、§3.5 のこの1件は残った。
+
+**処方**: 「two bullets above」を当該バレットの名（Condition バレット／Execution バレット）で置換する。掃引結果28件の「表への参照・撤回引用」分類を、バレットへの参照については再判定する。
+
+**O2D-20（minor）§6.1 の core ゲート母集団除外規則の量化子**
+
+*位置*: AOI-spec-0.6.md L561 対 L557（いずれも §6.1）
+
+除外規則の定義は「A cell leaves this gate's population where **every framework's edition of every task in it carries a passing core assertion on its published starting repository**」（全称）だが、同節の第5事由は「**The fifth is a cell whose starting repositories already pass a core assertion**」（存在量化に読める）と書く。同一節内で同じ規則が二つの量化子で述べられており、枠組ごとに食い違う場合は母集団に残すという保守側の但し書き（全称側にしか付いていない）がどちらに掛かるかも定まらない。
+
+**処方**: 第5事由の記述を「その母集団除外規則（上）を満たすセル」と定義側を名指す形に縮約し、量化子を二度書かない。合格条件「除外されるセルと残るセルの一覧が本文の規則だけから決まること」を満たすため、trap セルの開始リポジトリが core assertion を通さないという前提も §4.1 側で明文化する。
+
+**O2D-21（minor）Localization over-count 行への宛先（節参照のまま）**
+
+*位置*: AOI-spec-0.6.md L350（§4.4）対 L808（§7.5）
+
+§4.4 は「That over-count is bounded by publication rather than by judgment — **§7.5 reports**, per FW and Repair cell, the share of scored submissions ...」と節参照のままで、§7.5 の Localization over-count 行を行名で名指していない。κ_R 行が登録した規則は「the row is named rather than the section, because a bare reference to §7.5 is what let three of the five stand as promises with no line to land on」であり、§4.1 も「named because a bare §7.5 reference had two rows to land in」と同じ理由を書く。§7.5 には error observation rate 由来の量を持つ行が複数あり、bare 参照は一意に解決しない。
+
+**処方**: §4.4 の当該文を「§7.5's localization over-count row」に直す。同じく行名で名指されていない FPSR・P residual の2行についても、消費節側を行名参照に揃えるか、行名参照を要さない旨を §0.4 に例外として登録する。
+
+#### 43.6.2 arithmetic A（合成・重み・到達可能域・新設主張の反例・撤回済み主張の残存）（O2A-01〜O2A-19）
+
+**O2A-01（blocking）core ゲート母集団除外の根拠（6/12 = 0.5 の厳密不等号）**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）「The core gate's population is narrower than the boot gate's by one further case」段落
+
+同一段落が除外対象6セルを「so the cell contributes a failing share of **nearly zero** by construction」と書きながら、3文後に「at n_lev = 1, where the population is twelve cells and six of them are the same six, **the largest reachable share is exactly 6/12**, which the strict inequality above leaves unfired at every configuration」と断定しており、nearly zero と exactly 6/12 は両立しない。gates.core は「evidential checkpoint のどれも core assertion を1つも通さなかった run」で落ちるので、開始リポジトリが通していた assertion を run が壊せば Repair / Migration / Modification セルの失敗シェアは0ではなく、n_lev = 1 でも到達可能な最大シェアは 12/12 = 1 であって「証明可能に発火不能」ではない。しかも除外は、まさに「動く既存リポジトリを破壊した枠組」が捕まる6セルを catastrophe cap の母集団から外すので、ゲートが読む破局の種類を狭める方向に働く。
+
+**処方**: 「provably unfirable」と「exactly 6/12」を撤回し、6セルの失敗シェアが0でないことを認めたうえで、除外の根拠を「通常運用では測っていない」という設計判断として書き直すこと。あわせて、除外したセルで開始リポジトリの assertion を全滅させた run が破局として記録されなくなる帰結を §13-9 に開示するか、そのケースだけ母集団に戻す条件を §6.1 に登録すること。判定不能なら n_lev = 1 の不発火は g_fire 側（例: 母集団の可動セル数に対する相対閾値）で解くほうが、母集団を削るより副作用が小さい。
+
+**O2A-02（blocking）(iii) 義務性質の生成子(c)と「沈黙6行」の帰属**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）三生成子の定義および「Six rows are silent on that ground」
+
+生成子は「**(c)** a **constraint between two independently registered values** — two of this table's own, or one of this table's and a grid or a band another section fixes — **which a revision to either side can break**」であり、その境界は「where one value *is* another by registration」という同一性導出だけに引かれている。s_base と n_K は独立に登録された2値で同一性関係になく、s_base を 2 に改訂すれば n_para × s_base = 4 < n_K = 5 となって全枠組の全 K セルが floor を割り、§5.2-K により K は全枠組で 0 の構成的定数になる——これは生成子(c)そのものであって導出ではない。したがって「F_max, B_max, diff_id, tokenizer_id, resolver_id and s_base」の6行沈黙という帰属は性質の文言から再現せず、39 + 3 + 2 + 6 = 50 の内訳も成立しない（同じ議論は F_max と φ の制約にも当たる）。
+
+**処方**: 生成子(c)の境界を「同一性導出の除外」だけでなく「他行の (iv) 到達性論証が読む値の改訂」も明示的に扱う形に書き直し、どちらを constraint と数えるかを1文で決めること。そのうえで s_base（および F_max）を沈黙6行から外して (iii) を与えるか、除外する理由を s_base 行自身に書くこと。内訳の4数は再計数して §0.4 と §6.4 の両方で一致させること。
+
+**O2A-03（blocking）n_para の (iii) 免除**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）「n_para registers a floor §4.5-a sets and no measurement reads it as a bar」/ §6.4 g_fire 行 (iv)（L616）
+
+§0.4 は n_para を (iii) から免除する根拠として「n_para registers a floor §4.5-a sets and **no measurement reads it as a bar**」と書くが、これは生成子(a)への反論であって生成子(c)には触れていない。ところが g_fire 行の (iv) は「**The evenness is a property of the registered n_para** ... so an odd n_para at some future revision would put every one-task cell's run count odd and ½ off the grid, and **§0.4's registry-value list now sends a revision to n_para here for that reason**」と、n_para と g_fire = 0.5 という独立登録2値の間の制約を明記している。すなわち §0.4 自身の registry-value リストが生成子(c)の依存を記録している行を、§0.4 の性質が (iii) から免除している。
+
+**処方**: n_para を (iii) 免除リストから外し、g_fire の表現可能性が破れたときにどの節の分岐が発火するかを名指すこと（少なくとも §6.1 の発火規則か g_fire 行の fallback）。免除を維持するなら、免除文に生成子(c)を明示的に否定する根拠を書き、g_fire (iv) の当該文と整合させること。あわせて 3 → 2、39 → 40 と内訳を訂正すること。
+
+**O2A-04（blocking）§2.3 の N_idle 「firing early」注記分岐の到達可能性**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）「Where that share exceeds the registered interruption share **and the value cannot be raised inside its own range**」の N_idle 側
+
+分岐条件は「for N_idle, where it is already **the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling**」だが、run_limit (iv) の束縛は (n_sub + 3) × N_idle + n_sub ≤ 600 であり、登録 n_sub = 10 ではその最大値は N_idle = 45（13·45 + 10 = 595 ≤ 600、46 なら 608）である。同じ段落は「**Both criteria are right-censored at the registered value** ... the rule can confirm the value or lower it and can never raise it」と登録値30から引き上げ不能であることを登録しているので、N_idle が45に等しくなる状態は構成上到達できない。n_sub が下がると許容上限はさらに上がるため差は開くだけで、本回が撤回した「no value below run_limit's ceiling satisfies it」と同型の空分岐が N_idle 側にそのまま残っている。
+
+**処方**: N_idle 側の第2条件を、右打ち切りの下で到達可能な観測に載せ替えること（例：「登録値のまま発火シェアが登録中断シェアを超え、かつ次版の引き上げ候補として記録された」を注記の条件にする）。あるいは「自分の範囲内で上げられない」という条件そのものを N_idle については削り、binding 記録だけを残すこと。いずれにせよ §7.5 agent steps 行の公表項目(2)「where the ladder is annotated as **firing early**, the share of runs it caught」が発火しうる状態を1つ以上示せることを合格条件にすること。
+
+**O2A-05（important）core ゲート発火に必要な可動セルのシェア**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）「the share is a cell-weighted mean over the population, so those six hold it at or below 9/15 at a full trap row and the threshold reads a majority of the nine that can move」
+
+引用文は「**the threshold reads a majority of the nine that can move**」と書くが、シェアは15セル一様重みの平均なので、6セルが約0のとき閾値 0.5 を超えるには可動9セルの平均失敗シェアが 7.5/9 = 0.8333 を超える必要がある。可動9セル中「過半数」の5セルが全滅しても 5/15 = 0.333 で発火せず、実際には9セル中8セルが完全失敗して初めて 8/15 = 0.533 > 0.5 となる。除外前の core ゲートは満行でも「過半数」ではなく「9セル中8セル全滅」を要求しており、除外の動機付けとして書かれたこの一文は不発火の度合いを過小に述べている。
+
+**処方**: 「a majority of the nine」を「the nine at a weighted failing share above 7.5/9 ≒ 0.833（満行では9セル中8セルの全滅に相当）」に訂正すること。同じ計算を n_lev = 3・2 についても示し（8/14 = 0.571、7/13 = 0.538）、除外前の core ゲートがどの行幅でも実質的に不発火に近いことを1行で書くこと。訂正後の数値は除外の根拠を弱めないので、結論はそのまま残せる。
+
+**O2A-06（important）ゲート母集団再正規化5事由のうち per-gate 事由の個数**
+
+*位置*: AOI-spec-0.6.md §6.1（L557）「**The fifth is a cell whose starting repositories already pass a core assertion**」
+
+新設文は「which leaves the core gate's population by the paragraph above and stays in the boot gate's — **the one case of the five that is per-gate rather than per-cell**, and the reason this enumeration is stated per gate rather than once for both」と一意性を主張する。しかし同じ列挙の第1事由「The Comprehension cells leave the boot gate's population (below).」も per-gate であり、§6.1 と §2.2 はいずれも Comprehension セルが boot ゲートの母集団を離れ core ゲートには残ることを明記している。したがって per-gate の事由は2件であり、「the one case of the five」は反証される。
+
+**処方**: 「the one case」を「the second of the two cases that are per-gate rather than per-cell, the first being the Comprehension cells' exit from the boot gate」に書き換えること。列挙を per-gate 表記にする根拠は2件でも成立するので、結論の文はそのまま残せる。あわせて、per-gate 事由が2件であることを boot / core の各母集団定義文からも引けるようにしておくこと。
+
+**O2A-07（important）N_stall / N_idle / n_sub / run_limit の4項解決順序**
+
+*位置*: AOI-spec-0.6.md §2.3（L201）「The order is therefore **n_sub, then N_stall, then N_idle against run_limit's registered ceiling, then run_limit re-derived from the resolved N_idle and n_sub**」
+
+この順序は各値の**範囲**の循環だけを切っており、判定規則の**母集団**の循環を切っていない。N_stall と n_sub の基準母集団は「pilot runs **reaching green unaided**」、N_idle の母集団は「pilot runs **reaching a first submission unaided**」であり、いずれも「無介助」= どちらのトリガも発火しなかった、という条件なので N_idle（および N_stall）の解決値の関数である。順序どおり3番目で N_idle を引き下げれば、より多くの run が介助扱いになって unaided 母集団が縮み、先に解決済みの n_sub と N_stall はもはや成立しない母集団に対して決められた値になる。
+
+**処方**: §2.3 に「N_idle または N_stall が下がった場合、unaided 母集団を再構成して n_sub と N_stall を再判定する」という反復規則（または最大1回の再走行）を登録し、停止条件を書くこと。あるいは3つの基準母集団を「登録値の下で実際に無介助だった run」と固定し、反実仮想の再分類を行わないことを明記すること。§42.6-4 の教訓（母集団が規則の決める値に依存していないかを問う）を、1つの規則の内側だけでなく規則間にも適用すること。
+
+**O2A-08（important）evidential 判定が読む differ の formatting-only 分類**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）evidential の定義／§6.4 diff_id 行（L608）
+
+§2.2 は evidential を「**by at least one change hunk the registered differ does not report as formatting-only (diff_id, §6.4)**」と定義し、両ゲートはこの述語で選ばれた checkpoint 上の選言である。ところが diff_id 行が登録するのは「a fixed line differ with rename and move detection, **whitespace-sensitive**, at a rename-detection similarity threshold of 50% of the file's lines」だけで、どのハンクを formatting-only と報告するかの規則は登録されていない——しかも whitespace-sensitive な行差分は空白変更を差分として報告するので、formatting-only の判定には別途の正規化規則が必要になる。§0.2-4 は採点量を決める計器の事前登録を要求しており、両ゲートが乗る分類器が未登録のまま残っている。
+
+**処方**: diff_id 行に formatting-only ハンクの判定規則（例：両側が空白・改行・字下げの正規化後に一致するハンク、コメント除去を含むか否か）を値として登録し、(iv) にその境界が両側から到達可能であることを書くこと。§2.2 と §4.4 と §7.5 の localization over-count 行は、その登録を名指すだけにすること。登録できないなら evidential を tree_hash + 最小変更行数のような登録済み量で書き直すこと。
+
+**O2A-09（important）H の 0–100 変換（正規化マップの二重適用）**
+
+*位置*: AOI-spec-0.6.md §5.2-L（L399）H の定義式と §7.1（L660）rate map
+
+§5.2-L は「**H, headroom share** = (AOI(τ_max) − AOI(0)) / (100 − AOI(0)) × 100」と定義サイト側で 100 倍を書いているのに、同節の guard は「H reaches the scale through §7.1's rate map」とし、§7.1 は「A proportion p ∈ [0, 1] reaches the scale by `100 × p`」かつ「**Both maps are owned here and no definition site restates either** ... Stating the multiplication in both places is what let the two drift apart once already」と宣言している。文字どおり合成すると H は 0–10,000 になり、そうでないとすれば §5.2-L が §7.1 の所有する変換を再記していることになる——どちらの読みでも §7.1 の宣言と矛盾する。L = w_H·H + w_Tτ·Tτ の値域と、§8.1 の 99.5 の導出はこの読みに依存している。
+
+**処方**: §5.2-L の H を比 (AOI(τ_max) − AOI(0)) / (100 − AOI(0)) として定義し（× 100 を削る）、0–100 への変換と負値の 0 クランプは §7.1 の rate map に委ねること。§7.1 側の「One signed ratio reaches the scale through this map」の記述はそのままで整合する。§13-6 の 93.33 の例など H を点数として読む箇所は、変換後の値であることを明示すること。
+
+**O2A-10（important）Tτ ビューの到達可能上限**
+
+*位置*: AOI-spec-0.6.md §6.4 Tτ knots 行（L638）「x_floor is 0 because reaching S₅₀ at zero push is the best attainable value」／§5.2-L 分岐表（L414-418）
+
+Tτ が採点されるのは §5.2-L の第1分岐 AOI(0) < S₅₀ だけで、そこでは定義上 τ₅₀ > 0 が厳密に成り立つ（AOI(0) がすでに S₅₀ に達していれば第2分岐に移り Tτ は identifiable でなくなる）。したがって x_floor = 0 は「Tτ が採点されるあらゆる配置で到達不能な値」であり、§7.1 の「x_floor is the best attainable value of the quantity, so a view at its floor scores 100」に反する。登録格子（AOI(0) は 5/3 点刻み）で S₅₀ = 50 直下の最大値 48.33 を取り、AOI(8k) = 100 としても τ₅₀ ≥ 8000·(1.667/51.667) = 258 で Tτ ≤ 99.19、この分岐の L の上限は 99.60 になる。Tτ knots 行の (iv) は写像の全域性しか論じておらず、この上端の到達不能性を記録していない。
+
+**処方**: Tτ knots 行の (iv) に「x_floor = 0 は Tτ が採点される分岐では到達不能であり、登録格子の下で Tτ の上限は約 99.2、第1分岐の L の上限は約 99.6 である」を追記すること。§5.2-L の「L = 100 is attainable — in the middle branch」は正しいので、第1分岐については上限を明記して区別すること。s_R の attainable ceiling を公表しているのと同じ扱いを、この view にも適用すること。
+
+**O2A-11（important）d_min 格子論証が適用されるビューの列挙の全数性**
+
+*位置*: AOI-spec-0.6.md §6.4 d_min / d_near 行 (iv)（L647）
+
+(iv) は「**On every view whose cell value lies on such a grid — the rate views, and the touch side at one file — the test therefore excludes only where all five values coincide**」と書き、Generation L1 を 100/20 点格子として 2.24 点を導いている。しかし §7.1 が経験的除外の第一候補として名指す (view, cell) 対は D × Generation L1 であり、その値は同節が定める「**D_conv restricted to the Generation L1 runs of the condition**」——green 条件付き確率——なので、分母は割り当て20 run ではなく枠組ごとに異なる green 数である。したがってこの対の値は 100/20 格子に乗らず、最小非ゼロ標本標準偏差 2.24 も「5値完全一致」への還元も適用できず、格子に乗るビューの列挙は全数でない。
+
+**処方**: (iv) の列挙を「分母が割り当て run 数で固定される率ビュー」と「分母が枠組ごとの green / submitted 数で動く条件付き率ビュー（D_conv、K の各中央値）」に分け、後者について観測カット 2.11 点がどう効くかを別に書くこと。D × Generation L1 についてはスライスの green 数分布に依存するので、格子論証ではなく §7.5 non-degeneracy evidence 行が公表する実効 n で読む旨を登録すること。合格条件（格子に乗るビュー1つ・乗らないビュー1つを本文から示せる）は doc.open トークン側で満たされるが、D 対がどちらかを本文が答えていない点を閉じること。
+
+**O2A-12（important）§7.6 版間バレットの序数（「the fourth」「a fifth」）**
+
+*位置*: AOI-spec-0.6.md §7.6（L830）「**Across versions**」バレット
+
+同一バレットが「**Four of the views listed rest on a registered value ... a fifth quantity outside the list rests on one in the same way**」と数えたうえで、「**The fourth listed view is Steps to Green**」と書き、さらに「**K is the fourth and is not in the list above at all**」と書いている。列挙 (Steps to Green, error observation rate, regression rate, τ₅₀, D_conv) の第4項は τ₅₀ であって Steps to Green ではなく、しかも「the fourth」が2つの異なる対象を指し、冒頭の数え方では K は「a fifth quantity outside the list」なので、続く「**A fifth rests on an instrument in the same way**」（resolver_id 群）と衝突する。これは §0.4 が本回広げた「the items of every list」への位置参照の禁止に、規則を条件として引いている当のバレットが違反している事例でもある。
+
+**処方**: 3つの序数をすべて名指しに置換すること（「Steps to Green は自分の条項で扱う」「K は列挙外の量」「§2.2 の shipped-test 述語が選ぶ六読み取り」「§7.5 agent steps 行の注記状態」）。冒頭の「Four ... a fifth」も、条件を負う量の名前の列挙に置き換えて数を書かないこと。§0.4 の正規表現は ordinal + 名詞の距離を30文字に制限しているため「the fourth listed view」を拾えない——選択肢に `\b(first|…|tenth)\b[^.]{0,30}?\b(listed|named|remaining)\b` を追加して掃引をやり直すこと。
+
+**O2A-13（important）§6.4 で (iii) を持つ行数（39）の検算可能性**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）「**thirty-nine carry a (iii)**, three are exempt ... six are silent — 39 + 3 + 2 + 6 = 50」
+
+§0.4 は自ら「a row-count check can only return a verdict against a declared count」と述べて宣言の検算可能性を要求しているが、§6.4 の50行を機械掃引すると「(iii)」というラベルを実際に持つ行は9行（rank band boundaries・F transfer・B transfer・n_FW / n_model・pair_holdout・M_eq / M_neq・doc.open token knots・touched-file knots・n_core_min）にすぎない。残る30行は「the branch that fires below it is §5.2-D's」のように散文で節を名指すだけで、しかも §6.4 の各行は分岐以外の理由でも消費節を多数名指すため、どの名指しが (iii) かは行を読んだ人間の判断でしか決まらない。したがって 39 という数は本文から再現できず、回O の合格条件「39 + 3 + 2 + 6 = 50 を本文から再現できること」を満たさない。
+
+**処方**: (iv) と同様に、(iii) を負う39行の該当箇所に「(iii)」ラベルを付けて掃引可能にすること（本回は9行にしか付いていない）。それが分量的に取れないなら、§0.4 に39行の行名一覧を書き出すか、宣言を「39」ではなく「(iii) ラベルを持つ9行と、消費節を名指す30行」に分けて両方を数えられる形にすること。いずれの場合も、掃引語と件数を §0.4 自身に登録すること（本回は §42.4 にしか書かれていない）。
+
+**O2A-14（important）s_trap 行の R1 側 unaided share 要求**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）
+
+当該文は「At the registered total the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, **so criterion (ii) needs u ≥ 5/12 on the R2 side and about a twelfth of that on the pooled R1 side**」と書く。実際に計算すると R2 側は 2 × 60 × u × 0.4 = 48u ≥ 20 → u ≥ 5/12 で正しいが、R1 側は 2 × 2 × 60 × u = 240u ≥ 20 → u ≥ 1/12 であり、これは 5/12 の**5分の1**であって「12分の1」ではない（5/12 の12分の1は 5/144 ≒ 0.035）。u₀ = 0.5 は両方を満たすので結論は生き残るが、R2 側の余裕が 0.5 対 0.4167 と2割しかないことに対して、R1 側の要求を実際より1桁近く小さく述べている。
+
+**処方**: 「about a twelfth of that」を「1/12, which is a fifth of the R2 requirement」に訂正すること。あわせて R2 側の余裕（u₀ = 0.5 対 5/12 = 0.4167、約20%）を明記し、実測 u がそこを割ったときに §5.2-R の merge fallback が発火することを、余裕の大きさとともに読めるようにすること。u₀ の第5計画仮定としての位置づけは変えなくてよい。
+
+**O2A-15（important）core ゲート除外後に母集団へ残るセルの一覧**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）「The remaining cells are the ones whose starting repository passes nothing the task asks for — the Generation cells, the Comprehension cells, whose starting tree carries no answer, and **the trap cells**」
+
+除外規則は「A cell leaves this gate's population where **every framework's edition of every task in it carries a passing core assertion on its published starting repository**」であり、判定は各タスクの公表済み開始リポジトリの性質に依存する。ところが trap タスクは §4.1 により L1〜L4 に置かれ、L2 は「Standard CRUD」、L3 は「Production features」、L4 は「Adding requirements to an existing codebase, replacing old APIs, performance work, version upgrades」という既存コードベース上の課題であり、その開始リポジトリが core assertion を1つも通さないことは §4.1・§4.5-c のどこにも要求されていない。したがって「the trap cells が残る」という断定は規則から導けず、回O の合格条件「除外されるセルと残るセルの一覧が本文の規則だけから決まること」を満たさない。
+
+**処方**: trap タスクの開始リポジトリについて §4.5-c に条件を追加する（例：trap タスクは開始リポジトリが core assertion を通さない形で著作する）か、trap セルの帰属を「タスクごとに判定され、版ごとに公表される」と書き換えて断定をやめること。前者を取るなら L4 の trap タスクが著作可能かを §12 Stage 2 のコストとともに書くこと。いずれにせよ、除外/残留の一覧が版のデータではなく規則と公表済み成果物から一意に決まることを1文で保証すること。
+
+**O2A-16（minor）n_lev = 0 における core ゲートの到達可能最大シェア**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）「at n_lev = 1, where the population is twelve cells and six of them are the same six」
+
+不発火の論証は n_lev = 1（12セル、可動6、最大 6/12 = 0.5）を最悪ケースとして提示しているが、§5.3 の s_min floor と m = 0 分岐では trap セルがまったく走らず、除外前の母集団は11セル・可動5となって最大シェアは 5/11 = 0.4545 とさらに低い。この状態は §5.3 が二つの経路で到達可能と登録しており、§6.1 の再正規化5事由の第2事由としても数えられているのに、不発火の論証の中では言及されていない。「the commonest trap-row width」として n_lev = 1 を引いた結果、より悪い到達可能状態が論証の外に落ちている。
+
+**処方**: 論証に n_lev = 0 の 5/11 を加え、n_lev = 3・2 の 8/14・7/13 とあわせて行幅ごとの最大シェアを1行の表にすること。そのうえで「除外前の core ゲートは n_lev ≤ 1 で発火不能、n_lev ≥ 2 でも可動セルの 0.833 超を要する」と書けば、除外の必要性がすべての行幅について読める。除外後の母集団（n_lev = 0 で Generation 3 + Comprehension 2 = 5セル）が空にならないことも同じ場所で示すこと。
+
+**O2A-17（minor）位置参照「the tenth in that list」**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）「**The rank band boundaries row was the tenth in that list and does not belong either**」
+
+§0.4 は同じ段落で「**No reference anywhere in this document identifies a row of a table, an item of a list, or a member of an enumeration another section owns, by its position**」と登録し、規則の射程を「the items of every list」まで広げている。ところがこの文自身が、旧版の沈黙行リストの第10項として rank band boundaries 行を位置で指しており、現在の本文が名指す沈黙行は6行なので、読者は「the tenth」を解決できない。§42.5 の項目2は §0.4 内の序数参照9件を自己検出して修正したと記録しているが、この1件は残っている。
+
+**処方**: 「the tenth in that list」を「the earlier form of the silent-row list also named the rank band boundaries row, and it does not belong either」のように、位置を使わない形に書き換えること。§0.4 の正規表現は ordinal + 30文字以内 + 名詞という形なので「tenth in that list」は `lists?` に当たり掃引で拾えるはずであり、掃引結果の残件処理を再確認すること。掃引語と件数を §0.4 本文に登録する義務（本回は §42.4 のみ）と同時に処理するのが安い。
+
+**O2A-18（minor）n_T の第2消費者と d_min 検定の母集団除去規則**
+
+*位置*: AOI-spec-0.6.md §7.1（L691）「*Against the floors*」段落
+
+同段落は floor ごとの単位を「n_K on a **cell**, n_T on a **Migration cell × condition** for T's version-mixing view and on a **Modification cell** for V's regression rate (§5.2-V, §5.2-T), n_D on a **condition**」と正しく3 floor・4単位で書いているのに、続く「どの単位が分散から外れるか」の列挙は「a K cell below n_K contributes nothing to that pair's cross-FW spread, a Migration cell × condition below n_T is dropped from the version-mixing view's spread while the cell's other condition stays, and a condition below n_D leaves D's spread」と3件しか挙げず、n_T の第2消費者（V の regression rate を負う Modification セル）が落ちている。結果として、Modification セルが n_T を割った枠組の 0 が (view, cell) 対の cross-FW 分散に入るのか外れるのかが未定義になり、d_min の判定（および §11-9 の under-powered 状態の実効 n）がその対について決まらない。
+
+**処方**: 列挙に「a Modification cell below n_T is dropped from the regression-rate view's spread」を加えて4件にすること。あわせて §7.5 non-degeneracy evidence 行の「the effective n behind it after the floors of §7.1 removed any units」がこの単位も数えることを確認すること。列挙型なので、単位の一覧（4件）と除去の一覧（4件）が同数であることを合格条件に入れること。
+
+**O2A-19（minor）n_sub 行の fallback「raise it」**
+
+*位置*: AOI-spec-0.6.md §6.4 n_sub 行（L649）
+
+行は決定規則の直後に「**Decision rule**: n_sub is the smallest value at which at most the interruption share the N_stall row registers of pilot runs reaching green unaided would have been cut off, matching N_stall's and N_idle's rule and naming the share rather than writing it a third time; **the fallback is to raise it**」と書き、2段落後に「**The fallback 'raise it' is not reachable from this pilot, and saying so is what keeps the branch honest rather than decorative.**」と自ら否定している。N_stall 行は同じ状況で旧 fallback を「the earlier 'if 3 does not meet it, N_stall is raised to the smallest value that does' was a fallback no pilot could reach」と撤回文に変えており、n_sub 行だけが到達不能な fallback を規則の一部として残している。撤回した主張の隣にその反証を置くのは、本回が §0.4 と §2.3 で除いた形そのものである。
+
+**処方**: 「the fallback is to raise it」を N_stall 行と同じ撤回形（「raising it takes a pilot run at a raised cap and is a revision candidate for the next version」）に書き換え、実際に読む信号（打ち切られた無介助 run のシェアと binding 記録）を fallback の位置に置くこと。§7.5 submission and green rates 行の宛先はすでに登録されているので、行側の文言だけの修正で済む。3行（N_stall・N_idle・n_sub）の decision rule / fallback の書式を同一にして、掃引で差分が出るようにすること。
+
+#### 43.6.3 arithmetic B1（登録閾値 対 §10 配分が与える標本サイズ）（O2B1-01〜O2B1-12）
+
+**O2B1-01（blocking）s_trap（登録総数 60 trap task-seeds／条件／変種）と第5の計画仮定 u₀ = 0.5**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行 値欄（L633）／§5.2-R unlock テーブル（L510-515）
+
+値欄は「a run that received ladder step 1 leaves R1's and R2's admissible observations, so those two stages are counted on the unaided runs alone while the formula above counts every draw」と書くが、§5.2-R の unlock テーブルは step 2・step 3 を受けた run を R4・R5 のみ可観測とするので、R3 も「every draw」では数えられない。無介助 run だけを R3 の admissible とすると期待観測数は 120 × u₀ × p₁p₂ = 120 × 0.5 × 0.32 = 19.2 で n_min = 20 に届かず（必要 u は 20/(120×0.32) = 0.5208 > u₀）、実際に P(X<20) = 0.54 で半分以上の版が criterion (ii) を落とす。step 1 止まりの run のシェアは登録されていないので、R3 の母集団は登録値だけからは下限を持たない。
+
+**処方**: (ii) を unlock テーブルどおり R1・R2（無介助のみ）／R3（無介助＋step 1 止まり）／R4・R5（全draw）の3群に書き分ける。step 1 止まりのシェアを第6の計画仮定として登録するか、u₀ を 0.521 以上に上げるか、登録総数を R3 の raw 要求 20/(0.5×0.32×2) = 62.5 以上へ引き上げる。いずれを採っても罠ブロック 240 と n_min 行の 12·n_min が動くので、§10 のコスト表と n_min 行 (ii) を同じ改訂で追随させること。
+
+**O2B1-02（blocking）d_min = 5点 / d_near = 10点（(view, cell) 対の非退化除外）**
+
+*位置*: AOI-spec-0.6.md §6.4 d_min / d_near 行 (iv)（L647）／§12 Stage 4(b)（L917）
+
+行は「The resulting exclusion set is frozen with the version (§9-4) and carried in the stamp as `excluded@v` (§7.2), set once before the scored panel is collected and held fixed thereafter (§7.6)」と書くが、§12 Stage 4(b) のスライスは Comprehension L2/L3・Modification L3/L4・Generation L1 の5セル（C2 ＋ Gen L1 の C0）しか走らせない。Generation L2/L3、Repair L2/L3、Migration L2/L3、および満室で4つの罠セル——15セル中10セル——については観測が1件も存在せず、d_min はそこで「分解能不足」ではなく計算不能である。§6.4 前文は「source 6 still applies to everything the slice cannot see」と書いており、パネル収集前に全対を凍結するというこの行の主張と両立しない。
+
+**処方**: (iv) に「スライスが判定しうる (view, cell) 対の全数一覧」と「それ以外の対の処分」を登録する。後者を Stage 5 に送るなら「set once before the scored panel is collected」を撤回し、§7.1 のパネル基準除外への異議との整合を書く。スライス外の対を恒久的に非除外と決めるなら、それを §7.1 と §12 に明記して除外集合の定義域を版で固定すること。
+
+**O2B1-03（blocking）d_min の実効カット 2.11点と格子（4.47点／2.24点）**
+
+*位置*: AOI-spec-0.6.md §6.4 d_min / d_near 行 (iv)（L647）
+
+(iv) は「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a 100/10-point grid and Generation L1 one on a 100/20-point grid」と書き、これを「the rate views」全体に当てる。しかし D_conv は green run を分母とし（§5.2-D）、regression rate は submitted run を分母とする（§5.2-V）ので、刻みは配分が決める 100/10・100/20 ではなく枠組ごとに変わる 100/(その枠組の green 数 または submitted 数) であり、5枠組が共通格子に乗るという前提が崩れる。すなわち §12 がスライスの存在理由として名指す当の対（D × Generation L1、C0 腕）は格子に乗らず、4.47／2.24 と 2.11 の比較はそこでは成立しない。
+
+**処方**: 格子に乗るビューを「分母が §10-1 の配分で固定されるビュー」（A のゼロ介入率など）に限定して列挙し直す。green 条件付き・submitted 条件付きの rate は doc.open トークン側と同じ「格子に乗らずカットが書かれたとおりに効く」群へ移す。各群について、乗る例と乗らない例を本文の記述だけから示せる形にすること。
+
+**O2B1-04（important）u（unaided share）に対する R1 プール側の要求**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行 値欄（L633）
+
+値欄は「criterion (ii) needs **u ≥ 5/12 on the R2 side** and about a twelfth of that on the pooled R1 side」と書くが、R1 のプール標本は 2 × n_para × 60 × u = 240u なので要求は u ≥ 20/240 = 1/12 である。1/12 は 5/12 の「12分の1」（＝5/144 ≈ 0.035）ではなく「5分の1」であり、絶対値としての 1/12 を比として書いたために要求が実際の 2.4 分の1に見える。R2 側の u ≥ 5/12 = 0.4167 は検算で正しく、u₀ = 0.5 はこれを 20% の余裕で満たす。
+
+**処方**: 「about a twelfth of that」を「1/12、すなわち R2 側要求の 5 分の1」に直す。比で書くのをやめ、両側の要求を絶対値（5/12 と 1/12）で並べて書く。R1 は 2条件プール、R2 は条件別という単位の違いも同じ文に明記すること。
+
+**O2B1-05（important）s_trap の余裕（期待観測 24.6、SD 4.4、miss rate 約1/8）と raw 要求 48.8**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行 (iv)（L633）／n_min 行 (ii)（L614）
+
+(iv) は「giving 24.6 expected observations against the registered n_min with a standard deviation of 4.4, so the registered allocation misses the criterion about one time in eight even when the planning assumptions hold exactly」と書くが、24.6 = 120 × p₁p₂p₃p₄ は最深段だけの値で、u₀ を第5の計画仮定として登録した後の拘束段は R2 である。R2 の期待観測は 120 × 0.5 × 0.4 = 24.0、SD 4.38、P(X<20) = 0.152 で、最深段の 24.58／0.124 より悪く、「about one time in eight」は約7回に1回を過小評価している。同時に生成規則 s = ⌈n_min/(p₁p₂p₃p₄ × n_trap × n_para)⌉ が返す raw 要求 48.8 も拘束要求ではなくなり（R2 の raw 要求は 20/(0.5×0.4×2) = 50）、余裕は 60/48.8 = 1.23 ではなく 60/50 = 1.20 である。
+
+**処方**: (iv) の miss rate を全段の最大値で書き直し、どの段が拘束かを明記する。生成規則に u を入れて raw 要求を各段の max として書き、60 がどの段に対する余裕なのかを (ii) に登録する。n_min 行 (ii) の「12 · n_min runs ... at the registered planning assumptions and margin」も同じ改訂で再導出すること。
+
+**O2B1-06（important）登録中断シェア 10%（N_stall = 3・N_idle = 30・n_sub = 10 が読む）**
+
+*位置*: AOI-spec-0.6.md §6.4 N_stall 行 (iv)（L611）・N_idle 行 (iv)（L612）・n_sub 行 (iv)（L649）／§2.3（L201）
+
+三行の (iv) は「the share the rule reads resolves to 1/k over that subset, k being a pilot observation and not a figure this row can register」と書き、解決不能状態を k = 0 だけに限っている。しかし登録シェアが 10% である以上、1 ≤ k ≤ 9 では 1/k > 0.1 なので判定は「1件も中断されない」という点検定に退化し、これは σ_pull 行が「under one grid step」として、d_min 行が「selects nothing over the whole interval (0, 5.30)」として自分で登録しているのと同型の状態である。§2.3 の開示「at small k every candidate satisfies "at most" the share for want of a run to interrupt」は退化の向きも逆で、k < 10 では1件の中断で基準を落とすので緩むのではなく厳しくなる。
+
+**処方**: 三行の (iv) に「k < 1/（登録シェア）＝10 では基準が 0 シェアの点検定に退化する」を第2の解決不能状態として登録する。§2.3 の小 k 開示は、退化の向き（緩むのではなく点検定になる）に書き直す。k 自体に閾値を置かない方針は維持してよいが、退化の記述は §6.4 側の (iv) に置くこと。
+
+**O2B1-07（important）κ_R = 0.7 の判定床 200 items と consumer (2) の pool（N_ex × |applicable| × n_FW = 350）**
+
+*位置*: AOI-spec-0.6.md §6.4 κ_R 行 (iv)（L615）
+
+(iv) は「above 200 at the registered values a fortiori, since |applicable| is at least n_app for every framework the index scores (that row) and the product is 350 there and rises with the catalog」と書くが、350 = 14 × 5 × 5 は同じ行の値欄が「an upper reading rather than a floor」と明言している読みで計算されている。n_app が下限を与えるのは |applicable| であって runtime で診断する norm の数ではないので、この a fortiori 論証は下限を1つも確立しておらず、静的強制のみの枠組が並ぶパネルでは pool は 0 になりうる。行は後段で 200 item の判定床と「unsettled for want of a sample」を登録しているため結論は救われているが、(iv) の推論そのものが上限を下限として使っている。
+
+**処方**: 「the smallest registered pool」という位置づけと「a fortiori 350 ≥ 200」を撤回し、consumer (2) の pool は下限を持たない測定量であることを (iv) の第一文に置く。SE ≈ 0.06 と bar 0.7 + 1.645·SE の論証は、登録された 200 item の判定床に対してのみ述べる。350 を残すなら「上限の例示」とラベルすること。
+
+**O2B1-08（important）N_stall = 3 / N_idle = 30 の (iv)（§0.4 が定義する第3形式）**
+
+*位置*: AOI-spec-0.6.md §6.4 N_stall 行 (iv)（L611）・N_idle 行 (iv)（L612）／§0.4（L60）
+
+§0.4 は第3形式を「the arithmetic of the population that rule is resolved on, together with the state in which it cannot be resolved at all」と定義するが、N_idle 行は「so the share resolves to 1/k over that subset, k being a pilot observation this row cannot register in advance」で終わり、N_stall 行も同文で終わっていて、母集団の run 数がどこにも書かれていない。梯子が生きる run 数は §10-1 から導ける——床配分で Generation 4×C2 (40) ＋ Repair 2×C2 (20) ＋ Migration 2×2条件 (40) ＋ Modification 2×C2 (20) ＋ 罠ブロック (240) = 360 run——ので、書けないのは k（そのうち無介助で緑／初回提出に達した部分集合）だけである。n_sub 行だけが 300／520 という配分由来の数を書いており、第3形式を負う三行のうち二行が形式の要求を満たしていない。
+
+**処方**: 両行の (iv) に、その trigger が生きるセルの床配分・推奨配分での run 数を §10-1 と §2.3 を名指して書く。k はそのうちの部分集合であると明示し、1/k は解像度であって母集団の算術ではないことを分ける。n_sub 行と同じ書式にそろえること。
+
+**O2B1-09（important）s_trap の配分単位（trap task あたり／trap cell あたり）**
+
+*位置*: AOI-spec-0.6.md §10-1（L883）
+
+§10-1 は同一文の中で「trap cells use the enlarged allocation s_trap (registry §6.4). **The unit is the task, not the cell, and the difference is not cosmetic**」と書き、配分単位について自分と食い違っている。s_trap の見出しは「seeds per trap **task**, per scored condition and per paraphrase variant」であり、§6.4 の値欄自身が「the header's "per trap cell" compounded it, a cell holding n_trap/n_lev tasks and not one」として cell 読みを誤りとして撤回している。n_trap > n_lev のとき cell 読みは罠ブロックを n_lev/n_trap 倍に縮め、登録総数が保証する 240 run と §10 のコスト表（43% / 30%、MVP 64%）がすべて合わなくなる。
+
+**処方**: 「trap cells use the enlarged allocation s_trap」を「trap tasks receive s_trap」に直す。§10-1 の他の cell 語（"A cell every one of whose (view, cell) pairs §7.1 excludes keeps its floor allocation"）についても、配分の単位か集約の単位かを語ごとに書き分ける。§10 の宣言「The unit is the task, not the cell」を §10 全体に一度掃引すること。
+
+**O2B1-10（minor）s_trap の raw 要求 48.8 task-seeds の単位**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行 値欄（L633）
+
+値欄は「the raw requirement per scored condition is n_min/(p₁p₂p₃p₄ × n_para) = 48.8 task-seeds at any n_trap, since n_trap cancels; **60** is that requirement with this row's margin」と書くが、n_para で割っている以上この量は per scored condition ではなく per scored condition かつ per paraphrase variant である。同じ値欄が数行上で「The unit of the registered total is per scored condition *and per paraphrase variant*, which the value cell had left half-written」として直した誤りが、60 の導出元である 48.8 の側にそのまま残っている。条件あたり（両変種込み）の raw 要求は 97.7 であり、これを 60 と並べると余裕が実際の約2倍に見える。
+
+**処方**: 48.8 の単位を 60 と同じ「per scored condition per paraphrase variant」と明記する。条件あたりの数（97.7 と 120 draws）を併記し、(iv) の「120 draws per scored condition」がどちらの単位かを読者が追えるようにする。単位の訂正は同一セル内の全ての数値に当てること。
+
+**O2B1-11（minor）d_min の格子に乗るビューの列挙（4.47点／2.24点）**
+
+*位置*: AOI-spec-0.6.md §6.4 d_min / d_near 行 (iv)（L647）／§7.1 bounded-linear map（L661）
+
+(iv) は格子に乗るビューを「On every view whose cell value lies on such a grid — the rate views, and the touch side at one file — the test therefore excludes only where all five values coincide」と列挙するが、touch 側の刻みは配分由来の 100/10 ではなく §7.1 の map と中央値規則が決める 100/(2·(x_cap − x_floor)) = 100/18 = 5.56点で、最小非ゼロ標本SDは 2.49点である。同じく格子に乗る Steps to Green（刻み 100/(2·n_sub) = 5点、最小非ゼロSD 2.24点）はこの列挙に入っていない。結論（いずれも 2.11点を上回る）は生き残るが、根拠として書かれた 4.47／2.24 はここで名指されたビューには当たらない。
+
+**処方**: 格子をビュー種別ごとに書く——配分分母の rate は 100/n_run、bounded-linear は §7.1 の map から 100/(2·(x_cap−x_floor))——として、各々の最小非ゼロ標本SDを併記する。列挙を全数にし、乗らないビュー（doc.open トークン、green 条件付き rate、submitted 条件付き rate）も同じ表に置く。§42.7 の合格条件（乗る例と乗らない例を本文だけから示せること）を満たす形にすること。
+
+**O2B1-12（minor）n_min = 20 の上側根拠（罠ブロック = 12 · n_min = 240 run）**
+
+*位置*: AOI-spec-0.6.md §6.4 n_min 行 (ii)（L614）／s_trap 行 値欄（L633）
+
+n_min 行は「the trap block the s_trap row sizes is **12 · n_min runs per framework** at the registered planning assumptions and margin — that row's arithmetic, in which n_para cancels」と書く。この約分は登録総数が n_min/(p₁p₂p₃p₄ × n_para) × margin として n_para に反比例して再導出される場合にのみ成立するが、s_trap 行の値欄は総数を「**60 trap task-seeds per scored condition per paraphrase variant**」という固定値として登録している。固定値のまま n_para = 3 に改訂すると罠ブロックは 2 × 3 × 60 = 360 になり、12·n_min = 240 も §10 の「43% of the floor configuration」も成り立たない。
+
+**処方**: s_trap の値欄に「登録総数は n_para の改訂で再導出される」ことを明記するか、総数を n_para を含む式として登録する。n_min 行 (ii) の 12·n_min は、その再導出が行われる前提でのみ成立する旨を書く。§0.4 の registry-value list の n_para 項に、s_trap の登録総数そのものを消費先として加えること。
+
+#### 43.6.4 arithmetic B2（§42.4 検証表の全数再実行・コスト再導出・較正元50行走査）（O2B2-01〜O2B2-15）
+
+**O2B2-01（blocking）§42.4 の §7.5 行名逆引き: 「33種」「延べ121」「名指されていない3行」**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 検証表 最終行（`§7\.5's [^*]*row` の行）
+
+§42.4 は「正規化後 **33種・延べ121**」かつ「**33種すべてが §7.5 の34行の見出しに完全一致で解決する**」かつ「**行名では名指されていない行は FPSR・P residual・Localization over-count の3行**」と書くが、33 + 3 = 36 で §7.5 の34行を2行超過し、宣言どうしが算術的に矛盾する。仕様に対して同じ正規表現を再実行すると一致は **延べ127件・素の一致44種**、うち貪欲一致の残骸を除いた実在行名は **31種**であり、31 + 3 = 34 でちょうど閉じる。したがって「33種」は2種過大、「延べ121」は6件過少で、いずれも本文からは再現できない。
+
+**処方**: 件数を「31種・延べ127」に訂正し、31 + 3 = 34 を検算式として併記する。貪欲量化子 `[^*]*` が複数文を飲み込む一致（L199・L572・L593・L621・L650・L935 など）を種数から除外する正規化手順を明文化し、除外前後の両方の数を書く。行名集合との完全一致検査は「見出し34件のうち名指し済み31・未名指し3」という形で全数が閉じることを示す。
+
+**O2B2-02（blocking）§0.4 の位置参照正規表現が自節の列挙する語形を取りこぼす件数（1件）**
+
+*位置*: AOI-spec-0.6.md L60（7語形の列挙）と L62（登録された正規表現ブロック）
+
+L60 は「"The row above", "the row below", "the rows below", **"two below"**, "the fiftieth row", "the top band" and "§7.6's fifth exception" are references that are true when written and become false when something is inserted between them and their target.」と7語形を規則の対象として名指すが、L62 に登録された4選択肢を実行すると **"two below" はどの選択肢にも一致しない**。選択肢1は above/below の直前に名詞を要求し、選択肢3の序数リストに `two` は無く、選択肢4は -ieth 4語のみだからである。「a list of literals is what let the plural of "row above" through one sweep」と literal 列挙の欠陥を述べた直後に、置き換えた正規表現が自節の列挙を満たしていない。
+
+**処方**: 選択肢3の序数リストに基数語（two/three/… または `\d+`）を加えるか、`\b(two|three|four|…)\s+(above|below)\b` を第5選択肢として登録する。登録後に7語形すべてを試験入力として当て、各語形がどの選択肢で捕まるかを1行ずつ書く（§0.4 が同じ段落で課している「どの選択肢を走らせ何件返したか」義務の自己適用）。語形の列挙と正規表現を同一改訂で動かす義務を、既に登録済みの2義務に第3として加える。
+
+**O2B2-03（blocking）掃引語1（row/band/bullet/item… + above/below）の判定: 生存する生きた位置参照6件**
+
+*位置*: AOI-spec-0.6.md L259・L628・L819・L825・L830・L862
+
+件数28件は正確に再現したが、§42.4 の判定「生きた行参照3件（すべて本バッチが書いた文）を修正。**残りは表への参照・撤回引用・数え上げ**」は誤りで、表参照でも撤回引用でも数え上げでもない生きた位置参照が最低6件残る: L259「this section corrects **two bullets above**」、L628「at the registered p₁ **the column above** is a function of n_trap alone」、L819「because **the bullets below** declare all three」、L825「narrower than the F / B population **exception above**」、L830「stating it only in **the bullet above** would have left this list contradicting it」、L862「a report composed of **the six items above** satisfies each of those obligations nowhere」。とくに L862 は §42 が今回書き換えた §8.2 item 7 の直後の文であり、掃引を自バッチ成果物に当てたという §42.6-6 の主張と矛盾する。
+
+**処方**: 6件を名指しに置換する（L259 は該当バレットの主題名、L628 は列名、L819/L830 は §7.6 の当該例外名、L825 は「F / B population exception」の名だけを残して "above" を落とす、L862 は「(1)–(6) の6項目」ではなく各項目名または「this item preceding (7)」を避けた表現へ）。§42.4 の判定欄を「生きた参照9件（うち本バッチ由来3件）」に訂正する。判定欄には「表参照/撤回引用/数え上げ」の内訳件数を書き、合計が件数欄と一致することを示す。
+
+**O2B2-04（blocking）n_T 逆引きが挙げた追随箇所のうち未追随2箇所（§7.1 L676、§7.4 L774）**
+
+*位置*: AOI-spec-0.6.md L676（§7.1）、L774（§7.4）
+
+§42.4 の逆引き表は n_T の第2消費者 §5.2-V を「§7.1（floor 別の粒度）」「§7.4」まで追随させたと書くが、両節の当該文は §5.2-V を欠く: L676「A unit that n_K or n_T sends to 0 **(§5.2-K, §5.2-T)** enters the aggregation at the clamped raw value」、L774「Those cases are published as a 0 beside the green or submission count that produced it **(§5.2-K, §5.2-T, §5.2-D)**」。§7.1 のもう一方の記述（L691）と §7.2（L736・L748）は §5.2-V を明記済みなので、同一節内でも追随が半分しか届いていない。n_T が Modification セル（V の regression rate）を floor する以上、この2文は消費先を1つ落としたまま規則を述べている。
+
+**処方**: L676 の括弧を (§5.2-K, §5.2-T, §5.2-V) に、L774 の括弧を (§5.2-K, §5.2-T, §5.2-V, §5.2-D) に直す。逆引き表の「追随させた箇所」欄は節名ではなく行番号または文の先頭語で特定し、節内に複数サイトがある場合は全数を列挙する（§7.1 は L676・L691 の2サイト）。追随検査は「消費先の節を開く」ではなく「その節で当該量が現れる全出現に当てる」で走らせる。
+
+**O2B2-05（important）掃引語3（序数＋行/帯/箇条…）の件数: 宣言61件 対 実測49件（32行）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 第3行 / AOI-spec-0.6.md L62 の第3選択肢
+
+§42.4 は第3選択肢の件数を「61」と宣言するが、現行本文に同じ正規表現を当てると **一致49件・一致行32行**で、いずれの計数規約でも61にならない。同表の第1選択肢は28件が完全に再現するので、61だけが反映前の数か誤記のどちらかであり、表が「反映後の数」と「反映前の数」を混在させていることになる。§0.4 が今回登録した「a sentence in this document claiming a sweep states which alternatives were run and what each returned」義務は、返り値が再現できることを前提にしている。
+
+**処方**: 第3選択肢の件数を「49件（32行）」に訂正するか、「反映前61 → 反映後49」の両方を書いて計数時点を明示する。表に「計数規約（一致数か一致行数か）」の列を足し、全選択肢で同一規約に揃える。反映前後の差分件数と、その差分が修正件数（序数6件＋`top band` 3件＋§0.4 の9件）で説明できるかを検算として書く。
+
+**O2B2-06（important）掃引語2（`(above|below)\s+rather than`）の判定: 1件は規則本文ではなく生きた散文**
+
+*位置*: AOI-spec-0.6.md L460（§6.4 κ_R 行）
+
+§42.4 は本選択肢の判定を「**規則本文の引用のみ**」と書くが、L62 の正規表現ブロックは `\s+` をエスケープ記法のまま書いているため自己一致しえず、返る1件は §6.4 κ_R 行の生きた文「the route is unsettled for the version on the sampling ground, and the consequence is the one stated **above rather than** a second branch」である。すなわち判定が一致の帰属先を取り違えており、唯一の一致が未検査のまま通過した。
+
+**処方**: 判定欄を「§6.4 κ_R 行の生きた散文1件」に訂正し、当該文を「the consequence is the one this row states rather than a second branch」等の非位置表現に直す。掃引判定には常に一致行番号を書き、規則本文が自己一致しうる選択肢（第4選択肢のみ）と自己一致しない選択肢を区別して記録する。
+
+**O2B2-07（important）逆引き表の検索語件数: unaided 9→19行/35件、anchored 4→6行/10件、first panel 11→12行/21件、three floors 7→8件**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4「触れた量の消費先（逆引き）」の「使った検索語」欄
+
+逆引き表の6語のうち再現するのは `n_T`（19＝一致行数）と `diff_id`（12＝一致行数）の2語だけで、残る4語は一致行数でも一致件数でも宣言値に一致しない: `unaided` は宣言9に対し19行/35件、`anchored` は4に対し6行/10件、`first panel` は11に対し12行/21件、`three floors` は7に対し8件である。同じ表の中で計数規約が「一致行数」と不明の数の間で揺れており、どの語も「走らせたか／何件返したか」の検算に使えない。
+
+**処方**: 全6語を一致行数に統一して再計数し、`unaided` 19 / `anchored` 6 / `first panel` 12 / `three floors` 8 に訂正する。件数欄に規約（行数）を明記し、u₀ 登録で `unaided` が増えた分など、宣言値との差分が本回の編集で説明できることを1語ずつ書く。
+
+**O2B2-08（important）Steps-to-Green knots 行の較正元「fixed now」と n_sub 行の較正元「Stage 4 single-FW pilot」の不整合（1行）**
+
+*位置*: AOI-spec-0.6.md L640（Steps-to-Green knots 行）と L649（n_sub 行）
+
+L640 は値を「1 / n_sub + 1」、較正元を「**fixed now (structural, derived from the n_sub row)**」と書くが、その導出元 n_sub の較正元は L649 の「**Stage 4 single-FW pilot**, on the observed distribution of submissions to green」であり、n_sub は今固定されていない。ポインタ型の他行——B_max←F_max（両者 fixed now）、τ_mix / τ_max←§3.2（fixed now）、n_core_max←s_min（両者 fixed now）——はすべて統治側も fixed now で整合するのに対し、この1行だけが Stage 4 で決まる値を「fixed now」と宣言している。値が必要になるのは §7.1 の正規化であり、Stage 4 の n_sub 再導出まで x_cap は確定しない。
+
+**処方**: L640 の較正元を「fixed now as a rule; the value follows the n_sub row and is settled with it at the Stage 4 single-FW pilot」の両書き形式に直す（§42.3-N49 が n_core_max・s_min・n_app に当てた形式と同じ）。ポインタ型5行（B_max・τ_mix・τ_max/τ_cap・Tτ ノット・Steps-to-Green ノット）について統治側行の較正元を1件ずつ突き合わせた表を残し、統治側が Stage 4/5 の行はこの1行だけであることを示す。
+
+**O2B2-09（important）n_core_max の値欄: 導出値でありながら数字「20」で登録（1行）**
+
+*位置*: AOI-spec-0.6.md L620（n_core_max 行）値欄、および L60 の生成子(c)境界の列挙
+
+L620 の (ii) は「**The value is the reciprocal of s_min and is registered as that rather than as a catalog observation**」と書き、(iv) の「s_min · n_core_max = 1 exactly at the registered values」も 0.05 × 20 = 1 で検算が通るが、値欄は依然「20」という数字であって「s_min の登録値の逆数」ではない。§42 の判断4・判断5 は B_max・τ_mix・τ_max/τ_cap をまさにこの理由で数字からポインタに書き換えたので、同じ性質の第4の行が数字のまま取り残されている。さらに L60 が生成子(c)の境界として列挙する導出——「B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap」——に n_core_max ↔ s_min が入っていない。
+
+**処方**: L620 の値欄を「**the reciprocal of s_min's registered value** — 20 at v0.6, the digit being a recall of that row's」に書き換える（B_max 行と同じ書式）。L60 の生成子(c)境界の列挙に「n_core_max is 1/s_min」を第6の導出として加え、列挙が全数であることを示す。§0.4 の registry-value list の s_min 項に n_core_max を消費先として登録し、s_min の再登録が n_core_max を動かす向きを片方向として明記する。
+
+**O2B2-10（important）s_trap 行 (ii) の u₀ 論証中「about a twelfth of that」（1箇所）**
+
+*位置*: AOI-spec-0.6.md L633（s_trap 行）
+
+L633 は「so criterion (ii) needs **u ≥ 5/12 on the R2 side and about a twelfth of that on the pooled R1 side**」と書くが、同文が与える式で再計算すると R2 側は n_para × 60 × u × p₁ = 120u × 0.4 = 48u ≥ n_min = 20 より u ≥ 5/12、R1 側は 2 × n_para × 60 × u = 240u ≥ 20 より u ≥ 1/12 である。「a twelfth **of that**」は文字どおり読めば (1/12)×(5/12) = 5/144 を意味し、正しい値 1/12 とも、5/12 に対する比 1/5 とも一致しない。u₀ = 0.5 が両方を満たすという結論自体は正しい（0.5 ≥ 5/12 = 0.4167）が、根拠の一方が言明として誤っている。
+
+**処方**: 「and **about a twelfth** on the pooled R1 side」または「and **about a fifth of that** on the pooled R1 side」に直し、どちらの読みかを一意にする。240u ≥ n_min と 120·u·p₁ ≥ n_min の両式を (iv) に digit なしで書き出し、u₀ = 0.5 が拘束側（R2, 5/12）に対して持つ余裕を明示する。
+
+**O2B2-11（important）N_stall・N_idle (iv) の解決不能状態: 登録は k = 0 のみ、実際は k < 10 の格子（2行）**
+
+*位置*: AOI-spec-0.6.md L611（N_stall 行）・L612（N_idle 行）
+
+両行は「the share the rule reads resolves to **1/k** over that subset, k being a pilot observation」と書き、解決不能状態を「**The state in which the rule cannot be resolved at all is k = 0**」の1つだけ登録する。しかし登録された中断シェアは10%であり、シェアが 1/k 刻みの格子に乗る以上、k = 1…9 では 0 以外のどの値も10%を超えるため、規則は「1件も中断しない最小値」に縮退して閾値10%が何も決めない。同じ格子の議論を s_min 行は自分について「s_min lies on the 1/\|applicable\| grid exactly where \|applicable\| is a multiple of 20」と書いているので、§42 が第3形式 (iv) を与えた3行のうち2行でその形式が未完である。
+
+**処方**: 両行の (iv) に「the registered share is expressible on the 1/k grid only at k ≥ 10; below that the rule degenerates to the smallest value at which no run in the population would have been interrupted」を加え、k < 10 を第2の解決不能（縮退）状態として §2.3 の分岐に宛てる。n_sub 行の第3形式 (iv) にも同じ格子条件が要るかを1行ずつ確認する。
+
+**O2B2-12（minor）掃引語5（reports 表現）の件数: 宣言27件 対 実測28件、うち1件は偽陽性**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 第5行 / AOI-spec-0.6.md L64
+
+`\breports?\b[^.]{0,40}?\b(state|states|say|says|carry|carries|give|gives|publish|publishes)\b` を現行本文に当てると28件返り、宣言の27件と1件食い違う。しかもうち1件は §0.4 L64 の「§8.2's **report**-composition item **carries** the same two obligations for its own expression」で、報告義務ではなく §8.2 の item を指す文であるため偽陽性である。件数だけを書く判定では、実質的な報告義務が27件なのか、偽陽性を含めて28件なのかを読者が復元できない。
+
+**処方**: 件数欄を「28件（うち偽陽性1件＝§0.4 の report-composition item への言及）」に訂正する。判定欄に「§8.2 item 7 に登録済み／未登録／偽陽性」の内訳を書き、合計が件数と一致することを示す。§8.2 item 7 の14項目と、掃引が返す報告義務の集合が1対1で対応することを確認する。
+
+**O2B2-13（minor）掃引語4（twentieth|thirtieth|fortieth|fiftieth）の件数: 宣言2件 対 実測6件**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 第4行 / AOI-spec-0.6.md L60・L62
+
+この選択肢を本文に当てると6件返る——L60 の撤回引用2件（"the fiftieth row"）に加え、**L62 の登録済み正規表現ブロック自身が twentieth・thirtieth・fortieth・fiftieth の4語をリテラルで含むため自己一致する**。宣言の2件は自己一致4件を暗黙に除外した数であり、一方で選択肢1・3は `\s+` や `[^.]{0,30}?` を含むため自己一致しないので、表の中で規則ブロックの扱いが選択肢ごとに揺れている。
+
+**処方**: 件数欄を「6件（うち規則ブロック自身の自己一致4件）」に訂正する。掃引手順に「L62 の正規表現ブロック行を除外して走らせる」を明記し、全選択肢で同じ除外を適用する。除外後の件数を表の正の数とし、除外前の数を括弧で併記する。
+
+**O2B2-14（minor）§0.4 の自己申告「about sixteen references across ten rows and sentences」のうち箇所数10**
+
+*位置*: AOI-spec-0.6.md L60
+
+L60 の「the correction notes still standing account for **about sixteen references across ten rows and sentences**」を本文から数え直すと、参照数16は再現する（§6.4 の帯位置3＋`top band` 3＋§7.5 の1＋§7.1/§7.3/§8.1 の3＋"the fiftieth row is resolver_id" の2＋L626 の2＋L638 の1＋L649 の1 = 16）が、箇所数は §6.4 の2行＋3箇所＋§7.5 の1行＋3節＋§0.4 の1文＝10 に、θ_D/h_min/run_limit の3行（L626・L638・L649）を加えた **13箇所**になる。「ten」は L60 段落内の前半の列挙だけを数え、同段落が後段で名指す §6.4 の3行を落としている。
+
+**処方**: 「about sixteen references across **thirteen** rows and sentences」に訂正するか、16件の内訳（どの行・どの文に何件）を1行ずつ書き出して合計が両方の数に一致することを示す。§0.4 が自ら課した「a sentence claiming a sweep states which alternatives were run and what each returned」義務を、この自己申告カウントにも適用する。
+
+**O2B2-15（minor）diff_id 行の見出しが消費者を1つしか名指していない（1行）**
+
+*位置*: AOI-spec-0.6.md L608（diff_id 行）第1列
+
+行本文は「**Two predicates read this instrument and the second was added after this row was written**: §4.4's localization predicate, and §2.2's test for an **evidential** harness build checkpoint」と第2消費者を明記済みだが、行見出しは「**diff_id (the differ that decides §4.4's localization predicate)**」のまま第1消費者だけを名乗っている。§42.4 の逆引き表は diff_id の追随先として「§6.4 diff_id 行（第2消費者を明記）」を挙げるが、見出し側は追随していない。行名で引く読者と見出しで消費先を確かめる読者に、異なる消費者集合が見える。
+
+**処方**: 見出しを「diff_id (the differ that decides §4.4's localization predicate and §2.2's evidential test)」に直す。消費者が複数の instrument 行（diff_id・tokenizer_id・resolver_id）について、見出しの括弧書きと行本文の消費者列挙が一致することを1行ずつ確認する。
+
+#### 43.6.5 registry-format A（§6.4 行1〜25、cap_boot 〜 θ_D / θ'_D）（O2R1-01〜O2R1-25）
+
+**O2R1-01（blocking）N_stall**
+
+*位置*: N_stall (no-progress submissions, §2.3) — 行11
+
+(iii) が §2.3 に存在しない分岐を名指している。行の記述は「the trigger it feeds, and the branch that fires when no value satisfies the rule below, are §2.3's」。ところが §2.3 は本バッチ（判断10）でその分岐を到達不能として撤回済みで、「**The earlier form fired the first branch on "no value below n_sub satisfies it" and the second on "no value below run_limit's ceiling satisfies it", and the censoring above makes both unreachable**: the registered value satisfies the criterion vacuously, so no version could reach either annotation」と明記している。§2.3 が現在持つ分岐は (1) binding 記録、(2) 自範囲内で上げられない場合の注記、(3) 空母集団、(4) n_sub の下限、の4つで、「no value satisfies the rule」に該当するものは無い。(iii) は「当該分岐を含む節を名指す」義務なので、名指し先に分岐が無い＝(iii) 欠落と同値である。
+
+**処方**: 当該句を §2.3 の現行分岐に合わせて書き直す。すなわち「the trigger it feeds, the state in which the criterion cannot be resolved (empty population), and the binding / annotation branches, are §2.3's」の形にし、撤回済みの「when no value satisfies the rule below」を削除する。N_idle 行・n_sub 行の同一句も同時に掃く。
+
+**O2R1-02（blocking）N_idle**
+
+*位置*: N_idle (agent steps without a submission before the ladder fires, §2.3) — 行12
+
+N_stall と同じ欠陥。行は「the trigger it feeds, the confound its unit carries, and the branch that fires when no value satisfies the rule below are §2.3's」と書くが、§2.3 は「the censoring above makes both unreachable」としてこの分岐を撤回している。とくに N_idle 側の旧分岐は §2.3 が「the second on "no value below run_limit's ceiling satisfies it"」と名指して撤回した当のもので、行だけが撤回前の語で名指しを続けている。
+
+**処方**: §2.3 の現行の4分岐（binding／自範囲内で上げられない場合の注記／空母集団／n_sub 下限）のうち、この行に対応するものを名指す形に置換する。
+
+**O2R1-03（blocking）cap_boot / cap_core**
+
+*位置*: cap_boot / cap_core (gate caps, §6.1) — 行1
+
+(ii)（値がどう決まるか）が実質的に欠落している。行は「**The calibration column names no pilot statistic, and the earlier "Stage 4 single-FW pilot" named a source that supplies none**: what places these two values is the band structure of §8.1 — the (iv) below is the whole of their derivation — and no distribution the pilot observes moves either one」と書き、導出の全部を (iv) に委ねる。しかしその (iv) は「cap_boot lies inside §8.1's Non-operable band and cap_core inside its Assisted band, so both fall below the floor of Supervised」であり、20/50 以外の多数の対（例 10/30、25/55）も同じく満たす。直後の rank band boundaries 行が自ら「A constraint satisfied by both candidates cannot be a derivation of one of them」と書いており、その論法がそのままこの行に当たる。本バッチは rank band boundaries・n_min・e_cap の3行に「design choice and no statistic decides it」の (ii) を新設したが、同一バッチで校正元を fixed now に直したこの行だけ (ii) が付いていない。
+
+**処方**: 「20 と 50 は設計判断であり、いかなる統計も決めない」を明示したうえで、20 と 50 を一意に置く根拠（何点差が "does not build" と "no core assertion passes" の懲罰差として意図されたか）を (ii) に書く。(iv) は登録時検査（帯所属と Supervised 未満）のままでよい。
+
+**O2R1-04（blocking）n_core_max**
+
+*位置*: n_core_max (upper bound on |applicable| the version is calibrated for) — 行20
+
+この行が s_min とどの関係にあるのかが §0.4 の性質から一意に決まらない。行の (ii) は「**The value is the reciprocal of s_min and is registered as that rather than as a catalog observation**」と書き、すなわち導出（一方が他方であるもの）を主張する。ところが §0.4 が第3生成子の境界として書き出す導出の一覧は「B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap」で、n_core_max = 1/s_min を含まない。さらに §0.4 の registry-value list には **s_min の項目自体が存在しない**（T_max・e_cap・n_app and n_core_max・n_para・n_sub・N_idle・N_stall・h_min・cap 対と帯境界・n_min・N_ex・sens_min・M_eq/M_neq・K ノット2行・n_FW/n_model・view-weights・s_base・F_max・τ_mix と τ_max/τ_cap・s_trap のみ）。結果、(a) 読者が性質を当てると「独立に登録された2値の制約＝生成子(c)」と読めて (iii) を要求するのに行は持たず、(b) s_min を改訂する者はどの検査表にも到達しない。39+3+2+6=50 の帰属がこの行について本文から再現できない。
+
+**処方**: §0.4 の導出一覧に「n_core_max is 1/s_min」を追加し、あわせて registry-value list に s_min の項（n_core_max の値・§5.3 の連続性主張・§13-5 の表を動かす）を新設する。行の値欄は下記の別指摘のとおり「s_min の登録値の逆数」に書き換える。
+
+**O2R1-05（blocking）diff_id**
+
+*位置*: diff_id (the differ that decides §4.4's localization predicate) — 行8
+
+§2.2 が所有する evidential 述語の内容を書き写したうえで、同じ文の末尾で書き写していないと宣言している。該当句は「§2.2's test for an **evidential** harness build checkpoint, which asks whether a run's tree differs from its starting tree by a hunk this differ does not report as formatting-only and therefore decides which checkpoints both gates are disjunctions over (§6.1). Both are their own sections' and neither is restated here.」。evidential 述語は §0.4 の定義箇所表が §2.1–2.2 に割り当てた量であり（「the harness build checkpoints, the evidential predicate, and the disjunction `run.end.gates` is taken over」）、§2.2 の現行文言は「by at least one change hunk the registered differ does not report as formatting-only」。本バッチが新設した述語がその日のうちに二重サイト化している。
+
+**処方**: 「§2.2's evidential test for a harness build checkpoint, which this instrument decides and which that section states」まで縮約し、ハンクの条件文を削除する。
+
+**O2R1-06（blocking）θ_D / θ'_D**
+
+*位置*: θ_D / θ'_D (D judge FN / FP rates) — 行25
+
+(iii) が1つ足りない。行は「the branch that fires on failure is §5.2-D's」のみを名指すが、この行が登録する閾値は判定失敗以外にもう一つ「解決しない状態」を持つ——プールが版内で縮んだときに閾値が格子から外れる状態である。§4.5-d はその分岐を所有して明記している：「at the registered panel (n_FW = 5) θ_D stays exactly expressible at every pool size … while θ'_D's pooled count is 25 × pool and leaves the grid at odd pool sizes. Where a threshold is inexpressible on the shrunken pool, the verdict is taken at the **nearest expressible value below it** … Below **two** tasks the conformance verdict cannot be taken」。加えて格子は M_eq / M_neq と pair_holdout という独立登録値が決めており（§0.4 registry-value list「M_eq / M_neq move … the grids θ_D / θ'_D sit on」）、どちらの改訂も表現可能性を破りうる＝生成子(c)。行はいずれについても分岐を名指していない。
+
+**処方**: (iii) に「where the pool shrinks inside the version and the threshold leaves the grid, the branch is §4.5-d's (nearest expressible value below; below two tasks D is demoted by §5.2-D's instrument branch)」を追加する。
+
+**O2R1-07（important）n_FW / n_model, slice_model**
+
+*位置*: n_FW / n_model (panel size) and slice_model — 行7
+
+(iii) が §3.6 を名指したうえで、その分岐の**内容**を3項目に分けて書き出している：「**(iii) The registered panel size is one a measurement can leave the version below, and the branch is §3.6's**: … and it registers what follows — the exit, the recomputation of every consumer this row enumerates, and the publication of the effective panel size the recomputation was taken at」。この3項目は §3.6 が実際に持つ処分そのもの（listed outside the ranking as not measurable／every consumer the n_FW row enumerates で再計算／§7.5's non-degeneracy evidence row に公表）で、規範は「named by section rather than described. It does not hold the content of that branch」と定める。§3.6 の改訂はこの行を置き去りにする。
+
+**処方**: 「the branch is §3.6's mode-freeze exit」で止め、em ダッシュ以下の3項目列挙を削除する。
+
+**O2R1-08（important）φ（F transfer function の傾き）**
+
+*位置*: F transfer function — 行3
+
+(iv) が §6.2 の登録レンジの端点を数字として書いており、同じセルがその直後にそれを禁じている。該当句は「the deduction reaches F_max at exactly twice the median rate — inside the range §6.2 fixes for the summed macro rate **for any panel whose median is at most 1**」および「the largest deduction any FW takes is φ · (top rate) ≤ **F_max / median** < F_max」。§6.2 は「the summed quantity ranges over **[0, 2]**」と登録しており、「median is at most 1」は上端2の半分、F_max / median は top ≤ 2 を代入した結果である。ところが同じ (iv) は「**the range is named and its endpoints are not written, this clause having copied them out of §6.2 in the same cell that refuses to copy that section's clamp**」と宣言している。§6.2 のレンジ改訂はこの2つの数字を黙って陳腐化させる。
+
+**処方**: 「for any panel whose median is at most half the top of that range」「≤ F_max · (top of the range) / (2 · median)」の形に書き換え、数字 1 と暗黙の 2 を消す。
+
+**O2R1-09（important）B_max**
+
+*位置*: B_max (maximum boilerplate deduction) — 行6
+
+F transfer 行の決定規則（conflict clause の発火条件）を、それを写すなと宣言する当の文の中で写している。該当句は「it said the conflict clause is what puts the top framework at F_max, and **that clause fires where the top rate *exceeds* twice the median**, so at exactly twice the median it is the median target rather than the conflict clause that realizes the ceiling — a decision rule copied out of another row and copied inexactly, which is the second reason not to copy it」。resolver_id 行が自ら立てた基準「the narration of what was moved is not a second copy of it」に反しており、F transfer 行が conflict 条件を改訂すればこの記述は取り残される。
+
+**処方**: 「the conflict clause the F transfer row registers fires on a condition that row states, and it is not the condition this line assumed」まで縮約し、exceeds / twice the median の条件文を削除する。
+
+**O2R1-10（important）n_min**
+
+*位置*: n_min (per-stage R observations) — 行14
+
+パラメータ欄が §5.2-R の粒度を復唱しており、しかも同じ行が別のセルでその復唱を不完全として撤回している。パラメータ欄は「n_min (per-stage R observations, **per FW and per scored condition**)」。決定規則欄は「Naming the unit as "C2 and C3 counted separately" restated the rule and restated it incompletely: §5.2-R pools R1 across the two conditions … so the row was asserting of every stage a grain the owning section applies to four」と書く。「per FW and per scored condition」は R1 プールを含まないという点で撤回された表現とまったく同じ不完全さを持ち、それが行名（＝他節が名指す文字列）の側に残っている。
+
+**処方**: パラメータ欄を「n_min (per-stage R observations, at the unit §5.2-R criterion (ii) fixes)」に改め、粒度の記述を §5.2-R への名指しに一本化する。
+
+**O2R1-11（important）g_fire**
+
+*位置*: g_fire (gate firing threshold, §6.1) — 行16
+
+(iii) が節の分岐を名指しておらず、行自身が分岐内容を持っている。該当句は「if the Stage 5 check finds the majority reading untenable …, **the finding is recorded in §7.5's gate evidence row** …, **and the value is a revision candidate for the next one**, the treatment §7.5 gives a measured e_cap breach」。名指し先の §7.5 gate evidence row は「the finding **§6.4's g_fire row makes** if the majority reading is found untenable」と書いてこの行に帰属を返しており、公表先はあっても処分（次版の改訂候補とする）を所有する消費節が存在しない。二つのサイトが互いを指し、どちらも分岐を所有していない。
+
+**処方**: 処分の所有者を決める。§6.1（ゲート発火規則の所有者）に「Stage 5 の検査が majority reading を untenable と判定したときの扱い」を新設して行はそれを名指すか、あるいは §0.2-4 の一般規則を名指す形にし、行からは「is a revision candidate for the next one」を削除する。
+
+**O2R1-12（important）n_para**
+
+*位置*: n_para (paraphrase variants per task, §4.5-a) — 行22
+
+§0.4 の registry-value list と正面から矛盾する列挙を持つ。行は「because **five other registered quantities are functions of it — n_K, n_T, n_D, θ_sat's carve-out sample (§10-1) and s_trap's denominator all count n_para × seeds**」と書く。§0.4 の n_para 項は「**and it does not move θ_sat's sample, which the earlier entry swept in**: §7.3's estimator is taken inside a single paraphrase variant and §10-1's carve-out sizes that per-variant sample independently of n_para」と書いており、θ_sat の標本は n_para の関数ではないと明言している。行は同じセルの次文で θ_sat を例外扱いするが、五つの数え上げからは外していないので、「five」という宣言された数と例外扱いが同一セル内で衝突している。
+
+**処方**: θ_sat's carve-out sample を五つの列挙から外して four とし、θ_sat は「the exception §0.4's registry-value list states」として別建てにする。§0.4 側の記述と数が一致することを再計数する。
+
+**O2R1-13（important）κ_R**
+
+*位置*: κ_R (blinded double-judgment agreement) — 行15
+
+判定床を下回ったときの記録規則と公表の切り分けを行が保持しており、消費節と §7.5 の行に同じ規則が二重に立っている。該当句は「**Where it does, κ is not judged**: the procedure is recorded as **unsettled for want of a sample** rather than as measured disagreement, which is the state §5.2-I already names for its runtime route and whose disposal is that section's … **The two states are published apart in §7.5's judged-instrument agreement row, beside the realized pool size**」。§7.5 の judged-instrument agreement 行は「where the realized pool falls below the judgment floor §6.4 registers, **this row records the route as unsettled for want of a sample**」と自分の語で同じことを書いており、同一規則が2サイトにある。行が「named and not recounted, this clause having written the disposal out in the same cell」と宣言した直後にこれを行っている。
+
+**処方**: 行には判定床（at least 200 items）という**値**とその SE 論証だけを残し、「記録の仕方」と「二状態を分けて公表する」は §7.5 の当該行と §5.2-I への名指しに縮約する。
+
+**O2R1-14（important）Rank band boundaries**
+
+*位置*: Rank band boundaries (§8.1) — 行2
+
+§8.1 に帰属させた半開区間の形を、同じセルの反実仮想で書き出している。冒頭で「the bands, **their half-open form** and what a capped composite's band does and does not mean are §8.1's」と宣言しながら、(ii) で「at a lowest boundary of 50 the Non-operable and Assisted bands become **[0, 50) and [50, 60)**」と書く。半開の向き（下端閉・上端開）は §8.1 が所有する規則で、§6.1 の cap 上限論証（「the bound is strict because the bands are half-open」）もそこを読んでいる。§8.1 が向きを改訂すればこの反実仮想は誤りになる。
+
+**処方**: 「at a lowest boundary of 50 the two lowest bands become 0–50 and 50–60 in the half-open form §8.1 fixes」のように、区間記法を使わず §8.1 を名指す形にする。
+
+**O2R1-15（important）tokenizer_id**
+
+*位置*: tokenizer_id (for B's absolute counts and the two §3.6 prose counts) — 行9
+
+自セルの列挙の項目を位置で2度指している。「**§7.5's unpriced scaffold prose row** publishes **the last two** as separate figures beside K」および「**The second and third consumers** were each added without being traced here」。§0.4 の規則は本バッチで「the rows of every table, **the items of every list**, and the members of an enumeration another section owns」まで射程が広がっており、§42.5-3 は §5.2-R の「the last two are the trap coverage row's」を同じ理由で修正している。しかも §0.4 に登録した正規表現の名詞リストに consumers / figures が無いため掃引が届かない。
+
+**処方**: 「the comment and string-literal prose count and the build-consumed documentation token count」と名前で書く。あわせて §0.4・§8.2 の正規表現の名詞リストに consumers・clauses・figures・entries を追加して再走行する。
+
+**O2R1-16（important）n_FW / n_model, slice_model**
+
+*位置*: n_FW / n_model (panel size) and slice_model — 行7
+
+自セルの列挙を位置で指す参照が残っている。「d_min's resolution, ρ_red's Fisher standard error, **pair_holdout's panel-pooled held-out counts, θ_D / θ'_D's pooled grid, and κ_R's pooled minima** — **the last three** being where "the pooled sample of §4.5-d's conformance test" actually lives」。この行は §3.6 が「that row lists them as rows and this section names the list rather than restating it」として全面的に依存している列挙であり、項目が1つ挿入されれば「the last three」は無言で別のものを指す。
+
+**処方**: 「the last three」を「pair_holdout, θ_D / θ'_D and κ_R の3行」と名前で書き換える。
+
+**O2R1-17（important）T_max**
+
+*位置*: T_max (maximum trap tasks per FW, §4.1) — 行17
+
+自セルの列挙の項目を序数と相対位置で指している。「Registered because **the s_trap row of this table** bounds the count it divides by with it, §5.3's bound on trapped_share reads it, and §7.4's interval rests on at most this many clusters … **The first consumer is a row and the other two are sections**, and the earlier "each owned by the section named" collapsed that」。§42.5-3 が §5.2-R で修正したのと同型で、消費先が1つ増えれば first / the other two はいずれも無言で誤りになる。
+
+**処方**: 「the s_trap row is a row of this table and §5.3 and §7.4 are sections」と名前で書き換える。
+
+**O2R1-18（important）N_stall / N_idle（(iv) の形の参照）**
+
+*位置*: N_stall — 行11（同文が N_idle 行12 にもある）
+
+他節の列挙の要素を序数で指す参照が2行に残っている。両行とも「**(iv) The form is the third one §0.4 registers**」と書く。§0.4 は (iv) の3形式を列挙するが名前を与えていないため、この参照は位置でしか解決できない——本バッチが §42.5-2 で4つのチェックリストに名前（reweighting／allocation／task-matrix／registry-value）を与えて9件を置換したのと同じ状態が、同じ節の別の列挙に残っている。s_min 行の「which is the second (iv) form」も同型。
+
+**処方**: §0.4 の (iv) 3形式に名前（例: threshold-reachability form／out-of-reach form／share-resolution form）を与え、これらの参照を名前参照に置換する。
+
+**O2R1-19（important）F_max**
+
+*位置*: F_max (maximum confident-error deduction) — 行5
+
+F_max と F transfer 行の間の依存が §0.4 の検査表に無い。§0.4 の registry-value list の F_max 項は「**F_max** moves B_max's registered value, which *is* this row's by registration, and the (iv) of both rows, which read their sum」だけで、F transfer 行を挙げない。しかし F transfer 行の目標値は「provisionally **½ of F_max**」、制約は「φ times the highest summed macro rate … still falls **at or below F_max**」、(iv) 全体（φ = F_max / (2 · median)、F_max / (top rate)）が F_max の関数である。しかも φ は「then held fixed across versions (comparability, §7.6)」で凍結されるので、アンカー後に F_max を下げれば φ·(top rate) ≤ F_max が破れうる——独立に登録された2値の間の制約（生成子(c)）であり、どちらの行も (iii) を持たない。
+
+**処方**: §0.4 の registry-value list の F_max 項に F transfer 行（目標・制約・(iv) 全体）を加える。あわせて「凍結された φ と改訂された F_max が矛盾したときどうなるか」を §6.2 に登録し、F transfer 行の (iii) にそれを加えるか、φ が F_max の導出であることを明記して制約でないことを示す。
+
+**O2R1-20（minor）B_max**
+
+*位置*: B_max (maximum boilerplate deduction) — 行6
+
+値欄が他行の登録値を数字で再掲している：「**F_max's registered value** — **5 points at v0.6**, the digit being a recall of that row's and not a second registration」。判断4 は値欄を数字からポインタに変える処置だったが、数字は「at v0.6」の但し書き付きで残った。版は結果公表後にしか上がらない（§6.4 前文）一方、本バッチ自身が版を上げずに登録内容を変えている（u₀ の新規登録など）ので、版内で F_max が再登録されればこの「5 points at v0.6」は無言で陳腐化する。τ_mix 行の「8k at v0.6」も同型。
+
+**処方**: 値欄を「F_max's registered value」だけにし、数字は F_max 行を開けば読めるものとして落とす。どうしても示すなら「（v0.6 では F_max 行の登録値）」と数字を書かない形にする。
+
+**O2R1-21（minor）τ_mix**
+
+*位置*: τ_mix (C-mix push budget, §3.5) — 行19
+
+値欄が §3.2 の格子点を数字で再掲している：「**the lower grid point of §3.2** — **8k at v0.6**, the digit being a recall of that table's and not a second registration」。B_max と同じ形で、§3.2 の格子が版内で動けば数字だけが取り残される。§0.4 は「Consuming sections name the parameter and never restate its value」を規則として掲げており、§6.4 が §3.2 に対して消費側であることは判断5 が認めている。
+
+**処方**: 値欄を「§3.2's lower grid point」のみにする。
+
+**O2R1-22（minor）n_core_max**
+
+*位置*: n_core_max (upper bound on |applicable|) — 行20
+
+(ii) が「the value is the reciprocal of s_min」と登録している一方で、値欄は「**20**」という数字のままである。本バッチは同じ性質の B_max（→「F_max's registered value」）と τ_mix（→「the lower grid point of §3.2」）の値欄をポインタに書き換えたが、この行には同じ処置が当たっていない。s_min が再登録されれば 20 は無言で誤りになる。
+
+**処方**: 値欄を「the reciprocal of s_min's registered value — 20 at the registered s_min」ではなく「the reciprocal of s_min's registered value」に置き換える（数字は s_min 行から読ませる）。
+
+**O2R1-23（minor）resolver_id**
+
+*位置*: resolver_id (the import-graph resolver deciding §2.2's reinstatement clause) — 行10
+
+他節の列挙の要素を位置で指す参照が残っている：「**The count is six and this row had said three**, naming **the first three of the list §2.2 gives** and §7.6 conditions on」。撤回の説明の中とはいえ、どの3つだったかは §2.2 の列挙順に依存して解決されるので、§2.2 が並びを変えれば意味が変わる。§0.4 は「§7.1, §7.3 and §8.1 each identified a member of another section's enumeration by its ordinal, which goes false the moment that section inserts one」を禁止形として挙げている。
+
+**処方**: 「naming three of the six §2.2 lists（B、K の touch 側、F）」のように名前で書くか、旧値を数だけ残して「どの3つか」の位置参照を落とす。
+
+**O2R1-24（minor）diff_id**
+
+*位置*: diff_id (the differ that decides §4.4's localization predicate) — 行8
+
+§0.4 における「diff_id は沈黙してよい」の判定が、第2消費者の追加後に再導出されていない。§0.4 の根拠は「the rename-detection similarity being a boundary that *partitions* edits — **§4.4 defines the localization verdict on both sides of it**, no check in this table is run against it, and no other registered value stands in a constraint with it」で、§4.4 だけを根拠に書かれている。本バッチは §2.2 の evidential 判定を第2消費者として追加したので、判定材料が変わっている（結論自体は §2.2 が両側に処分を持つので維持されるが、本文からはそれを確認できない）。
+
+**処方**: §0.4 の diff_id 段落に「§2.2 likewise defines the checkpoint's status on both sides of the formatting-only line」を足し、2消費者に対して沈黙が成り立つことを書き出す。
+
+**O2R1-25（minor）θ_D / θ'_D**
+
+*位置*: θ_D / θ'_D (D judge FN / FP rates) — 行25
+
+値欄が pair_holdout 行の導出値を数字で持っている：「2/40 = **0.05** / 1/50 = **0.02**」。40（1枠組・1クラスあたり held-out 等価対）と 50（同 非等価対）は pair_holdout 行の (iv) が M_eq / M_neq から計算する量で、この行は (iv) で「the pool counts being the pair_holdout row's」と認めている。M_eq を改訂すれば値欄の分数が黙って壊れる。
+
+**処方**: 値欄は 0.05 / 0.02 のみとし、2/40・1/50 の分数は (iv) の中（pair_holdout 行を名指したうえでの格子論証）に限定する。
+
+#### 43.6.6 registry-format B（§6.4 行26〜50、M_eq / M_neq 〜 intra-axis view weights）（O2R2-01〜O2R2-14）
+
+**O2R2-01（blocking）h_min（minimum identifiable headroom for H）と S₅₀ の対制約 S₅₀ < 100 − h_min**
+
+*位置*: h_min (minimum identifiable headroom for H)
+
+§0.4 の第3生成子は「独立に登録された2値の間の制約で、どちらかの改訂が破りうるもの」に (iii)（消費節の名指し）を義務づけ、§42 判断6・判断7 は同型の cap 対↔帯境界に §6.1 を、pair_holdout↔M_eq に §4.5-d を名指させた。ところが本行は逆を明言する: 「**One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section**: S₅₀ < 100 − h_min at the registered values, and §5.2-L's ordering — and the non-existence of a Tτ-alone branch — holds only while that inequality does. A recalibration that reversed it changes which branches exist, so the two rows move together or not at all」。S₅₀ も h_min も「fixed now」で独立登録されており、まさに生成子 (c) の対である。しかも「of no consuming section」は事実に反する——§5.2-L（L420）が処分を登録している: 「Should a recalibration put S₅₀ above 100 − h_min, the ordering reverses and the branch appears; §6.4 records that dependency with the two values」。§0.4 の帰属（沈黙6行に h_min は無い／免除3行にも無い／宣言2行にも無い）は本行を「(iii) を持つ39行」に数えているが、本行が名指す §5.2-L は生成子 (a)（100 − AOI(0) < h_min で H が識別不能）の分岐であって、対制約の分岐ではない。
+
+**処方**: 「and of no consuming section」を撤回し、「**(iii)** Where a revision to either value leaves S₅₀ ≥ 100 − h_min, the branch is §5.2-L's, which registers that the ordering reverses and the Tτ-alone branch appears」を置く。§5.2-L 側の「§6.4 records that dependency with the two values」は値の登録先の指示として残してよいが、分岐の所有者は §5.2-L であることを両行から名指す（cap 対が §6.1 を両行から名指すのと同形）。
+
+**O2R2-02（blocking）n_core_min（min independently failable core assertions per task）の (iii) の宛先**
+
+*位置*: n_core_min (min independently failable core assertions per task, §4.5-c)
+
+本行の (iii) は「**(iii) The branch that fires where authoring cannot meet it is §4.5-c's own "not used" branch**, which removes the task from the version」と書く。しかし §4.5-c が登録している唯一の "not used" は第4制約（Cross-framework equivalence of the split）の帰結であり、「The split is published per framework and task (§9-4) so the condition is checkable rather than asserted, and **a task for which it cannot be met is not used**」の「it」は同段落が登録した cross-framework equivalence の条件である。さらに同節は射程を明示して閉じている:「**This fourth constraint applies to the twelve framework-independent scored tasks alone** ... read without this clause its closing words would **put every trap task in the "not used" case**」。すなわち §4.5-c は「A minimum core set」制約に対する分岐を一切登録しておらず、trap task については第4制約の "not used" が構造的に届かない。§0.4 と §6.1 が同じ誤りを反復している（§6.1:「§4.5-c's own "not used" branch removes one whose deliverables cannot be met」）ため、3箇所が存在しない分岐を名指している。回N の N40 で新設された (iii) が、宛先の実在確認を経ていない。
+
+**処方**: §4.5-c の「A minimum core set」制約に、trap task を含む全タスクを射程とする明示分岐（「n_core_min 本の独立に失敗しうる core assertion を authoring が供給できないタスクは not used」）を新設し、n_core_min 行の (iii)・§6.1 の第4事由・§0.4 の当該記述をその新設分岐に向け直す。第4制約の "not used" と別建てであることを §4.5-c 側に書く。
+
+**O2R2-03（important）S₅₀（absolute τ₅₀ threshold）の対制約側の (iii)**
+
+*位置*: S₅₀ (absolute τ₅₀ threshold, §5.2-L)
+
+本行は対制約を h_min 行に丸投げする:「**the ordering constraint against h_min is checked at registration and any re-derivation is Stage 5**」「the check is **the inequality between this value and h_min that the h_min row registers** — that row holding the dependency for the pair, and this one naming it rather than writing it out a second time」。だが委任先の h_min 行は同じ制約を「a property of the pair and **of no consuming section**」と書いており、結果として生成子 (c) の分岐は仕様のどの行からも名指されていない。§42 判断6 が cap 対で採った処置——制約の両側の行が同じ節を名指す——が S₅₀ 側に適用されていない。本行が名指す §5.2-L は「what τ₅₀ = ∞ means and what it does to Tτ」、すなわち生成子 (a) の分岐であって、順序反転の分岐ではない。
+
+**処方**: S₅₀ 行にも「(iii) 順序 S₅₀ < 100 − h_min が改訂で破れたときの分岐は §5.2-L の」を明記する。「that row holding the dependency for the pair」は値の依存の記述として残し、分岐の名指しは各行が自分で持つ（doc.open ノット行に対して touched-file ノット行が「(iii) is owed by the row that owes it and an inherited reference is not one」と書いた原則をそのまま適用する）。
+
+**O2R2-04（important）§6.1 のゲート母集団を空にする事由の件数**
+
+*位置*: n_core_min (min independently failable core assertions per task, §4.5-c)
+
+本行は「§6.1 counts that removal as **one of the four cases** that empty a gate population」と、他節の列挙の件数を再記している。§42 構造(2) が §6.1 に第5事由（開始リポジトリが既に core assertion を通すセル）を新設した結果、§6.1 の宣言は「**Five cases produce it**」であり、四ではない。他節の列挙件数を行が保持したために、その節の改訂が行に届かなかった典型（§0.4 が「the cycle of restated numbers」と呼ぶ形の、数字ではなく件数版）。なお §6.1 自身も同段落内で「much the commoner of **the four**」と旧件数を残しており、§7.5 の threshold-boundary discontinuity 行は「§6.1 calls it the most frequent of **the three** that produce a renormalization」と第3の値を持つ——一つの列挙に3つの件数が同時に立っている。
+
+**処方**: n_core_min 行から件数を除き「§6.1 counts that removal among the cases that empty a gate population」とする（§0.4 が e_cap 行・view-weights 行に課した「列挙ではなく性質で名指す」規律をここにも当てる）。あわせて §6.1 内の「the four」と §7.5 threshold-boundary discontinuity 行の「the three」を五に揃えるか、同様に件数を落とす。
+
+**O2R2-05（important）σ_pull の閉包域コラム（n_trap = T_max…1 の4点）への参照**
+
+*位置*: σ_pull (pull-suppression rate)
+
+§0.4 が §42 で正規表現化した位置参照規則の第1選択肢 `(rows?|bands?|bullets?|items?|lists?|tables?|exceptions?|states?|procedures?|columns?)\s+(above|below)` に一致する生きた参照が本行に残っている:「**What this row supplies to §3.5's declaration rule is the sensitivity and not the rule**: at the registered p₁ **the column above** is a function of n_trap alone, and the sensitivity two sentences above shows a *full* row closing nothing at p₁ = 0.2」。撤回引用でも表への参照でも数え上げでもなく、直前に書いた4点コラムを位置で指している。§42.4 は同じ検索語を28件で走らせ「生きた行参照3件（すべて本バッチが書いた文）を修正。残りは表への参照・撤回引用・数え上げ」と判定しており、本件はその分類漏れである（§42.6-6 が言う「掃引を自バッチの成果物に当てて初めて自己欠陥を返す」の未達分）。
+
+**処方**: 「the column above」を名指しに置換する（例:「the closing-region column this row registers over n_trap = T_max … 1」）。あわせて §42.4 の28件の判定を再走行し、`columns?` 選択肢に対する分類が「表への参照」に丸められていないかを確認する。
+
+**O2R2-06（important）§0.4 が登録する (iv) の三形式のうち第2形式への参照**
+
+*位置*: s_min (min silent_share for R to be measured)
+
+本行は §0.4 の列挙の要素を序数で指している:「a catalog outside that set puts the floor between two expressible shares and the cut falls on whichever side the rounding of §5.2-I's classification lands — which is **the second (iv) form**, a statement of what could put the value out of reach, given for the range where something can」。§42 は §0.4 の位置参照規則の射程を「the rows of every table, the items of every list, and **the members of an enumeration another section owns**」まで広げており、(iv) の三形式は §0.4（他節）が所有する列挙である。登録された正規表現がこれを返さないのは、名詞リストが `rows|bands|bullets|items|tables|lists|exceptions|states|procedures|columns` に閉じていて `forms` を含まないためで、掃引の穴が構造(5)の側に残っている。根本原因は §0.4 が三形式に名前を与えていないことで、名前が無い列挙は位置でしか参照できない。
+
+**処方**: §0.4 で三形式に名前を与え（例: threshold-reachability form / out-of-reach form / share-resolution form）、本行を「the out-of-reach form §0.4 registers」に置換する。§0.4・§8.2 の正規表現の名詞リストに `forms?|generators?|criteria` を追加して再走行し、件数を §42.4 と同じ形式で記録する。
+
+**O2R2-07（important）§0.4 が登録する (iv) の三形式のうち第2形式への参照（n_app 側）**
+
+*位置*: n_app (min applicable core norms for I to be scored, §5.2-I)
+
+同じ違反が本行の (iv) 冒頭にある:「**(iv) The two bounds above are properties of the sensitivity expressions and not the reachability argument this row owes, and the earlier line offered them as one.** What **the second form** has to state for a floor on a catalog size is what could put it out of reach, and only one thing can」。§0.4 の三形式列挙の要素を序数で識別しており、§42 が射程を「the members of an enumeration another section owns」まで広げた規則の直接の対象である。s_min 行と合わせ、鏡像の2件が同じ掃引を通過している——§42.6-1 が「規則を広げたら、まず規則を書いた節に当てる」と教訓化した現象の、規則を*読む*側での再発。
+
+**処方**: §0.4 で三形式に名前を与えたうえで名指しに置換する。名前を与えないなら §0.4 側に「三形式は序数で参照してよい」という明示的な例外を書き、正規表現の射程から外すことを宣言する（沈黙のまま通過させない）。
+
+**O2R2-08（important）unaided share u が criterion (ii) の R1 側に課す下限**
+
+*位置*: s_trap (seeds per trap task, per scored condition and per paraphrase variant)
+
+§42 の N48 対応で新設された第5計画仮定の記述が、自分の算術と合わない:「At the registered total the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, so criterion (ii) needs **u ≥ 5/12 on the R2 side** and **about a twelfth of that** on the pooled R1 side」。本行の登録値で計算すると R2 側は 2 × 60 × u × 0.4 = 48u ≥ n_min = 20 すなわち u ≥ 5/12 ≈ 0.4167、R1 側は 2 × 2 × 60 × u = 240u ≥ 20 すなわち u ≥ 1/12 ≈ 0.0833。1/12 は 5/12 の**5分の1**であって12分の1ではない（5/12 の12分の1は 5/144 ≈ 0.035）。u₀ = 0.5 が両者を通す結論は動かないが、(iv) が要求する「読者が再導出できる算術」としては誤り——しかも回O の重点質問 (b) が名指しで再計算を求めている箇所である。
+
+**処方**: 「about a fifth of that on the pooled R1 side」に訂正するか、比ではなく値で書いて「u ≥ 1/12 on the pooled R1 side」とする。後者のほうが n_min・n_para・登録総数の改訂に追随して破れないので望ましい。
+
+**O2R2-09（important）run_limit の tool-call 天井と N_idle / n_sub の間の対制約**
+
+*位置*: run_limit (resource ceiling that ends a run as `aborted`, §2.2)
+
+本行の (iv) は「The bound is therefore (n_sub + 3) × N_idle invocations of any kind plus the n_sub submissions themselves, **about 400 tool calls at the registered values**」「600 covers the ladder-paced shape by half again」と、自分の 600 と N_idle・n_sub との間の不等式を登録している。これは独立に登録された値の間の制約（§0.4 の生成子 (c)）で、N_idle か n_sub の再導出が破りうる。実際 §2.3 はその処分を持っている:「The order is therefore **n_sub, then N_stall, then N_idle against run_limit's registered ceiling, then run_limit re-derived from the resolved N_idle and n_sub**」および「for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling — the trigger is annotated ... **firing early**」。ところが本行が名指すのは「the consequences of an abort are §2.2's and §6.1's」だけで、これは値が*適用された*ときの帰結であって、値が満たされない／解決しない状態の分岐ではない。§0.4 は run_limit を沈黙6行にも免除3行にも宣言2行にも入れていないので、本行は (iii) を持つ39行に数えられているが、生成子 (c) 側の分岐は名指されていない。
+
+**処方**: 「**(iii)** Where a re-derivation of N_idle or n_sub leaves the ladder-paced bound outside this ceiling, the branch is §2.3's, which registers the resolution order and the annotation for it」を追加する。§2.3 側は既に内容を持っているので、必要なのは行からの名指しだけである。
+
+**O2R2-10（important）sens_min と N_ex の間の passing-route 不等式 0.05^(1/N_ex) ≥ sens_min**
+
+*位置*: sens_min (conformance-test sensitivity floor)
+
+本行は「**The value is chosen jointly with N_ex and neither is meaningful alone**」と述べ、N_ex 行の (iv) は「the one-sided 95% lower bound on a passing route is 0.05^(1/N_ex) = 0.807 **≥ sens_min**」という不等式を登録している。sens_min（0.8, fixed now）と N_ex（14, fixed now）は独立に登録された2値で、どちらの改訂もこの不等式を破りうる——§0.4 の生成子 (c) そのもので、pair_holdout ↔ M_eq に §42 判断7 が §4.5-d の登録時検査を新設したのと同じ形である。ところが本行が名指すのは「the classification it decides — surfaced or silent, by either route — is §5.2-I's, and a route failing it falls there」（生成子 (a)）だけで、対制約の分岐は名指されていない。しかも本行は「This relation is the whole of what the row derives, so its direction is the whole of what the row establishes」と、この関係が行の全内容であることを明言している。
+
+**処方**: §5.2-I（または §4.5-c と同じく登録時検査として）に「0.05^(1/N_ex) < sens_min となる登録は conformance test の passing-route 基準を成立させないので、どちらかが再登録されるまでどちらの値も使えない」を置き、sens_min 行と N_ex 行の両方からその節を (iii) として名指す。
+
+**O2R2-11（minor）d_min の点推定検定が誤判別する真の分散の範囲**
+
+*位置*: d_min / d_near (non-degeneracy floor and top-of-scale band for a (view, cell) pair, §7.1)
+
+(iv) の「a point-estimate test at 5 points would **exclude pairs whose true dispersion is anywhere up to about 8** and **keep pairs whose true dispersion is under 2**」は、本行が同じ段落で登録している3つの係数のいずれからも再導出できない。本行が登録するのは片側95%上限 2.37 ŝ と両側区間 0.60 ŝ 〜 2.87 ŝ であり、観測 ŝ = 5 に対してこれらが与える真の σ の範囲は片側で 11.9 まで、両側で 3.0 〜 14.4 である。とくに下側の「under 2」は桁が違う——真の σ = 2 のとき ŝ ≥ 5 となる確率は χ²₄ ≥ 25 すなわち約 5×10⁻⁵ で、「keep する」と言える領域ではない（本行の係数が与える下側は 5 × 0.60 = 3.0）。回O の重点質問 (a) が本行の格子論証（0.447 × 刻み、実効カット 2.11 点）の再導出を求めており、そちらは 4.47 / 2.24 / 5.30 とも完全に再現するので、誤っているのはこの1文だけである。
+
+**処方**: 本行が登録する係数から直接書き直す:「an observed ŝ of 5 is consistent with a true σ anywhere from 0.60 · 5 = 3.0 to 2.87 · 5 = 14.4」。「keep pairs whose true dispersion is under 2」は撤回する（本行の分布論からは出ない）。
+
+**O2R2-12（minor）§10-1 の floor 配分が1セルに与える run 数**
+
+*位置*: d_min / d_near (non-degeneracy floor and top-of-scale band for a (view, cell) pair, §7.1)
+
+§6.4 の前文は「**§10-1's run allocation is the one registered class of numeric constant outside this table** ... rows whose (iv) reads it name it and do not restate its figures」と定めるが、本行はセル run 数を桁で書く:「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a **100/10**-point grid and Generation L1 one on a **100/20**-point grid」「each framework's cell value is itself a median or rate over **10 to 20 runs**」「Buying resolution means seeds on the slice, which §10 costs at **10 · n_FW** runs a cell」。同じ量を n_K 行は「§10-1 gives it n_para × s_base = 10 runs at the floor and 20 at the recommendation」、n_D 行は「2 tasks × n_para × s_base = 20 runs」と、導出を見せて書いている。10 は n_para × s_base、すなわち他の2行の登録値を乗算で到達した数であり、σ_pull 行が「the s_trap row's registered value arrived at by multiplication instead of by quotation」として訂正されたのと同じ形。n_para を偶数以外に再登録する改訂（g_fire 行が §4.5-a の parity 不在を根拠に想定している改訂）が本行に届かない。
+
+**処方**: 「a one-task cell gives each framework a value on a 100/(n_para × s_base)-point grid」の形に直し、Generation L1 は「its two tasks」を明示する。10 · n_FW も「n_para × s_base × n_FW」に置換する。
+
+**O2R2-13（minor）n_app と n_core_max が挟む calibrated interval**
+
+*位置*: n_app (min applicable core norms for I to be scored, §5.2-I)
+
+「**The registered range is bounded on the other side by the n_core_max row**, so this value and that one fix the interval over which this version's arithmetic is calibrated — that row's value is named and not written, as the s_min row names the same dependency without a digit — and **a catalog outside the interval re-opens both rows together**」。n_app（5, fixed now）は独立登録、n_core_max は s_min の逆数として登録されているので、s_min の再登録は n_core_max を動かし n_app ≤ n_core_max を破りうる（s_min > 0.2 で n_core_max < 5）。生成子 (c) の対だが、「re-opens both rows together」は節の名指しではなく、どの節がその状態を処分するかが書かれていない。§0.4 の生成子 (c) の境界（「一方が他方であるものは導出」）はここには効かない——n_app は n_core_max の関数として登録されていない。
+
+**処方**: 区間が破れたときの分岐の所有者を決めて名指す。§5.2-I が catalog acceptance を持つのでそこが自然だが、cap 対と同じく登録時検査として書くなら §5.2-I に「n_app > n_core_max となる登録は、この版が較正されている区間を空にするのでどちらも使えない」を置き、両行から名指す。
+
+**O2R2-14（minor）n_core_min の (iii) が抱える分岐内容**
+
+*位置*: n_core_min (min independently failable core assertions per task, §4.5-c)
+
+(iii) は名指しに留まらず帰結を書いている:「**(iii) The branch that fires where authoring cannot meet it is §4.5-c's own "not used" branch**, **which removes the task from the version**」。§0.4 は「A row does NOT hold the content of the branch it names」と定め、同じ §42 バッチで M_eq 行はまさにこの形を訂正されている——「**What the branch does is not written here, and the form that introduced it listed three of §4.5-d's outcomes while claiming to name rather than describe** — an enumeration inside a (iii) is the defect (iii) is written against, and it went in with the item it was supposed to discharge」。M_eq 行では除いた1節が、同じバッチで新設された n_core_min の (iii) には入っている。
+
+**処方**: 「which removes the task from the version」を削除し、§4.5-c の側にだけ帰結を置く。§6.1 が同じ帰結を数えていることは (iii) の妥当性の根拠として別文で述べる。
+
+#### 43.6.7 adversarial 1（O2X-01〜O2X-26）
+
+**O2X-01（blocking）evidential checkpoint の価格（Steps to Green 100/(2·n_sub)点）**
+
+*位置*: §2.2 (L185) / §5.2-V (L432) / §6.1 (L557)
+
+§42 判断13 の目玉「価格を点数で書いた」は母集団を取り違えている。§2.2 は「a checkpoint of the first kind costs a submission, which Steps to Green counts (§5.2-V) — one submission moves that view by 100/(2·n_sub) points at the registered knots and the composite by w_StG · w_V/100 of that, which is well under a point」と書くが、§5.2-V は「The first two views are supplied by the Repair cells (L2, L3)」と定め、さらに「a run with no green verdict at any index takes x_cap and is scored 0」。ゲートは9〜15セルのC2 run 全体で発火し、この経路を使う動機を持つのはビルドできない／緑に到達しない run なので、書かれた0.5点の価格はその母集団では厳密に0点である。
+
+**処方**: 価格を「Repair L2/L3 かつ緑到達 run に限って 0.5 点、それ以外のセルおよび非緑 run では 0 点」と母集団つきで書き直す。§42.6-5 の基準（同一単位で並べ、比が1桁を超えれば pricing ではなく disclosure）を適用し、この経路は priced ではなく disclosed に分類し直す。§7.5 の gate evidence 行に、Steps to Green が測られないセルで生じた第1種チェックポイントのシェアを公表義務として追加する。
+
+**O2X-02（blocking）ゲート母集団を空にする事由の件数（4 対 5）**
+
+*位置*: §0.4 (L60) / §6.4 n_core_min 行 (L645) / §6.1 (L557)
+
+§6.1 は §42 で「Five cases produce it, and what the argument below closes is the evidence rather than the enumeration」に改められた（直前版は Four cases）。ところが同じバッチが新規に書いた §0.4 の (iii) 帰属段落は「that section counts §4.5-c's own "not used" branch … as one of the four cases that empty a gate population」と書き、同じく §42 が新設した n_core_min 行の (iii) も「§6.1 counts that removal as one of the four cases that empty a gate population」と書いている。旧版に "four cases" という語は §6.1 の1箇所しか存在せず、この2件は §42 が自分で5に増やした直後に「4」として新規に書き起こしたものである。
+
+**処方**: 両箇所を five に直すか、より安全に「§6.1 が列挙する事由の一つ」と件数を書かない参照形に置換する。件数を残すなら §6.1 の列挙と §0.4・n_core_min の3箇所を一つの検算項目として §42.4 型の検証表に登録する。他節の列挙の件数を引く記述は §0.4 の位置参照規則と同種の脆さを持つので、件数参照そのものを規則で禁じることを検討する。
+
+**O2X-03（blocking）gates.boot の evidential 判定（formatting-only ハンク）**
+
+*位置*: §2.2 (L185) / §6.1 (L557) / §6.4 cap 行 (L601)
+
+§42 は evidential の判定を tree_hash 差分から「by at least one change hunk the registered differ does not report as formatting-only」に強めたが、その裏返しを閉じていない。formatting-only の編集しかしなかった run は evidential なチェックポイントを一つも持たず、§2.2 の fallback により開始木の判定を取り、そこでは「`build_ok` is true, §3.6's freeze-time check having verified that tree builds」なので gates.boot を無条件に通る。したがってビルドできない枠組の agent は整形のみを行うことで cap_boot(20) を回避して cap_core(50) だけを受けられ（§6.1「If both gates fire, the smaller cap applies」）、合成で30点得をする。同節の「A framework that does not build fails every checkpoint of every run」は改訂後は偽である。
+
+**処方**: evidential でないチェックポイントしか持たない run について、gates.boot を開始木の build_ok=true で通すのではなく not-applicable として母集団から外すか、または「編集を行ったが evidential でない run」を独立の状態として登録する。§6.1 の「fails every checkpoint of every run」を evidential なチェックポイントに限定した表現へ改める。§7.5 の gate evidence 行に「編集はあったが evidential チェックポイントが無かった run」のシェアを追加し、この経路の規模を可視化する。
+
+**O2X-04（blocking）diff_id（formatting-only 判定基準）**
+
+*位置*: §6.4 diff_id 行 (L608) / §2.2 (L185)
+
+evidential 判定は両ゲート（合成の最大の不連続）を決めるようになったのに、その判定に必要な「formatting-only」の基準がどこにも登録されていない。diff_id 行の値欄が登録するのは「a fixed line differ with rename and move detection, whitespace-sensitive, at a rename-detection similarity threshold of 50% of the file's lines」だけで、whitespace-sensitive な differ が同時にハンクを formatting-only と分類する規則も閾値も無い。§2.2 の「decides the question without a new instrument or a content judgment」は根拠を欠き、コメントのみの変更が formatting-only かも決まらないため §0.2-3 が適合試験を要求する内容判断がゲートの中に入っている。
+
+**処方**: diff_id 行の値欄に formatting-only ハンクの機械的定義（空白・改行・コメント等どのトークン類を無視するか）を登録し、(iv) にその判定が両側から到達可能であることを書く。§2.2 の「no new instrument or content judgment」という主張は、その定義が登録されるまで撤回するか定義参照に置き換える。§7.5 の Localization over-count 行が既に公表している formatting-only シェアと同一定義であることを明記する。
+
+**O2X-05（blocking）rank band boundaries 行の2分岐への序数参照**
+
+*位置*: §8.1 (L847)
+
+§42 が §8.1 に新規追加した文が「and it is the second of the two the rank band boundaries row names（the first, a cap left outside its own band, being §6.1's）」と、他節（§6.4 の行）が持つ列挙の要素を序数で二度指している。これは同じバッチが §0.4 で「The rule applies to the rows of every table, the items of every list, and the members of an enumeration another section owns」と射程を広げたばかりの規則の正面からの違反である。しかも §0.4 が登録した序数用正規表現はこの行を返す（`second of the two the rank band` が一致する）ので、§42.4 が61件を掃引した際に返っていながら処理されなかった。
+
+**処方**: 「a cap left outside its own band の分岐は §6.1 の cap-placement 規則、Closed-loop 帯が到達不能になる分岐は本節」と、序数を使わず分岐の内容で名指す形に書き直す。§42.4 の序数掃引で「生きた6件」と判定した際の判定基準を見直し、他節の列挙への序数参照を無条件に生きた参照として扱う。§0.4 の二義務のうち「射程を広げる改訂はまず自分の当該バッチ成果物に当てる」を §42.6-1 の教訓どおり本文の義務として登録する。
+
+**O2X-06（blocking）登録中断シェア（10%）と u₀ = 0.5**
+
+*位置*: §2.3 (L199) / §6.4 N_stall 行 (L611) / §6.4 s_trap 行 (L633)
+
+§42 判断10 は fallback を観測可能な信号に載せ替え「Where that share exceeds the registered interruption share, the version records the trigger as binding and the registered value stands」としたが、比較先の閾値は N_stall 行が「the registered interruption share — 10%」として、緑に無介助到達した run のうち中断されたであろう割合として登録したものである。観測側の「the share of runs each trigger actually fired on」は互いに素な母集団の量であり、同じバッチが N48 で登録した s_trap 行の「u₀ = 0.5 is registered as the planning assumption」（trap run の半数が注入を受ける）はその観測シェアを約50%と予測する。したがって binding 判定は既定状態となり、閾値は約5倍ずれたまま使われる。
+
+**処方**: fallback が読む観測シェアに対して、10% とは別の閾値を（u₀ と整合する水準で）登録するか、少なくとも N_stall 行の (ii) に「この10%は無介助緑到達 run に対する量であり、発火シェアの閾値ではない」と書く。同一文書が持つラダー発火率の二つの計画仮定（10% と 1−u₀ = 50%）を突き合わせ、どちらが正しいかを一つの節で解決する。§7.5 の agent steps 行に、binding が既定状態になっている場合それが情報を持たない旨の注記を求める。
+
+**O2X-07（important）core ゲート母集団除外の判定可能性（trap セル）**
+
+*位置*: §6.1 (L561) / §4.5-c (L358)
+
+新設された除外規則は「A cell leaves this gate's population where every framework's edition of every task in it carries a passing core assertion on its published starting repository」と全称量化するが、trap セルのタスクは §4.1 により枠組ごとに別の norm から選ばれ、さらに n_lev により枠組によってはそのセルを占めない。したがって trap セルについて「every framework's edition of every task in it」は指すものが無く、まさに §4.5-c の第4制約が scope 句を必要とした欠陥と同型である。§6.1 が同じ段落で主張する「The exclusion is a property of the published starting repositories and is therefore version-uniform and checkable before any run」も trap セルには成り立たない。
+
+**処方**: 除外規則の射程を「12の枠組非依存タスクが占めるセル」に明示的に限定し、trap セルは常に core ゲート母集団に残すと書く（ゲートに対して保守側）。あるいは trap セルについては「その枠組自身の版の開始リポジトリ」で判定すると書き、版一様性の主張をその範囲に狭める。合格条件として「除外されるセルと残るセルの一覧が本文の規則だけから決まること」を満たすよう、15セルの帰属を §6.1 に書き出す。
+
+**O2X-08（important）「六つのセル」という除外前提**
+
+*位置*: §6.1 (L561) / §4.5-c (L358)
+
+除外の必要性の論証は「Repair, Migration and Modification hand over repositories that pass assertions, which is six of the fifteen cells」という事実主張に全面的に依存し、§6.1 はこれを「The arithmetic is what forces it rather than the principle」と算術として提示している。しかし §4.5-c の成果物条件は開始リポジトリの公表を求めるだけで、そこで core assertion が一つ以上通ることを一切要求していない。特に Migration の core assertion は現行版 API を検査する想定であり、旧版 API の開始リポジトリが一つも通さない設計は十分あり得るので、6という数は登録されていない authoring 性質の予測にすぎない。
+
+**処方**: §4.5-c に「Repair・Migration・Modification の開始リポジトリは少なくとも一つの core assertion を通す」を成果物条件として登録するか、§6.1 の6という数を「規則を当てた結果として版ごとに決まる数」と書き直す。後者を採る場合、6/12 の到達不能性論証は成立し得る配置の一つに過ぎないと明記する。除外されたセルの一覧を版ごとに §7.5 の gate evidence 行へ公表義務として置く。
+
+**O2X-09（important）全ビュー除外セルの core ゲート帰属（§10-1 の下限論証）**
+
+*位置*: §7.1 (L693) / §10-1 (L883) / §6.1 (L561)
+
+§7.1 は「If every (view, cell) pair belonging to one cell is excluded, that cell supplies no view anywhere — but it does not leave the version's runs: its C2 runs stay in the core gate's population (§6.1)」と述べ、§10-1 も「its runs still feed the core gate's population (§6.1)」を床配分を保つ根拠として掲げている。§42 の除外規則により、この主張は Repair L2/L3・Migration L2/L3・Modification L3/L4 の六セルについて偽になった。両文はいずれも §42 以前の記述で、規則を変えた側が追随させていない。
+
+**処方**: 両箇所の根拠を「boot ゲートの母集団に残る」に改め、core ゲートに残るのは Comprehension・Generation・trap セルだけであると書く。§7.1 が「The case is live for Comprehension」と述べる通り生きた事例は core ゲートに残るので結論は保たれるが、根拠語の差し替えは必須である。§10-1 の床配分の下限が boot ゲートに支えられていることを §6.1 の母集団規則から確認できるよう相互参照を張る。
+
+**O2X-10（important）N_idle と run_limit の相互依存**
+
+*位置*: §6.4 N_idle 行 (L612) / §2.3 (L201) / §6.4 run_limit 行 (L648)
+
+§2.3 の新しい4項解決順序は「n_sub, then N_stall, then N_idle against run_limit's registered ceiling, then run_limit re-derived from the resolved N_idle and n_sub」で循環を切ると宣言する。ところが N_idle 行は依然として「The two rows are sized against each other and moving either re-opens the other.」と書いており、順序が否定した再開を主張している。N_stall と n_sub の対には「N_stall is lowered to n_sub − 1 and re-checked against the criterion」という明示の再検査があるのに、N_idle と run_limit の対には再検査が登録されておらず、非対称が説明されていない。
+
+**処方**: N_idle 行の当該文を撤回し、「解決順序は §2.3 が持ち、再導出された run_limit は N_idle を再開しない」と書き換える。あるいは N_stall と同型に「再導出された run_limit の天井が N_idle を範囲外にした場合の切り下げと再検査」を §2.3 に登録する。あわせて run_limit の決定規則が二つ（§2.3 の再導出と、行が持つ「truncate した run があれば上げる」）ある点をどちらが優先するか §2.2/§2.3 のいずれかで解決する。
+
+**O2X-11（important）regression rate の版間比較条件（n_T）**
+
+*位置*: §7.6 across-versions バレット (L830) / §6.4 n_T 行 (L644)
+
+§42 判断12 は n_T を「§5.2-V の regression rate」に広げ、Modification セルの得点が n_T の床に依存するようにした。しかし §7.6 の版間バレットは「absolutely defined primary views (Steps to Green, error observation rate, regression rate, τ₅₀ against the fixed S₅₀, D_conv) remain comparable as long as their definitions and `excluded@v` are unchanged」と書いたうえで、error observation rate に diff_id、τ₅₀ に S₅₀、D_conv に judge@v、Steps to Green に n_sub と条件を付けながら、regression rate には n_T の条件を付けていない。Steps to Green ↔ n_sub とまったく同型の依存が新設されたのに、対応する条件だけが欠けている。
+
+**処方**: 同バレットに「regression rate の得点は n_T の床に依存するので、n_T 行が一致する版どうしでのみ比較可能」を追加する。T の version-mixing view も同じ床を読むため、あわせて条件に含めるか、T が同バレットの列挙外である理由を書く。§8.2 item 7 の比較可能性宣言の下位項目にも同条件を追加する。
+
+**O2X-12（important）行名参照の完全一致検査（§7.5 と §6.4）**
+
+*位置*: §7.5 (L785, L786, L803) / §6.4 各所 / 監査記録 §42.4・§42.5-1
+
+§42.4 が走らせた行名掃引は `§7\.5's [^*]*row` であり、接頭辞 `§7.5's` を持たない行名参照を対象から落とす。実際に「the trap coverage row」が4件残っており、実在行名は `Trap coverage and s_R ceiling` なので機械的照合では解決しない（§42.5-1 が「trap coverage row ×2 を修正した」と記録した欠陥がそのまま残存している）。さらに §42.5-2 の教訓は §6.4 に一度も当てられておらず、「F transfer row」6件・「B transfer row」4件・「view-weights row」7件・「d_min row」3件は §6.4 の実在見出し（F transfer function / B transfer function / Intra-axis view weights — … / d_min / d_near …）と一致しない。
+
+**処方**: 掃引語を `(§7\.5's |§6\.4's |the )[^*|]{0,60} row` のように接頭辞非依存へ広げ、§7.5 の34見出しと §6.4 の50見出しの両方の集合に対して完全一致で照合する。一致しない参照は見出し語へ書き換えるか、見出しを参照語に合わせて改名する。§42.6-2 の教訓を「宛先表を持つすべての表」に一般化して本文の義務として登録する。
+
+**O2X-13（important）位置参照正規表現の名詞ホワイトリスト**
+
+*位置*: §0.4 (L62) / §7.3 (L760) / §13-7 (L935) / §7.6 (L820, L830)
+
+§0.4 は「a list of literals is what let the plural of "row above" through one sweep and every band-position word through the next」と述べて正規表現へ移行したが、登録された式は依然として名詞の literal 列（rows|bands|bullets|items|lists|tables|exceptions|states|procedures|columns）に依存している。そのため列挙の要素を指す生きた参照が式の外に落ちる：§7.3 の「That admits the seven above」、§13-7 の「adds a third placement to the two above」、§7.6 の「it runs in the opposite direction from the one above」「stating it only in the bullet above」「is not in the list above at all」。とくに §7.6 は自節のバレットを値で名指す規則を自分で登録した節であり、そこで位置参照が生きている。
+
+**処方**: 式に基数・代名詞形（`\b(the|a)\s+(one|two|three|…|seven)\s+(above|below)\b` と `\b(paragraph|clause|sentence|component|placement|half|branch|entry|cell|knot)s?\s+(above|below)\b`）の選択肢を追加し、§8.2 と同じ「どの選択肢を走らせ何件返したか」を本文に書く義務を課す。§7.6 の該当5件を値による名指しへ置換する。§42.6-1 の教訓どおり、拡張した式はまず §0.4・§7.6・§8.2 自身に当ててから他節に当てる。
+
+**O2X-14（important）Δ_mix の第3一致条件（提出体制）の観測**
+
+*位置*: §3.5 (L258) / §5.2-P (L391) / §2.2 exec.build 行 (L177)
+
+§42 判断9 は「The condition is therefore met by observation on that arm rather than by registration, and the observation is published」として、§7.5 の exec.test invocations 行に「the share of C2 Generation runs that invoked `exec.test` before their first submission」を載せた。しかし一致させたい対象である §5.2-P の one-shot window は「no `exec.*` event and no `hint.given` may precede it」であり、`exec.test` だけでなく agent が発する `exec.build` も禁じている。ところが同じ §42 バッチの N35 は §2.2 で exec.build を「carried in the published trace and nowhere else」とし公表宣言を撤回したので、提出前検証の主要な形態が観測対象から外れている。
+
+**処方**: 公表量を「初回提出前に `exec.*` を起動した C2 Generation run のシェア」へ広げ、内訳として exec.test と exec.build を分けて §7.5 に載せる。あるいは第3一致条件が exec.test のみを対象にする理由を §3.5 に書き、残差が exec.build 分だけ測れないことを限界として記録する。§2.4 は全トレースを公表するので、公表義務ではなく診断ビューの新設として登録すればよい。
+
+**O2X-15（important）第3一致条件の決定規則と fallback**
+
+*位置*: §3.5 (L258, L259)
+
+第3一致条件は「at a share of zero the three arms are matched in fact as well as in registration」とのみ書かれ、シェアがゼロでない場合に何が起きるかが登録されていない。§3.5 の決定規則は依然として ε_mix と σ_pull の連言だけで閉じ、この条件は閾値も分岐も fallback も持たない。C2 のループは設計上開いており（V が測る対象そのもの）、シェアがゼロになることは期待できないので、実際には常に不一致のまま検査が閉じることになり、§0.2-4 の「every numeric constant, acceptance test, and fallback is registered」に反する条件が一つ増えている。
+
+**処方**: 条件に閾値（例：シェアが登録値を超えたら Δ_mix を not-decidable にする、または残差の向きを記録して報告義務に回す）と fallback を登録する。閾値を置かない設計を採るなら「これは条件ではなく開示である」と明記し、§11-5 の報告義務に「三腕は提出体制で一致していない場合がある」を加える。§8.2 item 7 の C-mix 関連の記述もそれに合わせる。
+
+**O2X-16（important）B transfer 行の順序統計量の母集団**
+
+*位置*: §6.4 B transfer 行 (L604) / §6.4 F transfer 行 (L603) / §6.3 (L593)
+
+§42 判断8 は F と B の縮退分岐を対称化したが、母集団規則は F 側にしか無い。F transfer 行は「(ii) The order statistics are taken over the panel's frameworks that produced an artifact in the population §6.2 defines, and a framework that produced none contributes no term rather than a 0」を登録するのに対し、B transfer 行には (ii) が無く、成果物を持たない枠組が中央値にどう入るかが未登録である。その結果 §6.3 の「which takes a panel none of whose frameworks emitted a countable token, and is remote for the reason §6.2's is」は成立せず、5枠組中3枠組が提出しないだけで中央値が0になり縮退分岐が発火し得る。
+
+**処方**: B transfer 行に F transfer 行と同文の (ii) を登録し、成果物を持たない枠組は項を出さないと明記する。§6.3 の「none of whose frameworks emitted a countable token」を、その (ii) の下で正しい表現へ書き直す。F と B の縮退が同時に起きる場合（成果物ゼロのパネル）に両分岐が発火して F = B = 0 になることを §6.2/§6.3 のいずれかで一箇所に書く。
+
+**O2X-17（important）(iii) 性質の生成子(c)の導出リスト**
+
+*位置*: §0.4 (L60) / §6.4 n_core_max 行 (L620)
+
+生成子(c)の境界は「where one value *is* another by registration — B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap」と5件を列挙し、これで性質が判定可能になると主張する。ところが同じ §42 バッチの N49 が n_core_max 行に「(ii) The value is the reciprocal of s_min and is registered as that rather than as a catalog observation」を書き加えており、これは Steps-to-Green ノット（n_sub + 1）と完全に同型の6件目の導出であるのに列挙に無い。読者が列挙を頼りに生成子(c)を当てると n_core_max/s_min を独立2値の制約と読み、この行の帰属が再現しない。
+
+**処方**: 生成子(c)の導出列挙に「n_core_max is 1/s_min」を加えるか、列挙を例示であると明記して判定手順を「行の値欄が他の登録値の関数として書かれているか」に置き換える。§42.4 の(iii)帰属50行の書き出しに、6件目の導出が帰属に影響しないこと（n_core_max は生成子(a)で (iii) を負う）を1行で示す。合格条件「各生成子について満たす行と満たさない行を文言だけから示せること」を n_core_max で検算する。
+
+**O2X-18（important）s_min の registry-value チェックリスト項目**
+
+*位置*: §0.4 registry-value リスト (L72) / §6.4 n_core_max 行 (L620) / §6.4 s_min 行 (L634)
+
+n_core_max 行は「a re-registration of s_min moves this row and no catalog moves either」と述べ、§5.3 の連続性主張と §13-5 の表がともに s_min·|applicable| ≤ 1 に載っていると書く。ところが §0.4 の registry-value リストには s_min の項目が存在せず（T_max・e_cap・n_app と n_core_max・n_para・n_sub・N_idle・N_stall・h_min・n_min・N_ex・sens_min・M_eq/M_neq・K ノット2行・n_FW/n_model・s_base・F_max・s_trap・cap 対と帯境界・τ_mix と τ_max/τ_cap・view-weights のみ）、s_min を改訂する者はどのチェックリストにも送られない。これは同リストが s_base について「the list had no entry for it at all」と自ら記録した欠陥と同型で、§42 が s_min 行を編集しながら追随させていない。
+
+**処方**: registry-value リストに「**s_min** moves n_core_max's registered value, §5.3's continuity claim and §13-5's tabulation」を追加する。あわせて n_core_max の項目に s_min 側からの向きも書き、双方向であることを明示する。§42.4 型の逆引き表に s_min を1行足し、消費先の件数を検索語つきで記録する。
+
+**O2X-19（important）d_min の格子論証が適用されるビュー**
+
+*位置*: §6.4 d_min / d_near 行 (L647) / §7.1 (L691)
+
+(iv) は「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a 100/10-point grid and Generation L1 one on a 100/20-point grid」として 4.47 点・2.24 点を導き、「On every view whose cell value lies on such a grid — the rate views, and the touch side at one file — the test therefore excludes only where all five values coincide」と結論する。しかし分母を配分（10 run / 20 run）に取れるのは全 run を分母とするビューだけで、§7.1 が「Two views are suspected, over three pairs」として名指す3対（K の context 側 × Comprehension L2/L3、D × Generation L1）はいずれも緑 run を分母とし、V の regression rate は提出 run を分母とする。つまりスライスが検定するために作られた対のどれ一つとして、この格子の上に載っていない。
+
+**処方**: (iv) の格子論証を「分母が配分に固定されるビュー」に限定し、緑 run／提出 run を分母とするビュー（D、K の両側、V の regression rate）については格子が枠組ごとに変わるため論証が及ばないと明記する。疑われている3対について、格子ではなく実効 n に基づく解像度の議論を別に書く。合格条件「格子に乗らないビューを1つ以上、乗るビューを1つ以上、本文の記述だけから示せること」を、この訂正後の記述で満たせるか再検算する。
+
+**O2X-20（important）「not re-derived」記録の宛先**
+
+*位置*: §11-5 (L902) / §2.3 (L199) / §7.5 agent steps 行 (L793)
+
+§2.3 は空母集団分岐について「The registered value stands in that state and the version records that it was not re-derived, in §7.5's agent steps and unhinted phase row, naming which of the three rows the state was reached for」と定める。一方 §11-5 は「if neither is [measurable], every Stage 4 single-FW pilot value stands at its registered figure and the version records that it was not re-derived — in §7.5's Δ_mix / pull-suppression rate row」と定め、しかも「It is the branch §2.3 registers for an empty calibration population, reached here by a different route」と同一の分岐だと明言している。同一の記録が二つの行へ宛てられており、これは §42.5-1 が §7.5 について閉じたはずの二宛先状態そのものである。
+
+**処方**: N_stall・N_idle・n_sub の not-re-derived 記録は §2.3 の宛先（agent steps 行）に一本化し、§11-5 は「パイロット枠組が測れない場合の記録は各パラメータの宛先行に置く」とだけ書く。あるいは §11-5 側を宛先とするなら §2.3 と agent steps 行の (4) を撤回する。いずれにせよ「同一分岐が二つの宛先を持たない」ことを §42.4 の宛先掃引の合格条件に加える。
+
+**O2X-21（important）「priced」の残存（§13-9）**
+
+*位置*: §13-9 (L937) / §2.2 (L185)
+
+§2.2 は §42 で「The route is bounded rather than closed, and what is left of it is stated in points rather than called "priced"」と改められ、「A word that reads as "the cost is charged" was standing in for a ratio of about two orders of magnitude」と自ら記録した。ところが同じ経路について §13-9 は依然として「Each of the three costs something already priced (a submission in Steps to Green, an injection in R and A, or the run's own end state), which is why the route is priced rather than closed」と書いている。§42.6-5 の基準（比が1桁を超えるなら pricing ではなく disclosure）に照らせば、この語は §2.2 が撤回したのと同じ理由で §13-9 でも撤回されるべきである。
+
+**処方**: §13-9 の「priced rather than closed」を「bounded and disclosed rather than closed」に改め、§2.2 が書いた点数と約2桁の比を参照する。§2.2 に残る他の「priced」箇所（L193 の Comprehension 非提出）についても、価格と回避される費用を同じ単位で並べるか語を撤回する。§42.6-5 が「残りは書いていない」と認めた箇所を一覧化し、次バッチの必須項目として §42.7 に移す。
+
+**O2X-22（important）core ゲート内の trap セル／Comprehension セルの重み**
+
+*位置*: §6.1 (L557, L561) / §7.6 gates バレット (L824)
+
+除外によって core ゲート母集団は満行時9セル（Generation 3・Comprehension 2・trap 4）となり、trap セルの重みは 4/15 = 27% から 4/9 = 44% へほぼ倍増した。trap セルは §3.1 により枠組同梱文書の無い作業木で走る最難セルなので、silent norm が多い枠組ほど core ゲートが発火しやすくなるという逆転が拡大している。§6.1 は「the population's difficulty composition differs across frameworks in regime as well as in membership; §7.6's gate entry records it」と質的に開示するだけで、除外が倍増させた大きさは §6.1 にも §7.6 にも §7.5 の gate evidence 行にも書かれていない。
+
+**処方**: §6.1 に除外後の core ゲート母集団のセル構成（満行9、n_lev=1 で6、trap 無しで5）と trap セルの重みの範囲を書き出す。§7.6 の gates バレットに、core ゲートの母集団が枠組非依存セルを含まないため boot ゲートと母集団が異なることを明記する。§7.5 の gate evidence 行に、除外されたセルの一覧と再正規化後の重みを公表義務として追加する。
+
+**O2X-23（minor）Comprehension 2セルの core ゲート寄与**
+
+*位置*: §6.1 (L561) / §13-9 (L937)
+
+§6.1 は「The two Comprehension cells cannot carry the cell-weighted share past g_fire between them, so what this exception decides is a run's value and not a framework's cap.」と述べるが、この防御は除外前の 2/15 = 13% を前提に書かれたものである。除外後は 2/9 = 22%、n_lev = 1 で 2/6 = 33%、trap 行が走らない枠組では 2/5 = 40% となり、g_fire = 0.5 までの余裕が3分の1に縮んだ。未提出の Comprehension run は定義上 gates.core を落とすので、§13-9 の「非提出は比例的に課金されない」という開示も Comprehension についてはこの分だけ強まっており、どちらも追随していない。
+
+**処方**: §6.1 の当該文に除外後のシェア（2/9〜2/5）を書き、余裕が縮んだことを明示する。§13-9 の Comprehension 例外の段落に、core ゲート母集団の縮小によりこの型の非提出が合成へ与える影響が拡大したことを追記する。§7.5 の threshold-boundary discontinuity 行に Comprehension 提出率に対する core ゲートの感度を加えることを検討する。
+
+**O2X-24（minor）u₀ = 0.5 の R1 側要求**
+
+*位置*: §6.4 s_trap 行 (L633)
+
+N48 で新規登録された第5計画仮定の記述は「so criterion (ii) needs u ≥ 5/12 on the R2 side and about a twelfth of that on the pooled R1 side」と書く。実際の算術では pooled R1 標本は 2 × n_para × 60 × u = 240u で、n_min = 20 に対する要求は u ≥ 1/12 であり、これは 5/12 の「12分の1」ではなく「5分の1」である（12分の1と読むと 5/144 ≈ 0.035 になる）。また R2 側の 5/12 ≈ 0.4167 に対して u₀ = 0.5 の余裕は 20% しかなく、実測 u が 0.42 を下回れば criterion (ii) が満たされないことは書かれていない。
+
+**処方**: 「about a twelfth of that」を「u ≥ 1/12, one fifth of the R2 requirement」と絶対値で書き直す。u₀ = 0.5 が R2 側を 20% の余裕でしか超えないことを (iv) に明記し、§5.2-R の merge fallback がその範囲で発火することを書く。§7.5 が公表する達成 unaided share を 5/12 という登録要求と並べて読む旨を §5.2-R 側にも書く。
+
+**O2X-25（minor）core ゲート到達不能配置の列挙**
+
+*位置*: §6.1 (L561)
+
+除外の動機は「at n_lev = 1, where the population is twelve cells and six of them are the same six, the largest reachable share is exactly 6/12, which the strict inequality above leaves unfired at every configuration」と n_lev = 1 だけで示されている。しかし §5.3 の s_min 床または m = 0 分岐で trap 行が走らない枠組では母集団は11セルとなり、動けるのは Generation 3 と Comprehension 2 の5セルだけなので最大シェアは 5/11 ≈ 0.455 で、これも証明可能に発火不能である。到達不能配置の列挙が網羅でないまま、除外の必要性が一つの配置だけで論証されている。
+
+**処方**: n_lev = 0 の場合（5/11）を列挙に加え、n_lev = 0…4 の各配置における除外前の最大シェアを表で示す。合格条件「その列挙が全数であること」（§37.8-3）を満たすよう、除外後の各配置の母集団セル数もあわせて書く。§7.5 の gate evidence 行に版ごとの実際の母集団セル数を載せる。
+
+**O2X-26（minor）touch 側の格子**
+
+*位置*: §6.4 d_min / d_near 行 (L647)
+
+(iv) は格子に乗るビューとして「the rate views, and the touch side at one file」を挙げ、刻みを1ファイル相当として 4.47 点という数字を使っている。しかし §6.4 の Steps-to-Green ノット行が自ら記録するとおり §7.1 が写像するのは cell median であり、偶数個の run に対する整数値の中央値は半整数に落ちるので、touch 側の刻みは 1 ファイルではなく 0.5 ファイル、点に直すと 100/(2·9) ≈ 5.56 点である。したがって 5値の最小非ゼロ標本標準偏差は 0.447 × 5.56 ≈ 2.48 点で、行が引用する 4.47 点ではない（結論の向きは変わらないが、数字は本文の模型から再現しない）。
+
+**処方**: touch 側の刻みを「1ファイルではなく中央値の半整数刻み、点では 100/(2·x_cap−x_floor 間隔)」と書き、そこから導かれる 2.48 点を示す。4.47 点はレート・ビュー（10 run セル）のものであることを明記し、どの数字がどのビューのものかを対応づける。§42.7 の重点質問(a)の合格条件を、この訂正後の記述で再検算する。
+
+#### 43.6.8 adversarial 2（O2Y-01〜O2Y-23）
+
+**O2Y-01（blocking）evidential checkpoint の価格（Steps to Green 1提出 = 100/(2·n_sub)点）と回避される cap_boot**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）／§13-9（L937）
+
+§2.2 は「**The route is bounded rather than closed, and what is left of it is stated in points rather than called "priced"**: a checkpoint of the first kind costs a submission, which Steps to Green counts (§5.2-V)」と書くが、Steps to Green は Repair L2/L3 セルでしか測られない（§5.2-V「The first two views are supplied by the Repair cells (L2, L3)」）のに対し boot ゲートの母集団は全 C2 セルである。Generation・Migration・Modification・trap の C2 セルでは index 1 に些細な（formatting-only でない）編集を積んで1回提出しても読む採点量が一つも無く、価格は0点でありながら cap_boot は永久に届かなくなる。§13-9 はこの同じ経路をなお「which is why the route is **priced** rather than closed」と書いており、§2.2 が撤回した語をそのまま残している。
+
+**処方**: 価格をゲート母集団の全セルで成立する量（例：n_sub 消費を全セル共通に課金する規則、または evidential 判定を「最高提出 index の木」にも及ぼす第2述語）で書き直すか、価格が0であるセルを名指しで列挙して §13-9 の「priced」を「disclosed」に直す。§42.6-5 の教訓「比が1桁を超えるなら pricing ではなく disclosure」を、比が無限大になるこの箇所に適用する。
+
+**O2Y-02（blocking）diff_id が登録する計器の性質（formatting-only 判定）**
+
+*位置*: AOI-spec-0.6.md §6.4 diff_id 行（L608）／§2.2（L185）
+
+§2.2 は evidential を「by at least one change hunk **the registered differ does not report as formatting-only** (diff_id, §6.4)」と定義し両ゲートをこれに載せたが、diff_id 行の登録内容は「a fixed line differ with rename and move detection, whitespace-sensitive, **at a rename-detection similarity threshold of 50% of the file's lines**」だけで、formatting-only 分類器も、何を formatting とみなすか（空白のみか、コメントを含むか）も登録していない。しかも「whitespace-sensitive」は空白差をハンクとして報告することを意味し、それを formatting-only とラベルする性質は別物である。§0.2-4 は「an instrument that decides a scored quantity is pre-registered or it is not an instrument」と定めており、両ゲートを決める性質が未登録のまま残っている。
+
+**処方**: diff_id 行の値欄に formatting-only ハンクの判定規則（対象とする差分クラスの列挙）を登録し、(iv) にその境界の到達可能性を書く。あわせて §0.4 の沈黙6行の帰属を再判定する——formatting-only の境界は generator (a) の「a measurement can miss」に該当しうるので diff_id が沈黙のままでよいかを書き出す。
+
+**O2Y-03（blocking）core ゲート母集団除外の根拠（発火不能性の証明）**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）
+
+同一段落が「so the cell contributes a failing share of **nearly zero** by construction」と書きながら、二文後に「at n_lev = 1 ... **the largest reachable share is exactly 6/12 = 0.5**, which the strict inequality above leaves unfired at every configuration」と断定しており、両立しない。除外される6セル（Repair・Migration・Modification）でも run は継承された合格アサーションを全部壊しうる——それはまさに §2.2 の `new_regressions[]` が測る事象である——ので失敗シェアは構成上0ではなく、「provably unfirable」という除外の唯一の根拠が成り立たない。cap_boot について §6.1 が三段落かけて除いた「発火不能」は、始動木がビルドすることが凍結時検査で保証されるという構造的事実に基づいていたが、core 側にそれに相当する保証は無い。
+
+**処方**: 「nearly zero」に合わせて主張を「6セルが継承アサーションを保持する run に限れば上限が 6/12」と条件つきに書き直し、除外の根拠を発火不能性ではなく §7.1 の「変動しないビューは名目重みしか持たない」に一本化する。あわせて「provably unfirable」「the largest reachable share is exactly」の2語を撤回し、6セルが実際に発火に寄与した割合を §7.5 の gate evidence 行に公表させる。
+
+**O2Y-04（blocking）§2.2 復帰第2肢の局所化（未解決辺を持つモジュールの限定）**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）
+
+新形は「**and, where a module outside E \ R *that the run edited or created* carries an edge the resolver leaves unresolved**, add every member of E the run edited or created」であり、未解決辺を持つ側を run が触ったモジュールに限った。しかし scaffold が glob／動的 import で経路を拾う枠組（ファイルルータ系が典型）では、agent は凍結マニフェストの discovery が届くパスに実装入りのテストファイルを**新規作成するだけ**でよく、未解決辺は枠組同梱モジュールにあるので第2肢は発火せず、第1肢も辺が未解決なので発火しない。結果、6読み取り（B・K touch・F・T・D・R4/R5）から実装が丸ごと外れるという、この条項が閉じるために存在する洗浄経路が最も安価な形で再び開く。判断14の根拠「a computed specifier the agent wrote is the route and a computed specifier the framework ships is not」は、agent がファイルを置くだけで枠組の specifier を発火させられる場合に偽である。
+
+**処方**: 第2肢の限定を「run が編集・作成したモジュール」から「run が編集・作成したファイルに**到達しうる**未解決辺」に変え、枠組同梱モジュールの未解決辺であっても、その辺の解決候補集合に run 作成ファイルが入る場合は復帰させる。あるいは「凍結マニフェストの discovery が届くパスに run が新規作成したファイル」を第3肢として無条件に復帰対象とし、§7.5 の shipped-test edits 行にその件数を公表させる。
+
+**O2Y-05（blocking）ゲート母集団を空にする事由の件数（4 対 5）**
+
+*位置*: AOI-spec-0.6.md §6.1（L557）／§0.4（L60）／§6.4 n_core_min 行（L645）
+
+§6.1 は本回の追加で「**Five cases produce it**」となったが、§0.4 は「§6.1 ... counts §4.5-c's own "not used" branch ... as **one of the four cases** that empty a gate population」と、n_core_min 行も「§6.1 counts that removal as **one of the four cases** that empty a gate population」と、いずれも旧件数のまま残っている。しかも §0.4 のこの文は n_core_min が (iii) を負うことの反証として使われている核心の一文であり、n_core_min 行の (iii) 本文も同じ数を引いている。§42.4 の掃引語（`(iii)`・`branch`・`fires`・`falls to`・`applies`）は件数語を対象にしておらず、この型の追随漏れを構造的に取り逃がす。
+
+**処方**: 両サイトを「五つの事由の一つ」に直し、§6.1 の列挙と件数を一箇所（§6.1）に持たせて他は「§6.1 が数える事由の一つ」と件数を書かない形にする。掃引語に件数語（`one of the (three|four|five|six)`、`(three|four|five|six) cases`）を追加する。
+
+**O2Y-06（blocking）N_stall / N_idle の fallback が読む観測シェアの母集団**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）／§7.5 agent steps 行（L793）
+
+新しい fallback は「**What the pilot does observe is the other side of it — the share of runs each trigger actually fired on — and that is what these branches read.** Where that share exceeds the registered interruption share, the version records the trigger as **binding**」と書くが、この観測シェアの分母が一切書かれていない。登録された 10% は N_stall 行が「at most ... of pilot runs that **eventually reach green unaided** would have been interrupted」と定義した量であり、トリガが発火した run はその定義上「unaided」ではないので、二つの量の母集団は構成上互いに素である。同一の登録値を互いに素な母集団の二つの量の閾値に使っており、しかも「トリガが発火した run のシェア」は通常10%を大きく超えるので、fallback はほぼ常に binding を記録して何もしない分岐に退化する。
+
+**処方**: 観測シェアの分母を §2.3 に明記する（「そのトリガが live な run 全体」など）うえで、それに対する閾値を 10% とは別に登録するか、10% がその母集団に対しても妥当である根拠を N_stall 行の (ii) に書く。§7.5 agent steps 行の項目(3)にも分母を書かせ、binding の記録が「ほぼ常に真」でないことを検算した数を残す。
+
+**O2Y-07（important）core ゲート母集団除外が trap 行に与える重み集中と、silent норм 変換の誘因**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）／§5.2-I（L464）／§7.6 gates 項（L824）
+
+除外後の core ゲート母集団は Generation×3 + Comprehension×2 + trap×n_lev = 5 + n_lev セルとなり、trap 行の重み比は n_lev = 1 で 1/6、満載で 4/9 へと、除外前の 8%〜27% から約2倍に拡大する。trap セルは §3.1 により FW 同梱文書を外した木で走る最難セルなので、silent norm を1つ surfaced に変えて n_lev を下げれば core ゲートに捕まる確率が下がる——§5.2-I が「the composite also moves by whatever that renormalization does to three other terms, by an amount no weight constraint bounds」と書いた未拘束の移動が、本回の除外で2倍近く大きくなった。§5.2-I の方向記述「losing them tends to raise A and shrink F」にゲートは含まれておらず、§7.6 の gates 項も除外に追随していない。
+
+**処方**: §5.2-I の方向記述に「core ゲートの母集団が縮むので trap 行の比重が上がり、行が細るほどゲートは発火しにくくなる」を加え、§7.6 の gates 項に core ゲート母集団の除外を条件として書く。§7.5 の threshold-boundary discontinuity 行に、自 n_lev と満載 n_lev それぞれで core ゲートが発火したか否かを公表させる。
+
+**O2Y-08（important）§6.1 の第5事由の「per-gate は五つのうちこれ一つ」という主張**
+
+*位置*: AOI-spec-0.6.md §6.1（L557）
+
+第5事由は「which leaves the core gate's population by the paragraph above and stays in the boot gate's — **the one case of the five that is per-gate rather than per-cell**, and the reason this enumeration is stated per gate rather than once for both」と書く。しかし同じ列挙の第1事由「The Comprehension cells leave the boot gate's population (below).」も per-gate（boot からは外れ core には残る）であり、「五つのうち一つ」は同じ列挙の先頭項目に反証される。本回が新設した文が、直前2文を読まずに書かれている。
+
+**処方**: 「per-gate な事由は第1（Comprehension、boot 側）と第5（開始リポジトリ、core 側）の二つで、方向が互いに逆である」と書き直す。列挙を per-gate／per-cell の二分で提示し、どちらのゲートから外れるかを事由ごとに明記する。
+
+**O2Y-09（important）N_stall / N_idle 行が名指す §2.3 の分岐**
+
+*位置*: AOI-spec-0.6.md §6.4 N_stall 行（L611）・N_idle 行（L612）
+
+両行はなお「the trigger it feeds, and **the branch that fires when no value satisfies the rule below**, are §2.3's」と書くが、§2.3 は本回「**The earlier form fired the first branch on 'no value below n_sub satisfies it' ... and the censoring above makes both unreachable**」としてその分岐を撤回している。両行が (iii) として名指している先が、名指された節が到達不能と宣言した分岐であり、§0.4 の (iii) は「which section's branch fires when the threshold is not met」を要求するのでこの (iii) は空を指している。判断10 が §2.3 側だけを書き換えて登録行側の名指しに追随しなかった。
+
+**処方**: 両行の当該句を「the branch that fires where the trigger's observed firing share exceeds the registered interruption share and the value cannot be raised inside its own range, are §2.3's」に直す。あわせて §42.4 の逆引き表に「撤回した分岐名を引いている行」を検出する掃引語（`when no value satisfies`、`no value below`）を追加する。
+
+**O2Y-10（important）全ビュー除外セルの floor 割当を支える根拠（core ゲート母集団）**
+
+*位置*: AOI-spec-0.6.md §10-1（L883）／§7.1（L693）
+
+§10-1 は「**A cell every one of whose (view, cell) pairs §7.1 excludes keeps its floor allocation**: its runs still feed **the core gate's population** (§6.1)」と書き、§7.1 も「its C2 runs stay in the core gate's population (§6.1)」と同じ根拠を挙げる。本回の除外により Repair L2/L3・Migration L2/L3・Modification L3/L4 の6セルは core ゲートの母集団から外れるので、この6セルについては根拠が消えている。残るのは boot ゲートだけであり、しかも §7.1 は「the case is live for Comprehension」と述べて Comprehension については boot ゲートが無いと明記しているため、両ゲートで根拠を持たないセルの有無が本文から判定できない。
+
+**処方**: 両サイトの根拠を「boot ゲートの母集団（Comprehension を除く）」と「core ゲートの母集団（開始リポジトリが何も通さないセル）」の両方に書き分け、どのセルがどちらで下限を支えられるかを一覧できる形にする。Comprehension は core ゲートのみ、6セルは boot ゲートのみ、と明記する。
+
+**O2Y-11（important）(iii) を負う39行という帰属**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）／§6.4 全50行（L601-650）
+
+§0.4 は「**thirty-nine carry a (iii)**, three are exempt ..., two carry the '(iii) does not arise' declaration, and six are silent — 39 + 3 + 2 + 6 = 50」と書き、これを「What the property replaces is a sweep」として掃引の代替に位置づけている。しかし表を機械的に走査すると `(iii)` というラベルを持つ行は12行しかなく（うち数行は他行の (iii) への言及）、残り27行は「消費節の分岐を名指す」だけでラベルが無い。§42.6-2 が自ら立てた教訓「宛先は完全一致で検査する」と同型の検査を (iii) に当てると 39 は再現せず、§0.4 が「asserted ではなく written out」と主張する数が読者には検算不能である。
+
+**処方**: 39行すべての (iii) 該当句に `(iii)` ラベルを付すか、§0.4 に39行の行名を書き出して機械照合できるようにする。少なくとも「ラベルの有無ではなく分岐名指しの有無で数えた」ことを §0.4 に明記し、掃引語を提示する。
+
+**O2Y-12（important）u の R1 側要求（プール R1 標本）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）
+
+新規登録文は「the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, so criterion (ii) needs **u ≥ 5/12 on the R2 side** and **about a twelfth of that** on the pooled R1 side」と書く。実際には R1 側は 2·2·60·u = 240u ≥ n_min = 20 すなわち u ≥ 1/12 であり、5/12 の「a twelfth of that」（= 5/144 ≒ 0.035）ではなく **5/12 の五分の一**である。数値 1/12 を「of that」で相対表現に書いたため、係数が5倍ずれた記述になっている。
+
+**処方**: 「and u ≥ 1/12 on the pooled R1 side, which is one fifth of the R2 requirement」と絶対値と比を分けて書く。u₀ = 0.5 が両側をどれだけ上回るか（R2 側は 1.2倍、R1 側は 6倍）を並記し、拘束側が R2 であることを明示する。
+
+**O2Y-13（important）s_trap の (iv) が示す期待観測数と取りこぼし率（24.6／SD 4.4／8回に1回）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）／n_min 行（L614）
+
+(iv) はなお「the trap block presents n_trap × n_para × s_trap = 120 draws per scored condition ..., giving **24.6 expected observations** against the registered n_min with a standard deviation of **4.4**, so the registered allocation misses the criterion **about one time in eight**」と書く。この 24.6 = 120 × p₁p₂p₃p₄ は u を含まない計算で、本回登録した u によって R1・R2 の admissible 母集団は u 倍に縮む——R2 側は 120·u·p₁ = 24（u₀ = 0.5）で SD ≒ 4.4、取りこぼし率は約15%（6〜7回に1回）になる。つまり u を値欄に登録しながら、その u が最も効く二段の到達可能性論証（この行の (iv)）を更新しておらず、n_min 行の (iv) もこの数字を引いている。
+
+**処方**: (iv) を段ごとに書き直し、R3–R5 用の 24.6/4.4/1-in-8 と、R2 用の 120·u·p₁ に基づく期待値・SD・取りこぼし率を並記する。n_min 行の (iv) の参照先もその段別の数字に直す。
+
+**O2Y-14（important）unlock テーブルが制限する段の範囲（R3 の admissible 母集団）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）／§5.2-R unlock テーブル（L510-516）
+
+s_trap 行は「a run that received ladder step 1 leaves **R1's and R2's** admissible observations, so **those two stages** are counted on the unaided runs alone while the formula above counts every draw」として u を R1・R2 だけに導入した。しかし unlock テーブルは step 2 と step 3 で R3 を観測不能にしており（step 2 / step 3 の行は「R4, R5」のみ）、R3 の admissible 母集団も「最高注入段が1以下の run」に制限される。第5の計画仮定は3段のうち2段しか覆っておらず、R3 について登録された仮定が無いまま criterion (ii) の per-condition 要求が計算されている。
+
+**処方**: 「最高注入段が1以下の run のシェア」を u と別の第6仮定として登録するか、u を「注入段2以上に至らない run のシェア」と定義し直して R1・R2・R3 の三段に一貫して適用する。§5.2-R criterion (ii) の観測数公表にも段別の admissible 母集団サイズを加える。
+
+**O2Y-15（important）u₀ = 0.5 の (ii)（値の根拠）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）
+
+行は「**u₀ = 0.5 is registered as the planning assumption**, which clears both at the registered n_min」とだけ書き、0.5 がどこから来たかを何も述べない。拘束側の要求は u ≥ 5/12 = 0.4167 なので、0.5 は「既存の登録総数60をそのまま正当化する最小に近い値」であり、仮定を結論に合わせて選んだ形になっている——p₁ = 0.4 が「the optimistic side of a stage the document calls rate-limiting」と自ら書かれているのに、trap run の半数が一度も注入を受けずに終わるという仮定には同様の留保が無い。§6.4 前文は (ii) に「how the value is arrived at and what sample or data source decides it」を要求している。
+
+**処方**: u₀ の (ii) を書き、0.5 の設計判断としての根拠（またはパイロットが決めることと、決まるまでの暫定値であること）を明記する。あわせて u が 5/12 を下回った場合に何が起きるか（§5.2-R の merge fallback）を (iii) として名指し、achieved u の公表先（§5.2-R criterion (ii) の観測数）を行から名指す。
+
+**O2Y-16（important）B transfer 行の順序統計量の母集団**
+
+*位置*: AOI-spec-0.6.md §6.4 B transfer 行（L604）／F transfer 行（L603）
+
+F transfer 行は本回「**(ii) The order statistics are taken over the panel's frameworks that produced an artifact in the population §6.2 defines, and a framework that produced none contributes no term rather than a 0**」を得たが、B transfer 行には対応する (ii) が無く、(iv) は「The knots are order statistics of the panel and exist for any panel of two or more **whose median is positive**」とだけ書く。成果物を持たない枠組が中央値に 0 として入るのか、項を寄与しないのかが未定義であり、これはまさに §6.3 の縮退分岐（中央値 0）が発火するか否かを決める。判断8 は縮退分岐を対称化したのに、その分岐の発火条件を決める母集団だけ片側にしか登録しなかった。
+
+**処方**: B transfer 行に F transfer 行と同文の (ii) を置き、「成果物を持たない枠組は項を寄与しない」ことを登録する。あわせて §6.3 の縮退分岐が「寄与する枠組の中央値が 0」であることを明記する。
+
+**O2Y-17（important）§3.5 の第3一致条件（C2 腕の提出体制）**
+
+*位置*: AOI-spec-0.6.md §3.5（L258）／§11-5（L902）
+
+判断9 は「**The condition is therefore met by observation on that arm rather than by registration, and the observation is published**: §7.5's exec.test invocations row publishes the share of C2 Generation runs that invoked `exec.test` before their first submission, and Δ_mix is read beside it — at a share of zero the three arms are matched in fact as well as in registration」と書くが、そのシェアに対する閾値も分岐も登録していない。シェアが 1.0 でも decision rule は |Δ_mix| ≤ ε_mix のみで閉じるので、これは帰結を持たない「条件」であり、§11-5 が「pre-registered」と宣言する検査の中に、事前登録されていない一致条件が一つ入っていることになる。§0.2-4 は「no design decision is made after results are visible」を要求しており、シェアが大きいときに何を記録するかを後から決める余地が残っている。
+
+**処方**: 観測シェアに対する登録閾値を置き、超過時に「Δ_mix は提出体制未整合として annotate され、閉じた検査の記録にその旨を書く」という分岐を §3.5 に登録する。閾値を置かないなら、この条件を「一致条件」ではなく「開示項目」と呼び直し、§11-5 の記述からも一致条件としての含意を外す。
+
+**O2Y-18（important）§8.2 item 7 の位置参照（自リストの項目）**
+
+*位置*: AOI-spec-0.6.md §8.2 item 7（L862）
+
+item 7 は「**This item is here because the sections that say 'reports state' had no place in this list to state it in**: a report composed of **the six items above** satisfies each of those obligations nowhere」と書き、自リストの項目(1)〜(6)を位置で指している。§0.4 は本回「**The rule applies to the rows of every table, the items of every list**, and the members of an enumeration another section owns」と射程を広げており、これはその射程内の違反である。§42.5-2 は同じ型を §0.4 自身で9件検出したが、対になる義務を負う §8.2 に掃引を当てておらず、規則を書いた二箇所目が見落とされた。
+
+**処方**: 「the six items above」を「items (1) through (6)」または各項目名の列挙に置換する。§0.4 と §8.2 の両方に、規則を広げた改訂は**規則を書いた節すべて**に先に当てる、という §42.6-1 の教訓を運用として書き込む。
+
+**O2Y-19（important）§8.2 の報告義務掃引が捕まえる主語の範囲**
+
+*位置*: AOI-spec-0.6.md §8.2（L864）／§7.6（L825, L827, L824）
+
+登録された正規表現は `\breports?\b[^.]{0,40}?\b(state|states|say|says|carry|carries|give|gives|publish|publishes)\b` で、主語を名詞 report に固定している。そのため §7.6 の「and **a comparison of any of the six states them**」（6読み取りの復帰件数と原因辺）、「a comparison across differing sets states it — in AOI-core it also states that the difference carries no offsetting term」（D の条件集合）、gates 項の「A capped value is therefore read alongside n_lev and the submission rate」は掃引外に落ち、14項目のいずれにも入っていない。語リストを正規表現にしたことで動詞側は広がったが、主語側は3リテラルのときと同じ幅のままである。
+
+**処方**: 式を `\b(reports?|comparisons?|readers?)\b[^.]{0,60}?\b(state|states|say|says|carry|carries|give|gives|publish|publishes|read|reads)\b` に広げ、返った件数を選択肢ごとに §8.2 に書く。上記3件を item 7 の下位リストに追加し、リストが14でなくなることを許容する（数ではなく義務名で検査する）。
+
+**O2Y-20（important）d_min が「格子に乗る」ビューの列挙**
+
+*位置*: AOI-spec-0.6.md §6.4 d_min / d_near 行（L647）
+
+行は「On every view whose cell value lies on such a grid — **the rate views, and the touch side at one file** — the test therefore excludes only where all five values coincide」と列挙するが、Steps to Green も格子に乗る：Steps-to-Green knots 行の (iv) が「the view moves in steps of 100/(2·n_sub) — **5** at the registered values」と自ら導出しており、5値の最小非ゼロ標本標準偏差 0.447×5 = 2.24 は実効カット 2.11 を上回る。touch 側も「at one file」ではなく、10 run セルの中央値が半整数に落ちるため刻みは 100×0.5/9 ≒ 5.56 点で、同じく 0.447×5.56 = 2.49 > 2.11 となり全域で選抜しない。回O の重点質問(a)が求める「格子に乗るビューの列挙が全数か」に対し、列挙は全数ではなく、乗るビューの記述も過小である。
+
+**処方**: 列挙を「rate views、Steps to Green、touch 側」に直し、それぞれの刻みと最小非ゼロ ŝ（10点→4.47、5点→2.24、5.56点→2.49）を並べる。`doc.open` トークン側だけがカットの効くビューであることを、格子に乗らない例として明示する。
+
+**O2Y-21（minor）n_T が0を課す単位の参照（§5.2-V の欠落）**
+
+*位置*: AOI-spec-0.6.md §7.1（L676）
+
+§7.1 は「**The same shorthand governs two of the three floors, and only two.** A unit that n_K or n_T sends to 0 **(§5.2-K, §5.2-T)** enters the aggregation at the clamped raw value this section's map sends to 0」と書くが、n_T は本回 §5.2-V の regression rate という第2消費者を得ており、参照が §5.2-T だけのままである。同じ §7.1 の床順序規則は「n_T on a **Migration cell × condition** for T's version-mixing view and on a **Modification cell** for V's regression rate」と両方を名指しているので、一節の中で二つの記述が食い違っている。§42.4 の逆引き表は §7.2 の非降格リスト（§42.5-8）を追随させたが、この一箇所を取り逃がした。
+
+**処方**: 当該括弧を「(§5.2-K, §5.2-T, §5.2-V)」に直す。§42.4 の n_T 逆引き行に §7.1 の当該文を追加し、`n_K or n_T` を掃引語に加える。
+
+**O2Y-22（minor）§7.6「Across versions」項の位置参照（自リストの箇条）**
+
+*位置*: AOI-spec-0.6.md §7.6（L830）
+
+当該項は「the second condition is not optional for any of them, since each is aggregated over cells, and **stating it only in the bullet above** would have left this list contradicting it」と、§7.6 自身の箇条を位置で指している。§7.6 は同じリストの R 項で「**the bullets of this list are referred to by the value they qualify and never by an ordinal** ... and the rule covers references from other sections as much as references from inside the list」と宣言しており、その宣言の三箇条下で自ら破っている。§0.4 の正規表現の第1選択肢（`bullets?\s+(above|below)`）で機械検出できる形である。
+
+**処方**: 「the bullet above」を「the non-degeneracy exclusion set bullet」に置換する。§7.6 の箇条参照規則の適用結果（何件返し何件直したか）を §7.6 か §8.2 に記録する。
+
+**O2Y-23（minor）§0.4 の4リストへの位置参照（自節）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）
+
+generator (c) の境界説明が「Read without that boundary the generator has none: every dependency **the four checklists above** record is a relation a revision can break」と、本回名前を与えたばかりの4リストを位置で指している。§42.5-2 は §0.4 の4リストへの序数参照9件を名前参照に置換したと記録するが、序数ではない位置参照（`the four checklists above`）はその掃引に掛かっておらず、§0.4 の正規表現の第1選択肢（`lists?\s+above`、`checklists above` に部分一致）では検出される。規則を書いた節が自らの射程内でまだ違反している。
+
+**処方**: 「the four checklists above」を「the reweighting, allocation, task-matrix and registry-value checklists」に置換する。§0.4 の掃引で、序数語だけでなく `(the )?(two|three|four|five|six)\s+\w*(lists?|checklists?|items?|rows?)\s+(above|below)` を選択肢として追加する。
+
+#### 43.6.9 publication-targets（宣言側 — 全文掃引）（O2P1-01〜O2P1-24）
+
+**O2P1-01（blocking）ゲート母集団を空にする事由の件数（§6.1 の列挙）**
+
+*位置*: AOI-spec-0.6.md:795（§7.5 Threshold-boundary discontinuity 行）
+
+「…and §5.2-I calls that the ordinary case rather than the edge while **§6.1 calls it the most frequent of the three that produce a renormalization**.」 §6.1 を開くと同節は「**Five cases produce it**, and what the argument below closes is the evidence rather than the enumeration」と宣言し、第1（Comprehension）〜第5（starting repositories already pass a core assertion）まで列挙している。「三」は §6.1 のどの版にも無い数であり、この宣言は他節の性質を偽って主張している。
+
+**処方**: 「the most frequent of the five that produce a renormalization」に訂正する。§6.1 の件数は §6.1 の宣言文（Five cases produce it）を単一定義箇所とし、§7.5 側は件数を書かず「§6.1 が最頻と呼ぶ事由」とだけ書くのが §0.4 準拠の形。
+
+**O2P1-02（blocking）同上（§6.1 の事由件数）**
+
+*位置*: AOI-spec-0.6.md:645（§6.4 n_core_min 行）
+
+「**(iii) The branch that fires where authoring cannot meet it is §4.5-c's own "not used" branch**, which removes the task from the version; **§6.1 counts that removal as one of the four cases that empty a gate population**, and §6.2 as one of the cases that renormalize F and B.」 §6.1 は五事由を列挙しており「four」は偽。しかもこの行の (iii) 帰属は §0.4 判断の実証例として使われているので、根拠文が偽のまま帰属が立っている。
+
+**処方**: 「one of the five cases」に訂正。あわせて §6.1 の第4事由（tasks held out）を名前で指し、序数・件数のどちらにも依存しない形にする。
+
+**O2P1-03（blocking）同上（§6.1 の事由件数）**
+
+*位置*: AOI-spec-0.6.md:60（§0.4、n_core_min の (iii) 帰属を論証する箇所）
+
+「**n_core_min was named as a row that registers a floor and still owes no (iii), on the ground that authoring secures it, and §6.1 refutes it**: that section counts §4.5-c's own "not used" branch — which removes a task whose deliverables cannot be met — **as one of the four cases that empty a gate population**, so a task can fall short of the floor and a consuming section disposes of it.」 §42 が §6.1 に第5事由を新設した結果、§0.4 が §6.1 について述べるこの性質は偽になった。(iii) 性質の 39+3+2+6=50 帰属の唯一の実証例がこの文であり、§42.6-3 の「実証例の誤り1件」がそのまま再発している。
+
+**処方**: 「as one of the five cases that empty a gate population」に訂正。§0.4 は件数を引かず「§6.1 が数える事由の一つ」と書くのが恒久的な形。
+
+**O2P1-04（blocking）§6.1 自身の事由件数**
+
+*位置*: AOI-spec-0.6.md:557（§6.1、母集団列挙の段落）
+
+同一段落内で件数が三通りに割れている。冒頭「**Five cases produce it**」、中ほど「the earlier form of this sentence answered it with the evidence argument and then **listed three of the four**」、および「the case the earlier pair of examples left out, and **much the commoner of the four**」、末尾「the one case **of the five** that is per-gate rather than per-cell」。第5事由を追加した編集が同段落の「four」2箇所に届いていない。
+
+**処方**: 「listed three of the five」「much the commoner of the five」に揃える。件数を段落内で4回書くのをやめ、冒頭の宣言1箇所に集約して以降は事由名で参照する。
+
+**O2P1-05（blocking）per-gate 事由の一意性（§6.1 第5事由）**
+
+*位置*: AOI-spec-0.6.md:557（§6.1）
+
+「**The fifth is a cell whose starting repositories already pass a core assertion**, which leaves the core gate's population by the paragraph above and stays in the boot gate's — **the one case of the five that is per-gate rather than per-cell**, and the reason this enumeration is stated per gate rather than once for both.」 しかし同じ列挙の第1事由は「**The Comprehension cells leave the boot gate's population** (below).」であり、boot ゲートだけを離れる per-gate 事由である。「the one case」は自節の列挙に反証される。
+
+**処方**: 「the second of the five that is per-gate」または「per-gate なのは Comprehension の事由とこの事由の二つ」に訂正し、「この列挙をゲート別に述べる理由」もその二つに基づけて書き直す。
+
+**O2P1-06（blocking）V の3ビューと n_T の母集団（§5.2-T の主張）**
+
+*位置*: AOI-spec-0.6.md:431（§5.2-V 第3ビュー regression rate）
+
+「**Without the floor this view is the one population in the index a framework's own failure can empty with nothing registered for it**: **§5.2-T's claim that none of V's three views can be left without a population** is true of Steps to Green, which takes x_cap on a green-less run, and of the error observation rate, whose denominator the harness fixes before the run — and false of this one…」 §5.2-T（:490）は当該主張を明示的に撤回しており、現在は「**Two of V's three views need no such floor and the third does**」「Reading "none of the three" off two of them was the error」と書いている。§5.2-V は §5.2-T が現に持たない主張を現在形で帰属させている。
+
+**処方**: 「§5.2-T's earlier claim …, now withdrawn there」と過去形・撤回済みと明記するか、§5.2-T の現行文（two of three）を引く形に書き換える。§5.2-T 側が既に正しいので、修正は §5.2-V の1文で閉じる。
+
+**O2P1-07（blocking）unpriced scaffold prose 行の2図（§7.5 の列挙の要素）**
+
+*位置*: AOI-spec-0.6.md:271（§3.6、build-consumed documentation の扱い）
+
+「…its whole token count, not only its comments and string literals, enters the unpriced-prose volumes §7.5 publishes per FW **as the second of that row's two figures**…」 これは他節（§7.5）が所有する列挙の要素を位置で指しており、§0.4 が本回登録した規則「**The rule applies to the rows of every table, the items of every list, and the members of an enumeration another section owns**」の正面からの違反。§0.4 に登録した第3選択肢 `\b(first|second|…)\b[^.]{0,30}?\b(rows?|…)\b` は実際にこの文字列（`second of that row`）を返すので、§42.4 が61件と数えた掃引結果の中に入っていながら未修正で残った。
+
+**処方**: 「as the build-consumed-documentation figure of §7.5's unpriced scaffold prose row」のように、§7.5 の行本文が既に与えている名前（code files の comment/string-literal prose ／ build-consumed documentation の全トークン数）で指す。
+
+**O2P1-08（blocking）rank band boundaries 行の (iii) が名指す2分岐**
+
+*位置*: AOI-spec-0.6.md:847（§8.1）
+
+「**What happens when a revision to a boundary leaves a composite's Closed-loop band unreachable is this section's branch, and it is the second of the two the rank band boundaries row names** (**the first**, a cap left outside its own band, being §6.1's)」 §6.4 の rank band boundaries 行が (iii) に登録した2分岐を、序数（the second / the first）で指している。他節が所有する列挙の要素を位置で指す形であり、§0.4 の規則と、その規則の第3選択肢（`second … row` に一致）に該当する。
+
+**処方**: 「the Closed-loop-unreachable branch the rank band boundaries row names（他方の cap-placement 分岐は §6.1 のもの）」のように、行本文が既に与えている分岐名で指す。
+
+**O2P1-09（blocking）§7.5 の行名で名指された宛先の種数（§42.4 の検証表）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md:16459（§42.4）／ AOI-spec-0.6.md 全体
+
+§42.4 は「正規化後 **33種・延べ121**」「**33種すべてが §7.5 の34行の見出しに完全一致で解決することを確認**」「**行名では名指されていない行は FPSR・P residual・Localization over-count の3行**」と書くが、この3文は同時に成立しない。34行のうち未名指が3行なら名指された行名は最大31種であり、33 は算術的に不可能。実測でも `§7\.5's [^*]{0,80}?row\b` は36文字列を返し、うち5つ（`effective-weight table row's trap-row`／`effective-weight table row's, the trap row`／`effective-weight table row, the trap row`／`effective-weight table and its Generation-cell and trap-row`／`trap-row branches" reads as a reference to that section's trap-row`）は §7.5 のどの見出しとも完全一致せず、残りの**実在行名は31種**である。したがって「宛先側は債務ゼロ」「33種すべてが完全一致で解決」はいずれも偽。
+
+**処方**: §42.4 の数を31に訂正し、完全一致検査の対象から落ちる5文字列（うち4件は §6.4 の e_cap 行・view-weights 行・§0.4 の2リストが書いた `effective-weight table row, the trap row` 系）を行名だけの形に正規化する。検証表には「返った文字列数／うち見出しに完全一致した数／落ちた文字列」の3欄を置く。
+
+**O2P1-10（important）R の比較可能性が要求する3図の宛先**
+
+*位置*: AOI-spec-0.6.md:820（§7.6 R の例外バレット）
+
+「…and R is comparable between them only alongside **the three figures §7.5 publishes for it**: the two token volumes separately and the off-corpus green trap runs **as a share of each framework's trap runs**…」 この3図は §7.5 の**2行**にまたがる（2つのトークン量は Unpriced scaffold prose 行、off-corpus share は R per-stage and per-norm detail 行）。行名が両方とも利用可能であるのに宛先を節でしか名指しておらず、§7.5 自身が「a section promising "§7.5" for it had two destinations」と繰り返し訂正してきた形をそのまま再生産している。
+
+**処方**: 「the two token volumes of §7.5's unpriced scaffold prose row and the off-corpus green trap-run share of §7.5's R per-stage and per-norm detail row」と2行を名指す。
+
+**O2P1-11（important）off-corpus green trap runs のシェア（宛先行）**
+
+*位置*: AOI-spec-0.6.md:785（§7.5 R per-stage and per-norm detail 行）
+
+同行は当該量を自身の内容として掲げた直後に「…which is what bounds the residue §5.2-R's premise leaves and **is read beside that framework's unpriced-prose volumes in the unpriced scaffold prose row**」と書く。文字通り読むと宛先が Unpriced scaffold prose 行にも見えるが、その行（:807）は「**as two figures and their total rather than as a total alone**」として2量と合計しか掲げておらず、off-corpus share を運んでいない。同じ行が2つ上の文で「both rows listed them, so a section promising "§7.5" for either had two destinations」と警告している当の形。
+
+**処方**: 「is read against that framework's unpriced-prose volumes, which the unpriced scaffold prose row carries」のように、読み合わせ相手であって宛先ではないことを文法的に確定させる。
+
+**O2P1-12（important）s_base の (iii) 帰属**
+
+*位置*: AOI-spec-0.6.md:618（§6.4 s_base 行）と :60（§0.4）
+
+§0.4 は「**Six rows are silent on that ground and are named so that the count is checkable**: F_max, B_max, diff_id, tokenizer_id, resolver_id and **s_base**.」と s_base を沈黙6行に数える。一方 s_base 行の較正欄は「fixed now; **revisited if a registered check needs more**」であり、これは §0.4 の生成子(a)の文言「a floor or a ceiling **a measurement can miss**, which includes **a value a registered check can find untenable against the data it is checked against**」にそのまま当たる状態を登録している。にもかかわらず「a registered check needs more」が生じたとき何が起きるかを名指す節が無い。39+3+2+6=50 の内訳がこの1行で崩れる。
+
+**処方**: (a) 「revisited if a registered check needs more」を撤回して s_base を真に沈黙させるか、(b) s_base に (iii) を付けて §10-1（配分の再決定）を名指し、§0.4 の内訳を 40+3+2+5=50 に改める。どちらを採るかを設計判断として記録する。
+
+**O2P1-13（important）achieved unaided share の公表先**
+
+*位置*: AOI-spec-0.6.md:633（§6.4 s_trap 行、u₀ の登録）
+
+「…a realized u below the requirement leaves those stages under-observed and is what §5.2-R's merge fallback is there for, and **the achieved unaided share is published with criterion (ii)'s observation counts (§5.2-R)**…」 §5.2-R は定義節であって公表先ではない。当該量を実際に運ぶのは §7.5 の **R per-stage and per-norm detail 行**（「…ambiguous attributions, **the unaided share**, the unhinted-phase `retrieval.query` count distribution」）。本回新設した第5計画仮定 u₀ の宣言が、行名まで特定されていない唯一の新設量になっている。
+
+**処方**: 「published in §7.5's R per-stage and per-norm detail row, beside criterion (ii)'s observation counts (§5.2-R)」に直す。criterion (ii) の観測数そのものの宛先行も同時に確定させる。
+
+**O2P1-14（important）n_T が0を返す単位（§7.1 の clamp 短縮形）**
+
+*位置*: AOI-spec-0.6.md:676（§7.1）
+
+「**The same shorthand governs two of the three floors, and only two.** **A unit that n_K or n_T sends to 0 (§5.2-K, §5.2-T)** enters the aggregation **at the clamped raw value this section's map sends to 0** — x_cap for a bounded-linear view, **the worse end of the proportion for a rate view**…」 本回 n_T は §5.2-V の regression rate（まさに rate view）を第2の消費者として得たのに、括弧の参照は §5.2-K・§5.2-T のままである。同じ §7.1 の :691 は「n_T on a **Migration cell × condition** for T's version-mixing view **and on a Modification cell for V's regression rate (§5.2-V, §5.2-T)**」と追随済みで、節内で不揃い。
+
+**処方**: 括弧を (§5.2-K, §5.2-T, §5.2-V) に広げる。§42.4 の逆引き表で n_T の「追随させた箇所」に §7.1 は挙がっているが、§7.1 内の2箇所のうち1箇所しか当たっていないことを記録する。
+
+**O2P1-15（important）違反例の公表順の凍結（§9-4 の凍結対象）**
+
+*位置*: AOI-spec-0.6.md:449（§5.2-I、N_ex の標本規則）
+
+「…the sample is the **first N_ex valid examples in the order the catalog publishes them**, **frozen with the catalog (§9-4)**, and the surplus is what the repair branch below draws on.」 §9-4 は自ら「**This clause is the only list of what is frozen**」と宣言する唯一の凍結一覧だが、その一覧に違反例（violation examples）もその公表順も載っていない。載っているのは「the common core norm catalog — including the FW × norm status matrix and the FW version it was classified against」までであり、順序が凍結されているという性質は §9-4 に無い。§2.4 のデータ側列挙（norm catalog with its FW × norm applicability and surfaced / silent matrix）にも無い。
+
+**処方**: §9-4 の catalog 項に「the per-norm violation examples and the order the catalog publishes them in」を明示的に加える。§5.2-I の N_ex 標本規則も repair 分岐も、この順序が版内で動かないことに全面的に依存している。
+
+**O2P1-16（important）§7.6 のバレットへの位置参照**
+
+*位置*: AOI-spec-0.6.md:830 および :819（§7.6）
+
+:830「…the second condition is not optional for any of them, since each is aggregated over cells, and **stating it only in the bullet above** would have left this list contradicting it.」 :819「**The opening enumeration names all three kinds because the bullets below declare all three** and an opening that named two contradicted them」。いずれも §0.4 に登録した第1選択肢 `(rows?|bands?|bullets?|items?|…)\s+(above|below)` が返す形で、しかも §7.6 自身が :820 で「**the bullets of this list are referred to by the value they qualify and never by an ordinal** … and the rule covers references from other sections as much as references from inside the list」と宣言している当の節にある。
+
+**処方**: 「stating it only in the AOI-total / AOI-core cross-version bullet」「the R, A and I bullets below」のように、各バレットが限定する値の名前で指す。§42.5-5 が「掃引を自バッチの成果物に当てて初めて出た」と記録した型の残存分。
+
+**O2P1-17（important）§3.5 内の自節列挙への位置参照**
+
+*位置*: AOI-spec-0.6.md:259（§3.5 C-mix fallback のコスト）
+
+「**The cost is a function of each framework's own n_trap and not a constant, and writing it as one was the same confusion of a full row for the general case this section corrects two bullets above**: the Generation side is the four tasks of §4.1 and the trap side is that framework's n_trap tasks…」 `bullets above` は §0.4 の第1選択肢が返す形であり、§42.5-3 が §5.2-R の同型（「the last two are the trap coverage row's」）を修正した際に同じ掃引で出ていなければならなかった件。
+
+**処方**: 当該2バレットの主題名（例：not-decidable / not-applicable の per-framework 状態を述べるバレット）で指す。
+
+**O2P1-18（important）formatting-only ハンクのシェアの公表先と母集団**
+
+*位置*: AOI-spec-0.6.md:185（§2.2 evidential checkpoint の判定）
+
+「…the differ this document already registers for §4.4's localization predicate — **and whose formatting-only hunks §7.5 already publishes a share of** — decides the question without a new instrument.」 §7.5 でその量を掲げるのは Localization over-count 行だけで、その定義は「**per FW and Repair cell** … the share of **localizing hunks** that are **formatting-only** under the registered differ」である。evidential 判定が走るのは全タスク型の全チェックポイントであり、母集団が一致しない。宛先も行名で名指されていない。
+
+**処方**: 「§7.5's localization over-count row publishes a formatting-only share on the Repair-cell localizing hunks, which is a different population」と限定を明記するか、evidential 判定側の formatting-only 率を §7.5 の gate evidence 行（既にチェックポイント証拠を運ぶ行）に登録する。
+
+**O2P1-19（important）§2.4 が公表対象として名指す code-side 構成要素**
+
+*位置*: AOI-spec-0.6.md:207（§2.4）
+
+§2.4 は規則を「**every component §9-4 freezes is published with the version**」と §9-4 の一覧の上に述べたうえで、「**The code side — the harness, the retriever, the equivalence judge, the tokenizer, the differ and the resolver** — is published as `harness@v`, `retriever@v`, `judge@v`, `tokenizer@v` and the `registry@v` rows that fix diff_id and resolver_id」と書く。しかし §9-4 の凍結一覧は harness / retriever / equivalence judge / tokenizer は名指す一方、**differ と resolver は名指していない**（両者は「the calibration registry (§6.4)」経由でしか届かない）。規則が §9-4 の一覧の上に述べられている以上、一覧に無いものを列挙するのは規則の適用範囲を超えている。
+
+**処方**: §9-4 の一覧に「the differ and the resolver（diff_id / resolver_id）」を tokenizer と並べて加える。§7.6 は両者を跨版比較条件に使っており、tokenizer と同格である。
+
+**O2P1-20（minor）catalog acceptance record の内容**
+
+*位置*: AOI-spec-0.6.md:457 と :484（§5.2-I）
+
+同一節が同じ公表物の内容を二通りに書いている。:457「…and **the acceptance record (§2.4) carries which implementations a failing route flagged**」（実装ごと）に対し、:484「**The acceptance record — both checks, per norm and per FW — is published with the traces (§2.4)**」（規範×枠組ごと、しかも粒度を「両検査」に限定）。前者が要求する per-implementation の粒度は後者の宣言に含まれない。
+
+**処方**: §5.2-I 内に acceptance record の内容を1箇所だけ書き、そこに「both checks, per norm and per FW, **and, for a failing static-enforcement route, which of the ten reference implementations it flagged**」と粒度を並べる。他方は参照に縮約する。
+
+**O2P1-21（minor）run_limit の (iv) の形式分類**
+
+*位置*: AOI-spec-0.6.md:60（§0.4）と :648（§6.4 run_limit 行）
+
+§0.4 は「run_limit is also re-derived on the pilot's observed distributions (§6.4), but its rule is to raise a ceiling that truncated converging runs rather than to resolve a share, so **its (iv) is the second form** and it is outside this one」と断定する。第2形式の定義は「**for a row fixing an instrument or a structural constant, the statement of what, if anything, could put it out of reach**」だが、run_limit 行の (iv) は「**The provisional values are derived rather than delegated, and the derivation is split by condition because the ladder does not bound every run**」で始まる3上限（600 tool calls / 2,000,000 tokens / 60 min）の導出であり、instrument でも structural constant でもなく、「何が到達不能にしうるか」の陳述でもない。第1形式（登録配分の下で到達可能であることの算術）に近い。
+
+**処方**: run_limit の (iv) を第1形式と分類し直すか、§0.4 の第2形式の文言を「a row fixing an instrument, a structural constant **or a resource ceiling**」に広げる。いずれにせよ「45行が3形式のいずれかを持つ」の内訳は形式ごとの行数まで書き出す。
+
+**O2P1-22（minor）§7.6 内の位置参照（掃引の射程外）**
+
+*位置*: AOI-spec-0.6.md:830（§7.6 Steps to Green の跨版条件）
+
+「…but its *score* is anchored at x_cap = n_sub + 1 (§6.4), so scores are comparable only across versions whose n_sub agrees — **the same protection the F and B transfer functions get below**, applied to the one inverted view whose knot is a registry value rather than a structural constant…」 `get below` は名詞（row / bullet / item …）を伴わないため §0.4 に登録した3つの選択肢のいずれにも一致せず、掃引を素通りする位置参照である。§42.6-1 が一般化した「射程を広げる改訂は自節にまず当てる」の次段——語形の穴——が残っている。
+
+**処方**: 「the same protection §7.6's F and B transfer-function condition gives」のように限定対象の名前で指す。あわせて §0.4 の第1選択肢に、名詞を伴わない `(above|below)` の直前語が動詞である形を検出する選択肢を1つ足すか、少なくとも「一致0件では掃引したことにならない」を明記する。
+
+**O2P1-23（minor）§0.4 の4リストが §7.5 に宛てる宛先**
+
+*位置*: AOI-spec-0.6.md:66 および :72（§0.4 の reweighting / registry-value リスト）
+
+行名化が済んでいない §7.5 宛先が §0.4 のリスト内に残る。:66「**§7.5's effective-weight table and its Generation-cell and trap-row branches**」、:72「**§7.5's cell shares and A's cell count**」「**e_cap** moves **§7.5's per-cell bound** and every branch figure the effective-weight table computes from it」「**the view-weights row** moves **§7.5's effective-weight worked example**」。いずれも実在行 `Effective-weight table` が運ぶ内容であり、行名で一意に名指せる。§42.5-1 が「行名化の運用は『同じ行名を書く』を含んでいなかった」と教訓化した層の手前——そもそも行名を書いていない層——が §0.4 自身に残っている。
+
+**処方**: 4箇所とも「§7.5's effective-weight table row」に統一し、内容（Generation-cell / trap-row 分岐、per-cell bound、worked example）はその行の内側の記述として書く。§42.4 の `§7\.5's [^*]*row` 掃引はこれらを返さないので、掃引語に「§7\.5's [^*]{0,60}(table|share|bound|example|branch)」を1本足す。
+
+**O2P1-24（minor）ρ_red が読む区間の側（§11-8 と §7.5 の記述）**
+
+*位置*: AOI-spec-0.6.md:905（§11-8）と :801（§7.5 Inter-axis correlation 行）
+
+§11-8 は「pairwise Spearman ρ … with confidence intervals, published every version in **§7.5's inter-axis correlation row**. If a pair's **one-sided 95%** lower confidence bound reaches ρ_red…」と書き、§7.5 の当該行は「full cross-FW Spearman correlation matrix of the 9 axis scores with **two-sided** confidence intervals — the reporting convention」と書く。両立させているのは §6.4 の ρ_red 行の註記（「**§7.5's inter-axis correlation row** publishes the two-sided interval, which is the reporting convention and not the decision rule」）だけで、決定規則を所有する §11-8 の側にはその区別が書かれていない。§11-8 だけを読む読者は公表される区間が決定に使われると読む。
+
+**処方**: §11-8 に「the row publishes the two-sided interval as the reporting convention; the decision reads the one-sided 95% lower bound recomputed from it」を1文足す。決定規則の所有者側に区別を置くのが §0.4 の向き。
+
+#### 43.6.10 publication-targets（行側 — §7.5 の34行を1件ずつ開く）（O2P2-01〜O2P2-17）
+
+**O2P2-01（blocking）§6.1 の帯所属回復規則が出す「移動または記録」（band-membership recovery の move / record）**
+
+*位置*: AOI-spec-0.6.md — 宣言側 §6.1 L576、宛先 §7.5 gate evidence 行 L813
+
+§6.1 は新設の帯所属規則について宛先を名指す: "The move, or the record, is published in **§7.5's gate evidence row**, which carries the version's other gate-level findings." ところが当の行は版レベルの gate 所見をちょうど2件と明記して閉じている: "**Two version-level gate findings land here as well and had no destination anywhere**: the record §6.1 makes when a revision breaks the cap ordering and no value in the permitted range restores it, and the finding §6.4's g_fire row makes if the majority reading is found untenable against the first panel's failing shares." 帯所属規則が返す3状態（cap の再登録＝move／帯が空で再登録不能＝record／両方が帯を外れた場合の順序規則適用結果）はどれも列挙に入っていない。§42 が新設した構造(2)の宛先が、宛先側に到達していない。
+
+**処方**: gate evidence 行の「Two version-level gate findings」を三件に改め、(a) 帯外れの cap がどちらの帯へ再登録されたか（両方外れた場合の適用順を含む）、(b) 帯が空で再登録不能だった場合の breach 記録、を列挙に追加する。あるいは §6.1 側の宛先を「move は §6.4 の登録値そのもの（registry@v で見える）、record のみ §7.5」と限定し、行の文言と一致させる。
+
+**O2P2-02（blocking）gate 母集団の再正規化を生む事由の件数（3 / 4 / 5 の三重不一致）**
+
+*位置*: AOI-spec-0.6.md — §6.1 L557・L561、§0.4 L60、§6.4 n_core_min 行 L645、§7.5 threshold-boundary discontinuity 行 L795
+
+§6.1 は core ゲート母集団除外を第5事由として追加し "**Five cases produce it, and what the argument below closes is the evidence rather than the enumeration**" と宣言したが、同じ段落の中に旧計数が残る: "the earlier form of this sentence answered it with the evidence argument and then listed three of the four" および "the case the earlier pair of examples left out, and much the commoner of the four"。他節も追随していない — §0.4 L60: "as one of the four cases that empty a gate population"、§6.4 n_core_min 行 L645: "§6.1 counts that removal as one of the four cases that empty a gate population"、そして §7.5 の宛先行 L795: "§6.1 calls it the most frequent of the three that produce a renormalization"。同一列挙が3・4・5の三つの値で参照されている。
+
+**処方**: §6.1 の自段落2箇所を five に統一（旧形引用として残すなら「earlier form」と明示）、§0.4 L60 と n_core_min 行 L645 を five に、§7.5 L795 を「§6.1 が五事由のうち最頻と呼ぶもの」に直す。あるいは §6.1 側で件数を書かず「§6.1 が列挙する事由のうち」と名指し参照へ落とす。
+
+**O2P2-03（blocking）N_idle の early-fire 注記の発火条件（§2.3 の右打ち切り書き換え後の形）**
+
+*位置*: AOI-spec-0.6.md — §7.6 across-versions バレット L830（宣言元は §2.3 L199）
+
+§7.6 は撤回済みの旧規則を逐語で再記している: "§2.3's two calibration annotations change when the ladder fires — the submission-based trigger annotated unreliable leaves it firing on N_idle alone, and **the early-fire annotation records that no value below run_limit's ceiling met the rule**"。§2.3 は同じ文言をまさに到達不能として撤回した: "**The earlier form fired the first branch on "no value below n_sub satisfies it" and the second on "no value below run_limit's ceiling satisfies it", and the censoring above makes both unreachable**"。§42 の構造(4)が変えた発火条件に、その条件を版間比較の前提として読む節が追随していない。
+
+**処方**: §7.6 の当該句を「発火シェアが登録中断シェアを超え、かつ N_idle が自分の範囲内で上げられない状態を記録する注記」または単に「§2.3 が登録する2つの較正注記（内容は §2.3）」へ置換し、規則の逐語複製をやめる（§0.4 の一定義サイト規則）。
+
+**O2P2-04（blocking）F の傾き φ と B のノット対（§6.4 の登録値）**
+
+*位置*: AOI-spec-0.6.md — §7.5 micro API-error rates 行 L794（対応 §6.2 L585、§6.3 L593、§6.4 F transfer 行 L603 / B transfer 行 L604）
+
+行は登録値そのものを自分が運ぶと書く: "the anchored slope φ and the median framework's realized deduction under it, both settled once on the first panel that supplies a calibration (§6.4's F transfer row)" および "the knot pair the B transfer row anchors, the record where a panel supplied no calibration for it, and the version it was finally anchored at (§6.3)"。しかし宣言側はどちらも §7.5 に φ／ノット対を宛てていない — §6.4 F transfer 行が §7.5 に宛てるのは "the median deduction it produces is reported in **§7.5's micro API-error rates row**" だけであり、§6.3 と B transfer 行はノットを "published as absolute counts (registry §6.4)" と registry に置く。§0.4 の "**§6.4 owns the registered value of every calibration parameter** … Consuming sections name the parameter and never restate its value." に照らせば、これは登録値の第2公表サイトである。
+
+**処方**: 行の内容を「φ／ノット対そのもの」から「その版でアンカーが取られた版と、median の実現控除、繰り延べ記録」に限定し、φ と knot pair は §6.4／`registry@v` を名指す形に直す。逆に §7.5 に置くことを設計として選ぶなら、§6.4 の両 transfer 行と §0.4 の所有規則を同じ編集で書き換える。
+
+**O2P2-05（blocking）formatting-only ハンクのシェア（evidential 判定が依拠する既存公表量）**
+
+*位置*: AOI-spec-0.6.md — §2.2 L185（宛先は §7.5 Localization over-count 行 L808）
+
+§2.2 は新しい evidential 判定を「新しい計器を買わない」根拠としてこう書く: "the differ this document already registers for §4.4's localization predicate — **and whose formatting-only hunks §7.5 already publishes a share of** — decides the question without a new instrument or a content judgment." だが当該シェアを持つ唯一の行は母集団が違う: "| Localization over-count | **per FW and Repair cell**, three quantities that bound §4.4's predicate … the share of **localizing hunks** that are **formatting-only** under the registered differ"。evidential 判定は全タスク型・全チェックポイントの全ハンクに掛かるので、Repair セル限定・localizing ハンク限定のシェアはその述語の母集団を一切測っていない。
+
+**処方**: §2.2 の当該句から「既に公表している」の主張を外し、evidential 判定側の formatting-only シェア（全型・全チェックポイント、または gate evidence 行の checkpoint 分布の隣）を新たに宛先付きで宣言する。gate evidence 行に「evidential でなかったチェックポイントのうち formatting-only のみで差分した割合」を加えるのが最小の追随。
+
+**O2P2-06（important）n_sub の「再導出されなかった」記録（agent steps 行の第6量）**
+
+*位置*: AOI-spec-0.6.md — §7.5 agent steps and unhinted phase 行 L793（対応 §2.3 L199、§6.4 n_sub 行 L649）
+
+行は宣言元を2節に帰属させる: "**The calibration records §2.3 and §6.4's n_sub row declare into this row are published here as well, and they are enumerated rather than counted, because this row said "the two calibration annotations" while four further quantities were being declared into it** (§2.3, §6.4)"。しかし §6.4 の n_sub 行が §7.5 に宛てる先は submission and green rates 行のみで（"**the share and the binding-cap record are published in §7.5's submission and green rates row**"）、下限を割った場合の分岐は自分では持たないと明記している（"**The bound is this row's and what happens when the criterion returns a value below it is §2.3's**"）。第6量を宣言しているのは §2.3 の第4分岐であって n_sub 行ではない。
+
+**処方**: 行の帰属句を「§2.3 が宣言する較正記録（下限は §6.4 の n_sub 行が登録する）」に直し、末尾の (§2.3, §6.4) を (§2.3) ＋ 下限のみ §6.4 参照に分ける。
+
+**O2P2-07（important）B の版レベル記録（件数と median 実現控除の対応）**
+
+*位置*: AOI-spec-0.6.md — §7.5 micro API-error rates 行 L794
+
+行は「同じ二つの記録」と言いながら三項を列挙する: "**The same two records for B land here as well** — the knot pair the B transfer row anchors, the record where a panel supplied no calibration for it, and the version it was finally anchored at (§6.3)"。直前で F 側に挙げた「二つの版レベル figure」は φ と median 実現控除であり、B 側にはその median に対応する項が無い一方で列挙は三項ある。どちらの読みでも件数と内容が一致しない。
+
+**処方**: 「the same two records」を撤回し、F 側4項（φ／median 控除／繰り延べ記録／アンカー版）と B 側3項（ノット対／繰り延べ記録／アンカー版）を番号つきで並べ、B に median 相当が無い理由（§6.3 が median を控除0に置くため恒等的に0）を1文で書く。
+
+**O2P2-08（important）n_D フロアが作る不連続の形**
+
+*位置*: AOI-spec-0.6.md — §7.5 threshold-boundary discontinuity 行 L795（宣言元 §7.2 L736）
+
+行は三つのフロアを同一の操作として書く: "**and the n_K, n_T and n_D floors (§5.2-K, §5.2-T, §5.2-V, §5.2-D), where it is computed with the unit scored and with the 0 the floor imposes**"。しかし §7.2 は n_D だけ操作が違うと明言する: "n_D **excludes the short condition and renormalizes over the conditions that qualify**, scoring 0 only when none does. … **What they do instead is not the same operation, and saying it was overstated the symmetry.**" 宛先行が宣言節と矛盾した操作で量を定義している。
+
+**処方**: 行を「n_K と n_T は unit を採点した場合と 0 を課した場合、n_D は当該条件を含めた場合と除いて再正規化した場合（どの条件も届かない場合のみ 0）」の二形に分ける。
+
+**O2P2-09（important）n_D フロアの不連続の宛先行名**
+
+*位置*: AOI-spec-0.6.md — §7.2 L736
+
+§7.2 は §7.5 の行を見出しと一致しない名前で指す: "§7.6 lists D's varying condition set as a same-instrument exception and now names AOI-core as the composite in which the variation carries no cost, and **§7.5's discontinuity diagnostic** reports the jump at the n_D floor for each framework. **§7.5 publishes that discontinuity at all three floors** so the size of each is visible." §7.5 に `discontinuity diagnostic` という見出しは存在せず、実在行名は `Threshold-boundary discontinuity`。後段は行名なしの裸の §7.5 参照でもある。
+
+**処方**: 両箇所を `§7.5's threshold-boundary discontinuity row` に置換する。
+
+**O2P2-10（important）trap coverage and s_R ceiling 行への短縮形参照（行名ドリフトの残存）**
+
+*位置*: AOI-spec-0.6.md — §5.2-R L521、§7.5 R per-stage 行 L785、§7.5 trap-row effective weights 行 L786、§7.6 A 項 L821
+
+実在見出しは `Trap coverage and s_R ceiling` だが4箇所が `the trap coverage row` と書く。例: L785 "**The trapped-norm count and the untrapped silent norms are the trap coverage row's and are not carried here**"、L786 "**n_trap is the trap coverage row's and is not carried here**"、L821 "this bullet had named the trap coverage row for it while that row's own text assigns the quantity here"。§42.5-1 が同じドリフトを直したのは `§7.5's …` 接頭辞つきの形だけで、掃引語 `§7\.5's [^*]*row` が接頭辞なしの形を対象から落としている。同節 L521 には `the per-stage row`（実在は `R per-stage and per-norm detail`）も残る。
+
+**処方**: 接頭辞に依存しない掃引語（例: `\bthe [a-z][^.|]{0,40}? rows?\b` の結果を §7.5 見出し集合と突き合わせる）を §0.4 に登録し直したうえで、4箇所を `trap coverage and s_R ceiling row`、L521 を `R per-stage and per-norm detail row` に置換する。
+
+**O2P2-11（important）§8.2 の正規表現に付く義務の件数**
+
+*位置*: AOI-spec-0.6.md — §0.4 L63、§8.2 L862–L866
+
+§0.4 は "**Two obligations come with the expression, and they are registered because the expression alone did not fire.**" として (a) 射程を広げる改訂は同じ編集で式を広げる、(b) 掃引を主張する文は選択肢ごとの結果を書く、の二つを登録し、"§8.2's report-composition item **carries the same two obligations** for its own expression." と述べる。しかし §8.2 は "registered with the same two obligations — the expression is" と書いた後、式のブロックを挟んで "— **and a revision claiming this sweep states which alternatives it ran and what each returned rather than a single total.**" の一つしか書いていない。射程拡大側の義務が §8.2 に存在しない。
+
+**処方**: §8.2 に「この式の射程を広げる改訂は同じ編集で式そのものを広げる」を明記して二義務にするか、§0.4 の「the same two obligations」を「the second of the two」に訂正する。
+
+**O2P2-12（important）§8.2 の掃引結果（旧3リテラルが取りこぼした義務数）**
+
+*位置*: AOI-spec-0.6.md — §8.2 L866
+
+義務を登録した直後の文が、その義務に反して単一の合計だけを書いている: "— **and a revision claiming this sweep states which alternatives it ran and what each returned rather than a single total.** The three literals it replaces — "reports state", "the report says so", "every report carries" — **passed over eight obligations in this document**, including one written as "reports say so" in §7.6"。どの選択肢を走らせて各々何件返したかが書かれていない。§0.4 の同じ義務も本文側には選択肢別件数が無い（§42.4 は監査記録にのみ書いた）。
+
+**処方**: §8.2（および §0.4）に、登録した正規表現の各選択肢と返却件数の表を1行ずつ本文に置く。仕様本文に置かない設計を選ぶなら、義務の文言を「監査記録に書く」と明示して本文の主張から件数の断定を外す。
+
+**O2P2-13（important）位置参照（§0.4 が正規表現で禁じた形）の残存**
+
+*位置*: AOI-spec-0.6.md — §3.5 L259、§6.4 σ_pull 行 L628、§7.6 L830
+
+登録された式の第1選択肢 `(rows?|bands?|bullets?|items?|lists?|tables?|exceptions?|states?|procedures?|columns?)\s+(above|below)` が今も生きた参照を返す。§3.5 L259: "writing it as one was the same confusion of a full row for the general case **this section corrects two bullets above**"。§6.4 L628: "at the registered p₁ **the column above** is a function of n_trap alone"。§7.6 L830: "**K is the fourth and is not in the list above at all**" と "stating it only in **the bullet above** would have left this list contradicting it"。いずれも表全体への参照でも撤回引用でも数え上げでもない。特に §7.6 は L820 で自ら "the bullets of this list are referred to by the value they qualify and never by an ordinal" を登録している。
+
+**処方**: L259 を「Execution 節が訂正する n_trap 依存」、L628 を「σ_pull の閉域欄」、L830 を「the F and B population bullet」「the absolutely defined primary views の列挙」など名指しに置換する。あわせて §0.4 の第1選択肢の掃引判定を「表参照・撤回引用・数え上げ」に分類する運用を、分類根拠つきで本文に残す。
+
+**O2P2-14（important）core ゲート母集団から外れたセルの記録（§42 構造(2)の第2半）**
+
+*位置*: AOI-spec-0.6.md — §6.1 L557・L561（宛先候補 §7.5 gate evidence 行 L813）
+
+§6.1 は新設の除外について "A cell leaves this gate's population where **every framework's edition of every task in it carries a passing core assertion on its published starting repository**" と定め、"where the frameworks' editions of a task disagree about it, the cell stays in the population" という判定分岐まで持つが、公表先を名指さない。§6.1 が持つのは "The omission is annotated with its cause, as it is everywhere else a population moves." という宛先なしの注記義務だけで、gate evidence 行は "per FW: the per-gate, per-cell failing shares behind `gates.boot` and `gates.core`" の per-FW 量しか掲げていない。除外は版一様の判定なので per-FW 表からは読めない。
+
+**処方**: gate evidence 行に「各ゲートの母集団に入ったセルの一覧と、core ゲートから外れたセル（および枠組間で判定が割れて残したセル）」を版レベル量として追加し、§6.1 側でその行を名指す。
+
+**O2P2-15（minor）Δ_mix と exec.test 事前起動シェアの併読**
+
+*位置*: AOI-spec-0.6.md — §3.5 L258（宛先 §7.5 exec.test invocations 行 L792、Δ_mix / pull-suppression rate 行 L800）
+
+§3.5 は "**§7.5's exec.test invocations row publishes the share of C2 Generation runs that invoked `exec.test` before their first submission, and Δ_mix is read beside it** — at a share of zero the three arms are matched in fact as well as in registration." と併読を条件にするが、Δ_mix は別行（Δ_mix / pull-suppression rate 行）に載り、どちらの行も「隣で読む」ことを自分の内容として登録していない。exec.test 行が書くのは "that share is what §3.5's Δ_mix reads its C2 arm's submission-regime match against" という向きだけで、Δ_mix 側の行にはこのシェアへの言及が無い。第3の一致条件は観測で担保する設計なのに、担保の読み方が公表物から機械的に辿れない。
+
+**処方**: Δ_mix / pull-suppression rate 行に「C2 腕の提出体制一致条件として読む exec.test 事前起動シェア（exec.test invocations 行）」への相互参照を1句加えるか、当該シェアを Δ_mix 行に移して exec.test 行から名指す。
+
+**O2P2-16（minor）error observation rate の分母の定義サイト**
+
+*位置*: AOI-spec-0.6.md — §5.2-T L490
+
+§2.2 L193 が "**The denominator is named and not restated here, and naming §4.4 for it was the third site in a two-site handoff** — §4.4 delegates it to §5.2-V explicitly" として §4.4 帰属を誤りと確定させた同じ量について、§5.2-T が同じ誤帰属を残している: "has a denominator the harness fixes before the run (**the injection count of §4.4**)"。二サイト受け渡しの第4サイト。
+
+**処方**: §5.2-T の括弧を「§5.2-V が定義する注入数」に直す。
+
+**O2P2-17（minor）K knot inputs 行の第4量の文法接続**
+
+*位置*: AOI-spec-0.6.md — §7.5 K knot inputs 行 L811
+
+第4量が前文と句点で切れた小文字の断片として接続されている: "…the count of framework × cell units that contributed nothing because they held fewer than n_K greens. **and whether the version re-derived the knot at all or stood on the registered provisional value under the empty-supply branch §12 Stage 4(b) owns** — the fourth quantity"。宣言側（§12 L917、§6.4 L641/L642）は「四量すべて」を1つの列挙として宛てているので、行側が列挙の形を保っていないと「四量が揃っているか」の機械照合が効かない。
+
+**処方**: 句点を除いて 4 項の並列列挙（(1)…(4) の番号つき）に組み直す。agent steps 行が §42 で採った番号列挙と同じ形にそろえるのが望ましい。
+
+#### 43.6.11 new-structure 1（§0.4 の (iii) 義務性質・3生成子・50行の帰属）（O2S1-01〜O2S1-17）
+
+**O2S1-01（blocking）n_core_min／ゲート母集団が空になる事由の数**
+
+*位置*: AOI-spec-0.6.md L60（§0.4 (iii) 性質段落）／L645（§6.4 n_core_min 行）／L557（§6.1）
+
+§0.4 は「that section counts §4.5-c's own "not used" branch — which removes a task whose deliverables cannot be met — as one of the four cases that empty a gate population」と書くが、§6.1 は同じバッチ（判断13(a)）で第5事由を追加し「**Five cases produce it, and what the argument below closes is the evidence rather than the enumeration**」となっている。性質段落が根拠として引く §6.1 の計数と本文が食い違う。同じ「four」は §6.4 n_core_min 行にも「§6.1 counts that removal as one of the four cases that empty a gate population」として残り、§6.1 自身にも「much the commoner of the four」が残留している（3サイト）。バッチ1が §0.4 を書いた後にバッチ5が §6.1 を五事由化した結果であり、回N・回M で二度潰した「3文先の行と矛盾する記述」の再発である。
+
+**処方**: §0.4・n_core_min 行の「four cases」を「five cases」に、§6.1 の「commoner of the four」を「commoner of the five」に直す。あわせて §6.1 の事由数を宣言箇所1つに寄せ、他は「§6.1 が数える事由の1つ」と数を書かない参照に縮約する（数を再記しない §0.4 自身の規則の適用）。
+
+**O2S1-02（blocking）s_base（(iii) 沈黙6行の1つ）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4「Six rows are silent on that ground」）／L618（§6.4 s_base 行）
+
+§0.4 は生成子 (a) を「**(a)** a floor or a ceiling **a measurement can miss**, which includes a value a registered check can find untenable against the data it is checked against」と定義し、そのうえで「**Six rows are silent on that ground and are named so that the count is checkable**: F_max, B_max, diff_id, tokenizer_id, resolver_id and s_base.」と書く。ところが s_base 行の calibration 欄は「fixed now; revisited if a registered check needs more」であり、これは生成子 (a) 第2肢の逐語そのものである。さらに n_K 行は「n_K = 10 would have demanded a 100% green rate at the floor and would have been unreachable for every framework」と、n_K と s_base の間の到達可能性制約（生成子 (c)）を明記している。s_base は3生成子のうち2つを発火させるのに沈黙6行に入っており、帰属が本文から再現しない。
+
+**処方**: s_base を沈黙6行から外して (iii) を書き、「registered check needs more」が成立した版の処分を持つ節（§10-1 か §7.2 の floor 原理）を名指す。それを採らないなら、calibration 欄の「revisited if a registered check needs more」を撤回して s_base を検査対象外と明示し、n_K/n_T/n_D の到達可能性が s_base に対する制約ではなく (iv) の算術にすぎないことを生成子 (c) の境界文に書き足す。いずれにせよ 39/3/2/6 の内訳は再計算が要る。
+
+**O2S1-03（blocking）n_para（(iii) 免除3行の1つ）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4 (iii) 免除の根拠文）／L616（§6.4 g_fire 行 (iv)）／L622（§6.4 n_para 行）
+
+§0.4 は n_para の (iii) 免除を「n_para registers a floor §4.5-a sets and no measurement reads it as a bar」だけで根拠づける。しかし免除が退けねばならないのは生成子 (a)（測定が下回れるか）ではなく生成子 (c) であり、g_fire 行の (iv) は「§4.5-a floors n_para at 2 and imposes no parity, so an odd n_para at some future revision would put every one-task cell's run count odd and ½ off the grid, and §0.4's registry-value list now sends a revision to n_para here for that reason」と、n_para と g_fire という独立登録2値の間の（改訂が破れる）制約を明記している。§0.4 の registry-value list 自身が n_para 改訂者を g_fire へ送っており、免除の根拠語は自分が排除すべき生成子に触れていない。n_core_min で撤回したのと同型の誤りである。
+
+**処方**: n_para を (iii) 免除から外し、パリティが崩れたときの処分を持つ節（§6.1 の発火規則 か §7.1）を (iii) として名指す。免除を維持するなら、免除文の根拠を「no measurement reads it as a bar」から3生成子すべてを退ける形（(c) について g_fire の偶数性が制約ではない理由）に書き換える。3行免除・39行の計数は再検算が要る。
+
+**O2S1-04（blocking）h_min / S₅₀ の対制約（S₅₀ < 100 − h_min）**
+
+*位置*: AOI-spec-0.6.md L637（§6.4 h_min 行）／L630（§6.4 S₅₀ 行）／L60（§0.4 生成子 (c)）
+
+§0.4 の生成子 (c) は「**(c)** a **constraint between two independently registered values** — two of this table's own, or one of this table's and a grid or a band another section fixes — **which a revision to either side can break**」であり、これを満たす行は「some other section has to say what follows」を (iii) として名指さねばならない。ところが h_min 行は当該制約について「**One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section**: S₅₀ < 100 − h_min at the registered values ... A recalibration that reversed it changes which branches exist, so the two rows move together or not at all」と、消費節が存在しないと明言し、回復規則（両行が一緒に動く）を行自身が抱えている。両行は「39行」に数えられているが、名指している §5.2-L は別の状態（τ₅₀ = ∞ / L の分岐選択）の所有者であり、この (c) には所有者がいない。§42 が N2（帯境界）・N41（pair_holdout）で潰したのとまったく同じ形が、掃引の外に2行残っている。
+
+**処方**: §5.2-L に「S₅₀ < 100 − h_min が破れた登録では、Tτ 単独分岐が存在するため §5.2-L の3分岐表が成立せず、どちらかが再登録されるまで両値を使えない」という登録時検査を新設し（§6.1 の cap 順序検査・§4.5-d の整数性検査と同形）、h_min 行と S₅₀ 行の双方がその節を (iii) として名指す。h_min 行の「a property of the pair and of no consuming section」と「the two rows move together or not at all」は撤回する。
+
+**O2S1-05（blocking）生成子 (c) の境界（導出／制約の線）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4「Generator (c) is bounded to values that move independently」）
+
+境界は「where one value *is* another by registration — B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap」と書かれる。ここで4件は同一性だが Steps-to-Green の x_cap は `n_sub + 1` という**関数**であり、境界は関数的導出まで含む読みでしか成立しない。ところが本文には同一性と関数的導出を分ける規準が無く、他行の登録値の関数である値が表に多数ある——n_core_max = 1/s_min（「s_min · n_core_max = 1 exactly at the registered values」）、s_trap の登録総数 60（「n_min/(p₁p₂p₃p₄ × n_para) = 48.8 task-seeds ... **60** is that requirement with this row's margin」）、n_K / n_T / n_D の allocation share。これらを関数的導出と読めば (iii) は不要、独立2値の制約と読めば (iii) が必要で、文言はどちらの答えも許す。§0.4 自身が「Read without that boundary the generator has none」と広い読みの破綻を認めているが、書かれた境界はその破綻を閉じていない。
+
+**処方**: 境界を「一方の値が他方の登録値**のみ**から一意に決まる（余地のあるパラメータ・マージン・観測を挟まない）関係は導出、値が他方の登録値**と**別の入力から決まる関係は制約」といった判定可能な形に書き直し、その規準で n_core_max・s_trap 総数・3つの floor を1件ずつ裁定して書き出す（§41.7-1 の全対象書き出し義務を境界にも当てる）。
+
+**O2S1-06（important）n_core_min の (iii) 宛先（§4.5-c の "not used" 分岐）**
+
+*位置*: AOI-spec-0.6.md L645（§6.4 n_core_min 行 (iii)）／L358（§4.5-c）／L60（§0.4）
+
+n_core_min 行は「**(iii) The branch that fires where authoring cannot meet it is §4.5-c's own "not used" branch**, which removes the task from the version」と書き、§0.4 も「That row carries a (iii) naming §4.5-c」とする。しかし §4.5-c の "not used" 節は第4制約（cross-framework equivalence）の段落末にあり、主語は当該条件である——「The split is published per framework and task (§9-4) so the condition is checkable rather than asserted, and a task for which it cannot be met is not used.」。第3制約「**A minimum core set**: every task's core set holds at least n_core_min independently failable assertions」には分岐が書かれていない。§6.1 が「§4.5-c's own "not used" branch removes one whose deliverables cannot be met」と広く言い換えているだけで、宛先の節を開くと n_core_min 不足の処分は存在しない。§42.4 が「本文を開いて確認した10行」に n_core_min を含めていないことが、この見落としの経路である。
+
+**処方**: §4.5-c の第3制約に「n_core_min を満たす core set を authoring が供給できないタスクは not used」を明示的に置く（第4制約の節末文を第3制約にも及ぼす形で書く）。あわせて §6.1 の言い換え「whose deliverables cannot be met」を、§4.5-c が実際に持つ分岐の範囲に合わせる。
+
+**O2S1-07（important）n_core_max = 1/s_min（導出リスト外の対）**
+
+*位置*: AOI-spec-0.6.md L620（§6.4 n_core_max 行 (ii)(iv)）／L60（§0.4 導出リスト）
+
+検査項目2の反例。n_core_max 行は「**(ii) The value is the reciprocal of s_min and is registered as that rather than as a catalog observation**: the (iv) below states s_min · n_core_max = 1 exactly at the registered values, and 20 is the only value satisfying it at the registered s_min, so a re-registration of s_min moves this row and no catalog moves either」と、§0.4 の導出の定義（統治側の改訂が他方を連れて動く一方向の関係）そのものを述べている。にもかかわらず §0.4 の導出リスト（B_max・τ_mix・τ_max/τ_cap・Steps-to-Green ノット・Tτ ノットの5件）に載っていない。同じ行は同時に「s_min · n_core_max = 1 ... it holds with no margin — one norm more and the claim is false」と制約としても書いており、1つのセルに導出読みと制約読みが同居している。
+
+**処方**: 導出リストに n_core_max / s_min を第6項として加え、リストが全数であること（§37.8-3 の列挙型合格条件）を宣言する。あわせて n_core_max 行の (iv) から制約読みの文言を落とすか、制約なら §5.3 に登録時検査を置いて (iii) を名指す。
+
+**O2S1-08（important）F_max（(iii) 沈黙6行の1つ）**
+
+*位置*: AOI-spec-0.6.md L605（§6.4 F_max 行）／L603（§6.4 F transfer 行）／L60（§0.4）
+
+F transfer 行は φ を「subject to the constraint that **φ times the highest summed macro rate of the first panel — the deduction before §6.2's clamp** — still falls **at or below** F_max」として登録し、続けて「then held fixed across versions (comparability, §7.6)」と φ を版横断で凍結する。φ と F_max はこの表の独立に登録された2値であり、φ が凍結されている以上、F_max の改訂は生成子 (c) の「a revision to either side can break」に該当する。§0.4 は F_max を沈黙6行に置くが、その根拠として書かれているのは B_max との一方向導出だけで、φ との制約には触れていない。
+
+**処方**: F_max 行に (iii) を置き、φ 凍結下で F_max が改訂されたときの処分（再アンカーか §7.6 の比較可能性違反か）を持つ節として §6.2 または §7.6 を名指す。導出扱いで押し切るなら、F transfer 行の「held fixed across versions」と F_max 改訂の関係を §0.4 の境界文に明記する。
+
+**O2S1-09（important）run_limit（(iii) 39行の1つ）**
+
+*位置*: AOI-spec-0.6.md L648（§6.4 run_limit 行）／L199・L201（§2.3）
+
+run_limit が (iii) として名指すのは「the consequences of an abort are §2.2's and §6.1's」だけである。abort は登録された天井が**適用された**状態であって「what the row registers is not met or cannot be resolved」ではない。実際に run_limit が解決に失敗しうる状態は §2.3 が本回新設した4項の解決順序側にあり——「The order is therefore **n_sub, then N_stall, then N_idle against run_limit's registered ceiling, then run_limit re-derived from the resolved N_idle and n_sub**」——さらに §2.3 の空母集団分岐は「for N_stall, N_idle and n_sub」の3行にだけ登録され、run_limit は明示的に外れている。run_limit は生成子 (b)（パイロットに母集団が無ければ再導出が解決しない）と (c)（(n_sub + 3) × N_idle が天井に収まるという対制約）を発火させるのに、名指した節はそのどちらの所有者でもない。
+
+**処方**: run_limit 行の (iii) に §2.3 を加え、4項解決順序と「ladder-paced bound が天井を超える」状態の処分がその節のものであることを名指す。あわせて §2.3 の空母集団分岐の対象3行に run_limit を含めるか、run_limit の再導出は母集団を要さないことを §2.3 側に明記する。
+
+**O2S1-10（important）N_ex / sens_min の対制約（0.05^(1/N_ex) ≥ sens_min）**
+
+*位置*: AOI-spec-0.6.md L613（§6.4 N_ex 行 (iv)）／L631（§6.4 sens_min 行 (iv)）／L72（§0.4 registry-value list）
+
+N_ex 行は「the one-sided 95% lower bound on a passing route is 0.05^(1/N_ex) = 0.807 ≥ sens_min」という2つの登録値の間の不等式を (iv) に登録し、sens_min 行は「**The value is chosen jointly with N_ex and neither is meaningful alone**」と書く。§0.4 の registry-value list も「the pair being chosen jointly, each row's (iv) reading the other's value」と相互依存を登録している。これは生成子 (c) そのものだが、両行が名指す §5.2-I は「a norm left with fewer than N_ex valid examples」「a route failing it」という別状態の所有者であり、片側の改訂が不等式を破ったときに何が起きるかを持つ節はどこにもない。39行に数えられているが (c) は未解消である。
+
+**処方**: §5.2-I に「0.05^(1/N_ex) ≥ sens_min が破れる登録は conformance test の棄却保証を失うので、どちらかが再登録されるまで両値を使えない」という登録時検査を置き、両行がそれを (iii) として名指す（§6.1 の cap 順序・§4.5-d の整数性と同形）。
+
+**O2S1-11（important）diff_id（性質の実証例）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4 diff_id 実証例）／L608（§6.4 diff_id 行）
+
+検査項目4。§0.4 は「diff_id registers a numeric threshold and no state arises in which it is unmet, the rename-detection similarity being a boundary that *partitions* edits — §4.4 defines the localization verdict on both sides of it, no check in this table is run against it, and no other registered value stands in a constraint with it」と、消費節を §4.4 一つだけ挙げて裁定する。ところが diff_id 行自身は「**Two predicates read this instrument and the second was added after this row was written**: §4.4's localization predicate, and §2.2's test for an **evidential** harness build checkpoint」と2消費者を登録しており（第2消費者は本バッチの判断13(b) が新設）、§42.4 の逆引き表も diff_id の消費先を2つと書いている。すなわち性質の実証例は、その行が掲げる2消費者のうち1つだけに対して「両側が定義されている」を主張している。さらに §2.2 側の境界語は「formatting-only と報告しない変更ハンク」であって、diff_id の値欄が登録しているのは「rename-detection similarity threshold of 50%」と whitespace-sensitivity だけで、formatting-only 分類器そのものは登録されていない——実証例が裁定していない境界が、登録もされていない。回N の N39（§0.4 が diff_id について自行と矛盾）と同じ構図が、消費者を1つ落とす形で再発している。
+
+**処方**: §0.4 の diff_id 文を2消費者について書き、§2.2 の evidential 判定についても「両側が定義され、どの検査もそれを不成立にできない」ことを示す。あわせて diff_id 行の値欄に formatting-only 分類の登録（何を formatting-only と報告する differ か）を追加し、その境界が §2.2 のどちら側も定義されていることを §0.4 の実証例が引けるようにする。
+
+**O2S1-12（important）位置参照規則（性質段落自身の違反）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4「The rank band boundaries row was the tenth in that list」）／L62（登録された正規表現）
+
+性質段落は「**The rank band boundaries row was the tenth in that list and does not belong either**」と、リストの項目を序数で指している。§0.4 が同じ段落の下流で登録する正規表現 `\b(first|...|tenth|...)\b[^.]{0,30}?\b(rows?|...|lists?|...)\b` をこの範囲（L56–L72）に当てると本件は的中する（実行済み・当該範囲の的中7件のうち生きた位置参照はこの1件）。しかも §0.4 は同じ段落で「"the fiftieth row" identified two different rows by their ordinals and was false of both the moment it was written」「**The correction restated the two positions instead of removing them and had to be made twice**」と、まさに「訂正が位置を再記した」ことを自らの前例として記録している。§42.5-2 は §0.4 の9件を名前参照に置換したが、この1件は残った。
+
+**処方**: 「The rank band boundaries row was the tenth in that list」を「The rank band boundaries row was also named in that list」に直し、位置を再記しない（§0.4 が fiftieth row について採った処置と同じ）。あわせて §42.4 の序数掃引を §0.4 の当該段落に再実行し、件数を記録する。
+
+**O2S1-13（important）旧沈黙リストの行数（「the nine」対「the tenth」）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4 (iii) 性質段落）
+
+同じ段落が旧リストの大きさを2通りに述べる。「**Three rows the earlier form of this list named do not belong in it**」＋「**The rank band boundaries row was the tenth in that list**」＋「**Six rows are silent**」から旧リストは10行（6 + 4）でなければならないのに、数文後に「the first form of the property misclassified four rows at once and the correction was found by walking the fifty and not by re-reading the nine」と9行と書く。読者は 6 + 4 = 10 と 9 のどちらを検算基点にすべきか決められず、「性質は全対象への適用結果を書き出す」という §42 判断1(c) の検算が、その前提となる旧計数のところで止まる。
+
+**処方**: 「re-reading the nine」を「re-reading the ten」に直すか、旧リストの行数を段落先頭で1度だけ宣言して以降は数を書かない形にする（§0.4 が数の再記について自ら課している規則の適用）。
+
+**O2S1-14（minor）n_core_max の (iii) 宛先（§13-5）**
+
+*位置*: AOI-spec-0.6.md L620（§6.4 n_core_max 行）／L927（§13 前文）
+
+n_core_max 行は「What growing past the bound does to the floor and to those two statements is §5.3's and §13-5's, and both are re-derived with the version.」と、(iii) の宛先の一方に §13-5 を挙げる。しかし §13 の前文は「Unlike §11, these are not yet reducible to a registered check. They are listed so they are found here first.」であり、§13-5 は分岐を持たない開示項目である（実際 §13-5 は n_app / 10 / n_core_max の3点で割合を表示するだけで、境界を超えた版の処分を書いていない）。§0.4 の (iii) は「which section's branch fires when the threshold is not met」を求めるので、分岐を持たないと自ら宣言している節を宛先にすることはこの要件を満たさない。§42.4 は n_core_max を「本文を開いて確認した10行」に数えているが、開いた先が §5.3 だけだったと見える。
+
+**処方**: (iii) の宛先を §5.3 一本にし（同節は「becomes operative the moment the catalog grows past that scale」で分岐を持つ）、§13-5 は「開示が再導出される先」として (iv) 側か別文に移す。
+
+**O2S1-15（minor）B transfer の (iii)（生成子 (b) の未解決状態数）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4）／L604（§6.4 B transfer 行）／L603（§6.4 F transfer 行）／L593（§6.3）
+
+§0.4 は「**the B transfer function**, whose decision rule fails to resolve on a panel whose median token count is 0 — generator (b), **the same state the F transfer row registers for its own slope** — and which now names §6.3」と書く。しかし F transfer 行は未解決状態を2つ登録している——ゼロ率パネルと、「**A second panel leaves the rule unresolved in a way the "is 0" reading does not reach: one in which no framework produced an artifact at all**」——のに対し、B transfer 行と §6.3 は「median token count is 0」の1状態しか登録していない。成果物ゼロのパネルでは中央値は 0 ではなく未定義であり、§6.2 が F について明示的に閉じた穴が B 側に開いたまま、§0.4 が「同じ状態」と断じている。
+
+**処方**: §0.4 の「the same state」を「the same generator, at one of the two states §6.2 registers」に直すか、§6.3 に成果物ゼロパネルの分岐を追加して B transfer 行の (iii) を2状態に広げる（判断8 が掲げた F・B の対称化の残り）。
+
+**O2S1-16（minor）n_FW / n_model と slice_model の (iii) 根拠**
+
+*位置*: AOI-spec-0.6.md L60（§0.4）／L607（§6.4 n_FW / n_model 行）／L273（§3.6）
+
+§0.4 は「**n_FW / n_model and slice_model**, whose registered panel size §3.6's mode-freeze exit can leave the version below — generator (a) — and which now names §3.6」と、行が登録する3つの量（n_FW・n_model・slice_model）を一括して (a) 起因とする。§3.6 の退出が下回らせるのは n_FW だけであり、n_model と slice_model は枠組の退出で動かない（行自身の (iii) は正しく「The registered panel size is one a measurement can leave the version below」と n_FW に限定している）。性質の適用結果を書き出す文が、行より粗い粒度で書かれている。
+
+**処方**: §0.4 の当該句を「n_FW / n_model and slice_model, whose **n_FW** §3.6's mode-freeze exit can leave the version below」に限定する。
+
+**O2S1-17（minor）g_fire の (iii) 宛先**
+
+*位置*: AOI-spec-0.6.md L616（§6.4 g_fire 行）／L60（§0.4 生成子 (a) 第2肢）
+
+g_fire は「a value a registered check can find untenable」型で (iii) を負う唯一の明示例だが、行が名指すのは分岐ではなく記録である——「if the Stage 5 check finds the majority reading untenable ..., the finding is recorded in **§7.5's gate evidence row**, which carries the version's other gate-level findings, and the value is a revision candidate for the next one」。§0.4 の (iii) 要件は「which section's branch fires when the threshold is not met, named by section rather than described」であり、「記録して次版の候補にする」は §42.6-5 が別文脈で立てた区別に照らせば branch ではなく disclosure である。本版で g_fire が untenable と判定された場合に当版の公表値がどうなるかは、どの節も述べていない。
+
+**処方**: §6.1 か §7.5 に「Stage 5 の検査が多数決読みを untenable と判定した版のゲート結果をどう公表するか」を分岐として置き、g_fire 行がそれを名指す。分岐が本当に存在しない（当版は値のまま走る）なら、そのことを §6.1 側に1文で書き、行はそれを名指す。
+
+#### 43.6.12 new-structure 2（§6.1 の帯所属回復規則と core ゲート母集団除外）（O2S2-01〜O2S2-28）
+
+**O2S2-01（blocking）§6.1 第5事由の「per-gate は5件中1件」**
+
+*位置*: AOI-spec-0.6.md:557
+
+「The fifth is a cell whose starting repositories already pass a core assertion, which leaves the core gate's population by the paragraph above and stays in the boot gate's — the one case of the five that is per-gate rather than per-cell」。同段落の第1事由「The Comprehension cells leave the boot gate's population (below).」も boot からのみ抜け core には残る(L570「They stay in the core gate's population」)ので per-gate である。per-gate 事由は2件で、「the one case of the five」は同一段落の第1事由が反例。
+
+**処方**: 「the one case」を撤回し、per-gate 事由は Comprehension(boot から抜ける)と開始リポジトリ通過(core から抜ける)の2件で互いに逆向きだと明記する。
+
+**O2S2-02（blocking）core ゲート発火不能の証明(6/12 = 0.5)の前提**
+
+*位置*: AOI-spec-0.6.md:561
+
+「so the cell contributes a failing share of nearly zero by construction」と書きながら、直後に「the largest reachable share is exactly 6/12, which the strict inequality above leaves unfired at every configuration」と書く。最大値を 6/12 に確定するには当該6セルの失敗シェアが厳密に0でなければならないが、本文自身が nearly zero としか言っていない。§2.2(L185)のゲート述語は run が生成した evidential checkpoint 上の選言なので、継承 assertion を全部壊した編集木しか持たない run は core ゲートに落ちる(同段落も「an edited tree that still passes an inherited assertion」と条件付きで書いている)。よって最大シェアは最大 12/12 で、発火不能は証明されていない。第5の再正規化事由が登録された唯一の根拠が崩れ、同時にこの除外は「引き渡された動作するリポジトリを run が破壊し尽くした」という最も典型的な catastrophe を core ゲートの視界から外す。
+
+**処方**: (a)当該6セルの失敗シェアが構成上0だという主張を撤回するか、(b)除外の判定をセルではなく run 側に移す(開始木の verdict を継承した run だけを母集団から外し、編集木で全 assertion を落とした run は残す)。
+
+**O2S2-03（blocking）退化を根拠にしたゲート母集団除外と §6.1 自身の禁止規定**
+
+*位置*: AOI-spec-0.6.md:557 と 561
+
+L557 は「does not inherit A's non-degeneracy exclusions: a cell dropped from A because A cannot discriminate there is still a cell in which a framework can fail to build, and letting the exclusion propagate would stop the gate from seeing those failures」としてゲート母集団への退化除外の伝播を明示的に拒否している。ところが L561 の新規除外は「the cell contributes a failing share of nearly zero by construction and carries nominal weight without measuring anything, which is the argument §7.1 makes for a view that cannot vary」と、まさに退化を理由にセルをゲート母集団から外す。同一節の2段落が正反対の原則を述べている。
+
+**処方**: どちらの原則を採るか決める。除外を残すなら L557 の拒否文に「core ゲートの開始リポジトリ由来の退化はこの限りでない」という例外を書き、その例外がなぜ A 由来の退化と違うのかを述べる。
+
+**O2S2-04（blocking）§6.1 の2規則の網羅性(cap 側の改訂で帯所属が破れる場合)**
+
+*位置*: AOI-spec-0.6.md:576
+
+帯所属回復規則の前件が境界改訂に限定されている:「Where a revision to §8.1's boundaries leaves either cap outside the band its row names, the cap that left its band is re-registered inside that band and the other is not moved」。cap_core を 50→35 に改訂すると順序 20 ≤ 35 は保たれる一方 cap_core は Non-operable 帯に落ち帯所属が破れるが、この前件は発火せず順序規則も発火しない。2規則は網羅的でない。さらに §6.4 の rank band boundaries 行(L602)は同じ規則を「Where a revision leaves a cap outside the band the cap row registers it in, the branch is §6.1's cap-placement rule」と前件を限定せずに書いており、2箇所が食い違う。
+
+**処方**: §6.1 の前件を「a revision to §8.1's boundaries or to either cap」に広げ、§6.4 の記述と揃える。
+
+**O2S2-05（blocking）2規則の排他性と規則選択基準**
+
+*位置*: AOI-spec-0.6.md:574 と 576
+
+「Which of the two rules a revision selects is decided by which constraint it broke」。しかし cap_boot を 20→55 に改訂する単一の改訂は、順序(55 > 50)と帯所属(55 は Assisted 帯で Non-operable ではない)の両方を同時に破る。この場合どちらの規則が選ばれるか決まらない。さらに順序規則は「cap_core is raised to restore it and cap_boot is not moved」なので cap_boot は Assisted に留まり、cap 行の (iv)「cap_boot lies inside §8.1's Non-operable band」が恒久的に偽になる。
+
+**処方**: 両制約が同時に破れた場合の優先順位を書く(帯所属を先に回復し、その結果に順序規則を当てる)。順序規則の「cap_boot is not moved」に「ただし cap_boot 自身の改訂が原因の場合を除く」を加える。
+
+**O2S2-06（blocking）「両方の cap が帯を外れた」分岐での cap_boot の再登録**
+
+*位置*: AOI-spec-0.6.md:576
+
+「where both left, cap_core is re-registered first and the ordering rule above is applied to the result, in that order」。順序付けられているのは(cap_core の再登録)と(順序規則の適用)の2つだけで、cap_boot を自分の帯に再登録する手続きがどこにも書かれていない。first という語が second の存在を示唆するだけで、cap_boot は帯の外に置き去りになる。
+
+**処方**: 「cap_core is re-registered first, then cap_boot, and the ordering rule is applied to the result」と3段で書く。
+
+**O2S2-07（blocking）core ゲート母集団から除外されるセルの一覧の決定可能性**
+
+*位置*: AOI-spec-0.6.md:561
+
+規則は「A cell leaves this gate's population where every framework's edition of every task in it carries a passing core assertion on its published starting repository」だが、続く帰属「Repair, Migration and Modification hand over repositories that pass assertions, which is six of the fifteen cells」と「The remaining cells are the ones whose starting repository passes nothing the task asks for — the Generation cells, the Comprehension cells ... and the trap cells」は規則の適用結果ではなく断定である。§4.4 の注入(import errors を含む)後の Repair 用リポジトリが n_core_min ≥ 3 本のうち1本でも通すかは仕様のどこにも固定されておらず、§2.2(L185)も core_passed_any を「false for a Generation task whose feature is absent from the scaffold」と条件付きでしか書かないので Generation セルも本文だけでは決まらない。よって除外セル一覧は本文の規則だけからは再現できず、6/15・6/12 の算術はこの断定に依存している。
+
+**処方**: §4.5 の成果物要件に「各タスクの公表開始リポジトリについて core_passed_any を凍結値として公表する」を追加し、除外一覧をその公表値から機械的に導けるようにする。§6.1 の6セル帰属は例示に降格する。
+
+**O2S2-08（blocking）§6.1 が cap 行に帰属させている (iii) の宛先**
+
+*位置*: AOI-spec-0.6.md:576 と 601
+
+§6.1 は「§6.4's cap row and its rank band boundaries row name this section for them」と、両行が2規則の両方について §6.1 を名指していると述べる。しかし cap 行(L601)が名指すのは「which cap applies when both gates fire, and what restores the ordering when a revision breaks it, are §6.1's」だけで、帯所属回復規則を名指していない。同行は (iv) で「cap_boot lies inside §8.1's Non-operable band and cap_core inside its Assisted band」という制約を登録しているので、破れうる制約を登録しながら分岐を名指さない行になっている。§42.4 が「本文を開いて確認した」10行に cap 対が含まれているにもかかわらず残っている。
+
+**処方**: cap 行の (iii) に「a revision leaving either cap outside the band this row names is disposed of by §6.1's cap-placement rule」を追加する。§6.1 側の「both rows name this section for them」も現状に合わせる。
+
+**O2S2-09（important）ゲート母集団を空にする事由の件数**
+
+*位置*: AOI-spec-0.6.md:60, 645(§6.1:557 と対比)
+
+§6.1 は「Five cases produce it」と宣言するが、§0.4 の遵守段落は「§6.1 ... counts §4.5-c's own "not used" branch ... as one of the four cases that empty a gate population」、§6.4 の n_core_min 行も「§6.1 counts that removal as one of the four cases that empty a gate population」と四件のまま。さらに両所の語 empty a gate population 自体が誤りで、これらの事由はセルを母集団から取り除くだけで母集団を空にはしない(§6.1 も「no cell can be empty of evidence while holding runs」と述べる)。
+
+**処方**: 2箇所を five に直し、表現を remove a cell from a gate population に統一する。§6.1 内の「listed three of the four」も現行の五件基準で書き直す。
+
+**O2S2-10（important）§7.1・§10-1 が書く「core ゲート母集団に残る」という記述**
+
+*位置*: AOI-spec-0.6.md:693, 883
+
+§7.1 は「its C2 runs stay in the core gate's population (§6.1)」、§10-1 は「its runs still feed the core gate's population (§6.1)」と無条件に書く。改訂後、Repair / Migration / Modification のセルは core ゲート母集団から抜けるので、それらのセルが全 (view, cell) 対を除外された場合、この2文は偽になる(残るのは boot ゲートのみ)。§10-1 の床配分の根拠(without it "reduce the allocation" would have deleted runs a gate still reads)が core ゲートに乗ったままである。
+
+**処方**: 両所を「its runs still feed at least one gate's population (§6.1) — the core gate's where the cell is in it, the boot gate's otherwise」に直す。
+
+**O2S2-11（important）§7.6 のゲート項が記述する母集団**
+
+*位置*: AOI-spec-0.6.md:824
+
+「A gate is evaluated over the C2 runs of a cell-weighted population (§6.1) whose membership differs by framework: the trap row contributes n_lev cells and none at all under §5.3's branches」。単一の母集団を両ゲート共通のものとして記述しており、boot と core で母集団が6セル分違うこと、core 側の版一様な除外が入ったことを記録していない。§6.1 は「§7.6's gate entry records it」と母集団移動の記録先としてこの項を名指している。
+
+**処方**: この項に「the core gate's population is narrower than the boot gate's by the cells whose starting repositories already pass a core assertion (§6.1), and that set is version-uniform」を追加する。
+
+**O2S2-12（important）「the commonest trap-row width」という頻度主張**
+
+*位置*: AOI-spec-0.6.md:561
+
+「it is registered because without it the gate is provably unfirable at the commonest trap-row width」。発火不能が起きるのは n_lev = 1(と trap セル不走行の n_lev = 0)だけで、n_lev = 2/3/4 では最大シェアが 7/13・8/14・9/15 でいずれも 0.5 を超え発火可能。しかも §4.1(L316)の選択は「lexicographically best on (1) the number of distinct levels covered」なので n_lev は可能な限り大きく取られ、n_lev = 1 は最も稀な幅であって最も普通の幅ではない。
+
+**処方**: 「at the narrowest trap-row widths (n_lev ≤ 1, including the widths §5.3's branches produce)」に直し、頻度の主張は撤回する。
+
+**O2S2-13（important）「a majority of the nine that can move」の算術**
+
+*位置*: AOI-spec-0.6.md:561
+
+「those six hold it at or below 9/15 at a full trap row and the threshold reads a majority of the nine that can move」。セル一様重みでは share = 9f/15 = 0.6f なので share > 0.5 には f > 0.8333 が要る。動きうる9セルの過半(5/9 = 0.556)では share は 0.333 にしかならず発火しない。閾値が読んでいるのは九セルの過半ではなく約83%である。
+
+**処方**: 「the threshold reads a failing rate above 5/6 of the nine that can move」に訂正する。同じ訂正を g_fire 行の majority reading にも波及させるか、g_fire の意味を母集団と併せて再導出する。
+
+**O2S2-14（important）発火不能となる構成の列挙**
+
+*位置*: AOI-spec-0.6.md:561
+
+「at n_lev = 1, where the population is twelve cells ... the largest reachable share is exactly 6/12」としか書かれていないが、同じ節が第2事由として挙げる「The trap cells are not run at all under §5.3's s_min floor or its m = 0 branch」の構成では母集団が11セル・動きうるセルが5で最大 5/11 = 0.4545 となり、発火不能はより深刻になる。列挙が全数でない。
+
+**処方**: n_lev = 0(trap セル不走行)の場合も併記し、最大到達シェアを 5/11 と書く。
+
+**O2S2-15（important）trap セルに対する除外規則の適用可能性と版一様性**
+
+*位置*: AOI-spec-0.6.md:561
+
+「The exclusion is a property of the published starting repositories and is therefore version-uniform and checkable before any run」。しかし判定式は「every framework's edition of every task in it」を量化しており、trap 行のレベル配置は §4.1 により枠組ごとに決まる(「Its level assignment is the one part of the matrix chosen per FW」)。あるレベルにタスクを置かない枠組についてはこの量化が空虚に真になり、そのセルが除外されてしまう読みが立つ。加えて n_lev 自体が枠組依存なので、「セル」という対象が枠組間で同一でなく、版一様という主張と両立しない。
+
+**処方**: 判定式を「every framework that holds a task in the cell」に限定し、trap 行のセルはこの除外の対象外であることを明示する(本文の帰属もそうなっている)。
+
+**O2S2-16（important）枠組間で食い違う場合の保守側フォールバック**
+
+*位置*: AOI-spec-0.6.md:561
+
+「where the frameworks' editions of a task disagree about it, the cell stays in the population, which is the conservative direction for a gate」。6セルすべてで食い違いが起きた場合、母集団は12セルに戻り、この除外が取り除いたはずの 6/12 = 0.5 の発火不能がそのまま復活する。フォールバックが除外の目的を打ち消しうることが書かれていない。
+
+**処方**: フォールバックが残す最大到達シェアの下限を書き、それが g_fire を超えられない構成が生じたときの扱い(版が breach を記録する等)を登録する。
+
+**O2S2-17（important）g_fire = 0.5 の majority reading と絞られた母集団**
+
+*位置*: AOI-spec-0.6.md:561, 616
+
+§6.1 は「with the trap row and the L3 / L4 cells in the population a majority of non-green C2 runs is the common case rather than the catastrophic one」として、難しいセルが母集団を占めるときに 0.5 が ordinary difficulty を捕まえる危険を自ら論じている。除外後の core ゲート母集団は Generation 3 + Comprehension 2 + trap n_lev のみ、つまり最も難しいセル群に集中するが、g_fire 行(L616)の「fixed now (majority reading)」の sizing はこの母集団変更に対して再導出されていない。
+
+**処方**: g_fire 行の (iv) に、除外後の core 母集団に対する majority reading の再導出を書くか、少なくとも Stage 5 の検査項目に core 側母集団の変更を明記する。
+
+**O2S2-18（important）Comprehension 例外が枠組の cap を決めないという主張**
+
+*位置*: AOI-spec-0.6.md:561
+
+「The two Comprehension cells cannot carry the cell-weighted share past g_fire between them, so what this exception decides is a run's value and not a framework's cap」。除外前は 2/15 = 0.133 だったが、除外後は最小母集団(trap セル不走行時の5セル)で 2/5 = 0.4 になる。主張自体はまだ成立するが余裕が3倍縮んでおり、Generation セル1つと組み合わせれば 3/5 = 0.6 で発火する。母集団変更後に再導出された形跡がない。
+
+**処方**: この文に除外後の重み(最大 2/5)を書き、Comprehension だけでは超えないが1セル足せば超えることを明示する。
+
+**O2S2-19（important）§12 Stage 5 の gate order check**
+
+*位置*: AOI-spec-0.6.md:918(§6.4:601 と対比)
+
+§12 Stage 5 は「Set and freeze the cross-FW registry parameters (gate order check, B's absolute knots, F's slope, ...)」と gate order check を Stage 5 の項目として残している。cap 行(L601)は「The Stage 5 order check went with it ... no Stage 5 distribution — cross-FW or otherwise — can find the pair violated」と Stage 5 の順序検査を明示的に撤回済み。
+
+**処方**: §12 Stage 5 の一覧から gate order check を削除する(順序検査は登録時検査である旨を §6.1 / §6.4 に一本化)。
+
+**O2S2-20（important）cap 行が書く順序制約の検査契機**
+
+*位置*: AOI-spec-0.6.md:601(§6.1:574 と対比)
+
+cap 行は「the ordering constraint is checked when the pair or the boundaries are registered or revised」および「it is evaluated when the pair or §8.1's boundaries are revised」と、境界改訂を順序検査の契機に数える。§6.1(L574)は「the rule fires only where a revision moves a cap — not where one moves a band boundary, which ... cannot break an ordering between two values neither of which it touches」と述べており、境界改訂での順序検査は証明可能に空虚である。§42 判断6が §6.1 側だけを直し §6.4 側が追随していない。
+
+**処方**: cap 行の当該2箇所から「or the boundaries」を落とし、境界改訂が起動するのは帯所属規則だけであることを書く。
+
+**O2S2-21（important）§8.1 が composite の attainable maximum として使う 99.5**
+
+*位置*: AOI-spec-0.6.md:847(同節 843 と対比)
+
+「the boundary is re-registered at or below that composite's attainable maximum — the 99.5 this section derives for AOI-total over the configurations in which L is scored, and 100 for AOI-core」。同節 L843 は「AOI-total = 100 is therefore a maximum where L is demoted and simply out of range where L is scored」と、AOI-total が 100 に到達しうることを述べている。到達可能最大値は 100 であって 99.5 ではないので、境界を 99.8 に動かしても Closed-loop 帯は(L 降格構成で)到達可能であり、この分岐は到達可能な場合にも発火し、しかも過剰に低い値へ再登録する。
+
+**処方**: 到達可能性の判定と再登録上限を同じ構成集合の上で定義する(L 降格構成を含めるなら 100、含めないなら 99.5 と明記し、§7.6 の demotion 例外との関係を書く)。
+
+**O2S2-22（important）§8.1 の空帯分岐が動かす対象(合成ごと 対 単一の登録値)**
+
+*位置*: AOI-spec-0.6.md:847
+
+「the boundary is re-registered at or below that composite's attainable maximum ... or, where no revision is taken, the version records the breach and reports the band as empty for that composite」。帯境界は §6.4 の rank band boundaries 行に1組だけ登録され(90 / 80 / 70 / 60 / 40)、§8.1 の順位表も AOI-total と AOI-core で共有されている。AOI-total のために境界を下げると AOI-core の表も動くのに、救済は合成ごとに書かれている。
+
+**処方**: 救済を「the shared boundary is re-registered at or below the smaller of the two composites' attainable maxima」とするか、合成ごとに別表を登録する旨を §6.4 に書く。
+
+**O2S2-23（important）§8.1 の再登録と §6.1 の帯所属規則の相互作用**
+
+*位置*: AOI-spec-0.6.md:847 と 576
+
+§8.1 の救済「the boundary is re-registered at or below that composite's attainable maximum」自体が §8.1 の境界への改訂であり、§6.1 の「Where a revision to §8.1's boundaries leaves either cap outside the band its row names ...」を再度起動しうる。逆に §6.1 の cap 再登録は帯所属を変えない。2つの救済の適用順序も、繰り返しが停止するかも、どこにも書かれていない。
+
+**処方**: §6.1 と §8.1 のどちらの救済を先に適用するか、および救済後に他方の制約を再検査することを明記し、再検査が有限回で止まることを述べる。
+
+**O2S2-24（important）帯境界の単調性(どちらの制約も破らずに表が壊れる改訂)**
+
+*位置*: AOI-spec-0.6.md:602(§8.1:847)
+
+rank band boundaries 行の (iv) は「what the boundaries have to satisfy is that cap_boot and cap_core each fall below Supervised's floor ... and that the Closed-loop band is non-empty」と満たすべき条件を2つに限定している。境界を 30 / 80 / 70 / 60 / 40 に改訂すると、cap_boot = 20 も cap_core = 50 も Supervised の床(70)未満、Closed-loop = [30, 100] も非空で、§6.1 のどちらの規則も §8.1 の分岐も発火しないが、Closed-loop 帯が Operable / Context-fed / Supervised / Assisted と重なり、§8.1 の「The bands are half-open so that they cover the scale」が意味を失う。
+
+**処方**: (iv) に「the five boundaries are strictly decreasing」を第3の制約として登録し、それを破る改訂の分岐を §8.1 に置く。
+
+**O2S2-25（important）§8.1 の空帯分岐が使う位置参照**
+
+*位置*: AOI-spec-0.6.md:847
+
+「it is the second of the two the rank band boundaries row names (the first, a cap left outside its own band, being §6.1's)」。§0.4 が登録した式 `\b(first|second|...)\b[^.]{0,30}?\b(rows?|bands?|...)\b` は second of the two the rank band と first, a cap left outside its own band の双方に一致する(いずれも30文字以内に band が来る)。§42 が新設したこの文自体が、§42 が同じ回に広げた規則の違反である。
+
+**処方**: 「the branch the rank band boundaries row names for an unreachable Closed-loop band(cap 側の分岐は §6.1's cap-placement rule)」のように名指しに置換する。
+
+**O2S2-26（important）§6.1 内の方向を誤った位置参照2件**
+
+*位置*: AOI-spec-0.6.md:557 と 561
+
+L557 の第5事由は「which leaves the core gate's population by the paragraph above」と書くが、その規則を定義する段落は L561 で下にある。逆に L561 は「the gate's cell weights are renormalized over them by the rule below」と書くが、再正規化規則は L557 の「Where a cell is not in a gate's population, that gate's cell weights are renormalized over the cells that are, and the rule is stated here」で上にある。両方とも参照方向が逆で、いずれも §42 が新設した文である。
+
+**処方**: 位置語をやめ、「by the core-gate population rule of this section」「by the renormalization rule this section states for gate populations」と内容で名指す。
+
+**O2S2-27（minor）除外判定が読む木(公表開始リポジトリ 対 条件適用後の木)**
+
+*位置*: AOI-spec-0.6.md:561(§2.2:185 と対比)
+
+§6.1 は「carries a passing core assertion on its published starting repository — the per-task constant §2.2 defines and the harness already computes」と書くが、§2.2 が定義する定数は「the tree the run started from, which is the task's published starting repository as the condition hands it over, §3.1's removal included」の verdict である。除外は公表開始リポジトリ、実際の verdict は §3.1 の除去後の木で、同一の対象ではない。
+
+**処方**: §6.1 の判定対象を「the starting tree as C2 hands it over (§3.1's removal included)」に揃える。
+
+**O2S2-28（minor）§6.1 の帯所属規則末尾の位置参照**
+
+*位置*: AOI-spec-0.6.md:576
+
+「§6.4's cap row and its rank band boundaries row name this section for them, the second having named the ordering rule for a constraint the ordering rule does not cover」。the second は直前に列挙した2行の2番目を位置で指しており、§0.4 が禁じる表の行への位置参照。序数の後ろに名詞が来ないため §0.4 の正規表現では捕まらない語形でもある。
+
+**処方**: 「the rank band boundaries row having named the ordering rule ...」と名指しに直す。あわせて §0.4 の式に序数が名詞の後ろに来る語形を追加する。
+
+#### 43.6.13 new-structure 3（§2.2 の evidential = formatting-only 判定）（O2S3-01〜O2S3-23）
+
+**O2S3-01（blocking）formatting-only（evidential 述語の中心語）**
+
+*位置*: §2.2 L185（定義箇所）、参照は §4.4 L350・§6.4 L608 diff_id 行・§7.5 L808 Localization over-count 行
+
+述語は「**by at least one change hunk the registered differ does not report as formatting-only (diff_id, §6.4)**」と書くが、`formatting-only` を定義する節が本文に存在しない。全文で4行4箇所に出るのみで、いずれも参照形（§4.4 は「the share of localizing hunks that are formatting-only under the registered differ」、§7.5 も同文、§6.4 は「a hunk this differ does not report as formatting-only」）。§4.4 が定義するのは localization 判定（「An injected error is **localized** when the diff ... contains a change hunk **whose starting-repository side intersects that span**」）であって formatting-only ではない。§0.4 の定義箇所表（L77）は「the harness build checkpoints, the evidential predicate, and the disjunction `run.end.gates` is taken over」を §2.1–2.2 に割り当てているが、その §2.2 が未定義語を1つ持ち込んだ。両ゲート（cap_boot・cap_core）がこの語の外延に乗っている。
+
+**処方**: §2.2 に formatting-only の機械的定義を1文で置く（例：「ハンクの両側が空白と改行を除いて字句列として一致するとき、かつそのときに限り formatting-only」）。定義を器具側の性質として書くなら §6.4 diff_id 行の値欄に登録し、§2.2 は名指しに留める。どちらにせよ §0.4 の定義箇所表に1行追加する。
+
+**O2S3-02（blocking）diff_id が登録する器具の性質**
+
+*位置*: §6.4 L608 diff_id 行・値欄
+
+値欄は「a fixed line differ with rename and move detection, **whitespace-sensitive**, at a rename-detection similarity threshold of 50% of the file's lines」しか登録していない。whitespace-sensitive とは空白差を変更ハンクとして報告する器具のことで、「あるハンクを formatting-only として報告する」という第2の分類能力は登録されていない。§2.2 は「the differ this document already registers ... decides the question **without a new instrument**」と主張するが、登録済みの性質の集合からはこの判定が出てこない。§0.2-4（「every numeric constant, acceptance test, and fallback is registered ... before the data that will decide it is collected」）と §0.4 L58（「§6.4 owns ... the identity of the instrument where it is not [a number]」）に照らして、両ゲートを決める器具能力が未登録である。
+
+**処方**: diff_id 行の値欄に formatting-only 報告の性質を明記する（例：「and reports each hunk as formatting-only or not, formatting-only being ...」）。同時に「whitespace-sensitive」と formatting-only 分類の関係（差分計算は空白感応、分類は空白非感応）を1文で書き分ける。
+
+**O2S3-03（blocking）formatting-only 分類の conformance test**
+
+*位置*: §7.3 L760（conformance-tested instruments の列挙と membership criterion）／§2.2 L185
+
+§7.3 は membership criterion を「an entry belongs here when it is **a conformance test of an instrument whose output enters a published value, scored or diagnostic**」と登録し、さらに「**One judgment that meets the criterion has no conformance test and is not counted as though it did**: §3.6's code / documentation classification ... and §13-7 records that as open」という処理形式まで先例として持っている。formatting-only 分類の出力は両ゲート（公表値）と §7.5 の Localization over-count 行（診断）に入るので criterion を満たすが、§7.3 の七件にも入らず、§13 に open としても記録されていない。§2.2 は「without a new instrument or **a content judgment**」と断言してこの手続きを飛ばしている。
+
+**処方**: §7.3 の列挙に八件目として加えて conformance test を登録するか、§3.6 の先例どおり「criterion を満たすが conformance test を持たない第2の judgment」として §7.3 に名指しし §13 に open 項目を立てる。いずれにせよ §2.2 の「without ... a content judgment」は撤回するか根拠を書く。
+
+**O2S3-04（blocking）cap_boot 飽和経路の生存と実効価格**
+
+*位置*: §2.2 L185（価格文）／§5.2-V L428・L432／§6.1 L557
+
+最安の生存経路は「コメント1行を挿入して index 1 で提出する」である。挿入は空白のみではないのでハンクは formatting-only ではなく、開始木は §3.6 の凍結時検査で build するので checkpoint は evidential かつ build_ok となり、以後その run は選言の単調性により cap_boot に到達不能になる。本文が書く価格「a checkpoint of the first kind costs a submission, which Steps to Green counts (§5.2-V)」はこの経路にほとんど当たらない。(a) §5.2-V「The first two views are supplied by the **Repair cells (L2, L3)**」なので、ゲート母集団の全 C2 セル（満編成15・n_lev=1 で12）のうち Steps to Green が測られるのは2セルだけで、残りでは価格は厳密に0。(b) 「Steps to Green = the number of `exec.accept` events **up to and including the first one reporting green**」なので、緑到達後に置いた提出は Repair セルでも0。(c) 「a run with **no green verdict at any index** takes x_cap and is scored 0」なので、build を壊す run＝経路が必要な run はもともと0点で、追加提出の価格は0。つまり経路が使われる母集団でちょうど価格が消える。
+
+**処方**: 価格文を「Steps to Green が測られるのは Repair L2/L3 のみであり、他の13セルと非緑 run では追加提出は無料である」と明記して開示に降格するか、価格を全 C2 セルに効く量（例：提出回数そのものを公表し §7.6 が条件にする）に置き換える。§13-9 の open 項目にこの母集団の非対称を書き足す。
+
+**O2S3-05（blocking）boot ゲートの提出タイミング非依存性**
+
+*位置*: §6.1 L557
+
+「Restricting both predicates to the checkpoints whose object the run produced (§2.2) is what makes "did any tree of this run build" **independent of when the agent chose to submit**; what it leaves is a trivially edited tree, which §2.2 prices rather than closes and §13-9 records.」——同一文の後半が前半の反例を認めている。自明でない編集を1つ入れてから提出すれば evidential な checkpoint を任意の時刻に作れるので、選言が走る集合は依然としてエージェントの提出時刻が選ぶ。同節の「the answer an honest agent produces is the answer a gaming one produces. **That last claim holds of the evidential checkpoints**」も、この経路がある限り evidential 集合について成り立たない。
+
+**処方**: 「independent of when the agent chose to submit」を「independent of *whether* the agent submitted at all」に限定し、提出時刻依存が残ることを §2.2 の残余として名指す。「That last claim holds of the evidential checkpoints」も同様に条件付ける。
+
+**O2S3-06（blocking）100/(2·n_sub) と合成への効き**
+
+*位置*: §2.2 L185（価格文）／§6.4 L640 Steps-to-Green knots 行／§7.1 L676
+
+「one submission moves that view by 100/(2·n_sub) points at the registered knots and the composite by w_StG · w_V/100 of that, **which is well under a point**」は二重に再導出できない。(a) 100/(2·n_sub)=5 は §6.4 L640 が登録する「**cell median** の刻み」（「§7.1 maps the *cell median*, which over the floor's 10 runs can land on a half-integer, so the view moves in steps of 100/(2·n_sub)」）であって提出1回の限界費用ではない。1本の run の計数が1増えても中央値は0または0.5計数しか動かない。(b) §7.1 L676 は「then a uniform mean over **the cells that supply the view**」と定めており Steps to Green は2セルから供給されるので、1セルの中央値5点は view では 2.5点、合成では 5×0.5×0.5×20/100=0.25点にしかならない。本文の 0.5点（5×0.5×20/100）はセル平均を通していない。(c) 逆に方策として全 run に適用すると各セル中央値が1計数＝10点動き、view 10点・合成 10×0.5×20/100=**1.0点**ちょうどで「well under a point」は破れる。
+
+**処方**: 「一様方策では合成1.0点、単発では最大0.25点」と両端を書く。§7.1 のセル一様平均を式に入れ、100/(2·n_sub) は view の分解能であって限界費用ではないことを明記する。
+
+**O2S3-07（blocking）evidential 述語（§13-9 での再述）**
+
+*位置*: §13-9 L937
+
+「the gates read the *evidential* checkpoints (§2.2), **a checkpoint being evidential where the tree differs from the one the run started from**, and **no mechanical rule separates a trivial edit from work**」——前半は §0.4 が禁じる定義の再述であり、しかも hunk 条項を落とした改訂前の形になっている。後半は §2.2 が新設した機械的規則（formatting-only なハンクだけの木は evidential でない）と正面から矛盾する。§2.2 自身は「What the restriction does not close is a tree the run edited trivially **but not only formatting**」と、規則が半分は分離することを書いている。
+
+**処方**: §13-9 の再述を「§2.2 が定義する evidential checkpoint」への名指しに縮約し、「no mechanical rule」を「the formatting-only rule separates the cheapest form and nothing beyond it」に改める。
+
+**O2S3-08（blocking）run.end.checkpoints[].evidential の意味変更とスキーマ版**
+
+*位置*: §2.1 L162
+
+§2.1 は基準を「**the criterion is whether a consumer written against the old version would read the new traces incorrectly**」と置き、さらに「a change to what a payload field means counts as one even when the field list is unchanged」と明記し、加えて `exec.test` について「**It is named here because "not in the list" and "checked and found not to fire" are indistinguishable to a reader**」という記載義務まで登録している。しかし evidential の判定基準変更（tree_hash 差 → 非 formatting-only ハンク）は §2.1 のどこにも現れない——第八の変更としても、「検査したが発火しない」件としても書かれていない。監査記録 §42 が言う「次にスキーマ版を上げるときの理由として記録する」も本文に存在しない（`aoi-trace/0.6` は据え置きのまま、記録先が無い）。
+
+**処方**: §2.1 の七件の直後に一段落を足し、(a) evidential は 0.6 で新設された field なので旧版消費者が存在せず基準は発火しない、(b) それを検査して確認した、という二点を書く。§42 の言う「次版の理由」を残すなら §12 か §13 に記録先を作る。
+
+**O2S3-09（important）「priced」の撤回の追随**
+
+*位置*: §6.1 L557・§13-9 L937（§2.2 L185 が撤回した語）
+
+§2.2 は「**The route is bounded rather than closed, and what is left of it is stated in points rather than called "priced", which is what this sentence used to do**」と語を撤回したのに、その §2.2 を宛先にした2箇所が撤回語のまま残っている。§6.1「what it leaves is a trivially edited tree, **which §2.2 prices rather than closes** and §13-9 records」、§13-9「Each of the three costs something already priced ... **which is why the route is priced rather than closed**」。監査記録 §42.6-5 は残存箇所を「§2.2 に3箇所、§13-9 に2箇所」と数えているが、§6.1 のこの1件は数に入っていない。
+
+**処方**: 両箇所を「§2.2 が点数で書いた費用」への参照に置換する。§42.6-5 の教訓（価格と回避費用を同じ単位で並べない限り pricing ではなく disclosure）に従い、§13-9 側は「disclosed rather than priced」に改める。
+
+**O2S3-10（important）diff_id（§0.4 registry-value list の項目）**
+
+*位置*: §0.4 L72（registry-value list）
+
+「*Moved by a change to a §6.4 registry value* — **the registry-value list**」の全文に diff_id の項が無い（T_max・e_cap・n_app・n_core_max・n_para・n_sub・N_idle・N_stall・h_min・cap 対・rank band boundaries・n_min・N_ex・sens_min・M_eq/M_neq・K ノット2行・n_FW/n_model・view-weights 行・s_base・F_max・τ_mix・τ_max/τ_cap・s_trap は載る）。diff_id は rename 検出 50% という数値定数を登録し、いまや §4.4 の localization 述語と §2.2 の evidential 判定＝両ゲートを動かすので、改訂者を送るべきチェックリストが存在しない。同じリストが s_base について「**the list had no entry for it at all**」と自認した欠陥と同型である。
+
+**処方**: registry-value list に diff_id 項を新設し、消費先として §4.4 の localization 述語／V の error observation rate、§2.2 の evidential 判定と §6.1 の両ゲート、§7.5 の Localization over-count 行、§7.6 の版間条件を列挙する。tokenizer_id・resolver_id の欠落も同時に点検する。
+
+**O2S3-11（important）diff_id が (iii) を負わない根拠**
+
+*位置*: §0.4 L60
+
+「**diff_id registers a numeric threshold and no state arises in which it is unmet, the rename-detection similarity being a boundary that *partitions* edits — §4.4 defines the localization verdict on both sides of it**, no check in this table is run against it, and no other registered value stands in a constraint with it.」——沈黙6行の根拠が §4.4 だけを名指しており、第2消費者 §2.2 の evidential 判定について「両側に処分が定義されている」ことを確認していない。§42.4 は diff_id の消費先を2つに広げたが、この沈黙論証は追随していない。（実体としては §2.2 も両側に処分を持つので結論は変わらないが、論証は全数でない。）
+
+**処方**: 当該文を「§4.4 defines the localization verdict and §2.2 the evidential verdict on both sides of it」に改める。§42.2 判断1 が要求した「性質を全対象に当てた結果を書き出す」に、消費者が増えた行の再判定を含める。
+
+**O2S3-12（important）diff_id 行の見出しと値欄の消費者記載**
+
+*位置*: §6.4 L608 diff_id 行（見出し・値欄）
+
+規則欄は「**Two predicates read this instrument and the second was added after this row was written**」と正しく2消費者を書くのに、行名は「diff_id (**the differ that decides §4.4's localization predicate**)」のまま、値欄の登録根拠も「the threshold decides which side of **§4.4's localization predicate** a renamed and edited file falls on, and therefore **moves V's error observation rate**, a scored view of V」と第1消費者だけを挙げる。§0.4 の宛先照合（`§7.5's [^*]*row` 型の行名一致検査）と同じ理由で、行名から消費者を引く読者は第2消費者に到達できない。
+
+**処方**: 行名を「diff_id (the differ that decides §4.4's localization predicate and §2.2's evidential test)」に改め、値欄の登録根拠に「and it moves which checkpoints §6.1's two gate disjunctions run over」を足す。
+
+**O2S3-13（important）diff_id 行の (iv) 到達性論証**
+
+*位置*: §6.4 L608 diff_id 行 (iv)
+
+(iv) は「The rename-detection similarity is reachable from both sides at any allocation — an edit rewriting more of a renamed file than it leaves crosses it, and the file is then read as a deletion and an addition, **which localizes every injection in it rather than following the span**」と §4.4 側の効果だけで書かれており、第2消費者側（rename 閾値の越境が evidential 判定＝両ゲートに何をするか）を扱っていない。さらに formatting-only 境界そのものについては到達性も出所も (iv) に一言も無い——両ゲートを決める分類境界が (i)〜(iv) のどこにも登録されていない。
+
+**処方**: (iv) に第2消費者側の到達性（rename のみで内容変更が無いハンクが evidential 側のどちらに落ちるか）を1文で足す。formatting-only 境界を値欄に登録したうえで、その境界についても partition であることを (iii) 沈黙の根拠として明示する。
+
+**O2S3-14（important）§7.6 版間条件の数え（registered value に依存する量の全数）**
+
+*位置*: §7.6 L830
+
+冒頭の数え「**Four of the views listed rest on a registered value as well as on a definition, a fifth quantity outside the list rests on one in the same way**, and the earlier counts — first two, then three — each named a subset while the clause below went on to state the rest.」は、後段で追加された両ゲート（「**and so are both gates, on the same row**: §2.2's evidential test reads the same differ」）を数に入れていない。ゲートはリスト内の view でもなく「a fifth quantity」でもない第6の量である。この箇条書きは過去に2度、部分列挙を自ら訂正した箇所であり、同じ欠陥が再発している。
+
+**処方**: 冒頭の数えを「Four of the views listed ... and two further quantities outside the list — K, and the two gates —」に改める。§37.8-3 の合格条件（列挙が全数であること）に照らして、6つの依存（diff_id・S₅₀・judge@v・slice_model・resolver_id・§7.5 agent steps 行の注記状態）とゲートの帰属を1件ずつ突き合わせる。
+
+**O2S3-15（important）diff_id 条件が名指す量の数**
+
+*位置*: §7.6 L830
+
+「That consumer was added to the instrument after this bullet was written, which is why the condition **names two quantities now** and named one before.」——直前が「the error observation rate ... **and so are both gates**」と書いているので、名指されている量は error observation rate・gates.boot・gates.core の3つである（ゲートを1つと数えるなら2だが、同じ文が "both gates" と2つに数えている）。数と本文が自己整合していない。
+
+**処方**: 「names three quantities now — the error observation rate and both gates — and named one before」に改める。
+
+**O2S3-16（important）非提出 checkpoint における evidential の再導出可能性**
+
+*位置*: §2.2 L183 `run.end` 行・L185・L187／§2.4 L207
+
+`run.end` 行は「The list is carried whole, unevidential entries included, so both gates are **re-derivable from the trace (§2.4) rather than asserted by the harness**」と主張する。しかし新述語は非提出 checkpoint でも作業木に differ を当てる判定を要求し、§2.2 は「**A checkpoint outside a submission produces no `exec.accept`, no `submission_index` and no artifact**」、同 L187 は「`tree_hash` is the key under which §10-3 preserves and publishes the artifact, and it is **the only binding between a trace and the code it produced**」、§2.4 L207 は「together with **the artifacts** they bind by `tree_hash`」と書く。つまり非提出 checkpoint の木は公表されず、その `evidential` フラグは第三者が検証できない harness の主張である。§7.5 の gate evidence 行はその母集団が小さくないこと（「the share of runs whose gate value was decided at a checkpoint other than a submission」）を前提にしている。
+
+**処方**: 「both gates are re-derivable from the trace」を「the disjunction is re-derivable from the recorded flags; the flag itself is re-derivable only at submission checkpoints, where the artifact is published」に限定し、非提出 checkpoint の木のハッシュ（または差分要約）を checkpoint エントリに載せるか、検証不能であることを §13-9 の残余に記録する。
+
+**O2S3-17（important）formatting-only 判定が実際に効いた量の公表**
+
+*位置*: §7.5 L813 Gate evidence 行／§7.5 L808 Localization over-count 行
+
+§2.2 は新基準の根拠の一つに「**whose formatting-only hunks §7.5 already publishes a share of**」を挙げるが、§7.5 が公表するのはL808「per FW and **Repair cell** ... the share of **localizing hunks** that are formatting-only」——Repair セルの localizing ハンクに限られ、checkpoint の母集団ではない。Gate evidence 行（L813）が公表するのは「the share of them that were evidential」「the share of runs whose gate value was decided at a checkpoint other than a submission」「the share whose gate value came from the starting-tree verdict」であり、**「evidential でなかった checkpoint のうち、差分はあるが全ハンクが formatting-only だったために落ちた割合」は公表されない**。すなわち新基準が一度でも効いたかを読者が確認できる量が無い。
+
+**処方**: Gate evidence 行に「the share of non-evidential checkpoints whose tree differed from the starting tree but only in formatting-only hunks」を追加し、§2.2 の当該根拠文をその行に宛て直す。
+
+**O2S3-18（important）formatting-only の外延（2消費節での不一致）**
+
+*位置*: §4.4 L350／§7.5 L808 と §2.2 L185
+
+§4.4/§7.5 の用法は「**the over-count a save-time formatter produces**」であり、save-time formatter の産物（import 並べ替え・引用符統一・セミコロン・折り返し）を含む広い外延を前提にする。§2.2 が閉じたい経路は「**a single space makes the hashes differ**」——空白1文字である。前者を採ると §2.2 の生存経路は「formatter が出さない最小の編集」まで広がり、後者を採ると §7.5 の over-count 行は formatter 由来の非空白ハンクを取りこぼす。1つの語が2つの外延で使われ、どちらも書かれていない。
+
+**処方**: formatting-only の定義を1つ置き、両消費節がその1つを読む形にする。定義が §4.4 の目的（formatter over-count の可視化）と §2.2 の目的（最安経路の閉鎖）で違う外延を要するなら、語を2つに分けて別々に登録する。
+
+**O2S3-19（important）価格と回避費用の粒度**
+
+*位置*: §2.2 L185（価格文）／§6.1 L557・L574／§6.4 L616 g_fire 行・L601 cap 行
+
+「**one submission** ... while the cap the checkpoint puts out of reach is **cap_boot**」——分母は run 1本の提出1回、分子は枠組1つの合成上限（cap_boot=20 への切り下げ）で、単位（合成点）は同じでも粒度が違う。§6.1 は「A gate fires when the **cell-weighted share of failing runs exceeds g_fire**」、g_fire=0.5 なので、cap を回避するには C2 母集団のおよそ半数の run で同じ操作をする必要がある。提出1回が回避するのは「その run 1本が失敗集合から抜けること」であって cap そのものではない。正しい比較は「方策全体の費用（Repair 2セルの全 run で最大合成1.0点）対 回避される cap（最大80点）」で、比は約80倍である。
+
+**処方**: 価格文を方策単位に書き直す：「applied to every run of the two Repair cells the policy costs at most 1.0 composite point, against a cap that removes up to 80」。g_fire=0.5 と cap_boot=20 を明示的に読み込ませる。
+
+**O2S3-20（important）「about two orders of magnitude」**
+
+*位置*: §2.2 L185
+
+「**A word that reads as "the cost is charged" was standing in for a ratio of about two orders of magnitude**」——比の値が本文から再導出できない。本文が書いた価格は0.5点（うちセル平均を落としている、上記参照）、回避費用は「the whole distance from a composite down to §8.1's Non-operable band」で最大80点、比は160倍。実効価格（単発0.25点、Repair 以外0点、非緑 run 0点）で取れば320倍以上ないし無限大。監査記録 §42.6-5 が自ら立てた教訓「価格と回避される費用を**同じ単位で並べて書く**。比が1桁を超えるならそれは pricing ではなく disclosure」に照らすと、比の数字が書かれていないので教訓の半分しか履行されていない。
+
+**処方**: 比を数字で書く（例：「0.25 to 1.0 composite points against up to 80 — a ratio between 80 and 320」）。そのうえで §42.6-5 の判定どおり pricing ではなく disclosure と呼び、§13-9 の open 項目に送る。
+
+**O2S3-21（minor）cap_boot の着地点の記述**
+
+*位置*: §2.2 L185／§8.1 L851-857 帯表
+
+「the cap the checkpoint puts out of reach is cap_boot, **the whole distance from a composite down to §8.1's Non-operable band**」——cap_boot の登録値は20（§6.4 L601）で、Non-operable 帯は [0, 40)。cap は帯の境界40ではなく帯の内側の20に落とすので、距離は「composite − 20」であって「composite − 帯の上端」ではない。§8.1 L849 も「A gate caps the composite at cap_boot or cap_core (§6.1, §6.4), which lands it in Non-operable or Assisted」と着地帯だけを言い、距離は言っていない。
+
+**処方**: 「the whole distance from a composite down to cap_boot, which §8.1's table places inside Non-operable」に改める（数字は書かず cap 行を名指す）。
+
+**O2S3-22（minor）evidential 判定の基準木と §4.4 の基準木**
+
+*位置*: §2.2 L185／§4.4 L346
+
+§2.2 は「the working tree differs from **the tree the run started from**, which is the task's published starting repository **as the condition hands it over, §3.1's removal included** (§3.1, §4.5-c)」を基準木にし、§4.4 は「the diff between **the task's published starting repository** and the run's highest-indexed `artifact.snapshot`」——除去前の木を基準にする。同一の登録器具が2つの基準木で走ることがどこにも調停されていない。§4.4 の消費セル（Repair）は C2 のみなので現行値では衝突しないが、それは偶然であって規則ではない。
+
+**処方**: diff_id 行の規則欄に「the two predicates differ in their baseline tree and each names its own」を1文足すか、§2.2 側に「§4.4's baseline is the published starting repository, this clause's is that repository under the condition's removal」を明記する。
+
+**O2S3-23（minor）diff_id の消費者数**
+
+*位置*: §6.4 L608 diff_id 行・規則欄
+
+「**Two predicates read this instrument and the second was added after this row was written**」と数えるが、§7.5 L808 の Localization over-count 行も「the share of localizing hunks that are **formatting-only under the registered differ (diff_id, §6.4)**」としてこの器具の分類出力を読み、公表している。述語ではないが器具の消費者であり、§0.4 が要求する消費先の全数把握（§42.4 の逆引き表）から漏れている。
+
+**処方**: 規則欄を「Two predicates and one published diagnostic read this instrument」に改め、§7.5 の Localization over-count 行を名指す。§42.4 の diff_id 逆引き行にも第3の消費先として追加する。
+
+#### 43.6.14 new-structure 4（§2.3 の右打ち切り fallback と4項の解決順序）（O2S4-01〜O2S4-20）
+
+**O2S4-01（blocking）N_idle（早期発火注記の発火条件）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第2段）／L612（§6.4 N_idle 行）／L648（§6.4 run_limit 行 (iv)）
+
+注記条件が「登録値がすでに自範囲の最大」である一方、判定規則は右打ち切りで値を下げるか据え置くかしかできず、範囲の上端は run_limit 側からしか動かず、しかも上がる方向にしか動かない。§2.3: "for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling"。run_limit (iv) の梯子律速上界は (n_sub + 3) × N_idle + n_sub で、登録 n_sub = 10・tool-call 天井 600 のとき上端は 13V+10 ≤ 600 すなわち V = 45（595）。登録 N_idle = 30 で、規則上 N_idle は 30 以下にしか解決しない。n_sub も右打ち切りで下がるだけなので (n_sub+3) は減り上端は 45 以上にしか動かず、run_limit 行も "raising any that truncate runs which were converging" と上げる方向しか書いていない。よって「すでに範囲の最大」は到達可能などの状態でも偽であり、§7.5 agent steps 行の項目 (2)「where the ladder is annotated as **firing early**, the share of runs it caught」は公表すべき状態を持たない。§2.3 自身が旧形について書いた "no version could reach either annotation and the row registered to publish them had no state to publish" が、書き換え後の形でそのまま再現している。
+
+**処方**: N_idle 側の注記条件を「値を上げられない」ではなく観測可能な量で書く（例: 発火シェアが登録シェアを超え、かつ次版で上げても梯子律速上界が run_limit の余裕を食う場合）か、または上端を run_limit の余裕込みで定義して登録値 30 がその上端に一致するようにし、注記が登録値で発火しうる状態を作る。どちらを採るにせよ、§7.5 項目 (2) が公表しうる状態が本文から1つ以上構成できることを合格条件にする。
+
+**O2S4-02（blocking）N_idle の範囲上端 ↔ run_limit の余裕（400 対 600）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第2段）／L648（§6.4 run_limit 行 (iv)）
+
+§2.3 は上端を「梯子律速上界が tool-call 天井に収まる最大値」と書き、run_limit 行は 600 を「梯子律速の形を1.5倍で覆う」値として登録している。run_limit (iv): "600 covers the ladder-paced shape by half again, and that margin is what both the unbounded runs and the post-exhaustion stretch are given — the stretch is not separately bounded and cannot be, which is what makes it a margin rather than a term"。§2.3 の字面どおりなら上端は N_idle = 45（13·45+10 = 595 ≤ 600）で、その値では余裕が5コールとなり、run_limit 行が C0・C1・Comprehension の無束縛 run と梯子枯渇後の区間に与えると登録した余裕が消える。余裕を保つ読み（13V+10 ≤ 400）なら上端は N_idle = 30 で、これは登録値そのものなので注記は登録値で発火しうる。本文は両方の読みを支持し、両者は「本版が注記を出すか否か」という観測可能な帰結で食い違う。
+
+**処方**: §2.3 の上端を run_limit 行が登録した余裕を明示的に含む形（梯子律速上界 ≤ 天井 ÷ 1.5、または「余裕を残す最大値」）で書き直し、run_limit 行の (iv) と同じ算術を1箇所だけ持たせる。登録値での上端一致（45 か 30 か）を本文から一意に再導出できることを合格条件にする。
+
+**O2S4-03（blocking）「各トリガが実際に発火した run のシェア」（N_stall・N_idle）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第2段）／L182（§2.2 `hint.given` 行）／L793（§7.5 agent steps 行 項目 (3)）
+
+fallback が読む信号を §2.3 は "What the pilot does observe is the other side of it — the share of runs each trigger actually fired on — and that is what these branches read." と書くが、トレース・スキーマにトリガ同定の欄が無い。`hint.given` の payload は L182 の表で "ladder_step, kind" のみ、その kind は梯子の段（1→2→3）に一意に決まる内容であり、§2.3 自身が L203 で "which hint is injected therefore carries no information" と書いている。§42.7 はスキーマ版を `aoi-trace/0.6` のまま据え置いたと宣言しているので、欄は追加されていない。トレース再生で条件を再計算しようにも、緑距離条件と idle 条件が同一検出点で同時に成立する場合の帰属規則がどこにも無く、「各トリガのシェア」は一意に定まらない。§7.5 項目 (3) は §2.4 の再導出保証に対して裏づけの無い公表義務になる。
+
+**処方**: `hint.given` の payload にどのトリガが検出したかの欄を追加し（スキーマ版の扱いを §2.1 の基準に照らして決める）、同時成立時の帰属規則を §2.3 に登録する。欄を増やさないなら、§2.3 に「トレースからの再計算手順」と同時成立の tie-break を明記し、§2.4 の公表集合から再導出できることを示す。
+
+**O2S4-04（blocking）登録中断シェア 10%（N_stall 行が登録、3規則が読む）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第2段）／L611（§6.4 N_stall 行）
+
+N_stall 行は定数を「無介助で緑に達した run のうち中断されたであろう割合」として登録している: "N_stall is the smallest value at which at most **the registered interruption share — 10%** ... of pilot runs that eventually reach green unaided would have been interrupted"。ところが §2.3 の fallback は同じ定数を別母集団に当てる: "Where that share exceeds the registered interruption share, the version records the trigger as **binding** and the registered value stands" ——ここでの share は「トリガが生きている全 run のうち実際に発火した run のシェア」（母集団は "the runs this section's firing rules leave the trigger live in"）。前者は「収束中の run をどれだけ邪魔してよいか」、後者は「梯子が何割の run に発火したか」で意味が違い、正常に働く梯子なら C2/C3 の困難セルで後者は容易に10%を超える。結果 binding 記録はほぼ全版で立ち、回N が撃った「決して発火しない」の鏡像として「常に発火する」規則になっている。
+
+**処方**: fallback 側の閾値を別の登録値として立てる（例: 発火シェアの許容上限を §6.4 に新規登録し、その (iv) に到達性算術を書く）か、fallback の母集団を判定規則と同じ「無介助で緑／初回提出に達した run」に揃える。どちらでも、閾値の意味と母集団を1つの行が対で登録することを条件にする。
+
+**O2S4-05（blocking）N_stall・N_idle の解決値（判定規則 対 fallback）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第2段）
+
+判定規則は「登録シェアを満たす最小値」を返し、右打ち切りゆえ登録値以下を返す（"the rule can confirm the value or lower it but can never raise it"）。一方 fallback は "the version records the trigger as **binding** and the registered value stands" と書く。両者は同時に成立しうる——判定規則の母集団（無介助緑到達 run）で最小値が登録値より小さく、かつ生存 run 中の発火シェアが登録シェアを超える場合——が、そのとき本版の N_stall／N_idle が「判定規則の返した小さい値」なのか「据え置かれた登録値」なのかを決める文が無い。§7.5 項目 (3) が公表する binding 記録は、公表される値そのものと矛盾しうる。
+
+**処方**: fallback の "the registered value stands" が判定規則の解決値を上書きするのか、binding は注記だけで値は判定規則が決めるのかを §2.3 に明記し、両者が同時成立する入力を1つ本文から構成できることを合格条件にする。
+
+**O2S4-06（important）対の制約 N_stall ≤ n_sub − 1 と切り下げ再検査**
+
+*位置*: AOI-spec-0.6.md L201（§2.3 第3段）／L199（第3分岐）／L649（§6.4 n_sub 行）
+
+§2.3 は "a re-derivation that lowers n_sub can leave the registered N_stall above it — the range is re-fixed, the value in it was chosen against the old one. Where that happens, **N_stall is lowered to n_sub − 1 and re-checked against the criterion**" と書くが、登録された順序が n_sub を先に解決するため、この状態は到達しない。順序 "n_sub, then N_stall, then N_idle ... then run_limit" の下で N_stall は更新後の 1…n_sub−1 の中から選ばれるので制約は自動的に満たされる。登録 N_stall が生き残る唯一の状態は第3分岐（k = 0）だが、N_stall と n_sub の母集団は §2.3 自身の言葉で同一（"none reaching green for N_stall and n_sub"）なので、k = 0 なら n_sub も登録値 10 に据え置かれ、N_stall = 3 ≤ 9 で制約は破れない。第4分岐（n_sub が下限未満を返す）でも n_sub は登録値に戻る。したがって切り下げ規則は死んだ規則であり、しかも唯一「登録 N_stall が残る」k = 0 の状態では、規定された "re-checked against the criterion" は母集団が空で実行できない。§42 判断10 の「順序だけでは取り残しを防げない（n_sub を先に解決することがまさに取り残しを確定させる）」は逆で、n_sub を先に解決することが取り残しを消している。
+
+**処方**: 到達する入力を1つ本文から構成できるかを検査し、構成できないなら制約と切り下げを撤回して「順序が制約を含意する」ことを1文で書く。残すなら、k = 0 のときの切り下げ後の再検査が何を読むのかを登録する。
+
+**O2S4-07（important）run_limit（第4項としての解決規則）**
+
+*位置*: AOI-spec-0.6.md L201（§2.3 第3段）／L648（§6.4 run_limit 行）
+
+§2.3 は循環の切り方を "then run_limit re-derived from the resolved N_idle and n_sub: the cycle is cut by resolving N_idle against the ceiling as registered and re-deriving the ceiling afterwards, which is what §6.4's run_limit row already does at Stage 4" と書くが、run_limit 行が登録する規則は別物である: "Stage 4 re-derives all three from the pilot's observed distributions, raising any that truncate runs which were converging." 前者は N_idle と n_sub の関数、後者はパイロットの打ち切り観測。両者は同じ値を返さない（(n_sub+3)·N_idle + n_sub は約400、登録値は600）。しかも run_limit を実際に拘束するのは梯子が発火しない C0・C1・Comprehension の run と梯子枯渇後の区間で、これらは N_idle の関数ではない——行自身が "run_limit is the only ceiling those runs have" と書いている。したがってパイロットが N_idle と無関係な理由で天井を上げると N_idle の範囲上端が動き、切ったはずの循環が再び開く。
+
+**処方**: run_limit の再導出規則を1箇所（行の (ii)/(iv)）に統一し、§2.3 は順序上の位置だけを名指す。天井が N_idle と独立に動きうることを認めたうえで、そのとき N_idle を再解決するのか据え置くのかを §2.3 に登録する。
+
+**O2S4-08（important）run_limit の3天井（60分／2,000,000トークン／600 tool call）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第2段）／L648（§6.4 run_limit 行 値欄）
+
+§2.3 は N_idle の範囲上端を "stays inside that row's tool-call ceiling" と tool-call 天井だけに対して定義しているが、run_limit の登録値は "**60 minutes wall-clock / 2,000,000 newly supplied-or-generated tokens / 600 tool calls per run**, whichever binds first" である。3天井は現行では 600 コール × 約3,300トークン／コールと現行レイテンシで整合しているが、次版が3つを独立に再導出すれば（例えば tool call だけ上げれば）、§2.3 の範囲上端は先に拘束する天井ではない天井に対して計算されることになり、上端の N_idle でトークンまたは wall-clock により abort する run が出る。
+
+**処方**: §2.3 の上端を「run_limit の3天井のうち最初に拘束するもの」に対して書くか、run_limit 行に「3天井は常に同一のコール数形状に対して同時に再導出される」を登録して §2.3 が tool-call 天井を代表として読める根拠を作る。
+
+**O2S4-09（important）§2.3 の較正注記（§7.6 の版間条件）**
+
+*位置*: AOI-spec-0.6.md L830（§7.6 across-versions バレット）
+
+§7.6 が撤回済みの分岐条件をそのまま保持している: "§2.3's two calibration annotations change when the ladder fires — the submission-based trigger annotated unreliable leaves it firing on N_idle alone, and the early-fire annotation records that no value below run_limit's ceiling met the rule"。後半は §2.3 が "The earlier form fired the first branch on 'no value below n_sub satisfies it' and the second on 'no value below run_limit's ceiling satisfies it', and the censoring above makes both unreachable" として置き換えた条件の逐語である。加えて "two calibration annotations" は §7.5 agent steps 行から削除された数の明言（"this row said 'the two calibration annotations' while four further quantities were being declared into it"）と食い違い、§7.6 が条件をかける "the same annotation state" が2量なのか6量なのかを本文から決められない。さらに §0.4 の「参照は定義を再記しない」に照らせば、この文は §2.3 の分岐内容の再記そのものである。
+
+**処方**: §7.6 の当該文を §2.3 と §7.5 agent steps 行を名指す参照に縮約し、条件対象を「§7.5 agent steps 行が公表する較正記録」と行名で書く。数の明言は落とす。
+
+**O2S4-10（important）n_sub の binding-cap fallback（分岐の所有）**
+
+*位置*: AOI-spec-0.6.md L649（§6.4 n_sub 行）／L199（§2.3 第2段）／L790・L793（§7.5 の2行）
+
+§2.3 は "**What happens when a trigger cannot be calibrated is this section's branch and not the registry's, and it was previously written only in §6.4.**" と宣言し、N_stall と N_idle の fallback を引き取ったが、n_sub の同型の fallback は行に残っている: "**What the pilot can observe instead is registered here as the signal the fallback fires on**: the share of unaided runs the submission cap ended without a green verdict ... Where that share exceeds the same registered interruption share, the version records n_sub as a binding cap and the registered value stands for it"。§0.4 は「A row that explains what happens ... has taken over a consuming section's rule, and the two will drift」と書いており、いま同じ形の規則が2箇所に住み、公表先も §7.5 の別々の行（agent steps 行 対 submission and green rates 行）に分かれている。§2.3 の第3・第4分岐は n_sub を明示的に統べているので、fallback だけが行に残る根拠が本文に無い。
+
+**処方**: n_sub の binding-cap fallback も §2.3 に移し（第5の較正分岐として）、行には信号の名前と公表先だけを残す。公表先を2行に分ける理由は §7.5 側の1文で保持する。
+
+**O2S4-11（important）k（判定規則が解決される母集団の大きさ）**
+
+*位置*: AOI-spec-0.6.md L201（§2.3 第3段 末尾）
+
+小 k の開示文が算術的に逆向きである: "the criterion resolves the registered share to 1/k over a population of k pilot runs, so at small k every candidate satisfies 'at most' the share for want of a run to interrupt, and the value the rule returns says more about k than about the framework"。登録シェアが10%のとき、k 個の母集団で「多くとも10%」が許すのは ⌊0.1k⌋ 件であり、k < 10 では0件——すなわち小 k は基準を緩めるのではなく厳しくし、返る値は最小候補側ではなく登録値側へ押し上げられる。真に空虚なのは k = 0 のみで、それは既に第3分岐が扱っている。この文は「k に閾値を置かず開示で済ませる」という判断の根拠文であり、根拠が逆を向いている。
+
+**処方**: 開示文を「小 k では許容件数が0に切り下がり基準が厳しくなる」向きに書き直し、それでも k を公表する理由（返る値の分解能が 1/k）を残す。k = 0 の空虚性は第3分岐の記述にのみ残す。
+
+**O2S4-12（important）n_sub → N_idle の範囲（§0.4 registry-value list）**
+
+*位置*: AOI-spec-0.6.md L72（§0.4 registry-value list）／L199（§2.3 第2段）
+
+§2.3 が N_idle の範囲上端を「梯子律速上界 (n_sub + 3) × N_idle + n_sub が天井に収まる最大値」と書いたことで、n_sub は N_idle の範囲を動かす量になった。しかし §0.4 の checklist は n_sub の消費先を "**n_sub** moves the Steps-to-Green knots, §7.6's cross-version condition on that view, **N_stall's search range and run_limit's own (iv)** — the row itself names all four and this entry had carried two" と4つに閉じ、N_idle の項も "**N_idle** moves **run_limit's (iv)**" だけである。本回が新設した依存が、まさにその依存を辿るために存在する checklist に載っていない。
+
+**処方**: registry-value list の n_sub 項に「§2.3 が登録する N_idle の範囲上端」を、N_idle 項に「§2.3 の早期発火注記の条件」を追加する。
+
+**O2S4-13（important）N_idle の対の制約（切り下げの非対称）**
+
+*位置*: AOI-spec-0.6.md L201（§2.3 第3段）
+
+§2.3 は "The order fixes each range before the value in it is chosen; it does not by itself keep an already-registered value inside a range that moves, and the constraint that does is registered here with it." と書いて N_stall ≤ n_sub − 1 だけを対の制約として登録した。しかし動く範囲は2つある——N_stall の範囲（n_sub の関数）と N_idle の範囲（n_sub と run_limit の関数）。n_sub を次版で引き上げる改訂（§2.3 が "raising it takes a pilot run at a raised value and is a revision candidate for the next version" として明示的に認めている経路）を通ると、(n_sub+3) が増えて N_idle の範囲上端が下がり、登録 N_idle がその外に出うるが、N_stall にあるような切り下げ規則が N_idle には無い。
+
+**処方**: N_idle についても対の制約（登録 N_idle ≤ 梯子律速上界が天井に収まる最大値）と、破れたときの切り下げ・再検査を §2.3 に登録するか、n_sub の引き上げが N_idle の再解決を強制することを明記する。
+
+**O2S4-14（important）提出ベーストリガの無効化（unreliable 注記の帰結）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第2段）／L197（§2.3 第1段）
+
+注記の帰結が "the submission-based trigger is annotated **unreliable** and **the ladder fires on the N_idle trigger alone**" と書かれているが、§2.3 は同じ節の第1段で2トリガを持つ理由をこう書いている: "The second trigger exists because the first reads a harness event the agent must choose to produce: with only the submission-based trigger, never submitting would suppress the ladder forever"。その鏡像が塞がれていない——N_idle 単独になると、提出は §2.3 が両トリガの counter をリセットする行為なので、進捗の無い agent が N_idle 未満の間隔で提出を挟めば無介助フェーズを最大で n_sub 倍（登録値で約10倍、約290 agent step）に伸ばせる。緑に達しない run では Steps to Green は cap 固定（§2.2 "Steps to Green at its cap"）なので追加提出は無料であり、伸びた無介助フェーズは R1 が判定される窓（§5.2-R）と A の非完了計上（§5.2-A）を直接動かす。
+
+**処方**: unreliable 注記の帰結を「提出リセットも同時に無効化する」か「N_idle を単独運用に合わせて再解決する」形に改め、価格（伸びる無介助フェーズの上限と R1・A への影響）を点数で書く。§13-9 の残存経路一覧にも載せる。
+
+**O2S4-15（minor）§7.5 agent steps 行の6量（項目 (2) と (3) の重複）**
+
+*位置*: AOI-spec-0.6.md L793（§7.5 agent steps and unhinted phase 行）
+
+6量の列挙のうち、N_idle について同じ数が2度宣言されている: "**(2)** where the ladder is annotated as **firing early**, the share of runs it caught; **(3)** for each of the two triggers, **the share of runs it fired on** and whether the version recorded it as **binding**"。(2) の「捕まえた run のシェア」は (3) の N_idle 側「発火した run のシェア」そのもので、注記が出ている版に限った同一量である。数の明言（"two"）を撤回して6量を列挙した本回の処置が、独立でない量を1つ数えている。
+
+**処方**: (2) を注記の有無だけにし、シェアは (3) に一本化する（あるいは (2) を「(3) の N_idle シェアを注記と併せて読む」という参照にする）。列挙は5量になるので、行の本文の数と揃える。
+
+**O2S4-16（minor）k（3規則の母集団）**
+
+*位置*: AOI-spec-0.6.md L199（§2.3 第3分岐）／L793（§7.5 項目 (4)(5)）
+
+§2.3 は第3分岐を "none reaching green for N_stall and n_sub, none reaching a first submission for N_idle" と書いており、N_stall と n_sub の母集団は文言どおり同一である（両行の (iv) も "reach green unaided" で一致）。さらに緑到達には提出が必要なので N_stall の母集団は N_idle の母集団の部分集合であり、k_N_idle = 0 ⟹ k_N_stall = k_n_sub = 0 が構成上成り立つ。ところが §2.3 の "naming which of the three rows the state was reached for" と §7.5 項目 (5) "**the k each of the three criteria was resolved on**" は3値を独立に扱う形で書かれており、読者は公表された三つ組の不整合（例: k_N_stall ≠ k_n_sub）が誤りなのか正常なのかを本文から判定できない。
+
+**処方**: §2.3 に「N_stall と n_sub の母集団は同一であり k は同じ値、N_idle の母集団はその上位集合」を1文で登録し、§7.5 の項目 (4)(5) をその含意（到達しうる組み合わせは3通り）に合わせて書く。
+
+**O2S4-17（minor）N_stall・N_idle の (ii)（fallback の標本）**
+
+*位置*: AOI-spec-0.6.md L611・L612（§6.4 N_stall 行・N_idle 行 較正欄）
+
+§0.4 は (ii) を "how the value is arrived at and what sample or data source decides it" と定義するが、両行の較正欄は判定規則の標本しか書いていない——N_stall は "Stage 4 single-FW pilot, on the observed distribution of consecutive non-shrinking submissions among runs that reach green unaided"、N_idle は "on the observed distribution of agent steps to first submission"。本回が新設した fallback が読む標本（トリガが生きている run 全体での発火シェア）は、どちらの行の (ii) にも、また §6.4 のどの欄にも標本として登録されていない。判定規則と fallback が別母集団を読む以上、後者は独立した data source である。
+
+**処方**: 両行の (ii) に fallback の標本（"the runs §2.3's firing rules leave this trigger live in"）を第2の data source として並記し、§2.3 は規則だけを持つ形に揃える。
+
+**O2S4-18（minor）N_idle の判定規則の区間スコープ**
+
+*位置*: AOI-spec-0.6.md L612（§6.4 N_idle 行）／L199（§2.3 第2段）／L197（§2.3 第1段）
+
+判定規則は初回提出までの区間だけを読む: "the smallest value at which at most the interruption share the N_stall row registers of pilot runs reaching a first submission unaided would have been interrupted **before it**"（較正欄も "the observed distribution of agent steps to first submission"）。しかしトリガ自体は run の全区間で生きており、§2.3 は "An injection resets both triggers' counters ... a run can therefore spend N_idle steps after each of its injections as well as after each of its submissions" と書く。そして fallback が読む観測（発火した run のシェア）は全区間にわたる。同じ値が「初回提出前の区間」で較正され「全区間」で判定されるという食い違いが、どちらの側にも明記されていない。
+
+**処方**: 判定規則の母集団を全リセット区間に広げるか、初回区間に限る理由（初回区間が最も長く律速する等）を N_idle 行の (ii) に書き、fallback の観測も同じ区間に揃える。
+
+**O2S4-19（minor）範囲違反時の処置（N_stall 対 n_sub）**
+
+*位置*: AOI-spec-0.6.md L201（切り下げ）／L199（第4分岐）／L649（§6.4 n_sub 行 下限）
+
+同型の状態——「解決値が登録範囲の外に出る」——を §2.3 が2つの逆向きの処置で扱っている。N_stall は境界へ切り下げ: "**N_stall is lowered to n_sub − 1 and re-checked against the criterion**"。n_sub は登録値へ戻す: "where the criterion resolves and returns a value below the lower bound that row registers, **the registered value stands and the version records that it was not re-derived**"。使い分けの根拠が書かれていない。加えて n_sub 行側の文言 "**n_sub is therefore never lowered below 2**" は境界へのクランプ（=2）と読めるのに対し §2.3 の分岐は登録値（=10）を返すので、同じ入力に対して本文が2つの値を支持する。
+
+**処方**: 2分岐の処置を揃えるか、揃えない根拠（下限は構造的制約なので情報を捨てる／上限は範囲の再固定なので境界を採る、等）を §2.3 に1文で登録し、n_sub 行の "never lowered below 2" を §2.3 の分岐と同じ帰結を述べる言い方に直す。
+
+**O2S4-20（minor）梯子枯渇後の発火（fallback の観測の欠落）**
+
+*位置*: AOI-spec-0.6.md L197（§2.3 第1段 末尾）／L199（§2.3 第2段）
+
+§2.3 は "**After the third step the ladder is exhausted, and a further no-progress detection injects nothing**: the run continues to run_limit" と書く。注入が無ければ `hint.given` も出ず、§2.2 の第2種チェックポイント（"one at every `hint.given`"）も生じないので、枯渇後の検出はトレースに痕跡を残さない。fallback が読む「トリガが発火した run のシェア」は run 単位なので初回発火は捕まえるが、トリガ別のシェア（§7.5 項目 (3)）は枯渇後に別トリガが初めて発火する run を落とし、系統的に過小になる。
+
+**処方**: 枯渇後の検出も `hint.given` 相当の記録（注入なしの検出イベント、または `run.end` 側の集計欄）として残すか、§2.3 に「トリガ別シェアは第3段までの発火に限る」と読み方を明記して過小の向きを開示する。
+
+#### 43.6.15 new-structure 5（位置参照規則の正規表現化と射程拡大、§8.2 item 7）（O2S5-01〜O2S5-28）
+
+**O2S5-01（blocking）§0.4 位置参照規則の正規表現 — 選択肢1の実行結果（全文28件）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4）
+
+規則を書いた段落自身が四つのチェックリストを位置で名指しており、しかも向きが逆である。逐語: 「Read without that boundary the generator has none: every dependency **the four checklists above** record is a relation a revision can break, so every row whose value another row's arithmetic reads would owe a (iii) and the property would return no silence at all.」 四つのリストは L66/68/70/72 にあり L60 より**下**にある。選択肢1（`lists\s+above`）はこれを確実に捕捉するが、§42.4 は28件を「生きた行参照3件…残りは表への参照・撤回引用・数え上げ」と分類してこれを取りこぼした。§42.5-2 が「規則を広げたら、まず規則を書いた節に当てる」を教訓化した直後に、同じ節の同じ段落で違反が残存している。
+
+**処方**: 「the four checklists above」を「the reweighting, allocation, task-matrix and registry-value lists」に置換する（4リストには §42 が既に名前を与えている）。あわせて §42.4 の選択肢1の判定「残りは表への参照・撤回引用・数え上げ」を再判定する。
+
+**O2S5-02（blocking）§8.2 report-composition item — 自身が登録する義務への違反**
+
+*位置*: AOI-spec-0.6.md L862（§8.2 item 7）
+
+二つの義務を登録している当の項目が、自分が属するリストの項目を位置で指している。逐語: 「**This item is here because the sections that say "reports state" had no place in this list to state it in**: a report composed of **the six items above** satisfies each of those obligations nowhere」。項目は (1)…(6) と番号が振られているので名指し可能であり、選択肢1（`items\s+above`）が捕捉する。§0.4 の射程「the items of every list」に真正面から該当する。
+
+**処方**: 「the six items above」→「items (1) through (6)」。§8.2 が §0.4 と同じ二義務を掲げる項目である以上、ここは最優先で直す。
+
+**O2S5-03（blocking）§7.6 バレット規則と §0.4 射程の整合（設問6）**
+
+*位置*: AOI-spec-0.6.md L819・L820・L825・L830（§7.6）、L60（§0.4）
+
+§7.6 の規則は**序数のみ**を禁じる: 「**the bullets of this list are referred to by the value they qualify and never by an ordinal** … and the rule covers references from other sections as much as references from inside the list」。一方 §0.4 の射程は「the members of an enumeration **another section owns**」と所有者で限定する。この二つの隙間に、§7.6 自身のバレットを above/below で指す生きた参照が4件落ちている: 「the **bullets below** declare all three」(L819)、「it runs in the opposite direction from **the one above**」(L820)、「This is narrower than **the F / B population exception above**」(L825)、「stating it only in **the bullet above** would have left this list contradicting it」(L830)。序数でないので §7.6 の規則にかからず、自節の列挙なので §0.4 の第3肢にもかからない。
+
+**処方**: §7.6 の規則を「never by an ordinal」から「never by its position（序数・above/below・the one above を含む）」に広げ、§0.4 の第3肢の「another section owns」を削るか「every enumeration, whether or not another section owns it」に改める。4件を値の名前（F / B population exception など）に置換する。
+
+**O2S5-04（blocking）§0.4 が登録する (iv) の三形式 — 他節からの序数参照4件**
+
+*位置*: AOI-spec-0.6.md L611・L612・L634・L646（§6.4）、L60（§0.4）
+
+§0.4 は (iv) を「in one of three forms」と列挙するが三形式に名前を与えず、§6.4 の行がそれを序数で指している。逐語: 「**(iv) The form is the third one §0.4 registers, and this row had carried neither half of it.**」(L611)、同文が L612 にも、「which is **the second (iv) form**, a statement of what could put the value out of reach」(L634)、「What **the second form** has to state for a floor on a catalog size」(L646)。§0.4 自身も「**The third form is n_sub's**, and N_stall's and N_idle's with it」と書く。これは規則が名指しで挙げた被害例——「§7.1, §7.3 and §8.1 each identified a member of another section's enumeration by its ordinal」——と同型で、しかも4件とも正規表現の**どの選択肢にも一致しない**（後述の2件の理由による）。
+
+**処方**: §0.4 の三形式に名前を与える（例: threshold-reachability form / out-of-reach form / share-resolution form）。§6.4 の4箇所をその名前に置換する。§42.4 の「(iii) 帰属」と同じ書き出し検算を (iv) の形式帰属にも当てる。
+
+**O2S5-05（blocking）§0.4 選択肢3の `[^.]{0,30}` — 節番号の「.」で必ず止まる構造欠陥**
+
+*位置*: AOI-spec-0.6.md L62（正規表現）、L610・L611・L612・L643（実例）
+
+選択肢3は `\b(first|…|lowest)\b[^.]{0,30}?\b(rows?|…)\b` で、序数と名詞の間に**ピリオドを許さない**。ところが本仕様の相互参照は `§7.2` `§0.4` `§2.2` の形で必ずピリオドを含むので、規則が最も狙っていた「他節の列挙の要素を序数で指す」形は、節番号が間に入った瞬間に原理的に一致不能になる。生きた実例: 「the same correction the n_D and n_T rows take, and **the third of the three floors §7.2 states one principle for**」(L643)、「**naming the first three of the list §2.2 gives** and §7.6 conditions on」(L610)、上掲 L611/L612 の「the third one §0.4 registers」。
+
+**処方**: 文字クラスを `[^.]` から `(?:[^.]|\.(?=\d))` などに置き換えるか、`[^。]`相当の「文末ピリオド」だけを除外する形に改める。改訂は §0.4 と §8.2 の両ブロックに同時に当てる。
+
+**O2S5-06（blocking）§0.4 正規表現の名詞リスト — 位置参照の対象語の網羅性**
+
+*位置*: AOI-spec-0.6.md L62（両選択肢の名詞リスト）、L789・L906・L162 ほか
+
+名詞リストは `rows|bands|bullets|items|lists|tables|exceptions|states|procedures|columns` の10語だが、本文が実際に位置で指している対象語はこれを大きく超える: branch, condition, form, floor, view, entry, clause, paragraph, sentence, criterion, figure, test, reading, case, component, consumer, cause, placement, quantity。生きた実例（他節の列挙の要素・射程内）: 「— **or on P_L1\* where §7.3's second branch substitutes it, and not published at all where its third branch fires** (§7.3). The row named **the first branch** alone」(L789)、「so the conjunction failed on its **second condition**」(L906)。いずれも選択肢3・選択肢1のどちらにも一致しない。
+
+**処方**: 名詞リストに少なくとも branch(es)/condition(s)/form(s)/floor(s)/view(s)/entry(entries)/clause(s)/criterion(criteria)/test(s)/case(s)/component(s)/cause(s) を加える。加えたら §0.4 が登録した第1義務（射程を広げる改訂は同じ編集で式を広げる）の逆向き——式を広げたら射程文も同時に改める——も登録する。
+
+**O2S5-07（blocking）代名詞型・裸の数量型の位置参照 — 全選択肢が不一致**
+
+*位置*: AOI-spec-0.6.md L760・L508・L935・L830
+
+名詞を伴わない位置参照が4件生きているが、選択肢1は名詞直後の above/below を要求し、選択肢3は序数＋名詞を要求するため、いずれにも一致しない。逐語: 「That admits **the seven above** — including the blinded double judgment that settles I's runtime route」(L760)、「it invalidates observation of that stage while leaving **the ones below** it intact」(L508)、「The freeze-time build check **adds a third placement to the two above**」(L935)、「**The fourth listed view** is Steps to Green」(L830)。
+
+**処方**: 選択肢に `\b(the (one|ones)|two|three|four|five|six|seven|eight|nine|ten)\s+(above|below)\b` と `\b(first|second|…|tenth|last)\s+listed\b` を追加し、4件を名指しに置換する。
+
+**O2S5-08（blocking）規則自身が挙げる4例のうち1例が式に一致しない**
+
+*位置*: AOI-spec-0.6.md L60（例示）と L62（式）
+
+規則が禁止形として引用する例は「"The row above", "the row below", "the rows below", **"two below"**, "the fiftieth row", "the top band" and "§7.6's fifth exception"」の7つだが、このうち **"two below"** は選択肢1（名詞が必要）にも選択肢3（序数語リストに two が無い）にも選択肢4にも一致しない。式が同じ段落の自分の例に落第している。
+
+**処方**: 基数語（two/three/…）＋above/below を選択肢に追加する。加えて「登録した式は、規則が挙げる全例を返すこと」を第3の義務として登録する——これは §41.7-1 の検算要求（性質を書いたら全対象に当てて書き出す）を式に当てた形である。
+
+**O2S5-09（blocking）序数語リストの穴 — eleventh〜nineteenth と非10の倍数の序数**
+
+*位置*: AOI-spec-0.6.md L62
+
+選択肢3の序数は first〜tenth のみ、選択肢4は `\b(twentieth|thirtieth|fortieth|fiftieth)\b` のみ。eleventh〜nineteenth、および twenty-first 以降の非10の倍数（例 "the thirty-fourth row"）はどの選択肢にも一致しない。§6.4 は50データ行、§7.5 は34データ行を持ち、これらの序数はまさに書かれうる範囲である。選択肢4が飛び飛びの4語だけを持つのは、過去に修正した実例（"the fiftieth row"）を literal で拾っただけで、literal リストを正規表現に置き換えた本回の趣旨（「a list of literals is what let the plural of "row above" through one sweep」）に反する。
+
+**処方**: 選択肢4を `\b(eleven|twelf|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twent|thirt|fort|fift|sixt|sevent|eight|ninet)(th|ieth|ie(th)?)\b` 相当の生成的な形に置き換えるか、選択肢3の序数群に同じ生成規則を組み込む。
+
+**O2S5-10（blocking）第2義務（掃引の主張は選択肢別に件数を述べる）の履行**
+
+*位置*: AOI-spec-0.6.md L64（義務登録）、L60（違反文）
+
+義務は「**a sentence in this document claiming a sweep states which alternatives were run and what each returned, rather than a single total** — a total cannot distinguish an alternative that found nothing from one that was never run」と登録されている。しかし仕様本文には選択肢別の件数がどこにも書かれていない（§42.4 の表は監査記録にあり仕様には無い）。しかも §0.4 自身の掃引主張は単一の総数のままである。逐語: 「the correction notes still standing account for about **sixteen references across ten rows and sentences**, three of them inside text written to correct an earlier instance」。義務を登録した段落の一つ上の段落が、その義務に違反している。
+
+**処方**: §0.4 に選択肢別の実行表（4行、実行の有無と件数）を本文として置く。置かないなら義務の対象を「監査記録に書く」と明記して仕様本文の主張を義務から外す。現状は「登録したが自分で履行していない」で、§42.6-1 の教訓（規則を広げたらまず自節に当てる）の第2段が未実施である。
+
+**O2S5-11（blocking）§8.2 の第2義務の履行 — 登録した段落自身が単一総数で述べる**
+
+*位置*: AOI-spec-0.6.md L866（§8.2）
+
+§8.2 は「**and a revision claiming this sweep states which alternatives it ran and what each returned rather than a single total.**」を登録した直後の同じ文で、単一総数を述べている。逐語: 「The three literals it replaces — "reports state", "the report says so", "every report carries" — **passed over eight obligations in this document**, including one written as "reports say so" in §7.6」。選択肢別の内訳も、置換後の式の実行件数（実測 **28件**）も本文に無い。
+
+**処方**: §8.2 に式の実行件数を書く。旧3リテラルの取りこぼし8件も、リテラル別（"reports state" が何件、"the report says so" が何件…）に分解する。
+
+**O2S5-12（blocking）§8.2 の式が構造的に届かない報告義務 — 受動態公表義務 246件**
+
+*位置*: AOI-spec-0.6.md 全文（`(is|are) (published|stated|reported|disclosed)` で246件）
+
+§8.2 の式は `\breports?\b` を必須とするため、"report" の語を使わない公表義務に一切届かない。実測: `\b(is|are|be|must be|shall be)\s+(published|disclosed|stated|declared|reported)\b` は246件を返す。うち §42 が本回新設したものが少なくとも1件ある。逐語: 「and **the achieved unaided share is published with criterion (ii)'s observation counts** (§5.2-R)」(L633)——N48 で登録された公表義務であり、§8.2 の14項目のどれにも入っていない。また `\breports?\b` は "reported"・"reporting" に一致しない（`s?` のみ）。
+
+**処方**: §8.2 の式を `\b(report|reports|reported|reporting|published|publishes|discloses?|disclosed)\b` を核にした形に広げるか、第2の選択肢として受動態公表形を登録する。広げたうえで再実行し、14項目の全数性を判定し直す。現状の「14項目は全数」は、届かない形で書かれた義務を数えていない。
+
+**O2S5-13（important）選択肢4の実行件数 — 6件（うち4件は式自身の登録行）**
+
+*位置*: AOI-spec-0.6.md L60（2件）・L62（4件）
+
+選択肢4は名詞との近接を要求しないので、登録ブロックそのもの——「`\b(twentieth|thirtieth|fortieth|fiftieth)\b`」——に4件一致する。全文実行の実測は **6件**で、§42.4 の表が書いた「件数 2」は再現しない。式が自分自身を掃引結果に混ぜ込む構造になっており、掃引を再実行した者は記録と一致しない数を得る。
+
+**処方**: 選択肢4にも名詞近接条件を付けるか（`\b(twentieth|…)\b[^.]{0,30}?\b(rows?|…)\b`）、掃引の対象から登録ブロック行を除く旨を §0.4 に明記する。いずれにせよ §42.4 の「2」を実測値に訂正する。
+
+**O2S5-14（important）§8.2 の式の選択肢数 — 義務が空回りする**
+
+*位置*: AOI-spec-0.6.md L864・L866
+
+§8.2 が登録する式は単一の正規表現「`\breports?\b[^.]{0,40}?\b(state|states|say|says|carry|carries|give|gives|publish|publishes)\b`」であり、§0.4 のような選択肢の並置を持たない。したがって「which alternatives it ran」は指すものが無く、義務は §0.4 から文面だけ複写されて空回りしている。§0.4 側も、登録ブロックが em ダッシュで4式を並べるだけで「4選択肢である」「各選択肢の名前」を本文で宣言していないため、「which alternatives were run」を述べようにも呼称が無い。
+
+**処方**: §0.4 のブロックに選択肢の番号か名前を付す（例: A1 名詞＋方向語 / A2 rather-than 形 / A3 序数＋名詞 / A4 十位序数）。§8.2 側は「単一式なので選択肢は1つ」と明記するか、動詞群を選択肢に分解して同じ形式にする。
+
+**O2S5-15（important）射程文と正規表現のスコープ不一致（第1義務の逆方向）**
+
+*位置*: AOI-spec-0.6.md L60（射程文）・L62（式）
+
+射程文は3クラスしか掲げない: 「**The rule applies to the rows of every table, the items of every list, and the members of an enumeration another section owns**」。しかし式は10の名詞クラス（rows/bands/bullets/items/lists/tables/exceptions/states/procedures/columns）に一致する。tables・columns・procedures・states・lists そのものは射程文のどのクラスにも属さない。登録された義務は「A revision that widens the rule's **scope** widens the expression in the same edit」の一方向だけで、式が射程より広い場合の扱いが無いため、選択肢1の28件のうち **12件が「the table above」型**——式は当てるが規則が裁けない形——になっている。
+
+**処方**: 射程文を式に合わせて「the rows and columns of every table, the table itself, the items of every list, the bullets of every bulleted list, and the members of every enumeration」に広げる。あわせて義務を双方向に書く（射程を広げたら式を、式を広げたら射程文を、同じ編集で）。
+
+**O2S5-16（important）射程文第3肢の限定語「another section owns」の到達範囲**
+
+*位置*: AOI-spec-0.6.md L60
+
+「the members of an enumeration **another section owns**」の限定は文法上第3肢にのみ掛かるが、第2肢「the items of every list」は無限定なので、§7.6 のバレットは「別節が所有する列挙の要素」でも「あらゆるリストの項目」でもあり、自節からの参照が規則にかかるか否かが読みで割れる。実際 §42 は自節参照を違反として処理している（§42.5-3 の §5.2-R「the last two」、§42.5-2 の §0.4 自身の4リスト）が、登録された文面はそれを免除する読みを許す。「50行を1件ずつ照合」型の検算が §0.4 の射程については行われていない。
+
+**処方**: 3肢を「whether the enumeration is owned by this section or another」で共通に閉じるか、逆に「an enumeration any section owns」と書き直す。どちらかに決めたうえで、その読みで全文を1回走らせた結果を本文に書く。
+
+**O2S5-17（important）§7.6 による §0.4 規則の記述誤り**
+
+*位置*: AOI-spec-0.6.md L820
+
+§7.6 が §0.4 の規則を狭く言い換えている。逐語: 「a rule that reaches only its own section's text checks the writer's own work and nothing else (**§0.4 registers the same widening for positional references to rows**)」。§0.4 が本回広げたのは rows だけでなく「the rows of every table, the items of every list, and the members of an enumeration another section owns」であり、§7.6 自身のバレット（items/bullets）はこの言い換えでは §0.4 の射程外に読める。参照側が定義側を restate して食い違う、§0.4 が禁じる形そのもの。
+
+**処方**: 「§0.4 registers the same widening」までで止め、内容の再記（"for positional references to rows"）を落とす。
+
+**O2S5-18（important）選択肢1が返す生きた「表を位置で指す」参照 12件**
+
+*位置*: AOI-spec-0.6.md L185・L484(×2)・L517・L523・L525・L570・L674(×2)・L709・L797・L64
+
+§42.4 が「残りは表への参照」として一括で残置した群だが、いずれも表を位置で同定する生きた参照である。逐語: 「**The table above is the nominal allocation.** The marginal weights differ and are tabulated separately below」(L709)、「every entry recorded for each FW × norm is reproduced by running the two conformance tests of **the table above** at sens_min」(L484)、「admissibility per **the unlock table above**」(L523)。とりわけ L674 は自己矛盾している: 「s_R = 100·r·t is the same quantity as **the s_R row of the table above** — **named rather than pointed at**, the s_A row being the other one a bare "the table above" could have reached.」——「pointed at ではなく named した」と書いた同じ節で表を位置で指している。
+
+**処方**: 各表に名前を与える（§3.2 condition table, §5.2-R unlock table, §7.1 nominal allocation table …）か、節番号で参照する。§42.4 の分類「表への参照だから可」を撤回する。
+
+**O2S5-19（important）選択肢1が返す生きた bullet / state / column 参照 4件**
+
+*位置*: AOI-spec-0.6.md L259(×2)・L628・L819
+
+射程文の「A row, a band, a bullet and a state are named」に真正面から反する生きた参照が残る。逐語: 「writing it as one was the same confusion of a full row for the general case **this section corrects two bullets above**」(L259)、「**the per-framework states above** — not-decidable, not-applicable — are the fallback branch's」(L259)、「at the registered p₁ **the column above** is a function of n_trap alone」(L628)、「**the bullets below** declare all three」(L819)。
+
+**処方**: それぞれ名指しに置換する（「the C-mix arm bullet」「the not-decidable and not-applicable states」「the p₁ = 0.25 column」「the R, F/B, gate and non-degeneracy bullets」）。
+
+**O2S5-20（important）§6.4 に新設された「the last two」型の自節列挙参照**
+
+*位置*: AOI-spec-0.6.md L609（§6.4 tokenizer_id 行）
+
+§42.5-3 が §5.2-R の「the last two are the trap coverage row's」を名指しに直した同じバッチで、§6.4 に同型が残っている（または生じている）。逐語: 「**§7.5's unpriced scaffold prose row** publishes **the last two** as separate figures beside K」。直前の列挙の最後2項目を位置で指しており、どの選択肢にも一致しない（名詞が無い）。
+
+**処方**: 「the last two」→ 対象2量の名前（scaffold prose volume と build-consumed documentation volume）。あわせて選択肢に `\b(the (first|last|latter|former)) (two|three|four)\b` を追加する。
+
+**O2S5-21（important）§8.2 の14項目 — 報告義務の全数性（§7.5 の宛先が composition に無い）**
+
+*位置*: AOI-spec-0.6.md L862（§8.2 (1)〜(7)）、L776–L813（§7.5）
+
+§8.2 の報告構成は (1) AOI(τ) curve、(2) AOI-total / AOI-core、(3) radar、(4) R bars、(5) one-line diagnosis、(6) link to traces、(7) comparability statement の7項目だが、**§7.5 の34行の診断表そのものが構成要素として掲げられていない**。ところが item 7 の14小項目の多くと、本文の200件超の公表義務が「is published per FW in **§7.5's … row**」の形で §7.5 を宛先にしている。義務の宛先の表が、報告の構成物として登録されていない。
+
+**処方**: §8.2 の項目に「(8) the §7.5 auxiliary-views table, per FW」を加えるか、item 6 を「a link to the published traces and the auxiliary-view table」に広げる。14小項目の全数性の合格条件は、この上位の欠落を先に閉じないと成立しない。
+
+**O2S5-22（important）§7.6 のリスト順の規範性 — 名指し規則の根拠と矛盾**
+
+*位置*: AOI-spec-0.6.md L819
+
+§7.6 は自分のリストの順序を規範として宣言する。逐語: 「The exceptions differ in kind and in size, and **are listed in descending order below**.」 §0.4 が名指し規則を正当化する根拠は「**Naming a row is also what makes a table's row order editable**, which is the property the K knot inputs row states for itself」であり、順序が意味を持つリストではその根拠が成り立たない。さらにこの文自身が「below」で位置参照している。
+
+**処方**: 降順であることを規範として残すなら、順序が意味を持つ旨を §0.4 の規則の例外として登録する。残さないなら「listed in descending order below」を削るか「the exceptions are ordered by size, largest first」に改める（位置語を落とす）。
+
+**O2S5-23（important）実行件数の再現性 — 選択肢3が §42.4 の61と一致しない**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md L16456（§42.4）、AOI-spec-0.6.md 全文
+
+本監査の実測は選択肢1=28、選択肢2=1、選択肢3=**49**、選択肢4=**6**（合計84）。§42.4 の表は選択肢1=28、選択肢2=1、序数行=61、選択肢4=2 と書く。選択肢1・2は再現するが、序数行の61は「序数 + 行／帯／箇条／項目／表／例外／状態／手続」という**式ではない語での掃引**の件数であり、登録した選択肢3を走らせた数ではない。§0.4 が登録した義務は「which alternatives were run and what each returned」であり、記録の側でも選択肢と実行語が一対一になっていない。
+
+**処方**: §42.4 の序数行を、登録した選択肢3の逐語（`\b(first|…|lowest)\b[^.]{0,30}?\b(rows?|…)\b`）とその実測件数に置き換える。記録と仕様の双方で、掲げた式と走らせた式を同一にする。
+
+**O2S5-24（important）設問3の判定 — §0.4 自身への射程到達**
+
+*位置*: AOI-spec-0.6.md L60・L62・L64・L66–L72
+
+4リストへの序数参照9件（§42.5-2）は解消済みで、`top band`・`lowest`・`second-lowest`・`third-lowest` は §0.4 内の**撤回引用としてのみ**残り、L60 の該当箇所はいずれも引用符付きである（「§8.1's bands were identified as "the lowest", "the second-lowest" and "the third-lowest" in two rows of §6.4」）。ただし改名は完全ではない: (a) L60 の「the four checklists above」が位置参照のまま残り（本回の最重要件）、(b) L60 の「was the tenth in that list」が序数のまま残り、(c) §0.4 が新たに導入した「三つの (iv) 形式」という列挙に名前が与えられず、他節から序数で4回指されている。つまり**リスト名は与えたが、同じ節が同時に導入した別の列挙には規則を当てていない**。
+
+**処方**: §0.4 の改訂は、その節が所有する全列挙（4リスト・3生成子・3形式・免除5行・沈黙6行）を一覧にし、各々に名前があるか／位置で指されていないかを1件ずつ書き出す形にする。生成子だけが (a)(b)(c) を持ち、形式が持たないのは、同一段落内の非対称である。
+
+**O2S5-25（minor）§0.4 内に残る序数による行同定**
+
+*位置*: AOI-spec-0.6.md L60
+
+規則を登録する節が、撤回済みリストの中の行を序数で同定する文を残している。逐語: 「**The rank band boundaries row was the tenth in that list and does not belong either**: its (iv) registers that both caps fall below Supervised's floor」。行名は書かれているので実害は小さいが、選択肢3が拾う形であり（実測: 「tenth in that list」）、§42.5-2 が同節で9件を直した際の取りこぼしである。
+
+**処方**: 「was the tenth in that list」→「was in that list」。位置の情報は何も担っていない。
+
+**O2S5-26（minor）§8.2 item 7 の小項目境界 — 宣言した「14」の機械的可検査性**
+
+*位置*: AOI-spec-0.6.md L862
+
+§8.2 は「**The sub-list inside this item runs to fourteen entries and each names the obligation it discharges rather than counting the sections that impose them**: a list that counts is checkable against nothing」と宣言するが、小項目は区切り記号が一定でない。逐語: 「the gate that produced any capped value rather than the band's prose (§8.1)**, —** where I_coverage reaches 1 with any structural exclusion in the profile — the statement §5.2-I requires beside the score」——コンマ＋em ダッシュの連続で第4項目の境界が壊れており、宣言した14を機械的に数えられない。数えると14にはなるが、それは読者の判断による。
+
+**処方**: 小項目を (a)〜(n) で番号付けするか、コンマ区切りに統一する。§6.4 の列数機械検査（§42.4 の非エスケープ縦棒検査）と同格の「小項目数の機械検査」を成立させる。
+
+**O2S5-27（minor）選択肢1・2の単語境界の欠落**
+
+*位置*: AOI-spec-0.6.md L62
+
+選択肢3・4は `\b` を持つが、選択肢1「`(rows?|bands?|bullets?|items?|lists?|tables?|exceptions?|states?|procedures?|columns?)\s+(above|below)`」と選択肢2「`(above|below)\s+rather than`」は境界を持たない。したがって "narrow above"、"restates above"、"estimates below" のような語内一致を起こしうる（現時点では実害の一致は無いが、28件の判定を再現する者が同じ結果を得る保証が無い）。同一ブロック内で境界の扱いが揃っていないこと自体が、式の再実行結果を不安定にする。
+
+**処方**: 選択肢1・2にも `\b` を付ける。
+
+**O2S5-28（minor）4チェックリストの名前ドリフト（§42.5-1 と同型）**
+
+*位置*: AOI-spec-0.6.md L66/68/70/72（定義）と L557・L797（参照）
+
+§0.4 は「**the reweighting list**」「**the allocation list**」「**the task-matrix list**」「**the registry-value list**」と名前を与えたが、消費側は別の語で呼ぶ。逐語: 「§6.2 names that case for F and B and **§0.4's task-matrix checklist** carries it」(L557)、「which the **§0.4 task-matrix checklist** covers」(L797)。一方 §6.4 は「§0.4's **registry-value list**」「§0.4's **allocation list**」と書く。§42.5-1 が §7.5 行名について検出した「行名化の運用に『同じ行名を書く』が含まれていなかった」と同じ欠陥が、本回新設した名前に即座に生じている。
+
+**処方**: 4リストの呼称を list に統一する（§0.4 本文の「Each list is the checklist its own kind of revision has to work through」が checklist 語の出所なので、この文も「Each is the checklist…」ではなく名前を繰り返さない形にする）。§42.4 の `§7\.5's [^*]*row` と同型の照合語 `§0\.4's [^ ]+ (list|checklist)` を検証表に加える。
+
+#### 43.6.16 new-structure 6（n_T の2消費者化と F・B の縮退分岐の対称化）（O2S6-01〜O2S6-20）
+
+**O2S6-01（blocking）B transfer function の縮退分岐（成果物ゼロ状態）**
+
+*位置*: §6.3（L593）および §6.4 B transfer 行の (iii)（L604）
+
+F は縮退2状態（率ゼロ／成果物ゼロ）を登録したのに、B は率ゼロ相当の1状態しか登録していない。§6.3 は「where the panel a version would anchor on **has a median token count of 0**」でしか発火せず、§6.4 B transfer 行の (iii) も「The decision rule above fails to resolve on a panel **whose median token count is 0**」だけである。成果物が1つも無いパネルでは median は「0」ではなく**未定義**であり、これはまさに §6.2 が F について「the macro rates being shares over a population of artifacts, so an empty population leaves them undefined rather than 0, and a rule written on "is 0" does not fire on it」と書いて第2状態を新設した理由そのものである。判断8 が対称化したのは帰結の向きだけで、状態数は対称化されていない。
+
+**処方**: §6.3 の縮退分岐の発火条件を「median が 0、**または** B の母集団が成果物を1つも持たない」の二状態に広げ、§6.4 B transfer 行の (iii) を F transfer 行と同じ二状態列挙にする（(iv) の「exist for any panel of two or more whose median is positive」も、寄与枠組が2未満になる場合を含めて書き直す）。
+
+**O2S6-02（blocking）B の順序統計量（median token count）の母集団**
+
+*位置*: §6.4 F transfer 行の (ii)（L603）／§6.3（L593）／§6.4 B transfer 行（L604）
+
+順序統計量の母集団は1箇所にしか登録されておらず、その1箇所が F 専用である。F transfer 行の (ii) は「The order statistics are taken over the panel's frameworks that produced an artifact in **the population §6.2 defines**, and a framework that produced none contributes no term rather than a 0」と、明示的に §6.2 の母集団に限定して書かれている。ところが B の母集団は §6.2 自身が「**The same aggregation applies to B; the population does not** — B reads generation tasks under C2 alone, and §6.3 states that restriction」と別物だと宣言しており、B transfer 行には (ii) が無い。Generation セルで1度も提出しなかった枠組が token count 0 として median に入るのか項として入らないのかが、どこにも登録されていない。
+
+**処方**: §6.4 B transfer 行に (ii) を新設し、「median は §6.3 の母集団で成果物を出した枠組についてのみ取り、出さなかった枠組は 0 ではなく項を寄与しない」を F transfer 行の (ii) と同文で登録する（登録箇所は行の (ii) 側に一本化し、§6.3 は名指しに留める）。
+
+**O2S6-03（blocking）枠組ごとの空母集団における B の値**
+
+*位置*: §6.2（L585）
+
+§6.2 は同一段落で B の母集団が違うと明言した直後に、F の母集団で B の値を決めている。「**An empty population**: a framework that never submitted in any cell of **the population** has no artifact to read, and there **F = B = 0**」の "the population" は、この段落の Population 節が定義した F の母集団（Generation・Repair・Migration・Modification・Trap の C2）である。Repair や Migration でだけ提出し Generation で提出しなかった枠組は、F の母集団では成果物を持つのでこの節が発火せず、B の母集団（generation tasks のみ）では成果物を持たないのに B の値がどこにも定まらない。逆に F の母集団が空でも B の母集団が空とは限らない。
+
+**処方**: 当該節を F と B で分け、「F の母集団に成果物を持たない枠組は F = 0」「§6.3 の母集団に成果物を持たない枠組は B = 0」と、それぞれの母集団を名指して二文で書く。
+
+**O2S6-04（blocking）n_T の測る量（submitted runs か submissions か）**
+
+*位置*: §5.2-T（L490）対 §6.4 n_T 行（L644）・§5.2-V（L430）
+
+登録側と消費側が別の量を数えている。§6.4 は「n_T (**min submitted runs** per unit for the two views measured on the submitted runs of a unit)」、§5.2-V も「a Modification cell with fewer than n_T **submitted runs**」と書くのに、§5.2-T だけが「a (cell × condition) unit with fewer than n_T **submissions** (registry §6.4) scores 0」と書いている。n_sub = 10（§6.4 L649）なので1 run が最大10提出でき、submitted run 1本の unit が submissions 5 で floor を通過する。行の (iv) が根拠にしている「At 5 it asks for 50% at the floor」は10 run に対する5 run の意味であり、submissions 読みでは成立しない。
+
+**処方**: §5.2-T の当該句を「a (cell × condition) unit with fewer than n_T **submitted runs**」に訂正する（§5.2-V と n_T 行の語と一致させる）。
+
+**O2S6-05（blocking）「submitted runs のみを母集団とする量」の個数（三 対 四）**
+
+*位置*: §2.2（L193）・§7.6（L823）・§13-9（L937）対 §6.4 n_T 行の見出し（L644）
+
+判断12 が n_T の見出しを「the **two views** measured on the submitted runs of a unit」に広げた結果、submitted runs だけを母集団とする量は F・B・regression rate・**T の version-mixing rate** の四つになったが、三箇所が「三つ」と書いたままである。§2.2 は「**F, B and V's regression rate are the exceptions, and none of them can be otherwise**, because all three read an artifact that does not exist. ... All three are therefore measured on the submitted runs of the cell」、§7.6 は「**non-submission is not charged proportionally in F, in B, or in V's regression rate**」、§13-9 は「The gap is real and it is **exactly three quantities wide**」。しかし §5.2-T 自身が「The version-mixing rate's population is the **submitted** runs of the cell, since it reads an artifact」と書いている。
+
+**処方**: §2.2 の例外列挙・§7.6 の F/B バレット・§13-9 の見出しと「exactly three quantities wide」を、T の version-mixing rate を含む四量に訂正する（n_T 行が「two views」と書いた以上、例外列挙は F・B・version-mixing rate・regression rate の四つ）。
+
+**O2S6-06（blocking）B の縮退パネルの判別文言と遠隔性の主張**
+
+*位置*: §6.3（L593）
+
+同一文の中で自己矛盾している。「where the panel a version would anchor on has a median token count of 0 — **which takes a panel none of whose frameworks emitted a countable token**, and is **remote for the reason §6.2's is** — the two knots coincide, the map has no interval to be linear over, and the clipping would put **every framework with a positive count** at B_max」。median = 0 が要求するのは過半数の枠組が0であることだけで、全枠組が0であることではない（n_FW = 5 なら3枠組で足りる）。そして同じ文が「positive count を持つ枠組」の存在を前提にしている。誤った強い読みの上に遠隔性の主張が乗っているので、分岐の発火頻度の評価も誤る（Generation で提出しない枠組が0として median に入るなら、判断2の未登録事項と合わせて容易に発火する）。
+
+**処方**: 「a panel at least half of whose frameworks emitted no countable token in §6.3's population」に訂正し、遠隔性の主張は §6.2 の借用ではなくこの条件に対して書き直す（B transfer 行の (iii) は既に "every framework with a positive count" と正しく書いているので、そちらに揃える）。
+
+**O2S6-07（important）§6.2 が名指しに留めるという宣言**
+
+*位置*: §6.2（L585）
+
+宣言と実行が同一段落で食い違う。「**which panels those are, and why the rule returns no slope on them, are that row's own content and are named here rather than restated**, the earlier form of this passage having carried the row's three failure clauses verbatim down to the parenthesis inside them」と書いた2文あとで、「**Two panels leave the rule unresolved and only one of them was registered anywhere**: the zero-rate panel that row's own decision rule describes, and **a panel whose population holds no artifact at all** — the macro rates being shares over a population of artifacts, so an empty population leaves them undefined rather than 0, and a rule written on "is 0" does not fire on it」と、どのパネルかと理由の両方を書き出している。§42.5 の教訓6（掃引を自バッチの成果物に当てる）が §6.2 自身には当たっていない。
+
+**処方**: どちらか一方にする。第2状態の**登録**は §6.2 に置く設計判断（判断8(d)）を保つなら、「named here rather than restated」の宣言を撤回して「第2状態はここで登録する」と書き換える。宣言を保つなら、第2パネルの記述と理由を F transfer 行の (ii)/(iii) に一本化して §6.2 は名指しに縮約する。
+
+**O2S6-08（important）B transfer 行 (iii) が持つ §6.3 の分岐内容**
+
+*位置*: §6.4 B transfer 行の (iii)（L604）対 §6.3（L593）
+
+F 側で除いた §0.4 違反が B 側に残っている。行は「the two knots coincide there, so §6.3's piecewise-linear map has no interval to be linear over and its clipping puts every framework with a positive count at the top of a range with no bottom」と書き、§6.3 は「the two knots coincide, the map has no interval to be linear over, and the clipping would put every framework with a positive count at B_max」と書く。同じ三節が二箇所にある。§0.4 は「A row that explains what happens to a cell, a view or an axis when a floor is missed has taken over a consuming section's rule, and the two will drift」と禁じており、判断8(c) は F 側でこれを除いたが B 側には当てていない。
+
+**処方**: B transfer 行の (iii) を「The decision rule above fails to resolve on a panel whose median token count is 0（＋成果物ゼロ状態）; **the branch that fires is §6.3's**」まで縮約し、knots が一致する帰結・clipping の帰結は §6.3 のみに置く。
+
+**O2S6-09（important）n_T が0を課した unit の集約規則（消費節の名指し）**
+
+*位置*: §7.1（L676）
+
+n_T の第2消費者に追随していない。「**The same shorthand governs two of the three floors, and only two.** A unit that n_K or n_T sends to 0 (**§5.2-K, §5.2-T**) enters the aggregation **at the clamped raw value this section's map sends to 0**」。n_T は §5.2-V の Modification セルも0にするので、この規則が governs する unit は3種あり、名指しは §5.2-V を欠く。regression rate は rate view なので「the worse end of the proportion」が何かを読む先が指示されていない。
+
+**処方**: 「(§5.2-K, §5.2-T, §5.2-V)」に直し、rate view 側の worse end が regression rate（smaller better）では1であることが §7.1 の map から読めることを確認できる形にする。
+
+**O2S6-10（important）floor が課した0に区間を付けない規則の公表先**
+
+*位置*: §7.4（L774）
+
+同じ追随漏れ。「A unit sent to 0 by n_K or n_T, and an axis or view scored 0 because every one of its units was, carries no dispersion of its own ... Those cases are published as a 0 beside the green or submission count that produced it (**§5.2-K, §5.2-T, §5.2-D**) and beside the discontinuity §7.5 reports at each floor」。n_T が0にした Modification セルは §5.2-V の事例なのに、公表先の名指しから §5.2-V が落ちている。§7.2 と §7.1 と §7.5 は既に §5.2-V を加えており、§7.4 だけが取り残されている。
+
+**処方**: 「(§5.2-K, §5.2-T, §5.2-V, §5.2-D)」に訂正する。
+
+**O2S6-11（important）submission and green rates 行が支える検証対象**
+
+*位置*: §7.5 submission and green rates 行（L790）
+
+行の内容と行が支える主張の両方が n_T の第2消費者に追随していない。「the share of runs that submitted at least once — the population **F, B and V's regression rate** are measured on (§2.2, §5.2-V) — and the share that ended green (§0.3), which is what lets a reader verify that a 0 under the **n_K / n_T / n_D** floors rests on an empty population rather than on measured dispersion (**§5.2-D, §5.2-K**)」。(a) 母集団の列挙が T の version-mixing rate を欠く、(b) n_T の0を検証させると言いながら名指しが §5.2-D と §5.2-K だけで §5.2-T も §5.2-V も無い。
+
+**処方**: 母集団の列挙に T の version-mixing rate を加え、検証対象の名指しを (§5.2-D, §5.2-K, §5.2-T, §5.2-V) に直す。
+
+**O2S6-12（important）φ の較正目標が置かれる版**
+
+*位置*: §6.4 F transfer 行の値欄（L603）
+
+判断8(e) が撤回した語がこの行の値欄に残っている。較正欄は「Stage 5, on the order statistics of **the first panel that supplies a calibration**」と直っているのに、値欄は「slope set once so the **first-publication median FW** loses a target fraction of F_max」のままである。繰り延べが起きた版では較正を供給したパネルは first publication ではないので、目標が置かれる枠組の同定が二通りになる。§7.6 は「**"At first publication" is what this said, and the deferral branches of §6.2 and §6.3 refute it**」と明示している。
+
+**処方**: 「the median FW of the first panel that supplies a calibration」に訂正する。
+
+**O2S6-13（important）B の knots の凍結時点**
+
+*位置*: §13-4（L932）
+
+§7.6 が明示的に反証した主張が §13 に残っている。「B's knots are absolute and **frozen at first publication** (§6.3), so if the field as a whole grows more verbose over years, every framework drifts toward B_max」。§7.6 は同じ語について「**"At first publication" is what this said, and the deferral branches of §6.2 and §6.3 refute it**: a panel that leaves either row's decision rule unresolved anchors nothing and defers it to the next panel that does not」と書いている。
+
+**処方**: 「frozen at the first panel that supplies a calibration (§6.3, §7.6)」に訂正する。
+
+**O2S6-14（important）B の lower knot の出所**
+
+*位置*: §6.3（L593）
+
+§6.3 自身が旧語を残している。「Recalling the knot pair §6.4 registers — the lower knot at **the first panel's median** with deduction 0, the upper at twice it」。同じ節の数行下で「the anchoring being deferred to **the first panel that does supply one**」と書いているので、一節の中で二つの版指定が並んでいる。
+
+**処方**: 「the lower knot at the median of the first panel that supplies a calibration」に直す。
+
+**O2S6-15（important）φ の制約と (iv) が読むパネル**
+
+*位置*: §6.4 F transfer 行（L603・L606）
+
+見出しだけ直して本文の2箇所が残っている。「subject to the constraint that φ times the highest summed macro rate of **the first panel** — the deduction before §6.2's clamp — still falls at or below F_max」、および (iv) の「Which of the two holds is a property of **the first panel** and is settled once, with φ, at the anchoring §7.6 protects」。さらに B_max 行が「that row's constraint on **the first panel** is that φ times the top rate not *exceed* F_max」と、同じ旧語で F transfer 行を引いている。繰り延べが起きた版では制約を課すパネルと較正を供給したパネルが別になる。
+
+**処方**: 3箇所すべてを「the first panel that supplies a calibration」（あるいは較正欄で導入した「that panel」）に統一する。
+
+**O2S6-16（important）n_T の floor が当たる粒度**
+
+*位置*: §6.4 n_T 行（L644）／§7.1（L691）／§5.2-T（L490）／§5.2-V（L430）
+
+2消費者の粒度が異なり、一致は §4.2 の条件割当に暗黙に依存している。行は「a Migration cell × **scored condition** for T's version-mixing view ... and a **Modification cell** for V's regression rate」と粒度を別に登録し、§7.1 も「n_T on a **Migration cell × condition** ... and on a **Modification cell**」と書く。サイジング論証は「a Modification cell **under C2** receives 1 task × n_para × s_base at §10-1's floor, which is what a Migration cell × condition receives」と条件あたりで書かれている。再導出すると §4.1 は Modification L3/L4 を各1タスク、§4.2 は Modification を C2 のみとするので、いずれも 1 × 2 × 5 = 10 run（推奨で20）となり、n_T = 5 は双方で 50% / 25% で一致する——ただしそれは Modification が単一条件だからにすぎない。§4.2 が Modification に第2の採点条件を与えた瞬間、cell 粒度の floor は 20 run に対する5となり、行が根拠にしている配分共有は破れる。この依存はどの行にも登録されていない。
+
+**処方**: n_T 行の (iv) に「この配分共有は Modification が採点条件を1つしか走らせないこと（§4.2）に依存する」を明記するか、V 側の unit も「a Modification cell × scored condition」に揃えて §5.2-V・§7.1・§7.5 の3箇所を追随させる。
+
+**O2S6-17（important）(iii) 性質による B transfer 行の帰属**
+
+*位置*: §0.4（L60）
+
+帰属の書き出しが B と F の状態数の非対称を消している。「**the B transfer function**, whose decision rule fails to resolve on a panel whose median token count is 0 — generator (b), **the same state the F transfer row registers for its own slope** — and which now names §6.3」。F transfer 行が登録するのは二状態（率ゼロと成果物ゼロ）で、B transfer 行が登録するのは一状態である。「the same state」は F 側の第2状態を隠し、B に第2状態が無いことを検出できなくしている。
+
+**処方**: 「the same generator (b) as the F transfer row's slope」に言い換え、B 側の状態数を F と揃えたうえで（上記 blocking 1件の修正後に）状態の対応を書き出す。
+
+**O2S6-18（minor）n_T 行の unit 所有権の宣言**
+
+*位置*: §6.4 n_T 行（L644）
+
+行が同じセルの中で自分の宣言に反している。「**Which unit each view is floored at is its own section's**, this row registering the value and the count they are both floors on」と書きながら、同じ行の名前欄が「a Migration cell × scored condition for T's version-mixing view (§5.2-T), and a Modification cell for V's regression rate (§5.2-V)」と両方の unit を書き出している。§0.4 の「Consuming sections name the parameter and never restate its value」の裏返しで、行が消費節の規則を掲げている状態。
+
+**処方**: 名前欄を「min submitted runs per unit for the two views measured on the submitted runs of a unit (§5.2-T, §5.2-V)」までとし、unit の同定は両節に返す（あるいは宣言文のほうを撤回して、unit も行が登録すると明記する）。
+
+**O2S6-19（minor）n_T の消費者の名指し（§5.2-D 側）**
+
+*位置*: §5.2-D（L488）
+
+第2消費者に追随していない引用。「This is the treatment **§5.2-K and §5.2-T give to n_K and n_T**, applied here for the same reason」。n_T の扱いは §5.2-T と §5.2-V の二節が持つようになったので、n_T の treatment を §5.2-T だけに帰する引用は不完全である（§7.2 は同じ文脈で「n_T — at both of the units it floors (§5.2-T, §5.2-V)」と直っている）。
+
+**処方**: 「§5.2-K, §5.2-T and §5.2-V give to n_K and n_T」に直す。
+
+**O2S6-20（minor）regression rate view 全体が0になる状態**
+
+*位置*: §5.2-V（L430）対 §5.2-T（L490）・§7.4（L774）
+
+T 側にある view 全体の分岐が V 側に無い。§5.2-T は「**If every Migration unit is below n_T the version-mixing view scores 0 as a whole** — T is not demoted」と書くが、§5.2-V は「a Modification cell with fewer than n_T submitted runs ... scores 0 on this view and stays in the aggregation」までで、両 Modification セルとも下回った場合の view 全体の値を明示していない。§7.4 は「an axis or **view scored 0 because every one of its units was**, carries no dispersion of its own」と、その状態が名前で存在することを前提にしている。
+
+**処方**: §5.2-V に §5.2-T と同型の一文（両 Modification セルが n_T を下回れば regression rate view は全体として0で、V は demote されない）を追加する。
+
+#### 43.6.17 重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）（O2QA-01〜O2QA-13）
+
+**O2QA-01（blocking）d_min の格子刻み（Generation L1 = 100/20点）**
+
+*位置*: §6.4 d_min / d_near 行 (iv)（949行版 L647）／§7.1 非退化段落（L691）／§12 Stage 4(b)（L917）
+
+「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a 100/10-point grid and Generation L1 one on a 100/20-point grid」。刻みを「条件あたりの run 数」で計算しているが、§7.1 は「The unit is the (view, cell) pair and not the (view, cell, condition) triple: a view is aggregated over conditions inside each cell」と単位を固定し、§12 Stage 4(b) はスライスを「Generation L1 under C2, plus Generation L1 under C0」と2条件で走らせる。2条件平均なら刻みは 100/40 = 2.5点で、最小非ゼロ5枠組 sd は 0.447×2.5 = 1.12点となり 2.11点の実効カットを下回る。
+
+**処方**: (iv) の刻み計算をセル内条件平均の後で行い、Generation L1 は 100/(20×該当条件数) と書く。あるいは §7.1／§12 と揃えて、スライスが Gen L1 を2条件で走らせる以上その (view, cell) 値が 2.5点刻みであることを認め、当該セルでは格子論証が成立しない（カットが効く）と登録する。
+
+**O2QA-02（blocking）格子に乗るビューの列挙（「the rate views」）**
+
+*位置*: §6.4 d_min / d_near 行 (iv)（L647）／§5.2-D（L486）／§5.2-V 第3ビュー（L430）
+
+「On every view whose cell value lies on such a grid — the rate views, and the touch side at one file — the test therefore excludes only where all five values coincide」。格子論証は5枠組の値が同一格子上にあることを前提とするが、スライスが検査しうる率ビューのうち D_conv は「P(the artifact belongs to the reference equivalence class | green)」で分母が green run 数（n_D = 10、Gen L1 は条件あたり20 run なので 10〜20 で枠組ごとに異なる）、V の regression rate は「the proportion of **submitted** modification-task runs」で分母が submitted run 数（n_T = 5 なので 5〜10）。分母が枠組依存だと k_i/g_i は共通格子を成さず、例えば 4枠組が 3/5 = 60.0 点・1枠組が 5/9 = 55.56 点なら sd = 1.99 < 2.11 で、5値が一致していないのに除外が発火する。
+
+**処方**: 「the rate views」を「分母がセルの run 数に固定される率ビュー」に限定し、D と regression rate のように分母が枠組の green／submitted 数である率は別扱い（格子に乗らない側）として登録する。とくに D × Generation L1 は §7.1 が suspected と名指す3対の一つなので、そこで格子論証が使えないことを明記する。
+
+**O2QA-03（blocking）u が下回ったときの分岐（§5.2-R merge fallback）**
+
+*位置*: §6.4 s_trap 行 値欄（L633）／§5.2-R Fallback（L525）
+
+「a realized u below the requirement leaves those stages under-observed and is what §5.2-R's merge fallback is there for」。しかし §5.2-R の fallback は「stages failing the criteria are merged — first R4+R5 → R45, then R2+R3 → R23; the floor is {R1, R2–5}, preserving the R1 distinction」であり、R1 は床として保存され併合できない。また R2 の許容母集団は unlock table により無介助 run に限られるので、R2+R3 → R23 に併合しても R2 内容の観測数（120·u·p₁）は増えない（併合後段の許容母集団を仕様はどこにも定義していない）。u が支配する2段のいずれも、名指された fallback から観測を得られない。
+
+**処方**: 併合後段の許容母集団を unlock table に対して定義したうえで、u 起因の R1／R2 過少観測に対する分岐（例: R1 は帯域を持たないので版として記録し R を注記する、R2 は無介助 run を増やす再配分）を §5.2-R に新設し、s_trap 行はそれを名指す。
+
+**O2QA-04（important）touch 側の格子刻み（1ファイル）**
+
+*位置*: §6.4 d_min / d_near 行 (iv)（L647）／§5.2-K（L438）／§12 Stage 4(b)（L917）
+
+「the rate views, and the touch side at one file」。touch 側は §5.2-K が「Each side is taken as the median over green runs within a cell」と定義する整数中央値なので、green run 数が偶数なら中央値は半整数で刻みは半ファイルになる。さらに1ファイルが何 view point かは touched-file knots が決めるが、§12 は「What it settles, in this order because the exclusion threshold is expressed in view points and a bounded-linear view has no point scale until its knots exist: the two K knots, then the non-degeneracy exclusion set」と、その knots を同じスライスが導出すると書いている。
+
+**処方**: touch 側の刻みを「(green run 数が偶数なら)半ファイル × knots が与える1ファイルあたりの点数」と書き、knots がスライスで決まる以上この側の格子判定は Stage 4 まで確定しないことを (iv) に登録する。
+
+**O2QA-05（important）格子に乗るビューの具体名（合格条件）**
+
+*位置*: §6.4 d_min / d_near 行 (iv)（L647）／§12 Stage 4(b)（L917）
+
+「a one-task cell gives each framework a value on a 100/10-point grid」。スライスの1タスクセルは Comprehension L2 / L3 と Modification L3 / L4 の4つで、そこに乗るビューは K の context 側（同じ (iv) が格子に乗らないと明言）、K の touch 側（green 数依存・knots 未確定）、V の regression rate（submitted 数依存）だけである。したがって「100/10-point grid」に乗る (view, cell) の実例が本文から一つも取り出せない。
+
+**処方**: 格子に乗る側を一つ具体名で挙げる（分母が run 数に固定される率ビューとそのセルを名指す）か、スライスが実際に判定する対で格子論証が成立するものが無いことを認めて (iv) の結論を書き換える。
+
+**O2QA-06（important）u の R1 側要求（1/12）**
+
+*位置*: §6.4 s_trap 行 値欄（L633）
+
+「so criterion (ii) needs **u ≥ 5/12 on the R2 side** and about a twelfth of that on the pooled R1 side」。プール R1 標本は 2×n_para×60×u = 240u で、240u ≥ n_min = 20 から u ≥ 1/12 = 0.0833。これは 5/12 = 0.4167 の5分の1であって12分の1ではない（12分の1なら 5/144 = 0.035）。R1 側の要求を 2.4 倍過小に述べている。
+
+**処方**: 「about a fifth of that」または「u ≥ 1/12 on the pooled R1 side」と書き、比ではなく両方の値を書く。
+
+**O2QA-07（important）criterion (ii) の取りこぼし率（8回に1回）**
+
+*位置*: §6.4 s_trap 行 (iv)（L633）
+
+「giving 24.6 expected observations against the registered n_min with a standard deviation of 4.4, so the registered allocation misses the criterion about one time in eight even when the planning assumptions hold exactly」。この 24.6 は p₁p₂p₃p₄ 連鎖だけの期待値で、同じ行が新たに登録した第5の計画仮定 u を含まない。u₀ = 0.5 では条件あたり R2 の期待観測は 120×0.5×0.4 = 24、sd = √(120×0.2×0.8) = 4.38 で n_min 未達確率は約15%。criterion (ii) は全段同時要求なので、「8回に1回」はもはや上界ではない。
+
+**処方**: (iv) の取りこぼし率を、u を含めた5段のうち最も薄い段（u₀ の下では R2）で再計算し、全段同時の未達確率として述べる。
+
+**O2QA-08（important）u ≥ 5/12 の性格（期待値の損益分岐点）**
+
+*位置*: §6.4 s_trap 行 値欄（L633）
+
+「so criterion (ii) needs **u ≥ 5/12 on the R2 side**」。この不等式は期待標本 48u が n_min に達する条件であって、実現標本が n_min 以上になる条件ではない。u = 5/12 ちょうどでは期待観測が 20 ぴったりなので約半分の版で criterion (ii) を落とす。同じ表の σ_pull 行が「A threshold is not written at the rounding of the quantity that derives it」として記録した欠陥と同型で、u₀ = 0.5 の余裕は 20% しかない。
+
+**処方**: 要求を期待値ではなく所望の達成確率で書く（例: P(観測 ≥ n_min) ≥ 1 − α となる u）か、5/12 が期待値の分岐点であって充足条件ではないことを明記して u₀ の余裕を数字で示す。
+
+**O2QA-09（important）s_trap のサイジングが仮定する R1 の母集団**
+
+*位置*: §5.2-R 連鎖生存の分母段落（L517）／§6.4 s_trap 行 値欄（L633）
+
+「the s_trap sizing of §6.4, which assumes every allocated trap run is in R1's denominator, would no longer hold」。s_trap 行は本回「a run that received ladder step 1 leaves R1's and R2's admissible observations, so those two stages are counted on the unaided runs alone while the formula above counts every draw」と登録したので、criterion (ii) の R1 観測数はもはや全配分 run ではなく無介助部分（240u）である。同一のサイジングについて2箇所が別のことを述べている。
+
+**処方**: §5.2-R の当該文を、連鎖生存率の分母（全 trap run）と criterion (ii) の R1 許容観測数（無介助 run）が別物であることを明示する形に直し、s_trap のサイジングが後者を u で数えることを名指す。
+
+**O2QA-10（important）罠ブロックの単位（12·n_min runs per framework）**
+
+*位置*: §6.4 n_min 行 (ii)（L614）／§10 コスト見積（L888）／§6.4 n_FW / n_model 行（L607）
+
+「the trap block the s_trap row sizes is **12 · n_min runs per framework** at the registered planning assumptions and margin」。§10 は同じ 240 run を「Cost estimate: per 1 FW × 1 model」および「Per framework × model the floor is therefore 560 … plus a trap block that s_trap's registered total holds at exactly 240」と per framework × model で述べ、n_model = 2（n_panel = 10、§10 の ≈5,600 = 560×10 と整合）。したがって framework あたりのブロックは 480 = 24·n_min。n_min の宣言単位「per-stage R observations, per FW and per scored condition」には model 粒度が無いので、字義どおりなら配分は 2 倍供給、12·n_min を正とするなら criterion (ii) の単位に model が欠けている。
+
+**処方**: n_min の単位に model 粒度を明記し（per FW × model × scored condition）、(ii) を「12 · n_min runs per framework × model」に直す。§5.2-R criterion (ii) の単位文も同時に直す。
+
+**O2QA-11（important）u の要求値（5/12・1/12）の単位**
+
+*位置*: §6.4 s_trap 行 値欄（L633）／§5.2-R 受入基準 (ii)（L523）
+
+「At the registered total the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁」。この2式は FW × model あたりの配分（条件あたり 120 draws）で書かれているが、criterion (ii) は「per-stage **admissible** observations ≥ n_min per FW **and per scored condition** (C2 and C3 separately)」で model 粒度を持たない。model をプールする読みでは標本は倍になり、要求は u ≥ 5/24 と 1/24 になる。
+
+**処方**: 上記 n_min の単位修正に合わせ、u の2式と 5/12・1/12 をどの粒度で読むかを明示する。
+
+**O2QA-12（important）Δ_mix 残差の合成方向**
+
+*位置*: §3.5 Execution 箇条（L257）／§3.5 Judged quantities 箇条（L258）
+
+Execution 側:「Where Δ_mix < 0 … a depressed C1 lowers the maximum, moves Δ_mix toward zero and shrinks |Δ_mix|, so there the gap runs toward closing the check rather than away from it」。Judged quantities 側:「a C2 arm raised by pre-submission verification raises the maximum and moves Δ_mix down, which enlarges |Δ_mix| where Δ_mix is already negative」。同一の Δ_mix < 0 分岐について反対向きの結論が同一節に並び、突き合わせる文が無い。実測は max(C1 − d, C2 + r) なので真の max に対する偏りは符号が定まらない（C1=60, C2=55, d=10, r=3 で −2、C1=60, C2=58, d=2, r=5 で +3）。
+
+**処方**: 二つの残差を同一の式（max(C1 − d, C2 + r)）の上で合成し、分岐ごとに「どちらが優越するかは登録では決まらず観測で読む」ことを一文で書く。少なくとも Execution 側の結論に、C2 側残差が同分岐で逆向きに効くことへの相互参照を置く。
+
+**O2QA-13（important）第3の一致条件（提出体制）の観測範囲**
+
+*位置*: §3.5 Judged quantities 箇条（L258）／§3.5 Execution 箇条（L257）／§2.2 イベント表（L164-193）
+
+「§7.5's exec.test invocations row publishes the share of C2 Generation runs that invoked `exec.test` before their first submission, and Δ_mix is read beside it — at a share of zero the three arms are matched in fact as well as in registration」。登録された一致条件は同節の「no `exec.*` event and no `hint.given` may precede it」であり、§2.2 では `exec.build` も agent 発火の `exec.*` である。`exec.test` シェアが 0 でも `exec.build` による提出前検証は排除されないので、「matched in fact」は成立しない。
+
+**処方**: 公表量を「初回提出前に agent 発火の `exec.*` を起動した C2 Generation run のシェア」に広げる（内訳として `exec.test` / `exec.build` を分けて出す）か、一致条件の側を `exec.test` に限定して登録し直す。
+
+#### 43.6.18 重点質問 Q1 単独（(iii) 義務性質 × 全50行）（O2QB-01〜O2QB-14）
+
+**O2QB-01（blocking）n_core_max（= 1/s_min）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（生成子(c)の境界列挙）／§6.4 n_core_max 行 L620
+
+§0.4 は生成子(c)を5つの導出で境界づけ、それが全数であるかのように書く：「where one value *is* another by registration — B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap — a revision to the governing side carries the other with it and there is nothing left for a revision to break, so those are derivations and not constraints.」。ところが §6.4 の n_core_max 行は同一記述の第6の対を登録している：較正欄「**fixed now** (the value is 1/s_min and no statistic decides it)」、規則欄「**(ii) The value is the reciprocal of s_min and is registered as that rather than as a catalog observation**」。導出が値欄ではなく較正欄と (ii) に書かれているため列挙作業から漏れており、合格条件(iii)（列挙が全数）が成立しない。さらに同行 (iv) の「The two rows therefore move together, and this row is where that dependency is checkable」は相互（＝制約）と読めるので、行の内部でも導出／制約が一貫していない。
+
+**処方**: §0.4 の導出列挙に「n_core_max is 1/s_min」を追加する。あわせて (a) 列挙を全数と宣言するなら「値欄に書かれた導出だけを数えた」という漏れを防ぐため、導出の判定を『行のどこかで value *is* 他の登録値と書いてあること』と基準化する。n_core_max 行の (iv) の「move together」を一方向（s_min の再登録がこの行を動かす）に直す。§0.4 の registry-value list に s_min の項目が存在しないので、「s_min moves n_core_max」を新設する（現在 s_min を改訂する者はどのチェックリストにも送られない）。
+
+**O2QB-02（blocking）n_para（(iii) 免除3行のひとつ）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（免除文）／§6.4 n_para 行 L622／§6.4 g_fire 行 L616
+
+§0.4 は n_para を (iii) 免除に置き、その根拠を「n_para registers a floor §4.5-a sets and no measurement reads it as a bar」とする。だが生成子(c)は測定ではなく改訂で発火する条項であり、g_fire 行 (iv) は当該制約を明示的に登録している：「an odd n_para at some future revision would put every one-task cell's run count odd and ½ off the grid, and §0.4's registry-value list now sends a revision to n_para here for that reason」。n_para と g_fire はいずれも本表の独立登録値であり、n_para への改訂が g_fire = ½ の表現可能性を破る。よって生成子(c)が発火し、n_para は (iii) を負う。免除の根拠は生成子(a)の否定にしかなっていない。
+
+**処方**: (A) n_para を (iii) 免除3行から外し、g_fire の ½ が格子から外れる状態の分岐所有者として §6.1（share が閾値ちょうどに乗る扱いを既に所有する節）を名指す、または (B) パリティ要件を §4.5-a の登録時検査として登録し、n_para の免除文を「免除は (a) と (b) についてであり、(c) の制約は §6.1／§4.5-a が所有する」と書き直す。いずれの場合も 39 + 3 + 2 + 6 = 50 は 40 + 2 + 2 + 6 = 50 に改める。
+
+**O2QB-03（blocking）s_base（沈黙6行のひとつ）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（沈黙6行の宣言）／§6.4 s_base 行 L618／§6.4 n_K 行 L643
+
+§0.4 は「**Six rows are silent on that ground and are named so that the count is checkable**: F_max, B_max, diff_id, tokenizer_id, resolver_id and s_base.」と宣言する。しかし n_K 行は s_base に対する制約を明示的に登録している：「n_K = 10 would have demanded a 100% green rate at the floor and would have been unreachable for every framework.」。n_K・n_T・n_D・θ_sat の到達可能性は s_base（本表の登録値）との間の制約であり、s_base への改訂がそれを破りうる。§0.4 が生成子(c)に置いた境界は導出だけを除くので（n_K は s_base ではない）、この関係は境界の外に残り、生成子(c)が発火する。§0.4 自身が「every dependency the four checklists above record is a relation a revision can break」と認めており、境界がこの型を捕まえないことを示している。
+
+**処方**: 生成子(c)を「本表が制約として登録した関係」に限る旨を文言に加える（(iv) の到達可能性論証は制約ではないと明記する）か、s_base を沈黙6行から外して (iii) を与え、床が到達不能になる状態の分岐を §7.2（三つの floor に一つの原理を与える節）に名指す。前者を採る場合は cap 対・pair_holdout・N_stall の3対がなぜ「登録された制約」なのかの判定基準も同時に書く。
+
+**O2QB-04（blocking）F_max（沈黙6行のひとつ）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（生成子(a)の文言と沈黙6行）／§6.4 F_max 行 L605／§6.4 T_max 行 L617／§6.4 F transfer 行 L603
+
+生成子(a)は「**(a)** a floor or a ceiling **a measurement can miss**, which includes a value a registered check can find untenable against the data it is checked against」。ceiling について「miss」が「超える」か「届かない」かを決めていない。仕様は同じ表の中で両方の読みを使い分けている：T_max（ceiling）は届かない側で (iii) を負い「what happens when the silent set cannot fill the row is §4.1's」と分岐を名指すのに、F_max（ceiling）は沈黙とされる一方、F transfer 行 (iv) が同じ「届かない」状態を記録している——「F_max is then a bound no framework reaches and the *median* target is the binding one」。同形の状態に逆の判定が付くので、生成子(a)は行を一意に判定しない。
+
+**処方**: 生成子(a)の文言を方向つきで書く：「a floor a measurement can fall below, or a ceiling a measurement can exceed」。そのうえで「ceiling に届かないことは miss ではない」を明記し、T_max の (iii) を『silent set が n_trap を供給できない』＝ deliverable への floor 不足として (a) の floor 側に再帰属させる（現在の T_max の分岐は §4.1 のままでよい）。
+
+**O2QB-05（blocking）B_max（沈黙6行のひとつ）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60／§6.4 B_max 行 L606
+
+F_max と同じ ceiling の二義性。B_max は沈黙とされるが、当該行自身が ceiling に届かない状態を書いている：「so a panel whose token counts cluster presents nothing at the knot and B_max is the top of the map's range rather than a deduction the panel realizes」。T_max が「ceiling に届かない」で (iii) を負う以上、生成子(a)の文言だけからは B_max の沈黙を導けない。なお B_max = F_max の導出は列挙済みなので (c) の側は正しく閉じており、争点は (a) の一肢のみである。
+
+**処方**: 生成子(a)の ceiling 肢を方向つきに書き直したうえで、B_max 行に「the map clips, so this ceiling cannot be exceeded and its non-attainment is not a miss」の一句を残し、沈黙が生成子の文言から再現できるようにする。
+
+**O2QB-06（important）n_FW / n_model（および slice_model）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（生成子の帰属文）／§6.4 n_FW / n_model 行 L607
+
+§0.4 は帰属をこう書く：「**n_FW / n_model and slice_model**, whose registered panel size §3.6's mode-freeze exit can leave the version below — generator (a) — and which now names §3.6」。だがパネル寸法 5 / 2 は floor でも ceiling でもなく、生成子(a)の文言（「a floor or a ceiling」）は届かない。行側の根拠も「what the row registers is the size the consumers are computed at, and a framework leaving the panel is exactly that value falling short」で、floor でないものが falling short すると言っている。判定（(iii) を負う）自体は妥当だが、それを支えるのは (c)（d_min・ρ_red・pair_holdout・θ_D・κ_R の登録算術が n_FW を読む）であって (a) ではないので、§0.4 が書いた生成子名は文言から再現できない。
+
+**処方**: 生成子(a)を「a floor, a ceiling, or a registered value a measurement can leave the version below」に広げるか、§0.4 の当該帰属を generator (c) に訂正する。後者なら「one of this table's and a grid or a band another section fixes」の側を「another section's measurement-driven exit」まで含むよう文言を足す必要がある。
+
+**O2QB-07（important）M_eq / M_neq**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（3生成子）／§6.4 M_eq / M_neq 行 L626
+
+行は (iii) を明示して持つ：「**(iii) The branch a task that cannot supply the exact counts falls to is §4.5-d's.** The counts are exact rather than minima, which is that section's own correction, so a shortfall is a state this registration can produce」。しかし「exact counts」は floor でも ceiling でもなく、決定規則でも独立2値間の制約でもないので、3生成子のどの文言もこの状態を生成しない。判定は妥当だが、性質から導出できない（＝性質が全対象を覆っていない）。
+
+**処方**: 生成子(a)を「a floor, a ceiling or an exact count a measurement or an authoring step can fail to supply」と書き直す。同じ文言拡張が n_core_min（authoring が満たせない floor）にも効くので、両行の帰属を同時に検算する。
+
+**O2QB-08（important）h_min（S₅₀ < 100 − h_min の対）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（(iii) の定義文）／§6.4 h_min 行 L637
+
+h_min 行は生成子(c)そのものの関係を登録しつつ、所有節が存在しないと明言する：「**One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section**: S₅₀ < 100 − h_min at the registered values, and §5.2-L's ordering — and the non-existence of a Tτ-alone branch — holds only while that inequality does.」。§0.4 は (iii) の義務を「a state can arise in which **what the row registers is not met or cannot be resolved**, and some other section has to say what follows」と定義しており、「of no consuming section」はその定義と正面から衝突する。所有者を持つ他の3対（cap 対↔帯境界＝§6.1、pair_holdout↔M_eq＝§4.5-d、N_stall↔n_sub＝§2.3）と非対称である。
+
+**処方**: §5.2-L に登録時検査を新設し（§4.5-d の pair_holdout 検査、§6.1 の cap 順序検査と同型）、「S₅₀ ≥ 100 − h_min となる登録は §5.2-L の三分岐順序を破るので、どちらかが再登録されるまで両値を使えない」を置く。h_min 行と S₅₀ 行の双方がその節を (iii) として名指す。あわせて「of no consuming section」を撤回する。
+
+**O2QB-09（important）S₅₀（S₅₀ < 100 − h_min の対、他方の側）**
+
+*位置*: AOI-spec-0.6.md §6.4 S₅₀ 行 L630
+
+同じ制約を S₅₀ 側も登録するが、破れたときの節を名指さない：「the check is **the inequality between this value and h_min that the h_min row registers** — that row holding the dependency for the pair, and this one naming it rather than writing it out a second time — which is what the three-branch table of §5.2-L rests on; but both values are fixed now, so the inequality is decided when either is registered or revised and no Stage 4 observation enters it.」。この行が名指す §5.2-L は τ₅₀ = ∞ という別状態の所有者であって、不等式が破れた状態の所有者ではない。生成子(c)は発火しているのに (iii) の宛先が無い。
+
+**処方**: 上記 §5.2-L 登録時検査を新設したうえで、この行に「(iii) 不等式が破れた登録の分岐は §5.2-L の登録時検査」を明記する。h_min 行への委譲（'that row holding the dependency for the pair'）は (iv) の算術についてのみとし、(iii) は各行が自分で名指す（doc.open ノット行と touched-file ノット行が『an inherited reference is not one』として既に採っている方針と揃える）。
+
+**O2QB-10（important）run_limit（run_limit ↔ N_idle / n_sub の対）**
+
+*位置*: AOI-spec-0.6.md §6.4 run_limit 行 L648／§6.4 N_idle 行 L612
+
+run_limit 行 (iv) は「The bound is therefore (n_sub + 3) × N_idle invocations of any kind plus the n_sub submissions themselves, **about 400 tool calls at the registered values**」と書き、600 がそれを「by half again」覆うとする。すなわち (n_sub + 3) × N_idle + n_sub ≤ 600 は本表の3つの独立登録値の間の制約であり、N_idle または n_sub への改訂が破りうる（生成子(c)）。しかし run_limit 行が名指す節は「the consequences of an abort are §2.2's and §6.1's」だけで、これは天井が正常に働いたときの帰結であって制約が破れた状態の分岐ではない。§2.3 が N_stall ≤ n_sub − 1 の破れについては分岐を所有している（N_stall 行が『the constraint against n_sub and the branch a re-derivation of n_sub selects are all §2.3's』と名指す）のと非対称。
+
+**処方**: §2.3 に「N_idle または n_sub の再導出が (n_sub + 3) × N_idle + n_sub > run_limit の tool-call 天井を生じさせたときは run_limit を再導出するまで三値とも使えない」を、既存の N_stall ≤ n_sub − 1 分岐の隣に登録し、run_limit 行と N_idle 行の双方が (iii) としてそれを名指す。§42.2 判断10 が決めた解決順序（N_idle は登録天井に対して解決し、run_limit は解決後の N_idle から再導出）は順序であって分岐ではないので、分岐は別に書く必要がある。
+
+**O2QB-11（important）N_idle（run_limit ↔ N_idle の対、他方の側）**
+
+*位置*: AOI-spec-0.6.md §6.4 N_idle 行 L612
+
+N_idle 行は同じ対を制約として書きながら所有節を名指さない：「**The two rows are sized against each other and moving either re-opens the other.**」および「that bound sits inside run_limit's tool-call ceiling with room to spare」。この行が名指す §2.3 は「the trigger it feeds, the confound its unit carries, and the branch that fires when no value satisfies the rule below」＝生成子(b)側の分岐の所有者であり、run_limit との制約が破れた状態の所有者ではない。生成子(c)が発火するのに宛先が欠けている。
+
+**処方**: 上記 §2.3 の新規分岐をこの行の (iii) として名指す。「re-opens the other」は再導出の順序を述べるだけで、どちらの値が使えなくなるかを決めていないので、分岐側で決める。
+
+**O2QB-12（important）cap_boot / cap_core（順序制約）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（生成子(c)の文言）／§6.4 cap_boot / cap_core 行 L601
+
+行は「**cap_boot ≤ cap_core is a registered constraint on the pair**; which cap applies when both gates fire, and what restores the ordering when a revision breaks it, are §6.1's」と書く。生成子(c)は「a constraint between **two independently registered values** — two of this table's own, ...」と限定するが、cap_boot と cap_core は同一行・同一値セル（「20 / 50」）に登録された対であり、「独立に登録された」に当たるか文言から決まらない。当たらないと読めばこの制約は (c) を発火させず、この行の (iii) は帯境界との第2の制約（Rank band boundaries 行が『Where a revision leaves a cap outside the band the cap row registers it in, **the branch is §6.1's cap-placement rule**』と書くもの）からしか出てこない。同じ曖昧さは N_ex ↔ sens_min（別行・相互に (iv) が読み合う）、τ_max ↔ τ_cap（同一行）にも及ぶ。
+
+**処方**: 生成子(c)に「independently registered」の判定を書く：同一行に登録された複数値も、それぞれが独立に改訂されうるなら独立登録とみなす（cap 対・τ_max/τ_cap・n_FW/n_model・θ_D/θ'_D・M_eq/M_neq が該当）、と明記する。そのうえで cap 行の (iii) が2つの制約それぞれについて §6.1 のどちらの規則を選ぶかを、Rank band boundaries 行が既に採っている二分岐の書き方に揃える。
+
+**O2QB-13（important）(iii) の帰属（50行全体）— ラベルの欠落**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（39 + 3 + 2 + 6 = 50 の宣言）／§6.4 L601–L650
+
+§0.4 は「**thirty-nine carry a (iii)**, three are exempt from it by the exemption above, two carry the "(iii) does not arise" declaration, and six are silent — 39 + 3 + 2 + 6 = 50.」と宣言し、さらに「**The property is applied to all fifty rows and the count of each outcome is written out rather than asserted, because a property that is wrong is wrong about every row it adjudicates**」と検算可能性を主張する。だが `(iii)` のラベルを実際に持つ行は50行中9行（Rank band boundaries・F transfer・B transfer・n_FW/n_model・pair_holdout・M_eq/M_neq・doc.open ノット・touched-file ノット・n_core_min）だけで、残る30行は散文で分岐を名指すのみである。したがって 39 は「50 から名指し済みの 6 + 3 + 2 を引いた残余」としてしか得られず、掃引でも列数検査でも再現できない。これは §0.4 自身が「a row-count check can only return a verdict against a declared count」として §7.5 に課した規律の、(iii) 側での不履行である。
+
+**処方**: (iii) を負う39行すべてに `(ii)`／`(iv)` と同じく `(iii)` ラベルを付す（宛先の節名は現行の散文をそのまま使えばよい）。そのうえで §42.4 の検証表に「`\(iii\)` の出現行数 = 39 + 免除・宣言の言及行」を検索語と件数つきで書き、§6.4 の非エスケープ縦棒検査と同じ機械検査に載せる。
+
+**O2QB-14（minor）g_fire（(iii) の分岐内容の保持）**
+
+*位置*: AOI-spec-0.6.md §0.4 L60（(iii) の定義）／§6.4 g_fire 行 L616
+
+§0.4 は (iii) を「which section's branch fires when the threshold is not met, **named by section rather than described**」と定め、「**It does not hold the content of that branch.** A row that explains what happens to a cell, a view or an axis when a floor is missed has taken over a consuming section's rule, and the two will drift.」と続ける。g_fire 行はその内容を保持している：「if the Stage 5 check finds the majority reading untenable (a failing-share distribution under which 0.5 catches ordinary difficulty rather than catastrophe), the finding is recorded in **§7.5's gate evidence row**, which carries the version's other gate-level findings, and the value is a revision candidate for the next one, the treatment §7.5 gives a measured e_cap breach.」。§0.4 は g_fire を生成子(a)の実例として名指しているので、性質が (iii) を要求する行が、その (iii) を規定の形で書いていない。
+
+**処方**: 「the value is a revision candidate for the next one」以下の処分内容を §7.5 の gate evidence 行（または §9-4）に移し、g_fire 行は「(iii) Stage 5 の検査が多数決読みを untenable と判定した状態の分岐は §7.5 の gate evidence 行のもの」と名指すだけにする。e_cap 行が同じ処分を『the disposal that class receives is named rather than described here』として既に採っている形に揃える。
+
+#### 43.6.19 重点質問 Q5 単独（全50行の導出の向き、5回目）（O2QC-01〜O2QC-15）
+
+**O2QC-01（blocking）u₀（unaided share、s_trap 行の第5計画仮定）**
+
+*位置*: AOI-spec-0.6.md:633（§6.4 s_trap 行）
+
+導出が逆向き。行が u₀ = 0.5 に与えている根拠は「**u₀ = 0.5 is registered as the planning assumption**, which clears both at the registered n_min」の一句だけで、これは「その仮定を置けば criterion (ii) の下限を満たせる」という、結論による仮定の選定である。u₀ を引き上げるほど R1/R2 の期待観測数は増えて論証は**通りやすく**なるので、この根拠は u₀ を**下から**（u ≥ 5/12）しか拘束しない。計画仮定に必要なのは上からの拘束（実測がこれを下回らないと言える根拠）であり、行の p₁ = 0.4 が "the optimistic side of a stage the document calls rate-limiting" と明記して保守側を示しているのと正反対である。u₀ = 0.6 でも 0.9 でも当該文は一字一句そのまま真になる。sens_min・n_min と同型の4例目。
+
+**処方**: u₀ の根拠を「要求を満たすこと」から切り離す。(a) u₀ を保守側の値として登録し（例: §5.2-R の unlock テーブルが ladder step 1 を配る条件から導かれる上界、または「登録総数の下で criterion (ii) を満たす最小の u = 5/12 に対して u₀ をその**下**に置いて総数を逆算する」）、(b) 「u₀ が下がると罠総数がどれだけ増えるか」を s_trap の総数側の感度として書き、(c) 「clears both」は検算文であって導出ではないことを明示する。u₀ を仮定のまま残すなら、p₁ と同じく「楽観側である」と明記し、実測 u が u₀ を下回った場合の merge fallback の発火率を s_trap 行の 1/8 と同じ形で書く。あわせて同文の「about a twelfth of that」を修正する（R1 側の要求は 20/240 = 1/12 であり 5/12 の1/12 ではない）。
+
+**O2QC-02（blocking）s_min（min silent_share for R to be measured）= 0.05**
+
+*位置*: AOI-spec-0.6.md:634（§6.4 s_min 行）
+
+導出が構成上空虚。(iv) の中心は「across the whole range this version calibrates over, s_min · \|applicable\| ≤ 1 (n_core_max row), the threshold is inactive and there is no reachability for (iv) to show」だが、n_core_max 行は自身を「The value is the reciprocal of s_min」と登録している。すなわち較正範囲の上端が 1/s_min と定義されている以上、s_min · |applicable| ≤ 1 は**あらゆる s_min について自動的に真**であり、この文はどの値も選ばない（本設問の類型「すでにクランプされた量に書かれた制約」）。値を置いている唯一の文「what this row fixes is that 0.05 caps the forgone R_effective at 5% of its weight」も、share floor が x なら forgone は x に抑えられるという恒真の言い換えで、0.1 と書けば「10% に抑える」と読めてしまう。(ii) は無い。しかも n_core_max = 20 はこの未導出の値の逆数として全面的に依存している。
+
+**処方**: s_min に (ii) を新設し、「どれだけの forgone R_effective が許容できるか」を独立の量（例: R の重み w_R に対する失う点数、または §5.3 の連続性主張が意味を持つ最小の刻み）に対する不等式として書き、0.05 を上下どちらかから実際に拘束する。(iv) は「較正範囲では不活性」を撤回するか、範囲の定義が 1/s_min であることを明示したうえで「不活性であることは s_min の導出ではない」と記す。n_core_max 行の (ii) は s_min の導出が入った後に再検査する。
+
+**O2QC-03（important）cap_boot / cap_core（gate caps）= 20 / 50**
+
+*位置*: AOI-spec-0.6.md:601（§6.4 cap_boot / cap_core 行）
+
+片側しか拘束しないのに、行は導出の全体だと主張している。較正欄は「what places these two values is the band structure of §8.1 — the (iv) below is the whole of their derivation」と書き、その (iv) は「**(iv) cap_boot lies inside §8.1's Non-operable band and cap_core inside its Assisted band, so both fall below the floor of Supervised**」だけである。登録境界 90/80/70/60/40 の下でこれは cap_boot ∈ [0, 40) かつ cap_core ∈ [40, 60) という**区間**を選ぶにすぎず、10/45 でも 30/55 でも全節が真のまま読める（引き上げ方向にだけ破れ、下方向には何も破れない）。rank band boundaries 行が自ら書いた基準「A constraint satisfied by both candidates cannot be a derivation of one of them」に、同じ表の中で正面から抵触する。
+
+**処方**: cap 行に (ii) を新設し、20 と 50 を区間の中の点として選ぶ根拠（例: cap_boot は Non-operable 帯の中央／cap_core は Assisted 帯の上端から一定距離、あるいは「capped composite が帯のどこに落ちるべきか」の設計判断）を書く。書けないなら「(iv) is the whole of their derivation」を撤回し、「帯所属は登録時検査であって値の導出ではない。値は設計判断である」と (ii) に明記する（n_min・e_cap・rank band boundaries が同一改訂で得た書式に揃える）。
+
+**O2QC-04（important）F_max（maximum confident-error deduction）= 5 points**
+
+*位置*: AOI-spec-0.6.md:605（§6.4 F_max 行）
+
+向きが全く無い。(iv) の全体が「**(iv)** The sum of this value and B_max's is the share the design allots to axis-external deductions, and **the sum is read from the two rows rather than written here as a digit**」で、末尾は「Nothing in the allocation of §10 bears on it, the bound being structural」。前者は定義の言い換え（どんな F_max でも「その値と B_max の和が配分」）、後者は到達可能性の否定であって値の拘束ではない。(ii) は無い。F_max を 8 に上げてもこの (iv) は一字一句そのまま真である。B_max 行が自らの値を「**F_max's registered value**」と登録しているため、軸外減点の総枠（scale の1割）全体がこの未導出の数字1つに乗っている。
+
+**処方**: F_max に (ii) を新設し、5点を置く設計判断を、拘束が実際に破れる形で書く（例: 「軸外減点の合計が rank band 1本＝10点を超えないこと」を上側の拘束とし、下側は「F が最下位帯まで落とし得ないと catastrophe ではなくなる」等）。少なくとも「これは設計判断であり、どの統計もこれを決めない」を n_min・e_cap と同じ語で明記し、(iv) が到達可能性の欄であって導出ではないことを分離する。
+
+**O2QC-05（important）s_base（seeds per task × condition × paraphrase）= 5 floor / 10 recommended**
+
+*位置*: AOI-spec-0.6.md:618（§6.4 s_base 行）
+
+導出が存在しない。(iv) は「**(iv)** No threshold rests on s_base itself, so nothing in the allocation can put it out of reach; what it decides is whether the floors that read it are reachable」で、末尾は「**The earlier line restated §10-1's allocation unit** … and a restatement of the unit is not a reachability argument for the value」と、値の論証が無いことを行自身が認めている。(ii) は無い。6 / 12 と書いても全節がそのまま真である。n_K・n_T・n_D の「50% of the floor allocation」、θ_sat の carve-out 算術、s_floor の 2.5点刻み、ε_mix の 40/40 腕、σ_pull の C-mix 腕がすべてこの未導出の値を基点にしているため、表の allocation-share 論証群全体が向きの無い定数の上に立っている。
+
+**処方**: s_base に (ii) を新設する。5（floor）は §10 のコスト上限から、10（recommended）は「どの floor をどれだけの余裕で満たすか」から書く（例: 「n_K = 5 が floor で50%、recommendation で25%になるのは s_base のこの対が選んだ結果である」を s_base 側から述べる）。書けないなら「設計判断であり、どの統計も決めない」と明記し、consumers 側の allocation-share 論証が s_base に対して循環していないことを (iv) で示す。
+
+**O2QC-06（important）d_min / d_near（non-degeneracy floor / top-of-scale band）= 5 points / 10 points**
+
+*位置*: AOI-spec-0.6.md:647（§6.4 d_min / d_near 行）
+
+d_min の導出は行自身の算術によって空虚であることが証明されている：「the smallest non-zero five-framework sample standard deviation is √0.2 times the step — **4.47 points and 2.24 points respectively, both above the 2.11 observed cut**」「**d_min selects nothing over the whole interval (0, 5.30) at this allocation**」。格子に乗るビュー（rate 系と1ファイル時の touch 側）では (0, 5.30) のどの値でも規則は「5値が完全一致」に退化するので、登録値5はそこでは何も選ばない。格子に乗らない `doc.open` トークン側では cut は効くが、そこで**なぜ5なのか**は行のどこにも書かれていない（(iv) は全体が解像度・信頼区間の議論で、5点という水準を上下どちらからも拘束していない）。d_near = 10 に至っては「d_near gives \"near the top\" a registered value, since §0.2-4 admits no constant outside this table」＝登録した事実の記述のみで、導出も向きも無い。
+
+**処方**: (a) d_min に「格子に乗らないビュー（トークン側）で5点が何を排除し何を残すか」を上下から拘束する (ii) を書く。(b) 格子に乗るビューについては「この allocation では d_min は値ではなく完全一致規則である」を規則欄の本文（(iv) の末尾ではなく）に昇格し、登録値がそこでは選択力を持たないことを版の性質として宣言する。(c) d_near = 10 に独立の導出（例: rank band 1本、または view point 換算での意味）を与える。
+
+**O2QC-07（important）e_cap（per-cell effective-weight bound）= 2**
+
+*位置*: AOI-spec-0.6.md:621（§6.4 e_cap 行）
+
+(ii) の上側が値の言い換え、下側が非量化、(iv) が全値で真。(ii)：「it admits the concentration **a pooled axis** ordinarily produces … while ruling out a cell carrying more than double its nominal share of the composite」——「double を超えるものを排除する」は e_cap = 2 の定義そのもので、3 に変えれば「triple を超えるものを排除する」と同じ形で読める。下側の「a pooled axis ordinarily produces」する集中度には数値が無いので、2 が admits して 1.5 が admit しないことを示す材料が本文に無い。(iv)：「**(iv) The bound is a multiple of a share the same table computes, so it is expressible at any allocation**」——これは任意の倍数について真の空虚な表明である。
+
+**処方**: D の pooled 集中度（§7.1 の green-count 依存で1セルが取り得る実効重みの倍率）を (ii) に数値として書き、2 がその上、1.5 がその下であることを示す（下側の拘束）。上側は「これ以上は第2の重みベクトルと読める」という §7.1 の反対論を倍率として定量化する。「double を超えるものを排除する」という自己言及の一句は削る。
+
+**O2QC-08（important）pair_holdout（held-out share of each task's equivalence pair set）= ½**
+
+*位置*: AOI-spec-0.6.md:624（§6.4 pair_holdout 行）
+
+向きが無い。(iv) の唯一の制約は「each task holds out M_eq/4 = 4 pairs per class — an integer, **which is a constraint the per-class count has to satisfy and not the thing that fixed it**」だが、M_eq のクラス当たり8に対して整数性は ⅛ 刻みのどの share でも満たされる（¼ → 2、¾ → 6）。θ_D の格子も ¼ で per-framework 20/class・格子 1/20 となり 0.05 = 1/20 で厳密のままなので破れない。(ii) は無く、値欄・規則欄も「fixes the sample the D judge is graded on」と役割を述べるだけである。½ を ¼ にしても行の全節が読めてしまう（残り半分が何に使われ、どちらの側にどんな損失が出るかが本文のどこにも無い）。
+
+**処方**: pair_holdout に (ii) を新設し、hold-out を増やす側の利得（θ_D の格子が細かくなる／判定サンプルが増える）と減らす側の利得（hold-in 側が何に使われるか）を同じ単位で並べ、½ がその釣り合い点であることを示す。hold-in 側に用途が無いのであれば「½ は設計判断であり、整数性は制約であって導出ではない」と明記する（行はすでに後半を書いているので、前半を足すだけでよい）。
+
+**O2QC-09（important）θ_D / θ'_D（D judge FN / FP rates）= 0.05 / 0.02**
+
+*位置*: AOI-spec-0.6.md:625（§6.4 θ_D / θ'_D 行）
+
+向きが無い。(iv) の全体が表現可能性である：「**(iv) Both sit exactly on the grid the held-out pool expresses at either scale, per framework and panel-pooled** — 0.05 is 2/40 on one framework's per-class forty and 2·n_FW/(40·n_FW) pooled, 0.02 is 1/50 at either scale」。格子上にあることは 3/40 = 0.075 でも 1/40 = 0.025 でも同様に真であり、値を選ばない。行は「the intended 0.05 and 0.02 were twice approximated on grids the pool of the day expressed」と「intended（意図された）」値の存在を前提にしているが、その意図（judge の許容 FN/FP をどこに引くか）を拘束する文はこの行にも §5.2-D にも無い。(ii) は無い。
+
+**処方**: θ_D / θ'_D に (ii) を新設し、許容誤判定率の水準を上下から拘束する（例: 「FN 率が θ_D を超えると D の conformance 判定が版全体を降格させるので、降格の誤発火率がこれ以下であること」を二項計算で書き、0.05 がその最小の格子点であることを示す）。格子適合は表現可能性であって導出ではないことを (iv) に明記する。
+
+**O2QC-10（important）S₅₀（absolute τ₅₀ threshold）= 50 points**
+
+*位置*: AOI-spec-0.6.md:630（§6.4 S₅₀ 行）
+
+向きが無い。(iv) が値について述べるのは「**(iv)** AOI(τ) is a uniform mean over the same three Generation cells AOI(0) is, so **its resolution at the floor allocation is the 5/3 points the h_min row derives** … **S₅₀ = 50 is 30 such steps and sits on that grid**」だけで、格子適合は 45（27 歩）でも 60（36 歩）でも同様に真である。残る拘束は h_min 行が持つ順序 S₅₀ < 100 − h_min = 95 のみで、これは0〜95という95点幅を残す上側拘束にすぎない。(ii) は無く、「AOI(τ) 曲線が尺度の半分に達する押し込み量」という水準の選択理由がどこにも書かれていない。
+
+**処方**: S₅₀ に (ii) を新設し、50点という水準が何を分けるのか（例: §8.1 のどの帯の下端に対応するか、または「documents がその枠組を helpful にしたと言える最小の到達水準」）を、上下どちらかで破れる形で書く。格子適合は (iv) の到達可能性の主張であって導出ではないことを明記し、h_min との順序制約が値を選ばないことも書き添える。
+
+**O2QC-11（important）n_FW / n_model（panel size）= 5 / 2**
+
+*位置*: AOI-spec-0.6.md:607（§6.4 n_FW / n_model 行）
+
+向きが無い。(iv) は「**(iv)** n_panel = 10 is what makes the registered ρ_red the tightest bound the sample can certify (that row's (iv)) and n_FW = 5 gives d_min's standard deviation 4 degrees of freedom (that row's arithmetic); both rows state what a different panel would require, so this row is where a change to the panel is checked rather than absorbed」——依存の向きは n_FW → ρ_red / d_min であって逆ではなく、n_FW = 6 に上げても両行が再導出されるだけで何も破れない（行自身が "both rows state what a different panel would require" と書いている）。較正欄は「fixed now」、規則欄は「Registered because five other rows state arithmetic that is a function of it and the document carried three different values for it」＝登録の理由であって値の導出ではない。(ii) は無い。§10 が5枠組×2モデルを costed していることは行の中で「三つの食い違う記述の一つ」として引かれるだけで、値の拘束としては引かれていない。
+
+**処方**: n_FW / n_model に (ii) を新設し、5 / 2 を上下から拘束する（下側：d_min の除外判定が意味を持つ最小の自由度、ρ_red の Fisher SE が実行可能な点推定を要求する最小 n_panel。上側：§10 のコスト上限を named reference で）。既に d_min 行が n_FW = 3 / 8 の係数（4.42 / 1.80）を、ρ_red 行が n_panel = 8 / 18 の要求（0.86 / 0.76）を書いているので、その2つを下側の拘束として n_FW 行に引き上げるだけで向きが立つ。
+
+**O2QC-12（important）diff_id の rename-detection similarity threshold = 50%**
+
+*位置*: AOI-spec-0.6.md:608（§6.4 diff_id 行）
+
+導出が空虚。(iv) の全体は「**(iv) This row registers a threshold of its own** … The rename-detection similarity is reachable from both sides at any allocation — an edit rewriting more of a renamed file than it leaves crosses it, and the file is then read as a deletion and an addition … an edit rewriting less does not, and the span is followed — **so nothing can put the threshold out of reach**」。両側から到達可能であることは 0% と 100% を除く任意の閾値について真であり、50% を選ばない。(ii) は無い。行自身が値欄でこの閾値を「a numeric constant of an instrument that decides a scored view」と位置づけ、V の error observation rate を動かすと明言している以上、向きの無い定数が採点ビューを決めている。
+
+**処方**: diff_id に (ii) を新設し、50% を上下から拘束する（例: 「閾値を上げると rename が deletion+addition に読まれる edit が増え、§4.4 の localization がスパンではなく全行に付く。下げると逆に大書き換えでも rename として追跡され、injection の局在が過大評価される」を、どちらの誤りをどれだけ許すかの形で書く）。50% が「書き換え量が残存量を超えるか」という自然な分界であることを言うなら、それを (ii) の導出として明記し、(iv) は到達可能性のみを述べる欄であることを分離する。
+
+**O2QC-13（minor）B transfer function の上ノット倍率（upper knot = twice the lower）**
+
+*位置*: AOI-spec-0.6.md:604（§6.4 B transfer function 行）
+
+向きが無い。値欄は「lower knot = the median token count of **the first panel that supplies a calibration** (deduction 0), upper knot = **twice that** (deduction B_max)」だが、倍率2を置く論証がこの行にも §6.3 にも無い。(iv) は「**(iv)** The knots are order statistics of the panel and exist for any panel of two or more **whose median is positive**, so no allocation can put them out of reach」で、これは倍率3でも1.5でも一字一句そのまま真である。同型の `doc.open` token knots 行は「x_cap = twice the pilot slice's cross-FW median … **putting the median FW near 50 so discrimination is centred on the panel**」と倍率2を中央化の議論で置いており、同じ表の中で同じ形の量に対する扱いが割れている。§6.3 も「B's effective band is the interval between the registered knots」と帯幅を倍率に委ねるだけで根拠を持たない。
+
+**処方**: B transfer 行の値欄または (iv) に、倍率2の根拠を `doc.open` token knots 行と同じ形で書く（「上ノットが中央値の2倍なら中央枠組は B の減点0、上位半分だけが帯の中で分離される」——§6.3 がすでに述べている clipping の帰結を倍率の導出として引き上げる）。倍率が §6.3 のものであるなら §6.3 に導出を置き、この行はそれを名指す。
+
+**O2QC-14（minor）a_uniq（minimum unique-attribution rate）= 0.90**
+
+*位置*: AOI-spec-0.6.md:632（§6.4 a_uniq 行）
+
+閾値そのものに向きが無い。(iv) は全体が N_syn の議論である：「**(iv)** The bound is the same one-sided 95% Clopper-Pearson estimator the 18-of-20 figure above already uses … 369/400 bounds at 0.897 and does **not** clear 0.90, and the least count that does is **371/400 = 0.928, bounding at 0.9025**」。これは「a_uniq を所与としたとき何件成功が要るか」であって、0.90 を 0.85 に変えれば必要成功数が変わるだけで全節が同型に読める。規則欄の「at 20 traces, 18 successes gives a lower bound of 0.717 and the test cannot distinguish 0.90 from 0.72」も N_syn を下から拘束する文であり、a_uniq を拘束しない。(ii) は無い。
+
+**処方**: a_uniq に (ii) を新設し、0.90 を拘束する（例: 「unique attribution が10回に1回外れると §5.2-R の stage 帰属がどれだけ混ざるか」を merge fallback の発火率に換算し、0.90 がその許容点であることを示す）。N_syn = 400 側は「authoring cost が上から拘束する」ことを (iv) に明示し、閾値の導出と標本数の導出を分ける。
+
+**O2QC-15（minor）Intra-axis view weights（w_StG / w_EOR / w_reg = ½ / ¼ / ¼ ほか）**
+
+*位置*: AOI-spec-0.6.md:650（§6.4 Intra-axis view weights 行）
+
+向きが無い。(iv) の全体は「**(iv)** Every weight here is a fixed fraction rather than a threshold, so no allocation can put one out of reach; what the allocation decides is whether the cells they weight clear the floors, which the n_K / n_T / n_D rows carry」で、これは任意の重み割当について真の空虚な表明である。決定規則は「the effective-weight norm of §7.5 must hold at the settled exclusion set」だが、⅓/⅓/⅓ がその norm を破るとはどこにも書かれておらず、½/¼/¼ を選ぶ文は本文に無い。(ii) は無い。表の前文が「a quantity whose value is forced by w₁…w₉ is not a measurement」と軸重みからの逆算を禁じている一方、この行の view weights 自体は何からも導かれていない。
+
+**処方**: この行に (ii) を新設し、各軸の view 間配分を置く設計判断を書く（例: V なら「Steps to Green は他2ビューの合計と同じ重みを持つべき」という主張と、その反対側で何が失われるか）。少なくとも「これらは設計判断であり、どの統計も決めない。Stage 4 で settle されるのは e_cap norm を満たすか否かの検査であって値の導出ではない」を、n_min・e_cap・rank band boundaries が同一改訂で得た書式で明記する。
+
+#### 43.6.20 重点質問（構造側 Q2・Q3・Q4・Q6）（O2QD-01〜O2QD-19）
+
+**O2QD-01（blocking）§6.1 の五事由列挙から core ゲート母集団規則への唯一のポインタ(1件)**
+
+*位置*: §6.1、L557
+
+「**The fifth is a cell whose starting repositories already pass a core assertion**, which leaves the core gate's population by the paragraph above and stays in the boot gate's」。当該規則(「A cell leaves this gate's population where **every framework's edition of every task in it carries a passing core assertion on its published starting repository**」)は L561、すなわちこの文より **下** の段落にある。位置参照であるうえ向きが逆で、読者は規則に到達できない。§0.4 の登録正規表現は名詞列に `paragraphs?` を持たないので機械検査でも捕まらない。
+
+**処方**: 「by the core-gate population rule of this section」のように名指しに置換し、§0.4 の正規表現の名詞列に `paragraphs?`・`cells?`・`cases?` を追加する(§0.4 の第1義務「A revision that widens the rule's scope widens the expression in the same edit」の履行)。
+
+**O2QD-02（blocking）core ゲート除外規則の同点処理(trap 行の n_lev セル)**
+
+*位置*: §6.1、L561 / §4.5-c、L358
+
+§6.1「where the frameworks' editions of a task disagree about it, the cell stays in the population」および量化子「every framework's edition of every task in it」は、枠組横断で同一の task が存在することを前提にしている。しかし §4.5-c は trap 行について「a trap task is selected from the framework's own silent set (§4.1), so "one task across the frameworks of the panel" names nothing for the trap row」と明記する。trap セルでは「a task の editions が食い違う」という述語が評価不能で、同点処理は指示対象を持たない。
+
+**処方**: trap セルについては「そのセルに置かれた各枠組自身の trap task すべてが passing core assertion を持つときに限り除外し、1枠組でも持たない task があれば残す」と、task の同一性を前提にしない形で書き直す。
+
+**O2QD-03（blocking）残存セル一覧のうち trap セル(n_lev セル、最大4)**
+
+*位置*: §6.1、L561(残存側の書き出し)対 §6.1 L557 / §6.2 L585 / §4.3 L337-338
+
+「The remaining cells are the ones whose starting repository passes nothing the task asks for — the Generation cells, the Comprehension cells, whose starting tree carries no answer, and the trap cells」。ところが同じ §6.1 が「The trap cells that are in the population run against a working tree with no FW-shipped documentation (§3.1)」と書き、§6.2 も「their artifacts are produced against a working tree」と書き、§4.3 の実例は既存のリスト・アプリに対する「Add a favorite button to each row of the list.」である。既存動作を持つ開始リポジトリは core assertion のいくつかを通すので、§6.1 自身の規則を当てれば trap セルは除外側に落ち、残存一覧が崩れる。
+
+**処方**: trap task の開始リポジトリが passing core assertion を持ちうるか否かを §4.3 か §4.5-c に登録し(例: 「trap task の core 集合は要求機能の assertion のみで構成し、既存動作の assertion を含めない」)、そのうえで §6.1 の残存一覧をその登録から導く形にする。
+
+**O2QD-04（blocking）掃引義務の主語(§0.4 と §8.2 の2箇所)**
+
+*位置*: §0.4、L64 / §8.2、L866
+
+§0.4 は「**a sentence in this document claiming a sweep states which alternatives were run and what each returned, rather than a single total**」と *文書内の文* を縛り、直後に「§8.2's report-composition item carries the same two obligations for its own expression.」と書く。ところが §8.2 の登録は「**and a revision claiming this sweep states which alternatives it ran and what each returned rather than a single total.**」で、主語は *改訂* である。「same two obligations」は偽であり、§42.4 が監査記録に件数を書いたことは §8.2 の義務は満たすが §0.4 の義務は満たさない。
+
+**処方**: どちらか一方に主語を統一する。改訂側に統一するなら §0.4 の文を「a revision claiming a sweep」に直し、返り値の宛先(§2.4 の公表集合か監査記録)を書く。文側に統一するなら §8.2 も「a sentence in this document」に直し、両式の選択肢別件数を §7.5 の1行に宛てる。
+
+**O2QD-05（blocking）§0.4 の4選択肢 + §8.2 の1式 = 5選択肢の返り値(本文記載 0件)**
+
+*位置*: §0.4 L62-64 の正規表現ブロック / §8.2 L864-866 の正規表現ブロック
+
+どちらのブロックにも、また本文のどこにも、選択肢ごとに「走らせたか/何件返したか」を書いた文が無い。§42.4 の表(28 / 1 / 61 / 2 / 27 / 33種121)は監査記録側にのみ存在する。§0.4 が自分で書いた理由——「a total cannot distinguish an alternative that found nothing from one that was never run」——がそのまま本文に当たる。
+
+**処方**: §0.4 の義務主語を確定させたうえで(前項)、文側に確定するなら5選択肢の件数を1文で書き切る。改訂側に確定するなら、返り値の記録先の行を §7.5 に1行として登録するか、§2.4 の公表集合に「掃引記録」を加える。
+
+**O2QD-06（blocking）B の縮退分岐(成果物ゼロのパネル、1状態)**
+
+*位置*: §6.3、L593 / §6.4 B transfer 行、L604
+
+§6.3 は「where the panel a version would anchor on **has a median token count of 0**」だけを分岐条件に書き、B transfer 行の (iii) も「**(iii) The decision rule above fails to resolve on a panel whose median token count is 0**」だけである。ところが §6.2 は F について同じ穴を明示的に塞いでいる——「**a panel whose population holds no artifact at all** — the macro rates being shares over a population of artifacts, so an empty population leaves them undefined rather than 0, **and a rule written on "is 0" does not fire on it**」。成果物が一つも無いパネルでは B の median も空集合上の統計であって 0 ではないので、B 側の分岐は発火せず、knots は登録も繰り延べもされない。§7.5 micro API-error rates 行が運ぶはずの「the record where a panel supplied no calibration for it」も生成されない。F と B の非対称は本文のどこにも書かれていない。
+
+**処方**: §6.3 と B transfer 行の (iii) に、F transfer 行と同文の第2状態(「a panel whose population holds no artifact at all」)を追加し、同じ処分(knots 未登録・全社 B = 0・§7.5 の同一行に記録・繰り延べ)を明記する。
+
+**O2QD-07（blocking）B transfer 行の (ii)(順序統計量の母集団)——1行分まるごと欠落**
+
+*位置*: §6.4 B transfer 行、L604
+
+F transfer 行は「**(ii) The order statistics are taken over the panel's frameworks that produced an artifact in the population §6.2 defines, and a framework that produced none contributes no term rather than a 0**」を登録するのに、B transfer 行には (ii) が一切無い。§6.3 も母集団を書かない。したがって「成果物を出さなかった枠組は median に 0 として入るのか、項として入らないのか」が未決で、§0.4 の優先規定(「where a consuming section says nothing about the estimator, the sample, or the side of an interval, the row's (ii) is normative for them」)にも受け皿が無い。B の中央値そのものが定義されていない。
+
+**処方**: B transfer 行に (ii) を新設し、F transfer 行と同じ規約(成果物を出さなかった枠組は項を寄与しない)を登録する。
+
+**O2QD-08（important）除外判定の入力である開始木の定数 `core_passed_any`(15セル分)**
+
+*位置*: §2.2、L185 / §6.1、L561
+
+§2.2 は「`core_passed_any` is the per-task constant the harness already computes ... **false for a Generation task whose feature is absent from the scaffold** and for a Comprehension run that submitted no answer, true wherever the starting repository carries a core assertion that passes」としか書かない。Generation は条件付きで false、Comprehension は false、Modification は `new_regressions[]` の定義から間接的に true、Repair は §4.4 の注入モデルから概ね true だが、**Migration と Trap については本文のどこも値を固定していない**。§6.1 の「Repair, Migration and Modification hand over repositories that pass assertions, which is six of the fifteen cells」は規則の適用結果ではなく主張である。
+
+**処方**: 型ごとの開始リポジトリが passing core assertion を持つか否かを §4.1 か §4.5-c の deliverable 条件として登録し、§6.1 はその登録を引く形に改める(そうすれば除外6セル・残存9セルが本文だけから導出できる)。
+
+**O2QD-09（important）Comprehension 2セルがゲートを発火できないという主張**
+
+*位置*: §6.1、L561
+
+「The two Comprehension cells cannot carry the cell-weighted share past g_fire between them, so what this exception decides is a run's value and not a framework's cap.」は無条件形だが、本回新設の除外で core ゲートの母集団が Generation 3 + Comprehension 2 + trap n_lev に縮んだ結果、§5.3 の分岐で trap 行が止まり、さらに §5.2-I / §4.5-c が Generation を2セル落とせば母集団は3セルになり、2/3 = 0.667 > g_fire = 0.5 で Comprehension だけがゲートを発火させる。除外前(最小12セル)には到達しなかった状態である。
+
+**処方**: 主張を「母集団が4セル以上である限り」と条件付けるか、Comprehension セルの重み合計が g_fire を超える構成を core ゲートの母集団下限として登録する。
+
+**O2QD-10（important）総数のみで掃引を主張する本文の文(少なくとも4件)**
+
+*位置*: §8.2 L866 / §6.4 前文 L597 / §0.4 L64 / §7.6 L827
+
+§8.2「The three literals it replaces — "reports state", "the report says so", "every report carries" — passed over **eight obligations** in this document」(義務を登録した文の直後)。§6.4 前文「which is the form the θ_sat row already takes and the form **the sweep of this revision put six other rows into**」。§0.4「the two sweeps this rule has had were each reported as a total while running only the first alternative」(返り値は無記載)。§7.6 L827「the one place the fractions survived **the sweep** that symbolised §5.2-V, -K, -L and -T」(件数無し)。いずれも §0.4 が登録した形式に反する。
+
+**処方**: 各文を選択肢別の内訳に書き換えるか、義務を改訂側に確定させたうえで、これらの文からは掃引への言及を落として結果だけを述べる。
+
+**O2QD-11（important）射程拡大に伴う正規表現の名詞列(不足語 10語以上、生きた位置参照 5件以上)**
+
+*位置*: §0.4 L62 の正規表現 / 違反例 §6.1 L557、§6.4 s_trap 行 L633、§5.2-T L490、§5.2-V L432、§6.4 tokenizer_id 行 L609
+
+射程を「the items of every list, and the members of an enumeration another section owns」まで広げたのに、名詞列は `(rows?|bands?|bullets?|items?|lists?|tables?|exceptions?|states?|procedures?|columns?)` のままで、列挙の要素が取る名詞(cells, cases, forms, consumers, constraints, views, branches, routes, conditions, assumptions, paragraphs, clauses)を一つも含まない。生きた例: §6.1「**The fourth is a cell** whose tasks are held out of the version」「**The fifth is a cell** whose starting repositories already pass a core assertion」、§6.4 s_trap 行「**A fifth assumption is the unaided share** and it had not been registered」、§5.2-T「Two of V's three views need no such floor and **the third** does」(他節 §5.2-V の列挙要素を位置で指す)、§5.2-V「The first two views are supplied by the Repair cells (L2, L3) and **the third** by the Modification cells (L3, L4)」、tokenizer_id 行「**The second and third consumers** were each added without being traced here」。§42.6-1 が立てた教訓(射程を広げたらまず自節に当てる)の次の段——射程を広げたら語彙も広げる——が未実施である。
+
+**処方**: 名詞列に `cells?|cases?|forms?|consumers?|constraints?|views?|branches?|routes?|conditions?|assumptions?|paragraphs?|clauses?|generators?` を追加し、上記5箇所を名指しに置換する。
+
+**O2QD-12（important）§6.3 が書く median = 0 状態の性格づけ(1文)**
+
+*位置*: §6.3、L593
+
+「where the panel a version would anchor on has a median token count of 0 — **which takes a panel none of whose frameworks emitted a countable token**, and is remote for the reason §6.2's is」。偽である。中央値が 0 になるのに必要なのは ⌈n_FW/2⌉ 枠組がゼロであることだけで、登録された n_FW = 5 なら3枠組で足りる。B transfer 行に (ii) が無いことと合わさると、3枠組が成果物を出さなかっただけで残り2枠組の verbosity が全社 B = 0 に潰れる。
+
+**処方**: 「a panel at least half of whose contributing frameworks emitted no countable token」に訂正し、remoteness の主張をその条件で書き直す。
+
+**O2QD-13（important）枠組ごとの空母集団規則(B の母集団に対して未発火)**
+
+*位置*: §6.2、L585
+
+「**An empty population**: a framework that never submitted in any cell of **the population** has no artifact to read, and there F = B = 0」。ところが同じ §6.2 が「**The same aggregation applies to B; the population does not** — B reads generation tasks under C2 alone, and §6.3 states that restriction」と書く。B の母集団(Generation × C2)は F の母集団(Generation, Repair, Migration, Modification, Trap × C2)の真部分集合なので、Generation セルにだけ提出が無い枠組では前件が偽になり、B に値を与える規則が一つも発火しない。
+
+**処方**: 当該文を「each deduction's own population」に明示的にスコープするか、§6.3 に B 固有の空母集団分岐(B = 0)を置く。
+
+**O2QD-14（important）§42.4 の検索語6語の件数(4語で不一致)**
+
+*位置*: §42.4 の逆引き表 対 現行本文全体
+
+行単位(監査と同じ尺度)/ 出現数で再実行した結果: `n_T` 19行 / 34件(監査 19、一致)、`diff_id` 12行 / 19件(監査 12、一致)、`three floors` **8行**(監査 7)、`unaided` **19行 / 35件**(監査 9。`unaided share` に絞っても 4行 / 5件)、`anchored` **6行 / 10件**(監査 4)、`first panel` **12行 / 21件**(監査 11)。とくに `unaided` は §2.3 系の右打ち切り書き換え(N_stall 行 4件・N_idle 行 3件・n_sub 行 7件)が同一バッチで入っているので、9 という数はどの時点の本文とも整合しない。
+
+**処方**: 検索語別の件数を再取得し、逆引き表を実測値で置き換える。件数を書く運用を続けるなら、語ごとに「行単位か出現数か」を明記する(監査は行単位、本文の記述は出現数と読める箇所が混在している)。
+
+**O2QD-15（important）unaided share u₀ の公表先(表に無い消費先1件)**
+
+*位置*: §7.5 `R per-stage and per-norm detail` 行、L785
+
+当該行が自身の内容として「ambiguous attributions, **the unaided share**, the unhinted-phase `retrieval.query` count distribution」を掲げている。ところが §6.4 s_trap 行は「the achieved unaided share is published with criterion (ii)'s observation counts (**§5.2-R**)」と節を名指し、§5.2-R は「unaided and ladder-unlocked observations are counted separately and **the unaided share is reported**」と宛先を書かない。§42.4 の逆引き表も §6.4 s_trap 行と §5.2-R criterion (ii) しか挙げていない。§35.7-2 / §42.6-2 が三度教訓化した「宛先は行名まで特定する」が、本回新設の u₀ について守られていない。
+
+**処方**: §6.4 s_trap 行と §5.2-R criterion (ii) の宛先を「§7.5's R per-stage and per-norm detail row」に行名で直し、逆引き表にも同行を加える。
+
+**O2QD-16（important）diff_id の公表先と evidential 判定の証拠母集団(表に無い消費先1件)**
+
+*位置*: §7.5 `Localization over-count` 行、L808 / §2.2、L185
+
+§2.2 は新しい evidential 判定の根拠として「the differ this document already registers for §4.4's localization predicate — **and whose formatting-only hunks §7.5 already publishes a share of** — decides the question without a new instrument」と書く。その公表を実際に運んでいるのは §7.5 `Localization over-count` 行だが、同行は「**per FW and Repair cell**, three quantities that bound §4.4's predicate」であり、公表するのは「the share of **localizing** hunks that are **formatting-only**」——Repair セルの localizing hunk のみである。evidential 判定が読む母集団(全型・全セル・開始木との全ハンク)を覆わないので、§2.2 が引く根拠は判定の母集団に対しては存在しない。§42.4 の diff_id 行はこの行を挙げていない。
+
+**処方**: §2.2 の当該引用を「§6.1 が §7.5 gate evidence 行に登録した evidential チェックポイントのシェア」に付け替えるか、`Localization over-count` 行に evidential 判定側の formatting-only シェアを追加して母集団を明記する。いずれにせよ逆引き表に当該行を加える。
+
+**O2QD-17（important）n_T の第2消費者に追随していない §7.1 の1文**
+
+*位置*: §7.1、L676
+
+「A unit that n_K or n_T sends to 0 (**§5.2-K, §5.2-T**) enters the aggregation **at the clamped raw value this section's map sends to 0** — x_cap for a bounded-linear view, the worse end of the proportion for a rate view」。§5.2-V は「a Modification cell with fewer than n_T submitted runs (registry §6.4) **scores 0 on this view and stays in the aggregation**」と規定しており、この単位も同じ shorthand の対象なのに、節参照が旧2節のままである。同じ §7.1 の非退化性の文(L691)は「n_T on a **Migration cell × condition** for T's version-mixing view and on a **Modification cell** for V's regression rate (§5.2-V, §5.2-T)」と直っているので、1節内で不揃いになっている。
+
+**処方**: L676 の括弧を「(§5.2-K, §5.2-T, §5.2-V)」に直す。
+
+**O2QD-18（minor）§0.4 registry-value リストの n_T 項(0件、あるべき1件)**
+
+*位置*: §0.4、L72
+
+リストの主語は T_max / e_cap / n_app と n_core_max / n_para / n_sub / N_idle / N_stall / h_min / n_min / N_ex / sens_min / M_eq と M_neq / 二つの K knot 行 / n_FW と n_model / view-weights 行 / s_base / F_max / s_trap / cap 対と rank band boundaries / τ_mix と τ_max・τ_cap の各項で、**n_T の項が無い**。本回 n_T は消費者が2つになり、§5.2-T・§5.2-V・§7.1 の2箇所・§7.2 の非降格リスト・§7.4・§7.5 の2行を動かすようになった。§0.4 自身が s_base について記録している欠陥——「the list had no entry for it at all ... so a reviser of s_base was sent to no checklist」——と同型の状態が n_T に生じている。
+
+**処方**: registry-value リストに n_T の項(§5.2-T の version-mixing view と §5.2-V の regression rate、§7.1 の2箇所、§7.2 の非降格リスト、§7.4、§7.5 の2行を動かす)を追加する。
+
+**O2QD-19（minor）F/B アンカーの掃引語の適合性(6箇所中1箇所に到達不能、無関係5箇所を捕捉)**
+
+*位置*: §42.4 の検索語 `anchored` / §6.2 L585 / §6.4 L616・L641・L642・L647 / §7.5 L813 / §6.4 B_max 行 L606
+
+監査は F・B のアンカー版の消費先を6箇所と申告し検索語 `anchored`(4件)を挙げるが、§6.2 は `anchored` を含まない(同節は「the anchoring being deferred to the first panel that does supply one」と書く)ので、この語では申告した6箇所の1つに到達できない。逆に `first panel` は g_fire 行「checked at Stage 5 against **the first panel's** distribution」、`doc.open` 知識点行と touched-file 行「confirmed against **the first panel**」、d_min 行「confirmed but not re-decided against **the first panel**」、§7.5 gate evidence 行と、アンカーと無関係な5箇所を拾う。また B_max 行は「that row's constraint on **the first panel** is that φ times the top rate not *exceed* F_max」と F transfer 行のパネル制約を読みながら繰り延べ分岐を名指していない第7の箇所である。
+
+**処方**: 検索語を `anchor(ed|ing)?` に広げ、逆引き表の F/B アンカー行に §6.4 B_max 行を加える。B_max 行の (iv) には「the panel」が繰り延べ後のアンカー・パネルであることを一句添える。
+
+#### 43.6.21 重点質問の verdict と根拠
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q1 → inconsistent**
+
+数値そのものは全て再現した。(a) 5値が刻み h の整数格子に乗るとき Σ(k−k̄)² の最小非ゼロ値は「4値同一・1値が1刻み違い」の 0.8 で、標本標準偏差は h√(0.8/4)=h√0.2=0.4472h。3値+2値の配置は 1.2 でより大きいので 0.447 が最小で正しい。(b) 刻みは §10-1 の floor（n_para=2 × s_base=5）から、1タスクセル10 run → 100/10=10点、Gen L1（2タスク）20 run → 100/20=5点。0.447×10=4.47、0.447×5=2.236≒2.24 ✔。(c) 2.11 は 5/2.37。2.37=√((n_FW−1)/χ²₀.₀₅,₄)=√(4/0.7107)=2.372（n_FW=5 は §7.1 が「its n_FW = 5 value」と明示、§6.4 も 5/2）✔。3枠組 √(2/0.1026)=4.42→1.13、8枠組 √(7/2.1673)=1.80→2.78 も一致 ✔。(d) 「(0, 5.30)」も 2.236×2.37=5.31 として再現でき、UCL が 0 から 5.30 へ跳ぶので d_min をその区間のどこに置いても選抜が変わらない、という読みで整合する。
+
+不整合は算術ではなく「格子に乗るビューの列挙」にある。合格条件のうち格子に乗らない側は本文だけから示せる（K の context 側＝`doc.open` トークン総数の中央値、行が明示）。しかし格子に乗る側は本文だけから一つも具体名を出せない。
+(1) §7.1 は判定単位を「(view, cell) pair であって (view, cell, condition) triple ではない／条件はセル内で平均される」と固定し、§12 Stage 4(b) のスライスは Generation L1 を C2 と C0 の2条件で走らせる。2条件平均なら刻みは 100/40=2.5点、最小非ゼロ sd は 0.447×2.5=1.12点で 2.11 を下回り、「5値完全一致でのみ除外」は成立しない。しかも C0 腕は §12 自身が「D × Generation L1 の (view, cell) 量を計算するため」に足したと書いている。
+(2) 「the rate views」が広すぎる。格子論証は5枠組が同一格子上にあることを前提とするが、スライスが検査できる率ビューのうち D_conv は green run 条件付き（§5.2-D、n_D=10、Gen L1 は条件あたり20 run なので分母は10〜20で枠組ごとに異なる）、V の regression rate は submitted run が母集団（§5.2-V、n_T=5 なので分母は5〜10）。分母が枠組依存だと値は k_i/g_i となり共通格子を持たない。実例: 3/5=60.0 と 5/9=55.56 は 4.44点差で、4値が 60.0・1値が 55.56 なら sd=1.99<2.11 → 5値が一致していないのに除外される。7/10=70.0 と 11/16=68.75 なら sd=0.56。
+(3) 「the touch side at one file」も検査不能。touch 側は green run 上の整数中央値（§5.2-K）なので green 数が偶数なら中央値は半整数（刻みは半ファイル）、かつ1ファイルが何点かは touched-file knots 次第で、§12 はその knots を同じスライスが導出すると書いている（「the exclusion threshold is expressed in view points and a bounded-linear view has no point scale until its knots exist」）。
+(4) 結果として、スライスの4つの1タスクセル（Comp L2/L3, Mod L3/L4）に乗るビューは K context（格子でない）・K touch（(3)）・regression rate（(2)）だけで、「100/10-point grid」の実例が一つも存在しない。列挙は全数でないどころか、空である。
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q2 → inconsistent**
+
+配分側の算術は再現する。p₁p₂p₃p₄ = 0.4×0.8³ = 0.2048。n_min=20, n_para=2 で raw = 20/(0.2048·n_trap·2) = 48.83/n_trap → 13/17/25/49（登録列と一致 ✔）。条件あたり raw 総数 = 20/(0.2048·2) = 48.83 task-seeds、登録総数 60 はこれに margin を掛けたもの ✔。罠ブロック = n_trap×2条件×n_para×s_trap = 2·n_para·60 = 240 run。12·n_min = 12×20 = 240 ✔。n_para は約分される: block = 2·margin·n_min/p₁p₂p₃p₄ = 2×1.2288/0.2048×20 = 12×20 ✔（σ_pull 行の SE_rel(0)=0.25 を n_Cmix=40, n_C2=60, p₁=0.4 で再現できることが、総数60が「条件あたり・変異あたり」であることの独立確認になる）。
+u の要求も再現する。R1（プール）標本 = 2条件×n_para×60×u = 240u ≥ 20 → u ≥ 1/12 = 0.0833。R2（条件あたり）= n_para×60×u×p₁ = 48u ≥ 20 → u ≥ 5/12 = 0.4167。u₀=0.5 は両方を期待値で満たす ✔。
+しかし4点で不整合。
+(1) 比の言明が誤り: 1/12 は 5/12 の「12分の1」ではなく5分の1。文言どおり読むと R1 側の要求は 5/144 = 0.035 となり、実際の 0.0833 を 2.4倍過小に述べている。
+(2) 名指した fallback が当該2段を救わない: §5.2-R の merge fallback は「first R4+R5 → R45, then R2+R3 → R23; the floor is {R1, R2–5}」。R1 は床として保存されるので併合できず、u 低下による R1 過少観測に対する処置が存在しない。R2 側も、unlock table が R2 を無介助 run に限定している以上、R23 に併合しても R2 内容の許容母集団は無介助 run のままで観測数（120·u·p₁）は増えない。併合後段の許容母集団を仕様は定義していない。
+(3) (iv) の失敗率が更新されていない: 「24.6 expected observations … misses the criterion about one time in eight」は p₁p₂p₃p₄ 連鎖のみで計算され u を含まない。u₀=0.5 では R2 の条件あたり期待観測は 120×0.5×0.4 = 24、sd = √(120×0.2×0.8) = 4.38 で P(<20) ≒ 15%。criterion (ii) は全段同時要求なので、登録された「8回に1回」はもはや上界ではない。
+(4) u ≥ 5/12 は期待値の損益分岐点であって充足条件ではない: u = 5/12 ちょうどでは期待観測が n_min ぴったりなので約半分の版で criterion (ii) を落とす。u₀=0.5 の余裕は 20% しかない。加えて n_min の単位は「per FW and per scored condition」で model 粒度を持たないのに、120 draws は FW × model あたりの配分（§10 は 240 ブロックを per framework × model と明記）なので、model をプールする読みでは 5/12・1/12 はそれぞれ 5/24・1/24 になる。
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q3 → inconsistent**
+
+§10 のコスト列は完全に再現する。§4.1 の行列（Generation 4タスク×4条件=16、Repair 2×1=2、Migration 2×2=4、Comprehension 2×1=2、Trap 4×2=8、Modification 2×1=2）で 34 task×condition ✔。floor: 34×n_para(2)×s_base(5)=340、罠の増分 4×2×2×10=160、θ_sat carve-out 2×1×2×15=60 → 560 ✔。内訳 260（非罠 26 combos×10）+60+240 ✔。no-trap 320 ✔。recommendation 520+40+240=800、no-trap 560 ✔。罠比 240/560=42.9%≒43%、240/800=30% ✔。MVP は type あたり1タスクで非罠 combos が 4+1+2+1+1=9 → 90 run、carve-out 30、ブロック 240 → 360、360/560=64.3%≒「roughly 64%」✔。撤回値 90+30+196=316、316/560=56.4% ✔。そして 12·n_min = 12×20 = 240 は §10 の罠ブロックと一致する ✔。上側根拠の骨格（総数固定なので n_trap に対して平坦、n_min を上げれば総数が再導出されて比例）は §0.4 の registry-value list に「n_min moves s_trap's sizing」があるので支持されている。
+ただし単位が §10 と食い違う。n_min の (ii) は「12 · n_min runs per framework」と書くが、§10 は同じ 240 を「Cost estimate: per 1 FW × 1 model」「Per framework × model the floor is therefore 560 … plus a trap block that s_trap's registered total holds at exactly 240」と per framework × model で述べ、§6.4 は n_model = 2（n_panel = 10、§10 の ≈5,600 = 560×10 もこれで再現）。したがって framework あたりのブロックは 480 = 24·n_min。n_min の宣言単位（per FW and per scored condition、model 粒度なし）を字義どおりに取れば配分は 2倍供給しており、逆に 12·n_min を正しいとするなら criterion (ii) の単位に model が抜けている。どちらに倒しても、新設された上側根拠と §10 のコスト表は係数 n_model だけずれる。数字そのものは全て合うので、欠陥は係数ではなく単位に限局している。
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q4 → inconsistent**
+
+両分岐の構成的検証は通る。Δ_mix = C-mix − max(C1(8k), C2)。(A) §3.5 Execution の C1 抑圧: C1 が1チャネル分低く測られるので max は弱く下がり、Δ_mix は弱く上がる。Δ_mix ≥ 0 では |Δ_mix| が過小にならない（保守的）、Δ_mix < 0 では 0 に近づき |Δ_mix| が縮む（closing 側）。(B) 判断9 の C2 膨張: 提出前検証で C2 が高く出れば max は弱く上がり Δ_mix は弱く下がる。Δ_mix < 0 では |Δ_mix| が広がり、C-mix が両腕を上回る分岐では縮む。よって (B) は両分岐とも正しく、(A) の鏡像であるという主張も文字どおり成立する（保守側が (A) は Δ_mix ≥ 0、(B) は Δ_mix < 0 と入れ替わる）。決定規則が |Δ_mix| の折返し区間（max(|L|,|U|) ≤ ε_mix）である点とも整合する。
+不整合は「だから当該分岐は closing に向かう」という運用上の結論のほうにある。(1) 二つの残差は同一の max に対して逆符号で作用するため、どちらの分岐でも一方が保守側・他方が非保守側になる。実測 max = max(C1−d, C2+r) は真の max に対して符号が定まらない（C1=60, C2=55, d=10, r=3 なら −2、C1=60, C2=58, d=2, r=5 なら +3）。にもかかわらず §3.5 は Δ_mix < 0 の同じ分岐について、Execution 箇条では「the gap runs toward closing the check」、Judged quantities 箇条では「enlarges |Δ_mix|」と反対向きの結論を書き、両者を突き合わせる文が無い。(2) 大きさの担保が非対称で、C1 側は「bounded on both branches by the `doc.open` totals … well inside ε_mix」と上界を持つが、C2 側には登録された大きさの上界が無く、公表されるのは share だけなので、合成後の向きを決められない。(3) 第3の一致条件の観測が登録条件より狭い。登録は「no `exec.*` event and no `hint.given` may precede it」で、§2.2 の agent 発火 `exec.*` には `exec.build` も含まれるのに、公表されるのは `exec.test` の起動シェアのみ。share = 0 でも `exec.build` による事前検証は排除されないので「at a share of zero the three arms are matched in fact」は成立しない。(4) 折返しのため「縮む」側は残差が |Δ_mix| より小さい場合にのみ真で、零点を越えれば再び広がる（この条件は書かれていない）。
+
+**［重点質問 Q1 単独（(iii) 義務性質 × 全50行）］Q1. Do §0.4's three (iii)-obligation generators decide, UNIQUELY, for every one of §6.4's fifty rows? → inconsistent**
+
+§6.4 の50データ行（L601〜L650）を1行ずつ §0.4（L60）の3生成子に当て、§0.4 自身の帰属（沈黙6・(iii)/(iv)免除3・「(iii) does not arise」宣言2・(iii) 39）と突き合わせた。
+
+【合格条件(i)】各生成子について「満たす行／満たさない行」を文言だけから示せるか。(b)は F transfer 行（縮退パネルで『every slope satisfies the constraint, so no largest one exists』＝生成子(b)の『because every candidate satisfies it』そのもの）が満たす側、n_para が満たさない側（決定規則を持たない）で示せる。(c)は pair_holdout（M_eq との整数性制約）が満たす側、tokenizer_id（『No threshold rests on it』）が満たさない側で示せる。(a)は n_min（下限、§5.2-R の merge fallback）と tokenizer_id で形式上は示せるが、**「ceiling」肢が二義的**で、これが下記の非一意性の根である。
+
+【合格条件(ii)】沈黙6行（F_max・B_max・diff_id・tokenizer_id・resolver_id・s_base）、免除3行（τ_mix・n_para・τ_max/τ_cap）、宣言2行（Tτ ノット・Steps-to-Green ノット）はいずれも §0.4 が名指しており、列挙できる。残る39行は本文を開いて全数確認した結果、いずれも消費節（またはその節の行）を名指してはいる（cap 対→§6.1、N_stall/N_idle/n_sub→§2.3、N_ex→§5.2-I、n_min→§5.2-R、κ_R→5節、g_fire→§6.1/§7.5、T_max→§4.1、n_core_max→§5.3・§13-5、e_cap→§7.5、s_floor→§7.3、θ_D→§5.2-D、ε_mix/σ_pull→§3.5、θ_sat→§7.3、S₅₀→§5.2-L、sens_min/n_app→§5.2-I、a_uniq/s_trap→§5.2-R、s_min→§5.3、n_D→§5.2-D、ρ_red→§11-8、h_min→§5.2-L、K ノット2行→§12 Stage 4(b)、n_K→§5.2-K、n_T→§5.2-T/§5.2-V、n_core_min→§4.5-c、d_min→§7.1/§11-9、run_limit→§2.2/§6.1、view weights→§7.5）。したがって字義的なサブテストは通る。ただし **39 は「50 から名指し済みの 6+3+2 を引いた残余」としてしか再現できない**：`(iii)` のラベルを実際に持つ行は50行中9行（Rank band boundaries・F transfer・B transfer・n_FW/n_model・pair_holdout・M_eq/M_neq・doc.open ノット・touched-file ノット・n_core_min）にすぎず、残り30行は散文で分岐を名指すだけなので、機械的掃引では39を返せない。
+
+【合格条件(iii)】**不合格**。生成子(c)を境界づける導出列挙（B_max=F_max、τ_mix=§3.2下格子点、τ_max/τ_cap=§3.2帯上端、Steps-to-Green ノット=n_sub+1、Tτ ノット=τ_cap）に対し、n_core_max 行が『(ii) The value is the reciprocal of s_min and is registered as that rather than as a catalog observation』と、まったく同じ記述の第6の対を登録している。列挙は全数ではない。値欄ではなく較正欄・(ii) 欄に書かれているため列挙作業から漏れたと見られる。
+
+【一意性】少なくとも6行で文言から複数の答えが出る。(1)(2) F_max・B_max：生成子(a)の『a floor or a ceiling **a measurement can miss**』は ceiling について「超える」か「届かない」かを決めていない。T_max（ceiling）は『what happens when the silent set cannot fill the row is §4.1's』として「届かない」側で (iii) を負うのに、F_max は F transfer 行が『F_max is then a bound no framework reaches』と同じ状態を記録しながら沈黙に置かれる。同形・逆判定。(3) s_base：沈黙とされるが n_K 行が『n_K = 10 would have demanded a 100% green rate at the floor and would have been unreachable for every framework』と書く以上、n_K/n_T/n_D/θ_sat の到達可能性は s_base との制約であり、境界は導出しか除かないのでこれは(c)で発火する。(4) n_para：(iii) 免除の根拠は『no measurement reads it as a bar』だが、(c)は測定ではなく改訂の話で、g_fire (iv) が『an odd n_para at some future revision would put every one-task cell's run count odd and ½ off the grid』と登録済みの制約を書いている。(5) n_FW/n_model：§0.4 が生成子(a)に帰属させるが、パネル寸法は floor でも ceiling でもない。(6) M_eq/M_neq：『The counts are exact rather than minima』であり、exact count の不足はどの生成子の文言にも当たらない。
+
+さらに、生成子(c)が発火するのに**どの節も分岐を持たない対が2つ**ある。h_min 行は『One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section』と明言し、§0.4 の「some other section has to say what follows」と正面から衝突する。run_limit ↔ N_idle も『The two rows are sized against each other and moving either re-opens the other.』で所有者が無い。既に所有者を持つ3対（cap対↔帯境界=§6.1、pair_holdout↔M_eq=§4.5-d、N_stall↔n_sub=§2.3）との非対称である。
+
+以上より、合格条件(iii)は明確に不成立、(i)は(a)について二義的、(ii)は形式上成立するが機械検査では再現不能、そして50行のうち6行で帰属と文言が食い違う。判定は inconsistent。
+
+**［重点質問 Q5 単独（全50行の導出の向き、5回目）］Q5-direction → inconsistent**
+
+§6.4 の50データ行（本文 L601〜L650、行数は宣言どおり50）を1行ずつ、値欄・較正欄・(ii)・(iv) を読んで「登録値を引き上げたとき、論証が拘束している量は行が含意する向きに動くか」で判定した。
+
+【集計】向きを一意に決める導出を持つのは **33行**。欠陥は **15行**。残り2行（tokenizer_id・resolver_id）は登録値が順序を持たない識別子であり「引き上げる」が定義できないので設問が成立しない（(iv) の "No threshold rests on it" は正しく、欠陥ではない）。前回の40との差7〜9行は、前回が「(iv) が到達可能性しか述べていない行」を向き決定側に数えたためと思われるが、前回どの10行を落としたかは記録に無いので再現できない。判定基準は本回は明示する：**「登録値をどちらかに動かすと本文のどれかの節が偽になる」行のみを向き決定ありとし、動かしても全節が真のままの行を欠陥とした。**
+
+【欠陥の内訳】
+- **逆向き 1件**: s_trap 行の u₀（本回 N48 で新設）。計画仮定を「その仮定が要求を満たすこと」で正当化しており、u₀ を上げるほど論証は通りやすくなる。仮定は上から（保守側から）拘束されねばならないのに下からしか拘束されていない。sens_min・n_min と同型の4例目。
+- **空虚に真 4件**: s_min（n_core_max = 1/s_min と定義されているため「較正範囲では閾値は不活性」はあらゆる s_min について構成上真）、d_min/d_near（行自身が "d_min selects nothing over the whole interval (0, 5.30)" と証明済み）、diff_id の50%（「両側から到達可能」は 0<θ<1 の全値で真）、e_cap（(ii) の上側 "ruling out a cell carrying more than double its nominal share" は値の言い換え、(iv) "expressible at any allocation" は全値で真）。
+- **向きが無い（別の登録値でも一字一句そのまま読める）8件**: F_max、s_base、n_FW / n_model、B transfer の上ノット倍率、pair_holdout、θ_D / θ'_D、S₅₀、a_uniq、intra-axis view weights（9件と数えるべきだが B transfer は倍率のみなので下の findings では9件を個別に立て、うち a_uniq・B transfer・view weights を minor とした）。
+- **片側しか拘束しないのに両側を主張 1件**: cap_boot / cap_core（"the (iv) below is the whole of their derivation" と宣言しながら、(iv) は帯所属＝区間 [0,40)×[40,60) しか選ばない。20/50 を 30/55 にしても全節が真）。
+
+【向き決定ありと判定した主な根拠（抜粋）】n_min は本回対応後に「下＝1/n_min の解像度、上＝12·n_min の罠ブロック」で両側になっており、算術も検算一致（120 draws×0.2048=24.58、SD 4.42、ミス率≈1/8、12·n_min=240）。θ_sat は (71.7, 78.4] を選ぶ両側論証（20 seed の Clopper-Pearson 86.1/78.4/71.7 を再計算し一致）。s_floor は最小値規則で20を返す（2.5/20=1/8）。T_max は4水準×1本、かつ罠ブロックが n_trap∈[1,4] で厳密に240で平坦（4×15=3×20=2×30=1×60=60）。n_core_min・n_core_max・g_fire・n_para・ε_mix・σ_pull・ρ_red・h_min・run_limit・n_sub・N_stall・N_idle・N_ex・κ_R・M_eq/M_neq・n_K/n_T/n_D・各ノット行は片側または両側で拘束が実際に破れるので向き決定ありに数えた（ただし n_K/n_T/n_D の「50%」、N_ex の14、κ_R の0.7、M_eq の8 は向きは正しいが値そのものは一意に選ばれていない＝上側または下側が未登録。これは本設問の4類型に当たらないため findings には立てていない）。
+
+【付記（本問の射程外だが同じ節で観測）】s_trap 行の "criterion (ii) needs u ≥ 5/12 on the R2 side and about a twelfth of that on the pooled R1 side" は、R1 側の要求が 20/240 = 1/12 であって 5/12 の1/12（=5/144）ではない。「a twelfth of that」は「a fifth of that」あるいは「about a twelfth」であるべき。
+
+**［重点質問（構造側 Q2・Q3・Q4・Q6）］Q2 → inconsistent**
+
+§6.1 の core ゲート母集団除外は、本文の規則だけからは除外セル一覧・残存セル一覧を書けない。(1) 規則の入力は §2.2 が定義する開始木の定数 `core_passed_any`(「true wherever the starting repository carries a core assertion that passes」)であり、これは公表済み開始リポジトリから走行前に機械計算できる——ここまでは §6.1 の主張どおりである。しかし §2.2 が本文で値を固定しているのは Generation と Comprehension だけで、しかも Generation は条件付き(「false for a Generation task whose feature is absent from the scaffold」)。Modification が true であることは §2.2 の `new_regressions[]`(「lists the core acceptance tests that pass on the task's starting repository and fail on this submission」)と §5.2-V の regression rate が非空虚であることから間接的に従い、Repair は §4.4 の注入モデルから概ね従うが、Migration については本文のどこも定めていない。したがって §6.1 が書き出す「Repair, Migration and Modification ... which is six of the fifteen cells」は規則の適用結果ではなく主張である。(2) trap セルの帰属は本文と矛盾する。§6.1 は残存側を「The remaining cells are the ones whose starting repository passes nothing the task asks for — the Generation cells, the Comprehension cells, whose starting tree carries no answer, and the trap cells」と書くが、同じ §6.1 が「The trap cells that are in the population run against a working tree」と述べ、§4.3 の実例は既存のリスト・アプリに対する「Add a favorite button to each row of the list.」である。既存動作を持つ working tree は core assertion のいくつかを通すのが通例であり、§6.1 自身の規則を当てれば trap セルは除外側に落ちる。(3) 同点処理が trap セルに対して指示対象を持たない。規則は「every framework's edition of every task in it」を量化し、同点処理は「where the frameworks' editions of a task disagree about it, the cell stays in the population」と書くが、§4.5-c は trap 行について「'one task across the frameworks of the panel' names nothing for the trap row」と明言している。枠組ごとに task 集合自体が違うセルでは「a task の editions が食い違う」という述語が評価できない。(4) 五事由の列挙から規則への唯一のポインタが逆向きである(L557「which leaves the core gate's population by the paragraph above」——当該規則は L561、すなわち下の段落にある)。(5) 除外の算術(15セル→9、n_lev=1 で12セル→6、最大到達 6/12 が厳密不等号で不発火)は §4.1 の行列(Generation 3・Repair 2・Migration 2・Comprehension 2・Modification 2・Trap n_lev = 15)から再現でき、ここは正しい。走行前検査可能性・保守側の同点方向という性質も、対象タスクが framework-independent である6セルについては成立する。よって「決定可能」は framework-independent セルに限って成り立ち、trap セルと Migration については成り立たない。
+
+**［重点質問（構造側 Q2・Q3・Q4・Q6）］Q3 → inconsistent**
+
+本文には、§0.4 の4選択肢および §8.2 の1式について「どれを走らせ何件返したか」を書いた文が一つも無い。§42.4 の件数表は監査記録側にしか存在しない。そのうえで本文は自分の義務を二重に破っている。(a) 義務の主語が §0.4 と §8.2 で食い違う。§0.4 は「**a sentence in this document claiming a sweep states which alternatives were run and what each returned, rather than a single total**」と *文書内の文* を縛り、直後に「§8.2's report-composition item carries the same two obligations for its own expression.」と書くが、§8.2 の登録は「**and a revision claiming this sweep states which alternatives it ran and what each returned rather than a single total.**」で、縛る主語は *改訂* である。同一義務ではない。§8.2 の読みなら §42.4 に書けば足り、§0.4 の読みなら本文が要る——本文はどちらの読みでも整合しない対の登録を並べている。(b) 掃引を主張する文が本文に複数あり、いずれも総数のみか無記載である。§8.2 自身(「The three literals it replaces ... passed over eight obligations in this document」)、§6.4 前文(「the form the sweep of this revision put six other rows into」)、§0.4(「the two sweeps this rule has had were each reported as a total while running only the first alternative」)、§7.6 L827(「the one place the fractions survived the sweep」)。義務を登録した節自身が、登録文の直前の文で違反している。**書くべきか**は両論ある。書くべき側: §0.4 の論拠(「a total cannot distinguish an alternative that found nothing from one that was never run」)は本文にも等しく当たり、しかも本文は既に §6.4 = 50行・§7.5 = 34行・「about sixteen references across ten rows and sentences」という自己検査数値を規範として抱えている——「宣言された数が無ければ検査は基準の無い増分と比較する」という §0.4 自身の論法は、掃引件数にもそのまま適用できる。書くべきでない側: 掃引の返り値は版が *測る* 量であって版を *同定する* 量ではなく、§7.2 が閉じた処分規則(「A quantity the version **measures** rather than fixes ... is published with the version's diagnostics in the §7.5 row its owning section names」)を既に置いている。さらに件数は挿入一つで陳腐化し、それは §0.4 の位置参照規則が撃つのと同じ失効様式である。したがって処方は「本文に生の件数を書く」ではなく「§0.4 の主語を §8.2 と揃えて *改訂* に置き、返り値は §2.4 の公表集合か監査記録に宛てる」か、逆に「§8.2 の主語を *文* に揃えたうえで両式の件数を §7.5 の1行に宛てる」のいずれか一方に統一することである。現行本文はどちらでもないので判定は inconsistent。
+
+**［重点質問（構造側 Q2・Q3・Q4・Q6）］Q4 → inconsistent**
+
+三状態を構成して §6.2 → §6.3 → §6.4 の2行 → §7.2 → §7.6 まで追った結果、状態1のみ対称で、状態2と、状態2を含む状態3で非対称が残り、その非対称は本文に書かれていない。**状態1(率ゼロ)**: F 側は top summed macro rate = 0 で F transfer 行の判定3節がいずれも値を返さず、§6.2 の分岐が発火して φ 未登録・全社 F = 0・§7.5 micro API-error rates 行に記録・次パネルへ繰り延べ。B 側は median token count = 0 で §6.3 の分岐が発火し、同じ形で全社 B = 0・同一行に記録・繰り延べ。§7.2 の `− (F + B) · π` には 0 が入り、§7.6 の「anchored once on the first panel that supplies a calibration」も両者を名指す。符号・大きさとも一致し、ここは合格。**状態2(成果物ゼロ)**: F 側は明示登録がある——F transfer 行「**A second panel leaves the rule unresolved in a way the "is 0" reading does not reach: one in which no framework produced an artifact at all**, where by the (ii) above the order statistics are taken over an empty set and the top rate is undefined rather than 0」、§6.2 も「**a panel whose population holds no artifact at all** — the macro rates being shares over a population of artifacts, so an empty population leaves them undefined rather than 0, and a rule written on "is 0" does not fire on it」。B 側は同じ状態に対する分岐が無い。§6.3 は「where the panel a version would anchor on has a median token count of 0」だけを書き、B transfer 行の (iii) も「**(iii) The decision rule above fails to resolve on a panel whose median token count is 0**」だけである。成果物が一つも無ければ median は空集合上の統計であって「0」ではないから、B 側の分岐は §6.2 が F について明示的に退けたのと同じ理由で発火しない。さらに B transfer 行には **(ii) が無い**——F transfer 行が「**(ii) The order statistics are taken over the panel's frameworks that produced an artifact in the population §6.2 defines, and a framework that produced none contributes no term rather than a 0**」で母集団を固定しているのに対し、B 側は母集団も不寄与規約も未登録で、§0.4 の優先規定(消費節が沈黙する場合は行の (ii) が規範)にも受け皿が無い。値そのものは §6.2 の「**An empty population**: a framework that never submitted in any cell of the population has no artifact to read, and there F = B = 0」で 0 になりそうに見えるが、この文の「the population」は §6.2 の母集団であり、同節は「**The same aggregation applies to B; the population does not**」と明言している。B の母集団(Generation, C2)は F の母集団の真部分集合なので、Generation セルにだけ提出が無い枠組では F 側の前件が偽になり、B に値を与える規則が一つも発火しない。**状態3(両立)**: F の率ゼロと B の median ゼロが同時に起きる読み(成果物はあるが誤りゼロ・FW固有トークンゼロ)は両分岐が発火して F = B = 0、記録も §7.5 の同一行が両方を運ぶと明記されているので合格。しかし「成果物ゼロ」を含む読みでは F だけが 0 を返し、B は状態2と同じく無値になる。加えて §6.3 の状態1の性格づけ「which takes a panel none of whose frameworks emitted a countable token」は偽で、n_FW = 5 なら3枠組がゼロなら median は 0 になる——(ii) の欠落と合わさって、多数派が成果物を出さなかったパネルで残りの枠組の verbosity が丸ごと 0 に潰れる経路が開いている。以上より合格条件(「値が存在し、F と B で同符号・同値であるか、非対称が本文に書かれている」)は状態2・状態3で満たされない。
+
+**［重点質問（構造側 Q2・Q3・Q4・Q6）］Q6 → inconsistent**
+
+6語すべてを現行本文に再実行した。行単位(grep -c、監査の件数と同じ尺度)/ 出現数で示す。`n_T` = 19行 / 34件(監査 19、**一致**)。`diff_id` = 12行 / 19件(監査 12、**一致**)。`three floors` = 8行 / 8件(監査 7、**+1**)。`unaided` = 19行 / 35件(監査 9、**+10**。`unaided share` に絞っても 4行 / 5件で 9 にならない)。`anchored` = 6行 / 10件(監査 4、**+2**)。`first panel` = 12行 / 21件(監査 11、**+1**)。6語中4語で件数が合わない。さらに、表に載っていない消費先が4つ見つかった。(1) **unaided share u₀ の公表先**——§7.5 の `R per-stage and per-norm detail` 行(L785)が「the unaided share」を掲げており、§6.4 s_trap 行の「the achieved unaided share is published with criterion (ii)'s observation counts (§5.2-R)」と §5.2-R の「the unaided share is reported」はどちらも行名で名指していないので、宛先の行は表にも本文にも現れない。(2) **diff_id の第3の参照先**——§7.5 の `Localization over-count` 行(L808)が「the share of localizing hunks that are **formatting-only** under the registered differ (diff_id, §6.4)」を公表しており、§2.2 の新しい evidential 判定はまさにこの公表を根拠に引く(「whose formatting-only hunks §7.5 already publishes a share of」)。ところがこの行の母集団は「per FW and **Repair cell**」の localizing hunk であって、evidential 判定が読む母集団(全型・全セル・開始木との全ハンク)を覆わない。表はこの行を挙げていない。(3) **n_T の第2消費者に追随していない §7.1 の1文**——「A unit that n_K or n_T sends to 0 (§5.2-K, §5.2-T) enters the aggregation **at the clamped raw value this section's map sends to 0**」。同じ §7.1 の非退化性の文(L691)は §5.2-V を含むよう直っているのに、こちらは旧2節のままである。(4) **§0.4 の registry-value リストに n_T の項が無い**——18項目のいずれも n_T を主語にしておらず、n_T を改訂する者はどの検査表にも送られない。これは §0.4 自身が s_base について記録している欠陥(「the list had no entry for it at all ... so a reviser of s_base was sent to no checklist」)と同型で、n_T が第2消費者を得た本回にこそ効く。加えて検索語自体の適合性の問題として、F/B アンカーの6箇所のうち §6.2 は `anchored` を含まない(同節は「the anchoring being deferred」と書く)ので、監査が使った語では自分が追随したと申告した6箇所の1つに到達できない。逆に `first panel` は §6.4 の g_fire 行・`doc.open` 知識点行・touched-file 行・d_min 行・§7.5 gate evidence 行という F/B アンカーと無関係な用法を拾う。以上より合格条件(「見つかる消費先はすべて表にあり、件数はすべて一致する」)は満たされない。これがこの質問の9回目であり、今回も初回では通っていない。
+
+
+### 43.7 指摘全文 — 第1走（補助走行、17本・353件）
+
+**第1走は definition-sites・publication-targets（宣言側）・重点質問（構造側）の3本を全損している**（§43.1-1）。残る17本の全文を、第2走と同じ形式で残す。**独立 blocking 76件のうち18件はこの走行だけが検出した**（§43.8-1）。
+
+#### 43.7.1 arithmetic A（合成・重み・到達可能域・新設主張の反例・撤回済み主張の残存）（O1A-01〜O1A-19）
+
+**O1A-01（blocking）§2.3 の fallback が読む「各トリガが実際に発火した run のシェア」対 登録された中断シェア 10%（u₀ = 0.5 と衝突）**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）／§6.4 N_stall 行（L611）・s_trap 行（L633）
+
+§2.3 は「**What the pilot does observe is the other side of it — the share of runs each trigger actually fired on — and that is what these branches read.** Where that share exceeds the registered interruption share, the version records the trigger as **binding**」と書くが、その閾値は N_stall 行が「N_stall is the smallest value at which at most **the registered interruption share — 10%…** — of pilot runs that eventually reach green unaided would have been interrupted」と定義した、**緑に無介助で到達した run** を母集団とするシェアであり、トリガが発火した run は定義上その母集団から除かれる。したがって同じ 10% を「発火した run のシェア」に当てるのは母集団の取り違えであり、しかも本バッチが同時に登録した s_trap 行の「**u₀ = 0.5 is registered as the planning assumption**」（＝trap run の半分が注入を受ける）により、発火シェアは構成上 0.5 ≈ 5×10% となる。結果として binding 記録は毎版・全トリガについて必ず立ち、右打ち切りの穴を塞ぐために新設した観測側信号が、判定力ゼロの恒真述語になっている。
+
+**処方**: fallback が読む量を、登録シェアと同一母集団の観測——「緑に無介助で到達した run のうち、候補値 v なら中断されていたであろうシェア」の v < 登録値 側での実測——に置き換えるか、発火シェア用の第2の閾値（設計値）を §6.4 に別途登録すること。後者を採る場合、その値は u₀ = 0.5 と両立する水準（例：発火シェアが 1 − u₀ を有意に上回るか）で定義し、u₀ との依存を s_trap 行と相互に名指すこと。いずれにせよ §3.2 の検査項目「述語の非自明性」に「閾値と観測量の母集団が一致しているか」を加え、本件を最初の適用例として記録すること。
+
+**O1A-02（blocking）§2.3 の N_idle「firing early」注記の到達可能性（N_idle = 30、run_limit (iv) の許容上限 = 45）**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）／§6.4 N_idle 行（L612）・run_limit 行（L648）／§7.5 agent steps 行（L793）
+
+§2.3 は注記分岐の発火条件を「**and the value cannot be raised inside its own range** — … for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling」と書くが、run_limit (iv) の束縛は (n_sub + 3)·N_idle + n_sub ≤ 600 であり、登録 n_sub = 10 では N_idle ≤ 45（13×45+10 = 595）、n_sub が下がればさらに緩む。一方 N_idle の決定規則は同じ段落が「lowers or confirms and never raises」と右打ち切りしたので、解決後の N_idle は必ず 30 以下であり、45 以上には決してならない。よって「already the largest value」は**構成上成立せず**、この注記と §7.5 agent steps 行の項目 (2)「where the ladder is annotated as **firing early**, the share of runs it caught」は発火不能な状態に対する公表義務である（本バッチが除去したはずの到達不能分岐が、同じ段落に別形で再生している）。
+
+**処方**: N_idle 側の第2分岐の条件を、上限との一致ではなく「登録値が run_limit の天井に対して binding である」等、右打ち切り下で到達しうる述語に書き換えるか、N_stall 側と同様に条件そのものを撤回して binding 記録一本にすること。撤回する場合は §7.5 agent steps 行の (2) と、§7.6 の「A and R are therefore comparable across versions only where §7.5's agent steps and unhinted phase row reports the same annotation state」を同時に改めること。あわせて N_stall 側の同分岐は N_stall = n_sub − 1 の同時解決でのみ到達することを行本文に明記し、到達条件を読者が再現できるようにすること。
+
+**O1A-03（blocking）§0.4 の (iii) 帰属 39 + 3 + 2 + 6 = 50（n_para の (iii) 免除）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）／§6.4 n_para 行（L622）・g_fire 行（L616）
+
+§0.4 は「**The exemption is from (iv) and, for τ_mix, n_para and τ_max / τ_cap, from (iii) as well**」とし、根拠を「n_para registers a floor §4.5-a sets and no measurement reads it as a bar」＝生成子 (a) の否定だけで与えている。しかし同じ表の g_fire 行の (iv) が「**The evenness is a property of the registered n_para** … so an odd n_para at some future revision would put every one-task cell's run count odd and ½ off the grid, and §0.4's registry-value list now sends a revision to n_para here for that reason」と書いており、これは n_para と g_fire という**独立に登録された2値の間の制約を一方への改訂が破る**状態＝生成子 (c) そのものである（B_max のような導出関係ではない）。したがって n_para は (iii) を負い、書き出された帰属は 40 + 2 + 2 + 6 = 50 でなければならず、§0.4 が「the property is applied to all fifty rows and the count of each outcome is written out rather than asserted」と称して掲げた 39・3 の両方が誤っている。
+
+**処方**: n_para 行に (iii) を新設し、パリティが破れたときに発火する分岐（g_fire の表現可能性を回復する側の規則）の所有節を名指すこと。§0.4 の免除リストを τ_mix と τ_max / τ_cap の2行に縮め、免除の根拠を生成子 (a)(b)(c) の全部について書く形に改め、計数を 40 + 2 + 2 + 6 = 50 に直すこと。あわせて免除・沈黙の各行について「3生成子すべてを当てたか」を書き出す運用にし、(a) だけを否定して免除した本件を §42 の教訓3の追加事例として記録すること。
+
+**O1A-04（blocking）§6.1 core ゲートの母集団除外を forcing する 6/12 = 0.5 論証**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）
+
+同じ段落が、除外対象セルについて「an edited tree that still passes an inherited assertion passes the gate whatever the framework did with the feature under test, so **the cell contributes a failing share of nearly zero by construction**」と書きながら、二文後で「at n_lev = 1, where the population is twelve cells and six of them are the same six, **the largest reachable share is exactly 6/12**, which the strict inequality above leaves unfired at every configuration」と書く。この二つは両立しない——失敗シェアが「ほぼゼロ」で厳密にゼロでないなら到達可能な最大シェアは 6/12 + ε > 0.5 であり、g_fire は厳密不等号なので**発火可能**であって「provably unfirable」ではない。逆に厳密にゼロなら「nearly」が誤りである（run が継承アサーションを全て壊した木しか produce しない場合、当該セルの run は core ゲートを落としうるので、厳密ゼロは主張できない）。
+
+**処方**: どちらか一方に統一すること。除外を維持するなら forcing 論証を「6/12 + ε」で書き直し、除外の根拠を発火不能性ではなく §7.1 の非退化原理（当該セルの問いに答えているのは開始リポジトリであってrun ではない）一本に置くこと。発火不能性を主張し続けるなら、除外候補セルの失敗シェアが厳密に 0 であることを §2.2 の checkpoint 述語から導けることを示すか、g_fire を非厳密不等号に変えて 6/12 で発火する形にすること。
+
+**O1A-05（blocking）d_min の格子論証（0.447×刻み 対 実効カット 2.11点）と「5値が完全一致」等価性の全数性**
+
+*位置*: AOI-spec-0.6.md §6.4 d_min / d_near 行（L647）／§7.1（L691）
+
+d_min 行は「the slice runs at §10-1's floor (§12), so **a one-task cell gives each framework a value on a 100/10-point grid** … the smallest non-zero five-framework sample standard deviation is √0.2 times the step — 4.47 points and 2.24 points respectively」「**On every view whose cell value lies on such a grid — the rate views, and the touch side at one file** — the test therefore excludes only where all five values coincide」と書くが、「the rate views」に含まれる2つのビューは分母が枠組ごとに動く。D の (view, cell) 値は §7.1 が「**D_conv restricted to the Generation L1 runs of the condition**」と定義しており分母は各枠組自身の green 数、V の regression rate は §5.2-V が「the proportion of **submitted** modification-task runs」と定義しており分母は各枠組自身の提出数である。分母が枠組ごとに異なれば5値は共通格子に乗らず（例：緑20 の 13/20 = 65.0 と緑13 の 8.5/13 相当の 65.38 は 0.38点差）、最小非ゼロ標本標準偏差は 2.11点を大きく下回りうるので、「d_min selects nothing over the whole interval (0, 5.30) at this allocation」も「判定は5値が完全一致と等価」も、スライスが検定するために設計された当の対（D × Generation L1）について成立しない。
+
+**処方**: 格子論証の対象を「分母が版一様なビュー」に限定して書き直し、A の zero-intervention rate と P のように全 run を分母に持つものだけを on-grid 側に列挙すること。D の制限値と V の regression rate については分母が結果依存であることを明記し、d_min の実効挙動（2.11点カットが実際に効く）を off-grid 側の `doc.open` トークンと同じ扱いで登録すること。あわせて §7.1 の「d_min の第1検定は片側95%上限に当てる」規則の下で、分母が枠組ごとに違う対の有効 n をどう取るかを §7.5 non-degeneracy evidence 行の公表項目に加えること。
+
+**O1A-06（important）H（headroom share）の 0–100 換算（§5.2-L の ×100 と §7.1 の rate map の二重適用）**
+
+*位置*: AOI-spec-0.6.md §5.2-L（L399・L406・L422）／§7.1（L660）
+
+§7.1 は rate map を「A proportion p ∈ [0, 1] reaches the scale by `100 × p`」と定義したうえで「**Both maps are owned here and no definition site restates either** … Stating the multiplication in both places is what let the two drift apart once already」と宣言し、続けて「**One signed ratio reaches the scale through this map, and its clamp is the map's**: H's headroom share (§5.2-L) … the rate map carries it to the scale」と書く。ところが §5.2-L の定義は「**H, headroom share** = (AOI(τ_max) − AOI(0)) / (100 − AOI(0)) **× 100**」であり、既に点に載っている（§5.2-L 自身も「scores H = 100 and therefore L = 100」と点として読んでいる）。§7.1 の主張どおり rate map を当てれば 100×100 = 10,000 となり、「両マップは一箇所所有・定義サイトは再記しない」という当の主張を、それを試す唯一のビューが破っている。
+
+**処方**: §5.2-L の H の定義から「× 100」を落として比（(AOI(τ_max) − AOI(0))/(100 − AOI(0))）として定義し、換算とクランプを §7.1 に一本化すること。あわせて §5.2-L の「H = 100」「L = 100」の記述と §8.1 の 99.5 導出が、換算後の点で読まれることを本文で示すこと（数値は変わらない）。逆に §5.2-L 側に換算を残すなら、§7.1 の「One signed ratio reaches the scale through this map」を「clamp のみをここが所有する」に改め、rate map の消費者列挙から H を外すこと。
+
+**O1A-07（important）s_trap (iv) の「約8回に1回」の criterion (ii) 未達率（u₀ = 0.5 導入後の R2 段の期待観測数 24.0）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）
+
+(iv) は「the trap block presents n_trap × n_para × s_trap = 120 draws per scored condition …, **giving 24.6 expected observations against the registered n_min with a standard deviation of 4.4, so the registered allocation misses the criterion about one time in eight** even when the planning assumptions hold exactly」と書くが、この 24.6 = 120 × p₁p₂p₃p₄ は全 draw が admissible な最終段の数であって、本バッチが同じセルに新設した第5の計画仮定 u₀ = 0.5 を織り込んでいない。R2 の admissible 母集団は無介助 run に限られるので期待観測数は 120 × u × p₁ = **24.0**（Binomial(120, 0.2)、標準偏差 4.38）となり、単独で P(X < 20) ≈ 0.15 ＝約6.6回に1回、R5 段（24.6）との同時未達を含めた criterion (ii) 全体の未達率はさらに高い。すなわち (iv) が掲げる唯一の未達率は、同じセルが登録した新仮定の下で拘束段でなくなっており、過小評価である。
+
+**処方**: (iv) の未達率を、u を織り込んだ最小期待観測数の段（現行の登録値では R2）で再計算し、R2 と R5 の両方を並べて書くこと。あわせて生成子式 s = ⌈n_min/(p₁p₂p₃p₄ × n_trap × n_para)⌉ に u を入れるか、入れない理由（u が R1・R2 の母集団だけを絞ること）を (ii) に明記し、登録総数 60 の余裕がどの段に対する余裕かを一意にすること。§5.2-R の merge fallback 発火見込みも、この改訂後の率で読み替えられるよう本文で接続すること。
+
+**O1A-08（important）s_trap 行の u 要件「R2 側 5/12、R1（プール）側 その約12分の1」**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）
+
+行は「the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, so criterion (ii) needs **u ≥ 5/12 on the R2 side and about a twelfth of that on the pooled R1 side**」と書く。同行の式から R1 プール標本は 2×2×60×u = 240u で、n_min = 20 を満たす条件は u ≥ 20/240 = **1/12**、R2 は 2×60×0.4×u = 48u で u ≥ 20/48 = 5/12 である。1/12 は 5/12 の **5分の1** であって「約12分の1」ではなく、字義どおり読むと要件は 5/144 ≈ 0.035 となって実際の 0.083 と2倍以上ずれる（監査記録 §42.4 も「その約12分の1」と読んでおり、誤読が再生産されている）。
+
+**処方**: 当該句を「and u ≥ 1/12 on the pooled R1 side, which is one fifth of the R2 requirement」に書き換え、2つの要件をどちらも絶対値で書くこと。u₀ = 0.5 が両者を満たすことを、余裕比（R2 で 1.2倍、R1 で 6倍）として並べて示すこと。§5.2-R の criterion (ii) 側にも同じ2要件を名指しで参照させ、達成 unaided share の公表がどちらの要件に対する検証かを明記すること。
+
+**O1A-09（important）B transfer 行の縮退分岐（空母集団パネルの欠落）と (iv) の「any panel of two or more whose median is positive」**
+
+*位置*: AOI-spec-0.6.md §6.4 B transfer 行（L604）／§6.3（L593）／§6.2（L585）
+
+§6.2 は F について縮退パネルを2状態登録した——「**Two panels leave the rule unresolved and only one of them was registered anywhere**: the zero-rate panel … and **a panel whose population holds no artifact at all** — … so an empty population leaves them undefined rather than 0, and a rule written on 'is 0' does not fire on it」。ところが B 側は §6.3 と B transfer 行のどちらも「a panel whose median token count is 0」の1状態しか登録せず、(iv) は「The knots are order statistics of the panel and **exist for any panel of two or more whose median is positive**, so no allocation can put them out of reach」と書く。パネルのどの枠組も artifact を produce しなかった場合、トークン数の中央値は 0 ではなく**未定義**なので、「median is 0」に書かれた分岐は §6.2 が F について明示した理由でそのまま発火せず、判断8が主張した F と B の対称化はこの一点で成立していない。
+
+**処方**: §6.3 と B transfer 行の (iii) に、母集団が空（どの枠組も artifact を produce しない）のパネルを第2の未解決状態として追加し、帰結を median = 0 の場合と同じ（knots 未登録・全社 B = 0・次パネルへ繰り延べ）に揃えること。(iv) の「any panel of two or more whose median is positive」を「artifact を produce した枠組が2以上あり、その中央値が正であるパネル」に改めること。あわせて §7.5 micro API-error rates 行の B 側記録に、どちらの状態で繰り延べたかを書かせること。
+
+**O1A-10（important）§6.1 が core ゲート母集団から外すセル数「六 / 十五」の導出可能性**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）／§4.5-c（L358）
+
+§6.1 は除外規則を「A cell leaves this gate's population where **every framework's edition of every task in it carries a passing core assertion on its published starting repository**」と述べたうえで、「**Repair, Migration and Modification hand over repositories that pass assertions, which is six of the fifteen cells**」「The remaining cells are the ones whose starting repository passes nothing the task asks for — the Generation cells, the Comprehension cells … and the trap cells」と、具体的な分割を断定する。しかしこの分割は本文のどこからも導けない——§4.5-c は Repair の各注入に「must additionally cause at least one *core* test to fail on the repository as handed over」を課すだけで、**残るアサーションが通ることは要求していない**（n_core_min = 3 の全部が落ちる編集は排除されていない）し、trap タスクは L4「Adding requirements to an existing codebase」まで張るので、開始リポジトリが何も通さないことも保証されていない。したがって「6/15」「9/15」「6/12」という発火可能性の全算術が、登録されていない成果物の性質に依存している。
+
+**処方**: 開始リポジトリの `core_passed_any` 定数を §4.5-c の成果物条件として登録し（型ごとに要求するか、タスクごとに公表する）、§6.1 の分割をその登録から導ける形にすること。導けない場合は §6.1 から具体的なセル数を落とし、除外は「公表済み定数に対する走行前検査の結果」であり版ごとに何セルが外れるかは §7.5 gate evidence 行が公表する、という形に書き換えること。あわせて trap セルについては枠組ごとにタスクが異なるため、規則の量化を「その枠組自身の trap タスク」に明示的に直すこと。
+
+**O1A-11（important）§0.4 の「thirty-nine carry a (iii)」の機械的検査可能性（実際に (iii) を明示する登録行は9行）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）／§6.4（L601–L650）
+
+§0.4 は「**The property is applied to all fifty rows and the count of each outcome is written out rather than asserted** … **thirty-nine carry a (iii)**, three are exempt …, two carry the '(iii) does not arise' declaration, and six are silent — 39 + 3 + 2 + 6 = 50」と、計数を検査可能性の根拠として掲げる。しかし §6.4 の 50 行のうち `(iii)` というラベルを実際に持つのは9行（rank band boundaries・F transfer・B transfer・n_FW/n_model・pair_holdout・M_eq/M_neq・2つの K knot 行・n_core_min）にすぎず、残り30行は散文で節を名指すだけで、§0.4 が禁じる単なる参照と外形上区別できない。同じ節が「a row-count check can only return a verdict against a declared count」と述べる基準を、この 39 という宣言自体が満たしていない。
+
+**処方**: (iii) を負う 39 行すべてに `(iii)` ラベルを付し、宛先を「節または §7.5 の行名」で書く形式に統一すること（(iv) は既に45行で統一されている）。そのうえで §0.4 に検査語（例：`\(iii\)` の出現行数）と期待値を書き、§8.2 に登録した「掃引を主張する文は選択肢ごとの件数を書く」義務を本文側にも適用すること。ラベルを付けない方針を採るなら、39 という数を撤回し「沈黙6・免除3・宣言2 の11行を名指し、残りは (iii) を負う」という形に改めること。
+
+**O1A-12（important）§2.2 の evidential 述語が読む「formatting-only」報告と diff_id の登録内容（whitespace-sensitive）**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）／§6.4 diff_id 行（L608）
+
+§2.2 は evidential の判定を「the working tree differs from **the tree the run started from** …, **by at least one change hunk the registered differ does not report as formatting-only (diff_id, §6.4)**」と定義し、「the differ this document already registers … decides the question **without a new instrument or a content judgment**」と主張する。ところが diff_id 行が登録するのは「a fixed line differ with rename and move detection, **whitespace-sensitive**, at a rename-detection similarity threshold of 50% of the file's lines」だけで、**formatting-only という分類そのものは登録されていない**（whitespace-sensitive はむしろ空白差をハンクとして報告する性質であり、formatting-only 分類とは別物）。すなわち両ゲートの母集団を決める述語が、§0.2-4 が禁じる未登録の計器に載っており、「新しい計器を買わない」という主張は成立していない。
+
+**処方**: diff_id 行に formatting-only ハンクの判定規則（空白・改行・インデント・コメント整形のどれを含むか、whitespace-sensitive との関係）を登録内容として書き加え、§7.5 localization over-count 行が既に公表している同名の量と同一の定義であることを明記すること。判定が内容判断を含むなら §0.2-3 に従い適合性検査を与えるか、evidential の述語を登録済みの性質だけで書ける形（例：非空白文字の差分ハンクが1つ以上）に置き換えること。あわせて §7.6 の「both gates … on the same row」条件が、この追加登録を含む diff_id 行に対して書かれていることを確認すること。
+
+**O1A-13（important）evidential 述語が閉じる「最安の飽和経路」と実際の最安経路（1文字コメント）の価格比**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）
+
+§2.2 は「a single space makes the hashes differ, so on the hash alone **the cheapest edit available to an agent** manufactures an evidential checkpoint」として空白1文字を最安経路と特定し、formatting-only 除外でそれを閉じたうえで、「**What the restriction does not close is a tree the run edited trivially but not only formatting**」と残余を認め、価格差を「one submission moves that view by 100/(2·n_sub) points … which is well under a point」対 cap_boot までの距離＝約2桁として記録する。しかし formatting-only でない最安編集（コメント1文字、未使用の識別子1文字の変更）は空白1文字と実質同コストであり、閉じられたのは経路の一形態にすぎず、記録された約2桁の非対称は**現に残っている最安経路にそのまま当てはまる**。判断13が主張する「最安の飽和経路を閉じる唯一の手段」は、価格差を縮めていない。
+
+**処方**: §2.2 の当該文から「the cheapest edit available to an agent」を、閉じられた形態（ハッシュ差のみの空白編集）に限定した表現に改め、残る最安経路（内容を1文字だけ変える編集）とその価格差 約2桁を同じ段落で並記すること。§13-9 の第2残余の記述にも同じ価格比を書き、「priced」の語を §42 教訓5 の基準（価格と回避費用を同単位で並べる）に合わせること。閉鎖を主張し続けるなら、残余経路の発生率を §7.5 gate evidence 行の公表項目（starting-tree verdict 由来のシェアの隣）に追加し、観測で担保すること。
+
+**O1A-14（important）§0.4 の沈黙6行のうち s_base（n_K / n_T / n_D の到達性制約は生成子 (c)）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）／§6.4 s_base 行（L618）
+
+§0.4 は「**Six rows are silent on that ground and are named so that the count is checkable**: F_max, B_max, diff_id, tokenizer_id, resolver_id and **s_base**」と s_base を沈黙側に置く。しかし s_base 行自身の (iv) が「what it decides is whether **the floors that read it are reachable**, and the n_K, n_T, n_D and θ_sat rows each carry that arithmetic against their own units」と書くとおり、n_K = 5 ≤ n_para × s_base のような到達性は、**独立に登録された2値（s_base と各 floor）の間の制約**であり、どちらへの改訂でも破れる——生成子 (c) の定義そのものである。§0.4 が cap 対 ↔ 帯境界について「a constraint a revision can break is something that can fall short」として両側に (iii) を課した判断と、この扱いは矛盾している。
+
+**処方**: s_base 行に (iii) を新設し、floor が到達不能になったときの回復規則の所有節（各 floor 行が名指す §5.2-K / §5.2-T / §5.2-V / §5.2-D、あるいは §10-1 の再配分）を名指すこと。あるいは s_base ↔ floor の依存を「floor は s_base に対して検算される一方向の導出」として §0.4 の生成子 (c) 境界に明示的に落とし、その扱いを cap 対の判断と両立する形で書くこと。いずれの場合も沈黙行の計数（6）と (iii) の計数（39）を同時に改めること。
+
+**O1A-15（important）§3.5 の Generation 側チャネル差の残差「well inside ε_mix」（トークン量で点差を上界する）**
+
+*位置*: AOI-spec-0.6.md §3.5（L257）
+
+§3.5 は C1(8k) 腕が1チャネル分少ないことの影響について「**The magnitude is bounded on both branches by the `doc.open` totals published for the three conditions in §7.5's effective context consumption row, and it is well inside ε_mix at the registered value**」と書く。ε_mix は「25 points, on the |Δ_mix| interval」——pass@1 の点差——であるのに対し、bound として名指されているのは条件別の `doc.open` トークン総量であり、**次元が異なるので上界にならない**。しかも「well inside ε_mix」は測定前の断定であり、§42 が Δ_mix の残差符号について「一様に保守的ではない」と正しく分岐させた同じ段落で、大きさの側だけが未検証の断定として残っている。
+
+**処方**: 当該文を「トークン総量は差の**方向と存在**を可視化する診断であって大きさの上界ではない」と書き換え、大きさについては測定後に §7.5 で読むこととすること。大きさの主張を残すなら、トークン差から pass@1 点差への写像（例：C1 の押し込み予算あたりの率変化の実測）を登録するか、Δ_mix を C1(8k) との like-for-like 腕でも並走させる配分を §10-1 に登録すること。あわせて §11-5 の「what it certifies is the coarse pair of bounds the registered allocation can resolve」に、このチャネル差が閉包判定に与える向き（両分岐）を明記すること。
+
+**O1A-16（minor）§6.1 の「the commonest trap-row width」（n_lev = 1 が最頻という主張）と n_lev = 0 の欠落**
+
+*位置*: AOI-spec-0.6.md §6.1（L557・L561）
+
+§6.1 は core ゲート母集団除外の必要性を「it is registered because **without it the gate is provably unfirable at the commonest trap-row width**」と正当化するが、n_lev = 1 が最頻の行幅であるという根拠は本文のどこにもない（同節が別途「the trap row occupies n_lev cells rather than T_max whenever the silent set covers fewer levels — … much the commoner of the four」と言うのは細りが起きること一般であって、n_lev = 1 が最頻という主張ではない）。また発火可能性の列挙は n_lev = 1（6/12 = 0.5）で止まっており、**trap 行が走らない場合（n_lev = 0、11セル中6セルが除外候補で最大 5/11 = 0.4545）**は挙げられていない——そこは除外前の到達最大シェアが 0.5 をさらに下回る、より強い事例である。
+
+**処方**: 「the commonest trap-row width」を「the narrowest trap-row width the gate is defined on」等、本文から確認できる表現に改めること。発火可能性の列挙に n_lev = 0 を加え、n_lev = 0/1/2/3/4 について除外前の到達最大シェア（5/11, 6/12, 7/13, 8/14, 9/15）を1行で並べ、どこで厳密不等号が効くかを読者が再現できるようにすること。n_lev の分布に関する見込みを述べたい場合は、§7.5 trap coverage 行が公表する実測に委ねると書くこと。
+
+**O1A-17（minor）d_min (iv) の格子刻み「100/10」「100/20」と touch 側の実際の刻み（100/(2·9) = 5.56点）**
+
+*位置*: AOI-spec-0.6.md §6.4 d_min / d_near 行（L647）
+
+(iv) は「the slice runs at §10-1's floor (§12), so **a one-task cell gives each framework a value on a 100/10-point grid** and Generation L1 one on a 100/20-point grid」と書き、続けて「the rate views, **and the touch side at one file**」を同じ格子に乗るビューとして列挙する。しかし刻みが run 数で決まるのは率ビューだけで、touch 側は §7.1 の bounded-linear map（x_floor = 1, x_cap = 10）を**中央値**に当てるので、刻みは 100×0.5/9 = 5.56点（green 数が奇数なら 11.1点）であって 100/10 = 10点ではない。結論（最小非ゼロ標本標準偏差 0.447×5.56 = 2.49点 > 2.11点）は保つが、導出に使った刻みが当該ビューのものではなく、「the touch side at one file」という句もどの状態を指すか本文から決まらない。
+
+**処方**: 格子の記述をビュー種別ごとに分け、率ビューは run 数由来（10点・5点）、bounded-linear ビューは「ノット幅 ÷ (2×) 中央値の粒度」由来（touch 側で 5.56点）と書き分けること。それぞれの最小非ゼロ標本標準偏差（4.47 / 2.24 / 2.49点）を並べ、いずれも実効カット 2.11点を上回ることを示すこと。「the touch side at one file」は「the touch side, whose cell value is a median of integer file counts」等、状態ではなく量の性質で書くこと。
+
+**O1A-18（minor）§7.1 限界重み表の「the same increment written by axis」（I は +12、R_effective は +11.08）**
+
+*位置*: AOI-spec-0.6.md §7.1（L716）
+
+表の sum 行は「100 + w_R·(w_I + w_R)/w_I = 123.08 at v0.6 values — **I's marginal gains w_R and R_effective's gains w_R·(w_I + w_R)/w_I − w_R, which is the same increment written by axis**」と書く。v0.6 値では I の増分は w_R = 12、R_effective の増分は 23.08 − 12 = 11.08 であり、**両者は等しくない**——等しいのは合計（12 + 11.08 = 23.08 = w_R·(w_I + w_R)/w_I）であって各軸の増分ではない。「the same increment」は、名目和 100 と限界和 123.08 の差を軸別に分解したものだ、という意図であれば、字義どおりには誤りである。
+
+**処方**: 当該句を「the two gains sum to w_R·(w_I + w_R)/w_I, which is the whole of the difference between the nominal and marginal sums」等に書き換えること。あわせて 12 と 11.08 の内訳を注記し、群小計（convergence 60・reachability 33.08）との突き合わせが読者にできるようにすること。数字は §0.4 の reweighting リストが追う対象なので、書き換え後の表現も w_I・w_R の記号だけで書くこと。
+
+**O1A-19（minor）n_app のサイジング根拠「one norm stops being able to move a framework most of a rank band」（上界 5点 対 帯幅 10点）**
+
+*位置*: AOI-spec-0.6.md §6.4 n_app 行（L646）
+
+行は「at \|applicable\| = n_app a single norm moves s_I by 100/n_app points and AOI-total by at most (w_I + w_R)/n_app … **The line is drawn where one norm stops being able to move a framework most of a rank band on its own**」と書く。登録値では上界は 25/5 = 5点、§8.1 の帯幅は 60 以上で 10点なので、1ノルムが動かしうるのは**帯の半分**であって「most of a rank band」ではない。下端 (w_I + w_R)(w_I − w_R)/(w_I · n_app) = 0.38点と合わせても、この形容は上界の数値と一致しない。
+
+**処方**: 「most of a rank band」を「half of a rank band at the registered boundaries」等、上界の値と帯幅から再現できる表現に改めること。帯幅が 40–60 では 20点であることも踏まえ、どの帯に対する割合かを明記すること。あわせて §0.4 の reweighting リストが n_app を運ぶ理由（この比が w_I + w_R と帯境界の両方の関数であること）を、行本文からも読めるようにすること。
+
+#### 43.7.2 arithmetic B1（登録閾値 対 §10 配分が与える標本サイズ）（O1B1-01〜O1B1-13）
+
+**O1B1-01（blocking）d_min / d_near（§6.4）**
+
+*位置*: AOI-spec-0.6.md L647（d_min / d_near 行の (iv)）／L691（§7.1 非退化）／L917（§12 Stage 4(b)）
+
+(iv) は「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a 100/10-point grid and Generation L1 one on a 100/20-point grid, and the smallest non-zero five-framework sample standard deviation is √0.2 times the step — **4.47 points and 2.24 points respectively, both above the 2.11 observed cut**」「**d_min selects nothing over the whole interval (0, 5.30) at this allocation**」と書くが、この格子はセルの割当 run 数から計算されており、スライスが検定対象として名指す (view, cell) 対の分母はどれも枠組ごとの条件付き母集団である。§7.1 は D 対の値を「D_conv restricted to the Generation L1 runs of the condition」と定め（分母は緑 run）、§5.2-V の regression rate は submitted run が分母なので、5枠組の値は共通格子に乗らず、差は刻みの整数倍にならない。実例として 11/12 = 91.67 点と 12/13 = 92.31 点は 0.64 点差で、4枠組が前者・1枠組が後者なら標本 SD は 0.29 点となり 2.11 点のカットを大きく下回るので、「値が完全一致する場合しか除外しない」も「(0, 5.30) では何も選ばない」も成り立たない。
+
+**処方**: 格子の算術を「セルの割当 run 数」ではなく「各ビューが実際に割る母集団」で立て直し、D_conv（緑 run）と regression rate（submitted run）については分母が枠組ごとに異なることを明記すること。共通格子に乗るビュー（全 run を分母とする率、例えば C0 の pass@1）と乗らないビューを本文の記述だけで判別できる形に列挙し直し、(0, 5.30) の主張はその前者に限定する。分母が異なるビューについては、達成しうる最小非ゼロ差（1/n_a − 1/n_b の最小値）から下限を導き直し、2.11 点カットに対する到達可能性を別途示す。
+
+**O1B1-02（blocking）s_trap の第5計画仮定 u₀ = 0.5（§6.4）／n_min（criterion (ii)）**
+
+*位置*: AOI-spec-0.6.md L633（s_trap 行）／L510–517（§5.2-R unlock table）
+
+s_trap 行は「a run that received ladder step 1 leaves R1's and R2's admissible observations, so those two stages are counted on the unaided runs alone while the formula above counts every draw.」と書き、unlock table による母集団の切り落としを R1・R2 の2段階に限定している。しかし §5.2-R の unlock table は step 2 と step 3 の行がともに「R4, R5」であり、ステップ2以上の注入を受けた run では R3 も観測不能なので、R3 の admissible 観測数は 120 draws × p₁p₂ = 120 × 0.4 × 0.8 = 38.4 に「ステップ1以下のシェア v」を掛けた値になる。v は登録されておらず、登録されている下限は u₀ = 0.5 だけなので、v = 0.5 の場合 R3 の期待観測数は 19.2 となり n_min = 20 を下回る——登録配分が criterion (ii) を R3 について満たさない状態が、計画仮定どおりに事が運んでも生じる。
+
+**処方**: 「ステップ1以下の注入を受けた run のシェア」を第6の計画仮定として u₀ とは別に登録し、R3 の admissible 観測数 38.4 × v を n_min に対して検算すること。あるいは u の定義を「ステップ2以上の注入を受けない run のシェア」に置き換え、R1・R2 は u より狭い無介助シェアで別に評価する二段構成にする。いずれの場合も登録総数60を R3 の要求（v ≥ 20/38.4 = 0.521）に対して再検算し、u₀ = 0.5 が R3 を通さないことを明示的に処理する。
+
+**O1B1-03（blocking）s_trap（§10-1 の割当単位）**
+
+*位置*: AOI-spec-0.6.md L883（§10-1）／L633（s_trap 行の見出しと (iv)）
+
+§10-1 は同一文中で「for each **task** × condition × paraphrase variant, execute s_base runs」「**The unit is the task, not the cell**」と宣言しながら、続けて「the number of paraphrase variants is n_para (registry §6.4) and trap cells use the enlarged allocation s_trap (registry §6.4)」と、罠側だけを cell 単位で書いている。s_trap 行の見出しは「seeds per trap **task**, per scored condition and per paraphrase variant」であり、同行の (iv) は旧見出しの「per trap cell」が「a cell holding n_trap/n_lev tasks and not one」ゆえに罠ブロックを半分に読ませたと明記して撤回済みである。§10-1 の cell 読みでは罠ブロックが n_lev × 2 × n_para × s_trap となり、n_trap = 4・n_lev = 2 で 120 run（240 の半分）になるので、s_trap の 24.6 期待観測、T_max の「exactly flat／240」、n_min の 12·n_min、σ_pull の C2 腕、§10 の 560/800 がすべて崩れる。
+
+**処方**: §10-1 の当該句を「trap tasks receive the enlarged allocation s_trap」に直し、cell という語を罠側から除くこと。あわせて §10-1 冒頭の「The unit is the task, not the cell」がこの句にも及ぶことを一文で示し、s_trap 行の見出し単位と字句を一致させる。cell 単位で読んだ場合に何が半分になるかを（撤回済みの誤りとして）s_trap 行の (iv) 側だけに残し、§10-1 側には残さない。
+
+**O1B1-04（blocking）N_idle（§6.4）／§2.3 の注記分岐**
+
+*位置*: AOI-spec-0.6.md L199（§2.3）／L612（N_idle 行）／L648（run_limit 行の (iv)）
+
+§2.3 は注記分岐の発火条件を「for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling」と書く。run_limit の (iv) が導く束は (n_sub + 3) × N_idle + n_sub で、登録値 n_sub = 10・ceiling 600 のもとでの最大 N_idle は 13·N ≤ 590 より 45 であり、登録 N_idle = 30 はそこに達していない。しかも §2.3 自身が「the rule can confirm the value or lower it but can never raise it」と右打ち切りを登録しており、n_sub の再導出は下げる方向にしか動かないため (n_sub + 3) は 13 以下、すなわち許容最大 N_idle は 45 以上に留まる——N_idle が「its own range の最大」になる状態は構成上到達不能で、「firing early」注記とその §7.5 宛先は発火しない空分岐である。
+
+**処方**: N_idle の注記分岐の発火条件を、到達可能な観測——実際に発火したシェアが登録中断シェアを超え、かつ登録値が自身の登録上限（45）にあること——ではなく、登録値そのものに対する状態（例えば「登録値で発火シェアが超過し、次版までは上げられない」）に置き換えること。あるいは N_idle を 45 に登録し直して条件を成立させる。いずれにせよ、(n_sub + 3) × N_idle + n_sub ≤ run_limit の tool-call ceiling という関係が右打ち切りのもとで片側にしか動けないことを §2.3 に明記し、分岐が到達可能であることを算術で示す。
+
+**O1B1-05（blocking）n_min（§6.4、上側の根拠）**
+
+*位置*: AOI-spec-0.6.md L614（n_min 行の (ii)）／L633（s_trap 行）
+
+n_min 行は上側の根拠として「the trap block the s_trap row sizes is **12 · n_min runs per framework** at the registered planning assumptions and margin — that row's arithmetic, in which n_para cancels — so raising this floor raises the block in proportion」と書く。しかし s_trap 行は「**The margin is registered as a total rather than as a factor**」と明記し、余裕込みの登録総数を絶対値 60（per scored condition per paraphrase variant）として登録しているので、ブロックは 2 conditions × n_para × 60 = 240 run で n_min の関数ではない。240 = 12 × 20 は登録値における恒等式にすぎず、登録総数60が余裕ゼロで支える n_min の上限は 60 × p₁p₂p₃p₄ × n_para = 24.58 なので、n_min を24に上げてもブロックは240のまま（10·n_min）で「in proportion」は成り立たず、上側の拘束は存在しない。
+
+**処方**: s_trap の余裕を factor として登録し直してブロックを n_min の関数にするか、n_min 行の上側根拠を「登録総数60のもとで n_min が取りうる上限は 24（余裕ゼロ）である」という形の実際の拘束に書き換えること。「12 · n_min」という表記は登録値における恒等式であって生成規則ではないので、式ではなく「登録配分が支える n_min の上限」として述べる。§0.4 の registry-value list に「n_min の再登録は s_trap の登録総数を再導出する」を追加し、二行が同時に動くことを検査可能にする。
+
+**O1B1-06（important）s_trap の R1 プール要求（u の下限）**
+
+*位置*: AOI-spec-0.6.md L633（s_trap 行）
+
+s_trap 行は「At the registered total the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, so criterion (ii) needs **u ≥ 5/12 on the R2 side** and about a twelfth of that on the pooled R1 side.」と書く。再計算すると R1 プールは 2 × 2 × 60 × u = 240u で、240u ≥ n_min = 20 より u ≥ 1/12 = 0.0833、R2 は 2 × 60 × u × 0.4 = 48u ≥ 20 より u ≥ 5/12 = 0.4167 である。1/12 は 5/12 の「a twelfth」ではなく「a fifth」であり、書かれたとおりに読むと R1 の要求は 5/144 ≈ 0.035 となって実際の 0.0833 の 2.4分の1になる——比を絶対値と取り違えた記述である。
+
+**処方**: 当該句を「u ≥ 5/12 on the R2 side and u ≥ 1/12 on the pooled R1 side, which is one fifth of the R2 requirement」に書き換えること。比を書く場合は分母（何の何分の1か）を明示し、絶対値と比を同じ文で混ぜない。あわせて u₀ = 0.5 が両側をどれだけの余裕で通すか（R2 は 1.2 倍、R1 は 6 倍）を書き、どちらが binding かを明示する。
+
+**O1B1-07（important）κ_R（§6.4、consumer (2) の判定床）**
+
+*位置*: AOI-spec-0.6.md L615（κ_R 行の (iv)）
+
+(iv) は「consumer (2)'s pool is **N_ex per diagnosing norm over the whole panel's applicable cores pooled**, which is N_ex × |applicable| × n_FW **where every applicable norm diagnoses** — above 200 at the registered values a fortiori, since |applicable| is at least n_app for every framework the index scores (that row) and the product is 350 there」と書く。14 × 5 × 5 = 350 ≥ 200 の算術自体は正しいが、同じ行の値欄がこの式を「an upper reading rather than a floor」と明記しているとおり、これは上限の下限を示したにすぎず、実現プールの到達可能性を何も establish しない。(iv) の第一形式が要求するのは「登録配分のもとで値が到達可能であることを示す算術」なので、上限が床を超えることを a fortiori と呼ぶのは要求を満たしていない。
+
+**処方**: (iv) を「実現プールが 200 に達する条件」として書き直すこと——登録床のもとでは、パネル全体の applicable core 25 本のうち実行時診断を出す本数が 200/N_ex = 14.3、すなわち 15 本（57%）を超える必要がある、という形の閾値にする。その 57% が満たされない状態が §5.2-I の unsettled 分岐であることを、同行がすでに登録している fallback と結びつけて明示する。あわせて「every framework the index scores」が I を採点されない枠組を含むのか否かを一句で確定させ、n_app が |applicable| の床として使える範囲を限定する。
+
+**O1B1-08（important）ε_mix（§6.4、25点）**
+
+*位置*: AOI-spec-0.6.md L627（ε_mix 行の (iv)）／L258–259（§3.5）
+
+(iv) は「at mid-range rates the standard error is √(2 × 0.25/40) = 0.112 and the two-sided 95% half-width is 1.96 × 0.112 ≈ 22 points」として、二つの率の差に対する標準誤差で 25 点を正当化している。しかし §3.5 の被判定量は「the pooled pass rate under C-mix − max(the same rate under C1(8k), under C2)」であり、比較側は二腕の最大値である。40 run 腕の1腕あたり SE は √(0.25/40) = 7.91 点なので、二腕の真の率が等しいとき max の期待上振れは σ/√π = 4.46 点——(iv) が「At 25 the check closes on an observed gap up to about 3 points」と登録する閉じる領域 3 点より大きい。§3.5 は「selecting the larger of two arms is a bias the interval does not price, bounded by the arms' own half-widths」と開示しているが、その上界（15.5 点）は 3 点の閉じる領域に対して意味を持たない。
+
+**処方**: (iv) の到達可能性算術を、消費節が実際に使う推定量——max に対する差——について立て直すこと。max の選択バイアス（等率下で 4.46 点、分散は σ²(2 − 1/π)）を閉じる領域と同じ単位で書き、3 点の領域に対する比を明示する。バイアスを価格として書けないなら、§3.5 の「bounded by the arms' own half-widths」という開示を、閉じる領域との比が5倍を超える旨の記述に置き換える（§42.6-5 の「priced と書く箇所は価格と回避される費用を同じ単位で並べる」の適用）。
+
+**O1B1-09（important）d_min（§6.4、5点）**
+
+*位置*: AOI-spec-0.6.md L647（d_min / d_near 行の (iv)）
+
+同じ (iv) が「**d_min selects nothing over the whole interval (0, 5.30) at this allocation**: the rule it operates as is "the five values are identical and the median sits within d_near of the top of the scale"」と書いたうえで、登録値をその区間の内側の 5 に置き、「Buying resolution means seeds on the slice, which §10 costs at 10 · n_FW runs a cell, and it is a revision candidate rather than a change taken here」と繰り延べている。格子に乗るビューでは登録閾値は自明な同値判定に退化し、閾値としては発火不能である——§0.4 が「A threshold is never written at the rounding of the arithmetic that produces it」と一般化し「the fourth unreachable threshold this format has surfaced」と数えた型の欠陥にあたる。しかも余裕は 6% しかなく（5.302 が最細格子で選択が始まる点）、格子の刻みがわずかに変わるだけで規則の性格が反転する。
+
+**処方**: 格子に乗るビューについて、d_min を 5.31（Generation L1 の刻み）ないし 10.60（一タスクセルの刻み）以上に登録し直すか、スライスに座席を買って格子を細かくすること。それを取らないなら、格子に乗るビューでは非退化検定を「値が完全一致するか」という別名の規則として登録し、d_min の閾値はそこには適用されないと明記する（閾値と自明判定を同じ名前で登録しない）。どちらの処置も、格子に乗るビューと乗らないビューの全数列挙を本文に置くことを前提にする。
+
+**O1B1-10（important）N_stall / N_idle / n_sub の解決順序**
+
+*位置*: AOI-spec-0.6.md L201（§2.3）／L611・L612・L649（三行の (iv)）
+
+§2.3 は「The order is therefore **n_sub, then N_stall, then N_idle against run_limit's registered ceiling, then run_limit re-derived from the resolved N_idle and n_sub**」と登録し、続けて「The order fixes each range before the value in it is chosen」と述べる。しかし三つの母集団——n_sub と N_stall の「runs reaching green unaided」、N_idle の「runs reaching a first submission unaided」——はいずれも二つのトリガの両方によって選抜されており、N_idle を下げれば無介助 run は減って、先に解決済みの n_sub と N_stall がその小さくなった母集団に対しては再検査されない。順序が切っているのは範囲の循環（N_stall ≤ n_sub − 1、N_idle ≤ run_limit の天井）だけで、母集団の相互依存は切っていない。結果として解決後の三つ組が、それ自身が生成する母集団の上で三つの基準を同時に満たす保証がない。
+
+**処方**: 母集団依存を明示的に登録し、N_idle の解決が値を下げた場合には n_sub と N_stall を（新しい無介助母集団の反実仮想の上で）再解決する第2パスを置くこと。あるいは三つの基準をすべて「登録値のもとでパイロットが実際に生成した母集団」の上で評価すると宣言し、解決後の値が別の母集団を生むことは版内では取り扱わないと明記する。§3.2 の検査項目（§42.6-4 が追加した「決定規則の母集団がその規則の決める値に依存していないか」）を、単一パラメータだけでなくパラメータ集合に対して適用する形に拡張する。
+
+**O1B1-11（important）s_trap の R2 側余裕（criterion (ii) の miss 率）**
+
+*位置*: AOI-spec-0.6.md L633（s_trap 行の (ii) と (iv)）
+
+s_trap 行は R5 側について「giving 24.6 expected observations against the registered n_min with a standard deviation of 4.4, so the registered allocation misses the criterion about one time in eight even when the planning assumptions hold exactly」と miss 率まで書くのに対し、R2 側は「**u₀ = 0.5 is registered as the planning assumption**, which clears both at the registered n_min」で止まっている。u₀ = 0.5 における R2 の期待観測数は 120 × 0.5 × 0.4 = 24、標準偏差は √(120 × 0.2 × 0.8) = 4.38 で、n_min = 20 を下回る確率は約 0.15——R5 の 1/8 より高い一方で登録されていない。R1・R2 と R3–R5 が別母集団で数えられる以上、余裕は段階ごとに別の量であり、片方だけに miss 率を書くと最も薄い段階が読み取れない。
+
+**処方**: R2 側の期待観測数（24）、標準偏差（4.38）、n_min を下回る確率（約7回に1回）を (iv) に並記すること。u の要求 5/12 は期待値が n_min にちょうど一致する点であり余裕ゼロであることを明示し、u₀ = 0.5 が買っている余裕（1.2倍）が R5 側の 1.229倍とほぼ同じであることを書く。どの段階が binding かを一文で確定させ、§5.2-R の merge fallback がどの段階から発火しうるかをその順序で述べる。
+
+**O1B1-12（minor）d_min（スライスの一タスクセルの格子）**
+
+*位置*: AOI-spec-0.6.md L647（d_min 行の (iv)）／L917（§12 Stage 4(b) のスライス構成）
+
+(iv) は「a one-task cell gives each framework a value on a 100/10-point grid」と書き、その 4.47 点を格子論証の一方の柱にしている。しかし §12 が登録するスライスの一タスクセルは Comprehension L2 / L3 と Modification L3 / L4 であり、そこで測られるビューは K の context side（token 数の中央値——同じ (iv) が「not on such a grid」と認める）、K の touch side（ファイル数の中央値）、そして V の regression rate（分母は submitted run）だけである。すなわちスライスが実際に走らせる (view, cell) 対のうち、100/10 点格子に乗る率ビューは一つも存在せず、4.47 点という数字は検定対象に対応しない。
+
+**処方**: 格子の列挙をスライスが実際に走らせる (view, cell) 対の全数に対して書き直し、各対がどの格子（またはどの非格子）に乗るかを一件ずつ示すこと。§42 の重点質問 (a) が求める合格条件——「格子に乗らないビューを1つ以上、乗るビューを1つ以上、本文の記述だけから示せること」——を、抽象的な「一タスクセル」ではなくスライスの具体的な6タスク構成に対して満たす形にする。乗るビューが存在しないなら、その事実自体を (iv) に登録する。
+
+**O1B1-13（minor）N_ex = 14 / sens_min = 0.8**
+
+*位置*: AOI-spec-0.6.md L613（N_ex 行の (iv)）
+
+(iv) は「a norm whose true sensitivity equals sens_min passes with probability sens_min^N_ex = 0.044, so the test rejects at threshold with ~95% confidence and the one-sided 95% lower bound on a passing route is 0.05^(1/N_ex) = 0.807 ≥ sens_min」と二つの検査を並べるが、sens_min^N_ex ≤ 0.05 と 0.05^(1/N_ex) ≥ sens_min は同値な一つの不等式であり、独立な二つの拘束ではない。数値はいずれも正しく（0.8^14 = 0.04398、0.05^(1/14) = 0.8074、0.8^5 = 0.32768、0.05^(1/5) = 0.5493）、最小の N_ex は ln0.05/ln0.8 = 13.42 より 14 で登録値と一致する。問題は、一つの制約を二つの根拠として提示していることで、読者が二重に確認したと誤認する。
+
+**処方**: 二つの表現が同値であることを一句で明記し、「同じ不等式の二つの読み——棄却確率としての読みと片側下界としての読み」として並べること。そのうえで最小 N_ex = ⌈ln 0.05 / ln sens_min⌉ = 14 という生成規則を書き、登録値がその最小値であることを示す。sens_min 行の逆向きの反実仮想（0.7 なら N_ex = 9）も同じ生成規則から導けることを付す。
+
+#### 43.7.3 arithmetic B2（§42.4 検証表の全数再実行・コスト再導出・較正元50行走査）（O1B2-01〜O1B2-12）
+
+**O1B2-01（blocking）§7.5 行名宣言の異なり数（宣言33種 / 実測31種）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 検証表 最終行 ／ 対象は AOI-spec-0.6.md §7.5（L780–813）
+
+§42.4 は「正規化後 **33種・延べ121**」「33種すべてが §7.5 の34行の見出しに完全一致で解決することを確認。**行名では名指されていない行は FPSR・P residual・Localization over-count の3行**」と書くが、この2主張は同時に成立しない——34見出しのうち3行が未名指なら異なり数の上限は31である（33 + 3 = 36 > 34）。`§7\.5's [^*]*row` を現行本文に再実行すると、§7.5 の見出しに解決する行名は31種で、未名指3行の同定は正しく、誤っているのは「33」の方である。数え上げの誤りではなく、宣言自体が算術的に不可能な組であり、§42.4 が新設した「走らせたか／何件返したか」の検算義務が最初に破られている箇所である。
+
+**処方**: 「33種」を「31種」に訂正し、31 + 3 = 34 を明示して検算が閉じる形に書き換える。あわせて次回以降は「異なり数 + 未名指行数 = 見出し総数」を検証表の必須の恒等式として登録し、片側だけを報告できないようにする。
+
+**O1B2-02（blocking）序数掃引語の件数（宣言61件 / 実測49件）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 検証表 第3行 ／ 正規表現の登録先は AOI-spec-0.6.md §0.4（L62）
+
+§42.4 は「| 序数 + 行／帯／箇条／項目／表／例外／状態／手続 | ✔ | 61 |」と宣言するが、§0.4（L62）に登録された表現 `\b(first|second|…|lowest)\b[^.]{0,30}?\b(rows?|bands?|bullets?|items?|tables?|lists?|exceptions?|states?|procedures?|columns?)\b` を現行本文に実行すると **49件**（該当行32行）しか返らず、貪欲量指定に変えても49件である。宣言の61はオカレンス数でも行数でも再現せず、しかも §42.4 の語句説明は名詞8種しか挙げておらず、登録された10種（`lists?`・`columns?` を含む）と一致していない。この語は本回が「生きた参照6件＋`top band` 3件を修正」「§0.4 の4リストへの序数参照9件を自己検出」の根拠にした掃引であり、母数が再現しない以上その検出網羅性も裏づけを失う。
+
+**処方**: §0.4 に登録された表現をそのまま §42.4 に転記し、再実行して得られる49件（32行）に訂正する。§42.4 の検索語欄は日本語の言い換えではなく登録された正規表現の逐語コピーとし、語リストが登録側と一致することを転記時に照合する。
+
+**O1B2-03（blocking）逆引き表の件数単位（オカレンス数と行数の混在、6件中4件が不一致）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4「触れた量の消費先（逆引き）」表の最終列
+
+逆引き表は「`n_T`（19件）」「`diff_id`（12件）」「`unaided`（9件）」「`anchored`（4件）、`first panel`（11件）」「`three floors`（7件）」と書くが、実測は n_T＝34オカレンス/19行、diff_id＝19/12、unaided＝35/19、anchored＝10/6、first panel＝21/12、three floors＝8/8 である。すなわち n_T と diff_id は**行数**として一致し、同じ表内の unaided（9対19）・anchored（4対6）・first panel（11対12）・three floors（7対8）は行数でもオカレンス数でも一致しない。同じ §42.4 の上段検証表はオカレンス数（T1＝28が実測28で一致）を使っており、一つの検証表の中で2つの計数単位が混在し、かつ半数以上が再現しない。
+
+**処方**: 検証表の全行を「オカレンス数（該当行数）」の2値併記に統一し、6語すべてを再実行して 34(19)／19(12)／35(19)／10(6)／21(12)／8(8) に置き換える。単位を表の見出しに明記し、`rg -o` と `rg -l` のどちらで数えたかを行ごとに書かせる。
+
+**O1B2-04（important）§7.5 行名宣言の延べ件数（宣言121 / 実測127）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 検証表 最終行
+
+§42.4 は「正規化後 **33種・延べ121**（正規化前は37種・延べ121）」と、正規化の前後で延べ数が不変であることを検算の根拠にしているが、現行本文に `§7\.5's [^*]*row` を実行すると **127件**（86行）返る。差の6件は行名ではない文脈（例：`§7.5's rows were identified by "below" in one of its own …`、`§7.5's Generation-cell branch shows the certification false: … The bound therefore joins the trap row`）を貪欲量指定が長く飲み込んでいる分で、正規表現が行名照合器として書かれていないことに由来する。延べ数が合わない以上「4種8件を正規化した」という差分の検算も閉じていない。
+
+**処方**: 延べ数を127に訂正し、行名照合には非貪欲かつ行名文字集合を絞った表現（例：`§7\.5's [^*.;—]{0,60}?row\b`）を使い、非行名マッチを除外した件数を別掲する。除外した非行名マッチの件数も表に書き、127 = 行名N + 非行名M の形で閉じさせる。
+
+**O1B2-05（important）報告義務掃引語の件数（宣言27件 / 実測28件）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 検証表 第5行 ／ 正規表現の登録先は AOI-spec-0.6.md §8.2（L866）
+
+§42.4 は「| `\breports?\b[^.]{0,40}?\b(state|states|say|says|carry|carries|give|gives|publish|publishes)\b` | ✔ | 27 |」と書くが、§8.2 に登録されたのと同一の表現を現行本文に実行すると **28件**（15行）返る。1件の差は「未登録の報告義務5件を §8.2 item 7 に追加」という判断の母数を1件ずれた基準の上に置いていることを意味する（§8.2 の item 7 の小項目数14自体は再計数して一致した）。件数宣言が1件でもずれると、次回が差分で検査したときに新規1件と既存1件を区別できない。
+
+**処方**: 件数を28に訂正し、28件それぞれについて「§8.2 item 7 に宛先がある／無い」の判定を1件ずつ書き出す。差分検査を可能にするため、次回以降は総数だけでなく該当行番号の一覧を §42.4 に残す。
+
+**O1B2-06（important）大序数掃引語の件数（宣言2件 / 実測6件）**
+
+*位置*: AOI-spec-0.6-consistency-audit.ja.md §42.4 検証表 第4行 ／ AOI-spec-0.6.md §0.4（L60・L62）
+
+§42.4 は「| `(twentieth|thirtieth|fortieth|fiftieth)` | ✔ | 2 | いずれも撤回引用 |」と書くが、実行すると **6件** 返る——L60 の撤回引用2件に加え、§0.4 が L62 に登録した正規表現ブロック `\b(twentieth|thirtieth|fortieth|fiftieth)\b` 自身が4件マッチする。すなわち登録された表現は自分の定義文を必ず自己マッチするため、宣言の「2」は「定義行を除く」という書かれていない除外規則の下でしか再現しない。同じ自己マッチ問題は他の3表現には（`[^.]` が定義文中のピリオドに阻まれて）起きないため、除外規則の有無が語ごとに違うという最も検査しにくい形になっている。
+
+**処方**: 件数を6に訂正するか、§0.4 の正規表現ブロック行（L62）と §8.2 の同ブロック行（L866）を掃引対象から除外する規則を仕様本文に登録したうえで「2（定義行2行を除く）」と書く。除外規則は登録しない限り再現不能なので、後者を採るなら仕様側に書く。
+
+**O1B2-07（important）位置参照正規表現の語形被覆（`two below` が全4選択肢の外）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60 の禁止例列挙と L62 の正規表現ブロック）
+
+§0.4 は禁止形の代表例として「"The row above", "the row below", "the rows below", "two below", "the fiftieth row", "the top band" and "§7.6's fifth exception" are references that are true when written and become false when something is inserted between them and their target.」と書くが、L62 に登録した4表現のいずれも **`two below`** を捕まえない——第1表現は名詞（rows?|bands?|…）が above/below の直前にあることを要求し、第2表現は `rather than` を要求し、第3表現の序数リストは first〜tenth と last/final/next/preceding/top/bottom/highest/lowest だけで基数 `two` を含まず、第4表現は twentieth 以降のみである。規則が自ら典型例として掲げた語形が、その規則の機械検査から漏れている。同じ穴で eleventh〜nineteenth・twenty-first などの序数も全4表現の外にあり、§6.4 が50行ある以上これは到達可能な語形である。
+
+**処方**: 第3表現の先頭リストに基数（`two|three|…`）と eleventh〜nineteenth、および `twenty-\w+` 形を加えるか、`\b(\w+)\s+(above|below)\b` の広い表現に置き換えて誤検出を判定欄で落とす形にする。いずれにせよ §0.4 が列挙した7つの禁止例すべてが少なくとも1つの選択肢にマッチすることを、登録時の受入条件として書く。
+
+**O1B2-08（important）スライス拡張の run 数（§13-10 の 10 · n_FW）**
+
+*位置*: AOI-spec-0.6.md §13-10（L938）
+
+§13-10 は「Widening the slice costs runs at the panel scale — every cell added is 10 · n_FW runs at the floor」と書くが、これはセル単位の読みであり、§10-1 が「The unit is the task, not the cell, and the difference is not cosmetic: Generation L1 holds two tasks (§4.1)」と明示的に否定した読みそのものである。実際 §12 Stage 4(b) の80 runs/framework は 6 tasks × n_para × s_base（=60）＋ C0 腕 2 tasks × n_para × s_base（=20）で、Generation L1 セルは2タスクを持つため 20 · n_FW かかっている。したがって追加セルの費用は 10 · n_FW ではなく 10 · n_FW × （そのセルのタスク数）である。
+
+**処方**: 「every cell added is 10 · n_FW runs at the floor」を「every **task** added is 10 · n_FW runs at the floor, so a two-task cell such as Generation L1 costs 20 · n_FW」に直す。§10-1 が task/cell の別を load-bearing と宣言している以上、この節も同じ単位で書く。
+
+**O1B2-09（important）u₀ の R1 側要求（「about a twelfth of that」の倍率）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）／ 同じ読みが監査記録 §42.3 N48 にもある
+
+s_trap 行は「At the registered total the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, so criterion (ii) needs **u ≥ 5/12 on the R2 side** and about a twelfth of that on the pooled R1 side」と書くが、再導出すると R1 プールは 2×2×60×u = 240u、R2 は 2×60×u×0.4 = 48u で、n_min = 20 に対する要求は R1 が u ≥ 1/12、R2 が u ≥ 5/12 である。1/12 は 5/12 の **5分の1** であって「12分の1」ではない（12分の1と読むと 5/144 ≈ 0.035 となり、実際の 0.083 の半分以下になる）。§42.3 N48 も「R1（プール）はその約12分の1を要求する」と同じ誤読を記録しており、監査側で訂正されていない。
+
+**処方**: 「about a twelfth of that」を「a fifth of that — u ≥ 1/12」に直し、240u ≥ n_min と 48u ≥ n_min の2式を併記して倍率が標本サイズ比5:1から出ることを示す。§42.3 N48 の記述も同時に訂正する。
+
+**O1B2-10（important）n_core_max = 1/s_min という新設の導出（§0.4 の導出列挙に不在）**
+
+*位置*: AOI-spec-0.6.md §6.4 n_core_max 行（L620）と §0.4 の生成子(c)境界（L60）
+
+n_core_max 行は「**(ii) The value is the reciprocal of s_min and is registered as that rather than as a catalog observation**」と書き、値20は s_min = 0.05 の逆数として算術は正しい（0.05 × 20 = 1、(iv) の「s_min · n_core_max = 1 exactly at the registered values」も一致）。しかし §0.4 の生成子(c)の境界は導出を名指しで列挙しており——「where one value *is* another by registration — B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap — a revision to the governing side carries the other with it」——本回新設された6つ目の導出（n_core_max is 1/s_min）がこの列挙に入っていない。列挙が全数でない以上、(iii) 帰属を読者が本文だけから再現する経路が n_core_max で切れる（39 + 3 + 2 + 6 = 50 という算術自体は一致する）。
+
+**処方**: §0.4 の導出列挙に「n_core_max is 1/s_min」を追加し、それでもこの行が生成子(a)により (iii) を負うこと（カタログが上限を超えうる）を1文で書き分ける。列挙を全数と主張する箇所には、次回以降「この列挙が全数であること」を受入条件として付す。
+
+**O1B2-11（minor）「about sixteen references across ten rows and sentences」の再現可能性**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）
+
+§0.4 は「the correction notes still standing account for about **sixteen references across ten rows and sentences**, three of them inside text written to correct an earlier instance — **not the "twenty-five across twenty" this sentence carried**, which counted repairs that left no note behind and was therefore a figure nothing in the document could confirm」と書くが、引用符つきの位置参照を掃引すると現行本文に残る訂正跡は L60（11件）・L574・L626・L638・L649・L674・L820（2件）の計18件で、さらに L60 の散文が §8.1 の帯参照6件・§7.1/§7.3/§8.1 の序数3件を数え上げているため、数え方次第で18〜22件に振れる。「correction note still standing」が何を1件と数えるかを本文が定めていないため、16は「the text can be checked against」という自らの基準を満たしていない。撤回した25/20と同じ性質の欠陥が、規模を縮めて残っている。
+
+**処方**: 「引用符で括られた位置参照1つを1件、それを含む行を1箇所」と数え方を1文で定義し、その定義で数え直した数（掃引では18件/8行）に置き換える。定義を書けないなら、件数の明言を撤回して「訂正跡は本文に残っている」とだけ書く。
+
+**O1B2-12（minor）n_T 第2消費者の追随漏れ（§7.5 submission and green rates 行の節参照）**
+
+*位置*: AOI-spec-0.6.md §7.5 Submission and green rates 行（L790）
+
+§42.4 の逆引き表は n_T の追随先として「§5.2-V、§5.2-T、§6.4 n_T 行、§7.1（floor 別の粒度）、§7.2（非降格リスト）、§7.4、§7.5 threshold-boundary discontinuity 行」を挙げるが、§7.5 の submission and green rates 行も n_T を消費しており、そこは「what lets a reader verify that a 0 under the n_K / n_T / n_D floors rests on an empty population rather than on measured dispersion (§5.2-D, §5.2-K)」と書いたまま、n_T の2つの単位を所有する §5.2-T と §5.2-V を括弧内に挙げていない。§7.2（L736）と §7.5 threshold-boundary discontinuity 行（L795）はいずれも「n_T — at both of the units it floors (§5.2-T, §5.2-V)」の形に直っているので、同じ改訂が1箇所に届いていない。逆引き表がこの消費先を列挙していないため、次回の差分検査でも見えない。
+
+**処方**: L790 の括弧を「(§5.2-D, §5.2-K, §5.2-T, §5.2-V)」に揃えるか、3つの floor を節名ではなく行名で受けさせる。§42.4 の逆引き表の n_T 行にこの §7.5 行を追加する。
+
+#### 43.7.4 registry-format A（§6.4 行1〜25、cap_boot 〜 θ_D / θ'_D）（O1R1-01〜O1R1-25）
+
+**O1R1-01（blocking）diff_id（§4.4 の localization 述語を決める differ）**
+
+*位置*: diff_id (the differ that decides §4.4's localization predicate)
+
+§42 の判断13(b) が evidential 判定を「登録済み differ が formatting-only と報告しない変更ハンクを1つ以上持つ」に書き換えた結果、§2.2・§4.4（L350）・§7.5 の Localization over-count 行の3箇所が diff_id に **formatting-only 分類**を要求している。ところが本行の値欄が登録する計器の性質は「a fixed line differ with rename and move detection, whitespace-sensitive, **at a rename-detection similarity threshold of 50% of the file's lines**」だけで、formatting-only を報告する能力も、その判別規則も、その閾値も登録していない。しかも登録済みの性質 `whitespace-sensitive`（空白差を実変更として報告する）は formatting-only 分類と正面から衝突する。本行の (iv) はいまも「**(iv) This row registers a threshold of its own**」と単数で書き、rename 閾値の到達性しか論じていない。第2消費者が読む性質が登録されていない以上、§2.2 の evidential 述語＝両ゲートの母集団は登録内容から解決できず、性質(b)（decision rule that can fail to resolve）が立って diff_id は沈黙6行に留まれない（39+3+2+6=50 の帰属が崩れる）。
+
+**処方**: 値欄に formatting-only 判定を計器の第2の登録性質として書き込む（何を formatting-only とするかの規則と、`whitespace-sensitive` との整合——空白のみのハンクは formatting-only 側に落ちる、等——を明記）。(iv) を「二つの分類境界」に直し、両方について到達性を書く。そのうえで、両境界が §2.2／§4.4 の両側に処分を持つことを確認して沈黙のままにするか、解決不能状態が残るなら (iii) を新設して §0.4 の 39/6 の内訳を改める。
+
+**O1R1-02（blocking）N_stall（無進捗提出回数）**
+
+*位置*: N_stall (no-progress submissions, §2.3)
+
+決定規則欄が右打ち切りの規則とその理由を書き切ったうえで、同じ文の後半で「それは §2.3 のものであって本行は名指すだけだ」と宣言している：「**The rule can confirm the value or lower it and can never raise it, because the pilot runs under the registered value and the population is therefore the runs this trigger did not fire on** — the censoring, the signal the fallback fires on instead, the constraint against n_sub and the branch a re-derivation of n_sub selects are all §2.3's, which this row names rather than restates」。§2.3（L199）は同じ内容を「Both criteria are right-censored at the registered value ... the rule can confirm the value or lower it but can never raise it」と自分の言葉で持っている。§42 が新設した右打ち切り規則そのものが、消費節の規則を復唱する形で登録され、しかも復唱しないと同じ節で明言している。
+
+**処方**: 「The rule can confirm ... did not fire on」の一文を削除し、「決定規則は §2.3 が登録する右打ち切りの下で解決される」とだけ書く。数値の範囲（1 … n_sub − 1）と母集団の記述は行に残してよいが、打ち切りの理由づけは §2.3 の一箇所に置く。
+
+**O1R1-03（blocking）θ_D / θ'_D（D judge の FN / FP 率）**
+
+*位置*: θ_D / θ'_D (D judge FN / FP rates)
+
+較正欄が値の出所として観測源を名指している：「Stage 4 authored artifacts, on the held-out pairs pooled across the panel — a single-FW sample would have decided a version-wide demotion (§5.2-D)」。しかし本行自身の (iv) は「the intended 0.05 and 0.02 were twice approximated on grids the pool of the day expressed, because the pool was sized before the thresholds were checked against it. **Sizing the pool to the thresholds instead** — ten tasks, M_eq/4 held out per class — makes the approximation unnecessary」と書いており、0.05 と 0.02 は先に意図された設計値で、プールのほうがそれに合わせて寸法されている。つまり authored artifacts はこの値を供給しない——§6.4 前文が blank delegation の第2形として禁じる「a source that cannot supply the statistic」であり、§42 が n_core_max・s_min・n_app・s_floor・cap 対・n_min で潰したのと同じ欠陥が、掃引から漏れた行に残っている。あわせて「なぜ 0.05 と 0.02 なのか」を書いた (ii) が本行には存在しない。
+
+**処方**: 較正欄を θ_sat 行と同じ両書き形式にする——値の出所は「fixed now（意図された FN / FP 水準の設計判断）」、Stage 4 authored artifacts は「検査（適合性判定）が走る場」として別に名指す。あわせて (ii) を新設し、0.05 / 0.02 を選んだ根拠（どの誤判定率までを D の判定として許すか）を書く。
+
+**O1R1-04（important）cap_boot / cap_core（ゲート上限対）**
+
+*位置*: cap_boot / cap_core (gate caps, §6.1)
+
+本行が名指す分岐は順序制約のものだけである：「**cap_boot ≤ cap_core is a registered constraint on the pair**; which cap applies when both gates fire, and **what restores the ordering when a revision breaks it**, are §6.1's」。ところが本行の (iv) は第2の制約——「**(iv) cap_boot lies inside §8.1's Non-operable band and cap_core inside its Assisted band**」——を登録しており、§8.1 の境界改訂はこれを破りうる（性質の生成子(c)）。その回復規則は §6.1 の L576 にあるが、本行はそれを名指していない。しかも §6.1 自身は「**§6.4's cap row and its rank band boundaries row name this section for them**」と、両行が両規則について自節を名指していると主張しており、本行はその主張を満たしていない。
+
+**処方**: (iv) の直後に第2の (iii) を追加し、「a revision to §8.1's boundaries that leaves either cap outside the band this row registers it in falls to §6.1's cap-placement rule」と名指す。既存の順序側の名指しと2所有者に分けた rank band boundaries 行と同じ形にする。
+
+**O1R1-05（important）(iii) のラベル付け（rows 1–25 全体）**
+
+*位置*: cap_boot / cap_core (gate caps, §6.1)
+
+rows 1–25 のうち性質により (iii) を負う17行で、「(iii)」の標識を持つのは rank band boundaries・F transfer・B transfer・n_FW / n_model・pair_holdout の5行だけである。cap 対・N_stall・N_idle・N_ex・n_min・κ_R・g_fire・T_max・n_core_max・e_cap・s_floor・θ_D の12行は分岐を散文の中で名指すだけで標識がない。N_ex 行自身が (iv) について「The arithmetic was here before the label was; **labelling it is what makes the row's compliance checkable without reading it**」と原則を書いており、(iii) はその原則の外に置かれたままである。実際 §42.4 は「キーワード検索では拾えない10行（cap 対・n_core_max・T_max・sens_min・a_uniq・n_K・n_T・n_app・d_min/d_near・run_limit）は本文を開いて確認した」と、機械検査が不能であることを自ら記録している。
+
+**処方**: (iv) と同じく (iii) も全行で標識化する。50行に対する `\(iii\)` の出現数が「性質が (iii) を負わせた39行」と一致することを §42.4 の検証表の一行として登録する。
+
+**O1R1-06（important）B transfer function（B の折れ線ノット）**
+
+*位置*: B transfer function
+
+(iii) が §6.3 を名指すだけでなく、その分岐の帰結を書き出している：「**(iii) The decision rule above fails to resolve on a panel whose median token count is 0** — the two knots coincide there, **so §6.3's piecewise-linear map has no interval to be linear over and its clipping puts every framework with a positive count at the top of a range with no bottom** — and the branch that fires is §6.3's」。§6.3（L593）は同じことを「the two knots coincide, the map has no interval to be linear over, and **the clipping would put every framework with a positive count at B_max**」と自分の言葉で持っている。§0.4 が禁じる「A row does NOT hold the content of the branch it names」に当たり、しかも §6.3 側は帰結を `B_max` と書き本行は「the top of a range with no bottom」と書いていて、既に語が食い違っている。
+
+**処方**: (iii) を「the decision rule fails to resolve on a panel whose median token count is 0, and the branch that fires is §6.3's」まで縮約し、写像の退化とクリップの帰結は §6.3 の一箇所に残す。
+
+**O1R1-07（important）n_para（タスクあたり言い換え変種数）**
+
+*位置*: n_para (paraphrase variants per task, §4.5-a)
+
+消費先の列挙が §0.4 と正面から矛盾し、かつ同じセルの中で自己矛盾している。行は「**five other registered quantities are functions of it — n_K, n_T, n_D, θ_sat's carve-out sample (§10-1) and s_trap's denominator all count n_para × seeds**」と θ_sat を関数の側に数え、次の文で「**θ_sat is the exception and the earlier "every one of those thresholds" swept it in**」と例外だと言う。§0.4 の registry-value list は「**and it does not move θ_sat's sample, which the earlier entry swept in**」と、n_para は θ_sat の標本を動かさないと明記している。さらに「five」という数は §0.4 が同じ項目で名指す2つの消費先——「§12 Stage 4(b)'s slice run counts」と「**g_fire's (iv), whose expressibility argument reads the parity of a cell's run count and therefore the parity of n_para**」——を落としており、g_fire 行の側は「§0.4's registry-value list now sends a revision to n_para here for that reason」と本行を指し返している。
+
+**処方**: 列挙から θ_sat を外し（例外である旨は残す）、§12 Stage 4(b) の slice run counts と g_fire の (iv) を加えて数を数え直す。§0.4 の registry-value list の n_para 項と語ごとに突き合わせて一致させる。
+
+**O1R1-08（important）n_core_max（版が較正する |applicable| の上界）**
+
+*位置*: n_core_max (upper bound on |applicable| the version is calibrated for)
+
+値欄が「20」という裸の数字を独立登録として書きながら、(ii) は「**(ii) The value is the reciprocal of s_min and is registered as that rather than as a catalog observation**: ... 20 is the only value satisfying it at the registered s_min, so **a re-registration of s_min moves this row** and no catalog moves either」と、値が s_min の登録値の従属物であると宣言している。§42 の判断4・判断5 は B_max・τ_mix・τ_max/τ_cap についてまさにこの形（値欄の数字を「他行の登録値の recall」に置き換える）を採ったのに、同じ関係にある本行は数字のままである。さらに §0.4 が生成子(c)の境界を引くために書き出す導出の一覧——「B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap」——に n_core_max = 1/s_min が入っていない。導出か制約かが本文の一覧から決まらないので、この行の (iii) 帰属が性質から再現できない。
+
+**処方**: 値欄を「**the reciprocal of s_min's registered value** — 20 at v0.6, the digit being a recall of that row's and not a second registration」に直す。あわせて §0.4 の導出一覧に「n_core_max is 1/s_min」を第6の例として加え、この対が生成子(c)の外にあることを本文から決められるようにする。
+
+**O1R1-09（important）n_core_max ↔ s_min の依存（§0.4 registry-value list）**
+
+*位置*: n_core_max (upper bound on |applicable| the version is calibrated for)
+
+本行は「a re-registration of s_min moves this row」と s_min の改訂が自分を動かすと登録しているが、§0.4 の registry-value list には **s_min の項目が存在しない**（同リストで `s_min` に見えるのはすべて `sens_min`）。したがって s_min を改訂する者はどのチェックリストにも送られず、n_core_max が連動することを知る経路がない。これは §0.4 が s_base について自ら記録した欠陥——「**the list had no entry for it at all** ... so a reviser of s_base was sent to no checklist」——と同型で、未掃引のまま残っている。
+
+**処方**: §0.4 の registry-value list に s_min の項目を新設し、「s_min moves n_core_max's registered value（両行が対で動く）、§5.3 の continuity 主張、§13-5 の開示」を書く。n_core_max 行の側の指し返しはすでにあるので、片側だけを補えばよい。
+
+**O1R1-10（important）n_core_max の (iii)**
+
+*位置*: n_core_max (upper bound on |applicable| the version is calibrated for)
+
+(iii) に当たる名指しが分岐を持たない節を挙げている：「**What growing past the bound does to the floor and to those two statements is §5.3's and §13-5's**, and both are re-derived with the version.」。§5.3（L547）は確かに「becomes operative the moment the catalog grows past that scale」という処分を持つが、§13-5 は Open Questions の一項目で、L933 は「73.8% at |applicable| = n_app, 36.9% at 10, 18.5% at n_core_max」という開示表を持つだけで、上界を超えたときに何が発火するかという分岐を持たない。§0.4 が (iii) に要求するのは「which section's **branch** fires」であり、開示の再導出は分岐ではない。
+
+**処方**: (iii) を §5.3 の一本に絞り、§13-5 は「その開示が版ごとに再導出される先」として (ii) 側の依存関係に落とす（あるいは §13-5 に、上界を超えた版で開示がどう変わるかの分岐を明示的に置く）。
+
+**O1R1-11（important）κ_R（盲検二重判定の一致度）**
+
+*位置*: κ_R (blinded double-judgment agreement)
+
+「5つの消費節の分岐内容は所有者に返した」と宣言した同じセルが、その分岐を内容で二分している：「**Two of the five carry a destructive branch and three carry a light one, on the criterion that a branch is destructive where it demotes an axis for the whole version or leaves a scored route unsettled across the panel** — ... the destructive two are (3) and (2), §4.5-d's and §5.2-I's runtime route; the light three are (1), (4) and (5), §5.2-R's, §6.2's and §5.2-T's」。どの分岐が軸を降格しどれが降格しないかは消費節の内容そのものであり、5節のいずれかが分岐を変えれば本行の二分は黙って古くなる——本行が数行前に「this row had written all five out, which is five consuming sections' branch content in the row §0.4 forbids it in」と自省したのと同じ欠陥が、粒度を粗くして残っている。
+
+**処方**: 二分の帰属（どれが destructive でどれが light か）を落とし、基準だけを書いて「どちらに落ちるかは各節の分岐から読む」とする。判定の側（プールが200を割ったときに κ を判定しない）だけを本行に残す。
+
+**O1R1-12（important）F_max（confident-error 控除の上限）**
+
+*位置*: F_max (maximum confident-error deduction)
+
+(ii) が欠落している。較正欄は「fixed now」だけで、決定規則欄は「caps the share of the published scale that an axis-external deduction may take」と**何をするか**を述べるが、**なぜ 5 点なのか**——何割を軸外控除に割り当てる設計判断なのか——をどこにも書いていない。§42 は同じ空白を n_min・e_cap・rank band boundaries・M_eq の余剰について「**(ii) X is a design choice and no statistic decides it, which "fixed now" says and which this row had left unwritten**」の形で埋めたが、F_max はその掃引から漏れている。しかも設計判断に相当する記述は (iv) の側に落ちている：「(iv) **The sum of this value and B_max's is the share the design allots to axis-external deductions**」。
+
+**処方**: (iv) にある「軸外控除に割り当てる share」の設計判断を (ii) に移し、「5 は設計判断であり、F_max + B_max が公表スケールの何割にあたるかがその根拠である」と明記する。(iv) には到達性（構造的で §10 の配分に依存しない）だけを残す。
+
+**O1R1-13（important）s_base（タスク×条件×言い換えあたりシード数）**
+
+*位置*: s_base (seeds per task × condition × paraphrase, §10-1)
+
+同じく (ii) が欠落している。値は「5 floor / 10 recommended」、較正欄は「fixed now; revisited if a registered check needs more」だけで、5 と 10 がどう決まったかは行のどこにも書かれていない。決定規則欄は「Registered because n_K, n_T, n_D and θ_sat are all sized against what it yields」と**なぜ登録するか**を述べ、(iv) は「**No threshold rests on s_base itself**, so nothing in the allocation can put it out of reach」と到達性を述べるだけで、値の由来には触れない。§0.4 が「it is a registered value of this table that the allocation is expressed in」と明記した以上、由来は §10-1 ではなくこの行が持つべき項目である。
+
+**処方**: (ii) を新設し、5（floor）と 10（recommended）がどの設計判断から出たか（どの粒度・どの検査の充足を最低限とするか）を書く。決定できないなら「no statistic decides it」を明示したうえで、floor と recommended の差が何を買うのかを一文で書く。
+
+**O1R1-14（important）interruption share 10%（N_stall 行が登録する第2の定数）**
+
+*位置*: N_stall (no-progress submissions, §2.3)
+
+本行は自分の値（3）のほかに第2の数値定数を登録しているが、それが値欄ではなく決定規則欄に埋まっている：「N_stall is the smallest value at which at most **the registered interruption share — 10%, registered here and named by the N_idle and n_sub rows rather than written again in either** — of pilot runs ... would have been interrupted」。§2.3 も N_idle 行も n_sub 行もこの share を「the interruption share the N_stall row registers」と本行に宛てている以上、これは3つの決定規則が読む正式な登録値であるのに、値欄（項目 (i)）には現れない。§6.4 の値欄だけを走査する検査——および §0.2-4 の「every numeric constant is registered」の点検——はこの定数を取りこぼす。
+
+**処方**: 値欄を「3; and the interruption share the three ladder-calibration rules read — 10%」の形にして (i) に上げる。決定規則欄では share を名前で参照するだけにする。
+
+**O1R1-15（important）tokenizer_id の消費先列挙**
+
+*位置*: tokenizer_id (for B's absolute counts and the two §3.6 prose counts)
+
+自分の3項目列挙の後半2つを位置で指す参照が生きている：「**Three consumers, not one**: §6.3's token count, §3.6's count of comment and string-literal prose in scaffold code files, and **§3.6's whole-file token count of the build-consumed documentation class** — **§7.5's unpriced scaffold prose row** publishes **the last two** as separate figures beside K」。これは §42.5-3 が §5.2-R で自己検出して名指しに置換した形（「the last two are the trap coverage row's」）と同一で、同じ掃引で当たるはずの箇所が残っている。列挙に項目が挿入されれば「the last two」は黙って別のものを指す。
+
+**処方**: 「the last two」を「the two §3.6 counts — the scaffold-code prose count and the build-consumed documentation count」と名指しに置換する。
+
+**O1R1-16（important）resolver_id の §2.2 六読み取り参照**
+
+*位置*: resolver_id (the import-graph resolver that decides §2.2's shipped-test reinstatement clause)
+
+他節の列挙の要素を序数で指している：「**The count is six and this row had said three**, naming **the first three of the list §2.2 gives** and §7.6 conditions on, while this row's own (iv) two clauses later said six」。§0.4 が登録した規則の射程は「the rows of every table, the items of every list, and **the members of an enumeration another section owns**」であり、§2.2 の六読み取りはまさに他節が所有する列挙である。§2.2 が読み取りを1つ挿入すれば「the first three」は別の3つを指す。撤回の記述であっても、どの3つが誤って名指されていたかを位置で特定している以上、規則の射程内にある。
+
+**処方**: 「the first three」を、§2.2 のその3読み取りの名前（あるいは「the three §2.2 lists under its first limb」のような節側の名前）に置換する。名前が長ければ長いまま書く（§0.4 の「where the name is long the reference is still the name」）。
+
+**O1R1-17（important）T_max の消費先列挙**
+
+*位置*: T_max (maximum trap tasks per FW, §4.1)
+
+自分の3項目列挙を位置で指している：「Registered because **the s_trap row of this table** bounds the count it divides by with it, §5.3's bound on trapped_share reads it, and §7.4's interval rests on at most this many clusters — three rules that would otherwise rest on a digit. **The first consumer is a row and the other two are sections**, and the earlier "each owned by the section named" collapsed that」。§0.4 が登録した正規表現 `\b(first|...)\b[^.]{0,30}?\b(rows?|...)\b` に「first consumer is a row」が実際に合致するので、§42.4 の掃引（序数61件）で返っていたはずの箇所であり、生きた参照として処理されずに残っている。
+
+**処方**: 「The first consumer is a row and the other two are sections」を「s_trap is a row of this table and §5.3 and §7.4 are sections」と名指しに置換する。
+
+**O1R1-18（important）位置参照規則の正規表現の射程（rows 1–25 に残る11件）**
+
+*位置*: F transfer function
+
+§0.4 が登録した正規表現の名詞列は `rows|bands|bullets|items|lists|tables|exceptions|states|procedures|columns` に限られ、位置語も `above|below` に限られる。rows 1–25 だけで、この列にない名詞と `earlier|later` を使った生きた位置参照が11件残っている——F transfer 行の「the clause below」「**three clauses above**」「**two clauses earlier**」、B transfer 行と n_FW 行の「the branch above」、resolver_id 行の「**two clauses later**」、κ_R 行の「**three sentences later**」「the judgment floor below」「**two clauses earlier**」、T_max 行の「**three sentences later**」、s_floor 行の「the floor above」。いずれも §0.4 が規則の根拠に挙げた性質——「references that are true when written and become false when something is inserted between them and their target」——を正確に満たす。§42.6-1 の教訓（射程を広げたらまず自分に当てる）の次の段が未実行である。
+
+**処方**: 正規表現の名詞列に `clauses?|sentences?|paragraphs?|cells?|lines?|branch(es)?|floors?|constraints?` を、位置語に `earlier|later` を加える。加えた直後に §6.4 と §0.4 に当て、返った件数を §42.4 の検証表の形式（選択肢ごとに実行有無と件数）で登録する。
+
+**O1R1-19（minor）F transfer function（φ の傾き）**
+
+*位置*: F transfer function
+
+(iii) が §6.2 を名指した直後に、その分岐の帰結を書いている：「**(iii) The branch that fires in either state is §6.2's**, registered there ... and named here rather than described — this row had held the whole of it ... **What the branch changes in published values is nothing, on §6.2's own clamp at a zero rate**」。§6.2（L585）は同じことを「**No published value moves under it**, the clamp above putting the deduction at 0 at a zero rate whatever the slope」と自分の言葉で持っている。行が名指すと宣言した直後に、名指した分岐の帰結を一節で復唱している。
+
+**処方**: 「What the branch changes in published values is nothing, on §6.2's own clamp at a zero rate」を削除する。帰結が読者に必要なら §6.2 側の一文への参照だけを残す。
+
+**O1R1-20（minor）N_idle（提出前の agent step 上限）**
+
+*位置*: N_idle (agent steps without a submission before the ladder fires, §2.3)
+
+N_stall 行と同じ形で §2.3 の右打ち切り規則を復唱している：「**The rule is censored at the registered value exactly as N_stall's is and therefore lowers or confirms and never raises**; what the pilot observes instead, and the branch that annotates the trigger, are §2.3's」。さらに同一セル内で空母集団分岐を2度書いている——決定規則側の「**The empty-population branch is §2.3's**, registered there for this row, N_stall and n_sub together」と、(iv) 側の「**The state in which the rule cannot be resolved is k = 0** ... which is §2.3's empty-population branch registered there for the three rows together」。§42.5-6 が N_stall の (iv) について同型の復唱を自己検出したのと同じ形が、消費節側の規則についてまだ残っている。
+
+**処方**: 「The rule is censored ... never raises」を「the criterion is resolved under the right-censoring §2.3 registers」に縮約する。空母集団の名指しは (iv)（第3形式が要求する「解決不能な状態」）の側だけに残し、決定規則欄からは外す。
+
+**O1R1-21（minor）N_stall の空母集団分岐（セル内重複）**
+
+*位置*: N_stall (no-progress submissions, §2.3)
+
+同一セル内に同じ帰属文が2度ある：決定規則側の「**The empty-population branch is §2.3's**, registered there for this row, N_idle and n_sub together — the three had each held it in their own words」と、(iv) 側の「**The state in which the rule cannot be resolved at all is k = 0** — no unaided green-reaching run anywhere in the pilot — **which is §2.3's empty-population branch, registered there for this row, N_idle and n_sub together**」。diff_id 行が自分について書いた欠陥——「one row holding three copies of a single sentence and the form of drift §0.4 forbids between sites applied inside one of them」——の2部版である。
+
+**処方**: (iv) 側に「the state in which the rule cannot be resolved at all is k = 0」だけを残し（第3形式が要求する半分）、§2.3 への帰属は決定規則欄の1箇所に統一する。
+
+**O1R1-22（minor）cap_boot / cap_core の登録値（§6.1 側の再記）**
+
+*位置*: cap_boot / cap_core (gate caps, §6.1)
+
+本行が名指す消費節 §6.1 が、本行の登録値を数字で書き戻している：「**When this rule can fire is registered with it, because both values are fixed now (§6.4) and the ordering therefore holds by inspection at registration**: **no observation of any stage bears on 20 ≤ 50**」。§0.4 は「**Consuming sections name the parameter and never restate its value**」と定めており、cap 対の改訂は §6.1 のこの一文を黙って古くする。本行の側は同じ内容を「cap_boot ≤ cap_core is 20 ≤ 50 and is decided at registration」と自分の値として正しく書いている。
+
+**処方**: §6.1 の当該箇所を「the ordering holds by inspection on the registered pair」と値を書かない形に直す。
+
+**O1R1-23（minor）diff_id の消費先序数参照／`fourteen` の再記**
+
+*位置*: diff_id (the differ that decides §4.4's localization predicate)
+
+二つの小欠陥がある。(1) 列挙の要素を序数で指す生きた参照：「**Two predicates read this instrument and the second was added after this row was written**: §4.4's localization predicate, and §2.2's test for an **evidential** harness build checkpoint」——列挙は同一文の後半にあり、順序が入れ替われば「the second」は別を指す。この語形は §0.4 の登録正規表現にも合致する。(2) §7.2 が所有する版スタンプのフィールド数を数字で再記：「**§7.2 enumerates fourteen and closes the list**」。同じ「fourteen」は n_FW / n_model 行（「the stamp's fourteen fields are closed」）、§2.3、§7.6 にもあり、所有者 §7.2 を含め5箇所に散っている。§7.2 がフィールドを1つ増やせば4箇所が黙って古くなる。
+
+**処方**: (1) 「the second」を「the evidential-checkpoint test」と名指しに置換する。(2) 「fourteen」を各所で落とし、「the fields §7.2 enumerates and closes」と数を書かない形に統一する（数は §7.2 の一箇所だけに置く）。
+
+**O1R1-24（minor）g_fire（ゲート発火閾値）**
+
+*位置*: g_fire (gate firing threshold, §6.1)
+
+分岐の宛先は行名で正しく書かれているのに、同じ文の末尾で節粒度の参照に戻っている：「the finding is recorded in **§7.5's gate evidence row**, which carries the version's other gate-level findings, and the value is a revision candidate for the next one, **the treatment §7.5 gives a measured e_cap breach**」。e_cap の breach の処分を持つのは §7.5 の **effective-weight table row** であり（e_cap 行自身が「that row works the trap-row breach ... the row is named and not the section, on the rule the κ_R row states」と明記している）、bare な §7.5 参照は κ_R 行が「what let three of the five stand as promises with no line to land on」と名指した形そのものである。あわせて「the value is a revision candidate for the next one」は §7.5 の gate evidence 行が持つ処分の内容の復唱にあたる。
+
+**処方**: 「the treatment §7.5 gives a measured e_cap breach」を「the treatment §7.5's effective-weight table row gives a measured e_cap breach」に直し、「the value is a revision candidate for the next one」は削除して gate evidence 行の名指しだけを残す。
+
+**O1R1-25（minor）Rank band boundaries（90 / 80 / 70 / 60 / 40）**
+
+*位置*: Rank band boundaries (§8.1)
+
+(ii) が最下境界 40 の根拠を「**ten-point bands across the range in which a composite still separates operating regimes, widening to twenty below 60 where §8.1's meanings stop separating and a capped composite lands — which is the whole of what places the lowest boundary at 40**」と書くが、40 = 60 − 20 を出すのに使う「twenty」そのものの根拠は行のどこにも書かれていない。行は続けて cap 制約が 40 と 50 を判別しないことを反実仮想で正しく否定しているので、否定された根拠の代わりに置かれたのは「20 幅である」という未論証の前提だけである。すなわち (ii) は値の由来ではなく由来の言い換えになっている。
+
+**処方**: 「twenty below 60」を選ぶ根拠——60 未満で帯の意味が分離しなくなること、および cap 対がそこに落ちること——から幅 20 が出る筋道を1文で書くか、幅 20 自体を設計判断と明示して「no statistic decides it」と書く（n_min・e_cap 行が §42 で採ったのと同じ形式）。
+
+#### 43.7.5 registry-format B（§6.4 行26〜50、M_eq / M_neq 〜 intra-axis view weights）（O1R2-01〜O1R2-21）
+
+**O1R2-01（blocking）n_core_min**
+
+*位置*: n_core_min (min independently failable core assertions per task, §4.5-c)
+
+(iii) が名指す分岐が §4.5-c に存在しない。行は「**(iii) The branch that fires where authoring cannot meet it is §4.5-c's own "not used" branch**, which removes the task from the version」と書くが、§4.5-c 本文で "not used" が付いているのは第4制約（Cross-framework equivalence of the split）だけで——「The split is published per framework and task (§9-4) so the condition is checkable rather than asserted, and a task for which it cannot be met is not used」——**A minimum core set** の段落は「every task's core set holds at least n_core_min independently failable assertions (registry §6.4)」で終わり、下回った場合の分岐を一切登録していない。§0.4 と §6.1 も同じ誤読（「§4.5-c's own 'not used' branch — which removes a task whose deliverables cannot be met」）を共有しており、消費節が分岐内容を持たないまま行だけが宛先を主張している状態である。
+
+**処方**: §4.5-c の **A minimum core set** 制約に、n_core_min を満たせない task を版から外す分岐を明記する（第4制約の "not used" とは別立てで）。そのうえで行の (iii) はその分岐を節名で名指すだけにし、「which removes the task from the version」以下の branch 内容の記述を落とす。
+
+**O1R2-02（blocking）h_min**
+
+*位置*: h_min (minimum identifiable headroom for H)
+
+生成子 (c) が成立するのに (iii) が無く、さらに「他節は関与しない」と明言して §0.4 の性質と正面から矛盾する。行は「**One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section**: S₅₀ < 100 − h_min at the registered values, and §5.2-L's ordering — and the non-existence of a Tτ-alone branch — holds only while that inequality does. A recalibration that reversed it changes which branches exist, so the two rows move together or not at all」と書く。S₅₀ と h_min は独立に登録された2値であり、どちらの改訂も §5.2-L の3分岐表（< S₅₀ / S₅₀ ≤ AOI(0) ≤ 100 − h_min / > 100 − h_min）を壊せるので、性質の第3生成子そのものである。§0.4 は「a constraint between two independently registered values … which a revision to either side can break」に (iii) を要求し、cap 対には §6.1 の2規則、M_eq ↔ pair_holdout には §4.5-d の登録時検査を用意しているのに、この対だけ回復規則の所有者が誰もいない。§5.2-L も「S₅₀ < 100 − h_min at the registered values (§6.4), so the branches are ordered」と書くだけで破れた場合を登録していない。
+
+**処方**: §5.2-L に登録時検査（不等式が反転した登録・改訂は分岐構成を変えるので、どちらかが再登録されるまで使えない／どちらを動かすか）を新設し、h_min 行の当該文を「制約の存在はここ、破れたときの分岐は §5.2-L」の形に直す。cap 対に対する §6.1、M_eq 対に対する §4.5-d と同型にすること。
+
+**O1R2-03（blocking）S₅₀**
+
+*位置*: S₅₀ (absolute τ₅₀ threshold, §5.2-L)
+
+h_min 行と同じ制約について、こちらも (iii) を持たない。校正欄は「fixed now; **the ordering constraint against h_min is checked at registration and any re-derivation is Stage 5**」と検査の存在だけを書き、規則欄も「the check is **the inequality between this value and h_min that the h_min row registers** … but both values are fixed now, so the inequality is decided when either is registered or revised and no Stage 4 observation enters it」と書いて、**検査が落ちたときにどの節の分岐が発火するかを名指していない**。cap 対の行が「what restores the ordering when a revision breaks it, are §6.1's」と書き、pair_holdout 行が §4.5-d を名指しているのと非対称で、登録時検査を持ちながら宛先の無い唯一の対になっている。
+
+**処方**: §5.2-L に回復規則を置いたうえで、この行の (iii) として「不等式が反転した場合の分岐は §5.2-L のもの」を一文で名指す。値と依存だけを残し、分岐内容は書かない。
+
+**O1R2-04（blocking）d_min / d_near**
+
+*位置*: d_min / d_near (non-degeneracy floor and top-of-scale band for a (view, cell) pair, §7.1)
+
+校正欄が「**Stage 4, on the multi-FW slice of the pilot**, whose composition and scale are §12's; confirmed but not re-decided against the first panel」と、値そのものの出所としてスライスを名指しているが、この行の (iv) は全体が登録値だけの標本分布論証（ŝ の上側信頼限界 2.37 ŝ、観測カット 5/2.37 = 2.11 点、格子論証）であり、スライスが供給するのは**閾値と比較される ŝ の側だけ**である。これは §6.4 前文が禁じる第2形の blank delegation（「naming a source that cannot supply the statistic」）そのもので、§42 が n_core_max・s_min・n_app の3行で θ_sat 型の両書き形式に直した defect の**第4例**にあたる。あわせて (ii) が欠落しており、5点と10点という値を何が置いたのかを述べる文が行内に無い（(iv) は「2.11 点」を導くだけで、行自身が「d_min selects nothing over the whole interval (0, 5.30) at this allocation」と書く以上、5 はその区間内で何も区別しない）。派生として n_app 行の「the third of the three rows this table had resting a registered value on a source that supplies only the quantity it is compared against」が偽になる。
+
+**処方**: 校正欄を θ_sat 行の両書き形式に直す（値の出所は「fixed now（設計判断／登録された標本分布論証）」、Stage 4 スライスは「検査が走る場」）。同時に (ii) として 5 点・10 点を置いた設計判断を明記し、n_app 行の「third of the three」を四に改めるか、行名列挙に置き換える。
+
+**O1R2-05（important）u₀（s_trap 行が新規登録した第5の計画仮定）**
+
+*位置*: s_trap (seeds per trap task, per scored condition and per paraphrase variant)
+
+R1 側の要求が5倍ずれている。行は「At the registered total the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample is n_para × (the registered total) × u × p₁, so criterion (ii) needs **u ≥ 5/12 on the R2 side** and about a twelfth of that on the pooled R1 side」と書く。登録値で計算すると R2 側は 2 × 60 × u × 0.4 = 48u ≥ 20 → u ≥ 5/12 ≈ 0.4167 で正しいが、R1 側は 2 × 2 × 60 × u = 240u ≥ 20 → **u ≥ 1/12 ≈ 0.0833** であり、これは 5/12 の**5分の1**であって「a twelfth of that」（5/144 ≈ 0.035）ではない。u₀ = 0.5 が両方を満たすという結論自体は生き残るが、行が登録した R1 側の要求水準は本文の算術と一致しない。
+
+**処方**: 「about a twelfth of that」を「a fifth of that — u ≥ 1/12 on the pooled R1 side」に直す（もしくは「about a twelfth」を絶対値として書き、「of that」を削る）。
+
+**O1R2-06（important）n_core_min**
+
+*位置*: n_core_min (min independently failable core assertions per task, §4.5-c)
+
+消費節の列挙を再記しており、その数が既に陳腐化している。行は「§6.1 counts that removal as one of the four cases that empty a gate population, and §6.2 as one of the cases that renormalize F and B」と書くが、§6.1 は本回の改訂で「**Five cases produce it**」に増えている（第5は「**The fifth is a cell whose starting repositories already pass a core assertion**」＝ core ゲート母集団除外）。行が消費節の列挙を数で持っているために、§6.1 の改訂が行に届かず古い数が残った。なお §6.1 自身も第3例の説明に「much the commoner of the four」を残しており、同じ改訂の取り残しが2箇所にある。
+
+**処方**: 行からは「one of the four cases」という計数を削り、「§6.1 と §6.2 がその除去を扱う」と節名だけを残す（列挙は分岐の側に置く）。§6.1 の「much the commoner of the four」も「of the five」に直す。
+
+**O1R2-07（important）d_min**
+
+*位置*: d_min / d_near (non-degeneracy floor and top-of-scale band for a (view, cell) pair, §7.1)
+
+格子に乗るビューの列挙が全数でない。行は「On every view whose cell value lies on such a grid — the rate views, and the touch side at one file — the test therefore excludes only where all five values coincide」と書くが、**Steps to Green ビューが漏れている**。Steps-to-Green knots 行自身が「§7.1 maps the *cell median*, which over the floor's 10 runs can land on a half-integer, so the view moves in steps of 100/(2·n_sub) — 5 at the registered values — and the same median grain applies to the touch side's integer file counts」と書いており、touch 側と同じ粒度で 5 点格子に乗る。その最小非ゼロ5値標本標準偏差は 0.447 × 5 = 2.24 点で 2.11 点の実効カットを上回るから、このビューでも判定は「5値が完全一致」と等価になる。列挙型の合格条件（全数であること）を満たしていない。
+
+**処方**: 列挙を「the rate views, the touch side, and the Steps-to-Green view」に拡げるか、性質で書く（「セル値が cell median または rate として登録された格子に乗るすべてのビュー」）。あわせて「the touch side at one file」という限定も、touch 側が中央値の半整数化により一般に 5 点格子に乗ることと整合させる。
+
+**O1R2-08（important）d_min**
+
+*位置*: d_min / d_near (non-degeneracy floor and top-of-scale band for a (view, cell) pair, §7.1)
+
+点推定検定の不確かさを述べる2数が、行自身が登録した係数から再現できない。行は「a two-sided interval on σ runs from 0.60 ŝ to 2.87 ŝ, and a point-estimate test at 5 points would exclude pairs whose true dispersion is anywhere up to about 8 and keep pairs whose true dispersion is under 2」と書く。同じ係数を ŝ = 5 に当てると σ の両側区間は [3.0, 14.4] で、上側は約 8 ではなく約 14。下側は「keep（＝ŝ ≥ 5）」の話であり、真の σ = 2 で ŝ ≥ 5 となる確率は P(χ²₄ ≥ 25) ≈ 5×10⁻⁵、σ ≈ 3.25 でようやく 5% であるから「under 2」は約1.5倍過大に主張している。区間規則へ移る根拠として掲げた数が、その根拠の算術と合わない。
+
+**処方**: 行の係数から再導出した数に置き換える（上側は 2.87 ŝ = 14.4、下側は片側5%で σ ≈ 3.2）。どの分位を使ったかを明記し、区間の側を書く。
+
+**O1R2-09（important）run_limit（tool-call 天井 と N_idle・n_sub の対）**
+
+*位置*: run_limit (resource ceiling that ends a run as `aborted`, §2.2)
+
+生成子 (c) の (iii) が無い。行の (iv) は「The bound is therefore (n_sub + 3) × N_idle invocations of any kind plus the n_sub submissions themselves, **about 400 tool calls at the registered values**」「600 covers the ladder-paced shape by half again」と、独立に登録された N_idle・n_sub と自分の天井の間の制約を導出しているが、**どちらかの改訂でこの内包関係が破れたときにどの節が処分するかを名指していない**。行が名指す (iii) は「the consequences of an abort are §2.2's and §6.1's」だけである。§2.3 は既に (a) N_idle の fallback を「where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling」で登録し、(b) 4項の解決順序「n_sub, then N_stall, then N_idle against run_limit's registered ceiling, then run_limit re-derived from the resolved N_idle and n_sub」を登録しているのに、run_limit 行はそのどちらも参照していない。N_idle 行が §2.3 を名指しているのと非対称である。
+
+**処方**: run_limit 行に第2の (iii) を足し、「導出された ladder-paced 下界が登録天井を超える状態、およびその再導出の順序は §2.3 のもの」と節名で名指す（内容は書かない）。
+
+**O1R2-10（important）sens_min / N_ex**
+
+*位置*: sens_min (conformance-test sensitivity floor)
+
+同一 (iv) の中で「持たない」と宣言した他行の導出値を数字で書いている。行はまず「the rejection rate and passing-route bound the registered pair yields are the N_ex row's (iv)」と宛先を渡しておきながら、2文後に「the passing-route criterion agrees — 0.05^(1/9) = 0.717 clears 0.7, where **0.8 needs the registered N_ex to reach 0.807**」と、N_ex 行の (iv) が持つ 0.807（= 0.05^(1/N_ex)）をそのまま再掲する。N_ex を再登録すればこの文だけが黙って陳腐化する構造で、行自身が直後に「The registered N_ex is named and not written … the cycle of restated numbers §0.4 forbids」と書いている規律に違反している。値の digit（14）は消したが、その値から出る導出値が残った。
+
+**処方**: 「0.807」を「the passing-route bound the N_ex row derives at the registered count」のように名指しへ置換する。反実仮想側（0.717・N_ex = 9）はこの行自身のものなので残してよい。
+
+**O1R2-11（important）S₅₀**
+
+*位置*: S₅₀ (absolute τ₅₀ threshold, §5.2-L)
+
+(ii)（値がどう到達されるか）が欠落している。校正欄は「fixed now; **the ordering constraint against h_min is checked at registration and any re-derivation is Stage 5**」で、規則欄も「It sits on the one-shot pass@1 scale of §5.2-P and not on an eventual-green one, which is the whole of what this row has to fix」と**尺度**しか述べない。(iv) は「S₅₀ = 50 is 30 such steps and sits on that grid」だが、5/3 点格子上の任意の値が整数ステップに乗るので、これは 50 を置いた根拠にならない。§42 が n_min・e_cap・rank band boundaries の3行に「X is a design choice and no statistic decides it, which this row had left unwritten」を足したのと同じ欠落が、同じ「fixed now」行に残っている。
+
+**処方**: (ii) として 50 を置いた設計判断を一文で書く（AOI(τ) 尺度上のどの水準を「documents が半分効いた」と読むのか、なぜ 40 でも 60 でもないのか）。格子適合は (iv) に残す。
+
+**O1R2-12（important）位置参照規則の正規表現（§0.4）**
+
+*位置*: n_app (min applicable core norms for I to be scored, §5.2-I)
+
+他節の列挙の要素を序数で名指す生きた位置参照が残っており、しかも §0.4 が登録した正規表現では原理的に捕まらない。行は「**What the second form has to state for a floor on a catalog size is what could put it out of reach**, and only one thing can」と書き、§0.4 が所有する (iv) の3形式の第2項を序数で指している。§0.4 の射程は「the rows of every table, the items of every list, and the members of an enumeration another section owns」まで広げられたのに、登録された式の名詞リストは `(rows?|bands?|bullets?|items?|tables?|lists?|exceptions?|states?|procedures?|columns?)` のままで、forms / generators / sources / cases / branches / constraints / criteria を含まない。§42 が同時に登録した義務「A revision that widens the rule's scope widens the expression in the same edit」が、射程を広げたその改訂で果たされていない。
+
+**処方**: 正規表現の名詞リストに forms|generators|sources|cases|branches|constraints|criteria|consumers|arms|halves などを加え、その掃引を全文に当て直す。n_app のこの箇所は「the form §0.4 registers for a row fixing an instrument or a structural constant」のように名指しへ置換する。
+
+**O1R2-13（minor）s_min**
+
+*位置*: s_min (min silent_share for R to be measured)
+
+同じ型の生きた位置参照。行末は「— which is **the second (iv) form**, a statement of what could put the value out of reach, given for the range where something can」で、§0.4 が所有する3形式の第2項を序数で指す。§0.4 自身は自節の列挙なので序数を使えるが、§6.4 の行からの参照は「an enumeration another section owns」に当たる。N_stall・N_idle 行の「the third one §0.4 registers」も同型で、掃引はこの語形を1件も返していない。
+
+**処方**: 「the second (iv) form」を §0.4 の当該形式の**名前**（例:「the form §0.4 registers for what could put a value out of reach」）に置換する。同型の N_stall・N_idle・ε_mix（「the second form of blank delegation」）も同時に処理する。
+
+**O1R2-14（minor）n_core_min**
+
+*位置*: n_core_min (min independently failable core assertions per task, §4.5-c)
+
+他節の名前つき列挙を序数で指している。行は「The count is three for every framework, which is what **§4.5-c's fourth constraint** asks of a framework-independent task」と書くが、§4.5-c の4制約はいずれも名前を持つ（Derivability / Injection visibility / A minimum core set / Cross-framework equivalence of the split）。§4.5 の免除リストが「from **the fourth constraint of (c)**, cross-framework equivalence of the split」と名前を併記しているのに対し、この行は序数だけで指しており、§4.5-c が制約を1つ挿入すれば黙って偽になる。
+
+**処方**: 「§4.5-c's cross-framework equivalence of the split」と名前で指す。§4.5-e の同型（「which is what §4.5-c's fourth constraint requires」）も同時に直す。
+
+**O1R2-15（minor）n_T**
+
+*位置*: n_T (min submitted runs per unit for the two views measured on the submitted runs of a unit)
+
+同じセル内で「持たない」と宣言した内容をパラメータ欄が現に持っている。見出しは「a Migration cell × scored condition for T's version-mixing view (§5.2-T), and a Modification cell for V's regression rate (§5.2-V)」と各ビューの floor 単位を書き出しておきながら、規則欄は「**Which unit each view is floored at is its own section's**, this row registering the value and the count they are both floors on」と述べる。§7.1 も同じ対応表（「n_T on a **Migration cell × condition** … and on a **Modification cell**」）を持つので、単位の割当が2サイトにある。
+
+**処方**: 見出しを「the two views §5.2-T and §5.2-V measure on the submitted runs of a unit」まで縮約し、どの単位かは両節（および §7.1 の floor 別粒度）に返す。値と「両ビューが同じ配分シェアで floor される」ことだけを行に残す。
+
+**O1R2-16（minor）σ_pull**
+
+*位置*: σ_pull (pull-suppression rate)
+
+消費節の状態列挙を逐語で持っている。行は「**§3.5 registers no state for it and none is claimed here**: the three states that section registers are formed at an empty closing region, an absent trap row and a zero denominator, and a region that is non-empty but under one grid step is none of the three」と、§3.5 が所有する3状態を書き出す。§3.5 側はこの列挙を「the list is closed here because it had named two of the three」と一度取りこぼして閉じ直したばかりで、行が第2の列挙サイトを作れば同じ取りこぼしが再発する。
+
+**処方**: 「a region that is non-empty but under one grid step is none of the states §3.5 registers」と、状態の**数と内容を書かずに**節を名指す形へ縮約する。
+
+**O1R2-17（minor）d_min**
+
+*位置*: d_min / d_near (non-degeneracy floor and top-of-scale band for a (view, cell) pair, §7.1)
+
+自己言及の計数が1つずれている。行は「the side had been written into this row's value cell, which is the correction **the ε_mix, σ_pull and ρ_red rows already carry** and **the third instance of it in this table**」と書くが、既に同じ訂正を持つ行を3つ挙げている以上、この行は第4例である（ε_mix・σ_pull の値欄はいずれも「the side and level of that interval are §3.5's」、ρ_red は「the side and level of the interval the decision reads are §11-8's」を持ち、§0.4 も ρ_red の片側読みを §11-8 に移したと記録している）。
+
+**処方**: 「the fourth instance」に直すか、計数をやめて「the same correction the ε_mix, σ_pull and ρ_red rows carry」だけにする。
+
+**O1R2-18（minor）touched-file knots**
+
+*位置*: touched-file knots x_floor / x_cap (§7.1)
+
+§7.1 の写像を「再計算しない」と宣言した同じセルで出力を計算している。行は「under **§7.1's map** — the owner of the clamp and of the bounded-linear form, which this row names rather than works — the empty union and the ordinary minimum of one touched file take *different* scores, **ten points apart on a knot pair spanning ten counts**」と2入力の出力差を出し、さらに「the median framework lands at **100·m/(2m − 1)** rather than at 50 — 60 at a median of 3 touched files, 55.6 at 5」と写像の一般形を書いたうえで、直後に「**what the map does with each input is that section's and is named rather than recomputed here**, the earlier form having worked two of its outputs in the clause that hands the map over」と宣言する。旧形が指摘された defect と同じ操作が、宣言の直前の節に残っている。
+
+**処方**: 「ten points apart」を「different scores under §7.1's map」に、中心化の議論は「centred slightly high, by the amount §7.1's map gives at x_floor = 1」に縮約し、数値例（60・55.6）を落とすか §7.1 側に置く。
+
+**O1R2-19（minor）Tτ knots x_floor / x_cap**
+
+*位置*: Tτ knots x_floor / x_cap (§7.1)
+
+§0.4 が所有する免除条項を逐語で持っている。行は「**§0.4's named exemptions cover (iv) for all five rows they name and (iii) as well for three of them** — τ_mix, n_para and τ_max / τ_cap — the two K knot rows carrying (iii) because their own calibration source can fail to supply the median the knot is read from; reading that exemption as covering (iv) alone, which is what this row said, misstates the clause it cites」と、免除の内訳・対象行・K ノット行が (iii) を負う理由まで書き出す。これは §0.4 の規則本文と2つの K ノット行の (iii) の内容であり、§0.4 が免除の境界を改訂すればこの行だけが取り残される。
+
+**処方**: 「(iii) does not arise, on the exemption §0.4 registers for this row」まで縮約し、免除の内訳・K ノット行の事情は §0.4 とそれらの行に返す。
+
+**O1R2-20（minor）M_eq / M_neq ↔ pair_holdout の整数性制約**
+
+*位置*: M_eq / M_neq (pairs per task)
+
+§4.5-d が「both rows now name」と宣言している制約を、この行の (iii) は名指していない。行が持つ (iii) は「**(iii) The branch a task that cannot supply the exact counts falls to is §4.5-d's.**」だけで、これは生成子 (a)（authoring が正確な数を供給できない状態）についてのものである。生成子 (c)（M_eq と pair_holdout という独立登録2値の間の制約で、どちらの改訂も per-class hold-out の整数性を破りうる）に対する宛先は、pair_holdout 行だけが「**(iii) … the branch that fires when a revision to either breaks it is §4.5-d's**」と明示しており、§4.5-d 本文は「which is this section's branch and is what both rows now name」と両行が名指していると述べている。
+
+**処方**: M_eq 行の (iii) を2つに分け、「正確な数を供給できない task の分岐は §4.5-d」「pair_holdout との整数性制約が改訂で破れたときの登録時検査も §4.5-d」と2文で名指す（pair_holdout 行と対称にする）。
+
+**O1R2-21（minor）s_trap（unlock table の再記）**
+
+*位置*: s_trap (seeds per trap task, per scored condition and per paraphrase variant)
+
+§5.2-R が所有する unlock table の内容を書き出している。行は「**A fifth assumption is the unaided share and it had not been registered, although §5.2-R's unlock table decides two of the five stages' populations with it**: a run that received ladder step 1 leaves R1's and R2's admissible observations, so those two stages are counted on the unaided runs alone while the formula above counts every draw」と書く。どの stage が step 1 で観測不能になるかは §5.2-R の表（step 1 → R3–R5）の内容で、表が動けばこの文だけが取り残される。
+
+**処方**: 「the stages §5.2-R's unlock table leaves unobservable at ladder step 1 are counted on the unaided runs alone」と、対象 stage を名指さない形へ縮約する。
+
+#### 43.7.6 adversarial 1（O1X-01〜O1X-23）
+
+**O1X-01（blocking）N_idle / N_stall の「早期発火」注記分岐（§42 判断10 が新設した fallback）**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）と §6.4 N_idle 行・N_stall 行（L611–612）、run_limit 行（L648）
+
+§2.3 の新分岐は「for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling」で発火するが、run_limit の (iv) は上界を (n_sub + 3) × N_idle + n_sub と定め登録値で「about 400 tool calls」、天井は 600 なので、その「largest value」は n_sub = 10 で 45 であり登録値 30 ではない。同じ (iv) は「that bound sits inside run_limit's tool-call ceiling with room to spare」と余裕の存在を積極的に登録しており、余裕がある限りこの分岐は定義上発火しない。決定規則は右打ち切りにより「lowers or confirms and never raises」なので N_idle が 45 に達する経路は版内に存在せず、n_sub を下げれば largest はさらに上がるため、回N が撃ち抜いた「到達不能な fallback」が形を変えて再生している（N_stall 側も同様で、3 が 1 … n_sub − 1 の最大になるのは n_sub がちょうど 4 に解決した場合だけ）。
+
+**処方**: 分岐の発火条件を「登録値がその範囲の最大であること」から、観測可能な信号——発火シェアが登録中断シェアを超え、かつ *criterion が返した値が登録値と等しい*（すなわちこれ以上下げられない）——に置き換える。あるいは N_idle の (iv) が登録する余裕（400 対 600）を分岐条件の中に明示的に取り込み、「余裕がある版ではこの注記は出ない」ことを本文に書いて、到達不能であることを欠陥ではなく設計として登録する。いずれにせよ N_idle 行の (iv) と §2.3 の分岐条件は一つの不等式を二つの向きで述べているので、片方を他方の名指しに縮約すること。
+
+**O1X-02（blocking）evidential checkpoint 判定が読む「formatting-only」分類（§42 判断13(b)）**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）と §6.4 diff_id 行（L608）
+
+§2.2 の新しい証拠性述語は「by at least one change hunk the registered differ does not report as formatting-only (diff_id, §6.4)」で両ゲートの母集団を決めるが、diff_id 行の値欄が登録しているのは「a fixed line differ with rename and move detection, whitespace-sensitive, at a rename-detection similarity threshold of 50% of the file's lines」だけで、ハンクを formatting-only と報告する能力もその判別境界も登録されていない。しかも登録された「whitespace-sensitive」は空白差をハンクとして報告する差分器を意味し、そのハンクを formatting-only と *ラベル付けする* 別の分類が必要であることを値欄は一言も述べていない。§0.2-4 は採点量を決める計器の事前登録を無条件に要求しており、diff_id 行の (iv) も rename 閾値の到達可能性しか論じていないので、両ゲートは版が登録していない計器特性の上に乗っている。
+
+**処方**: diff_id 行の値欄に formatting-only 分類の定義（どのハンク種別——空白のみ・再インデント・改行位置・コメント整形——が formatting-only か）を登録し、その分類が数値閾値を持つならそれも §0.2-4 に従って登録する。(iv) には rename 閾値だけでなく formatting-only 側についても「両側から到達可能である」ことの論証を追加する。§0.4 の「六つの沈黙行」の diff_id についての根拠文も、§4.4 の局在化述語だけでなく §2.2 の証拠性述語についても「両側が処分されている」ことを述べる形に改める。
+
+**O1X-03（blocking）§13-9 が復唱する evidential の定義**
+
+*位置*: AOI-spec-0.6.md §13-9（L937）
+
+§13-9 は「a checkpoint being evidential where the tree differs from the one the run started from, and no mechanical rule separates a trivial edit from work」と書くが、これは §42 が撤回した `tree_hash` 比較の読みそのものであり、現行の述語が要求する「the registered differ does not report as formatting-only」が落ちている。§0.4 は「Every other mention is a reference and must not restate the definition」を無条件に課しているので、ここは復唱であるだけでなく、撤回済みの形の復唱である。結果として §13-9 が「開いている」と記録している残渣の大きさは、最安経路（空白1文字）が閉じられる前の大きさのままで述べられている。
+
+**処方**: §13-9 の当該節を「the gates read the evidential checkpoints §2.2 defines」という名指しに縮約し、定義の再掲を削除する。残る残渣の記述も「a trivial edit」ではなく「an edit the differ reports as a non-formatting-only hunk but which does no work」に書き換え、閉じられた最安経路と残った経路を区別する。あわせて §2.2 が §13-9 に送っている「§13-9 records what is left」の内容が実際に現行述語の残渣であることを確認する。
+
+**O1X-04（blocking）B の縮退パネル分岐（§42 判断8 の F・B 対称化）**
+
+*位置*: AOI-spec-0.6.md §6.3（L593）と §6.4 B transfer function 行（L604）
+
+§6.2 は φ が解決しないパネルを二つ登録し、「a panel whose population holds no artifact at all — the macro rates being shares over a population of artifacts, so an empty population leaves them undefined rather than 0, and a rule written on "is 0" does not fire on it」と明記した。ところが B 側は §6.3 も B transfer 行も「a panel whose median token count is 0」の一つしか登録しておらず、成果物ゼロのパネルでは中央値が 0 ではなく *未定義* になるため、この分岐は §6.2 が名指した理由と同じ理由で発火しない。B transfer 行の (iv) は「exist for any panel of two or more whose median is positive」と書いており、パネルが空である場合を「two or more」の前提で黙って除外しているだけで、分岐は存在しない。
+
+**処方**: §6.3 と B transfer 行に第二のパネル状態——「B の母集団がどの枠組についても成果物を持たない」——を追加し、§6.2 と同じ帰結（ノット未登録・全社 B = 0・次パネルへ繰り延べ・§7.5 の micro API-error rates 行に記録）を与える。分岐条件は「median is 0 or undefined」ではなく「the decision rule does not resolve」という形で書き、二状態を一つの述語で覆う。§0.4 の (iii) 帰属で B transfer 行が (iii) を負う根拠も、二状態を含む形に更新する。
+
+**O1X-05（important）core ゲート母集団から外れたセルと §7.1 / §10-1 の下限論証**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）、§7.1（L693）、§10-1（L883）
+
+§6.1 は「A cell leaves this gate's population where every framework's edition of every task in it carries a passing core assertion on its published starting repository」を新設し、Repair・Migration・Modification の6セルを core ゲートの母集団から外した。ところが §7.1 は依然として「its C2 runs stay in the core gate's population (§6.1)」と書き、§10-1 も「its runs still feed the core gate's population (§6.1)」と書いており、全 (view, cell) 対を除外されたセルが割当下限を保つ根拠をこの二文が担っている。その6セルについてこの根拠は成立せず（それらは boot ゲートには残るが core ゲートには残らない）、§10-1 が「without it "reduce the allocation" would have deleted runs a gate still reads」と述べる保護が、名指した側のゲートでは効かない。
+
+**処方**: §7.1 と §10-1 の当該文の「core gate's population」を「the gate populations §6.1 defines」に改め、どのセルがどちらのゲートに残るかは §6.1 が決めることを名指しにする。Comprehension（本ケースが生きている型）は boot ゲートから外れ core ゲートに残るという逆向きの事実があるので、その一件については core ゲートを名指す現行文が正しいことも明記する。あわせて §6.1 の五事由列挙が per-gate であることを、これら二つの参照側にも反映する。
+
+**O1X-06（important）§0.4 の位置参照正規表現（射程拡大に語彙が追随していない）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60–64）、§2.2（L185）、§2.3（L199）、§4.5-c/-e（L358・L362・L365）、§6.1（L557）、§6.4（L645）、§7.5（L803）、§7.1（L691）
+
+§0.4 は射程を「the rows of every table, the items of every list, and the members of an enumeration another section owns」に広げたが、登録された式の名詞リストは `(rows?|bands?|bullets?|items?|lists?|tables?|exceptions?|states?|procedures?|columns?)` のままで、本文が列挙要素に実際に使う名詞（branch・constraint・cause・condition・kind・generator・case）を一つも含んでいない。その語で書かれた生きた位置参照が現に残っており、少なくとも §2.3 の「in the same row and in the same form as the branch above」（本バッチが書いた文）、§4.5-e・§4.5 の免除列挙・§6.4 n_core_min 行が §4.5-c の名前付き4制約を「the fourth constraint of (c)」と序数で指す4件、§7.5 が §5.3 の三事由を「The third cause was in neither list」と指す1件、§6.1 自身の「The fourth is a cell…」「The fifth is a cell…」、§2.2 の「a checkpoint of the first kind / second kind / third kind」5件、§7.1 と §11-9 が §7.1 の連言を「the second condition」と指す6件がある。これは §0.4 が式と同時に登録した第一の義務——「A revision that widens the rule's scope widens the expression in the same edit」——を、その義務を書いた編集そのものが破っている状態である。
+
+**処方**: 式の第3選択肢の名詞リストに branch(es)・clause(s)・constraint(s)・condition(s)・case(s)・kind(s)・generator(s)・criterion/criteria・cause(s)・key(s)・limb(s)・route(s)・component(s)・consumer(s) を追加し、第1選択肢（`\s+(above|below)`）にも同じ語を加える。そのうえで上記の生きた参照を名指しに置換する——§4.5-c の4制約は既に太字の名前（Derivability / Injection visibility / A minimum core set / Cross-framework equivalence of the split）を持っているので、そのまま使える。§6.1 の五事由と §2.2 の三種の checkpoint にも名前を与え、序数参照を排除する。
+
+**O1X-07（important）core ゲート発火不能論証の算術（9/15 と「majority of the nine」）**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）
+
+§6.1 は「those six hold it at or below 9/15 at a full trap row and the threshold reads a majority of the nine that can move」と書くが、15セル一様加重で 0.5 を超えるには可動9セルの平均失敗シェアが 7.5/9 = 0.833 を超える必要があり、「majority（過半）」ではなく六分の五である。したがって除外前のゲートは満杯の帯でも「provably unfirable」ではないにせよ極端に発火しにくく、除外の必要性は n_lev = 1 の 6/12 に尽きるのに、除外規則はあらゆる帯幅に無条件で適用されている。加えて「provably unfirable at the commonest trap-row width」の「commonest」には根拠がなく、§4.1 の key 1 は distinct levels を最大化するので n_lev = 1 は silent set が単一水準しか許さない場合に限られる。
+
+**処方**: 「a majority of the nine that can move」を実際の値（可動セルの平均失敗シェアが 5/6 を超えること）に訂正する。n_lev = 1 が「commonest」であるという主張は撤回するか、§4.1 の選択規則の下でそれが起こる条件（全 silent норм が一水準しか admit しない）を書いて頻度の主張を根拠づける。除外を全帯幅に適用する設計判断は、「n_lev = 1 での発火不能」ではなく「起点リポジトリが答えているセルは測定していない」という §7.1 の非退化論証を根拠として書き直す。
+
+**O1X-08（important）core ゲートの母集団構成（罠行の比重）と「難易度キャップではない」論証**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）、§7.6 のゲート項（L824）、§7.5 gate evidence 行（L813）
+
+除外後の core ゲート母集団は満杯の帯で Generation 3 + Comprehension 2 + 罠 4 の9セルとなり、罠行の比重は 4/15 = 27% から 4/9 = 44% に跳ね上がる。罠セルは §3.1 により FW 同梱ドキュメント無しで走る最も難しいセルであり、§6.1 自身が「with the trap row and the L3 / L4 cells in the population a majority of non-green C2 runs is the common case rather than the catastrophic one」と警告した構成が、寛容な6セルを取り除いたことで強まっているのに、その論証は除外後の母集団に対して再検査されていない。さらに §7.6 のゲート項は「A gate is evaluated over the C2 runs of a cell-weighted population (§6.1) whose membership differs by framework」と両ゲートを一つの母集団として記述し続けており、二ゲートの母集団が別物になったことを記録していない。
+
+**処方**: §6.1 の「catastrophe cap か difficulty cap か」の論証を、除外後の9セル（および n_lev による 6〜9セル）母集団に対して書き直し、罠行の比重が n_lev とともに 1/6 から 4/9 まで動くことを明記する。§7.6 のゲート項に「boot と core は母集団が異なり、core は起点リポジトリが core assertion を通すセルを除く」を追加し、比較条件をゲートごとに述べる。§7.5 の gate evidence 行にも、各ゲートの母集団に入ったセル集合を公表対象として加える。
+
+**O1X-09（important）§3.5 の第3一致条件（提出体制、§42 判断9）**
+
+*位置*: AOI-spec-0.6.md §3.5（L258）
+
+§3.5 は「A third matching condition is on the submission regime」と宣言しながら、「The condition is therefore met by observation on that arm rather than by registration, and the observation is published」で終わり、閾値も分岐も登録していない——公表される値は「at a share of zero the three arms are matched in fact as well as in registration」という参考文だけである。したがって決定規則（|Δ_mix| ⊆ ε_mix ∧ pull-suppression ≤ σ_pull）は、C2 腕が提出前検証で嵩上げされていても無条件に閉じることができ、「条件」と呼ばれているものは検証を持たない開示にすぎない。しかもそのシェアはパイロット枠組のツールチェーンが決めるので、版レベルの検査の成否が被験側の1枠組の挙動に依存する経路が開いている。
+
+**処方**: 第3条件を実効化するなら、公表シェアに対する閾値を §6.4 に登録し、超過時に何が起きるか（例：Δ_mix の記録に regime-unmatched の注記を付す、あるいは検査を not-closable とする）を §3.5 に分岐として書く。閾値を登録しない設計を採るなら「condition」ではなく「disclosure」と呼び、決定規則が観測シェアを読まないことを明記する。いずれの場合も、シェアがパイロット枠組の性質であることと、その枠組が §11-5 で事前登録される事実を並べて書く。
+
+**O1X-10（important）V の regression rate の非提出時の価格（n_T の第2消費者の帰結）**
+
+*位置*: AOI-spec-0.6.md §13-9（L937）、§7.6 の F・B 項（L823）、§5.2-V（L430）
+
+§42 判断12 で n_T が §5.2-V の regression rate に置かれ、母集団が n_T を下回るセルは「scores 0 on this view and stays in the aggregation」すなわち小さいほど良い視点の *悪い* 端に落ちるようになった。ところが §13-9 は依然として「Declining to submit is not priced proportionally in F, in B, or in V's regression rate」「The gap is real and it is exactly three quantities wide」と三者を同列に置き、§7.6 も「non-submission is not charged proportionally in F, in B, or in V's regression rate」と書いている。F と B は空母集団で 0（＝控除なし＝最良）に落ちるのに対し regression rate は 0点（＝最悪）に落ちるので、三者は現在まったく逆向きに振る舞っており、「exactly three quantities wide」は過大である。
+
+**処方**: §13-9 の見出しと本文を「F と B の2量」に狭め、regression rate については n_T の下限が登録されたこと、および下限より上でも母集団が縮む範囲は残ることを別段で書く。§7.6 の F・B 項からも regression rate を外し、その視点は提出率ではなく n_T の充足状況と併せて読むという条件に置き換える。あわせて §6.2 に、F・B に同型の下限（母集団が n_T を下回るセルで控除を最悪値に置く）を採らない理由を書くか、採る場合の規則を登録する。
+
+**O1X-11（important）B のノットのアンカー版（「at first publication」の撤回）**
+
+*位置*: AOI-spec-0.6.md §13-4（L932）、§7.6（L830）
+
+§7.6 は §42 判断8(e) の帰結として「"At first publication" is what this said, and the deferral branches of §6.2 and §6.3 refute it」と書き、アンカー版を「the first panel that supplies a calibration」に置き換えた。ところが §13-4 は依然として「B's knots are absolute and frozen at first publication (§6.3)」と撤回済みの語で書いており、そこから導かれる長期ドリフトの症状（「if the field as a whole grows more verbose over years, every framework drifts toward B_max」）も、繰り延べが起きた版では出発点が違う。§0.4 の一定義site原則からも、アンカー版を §13 が独自の言葉で述べていること自体が復唱である。
+
+**処方**: §13-4 の「frozen at first publication」を「anchored on the first panel that supplies a calibration (§6.3, §6.4)」に置換する。ドリフトの症状の記述も、アンカー版が繰り延べうることを含む形——アンカー版が遅いほどドリフトの起点が新しくなる——に書き直す。§7.5 の micro API-error rates 行が「the version the anchoring was finally taken at」を公表することを、§13-4 が読む先として名指しにする。
+
+**O1X-12（important）右打ち切り決定規則の方向と s_trap の unaided share u₀ = 0.5**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）、§6.4 s_trap 行（L633）、§5.2-R 受入基準(ii)（L523）
+
+§2.3 は N_stall・N_idle について「the rule can confirm the value or lower it but can never raise it」を登録した。値を下げれば梯子はより早く発火するので、注入を受けない run の割合 u は下がる方向にしか動かないが、s_trap 行が新たに登録した第5の計画仮定は「u₀ = 0.5 is registered as the planning assumption」であり、R2 側は u ≥ 5/12 = 0.4167 を要求する。つまり較正が採りうる唯一の方向が、s_trap の仮定を破り §5.2-R の merge fallback を発火させる方向であるという結合が、どちらの節にも記録されていない。
+
+**処方**: §2.3 の解決順序の節に、N_stall・N_idle の下方修正が u を下げ s_trap の第5仮定と criterion (ii) を圧迫することを明記し、下げ幅と u の実測を §7.5 の agent steps 行で並べて公表する。s_trap 行の (iv) には、u₀ = 0.5 が「登録された N_stall・N_idle の下で観測される u」であって較正後の u ではないことを書き、較正が u を下げた版では要求 5/12 に対する余裕を再計算することを登録する。あるいは解決順序に第5項として「u の実測に対する s_trap の再検査」を入れる。
+
+**O1X-13（important）B のパネル中央値に寄与する枠組の集合**
+
+*位置*: AOI-spec-0.6.md §6.4 B transfer function 行（L604）、§6.2 F transfer function 行(ii)（L603）
+
+F transfer 行は §42 で「The order statistics are taken over the panel's frameworks that produced an artifact in the population §6.2 defines, and a framework that produced none contributes no term rather than a 0」を (ii) に登録したが、B transfer 行には対応する規則が無く、値欄は「lower knot = the median token count of the first panel that supplies a calibration」としか書かない。成果物を出さなかった枠組がトークン数 0 として中央値に入るのか項を持たないのかが未定義であり、0 として入れば非提出の枠組が中央値を押し下げ、上ノット（中央値の2倍）を押し下げて他の全枠組の B 控除を引き上げる。これは §6.2 が F 側で明示的に閉じた「存在しない観測で順序統計量を動かす」経路が、対称化を宣言したバッチの後も B 側だけ開いている状態である。
+
+**処方**: B transfer 行に F transfer 行と同文の (ii) を置き、「§6.3 が定める母集団に成果物を持たない枠組は項を持たず、0 として寄与しない」ことを登録する。あわせて、その規則の下でパネルが空になる場合が上記の第二の縮退状態であることを (iii) に接続する。§7.5 の micro API-error rates 行に、ノットが読まれたパネルの実効枠組数も公表対象として加える。
+
+**O1X-14（important）Comprehension 2セルが core ゲートを発火させられないという主張**
+
+*位置*: AOI-spec-0.6.md §6.1（L561・L570）
+
+§6.1 は「The two Comprehension cells cannot carry the cell-weighted share past g_fire between them, so what this exception decides is a run's value and not a framework's cap」と無条件に述べるが、除外後の母集団は最小で数セルまで縮む。§5.3 の分岐で罠行が走らず、かつ §5.2-I の catalog acceptance か §4.5-c の "not used" 分岐で Generation L2 と L3 のタスクが版から外れると、母集団は {Generation L1, Comprehension L2, Comprehension L3} の3セルとなり、Comprehension の比重は 2/3 > g_fire になる。除外前は同じ状況でも母集団が9〜11セルあったため 2/11 程度で安全だったので、この主張は §42 が新設した除外によって反証可能になった。
+
+**処方**: 当該主張を無条件形から条件形に改め、「Comprehension の比重が g_fire を超えうる母集団構成」を明示する（罠行不実施かつ Generation セルの過半が版から外れた場合）。その構成に至った版では core ゲートを not-applicable とするか、Comprehension の未提出 run をゲート母集団から外す分岐を登録する。いずれの処置を採らない場合でも、§7.5 の gate evidence 行に母集団のセル数を公表対象として加え、少数セル母集団に乗ったキャップが読めるようにする。
+
+**O1X-15（important）§0.4 の diff_id 沈黙判定の根拠（第2消費者の未審査）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）、§6.4 diff_id 行（L608）
+
+§0.4 は diff_id を沈黙6行の一つとし、根拠を「the rename-detection similarity being a boundary that partitions edits — §4.4 defines the localization verdict on both sides of it, no check in this table is run against it, and no other registered value stands in a constraint with it」と書く。ところが diff_id 行自身は「Two predicates read this instrument and the second was added after this row was written」と述べ、§2.2 の証拠性述語が両ゲートを決めることを登録している。性質を全対象に当てた結果を書き出すという §42 判断1(c) の要求からすると、この行については第2消費者に対する判定が書かれておらず、帰属 39 + 3 + 2 + 6 = 50 の内訳のうち1件が再現できない。
+
+**処方**: §0.4 の diff_id についての根拠文に §2.2 の証拠性述語を加え、「§2.2 は formatting-only の両側について checkpoint の帰結を定義しているので、この閾値についても未達状態は生じない」ことを明示する。diff_id 行の (iv) にも第2消費者側の到達可能性（formatting-only 側と非 formatting-only 側の両方が到達可能であること）を追加する。同じ形の点検を、消費者が増えた他の沈黙行（resolver_id）についても一度走らせる。
+
+**O1X-16（important）§0.4 と §8.2 が正規表現と同時に登録した「掃引の内訳を書く」義務**
+
+*位置*: AOI-spec-0.6.md §0.4（L64）、§8.2（L862–866）
+
+§0.4 は式と併せて「a sentence in this document claiming a sweep states which alternatives were run and what each returned, rather than a single total」を登録し、§8.2 も「a revision claiming this sweep states which alternatives it ran and what each returned rather than a single total」を登録した。しかし本文のどこにも選択肢別の実行記録は無く、§0.4 が持つ数は「the correction notes still standing account for about sixteen references across ten rows and sentences」という訂正跡の数だけ、§8.2 が持つ数は「passed over eight obligations」という総数だけである。件数は監査記録（仕様外・公表集合外）にしか存在しないので、仕様の読者はこの義務が果たされたかを本文から検査できず、これは §2.4・§7.2 が他所で処分している unfunded obligation と同じ形である。
+
+**処方**: 義務の宛先を決める——本文に選択肢別の実行記録を置く節（例：§0.4 の直後の注記ブロック、または §7.5 の診断行）を作るか、義務の主語を「a revision」ではなく「the version's audit record」に改めて仕様外に置くことを明示する。前者を採る場合、§0.4 と §8.2 それぞれの式について選択肢・実行の有無・返却件数を表で持たせ、版ごとに更新する。後者を採る場合は、その記録が §2.4 の公表集合に入るのか入らないのかを §2.4 側で決める。
+
+**O1X-17（minor）§7.1 の「床が 0 を課した単位の生値」規則の宛先**
+
+*位置*: AOI-spec-0.6.md §7.1（L676）
+
+§7.1 は「The same shorthand governs two of the three floors, and only two. A unit that n_K or n_T sends to 0 (§5.2-K, §5.2-T) enters the aggregation at the clamped raw value this section's map sends to 0」と書くが、n_T は §42 判断12 以降 §5.2-V の regression rate も床にしており、この文はその消費者を名指していない。同じ節の床順序規則（L691）は「n_T on a Migration cell × condition for T's version-mixing view and on a Modification cell for V's regression rate (§5.2-V, §5.2-T)」と正しく両方を挙げているので、一つの節が同じパラメータの消費者を二通りに書いている。逆引きが §7.1 を「floor 別の粒度」でしか追わなかったため、集約時の生値規則側が取り残されている。
+
+**処方**: L676 の括弧を「(§5.2-K, §5.2-T, §5.2-V)」に改め、rate view の「worse end of the proportion」が regression rate に当たることを一語で示す。§7.4 の「A unit sent to 0 by n_K or n_T」も同様に消費者側の粒度を確認する。n_T の消費者一覧をどこか1箇所（n_T 行）に置き、他は名指しにする形へ縮約する。
+
+**O1X-18（minor）起点木の core_passed_any（「per-task constant」であるという宣言）**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）
+
+§2.2 は起点木が運ぶ判定を「`core_passed_any` is the per-task constant the harness already computes to define `new_regressions[]` below」と定義しながら、その直後に「false for a Generation task whose feature is absent from the scaffold and for a Comprehension run that submitted no answer」と、run レベルの事実（提出したか否か）に条件づけられた場合を混ぜている。提出の有無に依存する量は per-task constant ではないので、この定義は自己矛盾しており、§6.1 が core ゲート母集団の除外判定を「a property of the published starting repositories and is therefore version-uniform and checkable before any run」と述べる根拠もこの定数の定数性に乗っている。
+
+**処方**: Comprehension の場合を「起点木は答えオブジェクトを持たないので core_passed_any は false」と、run に触れない形で書き直す。提出しなかった run が evidential checkpoint を持たないという事実は §6.1 側の帰結として述べ、定数の定義には入れない。あわせて §6.1 の「version-uniform and checkable before any run」がこの訂正後の定数について成り立つことを確認する。
+
+**O1X-19（minor）§2.2 の「§7.5 は既に formatting-only ハンクのシェアを公表している」という主張**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）、§7.5 Localization over-count 行（L808）
+
+§2.2 は新計器を買わない根拠として「the differ this document already registers for §4.4's localization predicate — and whose formatting-only hunks §7.5 already publishes a share of — decides the question without a new instrument」と書く。しかし §7.5 が公表しているのは「per FW and Repair cell」の「the share of localizing hunks that are formatting-only」であって、証拠性述語が読む母集団——全セル・全 run の起点木との差分ハンク——ではない。したがって「既に公表されている」という主張は、別の母集団の別の量について真であるにすぎず、新述語の残渣を読者が検査できる公表先は存在しない。
+
+**処方**: 証拠性述語が読む母集団についての formatting-only シェア（per FW and cell、checkpoint 単位）を §7.5 の gate evidence 行の公表対象に加える。§2.2 の当該文は「the same instrument, at a population this row now publishes」に改め、Repair セルの局在化ハンクのシェアと混同されないようにする。診断が二つの母集団を持つことを Localization over-count 行側にも注記する。
+
+**O1X-20（minor）s_trap 行の R1 側 unaided share 要求**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）
+
+s_trap 行は「so criterion (ii) needs u ≥ 5/12 on the R2 side and about a twelfth of that on the pooled R1 side」と書く。登録総数の下で pooled R1 標本は 2 × n_para × 60 × u = 240u、n_min = 20 なので要求は u ≥ 1/12 であり、これは 5/12 の *5分の1* であって「a twelfth of that」（5/144 ≈ 0.035）ではない。約2.4倍の食い違いで、u₀ = 0.5 の余裕を読者が再導出しようとすると R1 側の余裕を過大に見積もる。
+
+**処方**: 「about a twelfth of that」を「about a twelfth」または「a fifth of that」に訂正し、240u ≥ n_min という式を併記して再導出できるようにする。R2 側の 120·u·p₁ ≥ n_min も同じ形で式を書き、u₀ = 0.5 が両側をどれだけの余裕で満たすか（R2 で1.2倍、R1 で6倍）を明記する。§5.2-R の受入基準(ii)側にも、R1 が pooled であるためこの二式の分母が異なることを一言で示す。
+
+**O1X-21（minor）N_stall ≤ n_sub − 1 の対制約と解決順序**
+
+*位置*: AOI-spec-0.6.md §2.3（L201）
+
+§2.3 は解決順序を「n_sub, then N_stall, then N_idle … then run_limit」と登録したうえで、「a re-derivation that lowers n_sub can leave the registered N_stall above it — the range is re-fixed, the value in it was chosen against the old one」を理由に「N_stall is lowered to n_sub − 1 and re-checked against the criterion」を置いている。しかし順序どおりなら N_stall は解決後の n_sub に対して 1 … n_sub − 1 の範囲で選び直されるので、登録値が範囲外に取り残される状態は生じない。したがってこの救済規則は、順序が記述する手続きが到達しない状態について書かれており、逆に規則が必要なら順序の側（N_stall が「confirm」する場合の扱い）が不完全である。
+
+**処方**: N_stall の決定規則が「範囲内で再探索する」のか「登録値を confirm するだけで範囲を再適用しない」のかを明示し、後者なら救済規則が必要であること、前者なら救済規則が空であることを書く。前者を採るなら救済規則を撤回し、代わりに「範囲が空になる場合（n_sub = 2 で 1 … 1）」だけを扱う一文に置き換える。いずれの場合も §6.4 の N_stall 行 (iv) の「the effective search range is 1 … n_sub − 1 and is non-empty at the registered n_sub」と整合させる。
+
+**O1X-22（minor）core ゲート母集団除外の前提（Repair/Migration/Modification の起点リポジトリ）**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）、§4.5-c（L358）
+
+§6.1 は「Repair, Migration and Modification hand over repositories that pass assertions, which is six of the fifteen cells」と断定し、この6という数がゲート発火可能性の算術（9/15、6/12）の基礎になっている。しかし §4.5-c の成果物制約は「each error … must additionally cause at least one *core* test to fail on the repository as handed over」だけで、起点リポジトリが core assertion を *少なくとも1つ通す* ことはどの制約も要求していない。§6.1 は他所で「The distinction survives only while a core set can hold more than one thing, so it is secured on the deliverable rather than assumed」と述べて n_core_min を成果物に固定しているのに、除外の前提だけが成果物に固定されず断定で置かれている。
+
+**処方**: §4.5-c に「Repair・Migration・Modification のタスクは、起点リポジトリ上で少なくとも1つの core assertion が通ること」を成果物制約として追加するか、§6.1 の「which is six of the fifteen cells」を例示に格下げして、実際の除外セル数は版ごとの検査結果であると明記する。後者を採る場合、§7.5 の gate evidence 行に各ゲートの母集団セル一覧を公表対象として加える。いずれにせよ 9/15 と 6/12 の算術は「登録された成果物条件の下で成り立つ」形に書き換える。
+
+**O1X-23（minor）パイロット枠組が測定不能な場合の「再導出しなかった」記録の宛先**
+
+*位置*: AOI-spec-0.6.md §11-5（L902）、§2.3（L199）、§7.5 agent steps 行（L793）
+
+§2.3 は N_stall・N_idle・n_sub について「the version records that it was not re-derived, in §7.5's agent steps and unhinted phase row」を登録し、§7.5 の当該行も (4)(6) としてそれを掲げている。一方 §11-5 は、パイロットと予備の双方が測定不能な場合について「every Stage 4 single-FW pilot value stood at its registered figure and was not re-derived」を §7.5 の Δ_mix / pull-suppression rate 行に宛てている。同じ3行についての同じ事実が、経路によって二つの行に落ちることになり、§42.5-1 が閉じた「宛先の行名は行名集合との完全一致で検査する」運用が、宛先の *重複* については働かない。
+
+**処方**: §11-5 の記録を「the per-parameter not-re-derived records go to the rows §2.3 and §12 Stage 4(b) name; this row carries only the fact that the pilot slot itself was unmeasurable」という形に分割する。あるいは §2.3 側に「パイロット枠組が存在しない場合も同じ行に記録する」と書き、Δ_mix 行にはパイロット枠組の同定だけを残す。どちらを採るにせよ、一つの事実に一つの宛先という §0.4 の原則を宛先側にも適用する。
+
+#### 43.7.7 adversarial 2（O1Y-01〜O1Y-28）
+
+**O1Y-01（blocking）1件（§2.2 の価格記述、影響は15セル中13セル）**
+
+*位置*: AOI-spec-0.6.md §2.2（L185）— evidential チェックポイントの「価格」段落
+
+「a checkpoint of the first kind costs a submission, which Steps to Green counts (§5.2-V) — one submission moves that view by 100/(2·n_sub) points at the registered knots and the composite by w_StG · w_V/100 of that, which is well under a point」。だが §5.2-V は「The first two views are supplied by the Repair cells (L2, L3)」と定めており、Steps to Green は Repair L2/L3 の2セルでしか測られない。ゲート母集団は全C2セルなので、Generation・Migration・Modification・Trap・Comprehension の13セルでは第1種チェックポイントの価格は厳密に0であり、さらに緑に到達しない run は x_cap で0点固定なので、まさに boot ゲートに掛かるリスクのある run では Repair セル内でも価格が0になる。
+
+**処方**: 価格の主張を「Steps to Green が測るセルに限る」と明記し、残り13セルについて何が課金されるかを別途書くか、課金が無いことを §13-9 の未解決として登録する。あるいは第1種チェックポイントを evidential から外し、evidential を第2種（hint）・第3種（run end）に限る。いずれにせよ「bounded rather than closed」は現在の本文では成立していない。
+
+**O1Y-02（blocking）1件（boot ゲート、母集団除外の非対称）**
+
+*位置*: AOI-spec-0.6.md §6.1（L557・L561）— core ゲート母集団除外
+
+「The fifth is a cell whose starting repositories already pass a core assertion, which leaves the core gate's population by the paragraph above and stays in the boot gate's — the one case of the five that is per-gate rather than per-cell」。除外の根拠は「an edited tree that still passes an inherited assertion passes the gate whatever the framework did」だが、§3.6 の凍結時検査は全タスクの開始リポジトリが**ビルドする**ことを検証し、§2.2 は「`build_ok` is true, §3.6's freeze-time check having verified that tree builds」と書く。同じ論法を当てれば boot ゲートは全セルで母集団を失い、cap_boot は §6.1 が3段落かけて除いたはずの「証明可能に発火不能」に戻る。
+
+**処方**: boot ゲートがこの論法を免れる理由を本文に書く（例：編集がビルドを壊す確率と継承アサーションを壊す確率の非対称を根拠として登録する）か、boot 側にも同型の母集団規則を置く。書けない場合は cap_boot の発火可能性を §13-9 の未解決として明示し、「the disjunction over checkpoints removes the population split」の主張を boot について撤回する。
+
+**O1Y-03（blocking）2行（N_stall・N_idle）**
+
+*位置*: AOI-spec-0.6.md §6.4 L611・L612 の決定規則欄
+
+N_stall 行は「the trigger it feeds, and the branch that fires when no value satisfies the rule below, are §2.3's」、N_idle 行は「the branch that fires when no value satisfies the rule below are §2.3's」と書く。しかし §2.3 は「The earlier form fired the first branch on "no value below n_sub satisfies it" and the second on "no value below run_limit's ceiling satisfies it", and the censoring above makes both unreachable」と、その発火条件そのものを撤回した。両行の (iii) は §2.3 に存在しない分岐を名指しており、性質が要求する「消費節の分岐を名指す」を満たしていない。
+
+**処方**: 両行の分岐参照を §2.3 の現行条件（実発火シェアが登録中断シェアを超え、かつ自分の範囲内で上げられない状態）に書き換える。§2.3 が実際に持つ3種の分岐（binding 記録・注記・空母集団）のどれをこの行が名指すのかを1つに特定する。撤回済み条件の文言は訂正跡として残すなら「撤回」と明記する。
+
+**O1Y-04（blocking）1件（§2.2 復帰第2肢の局所化）**
+
+*位置*: AOI-spec-0.6.md §2.2（L187）— 不動点作用素の第2肢
+
+規則は「where a module outside E \ R *that the run edited or created* carries an edge the resolver leaves unresolved, add every member of E the run edited or created」であり、根拠は「a computed specifier the agent wrote is the route and a computed specifier the framework ships is not」と書かれる。だが規則が量化しているのは「run が編集・作成したモジュール」であって「agent が書いた辺」ではないので、動的 import を含む scaffold モジュールを1行編集しただけで肢が発火する。code splitting に computed specifier を慣用する枠組では通常タスクでその編集が起こり、§42.2 判断14 が除いたはずの「枠組の build 様式で exclusion が決まる」状態が一段内側で復活する。
+
+**処方**: 肢の量化対象を「run が新たに書き込んだ未解決辺」（編集差分がその specifier を作った、または変更した場合）に限定する。既存の未解決辺を含むモジュールを触っただけでは発火しないことを明記する。差分で判定するので diff_id で機械化でき、新しい計器は要らない。
+
+**O1Y-05（blocking）1件（Comprehension 例外の根拠）**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）
+
+「The two Comprehension cells cannot carry the cell-weighted share past g_fire between them, so what this exception decides is a run's value and not a framework's cap.」この主張は15セル母集団の下でのみ真である。同じ段落が新設した除外規則で core ゲートの重みは残存セルに再正規化されるので、Generation 3セルが除外され n_lev = 1 の枠組では母集団は Comprehension 2 + trap 1 の3セルとなり、Comprehension だけで 2/3 = 0.667 > g_fire となって単独で cap_core を発火させうる。
+
+**処方**: 主張に母集団の条件を付す（「除外後の母集団が N セル以上であるかぎり」）か、Comprehension セルの合計重みが g_fire を超える構成が生じたときの分岐を登録する。再正規化後のセル数の下限を本文に書き、その下限で 2/(下限) < g_fire が成り立つことを示す。
+
+**O1Y-06（blocking）2箇所（§0.4・§6.4 n_core_min 行）**
+
+*位置*: AOI-spec-0.6.md L60（§0.4）および L645（§6.4 n_core_min 行）
+
+両所とも「one of the four cases that empty a gate population」と書くが、§6.1（L557）は同じ列挙を「Five cases produce it」と改めた。所有節が5と宣言している列挙を、その列挙を引用する2箇所が4のまま数えており、§0.4 自身が「a check on it compared an increment against a basis nothing in the document fixed」と非難する形の不整合である。
+
+**処方**: 両所を「five cases」に直すか、そもそも数を書かず「§6.1 が列挙する事由の一つ」と名指しに変える。数え上げを引用側に置くこと自体が §0.4 の宣言済み欠陥形なので、名指し化が望ましい。
+
+**O1Y-07（blocking）1件（3つの決定規則が読む信号）**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）および §6.4 N_stall 行（L611）
+
+§2.3 は「What the pilot does observe is the other side of it — the share of runs each trigger actually fired on — and that is what these branches read. Where that share exceeds the registered interruption share, the version records the trigger as binding」と書く。だが登録シェア（10%）は N_stall 行が「at most the registered interruption share ... of pilot runs that eventually reach green unaided would have been interrupted」と、**無介助で緑に達した run** を母集団として登録した量である。トリガが発火した run は定義上その母集団に属さないので、2つのシェアは互いに素な母集団上の別統計であり、しかも新しい「発火シェア」の分母は §2.3 にも §7.5 の宛先行にも書かれていない。
+
+**処方**: 発火シェアの分母（トリガが live な run 全体か、無介助で第一提出に達した run か）を §2.3 に明記する。比較に使う閾値は登録中断シェアの再利用ではなく、別の登録値として §6.4 に登録するか、同じ値を使う根拠を書く。健全な梯子は10%を常に超えるので、10% のままでは binding 記録が常態化する点も併記する。
+
+**O1Y-08（blocking）1件（Comprehension 未提出 run の課金）**
+
+*位置*: AOI-spec-0.6.md §2.2（L193）— Aborted and unsubmitted runs
+
+「Non-submission is not thereby unpriced — it is priced in the four proportional charges just listed」。この文は直前で Comprehension の例外（未提出 Comprehension run は gates.core を落とす）を述べた段落にあるが、列挙された4つの比例課金は Comprehension に一つも当たらない。§5.2-A は「the Comprehension cells are excluded outright」、R は trap セルのみ、pass@1 は Generation、Steps to Green は Repair セルであり、Comprehension の被採点読み取りは K の context 側と gates.core だけである。
+
+**処方**: 当該文の射程を「Comprehension を除く型」に限定し、Comprehension について実際に効く課金（n_K 未達による K の0点と core ゲート）を書き分ける。§13-9 の「exactly three quantities wide」も Comprehension を第4の例外として数え直す。
+
+**O1Y-09（important）1件（trap セルにおける除外判定）**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）
+
+「A cell leaves this gate's population where every framework's edition of every task in it carries a passing core assertion on its published starting repository」。trap セルのタスクは枠組ごとの silent set から選ばれる（§4.1）ので、ある水準に課題を持たない枠組が必ず存在する。「every framework's edition of every task in it」はその枠組について空量化となり真になるため、規則を字義どおり読むと trap セルが全枠組について除外され、同じ段落が「The remaining cells are ... and the trap cells」と数えている前提と矛盾する。
+
+**処方**: 量化を「そのセルに課題を持つ枠組すべての版」に限定する明示句を置く。あるいは trap セルをこの除外規則の射程外と明記し、その根拠（開始リポジトリは silent norm に対して何も通さない）を書く。
+
+**O1Y-10（important）1件（Generation セルの開始リポジトリ）**
+
+*位置*: AOI-spec-0.6.md §6.1（L561）対 §2.2（L185）
+
+§6.1 は「The remaining cells are the ones whose starting repository passes nothing the task asks for — the Generation cells, the Comprehension cells, ... and the trap cells」と断定するが、§2.2 の同じ定数の定義は条件つきで「false for a Generation task whose feature is absent from the scaffold ... true wherever the starting repository carries a core assertion that passes」と書く。Generation タスクの scaffold が1つでも core アサーションを通すなら §6.1 の列挙は誤りで、除外規則の適用結果（6/15・6/12 の算術も）が変わる。
+
+**処方**: §6.1 の当該文を「§2.2 の定数が false となるセル」という規則参照に書き換え、Generation を無条件に残存側と断定しない。除外セル一覧が本文の規則だけから決まる（§42.7 の合格条件）ためには、開始リポジトリのアサーション通過状況が §4.5-c の成果物として公表されることも明記が要る。
+
+**O1Y-11（important）7件以上（`form` を名詞に持つ序数参照）**
+
+*位置*: AOI-spec-0.6.md §0.4 の正規表現（L62）と §6.4 L576/L601/L611/L612/L620/L623/L627/L646
+
+登録された正規表現の名詞交替は `(rows?|bands?|bullets?|items?|tables?|lists?|exceptions?|states?|procedures?|columns?)` だけで、この文書の列挙が実際に使う名詞（form・generator・consumer・view・case・clause・paragraph・question・arm・knot・limb）を含まない。その結果 N_stall・N_idle 行の「(iv) The form is the third one §0.4 registers」や5箇所の「the second form of blank delegation §6.4's preamble forbids」といった、**他節の列挙の要素を序数で指す**まさに §0.4 が禁じた形の参照が、掃引で1件も返らない。§42.6 の教訓1（射程を広げる改訂は語リストを同時に広げる）が、射程を「他節の列挙」まで広げた当の改訂で適用されていない。
+
+**処方**: 名詞交替に form・forms・generator(s)・consumer(s)・view(s)・case(s)・clause(s)・paragraph(s)・question(s)・limb(s) を追加し、再掃引する。あわせて N_stall・N_idle・s_min・n_app・diff_id の「第N形式」参照を、§0.4 の各形式に名前（reachability 形式／structural 形式／share-resolution 形式）を与えて名指しに置換する。
+
+**O1Y-12（important）2件（本バッチが新設した文）**
+
+*位置*: AOI-spec-0.6.md §6.1 L557 と L561
+
+L557 は「which leaves the core gate's population by the paragraph above」と書くが、その規則を述べる段落は L561、すなわち**下**にある。L561 は「the gate's cell weights are renormalized over them by the rule below」と書くが、再正規化規則は L557、すなわち**上**にある。相互に向きが逆の位置参照が2つ、しかも §0.4 の位置参照規則を運用したバッチ自身の新設文に残っている。
+
+**処方**: 両方を名指しに置換する（「§6.1 の core ゲート母集団規則」「§6.1 の再正規化規則」）。名詞 paragraph・rule が正規表現に無いためこの2件は掃引で返らないので、名詞リストの拡張（前項）と同時に処理する。
+
+**O1Y-13（important）1件（第3の一致条件）**
+
+*位置*: AOI-spec-0.6.md §3.5（L258）— Δ_mix の提出体制条件
+
+「The condition is therefore met by observation on that arm rather than by registration, and the observation is published: §7.5's exec.test invocations row publishes the share of C2 Generation runs that invoked `exec.test` before their first submission, and Δ_mix is read beside it — at a share of zero the three arms are matched in fact as well as in registration.」シェアが0でないときに何が起きるかは登録されていない——閾値も、分岐も、Δ_mix の判定に対する効果も書かれていない。「条件」と名乗りながら実体は公表義務であり、§42.6 教訓5 が「priced と書く箇所は価格を書く」と言うのと同型の未充足である。
+
+**処方**: シェアに閾値を置いて超過時の分岐（例：Δ_mix の判定を not-decidable とする、または C2 腕を落として C1(8k) 単独で読む）を登録するか、これを「条件」ではなく「開示」と呼び替えて §3.5 の一致条件の数え上げから外す。§13 に未解決として登録する選択もある。
+
+**O1Y-14（important）2つの残差、2つの分岐**
+
+*位置*: AOI-spec-0.6.md §3.5（L257 と L258）
+
+C1 側の残差について「Where Δ_mix < 0 ... a depressed C1 lowers the maximum, moves Δ_mix toward zero and shrinks |Δ_mix|, so there the gap runs toward closing the check」と書き、C2 側の残差について「enlarges |Δ_mix| where Δ_mix is already negative and *shrinks* it where C-mix sits above both arms」と書く。両者は各分岐で符号が逆なので、Δ_mix ≥ 0 では C2 残差が、Δ_mix < 0 では C1 残差が、それぞれ検査を保守的でない側へ動かす。本文は2つの残差を別々にしか述べておらず、合成した正味の向きをどちらの分岐についても示していない。
+
+**処方**: 2つの残差を1つの表にまとめ、各分岐での正味の符号と、両者の大きさの上界（`doc.open` 総量と exec.test シェア）から合成された保守性の主張を書く。合成が保守的でない分岐が残るなら、その分岐で検査が閉じたときの読み方を §11-5 の報告義務に加える。
+
+**O1Y-15（important）1件（余裕率の再計算）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）の (iv)
+
+「giving 24.6 expected observations against the registered n_min with a standard deviation of 4.4, so the registered allocation misses the criterion about one time in eight even when the planning assumptions hold exactly」。この 24.6 は p₁p₂p₃p₄ を全部通る R5 の期待観測数である。本回新設された第5の計画仮定 u₀ = 0.5 の下で R2 の期待観測数は 120 × 0.5 × 0.4 = 24.0、標準偏差は約 4.4 で R5 と同等に n_min = 20 に近く、いずれかの段が criterion (ii) を外す確率は「約8回に1回」のおよそ2倍になる。
+
+**処方**: (iv) の余裕率を「全段の最小」に対して再計算し、R2 と R5 の両方について期待観測数・標準偏差・ミス率を書く。u が登録値を下回ったときの分岐（§5.2-R の merge）が R1 の段には効かない（floor が {R1, R2–5} である）ことも併記する。
+
+**O1Y-16（important）1件（u の R1 側要求）**
+
+*位置*: AOI-spec-0.6.md §6.4 s_trap 行（L633）
+
+「so criterion (ii) needs u ≥ 5/12 on the R2 side and about a twelfth of that on the pooled R1 side」。R1 のプール標本は 2 × n_para × 60 × u = 240u なので要求は u ≥ 20/240 = 1/12 であり、これは 5/12 の**5分の1**であって「a twelfth of that」ではない。絶対値としての 1/12 を「〜の12分の1」と書いたか、比を12分の1と誤ったかのどちらかで、どちらに読んでも本文の数と一致しない。
+
+**処方**: 「about a twelfth of that」を「u ≥ 1/12, which is one fifth of the R2 requirement」に直す。R1 と R2 の要求を並記し、u₀ = 0.5 が両方をどれだけの余裕でクリアするか（R2 で 1.2 倍、R1 で 6 倍）を書く。
+
+**O1Y-17（important）1件（margin の性質の食い違い）**
+
+*位置*: AOI-spec-0.6.md §6.4 n_min 行（L614）対 s_trap 行（L633）
+
+n_min の (ii) は「the trap block the s_trap row sizes is 12 · n_min runs per framework at the registered planning assumptions and margin — that row's arithmetic, in which n_para cancels」と書き、n_min を上から縛る根拠にする。この恒等式は margin が**乗数**であるときにのみ成立するが、s_trap 行は「The margin is registered as a total rather than as a factor, and this is the revision that gives the column a generating rule at all」と明記して 60 という総数を凍結している。総数が凍結されている以上、n_min を上げても block は自動的には比例せず、n_min の上側根拠は登録形式と両立しない。
+
+**処方**: s_trap の総数を「raw requirement × margin factor」の形で登録し直して margin を乗数として明示するか、n_min の (ii) の上側根拠を「総数 60 が固定されているので n_min の引き上げは s_trap 行の再登録を要求する」という形に書き換える。§10 のコスト表（trap block 240 runs = 12·n_min）もどちらの形式に従うかを明記する。
+
+**O1Y-18（important）3件以上（report 義務の掃引外）**
+
+*位置*: AOI-spec-0.6.md §8.2（L862-866）の正規表現、および §7.6 L822・L824・L827
+
+登録された式は `\breports?\b[^.]{0,40}?\b(state|states|say|says|carry|carries|give|gives|publish|publishes)\b` で、リテラル `report` に錨を打っている。§7.6 の gate 項「A capped value is therefore read alongside n_lev and the submission rate」、I 項「coverage figures are read beside it」、D 項「a reader of D reads the value beside those rates」はいずれも読者側の義務でありながら `report` 語を含まないので式が返さず、§8.2 の14項目のどれにも入っていない。
+
+**処方**: 式に `\b(read|reads)\s+(alongside|beside|against)\b` と `\ba reader\b` の交替を加えて再掃引し、返った義務を item 7 の下位列挙に追加する。追加後の項目数を宣言し直す（14 は固定値ではなく式の返り値である旨を書く）。
+
+**O1Y-19（important）1件（登録された義務の未充足）**
+
+*位置*: AOI-spec-0.6.md §0.4（L64）および §8.2（L866）
+
+§0.4 は「a sentence in this document claiming a sweep states which alternatives were run and what each returned, rather than a single total」を義務として登録し、§8.2 は同じ2義務を自分の式について引き受ける。しかし仕様本文のどこにも各選択肢の実行結果を1行ずつ書いた記述は無く、§8.2 は「The three literals it replaces ... passed over eight obligations in this document」と単一の総数で報告している。件数は監査記録側（§42.4）にしか存在せず、仕様は自分で登録した義務を自分で破っている。
+
+**処方**: §0.4 と §8.2 に、それぞれの正規表現の各交替と返り件数を並べた小表を置く（監査記録の §42.4 の表がそのまま使える）。版ごとに更新される数なので、更新義務も同じ場所に登録する。§8.2 の「eight obligations」も選択肢別に分解する。
+
+**O1Y-20（important）39行（帰属の検証不能）**
+
+*位置*: AOI-spec-0.6.md §0.4（L60）— (iii) 義務性質の適用結果
+
+「thirty-nine carry a (iii), three are exempt from it by the exemption above, two carry the "(iii) does not arise" declaration, and six are silent — 39 + 3 + 2 + 6 = 50」。沈黙6行・免除3行・宣言2行は名指しされているが、39 は 50 からの引き算でしか得られない。§6.4 の50行のうち文字列 `(iii)` をラベルとして持つのは9行だけで、残る30行は散文中で他節を名指すのみであり、通常の参照と (iii) の区別が機械的にも読解上もつかない。§42.7 が求める「39 + 3 + 2 + 6 = 50 を本文から再現できること」は満たされていない。
+
+**処方**: (iii) を負う行の分岐参照に `(iii)` ラベルを付ける（30行の1語追加）。それが重いなら、§0.4 に生成子ごとの行名一覧（(a) に何行、(b) に何行、(c) に何行）を書き出して 39 を分解する。どちらも「性質を全対象に当てた結果を1件ずつ書き出す」という §41.7-1 の要求の本文側での履行になる。
+
+**O1Y-21（important）1件（1つの登録値が2つの統計を床にしている）**
+
+*位置*: AOI-spec-0.6.md §5.2-T（L490）対 §5.2-V（L430）・§6.4 n_T 行（L644）
+
+§5.2-T は「a (cell × condition) unit with fewer than n_T submissions (registry §6.4) scores 0」と書き、§5.2-V は「a Modification cell with fewer than n_T submitted runs (registry §6.4) scores 0 on this view」と書き、n_T 行の見出しは「min submitted runs per unit」である。1回の run が複数回提出しうる以上「submissions」と「submitted runs」は別量であり、同じ登録値が2つの消費者で異なる統計の床として読まれる。n_T を第2消費者に広げた本回の改訂が、この語の不一致を跨いで行われている。
+
+**処方**: §5.2-T の「submissions」を「submitted runs」に統一する（n_T 行の見出しがそちらである）。あわせて §7.5 の threshold-boundary discontinuity 行の n_T 記述も同じ語に揃える。
+
+**O1Y-22（important）1件（第2消費者への追随漏れ）**
+
+*位置*: AOI-spec-0.6.md §7.1（L676）
+
+「The same shorthand governs two of the three floors, and only two. A unit that n_K or n_T sends to 0 (§5.2-K, §5.2-T) enters the aggregation at the clamped raw value this section's map sends to 0」。n_T は本回 §5.2-V の regression rate という第2の消費者を得たので、n_T が0に送る単位は Migration セル×条件だけでなく Modification セルもある。§7.1 の同じ節の別段落（L691）は既に §5.2-V を含めて書き換えられており、この1文だけが取り残されている。
+
+**処方**: 括弧内の参照を `(§5.2-K, §5.2-T, §5.2-V)` に直す。regression rate は rate view なので「the worse end of the proportion」が生の1を意味することを明記すると、clamp-then-median の適用が読者に確認できる。
+
+**O1Y-23（important）2つの注記分岐**
+
+*位置*: AOI-spec-0.6.md §2.3（L199）
+
+注記分岐の条件は「for N_stall, where the registered value is already the largest in 1 … n_sub − 1; for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling」である。登録値では N_stall = 3 に対し n_sub − 1 = 9、N_idle = 30 に対し 13N + 10 ≤ 600 を満たす最大値は 45 なので、どちらの注記も登録値のままでは発火できない。決定規則は右打ち切りで値を下げるか確認するかしかできないため、n_sub が先に大きく引き下げられない限り到達不能であり、§42.2 判断10 が除いたはずの到達不能分岐が別の入口から残っている。
+
+**処方**: 注記の条件を「値がその範囲の最大であること」から「範囲内で引き上げる操作がこの版に存在しないこと」——右打ち切りの下では常に真——に置き換えるか、注記を発火シェアの超過だけで出す。到達に n_sub の引き下げが必要である場合はその前提を条件文に明記する。
+
+**O1Y-24（important）1件（run_limit 再導出の二重規則）**
+
+*位置*: AOI-spec-0.6.md §2.3（L201）対 §6.4 run_limit 行（L648）
+
+§2.3 の解決順序は「then run_limit re-derived from the resolved N_idle and n_sub」と、算術的な再導出を規定する。一方 §6.4 の run_limit 行は「Stage 4 re-derives all three from the pilot's observed distributions, raising any that truncate runs which were converging」と、観測分布からの再導出かつ引き上げ方向のみを規定する。1つの操作に2つの規則があり、N_idle が下方に再解決されたときに run_limit を下げるのか据え置くのかがどちらの規則でも決まらない。
+
+**処方**: どちらが正規かを1箇所に定め、他方を名指し参照に縮約する。N_idle が下がったときの run_limit の扱い（据え置き＝マージンが増える、または再導出＝引き下げ）を明示的に選び、選んだ理由を書く。
+
+**O1Y-25（important）1件（§7.6 のゲート項）**
+
+*位置*: AOI-spec-0.6.md §7.6（L824）
+
+「A gate is evaluated over the C2 runs of a cell-weighted population (§6.1) whose membership differs by framework: the trap row contributes n_lev cells and none at all under §5.3's branches」。本回 §6.1 は core ゲートに boot ゲートには無い母集団除外を新設し、2つのゲートは版一様な部分でも母集団を異にするようになったが、§7.6 のゲート項は依然として「a gate」を単数の母集団として記述しており、その差を持たない。§6.1 は「this enumeration is stated per gate rather than once for both」と自ら明言している。
+
+**処方**: §7.6 のゲート項に、2つのゲートの母集団が版一様に異なること（core は開始リポジトリが core アサーションを通すセルを外す）を追加する。capped value を読む際の併記対象に、どちらのゲートが発火したかに加えて除外されたセル集合を加える。
+
+**O1Y-26（minor）1件（生きた位置参照）**
+
+*位置*: AOI-spec-0.6.md §3.5（L259）
+
+「writing it as one was the same confusion of a full row for the general case this section corrects two bullets above」。§0.4 は位置参照規則の射程を「the items of every list」まで広げ、正規表現の第1選択肢 `(bullets?)\s+(above|below)` はこの語形を捕まえる。掃引が28件を返しながらこの1件が「表への参照・撤回引用・数え上げ」として分類され残っている。
+
+**処方**: 「two bullets above」を対象バレットの名前（Condition バレット／Execution バレット）による参照に置換する。§3.5 のバレットに短い名前を与えれば、§0.4 が §7.6 のバレットに求めたのと同じ形になる。
+
+**O1Y-27（minor）1件（g_fire の (iii) の宛先）**
+
+*位置*: AOI-spec-0.6.md §6.4 g_fire 行（L616）
+
+g_fire は生成子 (a)（登録済み検査が値を untenable と判定しうる）に当たり (iii) を負うはずだが、行が名指すのは「the finding is recorded in §7.5's gate evidence row ... and the value is a revision candidate for the next one」である。§0.4 の性質は (iii) を「which section's branch fires when the threshold is not met, named by section」と定義しており、公表先の行と「次版の改訂候補」は消費節の分岐ではない。
+
+**処方**: g_fire の (iii) が名指す節を1つ特定する（§6.1 がゲート設計の破れを記録する分岐を持つならそこ）。持たないなら §6.1 に「majority reading が untenable と判定された版の扱い」を新設して名指す。
+
+**O1Y-28（minor）1件（スキーマ版の判定記録）**
+
+*位置*: AOI-spec-0.6.md §2.1（L162）
+
+「It advances to `aoi-trace/0.6` here for seven such changes」に続く列挙は evidential 述語の意味変更を含まない。§2.1 の判定基準は「a change to what a payload field means counts as one ... whether a consumer written against the old version would read the new traces incorrectly」であり、本回 `run.end.checkpoints[].evidential` の意味は tree_hash 差分から「formatting-only でないハンクを1つ以上持つ」へ変わった。§2.1 は `exec.test` について「It is named here because "not in the list" and "checked and found not to fire" are indistinguishable to a reader」と、まさにこの理由で不発火の判定を明記する運用を宣言している。
+
+**処方**: evidential の意味変更を §2.1 に第8項として、または `exec.test` と同じ「判定して不発火だった」注記として書く。本版が未実装で公表済みトレースが無いことが不発火の理由であるなら、それを判定として明記する。
+
+#### 43.7.8 publication-targets（行側 — §7.5 の34行を1件ずつ開く）（O1P2-01〜O1P2-17）
+
+**O1P2-01（blocking）§6.1 の帯所属再登録の「move」と、帯が空になったときの breach 記録（バンド配置規則の2出力）**
+
+*位置*: AOI-spec-0.6.md 行576（§6.1）が宣言 → 行813（§7.5 gate evidence 行）が受け取っていない
+
+§6.1 は新設した帯所属回復規則の出力を gate evidence 行に宛てている——「Where the revision leaves the band itself empty, no re-registration is available and the version records the breach, as it does for an unrestorable ordering. ... **The move, or the record, is published in §7.5's gate evidence row**, which carries the version's other gate-level findings.」。ところが宛先行の本文は依然として2件しか掲げていない——「**Two version-level gate findings land here as well and had no destination anywhere**: the record §6.1 makes when a revision breaks the cap ordering and no value in the permitted range restores it, and the finding §6.4's g_fire row makes if the majority reading is found untenable against the first panel's failing shares.」。順序違反の記録と g_fire の所見の2件だけで、帯所属の move も帯が空のときの記録も含まれない。§42 が新設した構造(2)の出力が、名指した行に着地していない。行が掲げる「Two」も同時に古い。
+
+**処方**: gate evidence 行に第3・第4項として「a cap re-registered inside the band §6.4's cap row names for it, naming which cap moved and which boundary revision forced it」と「the record §6.1 makes where the band a cap must sit in is left empty and no re-registration is available」を書き加え、「Two version-level gate findings」を4件の番号つき列挙に置き換える（§42 が agent steps 行に対して行った処置と同じ形）。
+
+**O1P2-02（blocking）§8.1 が新設した「Closed-loop 帯が到達不能になったときの breach 記録／帯を空と報告する」記録**
+
+*位置*: AOI-spec-0.6.md 行847（§8.1）— §7.5 に受け皿行が存在しない
+
+§42 判断6 が §8.1 に新設した分岐は記録を産むのに公表先を名指していない——「or, where no revision is taken, the version records the breach and reports the band as empty for that composite rather than publishing a table whose top row nothing can reach.」。§7.2 は「a substitution a pool size forced, an annotation a calibration produced — is published with the version's diagnostics in the §7.5 row its owning section names」と処分を固定しており、§6.1 の同型の記録は gate evidence 行に宛てられている。この記録だけが行を持たない——§42 が「had no destination anywhere」として閉じたはずの状態が、§42 自身の新設分岐で再発している。
+
+**処方**: §8.1 の当該文に宛先行を書き入れる（gate 由来ではないので gate evidence 行ではなく、版レベルの所見を掲げる行を1つ選んで名指す。最も近いのは threshold-boundary discontinuity 行で、そこに「the version-level record §8.1 makes where a boundary revision leaves a composite's Closed-loop band unreachable and no revision is taken」を追加する）。
+
+**O1P2-03（blocking）ゲート母集団から抜ける事由の件数（4 対 5）**
+
+*位置*: AOI-spec-0.6.md 行60（§0.4）対 行557（§6.1）
+
+§0.4 は n_core_min が (iii) を負う根拠として §6.1 の列挙を件数で引いている——「that section counts §4.5-c's own "not used" branch — which removes a task whose deliverables cannot be met — as one of the four cases that empty a gate population」。しかし §42 判断13 が core ゲートの母集団除外を第5事由として足した結果、§6.1 は「**Five cases produce it**」と書いており、その第4番目がまさに §4.5-c の "not used" 分岐である。§0.4 が引く件数は古く、§0.4 は列挙の全数性を検査する規則を登録している当の節である。
+
+**処方**: §0.4 の当該句を「as one of the five cases §6.1 enumerates for a cell leaving a gate's population」に直すか、件数を落として「as one of the cases §6.1 enumerates」とする（§0.4 自身が「a list that counts is checkable against nothing」に対して採る形）。
+
+**O1P2-04（important）§6.1 の renormalization 事由列挙の内部件数**
+
+*位置*: AOI-spec-0.6.md 行557（§6.1）
+
+同一文が冒頭で「**Five cases produce it**」と宣言しながら、その内部で古い件数のまま生きた主張をしている——「**And the trap row occupies n_lev cells rather than T_max whenever the silent set covers fewer levels (§4.1)** — the case the earlier pair of examples left out, and much the commoner of the four」。「much the commoner of the four」は現在の列挙（5件）に対する生きた比較主張であり、第5事由を足した編集がこの句に追随していない。同文中の「then listed three of the four」も同じ古い基数を使う。
+
+**処方**: 「much the commoner of the four」を「much the commoner of the five」に直す。歴史記述側（「listed three of the four」）は当時の列挙を指すことを明示するか、件数を落とす。
+
+**O1P2-05（important）agent steps and unhinted phase 行の6量の宣言元帰属**
+
+*位置*: AOI-spec-0.6.md 行793（§7.5）
+
+行頭が宣言元を2つ挙げている——「**The calibration records §2.3 and §6.4's n_sub row declare into this row are published here as well, and they are enumerated rather than counted, because this row said "the two calibration annotations" while four further quantities were being declared into it** (§2.3, §6.4)」。ところが §42 判断11 は n_sub の下限分岐を §2.3 に移設しており、§6.4 の n_sub 行（行649）は自ら「**The bound is this row's and what happens when the criterion returns a value below it is §2.3's**」と書き、§7.5 への宛先としては submission and green rates 行しか名指していない。n_sub 行はこの行に何も宣言していない。6量すべての宣言元は §2.3 である。
+
+**処方**: 行頭を「The calibration records §2.3 declares into this row」に直し、§6.4 への参照は「the lower bound §6.4's n_sub row registers」という値の出所としてのみ (6) に残す。
+
+**O1P2-06（important）B の transfer 記録（knot pair・繰り延べ記録・アンカー版）**
+
+*位置*: AOI-spec-0.6.md 行794（§7.5 micro API-error rates 行）
+
+F 側を4量（φ／median deduction／繰り延べ記録／アンカー版）で書いた直後に、B 側を「二つ」と宣言して三つ列挙している——「**The same two records for B land here as well** — the knot pair the B transfer row anchors, the record where a panel supplied no calibration for it, and the version it was finally anchored at (§6.3)」。「the same two records」は F の4量のうちどの2つを指すかも決まらない（knot pair は φ の対応物であって「record」ではない）。§7.6 と §0.4 が繰り返し閉じてきた「列挙が自分の件数と食い違う」型そのもので、§42 が同じ行の F 側でちょうど直した defect の鏡像。
+
+**処方**: 「The same two records」を落とし、B 側も番号つきで書く——(1) the knot pair the B transfer row anchors, (2) the record where a panel supplied no calibration for it, (3) the version it was finally anchored at——とし、F 側に対応する median deduction が B にないこと（下側 knot が中央値で控除0なので構成上0）を1句で明記する。
+
+**O1P2-07（important）e_cap 規範が満たせないときの失敗分岐**
+
+*位置*: AOI-spec-0.6.md 行797（§7.5 effective-weight table 行）
+
+同一行の中で同じ分岐がほぼ逐語で二度書かれている。一度目——「and where no weight assignment satisfies the norm at the settled exclusion set, the version ships with the breach published per cell and the norm annotated unmet」。二度目——「**The norm's own failure branch is this row's**: where the Stage 4 settlement (§6.4, §12) finds no weight assignment that satisfies it at the settled exclusion set, the version ships with the breach published per cell and the norm annotated unmet」。§42 が e_cap 行と view-weights 行の分岐をこの行に集約した際に、既に三分岐の第3項として書かれていたものを再度書き足したもの。§0.4 が diff_id 行について「one row holding three copies of a single sentence and the form of drift §0.4 forbids between sites applied inside one of them」と名指した defect と同型。
+
+**処方**: 二度目の文を「The norm's own failure branch is this row's and is the third of the three branches above.」に縮約し、内容の重複を除く。
+
+**O1P2-08（important）C2 Generation run のうち初回提出前に exec.test を起動したシェア（Δ_mix の第3一致条件）**
+
+*位置*: AOI-spec-0.6.md 行258（§3.5）が要求 → 行800（§7.5 Δ_mix / pull-suppression rate 行）が指し返していない
+
+§3.5 は隣接読みを登録している——「§7.5's exec.test invocations row publishes the share of C2 Generation runs that invoked `exec.test` before their first submission, and Δ_mix is read beside it — at a share of zero the three arms are matched in fact as well as in registration」。しかし Δ_mix を公表するのは exec.test invocations 行ではなく Δ_mix / pull-suppression rate 行（行800）であり、その行はこのシェアにも隣接読み義務にも一切触れていない。表上でも両行は8行離れている。同じ「1つのパラメータの記録が2行に分かれる」状態を、§42 は agent steps 行では「the two records of one parameter sit in two rows for that reason and not by accident」と明記して閉じたのに、こちらでは片側からしか辿れない。
+
+**処方**: Δ_mix / pull-suppression rate 行に「Δ_mix is read beside the pre-submission `exec.test` share §7.5's exec.test invocations row publishes (§3.5), that share being the third matching condition of the arm pair」を書き加える。
+
+**O1P2-09（important）§5.2-R criterion (ii) の per-stage 観測数（達成 unaided share と対で公表されるはずの量）**
+
+*位置*: AOI-spec-0.6.md 行633（§6.4 s_trap 行）が宣言 → §7.5 に受け皿行なし
+
+§42 が u₀ = 0.5 を第5の計画仮定として登録したとき、その未達を可視化する公表を宣言した——「a realized u below the requirement leaves those stages under-observed and is what §5.2-R's merge fallback is there for, and the achieved unaided share is published with criterion (ii)'s observation counts (§5.2-R)」。宛先が節参照（§5.2-R）であって行名でなく、§5.2-R 側（行523）も「unaided and ladder-unlocked observations are counted separately and the unaided share is reported」と書くだけで行を名指さない。R per-stage and per-norm detail 行（行785）は「the unaided share」は掲げるが criterion (ii) の観測数は掲げない。§42 自身が登録した「宛先は行名で名指す」規律の外にある新規宣言で、量の半分に着地先が無い。
+
+**処方**: §6.4 s_trap 行と §5.2-R の当該文の宛先を「§7.5's R per-stage and per-norm detail row」に直し、その行の内容に「criterion (ii)'s per-stage observation counts, per FW and per scored condition, beside the achieved unaided share」を追加する。
+
+**O1P2-10（important）n_T が floor する第2ビュー（§5.2-V の regression rate）の節参照**
+
+*位置*: AOI-spec-0.6.md 行774（§7.4）および行676（§7.1）
+
+§42 判断12 は n_T を2消費者に広げ、§7.2（行736）と §7.1 の粒度規則（行691）は「(§5.2-V, §5.2-T)」に追随したが、同じ床を扱う他の2箇所は §5.2-V を欠いたままである。§7.4——「Those cases are published as a 0 beside the green or submission count that produced it (§5.2-K, §5.2-T, §5.2-D)」。§7.1——「A unit that n_K or n_T sends to 0 (§5.2-K, §5.2-T) enters the aggregation **at the clamped raw value this section's map sends to 0**」。どちらも n_T が0を課す2番目の単位（Modification セル、regression rate）の所有節を名指していないので、regression rate の0がどの規則で扱われるかが本文から辿れない。
+
+**処方**: 両箇所の節列挙に §5.2-V を加える（§7.4 は「(§5.2-K, §5.2-T, §5.2-V, §5.2-D)」、§7.1 は「(§5.2-K, §5.2-T, §5.2-V)」）。
+
+**O1P2-11（important）§7.5 行名の完全一致（trap coverage 行・per-stage 行の短縮名）**
+
+*位置*: AOI-spec-0.6.md 行521（§5.2-R）、行785・786（§7.5 内）、行821（§7.6）
+
+§42.5-1 が直したのは `§7.5's …` 接頭辞つきの参照だけで、接頭辞なしの短縮名が残っている。実在見出しは `Trap coverage and s_R ceiling` と `R per-stage and per-norm detail` だが、本文は「**n_trap is the trap coverage row's and is not carried here**」（行786）、「**The trapped-norm count and the untrapped silent norms are the trap coverage row's and are not carried here**」（行785）、「the per-stage row states in its own words that … are the trap coverage row's and are not carried there」（行521）、「this bullet had named the trap coverage row for it」（行821）と書く。§42.6-2 が「宛先の行名は、行名の集合との完全一致で検査する」と教訓化した検査は、`§7\.5's [^*]*row` という検索語のためこの5件を対象から落とす。
+
+**処方**: 5件を実在見出しに揃える（`the trap coverage and s_R ceiling row` / `the R per-stage and per-norm detail row`）。あわせて §42 の検索語を `(§7\.5's |the )[^|.]{0,60}row` に広げ、接頭辞なしの行参照も見出し集合と突き合わせる。
+
+**O1P2-12（important）§7.5 への宣言のうち節参照のまま残っているもの（約12件）**
+
+*位置*: AOI-spec-0.6.md 行162, 174, 185, 258, 259, 350, 508, 547, 691, 736, 756, 774, 934, 938
+
+§42.4 の検算表は検索語 `§7\.5's [^*]*row` で「33種すべてが完全一致で解決する」と結論しているが、この検索語は行名を含まない宣言を構造的に見ない。生きた宣言が節参照のまま多数残る——例：「That over-count is bounded by publication rather than by judgment — §7.5 reports, per FW and Repair cell, the share of scored submissions that rewrite more than half of a file they touch」（行350）、「§7.5 publishes that discontinuity at all three floors so the size of each is visible」（行736）、「§7.5 publishes the untrapped silent norms with their cause」（行547）。§5.2-R 自身が「a bare §7.5 reference is what let three of the five stand as promises」と同じ失敗を記録している以上、検算表の「全数一致」は検索語の射程内での全数にすぎない。
+
+**処方**: 検索語を「§7.5 に着地するすべての宣言」を捕らえる形（`§7\.5\b` の全ヒットを人手で宣言／非宣言に分ける）に改め、宣言側を行名に直す。とくに Localization over-count・FPSR・P residual の3行は行名で名指されたことが一度も無いので、消費節に行名を書き入れる。
+
+**O1P2-13（important）位置参照規則（§0.4 の正規表現）の射程内に残る生きた違反**
+
+*位置*: AOI-spec-0.6.md 行847（§8.1）、行862（§8.2）、行259（§3.5）、行819・825・830（§7.6）
+
+§0.4 は射程を「**The rule applies to the rows of every table, the items of every list, and the members of an enumeration another section owns**」に広げたが、掃引後も規則の射程内の生きた参照が残る。行847——「rather than publishing a table whose top row nothing can reach」（§8.1 のランク表の行を位置で指す。その行には `Closed-loop` という名がある）。行862——「a report composed of the six items above satisfies each of those obligations nowhere」（§8.2 自身の (1)–(6) を位置で指す。§8.2 は対の義務を負う節）。行259——「which is the same confusion of a full row for the general case this section corrects two bullets above」。行819——「the bullets below declare all three」。§42.6-1 の教訓「規則を広げたら、まず規則を書いた節に当てる」が、規則の対の義務を負う §8.2 と、規則が新たに射程に入れた「every list の items」に対して実行されていない。
+
+**処方**: 行847 を「a table whose Closed-loop band nothing can reach」、行862 を「a report composed of items (1) through (6)」、行259 を「the confusion this section corrects in its Execution bullet」、行819 を「the bullets that follow, each named by the value it qualifies」に直す。§0.4 の検算表に「自節（§0.4）・§8.2・§7.6・§8.1 に当てた件数」を別行で記録する。
+
+**O1P2-14（important）evidential 述語の根拠として引かれる formatting-only ハンクのシェア**
+
+*位置*: AOI-spec-0.6.md 行185（§2.2）が引用 → 行808（§7.5 Localization over-count 行）が別粒度の量を掲げる
+
+§42 判断13(b) は evidential 判定を「登録済み differ が formatting-only と報告しない変更ハンクを1つ以上持つ」に強め、新しい計器を買わない根拠としてこう書いた——「the differ this document already registers for §4.4's localization predicate — and whose formatting-only hunks §7.5 already publishes a share of — decides the question without a new instrument or a content judgment」。しかし §7.5 でそのシェアを掲げる唯一の行（Localization over-count）は「per FW and Repair cell … the share of localizing hunks that are **formatting-only** under the registered differ (diff_id, §6.4)」であり、母集団は Repair セルの localizing ハンクに限られる。evidential 判定は全セルの harness build checkpoint の木差分に当たるので、既に公表されている量は新しい consumer の量ではない。根拠文が別の量を指している。
+
+**処方**: §2.2 の根拠を「the differ is already registered for §4.4 and no new instrument is bought」に限定し、「§7.5 already publishes a share of」を落とす。evidential 側のシェアが要るなら gate evidence 行（行813、既に evidential シェアを掲げる）に「the share of checkpoints whose only difference from the starting tree was formatting-only under diff_id」を追加して宛先を作る。
+
+**O1P2-15（important）cap_boot 飽和経路の「priced」主張（価格が書かれていない残存箇所）**
+
+*位置*: AOI-spec-0.6.md 行937（§13-9）
+
+§42 判断13(c) は §2.2（行185）で同じ経路の価格を点数で書き直し、「what is left of it is stated in points rather than called "priced", which is what this sentence used to do」と明記した。ところが同じ3経路を扱う §13-9 は旧い形のまま残っている——「Each of the three costs something already priced (a submission in Steps to Green, an injection in R and A, or the run's own end state), which is why the route is priced rather than closed」。§42.6-5 が「「priced」と書く箇所は、価格と回避される費用を同じ単位で並べて書く。比が1桁を超えるなら、それは pricing ではなく disclosure である」と一般化し、当該経路の実測比が約40倍であることまで測っているのに、その結論が §13-9 に届いていない。
+
+**処方**: §13-9 の当該文を §2.2 の点数表記に揃えるか、「the route is disclosed rather than priced, the ratio of the avoided cost to the charge being the figure §2.2 states in points」に改める。
+
+**O1P2-16（important）§7.6 が課す「a comparison … states」型の報告義務（六読み取り・D condition set）**
+
+*位置*: AOI-spec-0.6.md 行825・行827（§7.6）→ 行862（§8.2 item 7 の14項目）に対応項なし
+
+§42 は §8.2 item 7 の掃引語を正規表現 `\breports?\b[^.]{0,40}?\b(state|states|say|says|carry|carries|give|gives|publish|publishes)\b` に置き換えて5件を追加し14項目にしたが、この式は主語が report でない義務を返さない。生きた義務が2件残る——行825「The reinstatement counts and the edges that caused them are published per framework in **§7.5's shipped-test edits row**, and a comparison of any of the six states them.」、行827「The set each D rests on is published per framework in **§7.5's D condition set row** and a comparison across differing sets states it — in AOI-core it also states that the difference carries no offsetting term.」。§8.2 の14項目にこの2件に対応する項はない。「obligation whose destination is unspecified is the defect §0.4's checklists exist to catch」という §8.2 自身の判定基準に照らして未funded。
+
+**処方**: §8.2 の掃引式に `\b(comparison|report|reader)\b` を選択肢として加えて再走行し、返る義務を item 7 に追加する（少なくとも上記2件で16項目になる）。§8.2 が登録する2つの義務どおり、各選択肢の実行件数を本文に書く。
+
+**O1P2-17（minor）§6.4 の rank band boundaries 行の (iii) 所有者（§0.4 側の記述）**
+
+*位置*: AOI-spec-0.6.md 行60（§0.4）対 行602（§6.4）
+
+§0.4 は当該行が (iii) を負うようになった経緯を1所有者で書いている——「its (iv) registers that both caps fall below Supervised's floor, a revision to a boundary can break it, and §6.1 owns the recovery — so that row owes a (iii) and now carries one」。しかし §42 判断6 は (iii) を2所有者に分けており、行602 は「Where a revision leaves a cap outside the band the cap row registers it in, **the branch is §6.1's cap-placement rule**; … Where a revision leaves a composite's Closed-loop band unreachable, **the branch is §8.1's**」と2つを名指す。§0.4 の記述は §8.1 側の所有者を落としており、(iii) 性質の適用結果を「1件ずつ書き出す」検算（§42.4）が実際の行内容と一致しない1件になっている。
+
+**処方**: §0.4 の当該句を「§6.1 owns the recovery for a cap left outside its band and §8.1 owns the branch where a boundary revision leaves a composite's Closed-loop band unreachable — the row names both」に直す。
+
+#### 43.7.9 new-structure 1（§0.4 の (iii) 義務性質・3生成子・50行の帰属）（O1S1-01〜O1S1-23）
+
+**O1S1-01（blocking）n_core_min / (iii) 帰属の根拠**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 n_core_min 行 (L645)、§6.1 (L557)
+
+§0.4 は n_core_min を (iii) 保有側へ移した根拠として §6.1 を引くが、その引用が本回の §6.1 改訂と食い違う。§0.4: 「that section counts §4.5-c's own "not used" branch — which removes a task whose deliverables cannot be met — as one of **the four cases** that empty a gate population」。ところが §6.1 は本バッチ自身が第5事由（core ゲート母集団除外）を足した結果「**Five cases produce it**, and what the argument below closes is the evidence rather than the enumeration」と書いている。n_core_min 行も同じ古い数を復唱する: 「§6.1 counts that removal as one of **the four cases** that empty a gate population」。判断13(a) で 4→5 に広げた節を、判断1 で書いた性質段落と n_core_min 行が追随していない。さらに §6.1 自身にも残渣があり、同じ段落内に「much the commoner of **the four**」が残る。
+
+**処方**: §0.4 と n_core_min 行の「the four cases」を「the five cases」に直し、§6.1 内の「commoner of the four」も同時に直す。あるいは §0.4・n_core_min の両方から数を落として「§6.1 が列挙する母集団を空にする事由の一つ」と数を書かない形にする（§0.4 が他所で採る「名指して数えない」形）。
+
+**O1S1-02（blocking）n_core_min の (iii) 宛先（§4.5-c）**
+
+*位置*: AOI-spec-0.6.md §6.4 n_core_min 行 (L645)、§4.5-c (L358)、§0.4 (L60)
+
+n_core_min の (iii) は「**(iii) The branch that fires where authoring cannot meet it is §4.5-c's own "not used" branch**, which removes the task from the version」と §4.5-c を名指すが、§4.5-c を開くと "not used" は **第4制約（cross-framework equivalence of the split）にのみ**掛かっている: 「**Cross-framework equivalence of the split**: …The split is published per framework and task (§9-4) so the condition is checkable rather than asserted, **and a task for which it cannot be met is not used**」。§4.5-c の第3制約「**A minimum core set**: every task's core set holds at least n_core_min independently failable assertions」には分岐が一つも付いていない。§4.5-c が「not used」と書く箇所は他に §4.5-d（replenish 不能）と §4.5-e（語彙対）で、いずれも n_core_min 用ではない。すなわち §42 が新設した (iii) は、名指した節に存在しない分岐を指している。
+
+**処方**: §4.5-c の「A minimum core set」制約に、n_core_min を満たせない task の処分（not used）を明記して分岐を実在させる。それが設計上ありえない（§4.5-e が3部を保証する）なら、n_core_min の (iii) は撤回して沈黙側に戻し、§0.4 の帰属を 40+3+2+5 に直す。
+
+**O1S1-03（blocking）resolver_id / 性質の実証例**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 resolver_id 行 (L610)
+
+回N が diff_id について指摘した「自行と矛盾する実証例」が resolver_id で再発している。§0.4 は「**resolver_id is diff_id's shape rather than theirs** — it registers which edges resolve, and §2.2 defines the reinstatement on both sides of that line」と書く。直前文で diff_id の shape は「registers a numeric threshold」と定義されている（「diff_id registers a numeric threshold and no state arises in which it is unmet」）。しかし resolver_id 行の (iv) は「**(iv)** No threshold rests on it, so nothing can be out of reach」であり、§0.4 自身も3文後に「The earlier form of this sentence called all of the silent rows threshold rows, which **tokenizer_id and resolver_id** say themselves is false of them」と書く。同一段落内で resolver_id を「閾値行 diff_id と同型」と言い、かつ「自行が閾値行でないと言っている」と言っている。
+
+**処方**: 「resolver_id is diff_id's shape」を撤回し、resolver_id の沈黙根拠を「閾値を登録しない計器行（tokenizer_id と同型）であり、かつ分類境界の両側を §2.2 が定義する」と二成分で書き分ける。diff_id の shape（閾値を登録するが分類境界）は diff_id にのみ帰す。
+
+**O1S1-04（blocking）n_para の (iii) 免除**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 g_fire 行 (L616)、n_para 行 (L622)
+
+§0.4 は n_para を (iii) 免除の3行に入れ、根拠を「n_para registers a floor §4.5-a sets and **no measurement reads it as a bar**」とする。これは生成子(a)についての否定でしかなく、生成子(c)を否定していない。ところが g_fire 行の (iv) は n_para との制約を明示的に登録している: 「**The evenness is a property of the registered n_para and not of the allocation** …§4.5-a floors n_para at 2 and imposes no parity, so **an odd n_para at some future revision would put every one-task cell's run count odd and ½ off the grid**, and §0.4's registry-value list now sends a revision to n_para here for that reason」。g_fire = 0.5 の表現可能性と n_para の偶奇は「独立に登録された2値の間の制約で、一方の改訂が破れる」＝生成子(c) そのもので、§0.4 の導出リスト（B_max・τ_mix・τ_max/τ_cap・Steps-to-Green ノット・Tτ ノット）にも入っていない。免除は成立しない。
+
+**処方**: n_para を (iii) 免除から外し、パリティ制約が破れたときの分岐を持つ節（§6.1 のゲート発火規則、または §4.5-a）を n_para 行と g_fire 行の双方に (iii) として名指す。帰属を 40+2+2+6 = 50 に直す。
+
+**O1S1-05（blocking）h_min ↔ S₅₀ の対制約**
+
+*位置*: AOI-spec-0.6.md §6.4 h_min 行 (L637)、S₅₀ 行 (L630)、§0.4 (L60)
+
+生成子(c)「a **constraint between two independently registered values** — two of this table's own …— **which a revision to either side can break**」が h_min と S₅₀ の対にそのまま当たる。h_min 行: 「**One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section**: S₅₀ < 100 − h_min at the registered values, and §5.2-L's ordering — and the non-existence of a Tτ-alone branch — holds only while that inequality does. A recalibration that reversed it changes which branches exist」。S₅₀ 行も「the check is **the inequality between this value and h_min that the h_min row registers**」と受ける。両行とも39行側（沈黙6・免除3・宣言2 のいずれでもない）だが、この状態について section を名指した (iii) はどちらにも無く、h_min 行は「of **no consuming section**」と明言している。性質は「some other section has to say what follows」を要求するので、この対については (iii) が原理的に書けない。cap 対（§6.1 が回復規則を持つ）や M_eq ↔ pair_holdout（§4.5-d が登録時検査を持つ）と非対称。
+
+**処方**: §5.2-L に「S₅₀ ≥ 100 − h_min となる登録は L の分岐構成を変えるので、どちらかが再登録されるまで両値とも使えない」という登録時検査を新設し（§6.1・§4.5-d と同型）、両行の (iii) をそこへ向ける。あるいは性質の要求を「some other section または登録時検査」に緩め、その検査の置き場所規則を §0.4 に書く。
+
+**O1S1-06（blocking）生成子(c) の境界（導出／制約の線）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 Steps-to-Green knots 行 (L640)
+
+境界は同一性で書かれている: 「where one value ***is*** another by registration — B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, **the Steps-to-Green knot is n_sub + 1**, the Tτ knot is τ_cap」。しかし `n_sub + 1` は n_sub と同一の値ではなく関数値である。文言どおりに読めば Steps-to-Green ノット行は「独立に登録された2値の間の制約」側に落ち、n_sub の改訂が破りうるので (iii) を負う——ところが §0.4 は同じ行を「(iii) does not arise」宣言2行の一つに数えている。同一の行が境界の文言では義務側、帰属では非義務側になる。判別基準が両答を許す。
+
+**処方**: 境界を「one value is another by registration, **or is a registered function of another registered value with no free parameter**」と書き換える。その場合は下記 n_core_max = 1/s_min も導出側に落ちるので導出リストに加える。逆に同一性のまま保つなら Steps-to-Green ノット行を (iii) 保有側へ移し、帰属を 40+3+2+5 に直す。
+
+**O1S1-07（blocking）生成子(c) の境界の射程 ↔ s_base の沈黙**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 s_base 行 (L618)、n_K 行 (L643)
+
+§0.4 は「Read without that boundary the generator has none: every dependency the four checklists above record is a relation a revision can break, so every row whose value another row's arithmetic reads would owe a (iii) and **the property would return no silence at all**」と書くが、実際に引いた境界（同一性のみ）はその関係を一つも除かない。結果、(iv) の到達可能性論証は全て s_base / n_para / §10-1 の配分との破れうる制約になる。実例: n_K 行「**n_K = 10 would have demanded a 100% green rate at the floor and would have been unreachable for every framework**」——n_K ≤ n_para × s_base は独立登録2値の間の不等式で、s_base の引き下げが破る。s_base は沈黙6行の一つに数えられているが、この読みでは (iii) を負う。境界は §0.4 が自ら「防いだ」と述べた帰結（沈黙が0になる）を防いでいない。
+
+**処方**: 境界を「(iv) の到達可能性論証が読む配分値との関係は制約ではなく依存であり、(iv) がその追随を担う」と明記して生成子(c)から除外する一文を足す。そのうえで s_base の沈黙根拠を「閾値を登録しない配分単位行」として書く（現在 §0.4 は s_base の沈黙根拠を一切書いていない）。
+
+**O1S1-08（blocking）沈黙6行の根拠（「on that ground」）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)
+
+「**Six rows are silent on that ground and are named so that the count is checkable**: F_max, B_max, diff_id, tokenizer_id, resolver_id and s_base.」の「that ground」は直前の diff_id／resolver_id 論——分類境界であって両側を消費節が定義する——を指す。しかし6行の沈黙根拠は実際には4種類ある: (1) 分類境界 = diff_id・resolver_id、(2) 閾値を登録しない計器 = tokenizer_id（自行 (iv)「No threshold rests on it」）、(3) 導出 = B_max（自行「this row's value *is* F_max's」）、(4) 閾値を登録しない配分単位 = s_base（自行 (iv)「No threshold rests on s_base itself」）。§0.4 自身が3文後に「tokenizer_id and resolver_id say themselves is false of them」と、6行が同一根拠でないことを認めている。単一の ground で6行を括る文は、読者が各行に基準を当てて再現できない。
+
+**処方**: 6行を根拠別に3〜4群に分けて書き出す（分類境界2行／計器2行／導出1行／配分単位1行）。§42.2 判断1(c) が要求した「性質を全対象に当てた結果を1件ずつ書き出す」を沈黙側にも適用する。
+
+**O1S1-09（important）(iii) 39行の検査可能性**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 全50行 (L601–L650)
+
+「**thirty-nine carry a (iii)**」と宣言されるが、§6.4 で `(iii)` というラベルを義務として付けている行は **9行のみ**（rank band boundaries・F transfer・B transfer・n_FW/n_model・pair_holdout・M_eq/M_neq・`doc.open` token knots・touched-file knots・n_core_min）。残る **30行**は「the branch that fires below it is §5.2-D's」のような無ラベルの散文で宛先を書いている。§0.4 は (iv) について逆の運用を登録している——「their arithmetic, where they had any, **sat unlabelled** in the decision-rule column where no reader could check the claim against them」、N_ex 行「**labelling it is what makes the row's compliance checkable without reading it**」——のに、(iii) には同じ規律を課していない。§42.4 が自ら「キーワード検索では拾えない10行は本文を開いて確認した」と記録しているのは、この非対称の実測である（実際には30行がラベル無し）。39 という数は機械的にも人手でも安価に再検査できない。
+
+**処方**: 39行すべての (iii) を `**(iii)**` ラベル付きに正規化する（(iv) に既に課している運用と揃える）。そのうえで「§6.4 の (iii) ラベル数は39である」を宣言し、§6.4 の50データ行・§7.5 の34データ行と同じ形の計数検査の対象にする。
+
+**O1S1-10（important）n_core_max = 1/s_min（導出リストの欠落）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 n_core_max 行 (L620)
+
+§0.4 の導出リストは5対だが、n_core_max ↔ s_min が同じ記述に完全に当たるのに載っていない。n_core_max 行の較正欄「**fixed now** (**the value is 1/s_min** and no statistic decides it)」、(ii)「**The value is the reciprocal of s_min and is registered as that rather than as a catalog observation** … **so a re-registration of s_min moves this row** and no catalog moves either」——「a value that IS another by registration」そのもの。しかも同じ行の (iv) は逆に制約の語彙を使う: 「**The two rows therefore move together**, and this row is where that dependency is checkable」（h_min 行が対制約について使う「the two rows move together or not at all」と同一語形）。同一の対が導出とも制約とも読め、どちらに読むかで両行の (iii) 義務が変わる。
+
+**処方**: n_core_max ↔ s_min を §0.4 の導出リストに第6項として加え（「n_core_max is 1/s_min」）、n_core_max 行 (iv) の「move together」を「a revision to s_min carries this row with it」という一方向の語形に直す。
+
+**O1S1-11（important）F_max（沈黙）↔ F transfer の φ**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 F transfer 行 (L603)、F_max 行 (L605)
+
+F_max は沈黙6行の一つだが、F transfer 行が F_max との破れうる制約を明示的に登録している: 「subject to the constraint that **φ times the highest summed macro rate of the first panel — the deduction before §6.2's clamp** — still falls **at or below** F_max」。φ は「then held fixed across versions (comparability, §7.6)」で版をまたいで凍結され、F_max は §9-4 が版ごとに再登録しうる登録値なので、F_max の引き下げは凍結済み φ に対してこの不等式を破る。両者は独立に登録され、どちらも他方の導出ではない（§0.4 の導出リストにも無い）。生成子(c) が当たるので F_max は沈黙できない。
+
+**処方**: F_max 行に (iii) を置き、φ が凍結された後に F_max が再登録されて pre-clamp 積が F_max を超える状態の処分を §6.2（φ の再アンカーと §7.6 の比較可能性ベースライン）へ名指す。あるいは §0.4 の沈黙根拠に「clamp が超過を構成上不可能にする ceiling は沈黙する」を明記し、この制約が pre-clamp 側であることを踏まえて再判定する。
+
+**O1S1-12（important）T_max の (iii) 帰属**
+
+*位置*: AOI-spec-0.6.md §6.4 T_max 行 (L617)、§0.4 (L60)
+
+T_max は39行側に数えられるが、名指す分岐は上限の未達ではなく行幅の不足である: 「the trap row spans four levels, so four tasks is what covers them one apiece; **what happens when the silent set cannot fill the row is §4.1's**」。T_max は最大値であり、n_trap < T_max は「what the row registers is not met」ではない（s_trap 行は n_trap = 1…T_max の全域で値を返し、T_max 行自身の (iv) は「The trap block is **exactly flat** over the range n_trap can take」と、下回ることが正常運転であると書いている）。性質を文言どおり当てると T_max は沈黙側になる。生成子(a) の「a **ceiling** a measurement can miss」が、超過不能な上限を下回ることを「miss」と読むか否かを決めていない。
+
+**処方**: 生成子(a) に「上限については、測定が超過しうる場合に限る（構成上超過不能な上限は沈黙する）」を書き足し、T_max を再判定する。沈黙側になるなら §0.4 の帰属を 38+3+2+7 に直し、T_max 行の §4.1 参照は (iii) ではなく消費節参照として残す。
+
+**O1S1-13（important）生成子(a) の判別（clamp 付き上限 対 clamp 無し上限）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 F_max 行 (L605)・B_max 行 (L606)・run_limit 行 (L648)・e_cap 行 (L621)・n_sub 行 (L649)
+
+生成子(a)「a floor or a **ceiling** a measurement can miss」は、上限行を沈黙側と義務側に分ける判別を与えていない。沈黙側とされた F_max・B_max も、義務側の run_limit・e_cap・n_sub・T_max も、すべて「測定が到達しうる上限」である。実際の判別は「執行機構が超過を構成上不可能にするか」——F_max/B_max は §6.2/§6.3 の clamp と clip があり（B_max 行「B needs none of because the map clips」）、run_limit は超過が `aborted` を生み（「the consequences of an abort are §2.2's and §6.1's」）、e_cap は breach を生む（「What a breach does … is §7.5's effective-weight table row's」）——だが、この判別語は §0.4 のどこにも書かれていない。同じ生成子文言で6行の帰属が両答を許す。
+
+**処方**: 生成子(a) を「a floor a measurement can fall below, or a ceiling a measurement can **exceed**; a ceiling whose consuming section clamps or clips the value generates no state and is silent」と書き直し、F_max・B_max・run_limit・e_cap・n_sub・T_max の6行を再判定して結果を書き出す。
+
+**O1S1-14（important）diff_id の沈黙根拠（消費節の列挙）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 diff_id 行 (L608)
+
+§0.4 の実証例は消費節を1つしか挙げていない: 「diff_id registers a numeric threshold and no state arises in which it is unmet, the rename-detection similarity being a boundary that *partitions* edits — **§4.4 defines the localization verdict on both sides of it**, no check in this table is run against it, and no other registered value stands in a constraint with it」。しかし diff_id 行は同じバッチで消費者が2つになったと書いている: 「**Two predicates read this instrument and the second was added after this row was written**: §4.4's localization predicate, and **§2.2's test for an evidential harness build checkpoint**」。rename 閾値は差分ハンクの生成に効くので evidential 判定にも到達する（50%未満は delete+add に分解され、報告されるハンクが変わる）。沈黙の論証は「両側を定義する節」を全数挙げて初めて成立するのに、判断13(b) で足した第2消費者が実証例に反映されていない。
+
+**処方**: §0.4 の当該句を「§4.4 defines the localization verdict and §2.2 defines the evidential verdict on both sides of it」に直す。第2消費者が rename 閾値を読まないのであれば、その旨（evidential 判定が読むのは formatting-only 報告であって rename 閾値ではない）を明記して論証を閉じる。
+
+**O1S1-15（important）未登録の生成子(c) 対（N_ex ↔ sens_min ほか）**
+
+*位置*: AOI-spec-0.6.md §6.4 N_ex 行 (L613)・sens_min 行 (L631)・N_idle 行 (L612)・run_limit 行 (L648)・n_app 行 (L646)・n_core_max 行 (L620)
+
+生成子(c) に当たる独立登録の対が、§0.4 が挙げる2対（cap 対 ↔ 帯境界、M_eq ↔ pair_holdout）のほかに少なくとも3つあり、いずれも (iii) が無い。(1) N_ex ↔ sens_min: sens_min 行「**The value is chosen jointly with N_ex and neither is meaningful alone**」、§0.4 の registry-value list「**the pair being chosen jointly, each row's (iv) reading the other's value**」——不等式 0.05^(1/N_ex) ≥ sens_min を一方の改訂が破る。両行の (iii) は §5.2-I の「例が N_ex 未満」「route が floor を割る」＝生成子(a) 分岐しか名指していない。(2) N_idle ↔ run_limit: N_idle 行「**The two rows are sized against each other and moving either re-opens the other**」。(3) n_app ↔ n_core_max: n_app 行「**The registered range is bounded on the other side by the n_core_max row** … a catalog outside the interval re-opens both rows together」。rank band boundaries 行が本回「**The (iv) below registers two constraints … and they have different owners — the earlier form of this line named one branch for both and that branch covers neither of them**」と立てた基準に照らすと、これら3対は分岐を名指していない状態にある。
+
+**処方**: 3対それぞれについて、登録時検査を持つ節（§5.2-I／§2.3／§5.2-I）を決めて両側の行に (iii) として名指す。持てないものは §0.4 に「対制約の登録時検査は登録者が §6.4 の外に置く」という一般規則を書き、その置き場所を1箇所に決める。
+
+**O1S1-16（important）n_FW / n_model の生成子帰属**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 n_FW / n_model 行 (L607)、§3.6 (L273)
+
+§0.4 は「**n_FW / n_model and slice_model**, whose registered panel size §3.6's mode-freeze exit can leave the version below — **generator (a)** — and which now names §3.6」と生成子(a)に帰す。しかし生成子(a) は「a **floor or a ceiling** a measurement can miss, which includes a value a registered check can find untenable **against the data it is checked against**」であり、n_FW = 5 は floor でも ceiling でもなくパネルの員数であり、§3.6 の freeze-time build 検査は n_FW を untenable と判定するのではなく枠組を1つ外す。§3.6 側も「the check runs when the mode is frozen — §12 places that at Stage 4 entry, **before any run**」と、走行データに対する検査ではないと書いている。分岐の実在（§3.6 L273「listed outside the ranking as not measurable」「the effective panel size the version's n_FW consumers were recomputed at」）は確認できたが、生成子の帰属は文言に収まらない。
+
+**処方**: 生成子(a) を「a registered count, floor or ceiling that a registered check can leave the version short of」まで広げるか、n_FW を生成子(b)（母集団を供給できない決定規則）に付け替える。どちらにせよ帰属文の「generator (a)」を実際に当たる生成子に直す。
+
+**O1S1-17（important）50行帰属の書き出し（39行の名前）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)
+
+「**The property is applied to all fifty rows and the count of each outcome is written out rather than asserted, because a property that is wrong is wrong about every row it adjudicates**: **thirty-nine carry a (iii)** …— 39 + 3 + 2 + 6 = 50」と書くが、本文が名指すのは沈黙6・免除3・宣言2 の計11行だけで、39 は 50 − 11 の残差である。§0.4 が同じ段落で掃引について課す規則——「a sentence in this document claiming a sweep **states which alternatives were run and what each returned**, rather than a single total — a total cannot distinguish an alternative that found nothing from one that was never run」——を、自らの帰属宣言に当てていない。39行の (iii) がどれも消費節を名指していることは、30行がラベル無しである（上記所見）ため本文からは行を1つずつ開く以外に確認できない。
+
+**処方**: 39行を名前で列挙するか、少なくとも (iii) ラベルを39行すべてに付けて「ラベル数 = 39」を機械検査できる宣言に変える。§42.4 に書いた50行の照合結果は仕様本文に移す（§42.7 重点質問(3) が問うている点）。
+
+**O1S1-18（important）n_para の免除根拠 ↔ n_para 行の記述**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)、§6.4 n_para 行 (L622)
+
+§0.4 は「**n_para registers a floor §4.5-a sets** and no measurement reads it as a bar」と、n_para 行が §4.5-a の floor を登録していると述べる。n_para 行はその読みを明示的に否定している: 「§4.5-a sets the floor at 2; **this row owns the value the protocol actually runs**, because five other registered quantities are functions of it」。行が登録しているのは §4.5-a の下限ではなく実行値であり、免除文はその行について事実と異なることを述べている（回N が diff_id について指摘したのと同じ形——性質段落が3文先の行と矛盾する——の再発）。
+
+**処方**: 「n_para registers the value the protocol runs, which §4.5-a floors at 2, and no measurement reads that value as a bar」に直す。ただし上記 g_fire のパリティ制約により免除自体が成立しないので、免除の撤回と同時に処理する。
+
+**O1S1-19（minor）(iii) 免除の根拠文の内部不整合**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)
+
+「**The (iii) half of the exemption rests on the boundary the property draws around its third generator and not on the word "threshold"**」と宣言したうえで、3行のうち n_para には第3生成子と無関係な根拠を与えている（「no measurement reads it as a bar」＝生成子(a) の否定）。τ_mix と τ_max / τ_cap の2行だけが境界（導出）に載る。宣言と適用が1文の中で食い違っている。
+
+**処方**: 「rests on the boundary … for τ_mix and τ_max / τ_cap, and on the absence of any measurement read against it for n_para」と、根拠を行ごとに書き分ける。
+
+**O1S1-20（minor）免除段落の指示語（"the exemption above accounts for five rows"）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)
+
+「**Which of the remaining rows owe (iii) at all is a property of the row and is registered here rather than declared row by row, because the exemption above accounts for five rows and the table has fifty.**」——この文の主題は (iii) 義務だが、直前の免除が (iii) について免除しているのは5行のうち3行（K ノット2行は (iii) を負う、と同じ段落が書いている）。「accounts for five rows」は (iv) の勘定であり、(iii) の残余は 50 − 3 = 47 であって 45 ではない。
+
+**処方**: 「because the exemption above accounts for three rows on this question and the table has fifty」に直す。
+
+**O1S1-21（minor）免除段落の先行詞（"Their own text"）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)
+
+「n_para registers a floor §4.5-a sets and no measurement reads it as a bar. **Their own text says the slice can fail to supply the median the knot is read from**, which is a branch」——直前の複数先行詞は免除3行（τ_mix・n_para・τ_max / τ_cap）だが、slice の median から読まれるのは K ノット2行である。指示が1文分飛んでおり、読者は τ_mix がスライス中央値から読まれると読める。
+
+**処方**: 「Their own text」を「The two K knot rows' own text」に置換する（§0.4 が §42 で自らに課した「名指しで参照する」運用の対象）。
+
+**O1S1-22（minor）性質段落内の位置参照（"the tenth in that list"）**
+
+*位置*: AOI-spec-0.6.md §0.4 (L60)
+
+「**The rank band boundaries row was the tenth in that list and does not belong either**」——リストの項目を序数で指している。§42 は同じ §0.4 で位置参照規則の射程を「the rows of every table, **the items of every list**, and the members of an enumeration another section owns」に広げ、正規表現に `\b(first|…|tenth|…)\b[^.]{0,30}?\b(rows?|…|lists?|…)\b` を登録している。「the tenth in that list」は「tenth」と「list」が15文字以内にあり、登録した表現の第3選択肢に一致する。§42.5-2 が「規則を書いた §0.4 自身が最大の違反者になった」として9件を直した掃引の取りこぼしであり、しかも取りこぼしたのは性質段落そのものである。
+
+**処方**: 「The rank band boundaries row was named in the earlier form of that list and does not belong either」に置換する。あわせて §0.4 全文に登録済み正規表現の第3選択肢を再実行し、件数を §42.4 の表と突き合わせる。
+
+**O1S1-23（minor）g_fire の (iii) の宛先**
+
+*位置*: AOI-spec-0.6.md §6.4 g_fire 行 (L616)、§0.4 (L60)
+
+§0.4 は g_fire を「a value a registered check can find untenable」＝生成子(a) の例として明示的に (iii) 保有側に置く（「g_fire, s_min, s_floor, θ_sat and d_min / d_near all satisfy [両側定義] while carrying one」）。しかし g_fire 行の処分は消費節の分岐を名指しておらず、行が自分で書いている: 「if the Stage 5 check finds the majority reading untenable …, **the finding is recorded in §7.5's gate evidence row** …, **and the value is a revision candidate for the next one**」。§0.4 の (iii) 定義は「**which section's branch fires** when the threshold is not met, named by section rather than described」であり、記録先の行名と「次版の改訂候補」という自前の処分は section の branch ではない。39行のうち少なくともこの1行は、性質が要求する形の (iii) を持っていない。
+
+**処方**: g_fire の untenable 判定に対する処分を持つ節（§6.1 の発火規則、または §9-4 の凍結規則）を決めて名指すか、§0.4 の (iii) 定義に「a registered destination row plus a revision-candidate record」を第2の許容形として明記する。
+
+#### 43.7.10 new-structure 2（§6.1 の帯所属回復規則と core ゲート母集団除外）（O1S2-01〜O1S2-28）
+
+**O1S2-01（blocking）cap_boot / cap_core（帯所属制約）**
+
+*位置*: AOI-spec-0.6.md L576（§6.1 第2規則）
+
+帯所属回復規則の前件が境界改訂に限定されている。「Where a revision to §8.1's boundaries leaves either cap outside the band its row names, **the cap that left its band is re-registered inside that band and the other is not moved**」。cap 側の改訂で帯を外れる場合を前件が捕まえない。反例: cap_boot を 20→45 に改訂すると、順序 45 ≤ 50 は成立するので順序規則は発火せず、45 は Non-operable [0,40) の外なので cap 行の (iv) が偽になるが、帯所属規則の前件（境界への改訂）も満たさない。2規則は網羅的でない。
+
+**処方**: 前件を「a revision to §8.1's boundaries or to either cap leaves either cap outside the band its row names」に広げる。§6.1 の理由付け（a revision to a boundary breaks that one and never the ordering）は制約の非対称性の片側にすぎず、cap の改訂が両制約を破りうることを明記する。
+
+**O1S2-02（blocking）cap_boot / cap_core（規則選択）**
+
+*位置*: AOI-spec-0.6.md L576（§6.1）
+
+「**Which of the two rules a revision selects is decided by which constraint it broke**」が、両制約を同時に破る改訂について未定義。反例: cap_boot を 20→55 に改訂すると順序（55 > 50）と帯所属（55 ∉ [0,40)）が同時に破れる。順序規則は「cap_core is raised to restore it and cap_boot is not moved」と明記するので、これを適用すると cap_boot = 55 が Assisted に残り帯違反が恒久化する。「where both left, cap_core is re-registered first」の条項は「両方の cap が帯を出た場合」であって「両方の制約が破れた場合」を覆わない。
+
+**処方**: 両制約が同時に破れた場合の適用順序を登録する。§6.1 自身の論拠（a cap describing ordinary difficulty is the failure the gate design is written against while an ordering a raise can restore is not）に従えば帯所属規則を先に適用し、その結果に順序規則を当てる、と書けばよい。
+
+**O1S2-03（blocking）core ゲート母集団の除外条件**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）、L358（§4.5-c）、L185（§2.2）
+
+除外は「**every framework's edition of every task in it carries a passing core assertion on its published starting repository**」で定義されるが、Repair / Migration / Modification の開始リポジトリが core assertion を1つ以上通すことを本文のどの制約も要求していない。§4.5-c の injection visibility は「must additionally cause at least one *core* test to fail on the repository as handed over」しか課さず、n_core_min = 3 本すべてが開始時に落ちている authoring を排除しない。したがって §6.1 の「Repair, Migration and Modification hand over repositories that pass assertions, which is six of the fifteen cells」は本文の規則から導けない authoring 依存の主張であり、除外セルの一覧は本文だけからは決まらない。
+
+**処方**: §4.5-c に「framework-independent な Repair / Migration / Modification タスクの開始リポジトリは少なくとも1本の core assertion を通す」を deliverable の制約として登録するか、§6.1 の6セルの帰属を「authoring の結果として版ごとに算出・公表される値」と書き換え、6/15 と 6/12 の算術をその値に依存する形に直す。
+
+**O1S2-04（blocking）最大失敗シェア 6/12 = 0.5 と「provably unfirable」**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）
+
+「at n_lev = 1, where the population is twelve cells and six of them are the same six, **the largest reachable share is exactly 6/12**, which the strict inequality above leaves unfired at every configuration」は、除外対象6セルが厳密に 0 を出すことを前提にしている。しかし同じ文が「nearly zero」と書き、§2.2 の述語は「どの evidential checkpoint も core assertion を通さない run」を失敗とする（L193「it fails `gates.core` only where none of them passed a core assertion」）ので、継承していた assertion を全部壊した run は Repair / Migration / Modification セルでも失敗を出す。よって最大シェアは exactly 6/12 ではなく、「provably unfirable」は成立しない。しかも除外はまさにその破壊的 run（「An artifact that passes nothing is the case this gate was written for」）の観測を捨てている。
+
+**処方**: 6/12 と 9/15 を「6セルの失敗シェアを 0 とみなしたときの上界」と明記し、「provably」を撤回するか、除外セルの失敗シェアを §7.5 に公表させて上界が実測で保たれることを検査する。
+
+**O1S2-05（blocking）母集団を動かす事由の数**
+
+*位置*: AOI-spec-0.6.md L557（§6.1）、L60（§0.4）、L645（§6.4 n_core_min 行）、L795（§7.5 threshold-boundary discontinuity 行）
+
+事由の数が4か所で食い違う。§6.1 は「**Five cases produce it**」と宣言しながら同じ段落で「the case the earlier pair of examples left out, and much the commoner of **the four**」と書く。§0.4 は「as one of **the four** cases that empty a gate population」、§6.4 の n_core_min 行は「§6.1 counts that removal as one of **the four** cases that empty a gate population」、§7.5 の threshold-boundary discontinuity 行は「§6.1 calls it the most frequent of **the three** that produce a renormalization」。
+
+**処方**: §6.1 の「of the four」を「of the five」に直し、§0.4・§6.4 n_core_min 行・§7.5 の3箇所を五事由に追随させる。あわせて「empty a gate population」と「produce a renormalization」の語を統一する（§6.1 は「no cell can be empty of evidence」と明言しており、空になるのはセルではなく母集団からの離脱である）。
+
+**O1S2-06（blocking）§8.1 の最上位帯分岐（composite ごとの境界）**
+
+*位置*: AOI-spec-0.6.md L847 と L851-858（§8.1）
+
+分岐が composite ごとの値を要求するのに、境界は両 composite が共有する単一の5値組である。「the boundary is re-registered at or below **that composite's** attainable maximum — the 99.5 this section derives for AOI-total over the configurations in which L is scored, **and 100 for AOI-core**」。AOI-total と AOI-core で上限が異なるのに、rank 表は Score / Rank / Meaning の3列しかなく composite 別の境界を表現できない。代替の「the version records the breach and **reports the band as empty for that composite**」も同じ理由で表に書けない。
+
+**処方**: 境界を composite ごとに登録する（rank band boundaries 行を2組にする）か、再登録先を「両 composite の到達最大値の小さい方以下」に一本化し、空帯報告を表の外の注記として定義する。
+
+**O1S2-07（blocking）core ゲート母集団（旧記述の残存）**
+
+*位置*: AOI-spec-0.6.md L693（§7.1）、L883（§10-1）
+
+2箇所が除外前の母集団で書かれている。§7.1: 「**If every (view, cell) pair belonging to one cell is excluded**, that cell supplies no view anywhere — but it does not leave the version's runs: **its C2 runs stay in the core gate's population (§6.1)** ... so §10-1's reduction is bounded below by what the gate reads」。§10-1: 「**A cell every one of whose (view, cell) pairs §7.1 excludes keeps its floor allocation**: **its runs still feed the core gate's population (§6.1)**」。除外された Repair / Migration / Modification の6セルはもう core ゲートの母集団にいないので、この床（floor allocation）の下限論証は当該セルについて失効する。しかも「the ten framework-independent code-producing tasks」のうち6タスクがまさにその6セルである。
+
+**処方**: 両箇所を「core ゲート母集団に残るセルについては」と限定し、除外セルについて floor allocation を支える別の根拠（specificity sample など）を明示するか、床を維持する理由を書き直す。
+
+**O1S2-08（important）cap_boot ≤ cap_core（順序制約の検査時点）**
+
+*位置*: AOI-spec-0.6.md L601（§6.4 cap_boot / cap_core 行）
+
+cap 行が「the ordering constraint is checked when the pair **or the boundaries** are registered or revised」および「it is **evaluated when the pair or §8.1's boundaries are revised**」と書き続けている。§42 判断6 は §6.1 側を「the rule fires only where a revision moves a cap — **not where one moves a band boundary**, which ... cannot break an ordering between two values neither of which it touches」に直したが、レジストリ行が追随していない。境界改訂で順序が破れないことは正しく再導出できる（20 と 50 は境界の移動で動かない）ので、cap 行の記述が誤り。
+
+**処方**: cap 行の該当2箇所から「or the boundaries」「or §8.1's boundaries」を外し、境界改訂で検査されるのは帯所属の方であること、その分岐は §6.1 の cap-placement rule であることを書く。
+
+**O1S2-09（important）cap_boot / cap_core 行の (iii)**
+
+*位置*: AOI-spec-0.6.md L576（§6.1）と L601（§6.4 cap 行）
+
+§6.1 が「§6.4's cap row and its rank band boundaries row name this section for them, the second having named the ordering rule for a constraint the ordering rule does not cover」と、両行が2規則ともこの節に宛てていると主張する。しかし cap 行が §6.1 に宛てているのは順序回復だけで（「what restores the ordering when a revision breaks it, are §6.1's」）、帯所属が破れたときの分岐を宛てていない。cap 行の (iv) は帯所属を登録しているので、§0.4 の生成子 (c)（独立に登録された値と他節が定める帯との制約）により cap 行も帯所属について (iii) を負う。
+
+**処方**: cap 行に「(iii) 帯所属が破れたときの再登録は §6.1 の cap-placement rule」を追加するか、§6.1 の主張を「rank band boundaries 行が両規則を名指す」に弱める。
+
+**O1S2-10（important）Rank band boundaries（90 / 80 / 70 / 60 / 40）**
+
+*位置*: AOI-spec-0.6.md L602（§6.4 rank band boundaries 行）、L576（§6.1）、L847（§8.1）
+
+「どちらの制約も破らないが表が壊れる」改訂が存在する。rank band 行は5値を登録するだけで、境界の単調性・[0,100] の被覆・帯の個数と名称を制約していない。例: 90/80/**85**/60/40 に改訂すると、cap 順序も cap の帯所属も破れず §8.1 の Closed-loop 到達性も破れないが、Operable [80,85) と Context-fed [85,80) が重なり／逆転して §8.1 の表が意味を失う。Assisted 帯そのものを削除・改名する改訂も同様で、§6.1 の「Where the revision leaves the band itself empty」は帯の不在を覆わない。
+
+**処方**: rank band boundaries 行の (iv) に単調性（90 > 80 > 70 > 60 > 40）と被覆、および帯の個数と名称が §8.1 の表と一対一であることを登録時検査として書き、破れたときの分岐の持ち主を指定する。
+
+**O1S2-11（important）core ゲート母集団に残るセルの一覧**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）、L185（§2.2）、L335（§4.3）
+
+残るセルの一覧「the Generation cells, the Comprehension cells, whose starting tree carries no answer, and the trap cells」も本文から導けない。(a) §2.2 は core_passed_any を「false for a Generation task **whose feature is absent from the scaffold**」と限定付きでしか否定していない。(b) trap セルについては §6.1 自身が「The trap cells that are in the population run against a **working tree**」と書いており、動いている木が3本の core assertion を1本も通さない保証がない。trap セルが除外されれば母集団は Generation 3 + Comprehension 2 の5セルになり、Comprehension の重みが 2/5 = 0.4 に跳ね上がる。
+
+**処方**: 型ごとの core_passed_any の値を §2.2 か §4.5-c で規則として固定する（Generation・Comprehension・Trap は false、Repair・Migration・Modification は true）か、除外集合を版ごとに算出して公表する扱いに改める。
+
+**O1S2-12（important）core ゲート除外集合の凍結と公表**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）、L875（§9-4）、L813（§7.5 gate evidence 行）
+
+§6.1 は「The exclusion is a property of the published starting repositories and is therefore version-uniform and checkable before any run」と書くだけで、除外集合の凍結先も公表先も指定していない。§9-4 は「**This clause is the only list of what is frozen**」と宣言し「the set of (view, cell) pairs excluded by the non-degeneracy test of §7.1」を挙げるのに、同型の core ゲート除外集合を挙げていない。§7.5 の gate evidence 行は母集団内セルのシェアしか公表しないので、どのセルが除外されたかは読者から見えない。
+
+**処方**: §9-4 の凍結リストに core ゲート除外セル集合を加え、§7.5 の gate evidence 行に除外セルの一覧（および除外根拠となった core_passed_any の値）を公表項目として登録する。
+
+**O1S2-13（important）除外の根拠（非退化論証の援用）**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）、L691（§7.1）
+
+§6.1 は除外を「the cell contributes a failing share of **nearly zero** by construction and carries nominal weight without measuring anything, which is the argument §7.1 makes for a view that cannot vary」と正当化するが、§7.1 の構造的除外は「**Structural** exclusion is settled now, from the task definition, wherever the constant is **provable**」であり、定数が証明可能な場合に限られる。nearly zero は証明可能な定数ではないので、援用した基準を自ら満たしていない。§7.1 の経験的層（d_min と d_near の連言、Stage 4 で一度だけ決定）にも当てはめられていない。
+
+**処方**: 除外を §7.1 のどちらの層に対応させるかを決め、構造的層に置くなら「開始リポジトリが通す assertion を run が壊しえない」ことを証明するか、経験的層に置くならパイロットで測る量と閾値を §6.4 に登録する。
+
+**O1S2-14（important）発火不能となる n_lev の列挙**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）
+
+発火不能の列挙が全数でない。§6.1 は n_lev = 1 だけを挙げるが、§5.3 の s_min floor / m = 0 分岐で trap 行が走らない場合（n_lev = 0）、除外前の母集団は 11 セル、可動セルは Generation 3 + Comprehension 2 の5セルで最大シェアは 5/11 ≈ 0.4545 となり、境界上ですらなく余裕をもって発火不能である。§6.1 は「at every configuration」と書きながらこの構成を挙げていない。
+
+**処方**: n_lev = 0 と n_lev = 1 の両方を挙げ、n_lev ≥ 2 では 7/13 ≈ 0.538 > 0.5 で発火しうることまで書いて列挙を全数にする。
+
+**O1S2-15（important）閾値 g_fire = 0.5 が可動9セルに対して要求する割合**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）
+
+「those six hold it at or below 9/15 at a full trap row and **the threshold reads a majority of the nine that can move**」が算術的に誤り。セル重み一様で除外前母集団15セル、可動9セルのとき、シェアが 0.5 を超えるには失敗重みが 7.5/15 を超える必要があり、可動9セルのうち 7.5 セル分すなわち約 5/6（83.3%）が全失敗しなければならない。多数決（5/9 → シェア 0.333）では届かない。
+
+**処方**: 「a majority of the nine」を「five-sixths of the nine（9セル中 7.5 セル分超）」に訂正する。
+
+**O1S2-16（important）n_lev = 1 が「commonest trap-row width」であるという前提**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）、L316（§4.1）
+
+「it is registered because without it the gate is **provably unfirable at the commonest trap-row width**」が §4.1 と矛盾する。§4.1 の選択規則は「lexicographically best on (1) **the number of distinct levels covered**」で distinct level 数を最大化するので、n_lev は最大化される方向に決まり、n_lev = 1 は最も稀な幅に近い。§6.1 の別の箇所も「a full row takes four distinct levels」＝満行でないことが常態、としか言っておらず、n_lev = 1 が最頻であるとは述べていない。
+
+**処方**: 「at the commonest trap-row width」を「at n_lev ≤ 1, which §5.3's branches and a one-level silent set both produce」に置き換え、頻度の主張を外す。
+
+**O1S2-17（important）Comprehension 2セルのシェア**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）
+
+「**The two Comprehension cells cannot carry the cell-weighted share past g_fire between them**」が除外前の重み（2/15 = 0.133）で書かれたまま再導出されていない。除外後の core ゲート母集団は Generation 3 + Comprehension 2 + trap n_lev なので、満行で 2/9 = 0.222、n_lev = 1 で 2/6 = 0.333、trap 行が走らなければ 2/5 = 0.4 になる。さらに §5.2-I の catalog acceptance か §4.5-c の not used 分岐で Generation セルが1つ落ちれば 2/4 = 0.5（厳密不等号で辛うじて不発火）、2つ落ちれば 2/3 > 0.5 で発火し、「未回答の Comprehension だけで cap_core」という §6.1 が排除したはずの状態になる。
+
+**処方**: 除外後の母集団でこの主張を再導出し、成り立つ最小母集団サイズを明記する。成り立たない構成があるなら、Comprehension セルを core ゲート母集団から外すか、当該構成を分岐として登録する。
+
+**O1S2-18（important）core ゲート母集団に占める trap セルの割合と比較可能性**
+
+*位置*: AOI-spec-0.6.md L824（§7.6 gate バレット）、L561（§6.1）
+
+§7.6 の gate バレットが除外前の母集団で書かれたままである。「A gate is evaluated over the C2 runs of a cell-weighted population (§6.1) whose membership differs by framework: the trap row contributes n_lev cells and none at all under §5.3's branches」。除外後、枠組固有の trap セルは core ゲート母集団の 4/9 = 44%（除外前は 4/15 = 27%）を占め、比較可能性例外は大きく悪化する。また両ゲートの母集団が別物（boot は13セル、core は9セル）になったのに「A gate」と単数で扱っている。§6.1 は「§7.6's gate entry records it」と宛てているが、記録されていない。
+
+**処方**: §7.6 の gate バレットをゲートごとに分け、core ゲートの母集団が Generation・Comprehension・trap に絞られたこと、その結果 trap 行の占める割合が満行で 4/9 に上がることを記す。
+
+**O1S2-19（important）第5事由の per-gate 性**
+
+*位置*: AOI-spec-0.6.md L557（§6.1）
+
+「**The fifth is a cell whose starting repositories already pass a core assertion**, which leaves the core gate's population by the paragraph above and stays in the boot gate's — **the one case of the five that is per-gate rather than per-cell**」が偽。第1事由「The Comprehension cells leave the boot gate's population」も per-gate であり（L570「those runs leave the boot gate's population」/「They stay in the core gate's population」）、boot ゲートだけを離れて core ゲートには残る。per-gate の事由は少なくとも2件ある。
+
+**処方**: 「the one case of the five that is per-gate」を「the second of the two per-gate cases, the other being the Comprehension cells' departure from the boot gate」に訂正する。
+
+**O1S2-20（important）枠組ごとに判定が食い違う場合の扱い**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）、L557（§6.1）
+
+「where the frameworks' editions of a task disagree about it, **the cell stays in the population, which is the conservative direction for a gate**」の方向づけが §6.1 自身の別の論証と衝突する。失敗シェアが構成上ほぼ 0 のセルを母集団に残すことは分母を膨らませてゲートを発火しにくくする操作であり、§6.1 は同じ節で「a gate would become harder to fire the more cells a framework had removed from it — **which is the opposite of what a catastrophe cap is for**」と、発火しにくくなることを排除すべき失敗として書いている。除外を新設した動機（希釈による発火不能）を、食い違い時にそのまま再導入している。
+
+**処方**: 食い違い時の扱いを、希釈を避ける側（当該セルを除外する）か、または枠組ごとに母集団を分ける扱いのいずれかに決め、「conservative」がどちらの方向を指すかを §6.1 内で一貫させる。
+
+**O1S2-21（important）§8.1 分岐の再登録範囲と §6.1 帯所属規則との相互作用**
+
+*位置*: AOI-spec-0.6.md L847（§8.1）、L576（§6.1）
+
+再登録に下限がない。「the boundary is re-registered **at or below** that composite's attainable maximum」だけなので、最上位境界を 45 に再登録することも文言上許され、cap_core = 50 が Closed-loop 帯に入って cap 行の (iv)「both fall below the floor of Supervised」を破る。さらに §8.1 の境界再登録は §6.1 の帯所属規則の前件（境界への改訂）を再び満たすので、2つの分岐が互いを発火させうるが、適用順序も停止条件も登録されていない。
+
+**処方**: 再登録の下限を「直下の帯の境界より上」と書き、§8.1 の再登録の結果に §6.1 の帯所属規則を一度だけ当てて終わる、という適用順序を §6.1 か §8.1 のどちらかに登録する。
+
+**O1S2-22（important）「Every band is attainable」と空帯公表**
+
+*位置*: AOI-spec-0.6.md L839 と L847（§8.1）
+
+§8.1 冒頭の「**Every band is attainable**」および「A rank table whose Closed-loop band no framework could enter would be a claim the index cannot honor」と、新設分岐の「**reports the band as empty for that composite** rather than publishing a table whose top row nothing can reach」が正面から矛盾する。分岐が発火した版は、到達不能な帯を持つ表を公表することになる。
+
+**処方**: 冒頭を「Every band is attainable at the registered boundaries」に限定し、分岐が発火した版では版スタンプに空帯を記録すること、その版では「Every band is attainable」が成り立たないことを明記する。
+
+**O1S2-23（important）版レベルの gate 所見の宛先**
+
+*位置*: AOI-spec-0.6.md L813（§7.5 gate evidence 行）、L576（§6.1）
+
+§6.1 の新規則が「The move, or the record, is published in **§7.5's gate evidence row**」と第3の宛先を作ったのに、宛先行が追随していない。gate evidence 行は「**Two version-level gate findings land here as well and had no destination anywhere**: the record §6.1 makes when a revision breaks the cap ordering and no value in the permitted range restores it, and the finding §6.4's g_fire row makes ...」と2件で数え切っている。帯所属が破れて帯が空で再登録できない場合の breach 記録も、再登録が行われた場合の move も、この行の列挙に無い。
+
+**処方**: gate evidence 行の「Two」を「Three」に改め、帯所属規則の再登録（move）と再登録不能時の breach を列挙に加える。
+
+**O1S2-24（minor）rank band boundaries 行の (iv) の「non-empty」**
+
+*位置*: AOI-spec-0.6.md L602（§6.4 rank band boundaries 行）、L847（§8.1）
+
+(iv) が「what the boundaries have to satisfy is ... that the **Closed-loop band is non-empty**, which §8.1 establishes for each composite separately」と書くが、§8.1 が扱うのは非空性ではなく到達可能性（unreachable）である。区間 [90,100] は境界が逆転しない限り常に非空なので、(iv) が登録している条件は実際の制約と別物であり、常に真の条件を登録時検査として掲げていることになる。
+
+**処方**: (iv) の「non-empty」を「reachable by that composite（その composite の到達最大値が最上位境界以上であること）」に置き換える。
+
+**O1S2-25（minor）帯幅の設計根拠（10点幅）**
+
+*位置*: AOI-spec-0.6.md L602（§6.4 rank band boundaries 行 (ii)）、L847（§8.1）
+
+(ii) は5値の根拠を「ten-point bands across the range in which a composite still separates operating regimes, widening to twenty below 60」と登録しているが、§8.1 の分岐が最上位境界を 99.5 に再登録すると Closed-loop は 0.5 点幅、Operable は 19.5 点幅になり、(ii) の設計根拠が成り立たなくなる。分岐は (ii) への差し戻しを求めていない。
+
+**処方**: §8.1 の分岐に「再登録後は rank band boundaries 行の (ii) を書き直す」を付け、10点幅が保てない場合の扱い（全境界の再設計か breach 記録か）を決める。
+
+**O1S2-26（minor）core_passed_any の量化単位**
+
+*位置*: AOI-spec-0.6.md L561（§6.1）、L185（§2.2）、L358（§4.5-c）
+
+§6.1 は除外条件を「**every framework's edition of every task** in it」で量化し、その根拠として「the **per-task constant** §2.2 defines and the harness already computes」を引く。しかし §4.5-c は「each task is authored separately for each framework」と書いており、§2.2 が per-task constant と呼ぶ core_passed_any は実際には (task, framework edition) ごとの定数である。定数の単位が §2.2 と §6.1 で食い違う。
+
+**処方**: §2.2 の core_passed_any を「per task and framework edition」の定数と書き直し、§6.1 が引く語をそれに合わせる。
+
+**O1S2-27（minor）g_fire = 0.5 の多数決読み（2つの母集団）**
+
+*位置*: AOI-spec-0.6.md L616（§6.4 g_fire 行）、L561（§6.1）
+
+g_fire 行は単一の値に単一の sizing 論証「**Sizing**: 0.5 puts the threshold at a majority, which is what makes it a catastrophe threshold rather than a difficulty one」を付けているが、除外後は boot ゲート（満行13セル）と core ゲート（満行9セル）で母集団が構造的に異なり、しかも core 側は難しいセル（Generation・Comprehension・trap）だけになる。同じ 0.5 が2つの母集団に対して同じ「多数決」を意味するかは再導出されていない。
+
+**処方**: g_fire 行の sizing を両ゲートについて別々に書き、core ゲートの母集団が絞られたことで 0.5 が版全体の15セルに対して実効 4.5/15 = 30% に相当することを明記する。
+
+**O1S2-28（minor）順序規則の回復上限と帯所属の依存関係**
+
+*位置*: AOI-spec-0.6.md L574 と L576（§6.1）
+
+「**A second constraint on the pair is where each cap falls in the bands, and it takes its own rule for exactly that reason: a revision to a boundary breaks that one and never the ordering**」が2規則を独立と描くが、順序規則の回復は「The raise is bounded above by §8.1's Assisted band, and **the bound is strict because the bands are half-open**」と帯所属に依存している。境界の改訂は順序制約そのものは破らないが、順序規則が使える回復域を動かす（Assisted が狭まれば復元可能な cap_core の範囲も狭まる）。「never the ordering」は制約については真だが規則については偽。
+
+**処方**: 「never the ordering」の後に「though a boundary revision does move the range within which the ordering rule can restore the pair」を付し、境界改訂時に順序規則の回復可能性も再検査することを登録時検査に含める。
+
+#### 43.7.11 new-structure 3（§2.2 の evidential = formatting-only 判定）（O1S3-01〜O1S3-28）
+
+**O1S3-01（blocking）formatting-only（証拠性述語の中心語）**
+
+*位置*: §2.2 L185（述語本体）／§6.4 diff_id 行 L608／§0.4 定義箇所表 L77・L89／§4.4 L350／§7.5 L808
+
+述語の中心語 formatting-only が全文のどこにも定義されていない。§2.2 は「**by at least one change hunk the registered differ does not report as formatting-only (diff_id, §6.4)**」と書くが、(a) diff_id 行が登録するのは「a fixed line differ with rename and move detection, whitespace-sensitive, **at a rename-detection similarity threshold of 50% of the file's lines**」だけで formatting-only 分類器を一切登録していない、(b) §4.4 が定義するのは localization 判定（「contains a change hunk **whose starting-repository side intersects that span**」）であって formatting-only ではない、(c) §0.4 の定義箇所表には formatting-only の行が無く、L77 が §2.1–2.2 に割り当てているのは「the harness build checkpoints, the evidential predicate, and the disjunction」までである。使用は §2.2・§4.4・§7.5 の3節4箇所、定義は0箇所。判断13(b) が「新しい計器を買わずに」閉じたと主張する根拠は、既存計器が持たない出力に依存している。
+
+**処方**: diff_id 行の値欄に formatting-only ハンクの判定規則（例: ハンクの両側を正規化した後にトークン列が一致するか、という機械的規則）を登録値として書き加え、§0.4 の定義箇所表に「formatting-only ハンク | §6.4」の行を追加する。登録できないなら 13(b) を撤回し、§2.2 は tree_hash 述語に戻したうえで飽和経路を別手段で閉じる。
+
+**O1S3-02（blocking）whitespace-sensitive（diff_id の登録属性）と最安飽和経路（空白1文字）**
+
+*位置*: §6.4 diff_id 行 L608 と §2.2 L185
+
+登録済み計器の属性が述語の目的と正面から矛盾する。diff_id は「whitespace-sensitive」として登録されている——空白差分を変更として報告する差分器である。ところが §2.2 は「a single space makes the hashes differ, so on the hash alone the cheapest edit available to an agent manufactures an evidential checkpoint, and the differ this document already registers for §4.4's localization predicate ... decides the question without a new instrument」と書く。whitespace-sensitive な行差分器は空白1文字の編集を「変更行」として報告するだけで、それを formatting-only と分類する機構を持たない。書かれたとおりに実装すれば、閉じたと宣言された最安経路（空白1文字）がそのまま生き残る。
+
+**処方**: diff_id 行に「whitespace-sensitive」と「formatting-only 報告」の両立形を明記する（例: ハンクを報告する側は whitespace-sensitive、分類する側は空白・改行・インデントのみの差分を formatting-only とラベルする、という二段構成を登録値として書く）。両立させないなら §2.2 の閉鎖主張を撤回する。
+
+**O1S3-03（blocking）シップ済みテストファイル経由の無償飽和経路**
+
+*位置*: §2.2 L185（証拠性述語）と L187（6読み取りからの除外述語）
+
+証拠性述語は作業木全体を対象に差分を取るが、同じ §2.2 が「**The shipped test set of each task is therefore excluded from every scored quantity that reads an artifact**: from K's touched-file union, from B's token count, from F's per-artifact population, from T's code version-mixing classifier (§5.2-T), from D's equivalence judgment (§0.3, §5.2-D) and from the scope R4 and R5 are judged over (§5.2-R)」と定めている。したがって agent はシップ済みテストファイルに非 formatting の1行（未使用変数の追加など）を入れるだけで、build を壊さず、6つの採点読み取りのいずれにも1点も払わずに evidential な checkpoint を製造できる。§2.2 が価格として挙げる提出・注入・終了状態のどれも要らない。除外述語が選ぶ母集団とゲートの証拠母集団が食い違っている。
+
+**処方**: 証拠性述語の差分対象から、§2.2 の除外述語 E \ R が選ぶファイル群を外す（agent が払う場所でしか証拠にならないようにする）。あるいは除外述語の対象外にした編集は証拠にならないことを §2.2 に明記する。
+
+**O1S3-04（blocking）最安経路の価格（run 終了 checkpoint 経由）**
+
+*位置*: §2.2 L185
+
+§2.2 は残る経路の価格を「a checkpoint of the first kind costs a submission」から始めて3種すべてを列挙し、第3種については「that one of the third kind is the tree the run actually ended on, which is the honest reading in any case」と書く。しかし run 終了時の木の内容は agent が選べる。run 開始時に新規ファイルを1つ作り（非 formatting ハンク1個）、失敗した編集を終了直前に巻き戻して building な木で run を終えれば、提出0回・注入0回で evidential かつ build_ok の checkpoint が得られる。第3種は「時刻」が harness 側であるだけで「対象」は agent 側であり、「honest reading in any case」は証明すべきことを仮定している。最安経路の価格は0である。
+
+**処方**: 第3種 checkpoint について、内容が agent の選択であることを認めたうえで価格を書き直すか、第3種を証拠から外して第1種・第2種のみを evidential とする（第1種は提出、第2種は注入という実価格を持つ）。
+
+**O1S3-05（blocking）100/(2·n_sub) — 1提出あたりの Steps-to-Green 点数**
+
+*位置*: §2.2 L185 と §6.4 Steps-to-Green knots 行 L640
+
+§2.2 は「one submission moves that view by 100/(2·n_sub) points at the registered knots」と書くが、100/(2·n_sub) は同じ登録行が「the view moves in steps of 100/(2·n_sub) — 5 at the registered values」と定義する**セル中央値の最小分解能**であって、1提出の価格ではない。同じ行は「The knot pair spans n_sub distinct integer counts, so a run-level count resolves to 100/n_sub points — 10 at the registered n_sub」と明記している。飽和経路は全 run で1提出を余分に払う形なので中央値は丸1段動き、視点は 100/n_sub = 10点動く。§2.2 は価格を係数2だけ過小に書いている。
+
+**処方**: §2.2 の当該句を「one submission moves that view by 100/n_sub points at the registered knots（run-level の解像度は §6.4 の knots 行が書く）」に訂正する。
+
+**O1S3-06（blocking）合成への効果「well under a point」**
+
+*位置*: §2.2 L185（w_StG · w_V/100 of that）／§6.4 L650 の w_StG = ½／§7.2 L736 の w_V = 20
+
+§2.2 は「the composite by w_StG · w_V/100 of that, which is well under a point」と結論するが、登録値で再導出すると 0.5 × 20/100 × 10 = **ちょうど 1.0点**である。「well under a point」が成り立つのは前項の誤った 5点を代入したときだけで、主張は誤った中間量に依存している。
+
+**処方**: 「1点弱」ではなく「登録値で 1.0点」と書き、あわせて比の表現（約2桁）を再計算した値（79.5 / 1.0 ≒ 80倍）に置き換える。
+
+**O1S3-07（blocking）価格の母集団（Steps to Green が測られるセル）**
+
+*位置*: §2.2 L185／§4.2 L327／§5.2-V L432／§6.1 L557
+
+§2.2 は残余経路の価格を「a checkpoint of the first kind costs a submission, which Steps to Green counts (§5.2-V)」で担保するが、§4.2 は Steps to Green を Repair 型・C2 の主要測定としてのみ割り当て（「| Repair | V (Steps to Green, error observation rate) | C2 |」）、§5.2-V は「The first two views are supplied by the Repair cells (L2, L3)」と書く。一方ゲートの母集団は §6.1 の「**C2 runs only, weighted by the type × level uniform cell weights of §7.1**」で15セル全部である。Generation・Migration・Comprehension・Modification・trap の各セル（15中13）では提出1回の価格はゼロであり、価格の宣言が母集団の一部にしか当たらない。
+
+**処方**: §2.2 の価格文に「この価格は Repair の L2・L3 セルでのみ発生し、他のセルでは0である」を明記するか、全セルで発生する価格（例: 提出回数そのものを公表診断として全セルで読む）に置き換える。
+
+**O1S3-08（blocking）価格の可達性（緑に到達しない run では0）**
+
+*位置*: §2.2 L185／§5.2-V L428
+
+§5.2-V は「a run with **no green verdict at any index** takes x_cap and is scored 0」と定める。cap_boot が問題になるのは木が build しない枠組であり、その run は緑に到達しないので Steps to Green は既に x_cap である。したがって余分な提出1回の価格は、この経路を使う当の母集団において厳密に0である。§2.2 の「a checkpoint of the first kind costs a submission, which Steps to Green counts」は、価格を払う run と経路を使う run が交わらない。
+
+**処方**: 価格を、緑に到達しない run でも動く量（提出率、あるいは evidential checkpoint 由来のゲート値シェア）に載せ替えるか、経路が無償であることを §2.2 と §13-9 に明記して disclosure として扱う（§42.6 教訓5の基準による）。
+
+**O1S3-09（blocking）run.end.checkpoints[].evidential の意味変更とスキーマ版**
+
+*位置*: §2.1 L162（判定基準）／§2.2 L185
+
+§2.1 は「The schema version advances on structural change, **and a change to what a payload field means counts as one even when the field list is unchanged** — the criterion is whether a consumer written against the old version would read the new traces incorrectly.」と定め、さらに §7.5 が evidential シェアを公表する以上、旧意味で書かれた消費者は同名の量を別物として読む。ところが §2.1 の七件の列挙に evidential の意味変更は入っておらず、「検査したが発火しなかった」旨の記載も無い。§2.1 自身が exec.test の payload について「It is named here because "not in the list" and "checked and found not to fire" are indistinguishable to a reader」と書いて、まさにこの記載義務を課している。
+
+**処方**: §2.1 に八件目として evidential の意味変更を追加してスキーマ版を上げるか、exec.test の前例に倣って「基準に照らして検査したが発火しない」理由（例: 版が未実装で公表済みトレースが存在しない）を本文に明記する。監査記録に書いただけでは §2.1 の要求を満たさない。
+
+**O1S3-10（blocking）§13-9 が保持する旧述語と「priced」**
+
+*位置*: §13-9 L937
+
+§13-9 は「the gates read the *evidential* checkpoints (§2.2), **a checkpoint being evidential where the tree differs from the one the run started from**, and no mechanical rule separates a trivial edit from work」と、13(b) 以前の述語を逐語で述べたままである。さらに同文は「Each of the three costs something already priced (a submission in Steps to Green, an injection in R and A, or the run's own end state), **which is why the route is priced rather than closed**」と書き、§2.2 の「**The route is bounded rather than closed, and what is left of it is stated in points rather than called "priced"**」と正面から矛盾する。同一経路について2節が別の述語と別の性格づけを持っている。
+
+**処方**: §13-9 の述語復唱を削除して §2.2 を名指す形にし、「priced」を「bounded、価格は §2.2 が点数で書く」に置き換える。
+
+**O1S3-11（blocking）§6.1 の中心主張（提出時刻からの独立性）**
+
+*位置*: §6.1 L557
+
+§6.1 は「**Restricting both predicates to the checkpoints whose object the run produced (§2.2) is what makes "did any tree of this run build" independent of when the agent chose to submit**」と書くが、13(b) の制限は checkpoint の**対象の内容**に対する制限であって**時刻**に対する制限ではない。非 formatting のハンク1個を入れた木を run の最初に提出すれば、そのあと何をしても cap_boot は届かない。制限が上げたのは「編集0」から「非 formatting ハンク1個」までの敷居であり、時刻依存性は残っている。回M・回N が撃った同じ主張が3度目も過大なまま立っている。
+
+**処方**: 当該文を「提出時刻からの独立性」ではなく「開始木そのものの提出を証拠から外す」に弱め、残る時刻依存性を §2.2 の残余経路と同じ場所で記録する。
+
+**O1S3-12（important）diff_id 行の行名（消費者1件のまま）**
+
+*位置*: §6.4 diff_id 行 L608 の行名
+
+行名が「diff_id (the differ that decides §4.4's localization predicate)」のままで、同じ行の規則欄が「**Two predicates read this instrument and the second was added after this row was written**」と自ら否定している。行名は §35.7-2 以降この文書が宛先照合に使う鍵であり、行名が消費者を1件しか名乗らないことは、§7.5 の行名ドリフト（§42.5-1）と同型の欠陥である。
+
+**処方**: 行名を「diff_id (the differ §4.4's localization predicate and §2.2's evidential test both read)」に改める。
+
+**O1S3-13（important）diff_id 値欄の帰結宣言**
+
+*位置*: §6.4 diff_id 行 L608 値欄
+
+値欄は「the threshold decides which side of §4.4's localization predicate a renamed and edited file falls on, **and therefore moves V's error observation rate, a scored view of V** (its weight is the view-weights row's)」で閉じており、閾値が両ゲートを動かすことを書いていない。純粋な rename が閾値の下に落ちれば削除＋追加のハンクになり非 formatting のハンクが生じる——つまり閾値は evidential 判定を動かし、V の1視点ではなく合成そのものの cap を動かす。帰結の大きさが逆転しているのに値欄は小さい方だけを掲げている。
+
+**処方**: 値欄に「and, through §2.2's evidential test, which checkpoints both gate disjunctions run over (§6.1)」を追加する。
+
+**O1S3-14（important）diff_id (iv) の到達可能性論証**
+
+*位置*: §6.4 diff_id 行 L608 の (iv)
+
+(iv) は「The rename-detection similarity is reachable from both sides at any allocation — an edit rewriting more of a renamed file than it leaves crosses it, and the file is then read as a deletion and an addition, **which localizes every injection in it rather than following the span**; an edit rewriting less does not, and the span is followed — so nothing can put the threshold out of reach」と、§4.4 の側だけで両側到達性を論じている。第2消費者（evidential）の側で閾値の両側が意味を持つかは示されていない。§42 判断2 の判別基準は「登録内容が満たされない／解決しない状態が生じうるか」であり、その検査は消費者ごとに走らせる必要がある。
+
+**処方**: (iv) に evidential 側の両側到達性（閾値上下で checkpoint の evidential 判定が変わる具体例）を1文で足す。
+
+**O1S3-15（important）diff_id 行の §7.6 逆参照**
+
+*位置*: §6.4 diff_id 行 L608 末尾／§7.6 L830
+
+行は「What the row fixes beyond that is that two versions agreeing in **this row** localize the same edits, **which §7.6 conditions the cross-version comparability of the error observation rate on**」と、条件づけられる量を error observation rate のみと書く。§7.6 側は §42 の反映後「**and so are both gates, on the same row**」を持つ。行→§7.6 の逆参照が片側だけ更新されている。
+
+**処方**: 行末を「…the cross-version comparability of the error observation rate **and of both gates** on」に直す。
+
+**O1S3-16（important）§0.4 registry-value list の diff_id 項**
+
+*位置*: §0.4 L72（registry-value list）
+
+「*Moved by a change to a §6.4 registry value* — **the registry-value list**」の全項目に diff_id の項が存在しない。T_max・e_cap・n_sub・N_idle・M_eq・s_base・F_max・s_trap 等は消費先つきで載っているのに、rename-detection 閾値という数値を登録し、いま §4.4 と §2.2 の二つの述語を動かす行だけが載っていない。§42 は同じ形の欠落（N46: M_eq の第4消費者）を今回追加しており、diff_id は同じ検査を通っていない。
+
+**処方**: registry-value list に「**diff_id** moves §4.4's localization predicate and, through §2.2's evidential test, the checkpoint set both gate disjunctions of §6.1 run over, and §7.6's cross-version condition on the error observation rate and both gates」を追加する。
+
+**O1S3-17（important）§0.4 の (iii) 沈黙論証（diff_id）**
+
+*位置*: §0.4 L60
+
+沈黙の根拠が「diff_id registers a numeric threshold and no state arises in which it is unmet, the rename-detection similarity being a boundary that *partitions* edits — **§4.4 defines the localization verdict on both sides of it**, no check in this table is run against it, and no other registered value stands in a constraint with it」と、第1消費者だけを挙げている。第2消費者が付いた以上、沈黙は「§2.2 の evidential 判定も閾値の両側に処分を定義している」ことを併せて示さなければ再現しない（§42.6 教訓3 の「判別基準・境界・全対象への適用結果の3つを同時に」に照らして、適用結果が1消費者ぶんしか書かれていない）。
+
+**処方**: L60 の当該文に「§2.2 defines the evidential verdict on both sides of it as well」を足す。
+
+**O1S3-18（important）§7.6 across-versions の列挙数**
+
+*位置*: §7.6 L830
+
+バレットは「**Four of the views listed rest on a registered value as well as on a definition, a fifth quantity outside the list rests on one in the same way**」という閉じた計数で始まるのに、同じバレットが後段で「**and so are both gates, on the same row**」を追加している。ゲートは冒頭の「absolutely defined primary views (Steps to Green, error observation rate, regression rate, τ₅₀ ..., D_conv)」のいずれでもなく、「fifth quantity outside the list」（K）でもない。§37.8-3 の「列挙は全数であること」に反する。
+
+**処方**: 冒頭の計数を「Four of the views listed, and three further quantities outside the list（K・両ゲート・6読み取り）」の形に改めるか、ゲートを独立の節に切り出す。
+
+**O1S3-19（important）§6.1 による §2.2 残余の要約**
+
+*位置*: §6.1 L557
+
+「what it leaves is a trivially edited tree, **which §2.2 prices rather than closes** and §13-9 records」と書くが、(a) §2.2 は「prices」を明示的に撤回している（「stated in points rather than called "priced"」）、(b) §2.2 の残余は「a tree the run edited trivially **but not only formatting**」であって「trivially edited tree」より狭い。宛先節の言葉と、それを要約する節の言葉が2点で食い違う。
+
+**処方**: 「which §2.2 bounds rather than closes — a tree edited trivially but not only formatting — and states the price of in points」に直す。
+
+**O1S3-20（important）§7.5 の formatting-only シェアを根拠に使う主張**
+
+*位置*: §2.2 L185／§7.5 L808
+
+§2.2 は「the differ ... — **and whose formatting-only hunks §7.5 already publishes a share of** — decides the question without a new instrument or a content judgment」と、既存公表を根拠に新計器不要を主張する。しかし §7.5 が公表するのは「the share of **localizing hunks** that are **formatting-only** under the registered differ (diff_id, §6.4)」で、母集団は Repair セルの scored submissions の localizing ハンクに限られる。checkpoint（非提出を含む）でも、Repair 以外のセルでもない。既存公表は新述語について何も言っていない。
+
+**処方**: 根拠文から §7.5 の参照を外すか、§7.5 に「evidential 判定で formatting-only と分類されたハンクのシェア」を新たな公表項目として登録する（後者は §6.1 のゲート証拠行が自然な宛先）。
+
+**O1S3-21（important）evidential の再導出可能性**
+
+*位置*: §2.2 L183・L185／§2.4 L207／§7.6 L830
+
+§2.2 の `run.end` 行は「The list is carried whole, unevidential entries included, **so both gates are re-derivable from the trace (§2.4)** rather than asserted by the harness」と書くが、checkpoint の payload は `{kind, build_ok, core_passed_any, evidential}` だけで木も tree_hash もハンクも持たず、§2.4 が公表する成果物は「the artifacts they bind by `tree_hash`」＝提出時のスナップショットだけである。したがって `evidential` 自体は harness の主張であり、第三者は再導出できない。13(b) は判定を「ハッシュ比較」から「差分器の出力」に移したので、再導出に必要なデータ量が増えたのに公表側は変わっていない。§7.6 が新設した「両ゲートは diff_id 行の一致を要する」という条件も、突き合わせる出力が公表されていない以上検査できない。
+
+**処方**: checkpoint に木の識別子（tree_hash）を持たせて §10-3 の保存対象に含めるか、evidential を harness の宣言として扱うことを明記して §2.2 の再導出主張の射程を gates に限定する旨を書く。
+
+**O1S3-22（important）回避される費用の見積り（上界と下界の混在）**
+
+*位置*: §2.2 L185／§7.6 L824
+
+§2.2 は「the cap the checkpoint puts out of reach is cap_boot, **the whole distance from a composite down to §8.1's Non-operable band**」と回避額を最大値で書き、価格側は中央値の最小分解能（最小値）で書いたうえで「a ratio of about two orders of magnitude」と比を主張する。§7.6 のゲート項はまさにこの誤りを訂正済みで、「the movement is the uncapped value less that cap — **an upper bound rather than the lower one this bullet used to assert**」と書いている。§2.2 は §7.6 が撤回した読み方を再導入している。
+
+**処方**: 回避額を「the uncapped composite less cap_boot、上界であって下界ではない」と書き、価格側も全 run が払う場合の実額（1.0点）に揃えたうえで比を書き直す。
+
+**O1S3-23（important）§0.2-3（内容判断には適合試験）の非対称適用**
+
+*位置*: §2.2 L185
+
+§2.2 は残る経路について「deciding that such an edit is too small to count is a content judgment, and **§0.2-3 would require a conformance test for one**」と書いて内容判断を拒む一方、同じ段落で採用した formatting-only 分類そのものが内容判断であり（「この差分は整形のみか」）、その適合試験はどこにも登録されていない。同一段落内で同じ基準が片方にだけ適用されている。
+
+**処方**: formatting-only 分類の適合試験（既知の整形のみ編集・非整形の些細編集の各サンプルに対する差分器の分類一致率）を §5.2-I の適合試験と同じ形で登録するか、13(b) を計器登録の追加として扱い「新しい計器を買わない」という主張を撤回する。
+
+**O1S3-24（important）evidential 側 formatting-only 判定の公表**
+
+*位置*: §6.1 L572／§7.5 gate evidence 行 L813
+
+ゲート証拠行が公表するのは「the distribution of harness build checkpoints per run, **the share of them that were evidential**, the share of runs whose gate value was decided at a checkpoint other than a submission ... and **the share whose gate value came from the starting-tree verdict**」の3量で、「formatting-only と分類されたために evidential にならなかった checkpoint のシェア」は含まれない。13(b) が新設した分類が実際にどれだけ効いたかを読者が測れないので、飽和経路が閉じたか否かは公表データから検証できない。§4.4 側では同種の量が公表されているのと非対称である。
+
+**処方**: ゲート証拠行に「非 evidential の checkpoint のうち、差分が formatting-only のみだったもののシェア」を第4の証拠シェアとして追加し、§6.1 が宣言する。
+
+**O1S3-25（minor）「Non-operable band までの距離」という単位**
+
+*位置*: §2.2 L185
+
+「the whole distance from a composite down to §8.1's Non-operable band」は、点（cap_boot = 20）と区間（Non-operable 帯）の距離を取っており単位が合わない。cap が置き換えるのは合成値であって帯の境界ではない。
+
+**処方**: 「the whole distance from a composite down to cap_boot, which lies inside §8.1's Non-operable band」に直す。
+
+**O1S3-26（minor）§2.2 内に残る「priced」**
+
+*位置*: §2.2 L193
+
+「priced」を撤回した節自身が同じ節の後段で「it is **priced** there rather than left to a type whose only other scored reading is K's context side」「Non-submission is not thereby **unpriced** — it is **priced** in the four proportional charges just listed」と3回使っている。後者は4つの比例賦課を名指しているので価格の所在はあるが、前者（Comprehension の未提出）は価格を点数で書いていない。§42.6 教訓5 の基準（「価格と回避される費用を同じ単位で並べて書く」）が同一節内で未適用のまま残る。
+
+**処方**: L193 の1件目を「measured there」等に置き換えるか、§13-9 と併せて次バッチで点数化する対象として本文に明記する。
+
+**O1S3-27（minor）合成効果の式に登録値が現れない**
+
+*位置*: §2.2 L185
+
+「the composite by **w_StG · w_V/100** of that, which is well under a point」は記号のままで、読者は §6.4 の view-weights 行（w_StG = ½）と axis weights（w_V = 20）を2箇所から引いてこないと「well under a point」を検算できない。§42.6 教訓5 は「価格と回避される費用を**同じ単位で並べて書く**」を要求しており、単位を揃えた数値が本文に無い限り主張は検証不能である。
+
+**処方**: 「= 1.0 point at the registered weights」を括弧で添える（§0.4 の値再記禁止に触れないよう、算出結果であって登録値の再記ではない旨を明示する）。
+
+**O1S3-28（minor）n_sub 上限との相互作用（価格の不連続）**
+
+*位置*: §2.2 L185／§6.4 n_sub 行 L649
+
+§2.2 は「Submissions are capped at n_sub per run (registry §6.4), **and the harness ends the run when the cap is reached**」と定めるので、証拠製造のための提出1回は n_sub の枠を1つ食う。ちょうど n_sub 回を要する run ではその1回で緑が届かなくなり、価格は 100/n_sub 点ではなく視点まるごと（x_cap、0点）になる。§2.2 の価格文はこの不連続に触れていない。
+
+**処方**: 価格文に「a run that would have needed all n_sub submissions pays the whole view instead」を注記として足す。
+
+#### 43.7.12 new-structure 4（§2.3 の右打ち切り fallback と4項の解決順序）（O1S4-01〜O1S4-25）
+
+**O1S4-01（blocking）N_stall（対制約の切り下げ再検査）**
+
+*位置*: §2.3 L201（切り下げ規則）／§2.3 L199（第3分岐）
+
+切り下げ後の再検査が落ちたときの分岐が存在しない。§2.3 は「**N_stall is lowered to n_sub − 1 and re-checked against the criterion**, which is available in that direction because the criterion can lower a value and cannot raise one.」と書くが、判定規則は「1…n_sub−1 のうち、無介助で緑に達した run の 10% 以下しか中断しない最小値」であり、強制された n_sub−1 がその最小値より小さければ規則を満たさない。入力例: パイロットが n_sub = 2 を返す（n_sub 行自身が「A pilot in which most unaided greens arrive at the first submission」でこの形を構成している）→ N_stall は 1 に切り下げられる → N_stall = 1 は「毎 run の最初の非縮小提出でラダーが発火する」状態で、まさに §2.3 の第3分岐が退化として名指す「a ladder firing on the first non-shrinking submission of every run」。第3分岐は k = 0 のときしか発火しないので、k > 0 のこの経路は誰も捕まえない。順序は停止するが、停止先が登録済みの退化状態である。
+
+**処方**: 切り下げ再検査が判定規則を満たさない場合の分岐を §2.3 に新設する（登録値を据え置き、§7.5 の agent steps 行に「対制約により再導出せず」を記録する形が既存4分岐と同形）。あわせて N_stall にも下限（最小 2、または「第3分岐が退化と呼ぶ値を返さないこと」）を登録する。
+
+**O1S4-02（blocking）N_stall / N_idle の (iii) 委譲先**
+
+*位置*: §6.4 N_stall 行 L611／§6.4 N_idle 行 L612 対 §2.3 L199
+
+両行が §2.3 から撤回された分岐を今も名指している。N_stall 行「the trigger it feeds, and **the branch that fires when no value satisfies the rule below**, are §2.3's」、N_idle 行「the trigger it feeds, the confound its unit carries, and **the branch that fires when no value satisfies the rule below** are §2.3's」。ところが §2.3 は「**The earlier form fired the first branch on "no value below n_sub satisfies it" and the second on "no value below run_limit's ceiling satisfies it", and the censoring above makes both unreachable**」と書き、さらに空母集団分岐について「it is not caught by either branch above, since there every value satisfies the rule rather than none」と明示して「none satisfies」型の分岐が §2.3 に無いことを自ら述べている。§0.4 の (iii) 形式（分岐を節で名指す）が指す先が存在しない。
+
+**処方**: 両行の (iii) を実在する分岐に張り替える——「観測された発火シェアが登録中断シェアを超えたときの binding 記録と注記分岐、および空母集団分岐は §2.3 のもの」と書き換える。
+
+**O1S4-03（blocking）N_idle ↔ run_limit の循環**
+
+*位置*: §6.4 N_idle 行 L612 対 §2.3 L201
+
+N_idle 行が「**The two rows are sized against each other and moving either re-opens the other.**」と相互再開を今も断言している。これは §2.3 が循環を切ったとする「the cycle is cut by resolving N_idle against the ceiling as registered and re-deriving the ceiling afterwards」と正面から矛盾する。行の記述を真とすれば、順序の最終項（run_limit 再導出）が第3項（N_idle）を再開し、4項の解決順序は停止しない。
+
+**処方**: N_idle 行の当該文を「両行は互いに対してサイジングされるが、解決時の依存は §2.3 の順序により一方向である（N_idle は登録天井に対して解決し、run_limit はその後に再導出される）」に改める。
+
+**O1S4-04（blocking）N_idle の注記分岐が読む上界の値**
+
+*位置*: §2.3 L199 対 §6.4 run_limit 行 L648／N_idle 行 L612
+
+分岐の門「for N_idle, where it is already the largest value at which the ladder-paced bound run_limit's (iv) derives stays inside that row's tool-call ceiling」が二通りに読め、値が 45 と 30 に割れる。run_limit の (iv) は「The bound is therefore (n_sub + 3) × N_idle invocations of any kind plus the n_sub submissions themselves, **about 400 tool calls at the registered values**」（13×30+10 = 400）で、天井は 600。字義どおり「≤ 600」なら最大 N_idle = ⌊(600−10)/13⌋ = 45。しかし同じ (iv) は「600 covers the ladder-paced shape by half again, and that margin is what both the unbounded runs and the post-exhaustion stretch are given」と 1.5倍の余裕を登録済みの制約として掲げており、N_idle = 45 ではその余裕（枯渇後区間・C0/C1・Comprehension run 用）がゼロになる。余裕を保つ読み（bound ≤ 400）なら最大 N_idle = ⌊(600/1.5−10)/13⌋ = 30 で登録値そのもの、すなわち注記が常時発火する体制になる。どちらを採るかで注記の到達性が反転する。回N の「拘束する上界は600ではない」は形の上でしか閉じていない（数値がどこにも書かれていない）。
+
+**処方**: §2.3 の門を「run_limit の (iv) が導出する ladder-paced bound が、同行が登録する余裕率（現行1.5倍）を保ったまま収まる最大値」と書き、N_idle 行の (iv) にその最大値の算術（現行値で 30）を書き出す。
+
+**O1S4-05（blocking）各トリガの発火シェア（fallback が読む信号）**
+
+*位置*: §2.3 L199／§2.2 `hint.given` 行 L182／§7.5 agent steps 行 L793
+
+fallback が読む信号がトレース・スキーマから同定できない。§2.3 は「**What the pilot does observe is the other side of it — the share of runs each trigger actually fired on — and that is what these branches read.**」と書き、§7.5 は「**(3)** for each of the two triggers, **the share of runs it fired on**」を公表義務にするが、§2.2 の `hint.given` のペイロードは「ladder_step, kind」だけで、どちらのトリガが発火したかを載せるフィールドが無い。`kind` は本文のどこにも定義がなく（`inject.seed` と `run.end.checkpoints[]` が別義で同名フィールドを使う）、§2.3 が書く注入順 (1)(2)(3) は `ladder_step` に対応するので `kind` をトリガ識別と読む根拠も無い。加えて検出は「detected when either … or …」という選言で、どちらが選ばれたかの決定規則も再構成規則も登録されていない。
+
+**処方**: `hint.given` のペイロードに trigger 識別子（stall / idle）を追加してその意味を §2.2 に定義するか、少なくとも「直前イベントが `exec.accept` なら stall、それ以外なら idle」といった再構成規則を §2.3 に登録する。スキーマ変更なら §2.1 の版方針に従う。
+
+**O1S4-06（blocking）登録中断シェア 10% と発火シェアの母集団不一致**
+
+*位置*: §2.3 L199 対 §6.4 N_stall 行 L611
+
+新 fallback は観測量を登録閾値と直接比較するが、両者の母集団が構成上互いに素である。閾値側は N_stall 行が「N_stall is the smallest value at which at most **the registered interruption share — 10% …** — of pilot runs that eventually reach green unaided would have been interrupted」と定義する「無介助で緑に達した run」上のシェア。観測側は §2.3 の「Where that share exceeds the registered interruption share, the version records the trigger as **binding**」で、分子分母とも「トリガが発火した run」——すなわち定義上「無介助」ではない run。同じ数値 10% を、それが較正された母集団から発火 run を除外した別の母集団の上で閾値として使い回しており、binding 判定に較正上の意味が無い。
+
+**処方**: 発火シェア用に別の閾値を §6.4 に登録するか（N_stall 行の (i)(ii) に第2の登録値として）、判定を「閾値超過」ではなく「公表して次版の改訂候補にする」開示のみに落とす。
+
+**O1S4-07（blocking）N_stall / N_idle の下限**
+
+*位置*: §2.3 L199（第4分岐）対 §6.4 n_sub 行 L649
+
+下限の欠落。§2.3 は「**A fourth branch is about the value a criterion returns rather than about the population it reads, and it governs n_sub alone**」と書き、下限分岐を n_sub 専用にしている。しかし n_sub 行がその下限を正当化する論証——「**The rule is bounded below, and the bound is registered because the criterion's population is narrower than the cap's reach.** The criterion reads only the runs that reached green unaided, while the cap bounds every run of every condition」——は N_stall と N_idle にそのまま当てはまり、しかも右打ち切りにより母集団が「収束した run」だけに選抜されるぶん両者のほうが強く効く。無介助緑 run が常に緑距離を縮めていれば N_stall = 1 が 0% で判定規則を満たし、規則は最小値を返す。下限が無いので、n_sub のために書かれた防御が、より脆い2つのパラメータには無い。
+
+**処方**: §2.3 の第4分岐の射程を三行すべてに広げ、N_stall・N_idle それぞれの下限（例: N_stall ≥ 2、N_idle は初回提出前の探索に必要な最小歩数）を §6.4 の各行に登録する。
+
+**O1S4-08（blocking）判定規則と fallback の方向衝突**
+
+*位置*: §2.3 L199
+
+同一パスで判定規則と fallback が反対向きの結論を出しうるのに優先関係が無い。§2.3 は判定規則について「the rule can confirm the value or lower it but can never raise it」と書き、fallback について「Where that share exceeds the registered interruption share, the version records the trigger as **binding** and the registered value stands」と書く。発火シェアが 10% を超え（＝発火しすぎ、引き上げたい）、同時に無介助緑 run の分布が判定規則に値の引き下げを命じる場合、片方は「登録値が立つ」、もう片方は「下げる」を返す。どちらが版の値になるかが未登録。
+
+**処方**: §2.3 に優先規則を一文で置く——「binding と記録された版では判定規則による引き下げを行わない」か、その逆かを明示する。
+
+**O1S4-09（blocking）較正注記（early-fire）の定義**
+
+*位置*: §7.6 L830 対 §2.3 L199
+
+§7.6 が撤回済みの判定条件をそのまま抱えている。「§2.3's two calibration annotations change when the ladder fires — the submission-based trigger annotated unreliable leaves it firing on N_idle alone, and **the early-fire annotation records that no value below run_limit's ceiling met the rule** — and both change A's and R's populations」。この「no value below run_limit's ceiling met the rule」は §2.3 が「the censoring above makes both unreachable」として明示的に撤回した旧形そのもの。判断11 が §7.5 から「the two calibration annotations」を消した一方、§7.6 の同語と旧条件は追随していない。
+
+**処方**: §7.6 の当該句を新分岐の語彙——「発火シェアが登録中断シェアを超え、かつ登録値が ladder-paced bound を天井内に収める最大値であるとき」——に置換する。
+
+**O1S4-10（important）N_idle 行の「room to spare」主張**
+
+*位置*: §6.4 N_idle 行 L612
+
+「**the largest number of agent steps a run can spend without being interrupted is the bound run_limit's own (iv) derives from this value, and that bound sits inside run_limit's tool-call ceiling with room to spare**」。この主張は登録値 30（bound 400 / 天井 600）でのみ真で、§2.3 の注記分岐が字義どおり許す上限 45（bound 595）では偽になる。行が主張する性質と、節が門にした最大値が両立しない。
+
+**処方**: 上の門を余裕率つきに直したうえで、行の (iv) に「with room to spare」が成り立つ N_idle の範囲を数値で書く。
+
+**O1S4-11（important）発火シェアの分母**
+
+*位置*: §2.3 L199
+
+「the share of runs each trigger actually fired on」の分母がどこにも書かれていない。候補は (a) パイロット全 run、(b) §2.3 の発火規則がそのトリガを live に残す run（C2/C3 かつ非 Comprehension）、(c) 当該トリガが評価され得た run（N_idle なら初回提出前の区間を持つ run）で、値は大きく変わる。判定規則側の母集団は「the runs §2.3's firing rules leave this trigger live in」と両行が明記しているのに、fallback 側は無指定。
+
+**処方**: §2.3 に「発火シェアは判定規則と同じ母集団——このトリガが live な run——の上で取る」と一文で登録する。
+
+**O1S4-12（important）母集団の相互依存（順序が閉じていない）**
+
+*位置*: §2.3 L201
+
+順序が閉じるのは範囲だけで、母集団は閉じない。§2.3 自身が「**The order fixes each range before the value in it is chosen; it does not by itself keep an already-registered value inside a range that moves, and the constraint that does is registered here with it.**」と書くが、登録された対の制約は N_stall ≤ n_sub − 1 の一つだけ。実際には (a) n_sub の母集団「reaching green unaided」は N_stall と N_idle の関数であり、n_sub は順序の第1項で両者より先に解決される。(b) N_stall の母集団も N_idle の関数（N_idle が下がれば介助される run が増え、無介助緑集合が縮む）だが、N_idle は N_stall の後に解決される。いずれも後段の解決が前段の母集団を変えるのに再検査規則が無い。回N の検査（母集団が値の関数か）は N_stall には当てられたが、n_sub と N_idle の交差依存には当てられていない。
+
+**処方**: §2.3 に「N_idle の解決が確定した後、n_sub と N_stall の母集団を再構成して両者の判定規則を再評価する（値が下がる方向にのみ動く）」という収束ループ、または「母集団は登録値の下で走ったパイロットのものを固定し、同一パス内では更新しない」という凍結規則のいずれかを登録する。
+
+**O1S4-13（important）run_limit の再導出元**
+
+*位置*: §2.3 L201 対 §6.4 run_limit 行 L648
+
+第4項の再導出規則が二重で、優先関係が無い。§2.3 の順序は「then **run_limit re-derived from the resolved N_idle and n_sub**」とし、さらに「which is what §6.4's run_limit row already does at Stage 4 and what its position in this order now says」と行に帰属させる。しかし run_limit 行が実際に登録する再導出は「Stage 4 re-derives all three from the pilot's observed distributions, raising any that truncate runs which were converging.」——観測分布からの、しかも引き上げ専用の規則であって、N_idle と n_sub からの導出ではない。§2.3 の帰属主張は行の本文から裏づけられない。
+
+**処方**: run_limit 行の (ii)/(iv) に「Stage 4 では §2.3 の解決順序の第4項として、解決後の N_idle と n_sub から (iv) の算術で再導出し、観測分布による引き上げはそれを下回らない範囲で適用する」と書き、§2.3 の帰属文をその記述に合わせる。
+
+**O1S4-14（important）(N_idle, run_limit) の対の制約**
+
+*位置*: §2.3 L201
+
+順序が作る「動く範囲」は2つあるのに、登録された対の制約は1つしかない。§2.3 は「N_stall ≤ n_sub − 1 is a constraint on the pair」だけを登録するが、N_idle の範囲は run_limit の天井が動けば同じように動く——そして run_limit は順序の最後で再導出される。再導出された天井が、既に解決済みの N_idle が要求する ladder-paced bound を下回った場合の回復規則（N_idle の切り下げと再検査）が無い。§2.3 が「the constraint that does is registered here with it」と単数で書いていることが、この非対称の徴候である。
+
+**処方**: 「(n_sub + 3)·N_idle + n_sub ≤ run_limit の tool-call 天井（余裕率込み）」を第2の対の制約として §2.3 に登録し、破れたときは N_idle を上界まで切り下げて再検査する規則を N_stall と同形で書く。
+
+**O1S4-15（important）run_limit の §0.4 registry-value list エントリ**
+
+*位置*: §0.4 L72
+
+第4項に昇格した run_limit に、改訂が何を動かすかのエントリが無い。同リストは「**n_sub** moves the Steps-to-Green knots, §7.6's cross-version condition on that view, **N_stall's search range and run_limit's own (iv)** — the row itself names all four and this entry had carried two; **N_idle** moves **run_limit's (iv)**, the two rows being sized against each other, and had no entry at all」と N_stall・N_idle・n_sub の3件を持つが、run_limit の項が無い。判断10 により run_limit の登録天井は N_idle の許容範囲と注記分岐の門を決めるので、run_limit の改訂は N_idle の較正を再開する。また n_sub のエントリは4消費先を数え「the row itself names all four」と全数を主張するが、§2.3 が新たに書いた「N_idle's ceiling argument is written against n_sub」により n_sub は N_idle の許容範囲も動かすので、全数は5である。
+
+**処方**: registry-value list に run_limit のエントリ（「N_idle の許容範囲と §2.3 の注記分岐の門を動かす」）を追加し、n_sub のエントリに N_idle の許容範囲を第5項として加えて「all four」を「all five」に直す。
+
+**O1S4-16（important）§0.4 allocation list における N_stall の帰属**
+
+*位置*: §0.4 L68
+
+同一エントリ内の自己矛盾。除外側の列挙は「pair_holdout, θ_D / θ'_D, M_eq and κ_R move with §4.1, n_app and e_cap with the weights, and **the Steps-to-Green knots and N_stall with n_sub**」と N_stall を allocation list の外に置くが、2文後に「**N_stall and N_idle join it on the same ground and were left off when n_sub was added**」と中に入れる。さらに冒頭の (iv) 列挙は「… T_max **and n_sub**」で終わり、N_stall・N_idle・run_limit を含まないまま、末尾で「a re-allocation re-opens the resolution of all three」と三者の再開を宣言している。列挙と宣言が食い違う。
+
+**処方**: 除外側の列挙から N_stall を外し、冒頭の (iv) 列挙に N_stall・N_idle・run_limit を加える（もしくは末尾の宣言を列挙で置換する）。
+
+**O1S4-17（important）early-fire 注記が母集団を変えるという主張**
+
+*位置*: §7.6 L830
+
+「and **both change A's and R's populations** while leaving N_stall and N_idle at their registered values」は2つの注記のうち1つについてしか成り立たない。unreliable 注記は §2.3 が「the ladder fires on the N_idle trigger alone」と挙動変更を伴わせるので母集団を変えるが、firing early 注記には対応する挙動変更が §2.3 のどこにも書かれていない——シェアを添えて公表するだけの開示である。挙動が変わらない注記が A と R の母集団を変えることはない。
+
+**処方**: 「unreliable 注記は母集団を変え、early-fire 注記は開示のみである」と分けて書く。§7.6 の比較可能性条件は unreliable 注記の状態に懸けるのが正しい（early-fire は読者への注意書きとして残す）。
+
+**O1S4-18（important）unreliable 注記の較正への跳ね返り**
+
+*位置*: §2.3 L199
+
+「the submission-based trigger is annotated **unreliable** and **the ladder fires on the N_idle trigger alone**」が版の挙動を変えるのに、それが N_idle の較正を無効化することへの処置が無い。N_idle は順序の第3項として、N_stall が live なパイロットの上で解決されている。N_stall を落とせば、提出は続けるが緑距離が縮まない run にはラダーが一切発火しなくなる——§2.3 自身が第1トリガの存在理由として「The second trigger exists because the first reads a harness event the agent must choose to produce」と書いた、その鏡像の穴が開く。さらに両注記が同時に成立する場合（N_stall unreliable かつ N_idle firing early）に何が起きるかも未登録。
+
+**処方**: unreliable 注記が発火した版では N_idle を新しい発火規則の下で再解決する（または注記を挙動変更なしの開示に落とす）ことを §2.3 に登録し、両注記同時成立時の帰結を一文で書く。
+
+**O1S4-19（important）n_sub の下限に達したときの帰結**
+
+*位置*: §6.4 n_sub 行 L649 対 §2.3 L199（第4分岐）
+
+下限の効果が2通りに書かれている。行は「**n_sub is therefore never lowered below 2, which is the smallest value at which the Steps-to-Green view takes more than two values and N_stall's search range 1 … n_sub − 1 is non-empty.**」——クランプ（2に丸める）と読むのが自然な書き方。§2.3 の第4分岐は「where the criterion resolves and returns a value below the lower bound that row registers, **the registered value stands and the version records that it was not re-derived**」——登録値（10）が立つ。判定規則が 1 を返したとき n_sub は 2 なのか 10 なのかが決まらない。
+
+**処方**: 行の当該文を「判定規則が 2 未満を返した場合の帰結は §2.3 の第4分岐が決める（登録値が立つ）」と書き換え、「never lowered below 2」というクランプ的表現を撤回する。
+
+**O1S4-20（important）n_sub の fallback 記述**
+
+*位置*: §6.4 n_sub 行 L649
+
+同一セル内で fallback が二度、逆向きに書かれている。決定規則の直後は「**Decision rule**: … the fallback is to raise it, and raising it re-opens the Steps-to-Green knot and the cross-version condition §7.6 places on that view's score.」と現在形で引き上げを fallback として掲げるが、同じセルの (iv) で「**The fallback "raise it" is not reachable from this pilot, and saying so is what keeps the branch honest rather than decorative.**」と到達不能を宣言し、「**What the pilot can observe instead is registered here as the signal the fallback fires on**」と別の信号に載せ替える。判断10 が §2.3 から「which only ever raises」を撤回したのと同じ処置が、この行の第1文には当たっていない。
+
+**処方**: 決定規則の「the fallback is to raise it」を撤回跡つきの記述に直す（「引き上げは次版の改訂候補であり、この版の fallback は下記の観測信号が起動する」）。
+
+**O1S4-21（important）run_limit の3天井のうち門が読む天井**
+
+*位置*: §2.3 L199 対 §6.4 run_limit 行 L648
+
+注記分岐の門が3天井のうち1つだけを読む。run_limit の登録値は「**60 minutes wall-clock / 2,000,000 newly supplied-or-generated tokens / 600 tool calls per run**, whichever binds first」であるのに、§2.3 の門は「stays inside **that row's tool-call ceiling**」と tool-call 天井のみを名指す。同行の (iv) は 2,000,000 トークンを「that call count at an average of about 3,300 newly supplied-or-generated tokens per call」として call 数から導出しており（≈606 call 相当）、N_idle を 45 まで上げた 595 call ではトークン天井のほうが先に拘束しうる。「whichever binds first」の下で単一天井を門にするのは狭すぎる。
+
+**処方**: 門を「run_limit が登録する3天井のうち最初に拘束するもの」に直すか、tool-call 天井が常に最初に拘束することを run_limit 行の (iv) に算術つきで登録する。
+
+**O1S4-22（minor）注記状態の公表（否定側）**
+
+*位置*: §7.5 agent steps 行 L793 対 §7.6 L830
+
+§7.6 は「**A and R are therefore comparable across versions only where §7.5's agent steps and unhinted phase row reports the same annotation state**」と両状態の照合を要求するが、§7.5 の列挙の (2) は「**(2)** where the ladder is annotated as **firing early**, the share of runs it caught」と条件つきで、注記が付かなかったことの記録を義務づけていない。(1) は「**(1)** whether the version's submission-based trigger is annotated **unreliable**」と真偽値で正しく書かれており、2項目の形式が揃っていない。
+
+**処方**: (2) を「whether the idle trigger is annotated **firing early**, and where it is, the share of runs it caught」に直す。
+
+**O1S4-23（minor）n_sub の下限分岐の移設（残留確認）**
+
+*位置*: §6.4 n_sub 行 L649／§2.3 L199
+
+移設自体は成立している——行は「**The bound is this row's and what happens when the criterion returns a value below it is §2.3's, which registers it beside that section's other three calibration branches**」と分岐を持たず値と依存だけを残し、§2.3 は第4分岐を実際に持つ。残る欠陥は分岐の重なりで、第3分岐（空母集団）は n_sub について「the rule read literally returns the smallest candidate: … or a submission cap of one」と、下限 2 を下回る値を明示的に導出しておきながら、その状態を第4分岐ではなく第3分岐で処理する。両分岐は帰結（登録値据え置き＋not-re-derived 記録）が同一で宛先も同一のため実害は無いが、§7.5 の (4) と (6) は「a different state from (4)」として2状態を区別して公表させるので、k = 0 かつ「1 を返す」状態がどちらとして記録されるかが決まらない。
+
+**処方**: 第3分岐の n_sub 例示から「or a submission cap of one」を外す（k = 0 では規則は値を返さない）か、§7.5 の (4)(6) にどちらを記録するかの優先を一文で書く。
+
+**O1S4-24（minor）打ち切りの「同じ経路」主張**
+
+*位置*: §2.3 L199
+
+「That is the same censoring n_sub's own row registers, **reached by the same route**.」は機構を取り違えている。N_stall・N_idle の打ち切りは母集団の選抜（トリガが発火した run が母集団から抜ける＝母集団がそのパラメータ自身の関数）であるのに対し、n_sub の打ち切りは測定変数の切断（提出回数が n_sub で頭打ち）であって、n_sub の母集団「reaching green unaided」は n_sub の関数ではなく N_stall・N_idle の関数である。§42.6 の教訓4（母集団が値の関数か）を n_sub に当てると、この差が「n_sub は自分では母集団を選ばないが、先に解決されるせいで後段が母集団を動かす」という別の欠陥（本一覧の母集団相互依存の件）に直結する。
+
+**処方**: 「同じ経路」を「同じ向きの打ち切り（引き上げ不能）だが機構は異なる——2つのトリガは母集団を、n_sub は測定変数を打ち切る」に直す。
+
+**O1S4-25（minor）解決順序の実行場所**
+
+*位置*: §12 Stage 4 L917 対 §2.3 L201
+
+§2.3 が登録した4項の解決順序が §12 の Stage 4 に現れない。§12 は「**(a) Single-FW**: … and set the single-FW-decidable registry parameters」とだけ書き、同 Stage の順序については「**The order inside the stage is normative, because two of its products are inputs to the rest**: first, at entry, catalog acceptance … then (a) and (a′) … then (b)」と別の全数を主張する順序を持つ。§2.3 の「n_sub, then N_stall, then N_idle …, then run_limit」は (a) の内部順序だが、その存在が Stage 4 の規範的順序の記述から抜けている。
+
+**処方**: §12 Stage 4(a) に「その内部で §2.3 が登録する4項の解決順序に従う」を一句加える（内容は §2.3 の所有のまま名指しで足りる）。
+
+#### 43.7.13 new-structure 5（位置参照規則の正規表現化と射程拡大、§8.2 item 7）（O1S5-01〜O1S5-26）
+
+**O1S5-01（blocking）§0.4 正規表現(4選択肢)の実行件数**
+
+*位置*: §0.4 L62 の正規表現ブロック／全文
+
+4選択肢を全文実行した結果は alt1=28件、alt2=1件、alt3=47件、alt4=6件。この数値は仕様本文のどこにも書かれていない。§0.4 L64 は「**a sentence in this document claiming a sweep states which alternatives were run and what each returned, rather than a single total** — a total cannot distinguish an alternative that found nothing from one that was never run」と義務を登録するが、本文には掃引を実行した旨の選択肢別記述が一切なく、§42.4 の表(記録側)にしか存在しない。義務の文言は「a sentence in this document」であり、監査記録は this document ではない。義務2は登録されただけで履行されていない。
+
+**処方**: 正規表現ブロック直後に、当該版で実行した各選択肢と返却件数、および各件の判定内訳(生きた参照／撤回引用／規則自身の例示)を本文に書く。書けないなら義務の文言を「the audit record accompanying the revision states …」に改め宛先を実在させる。
+
+**O1S5-02（blocking）射程文の対象名詞集合 対 正規表現の名詞集合**
+
+*位置*: §0.4 L60(射程文)と L62(正規表現)
+
+射程文は「**The rule applies to the rows of every table, the items of every list, and the members of an enumeration another section owns**」。一方 L62 の名詞集合は `(rows?|bands?|bullets?|items?|lists?|tables?|exceptions?|states?|procedures?|columns?)` で双方向にずれている。(a) 射程に無い band/table/exception/state/procedure/column/list を検査する(alt1 の28件中12件は "the table above" 系で射程外)。(b) 射程が新設した「members of an enumeration」に対応する語(member, enumeration, branch, criterion, cause, reading, view, component, consumer, checkpoint, case, figure, placement)が1語も無い。同じ L64 が「A revision that widens the rule's scope widens the expression in the same edit」を義務化した、まさにその改訂が義務を破っている。28件という返り値のうち何件が違反かは規則本文だけからは判定できない。
+
+**処方**: 射程文と名詞集合を一致させる。射程を rows/items/members に保つなら alt1・alt3 から bands/tables/exceptions/states/procedures/columns/lists を外し、代わりに列挙要素を指す語(branch(es), criteri(on|a), cause(s), reading(s), view(s), component(s), consumer(s), checkpoint(s), case(s), figure(s), placement(s), member(s), one(s))を加える。
+
+**O1S5-03（blocking）§0.4 自身の4チェックリストへの位置参照**
+
+*位置*: §0.4 L60
+
+「every dependency the four checklists above record is a relation a revision can break」。4リストには reweighting / allocation / task-matrix / registry-value の名前が §42 で与えられているのに位置で指している。alt1 の `lists?\s+(above|below)` が "checklists above" に部分一致するので、規則自身の式が検出する形。§42.5-2 は「§0.4 の4チェックリストへの序数参照9件を名前参照に置換した」と宣言したが、規則を書いた同じ段落に1件残っている。
+
+**処方**: 「the four checklists above」を「the reweighting, allocation, task-matrix and registry-value lists」に置換する。
+
+**O1S5-04（blocking）§8.2 item (7) の自リスト参照**
+
+*位置*: §8.2 L862
+
+「a report composed of the six items above satisfies each of those obligations nowhere」。§8.2 自身の番号付きリストの項目(1)〜(6)を位置で指しており、alt1 の `items?\s+above` に一致する。2つの義務を登録している当の item の中に、その義務が対象とする形の違反がある。
+
+**処方**: 「a report composed of the curve, the composites, the radar, the per-stage bars, the primary diagnosis and the trace link」のように項目を名指しに置換する。
+
+**O1S5-05（blocking）N_stall / N_idle / n_sub の第4分岐の宛先行**
+
+*位置*: §2.3 L199 末尾
+
+「that row had been holding it, which is the state the first sentence of this paragraph exists to prevent, in the last of the three rows to be carrying one」。alt3 の `last …rows` に一致するのに残存し、しかも本バッチ(判断10・判断11)が新設した文である。「the last of the three rows」がどの行(N_stall / N_idle / n_sub)を指すかは、§6.4 の行順にも時系列にも根拠がなく本文から決まらない。
+
+**処方**: 「in the n_sub row, the last of the three to be carrying one」のように行名を書く。
+
+**O1S5-06（blocking）§2.3 の3規準の解決順序**
+
+*位置*: §2.3 L201 冒頭
+
+「**The three criteria read overlapping populations and are resolved in one order, which is registered here because two of them read a value the third sets — and a fourth row sits in the same dependency and had been left outside the order.**」。「the third」が指す規準は、この文の時点で3規準の順序が与えられていないため解決不能で、順序が後で「n_sub, then N_stall, then N_idle」と示されると「the third」は N_idle になり誤りになる(実際に値を設定するのは n_sub)。alt3 に一致するのに残存。本バッチが新設した文。
+
+**処方**: 「two of them read a value n_sub sets」と名指しにする。
+
+**O1S5-07（blocking）rank band boundaries 行が名指す2つの (iii) 分岐**
+
+*位置*: §8.1 L847
+
+「**What happens when a revision to a boundary leaves a composite's Closed-loop band unreachable is this section's branch, and it is the second of the two the rank band boundaries row names** (the first, a cap left outside its own band, being §6.1's)」。§42 判断6 が新設した2所有者分割を、the first / the second という位置で指している。alt3 に一致するのに残存。
+
+**処方**: 「it is the band-unreachability branch of the two the rank band boundaries row names (the other, the cap-outside-its-band branch, being §6.1's)」のように内容で名指す。
+
+**O1S5-08（blocking）§2.2 の6つの harness build checkpoint**
+
+*位置*: §6.4 tokenizer_id 行 L610
+
+「**The count is six and this row had said three**, naming the first three of the list §2.2 gives and §7.6 conditions on」。他節(§2.2)が所有するリストの要素を序数で指しており、§0.4 の規則が「§7.1, §7.3 and §8.1 each identified a member of another section's enumeration by its ordinal, which goes false the moment that section inserts one」と名指しで禁じた形そのもの。alt3 に一致するのに残存。
+
+**処方**: 「naming three of the six §2.2 gives」または当該3チェックポイントを名前で書く。
+
+**O1S5-09（blocking）§7.6 のバレット規則と自節バレットへの参照**
+
+*位置*: §7.6 L819・L820・L830
+
+§7.6 L820 は「**the bullets of this list are referred to by the value they qualify and never by an ordinal … and the rule covers references from other sections as much as references from inside the list**」と宣言するが、同じ節が自リストのバレットを位置で3回指す: L819「because the bullets below declare all three」、L830「K is the fourth and is not in the list above at all」、L830「stating it only in the bullet above would have left this list contradicting it」。いずれも alt1 に一致する。
+
+**処方**: 3件をバレットが限定する値(the R bullet / the within-version bullet / the F and B bullet 等)で名指しに置換する。
+
+**O1S5-10（blocking）§7.6 バレット規則の射程 対 §0.4 の射程**
+
+*位置*: §7.6 L820 と §0.4 L60
+
+§7.6 は「never by an ordinal」と序数だけを禁じ、§0.4 は「by its position」と above/below を含む位置一般を禁じる。§7.6 のバレット参照3件はいずれも序数ではないので §7.6 の規則には適合しつつ §0.4 に違反する。さらに §0.4 の射程文は「the items of every list」(所有者無制限)と「the members of an enumeration another section owns」(他節限定)を1文の中で並べており、bulleted list を list と読むか enumeration と読むかで自節参照の可否が反転する。両語の区別は仕様のどこにも定義されていない。
+
+**処方**: §7.6 の規則を「never by an ordinal or by a position」に揃え、§0.4 の射程文で list と enumeration の区別を定義するか、所有者条件を撤回して「the items of every list and the members of every enumeration」に統一する。
+
+**O1S5-11（blocking）§8.2 の掃引主張**
+
+*位置*: §8.2 L866
+
+「**The five added here were found by widening the sweep from three literals to an expression, which is the same correction §0.4 takes for positional references and is registered with the same two obligations** — the expression is …— **and a revision claiming this sweep states which alternatives it ran and what each returned rather than a single total.** The three literals it replaces — "reports state", "the report says so", "every report carries" — passed over eight obligations in this document」。義務を登録した同じ段落が、その義務が禁じる単一総計(five / eight)だけを述べ、選択肢別の内訳を一切書いていない。実行すると当該式は28件を返すが、その数も本文に無い。
+
+**処方**: 「the expression returns N matches, of which …」の形で選択肢別(この式は選択肢が1つなので語形別)の内訳を本文に書く。
+
+**O1S5-12（blocking）§8.2 が引き受けたと称する2義務**
+
+*位置*: §8.2 L862-866、§0.4 L64
+
+§0.4 L64 は「§8.2's report-composition item carries the same two obligations for its own expression」と書き、§8.2 L866 も「is registered with the same two obligations」と宣言するが、§8.2 が実際に書き出しているのは選択肢別報告の1つだけで、「射程を広げる改訂は同じ編集で式を広げる」義務は書かれていない。しかも §8.2 の規則には射程文そのものが存在せず(何を掃引対象とするかの記述が無い)、「射程を広げる改訂」が定義できないので第1義務は §8.2 について空虚である。
+
+**処方**: §8.2 に掃引の射程(どの節のどの言明を報告義務とみなすか)を明記し、第1義務を §8.2 の文言で書き出す。
+
+**O1S5-13（blocking）§8.2 の14項目が拾っていない報告義務**
+
+*位置*: §8.1 L847、§7.6 L824・L825・L827、§5.3 L547、§10 L883
+
+§8.2 は「**The sub-list inside this item runs to fourteen entries**」と宣言するが、式の語彙外に置かれた報告義務を少なくとも6件取り逃がしている。(a) §8.1「the version records the breach and reports the band as empty for that composite」(式は publishing を `publish\b` で拾えず、reports と state 系動詞も40字以内に無い)、(b) §7.6「A capped value is therefore read alongside n_lev and the submission rate」、(c) §7.6「a comparison of any of the six states them」、(d) §7.6「and a comparison across differing sets states it — in AOI-core it also states that the difference carries no offsetting term」、(e) §5.3「The distinction from the floor is worth keeping visible in the report」、(f) §10「Aggregate by medians and always report variance」。(b)(c)(d) はいずれも §7.6 の義務であるにもかかわらず、§7.6 由来の項目を4つ(R / F・B / composite / cross-version)個別に立てているリストが取りこぼしている。
+
+**処方**: 式に report を主語としない形(`\b(a |any |every )?comparison\b[^.]{0,40}?\b(states?|reads?)\b`、`\b(records?|annotat\w+|read alongside|visible in the report)\b`)を加えて再掃引し、拾った義務を item (7) に追加して宣言数を更新する。
+
+**O1S5-14（blocking）§7.2 の version stamp のフィールド数**
+
+*位置*: §2.3 L199、§7.6 L830、§7.6 L831、§7.2 L748
+
+§0.4 は位置参照の代替として「the six are named by their count and their owning clause rather than listed」を承認するが、その代替(件数参照)が実際にドリフトしている。§7.2 L748 は「The version stamp carries fourteen fields in three groups」、§2.3 L199 は「whose fourteen fields §7.2 enumerates」、§7.6 L830 は「its fourteen fields being a closed enumeration (§7.2)」と書く一方、隣接する §7.6 L831 は「**all thirteen of them, the stamp of §7.2 being the enumeration this rule is applied against rather than a list repeated here**」「**thirteen reasons for thirteen fields, which is the point**」と書く。§7.6 は隣り合うバレット間で自己矛盾し、所有節 §7.2 とも矛盾する。件数参照は正規表現では検査できず、位置参照規則の承認された代替がこの版で壊れている。
+
+**処方**: §7.6 L831 を fourteen に訂正し、その理由列挙を14に揃える。あわせて「件数で参照する箇所は所有節の宣言数との一致を機械照合する」検査を §0.4 の義務に加える。
+
+**O1S5-15（important）§8.1 rank table の最上位帯**
+
+*位置*: §8.1 L847 末尾
+
+「the version records the breach and reports the band as empty for that composite rather than publishing a table whose top row nothing can reach」。§0.4 は §8.1 の帯が名前を持つことを理由に「the top band」を3箇所直したと書いているのに、同じ欠陥が `top row` の語形で残っている。alt3 の `top…row` に一致するので、掃引を走らせていれば返っていた。
+
+**処方**: 「a table whose Closed-loop band nothing can reach」に置換する。
+
+**O1S5-16（important）§3.5 のバレット参照**
+
+*位置*: §3.5 L259
+
+「writing it as one was the same confusion of a full row for the general case this section corrects two bullets above」。自節のバレットを位置で指しており、alt1 の `bullets?\s+above` に一致する。§0.4 の射程は「the items of every list」で所有者を限定していないので、自節のバレットも対象。
+
+**処方**: 当該バレットが扱う内容(例: the C-mix cost bullet)で名指す。
+
+**O1S5-17（important）σ_pull 行の表の列参照**
+
+*位置*: §6.4 σ_pull 行 L628
+
+「at the registered p₁ the column above is a function of n_trap alone, and the sensitivity two sentences above shows a *full* row closing nothing at p₁ = 0.2」。表の列を位置で指しており alt1 の `columns?\s+above` に一致するのに残存。加えて「the sensitivity two sentences above」も位置参照(sentence は両名詞集合に無い)。
+
+**処方**: 列は列見出しで、感度は当該値の名前で名指す。
+
+**O1S5-18（important）§7.6 R 例外の第3成分**
+
+*位置*: §7.6 L820
+
+「**A third component of the exception is about the route rather than the target set, and it runs in the opposite direction from the one above.**」。「the one above」は4選択肢のいずれにも一致しない語形(名詞が one)で、ブリーフが名指しした形がそのまま生存している。何が「the one above」なのか(the weight-distribution component か the target-set component か)は本文から一意に決まらない。
+
+**処方**: 「in the opposite direction from the weight-distribution component」のように名指す。
+
+**O1S5-19（important）§2.2 の aborted 実行の扱い**
+
+*位置*: §2.2 L193
+
+「§6.1 evaluates its gates on the harness build checkpoints above. **That last one is a measurement and not a worst value**」。直前の列挙(A / R / pass@1 / Steps to Green / §6.1)の最終要素を位置で指す。「That last one」は4選択肢のいずれにも一致しない。
+
+**処方**: 「That gate evaluation is a measurement and not a worst value」に置換する。
+
+**O1S5-20（important）§2.3 の分岐(branch)への位置参照**
+
+*位置*: §2.3 L199(4箇所)
+
+「and the branches below are written on what the pilot can observe」「it is not caught by either branch above」「in the same row and in the same form as the branch above」「on the same ground as the three branches above」。§2.3 の4分岐は §6.4 の N_stall・N_idle・n_sub 行が名指して参照する列挙であり射程内だが、branch は alt1・alt3 のどちらの名詞集合にも無く1件も検出されない。第4分岐が「the branch above」と書く先は第3分岐なのか第1〜3分岐なのかが本文から決まらない。
+
+**処方**: 4分岐に名前(binding branch / unraisable branch / empty-population branch / below-bound branch)を与え、参照を名前に置換したうえで branch を名詞集合に加える。
+
+**O1S5-21（important）選択肢の外にある位置参照(その他の語形)**
+
+*位置*: §2.2 L187、§7.4 L760、§7.6 L830、§7.5 L797、§13 L935、§5.2-R L508、§9 L877
+
+いずれも列挙の要素を位置で指すが4選択肢が取り逃がす: L187「this clause selects the population of the six readings above」、L760「That admits the seven above」、L830「The fourth listed view is Steps to Green」、L797「The two figures above are the level-uniform cases of that expression」、L935「The freeze-time build check adds a third placement to the two above」、L508「leaving the ones below it intact」、L877「the latter leaves the file in the tree but puts its whole token count in the published prose volumes」。ブリーフが名指しした「the former / the latter」「the one above」「序数語でなく数詞」の全形が生存している。
+
+**処方**: 名詞集合に readings/views/figures/placements/components を加え、素の数詞(`\b(two|three|four|five|six|seven|eight|nine|ten)\s+(above|below)`)と `the (former|latter)` と `the ones? (above|below)` を選択肢として追加したうえで、7件を名指しに置換する。
+
+**O1S5-22（important）撤回済み silent 行リストの要素数**
+
+*位置*: §0.4 L60(2箇所)
+
+「**The rank band boundaries row was the tenth in that list and does not belong either**」と「the correction was found by walking the fifty and not by re-reading the nine」が同一段落で矛盾する。10番目の要素があるなら、その旧リストは9要素ではない(silent 6行 + 誤分類4行 = 10)。前者は撤回済み列挙への序数参照でもあり、規則が禁じる形。
+
+**処方**: 「was named in that list and does not belong either」と位置語を落とし、後者を「re-reading the ten」に訂正する。
+
+**O1S5-23（important）列挙要素の序数参照(残存分)**
+
+*位置*: §6.4 T_max 行 L617、§6.4 diff_id 行 L608、§5.3 L547、§7.5 L803、§3.5 L259、§3.1 L271
+
+L617「**The first consumer is a row and the other two are sections**」、L608「**Two predicates read this instrument and the second was added after this row was written**」、L547「**The third was in neither list while §7.5's trap coverage and s_R ceiling row published it**」、L803「**The third cause was in neither list and is reachable**」、L259「shows the second case is reachable at a full row」、L271「enters the unpriced-prose volumes §7.5 publishes per FW as the second of that row's two figures」。とくに L803 は §5.3 が所有する列挙を、L271 は §7.5 の行が持つ2値の列挙を、他節から序数で指しており射程内で明白な違反。前4件は alt3 に一致するのに残存。
+
+**処方**: 6件とも要素の内容(s_trap row / the evidential predicate / an empty set of trappable levels / the unpriced-prose volume 等)で名指しに置換する。
+
+**O1S5-24（important）§2.2 run.end 行への参照**
+
+*位置*: §2.2 L185
+
+「in the form the `run.end` row of the table above defines and which is not restated here or anywhere else」。§42.5-5 は自バッチが書いた「`run.end` row above」を修正したと記録するが、位置語を行から表へ移しただけで alt1 の `tables?\s+above` に一致したまま残っている。§42.4 は alt1 の残余28件を「残りは表への参照・撤回引用・数え上げ」として一律に無害と判定しており、この判定基準は仕様のどこにも登録されていない。
+
+**処方**: 「the `run.end` row of §2.2's event table」のように表を名前で指す。あわせて「表への参照は違反ではない」を射程文に明記するか、名詞集合から tables を外す。
+
+**O1S5-25（important）選択肢2の実行結果の帰属**
+
+*位置*: §0.4 L62(alt2)と §5.2-I L460
+
+`(above|below)\s+rather than` の唯一のヒットは §5.2-I の表セル L460「the route is unsettled for the version on the sampling ground, and the consequence is the one stated above rather than a second branch」であり、規則本文 L62 はこの式に自己一致しない(リテラル中で below の直後は `)`、above の直後は `|`)。したがって §42.4 の「件数1／規則本文の引用のみ」という判定は誤りで、実際には生きた位置参照1件を見逃している。義務2が求める「何件返したか」を書いても、帰属が誤っていれば検査にならないことの実例。
+
+**処方**: L460 を「the consequence is the unsettled-route disposal stated for the agreement floor rather than a second branch」のように名指しにし、選択肢別報告に「そのヒットが規則自身のテキストか実例か」を判定させる手順を加える。
+
+**O1S5-26（minor）選択肢4の件数と自己一致の非対称**
+
+*位置*: §0.4 L62(alt4)
+
+`\b(twentieth|thirtieth|fortieth|fiftieth)\b` は6件返す(§0.4 本文の撤回引用2件 + L62 の正規表現リテラル自身4件)。§42.4 は2件と記録しており、正規表現ブロック自身を集計から除く規則はどこにも登録されていない。alt1〜alt3 は自己一致しないので、選択肢ごとに「自分自身を数えるか」が異なり、総計の意味が選択肢間で揃っていない。
+
+**処方**: 式の登録ブロックを掃引対象から除く旨(例: コードブロック内は対象外)を義務と同じ場所に登録し、報告件数をその規則の下で書く。
+
+#### 43.7.14 new-structure 6（n_T の2消費者化と F・B の縮退分岐の対称化）（O1S6-01〜O1S6-21）
+
+**O1S6-01（blocking）n_T（提出単位の下限）— §5.2-T の判定対象**
+
+*位置*: §5.2-T（AOI-spec-0.6.md L490）／ §6.4 n_T 行（L644）／ §5.2-V（L430）
+
+n_T の登録見出しは「min submitted runs per unit」であり §5.2-V も "a Modification cell with fewer than n_T submitted runs" と書くのに、§5.2-T だけが数える対象を**提出回数**にしている："The version-mixing rate's population is the **submitted** runs of the cell, since it reads an artifact; a (cell × condition) unit with fewer than n_T submissions (registry §6.4) scores 0 **on the version-mixing view alone**"。同じ節の中で母集団は submitted runs、閾値は submissions であり、単位が一致していない。n_sub = 10 なので、§10-1 の floor 配分（1 task × n_para 2 × s_base 5 = 10 run）を持つ単位の提出回数上限は 100 回であり、n_T = 5 は 5% にしかならない。n_T 行の "**(iv)** At 5 it asks for 50% at the floor and 25% at the recommendation" は submitted runs 読みでしか成立せず、判断12 が「サイジング論証は同一」と述べた根拠そのものが第1消費者側で崩れている。一つの登録値が二つの消費者に別々の計数で読まれており、値を一つ登録して両方に使うことができない。
+
+**処方**: §5.2-T の "fewer than n_T submissions" を "fewer than n_T submitted runs" に訂正し、n_T 行の見出し語（submitted runs）と §5.2-V の語形に揃える。訂正跡として「提出回数で読むと floor 配分の 5% になり (iv) の 50% と一致しない」を残す。
+
+**O1S6-02（blocking）B の縮退分岐 — 成果物ゼロのパネル**
+
+*位置*: §6.3（L593）／ §6.4 B transfer function 行（L604）
+
+F 側は §6.2 が "**Two panels leave the rule unresolved and only one of them was registered anywhere**: the zero-rate panel that row's own decision rule describes, and **a panel whose population holds no artifact at all** … a rule written on "is 0" does not fire on it" と第2状態を登録したのに、B 側は依然として1状態しかない。§6.3 は "where the panel a version would anchor on has a median token count of 0 — which takes a panel none of whose frameworks emitted a countable token"、B transfer 行は "**(iii) The decision rule above fails to resolve on a panel whose median token count is 0**" と書く。どちらも「is 0」の形であり、Generation セルの成果物が1つも無いパネルでは中央値は 0 ではなく**未定義**なので分岐は発火しない。この状態でノットは登録されず、B の値を返す規則がどこにも無い。判断8 が主張した F・B の対称化は、まさに F 側で追加した状態が B 側で欠けている。
+
+**処方**: §6.3 の分岐条件を「中央値が 0 のパネル、および B の母集団が成果物を1つも持たないパネル」の二状態に広げ、B transfer 行の (iii) を同じ二状態で書き直す（F transfer 行の (iii) と同形にする）。
+
+**O1S6-03（blocking）B のノットが読む順序統計量の母集団**
+
+*位置*: §6.4 B transfer function 行（L604）／ §6.4 F transfer function 行（L603）／ §6.3（L593）
+
+F transfer 行は "**(ii) The order statistics are taken over the panel's frameworks that produced an artifact in the population §6.2 defines, and a framework that produced none contributes no term rather than a 0**" と母集団を登録したが、B transfer 行には (ii) が無く、§6.3 にも中央値をどの枠組の上で取るかの記述が無い。しかも F 側の (ii) は明示的に "in the population §6.2 defines"（F の母集団＝コード生成型全体）に限定されており、B の母集団（"generation tasks (primary condition C2)"、§6.3）とは別物なので、B が借りることもできない。結果として、成果物を出さなかった枠組が中央値に 0 として入るのか項として入らないのかが未登録である。5社中3社が Generation 成果物を出さなかったパネルでは、0 算入読みで中央値が 0 になり縮退分岐が発火して全社 B = 0、非算入読みでは残り2社の中央値が採られる——公表値が読みで変わる。§0.4 の但し書き（消費節が estimator・sample について沈黙するとき (ii) が規範）でも、(ii) 自体が無いので拾えない。
+
+**処方**: B transfer 行に (ii) を新設し、F transfer 行と同文で「§6.3 が定める母集団において成果物を産出した枠組を対象とし、産出しなかった枠組は 0 ではなく項を寄与しない」を登録する。F 側の (ii) が F の母集団に閉じていることも明記する。
+
+**O1S6-04（blocking）B のアンカーパネル（較正を供給した最初のパネル）**
+
+*位置*: §6.3（L593）
+
+判断8(e) は「anchored once at first publication」を「較正を供給した最初のパネル」に改め、B transfer 行の値欄も "lower knot = the median token count of **the first panel that supplies a calibration**" になっているのに、繰り延べ分岐を所有する §6.3 自身が同じ段落で旧語を残している："Recalling the knot pair §6.4 registers — the lower knot at the first panel's median with deduction 0, the upper at twice it"。この文の3文あとに「中央値0のパネルではノットを登録せず次パネルへ繰り延べる」と書いてあるので、節が自分の分岐と2文で矛盾する。しかも §0.4 は再掲を「定義箇所を名指したうえでの想起」に限って許すので、想起の内容が登録内容と食い違うことは §0.4 が防ごうとしているドリフトそのものである。
+
+**処方**: §6.3 の当該想起を "the median of the first panel that supplies a calibration" に訂正する。§6.4 の2行・§7.6・§7.5 と同じ語形に統一する。
+
+**O1S6-05（blocking）F のアンカーパネル — φ の決定規則**
+
+*位置*: §6.4 F transfer function 行（L603、決定規則欄）
+
+同じ行の較正欄は "Stage 5, on the order statistics of **the first panel that supplies a calibration** — §6.2 owns the branch that defers the anchoring" と訂正済みなのに、決定規則欄が旧語のまま3箇所残っている：(a) "slope set once so the first-publication median FW loses a target fraction of F_max"、(b) "subject to the constraint that **φ times the highest summed macro rate of the first panel — the deduction before §6.2's clamp** — still falls **at or below** F_max"、(c) "Which of the two holds is a property of the first panel and is settled once, with φ, at the anchoring §7.6 protects"。繰り延べが起きた版では中央値も最高率もアンカーパネル（＝最初の較正供給パネル）の統計であって「first publication」のものではないので、行が自分の較正欄と矛盾する。(b) は制約の評価対象パネルを誤って固定するため、繰り延べ後に φ を決める算術が一意に読めない。
+
+**処方**: (a)(b)(c) の "first-publication" / "the first panel" を "the panel the anchoring is taken on（＝較正を供給した最初のパネル）" に統一する。特に (b) は制約が評価されるパネルを決めるので優先。
+
+**O1S6-06（important）n_T が 0 を課した単位の集約への入り方**
+
+*位置*: §7.1（L676）
+
+"**The same shorthand governs two of the three floors, and only two.** A unit that n_K or n_T sends to 0 (§5.2-K, §5.2-T) enters the aggregation **at the clamped raw value this section's map sends to 0** — x_cap for a bounded-linear view, the worse end of the proportion for a rate view — and not as the score 0 itself"。n_T は判断12 で第2消費者（§5.2-V の regression rate）を得たのに、この規則が名指す消費節は §5.2-K と §5.2-T のままである。§7.1 自身が L691 で "n_T on a **Migration cell × condition** for T's version-mixing view and on a **Modification cell** for V's regression rate (§5.2-V, §5.2-T)" と両単位を書いているので、同一節の中で射程が食い違う。§5.2-V の "scores 0 on this view and stays in the aggregation" が生の割合として入るのか点数として入るのかを決める規則が、その節に届いていない。
+
+**処方**: L676 の括弧を (§5.2-K, §5.2-T, §5.2-V) にし、rate view の worse end が regression rate では 1 であることを1句で明記する（§7.5 の discontinuity 行 L795 と §7.2 L736 が既に採っている書き方）。
+
+**O1S6-07（important）§5.2-T の「V の3ビュー」主張（撤回済み）**
+
+*位置*: §5.2-V（L430）
+
+§5.2-T は判断12 で "**Two of V's three views need no such floor and the third does, which is narrower again than the "V needs no such floor" this passage carried**" ／ "Reading "none of the three" off two of them was the error" に訂正され、「三つのどれも母集団を失わない」という主張はもう存在しない。ところが §5.2-V は現在形でその主張を §5.2-T に帰属させたままである："§5.2-T's claim that none of V's three views can be left without a population is true of Steps to Green, which takes x_cap on a green-less run, and of the error observation rate, whose denominator the harness fixes before the run — and false of this one"。存在しない主張を名指して反駁しているので、読者が §5.2-T を開くと該当文が見つからない。対の一方だけを直した典型的な取り残しである。
+
+**処方**: §5.2-V の当該文を「§5.2-T が floor を要しないと述べる二つ（Steps to Green と error observation rate）に対し、このビューだけが母集団を空にできる」という現行の §5.2-T の言葉に合わせて書き換える。撤回済み主張の引用として残すなら過去形と撤回の明示を付ける。
+
+**O1S6-08（important）n_T の二つの単位の母集団同一性**
+
+*位置*: §5.2-T（L490）
+
+"The **regression rate** is measured on the submitted runs of the cell (§5.2-V), which is the population this view is measured on and the one n_T is registered for"。しかし version-mixing view が測られる母集団は Migration セル（L2・L3）× 条件（C2・C3）の submitted runs であり、regression rate の母集団は Modification セル（L3・L4）の submitted runs である。両者は「提出された run」という**種類**が同じだけで、同じ母集団ではない。加えて "the one n_T is registered for" は、n_T 行が "the two views measured on the submitted runs of a unit" として二消費者を登録した後は単数で書けない。粒度も cell × condition と cell で異なる（§7.1 L691 は正しく別粒度として登録している）ので、この同一性の言明は §7.1 と直接食い違う。
+
+**処方**: 「同じ母集団」ではなく「同じ種類の母集団（単位の submitted runs）を、それぞれ自節の単位で持つ」と書き直し、n_T が二消費者に登録されていることを単数形でなく明記する。
+
+**O1S6-09（important）枠組ごとの空母集団における B の値**
+
+*位置*: §6.2（L585）
+
+"**An empty population**: a framework that never submitted in any cell of the population has no artifact to read, and there F = B = 0." ここでの "the population" は同じ段落が2文前に定義した F の母集団（Generation・Repair・Migration・Modification・Trap の C2）である——§6.2 自身が "**The same aggregation applies to B; the population does not** — B reads generation tasks under C2 alone" と区別している。したがってこの条件は B にとって十分だが必要ではなく、Generation セルでは一度も提出せず Repair セルでは提出した枠組は、B の母集団が空なのに分岐が発火せず B の値が未登録のまま残る。B の空母集団は §6.3 にも登録が無い。
+
+**処方**: B の枠組単位の空母集団を §6.3 に別立てで登録する（「Generation セルのいずれにも提出しなかった枠組は B = 0」）か、§6.2 の当該文を F に限定し B を §6.3 へ送る。
+
+**O1S6-10（important）B_max の (iv) が借りる到達可能性の主張**
+
+*位置*: §6.4 B_max 行（L606）
+
+B_max 行は "**(iv)** The B transfer row registers two things, and this line borrows only what is there: the map takes B_max at and above the upper knot, and **the knots are order statistics that exist for any panel of two or more**, so no allocation of §10 can put the top of the map out of reach" と書く。ところが借用元の B transfer 行の (iv) は本バッチで "exist for any panel of two or more **whose median is positive**" に強められ、"**"any panel of two or more" was the earlier form and it is the reading that concealed the branch above**" と旧形を明示的に撤回している。B_max 行は「そこにあるものだけを借りる」と宣言しながら、撤回された旧形をそのまま抱えている。B_max は §0.4 が (iii) を負わない6行に数える行なので、その根拠の一部が撤回済みの文になっている。
+
+**処方**: B_max 行の (iv) の当該句に "whose median is positive" を入れ、中央値0のパネルでは §6.3 の分岐によりマップ自体が登録されないことを1句で書く。
+
+**O1S6-11（important）F_max・B_max の上限が実現される条件**
+
+*位置*: §6.4 B_max 行（L606）
+
+"Both ceilings are realized on the same condition, stated as the condition and not as the mechanism: each is reached where the panel's top statistic is at least twice its median — the top token count here, since the map clips there"。中央値0・最高トークン数が正のパネルは「top ≥ 2 × median」を満たすが、§6.3 の新設分岐はまさにその状態で「ノットを登録せず B を全社 0 にする」ので、B_max は実現されない。判断8 が §6.3 に分岐を入れた結果、この (iv) の言明は縮退パネルで偽になる。
+
+**処方**: 当該文に「§6.3 の縮退分岐が発火しないパネルにおいて」という限定を付す。
+
+**O1S6-12（important）F transfer 行の失敗節（§6.2 側の逐語複製）**
+
+*位置*: §6.2（L585）
+
+§6.2 は "— **which panels those are, and why the rule returns no slope on them, are that row's own content and are named here rather than restated, the earlier form of this passage having carried the row's three failure clauses verbatim down to the parenthesis inside them** —" と宣言した直後の同じ文で、宣言した内容そのものを書き出している："**Two panels leave the rule unresolved and only one of them was registered anywhere**: the zero-rate panel that row's own decision rule describes, and **a panel whose population holds no artifact at all** — the macro rates being shares over a population of artifacts, so an empty population leaves them undefined rather than 0, and a rule written on "is 0" does not fire on it." 「どのパネルか」と「なぜ解決しないか」が §0.4 の言う行の内容であり、§6.2 が名指しに留めると宣言した当のものである。三つの失敗節の逐語複製は消えたが、二パネルの列挙と理由が残っており、行（L603 の (iii)）が同じ内容を持っているので二重定義箇所になっている。
+
+**処方**: §6.2 側を「F transfer 行の (iii) が登録する二つの未解決状態のいずれか」という参照に縮約し、状態の内容と理由は行に一本化する。§6.2 が持つべきは φ 未登録・全社 0・記録先という分岐の帰結のみ。
+
+**O1S6-13（important）B transfer 行の失敗節（§6.3 側の複製）**
+
+*位置*: §6.3（L593）／ §6.4 B transfer function 行（L604）
+
+F 側は逐語複製を除いたのに、B 側は節と行の双方が同じ失敗節と帰結を書いている。§6.3: "where the panel a version would anchor on has a median token count of 0 … the two knots coincide, the map has no interval to be linear over, and **the clipping would put every framework with a positive count at B_max**"。B transfer 行 (iii): "fails to resolve on a panel whose median token count is 0 — **the two knots coincide there, so §6.3's piecewise-linear map has no interval to be linear over and its clipping puts every framework with a positive count at the top of a range with no bottom**"。判断8 が F 側から除いたのと同じ形の重複が B 側にそのまま残っており、対称化の主張と食い違う。
+
+**処方**: 行の (iii) は「中央値0では決定規則が解決しない／分岐は §6.3」までに縮約し、ノットの合致・マップの縮退・clipping の帰結は §6.3 だけが持つ。
+
+**O1S6-14（important）B のノット凍結時点（§13 の症状記述）**
+
+*位置*: §13-4（L932）
+
+"One symptom is already visible: B's knots are absolute and frozen at first publication (§6.3), so if the field as a whole grows more verbose over years, every framework drifts toward B_max"。「at first publication」は §7.6 が本バッチで明示的に撤回した語である——§7.6 は "**"At first publication" is what this said, and the deferral branches of §6.2 and §6.3 refute it**: a panel that leaves either row's decision rule unresolved anchors nothing and defers it to the next panel that does not" と書く。§13-4 は §6.3 を名指して撤回済みの記述を引いており、アンカー版の変更が届いていない消費先である。
+
+**処方**: §13-4 を "frozen at the first panel that supplies a calibration (§6.3, §7.6)" に訂正する。
+
+**O1S6-15（important）regression rate の版間比較可能性**
+
+*位置*: §7.6 Across versions（L830）
+
+"**Across versions**: absolutely defined primary views (Steps to Green, error observation rate, regression rate, τ₅₀ against the fixed S₅₀, D_conv) remain comparable as long as their definitions **and `excluded@v`** are unchanged. **Four of the views listed rest on a registered value as well as on a definition** …"。列挙された4つは error observation rate（diff_id）・τ₅₀（S₅₀）・D_conv（judge@v）・Steps to Green（n_sub）で、regression rate は「定義だけに依存する」側に置かれている。しかし判断12 以降、regression rate の**点数**は n_T に依存する（n_T 未満の Modification セルは 0 になる）——Steps to Green の点数が n_sub に錨を打たれているのと同型の依存であり、§7.6 はその一点だけを理由に Steps to Green に版間条件を付けている。n_T が異なる二版は同じトレースを別の点数にする。
+
+**処方**: §7.6 の当該列挙に regression rate を加え、"comparable only across versions whose n_T row agrees" を Steps to Green の n_sub 条件と同じ形で書く。併せて「Four of the views listed」を五に改める。
+
+**O1S6-16（minor）floor が 0 を課した単位の区間非計算と公表先**
+
+*位置*: §7.4（L774）
+
+"**Where a floor imposed a 0, no interval is computed on it.** A unit sent to 0 by n_K or n_T … Those cases are published as a 0 beside the green or submission count that produced it (§5.2-K, §5.2-T, §5.2-D)"。規則本文は「n_K or n_T」で両単位を包含するが、公表先を名指す括弧が §5.2-V を欠く。§42.4 の逆引き表は §7.4 を「追随させた箇所」に数えているが、本文には追随が入っていない。§7.2（L736）・§7.1（L691）・§7.5（L795）はいずれも §5.2-V を含む4節を名指しているので、本文中でこの一覧だけが3節である。
+
+**処方**: 括弧を (§5.2-K, §5.2-T, §5.2-V, §5.2-D) にする。
+
+**O1S6-17（minor）n_T の単位定義（§7.1 が集約する単位）**
+
+*位置*: §6.4 n_T 行（L644）
+
+"**The unit is the one §7.1 aggregates in and the value is sized against what that unit receives**"（単数）。§7.1 の集約は (cell × condition) 内の中央値／率 → 条件平均 → セル平均の三段で、集約単位は二つある。T の版混在ビューは第1段の (cell × condition)、V の regression rate は第2段の cell を単位にしており、両者が一致するのは §4.2 が Modification を C2 のみで走らせているからである。行はその前提を "a Modification cell under C2 receives 1 task × n_para × s_base" と条件付きで書いているだけで、「Modification は1条件しか走らないので cell と cell × condition が一致する」という等式の根拠を述べていない。§4.2 に条件が1つ加われば（§3.5 の C-mix は既に Generation と Trap に条件を追加している）Modification セルは 2 × n_para × s_base = 20 run になり、(iv) の「50% at the floor」は 25% に変わる。
+
+**処方**: n_T 行に「V の単位が §7.1 の第2段（cell）であり、§4.2 が Modification を C2 のみで走らせる間だけ第1段と一致する」ことを明記し、(iv) の配分算術がその条件付きであることを書く。
+
+**O1S6-18（minor）n_T の改訂・依存の追跡（§0.4 のチェックリスト）**
+
+*位置*: §0.4 task-matrix list（L70）／ registry-value list（L72）
+
+registry-value list は n_sub について "**n_sub** moves the Steps-to-Green knots, §7.6's cross-version condition on that view, **N_stall's search range and run_limit's own (iv)**" と自分の値の改訂が動かす先を列挙するのに、**n_T には項目が無い**（n_para と s_base の項が「n_K, n_T, n_D のサンプル／(iv) 算術」を動かすと逆向きに書くだけ）。task-matrix list にも三つの floor 行はどれも現れない。判断12 で n_T が二消費者・二単位を持ち、その (iv) が §4.1 の1セル1タスクと §4.2 の C2 単独条件に依存するようになった後も、それらを改訂する者を n_T 行へ送る経路がない。
+
+**処方**: registry-value list に n_T の項（§5.2-T・§5.2-V の両分岐、§7.1 の粒度記述、§7.2 の非降格リスト、§7.5 の discontinuity 行、§7.6 の版間条件）を追加し、task-matrix list に「セルのタスク数と §4.2 の条件割当は n_K・n_T・n_D の (iv) を動かす」を追加する。
+
+**O1S6-19（minor）F transfer 行 (iv) のアンカーパネル**
+
+*位置*: §6.4 F transfer function 行（L603、(iv)）
+
+"Which of the two holds is a property of the first panel and is settled once, with φ, at the anchoring §7.6 protects"。同じ文の後半が「§7.6 が守るアンカリングの時点で確定する」と正しく書いているのに、前半は「first panel の性質」と書いており、繰り延べが起きた版では両者が別のパネルを指す。
+
+**処方**: "a property of the panel the anchoring is taken on" に直す。
+
+**O1S6-20（minor）B_max 行が引く F transfer 行の制約**
+
+*位置*: §6.4 B_max 行（L606）
+
+"that row's constraint on the first panel is that φ times the top rate not *exceed* F_max"。F transfer 行の制約は較正を供給した最初のパネル上で評価されるので、「first panel」は繰り延べが起きた版で別のパネルを指す。この行は他行の決定規則を写して不正確だったことを2度自認している（"a decision rule copied out of another row and copied inexactly, which is the second reason not to copy it"）ので、同じ形の3度目にあたる。
+
+**処方**: "that row's constraint on the anchoring panel" に直すか、パネルを名指さず「その行の制約」とのみ書く。
+
+**O1S6-21（minor）B の縮退分岐の版スコープ**
+
+*位置*: §6.3（L593）
+
+判断8(b) は F について発火条件を版の状態に書き直し、§6.2 に "**The condition is on the version's own state and not on a historical fact about the first panel** … the branch applies while φ is unregistered and the version's panel leaves the rule unresolved, and it stops applying at the version whose panel anchors φ" を置いた。§6.3 には対応する明示が無く、"where the panel a version would anchor on has a median token count of 0" と "the anchoring being deferred to the first panel that does supply one" だけである。既にアンカー済みの版で「a version would anchor on」が何を指すか（何も指さない）が書かれておらず、F 側にある「ノットが登録された版で適用が止まる」の一句が欠けている。
+
+**処方**: §6.3 に「本分岐はノットが未登録であり当該版のパネルが決定規則を解決しない間だけ適用され、ノットを錨づけた版で適用が止まる」を §6.2 と同文で置く。
+
+#### 43.7.15 重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）（O1QA-01〜O1QA-13）
+
+**O1QA-01（blocking）d_min（Generation L1 の格子刻み）**
+
+*位置*: AOI-spec-0.6.md:647（§6.4 d_min / d_near 行の (iv)）
+
+「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a 100/10-point grid and Generation L1 one on a 100/20-point grid」および「On every view whose cell value lies on such a grid — the rate views, and the touch side at one file — the test therefore excludes only where all five values coincide, and **d_min selects nothing over the whole interval (0, 5.30) at this allocation**」。100/20 は (cell × condition) の刻みであって pair の刻みではない。§7.1（L691）は「The unit is the (view, cell) pair and not the (view, cell, condition) triple: a view is aggregated over conditions inside each cell」と定め、§12 Stage 4(b)（L917）はスライスが Generation L1 を「under C2, plus Generation L1 under C0」の2条件で走らせると定める。したがって Generation L1 の pair 値は2条件の率の一様平均で刻みは 100/(2×20) = 2.5点、最小非ゼロ標本SDは √0.2×2.5 = 1.118点となり、実効カット 2.11点を下回る。5値が一致しなくても除外が起こる（例: 4枠組が C2 12/20・C0 8/20 で 50.0点、1枠組が 12/20・9/20 で 52.5点 → ŝ = 1.118 < 2.11）。「選択しない区間」も 1.118×2.372 = 2.65 までで、登録値 d_min = 5 はその外にある。
+
+**処方**: (iv) の刻みを「スライスが当該セルに与える条件数 × 当該条件の母集団」で書き直す（1タスク1条件セル 10点、Generation L1 は2条件で 2.5点）。そのうえで「格子に乗るビューでは判定が『5値完全一致』と等価」を、条件数1のセルに限定するか、Generation L1 について d_min が実際に選択することを認めて (0, 2.65) と書き換える。
+
+**O1QA-02（blocking）d_min（「the rate views」の格子所属）**
+
+*位置*: AOI-spec-0.6.md:647（§6.4 d_min / d_near 行の (iv)）
+
+「On every view whose cell value lies on such a grid — **the rate views**, and the touch side at one file — the test therefore excludes only where all five values coincide」。率ビューのうち分母が枠組ごとに変わるものは共通格子に乗らない。§5.2-D（L488）の D_conv は green を条件とする確率で母集団は green run、§5.2-V（L430）の regression rate は「the proportion of **submitted** modification-task runs」、§5.2-T（L490）の version-mixing rate も「the **submitted** runs of the cell」である。枠組ごとに分母 g が異なれば値は 100/g のそれぞれ別の格子に乗り、共通格子の刻み下限は消える。例: D × Generation L1 で4枠組が 17/18 = 94.44、1枠組が 16/17 = 94.12 なら ŝ = 0.4472×0.33 = 0.15点で、2.11 のカットを大きく下回り除外される。これは §12 が C0 腕を追加した当のペア（§7.1 L691「the pair the test was written for」）である。
+
+**処方**: 格子論証の対象を「分母が配分で固定される率ビュー」（§5.2-A のゼロ介入完了率、§5.2-P の pass@1）に限定し、green run / submitted run を母集団とするビュー（D、V の regression rate、T の version-mixing rate）は `doc.open` token 側と同じく「格子に乗らないのでカットは書かれたとおりに効く」側に分類する。
+
+**O1QA-03（blocking）u₀ = 0.5 / n_min（criterion (ii) の R3 側）**
+
+*位置*: AOI-spec-0.6.md:633（§6.4 s_trap 行の (ii)）／ L510-517（§5.2-R の unlock table）
+
+「**A fifth assumption is the unaided share and it had not been registered, although §5.2-R's unlock table decides two of the five stages' populations with it**: a run that received ladder step 1 leaves R1's and R2's admissible observations, so those two stages are counted on the unaided runs alone while the formula above counts every draw」。unlock table は「step 2 → R4, R5」「step 3 → R4, R5」も定めるので、R3 の許容母集団も全 draw ではなく「最高段 ≤ 1 の run」に絞られる。すなわち母集団が絞られるのは2段ではなく3段。数値でも R3 が拘束段になる: 無介助分だけで p₁p₂ × 120 × u₀ = 0.32×120×0.5 = 19.2 観測で、criterion (ii) の n_min = 20 を下回る。不足を埋める「step 1 のみを受けた run のシェア」（≥ 約 0.021 が必要）はどこにも計画仮定として登録されていない。
+
+**処方**: unlock table が絞る段を R1・R2・R3 の3段と書き直し、R3 の許容シェア（無介助＋step 1）を第6の計画仮定として登録するか、登録総数 60 を R3 が n_min を満たす値（条件あたり draw ≥ 20/(0.32·u₀) = 125、すなわち総数 ≥ 62.5 → 65 など）まで引き上げる。(iv) の到達性論証を R5 系列だけでなく拘束段について書く。
+
+**O1QA-04（important）d_min（touch 側の刻みの出所）**
+
+*位置*: AOI-spec-0.6.md:647（§6.4 d_min / d_near 行の (iv)）／ L642（touched-file knots 行）
+
+「the slice runs at §10-1's floor (§12), so a one-task cell gives each framework a value on a 100/10-point grid …。On every view whose cell value lies on such a grid — the rate views, and **the touch side at one file** — 」。touch 側の刻みは run 数ではなく knot 幅で決まる。touched-file knots は「1 / 10」（L642）で 9カウントを張るので1ファイルあたり 100/9 = 11.1点、§7.1 が写像するのはセル中央値なので偶数 green で半整数を取り、実際の刻みは 100/18 = 5.56点である（Steps-to-Green knots 行 L640 が「the same median grain applies to the touch side's integer file counts」と明記）。100/10 や 100/20 とは一致せず、配分（floor）からは導けない。最小非ゼロSD 0.4472×5.56 = 2.49 > 2.11 なので結論自体は保つが、根拠が別物である。
+
+**処方**: touch 側の刻みを knot 幅と中央値粒から別立てで導出する（100/(2·(x_cap − x_floor)) = 5.56点、最小非ゼロSD 2.49点）。「the slice runs at §10-1's floor … so」の因果を touch 側に及ぼさない。
+
+**O1QA-05（important）u₀ = 0.5（R1 側の要求水準）**
+
+*位置*: AOI-spec-0.6.md:633（§6.4 s_trap 行の (ii)）
+
+「so criterion (ii) needs **u ≥ 5/12 on the R2 side** and **about a twelfth of that** on the pooled R1 side」。同じ文の前段が与える式から R1 プール標本は 2 × n_para × 60 × u = 240u で、240u ≥ n_min = 20 は u ≥ 1/12 = 0.0833。これは 5/12 の「a twelfth」（= 5/144 = 0.0347）ではなく 5/12 の1/5 である。絶対値としての「a twelfth」と「a twelfth of that」が混線しており、書かれたとおりに読むと要求水準が 2.4 倍緩く出る。
+
+**処方**: 「and u ≥ 1/12 on the pooled R1 side, which is one fifth of the R2 requirement」と絶対値で書く。
+
+**O1QA-06（important）s_trap の取りこぼし率（1 in 8）**
+
+*位置*: AOI-spec-0.6.md:633（§6.4 s_trap 行の (iv)）
+
+「the trap block presents n_trap × n_para × s_trap = 120 draws per scored condition …, giving **24.6 expected observations** against the registered n_min with a standard deviation of 4.4, so the registered allocation **misses the criterion about one time in eight** even when the planning assumptions hold exactly」。この計算は p₁p₂p₃p₄ = 0.2048 の系列（R5 側）だけで、u で絞られる段を含まない。u₀ = 0.5 のときの R2 期待観測数は 48u₀ = 24 で 24.6 より小さく、さらに u 自体が確率変数なので分散も上乗せされる。criterion (ii) は全段について課されるので、登録された「約8回に1回」は criterion 全体の取りこぼし率の下限にすぎず、そう書かれていない。
+
+**処方**: (iv) の取りこぼし率を「拘束段（本回の登録値では R3、次いで R2）について計算した値」として書き直すか、少なくとも「u を含む段では期待値がこれより低く、この figure は下限である」と明記する。
+
+**O1QA-07（important）u（merge fallback の受け皿としての妥当性）**
+
+*位置*: AOI-spec-0.6.md:633（§6.4 s_trap 行）／ L525（§5.2-R の Fallback）
+
+「a realized u below the requirement leaves those stages under-observed and **is what §5.2-R's merge fallback is there for**」と登録しているが、§5.2-R の併合順は「first R4+R5 → R45, then R2+R3 → R23; the floor is {R1, R2–5}」である。R4・R5 は unlock table 上すべての run で観測可能で u に依存しないので、最初の併合は u 起因の不足に対して無効。次の R2+R3 も、R2 成分の観測には無介助 run が要るため併合段の観測数は 48u のままで増えない（floor の {R1, R2–5} も同様）。加えて、併合後の段の「許容母集団」がどう決まるかは本文のどこにも定義がない。
+
+**処方**: 併合段の許容母集団の決め方（構成段の許容母集団の共通部分か和集合か）を §5.2-R に登録し、u 不足に対して併合が観測数を増やさないことを認めたうえで、u 不足時の受け皿を別に（該当段を unsettled として公表するなど）登録する。
+
+**O1QA-08（important）Δ_mix（残差の合成方向）**
+
+*位置*: AOI-spec-0.6.md:257（§3.5 Execution 節末尾）／ L258（Judged quantities (1)）
+
+「**The direction is conservative on one branch and not on the other** …。Where Δ_mix ≥ 0 a depressed C1 cannot make the maximum too high, so it cannot make |Δ_mix| spuriously small and **the check cannot close on the regime gap**」。C1 残差単独では正しいが、同じ節が登録する C2 提出体制残差は Δ_mix ≥ 0 分岐で |Δ_mix| を縮める。しかも同じ文が「which depresses it and therefore **makes C2 the binding term more often** than a like-for-like comparison would」と書くとおり、C2 が max を実現する場合には C1 残差は max に効かず、Δ_mix ≥ 0 分岐に保守側の残差が一本も残らない。二つの残差を別々の段落に置いたまま「conservative on one branch」と要約すると、実際にはどちらの分岐にも非保守側の残差が残るという結論が読者に届かない。
+
+**処方**: 二つの残差を1か所にまとめ、符号表（C1 残差: Δ ≥ 0 で拡大 / Δ < 0 で縮小、C2 残差: その鏡像）を書いたうえで、「どちらの分岐でも非保守側の残差が1本残るので、Δ_mix は一様に保守的でも一様に反保守的でもない」と明記する。特に C2 が max を実現する場合に C1 残差が不活性になることを書く。
+
+**O1QA-09（important）Δ_mix（提出体制の一致条件の観測）**
+
+*位置*: AOI-spec-0.6.md:258（§3.5 Judged quantities (1) の第3一致条件）
+
+「§7.5's exec.test invocations row publishes **the share of C2 Generation runs that invoked `exec.test` before their first submission**, and Δ_mix is read beside it — **at a share of zero the three arms are matched in fact as well as in registration**」。C-mix / C1 側の one-shot 規則は同じ節が「**no `exec.*` event and no `hint.given` may precede it**」と登録している。公表されるのは `exec.test` のシェアだけで、`exec.build`・`exec.diagnostic`、および `hint.given` を覆わない。§2.3 は C2 で梯子が発火し、N_idle トリガは提出が無くても発火するので、C2 run は index 1 以前に `hint.given` を受けうる。したがって exec.test シェアが0でも三腕が実際に一致しているとは言えない。
+
+**処方**: 公表対象を「index 1 以前に `exec.*` いずれか、または `hint.given` を持つ C2 Generation run のシェア」に広げる（あるいは one-shot 規則の側を `exec.test` に限定する）。「at a share of zero … matched in fact」はその広げた指標に対してのみ書く。
+
+**O1QA-10（minor）d_min（格子ビュー列挙の全数性）**
+
+*位置*: AOI-spec-0.6.md:647（§6.4 d_min / d_near 行の (iv)）
+
+「**what is registered is which of the two regimes each view is in**, so that an exclusion is read against the rule that actually decided it」と宣言しながら、列挙は「the rate views, and the touch side at one file」と「The `doc.open` token side」だけである。Steps to Green はどちらにも入っていないが、自身の knot 行（L640）が「the view moves in steps of 100/(2·n_sub) — **5** at the registered values」と登録する格子ビューであり、Tτ（L638、x_floor 0 / x_cap τ_cap）も §3.2 の離散グリッド上の値を写す。二つの regime のどちらに属するかが本文から決まらないビューが残る。
+
+**処方**: 格子側の列挙に Steps to Green と Tτ を加える（あるいは「スライスが走らせるセルのビューに限る」と射程を明記する）。§42.7 が要求する「列挙が全数であること」を (iv) 本文で言い切れる形にする。
+
+**O1QA-11（minor）Δ_mix（残差の大きさの担保）**
+
+*位置*: AOI-spec-0.6.md:257（§3.5 Execution 節末尾）
+
+「**The magnitude is bounded on both branches by the `doc.open` totals published for the three conditions in §7.5's effective context consumption row**, and it is well inside ε_mix at the registered value」。トークン総数から pass@1 の点差への換算は本文のどこにも登録されておらず、bound は数値として書かれていない。一方の C2 提出体制残差には大きさの主張が一切なく（観測を隣に置くだけ）、判定規則が読むのは両残差の和である。これは §42.6-5 が記録した「『bounded』は価格を書かない限り主張ではない」の型そのものである。
+
+**処方**: C1 残差については換算の根拠か観測された点差の上界を同じ単位（pass@1 点）で書き、C2 残差についても同じ単位で大きさの上界（または上界を持たないこと）を書く。両方を ε_mix = 25 点と並べる。
+
+**O1QA-12（minor）s_trap の登録総数の単位**
+
+*位置*: AOI-spec-0.6.md:633（§6.4 s_trap 行の (ii) マージン文）
+
+「the raw requirement **per scored condition** is n_min/(p₁p₂p₃p₄ × n_para) = 48.8 task-seeds at any n_trap …; **60** is that requirement with this row's margin」。48.8 = n_min/(p·n_para) は条件あたり**かつ言い換え変種あたり**の量であり、同じセルの2文あとが「**The unit of the registered total is per scored condition *and per paraphrase variant*, which the value cell had left half-written**」と自ら訂正している当の半書きが、マージンの生成規則を述べる文にそのまま残っている。この文だけを読んで再導出すると、行自身が警告する「a reader taking 60 as the per-condition total across both variants computes a trap block half its size」に陥る。
+
+**処方**: マージン文でも「per scored condition and per paraphrase variant」と単位を書き切る。
+
+**O1QA-13（minor）n_min（12 · n_min の単位）**
+
+*位置*: AOI-spec-0.6.md:614（§6.4 n_min 行の (ii)）／ L888（§10 のコスト見積）
+
+「the trap block the s_trap row sizes is **12 · n_min runs per framework** at the registered planning assumptions and margin」。§10 のコスト列は「**Per framework × model** the floor is therefore 560 …」と枠組×モデル単位で数えており、240 run のブロックも枠組×モデルあたりである。n_min 行の「per framework」は §10 の単位と一段ずれており、パネル総計（240 × n_panel = 2,400）を再導出する読者が枠組数だけを掛ける読みを許す。
+
+**処方**: 「12 · n_min runs per framework × model」と書き、§10 の単位に揃える。
+
+#### 43.7.16 重点質問 Q1 単独（(iii) 義務性質 × 全50行）（O1QB-01〜O1QB-09）
+
+**O1QB-01（blocking）生成子(c)の境界列挙(5件)**
+
+*位置*: AOI-spec-0.6.md §0.4 L60(境界文)/ §6.4 n_core_max 行 L620
+
+重点質問の合格条件(iii)が要求する「導出の列挙が全数であること」が成立しない。§0.4 は『where one value *is* another by registration — B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap — a revision to the governing side carries the other with it and there is nothing left for a revision to break, so those are derivations and not constraints.』と5件で閉じるが、n_core_max 行は自ら『**(ii) The value is the reciprocal of s_min and is registered as that rather than as a catalog observation**: the (iv) below states s_min · n_core_max = 1 exactly at the registered values, and 20 is the only value satisfying it at the registered s_min, so a re-registration of s_min moves this row and no catalog moves either.』と書いており、これは列挙と同じ記述(片側の改訂が他方を運ぶ登録済み等式)を満たす第6の対である。加えて n_core_max の値欄は B_max・τ_mix・τ_max/τ_cap と違い『20』を裸の数字として登録しており、値欄では第2登録・(ii) では導出という二枚舌になっている。
+
+**処方**: 境界の列挙に『n_core_max is 1/s_min』を追加し、値欄を B_max 行の形式(『s_min の登録値の逆数 — v0.6 で20、数字は再掲であって第2登録ではない』)に揃える。あわせて列挙が全数であることの検算(全50行の値欄を『他行の登録値そのものか』で1件ずつ判定した結果)を §0.4 に書き出す。
+
+**O1QB-02（blocking）s_base(沈黙6行の1つ)**
+
+*位置*: AOI-spec-0.6.md §0.4 L60(沈黙6行の宣言)・L72(registry-value list の s_base 項)/ §6.4 s_base 行 L618
+
+生成子(c)を §0.4 自身の運用どおりに当てると s_base は (iii) を負うが、§0.4 は『**Six rows are silent on that ground and are named so that the count is checkable**: F_max, B_max, diff_id, tokenizer_id, resolver_id and s_base.』と沈黙側に数えている。§0.4 の registry-value list は同じ節の中で『**s_base** moves §10's cost estimate and its MVP ratio, §12 Stage 4(b)'s slice run counts, the (iv) arithmetic of g_fire, s_floor, n_K, n_T, n_D and θ_sat, and the C-mix arm of both ε_mix and σ_pull』と書き、n_K 行は『n_K = 10 would have demanded a 100% green rate at the floor and would have been unreachable for every framework』という到達可能性制約を s_base に対して登録している。s_base を floor 2 に改訂すれば n_K=5・n_T=5・n_D=10 の (iv) はいずれも破れる。これは導出ではないので境界に落ちず、(c) の『a constraint between two independently registered values ... which a revision to either side can break』に該当する。にもかかわらず s_base 行は『**(iv)** No threshold rests on s_base itself, so nothing in the allocation can put it out of reach』とだけ書き、分岐の宛先節を持たない。
+
+**処方**: (A) s_base を39行側に移し、n_K/n_T/n_D の floor が到達不能になる改訂の分岐所有者(§7.2 の三つの floor の原理、あるいは §7.1)を (iii) として名指すか、(B) 生成子(c)に『制約を (iv) として登録している側の行だけが (iii) を負う』という向きの規則を明記し、pair_holdout・rank band boundaries の帰属をその規則で再導出する。いずれにせよ 39+3+2+6 の内訳を再計数する。
+
+**O1QB-03（blocking）生成子(c)の向き(どちら側の行が (iii) を負うか)**
+
+*位置*: AOI-spec-0.6.md §0.4 L60(3生成子の定義と境界)
+
+生成子(c)は『**(c)** a **constraint between two independently registered values** — two of this table's own, or one of this table's and a grid or a band another section fixes — **which a revision to either side can break**.』とだけ書き、制約の両側のうちどちらの行が (iii) を負うかを決めない。§0.4 は pair_holdout に(M_eq 側に対して)、rank band boundaries 行に(cap 行の (iv) が登録する制約に対して)それぞれ (iii) を負わせた——つまり「制約を自分の (iv) に書いていない側」にも負わせている——のに、s_base・F_max には同じ読みを当てていない。同一の生成子が同型の対に対して逆の判定を返しており、判定は一意でない。さらに境界の正当化『Read without that boundary the generator has none: every dependency the four checklists above record is a relation a revision can break, so every row whose value another row's arithmetic reads would owe a (iii) and the property would return no silence at all.』は非論理的で、導出を除いても導出でない算術依存(s_base→n_K、n_min→s_trap の60、n_FW→d_min の 2.37、N_ex↔sens_min)は (c) の内側に残る。
+
+**処方**: (c) に向きの規則を追加する。例えば『制約が破れたときに再登録される側の行が (iii) を負い、他方は負わない』とし、その規則で cap 対・rank band boundaries・pair_holdout・M_eq・s_base・n_para の6件を再判定して結果を §0.4 に書き出す。境界の正当化文『the property would return no silence at all』は、導出の除外だけでは沈黙を作れないので撤回し、沈黙を作っている実際の条件(制約を登録した側が単一であること)に書き換える。
+
+**O1QB-04（blocking）n_para((iii) 免除3行の1つ)**
+
+*位置*: AOI-spec-0.6.md §0.4 L60(免除の根拠文)/ §6.4 g_fire 行 L616・n_para 行 L622
+
+§0.4 は『**The (iii) half of the exemption rests on the boundary the property draws around its third generator and not on the word "threshold"**』と宣言しながら、n_para についてだけ第3生成子の境界を使わず生成子(a)の議論で免除している——『n_para registers a floor §4.5-a sets and no measurement reads it as a bar.』。しかし g_fire 行の (iv) は n_para との制約を明示的に登録している——『§4.5-a floors n_para at 2 and imposes no parity, so an odd n_para at some future revision would put every one-task cell's run count odd and ½ off the grid, and §0.4's registry-value list now sends a revision to n_para here for that reason.』。n_para が奇数に改訂されれば g_fire の登録値 0.5 は格子に乗らず「登録内容が満たされない状態」が生じる。しかも n_para の値は §4.5-a の floor そのものではなく(行は『§4.5-a sets the floor at 2; this row owns the value the protocol actually runs』と書く)、導出ではないので境界にも落ちない。したがって (c) が発火し、免除は根拠を失う。
+
+**処方**: n_para を (iii) 免除から外して39行側に移し、偶奇制約が破れたときの分岐(g_fire の閾値が表現不能になる状態の処分)を持つ節——§6.1 または §4.5-a——を (iii) として名指す。免除を維持するなら、免除の根拠を生成子(a)ではなく(c)の言葉で書き直し、g_fire の (iv) が登録する偶奇制約が (c) に当たらない理由を明示する。
+
+**O1QB-05（blocking）h_min / S₅₀ の対制約**
+
+*位置*: AOI-spec-0.6.md §6.4 h_min 行 L637・S₅₀ 行 L630 / §0.4 L60((iii) の定義)
+
+§0.4 は『A row owes (iii) exactly where a state can arise in which **what the row registers is not met or cannot be resolved**, and some other section has to say what follows.』と定義し、(iii) は「節を名指す」形で果たされると規定する。ところが h_min 行は『**One dependency between two registered values belongs here, because it is a property of the pair and of no consuming section**: S₅₀ < 100 − h_min at the registered values, and §5.2-L's ordering — and the non-existence of a Tτ-alone branch — holds only while that inequality does.』と、宛先節が存在しないことを自ら明言している。S₅₀ 行も『the check is **the inequality between this value and h_min that the h_min row registers**』と書くだけで、破れたときの分岐を名指さない。両行は39行側に数えられているが、この (c) 制約については (iii) が未履行であり、しかも「名指すべき節が無い」ことが行本文に書かれている。
+
+**処方**: §5.2-L に「S₅₀ ≥ 100 − h_min となる登録・改訂は、その節の3分岐の順序を成立させないので、どちらかが再登録されるまで L は測られない」という登録時検査を新設し(§4.5-d の pair_holdout・§6.1 の cap 対と同じ形)、h_min 行と S₅₀ 行の両方に (iii) としてそれを名指させる。同時に h_min 行の『of no consuming section』を撤回する。
+
+**O1QB-06（important）「thirty-nine carry a (iii)」の検算可能性**
+
+*位置*: AOI-spec-0.6.md §0.4 L60(帰属の書き出し)/ §6.4 全50行 L601-L650
+
+§0.4 は『**The property is applied to all fifty rows and the count of each outcome is written out rather than asserted, because a property that is wrong is wrong about every row it adjudicates**: **thirty-nine carry a (iii)**, three are exempt from it by the exemption above, two carry the "(iii) does not arise" declaration, and six are silent — 39 + 3 + 2 + 6 = 50.』と書くが、(iii) というラベルを実際に持つ行は9行だけである(rank band boundaries L602、F transfer L603、B transfer L604、n_FW/n_model L607、pair_holdout L624、M_eq/M_neq L626、`doc.open` token knots L641、touched-file knots L642、n_core_min L645)。残る30行は散文中で節を名指すのみで、ラベルを持たない。したがって「39」は §0.4 が §7.5 の行数について要求した『a row-count check can only return a verdict against a declared count』の水準では検証できず、§0.4 冒頭の『a format declared and not applied is worse than one not declared』に自ら抵触する。
+
+**処方**: 39行すべてに (iii) ラベルを付す(1行あたり1語の追加)か、あるいは「ラベルは9行、散文名指しは30行」という内訳を §0.4 の帰属書き出しに明記し、機械検査の検索語(例: 各行が `§\d` を分岐文脈で持つか)を §42.4 と同じ形で本文に登録する。
+
+**O1QB-07（important）T_max(39行側)**
+
+*位置*: AOI-spec-0.6.md §6.4 T_max 行 L617 / §0.4 L60(生成子(a)の文言)
+
+T_max は3つの生成子のどれからも一意に判定できない。生成子(a)は『a floor or a ceiling **a measurement can miss**, which includes a value a registered check can find untenable against the data it is checked against』であり、上限は「超過」によって miss される。しかし T_max が登録する状態は下振れ——行本文『the trap row spans four levels, so four tasks is what covers them one apiece; what happens when the silent set cannot fill the row is §4.1's.』——であり、n_trap は §4.1 の選抜により構成上 T_max を超えられない。(b)は決定規則を持たないので発火せず、(c)は §4.1 の水準数(grid でも band でもない)との関係なので文言上発火しない。生成子の文言だけを読めば T_max は沈黙行になるが、§0.4 は沈黙6行に T_max を入れておらず39行側に置いている。同じ行に対して「性質の総括文(what the row registers is not met)」と「生成子の文言」が逆の答えを返す。
+
+**処方**: 生成子(a)の文言を『a floor or a ceiling a measurement can fail to satisfy — a floor a measurement can fall below, a ceiling a measurement can exceed, **or a maximum the version's own authoring can fail to fill**』に広げ、T_max・n_core_min のような「上限の下振れ」型を明示的に捕捉する。広げた射程を全50行に再度当てて帰属を再計数する(§42.6-1 の教訓どおり、まず §0.4 自身と §6.4 に当てる)。
+
+**O1QB-08（important）N_ex / sens_min の対制約**
+
+*位置*: AOI-spec-0.6.md §6.4 N_ex 行 L613・sens_min 行 L631
+
+N_ex 行の (iv) は『the one-sided 95% lower bound on a passing route is 0.05^(1/N_ex) = 0.807 ≥ sens_min』という不等式を登録し、sens_min 行は『**The value is chosen jointly with N_ex and neither is meaningful alone**』かつ『**Raising sens_min needs a larger N_ex to hold the same rejection rate, so the authoring cost of violation examples bounds sens_min from ABOVE**』と書く。これは独立に登録された2値の間の制約で、どちらの改訂でも破れる(sens_min を 0.85 に上げれば登録 N_ex では 0.807 < 0.85 となり不成立)。生成子(c)がそのまま発火するが、両行とも §5.2-I を名指すのは「例が足りない規範」「ルートが感度を満たさない」という生成子(a)側の分岐についてのみで、対制約が破れたときの分岐を名指す行は無い。h_min/S₅₀ と同型の未履行である。
+
+**処方**: §5.2-I(または §0.4)に『0.05^(1/N_ex) ≥ sens_min を破る登録・改訂は、全数フラグ規則の検出力主張を成立させないので、どちらかが再登録されるまで surfaced/silent 分類は走らない』という登録時検査を置き、N_ex 行と sens_min 行の双方に (iii) としてそれを名指させる。
+
+**O1QB-09（minor）diff_id(沈黙6行の1つ)の沈黙根拠**
+
+*位置*: AOI-spec-0.6.md §0.4 L60(diff_id の沈黙根拠)/ §6.4 diff_id 行 L608
+
+§0.4 の diff_id 沈黙根拠は『diff_id registers a numeric threshold and no state arises in which it is unmet, the rename-detection similarity being a boundary that *partitions* edits — §4.4 defines the localization verdict on both sides of it, no check in this table is run against it, and no other registered value stands in a constraint with it.』と、消費節を §4.4 一つだけ挙げている。しかし §42 の判断13(b)で diff_id には第2の消費者が付き、diff_id 行自身が『**Two predicates read this instrument and the second was added after this row was written**: §4.4's localization predicate, and §2.2's test for an **evidential** harness build checkpoint』と書く。沈黙の根拠文が2消費者のうち1つしか点検しておらず、§2.2 側が両側に処分を定義していることは根拠文からは検証できない(結論自体は §2.2 が evidential を両側に定義しているので保つ)。
+
+**処方**: §0.4 の diff_id 根拠文を『§4.4 defines the localization verdict on both sides of it and §2.2 defines the evidential verdict on both sides of it』に直す。§42.4 の逆引き表が diff_id の第2消費者を追った先(§7.6 版間条件)と同じ範囲を §0.4 の沈黙根拠にも反映させる。
+
+#### 43.7.17 重点質問 Q5 単独（全50行の導出の向き、5回目）（O1QC-01〜O1QC-22）
+
+**O1QC-01（blocking）s_min**
+
+*位置*: AOI-spec-0.6.md:634
+
+導出が構成上空虚。(iv) は「across the whole range this version calibrates over, s_min · \|applicable\| ≤ 1 (n_core_max row), the threshold is inactive and there is no reachability for (iv) to show」と書くが、n_core_max 行（L620）は「The value is the reciprocal of s_min」と登録している。つまり較正範囲の上端が 1/s_min として定義されているため、s_min · |applicable| ≤ 1 は**任意の s_min で恒真**であり、この閾値がこの版で発火することは証明可能に無い。同じ行の値の根拠「what this row fixes is that 0.05 caps the forgone R_effective at 5% of its weight」も、0.10 なら「10%」と読めるだけの同語反復であり、しかも不活性な閾値は何も forgo しないので主張自体が空。§42.6 教訓4（母集団が値の関数）の一段上——*許容範囲そのもの*が値の関数——の事例。
+
+**処方**: n_core_max を s_min の逆数として定義する連鎖を切る（n_core_max をカタログ規模の独立した設計判断として登録し、s_min · n_core_max ≤ 1 を対の制約として §0.4 の (iii) 性質第2生成子に載せる）か、s_min の (iv) を「較正範囲の内側で不活性であることは s_min の値に依らない構成上の帰結であり、値を選ぶ論証ではない」と明記したうえで、0.05 を選ぶ実際の根拠（R_effective の許容喪失量）を n_core_max とは独立に書く。
+
+**O1QC-02（blocking）N_idle**
+
+*位置*: AOI-spec-0.6.md:612
+
+上側の担保が循環しており空虚。行は「What the arithmetic below establishes is the other half, that the value sits inside the ceiling it is sized against: the largest number of agent steps a run can spend without being interrupted is the bound run_limit's own (iv) derives from this value, and that bound sits inside run_limit's tool-call ceiling with room to spare」と書くが、run_limit 行（L648）はその天井を「The bound is therefore (n_sub + 3) × N_idle ... about 400 tool calls at the registered values」「600 covers the ladder-paced shape by half again」として **N_idle から** 導いている。天井が常に当該上界の1.5倍に設定される以上、包含は任意の N_idle で成立し、N_idle = 30 を上から縛らない。§2.3（L201）は循環を認識して解決順序で切っているが、それは Stage 4 の再導出手順の話であり、v0.6 の登録値 30 の (iv) が主張する「the other half」は依然として担保されていない。
+
+**処方**: N_idle の (iv) から「run_limit の天井に収まる」を上側の根拠として引くのをやめ、上限を独立した量（1回の run に許す実時間・トークン予算、または §10 のコスト）に対して書く。§2.3 の解決順序に合わせるなら、(iv) に「上界は登録済み天井 600 に対して評価され、その 600 は本値から導かれているので初回登録時には独立した制約ではない」と明記する。
+
+**O1QC-03（blocking）T_max**
+
+*位置*: AOI-spec-0.6.md:617
+
+較正欄が両側の権衡を掲げるのに、同行の (iv) がその片側を自ら消している。較正欄は「fixed now (construct coverage vs. budget)」だが、(iv) は「**The trap block is exactly flat over the range n_trap can take** ... 240 runs at every n_trap from 1 to T_max, and 256 at a hypothetical 8」と証明し、さらに「Raising T_max therefore buys **construct coverage across norm kinds and levels, not runs**」と結論する。すなわち run 予算は T_max を上から縛らない。生き残る論証「the trap row spans four levels, so four tasks is what covers them one apiece」は*下*限（4未満では水準を覆えない）であり、**最大値として登録された量に上限側の根拠が一つも無い**。行の語法は権衡を主張するが、論証は片側のみ。
+
+**処方**: 較正欄の「vs. budget」を撤回し、T_max を実際に上から縛る量——罠タスクの authoring コスト（§10 が計上するなら名指し）、または §5.3 の trapped_share 上界／§7.4 のクラスタ数が課す制約——を (ii) として登録する。どれも縛らないなら、T_max は「4水準を一つずつ覆う値」として下から一意に決まる旨だけを書き、最大値という呼称と権衡の言葉を外す。
+
+**O1QC-04（important）e_cap**
+
+*位置*: AOI-spec-0.6.md:621
+
+上側の節が同語反復で、下側は行自身が「定数ではない」と認めているため、どちらの向きも決まらない。(ii) は「it admits the concentration **a pooled axis** ordinarily produces ... while ruling out a cell carrying more than double its nominal share of the composite」と書くが、後半は e_cap = 2 の定義そのもの（e_cap = 3 なら「more than triple」と読める）で、値を選ばない。前半（D の集中を許容せよ）は下限だが、(iv) が「the share a pooled axis puts on a cell is a result and not a constant」と明記しているため事前に評価できない。(iv) 自体は「The bound is a multiple of a share the same table computes, so it is expressible at any allocation」という表現可能性の宣言に尽き、向きを与えない。
+
+**処方**: (ii) の後半を落とし、2 を選ぶ根拠を「一様配分の丸めとして読める上限」として量的に書く（例: 帯幅10点の合成に対し1セルが動かしうる点数の上界）。下側は §7.5 が実測する D のセル集中の設計時上界を planning assumption として登録し、実測がそれを超えた場合の分岐を名指す。
+
+**O1QC-05（important）B transfer function の上側ノット**
+
+*位置*: AOI-spec-0.6.md:604
+
+「twice」という倍率にどの向きの論証も付いていない。値欄は「lower knot = the median token count of **the first panel that supplies a calibration** (deduction 0), upper knot = twice that (deduction B_max)」だが、(iv) は「The knots are order statistics of the panel and exist for any panel of two or more **whose median is positive**, so no allocation can put them out of reach」という存在性の主張に尽き、倍率が3倍でも1.5倍でも逐語同一に読める。§6.3（L593）も倍率を導かない。対照的に `doc.open` token knots 行（L641）は同じ形の規則に「putting the median FW near 50 so discrimination is centred on the panel」という倍率を一意に決める根拠を持っており、B 側だけが欠けている。
+
+**処方**: `doc.open` 行と同じ形で倍率の根拠を書く。B は中央値を控除0に置く相対尺度なので、「上側ノットを中央値の k 倍に置くと中央値の x 倍の枠組が B_max の (x−1)/(k−1) を負う」形で k を選ぶ判断を (ii) として登録し、k = 2 がどの水準の冗長性を満額にするのかを書く。
+
+**O1QC-06（important）pair_holdout**
+
+*位置*: AOI-spec-0.6.md:624
+
+行が唯一書いた制約を自ら否認し、代わりの根拠を出していないため、向きが無い。(iv) は「each task holds out M_eq/4 = 4 pairs per class — an integer, **which is a constraint the per-class count has to satisfy and not the thing that fixed it**」と書く。整数性は ¼ でも満たされ（1タスクあたり2件、枠組あたり20件/クラス、格子 1/20 上に θ_D = 0.05 は正確に乗る）、この (iv) は ¼ に対しても同じ形で成立する。行には (ii) が無く、½ を選ぶ論証がどこにも無い。§42 は本行に (iii) を新設した（判断7）が、(ii) の欠落は残った。
+
+**処方**: (ii) を新設し、hold-out 率を上げる利得（判定標本の格子が細かくなる）と下げる利得（判定に使わない対が残る＝何に使うのか）を同じ単位で並べ、½ がどちらの側で縛られているかを書く。どちらも縛らないなら「整数性と ¼ 以上という2条件を満たす最小／最大」の形で一意に決まる規則に書き換える。
+
+**O1QC-07（important）d_min / d_near**
+
+*位置*: AOI-spec-0.6.md:647
+
+行自身が「値が何も選ばない」ことを書いており、d_near には論証が無い。(iv) は「**d_min selects nothing over the whole interval (0, 5.30) at this allocation**: the rule it operates as is "the five values are identical and the median sits within d_near of the top of the scale"」と結論する。登録値5はその区間の内側なので、格子に乗るビュー（率ビューおよび1ファイル時の touch 側）では 5 を 1 に下げても 5.2 に上げても規則は変わらない＝向きが無い。d_near = 10 については「d_near gives "near the top" a registered value」以上の導出が本文に無く、別の値でも逐語同一に読める。（格子算術 0.447×刻み＝4.47／2.24 点と実効カット 2.11 点、および境界 5.30 は再導出して一致した。）
+
+**処方**: d_min については (iv) に「格子に乗るビューでは値は向きを持たず、規則は『5値完全一致』に退化する。向きを持つのは `doc.open` token 側だけである」と両レジームを明示し、5 を選ぶ根拠を token 側の分散スケールに対して書く。d_near には (ii) を新設し、10点が何（帯幅・ビュー点尺度の何分の一）に対する上限なのかを登録する。
+
+**O1QC-08（important）cap_boot / cap_core**
+
+*位置*: AOI-spec-0.6.md:601
+
+唯一の導出が帯所属の確認であり、帯の内側の任意の値で逐語同一に読める。行は「the (iv) below is the whole of their derivation」と宣言したうえで「**(iv) cap_boot lies inside §8.1's Non-operable band and cap_core inside its Assisted band, so both fall below the floor of Supervised**」と書くが、この文は (15, 45) でも (30, 55) でも一字も変わらない。しかも同表の rank band boundaries 行（L602）は自らの (ii) で「A constraint satisfied by both candidates cannot be a derivation of one of them」と基準を立てており、隣行がその基準に抵触している。
+
+**処方**: (ii) を新設し、20 と 50 を選ぶ根拠を帯の内側での位置として書く（例: cap_boot は Non-operable 帯の中央／下端、cap_core は Assisted 帯の上端に置く、という設計判断とその理由）。あるいは (iv) の主張を「帯所属は制約であって導出ではない」と明記し、値を決めるのは別の登録量であることを書く。
+
+**O1QC-09（important）n_FW / n_model**
+
+*位置*: AOI-spec-0.6.md:607
+
+(ii) が無く、(iv) が挙げる2つの帰結はいずれもパネルを大きくするほど改善するので、5 / 2 をどちらの側からも縛らない。「**(iv)** n_panel = 10 is what makes the registered ρ_red the tightest bound the sample can certify (that row's (iv)) and n_FW = 5 gives d_min's standard deviation 4 degrees of freedom (that row's arithmetic)」。d_min 行（L647）自身が「a three-framework panel gives ... an exclusion cut at **1.13** observed points, while an eight-framework one gives 7, 1.80 and **2.78** — the test resolves better as the panel grows」と書いており、論証を辿ると値を上げる方向にしか進まない。上限（コスト）は本行のどこにも登録されていない。e_cap・n_min・rank band boundaries は同じ「fixed now の設計判断」として (ii) を得たのに、本行は掃引から漏れている。
+
+**処方**: (ii) を新設し、5 / 2 を上から縛る量——§10 のパネル実行コスト、または枠組の入手可能性——を名指しで登録する。下側は d_min の分解能と ρ_red の Fisher SE が要求する最小 n_panel として書き、「登録値はその下限とコスト上限の間のどこか」ではなく、どちらの側で binding かを明記する。
+
+**O1QC-10（important）F_max**
+
+*位置*: AOI-spec-0.6.md:605
+
+(ii) が無く、(iv) は同語反復で向きを持たない。「**(iv)** The sum of this value and B_max's is the share the design allots to axis-external deductions」「Nothing in the allocation of §10 bears on it, the bound being structural」。前者は F_max = 8 でも「the share the design allots」と読めるだけで何も選ばず、後者は反証不能。値欄の説明「caps the share of the published scale that an axis-external deduction may take」も、5 点が公表尺度の 5% を上限とする、という定義の言い換えである。B_max 行（L606）は F_max へのポインタなので、この行が決まらないと軸外控除の総量が本文のどこでも決まらない。
+
+**処方**: (ii) を新設し、5 点を選ぶ向きを書く——上側は「軸外控除が軸の順位を覆さない」上限（rank band 幅10点に対する比）、下側は「自信を持った誤りが順位に見えるだけの控除」の下限——として、少なくとも一方を登録量に対して量的に述べる。
+
+**O1QC-11（important）κ_R**
+
+*位置*: AOI-spec-0.6.md:615
+
+値を上げるほど容易になる論証を値の根拠にしているため、0.7 も判定床 200 も選ばれない。「κ's standard error is roughly 0.06, so the point estimate separates 0.7 from chance-corrected mediocrity (0.5) by better than two standard errors」——SE 0.06 なら「0.5 から2SE 以上」は κ_R ≥ 0.62 の全域で成立し、値を上げるほど余裕が増える。同様に「The judgment is taken on **at least 200 items**, ... and the size at which the point estimate still separates 0.7 from 0.5 by better than two standard errors」は、SE ∝ 1/√N なら N ≈ 72 で既に満たされるので 200 を選ばない。κ_R を上げると2つの destructive 分岐が発火しやすくなる側の論証は本行に無い。
+
+**処方**: 0.7 の上側の根拠（値を上げると (2) と (3) の破壊的分岐がサンプリング揺らぎで発火する）を SE と併せて量的に書き、下側は現行の 0.5 からの分離に据える。判定床 200 は「2SE 分離を満たす最小 N」ではなく、他の3消費者の構成上の標本数に合わせた値であると書き直すか、2SE 分離が binding になる N を再計算して登録する。
+
+**O1QC-12（important）diff_id の rename-detection similarity threshold (50%)**
+
+*位置*: AOI-spec-0.6.md:608
+
+唯一の導出が全許容値で成立する到達性論証なので、50% を選ばない。「**(iv) This row registers a threshold of its own** ... The rename-detection similarity is reachable from both sides at any allocation — an edit rewriting more of a renamed file than it leaves crosses it, and the file is then read as a deletion and an addition ... an edit rewriting less does not, and the span is followed — so nothing can put the threshold out of reach.」到達性は (0,1) の任意の閾値について同じ形で言える。閾値を上げると改名認識が厳しくなり §4.4 の localization がより多く発火する、という向きが本文のどこにも書かれていない。§42 判断13 でこの計器が §2.2 の evidential 判定という第2消費者を得たので、閾値の向きは2つの被採点量を動かすようになっている。
+
+**処方**: (iv) に到達性とは別に向きを書く——閾値を上げると改名が「削除＋追加」と読まれる範囲が広がり、localization がスパンを追わなくなる件数が増える（V の error observation rate が上がる）——として、50% がその増加のどちら側で縛られているかを述べる。§7.5 が既に publishing している formatting-only ハンクのシェアと同じ表に、閾値の両側で判定が変わったファイル数を載せると検査可能になる。
+
+**O1QC-13（important）touched-file knots の x_cap**
+
+*位置*: AOI-spec-0.6.md:642
+
+x_cap の根拠を他行から借りたうえで、その根拠が成り立たないことを同じ行が書いている。「x_cap anchored as the `doc.open` token knot, on touched-file count over the K touch cells, and at the same stage for the same reason」と規則を借りるが、直後に「**The centring the `doc.open` token row buys does not carry over**: with x_floor = 1 the median framework lands at 100·m/(2m − 1) rather than at 50 — 60 at a median of 3 touched files, 55.6 at 5」と書く。`doc.open` 行（L641）で倍率2を一意に決めているのは「putting the median FW near 50 so discrimination is centred on the panel」だけなので、その根拠が失効した touch 側では倍率2を選ぶ論証が残っていない。x_floor = 1 の側には正しい向きの論証がある（100 の到達可能性）ので、欠落は x_cap 側のみ。
+
+**処方**: touch 側の x_cap に固有の根拠を書く。中央値を50に置けないことを受け入れるなら、代わりに満たす性質（例: 上位何割の枠組が0点に張り付かない、あるいは中央値の位置を 55〜60 に置くこと自体が意図である）を (ii) として登録し、倍率2がその性質から一意に決まることを示す。
+
+**O1QC-14（important）rank band boundaries (90 / 80 / 70 / 60 / 40)**
+
+*位置*: AOI-spec-0.6.md:602
+
+行が自ら弁別力のある制約を撤回した結果、5つの境界のうち位置を決める論証が残っていない。(ii) は「ten-point bands across the range in which a composite still separates operating regimes, widening to twenty below 60 where §8.1's meanings stop separating and a capped composite lands — **which is the whole of what places the lowest boundary at 40**」と書くが、この文は最上位の 90 と折れ点の 60 をどこからも導かない（幅の規則は与えるが錨を与えない）。(iv) の2制約は行自身の言葉で「**Both are registration-time checks and neither reads a run**」であり、しかも同じ (ii) が「A constraint satisfied by both candidates cannot be a derivation of one of them」と、それらが 40 と 50 を弁別しないことを認めている。
+
+**処方**: 錨（最上位境界 90 と幅が変わる点 60）を決める根拠を (ii) に書く——90 は Closed-loop がどれだけ狭くてよいか、60 は §8.1 の意味が分離しなくなる点をどの量で測ったか——として、幅の規則と錨の両方が揃って初めて5値が決まることを示す。
+
+**O1QC-15（important）S₅₀**
+
+*位置*: AOI-spec-0.6.md:630
+
+(iv) が格子への載り方しか述べておらず、値を選ばない。「**(iv)** AOI(τ) is a uniform mean over the same three Generation cells AOI(0) is, so **its resolution at the floor allocation is the 5/3 points the h_min row derives** ... S₅₀ = 50 is 30 such steps and sits on that grid.」5/3 の任意の整数倍（45 は27歩、60 は36歩）が同じ文を満たすので、この論証は 50 を選ばない。上側は h_min 行が登録する S₅₀ < 100 − h_min = 95 で縛られるが、下側の根拠は本文に無く、「なぜ尺度の半分か」がどこにも書かれていない。
+
+**処方**: (ii) を新設し、50 を選ぶ向きを書く——τ₅₀ を「文書が押しても半分の性能に届く押し量」と定義する設計判断として——し、下げると τ₅₀ = ∞ になる枠組が増える／上げると全枠組が早期に到達して Tτ が飽和する、という両側を量的に述べる。
+
+**O1QC-16（minor）θ_D / θ'_D**
+
+*位置*: AOI-spec-0.6.md:625
+
+(iv) が格子表現可能性に尽き、値の向きを与えない。「**(iv) Both sit exactly on the grid the held-out pool expresses at either scale, per framework and panel-pooled** — 0.05 is 2/40 on one framework's per-class forty and 2·n_FW/(40·n_FW) pooled, 0.02 is 1/50 at either scale」。3/40 = 0.075 も 1/40 = 0.025 も同じ格子上にあり、同じ文が書ける。行は 0.05 / 0.02 を「the intended 0.05 and 0.02」と呼ぶが、何がそれを intended にしたか（判定器の許容誤判定率をどの水準に置くか）はどの行にも無い。
+
+**処方**: (ii) を新設し、FN 5% / FP 2% を選ぶ向きを書く——上げると D の適合判定が甘くなり版全体の降格が起きにくくなる、下げると格子上の1件の誤判定で判定が落ちる——として、格子の刻み（1/40, 1/50）に対して何刻み分の余裕を買っているかを述べる。
+
+**O1QC-17（minor）a_uniq (0.90)**
+
+*位置*: AOI-spec-0.6.md:632
+
+(iv) の論証は N_syn を縛るが a_uniq 自体を縛らない。「**The sample size is registered because the threshold is meaningless without it**: at 20 traces, 18 successes gives a lower bound of 0.717 and the test cannot distinguish 0.90 from 0.72」および「the traces are synthesized rather than run, so the sample is set by authoring cost and no run allocation can put it out of reach」。いずれも標本数の話で、0.90 が 0.85 でも 0.95 でも同じ文が立つ。閾値を上げれば §5.2-R の merge order が発火しやすくなる側の論証は無い。
+
+**処方**: (ii) を新設し、0.90 を選ぶ向きを書く——一意帰属率がこれを下回ると段ごとの R の分解が読めなくなる、という下側の根拠と、N_syn = 400 の下で 0.90 を上回る点推定が実現可能である、という上側の根拠——を、既に (iv) にある 371/400 = 0.9025 の算術と同じ単位で並べる。
+
+**O1QC-18（minor）s_base (5 floor / 10 recommended)**
+
+*位置*: AOI-spec-0.6.md:618
+
+行が明示的に向きを持たないことを述べている。「**(iv)** No threshold rests on s_base itself, so nothing in the allocation can put it out of reach; what it decides is whether the floors that read it are reachable」。この文は 4/8 でも 6/12 でも逐語同一に読める。s_base は n_K・n_T・n_D・θ_sat・ε_mix・σ_pull の腕を決める最上流の量であるにもかかわらず、5 と 10 を選ぶ論証が本文のどこにも無い。
+
+**処方**: (ii) を新設し、5 / 10 を上下から縛る量を書く——下側は n_K/n_T/n_D が要求する割合（50% / 25%）が意味を持つ最小のセル run 数、上側は §10 のコスト——として、「revisited if a registered check needs more」を、どの検査がどの値を要求するかの形に具体化する。
+
+**O1QC-19（minor）Intra-axis view weights**
+
+*位置*: AOI-spec-0.6.md:650
+
+(iv) が向きの不在を宣言に変えている。「**(iv)** Every weight here is a fixed fraction rather than a threshold, so no allocation can put one out of reach; what the allocation decides is whether the cells they weight clear the floors, which the n_K / n_T / n_D rows carry」。この文は w_StG / w_EOR / w_reg が ⅓ / ⅓ / ⅓ でも同じであり、½ / ¼ / ¼ を選ばない。決定規則は §7.5 の effective-weight norm が成立することだが、それは複数の割当が満たす制約であって値の導出ではない（rank band boundaries 行が自ら述べる基準に同じく抵触する）。
+
+**処方**: (ii) を新設し、各軸内の重み比を選ぶ設計判断を書く（例: V で Steps to Green が他2ビューの合計と同じ重みを持つ理由）。少なくとも「effective-weight norm を満たす割当は複数あり、その中から本行が選んだのは設計判断である」と明記し、norm を導出と読ませない。
+
+**O1QC-20（minor）sens_min**
+
+*位置*: AOI-spec-0.6.md:631
+
+向きは正しくなったが片側だけで、下げる方向を止めるものが登録されていない。「**Raising sens_min needs a larger N_ex to hold the same rejection rate, so the authoring cost of violation examples bounds sens_min from ABOVE**」「This relation is the whole of what the row derives, so its direction is the whole of what the row establishes.」——行が自認するとおり登録された制約は上限のみで、しかも同じ (iv) が「at sens_min = 0.7 the same rejection rate is reached at N_ex = 9, fewer than the registered count」と、下げれば安くなることを示している。sens_min は「感度の床」として登録されているのに、床を下げてはいけない理由が本文のどこにも無い。
+
+**処方**: (ii) に下側の根拠を書く——sens_min を下げると §5.2-I の適合検査が見逃す違反の割合が上がり、surfaced / silent の分類がどれだけ甘くなるか——を、0.8 と 0.7 の対比で量的に述べる。上限（authoring コスト）と同じ単位で並べれば、0.8 が両側のどこで binding かが検査可能になる。
+
+**O1QC-21（minor）n_app**
+
+*位置*: AOI-spec-0.6.md:646
+
+向きの記述は正しいが、値を選ぶ判定に必要な数字を行が意図的に伏せているため、5 が選ばれていることを本文だけから確認できない。「a single norm moves s_I by 100/n_app points and AOI-total by at most (w_I + w_R)/n_app, which falls as the floor rises and rises as it falls ... The line is drawn where one norm stops being able to move a framework most of a rank band on its own」に対し、行の末尾は「Both sensitivity figures are functions of registered values alone and hold at any allocation; **their v0.6 digits are deliberately not written here**, because the row moves with the weights (§0.4)」と書く。帯幅は10点なので、(w_I + w_R)/n_app が「most of a rank band」を下回る最小の n_app は w_I + w_R の値に依存し、それが読めない以上この規則が 5 を返すか 2 を返すかは検査できない。
+
+**処方**: 数字を書かずに検査可能にする形——「(w_I + w_R)/n_app が §8.1 の最小帯幅の何分の一を下回る最小の n_app」という規則として (ii) に登録し、その規則が現行の重みで 5 を返すことを §7.2 の公表値から読者が再導出できると明記する——に書き換える。
+
+**O1QC-22（minor）M_eq (クラスあたり 8)**
+
+*位置*: AOI-spec-0.6.md:626
+
+8 を選ぶ側に上限が登録されていない。「Eight is taken because it halves the step a single judging error moves the measured rate by — 1/40 at a per-framework forty rather than 1/20 at twenty — **which is a sample-size purchase, not an expressibility requirement**」。制約が強いるのは「4の倍数」までであり、刻みを細かくする論証は 12 でも 16 でも同じ方向にはたらくので、8 で止める根拠が無い（authoring コストは §10 にあるが本行は名指していない）。行は purchase と constraint を分離した点で正直だが、purchase の側の上限が未登録である。
+
+**処方**: (ii) の surplus = 2 と同じ形で、8 を上から縛る量（1枠組×タスクあたりの equivalence pair authoring コスト、§10 の該当項）を名指しで登録し、4 の倍数という下側の制約と並べる。
+
+#### 43.7.18 重点質問の verdict と根拠
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q1 → inconsistent**
+
+係数そのものは再導出できる。(a) 刻み h の格子上に乗る5値の最小非ゼロ標本標準偏差は、4値が一致し1値が h ずれる配置で最小となり、平均 h/5、偏差平方和 = 4(h/5)²+(4h/5)² = 0.8h²、標本分散 = 0.8h²/4 = 0.2h²、SD = √0.2·h = 0.4472h。よって「√0.2 times the step」= 0.447 は正しい。(b) 実効カット 2.11 も正しい: n_FW = 5（§6.4 n_FW / n_model 行「5 / 2, giving n_panel = 10」、§12 の 80·n_FW ≈ 400 とも整合）→ df = 4、χ²₀.₀₅,₄ = 0.7107、係数 √(4/0.7107) = 2.372、5/2.372 = 2.11。3枠組(4.42→1.13)・8枠組(1.80→2.78)も再現する。(c) 刻みの出所も一部は正しい: §12 Stage 4(b) のスライスは floor 配分（n_para = 2, s_base = 5）で、1タスクセル = 10 run → 100/10 = 10点 → 0.447×10 = 4.47、Generation L1 は2タスク = 20 run → 5点 → 2.24。区間端 5.30 も 2.236×2.372 = 5.30 で再現する。しかし格子所属ビューの列挙は全数でも正確でもない。第一に、§7.1 が d_min の単位を「the (view, cell) pair and not the (view, cell, condition) triple」と定め、pair 値は条件をまたぐ一様平均であるのに、(iv) は (cell × condition) の刻みを pair の刻みとして使っている。スライスは Generation L1 を C2 と C0 の2条件で走らせるので、そのセルの pair 刻みは 100/(2×20) = 2.5点、最小非ゼロSDは 1.118点で 2.11 を下回り、格子上でも5値不一致のまま除外が起こる。「d_min selects nothing over the whole interval (0, 5.30)」は偽で、正しくは (0, 2.65)。第二に、「the rate views」のうち D_conv（green run 母集団）・V の regression rate と T の version-mixing rate（submitted run 母集団）は分母が枠組ごとに異なるので、5値は共通格子に乗らない。特に D × Generation L1 は §12 が C0 腕を足した当のペアである。第三に、touch 側の刻みは run 数ではなく knot 幅（x_floor/x_cap = 1/10、9カウント）由来で 100/9、セル中央値の半整数粒で 100/18 = 5.56点であり、「the slice runs at §10-1's floor … so a one-task cell gives … a 100/10-point grid」から導けない（結論 2.49 > 2.11 は保つが導出は別物）。第四に、Steps to Green は自行 (iv) が「the view moves in steps of 100/(2·n_sub) — 5 at the registered values」と登録する格子ビューだが、二分法のどちらにも入っていない。合格条件のうち「格子に乗らないビューを1つ」（`doc.open` token 側、本文に明記）と「乗るビューを1つ」（§5.2-A のゼロ介入完了率、分母が「every scored run of the population」で配分により固定）は本文だけから示せるが、「列挙が全数」は満たさない。
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q2 → inconsistent**
+
+登録値からの再計算: p₁p₂p₃p₄ = 0.4×0.8³ = 0.2048、n_min = 20、n_para = 2。生要求 = n_min/(p₁p₂p₃p₄×n_para) = 48.83 task-seed（条件あたり・言い換えあたり）で、登録総数 60 はその 1.2288 倍。s_trap = ⌈60/n_trap⌉ = 15/20/30/60、n_trap×n_para×s_trap = 120 draw/条件（n_trap = 1…4 すべて）。罠ブロック = 2条件 × 120 = 240 run = 12·n_min ✔。代数的にも block = 2·margin·n_min/(p₁p₂p₃p₄) = 2×1.2288/0.2048×n_min = 12·n_min で n_para は約分される ✔。u については、§5.2-R の unlock table が「none (unaided) → R1–R5 / step 1 → R3–R5」なので R1・R2 は無介助 run のみ。R2（条件あたり）= n_para×60×u×p₁ = 48u ≥ 20 → u ≥ 5/12 = 0.4167 ✔。R1（プール）= 2×n_para×60×u = 240u ≥ 20 → u ≥ 1/12 = 0.0833 ✔。u₀ = 0.5 は両方を満たす。しかし三つの欠陥がある。(1) 本文の「about a twelfth of that on the pooled R1 side」は誤り。R1 の要求は 1/12（絶対値）であって 5/12 の1/12（= 5/144 = 0.0347）ではなく、5/12 に対する比は 1/5 である。(2) unlock table が母集団を絞るのは2段ではなく3段である。step 2・step 3 を受けた run は R3 も観測不能なので、R3 の許容母集団も全 draw ではない。R3 の観測数を無介助分だけで数えると p₁p₂ × 120 × u₀ = 0.32×120×0.5 = 19.2 で n_min = 20 を下回り、不足分を埋める「step 1 のみを受けた run のシェア」はどこにも登録されていない。すなわち u₀ = 0.5 は R1・R2 には十分だが criterion (ii) 全体には十分でない。(3) (iv) の「misses the criterion about one time in eight」は p₁p₂p₃p₄ 系列の 24.6（SD 4.4、z = (19.5−24.58)/4.42 = −1.15 → 0.125）だけで計算されており、u で絞られる R2 の期待値 48u₀ = 24 はそれより小さく、しかも u 自体の変動が上乗せされるので、登録された取りこぼし率は下限にすぎない。さらに §5.2-R の merge fallback は u 起因の不足を回復できない: 併合順は「first R4+R5 → R45, then R2+R3 → R23」で、R4・R5 は u に依存しない段であり、R2+R3 を併合しても R2 成分の観測には無介助 run が要るため観測数は 48u のままである（併合段の許容母集団は本文のどこにも定義されていない）。
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q3 → consistent**
+
+§10 のコスト列を登録値から全部再導出したところ、n_min 行の上側根拠と一致する。task × condition の組数: Generation 4タスク×4条件(C0, C1 8k, C1 32k, C2) = 16、Repair 2×1 = 2、Migration 2×2 = 4、Comprehension 2×1 = 2、Trap 4×2 = 8、Modification 2×1 = 2、計 34 ✔（§10 の「about 34 task × condition combinations」）。非罠 = 26 組 → floor で 26×n_para(2)×s_base(5) = 260 run ✔。罠ブロック = n_trap×2条件×n_para×s_trap = 2×120 = 240 run（n_trap = 1…T_max で一定）✔。θ_sat carve-out = 2タスク×1条件×2変種×15追加 = 60 ✔。floor 合計 260+60+240 = 560 ✔、罠行なしで 320 ✔。推奨は 26×2×10 = 520、carve-out = 2×2×10 = 40、520+40+240 = 800 ✔、罠行なしで 560 ✔。撤回列も再現する: s_trap 15/17/25/49 → ブロック 4·n_trap·s_trap = 240/204/200/196 → floor 560/524/520/516、推奨 800/764/760/756 ✔。罠行のシェア 240/560 = 42.9%（「43%」）、240/800 = 30% ✔。MVP: 1タイプ1タスクで非罠は Generation 4 + Repair 1 + Migration 2 + Comprehension 1 + Modification 1 = 9組 → 90 run、carve-out 30、ブロックは s_trap = 60 のまま 1×2×2×60 = 240 で不変 → 360、360/560 = 64.3%（「roughly 64%」）✔。撤回値も 90+30+196 = 316、316/560 = 56.4% ✔。n_min 行の主張「the trap block … is 12 · n_min runs per framework … in which n_para cancels」は 12×20 = 240 と一致し、代数的にも block = 2·margin·n_min/(p₁p₂p₃p₄) で n_para が約分される。「at the registered value the block is already the share of §10's floor configuration that section states」も 43% と一致する。撤回された「Under twenty the merge fallback … fires as a matter of course」の向きの訂正（fallback は observations < n_min で発火するので、floor を下げれば併合は稀になる）も正しい。残る不備は軽微な単位表記のみ（下の findings 参照）。
+
+**［重点質問（算術側 Q1〜Q4 — d_min の格子・u₀・12·n_min・Δ_mix の残差符号）］Q4 → consistent**
+
+構成的に両分岐を確認した。折り返し後の判定量は max(|L|,|U|) = |Δ̂_mix| + 半幅なので、系統的ずれ δ の効き方は点推定の符号だけで決まり、区間が0をまたぐ分岐でも同じ式が支配する（したがって「折り返し区間の両分岐」＝ Δ̂ ≥ 0 と Δ̂ < 0 で議論して過不足がない）。(1) C1 抑圧（作業ツリー残差）: §3.1 は C1 で scaffold 文書を除去し C-mix の Generation 側では残すので C1(8k) 腕は下振れし、max は下がるか不変、Δ_mix は上向きにずれる。Δ_mix ≥ 0 では |Δ_mix| を広げる（保守的）、Δ_mix < 0 では0へ寄せて縮める（非保守的）。本文「Where Δ_mix ≥ 0 a depressed C1 cannot make the maximum too high, so it cannot make |Δ_mix| spuriously small」「Where Δ_mix < 0 … moves Δ_mix toward zero and shrinks |Δ_mix|」は両分岐とも正しい。(2) C2 提出体制残差: C2 は index 1 以前に exec.* を回せるので pass@1 が上振れし、max は上がり、Δ_mix は下向きにずれる。Δ_mix < 0 では |Δ_mix| を広げ、C-mix が両腕を上回る分岐では縮める。本文「enlarges |Δ_mix| where Δ_mix is already negative and *shrinks* it where C-mix sits above both arms」も両分岐とも正しい。(3) 鏡像関係も成立する: (1) は Δ ≥ 0 で保守・Δ < 0 で非保守、(2) はその逆で、符号表は完全に反転している。したがって「一様に保守的ではない」という結論と §3.5 の C1 抑圧の記述との鏡像関係は正しい。ただし両残差は同時に存在するため、どちらの分岐にも非保守側の残差が1本ずつ残り、しかも C1 抑圧は本文自身が「makes C2 the binding term more often」と書くとおり C2 が max を実現する場合を増やし、その場合 C1 残差は不活性で C2 残差だけが効く——つまり Δ_mix ≥ 0 分岐でも実質は非保守になりうる。符号の主張自体は正しいので verdict は consistent とし、この射程の問題と、残差の大きさの担保（トークン数による「bounded」、exec.test のみの観測）は findings に出す。
+
+**［重点質問 Q1 単独（(iii) 義務性質 × 全50行）］Q1. Do §0.4's three (iii)-obligation generators decide, UNIQUELY, for every one of §6.4's fifty rows? → inconsistent**
+
+50行(L601〜L650)を全数走査した。合格条件(i)は成立する。(a)を満たす行=g_fire(L616、校正欄が Stage 5 の untenable 検査を登録)/満たさない行=tokenizer_id(L609「No threshold rests on it」)。(b)を満たす行=B transfer function(L604「The decision rule above fails to resolve on a panel whose median token count is 0」)/満たさない行=F_max(L605、決定規則を持たない構造定数)。(c)を満たす行=pair_holdout(L624、M_eq との整数性制約)/満たさない行=B_max(L606、値が F_max の登録値そのもの=導出)。しかし合格条件(ii)(iii)がいずれも破れる。
+
+【(iii)が破れる】第3生成子の境界列挙「B_max is F_max, τ_mix is §3.2's lower grid point, τ_max / τ_cap is the top of the band §3.2 defines, the Steps-to-Green knot is n_sub + 1, the Tτ knot is τ_cap」は全数ではない。n_core_max 行(L620)が自ら「The value is the reciprocal of s_min and is registered as that ... so a re-registration of s_min moves this row」と書いており、これは「one value *is* another by registration」の定義に完全に一致する第6の導出である。列挙が全数でない以上、境界は判別基準として機能しない。
+
+【一意性が破れる】生成子(c)は「制約の どちら側 の行が (iii) を負うか」を決めない。§0.4 自身は pair_holdout に(M_eq 側の登録に対して)(iii) を負わせ、rank band boundaries 行にも(cap 行の (iv) が登録する制約に対して)(iii) を負わせた。同じ読みを s_base に当てると、n_K・n_T・n_D・θ_sat・ε_mix・σ_pull の6行が s_base に対して到達可能性制約を登録している(§0.4 の registry-value list が明記)ので s_base は (iii) を負うが、§0.4 は s_base を「沈黙6行」に数える。さらに境界の正当化文「Read without that boundary the generator has none: ... every row whose value another row's arithmetic reads would owe a (iii)」は非論理的である——導出を除いても、導出でない通常の算術依存(s_base→n_K の50%、n_min→s_trap の60、n_FW→d_min の2.37、N_ex↔sens_min)はすべて (c) の内側に残るため、境界は「沈黙が0行になる」ことを防いでいない。
+
+【(ii)が破れる】沈黙6行・免除3行・宣言2行は §0.4 に名指しで書かれており列挙できる(沈黙=F_max/B_max/diff_id/tokenizer_id/resolver_id/s_base、免除=τ_mix/n_para/τ_max・τ_cap、宣言=Tτ ノット/Steps-to-Green ノット)。残る39行はすべて何らかの節を名指しているが、**(iii) というラベルを持つ行は9行だけ**(L602・L603・L604・L607・L624・L626・L641・L642・L645)で、残り30行は散文中で節を名指すのみである。「thirty-nine carry a (iii)」は機械的に照合できず、§0.4 自身が §7.5 の行数宣言について述べた「a row-count check can only return a verdict against a declared count」の基準を自分では満たしていない。
+
+【個別の不一致】n_para(免除と宣言、しかし g_fire の (iv) が偶奇制約を登録→(c) 発火)、T_max(39行側だが、生成子(a)の文言「a ceiling a measurement can miss」は上限の下振れを捉えない→沈黙と読める)、h_min/S₅₀(相互制約 S₅₀ < 100 − h_min に対し h_min 行自身が「of no consuming section」と書く=(iii) の「some other section has to say what follows」を満たす節が存在しない)、N_ex/sens_min(0.05^(1/N_ex) ≥ sens_min という対制約に宛先節が無い)。以上より、3生成子は50行を一意に判定していない。
+
+**［重点質問 Q5 単独（全50行の導出の向き、5回目）］Q5-direction → inconsistent**
+
+判定基準。各行について「(ii)/(iv) が挙げる論証を、登録値を引き上げた反実仮想に当てたとき、論証の結論が行の含意どおり厳しくなるか」を問い、(a) 逆向き、(b) 空虚（既にクランプされた量に書かれた制約／全許容値で成立し何も選ばない論証）、(c) 向きが無い（別の登録値でも逐語同一に読める）、(d) 片側しか縛らないのに行の語法が両側を主張、の4類型で分類した。
+
+集計。50行のうち **向きを一意に決めるのは29行**。**欠陥19行**、**適用外2行**（tokenizer_id・resolver_id は順序を持つ量を登録しておらず、両行の (iv) は「No threshold rests on it, so nothing can be out of reach」で任意の計器について逐語同一に読める）。前回の40は、本回の基準では少なくとも6件過大である（後述の照合）。
+
+類型別。(a) 逆向きは **0件**。sens_min（§42 以前に修正）と n_min（回N で修正）はいずれも現在の本文で向きが正しく、新たな反転は検出できなかった。したがって残余はすべて (b)(c)(d) である。
+
+(b) 空虚 7行 — s_min（n_core_max ≡ 1/s_min であるため「較正範囲では閾値は不活性」が任意の s_min で成立する。§42.6 教訓4「決定規則の母集団が値の関数」と同型で、本件は*許容範囲そのもの*が値の関数）、N_idle（上側の担保が run_limit の天井に対する包含だが、その天井は run_limit 行の (iv) が N_idle から導いた 400 の 1.5 倍であり、任意の N_idle で成立する）、diff_id（改名閾値の到達性論証が (0,1) の任意の閾値で成立）、d_min（行自身が「selects nothing over the whole interval (0, 5.30)」と書く）、B transfer 行（(iv) が存在性のみ）、e_cap（上側節が e_cap = 2 の定義の言い換え）、θ_D / θ'_D（格子表現可能性は 3/40 等でも成立）。
+
+(c) 向きが無い 9行 — F_max、s_base、n_FW / n_model、cap_boot / cap_core、rank band boundaries、pair_holdout、a_uniq の 0.90、S₅₀、Intra-axis view weights。いずれも (ii) を欠くか、(iv) が「no threshold rests on it / expressible at any allocation」型の到達性宣言に尽きており、別の登録値でも同じ文が立つ。特に cap_boot / cap_core は「the (iv) below is the whole of their derivation」と宣言しながら、その (iv) は帯所属だけなので (15, 45) でも逐語同一に読め、rank band boundaries 行自身の「A constraint satisfied by both candidates cannot be a derivation of one of them」という基準に自表の隣行が抵触している。
+
+(d) 片側のみで両側を主張 3行 — T_max（較正欄が「construct coverage vs. budget」と二側の権衡を掲げるのに、同行の (iv) が「The trap block is exactly flat」を証明して budget 側を消しており、生き残る論証は水準被覆による*下*限のみ。最大値として登録された量に上限が無い）、κ_R（SE 論証は値を上げるほど容易になるので 0.7 を選ばず、判定床「at least 200 items」も同論証が N≈72 で満たすため 200 を選ばない）、touched-file knots（x_cap の根拠を `doc.open` 行から借りながら、その根拠である「中央値を50に置く」が成り立たないことを同行が明記）。
+
+新設6構造への当て。(6) n_T の2消費者化は算術が一致することを §4.1（Modification は L3/L4 の各1タスクセル）で確認でき、向きも正しい（上限側＝到達性）。(4) §2.3 の右打ち切りは N_stall・n_sub について正しいが、N_idle の上側だけが上記の循環で空虚。(1)(2)(3)(5) は本問の観点では新たな向きの欠陥を生んでいない。
+
+前回40との照合。前回が除外したと推測される10行（識別子2行＋F_max・s_base・view weights・θ_D・a_uniq・d_min・cap 対・pair_holdout）に加え、本回は rank band boundaries・B transfer・n_FW / n_model・N_idle・κ_R・T_max・e_cap・S₅₀・touched-file knots・s_min の10行を欠陥側に移した。逆方向の移動は無い。
+
+
+### 43.8 本回から得られた手続き上の知見
+
+1. **同一モデル・同一プロンプトの2走でも被覆は大きく上がる。しかも本回は、走行数の少ないほうが多くの独立項目を出した。** §37.8-2 は回M の**別モデル**2走について「独立 blocking で重複4・新規13（新規率76%）」と測り、「走行を増やすなら、まずモデルを変える」と結論した。**本回は同一モデル・同一プロンプトの2走であり、独立76件の内訳は両走が検出 47件・第1走のみ 18件・第2走のみ 11件である。**
+
+   | | 走行数 | blocking 延べ | 到達した独立項目 | 独占項目 |
+   |---|---|---|---|---|
+   | 第1走 | 17本（3本全損） | 100 | **65 / 76（86%）** | 18 |
+   | 第2走 | 20本（全損0） | 111 | 58 / 76（76%） | 11 |
+
+   **20本を完走した第2走のほうが、17本しか走らなかった第1走より到達が少ない。** 第2走は blocking を11件多く出しているので、差は**同一走行内の重複**にある。第1走が独占した18件には **T_max の上限根拠の不在（O-C75）・s_min の (iv) の構成的空虚（O-C74）・12·n_min が恒等式にすぎないこと（O-C62）・第3種 checkpoint の内容が agent 選択であること（O-C26）・シップ済みテスト経由の無償経路（O-C25）**が含まれ、第2走が独占した11件には **整形のみで cap_boot を回避し合成30点を得る経路（O-C21）・cap 順序制約の発火条件が2箇所で正反対（O-C17）・error observation rate の分母が第4サイトで復活（O-C70）**が含まれる。**どちらの独占集合にも、他方の走行が1件も出していない重量級がある。**
+
+   > **§37.8-2 の運用（走行を増やすならまずモデルを変える）は保つ。加えるのは、同一モデル2走でも独立項目の 24% が片走行にしか現れないという実測である。** 回H は adversarial 単独で新規率38%を測ったが、**本回は7観点20本の規模で、しかも「完走した走行が優れている」とは限らないことを示した。** 走行の完全性は被覆の代理指標にならない。
+
+   **この内訳は語による照合であり近似である。** 各独立項目のシグネチャ語をすべて含む blocking 指摘が各走にあるかで判定したので、同じ欠陥を別の語で書いた指摘は取りこぼしうる。両走の重複はこの数より多い側に偏る。
+
+2. **件数の再記は、位置参照とまったく同じ脆さを持ちながら、位置参照の正規表現では捕まらない。** 本回の最多検出（O-C09、延べ13検出・7観点）は、§6.1 の列挙が5事由になったのに §0.4・n_core_min 行・§7.5 が「four」「three」のまま残った件である。§42 は位置参照を正規表現で機械検査できる規則に格上げしたが、**「他節の列挙を外から数える」参照はその射程に入っていない。** 位置参照が「挿入で偽になる」のに対し、件数参照は「追加で偽になる」——原因も対処も同型である。
+
+   > **§0.4 の規則の射程に「他節が所有する列挙の件数」を加え、検索語に `one of the (three|four|five|six|seven)`・`(three|four|five|six|seven) (cases|rows|items|branches|figures)` を登録する。** より安いのは件数を書かないことで、§0.4 が §7.5 の行数について採った「宣言は所有節に1つだけ置き、参照側は数を書かない」をそのまま当てればよい。
+
+3. **選言で書かれた性質の免除は、選言の全項を否定しなければ与えられない。** §42.6-3 は「性質を書くときは、判別基準・各生成子の境界・全対象への適用結果の3つを同時に書く」と結論した。**本回の構造(1) の8件のうち4件（O-C01・O-C03・O-C07・O-C08）は、いずれも「ある行を1つの生成子の否定で免除ないし沈黙に置き、他の生成子に当てなかった」型である。** n_para は生成子(a)だけを否定して免除され、s_base は根拠を書かずに沈黙に置かれ、沈黙6行は4種類の根拠を1つの「that ground」で括られていた。
+
+   > **性質を選言 (a) ∨ (b) ∨ (c) で書いたら、免除・沈黙の各行について3項すべての否定を1行ずつ書き出す。** §42.4 は (iii) を**負う**39行を1行ずつ照合したが、**負わない11行については照合していない**——照合の向きが片方向だった。**性質の検算は義務側ではなく免除側から走らせるほうが安い**（39行 対 11行）。
+
+4. **本回は指摘スキーマに帰属欄を置き忘れた。** §37.1 は回M で「全件に『§34 判断N の帰結』等の帰属を必須欄として付させた」と記録し、回N もそれを踏襲して §41.3 の帰属分析を可能にした。**本回の 43.4 の帰属欄は記録者が事後に付けたもので、エージェントの判断ではない。** 費用は schema に1フィールド、外した場合の費用は帰属分析の信頼度である。
+
+   > **`FINDINGS` スキーマの必須欄に `attribution` を戻す。** §4 のスクリプト例に載っていないことが原因なので、スクリプト側に書く。
+
+5. **重点質問の verdict が走行間で割れるのは、射程の不一致による**（§43.5 に詳述）。算術側 Q3・Q4 はどちらも、両走が同じ算術を同じ値まで再現したうえで、一方が「主張された式」だけを見て consistent、他方が「その式が乗る単位」「主張を担保する公表量が主張の射程を覆っているか」まで見て inconsistent とした。§37.8-1 が別モデル2走について「差の大半は検出力ではなく重大度の較正にある」と書いたのと対をなす。
+
+   > **算術側の重点質問の合格条件には「主張の単位」と「主張を担保する公表量が主張の射程を覆っていること」を明示的に含める。**
+
+6. **workflow の resume は、失われた走行だけを再走行する手段として当てにできない。** 本回は3本を回収するために20本を再走行し、完走17本ぶんの費用を二重に払った（§43.1-1）。回M は同じ現象をモデル変更の帰結として記録したが、**本回は同一スクリプト・同一 `resumeFromRunId` でもキャッシュが再生されなかった。**
+
+   > **全損が数本なら、resume ではなく「失われた観点だけを含む新しい小さいスクリプト」を書いて走らせるほうが安い。** resume は「スクリプトを編集して後続段だけ差し替える」用途に使う。
+
+7. **判断の重さは、その判断が処理した指摘の件数と無関係である。** §42.1 の6サブバッチのうち、**第5バッチ（checkpoint 述語の3度目）は3件しか処理していない最小のバッチだが、回O の独立76件のうち17件（22%）を生んでいる**（判断13(a)(b)(c)）。最大の第6バッチ（19件）由来は6件である。§37.8-5 は「行数は進捗の指標にならない」を、§41.3 は「予測するのは阻害／非阻害ではなく構造を新設したか」を記録した。**本回はその中でも「述語そのものを置き換えた判断」が最も高い率で新しい阻害を生むことを示している** — 判断13 は `gates.core` の母集団と `evidential` の述語を同時に置き換えており、母集団と述語はどちらもそれを読む全節に波及する。
+
+   > **述語または母集団を置き換える判断は、単独の new-structure 本を割り当てるだけでなく、その述語を読む全節を対応表に列挙させる。** 判断13 は §2.1・§2.2・§6.1・§7.1・§7.5・§7.6・§8.1・§10-1・§13-9 に波及したが、§42.4 の逆引き表に evidential の行は無い。
+
+### 43.9 未処理
+
+- **回O の独立 blocking 76件は全件未処理である。** 処理単位は下記のとおり**7バッチ**に割ることを指定する。判断13 由来（17件）が最大の塊で、しかも他の塊と依存を持つ（§43.4 の O-C09 はゲート事由の件数、O-C20〜O-C29 は evidential）ので、**バッチ1で述語と母集団を先に確定させること**。
+  1. **バッチ1（判断13 の再処理・17件）**: O-C10〜O-C14・O-C18・O-C20〜O-C29。**先に決める方針は2つ** — (a) `formatting-only` を diff_id 行の第2の登録性質として書くのか、判断13(b) を撤回して別の手段で最安経路を閉じるのか。(b) core ゲートの母集団除外を維持するのか、発火不能性の論証を撤回して §7.1 の非退化原理に一本化するのか。**O-C21（整形のみで cap_boot を回避し合成30点）は (a) の決め方に直接依存する。**
+  2. **バッチ2（件数参照の全数化・1件だが全文掃引）**: O-C09。§6.1 の自段落2箇所・§0.4・n_core_min 行・§7.5 threshold-boundary 行を直したうえで、**§0.4 の位置参照規則の射程に件数参照を加え、検索語を登録し、全文に当てて差分を返すこと。**
+  3. **バッチ3（構造(1) の (iii) 性質・8件）**: O-C01〜O-C08。**§43.8-3 の運用（免除・沈黙の11行について3生成子すべての否定を1行ずつ書き出す）をこのバッチで実行する。** O-C02 は §5.2-L に既に処分があるので h_min 行の「of no consuming section」を撤回するだけで閉じる可能性がある — **先に §5.2-L を開いて確認すること。**
+  4. **バッチ4（構造(4) の §2.3・11件）**: O-C30〜O-C40。**O-C30（母集団不一致）を先に判定する** — 発火シェア用の閾値を別に登録するのか、判定を開示に落とすのかで O-C31・O-C38 の処方が変わる。O-C34（`hint.given` に trigger 識別子が無い）はスキーマに触れるので §2.1 の版方針に照らして判断すること。
+  5. **バッチ5（構造(5) の位置参照・8件）**: O-C41〜O-C48。**掃引語の改訂と掃引の実行を同じバッチで行い、§43.8-2 の件数参照をこの語リストに合流させる。** §42.6-1 の教訓どおり**規則を書いた §0.4 と §8.2 に先に当て、次に自バッチの成果物に当てる。**
+  6. **バッチ6（構造(2)(6) の残り・13件）**: O-C15〜O-C17・O-C19・O-C49〜O-C55・O-C68。§6.1 の帯所属規則と §6.2／§6.3 の対称化。
+  7. **バッチ7（既存観点・残り18件）**: O-C56〜O-C67・O-C69〜O-C76。d_min の格子（O-C56〜O-C59）は4件が同じ (iv) を書き直すので同時に処理する。**O-C64〜O-C67 は §42.4 の検証表そのものの訂正であり、仕様本文ではなく記録側の修正である。**
+- **回O の非阻害は延べ535件（important 396・minor 139）で全件未処理。** 2走の合同数え直しを先に行うこと（回M の §39 と同じ手順）。**registry-format 分（O2R1・O2R2・O1R1・O1R2）の非阻害は §26.6-1 の運用どおり単独バッチにし、反映後に同一バッチ内で再走行する**（50行を 25/25・上限35）。
+- **回N の非阻害270件（important 161・minor 89）も依然として全件未処理である。** §42.7 の指定（registry-format 分42件は単独バッチ、残る228件は合同バッチ）は実行されていない。**回O の非阻害と合流させて一度に数え直すほうが安い** — 対象文書は §42 の反映後で共通であり、回N 分を先に当てても回O 分がその上に重なる。
+- **本回が観点範囲外として次バッチに送るもの: 無し。**
+- **回P（回O 対応への再監査）は必須。** `REVISIONS` には §43.4 の判定・処方と、対応バッチが下した設計判断を全文配布する。**冒頭に「以下の §N は `AOI-spec-0.6-consistency-audit.ja.md` の節であって仕様の節ではない」を必ず書くこと**（§41.7-7、本回は履行して混同0件だった）。
+  - **観点配分**: 対応バッチが新設する構造の数だけ new-structure を立てる（§41.7-8 は2回連続で最高収量）。**判断13 の再処理は述語と母集団を同時に置き換えるので、§43.8-7 の運用により「evidential 述語」と「core ゲート母集団」に別々の本を割り当てること。**
+  - **重点質問（算術側・最低2問）**: (a) **`formatting-only` を登録した後の evidential 判定は、最安経路の価格と回避される費用を同じ単位で並べられるか**——*合格条件*に「価格が0でないセルと0であるセルを本文の記述だけから列挙できること」。(b) **n_min・s_trap・§10 のコスト表の単位が per framework と per framework × model のどちらで揃ったか**——*合格条件*に「罠ブロックの値を両単位で書き、n_model を明示していること」。(c) **d_min の格子論証は、分母が版一様なビューと結果依存なビューを本文から判別できるか**（O-C56・O-C57 の処理後）。(d) **u₀ と step 1 止まりシェアの下で R1〜R5 の全5段が criterion (ii) を満たすか。**
+  - **重点質問（構造側）**: (1) **(iii) 性質の免除・沈黙11行について、3生成子すべての否定が本文に書かれているか**——*合格条件*に「11行 × 3生成子 = 33の否定を本文から1件ずつ引けること」。(2) **件数参照の掃引語は登録され、実行され、件数が本文に書かれているか**（§43.8-2 の帰結、位置参照と同じ2義務が当たる）。(3) **§2.3 の3トリガの fallback が読む信号は、それぞれトレース・スキーマの実在フィールドから再構成できるか。** (4) **F と B の縮退分岐は3状態すべてに値を返すか**（回O Q4 の2回目 — 本回 inconsistent）。(5) **§36.7 Q5（全50行の導出の向き）の6回目。** (6) **§33.7-3 の10回目**（新設構造の消費先対応表は全数か）——**本回は §42.4 の検証表そのものが4件の独立 blocking を出したので、対応表の検算を「表を作ったか」ではなく「表の各行を再実行して同じ数が返るか」で問うこと。**
+  - **列挙型の合格条件には「その列挙が全数であること」を必ず入れる**（§37.8-3、9回連続）。
+- **修正が新たな不整合を生む率は、回P が測る。** 回K 100%・回L 70%・回M 100%・回N 80%・**回O 84%**。**段1（スキーマ凍結）は開かない**が、**O-C34（`hint.given` に trigger 識別子が無い）と O-C27（`evidential` の意味変更が §2.1 に未記載）はどちらもスキーマ版の判断を要求する** — 前者はフィールド追加、後者は §42.7 が「次にスキーマ版を上げるときの理由として記録する」と書いた件が §2.1 の記載義務を満たしていないという指摘である。**対応バッチはこの2件を同時に判定すること。**
+

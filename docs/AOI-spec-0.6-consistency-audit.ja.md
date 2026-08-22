@@ -42562,3 +42562,84 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 96. 回S 単位7 —— §0.4 の残る2索引の被覆（reweighting list・registry-value list）（2026-08-23）
+
+**回S の7本目。** 対象は仕様 HEAD = **d141220**。**返却は2件**（S-10・S-11、いずれも important）で、どちらも反映した。**送りは0。**
+
+**§95.5 は「S-09 と同型が他の2リストにもある可能性が高い」と書いた。両方にあった。**
+
+### 96.1 スクリーン5 —— reweighting list の被覆（S-10）
+
+**手続き**: 重み記号（`w_I`・`w_R`・`w_P`・`w_V`・`w_K`・`w_T`・`w_A`・`w_L`・`w_D`・`w_StG`・`w_EOR`・`w_reg`・`w_ctx`・`w_touch`・`wᵢ`）を全文で掃き、**41行が重み記号を持つ**ことを確かめたうえで、§0.4 の reweighting list（L72）が名指す節と突き合わせた。
+
+**リストが名指す節**: §7.1・§7.2（3回）・§7.5・§7.6・§8.1（3回）・§13-5・§13-6、および §6.4 の n_app と e_cap。**§5.3 は0回、§2.2 と §4.1 も0回。**
+
+**§7.1 自身が、重みベクトルに依存する規則を3つ名指している**（L741）:
+
+> **Constraint on the weight vector: w_I > w_R.** **Three rules depend on it and would silently break without it**: the monotonicity of converting a silent norm to a surfaced one (**§5.2-I**), the compensation argument for a framework whose silent share falls below s_min (**§5.3**), and the bound N_raw ≤ w_I on which **§7.2**'s rescale constant rests.
+
+**reweighting list が持っているのは3つ目だけである。** §5.3 はリストに一度も現れず、**§5.2-I は現れるが別の依存としてである** —— 「a reweighting moves the floor and can empty the interval §5.2-I's calibrated-interval check tests」は n_app の移動が §5.2-I の区間を空にしうるという話で、**同節の単調性論証が w_I > w_R に依存するという話ではない。**
+
+**つまり「重みを改訂する者が歩くチェックリスト」は、重みベクトルに依存すると仕様自身が名指した3つの規則のうち2つに送らない。** §7.1 はそれらが「**silently break**」と書いている —— 静かに壊れる規則こそ索引が要る対象である。
+
+**実測で確かめた依存**:
+- **§5.2-I（L484）**: 「any ratio below **w_R/w_I** makes converting a silent norm into a runtime-diagnosed one *lose* points」「converting one silent norm to a surfaced one always gains **w_I / \|applicable\|** and always loses at most **w_R / \|applicable\|**」。同じ段落が「an inequality imposed by the weights, and **a later reweighting would silently move it**」と自ら書いている。
+- **§5.3（L570）**: 「the inversion arriving as soon as that sum passes **w_I / w_R**, which is just over one at the registered weights」。
+
+**反映**: reweighting list の末尾に両者を加え、「That section says of all of them that they would silently break without w_I > w_R, and this list carried the ceiling alone — §5.2-I stood here only as the owner of the interval a move in n_app can empty, which is a different dependency of that section on the weights」と、既存の §5.2-I 言及との違いを明記した。
+
+#### 96.1-1 上げなかった2サイト
+
+スクリーンは §2.2（L201）と §4.1（L334）も返した。**どちらも重みで計算しているが、自分で保護している**:
+- §2.2: 「I's marginal contribution alone — **w_I + w_R at the registered weights**」と、登録重みでの評価であることを句で限定している。
+- §4.1: 「enough to make w_R·(4/3) exceed w_I **at the one-point margin §7.1 registers**」と、余裕の所有者を名指している。
+
+**登録重みでの評価であることを自ら書くサイトは、索引が無くても静かには壊れない。** 上げたのは、§7.1 が「silently break」と名指した2件だけである。
+
+### 96.2 スクリーン6 —— registry-value list の被覆（S-11）
+
+**手続き**: §6.4 の51行の記号を registry-value list（L78）に対して引き、名指されない行について、その記号が §6.4 の外で読まれる行数を数えた。
+
+**51行のうち39行がリストに名指されている。名指されない12行のうち9行は §6.4 の外で一度も読まれない**（cap 対と rank band 行は語形で名指されており実際には載っている —— リストは「the cap row」「cap pair」「rank band」と書く）。**残り3行のうち B transfer 行は載っており、2行が本当に欠けていた。**
+
+| 行 | §6.4 の外の読み手 | 逐語 |
+|---|---|---|
+| **n_core_min** | §4.5-c・§4.5-e・§6.1 | 「every task's core set holds at least **n_core_min** independently failable assertions (registry §6.4)」「the count **n_core_min** is checked against (§4.5-e)」。改訂は §6.1 の core-gate 区別を動かす |
+| **a_uniq / N_syn** | §5.2-R | 「**a_uniq** being a rate over whole synthetic traces, so any failure of it arrives here」——その節の attribution-short 注記の経路 |
+
+**どちらも「§6.4 の登録値の改訂が外の記述を動かす」の定義そのものに当たり、索引に無かった。**
+
+**反映**: 両行をリストに加え、読み手と何が動くかを書いた。
+
+#### 96.2-1 索引は前から読んでも欠落を返さない
+
+**両件とも「表の行をリストに対して引く」向きで見つかった。リストを前から読む向きでは出ない。** リストを読むと、載っている項目が正しいことしか確かめられない —— **載っていない項目は、リストの中には痕跡を持たない。** この向きの非対称は本ループの索引3件（S-09・S-10・S-11）すべてに共通する。**反映文にその一般命題を書いた**: 「a list read forward confirms what it holds and says nothing about what it lacks」。
+
+### 96.3 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §0.4 L72・L78 の2行3編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。
+
+**差分表で (C2) の増分1件を検出し、適用前に潰した**（「Two rows of §6.4」→「Two members of §6.4」）。**適用後の全式再走行でも増分0。**
+
+#### 96.3-1 §86.5-1 の欄（11回目）
+
+| 本単位が置換した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト | 置換前の主張は真か |
+|---|---|---|---|
+| §0.4 reweighting list への §5.2-I 単調性・§5.3 補償論証の追加 | **入らない**（索引の被覆を返す式は無い） | §7.1 L741 の「Three rules depend on it」と、§5.2-I L484・§5.3 L570 の重み算術を逐語照合 | **不完全だった** —— 3つのうち1つしか載っていなかった |
+| §0.4 registry-value list への n_core_min・a_uniq / N_syn の追加 | **入らない** | §4.5-c L374・§4.5-e・§6.1、および §5.2-R L545 の読み手を逐語照合 | **不完全だった** |
+
+**2本のうち2本が19式の外側にある（11回連続、通算 22本中22本）。**
+
+### 96.4 未処理
+
+- **本単位の返却2件**（S-10・S-11）**を反映した。送りは0。**
+- **被覆スクリーンの現況**: 走らせたのは7本（§94 の2本・§95 の3本・本節の2本）。**合格4本・返却4本**（S-08・S-09・S-10・S-11）。**§0.4 の索引4つのうち3つ**（allocation・reweighting・registry-value）**に欠落があった。残るのは task-matrix list（L76）と push-column list（L80）である** —— **次の単位の第1候補。**
+- **回S の残り**: 構造側 (7) の後半（各宣言文の figure が実測更新か差分更新かの帰属）、残る索引2つの被覆、per-value 適用、§11 の9行と §7.2 の14フィールドの被覆。
+- **§89.8 の残り**: (2) §86.5-1 の欄が11回連続で「式の外」を返している件そのものの検討、(3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **所見 —— 索引の欠落は索引を読んでも出ない**（§96.2-1）。**回R 対応は §0.4 の索引を何度も編集したが、編集はつねに索引の側から行われた** —— 項目を足し、項目を直し、項目の書式を揃えた。**索引が指すべき母集団の側から引き直す作業は一度も登記されていない。** 回S が索引3件を返したのはその向きで引いたからで、**この向きの walk を義務として登記するかどうかは、残る単位で裁定する。**
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。**registry-value list は §6.4 の51行のうち41行を名指す**（9行は外で読まれない、rank band と cap 対は語形で載る）。(iv) 48項目のうち形式を名乗るのは10。(ii) の design-choice 限28項目は全数が両側を書く。§7.5 の34行は全数に宣言元がある。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。登記簿22項目・宣言文の欠落0。較正欄は二部形式15行・全15行が要件充足。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L72・L78。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

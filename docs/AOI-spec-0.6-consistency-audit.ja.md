@@ -42147,3 +42147,118 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 92. 回S 単位3 —— 算術側重点質問 (a) と (c)（2026-08-23）
+
+**回S の3本目。** 対象は仕様 HEAD = **009c0ab**。**返却は1件**（S-06 important）で、反映した。**送りは0。** (a) と (c) はどちらも**合格**である。
+
+### 92.1 重点質問 (a) —— θ_D / θ'_D の適合検査（合格条件: 両側の規則それぞれについて臨界件数と、真率が閾値ちょうどの判定器の失敗確率を書くこと）
+
+#### 92.1-1 プール規模の再導出（仕様は数字を書かないので、登録値から組み立てた）
+
+| 量 | 出所 | 値 |
+|---|---|---|
+| M_eq | §6.4 M_eq / M_neq 行 | 16（in-class 8 + out-of-class 8） |
+| M_neq | 同上 | 10 |
+| pair_holdout | §6.4 pair_holdout 行 | ½ |
+| 課題プール | §4.5-d の宣言済み計数 | 10 |
+| n_FW | §6.4 n_FW / n_model 行 | 5 |
+
+**pair_holdout 行の (iv) が書く形**「one framework holds out the task pool times M_eq/4 per class exactly, and the panel …」に当てると:
+
+- **θ_D 側（偽陰性）**: 枠組あたり 10 × 16/4 = 40、パネル併合で × 5 = **200**。
+- **θ'_D 側（偽陽性）**: 枠組あたり 10 × 10/2 = 50、パネル併合で × 5 = **250**。
+
+#### 92.1-2 3つの規則の臨界件数と、閾値ちょうどの判定器の失敗確率（二項分布、正確計算）
+
+| 規則 | θ_D = 0.05, n = 200 | θ'_D = 0.02, n = 250 |
+|---|---|---|
+| **上限規則**（片側95%上限が閾値を超えたら発火 ⟺ P(X ≤ k \| θ) > 0.05） | 臨界件数 **k = 5**（P(X≤4)=0.0264、P(X≤5)=0.0623）／閾値ちょうどの判定器の失敗確率 **97.4%** | 臨界件数 **k = 2**（P(X≤1)=0.0391、P(X≤2)=0.1221）／**96.1%** |
+| **点推定**（測定率が閾値を超えたら発火） | k = **11** ／ **41.7%** | k = **6** ／ **38.4%** |
+| **下限規則（現行の登記）**（片側95%下限が閾値を超えたら発火 ⟺ P(X ≥ k \| θ) < 0.05） | k = **16**（P(X≥15)=0.0781、P(X≥16)=0.0444）／**4.4%** | k = **10**（P(X≥9)=0.0661、P(X≥10)=0.0304）／**3.0%** |
+
+**現行の登記は下限規則である** —— θ_D 行は「that section takes the verdict on the one-sided 95% lower limit of the measured rate on the pooled held-out set, so the conformance test fires where the sample rules the threshold out and not where the point estimate happens to sit past it」と書く。**QQ5-01 が blocking として報告した上限規則は、回R が下限に置き換えている。**
+
+**置き換えは正しかったことが数値で確かめられる**: 上限規則なら**適合する判定器を 97.4% / 96.1% の確率で落として D を版全体で降格させる** —— 行自身が「2回に1回近く落ちる」として退けた点推定形（41.7% / 38.4%）よりさらに悪い。
+
+#### 92.1-3 行が書いている3つの主張は、いずれも成立する
+
+1. 「a judge whose true rates sit exactly at 0.05 and 0.02 fails the raw comparison **about two times in five** on each side」→ 実測 **41.7% / 38.4%**。成立。
+2. 「Under the registered limit the same judge fails **at most about one time in twenty** — **which is the level itself and not a figure the pool sizes return**」→ 実測 **4.4% / 3.0%**、いずれも 5% 未満。**「水準そのものであってプール規模の産物ではない」も正しい** —— 下限規則の発火確率は構成上、水準で抑えられる。
+3. 「**What the pool sizes do decide is the rate at which the test is likelier to fire than not, and that rate sits past the registered threshold rather than at it**」→ P(発火)=0.5 となる真率を解くと **0.0782**（θ_D = 0.05 に対し）と **0.0386**（θ'_D = 0.02 に対し）。**どちらも閾値の外側にある。** 成立。
+
+**4つの数（2つのプール総数と2つの臨界件数）はいずれも本文に書かれていない** —— 行が「both totals are the pair_holdout row's pooled counts, both critical counts are functions of them and of this pair, and none of the four is written here」と述べるとおりである。**本節はそれを外から再導出できることを示した**（登録値5個から組み立て直した）ので、**書かない裁定は検算可能性を損なっていない。**
+
+### 92.2 重点質問 (c) —— 較正欄の第2部を51行で歩いた（合格条件: 51行を1件ずつ歩き、第2部の有無と要件充足を書くこと）
+
+**§61.9 は「現状は16行中0行が要件を満たしており、規範と対象が全面的に乖離している」と記録して、これを回R 単位4 の先決方針にした。本単位はその後の状態を歩いた。**
+
+**二部形式で書かれている行は15行、うち要件を満たすものは15行。**
+
+| 行 | 第2部が名指す検査段 | 名指された統計 |
+|---|---|---|
+| L649 κ_R | Stage 4 の当該ステップ（§12） | そのプール上で測る blinded double-judgment agreement |
+| L650 g_fire | Stage 5 / 第1パネル | 各ゲートの failing share の分布、boot と core に1つずつ |
+| L654 n_core_max | Stage 2 catalog | 受理された core が供給する \|applicable\| |
+| L655 e_cap | §12 Stage 4(b) の除外集合確定時 | §7.5 の effective-weight table |
+| L659 θ_D / θ'_D | Stage 4 authored artifacts | 併合 held-out プール上の測定 FN / FP 率、片側95%下限で読む |
+| L661 ε_mix | Stage 4 single-FW pilot | C-mix と比較アーム上の観測 \|Δ_mix\| |
+| L662 σ_pull | Stage 4 single-FW pilot | pilot の C-mix と C2 trap アーム上の pull-suppression ratio |
+| L663 θ_sat | Stage 4 single-FW pilot | carve-out が配る per-variant pass counts に §7.3 の推定量が返す下界 |
+| L666 a_uniq / N_syn | Stage 4 の当該ステップ（§12） | 合成トレースが供給する attribution outcomes |
+| L668 s_min | Stage 2 catalog | そこが供給する silent_share |
+| L670 ρ_red | Stage 5 の audit | V・K・I スコアの対ごとの Spearman 相関 |
+| L675 `doc.open` knots | 第1パネル | K context セル上の cross-FW median `doc.open` token count |
+| L676 touched-file knots | 第1パネル | K touch セル上の cross-FW median touched-file count |
+| L680 n_app | Stage 2 catalog | そこが供給する \|applicable\| |
+| L681 d_min / d_near | Stage 4 multi-FW slice | スライスが測る対の cross-FW dispersion |
+
+**15行すべてが、段と統計の両方を名指している。** **「値を読むが返せない段」を第2部に書いている行は0行である** —— L681 の「a confirmation against the first panel that cannot return a value to registration is not written in this column and is §7.1's」は §89 が置いた**排除の明文**であって違反ではない。
+
+**残る36行の内訳**（第2部を持たない理由が、いずれも登記された形で書かれている）:
+- **「fixed now」単独または設計論拠つき**: 大多数。
+- **source 形式のみ**（検査段を持たない）: L636 F transfer・L637 B transfer・L644 N_stall・L646 N_idle・L683 n_sub、および L682 run_limit（値ごとに分割）。
+- **subject-to-re-registration 形式**: L669 n_D・L684 view weights。
+- **dependency 形式**: L674 Steps-to-Green knots。
+- **登記時検査として明記**: L634 cap 対・L664 S₅₀（「this row writes the first part alone」と自ら書く）。
+- **登記形式のどれにも当たらない**: **L677 n_K・L678 n_T の2行 → S-06。**
+
+### 92.3 S-06（important）—— 第2部の位置に、登記されたどの形式でもない5つ目の形が2行ある
+
+**n_K 行と n_T 行は較正欄をこう書いていた**: 「fixed now (allocation-share argument against §10-1); **re-derived if §10-1 changes**」。
+
+**「re-derived if §10-1 changes」は段を名指さない。** 前文が登記する形式は (1) source、(2) 二部形式（source ＋ 検査が走る段）、(3) subject-to-re-registration（段を名指す）、(4) dependency（他行の登録関数である行）で、**これはそのどれでもない —— 条件つきの再導出であって、段ではない。**
+
+**これは QRW-09 が Steps-to-Green knots について報告した型そのものである**（「前文が登録する二部形式にも subject-to-re-registration 形式にも当たらない第3の形が無登録で存在する」）。**回R はその行について dependency 形式を登記して閉じたが、同じ形の n_K と n_T は歩かなかった。** 規律を N 箇所に当てる編集が N を数え損ねた型で、**本ループ内の3件の自作回帰と同じ構図が、回R blocking 単位4 の側にもあったことになる。**
+
+**反映**: 形式を増やさず、**既に登記されている dependency 形式で両行を書き直した** —— 「the value follows §10-1's allocation and moves whenever that section revises it, and the dependency is written here as a dependency rather than as a second part」。**§62.1-2 が「形式の数が行数に漸近するなら、それは形式ではない」と書いた方針に従い、5つ目の形式は作らなかった。** n_K 行には「no stage checks this value, so a second part would name none」を、n_T 行には Steps-to-Green 行が同じ関係に取る形であることを添えた。
+
+### 92.4 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §6.4 L677・L678 の2行3編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。
+
+**差分表で (P3) の増分を2件検出し、適用前に潰した**（「the two-part **form** asks for」と「the shape the **Steps**-to-Green」がいずれも序数 `second` の30字以内に P3 名詞を置いていた）。**2件目は1回目の修正が別の P3 名詞を30字以内に入れたもので、適用後の再測定で捕まえた** —— §88.7-2 の手順の5バッチ連続の実行であり、**同じ編集の中で2度当たったのは初めてである。**
+
+#### 92.4-1 §86.5-1 の欄（7回目、§91.5-1 の拡張後）
+
+| 本単位が新設・置換した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト | 置換前の主張は現行本文で真か |
+|---|---|---|---|
+| §6.4 n_K / n_T の dependency 形式 | **入らない**（較正欄の形式適合を返す式は無い） | §6.4 前文の4形式の定義と、Steps-to-Green knots 行の dependency 形式に逐語照合 | **置換前の「re-derived if §10-1 changes」は真だが形式外**。内容（§10-1 の改訂で動く）は保存し、形式だけを登記済みのものに移した |
+
+**1本のうち1本が19式の外側にある（7回連続、通算 17本中17本）。**
+
+### 92.5 未処理
+
+- **本単位の返却1件**（S-06 important）**を反映した。(a) と (c) は合格。送りは0。**
+- **回S の残り**:
+  - **算術側 (b)**: 計画仮定6個（p₁・p₂–p₄・u₀・v₀）を登録した（またはしなかった）後、s_trap の登録総数と σ_pull の閉域列が同じ仮定から再導出できるか —— *合格条件*「6個の値と、それを読む全行の (iv) を1件ずつ突き合わせること」。
+  - **算術側 (d)**: n_app の値式と降格集合 X の4場合（X = ∅ / {D} / {L} / {D,L}）で1規範が AOI-total を動かす量 —— *合格条件*「4場合を数値で書き、最狭帯の半分と比較すること」。
+  - **構造側 (7) の後半**: 各宣言文の figure が実測更新か差分更新かの1件ずつの帰属。
+  - **new-structure 観点**: **§62〜§85 の構造は未検査。**
+- **§89.8 の残り**: (2) §86.5-1 の欄が7回連続で「式の外」を返している件そのものの検討、(3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **回R blocking の側にも「N 箇所に当てて N を数え損ねる」型がある**（S-06）。**回S の new-structure 観点は §62〜§85 についてこの型を探すこと** —— 本ループ内の自作回帰3件と合わせ、**この型は対応側の主要な残存欠陥である。**
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。登記簿22項目・宣言文の欠落0。**較正欄: 二部形式15行・全15行が要件充足・非適合0。**985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §6.4 L677・L678。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

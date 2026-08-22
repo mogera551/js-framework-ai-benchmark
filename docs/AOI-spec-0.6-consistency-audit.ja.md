@@ -42728,3 +42728,78 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 98. 回S 単位9 —— per-value 適用の被覆と、母集団側 walk の登記（2026-08-23）
+
+**回S の9本目。** 対象は仕様 HEAD = **586496e**。**スクリーン9は全数合格**で、**§97.5 が本単位に送った裁定を1件、登記として反映した**（S-14）。**送りは0。**
+
+### 98.1 スクリーン9 —— per-value 適用（合格）
+
+**§6.4 前文は「The property is applied to each registered value of a row and not to the row as a whole, and rows registering more than one had been read as owing a single item」を登記する。** 回R の重点質問 QM-03・QM-04・QM-06・QM-08 はこの規則の適用漏れを4件返しており、**規則が当たるクラスの全数を歩いたことは一度も無い。**
+
+**手続き**: 51行の名前セルと値セルから記号を機械抽出し、**2つ以上の記号を持つ19行**を特定して、各行の (ii) がどの記号に届いているかを数えた。
+
+**スクリーンは10行を候補として返し、10行とも偽陽性だった。** 内訳は3類:
+
+| 類 | 例 | なぜ偽陽性か |
+|---|---|---|
+| **消費記号を登録値と取り違えた** | 649 κ_R が N_ex・n_app を、657 s_floor が S_C1・P_L1 を、667 s_trap が n_min を、680 n_app が w_I・w_R を持つ | いずれも他行・他節の量であって、その行の登録値ではない |
+| **記述で覆っているが記号を書いていない** | 675 `doc.open` knots の x_cap（(ii) は「the multiplier of two」と「the cap side」で覆う）、660 M_eq（「the per-class count」で覆う）、668 s_min の silent_share | 前文が求めるのは値ごとの**項目**であって記号の**出現**ではない |
+| **免除を明文で取っている** | 639 B_max（「**this row has no side of its own to bound**: the value is F_max's by registration」）、684 view weights | fixed-function 免除、および per-value walk を自ら走らせた記述 |
+
+**とくに view-weights 行は、前文が「a vector」として per-value 規則の例に挙げた当の行であり、その (ii) は規則を明示的に走らせている**:
+
+> **The item is taken per registered value on this row as the preamble requires, and what that walk shows is that the free choices are fewer than the fractions**: the weights of a view sum to one, so of V's three exactly two are chosen and the third is what the sum leaves, and of each two-member view exactly one is — the walk is over the independent choices and the derived fractions are named as derived rather than restated as choices.
+
+**記号を全数名乗ることが正しい形ではない**ことを、この行自身が示している —— 従属する分数は選択ではないので、それらに項目を負わせれば per-value 規則の出力が偽になる。
+
+**スクリーンが候補を返して読解が全部を落としたのは3回目である**（§94.3-1 の形式名乗り、§95.2 の両側性、本節）。**被覆スクリーンの偽陽性率は、規則が「記号の出現」ではなく「性質の充足」で書かれているクラスほど高い。**
+
+### 98.2 S-14 —— 母集団側 walk を義務として登記した
+
+**§97.5 が本単位に送った裁定である。** 根拠は実測で出揃っている:
+
+| 索引 | 母集団側から引いた結果 |
+|---|---|
+| allocation list | 欠落1（S-09） |
+| reweighting list | 欠落2（S-10） |
+| registry-value list | 欠落2（S-11） |
+| task-matrix list | 欠落3（S-12） |
+| push-column list | 欠落3（S-13） |
+
+**5索引すべてが欠落を持ち、合計10サイトを加えた。そして10件すべてが、母集団の側から索引へ引いたときに出た。** 回R 対応は §0.4 の索引を繰り返し編集している —— 項目の追加、書式の統一、figure-free 化、entry の分割 —— が、**そのすべてが索引の側からの編集であり、指すべき母集団の側から引き直す walk は一度も走っていない。**
+
+**登記した規則**（push-column list の末尾に置き、5索引すべてに掛かる形で書いた）:
+
+> **A checklist of this section is checked by walking the population it indexes toward the list and not by reading the list**: a list read forward confirms every entry it holds and returns nothing about an entry it lacks, so the walk that finds an omission starts at the sites — the rows of §6.4 for the registry-value and task-matrix lists, the sites computing with a weight for the reweighting list, the items the allocation bears on for the allocation list, and the readings of the push column for this one. **All five were found short at the revision that first ran that walk, and the direction is registered here rather than the occasion**, since a checklist gains entries from the population's side and never from its own.
+
+**「向きを登記し、機会を登記しない」理由**: 索引は母集団の側から成員を得るので、**いつ引き直すべきかは索引の側からは分からない**。改訂の機会（「§4.1 を改訂したとき」等）を登記すると、母集団が別の理由で増えた場合を取りこぼす —— それが本ループで10件出た当の形である。**向きだけを登記すれば、どの走行でも同じ walk が定義される。**
+
+### 98.3 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §0.4 L80 の1編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。**差分表・パリティ・適用後の全式再走行のいずれでも増分0。**
+
+**登記文の草稿は (C1) に1件返っていた**（「Every one of the five was found short」が `one of the five` に一致）。**索引の被覆を登記する文が、その節の登記式に返る形**で、§97.4 が push-column list について記録した型の2例目である。「All five were found short」に直して回避した。
+
+#### 98.3-1 §86.5-1 の欄（13回目）
+
+| 本単位が新設した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト | 置換前の主張は真か |
+|---|---|---|---|
+| §0.4「索引は母集団の側から引いて検査する」 | **入らない**（索引の被覆も walk の向きも返す式は無い） | 5索引の全数 walk の結果（S-09〜S-13）に照合。**規則の根拠が本ループの実測そのものである点は、この欄で初めて** | 新設（置換ではない） |
+
+**1本のうち1本が19式の外側にある（13回連続、通算 25本中25本）。**
+
+### 98.4 未処理
+
+- **本単位はスクリーン9を全数合格させ、裁定1件を登記した。返却は S-14 の1件で、反映済み。送りは0。**
+- **被覆スクリーンの現況**: 走らせたのは10本。**合格5本・返却6本**（S-08〜S-13）＋**裁定1本**（S-14）。**§0.4 の索引5つ、§7.5 の宣言元、(ii) の両側性、(iii) の語彙検査、(iv) の形式名乗り、per-value 適用、較正欄の第2部 —— 機械的に歩けるクラス規則はこれで一巡した。**
+- **回S の残り**:
+  - **構造側 (7) の後半**: 各宣言文の figure が実測更新か差分更新かの帰属。**登記簿22項目の宣言文は §91.3 で全数確認済みなので、残るのは各 figure の更新根拠を1件ずつ書くこと。**
+  - **§11 の9行と §7.2 の14フィールドの被覆。**
+- **§89.8 の残り**: (2) **§86.5-1 の欄が13回連続で「式の外」を返している件そのものの検討** —— 25本中25本が19式の射程外である。**この比率は偶然ではなく、「新設される規則は式が見ない類についてのものだから新設される」という選択効果の可能性が高い。回S の残る単位で裁定する。** (3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **所見 —— スクリーンの偽陽性は規則の書かれ方に比例する**（§98.1）。**記号の出現で書かれた規則（(iii) の語彙検査、(iv) の形式名乗り）はスクリーンが判定まで到達し、性質の充足で書かれた規則（両側性、per-value）は候補までしか到達しない。** 後者では、スクリーンは**読む対象を絞る道具**であって、合否は逐語でしか出ない。**回S が機械化で得たのは判定ではなく母集団の全数性である** —— どのクラスも「全数を歩いた」と書けるようになったこと自体が、回R 対応にできていなかったことである。
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。**2つ以上の記号を持つ行19、per-value 適用の漏れ0。** (iv) 48項目のうち形式を名乗るのは10。(ii) の design-choice 限28項目は全数が両側を書く。§7.5 の34行は全数に宣言元がある。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。登記簿22項目・宣言文の欠落0。較正欄は二部形式15行・全15行が要件充足。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L80。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

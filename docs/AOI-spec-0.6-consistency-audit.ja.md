@@ -42474,3 +42474,91 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 95. 回S 単位6 —— 被覆スクリーン3本（§7.5 の宣言元・(ii) の両側性・allocation list）（2026-08-23）
+
+**回S の6本目。** 対象は仕様 HEAD = **7c1dce6**。**返却は1件**（S-09 important）で、反映した。**送りは0。** **3本のスクリーンのうち2本は全数合格**である。
+
+### 95.1 スクリーン2 —— §7.5 の34行すべてに宣言元があるか（合格）
+
+**§7.5 の前文は「Every row of this table has at least one declaring section, and that is checked here at the same walk as the row count」と宣言する。** 回R 監査の QEX-02 は、ladder-step distribution 行に宣言文が1つも無いと報告し、§89 が §2.3 に宣言文を置いた。**その後の状態を全数歩いた。**
+
+**34行すべてに、§7.5 の外から行を名指すサイトがある。** 最も薄い5行を逐語で読み、名指しではなく**宣言**であることを確認した:
+
+| 行 | 唯一の宣言元 | 逐語 |
+|---|---|---|
+| Equivalence-class entropy | §5.2-D L506 | 「Equivalence-class entropy is **reported as an unscored diagnostic, in §7.5's equivalence-class entropy row**」 |
+| R1_gap | §2.3 L219 | 「The auxiliary metric **R1_gap** (**§7.5's R1_gap row**) is derived from the same trace」 |
+| K outside the scored cells | §5.2-K L458 | 「K values from other task types are **reported as diagnostics, not scored, in §7.5's K outside the scored cells row**」 |
+| Catalog reproduction failures | §5.2-I L504（3箇所） | 「The count of entries that fail to reproduce is **published per framework in §7.5's catalog reproduction failures row**」 |
+| Contamination gap | §2.4 L223・§9 L910 | 「the gap is **published per task and framework in §7.5's contamination gap row**」 |
+
+**§7.5 の前文が宣言する全数性は成立している。**
+
+### 95.2 スクリーン3 —— design-choice 行の (ii) が両側を書いているか（合格）
+
+**§6.4 前文は「A (ii) on a design-choice row is complete where it says what would move the value on each side and, for a side nothing registered bounds, says that in as many words」を登記する。**
+
+**51項目の (ii) を全数歩き、design-choice 限を取る28項目を特定して、両側の記述を1件ずつ確認した。28項目すべてが両側を書いている。**
+
+**機械スクリーンは4件を候補として返したが、4件とも偽陽性だった** —— 語形の多様性を吸収できていない:
+
+| 候補 | 実際 |
+|---|---|
+| L636 F transfer | 「**a larger fraction** anchors the slope … **a smaller one** leaves the ceiling nominal … and between those directions **nothing registered selects the point**」= 両側 ✓ |
+| L642 tokenizer_id | **器材行**であり、前文が別の完備形（必要性質の全数列挙＋「それを超えて縛るものは無い」）を定める。両側規則の射程外 ✓ |
+| L648 n_min | 「**That resolution is the bound from below**」「**What bounds the value from above is the allocation that has to deliver it**」= 両側 ✓ |
+| L682 run_limit | 「**Above, the panel throughput §10 costs; below, the ladder-paced bound this row's (iv) derives**」= 両側 ✓ |
+
+**この4件は §94.3-1 と同じ教訓の続きである** —— 規則の充足が単一の語形で書かれるとは限らないので、**被覆スクリーンは候補を返す道具であって判定する道具ではない。** 判定は逐語で当てるほかない。
+
+### 95.3 スクリーン4 —— §0.4 の allocation list の被覆（S-09）
+
+**§0.4 の allocation list（L74）は「*Moved by a change to §10-1's allocation*」の索引で、末尾に「the (iv) arithmetic of the §6.4 rows that read the allocation」として16行を列挙する** —— g_fire・s_base・s_floor・ε_mix・σ_pull・θ_sat・S₅₀・s_trap・n_min・n_D・n_K・n_T・h_min・d_min / d_near・T_max・n_sub。
+
+**同じ項目は除外も書いている**: 「The earlier form of this entry swept in "every §6.4 row that carries (iv)", which is not true of the rest: pair_holdout, θ_D / θ'_D, M_eq and κ_R move with §4.1, n_app and e_cap with the weights, and the Steps-to-Green knots with n_sub — N_stall stood in this exclusion while the sentence below adds it」。
+
+**§6.4 の (iv) が配分を読む行を機械的に拾い、列挙と除外の双方に照らした。列挙にも除外にも現れない行が1つある —— 割込みシェア行である。**
+
+**この行が配分を読むことは、行と §0.4 の双方が明示している**:
+
+- **行の (iv)**: 「**The form is the threshold-reachability form §0.4 registers**, that selector making the form required wherever the allocation bears on a row's threshold; the out-of-reach declaration this item carried is withdrawn … — **"no allocation of §10 bears on the value" is false of a value the allocation bounds from below**」。
+- **§0.4 の選択子**: 「**Where the allocation bears on a row's threshold the threshold-reachability form is required** and the others are additional」。
+
+**つまり形式が配分依存を含意し、行が配分依存を明言し、それでも配分索引に載っていない。**
+
+**しかも欠落は S-08 と同じ文の裏側である。** §0.4 が「the interruption share item **left that set** at this revision **for the threshold-reachability form**」と書いた改訂は、(a) 入った形式の walk 出力を書かず（S-08）、(b) **入った形式が含意するリストにも行を足さなかった**（S-09）。**1つの移動を記録する文が、移動の帰結を2つとも取りこぼした。**
+
+**反映**: allocation list の行列挙に割込みシェア行を加え、「that row's (iv) took the threshold-reachability form at the revision recording the move, and this section requires that form exactly where the allocation bears on a row's threshold, so the row entered the class this list indexes in the edit that left it out」と根拠を添えた。
+
+#### 95.3-1 スクリーンが返した他の8行は上げなかった
+
+機械スクリーンは F_max・B_max・n_FW / n_model・n_core_max・s_min・Steps-to-Green knots・n_app・run_limit も返したが、**Steps-to-Green knots・n_app は除外文が明示的に別のリストへ送っており、s_min の返却は「no allocation bears on it」という否定文への一致**（§94.3-1 が記録した偽陽性の型の3例目）、残りは配分を間接的に言及するだけで (iv) の算術が読んではいない。**上げたのは、形式の選択子が配分依存を含意する1行だけである。**
+
+### 95.4 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §0.4 L74 の1編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。**差分表・パリティ・適用後の全式再走行のいずれでも増分0**（3バッチ連続）。
+
+#### 95.4-1 §86.5-1 の欄（10回目）
+
+| 本単位が置換した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト | 置換前の主張は真か |
+|---|---|---|---|
+| §0.4 allocation list の割込みシェア行 | **入らない**（索引の被覆を返す式は無い） | 行の (iv) の形式宣言と §0.4 の形式選択子を逐語照合し、列挙・除外の双方に無いことを確認した | **不完全だった** —— 形式が含意する membership が索引に無かった |
+
+**1本のうち1本が19式の外側にある（10回連続、通算 20本中20本）。**
+
+### 95.5 未処理
+
+- **本単位の返却1件**（S-09 important）**を反映した。スクリーン2 と3 は全数合格。送りは0。**
+- **被覆スクリーンの現況**: 走らせたのは5本（§94 の2本＋本節の3本）。**合格4本・返却2本**（S-08・S-09）。**残る候補**:
+  1. **§0.4 の registry-value list と reweighting list の被覆**（allocation list と同型。**S-09 と同じ型が他の2リストにもある可能性が高い**）。
+  2. **per-value 適用**（複数の登録値を持つ行が値ごとに項目を負うか）—— 値の数を数える必要があり機械化の難度が高い。
+  3. **§11 の9行と §7.2 の14フィールドの被覆。**
+- **回S の残り**: 構造側 (7) の後半（各宣言文の figure が実測更新か差分更新かの帰属）、上記の被覆スクリーン。
+- **§89.8 の残り**: (2) §86.5-1 の欄が10回連続で「式の外」を返している件そのものの検討、(3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **所見 —— 1つの移動が2つの帰結を持つとき、記録する文は片方しか運ばない**: S-08 と S-09 は、割込みシェア行の (iv) が形式を移った**同じ改訂**の別々の取りこぼしである。移動を記録した文は「出た集合の数」を書き、**入った形式の walk 出力**（S-08）も**入った形式が含意する索引 membership**（S-09）も書かなかった。**移動を書く編集は、移動先が持つ義務を全数で数えなければならない** —— 回S の残る単位はこの観点で他の移動記録を当たること。
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。(iv) 48項目のうち形式を名乗るのは10。**(ii) の design-choice 限を取る28項目は全数が両側を書く。** **§7.5 の34行は全数に宣言元がある。** (iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51、標識69本すべてが §-参照で開かない。登記簿22項目・宣言文の欠落0。較正欄は二部形式15行・全15行が要件充足。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L74。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

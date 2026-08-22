@@ -42036,3 +42036,114 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 91. 回S 単位2 —— 重点質問 (4)＝§36.7 Q5 の11回目と、宣言済み件数の登記簿の全数歩行（2026-08-23）
+
+**回S の2本目。** 対象は仕様 HEAD = **9c6a044**（回S 単位1 の反映後）。**返却は2件**（S-04 blocking・S-05 important）で、**2件とも反映した。送りは0。**
+
+### 91.1 重点質問 (4) —— Q5 の11回目（「行の唯一の導出が主張する向き」）
+
+**Q5 は §36.7 が単独の観点として立てた問いで、原型は RB-01（sens_min の (iv) の向きが逆で、それが行の内容のすべてだったため12走行を通過した）である。** *consistent の条件*は「全行について『行の唯一の導出が主張する向き』を列挙し、反例が構成できないこと」。
+
+#### 91.1-1 手続き
+
+**§6.4 のデータ行51行を1行ずつ歩き、向きを主張する文を機械抽出した**（sQ5.js。語彙は rais/lower/increas/decreas/rises/falls/larger/smaller/tighter/looser/widen/narrow/bounds it from/the more/the less/would need|demand|require|give|make）。**返却は218文。**
+
+**そのうち原型に一致するのは「向きを主張する文が1本しかない行」である** —— 第2の陳述が無いので、向きが偽でも行の内部では矛盾が立たない。**該当は14行**（L639 B_max・L643 resolver_id・L650 g_fire・L652 s_base・L658 pair_holdout・L661 ε_mix・L669 n_D・L671 h_min・L674 Steps-to-Green knots・L684 view weights、および L645・L660・L677・L668 の2本組）。**うち向きが算術で検算できる10行を1件ずつ当てた。**
+
+#### 91.1-2 原型の対（N_ex / sens_min）は正しい
+
+**RB-01 が生じた対を先に検算した。**
+
+- **sens_min 行**: 「**Raising sens_min needs a larger N_ex to hold the same rejection rate, so raising sens_min raises the authoring cost of violation examples — the earlier line had the direction reversed**」。**正しい**: N_ex ≥ ln 0.05 / ln sens_min で、sens_min → 1⁻ のとき ln sens_min → 0⁻ だから商は増える。
+- **N_ex 行**: 「0.05^(1/N_ex) ≥ sens_min requires N_ex ≥ ln 0.05 / ln sens_min … which at the registered floor falls between thirteen and fourteen」。**正しい**: ln0.05/ln0.8 = (−2.9957)/(−0.2231) = **13.42** → 14。
+- **sens_min の反例**「a floor of 0.7 leaves N_ex at nine」: ln0.05/ln0.7 = (−2.9957)/(−0.3567) = **8.40** → 9。**正しい。**
+- **N_ex の反実仮想**「N_ex = 5 would drop … the lower bound to 0.05^(1/5)」: 0.05^0.2 = **0.549** < 0.8 で「does not support sens_min at all」。**正しい。**
+
+**原型の対は、向き・臨界値・両方の反例とも現行本文で成立する。**
+
+#### 91.1-3 検算した10行のうち9行は成立
+
+| 行 | 唯一の導出が主張する向き | 検算 |
+|---|---|---|
+| L643 resolver_id | 解決を**広げる**と、6つの採点読みの母集団がハーネスの実行しない実行に依存する | 正（計算指定子・動的 import は実行を要する） |
+| L650 g_fire | 版は seed 数を**床から推奨へ上げられる**、この表の行を改訂せずに | 正（s_base 5 → 10） |
+| L658 pair_holdout | タスク単位の判定なら粒度は¼になり、**どちらの閾値も**ゼロ誤り以外では到達不能 | 正（θ'_D = 0.02 < 0.25） |
+| L669 n_D | 分母は post-exclusion で **2 · n_para · s_base**、全 Generation 行なら 4 · n_para · s_base | **正**。§4.1 の Generation 行は `●● / ● / ● / —` で計4タスク、除外候補の Generation L1 が2タスクを持つので残りは2 |
+| L671 h_min | 下側は (iv) が導く分解能 —— **1段の headroom は合成がゼロと区別できない** | 正 |
+| L674 Steps-to-Green knots | n_sub を**上げる**と、ここで分解能が買え、run 費用はかからない | 正（刻みは 100/n_sub で、n_sub を上げれば細かくなる） |
+| L684 view weights | w_StG を**上げる**と軌跡が端点より情報量が多いと述べたことになり、**下げる**と逆 | 正（構成上） |
+| L639 B_max | 境界事例は conflict clause ではなく median target に落ちる | 訂正の記録であって生きた導出ではない。反例なし |
+| L661 ε_mix | 下側は登録配分が解決できるもの、上側は登記されたものが縛らない | 反例なし |
+| **L652 s_base** | — | **反例が構成できた → S-04** |
+
+### 91.2 S-04（blocking）—— §89 が置き換えた s_base の文が、主張を失い、しかも1値について偽になっていた
+
+**§89 は QRW-22（語形の商 `half` / `a quarter` がどの掃引式にも掛からない）に対して、s_base 行の文をこう置き換えた**:
+
+> The floor is the smallest value at which n_K, n_T and n_D sit at **n_K/(n_para · s_base)** of a cell's allocation rather than at all of it, and the recommendation is the smallest at which that ratio halves again
+
+**この置換には2つの欠陥がある。**
+
+1. **主張が恒真になった。** ある値が「n_K/(n_para · s_base) の割合を占める」ことは *任意の* s_base について定義上成り立つ。**元の文は「床は3つの床が配分の半分に落ちる最小値である」という実質的な主張だったのに、置換後は何も主張していない。** 語形の商を消すために、商が担っていた内容ごと消した。
+2. **3値のうち1つについて偽である。** n_K と n_T の分母は n_para × s_base だが、**n_D の分母は 2 · n_para · s_base**（n_D 行が post-exclusion 単位として自ら述べている）。**n_K の記号で書いた1つの比を3値すべてに当てると、n_D について誤る。**
+
+**元の主張は3値とも正しかった**: 床 s_base = 5 で n_K = 5 / 10 = ½、n_T = 5 / 10 = ½、n_D = 10 / 20 = ½；推奨 s_base = 10 で 5/20 = ¼、5/20 = ¼、10/40 = ¼。**しかも「最小値である」も成立する**（s_base = 4 では 5/8 = 0.625 > ½、9 では 5/18 = 0.278 > ¼）。
+
+**反映**: 主張を戻し、**分母が3値で同じでないことを明記した** —— 「each of n_K, n_T and n_D sits at no more than half the runs **its own denominator** gives it … the denominators are not the same for the three, n_para × s_base for n_K and n_T and twice that for n_D on the post-exclusion unit that row states, so a single ratio written for all three is false of one of them」。**語形の商については §89.7-2 の裁定（掃引ではなく規律で押さえる）を維持し、「fractions are quotients of registered values and are named as fractions rather than evaluated as digits, which is what a word does here rather than standing in for one」と書き直した** —— §89 の文は「語は桁の代わりに立っている」と述べていたが、**この2つの分数については語が桁の代わりではなく分数そのものが内容である。**
+
+**これは本ループが自ら作った回帰の3件目である**（§87 の重複、§86 の `levels`/`stages` 3陳述に続く）。**3件とも「規律を当てる編集が、当てた箇所で別のものを壊す」型で、§86.7-1 が §63 について書いた型そのものが対応側で再現している。**
+
+**なぜ §89 の検査を通過したか**: §89 は差分表・パリティ・適用後の全式再走行を回したが、**どれも語形の意味を見ない**。恒真化も分母の取り違えも、19式のどれにも返らない。**§86.5-1 の欄（新設規則が式の射程外か）は「新設した規則文」を対象にしていて、「置換した既存の主張」を対象にしていない** —— 欄の射程をそこまで広げる（§91.5 に送る）。
+
+### 91.3 重点質問 (7) —— 宣言済み件数の登記簿を全数歩いた
+
+**合格条件は「全数を挙げ、更新の根拠（実測か差分か）を1件ずつ書くこと」。** 本単位は前段として**登記簿の全項目と、その所有節の宣言文の対応**を歩いた。
+
+**登記簿の項目は22件**（§0.4 L60 の "The declared counts are:" 以下を全数列挙）: §6.4 データ行数・§7.5 データ行数・§11 データ行数と状態別内訳・§7.2 の版スタンプのフィールド・§2.2 の出荷テスト述語が選ぶ採点読み・surfaced coverage への経路（§5.2-I）・§3.1 の残余の成分・V の views（§5.2-V）・§7.1 の軸・κ_R の消費者（§6.4 κ_R 行）・§2.1 の `components` の成分群・framework-independent code-producing task pool（§4.5-d）・catalog acceptance が走らせる自動検査（§5.2-I）・§4.1 のセル数とタスク数・§2.3 のはしごの段・§4.5-e の answer object の separately checkable parts・§4.5-c が持つ removals・§3.2 の C1 条件の push points・§6.4 の太字 (ii) 保持行と標識総数・§6.4 の太字 (iii) と (iv) の保持行と各標識総数（§0.4）・§0.4 自身の generators・§0.4 自身の checklists。
+
+**22件すべてについて、所有節に登記形の宣言文が実在する。** 内訳: 「that count is the thing a check … is run against」形が17件（L60・L68・L178・L203・L213・L235・L248・L374・L377・L378・L446・L482・L504・L630・L649・L782 と §5.2-R の1件）、語形違いの同形が5件（L628「This table has fifty-one data rows; that count is the thing a **row-count** check on it is run against」、L812 §7.5、L930 §11「all three counts are the thing a row-count check on this…」、L321 §4.1「**Those two counts are the things** a check on this selection is run against」、L708 §7.1「**The** count is the thing a check on the membership of §5.1's overview table is run against」）。**欠落は0。**
+
+**なお §61.9 の重点質問が前提とした「登記簿17項目」および QRG-01 が現行として書いた「19項目」は、いずれも現時点では古い —— 実測は22件である。** 登記簿は figure-free なので仕様側に件数は書かれておらず、**§89.6 の裁定（質問側を「登記簿の全項目」と書き、件数を書かない）はこの実測でも正しい。**
+
+### 91.4 S-05（important）—— 宣言文があって登記簿の項目が無い
+
+**§5.2-R（L545）は登記形の宣言文を持っている**: 「this section registers three acceptance criteria and every one of them carries a name; **that count is the thing a check on this enumeration is run against, it moves with any change to the enumeration's membership**」。
+
+**ところが §0.4 の登記簿にこの項目が無い。** 登記簿は「Every entry of declared counts is now written by name and without its figure」と全数性を宣言しており、**宣言文の側が22件ではなく23件ある**ことになる。
+
+**向きが §90 の S-01 と逆である。** S-01 は「仕様が書かないと登記した量を記録が書いていた」で、こちらは**「所有節が正しく宣言した量を、索引が持っていない」**。索引を歩く改訂者は §5.2-R の受入基準に着かないので、**その件数を外から述べる文があっても、読者はそれを何と突き合わせるべきか分からない。**
+
+**反映**: 登記簿に「the acceptance criteria §5.2-R registers (§5.2-R)」を追加した。**§0.4 の項目順は所有節の順に並んでいないので、§3.2 と §6.4 の項目の間に置いた。**
+
+### 91.5 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §0.4 L60 と §6.4 L652 の2行3編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。
+
+**差分表で (C2) の増分1件を検出し、適用前に潰した**（S-04 の置換文が「the two shares」と書いて (C2) に返っていた → 「both shares」）。**適用後の全式再走行でも増分0**（§88.7-2 の手順、4バッチ連続）。**登記式は §90.1 の手順どおり仕様本文から逐語抽出して走らせた**（sExtract.js）。
+
+#### 91.5-1 §86.5-1 の欄（6回目）—— 射程を広げる
+
+| 本単位が新設・置換した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト |
+|---|---|---|
+| §6.4 s_base「3値の分母は同じでない」 | **入らない**（分母の取り違えを返す式は無い） | n_K・n_T・n_D の各行の分母記述と逐語照合し、床・推奨の両方で ½ と ¼ を検算した |
+| §0.4 登記簿の §5.2-R 項目 | **入らない**（索引の全数性を返す式は無い） | §5.2-R L545 の宣言文と逐語照合 |
+
+**2本のうち2本が19式の外側にある（6回連続、通算 16本中16本）。**
+
+**この欄の射程を広げる**（S-04 の帰結）: これまで欄は「**新設した**規則文」を対象にしてきたが、**S-04 は「置換した既存の主張」で生じた** —— 語形の商を消す編集が、商が担っていた主張ごと消し、しかも3値のうち1値について偽になった。**以後、欄には「本バッチが置き換えた既存の主張について、置換前の主張が現行本文で依然として真であることを確認したか」を含める。**
+
+### 91.6 未処理
+
+- **本単位の返却2件**（S-04 blocking・S-05 important）**を全数反映した。送りは0。**
+- **回S の残り**:
+  - **算術側 (a)〜(d)**: θ_D / θ'_D の適合検査の到達可能性（両側規則それぞれの臨界件数と、真率が閾値ちょうどの判定器の失敗確率）、計画仮定6個からの s_trap / σ_pull の再導出、**較正欄の第2部を51行で歩いて要件充足を数えること**、n_app の値式と降格集合 X の4場合。
+  - **構造側 (7) の後半**: 「宣言された件数を差分で更新した箇所は何箇所あり、そのうち母数を測り直したものは何箇所か」——本単位は登記簿22項目と宣言文の**対応**を埋めたので、残るのは**各宣言文の figure が実測で更新されたか差分で更新されたか**の1件ずつの帰属である。
+  - **new-structure 観点**: **§62〜§85 の構造は未検査**（§86〜§89 の13本は §90.5-1 で検査済み、2本が衝突）。
+- **§89.8 の残り**: (2) §86.5-1 の欄が6回連続で「式の外」を返している件そのものの検討、(3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語 `cells`・`points`・`means`・`parts`、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **本ループが自ら作った回帰は3件になった**（§87 の重複・§86 の3陳述・§89 の恒真化）。**3件とも「規律を N 箇所に当てる編集が、当てた箇所で別のものを壊す」型である。** 回S の new-structure 観点は §62〜§85 についてこの型を探すこと。
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は仕様も記録も書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。**登記簿22項目、宣言文の欠落0。**985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L60、§6.4 L652。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

@@ -43076,3 +43076,95 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。** **修正が新たな不整合を生む率は、回S については 16/16 = 100%（すべての返却が回R 対応の産物か本ループ自身の産物である）** —— 段1 は開かない。
 
 ---
+
+## 102. 回T 単位1 —— 回S の5構造の重複検査と X2-13 の裁定（2026-08-23）
+
+**回T（回S 対応への再監査）の1本目。** 対象は仕様 HEAD = **f982869**。**返却は2件**（T-01・T-02、いずれも important）で、どちらも反映した。**送りは0。**
+
+**§101.6 は回T への申し送りの1番目に「回S が立てた5構造を §90.5-1 と同じ形で1本ずつ検査する」を置き、「回S は自ループの回帰を3件出しているので必須」と書いた。本節がそれである。**
+
+### 102.1 回S の5構造の重複検査
+
+**§90.5-1 と同じ手続き**: 各構造の**主題**（語形ではなく内容）で節を全数掃き、同じ内容が他所に立っていないかを見る。
+
+| 構造 | 掃引 | 結果 |
+|---|---|---|
+| **S-02** 後読みは返却へのフィルタ | `look-behind` / `portable equivalent` / `does not compile` / `dialect term` = 11件 | **単一**。L60 の返却は「なぜ後読みが scope なのか」という別の主張、L68 が可搬化。**重複なし** |
+| **S-14** 索引は母集団の側から引く | `walking the population it indexes` / `read forward confirms` = 5件、**うち3サイトが同じ命題** | **重複 → T-01** |
+| **S-15** unswept register と「規則は walk を名乗る」 | `unswept register` = 10件 | **単一の登記に対する参照が9件**（索引が指される形）。**重複なし** |
+| **S-04** 3値の分母は同じでない | `its own denominator` ほか = 5件 | **重複なし**。L460 は §5.2-K/§5.2-T が消費側から同じ事実を引く正当な相互参照、L683 は別の分母 |
+| **S-09** 割込みシェア行の索引 membership | 2件 | **設計どおりの2サイト**（§0.4 の形式移動文と allocation list の項目）で、**述べている内容が違う**（形式の計数と索引の成員）。**重複なし** |
+
+**5本中1本が衝突した。§86〜§89 の13本では2本だったので、比率は 13分の2 → 5分の1 とほぼ変わらない。**
+
+### 102.2 T-01 —— 一般命題を、登記する前に2つの項目に書いていた
+
+**§98（S-14）が §0.4 の push-column list の末尾に登記した規則**:
+
+> **A checklist of this section is checked by walking the population it indexes toward the list and not by reading the list**: **a list read forward confirms every entry it holds and returns nothing about an entry it lacks** …
+
+**ところが同じ命題が、その登記より前に書かれた2つのリスト項目にも立っていた** —— どちらも本ループ自身の編集である:
+
+| サイト | 文 | 由来 |
+|---|---|---|
+| §0.4 L78（registry-value list） | 「**Both were found by walking this table's rows against this list rather than by walking this list**, which is the direction that finds an omission: **a list read forward confirms what it holds and says nothing about what it lacks.**」 | §96（S-11） |
+| §0.4 L76（task-matrix list） | 「**A list read forward confirms what it holds and is silent about what it lacks, which is why these were found from the rows and not from here.**」 | §97（S-12） |
+
+**経緯が型を説明する**: §96 と §97 は欠落を報告する際にその**根拠**として命題を書き、§98 がそれを**規則**として登記した。**規則が登記された時点で、先行する2つの根拠文は規則の写しになった** —— §0.4 が「the rule is stated over what the rows already write and not over a class the preamble invents」と別の文脈で書いている、所有の一本化の形そのものである。
+
+**反映**: 2サイトとも命題を落とし、**登記サイトを名指す形**に縮めた（「on the direction the push-column list registers for checking any of these lists」）。**規則は L80 に1本だけ立つ。**
+
+**これは本ループが自ら作った回帰の4件目である**（§87 の重複・§86 の3陳述・§89 の恒真化・本件）。**4件のうち3件が「同じ内容を2箇所以上に書いた」型で、いずれも「根拠として書いた文が、後に規則として登記されて写しになった」または「規則を当てる編集が既存の陳述を歩かなかった」である。**
+
+### 102.3 T-02 —— X2-13 の裁定（§101.6 の申し送り2番目）
+
+**§101.3 は X2-13 を「登記された gap であり、閉じるのは設計判断」として回T に送った。現行本文を読み直した結果、裁定は次のとおりである。**
+
+#### 102.3-1 指摘の大半は既に本文が処理している
+
+**§5.3 の現行本文は、監査時のスナップショットよりはるかに進んでいる**:
+
+- 「**The catalog reaching that scale is an occasion to re-register the s_min row, and to re-open the granularity rule the n_app row registers rather than that row's value** … **and not a state that fires a check**」——**検査を発火させない状態であることが、選択として書かれている。**
+- 「§5.2-I's calibrated-interval check is a registration-time check on revised values and **says in its own words that a catalog reaches no state of it**, so what a catalog past the bound does is give a version reason to re-register — and the check runs at that re-registration」——**検査との関係が書き分けられている。**
+- 「**with no rule obliging the re-registration and none proposed here, since the obligation would have to name a version by which it falls due**」——**義務を提案しない理由まで書かれている。**
+- そして **§7.5 の trap coverage and s_R ceiling 行がこの状態を公表する**（§89 が「§5.3 owns that state and publishes it in this table's trap coverage and s_R ceiling row」と確認済み）。
+
+**gap の登記・経路・義務を置かない理由・公表先が揃っている。**
+
+#### 102.3-2 残っていたのは「価格付け」だけで、それは挙動を変えずに書ける
+
+**X2-13 の核心は「cut 撤回によってその gap が採点値に届くようになったことは価格付けされていない」である。** 実際、本文は**その版の R_effective がどうなるかを書いていなかった** —— 読者は §7.5 でカタログが上端を越えたことは見られるが、それが公表された R の立場に何を意味するかは自分で組み立てるほかない。
+
+**裁定**: **版の挙動は変えない。** 処方 (a)（§3.6 に凍結時検査を足して超過を凍結拒否）も (b)（超過版で R を not-measurable）も採らない。理由は本文が既に書いている —— **義務を課すなら期限となる版を名指さねばならず、それは §0.2-4 が禁じる「結果を見た後の設計判断」に近づく**。**代わりに、いま成立している状態を明文で書いた**:
+
+> **and what the meantime leaves standing is written rather than left to be inferred — the trap cells run and R_effective takes the value its own definition gives, so the axis is scored at a catalog size past the upper end of the interval this version's s_min and n_app were calibrated over, and §7.5's trap coverage and s_R ceiling row is where a reader meets the condition that made it so**
+
+**これで「登記された gap」は、gap の存在・経路・義務不在の理由・公表先・そして帰結の5つを持つ。** **X2-13 は閉じる。**
+
+#### 102.3-3 17バッチ持ち越された理由
+
+**項目が「未処理」欄に置かれていたことが持ち越しの原因である**（§101.3 の診断）。**実際には、必要だったのは1文の追加だけで、設計判断は不要だった** —— 本文が処方を採らない理由を既に書いていたからである。**「設計判断だから送る」という判断そのものが、本文の到達点を読み直さずに下されていた。** §87.7-1 が「GONE は既解消の証拠ではない」と書いたのの裏で、**「送り続けている項目は、送った時点の本文について送られている」** ——回T の申し送りに入れる。
+
+### 102.4 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §0.4 L76・L78 と §5.3 L570 の3編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。**差分表・パリティ・適用後の全式再走行のいずれでも増分0。**
+
+#### 102.4-1 §86.5-1 の欄（17回目、S-15 の形で）
+
+| 本単位が置換した規則文 | それを検査する walk |
+|---|---|
+| §0.4 の2リスト項目から一般命題を落とし登記サイトを名指す形にした | **構造の主題での節掃き**（§90.5-1／本節の手続き）——1つの規則が1箇所に立つことは、主題で掃いて返却が1本であることで検査する |
+| §5.3 の「meantime に何が成立しているか」の明文化 | **§7.5 の宣言元 walk**（§95）——公表先が実在することはその walk が確かめる。帰結の記述そのものは §5.3 の当該段落と逐語照合した |
+
+### 102.5 未処理
+
+- **本単位の返却2件**（T-01・T-02）**を反映した。回S の5構造のうち4本は重複なし。X2-13 は閉じた。送りは0。**
+- **回T の残り**（§101.6 の3番目と4番目）:
+  - **§86.5-1 の欄で walk 名が重複する類の整理** —— §6.4 の行 walk が5規則（(ii) 完備性・(iv) 形式名乗り・較正欄第2部・per-value・(iii) 語彙検査）を検査している。1つの walk として登記し直すか、規則ごとに別の walk として残すかを裁定する。
+  - **被覆スクリーンの限界を合格条件に書く**（§98.1）。
+- **回T への追加の申し送り**: **「送り続けている項目は、送った時点の本文について送られている」**（§102.3-3）。**持ち越し項目は、着手時に必ず現行本文を読み直してから送るかどうかを決めること** —— X2-13 は17バッチ分、本文が動いたあとも当時の診断のまま送られていた。
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。宣言済み件数22項目は全数一致。§0.4 の checklists は五つ。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L76・L78、§5.3 L570。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

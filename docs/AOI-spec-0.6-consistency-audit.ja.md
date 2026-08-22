@@ -41742,3 +41742,155 @@ QS-05c の置換は、それ自体では (P8) の語形を持たない。**置�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 89. 追補 — 回R 非阻害バッチB2d・第4分割（重点観点 QRG / QRW / QEX の40件、2026-08-22）—— 非阻害の全数完了
+
+### 89.1 実行
+
+| 項目 | 内容 |
+|---|---|
+| 対象 | **§61.7.7 重点質問の非阻害108件の残り、観点 QRG 10・QRW 17・QEX 13 = 40件**（important 27・minor 13）。**これで回R の非阻害940件が全数、分割に載った。** |
+| 着手前の再取得 | **40件の指摘対象を現行本文に対して逐語で再定位した**（16バッチ連続）。47引用のうち **18がGONE**。GONE 分もすべて該当セルを読み直した（§87.7-1） |
+| 着手前の照合 | **19式を仕様本文の宣言箇所に対して走らせ、全一致**（P1 69・P2 1・P3 298／うち designation 27・P4 7・P5 5・P6 7・P7 96・(P8) 非解決5／総数71・C1 32・C2 521・(N1) 11・(N2) 集合8／総数338・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本も一致 |
+| 編集数 | **仕様25編集・19行**（§0.4 L60・L68・L72、§2.3 L215、§3.5 L274、§4.5-c L374、§6.4 L638・L652・L656・L661・L663・L677・L681、§7.1 L694、§7.3 L788・L790、§7.5 L833・L836） |
+| 版 | 上げていない。スキーマのフィールドにも `aoi-trace` の版識別子にも触れていない |
+
+#### 89.1-1 裁定の総和
+
+**反映20・既解消16・一部成立3・不成立1・送り0 = 40。** 20 + 16 + 3 + 1 = 40。**送りは0。**
+
+### 89.2 §87 が入れた重複を撤回した —— 本ループが自ら作った回帰の初例
+
+**§87 は QVT-09 を「一部成立」と裁定し、§0.4 に「(iv) 免除行は5行で、それはこれこれである」という文を新設した。本分割の再定位で、§0.4 は**同じ事実を既に別の段落で述べていた**ことが判った** —— 「**Five rows are exempt from (iv) and are named rather than counted away**: τ_mix, n_para, τ_max / τ_cap and the two K knot rows」。
+
+つまり **QVT-09 の実質（「§0.4 は (iv) 免除として2行しか名指さない」）は HEAD では偽であり、正しい裁定は「既解消」だった。** §87 の追加は同一節に同じ列挙を2度置いたことになる。**本分割で追加文を撤回し、免除が登記されている段落へ送る1文に縮めた。**
+
+**なぜ見落としたか**: §87 は QVT-09 が名指した文（「The `doc.open` token knots row was the sixth and now carries one」）の周辺だけを読み、**「(iv) 免除」という語が §0.4 の別の場所にも立っていないかを掃かなかった**。指摘が名指すサイトを読むことと、指摘が主張する事実が節の他所で既に述べられていないかを掃くことは別の作業である。**再定位手順に「指摘が『Xが書かれていない』と主張する場合、Xの語で節を全数掃くこと」を加える**（§89.7-1）。
+
+### 89.3 既解消16件
+
+| 件 | 帰属 | 何が消したか |
+|---|---|---|
+| QRG-02（§0.4 自身の2項目に宣言文が無い） | **5d833c5**（回R blocking 単位11「登記簿と派生数の書式」） | generators 側・checklists 側とも「that count is the thing a check on … is run against, it moves with any … this section registers or withdraws」と他18項目と同形の宣言文を持つ |
+| QRG-06（share-resolution / out-of-reach を名乗る行が6か7か） | 本文の再編 | 実測で **6項目**（diff_id・N_stall・N_idle・s_min 第1(iv)・n_app・n_sub）。§0.4 は「six items … which was seven until the interruption share item left that set at this revision for the threshold-reachability form, and both figures are walk outputs rather than memberships」と、7→6 の移動を書いたうえで**両方の figure が walk の出力であること**を明記している |
+| QRG-09（窓を持つ式の列挙が3で腐っている） | **910e184**（B1b） | 「P3's `[^.]{0,30}`, R1's `[^.]{0,40}`, R2's `[^.]{0,40}` and `[^.]{0,30}` in §8.2, and (N1)'s eighty-character window here — the sentence having said "two" while naming three, and having named three expressions where four carry windows and one of those carries two of them」 |
+| QRG-13（登記簿の列挙でカンマ欠落） | 本文の再編 | 現行は「… (§4.5-e), the removals §4.5-c holds (§4.5-c), the push points of §3.2's C1 condition (§3.2), …」とカンマが入っている |
+| QRW-06（θ_sat の較正欄が3部）・QRW-08（ノット行が供給統計を書かない） | **2189f7a**（回R blocking 単位4「較正欄の二部形式」） | θ_sat は「the statistic the threshold is compared against being the bound §7.3's estimator returns on them, and not the stage alone」、ノット行は「on its cross-FW median `doc.open` token count over the K context cells the knot was set from — the statistic the knot is compared against and not the stage alone」 |
+| QRW-09（Steps-to-Green knots の第2部が第3の形） | **2189f7a** | 「the pair follows the n_sub row and moves whenever that row does, and the dependency is written here as a dependency rather than as a second part」 |
+| QRW-10（n_D が subject-to-re-registration の2行目） | **b1b8b98**（回Q batch 7） | n_D は登記語形「fixed now, subject to re-registration at the Stage 4 multi-FW slice」を使い、前文は「The rows in that position」と複数形になっている |
+| QRW-16（s_floor の 2.5 / 2.5/20）・QRW-18（N_ex の 0.044 / 0.328 / 67%）・QRW-19（σ_pull の約30桁）・QRW-21（s_trap の約25桁）・QRW-23（κ_R の 100 / 80） | 回R blocking の各単位 | **第3類（他サイトの登録値の上の算術）の派生桁が、5つの行から丸ごと撤回されている。** これは回R blocking がこのクラスを全数で歩いた結果で、本観点が指摘した6行のうち5行が既に片づいていた |
+| QEX-01（§3.5 が三条件・§7.5 行が二条件） | 本文の再編 | §7.5 の effective context consumption 行が「the bound reads every condition's total here, the C1 and C-mix ones carrying the arms it compares and the C2 one entering …」と三条件で書いており、§3.5 と一致する |
+| QEX-03（§7.5 effective-weight 行の `the 12` / `the 16-task`） | 本文の再編 | 当該 digit 表記が消え、行は語形と式で書いている |
+| QEX-07（FPSR 行の C0 肢に宣言元が無い） | 本文の再編 | 行は「the same statistic P applies to C0 (§5.2-P)」と、**P という軸が C0 にも同じ統計を当てるという注記**に変わっており、C0 の公表肢ではない。§5.2-P は C2/C3 について「§7.5's FPSR row is where it lands」と行名で宣言している |
+
+### 89.4 反映20件
+
+#### 89.4-1 「named rather than counted」の定型句が数詞と同居する（QRG-11、3サイト）
+
+**処方を掲げた文自身が数詞を書いている形**が3箇所あった: §0.4「**Five** rows are exempt from (iv) and are named rather than counted away」、§7.1「**Three** definition sites … are named rather than swept under a universal」、§7.5「named and not counted, **and there are three of them**」。実測ではいずれも現行値と一致していたが、**成員が1つ増えた版で数詞だけが取り残される構造**である。3箇所とも数詞を落とした。§89.2 の重複撤回も同じ編集で入れた。
+
+#### 89.4-2 第3類の派生桁 —— 残っていた3行（QRW-15・QRW-17・QRW-20）と語形1件（QRW-22）
+
+回R blocking が5行から撤回した後に残っていたのは:
+
+- **θ_sat（QRW-15）**: 入力（carve-out の per-variant seed count）を「named and not written here」と拒みながら、そこから計算した出力 86.1 / 78.4 / 71.7 を書いていた。**順序関係の言明**（「a perfect variant bounds above this threshold, one failure at or above it and two under it」）に置き換えた。
+- **n_K（QRW-17）**: 「n_K = 10 would demand a 100% green rate」は n_para × s_base で自値を割った比。「a value equal to that product would demand every one of a cell's runs to come out green」に置き換えた。
+- **d_min / d_near（QRW-20）**: χ² 係数と積は n_FW / n_model 行の登録値の関数。桁は論証を運んでいるので残し、**「係数は登録パネルのものであり n_FW / n_model 行とともに動くので、以下の計算は v0.6 の評価であって登記された範囲ではない」**を書き足した。
+- **s_base（QRW-22）**: 「sit at **half** a cell's allocation … at a **quarter**」は語形の商で、**§0.4 の数字掃引に一切掛からない**。比を n_K/(n_para · s_base) の式で書き、**「語で書かれた商は、桁を避けているのではなく桁の代わりに立っている」**を同じ文に登記した。
+
+#### 89.4-3 所有節の登録値を消費節・宣言節が復唱している（QRW-24・QRW-25・QEX-04・QEX-05）
+
+- **QRW-24**: F_max 行の「of the **100-point** scale」は尺度上端の無標の復唱。同じ表の3行は同種の桁に recall 標識を付けている。「of the published scale」に変えた。
+- **QRW-25**: §0.4 の registry-value 一覧が「the boundaries **90 / 80 / 70 / 60 / 40** are structural constants registered in §6.4」と、§6.4 の登録桁を所有節の外で復唱していた。**一覧は改訂者を行へ送るためのものであって行の値を運ぶ必要が無い**ので、名指しに変えた。
+- **QEX-04**: §7.5 の effective-weight 行が同じ量を「the **13** cells」と digit で、別箇所で「**ten** cells」と語で書いていた。行列横断の減算はセル読みではなく免除外なので、語に統一した。
+- **QEX-05**: §7.3 が §10-1 の carve-out の per-variant seed count を3箇所で **20** と digit で書きながら、同じ段落が「named rather than written as a digit, on the form §6.4's s_floor row takes for the same product」と宣言していた。3箇所とも名指しに置き換えた。
+
+#### 89.4-4 形式の割当てと行本文の食い違い（QRG-08）
+
+§0.4 は run_limit の (iv) を **out-of-reach form** に割り当てているが、行本文にはその形式が求める「何が値を到達不能にしうるか」の文が無かった（(iv) はラダー律速上界を導出して call ceiling と照合する到達可能性論法だけを書く）。**行側に out-of-reach 文を足した**: 「observed latency distribution under which the fixed wall-clock buys fewer calls than the ladder-paced bound needs, which is the state §2.3's branch receives」。形式の割当てを動かすより行を完成させるほうが、§0.4 の三分岐の論拠（「その規則は share を解決するのではなく上限を上げる」）を保つ。
+
+#### 89.4-5 宣言文が外部言及者を数える（QRG-04）
+
+§4.5-c の宣言文は外から件数を述べる節を列挙していたが、**列挙は2件で書かれ、4件に直され、実測では5件（§0.4・§4.1・§6.2・§7.5・§7.6）だった** —— 2回腐った。列挙を落とし「sections outside this one state this length as well — which sections those are is not enumerated here, the enumeration having gone stale twice」に変えた。
+
+#### 89.4-6 性質処方の下に成員リストが残る（QRG-10・QRG-12）
+
+- **QRG-10**: 「the members are a property rather than a list」と宣言した直後に8成員を名指し、**自ら3成員が届かない編集で加わったと認めていた**。列挙を落とし、「an earlier form of this clause carried the membership beside the property and had already gained three members at one edit that did not reach it」と履歴として残した。
+- **QRG-12**: n_para 行は out-of-reach の答え「nothing」を書きながら、**その nothing の出所を行内に持たなかった**（根拠は §0.4 の免除文が外から供給していた）。「the count being a structural constant §4.5-a fixes rather than a threshold any sample sizes」を足した。
+
+#### 89.4-7 較正欄の第2部（QRW-05・QRW-07）
+
+- **QRW-05**（ε_mix）: 第2部が実行（アームの構成）を名指しており、閾値が比較される統計ではなかった。「on the observed |Δ_mix| over the C-mix and comparison arms」に置き換えた。
+- **QRW-07**（d_min / d_near）: 「confirmed but not re-decided against the first panel」は**値を返せない確認**で、前文の「A stage that reads the value and cannot return it is not written in the second part」に正面から抵触する。第2部にスライスが返す統計を書き、確認は §7.1 のものであることを明記した。
+
+#### 89.4-8 §7.5 ladder-step distribution 行の宣言元（QEX-02・QEX-06）
+
+行は現行で粒度と母集団を自ら書いている（per FW and condition, over the version's scored runs of the condition）。**しかし §3.5 が外から「that row is over whole runs and the whole scored population」と別の母集団を書いており、行の側が直った後も消費側が旧い母集団を主張していた。** §3.5 を行の記述に合わせ、**§2.3 に宣言文を置いた**（この行は3節に読まれながら宣言元を持っていなかった）。
+
+### 89.5 一部成立3件・不成立1件
+
+- **QRG-04** 一部成立（89.4-5）。
+- **QEX-02** 一部成立: 行の粒度・母集団は既に行内にあり（既解消の面）、宣言元の欠如と §3.5 の食い違いが残っていた（反映の面）。
+- **QEX-13** 一部成立: §58.8-5 が「1文の3面」と記録した S27-04・06・10 は、**§2.4 が blocking 単位6 と B2c-3 で書き換えられた結果、3面とも現行本文で成立しない** —— コード側の成分列挙は撤回され（「Which components are on it is not restated here, and the enumeration this sentence used to carry is withdrawn」）、"not restated here" の真偽は列挙の撤回で決着し、コード側義務は「The side is decided per member of §9-4's list」で母集団が固定された。**§59.8 が「registry-format 単独バッチのあとに残る唯一の未処理系列」と書いた6件は、回R blocking が本文ごと置き換えたことで閉じている。** 記録側に残っていた未処理宣言のほうを本節で閉じる。
+- **QEX-14** 不成立（検算結果の確認）: 登記された免除6つのうち5つは射程と処分が一致し、不一致は legend 免除のみで別 finding に分けられていた。**HEAD で再確認すると、(A) (iv) 免除5行・(B) (iii) 免除2行・(C) fixed-function (ii) 免除2行はいずれも §6.4 の51行に対して閉じる**（46+5、44+2+2+3、49+2）。指摘時の 42+9 は (iii) の五転帰が動いたため現行では 44+2+2+3+0 になっている。
+
+### 89.6 記録側4件（QRG-01・QEX-08・QEX-09・QEX-11・QEX-12）
+
+1. **QRG-01**: 重点質問の前提「登記簿17項目」は §53.8 時点の状態で、現行は19項目（§3.2 の push points と §6.4 の bold (ii) 行が加わった）。**歩き自身の算術（9 had one + 2 added + 7 had none + §2.1 = 19）は内部整合している。** 質問側を「登記簿の全項目」と書き換える（件数を書かない）。
+2. **QEX-08**: 一部成立と送りは構成上排他でないのに、§58.2 の判定内訳は各件を1欄にしか数えていない。**S24-11・S25-06・QS1-13 の3件が両欄に載る。** 以後、内訳は「一部成立（残りを閉じた）」と「一部成立（残りを送った）」に分けて排他にし、総和欄は distinct 件数を書く。**本ループの §86〜§89 は送り0なのでこの問題は生じていない。**
+3. **QEX-09**: §56.7 の一部成立20件は7件しか列挙していない（「主なもの」）。**内訳の各欄は全数列挙とし、列挙の長さが宣言件数と一致することを確認してから総和欄を書く。** §85 以降は送り・一部成立とも全数列挙している。
+4. **QEX-11**: §59.8 のバッチ基準照合が、§55 が B1b へ送った10件を「B1b を190で数える」ことで黙示的に控除し、§56.7 の18件は明示的に差し引いていた。**同じ処分に2つの扱いがある。** 各バッチが自ら宣言した内訳の総和で組み直すと 84+87+200+117+156+76 = 720、母集団687との差33 = §55 の送付10＋§56.7 の送付18＋§58.6 の重複3＋内訳と総数の食い違い2 と分解できる。
+5. **QEX-12**: 7バッチの判定内訳の欄は4種ではなく6種あり、§57 は「送り」欄の代わりに「記録側の訂正5」を母数に足していた（47+64+1+5=117）。**欄集合を固定する: 既解消・反映・一部成立・不成立・送り の5欄を母数に足し、記録側の訂正は母数外の別行に置く。** §57 の母数は 47+64+1 = 112 が正しく、記録側の訂正5は別掲である。**§86 以降の4バッチはこの5欄で書かれている。**
+
+### 89.7 検証（§33.7-3）と自己検査
+
+| 式 | 前 | 後 | 差の理由 |
+|---|---|---|---|
+| P1・P2・P4・P5・P7・P8・C1・N1〜N5・R1〜R4 | — | 同値 | 動いていない |
+| **P3** | 298 | **297** | 前改訂の移動文（`middle` の登記を述べた文）が本改訂の移動文に置き換わったことによる −1 |
+| **P6** | 7 | **6** | 同上 |
+| **C2** | 521 | **519** | 「Five rows」「Three definition sites」の数詞除去で −2 |
+| 構造計数 | (ii) 49行51本・(iii) 44行69本・(iv) 46行48本 | 同値 | 標識を1本も足していない |
+| 機械検査 | 985行・二重ダッシュ89／40行・太字パリティ全行偶数 | 同値 | パリティフリップ1件（QRW-20）を差分表で検出し適用前に潰した |
+
+**宣言列は同一コミットで更新した**（§52.6-5、履行3件）。**移動文は「(C2)、および前改訂の移動文が置き換わったことによる (P3) と (P6)」と書いた** —— 報告文自身の返却を許容返却として登記した（§88.4-4）帰結が、移動文の入れ替えという形で初めて figure に現れた例である。
+
+#### 89.7-1 §86.5-1 の欄（4回目）
+
+| 本分割が新設した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト |
+|---|---|---|
+| §6.4 run_limit「何が上限を到達不能にしうるか」 | **入らない**（形式の割当てと行本文の一致を返す式は無い） | §0.4 の out-of-reach form の定義文と §2.3 の below-bound branch に逐語照合 |
+| §6.4 s_base「語で書かれた商は桁の代わりに立つ」 | **入らない**（語形の商を返す式は無い —— QRW-22 が指摘した穴そのもの） | §0.4 の第3類（他サイトの登録値の上の算術）の定義と照合。**語形数詞の掃引式は登記していない**（89.7-2） |
+| §2.3「ladder-step distribution 行の宣言文」 | **入らない**（宣言元の不在は §7.5 前文の walk が拾う形で、式ではない） | §7.5 の当該行の粒度・母集団と逐語一致させた |
+| §4.5-c「外部言及者を列挙しない」 | **入らない** | §0.4 の「件数を書かない」処方に照合 |
+
+**4本のうち4本が19式の外側にある（4回連続）。**
+
+#### 89.7-2 語形の商に対する掃引式は登記しなかった
+
+QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に登録する」と処方する。**実測**: `half` 166・`twice` 75・`a third` 36・`double` 31・`a fifth` 5・`a quarter` 3・`a tenth` 2 —— **合計318件で、その大半は登録値の商ではない普通の分数・倍数表現である**（「half the panel」「twice the median」など、量の関係を述べる自然な言い方）。**生の違反はこの1件だけだった。** §88.7-1 の3分類では第2種（一度も生きたことのないクラス）ではなく、**「クラスは生きているが、式が返す集合の中で違反の密度が低すぎて式が検査にならない」第4の場合**にあたる。サイトを直し、**式は登記せず、§6.4 s_base 行に「語で書かれた商は桁の代わりに立つ」を規律として書いた** —— 掃引ではなく規律で押さえる形である。回S の申し送りに入れる。
+
+#### 89.7-3 自己検査
+
+1. **パリティフリップ1件を検出・除去**（QRW-20）。`grep PARITY` を独立に取得。
+2. **式増分を3件検出・除去**（QRW-15 の `two below` が (P5)、QRW-22 の `two shares` が (C2)、移動文の `three sites` が (C2)）。
+3. **適用後の再走行で (P8) が1件増えているのを検出**（QRW-17 の置換末尾 "the cell to be green" と直後の "; below," が結合）。**§88.7-2 が登記した型が、その次のバッチで再発し、登記した手順が捕まえた。**
+4. **§87 が入れた重複を撤回した**（89.2）。**本ループが自ら作った回帰を自ら見つけた初例で、見つけたのは「指摘が主張する事実を節の全域で掃く」再定位ではなく、別の観点（QRG-11）が同じ段落を歩いたことによる。**
+
+### 89.8 未処理 —— 回R 非阻害の完了
+
+- **本分割は40件を裁定した（反映20・既解消16・一部成立3・不成立1・送り0）。** 20 + 16 + 3 + 1 = 40。
+- **確定は40件。非阻害 940/940。** 900 + 40 = 940。**回R の非阻害940件は全数、分割に載り、全数裁定された。送りは0で終わった。**
+- **回R 全体**: blocking 210＋非阻害940 = 1150件。
+- **次は 回S**（回R 対応への再監査）。**§61.9 末尾の観点配分・重点質問に加え、以下を回S の対象として明示する**:
+  1. **本ループが自ら作った回帰**（§89.2）。§86〜§89 の4バッチが新設・置換した構造は計13本あり、そのうち §87 の1本が重複だった。**回S は13本を1本ずつ、同じ節の他所に同じ内容が立っていないかで検査すること。**
+  2. **§86.5-1 の欄が4回連続で「4本中4本が式の外」を返している。** 新設規則を検査する仕組みが19式の外にしか無い。
+  3. **掃引式を広げる根拠の4分類**（§88.7-1 の3種＋§89.7-2 の第4の場合）。不登記とした4試走（(C1) 量化子・(C2) 名詞と数詞域・(P1) 名詞・語形の商）は、生の違反が出た時点で登記に転じる。
+  4. **(C2) 未再走行の4語** `cells`・`points`・`means`・`parts`（§86.7-3）。
+  5. **X2-13 の残余**（15バッチ連続）。
+  6. **記録側の欄集合の固定**（§89.6 の QEX-12）と**バッチ基準照合の組み直し**（QEX-11）。
+- **現行宣言**: P1 69・P2 1・**P3 297**（うち designation 27）・P4 7・P5 5・**P6 6**・P7 96・(P8) 非解決5（総数71）・C1 32・**C2 519**・(N1) 11・(N2) 集合8（総数338）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。985行・二重ダッシュ89／40行。
+- **本分割が動かした行**: §0.4 L60・L68・L72、§2.3 L215、§3.5 L274、§4.5-c L374、§6.4 L638・L652・L656・L661・L663・L677・L681、§7.1 L694、§7.3 L788・L790、§7.5 L833・L836。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

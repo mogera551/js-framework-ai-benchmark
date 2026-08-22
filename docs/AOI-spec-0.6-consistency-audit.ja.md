@@ -42803,3 +42803,90 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 99. 回S 単位10 —— §7.2 と §11 の被覆、および §86.5-1 の比率の裁定（2026-08-23）
+
+**回S の10本目。** 対象は仕様 HEAD = **f517647**。**スクリーン10・11 はどちらも全数合格**で、**§98.4 が本単位に送った裁定を1件、登記として反映した**（S-15）。**送りは0。**
+
+### 99.1 スクリーン10 —— §7.2 の版スタンプ14フィールドの割り付け（合格）
+
+**§7.2 は「The version stamp carries fourteen fields in four groups」と宣言し、内訳を書く。** §85（B2c-3）は §2.4 の content / instrument 分割を同じ14フィールドに全数割り付ける構造を新設した。**2つの分解を実際のフィールド列に当てた。**
+
+**フィールド列**（§7.2 の逐語）: `AOI@YYYY-MM / {model set} / harness@v / corpus@v / retriever@v / catalog@v / tasks@v / weights@v / registry@v / judge@v / tokenizer@v / mode@v / excluded@v / demoted={…}` = **14** ✓
+
+| 分解 | 内訳 | 和 |
+|---|---|---|
+| **§7.2 の4群** | §2.1 の成分群ごとに1（harness・corpus・retriever・catalog・tasks・weights・registry・judge・tokenizer・mode = **10**）＋成分でない run-header 2（`AOI@YYYY-MM`・model set）＋成分群から切り出した1（`excluded@v`）＋版の採点が produce する1（`demoted={…}`） | **14** ✓ |
+| **§2.4 の分割**（§85 が新設） | content 6（corpus・catalog・tasks・weights・mode・excluded@v）＋instrument 4（harness・retriever・judge・tokenizer）＋両限1（registry）＋非成分3（版の日付・model set・demoted） | **14** ✓ |
+
+**2つの分解は互いに整合する**: 成分群フィールド10 = content 側の成分5＋instrument 4＋両限1。**§7.2 が切り出しとして数える `excluded@v` を §2.4 は content に数え、非成分3が両者で一致する。** そして成分群の10は **§2.1 が宣言する ten groups と一致する**（L178「`components` has ten fields and the grouping enumerates ten groups」）。
+
+**§7.2 自身が記録する過去の欠陥 —— 「the earlier sentence described twelve and then listed fourteen」「the head said three while the arithmetic below it listed four」—— はいずれも現行では解消している。**
+
+### 99.2 スクリーン11 —— §11 の9行（合格）
+
+**§11 は「This table has nine data rows, three closed by design and six pre-registered; all three counts are the thing a row-count check on this [table is run against]」と宣言する。**
+
+**表を歩いた**: データ行 **9**、うち closed by design **3**（L936・L937・L940）、pre-registered **6**（L934・L935・L938・L939・L941・L942）。**3つの計数すべてが宣言と一致する。**
+
+### 99.3 S-15 —— §86.5-1 の欄が13回連続「式の外」である件の裁定
+
+**§89.8(2) が回S に送り、§98.4 が本単位に回した項目である。** §86 以降の13バッチが立てた欄は、**新設した規則文25本のうち25本が19式のどの射程にも入らない**と返し続けている。
+
+#### 99.3-1 比率そのものは選択効果であって欠陥ではない
+
+**新しい規則が書かれるのは、その類が式に見えていなかったときである。** 式が見る類で欠陥が出れば、それは返却として現れ、修復されて終わる —— 規則を新設する必要がない。**したがって「新設された規則の類は式の外にある」は、ほぼ構成上そうなる。**
+
+**この読みは、式を広げた実績と整合する**: 本ループは §88.7-1 の3分類（および §89.7-2 の第4の場合）に従って**4回広げ**（`levels`・`stages`・(P3) と (P6) の `middle`）、**5回退けた**（(C1) 量化子・(C2) 名詞と数詞域・(P1) 名詞・語形の商）。**広げる機構は働いており、25本が式の外なのは、その25本が「一度も生きたことのない類」または「性質の充足で書かれた類」だからである。**
+
+**したがって比率を欠陥として報告し続けるのは誤りである。** 欄が測っているのは異常ではなく、**新設規則の検査が逐語照合だけに乗っているという事実**である。
+
+#### 99.3-2 §0.4 は既に正しい装置を持っており、その射程が §0.4 自身の類に限られていた
+
+**§0.4 の unswept register** は「**naming the classes this section adjudicates that no registered expression returns, so that each is a named state rather than a silence**」と定義され、4類を持つ（桁で書かれた計数・名詞なしの計数・裸序数の名詞なし形・`panels` / `channels` の成員計数）。そして続けてこう書く:
+
+> **What catches a violation in an unswept class is a walk and not a sweep** — the declaring-sentence walk, the registry-format walk, **or nobody**
+
+**「or nobody」がその欄の答えである。** そして register の射程は「**this section** adjudicates」——§0.4 自身の類に限られている。**他節が裁定する類で、式が返さないものは、名前のある状態を持たない。** 回S が全数で歩いたクラス規則はすべてそれである:
+
+| 他節が裁定する類 | 返す式 | 本回が確立した walk |
+|---|---|---|
+| §6.4 前文の (ii) 完備性 | 無し | design-choice 限を取る項目の walk（§98、28項目） |
+| §6.4 前文の (iv) 形式名乗り | 無し | (iv) 項目の walk（§94、48項目） |
+| 較正欄の二部形式 | 無し | 表の行の walk（§92、51行） |
+| §7.5 の宣言元 | 無し | その表の行の walk（§95、34行） |
+| §0.4 の checklists | 無し | 母集団側 walk（§98、S-14 で登記済み） |
+
+**反映**: unswept register を他節の類にも広げ、**各類にそれを検査する walk を書いた**。あわせて一般規則を登記した:
+
+> **A rule written over a class no registered expression returns names the walk that checks it in the same edit**, which is the obligation this section already carries for an expression writing itself into the sweep report, read from the side of the rules rather than from the side of the expressions.
+
+**これで §86.5-1 の欄は「異常の報告」から「登記された義務の履行記録」に変わる** —— 欄が書くべきは「式の外か」ではなく「**どの walk が検査するか**」である。回S の残る単位と回T 以降はその形で書く。
+
+### 99.4 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §0.4 L60 の1編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。
+
+**差分表は (P8) の増分1件を返したが、適用後の実測では増分0だった** —— 追加文の「the \"or nobody\" above」は (P8) の語形に一致するが、**(P8) は行頭が `|` の行に限られ、§0.4 は表行ではない**。**差分表は編集片を行文脈なしで測るので、行限定の式については過大に返す** —— §88.7-2 が記録した「差分表は編集の内側しか見ない」の逆向きで、**行の外側も見ない**。本ループで初めて記録する。
+
+#### 99.4-1 §86.5-1 の欄（14回目、S-15 の登記後の形で）
+
+| 本単位が新設した規則文 | それを検査する walk |
+|---|---|
+| §0.4 unswept register の他節類への拡張と「規則は自分を検査する walk を名乗る」 | **本節が列挙した5つの walk そのものが、この規則の初回の履行記録である** —— 規則は自らが名乗るべき walk を5件名乗って登記された |
+
+**欄の書式を、S-15 の登記に合わせて「式の外か」から「どの walk が検査するか」に改めた。** 通算25本の内訳（式の外25）はここで打ち切り、以後は walk の名前を書く。
+
+### 99.5 未処理
+
+- **本単位はスクリーン10・11 を全数合格させ、裁定1件を登記した。返却は S-15 の1件で、反映済み。送りは0。**
+- **被覆スクリーンの現況**: 走らせたのは12本。**合格7本・返却6本**（S-08〜S-13）＋**裁定2本**（S-14・S-15）。**機械的に歩けるクラス規則は全数一巡した。**
+- **回S の残り**:
+  - **構造側 (7) の後半**: 各宣言文の figure が実測更新か差分更新かの帰属。**登記簿22項目の宣言文は §91.3 で全数確認済みで、残るのは各 figure の更新根拠を1件ずつ書くこと。回S の残る唯一の登記済み観点である。**
+- **§89.8 の残り**: **(2) は本節で裁定・登記した。** (3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語 `cells`・`points`・`means`・`parts`、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **回S の返却総計**: 仕様側 **S-02〜S-15 の14件**（うち blocking 2・important 12）と記録側 **S-01 の1件**。**送りは全単位を通じて0。**
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。**§7.2 は14フィールド4群、§2.4 の分割と整合。§11 は9行＝closed 3＋pre-registered 6。** 2つ以上の記号を持つ行19・per-value 漏れ0。(iv) 48項目のうち形式を名乗るのは10。(ii) の design-choice 限28項目は全数が両側を書く。§7.5 の34行は全数に宣言元がある。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。登記簿22項目・宣言文の欠落0。較正欄は二部形式15行・全15行が要件充足。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L60。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

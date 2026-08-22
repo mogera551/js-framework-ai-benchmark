@@ -42262,3 +42262,121 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 93. 回S 単位4 —— 算術側重点質問 (b) と (d)（2026-08-23）—— 算術側の全数完了
+
+**回S の4本目。** 対象は仕様 HEAD = **14c9257**。**返却は1件**（S-07 important）で、反映した。**送りは0。** (b) と (d) はどちらも**合格**で、**これで §61.9 の算術側重点質問4問がすべて片づいた。**
+
+### 93.1 重点質問 (b) —— 計画仮定6個からの再導出（合格条件: 6個の値と、それを読む全行の (iv) を1件ずつ突き合わせること）
+
+#### 93.1-1 6個の仮定と、それが読む登録値
+
+**計画仮定**: p₁ = 0.4、p₂–p₄ = 0.8（1つの figure として登記）、u₀ = 0.5、v₀ = 0.6 —— **s_trap 行が自らの導出の入力として登記し、この表の行ではない**（「These are not rows of this table … a planning assumption here is an input to the derivation *this* row registers」）。読む登録値は n_min = 20、n_para = 2、T_max = 4。
+
+#### 93.1-2 s_trap の登録総数60は、6個の仮定から正確に再導出できる
+
+| 主張（s_trap 行の本文） | 実測 |
+|---|---|
+| 最深段の要件 n_min/(p₁p₂p₃p₄ · n_para) | **48.828** |
+| 拘束段の要件 n_min/(v₀p₁p₂ · n_para) | **52.083** |
+| 「both fall between the same two multiples of the unit its sizing rule uses」 | lcm(1…T_max) = 12、その倍数 48 と 60 の間に**両方が入る** ✓ |
+| 「the smallest multiple of the least common multiple of 1 … T_max that clears the requirement」 | 12 × ⌈52.083/12⌉ = **60** ✓ 登録総数と一致 |
+| 「1/12 is R1's requirement as a share of the trap runs」 | n_min/(2·n_para·60) = **0.08333 = 1/12** ✓ |
+| 「against the 1/6 a per-condition reading of it would need」 | n_min/(n_para·60) = **0.16667 = 1/6** ✓ |
+| 「as a fraction of R2's requirement it is 1/5」 | R2 は n_min/(n_para·60·p₁) = **0.41667 = 5/12**、(1/12)/(5/12) = **0.2 = 1/5** ✓ |
+| 「u₀ = 0.5 … clears both」 | 0.5 ≥ 0.41667 ✓、R2 に対する余裕 = **ちょうど1/5** ✓（行の「the fifth u₀ clears R2's by」） |
+| 「v ≥ n_min/(n_para · T · p₁p₂)」 | **0.52083** ✓ |
+| 「v₀ = 0.6 … clears its requirement by about a sixth」 | (0.6 − 0.52083)/0.52083 = **0.152**（1/6 = 0.167）✓「about」 |
+| 「requires that at least a tenth of a framework's trap runs stop at step 1 rather than going further」 | v₀ − u₀ = **0.1** ✓ |
+| 「at u₀ = 0.5 the R3 expectation … falls short of the registered n_min」 | n_para·60·0.5·p₁p₂ = **19.2 < 20** ✓ |
+
+**12の主張すべてが、6個の仮定と3つの登録値から再導出できる。** **どの数字も本文には書かれていない**（行が「the quotients are functions of the n_min row's registered floor and are not evaluated」と述べるとおり）が、外から組み立て直せる。
+
+#### 93.1-3 6個の仮定を読むサイトの全数
+
+| 仮定 | 読むサイト（実測） | 用法 |
+|---|---|---|
+| p₁ | §0.4 L78（登記簿）・**§3.5 L274/L275**・**§6.4 σ_pull 行 L662**・s_trap 行 L667 | σ_pull は「the C2 arm … fires at p₁; the C-mix arm … fires at ρp₁」と**算術で使う** |
+| p₂–p₄ | §0.4 L78・**§5.2-R L545**・s_trap 行 L667 | §5.2-R は「v times the further stage attenuation p₂ falls below the unaided share u」と**算術で使う**（実測 v₀p₂ = **0.48** < u₀ = **0.5** ✓ 主張は正しい） |
+| u₀ | §0.4 L78・**§2.3 L213**・s_trap 行 L667 | §2.3 は向きの議論で名指す（「u₀ and v₀ … read as conservative」） |
+| v₀ | §0.4 L78・**§2.3 L213**・s_trap 行 L667 | 同上 |
+
+**σ_pull の p₁ 用法も §5.2-R の p₂ 用法も、算術としては正しい。** 欠陥は**その所在についての s_trap 行の陳述**にある → S-07。
+
+### 93.2 S-07（important）—— 「p₁ だけが外から読まれる」は偽で、しかも同じ句の列挙が自らの射程語を否定していた
+
+**s_trap 行はこう書いていた**: 「a cell computing with one names this row and the symbol rather than writing a figure — **which is what the σ_pull row and §3.5 do for p₁, the only assumption of the set another row's arithmetic reaches**」。
+
+**2つの問題がある。**
+
+1. **偽**: §5.2-R の算術は p₂ に届いている（v·p₂ < u という比較そのものが p₂ で計算されている）。§2.3 は u₀ と v₀ を名指して向きを論じる。**「p₁ だけ」は成り立たない。**
+2. **句が自らの射程語を否定している**: 「another **row**'s arithmetic」と行に限りながら、同じ句が**§3.5 という節**を読み手として列挙している。行に限れば真（σ_pull が唯一の §6.4 行）だが、そのとき §3.5 の列挙が射程外になる。**どちらの読みでも句は自己整合しない。**
+
+**反映**: 「p₁ is not the only one a site outside this row reaches: §5.2-R computes with p₂ where it compares the shares, and §2.3 names u₀ and v₀ to say which way its boundary moves them; **what holds of p₁ alone is that a row of this table computes with it, which is the scope this clause had written as though it covered sections too**」に書き直した。**射程語（行）を明示し、節の読み手を別に数えた。**
+
+### 93.3 重点質問 (d) —— n_app と降格集合 X の4場合（合格条件: 4場合を数値で書き、最狭帯の半分と比較すること）
+
+#### 93.3-1 入力の再導出
+
+**重み**（§7.1 の Group / Axes 表）: V 20・K 15・I 13・R_effective 12・L 10・D 8・T 7・A 5・P 10 = **100** ✓。**w_I > w_R** の制約も成立（13 > 12）✓。w_I + w_R = **25**。
+
+**§8.1 の帯幅**: 境界 90/80/70/60/40 → 幅 **10, 10, 10, 10, 20, 40**。**最狭帯 = 10、その半分 = 5。**
+
+**n_app の値式**: ⌈ 2(w_I + w_R) / 最狭帯幅 ⌉ = ⌈50/10⌉ = **5** ✓ 行が書く v0.6 評価と一致。
+
+#### 93.3-2 1規範が動かす量、4場合（AOI-total、π = 100/(100 − W_dem)）
+
+| X | W_dem | π | 1規範の reach = (w_I+w_R)/n_app × π | 最狭帯の半分（5）との比較 |
+|---|---|---|---|---|
+| ∅ | 0 | 1.0000 | **5.000** | **ちょうど半分** |
+| {D} | 8 | 1.0870 | **5.435** | 超える |
+| {L} | 10 | 1.1111 | **5.556** | 超える |
+| {D, L} | 18 | 1.2195 | **6.098** | 超える |
+
+**AOI-core**（採点和は 100/(100 − w_P − W_dem) 倍される）: ∅ で **5.556**、{D} で **6.098**、{L} で **6.250**、{D,L} で **6.944** —— **X = ∅ でも半帯を超える。**
+
+**行が書く3つの主張は、いずれも正確である**:
+1. 「n_app is the smallest floor at which one applicable norm moves AOI-total by at most half of §8.1's narrowest band **where no axis is demoted**」→ 5.000 ≤ 5、しかも**等号**。n_app = 4 なら 25/4 = 6.25 > 5 なので「smallest」も成立 ✓。
+2. 「the reach at the registered floor being **half a band and not most of one**」→ ちょうど 5.000 ✓（旧稿の「most of a rank band」が誤りだったという行自身の記述も正しい）。
+3. 「under a demotion … **that reach passes half the band for every non-empty demotion set**, so the inequality was false of the registered value itself at any version demoting an axis at all」→ 3場合とも超える ✓。AOI-core について「one applicable norm's reach there is larger by that factor and **passes half the band at the registered values**」も、X = ∅ で 5.556 > 5 ✓。
+
+#### 93.3-3 §0.4 の reweighting list が持つ worked-case の桁も全数一致
+
+| 桁 | 再導出 |
+|---|---|
+| AOI-core divisor **72**（X = {D,L}） | 100 − w_P − W_dem = 100 − 10 − 18 = **72** ✓ |
+| 「the pair's 25, V 20, K 15, T 7, A 5」 | 和 = **72** ✓ divisor と閉じる |
+| **1.389** | 100/(100 − w_P − W_dem) = **1.3889** ✓ |
+| **1.250** | π_core = (100 − w_P)/(100 − w_P − W_dem) = **1.25** ✓ |
+| **0.900** | (100 − w_P)/100 = **0.9** ✓ |
+| **0.878** | (100 − w_P − W_dem)/(100 − W_dem) = 72/82 = **0.878** ✓ |
+| **2.4%** | π/π_core − 1 = 1.2195/1.25 − 1 = **−0.0244** ✓ —— **AOI-total の罰則係数が AOI-core のそれより 2.4% 小さい**、という向きで書かれている（逆向きに取ると 2.5%）。**0.900 と 0.878 が同じ向き（小さい方 / 大きい方）で書かれているので、2.4% はその列と整合する。** |
+
+**(d) は全数で合格である。**
+
+### 93.4 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §6.4 L667 の1編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。**差分表・パリティ・適用後の全式再走行のいずれでも増分0**（本ループで初めて、1件も潰さずに済んだ）。
+
+#### 93.4-1 §86.5-1 の欄（8回目）
+
+| 本単位が置換した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト | 置換前の主張は真か |
+|---|---|---|---|
+| §6.4 s_trap「p₁ だけが行の算術に届く」→ 射程を行に限り、節の読み手を別に数える | **入らない**（射程語と列挙の不一致を返す式は無い） | §3.5 L274/275・§5.2-R L545・§2.3 L213・σ_pull 行 L662 を1件ずつ読み、§5.2-R の p₂ 算術（0.48 < 0.5）を検算した | **偽だった** —— 本単位が反例を出した |
+
+**1本のうち1本が19式の外側にある（8回連続、通算 18本中18本）。**
+
+### 93.5 未処理
+
+- **本単位の返却1件**（S-07 important）**を反映した。(b) と (d) は合格。送りは0。**
+- **§61.9 の算術側重点質問4問は全数完了**（(a) と (c) は §92、(b) と (d) は本節）。**4問とも合格で、返却は (c) の S-06 と (b) の S-07 の2件だった。**
+- **回S の残り**:
+  - **構造側 (7) の後半**: 各宣言文の figure が実測更新か差分更新かの1件ずつの帰属（登記簿22項目と宣言文の対応は §91.3 で完了済み）。
+  - **new-structure 観点**: **§62〜§85 の構造は未検査** —— 回S の残る主要な単位である。
+- **§89.8 の残り**: (2) §86.5-1 の欄が8回連続で「式の外」を返している件そのものの検討、(3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **算術側の所見**: **4問とも、仕様が「書かない」と裁定した数字が外から再導出できることを確認できた** —— (a) はプール 200/250 と臨界件数 16/10 を登録値5個から、(b) は s_trap の総数60と12の主張を仮定6個と登録値3個から、(d) は n_app の5と4場合の reach を重み9個と帯境界5個から。**「桁を書かない」裁定は検算可能性を1件も損なっていない。** これは §0.4 の figure-free 方針に対する初めての全数検証である。
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。登記簿22項目・宣言文の欠落0。較正欄は二部形式15行・全15行が要件充足。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §6.4 L667。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

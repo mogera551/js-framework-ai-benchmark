@@ -42643,3 +42643,88 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 97. 回S 単位8 —— §0.4 の残る2索引の被覆（task-matrix list・push-column list）（2026-08-23）—— 索引4つの全数完了
+
+**回S の8本目。** 対象は仕様 HEAD = **a1360d4**。**返却は2件**（S-12・S-13、いずれも important）で、どちらも反映した。**送りは0。**
+
+**これで §0.4 の索引4つすべてを母集団の側から引き直した。4つとも欠落を持っていた。**
+
+### 97.1 スクリーン7 —— task-matrix list の被覆（S-12）
+
+**手続き**: `§4.1's matrix`・`§4.1's cell`・`cell and task counts`・`fifteen cells`・`sixteen tasks`・`matrix count`・`the task matrix`・`full-matrix`・`non-trap task count` を全文で掃き、返却15行を §0.4 の task-matrix list（L76）と突き合わせた。
+
+**リストが持つもの**: §5.2-I の specificity bound、§7.5 の effective-weight table 行のセル share と A のセル数、§4.5-d の10課題プールと pair_holdout・θ_D / θ'_D・M_eq / M_neq・κ_R の (iv) 算術、§7.5 の D judge FN / FP rates 行、§10 の task × condition combination count と cost estimate、§7.6 の "one cell in ten to four in thirteen" と F の trap 行 share、§4.2 経由で n_T の (iv)。
+
+**返却のうち、リストにも自己保護にも当たらない3件を上げた**:
+
+| サイト | 母集団への依存（逐語） |
+|---|---|
+| **§6.4 n_sub 行**（L683） | 「both the task counts and the condition counts this cell uses being **readings of §4.1's matrix** and of the condition assignment §4.2 and §7.1 fix」「**the eligible count outside the trap row is what §4.1's matrix and §10-1's allocation give at each of the two allocation points**」。リストは §4.2 依存で n_T の (iv) を持つが、**同じ理由で動く n_sub は持たない** |
+| **§6.4 d_min / d_near 行**（L681） | 「The completion rate is version-uniform on the cells A scores outside the trap row — **§4.1's cells less that row and less the two Comprehension cells §5.2-A excludes structurally**」。母集団が行列の差である |
+| **§7.5 gate evidence 行**（L849） | 「**the population is fifteen cells only at a full trap row**, it falls with n_lev, and §4.5-c's two removals can take it lower still, so a reader checking a share against **a denominator read off §4.1's matrix** is checking it against a count no version is obliged to have」。リストは §7.5 の2行を持つが**この行は持たない** |
+
+**上げなかった返却**: §5.2-R L545（「spanning up to that many of the levels **§4.1's matrix declares**」——所有者を名指して数を書かない自己保護形）、§12 L951（成果物の列挙であって算術ではない）、§0.4・§4.1 自身。
+
+**反映**: 3件をリストに加え、「A list read forward confirms what it holds and is silent about what it lacks, **which is why these were found from the rows and not from here**」を添えた。
+
+### 97.2 スクリーン8 —— push-column list の被覆（S-13）
+
+**手続き**: `§3.2's push`・`push column`・`push points`・`push budget`・`τ_max`・`top of the measured push band` を全文で掃き、返却34行を push-column list（L80）と突き合わせた。
+
+**リストが持つもの**: §5.2-L の H・τ_max reading・AUC・各セグメントの傾き、§7.5 の L diagnostics 行、§7.1 の「C1 at the base push budget と C1 at the top of the measured push band は別条件」規則と L の no-mean 規則、§6.4 の τ_mix 行と τ_max / τ_cap 行・S₅₀ 行のセグメント端点・run_limit 行の call-count bound・n_sub 行の combination count、§10-1 の per-budget-point allocation と §10 の cost estimate。
+
+**返却のうち、リストに無い3件を上げた —— いずれも同じ経路（飽和ルート）に属する**:
+
+| サイト | 依存（逐語） |
+|---|---|
+| **§7.3**（L788・L790） | 「compute **S_C1** = the task's pass@1 (§5.2-P) **under C1 at τ_max**」「Write **S_C1⁻** … **under C1 at τ_max**」「What C1 supplies is not "the full documentation" but **the push bundle the fixed retriever assembles up to τ_max**」 |
+| **§7.5 L1 saturation rate 行**（L835） | 「per L1 generation task and framework: **S_C1 under C1 at τ_max**, and both paraphrase variants' rates beside it」 |
+| **§6.4 s_floor 行**（L657） | 「**(iv) S_C1 is read at τ_max** on the carve-out allocation of §10-1」 |
+
+**リストは §5.2-L のバンド読みを持ち、飽和ルートの読みを持たなかった** —— **同じ端点を別の判定のために読む経路が丸ごと索引の外にあった。** 反映文にその一般化を書いた。
+
+### 97.3 §0.4 の索引4つの結果
+
+| 索引 | 母集団側から引いた結果 | 返却 |
+|---|---|---|
+| allocation list（L74） | 割込みシェア行が列挙にも除外にも無い | **S-09** |
+| reweighting list（L72） | §7.1 が「silently break」と名指す3規則のうち2つが無い | **S-10** |
+| registry-value list（L78） | n_core_min・a_uniq / N_syn が無い | **S-11** |
+| task-matrix list（L76） | n_sub 行・d_min / d_near 行・§7.5 gate evidence 行が無い | **S-12** |
+| push-column list（L80） | §7.3・§7.5 L1 saturation rate 行・s_floor 行が無い | **S-13** |
+
+**5つの索引すべてに欠落があり、合計10サイトを加えた。**
+
+**§0.4 はこれらの索引を「a reviser walks this list」の道具として登記しており、回R 対応は索引を何度も編集した** —— 項目を足し、書式を揃え、figure-free にし、entry を分割した。**そのすべてが索引の側からの編集で、指すべき母集団の側から引き直す作業は一度も行われていない。** 回S が10サイトを返したのは、向きを変えただけである。
+
+### 97.4 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**designation 内訳も27で不動。** **編集は §0.4 L76・L80 の2編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。
+
+**差分表で (P3) の増分1件を検出し、適用前に潰した** —— 追加文が「at **the top of the measured push band**」と書いており、これは §0.4 が登記する designation そのもので、書けば designation 内訳27も動く。**τ_max（登録記号）に置き換えて回避した。** **索引に項目を足す文が、その索引の対象である登記語を使うと、宣言列が動く** —— 本ループで初めて出た型で、§88.4-4 が登記した「報告文は自らが報告する選択肢に返る」の索引版である。
+
+#### 97.4-1 §86.5-1 の欄（12回目）
+
+| 本単位が置換した規則文 | どの登記式の射程にも入らないか | 逐語照合した定義サイト | 置換前の主張は真か |
+|---|---|---|---|
+| §0.4 task-matrix list への3サイト追加 | **入らない**（索引の被覆を返す式は無い） | n_sub 行 L683・d_min / d_near 行 L681・§7.5 gate evidence 行 L849 の依存を逐語照合 | **不完全だった** |
+| §0.4 push-column list への3サイト追加 | **入らない** | §7.3 L788/L790・§7.5 L835・s_floor 行 L657 を逐語照合 | **不完全だった** |
+
+**2本のうち2本が19式の外側にある（12回連続、通算 24本中24本）。**
+
+### 97.5 未処理
+
+- **本単位の返却2件**（S-12・S-13）**を反映した。送りは0。**
+- **被覆スクリーンの現況**: 走らせたのは9本（§94 の2本・§95 の3本・§96 の2本・本節の2本）。**合格4本・返却6本**（S-08〜S-13）。**§0.4 の索引は5つとも全数を引き直し、5つとも欠落があった。索引の被覆はこれで完了。**
+- **回S の残り**:
+  - **構造側 (7) の後半**: 各宣言文の figure が実測更新か差分更新かの帰属。
+  - **per-value 適用**（複数の登録値を持つ行が値ごとに項目を負うか）。
+  - **§11 の9行と §7.2 の14フィールドの被覆。**
+  - **「索引を母集団の側から引く」ことを義務として登記するかの裁定**（§96.4 が回S に送ったもの）—— **5索引すべてが欠落を持っていた以上、これは登記に値する。次の単位で裁定する。**
+- **§89.8 の残り**: (2) §86.5-1 の欄が12回連続で「式の外」を返している件そのものの検討、(3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語、(5) X2-13 の残余、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。(iv) 48項目のうち形式を名乗るのは10。(ii) の design-choice 限28項目は全数が両側を書く。§7.5 の34行は全数に宣言元がある。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。登記簿22項目・宣言文の欠落0。較正欄は二部形式15行・全15行が要件充足。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L76・L80。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

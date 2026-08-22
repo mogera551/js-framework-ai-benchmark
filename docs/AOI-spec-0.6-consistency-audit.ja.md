@@ -42890,3 +42890,99 @@ QRW-22 は「語形数詞も第3類の掃引対象に含める式を §0.4 に�
 - **版は上げていない。スキーマ凍結は開いていない。**
 
 ---
+
+## 100. 回S 単位11 —— 宣言済み件数の全数実測（構造側重点質問 (7) の後半）（2026-08-23）
+
+**回S の11本目で、§61.9 が登記した観点の最後の1つ。** 対象は仕様 HEAD = **a7684f6**。**返却は1件**（S-16 important）で、反映した。**送りは0。**
+
+**合格条件は「全数を挙げ、更新の根拠（実測か差分か）を1件ずつ書くこと」。** §91.3 が登記簿22項目と宣言文の**対応**を全数埋めたので、本節は**各宣言値を実測に当てる**。
+
+### 100.1 機械で数えられる宣言値（8件）—— 7件一致、1件不一致
+
+| 宣言 | 宣言値 | 実測 | 判定 |
+|---|---|---|---|
+| §6.4 のデータ行 | fifty-one | **51** | 一致 |
+| §7.5 のデータ行 | thirty-four | **34** | 一致 |
+| §11 のデータ行（closed / pre-registered 内訳つき） | nine（three / six） | **9（3 / 6）** | 一致 |
+| §6.4 の太字 (ii) | 49行 / 51標識 | **49行 / 51標識** | 一致 |
+| §6.4 の太字 (iii) | 44行 / 69標識 | **44行 / 69標識** | 一致 |
+| §6.4 の太字 (iv) | 46行 / 48標識 | **46行 / 48標識** | 一致 |
+| §7.2 の版スタンプ | fourteen fields | **14** | 一致 |
+| §4.1 のセル数とタスク数 | fifteen cells, sixteen tasks | **15 / 16** | 一致 |
+| **§0.4 の checklists** | **four lists** | **5** | **不一致 → S-16** |
+
+**§4.1 は凡例を機械で当てた**（● = 1 task、●● = 2 tasks、— = out of scope）: Generation 3セル4タスク・Repair 2/2・Migration 2/2・Comprehension 2/2・Trap 4/4・Modification 2/2 = **15セル16タスク**。**宣言と一致する。**
+
+### 100.2 散文で列挙される宣言値（13件）—— 全件、宣言文が実在し列挙が数と一致
+
+| 宣言 | 値 | 宣言文の所在 |
+|---|---|---|
+| §7.1 の軸 | nine | L708「The instrument has **nine axes**」 |
+| §2.3 のはしごの段 | three | L213「The ladder has **three steps**」 |
+| §2.1 の成分群 | ten | L178「`components` has **ten fields** and the grouping enumerates **ten groups**」 |
+| §2.2 の採点読み | six | L203「the population of **six scored readings**」 |
+| §3.1 の残余の成分 | two | L235「**two components and not one**」 |
+| §3.2 の push points | two | L248「This condition runs at **two push points**」 |
+| §4.5-c の removals | two | L374「this section holds **two removals**」 |
+| §4.5-e の separately checkable parts | three | L378「three separately **checkable parts**」 |
+| §5.2-I の surfaced coverage の経路 | two | L482「**The two routes are a logical or**」 |
+| §5.2-I の自動検査 | two | L504「**It is two automated checks, not one**」 |
+| §5.2-R の受入基準 | three | L545「this section registers **three acceptance criteria**」 |
+| §5.2-V の views | three | L446「Measured through **three views**」 |
+| §6.4 の κ_R 消費者 | five | L649「(1) §5.2-R, (2) §5.2-I's runtime-diagnosis route, (3) §4.5-d, (4) §6.2, **(5) §5.2-T**」 |
+| §0.4 の generators | three | L60「**Three generators produce that state**」 |
+
+**14件すべてで宣言文が実在し、列挙の長さが宣言値と一致する。**
+
+### 100.3 S-16 —— 「四つのリスト」と書いた文が、五つ目が加わっても動かなかった
+
+**§0.4 の checklists の宣言文**（回R blocking 単位11 が書いたもの）:
+
+> **They are enumerated in four lists rather than one, because they are not all moved by the same revision — and that count is the thing a check on this section's checklists is run against, **it moves with any list a revision adds, merges or retires**, the declaring sentence standing here because the register of declared counts requires it to live in the owning section**
+
+**実際に立っているリストは五つである**: reweighting（L72）・allocation（L74）・task-matrix（L76）・registry-value（L78）・**push-column（L80）**。
+
+**五つ目は後から加わったことが、そのリスト自身に書いてある**:
+
+> **this list was owed from the revision that admitted the column as a registered class**: the other registered class, §10-1's allocation, has had its own list here throughout, so **a reviser of the push column was being sent to no checklist** while a reviser of the allocation was sent to one
+
+**つまり: 宣言文が「リストが1つ加われば数は動く」と書き、リストが1つ加わり、数は動かなかった。** これは §61.9 が重点質問 (7) を立てた当の型（「宣言された件数を差分で更新し、母数を測り直さない」）の、**最も鋭い形** —— **差分で更新したのですらなく、一度も更新されていない**。しかも規則を書いた文と破られた規則が同じ文にある。
+
+**反映**: 「four lists」を「five lists」に直し、**破られた経緯を同じ文に書いた** —— 「which is what it had not done: the push-column list was added at the revision that admitted that column as a registered class and this sentence went on reading four」。
+
+#### 100.3-1 なぜ回S の10単位を通り抜けたか
+
+**§91.3 は登記簿22項目の宣言文が実在することを全数確認したが、宣言値を実測していない。** §96 と §97 は五つのリストを1つずつ歩き、**五つあることを本文に書いてさえいる**（§97.3 の表は5行）。**それでも宣言文の「four」に当たらなかったのは、リストの側から数えたことが一度も無かったからである** —— §98 が登記した「索引は母集団の側から引く」の裏返しで、**索引そのものが母集団である宣言については、索引を数えなければならない。**
+
+**本節が当たったのは、宣言値を1件ずつ実測に当てるという合格条件そのものに従ったからである。** 観点の合格条件が、10単位の walk が見落としたものを返した。
+
+### 100.4 検証と自己検査
+
+**19式を編集前後で走らせた。全式が同値**（P1 69・P2 1・P3 297・P4 7・P5 5・P6 6・P7 96・P8 71・C1 32・C2 519・N1 11・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32）。**編集は §0.4 L68 の1編集で、宣言列は動いていない。** 構造計数 (ii) 49行51本・(iii) 44行69本・(iv) 46行48本、985行、二重ダッシュ89／40行、太字パリティ全行偶数 —— いずれも不動。**差分表・パリティ・適用後の全式再走行のいずれでも増分0。**
+
+#### 100.4-1 §86.5-1 の欄（15回目、S-15 が定めた形で）
+
+| 本単位が置換した規則文 | それを検査する walk |
+|---|---|
+| §0.4 の checklists 宣言値 four → five | **§0.4 の `*Moved by ...*` で始まる行の walk** —— 五つのリストは行頭形式が一様なので、宣言値はその行数と突き合わせて検査できる。**S-15 が登記した「規則は自分を検査する walk を名乗る」の初回適用として、この walk を本節が名指す。** |
+
+### 100.5 未処理 —— §61.9 が登記した観点の完了
+
+- **本単位の返却1件**（S-16 important）**を反映した。送りは0。**
+- **§61.9 が回S に登記した観点はこれで全数が走った**:
+  - 構造側 (1) §6.4 の51行 walk → §90.4 合格
+  - 構造側 (2) 掃引報告の各図 → §90.2 合格（19式を本文から逐語抽出して実測、宣言と全一致）
+  - 構造側 (3) エンジン別コンパイル → §90.3、**S-02**
+  - 構造側 (4) §36.7 Q5 の11回目 → §91.1、**S-04**
+  - 構造側 (5) §33.7-3 の16回目 → §90.2 合格
+  - 構造側 (6) §14 以上の節番号 → §90.5 合格（0件）
+  - 構造側 (7) 宣言件数の更新根拠 → §91.3（対応）と本節（実測）、**S-05・S-16**
+  - 算術側 (a)(b)(c)(d) → §92・§93、**全問合格**、S-06・S-07
+  - new-structure（回R 対応の377構造） → §94〜§99 の被覆スクリーン12本、**S-08〜S-15**
+- **回S の返却総計**: **仕様側 S-02〜S-16 の15件**（blocking 2・important 13）と**記録側 S-01 の1件**。**送りは全11単位を通じて0。**
+- **回S の残り**: **§61.9 の登記観点は尽きた。** 残るのは §89.8 が回R から持ち越した項目のうち未着手のもの —— (3) 掃引式を広げる根拠の4分類の再走行、(4) (C2) 未再走行の4語 `cells`・`points`・`means`・`parts`、(5) X2-13 の残余（16バッチ連続）、(6) 記録側の欄集合の固定とバッチ基準照合の組み直し。**次の単位でこの4件を処理すれば回S は閉じ、回T（回S 対応への再監査）に入る。**
+- **現行宣言**: P1 69・P2 1・P3 297（うち designation 27）・P4 7・P5 5・P6 6・P7 96・(P8) 非解決5（総数71、仕様は総数を書かない）・C1 32・C2 519・(N1) 11・(N2) 非解決集合8（総数は書かない）・N3 70・N4 51・N5 48・R1 34・R2 2・R3 19・R4 32。**宣言済み件数は22項目すべてが宣言文を持ち、実測できる8件は全数一致（S-16 の修正後）、散文列挙の14件は列挙と数が一致。** §7.2 は14フィールド4群。§11 は9行＝3＋6。§4.1 は15セル16タスク。2つ以上の記号を持つ行19・per-value 漏れ0。(iv) 48項目のうち形式を名乗るのは10。(ii) の design-choice 限28項目は全数が両側を書く。§7.5 の34行は全数に宣言元がある。(iv) 免除5行。(iii) 五転帰 44+2+2+3+0 = 51。較正欄は二部形式15行・全15行が要件充足。985行・二重ダッシュ89／40行。
+- **本単位が動かした行**: §0.4 L68。
+- **版は上げていない。スキーマ凍結は開いていない。**
+
+---

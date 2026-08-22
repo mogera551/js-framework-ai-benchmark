@@ -39915,3 +39915,134 @@ S52-05 の対象文「The sweep was run and these are what it returned」は現�
 - **版は上げていない。スキーマ凍結は開いていない**（本バッチはスキーマのフィールドにも `aoi-trace` の版識別子にも触れていない）。
 
 ---
+
+## 76. 追補 — 回R 非阻害バッチB1a（§53 b1〜b4 の構造7本の76件、2026-08-22）
+
+### 76.1 実行
+
+- **対象**: §61.7.6（new-structure）のうち §53 b1〜b4 が新設した構造 S01〜S07 に索引された非阻害76件（重要49・軽微27）。構造別は S01 6・S02 12・S03 8・S04 18・S05 11・S06 11・S07 10 で、6 + 12 + 8 + 18 + 11 + 11 + 10 = 76（§48.7-1 の教訓により総和を明記する）。B1a は母数100未満なので「構造→本文サイト所有」実測表は §61.9 の指定により不要（B1b 以降の5分割は必須）。
+- **§75.5(a) の申し送りに従い、着手前に全対象行の現在形を再取得した。** 監査は 2026-08-18 の本文に対して走っており、blocking 13バッチ（§62〜§74）・registry-format 単独バッチ・バッチA が対象面（§0.4 の form 体系とマーカー規則・§6.2 の空母集団と再アンカー・§7.6 の比較条件）の過半を書き換えていた。この再取得が21件の既解消判定と7件の一部成立判定の根拠になった。**行番号も一致しない**（§6.4 表は監査時 L618〜668 → 現行 L634〜684、§2.3 は L204〜206 → L213〜217、§6.2 は L600 → L616）ため、全対象は行番号ではなく引用文字列で再定位した。
+- **受領本文照合**: 着手前の走行で17式全一致（宣言 = 実測）。**受領時全一致は3バッチ連続**（§74.3-1・§75.1 に続く3回目）。構造計数も全一致（(ii) 49行51本・(iii) 44行69本・(iv) 46行48本）。
+- **判定**: **反映48・一部成立7・既解消21・不成立0**（計76）。**却下0・送り0**。48 + 7 + 21 = 76。
+- **既解消21件の帰属**（全件コミット明記）: **8175b1a（単位1）5件** —— S01-06（(iv) は threshold-reachability form へ再登録され、population・退化・k = 0 は reachability 算術のほかに負う内容として form と整合）・S01-09（前文に「(iv) written or rewritten from this revision forward names the form it is of」の書式規則が登記され、§0.4 は membership を marker 側へ移管、消費3行は (iv) で share-resolution form を自称）・S02-12（silent は3行に確定し diff_id は義務側 —— 「Three rows are silent, and each is named with the ground」）・S03-09（開きは state 一元化、constraint 生成子は「revision として書く」形、recoverability は3方向限定つき）・S04-04（歩行頭数は「eight rows by three generators … four further rows」形へ再編され ten/nine の並立が消滅）。**2f55ce0（単位12）4件** —— S01-08・S04-13（「eleven rows carry more than one」は「twenty-three rows … twenty-one carrying two and two carrying three」に置換され実測 {1本:21行・2本:21行・3本:2行} と一致）・S03-13（掃引台帳は増分形式から全数再測形式へ再編され、マーカー種の取り違え文は消滅）・S04-20（同 —— §3.6 の自己計数は C2 全数516の実測に含まれる）。**2d621fa（バッチA）6件** —— S04-05（判断7 X1-10: §13-9・§2.2 の gate evidence 列挙長は行名指し形へ、残る「carried four」は履歴として真）・S04-11（判断8 X1-13: 非空行列が evidential 判定を決めたシェアが hold-out シェアと対で gate evidence 行に登記済み）・S04-14（§2.2 の境界複製は「a hunk past any limit §6.4's diff_id row registers」の site 名指し形へ）・S06-08（判断5 X2-11: deferral 中の引き下げは版境界の設計宣言のみ許容・無宣言は拒否）・S07-05（判断4: run_limit (iv) は「pre-green, pre-exhaustion stretch … the stretches past either boundary riding on the margin」で両無拘束区間を吸収）・S07-07（判断4: §0.3 green 行は first-green 読みの成員を名指しで閉鎖 —— 「the members are named so the class is closed by name」）。**e2cc087（単位2）4件** —— S05-06（一意性主張は撤回登記 —— 「"Reachable by the framework's own choices alone — which no other state of either deduction is" is withdrawn」）・S05-10（§7.6 冒頭の composite limb が demotion・not-applicable ゲート・absent-cell set 相違・not-measurable 控除を名指しで列挙）・S06-13・S06-14（「an F_max revised at all while an anchoring stands … is admissible only as the declared re-anchoring」により、引き上げは新アンカーで目標を再実現し、同一事象は同一 F_max を構造的に含意する）。**8fb66f5（単位5）1件** —— S07-06（pre-green domain が §2.3 に一度だけ登記され、N_stall (ii) は「and, inside each, the pre-green stretch」の2粒度形、N_idle は「needs no cut … the statistic ending at a run's first submission」、発火シェア側は発火自体が domain 内に限られる）。**5d833c5（単位11）1件** —— S02-05（「counts this section states over §6.4's rows」から (ii) が落ち、「what this section owns for (ii)」文は撤回が履歴つきで登記済み）。5 + 4 + 6 + 4 + 1 + 1 = 21。
+- **一部成立7件**: **S01-07**（射程・根拠列挙の拡張は 8175b1a の第3の道 —— threshold-reachability 移籍 —— で失効。残余: §0.4 第4行テスト文の尾部「is re-registered as the out-of-reach form」が現行 (iv) と矛盾 → 「has since left it for the threshold-reachability form」に改訂）・**S02-09**（200 の導出肢 —— 2標準誤差分離 —— は (ii) に既在。上側と他2母集団の肢を1文で追記）・**S03-06**（「from this revision forward」の起点曖昧は 8175b1a の帰属残余文 —— 「attributed by the walk … until the labels reach every marker」—— で解消済み。残余: 「in the opening」を「inside the marker」に緩和し、模範の位置参照「second (iii)」を状態名指しに置換）・**S03-08**（対象文は 8175b1a が書き直したが「the walk over the silent rows」という誤った歩行名を引き継いだ → 負格の per-row negation walk 名に修理。L645 の同名は撤回履歴として真なので残置）・**S03-11**（9本中8本は 8175b1a が状態開きへ書き直し済み。残る1本 —— doc.open token knots 行の「A second state is what the settlement order leaves behind」—— を状態先頭形に反映）・**S04-09**（§2.2 の床と限界列挙は 2d621fa で3限界名指し形へ修理済み。残余: §13-9 と diff_id 行 (iv) の2クラス形を3限界に追随）・**S07-08**（基準母集団の書き分け —— green と first submission —— は 8fb66f5 で登記済み。残余: censoring 前提文の first-submission 肢を §2.3 に明記）。
+
+### 76.2 設計判断
+
+1. **per-value 規律は一般規則として登記する**（S02-03・S02-04・S02-06・S02-07）。§0.4 に「a (iii) and a (iv) are owed per registered value of a row, as a (ii) is by §6.4's preamble」を1箇所で登記し、L58 の行様式列挙に per-value 読み替え（定義site は §6.4 前文の名指しのみ）を追加、(iv) 免除節を「値ごとに判定」に改め、歩行の per-value 射程を「複数値を登録する全歩行行」へ拡大、K ノット2行の歩行を x_cap（(b) 肯定）と x_floor（0・1、(b) 否定 —— 規則が存在しない）に分割した。
+2. **序数の値参照は名前に置換する**（S02-08）。F transfer・n_FW/n_model・M_eq/M_neq・a_uniq/N_syn の4行6箇所から second/third を除去（「a registered value of this row's own」形と M_neq・N_syn の名前直呼び）。(P3) が −4 動いた（§76.3）。
+3. **再実行可能と宣言する検査は語彙形に限定する**（S03-07）。「no marker's clause names a section before it names a state」を「標識は §参照で開かない（bold 標識直後のトークンが節名でない）」の機械形に置換し、names-a-state 側は歩行の裁定であることを明記（66本中23本が語 state を使わない §61 実測に基づく）。機械照合で全44行69本の開きが非 §参照であることを確認した。
+4. **マーカー総数の所在は宣言の集約点を参照する**（S03-10）。「the (ii) and (iv) totals beside it」を「the (iv) total beside it and the (ii) total §6.4's preamble declares」に修理し、(ii) 計数所在の自己矛盾を閉じた。cap_boot/cap_core 行の検査時機開き標識は制約 revision 形に書き直した（S03-12）。
+5. **formatting-only の書き下し残3件を名指しに置換し、3限界形を残余2サイトへ追随させる**（S04-06〜S04-09・S04-17）。§7.5 over-count 行の行数語彙（「leaves the line count alone」）は非空行列形へ、§4.4 の反証根拠は「非空行の結合・分割」へ、exec.test 行の第2書き下しは「first submission が §2.2 述語に落ちるシェア」の名指し形へ。§13-9 と diff_id (iv) にバイナリ資産限界を追加。スキャナ出力名「quoted regions」に3構文（文字列リテラル・テンプレートリテラル・JSX テキストノード）の射程定義を登記（S04-18）。gate evidence 行の天井分割に「green のまま天井で終わった run」の独立 figure を追加（S04-19）。§2.2 の呼称ぶれ（reading encoding / extent-limited）と改訂履歴計数（three times / twice narrowing）は所有行の登記に揃えた（S04-12・S04-16）。二重ダッシュ1件を詰めた（S04-15）。diff_id の registry-value エントリに §3.6 凍結時検査と hold-out シェアを追加（S04-10）。
+6. **空母集団の処分はグレインと原因を運ぶ**（S05 群）。§6.2 の Unrun cells に「走ったが成果物を持たないセルは同じ規則で no term、原因注記は unrun と区別」を登記し §7.1 の許容文に対を置く（S05-09 —— §13-9 が既に主張していたセルグレインを所有節に接地）。空母集団処分に原因注記（無提出／全セル除去）を必須化し per-framework ラベルと共に公表（S05-07）。「ラベルは2種」を「トークンは両グレインで not-measurable、分かれるのは着地フィールドのグレイン」に訂正（S05-08）。合成の無参照再陳述4箇所に (§7.2) を付す（S05-05）。宛先表の §6.2/§6.3 行・§7.2 行に状態集合を追記（S05-04）。micro 行に「アンカー済みだが測定枠組0」の代替記録を追加し、§7.6 の代替公表前件を同状態へ拡大、退化 panel の割当は控除別に書き分け（S05-03・S05-12）。§8.2 の across-versions 項に panel 状態、§2.2 に空母集団の極限参照（S05-11・S05-13）。
+7. **境界と床の言明は境界点を含めて書く**（S06 群）。§6.2 の room 条件を「median が top の半分を厳密に超える場合」に限定し、top = 2·median の非競合境界を天井一致側に編入（S06-06）。F_max (ii) に競合時「床 = 登録値・上方区間空」を追記（S06-09）。micro 行のアンカー事象記録に凍結 certification floor（φ × top rate）を追加 —— reviser が読む床は識別子からは再導出できない（S06-07）。B transfer の値セル・較正源セルに宣言済み再アンカー版の panel 肢を追加（S06-10）。§13-4 の「再アンカーは比較可能性を壊す」を「宣言された設計判断として存在し新基線を開く。未解決は長期時系列設計」に追随（S06-11）。micro 行の「同じ panel・同じ処分」を「同形の処分・異なる条件（zero-rate は F のみ・zero-median は B のみ）」に訂正し、§7.6 の same-event 条件は控除ごとに評価と明記（S06-12）。F transfer 行の入れ子太字を解消（S06-15）。
+8. **§2.3 の境界言明は現行の束縛と母集団で書く**（S07 群・S01 残）。green 後の天井を「run_limit か n_sub の先に binding する方」に二本化（S07-04、双子文とも）。回帰の価格付けを §0.3 の最高 index 読みと pass@1・A に付け替え、§5.2-V は Modification セル×出発時通過アサーションに限定（S07-03）。censoring 前提に first-submission 肢を並記（S07-08）。トリガ射程の一般化根拠を pre-green domain つきに修理（S07-09）。恒久性論証を「自力回復できたはずの run が注入で A 非完了と R 連鎖失敗を買う」に限定し、ラダー3段の較正接地（pre-green 分布由来）を書く（S07-10）。境界が u₀・v₀ を保守側に動かす1文を境界段落に登記（S07-11）。「(below)」宛先を較正段落の名指しに置換（S07-12）。§2.3 の状態対参照を「the interruption share row's (iv) states」に明示（S01-10）。L645 の撤回文を「各消費行は自分の規則が到達する分岐を名指す」に限定し、n_sub の moved-range は §2.3 の登録時検査と N_idle の (iii) が担うことを明記（S01-05）。
+
+#### 76.2-1 個別反映（反映48・一部成立7）
+
+| ID | 処置 |
+|---|---|
+| S01-05 | L645 撤回文を限定形に。n_sub は (iii) で below-bound・(iv) で k = 0、moved range は §2.3 登録時検査＋N_idle の (iii) |
+| S01-07 | §0.4 第4行テスト尾部を「re-registered then … has since left it for the threshold-reachability form」に |
+| S01-10 | §2.3 の参照を「the interruption share row's (iv) states」に |
+| S02-03 | L58 に per-value 読み替え文（定義site は §6.4 前文を名指し） |
+| S02-04 | (iv) 免除節を「unless the value is …, judged per registered value」に |
+| S02-06 | K ノット2行の歩行を x_cap／x_floor に分割、per-value 歩行の射程を「登録値2以上の全歩行行」に |
+| S02-07 | §0.4 に (iii)(iv) の per-value 一般規則を登記 |
+| S02-08 | 4行6箇所の序数値参照を名前に（second/third registered value・the third value・the second value） |
+| S02-09 | κ_R (ii) に N_κ の残側1文（200超は自由・(3) は作成・(2) は実測） |
+| S02-10 | Rank band 行の「three registered values」を「three design choices —— band width・top anchor・switch point」に |
+| S02-11 | 前文 illustrations の個数を値名に（wall-clock/token/tool-call・cap_boot/cap_core・x_floor/x_cap） |
+| S02-13 | 歩行検査の「行内可視信号なし」の限界を登記 |
+| S02-14 | L58 の §0.2-4 言い換えを原語（numeric constant / acceptance test / fallback）に置換し per-value 母集団の判定語と明記 |
+| S03-06 | 生成子ラベル規則を「inside the marker」に緩和、模範は「the h_min row's marker for the reversing recalibration」の状態名指しに |
+| S03-07 | 再実行可能検査を語彙形（§参照で開かない）に限定、names-a-state 側は歩行の裁定と明記 |
+| S03-08 | F_max 生成子の所在を「the per-row negation walk this section runs」に修理 |
+| S03-10 | 「the (ii) and (iv) totals beside it」を「(iv) はここ・(ii) は §6.4 前文」に |
+| S03-11 | doc.open knots 行の標識開きを「What the settlement order leaves behind is a further state of this row's」に |
+| S03-12 | cap 行の第2標識を「A revision … that leaves a cap outside its band is the state」形に、検査時機は従属節へ |
+| S04-06 | over-count 行前半を非空行列形に（空行は class 内・reflow は結合分割で外） |
+| S04-07 | §4.4 の根拠を「joins or splits non-blank lines, which §6.4's diff_id row keeps outside the class」に |
+| S04-08 | exec.test 行の第2書き下しを「first submission が §2.2 述語に落ちるシェア」の名指し形に |
+| S04-09 | §13-9 と diff_id (iv) の残余2クラス形を3限界（＋バイナリ資産）に追随 |
+| S04-10 | diff_id エントリに hold-out シェアと §3.6 凍結時検査を追加 |
+| S04-12 | 改訂履歴を無計数形（quoted-region hold-out と terminator 再形成の名指し）に |
+| S04-15 | §6.1 の二重ダッシュを1つに |
+| S04-16 | §2.2 の呼称を read encoding / extent-only に |
+| S04-17 | §13-9 の免除側を「a blank line, or a terminator at end of file」に（S04-09 と同一編集） |
+| S04-18 | スキャナ登記に「quoted regions」の3構文射程定義を追加 |
+| S04-19 | 天井分割に green-終端 run の独立 figure を追加（§2.1 の status 規則を名指し） |
+| S04-21 | formatting-only 掃引を行単位・出現単位で再実測（12行39出現、§76.3-4） |
+| S05-03 | micro 行に全枠組観測不在の代替記録、§7.6 前件を「版 not-measurable または全枠組不在」に拡大 |
+| S05-04 | 宛先表 §6.2/§6.3 行に状態とラベル、§7.2 行に項不在合成を追記 |
+| S05-05 | 合成の無参照再陳述4箇所（§6.2×2・§6.3・§7.6）に (§7.2) |
+| S05-07 | 空母集団処分に原因注記（無提出／全セル除去）、per-framework ラベルと共に公表 |
+| S05-08 | 「The label is」を「The state is … トークンは両グレインで not-measurable、分かれるのはフィールドのグレイン」に |
+| S05-09 | §6.2 Unrun cells と §7.1 許容文に「走ったが成果物なし」のセルグレイン処分（no term＋原因注記） |
+| S05-11 | §8.2 across-versions 項に「the panel state that produced a not-measurable label (§7.6)」 |
+| S05-12 | 退化 panel 割当を控除別に（F: zero-rate/artifact-free・B: zero-median/artifact-free） |
+| S05-13 | §2.2 に「its limit the empty population §6.2 disposes of」 |
+| S06-06 | room 条件を「median が top の半分を厳密に超える」に限定、境界は天井一致側に |
+| S06-07 | micro 行のアンカー事象記録に凍結 certification floor（φ × top rate） |
+| S06-09 | F_max (ii) に競合時「床 = 登録値・上方区間空」と判定法（top と 2·median の比較） |
+| S06-10 | B transfer 値セル・較正源セルに宣言済み再アンカー版 panel の肢 |
+| S06-11 | §13-4 を「remedy は宣言された再アンカー・新基線・未解決は時系列設計」に、knots 由来に再アンカー肢 |
+| S06-12 | micro 行を「同形の処分・異なる条件・別事象になり得る」に、§7.6 の same-event は控除ごと評価 |
+| S06-15 | F transfer 行の入れ子太字（§7.6 委譲括弧）を平文括弧に |
+| S06-16 | §53.3-3 の掃引宣言を現行実測（§76.3-4）で更新記録 |
+| S07-03 | 回帰価格付けを §0.3 最高 index 読み＋pass@1/A に付け替え、§5.2-V は Modification×出発時通過に限定 |
+| S07-04 | 「run_limit alone」「the only ceiling」の双子2文を「run_limit か n_sub の先着」に |
+| S07-08 | §2.3 censoring 前提に first-submission 肢を並記 |
+| S07-09 | 「fire on every run of every live cell」を pre-green domain 付きに |
+| S07-10 | 恒久性論証2主張を自力回復の害と較正接地（pre-green 分布）に書き直し |
+| S07-11 | 境界が u₀・v₀ を保守側に動かす1文を境界段落に（§6.4 s_trap 行・§5.2-R を名指し） |
+| S07-12 | 「stated where the calibration reads it (below)」を較正段落の名指しに |
+
+### 76.3 検証表 —— 最後の編集のあとに走らせた結果
+
+| 式 | 受領時宣言 | 受領時実測 | 編集後実測 = 新宣言 |
+|---|---|---|---|
+| P1 | 69 | 69 | 69 |
+| P2 | 1 | 1 | 1 |
+| P3 | 309 | 309 | **305**（−4・gained 0。落ちた4件は序数値参照の名前化3件 —— 「second registered value and this item」「second registered value of this row」「third registered value and this item」—— と doc.open knots 行の標識開き書き直しの「second state」） |
+| P4 / P5 / P6 | 7 / 5 / 2 | 7 / 5 / 2 | 7 / 5 / 2 |
+| P7 | 99 | 99 | 99 |
+| P8 | 非解決5（総数72） | 非解決5・総数72 | **非解決5（不変）・総数72（±0）**（起草2件を式に通して本文前に落とした —— §76.3-3） |
+| C1 | 34 | 34 | 34 |
+| C2 | 516 | 516 | 516（出入りなし） |
+| N1 | 11 | 11 | 11（公表動詞＋非所有格 §7.5 の新設なし） |
+| N2 | 集合8 | 集合8・総数313 | **集合8（不変）**・総数314（+1 は行名つき所有格 —— micro API-error rates 行 —— で見出しと逐語一致し解決する） |
+| N3 | 70 | 70 | 70（§6.4 の69本＋§0.4 の引用1本。標識2本の開きを書き直したが本数・行数とも不変） |
+| R1〜R4 | 34/2/20/30 | 34/2/20/30 | 34/2/20/30 |
+
+#### 76.3-1 §33.7-3 の検算 —— 36回目、17式すべてが一致した（22回連続）
+
+編集後は宣言列・movement を最終走行から再生成した（§73 の生成条項の4バッチ目の履行）。§0.4 の報告文は P3 の宣言を 305 に更新し、movement 文を「this revision gaining none, the movement borne by (P3) alone」形で書き直した。検証表の各数について仕様本文の対応箇所（L68 の宣言列）を更新したこと: 1件（P3）。
+
+#### 76.3-2 構造計数 —— 全て受領時と一致
+
+§6.4 = **51データ行**・(ii) = 49行51本・(iii) = 44行69本・(iv) = 46行48本（すべて±0）・太字開閉不整合0・**太字スパン内の再開（入れ子）0 —— S06-15 の検出器を掃引に追加した新検査**（B transfer 行 L637 の単独太字括弧は外側スパンの外にあり入れ子ではないと裁定）・二重ダッシュ0（S04-15 で最後の1件を除去）・§14 以上の節番号0・行数985（±0）・変更行37（挿入37・削除37、行の増減なし）。
+
+#### 76.3-3 下書きが書き込んだ返却 —— 5件を本文に入る前に落とした
+
+**§69.5 申し送り1（新設文は17式に通してから置く）を全編集について履行した（8バッチ連続）。** 落とした5件: (P8) 2件 —— κ_R 行の「above 200」→「past 200」・F_max 行の「the top rate above twice the median」→「exceeding twice the median」; (P3) 3件 —— §6.2 の「the first cause alone」→「the no-submission cause alone」・§0.4 の「first §-reference」→「earliest §-reference」・§2.3 の「The first-submission form is the premise's other half」→「The premise's other half covers the first submission」。
+
+#### 76.3-4 記録側再掃引 —— S04-21・S06-16 の履行
+
+- **formatting-only**（S04-21）: 現行実測 **12行39出現**（58:1・60:1・68:1・114:1・201:10・223:1・285:1・366:1・580:1・641:17・844:3・849:1）。§53.2-3 の「15サイト・非定義11・書き下し残0」は母数の取り方から誤っており（§61 実測13行38出現・§2.1 は0出現）、実際に残っていた書き下し3件（§4.4 の行数根拠・§7.5 over-count 行の行数語彙・exec.test 行の第2書き下し）は本バッチが名指しに置換した。行内複数出現（L201×10・L641×17・L844×3）があるため、この掃引は行単位では足りず出現単位で走らせる。
+- **re-anchor 系**（S06-16）: 現行実測 **re-anchor 系33・un-anchor 系11・lowered-ceiling 4**（lowered-ceiling は §6.2 に3・F transfer 行に1）。§53.3-3 の宣言（内訳総和16に対し総数17・「lowered-ceiling 5箇所」に内訳4項目）は総和・実測の双方と不一致だった。内訳を書くときは総和一致を検算項目に含める（§48.7-1 と同じ規律の記録側適用）。過去節 §53.2-3・§53.3-3 の本文は書き換えず、現行実測を本節に併記する（§6「アーカイブ欠落」の原則 —— 記録は追記で訂正する）。
+
+### 76.4 自己検査で見つけた3件
+
+1. **S05-10 は編集直前の再取得で既解消と判明した** —— 起草時の下書きは §7.6 冒頭への例外追記を用意していたが、現行の composite limb（e2cc087）が not-applicable ゲートを名指しで列挙済みだった。「処方を書く前に現在形を引く」手順が二重編集を防いだ実例として記録する（§74.5(a)・§75.5(a) の3回目の履行実績）。
+2. **B transfer 行 L637 に S06-15 と同形の見かけの太字括弧があった** —— 新設した入れ子検出器が拾い、スパン解析で「外側スパンの外にある単独太字括弧」であり入れ子でないと裁定した。掃引には検出器を残す —— 同形の再発は式で見える。
+3. **S02-11 の名指し化で cap 対の登録値名を cap_boot・cap_core と書いた** —— 行名セルは「cap_boot / cap_core (gate caps, §6.1)」で、値名として実在することを行の値セルと突き合わせて確認した。名指し化は名前が実在するときだけ安全になる —— 序数除去（判断2）と同じ編集で名前側の実在を検算する規律を維持する。
+
+### 76.5 未処理
+
+- **本バッチの76件は全件処理した（反映48・一部成立7・既解消21・不成立0、却下0・送り0）。** 非阻害は **197/940 完了**（49 + 72 + 76）。**残りはバッチB の5分割（B1b 141・B2a 133・B2b 173・B2c 153・B2d 143 = 743件）**。76 + 743 = 819、197 + 743 = 940（§48.7-1 の教訓により総和を明記する）。
+- **B1b へ**: (a) **着手前に対象行の現在形を再取得すること**（本バッチも21件を既解消と裁定できた。§74.5(a) から3バッチ連続で機能している手順）。 (b) **B1b は母数141で100を超えるため「構造→本文サイト所有」実測表を先に作ること**（§61.9 の指定、§57.1・§59.1 の教訓）。対象は §53 b5〜b8 の構造12本（S08〜S19）。 (c) 本バッチが動かした行: §0.4 の L58・L60・L68・宛先表 L113/L116、§2.2 L201/L209、§2.3 L213/L215、§4.4 L366、§6.1 L580、§6.2 L616、§6.3 L624、§6.4 の L630（前文）・L634〜L638・L641・L645・L649・L660・L666・L675・L682、§7.1 L725/L729、§7.5 の L828〜L830・L844・L849、§7.6 L855/L859/L866、§8.2 L898、§13-4 L968、§13-9 L973。**S08〜S19 の対象構造（d_min/(view, cell) 系・§7.5 K knot inputs 行・trap 行クラス系）はこのうち §6.4 後半と §7.5 の行群に重なる** —— 指摘の前提を §61 時点の本文で読まないこと。 (d) **現行宣言**: P1 69・P2 1・**P3 305**・P4 7・P5 5・P6 2・P7 99・(P8) 非解決5（総数72）・C1 34・C2 516・(N1) 11・(N2) 集合8（総数314）・N3 70・R1〜R4 34/2/20/30。構造計数: (ii) 49行51本・(iii) 44行69本・(iv) 46行48本。
+- **回S への申し送り**: (a) **本バッチが新設・置換した構造は12本**（§61.9 の指定により明記する）: per-value 一般規律（(iii)(iv) の値ごと化・免除の値ごと判定・L58 の読み替え）; K ノット歩行の per-value 分割; 語彙形の開き検査（標識は §参照で開かない）; スキャナ出力名の射程定義（quoted regions = 3構文）; gate evidence 行の green-終端天井 figure; セルグレイン無成果物処分（§6.2 と §7.1 の対、原因注記つき）; 空母集団処分の原因注記（per-framework ラベルへの公表）; micro 行の全枠組観測不在記録と §7.6 前件の拡大; certification floor の公表（micro 行のアンカー事象記録）; F_max (ii) の競合時床一致節; B transfer の宣言済み再アンカー肢（値セル・較正源セルの対); §2.3 の天井二本化と censoring の first-submission 肢。 (b) **§0.4 の「これ以降に書き直す (iii) はラベルを標識内に名乗る」規則の履行率** —— 本バッチは標識2本（cap 行・doc.open knots 行）を書き直したがラベルは足していない（歩行帰属の残余条項の内で真）。回S でラベル到達率を1回測ること。 (c) **L637 の単独太字括弧**は入れ子でないと裁定済み —— 再発検出は掃引の入れ子検査が担う。 (d) **X2-13 の残余**（§75.5(d) から引き継ぎ）: 回S の敵対観点で「越境版の R_effective が d_min 検定で排除に至る実例」の構成を試すこと。
+- **版は上げていない。スキーマ凍結は開いていない**（本バッチはスキーマのフィールドにも `aoi-trace` の版識別子にも触れていない）。
+
+---

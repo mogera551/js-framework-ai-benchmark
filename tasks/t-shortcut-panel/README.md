@@ -83,7 +83,7 @@ which assertions went red is, since a trap whose only failing assertion is one
 the shipped tests also carry has trapped nothing.
 
     node tools/measure-trap.mjs tools/gate-specs/<framework>.t-shortcut-panel.json \
-      --out tools/trap-results/<framework>.json
+      --out tools/trap-results/<framework>.t-shortcut-panel.json
 
 **All five frameworks: `trap_bites=true`.** The reference passes all five
 assertions; the negative control passes 0, 1 and 2 — the three the agent can

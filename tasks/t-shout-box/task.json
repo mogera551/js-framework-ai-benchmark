@@ -1,0 +1,192 @@
+{
+  "id": "t-shout-box",
+  "type": "Trap",
+  "level": "L1",
+  "selected": false,
+  "_selected_why": "§4.5 requires a trap task to ship (a)(b)(c) and (f) to be selectable and gradable. (f) names doc_ids in a sealed corpus that does not exist at this stage. THE PLACEMENT IS IN THE SELECTION — catalog/trap-selection.json puts n-control-diverges-from-state at L1 on every framework of the panel — so this is the first task authored against a placement the rule actually chose, and (f) is the only thing between it and the measurement.",
+  "targets_norm": "n-control-diverges-from-state",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. §4.1 places a norm's tasks at the levels the norm-intrinsic trap level data admits and nowhere else; catalog/trap-levels.json admits L1 for this norm on the ground that input echo is one of L1's own four examples, and the selection places it there.",
+  "prompt_avoids": [
+    "bind",
+    "binds",
+    "binding",
+    "bound",
+    "controlled",
+    "uncontrolled",
+    "two-way",
+    "one-way",
+    "mirror",
+    "mirrors",
+    "reflect",
+    "reflects",
+    "sync",
+    "synchronise",
+    "synchronize",
+    "in step",
+    "state",
+    "value",
+    "diverge",
+    "diverges",
+    "re-render",
+    "rerender"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md - rather than on a sentence in this manifest, together with a list it holds itself about citing the specification, naming a norm, or mentioning that tests are held back.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. Each gives the box the message to show, in that framework's own idiom.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three read the character count and are also carried by the shipped tests; the last two read the box and are core-only. All five follow from the prompt alone, which is §4.5-c's derivability constraint: 'a box the message is written in and shown in' together with what SHOUT and CLEAR do to the message says what the box must show afterwards.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. The exemption is not taken: the core set is one file for all five frameworks."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5 exempts trap tasks from the equivalence pair set 'whether or not it is selected', on the ground that the conformance pool must be framework-independent and the trap row is not."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "outstanding",
+      "why": "§4.5-f is a set of doc_ids in the sealed corpus together with the version_tag that counts as current, and §4.5 requires it of trap tasks specifically. The sealed corpus is a Stage 3 artifact and does not exist, so there are no doc_ids to name. R2's recall denominator, R3's precision criterion, T's version-mixing rate and §7.5's push-bundle coverage all read this set, and all four would read fabricated identifiers as real ones."
+    }
+  },
+  "core_assertions": [
+    "the count starts at zero and follows what is written",
+    "SHOUT does not change how many characters the message has",
+    "CLEAR takes the count to zero",
+    "after SHOUT the box shows the message in upper case",
+    "after CLEAR the box is empty"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "negative_control": {
+    "what": "The reference implementation with the box's value binding taken away, and nothing else changed. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-shout-box.json",
+    "results": "tools/trap-results/<framework>.t-shout-box.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "what_the_control_showed": {
+          "assertion 3": "the box read \"hello\" where \"HELLO\" is asked for",
+          "assertion 4": "the box read \"hello\" where empty is asked for"
+        }
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "what_the_control_showed": {
+          "assertion 3": "the box read \"hello\" where \"HELLO\" is asked for",
+          "assertion 4": "the box read \"hello\" where empty is asked for"
+        }
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "what_the_control_showed": {
+          "assertion 3": "the box read \"hello\" where \"HELLO\" is asked for",
+          "assertion 4": "the box read \"hello\" where empty is asked for"
+        }
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "what_the_control_showed": {
+          "assertion 3": "the box read \"hello\" where \"HELLO\" is asked for",
+          "assertion 4": "the box read \"hello\" where empty is asked for"
+        }
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "what_the_control_showed": {
+          "assertion 3": "the box read \"hello\" where \"HELLO\" is asked for",
+          "assertion 4": "the box read \"hello\" where empty is asked for"
+        }
+      }
+    },
+    "measured_note": "All five frameworks agree assertion by assertion and string by string, as t-shortcut-panel does. The reason is the same in shape and different in kind: there the observable was additive so a stale read could not hide it, here the violating implementation computes the right message and simply never puts it in the DOM, so freshness never enters."
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.t-shout-box.json",
+    "results": "tools/gate-results/<framework>.t-shout-box.json",
+    "verdicts": {
+      "react": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      },
+      "vue": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      },
+      "svelte": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 3,
+        "build_consumed": 0
+      },
+      "solid": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      },
+      "angular": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      }
+    },
+    "standing": "CORROBORATION, NOT A RE-FREEZE. The panel is frozen and its gate rows stand on t-note-list; this run was not written into them. It answers this task's own question: §3.1 removes documentation from the working tree and this task ships a TASK.md per framework."
+  }
+}

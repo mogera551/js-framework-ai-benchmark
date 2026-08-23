@@ -77,7 +77,7 @@
     "what": "The reference implementation with the effect's cleanup taken away, and nothing else changed: n-global-listener-accumulates exactly. Held at negative-control/<framework>/files/.",
     "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing. So whether the trap bites was measured rather than claimed.",
     "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-shortcut-panel.json",
-    "results": "tools/trap-results/<framework>.json",
+    "results": "tools/trap-results/<framework>.t-shortcut-panel.json",
     "measured": {
       "react": {
         "trap_bites": true,

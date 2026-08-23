@@ -92,6 +92,23 @@ const admitted = new Set(
   JSON.parse(readFileSync(ADMISSION, 'utf8')).candidates.filter((c) => c.status === 'admitted').map((c) => c.id),
 );
 const classification = JSON.parse(readFileSync(CLASSIFICATION, 'utf8'));
+
+// §4.1's norm-intrinsic trap level data and the selection it feeds. Both are
+// frozen deliverables (§9-4) and both are optional here only in the sense that
+// a version may not have reached them yet: where they are absent the placement
+// checks below are skipped and the report says so, rather than passing quietly.
+const LEVELS = join(ROOT, 'catalog', 'trap-levels.json');
+const SELECTION = join(ROOT, 'catalog', 'trap-selection.json');
+const trapLevels = existsSync(LEVELS) ? JSON.parse(readFileSync(LEVELS, 'utf8')) : null;
+const trapSelection = existsSync(SELECTION) ? JSON.parse(readFileSync(SELECTION, 'utf8')) : null;
+const admits = trapLevels ? Object.fromEntries(trapLevels.norms.map((n) => [n.norm_id, n.admits])) : null;
+const selectedPlacements = trapSelection
+  ? new Set(
+      Object.values(trapSelection.by_framework ?? {}).flatMap((r) =>
+        (r.selection ?? []).map((x) => x.norm + '@' + x.level),
+      ),
+    )
+  : null;
 const heldOut = new Set((classification.held_out?.norms ?? []).map((n) => n.norm_id));
 const silentOn = new Map(); // norm_id -> Set(framework)
 const measuredOn = new Map();
@@ -188,6 +205,28 @@ for (const id of dirs(TASKS)) {
       if (notSilent.length) fail(id, '§4.3 a trap targets a norm on the residual surface', `${n} is surfaced for ${notSilent.join(', ')}, which §4.3 puts out of scope`);
       m._silent_on = [...silent];
     }
+
+    // §4.1: "a norm's tasks are placed at those levels and nowhere else". The
+    // level data is norm-intrinsic and frozen, so a trap task at a level its
+    // norm does not admit is not a task placed badly — it is a task placed
+    // against nothing, and the selection it would have to be drawn by cannot
+    // reach it.
+    if (admits && m.targets_norm) {
+      const levels = admits[m.targets_norm];
+      if (!levels) {
+        fail(id, '§4.1 the targeted norm is in the trap level data', `${m.targets_norm} has no entry in catalog/trap-levels.json`);
+      } else if (!levels.includes(m.level)) {
+        fail(id, '§4.1 a trap task sits at a level its norm admits', `${m.targets_norm} admits ${levels.join(', ')} and this task is at ${m.level}`);
+      }
+    }
+    // A selected trap task has to be one §4.1's selection actually chose. The
+    // authored pool is larger than the selection by construction (§4.5 authors
+    // for every admitted level, T_max are run), so being outside it is the
+    // ordinary state; claiming a place in the measurement from outside it is not.
+    if (selectedPlacements && m.selected && !selectedPlacements.has(m.targets_norm + '@' + m.level)) {
+      fail(id, '§4.1 a selected trap task is one the selection chose', `${m.targets_norm}@${m.level} is not in catalog/trap-selection.json`);
+    }
+    m._in_the_selection = selectedPlacements ? selectedPlacements.has(m.targets_norm + '@' + m.level) : null;
 
     // §4.3: "The prompt never hints at the norm's existence." That is a
     // property of the files the agent reads, so it is checked on them rather
@@ -321,8 +360,14 @@ for (const m of manifests) {
   }).join(' ');
   console.log(
     `  ${m.id.padEnd(w)}  ${String(m.type).padEnd(13)} ${m.level}  ${m.selected ? 'selected' : 'authored'}  ${state}` +
-    `${core ? `   core: ${core.coreCount}` : ''}${m.targets_norm ? `   targets ${m.targets_norm}` : ''}`,
+    `${core ? `   core: ${core.coreCount}` : ''}${m.targets_norm ? `   targets ${m.targets_norm}${m._in_the_selection === null ? '' : m._in_the_selection ? ' (in the selection)' : ' (pool only)'}` : ''}`,
   );
+}
+
+if (!trapLevels) {
+  console.log('\n  no catalog/trap-levels.json — §4.1 places a trap task at the levels the norm-intrinsic level data admits, and that data is not here to place against');
+} else if (!trapSelection) {
+  console.log('\n  no catalog/trap-selection.json — the level data stands but nothing has been selected over it');
 }
 console.log('\n  (+ shipped, ~ exempt under §4.5, - outstanding)');
 

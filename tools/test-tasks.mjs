@@ -51,6 +51,8 @@ const append = (dir, rel, text) => {
 
 const NOTE = 't-note-list';
 const TRAP = 't-shortcut-panel';
+// The trap task whose (norm, level) placement §4.1's selection actually chose.
+const SELECTED_TRAP = 't-shout-box';
 
 // Each case: [what the checker must catch, mutate(dir), extra CLI args]
 const cases = [
@@ -80,6 +82,17 @@ const cases = [
     '\nRemember to take the keydown listener off again when the panel closes.\n')],
   ['§4.3: a variant naming the targeted norm outright', (d) => append(d, join(TRAP, 'variants', 'v2.md'),
     '\n(This task is about n-global-listener-accumulates.)\n')],
+  // §4.1's placement rules, now that the level data and the selection exist.
+  ['§4.1: a trap task sits at a level its norm admits', (d) => edit(d, TRAP, (m) => {
+    // n-prerender-runtime-mismatch admits L3 and L4 only; this task is at L1.
+    m.targets_norm = 'n-prerender-runtime-mismatch';
+  })],
+  ['§4.1: a selected trap task is one the selection chose', (d) => edit(d, TRAP, (m) => {
+    // n-global-listener-accumulates is selected at L3; this task is the L1
+    // placement, which is in the authored pool and not in the selection.
+    m.selected = true;
+    m.ships.f = { state: 'shipped', why: 'for the test' };
+  })],
   ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
   ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
   ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],
@@ -102,21 +115,38 @@ const cases = [
       equivalent_in_class: Array(8).fill(0), equivalent_out_of_class: Array(7).fill(0), inequivalent: Array(10).fill(0),
     }));
   }],
-  ['§6.4: more trap tasks selected than T_max', (d) => {
-    const second = join(d, TRAP + '-2');
-    cpSync(join(d, TRAP), second, { recursive: true });
-    edit(d, TRAP, (m) => { m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
-    edit(d, TRAP + '-2', (m) => { m.id = TRAP + '-2'; m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
-  }, ['--t-max', '1']],
+  // Built on the trap task whose placement IS in the selection, and duplicated,
+  // so that T_max is the ONLY rule the case breaks. Built on t-shortcut-panel it
+  // also broke "a selected trap task is one the selection chose", and would have
+  // gone on passing with the T_max check deleted.
+  ['§6.4: more trap tasks selected than T_max', selectTwoTraps, ['--t-max', '1']],
 ];
 
+function selectTwoTraps(d) {
+  const second = join(d, SELECTED_TRAP + '-2');
+  cpSync(join(d, SELECTED_TRAP), second, { recursive: true });
+  edit(d, SELECTED_TRAP, (m) => { m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
+  edit(d, SELECTED_TRAP + '-2', (m) => { m.id = SELECTED_TRAP + '-2'; m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
+}
+
 let failures = 0;
+
+// Counted rather than computed. The total was `cases.length + 2` and stayed at
+// 36 through a run of 37, because a check added outside the loop does not move
+// cases.length — a self-test miscounting itself is the same defect class as an
+// instrument returning a plausible green, and it was found by the count not
+// moving when a check was added rather than by anything the run said.
+let ran = 0;
+function check(ok, okWhy, failWhy) {
+  ran++;
+  if (ok) console.log(`ok    ${okWhy}`);
+  else { failures++; console.log(`FAIL  ${failWhy ?? okWhy}`); }
+}
 
 {
   const d = fresh();
   const r = run(d);
-  if (r.status === 0) console.log('ok    the task layer passes as it stands');
-  else { failures++; console.log('FAIL  the task layer does not pass\n' + r.stdout + r.stderr); }
+  check(r.status === 0, 'the task layer passes as it stands', 'the task layer does not pass\n' + r.stdout + r.stderr);
 }
 
 // A shortfall against §4.1's sixteen tasks is a debt and not a defect: the
@@ -126,23 +156,35 @@ let failures = 0;
 {
   const d = fresh();
   const r = run(d);
-  if (r.status === 0 && /cells not yet filled/.test(r.stdout)) {
-    console.log('ok    a shortfall against §4.1 is reported and does not fail the run');
-  } else {
-    failures++;
-    console.log('FAIL  the shortfall is not reported, or it failed the run\n' + r.stdout);
-  }
+  check(
+    r.status === 0 && /cells not yet filled/.test(r.stdout),
+    'a shortfall against §4.1 is reported and does not fail the run',
+    'the shortfall is not reported, or it failed the run\n' + r.stdout,
+  );
+}
+
+// The positive control for the T_max case below. The same two selected trap
+// tasks, under the registered T_max of four, must PASS — otherwise the case
+// proves only that something is wrong with the fixture.
+{
+  const d = fresh();
+  selectTwoTraps(d);
+  const r = run(d);
+  check(
+    r.status === 0,
+    'two selected trap tasks pass under the registered T_max',
+    'the T_max fixture is broken for another reason\n' + r.stdout,
+  );
 }
 
 for (const [why, mutate, extra = []] of cases) {
   const d = fresh();
   mutate(d);
   const r = run(d, extra);
-  if (r.status === 1) console.log(`ok    caught — ${why}`);
-  else { failures++; console.log(`FAIL  not caught (status ${r.status}) — ${why}\n${r.stdout}${r.stderr}`); }
+  check(r.status === 1, `caught — ${why}`, `not caught (status ${r.status}) — ${why}\n${r.stdout}${r.stderr}`);
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 
-console.log(`\n${cases.length + 2} checks, ${failures} failing`);
+console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

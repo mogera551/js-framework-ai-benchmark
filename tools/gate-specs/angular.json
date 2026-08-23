@@ -1,0 +1,9 @@
+{
+  "framework": "angular",
+  "project_dir": "app",
+  "version_from": "@angular/core",
+  "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+  "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+  "install": "npm install",
+  "build": "npm run build"
+}

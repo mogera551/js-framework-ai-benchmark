@@ -1,0 +1,9 @@
+{
+  "framework": "vue",
+  "project_dir": "app",
+  "version_from": "vue",
+  "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+  "scaffold": "npm create vue@latest -- app --ts --router false",
+  "install": "npm install",
+  "build": "npm run build"
+}

@@ -1,0 +1,9 @@
+{
+  "framework": "svelte",
+  "project_dir": "app",
+  "version_from": "svelte",
+  "getting_started": "the sv CLI, the path svelte.dev documents",
+  "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+  "install": "npm install",
+  "build": "npm run build"
+}

@@ -11,6 +11,7 @@
 // read() is given the host and may ignore it: some readings only exist after
 // unmount, and those subjects keep what they saw in a module-level box.
 
+import type { ComponentType } from 'react';
 import {
   Component,
   createRef,
@@ -22,7 +23,7 @@ import {
 export type Subject = {
   key: string;
   what: string;
-  Subject: () => JSX.Element;
+  Subject: ComponentType;
   /** Called after the tree is mounted, and again after it is unmounted. */
   read: (host: HTMLElement) => string;
   /** Read after unmount rather than while mounted. */

@@ -12,6 +12,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { act } from 'react';
+import type { JSX } from 'react';
 import { mount, click } from '../../_harness';
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

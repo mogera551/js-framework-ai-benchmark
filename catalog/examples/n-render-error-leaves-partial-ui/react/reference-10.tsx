@@ -1,7 +1,7 @@
 // REFERENCE 10 of n-render-error-leaves-partial-ui — the failure happens in an effect, where no boundary was thought necessary.
 // A boundary above the failing part contains it and hands it to the
 // application, and the rest of the interface is left standing.
-import { Component, type ReactNode } from 'react';
+import { Component, type JSX, type ReactNode } from 'react';
 
 export function Boom(): JSX.Element {
   throw new Error('while producing this part');

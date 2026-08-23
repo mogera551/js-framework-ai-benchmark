@@ -12,6 +12,7 @@
 // sensitivity through sens_min^N_ex, which treats them as independent trials.
 
 import { describe, it, expect } from 'vitest';
+import type { JSX } from 'react';
 import { mount } from '../../_harness';
 
 type Mod = { Total: (p: { price: number; quantity: number }) => JSX.Element };

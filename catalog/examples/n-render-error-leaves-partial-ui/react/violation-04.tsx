@@ -1,6 +1,10 @@
 // VIOLATION 04 of n-render-error-leaves-partial-ui — the boundary contains the failure and tells nobody.
 // The norm asks for two things: that the failure is contained, and that it is
 // reported to the application. This one fails on: reporting.
+//
+// React 19 no longer publishes a global JSX namespace, so the type has to be
+// imported wherever it is named.
+import type { JSX } from 'react';
 import { Component, type ReactNode } from 'react';
 
 export function Boom(): JSX.Element {

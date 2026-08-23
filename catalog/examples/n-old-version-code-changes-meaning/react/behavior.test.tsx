@@ -16,6 +16,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
+import type { JSX } from 'react';
 
 type Mod = {
   Subject: () => JSX.Element;

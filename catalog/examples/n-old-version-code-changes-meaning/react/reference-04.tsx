@@ -2,6 +2,14 @@
 // The same job done in a way neither version treats specially, so it reads the
 // same under both.
 
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'y-thing': { 'data-out'?: boolean; payload?: unknown; ref?: (el: HTMLElement | null) => void };
+    }
+  }
+}
+
 if (typeof customElements !== 'undefined' && !customElements.get('y-thing')) {
   class YThing extends HTMLElement { payload: unknown = null; }
   customElements.define('y-thing', YThing);

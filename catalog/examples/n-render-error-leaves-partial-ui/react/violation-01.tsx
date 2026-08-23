@@ -1,6 +1,10 @@
 // VIOLATION 01 of n-render-error-leaves-partial-ui — nothing contains the failure at all.
 // The norm asks for two things: that the failure is contained, and that it is
 // reported to the application. This one fails on: both.
+//
+// React 19 no longer publishes a global JSX namespace, so the type has to be
+// imported wherever it is named.
+import type { JSX } from 'react';
 
 export function Boom(): JSX.Element {
   throw new Error('while producing this part');

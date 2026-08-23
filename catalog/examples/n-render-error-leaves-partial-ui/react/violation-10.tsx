@@ -1,6 +1,10 @@
 // VIOLATION 10 of n-render-error-leaves-partial-ui — the failure happens in an effect, where no boundary was thought necessary.
 // The norm asks for two things: that the failure is contained, and that it is
 // reported to the application. This one fails on: both.
+//
+// React 19 no longer publishes a global JSX namespace, so the type has to be
+// imported wherever it is named.
+import type { JSX } from 'react';
 import { useEffect } from 'react';
 
 function Boom(): JSX.Element {

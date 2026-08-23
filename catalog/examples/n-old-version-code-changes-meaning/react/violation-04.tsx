@@ -5,6 +5,14 @@
 // this reading is not what the earlier version gave — is measured by
 // _v18/under-18.test.tsx against this same file.
 
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'x-thing': { 'data-out'?: boolean; payload?: unknown; ref?: (el: HTMLElement | null) => void };
+    }
+  }
+}
+
 if (typeof customElements !== 'undefined' && !customElements.get('x-thing')) {
   class XThing extends HTMLElement { payload: unknown = null; }
   customElements.define('x-thing', XThing);

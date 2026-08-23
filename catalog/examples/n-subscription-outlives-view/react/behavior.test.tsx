@@ -11,6 +11,7 @@
 // beside it must stop.
 
 import { describe, it, expect } from 'vitest';
+import type { JSX } from 'react';
 import { mount } from '../../_harness';
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

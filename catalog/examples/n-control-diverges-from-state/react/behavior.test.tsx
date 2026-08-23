@@ -12,6 +12,7 @@
 // sensitivity through sens_min^N_ex, which treats them as independent trials.
 
 import { describe, it, expect } from 'vitest';
+import type { JSX } from 'react';
 import { mount, type as typeInto } from '../../_harness';
 
 type Mod = { NameField: (p: { value: string }) => JSX.Element };

@@ -18,6 +18,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
 import { act } from 'react';
+import type { JSX } from 'react';
 
 type Mod = { Stamp: (p: { readEnv: () => string }) => JSX.Element };
 

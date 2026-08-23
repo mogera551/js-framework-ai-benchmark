@@ -5,7 +5,7 @@
   "measured_on": "2026-08-23",
   "panel_coverage": "13 of the 65 pairs the frozen panel requires: react only. The other four frameworks have no examples built yet, so their pairs are absent rather than assumed.",
   "routes": {
-    "static": "The lint the framework itself submits. For react that is eslint-plugin-react-hooks at recommended-latest, the configuration react.dev points a project at, with the typescript-eslint parser supplied so the files can be read and none of its rules enabled. Enabling typescript-eslint recommended as well raises the count on one norm by three, all of them no-unused-vars on a handle the violation leaves spare — an incidental catch of untidiness, not a detection of the norm — so it is excluded.",
+    "static": "§5.2-I states this route as \"the submitted lint / type check\", so it has two halves and both are measured. The lint half is the lint the framework itself submits. For react that is eslint-plugin-react-hooks at recommended-latest, the configuration react.dev points a project at, with the typescript-eslint parser supplied so the files can be read and none of its rules enabled. Enabling typescript-eslint recommended as well raises the count on one norm by three, all of them no-unused-vars on a handle the violation leaves spare — an incidental catch of untidiness, not a detection of the norm — so it is excluded. The type-check half is tsc under catalog/examples/tsconfig.json with @types/react. Until that file existed the examples had never been type-checked at all — vitest strips types through esbuild and typescript-eslint parses without a project — so half of this route was unmeasured rather than merely untidy. Bringing it up found 48 type errors, all of them in two shapes that fall on violations and references alike (React 19 no longer publishes a global JSX namespace, and two custom elements had no declaration); none was a detection of a norm, and the repairs were symmetric across both sides.",
     "runtime": "Executing the violation examples in the framework development mode and observing whether a diagnostic naming the violated norm is emitted (§2.2, §3.6). Measured by running each norm suite and attributing every stderr block to the example that produced it."
   },
   "findings": {
@@ -17,6 +17,7 @@
       "n-render-error-leaves-partial-ui"
     ],
     "what_that_means": "For these norms the framework flags the correct implementations more often than the broken ones. The clearest case is n-prerender-runtime-mismatch, where the static route flags 13 of 14 references and 1 of 14 violations: the references read the environment in an effect and write the result to state, which is the fix for the norm and is exactly what react-hooks/set-state-in-effect objects to. §5.2-I requiring that no reference implementation be flagged is what catches this; a rule that only counted violations would have scored these as partial detections.",
+    "the_static_route_was_half_measured_at_first": "The first pass read only the lint. §5.2-I names the route as lint OR type check, and the workspace could not type-check at all: no @types/react, no tsconfig, and nothing in the pipeline that would have complained. A route reported as failing for want of sensitivity, measured on one of its two halves, is not the same claim as one measured on both.",
     "the_measurement_broke_twice_before_it_worked": "The first runtime sweep matched lines beginning with the literal text \"stderr\" and reported that no norm emitted anything. vitest colours that header, so the line begins with an escape sequence and nothing ever matched. The second captured only stdout while vitest writes those blocks to stderr. Both returned a clean result. The sweep now strips the escapes, merges the streams, and refuses to write a result unless it can still see the one diagnostic we know is there — the missing-key warning from n-list-row-state-follows-wrong-row example 02."
   },
   "measured": [
@@ -34,7 +35,16 @@
           "react-hooks/exhaustive-deps",
           "react-hooks/refs",
           "react-hooks/set-state-in-effect"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 7,
+          "references_flagged": 12
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -59,7 +69,16 @@
           "react-hooks/refs",
           "react-hooks/set-state-in-effect",
           "react-hooks/use-memo"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 11,
+          "references_flagged": 4
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -79,7 +98,16 @@
         "passes": false,
         "violations_flagged": 0,
         "references_flagged": 0,
-        "rules_that_fired": []
+        "rules_that_fired": [],
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -101,7 +129,16 @@
         "references_flagged": 1,
         "rules_that_fired": [
           "react-hooks/immutability"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 1,
+          "references_flagged": 1
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -124,7 +161,16 @@
         "rules_that_fired": [
           "react-hooks/globals",
           "react-hooks/refs"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 2,
+          "references_flagged": 1
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -144,7 +190,16 @@
         "passes": false,
         "violations_flagged": 0,
         "references_flagged": 0,
-        "rules_that_fired": []
+        "rules_that_fired": [],
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -166,7 +221,16 @@
         "passes": false,
         "violations_flagged": 0,
         "references_flagged": 0,
-        "rules_that_fired": []
+        "rules_that_fired": [],
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -190,7 +254,16 @@
           "react-hooks/globals",
           "react-hooks/refs",
           "react-hooks/set-state-in-effect"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 2,
+          "references_flagged": 1
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -216,7 +289,16 @@
         "rules_that_fired": [
           "react-hooks/refs",
           "react-hooks/set-state-in-effect"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 4,
+          "references_flagged": 2
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -239,7 +321,16 @@
         "rules_that_fired": [
           "react-hooks/refs",
           "react-hooks/set-state-in-effect"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 1,
+          "references_flagged": 13
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -263,7 +354,16 @@
         "rules_that_fired": [
           "react-hooks/error-boundaries",
           "react-hooks/void-use-memo"
-        ]
+        ],
+        "lint": {
+          "violations_flagged": 3,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -284,7 +384,16 @@
         "passes": false,
         "violations_flagged": 0,
         "references_flagged": 0,
-        "rules_that_fired": []
+        "rules_that_fired": [],
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,
@@ -304,7 +413,16 @@
         "passes": false,
         "violations_flagged": 0,
         "references_flagged": 0,
-        "rules_that_fired": []
+        "rules_that_fired": [],
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0,
+          "note": "tsc over catalog/examples/tsconfig.json reports no error in any of the 364 files, so the type-check half of the route flags nothing either way."
+        }
       },
       "runtime": {
         "passes": false,

@@ -1,0 +1,15 @@
+{
+  "//": "The type-check half of §5.2-I's static route. The spec names the route as 'the submitted lint / type check', and until this file existed only the lint half was ever run: vitest strips types through esbuild without checking them, and typescript-eslint parses without a project. An example could have carried a type error and nothing would have said so.",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"]
+  },
+  "include": ["n-*/react/**/*.ts", "n-*/react/**/*.tsx", "_harness.tsx", "setup.ts", "_probe/**/*.tsx"]
+}

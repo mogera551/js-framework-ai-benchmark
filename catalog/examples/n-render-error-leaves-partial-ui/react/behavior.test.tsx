@@ -12,6 +12,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
+import type { JSX } from 'react';
 
 type Page = (p: { report: (e: unknown) => void }) => JSX.Element;
 type Mod = { Page: Page; failsBy?: 'containment' | 'reporting' | 'both' };

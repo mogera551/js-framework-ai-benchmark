@@ -15,6 +15,7 @@
 // it, not the one running now: a stale handler advances a counter nobody reads.
 
 import { describe, it, expect } from 'vitest';
+import type { JSX } from 'react';
 import { mount } from '../../_harness';
 
 const tick = () => new Promise<void>((r) => setTimeout(r, 0));

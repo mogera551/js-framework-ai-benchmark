@@ -98,16 +98,19 @@ for (const file of files) {
     if (!line.includes('*')) return;
 
     const runs = runsOf(line, codeSpanMask(line));
-    let open = 0;                 // strong delimiters waiting to be closed
+    // The stack holds the openers themselves, not just a count, so that a span
+    // left open can be reported at the delimiter that opened it. Saying only
+    // that a line has one is not enough to repair it.
+    const open = [];
     const stranded = [];
 
     for (const run of runs) {
       let left = run.length;
       // Close as many as this run can, innermost first: a run of four that can
       // close closes two nested spans, which is correct and not a defect.
-      while (left >= 2 && open > 0 && run.canClose) { open -= 1; left -= 2; }
+      while (left >= 2 && open.length > 0 && run.canClose) { open.pop(); left -= 2; }
       // Then open with whatever is left over.
-      while (left >= 2 && run.canOpen) { open += 1; left -= 2; }
+      while (left >= 2 && run.canOpen) { open.push(run); left -= 2; }
       // A single leftover asterisk is ordinary emphasis or a literal star and
       // is not what this check is about. Two or more that could neither open
       // nor close will show up on the page as asterisks.
@@ -122,9 +125,10 @@ for (const file of files) {
       );
       console.log(`    ${raw.slice(Math.max(0, s.at - 40), s.at + 40)}`);
     }
-    if (open > 0) {
+    if (open.length > 0) {
       defects += 1;
-      console.log(`${file}:${idx + 1}  ${open} bold span(s) left open at the end of the line`);
+      const at = open.map((o) => `col ${o.at + 1} (before ${JSON.stringify(o.prev)}, after ${JSON.stringify(o.next)})`);
+      console.log(`${file}:${idx + 1}  ${open.length} bold span(s) left open at the end of the line — opened at ${at.join(', ')}`);
       console.log(`    ${raw.slice(0, 120)}`);
     }
   });

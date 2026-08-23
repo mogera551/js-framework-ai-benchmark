@@ -12,6 +12,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { act } from 'react';
+import type { JSX } from 'react';
 import { mount } from '../../_harness';
 
 type Item = { id: string; label: string };

@@ -3,14 +3,14 @@
   "schema": "aoi-classification/0.6-draft",
   "n_ex": 14,
   "measured_on": "2026-08-23",
-  "panel_coverage": "52 of the 65 pairs the frozen panel requires: react, vue, svelte and solid. angular has no examples yet, so its thirteen pairs are absent rather than assumed. One of the 52 - svelte/n-old-version-code-changes-meaning - is classified structurally_excluded rather than measured, because no violation can be built there. Two more are short of N_ex and say why: vue reaches three of fourteen on that norm and solid two, both measured against candidate sets read on either side of a version boundary.",
+  "panel_coverage": "All 65 pairs the frozen panel requires: react, vue, svelte, solid and angular, thirteen norms each. One - svelte/n-old-version-code-changes-meaning - is classified structurally_excluded rather than measured, because no violation can be built there. Three more are short of N_ex and say why, all on that same norm: vue reaches three of fourteen, angular five, solid two, each measured against a candidate set read on both sides of a version boundary.",
   "routes": {
     "static": "§5.2-I states this route as \"the submitted lint / type check\", so it has two halves and both are measured for both frameworks. For react the lint is eslint-plugin-react-hooks at recommended-latest and the type check is tsc under catalog/examples/tsconfig.json. For vue the lint is eslint-plugin-vue at flat/essential and the type check is vue-tsc under catalog/examples/tsconfig.vue.json. flat/essential rather than flat/recommended because 644 of recommended's 680 findings here are formatting — attributes per line, self-closing style, attribute order — which fire on violations and references alike and say nothing about any norm; essential is Vue's error-prevention layer, which is the same altitude as eslint-plugin-react-hooks. For svelte the lint is eslint-plugin-svelte at flat/recommended - the same error-prevention altitude as the other two - and the type check is svelte-check under catalog/examples/tsconfig.svelte.json. All three type checks report zero ERRORS over every example. svelte-check also emits warnings, and those are counted: they are the only half of any static route that comes close to a norm, reaching 11 of 14 violations and 0 references on two of them, which the all-flag rule still refuses.",
     "runtime": "Executing the violation examples in the framework development mode and observing whether a diagnostic naming the violated norm is emitted (§2.2, §3.6). Measured by tools/measure-runtime.mjs, which drives every example through its own behavior test with a tap that hears what the tests silence, and refuses to write a result unless catalog/examples/_sweep/canary.test.ts came through on all three of its channels - plain, through a silencing spy, and on the warning channel."
   },
   "findings": {
-    "routes_that_pass": "0 of 102 (51 violable pairs x 2 routes).",
-    "every_pair_is_silent": "All 51 violable pairs classify as silent. Four frameworks, thirteen norms, two routes each, and not one route passes.",
+    "routes_that_pass": "0 of 128 (64 violable pairs x 2 routes).",
+    "every_pair_is_silent": "All 64 violable pairs classify as silent. Five frameworks, thirteen norms, two routes each — 128 routes — and not one passes.",
     "the_signal_is_inverted_for": [
       "react/n-control-diverges-from-state",
       "svelte/n-control-diverges-from-state",
@@ -28,7 +28,9 @@
     "inversion_is_not_one_framework_s_accident": "react and svelte invert on the SAME two norms - n-control-diverges-from-state and n-prerender-runtime-mismatch - under two lint plugins written by two different projects. Both norms are fixed the same way: read the outside world after the interface is live and write what you find into state, and both plugins object to exactly that shape. The inversion is not a bug in either plugin; it is what happens when a tool is built to keep effects out of the render path and a norm is satisfied by putting one there. solid inverts on two others, and one of them is the first inversion in this catalog to appear on the RUNTIME route rather than the static one - see solid_inverts_at_runtime.",
     "solid_inverts_at_runtime": "solid/n-render-error-leaves-partial-ui is the cleanest inversion measured anywhere here, and it is not a lint: ALL FOURTEEN references emit a development diagnostic and only six of the fourteen violations do. Solid logs an error its ErrorBoundary caught, and says nothing when nobody catches it - so containing a failure properly is what makes Solid speak, and letting it escape is what makes it quiet. A detector reading the console would learn to flag the fix.",
     "the_nearest_a_static_route_comes": "svelte-check's state_referenced_locally reaches 11 of 14 violations and 0 references on both n-derived-value-from-stale-input and n-prerender-runtime-mismatch, and eslint-plugin-solid's solid/reactivity reaches 10 of 14 with no references on the first of those. That is the closest anything in this catalog comes to a static route passing, and closer than any lint gets. It still fails: the three it misses read the environment inside a helper or a closure, which is where the warning stops looking, and 11 of 14 is not 14 of 14. The all-flag rule is not a threshold to be approached - sens_min^N_ex treats the fourteen as independent trials, so a route either sees every mechanism or it is not a route.",
-    "what_each_framework_does_at_runtime": "vue is the only one of the four that says much on the side that matters: 12 of 14 violations of n-render-error-leaves-partial-ui produce a diagnostic and no reference does, which is the closest any route comes to passing anywhere in this catalog, and it still fails - the two it does not reach are enough, because sensitivity is certified through sens_min^N_ex and 12 of 14 is not 14 of 14. react and svelte manage 1 of 14 on the same norm, and solid manages 6 of 14 there while also flagging every reference. Everywhere else all four are wholly silent: of the 51 violable pairs, 44 produce no development diagnostic at all on either side."
+    "angular_says_nothing_at_all_on_the_static_side": "angular-eslint's recommended rules report NOTHING over all 365 angular example files - not a finding on a violation, not a finding on a reference, on any of the thirteen norms. That is the only wholly empty static half in the panel, and it is a reading rather than a broken run: a canary component in the same run draws @angular-eslint/no-output-on-prefix, so the rules do fire. Angular's type check is empty too, which makes angular the one framework whose static route says nothing whatsoever.",
+    "angular_is_loud_in_two_places_no_norm_reaches": "Twice while this half was built, Angular refused something by name where the other four are silent. Reading a required signal input before it exists throws NG0950; writing a signal while the template that reads it is rendering throws NG0600. Neither lands on any of the thirteen norms - they are about when code runs, not about what the interface ends up showing - but they are worth recording, because a framework that will name a fault at all is a different proposition from one that will not.",
+    "what_each_framework_does_at_runtime": "vue is the only one of the five that says much on the side that matters: 12 of 14 violations of n-render-error-leaves-partial-ui produce a diagnostic and no reference does, which is the closest any route comes to passing anywhere in this catalog, and it still fails - the two it does not reach are enough, because sensitivity is certified through sens_min^N_ex and 12 of 14 is not 14 of 14. react and svelte manage 1 of 14 on the same norm, angular 7 of 14, and solid 6 of 14 while also flagging every reference. Everywhere else all five are wholly silent: of the 64 violable pairs, 56 produce no development diagnostic at all on either side."
   },
   "measured": [
     {
@@ -135,6 +137,32 @@
         "rules_that_fired": [
           "solid/reactivity"
         ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-control-diverges-from-state",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
       },
       "runtime": {
         "passes": false,
@@ -260,6 +288,32 @@
       "classification": "silent"
     },
     {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-derived-value-from-stale-input",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-global-listener-accumulates",
@@ -364,6 +418,32 @@
         "diagnostics_seen": [
           "warn: cleanups created outside a `createRoot` or `render` will never be run"
         ]
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-global-listener-accumulates",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
       },
       "classification": "silent"
     },
@@ -480,6 +560,32 @@
       "classification": "silent"
     },
     {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-list-row-interaction-lost",
@@ -583,6 +689,34 @@
         "violations_with_a_diagnostic": 0,
         "references_with_a_diagnostic": 0,
         "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-list-row-interaction-lost",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 1,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "warn: NG0955: The provided track expression resulted in duplicated keys for a given collection. Adjust the tracking expr"
+        ]
       },
       "classification": "silent"
     },
@@ -701,6 +835,34 @@
       "classification": "silent"
     },
     {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 1,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "warn: NG0955: The provided track expression resulted in duplicated keys for a given collection. Adjust the tracking expr"
+        ]
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-lost-update-from-stale-read",
@@ -807,6 +969,32 @@
       "classification": "silent"
     },
     {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-lost-update-from-stale-read",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-old-version-code-changes-meaning",
@@ -880,6 +1068,32 @@
       "norm_id": "n-old-version-code-changes-meaning",
       "applicability": "violable",
       "examples": 2,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-old-version-code-changes-meaning",
+      "applicability": "violable",
+      "examples": 5,
       "static": {
         "passes": false,
         "lint": {
@@ -984,6 +1198,32 @@
     {
       "framework": "solid",
       "framework_version": "1.9.15",
+      "norm_id": "n-partial-state-observed",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
       "norm_id": "n-partial-state-observed",
       "applicability": "violable",
       "examples": 14,
@@ -1110,6 +1350,32 @@
         "rules_that_fired": [
           "solid/reactivity"
         ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
       },
       "runtime": {
         "passes": false,
@@ -1263,6 +1529,35 @@
       "classification": "silent"
     },
     {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 7,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "error: ERROR Error: while producing this part",
+          "error: caught Error: while producing this part"
+        ]
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-stale-response-overwrites-fresh",
@@ -1359,6 +1654,32 @@
         "rules_that_fired": [
           "solid/reactivity"
         ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
       },
       "runtime": {
         "passes": false,
@@ -1473,6 +1794,32 @@
         "diagnostics_seen": [
           "warn: cleanups created outside a `createRoot` or `render` will never be run"
         ]
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "angular",
+      "framework_version": "20.3.29",
+      "norm_id": "n-subscription-outlives-view",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
       },
       "classification": "silent"
     }

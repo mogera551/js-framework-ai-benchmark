@@ -52,10 +52,18 @@ const CANARIES = ['CANARY-PLAIN', 'CANARY-SILENCED', 'CANARY-WARN'];
 
 if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 
-// Two runs, because vite-plugin-solid and @vitejs/plugin-react both claim .tsx
-// and rewrite JSX to different runtimes. Both write into the same out
-// directory and both carry the canary, so the result is one reading.
-const CONFIGS = ['vitest.runtime.config.ts', 'vitest.solid-runtime.config.ts'];
+// Four runs, because the five frameworks cannot share one transform:
+// vite-plugin-solid and @vitejs/plugin-react both claim .tsx and rewrite JSX to
+// different runtimes, Angular needs its own compiler, and Angular version
+// boundary pair needs that compiler in its just-in-time mode on both sides. All
+// four write into the same out directory and all four carry the canary, so the
+// result is one reading.
+const CONFIGS = [
+  'vitest.runtime.config.ts',
+  'vitest.solid-runtime.config.ts',
+  'vitest.angular-runtime.config.ts',
+  'vitest.angular-jit-runtime.config.ts',
+];
 
 console.log('running the sweep (this drives every example in development mode)…');
 for (const config of CONFIGS) {

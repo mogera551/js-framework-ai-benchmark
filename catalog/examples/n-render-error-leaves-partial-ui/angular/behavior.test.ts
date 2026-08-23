@@ -64,11 +64,12 @@ async function renderPage(mod: Mod) {
     ],
   });
 
+  type Fixture = { whenStable: () => Promise<unknown>; nativeElement: HTMLElement; destroy: () => void };
   let host: HTMLElement | undefined;
-  let fixture: { whenStable: () => Promise<unknown>; nativeElement: HTMLElement; destroy: () => void } | undefined;
+  let fixture: Fixture | undefined;
   try {
-    fixture = TestBed.createComponent(mod.Page as never) as never;
-    host = fixture!.nativeElement;
+    fixture = TestBed.createComponent(mod.Page as never) as unknown as Fixture;
+    host = fixture.nativeElement;
   } catch { /* a first-pass failure takes the page with it */ }
 
   try { await fixture?.whenStable(); } catch { /* the pass threw */ }

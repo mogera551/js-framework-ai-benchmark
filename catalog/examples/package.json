@@ -4,9 +4,9 @@
   "type": "module",
   "description": "Violation examples and reference implementations for the common core norm catalog (AOI-spec-0.6.md §5.2-I). Each norm directory holds, per framework, N_ex violation examples, a reference implementation beside each, and the behavior test the violations fail and the references pass. The framework versions here are the ones catalog/panel.proposed.json pins, so they are exact rather than ranges.",
   "scripts": {
-    "test": "vitest run && vitest run --config vitest.solid.config.ts && vitest run --config vitest.angular.config.ts",
-    "test:earlier": "vitest run --config _v18/vitest.config.ts && vitest run --config _vue33/vitest.config.ts && vitest run --config _svelte4/vitest.config.ts && vitest run --config _solid15/vitest.config.ts",
-    "emit:prerender": "vitest run --config vitest.ssr.config.ts && vitest run --config vitest.solid-ssr.config.ts"
+    "test": "vitest run && vitest run --config vitest.solid.config.ts && vitest run --config vitest.angular.config.ts && vitest run --config vitest.angular-jit.config.ts",
+    "test:earlier": "vitest run --config _v18/vitest.config.ts && vitest run --config _vue33/vitest.config.ts && vitest run --config _svelte4/vitest.config.ts && vitest run --config _solid15/vitest.config.ts && vitest run --config _ng18/vitest.config.ts",
+    "emit:prerender": "vitest run --config vitest.ssr.config.ts && vitest run --config vitest.solid-ssr.config.ts && vitest run --config vitest.angular-ssr.config.ts"
   },
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "^2.7.0",
@@ -19,6 +19,7 @@
     "@vitejs/plugin-react": "^5.0.4",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/language-core": "^3.3.11",
+    "angular-eslint": "^20.7.0",
     "eslint": "^10.9.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-solid": "^0.16.0",
@@ -37,6 +38,7 @@
     "@angular/compiler": "^20.3.29",
     "@angular/core": "^20.3.29",
     "@angular/platform-browser": "^20.3.29",
+    "@angular/platform-server": "^20.3.29",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "rxjs": "^7.8.2",

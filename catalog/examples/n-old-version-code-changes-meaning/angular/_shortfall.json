@@ -1,0 +1,23 @@
+{
+  "norm": "n-old-version-code-changes-meaning",
+  "framework": "angular",
+  "classification": "violable",
+  "boundary": {
+    "from": "18.2.13",
+    "to": "20.3.29"
+  },
+  "examples": 5,
+  "n_ex_required": 14,
+  "candidates_tried": 14,
+  "candidates_diverging": 5,
+  "why": "Fourteen candidates were read on both sides of the 18-to-20 boundary and five diverged, from two changes. Effects moved: in Angular 18 an effect ran before a microtask queued after the write that triggered it, and afterNextRender ran before the effect; in Angular 20 effects run as part of change detection, so both orders reverse. And effects may now write: Angular 18 refused a signal write inside an effect with NG0600, so code written then either passed allowSignalWrites or caught the refusal and carried on, and Angular 20 allows it - so the same source changes state where it used to leave it alone, and an effect that reads what it writes runs to completion rather than once. Five are shipped rather than two because the five are five shapes a detector would have to recognise separately, not five copies of one.",
+  "limit": "Fourteen candidates is evidence about how far the meanings have moved between these two releases, not a proof that only five moved. The claim is made about this boundary and not about every future one. Both sides are compiled by the just-in-time compiler rather than the ahead-of-time one, because the plugin the rest of the angular catalog uses reaches into private API Angular 18 does not have - so none of the candidates use component inputs, and a change to how inputs behave would not have been found here.",
+  "evidence": [
+    "_probe/ng18/subjects.ts",
+    "_probe/ng18/reading-18.json",
+    "_probe/ng18/reading-20.json",
+    "_probe/ng18-boundary.test.ts",
+    "_ng18/probe-18.test.ts",
+    "n-old-version-code-changes-meaning/angular/behavior.test.ts"
+  ]
+}

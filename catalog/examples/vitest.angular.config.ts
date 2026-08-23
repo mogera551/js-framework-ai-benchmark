@@ -47,6 +47,11 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     setupFiles: ['./_setup-angular.ts'],
+    // The version-boundary pair is compiled by the just-in-time compiler on
+    // both sides of its boundary, so it runs under vitest.angular-jit.config.ts
+    // instead. Compiling it ahead of time here would measure it differently
+    // from the Angular 18 half it is compared against.
+    exclude: ['**/node_modules/**', 'n-old-version-code-changes-meaning/**'],
     include: ['n-*/angular/**/behavior.test.ts', '_probe/ng-*.test.ts'],
     globals: false,
   },

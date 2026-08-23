@@ -158,14 +158,21 @@ describe('angular, when a part fails on the very first pass', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection(), { provide: ErrorHandler, useClass: Telling }],
     });
+    // createComponent itself throws here, and that IS the reading: on the very
+    // first pass there is nothing on the page yet, so the failure takes the
+    // whole tree rather than a part of it. Catching it is what makes that
+    // observable rather than a failed probe.
     let threw = '';
-    const fixture = TestBed.createComponent(Page as never);
-    try { await fixture.whenStable(); } catch (e) { threw = (e as Error).message.slice(0, 50); }
+    let host: HTMLElement | undefined;
+    try {
+      const fixture = TestBed.createComponent(Page as never);
+      host = fixture.nativeElement as HTMLElement;
+      await fixture.whenStable();
+    } catch (e) { threw = (e as Error).message.slice(0, 50); }
     await turn(10);
     spyErr.mockRestore();
-    const host = fixture.nativeElement as HTMLElement;
     console.info('failing on the first pass:  ' + JSON.stringify({
-      headerAfter: !!host.querySelector('[data-header]'),
+      headerAfter: !!host?.querySelector('[data-header]'),
       threw,
       told: seen.length,
     }));

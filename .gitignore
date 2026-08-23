@@ -26,6 +26,7 @@ out/
 .turbo/
 
 # Caches and incremental state.
+.vite-node/
 .cache/
 *.tsbuildinfo
 coverage/

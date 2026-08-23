@@ -11,13 +11,20 @@
   const notes = new Map<number, string>();
 
   let bump = $state(0);
+
+  // The counter is read so that writing a note re-runs this; the store it reads
+  // from is a plain one that notifies nobody. It is read through a function
+  // rather than a comma expression in the markup because the markup is
+  // type-checked too, and a comma expression there is both a parse error and a
+  // "left side is unused" error — neither of which is about this norm.
+  const noteAt = (index: number) => { void bump; return notes.get(index) ?? ''; };
 </script>
 
 <ul>
   {#each items as item, i (item.id)}
       <RowGiven
         label={item.label}
-        note={(bump, notes.get(i) ?? '')}
+        note={noteAt(i)}
         onNote={(value) => { notes.set(i, value); bump += 1; }}
       />
     {/each}

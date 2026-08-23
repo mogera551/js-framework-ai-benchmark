@@ -8,7 +8,7 @@
 
   let { items }: { items: Item[] } = $props();
 
-  const positionIn = (item: { id: string }) => items.slice().indexOf(item);
+  const positionIn = (item: Item) => items.slice().indexOf(item);
 </script>
 
 <ul>

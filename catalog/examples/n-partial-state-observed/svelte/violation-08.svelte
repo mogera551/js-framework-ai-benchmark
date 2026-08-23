@@ -12,9 +12,11 @@
   // The reader has to run on every render, and the top of the script runs once.
   // A derived the template reads runs every time either half moves, which is
   // what a reader of this pair is.
+  const readB = () => { void bump; return plain.b; };
+
   const shown = $derived.by(() => {
-    onObserve(a, (bump, plain.b));
-    return `${a}:${(bump, plain.b)}`;
+    onObserve(a, readB());
+    return `${a}:${readB()}`;
   });
 
   const advance = () => {

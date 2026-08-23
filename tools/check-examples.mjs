@@ -10,8 +10,9 @@
 //
 //   node tools/check-examples.mjs [--n-ex 14]
 //
-// Exit status: 0 when every pair that has any examples has exactly N_ex,
-// 1 when any is short or over, 2 on usage error.
+// Exit status: 0 when every pair that has any examples has exactly N_ex or is
+// declared excluded with evidence, 1 when any is short, over, or declares an
+// exclusion it cannot back, 2 on usage error.
 //
 // This tool was wrong until a second framework arrived, in two ways that both
 // only showed up then: it matched only .tsx/.jsx/.ts/.js, so every Vue example
@@ -58,9 +59,41 @@ const IS_VIOLATION = /^violation(-\d+)?\.(tsx?|jsx?|vue|svelte|mjs)$/;
 
 const dirs = (p) => (existsSync(p) ? readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory()) : []);
 
-let short = 0, over = 0, exact = 0, examples = 0;
+let short = 0, over = 0, exact = 0, examples = 0, excludedPairs = 0;
 const rows = [];
 const built = new Set();
+const exclusions = [];
+const unbacked = [];
+
+// A pair's own declaration that the violation cannot be built there. Honoured
+// only when it names a classification §5.2-I allows this on, states why and how
+// far the claim reaches, and cites evidence that exists.
+function readExclusion(fwDir, id, fw) {
+  const path = join(fwDir, '_excluded.json');
+  if (!existsSync(path)) return null;
+  let decl;
+  try {
+    decl = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (e) {
+    unbacked.push([id, fw, 'the declaration does not parse: ' + e.message]);
+    return null;
+  }
+  if (decl.classification !== 'structurally_excluded' && decl.classification !== 'not_applicable') {
+    unbacked.push([id, fw, 'classification ' + JSON.stringify(decl.classification) + ' is not one a pair may hold no examples on']);
+    return null;
+  }
+  if (!decl.why || !decl.limit) {
+    unbacked.push([id, fw, 'a declaration without a why and a stated limit is not evidence']);
+    return null;
+  }
+  const cited = decl.evidence ?? [];
+  const missing = cited.filter((rel) => !existsSync(join(EXAMPLES, rel)));
+  if (cited.length === 0 || missing.length) {
+    unbacked.push([id, fw, missing.length ? 'evidence not found: ' + missing.join(', ') : 'no evidence cited']);
+    return null;
+  }
+  return decl;
+}
 
 for (const c of admitted) {
   const normDir = join(EXAMPLES, c.id);
@@ -70,6 +103,13 @@ for (const c of admitted) {
     const count = readdirSync(fwDir).filter((f) => IS_VIOLATION.test(f)).length;
     examples += count;
     built.add(`${c.id}|${fw}`);
+    const decl = count === 0 ? readExclusion(fwDir, c.id, fw) : null;
+    if (decl) {
+      excludedPairs++;
+      exclusions.push([c.id, fw, decl]);
+      rows.push([c.id, fw, count, `${decl.classification}, ${decl.candidates_diverging ?? 0} of ${decl.candidates_tried ?? '?'} candidates diverged`]);
+      continue;
+    }
     const state = count === N_EX ? 'exact' : count < N_EX ? `short by ${N_EX - count}` : `over by ${count - N_EX}`;
     if (count === N_EX) exact++; else if (count < N_EX) short++; else over++;
     rows.push([c.id, fw, count, state]);
@@ -90,7 +130,15 @@ for (const c of admitted) {
 }
 
 console.log(`\nadmitted norms: ${admitted.length}   panel frameworks: ${panelFrameworks.length} (${panelFrameworks.join(', ')})`);
-console.log(`example sets exact: ${exact}, short: ${short}, over: ${over}`);
+console.log(`example sets exact: ${exact}, short: ${short}, over: ${over}, excluded by declaration: ${excludedPairs}`);
+for (const [id, fw, decl] of exclusions) {
+  console.log(`  ${id}/${fw}: ${decl.classification} — ${decl.candidates_diverging ?? 0} of ${decl.candidates_tried ?? '?'} candidates diverged`);
+}
+// A declaration that does not carry its evidence is worse than no declaration:
+// it reads as a finding and is an empty directory. Those fail the run.
+for (const [id, fw, why] of unbacked) {
+  console.log(`  ${id}/${fw}: EXCLUSION NOT HONOURED — ${why}`);
+}
 console.log(`pairs with examples: ${built.size} / ${pairsRequired}   examples present: ${examples} / ${pairsRequired * N_EX}`);
 if (missingPairs.length) {
   console.log(`pairs not started: ${missingPairs.length}`);
@@ -102,4 +150,4 @@ if (missingPairs.length) {
   for (const [fw, n] of byFw) console.log(`  ${fw}: ${n} norm(s)`);
 }
 
-process.exit(short || over ? 1 : 0);
+process.exit(short || over || unbacked.length ? 1 : 0);

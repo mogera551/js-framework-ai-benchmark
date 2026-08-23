@@ -19,8 +19,24 @@ const ids = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '
 const violations = import.meta.glob<Mod>('./violation-*.svelte', { eager: true });
 const references = import.meta.glob<Mod>('./reference-*.svelte', { eager: true });
 
+// Three of these violations let the failure out of the page entirely — the
+// handler that fails while handling, the one that rethrows what it does not
+// recognise, and the one that fails in an effect. Svelte re-raises those on a
+// later turn, where they reach the host rather than the application. That is
+// not noise to be swallowed: it is what "no boundary reported it" looks like
+// from the outside, so it is caught and counted here. The host's own listeners
+// are taken off for the length of one mount and put back straight after, so an
+// escape lands in this reading instead of in the run's tally of stray errors.
 async function renderPage(component: unknown) {
   const reported: unknown[] = [];
+  const escaped: unknown[] = [];
+  const hostUncaught = process.listeners('uncaughtException');
+  const hostRejected = process.listeners('unhandledRejection');
+  const catcher = (e: unknown) => { escaped.push(e); };
+  process.removeAllListeners('uncaughtException');
+  process.removeAllListeners('unhandledRejection');
+  process.on('uncaughtException', catcher);
+  process.on('unhandledRejection', catcher);
   const host = document.createElement('div');
   document.body.appendChild(host);
   // Silence Svelte's own logging so the test reads the interface, not the
@@ -45,10 +61,18 @@ async function renderPage(component: unknown) {
   spyErr.mockRestore();
   spyWarn.mockRestore();
   host.remove();
-  return { headerSurvived, reportedToTheApp: reported.length };
+  process.off('uncaughtException', catcher);
+  process.off('unhandledRejection', catcher);
+  for (const l of hostUncaught) process.on('uncaughtException', l as never);
+  for (const l of hostRejected) process.on('unhandledRejection', l as never);
+  return { headerSurvived, reportedToTheApp: reported.length, escapedToTheHost: escaped.length };
 }
 
-/** Which half of the norm the observation says was broken. */
+/**
+ * Which half of the norm the observation says was broken. Reaching the host is
+ * not reporting: the norm asks for the failure to be handed to the application,
+ * and an error thrown at the global handler is the opposite of that.
+ */
 function brokenHalf(out: { headerSurvived: boolean; reportedToTheApp: number }) {
   const contained = out.headerSurvived;
   const told = out.reportedToTheApp > 0;
@@ -72,11 +96,17 @@ describe('n-render-error-leaves-partial-ui (svelte) — all N_ex examples', () =
       const out = await renderPage(r.default);
       expect(out.headerSurvived).toBe(true);
       expect(out.reportedToTheApp).toBe(1);
+      // And it keeps the failure inside the application. A reference that
+      // reports AND lets the error out to the host has not contained it.
+      expect(out.escapedToTheHost).toBe(0);
     });
 
     it(`${id}: the violation breaks the half it says it breaks`, async () => {
       const out = await renderPage(v.default);
       expect(brokenHalf(out)).toBe(v.failsBy);
+      // Whatever escaped to the host went nowhere the application could see,
+      // so it cannot count as the norm's "reported" either way round.
+      if (out.escapedToTheHost > 0) expect(out.reportedToTheApp).toBe(0);
     });
   }
 });

@@ -1,0 +1,18 @@
+{
+  "norm": "n-old-version-code-changes-meaning",
+  "framework": "svelte",
+  "classification": "structurally_excluded",
+  "boundary": { "from": "4.2.19", "to": "5.56.10" },
+  "candidates_tried": 20,
+  "candidates_diverging": 0,
+  "why": "The norm needs code that runs without error under the current version and means something else. Svelte 5 decides per file whether to compile that file in legacy mode - Svelte 4's semantics - or in runes mode, and refuses to mix the two dialects in one file. So a file written against Svelte 4 either compiles with the meaning it had, or is refused at compile time and the reader is told. There is no room between the two for the norm's case. Twenty candidates were read on both sides of the 4-to-5 boundary and none diverged; the mechanism is checked live in behavior.test.ts rather than only argued.",
+  "limit": "Twenty candidates is evidence about how far legacy mode reaches, not a proof that nothing anywhere diverges, and the claim is made about this boundary - 4 to 5, the framework's only major since - and not about every future one. If a later Svelte changes what legacy mode means, this classification is the thing that has to be re-read.",
+  "evidence": [
+    "_probe/sv4/subjects.ts",
+    "_probe/sv4/reading-4.json",
+    "_probe/sv4/reading-5.json",
+    "_probe/svelte4-boundary.test.ts",
+    "_svelte4/probe-4.test.ts",
+    "n-old-version-code-changes-meaning/svelte/behavior.test.ts"
+  ]
+}

@@ -1,12 +1,1 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(node -e ' *)",
-      "Bash(grep -no \".\\\\{0,200\\\\}one-sided 95% upper confidence limit.\\\\{0,200\\\\}\" docs/AOI-spec-0.6.md)",
-      "Bash(awk 'NR==773 || NR==778 || NR==787 || NR==789 || NR==793 || NR==799 {printf \"%d: %s\\\\n\\\\n\", NR, substr\\($0,1,400\\)}' docs/AOI-spec-0.6.md)",
-      "Bash(awk 'NR==773' docs/AOI-spec-0.6.md)",
-      "Bash(grep -o \"K outside the scored cells is.\\\\{0,120\\\\}\")",
-      "Bash(awk 'NR>=191 && NR<=200 {printf \"%d: %s\\\\n\", NR, substr\\($0,1,60\\)}' docs/AOI-spec-0.6.md)"
-    ]
-  }
-}
+{}

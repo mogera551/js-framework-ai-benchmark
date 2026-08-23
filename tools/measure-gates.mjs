@@ -15,11 +15,22 @@
 //                   "the framework's mode cannot be frozen" and the framework is
 //                   "listed outside the ranking as not measurable".
 //
-// The full gate 3 of §3.6 runs the task's core acceptance set on the untouched
-// reference implementation. Tasks are Stage 2 and Stage 3 artifacts, so this
-// tool runs the scaffold's own build in their place and says so in its output:
-// what it measures is gate 3 at scaffold grain, which is the part decidable
-// before tasks exist.
+// Gate 3 of §3.6 runs "the build and the core run" at every step. This tool
+// runs both when the spec names a task, and says which it ran:
+//
+//   with a task     the reference implementation is laid into the scaffold, and
+//                   every step runs the build AND the task's core acceptance
+//                   set on that untouched reference implementation. This is
+//                   gate 3 in the form §3.6 states.
+//   without a task  the scaffold's own build stands in for the core run, which
+//                   is the part decidable before any task exists. The output
+//                   says so, and the verdict below refuses to call gate 3
+//                   verified on it.
+//
+// The core set is copied into the project for the length of the run and taken
+// out at the end. It is not in the tree when the classification is computed —
+// that walk happens first — so the file the agent would never see is not a file
+// this tool classifies.
 //
 //   node tools/measure-gates.mjs <spec.json> [--out <file.json>] [--keep]
 //
@@ -27,10 +38,11 @@
 // the build command. Nothing about a framework is assumed by this file.
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, statSync, renameSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, readdirSync, statSync, renameSync, writeFileSync, rmSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, relative, sep } from 'node:path';
+import { join, relative, sep, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const specPath = args.find((a) => !a.startsWith('--'));
@@ -42,6 +54,9 @@ if (!specPath) {
   process.exit(2);
 }
 const spec = JSON.parse(readFileSync(specPath, 'utf8'));
+// A spec gives its task paths relative to the repository root, so the tool can
+// be run from anywhere.
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.svelte-kit', '.angular', '.next', '.output', '.vite']);
 // Candidate prose files. §3.6 classifies by content, not by extension; this
@@ -57,8 +72,21 @@ function sh(cmd, cwd, timeoutMs = 900000) {
     command: cmd,
     status: r.status === null ? 'timeout/signal' : r.status,
     ms: Date.now() - started,
-    tail: ((r.stdout || '') + (r.stderr || '')).split('\n').slice(-12).join('\n').trim().slice(0, 1200),
+    // Enough of the tail to carry a failure's message and not only its code
+    // frame. Twelve lines and 1200 characters cut the message off the top,
+    // which left a failed core run saying where it failed and not why.
+    tail: ((r.stdout || '') + (r.stderr || '')).split('\n').slice(-40).join('\n').trim().slice(0, 4000),
   };
+}
+
+/** Copy a directory tree, preserving paths. */
+function copyDir(from, to) {
+  mkdirSync(to, { recursive: true });
+  for (const e of readdirSync(from, { withFileTypes: true })) {
+    const a = join(from, e.name), b = join(to, e.name);
+    if (e.isDirectory()) copyDir(a, b);
+    else if (e.isFile()) copyFileSync(a, b);
+  }
 }
 
 function walk(dir, root, out = []) {
@@ -87,7 +115,9 @@ const result = {
   framework: spec.framework,
   measured_at_utc: new Date().toISOString(),
   spec,
-  gate3_grain: 'scaffold build — the task core acceptance set of §3.6 needs Stage 2/3 artifacts and is not run here',
+  gate3_grain: spec.task
+    ? 'build and the core acceptance set of ' + spec.task.id + ' — gate 3 in the form §3.6 states'
+    : 'scaffold build — no task is named, so the core run of §3.6 is not exercised and gate 3 cannot be verified on this',
   steps: {},
 };
 
@@ -100,13 +130,54 @@ if (result.steps.scaffold.status !== 0 || !existsSync(proj)) {
   emit();
 }
 
+// The task's reference implementation goes in BEFORE the walk, because §3.1
+// removes documentation from the working tree and the task's own files are in
+// it. A task README the removal never sees is a channel §3.1 claims to have
+// closed and has not.
+if (spec.task) {
+  const from = join(ROOT, spec.task.reference_dir);
+  if (!existsSync(from)) {
+    result.verdict = { g1: 'verified', g2: 'unverified', g3: 'failed', g4: 'unverified' };
+    result.note = "the task's reference implementation is not at " + spec.task.reference_dir;
+    emit();
+  }
+  copyDir(from, proj);
+  result.task = { id: spec.task.id, reference_dir: spec.task.reference_dir, core_dir: spec.task.core_dir };
+}
+
 result.files = walk(proj, proj).sort();
 result.steps.install = sh(spec.install, proj);
-result.steps.baseline_build = sh(spec.build, proj);
+if (result.steps.install.status === 0 && spec.core_install) {
+  result.steps.core_install = sh(spec.core_install, proj);
+}
 
-if (result.steps.install.status !== 0 || result.steps.baseline_build.status !== 0) {
+// The core set is held outside the tree and copied in for the run. The walk
+// above has already happened, so nothing here is classified.
+if (spec.task) {
+  const core = join(proj, '__core__');
+  copyDir(join(ROOT, spec.task.core_dir), core);
+  copyFileSync(join(ROOT, spec.task.assertions), join(core, 'assertions.mjs'));
+}
+
+/** §3.6's step: the build and the core run, as one verdict. */
+function buildAndCore(label) {
+  const build = sh(spec.build, proj);
+  if (!spec.task || build.status !== 0) {
+    return { label, status: build.status, build, core: null };
+  }
+  const core = sh(spec.core, proj);
+  return { label, status: core.status, build, core };
+}
+
+result.steps.baseline = buildAndCore('baseline');
+
+if (
+  result.steps.install.status !== 0 ||
+  (result.steps.core_install && result.steps.core_install.status !== 0) ||
+  result.steps.baseline.status !== 0
+) {
   result.verdict = { g1: 'verified', g2: 'unverified', g3: 'failed', g4: 'unverified' };
-  result.note = 'the untouched scaffold does not install or build, so removal cannot be measured against it';
+  result.note = 'the untouched tree does not install, build or pass the core set, so removal cannot be measured against it';
   emit();
 }
 
@@ -123,9 +194,15 @@ const individual = [];
 for (const f of candidates) {
   const from = join(proj, f), to = join(work, '__held__');
   renameSync(from, to);
-  const build = sh(spec.build, proj);
+  const step = buildAndCore('without ' + f);
   renameSync(to, from);
-  individual.push({ file: f, build_status: build.status, survives: build.status === 0, tail: build.status === 0 ? '' : build.tail });
+  individual.push({
+    file: f,
+    build_status: step.build.status,
+    core_status: step.core ? step.core.status : null,
+    survives: step.status === 0,
+    tail: step.status === 0 ? '' : (step.core && step.core.status !== 0 ? step.core.tail : step.build.tail),
+  });
 }
 result.individual_removal = individual;
 
@@ -144,13 +221,13 @@ if (survivors.length) {
     renameSync(from, to);
     moved.push([from, to]);
   }
-  result.steps.joint_build = sh(spec.build, proj);
+  result.steps.joint = buildAndCore('the survivors removed together');
   for (const [from, to] of moved) renameSync(to, from);
 } else {
-  result.steps.joint_build = { command: '(no survivors to remove)', status: 0, ms: 0, tail: '' };
+  result.steps.joint = { label: '(no survivors to remove)', status: 0, build: null, core: null };
 }
 
-const jointOk = result.steps.joint_build.status === 0;
+const jointOk = result.steps.joint.status === 0;
 
 // g4: the version the classification was made against.
 let version = null;
@@ -168,7 +245,9 @@ result.version = { package: spec.version_from, resolved: version };
 result.verdict = {
   g1: 'verified',
   g2: 'verified',
-  g3: jointOk ? 'verified' : 'failed',
+  // Without a task the core run of §3.6 was never exercised, so the most this
+  // could say is that the build survives — which is not the gate.
+  g3: !spec.task ? 'unverified' : jointOk ? 'verified' : 'failed',
   g4: version ? 'verified' : 'unverified',
 };
 if (!jointOk) {

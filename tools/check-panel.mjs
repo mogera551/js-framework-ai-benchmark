@@ -11,7 +11,11 @@
 //
 // Exit status: 0 when the file is consistent, 1 when it is not, 2 on usage error.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const file = process.argv[2];
 if (!file) {
@@ -93,6 +97,23 @@ if (p.frozen === true) {
       if (r[g] !== 'verified') fail('§118.5 freezing requires every gate', `${r.framework}.${g} is ${r[g]}`);
     }
   }
+
+  // §3.6 verifies gate 3 over EACH TASK's core acceptance set, so a verified g3
+  // is a statement about a task set rather than about a framework alone. The
+  // set has to be named and its tasks have to exist, or "g3 verified" says
+  // nothing about what a later task would do.
+  const set = p.gate3_task_set;
+  if (!set || !Array.isArray(set.tasks) || set.tasks.length === 0) {
+    fail('§3.6 g3 names the task set it was verified against', 'gate3_task_set is missing or empty');
+  } else {
+    for (const t of set.tasks) {
+      const dir = join(ROOT, set.task_dir || 'tasks', t);
+      if (!existsSync(dir)) fail('§3.6 a task g3 was verified against exists', `${t} is not at ${dir}`);
+      else if (!existsSync(join(dir, 'core'))) {
+        fail('§3.6 a task g3 was verified against ships a core set', `${t} has no core/`);
+      }
+    }
+  }
   for (const e of p.proposed || []) {
     if (!e.version) fail('§3.6 the frozen mode names a version', `${e.framework} has no version`);
   }
@@ -109,6 +130,10 @@ if (problems.length) {
   console.log(`FAIL ${file}  (${problems.length})`);
   for (const x of problems) console.log(`  ${x}`);
   process.exit(1);
+}
+
+if (p.frozen === true && p.gate3_task_set) {
+  console.log(`OK   ${file}  — gate 3 verified over ${p.gate3_task_set.tasks.length} task(s): ${p.gate3_task_set.tasks.join(', ')}`);
 }
 
 const outstanding = [];

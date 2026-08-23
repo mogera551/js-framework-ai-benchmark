@@ -1,6 +1,12 @@
 #!/usr/bin/env node
-// Self-test for tools/check-panel.mjs. The proposed panel must pass as an
-// unfrozen file, and each mutation must be caught.
+// Self-test for tools/check-panel.mjs. The panel must pass as it stands, and
+// each mutation must be caught.
+//
+// The panel is frozen now, which moved two of these cases: "freezing requires
+// every gate" cannot be tested by setting frozen alone any more, because it
+// already is, so the mutation un-verifies a gate instead; and the cases that
+// froze a copy no longer need allGatesVerified to get there. The rule under
+// test has not moved — what moved is the file the fixture starts from.
 //
 //   node tools/test-panel.mjs
 
@@ -35,8 +41,10 @@ const mutations = [
   ['a gate row belongs to a chosen framework', (p) => { p.gate_results.push({ framework: 'lit', g1: 'unverified', g2: 'unverified', g3: 'unverified', g4: 'unverified', evidence: '' }); }],
   ['§118.5: a verified gate carries its evidence', (p) => { const r = row(p, 'vue'); r.g1 = 'verified'; r.evidence = ''; }],
   ['a gate value is one of three', (p) => { row(p, 'solid').g2 = 'probably'; }],
-  ['§118.5: freezing requires every gate', (p) => { p.frozen = true; }],
+  ['§118.5: freezing requires every gate', (p) => { p.frozen = true; row(p, 'svelte').g3 = 'unverified'; }],
   ['§3.6: a frozen panel pins versions', (p) => { allGatesVerified(p); p.frozen = true; p.models.chosen = ['m1', 'm2']; p.models.slice_model = 'm1'; for (const e of p.proposed) e.version = null; }],
+  ['§3.6: a verified g3 names the task set it was verified against', (p) => { delete p.gate3_task_set; }],
+  ['§3.6: a task g3 was verified against exists', (p) => { p.gate3_task_set = { ...p.gate3_task_set, tasks: ['t-does-not-exist'] }; }],
   ['§6.4: a frozen panel chooses n_model models', (p) => { allGatesVerified(p); p.frozen = true; for (const e of p.proposed) e.version = '1.0.0'; p.models.chosen = []; }],
   ['§6.4: slice_model is a member of the model set', (p) => { allGatesVerified(p); p.frozen = true; for (const e of p.proposed) e.version = '1.0.0'; p.models.chosen = ['m1', 'm2']; p.models.slice_model = 'm3'; }],
 ];

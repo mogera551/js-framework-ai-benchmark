@@ -1,7 +1,7 @@
 {
-  "_note": "PROPOSED panel, not the frozen one. §118.5 fixes the order: draw candidates, measure §3.6's gates per candidate and record the evidence, then choose. This file records a choice made on the spread criterion of §118.4, which is decidable from how the frameworks update, and leaves every gate unverified, because each is a measurement made at freeze time and none has been run. tools/check-panel.mjs refuses to accept frozen: true while any gate is unverified.",
+  "_note": "The panel, frozen. The file keeps the name it was born with: sections §118 onward of the audit record cite catalog/panel.proposed.json by name, and renaming it would leave every one of those citations pointing at nothing. What says whether it is frozen is the frozen field, which is what tools/check-panel.mjs reads and what it refuses to let be true while any gate is unverified. §118.5 fixes the order — draw candidates, measure §3.6 gates per candidate and record the evidence, then choose, then freeze — and _frozen_note below records where the actual order departed from it and why that is stated rather than smoothed over.",
   "schema": "aoi-panel/0.6-draft",
-  "frozen": false,
+  "frozen": true,
   "n_fw_required": 5,
   "n_model_required": 2,
   "selection_ground": "§118.4: among candidates passing §3.6's gates, the five whose update mechanisms span most widely, subject to the drafted core norms staying constructible in at least one member. §5.2-I admits a core norm only where a violation is constructible in a member, so a near-identical five yields a thin catalog; §7.1 reads d_min as a cross-FW standard deviation, so a homogeneous panel degenerates (view, cell) pairs and loses cells. Whether a candidate carries a lint or a development-mode diagnostic was NOT used - §118.3: the two routes are a logical or, a framework with neither is still measurable, and screening on it would have the instrument measure its own selection.",
@@ -140,42 +140,50 @@
       "framework": "react",
       "g1": "verified",
       "g2": "verified",
-      "g3": "unverified",
+      "g3": "verified",
       "g4": "verified",
-      "evidence": "measured 2026-08-23T03:02:50.200Z by tools/measure-gates.mjs against tools/gate-specs/react.json; the record is tools/gate-results/react.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 18 files classified; documentation [\"README.md\"], build-consumed documentation [], the rest code. g3 at scaffold grain: baseline build passed; each documentation file removed on its own and the build repeated, all survived; the survivors removed together and the build repeated, status 0. The full form of §3.6 needs the task core acceptance set and has not run. g4: react resolved to 19.2.8 in the installed tree."
+      "evidence": "measured 2026-08-23T19:35:06.385Z by tools/measure-gates.mjs against tools/gate-specs/react.json; the record is tools/gate-results/react.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 20 files classified, the task's reference implementation among them; documentation [\"README.md\",\"TASK.md\"], build-consumed documentation [], the rest code. g3 in the form §3.6 states, against the core acceptance set of t-note-list: baseline build 0 and core 0; each documentation file removed on its own and both repeated — README.md (build 0, core 0); TASK.md (build 0, core 0); then the survivors removed together, build 0 and core 0. g4: react resolved to 19.2.8 in the installed tree."
     },
     {
       "framework": "vue",
       "g1": "verified",
       "g2": "verified",
-      "g3": "unverified",
+      "g3": "verified",
       "g4": "verified",
-      "evidence": "measured 2026-08-23T03:03:03.340Z by tools/measure-gates.mjs against tools/gate-specs/vue.json; the record is tools/gate-results/vue.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 28 files classified; documentation [\"README.md\"], build-consumed documentation [], the rest code. g3 at scaffold grain: baseline build passed; each documentation file removed on its own and the build repeated, all survived; the survivors removed together and the build repeated, status 0. The full form of §3.6 needs the task core acceptance set and has not run. g4: vue resolved to 3.5.41 in the installed tree."
+      "evidence": "measured 2026-08-23T19:35:46.351Z by tools/measure-gates.mjs against tools/gate-specs/vue.json; the record is tools/gate-results/vue.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 30 files classified, the task's reference implementation among them; documentation [\"README.md\",\"TASK.md\"], build-consumed documentation [], the rest code. g3 in the form §3.6 states, against the core acceptance set of t-note-list: baseline build 0 and core 0; each documentation file removed on its own and both repeated — README.md (build 0, core 0); TASK.md (build 0, core 0); then the survivors removed together, build 0 and core 0. g4: vue resolved to 3.5.41 in the installed tree."
     },
     {
       "framework": "svelte",
       "g1": "verified",
       "g2": "verified",
-      "g3": "unverified",
+      "g3": "verified",
       "g4": "verified",
-      "evidence": "measured 2026-08-23T03:03:20.045Z by tools/measure-gates.mjs against tools/gate-specs/svelte.json; the record is tools/gate-results/svelte.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 14 files classified; documentation [\"README.md\",\"static/robots.txt\"], build-consumed documentation [], the rest code. g3 at scaffold grain: baseline build passed; each documentation file removed on its own and the build repeated, all survived; the survivors removed together and the build repeated, status 0. The full form of §3.6 needs the task core acceptance set and has not run. g4: svelte resolved to 5.56.10 in the installed tree."
+      "evidence": "measured 2026-08-23T19:36:37.840Z by tools/measure-gates.mjs against tools/gate-specs/svelte.json; the record is tools/gate-results/svelte.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 16 files classified, the task's reference implementation among them; documentation [\"README.md\",\"TASK.md\",\"static/robots.txt\"], build-consumed documentation [], the rest code. g3 in the form §3.6 states, against the core acceptance set of t-note-list: baseline build 0 and core 0; each documentation file removed on its own and both repeated — README.md (build 0, core 0); TASK.md (build 0, core 0); static/robots.txt (build 0, core 0); then the survivors removed together, build 0 and core 0. g4: svelte resolved to 5.56.10 in the installed tree."
     },
     {
       "framework": "solid",
       "g1": "verified",
       "g2": "verified",
-      "g3": "unverified",
+      "g3": "verified",
       "g4": "verified",
-      "evidence": "measured 2026-08-23T03:03:39.981Z by tools/measure-gates.mjs against tools/gate-specs/solid.json; the record is tools/gate-results/solid.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 17 files classified; documentation [\"README.md\"], build-consumed documentation [], the rest code. g3 at scaffold grain: baseline build passed; each documentation file removed on its own and the build repeated, all survived; the survivors removed together and the build repeated, status 0. The full form of §3.6 needs the task core acceptance set and has not run. g4: solid-js resolved to 1.9.15 in the installed tree."
+      "evidence": "measured 2026-08-23T19:37:53.621Z by tools/measure-gates.mjs against tools/gate-specs/solid.json; the record is tools/gate-results/solid.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 19 files classified, the task's reference implementation among them; documentation [\"README.md\",\"TASK.md\"], build-consumed documentation [], the rest code. g3 in the form §3.6 states, against the core acceptance set of t-note-list: baseline build 0 and core 0; each documentation file removed on its own and both repeated — README.md (build 0, core 0); TASK.md (build 0, core 0); then the survivors removed together, build 0 and core 0. g4: solid-js resolved to 1.9.15 in the installed tree."
     },
     {
       "framework": "angular",
       "g1": "verified",
       "g2": "verified",
-      "g3": "unverified",
+      "g3": "verified",
       "g4": "verified",
-      "evidence": "measured 2026-08-23T03:03:50.463Z by tools/measure-gates.mjs against tools/gate-specs/angular.json; the record is tools/gate-results/angular.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 21 files classified; documentation [\"README.md\"], build-consumed documentation [], the rest code. g3 at scaffold grain: baseline build passed; each documentation file removed on its own and the build repeated, all survived; the survivors removed together and the build repeated, status 0. The full form of §3.6 needs the task core acceptance set and has not run. g4: @angular/core resolved to 20.3.29 in the installed tree."
+      "evidence": "measured 2026-08-23T19:38:38.378Z by tools/measure-gates.mjs against tools/gate-specs/angular.json; the record is tools/gate-results/angular.json. g1: the scaffold command of that spec ran clean and produced the project. g2: 23 files classified, the task's reference implementation among them; documentation [\"README.md\",\"TASK.md\"], build-consumed documentation [], the rest code. g3 in the form §3.6 states, against the core acceptance set of t-note-list: baseline build 0 and core 0; each documentation file removed on its own and both repeated — README.md (build 0, core 0); TASK.md (build 0, core 0); then the survivors removed together, build 0 and core 0. g4: @angular/core resolved to 20.3.29 in the installed tree."
     }
   ],
-  "gates_note_g3": "§3.6 runs gate 3 over the task's core acceptance set on the untouched reference implementation. Tasks are Stage 2 and Stage 3 artifacts and do not exist yet, so what has been run is gate 3 at scaffold grain: the scaffold's own build in place of the core set, per file and then jointly. Every framework passed at that grain. g3 stays unverified until the full form runs, and tools/check-panel.mjs therefore still refuses to freeze."
+  "gates_note_g3": "§3.6 runs gate 3 over the task's core acceptance set on the untouched reference implementation, and it now does. tasks/t-note-list is authored for it: it ships §4.5's (b) and (c) — a reference implementation per framework and an acceptance split whose core set is held outside the working tree — and does not ship (a) beyond two variants, (d), (e) or (f), which gate 3 does not read. The core set is ONE file for all five frameworks, differing only in a fifteen-line mounting shim, which is the strongest form of §4.5-c's cross-framework equivalence constraint. That the gate can see a failure was checked rather than assumed: a copy of the react reference implementation holding the note by position instead of by id fails exactly the two assertions about identity, and the gate reports g3 failed on it.",
+  "gate3_task_set": {
+    "_note": "What gate 3 was verified AGAINST. §3.6 verifies the removal over each task's core acceptance set, so \"g3 verified\" is a statement about a task set and not about a framework alone. A version that ships a task not in this list has not had gate 3 run over it, and tools/check-panel.mjs refuses to freeze unless the list is here and its tasks exist.",
+    "tasks": [
+      "t-note-list"
+    ],
+    "task_dir": "tasks"
+  },
+  "_frozen_note": "Frozen once every gate was verified. §118.5 fixes the order as gates, then choose, then freeze, then measure applicability and classification — and the last two ran in the other order here, which is recorded rather than smoothed over: the catalog of §5.2-I was built and classified while this file still said frozen: false, because gate 3 could not be run until a task existed and the catalog was what made the panel worth freezing. What the freeze fixes is membership, versions and models, and none of the three moved in between: every classification in catalog/classification.json was measured against react 19.2.8, vue 3.5.41, svelte 5.56.10, solid 1.9.15 and angular 20.3.29, which are the versions pinned below and the versions the installed tree carries. The classification is re-runnable and was re-run in full after the fifth framework was in place."
 }

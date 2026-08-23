@@ -1,0 +1,172 @@
+{
+  "schema": "aoi-trace/0.6",
+  "run": {
+    "index_version": "AOI@2026-07",
+    "task": {
+      "id": "trap-L2-01",
+      "version": "2026-07",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "fw",
+      "version": "1.0.0"
+    },
+    "model": {
+      "name": "m",
+      "version": "2026-07"
+    },
+    "components": {
+      "harness": "h@1",
+      "corpus": "c@1",
+      "retriever": "r@1",
+      "catalog": "cat@1",
+      "tasks": "t@1",
+      "weights": "w@1",
+      "registry": "reg@1",
+      "judge": "j@1",
+      "tokenizer": "tok@1",
+      "mode": "dev@1"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "p2",
+    "seed": 3,
+    "trial": 4
+  },
+  "events": [
+    {
+      "type": "retrieval.query",
+      "query": "how does routing resolve"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "d1",
+        "d2"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "d1",
+      "version_tag": "2026-07",
+      "tokens": 812,
+      "scaffold": false
+    },
+    {
+      "type": "agent.step",
+      "tool": "read_file",
+      "args_digest": "sha256:aa"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/a.ts"
+      ],
+      "tokens_out": 430
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": [
+        {
+          "file": "src/a.ts",
+          "line": 12,
+          "code": "TS2345"
+        }
+      ]
+    },
+    {
+      "type": "exec.test",
+      "passed": [
+        "t1"
+      ],
+      "failed": []
+    },
+    {
+      "type": "exec.diagnostic",
+      "norm_id": "n-07",
+      "message": "signal read outside a tracked scope",
+      "mode": "development"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i1",
+      "kind": "api"
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i1",
+      "correct": true
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "stall"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "sha256:bb",
+      "files": [
+        "src/a.ts"
+      ]
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "c1",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 2,
+      "tree_hash": "sha256:cc",
+      "files": [],
+      "answer": {
+        "classification": "re-renders on every parent update",
+        "files": [
+          "src/a.ts"
+        ],
+        "symbols": [
+          "useThing"
+        ]
+      }
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": false,
+          "evidential": false
+        },
+        {
+          "kind": "run_end",
+          "build_ok": "not_applicable",
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

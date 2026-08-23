@@ -1,0 +1,60 @@
+{
+  "schema": "aoi-catalog/0.6",
+  "catalog_version": "fixture-0",
+  "n_ex": 2,
+
+  "panel": [
+    { "framework": "fw-alpha", "version": "1.0.0" },
+    { "framework": "fw-beta", "version": "2.3.1" }
+  ],
+
+  "core_norms": [
+    {
+      "id": "n-list-identity",
+      "statement": "State attached to a list row is lost or attaches to the wrong row when the list is reordered or filtered.",
+      "theme": "list identity",
+      "admission": { "constructible_in": ["fw-alpha"] },
+      "examples": [
+        { "example_id": "n-list-identity/a1", "framework": "fw-alpha", "source": "examples/n-list-identity/a1/", "behavior_test": "examples/n-list-identity/a1/behavior.test" },
+        { "example_id": "n-list-identity/a2", "framework": "fw-alpha", "source": "examples/n-list-identity/a2/", "behavior_test": "examples/n-list-identity/a2/behavior.test" }
+      ]
+    },
+    {
+      "id": "n-disposal",
+      "statement": "A subscription or timer created for a component keeps running after the component is gone, so its effects continue and its memory is retained.",
+      "theme": "disposal/cleanup",
+      "admission": { "constructible_in": ["fw-alpha", "fw-beta"] },
+      "examples": [
+        { "example_id": "n-disposal/a1", "framework": "fw-alpha", "source": "examples/n-disposal/a1/", "behavior_test": "examples/n-disposal/a1/behavior.test" },
+        { "example_id": "n-disposal/b1", "framework": "fw-beta", "source": "examples/n-disposal/b1/", "behavior_test": "examples/n-disposal/b1/behavior.test" }
+      ]
+    },
+    {
+      "id": "n-async-race",
+      "statement": "A slower earlier request overwrites the result of a faster later one, so the view settles on stale data.",
+      "theme": "async races",
+      "admission": { "constructible_in": ["fw-beta"] },
+      "examples": [
+        { "example_id": "n-async-race/b1", "framework": "fw-beta", "source": "examples/n-async-race/b1/", "behavior_test": "examples/n-async-race/b1/behavior.test" },
+        { "example_id": "n-async-race/b2", "framework": "fw-beta", "source": "examples/n-async-race/b2/", "behavior_test": "examples/n-async-race/b2/behavior.test" }
+      ]
+    }
+  ],
+
+  "applicability": [
+    { "framework": "fw-alpha", "norm_id": "n-list-identity", "status": "violable" },
+    { "framework": "fw-alpha", "norm_id": "n-disposal", "status": "violable" },
+    { "framework": "fw-alpha", "norm_id": "n-async-race", "status": "not_applicable" },
+    { "framework": "fw-beta", "norm_id": "n-list-identity", "status": "structurally_excluded",
+      "failed_construction": "Attempted to attach row state outside the keyed identity the framework requires; the construction does not compile, and the attempt is recorded with its diagnostics." },
+    { "framework": "fw-beta", "norm_id": "n-disposal", "status": "violable" },
+    { "framework": "fw-beta", "norm_id": "n-async-race", "status": "violable" }
+  ],
+
+  "classification": [
+    { "framework": "fw-alpha", "norm_id": "n-list-identity", "classification": "surfaced", "routes": { "static": true, "runtime": false } },
+    { "framework": "fw-alpha", "norm_id": "n-disposal", "classification": "silent", "routes": { "static": false, "runtime": false } },
+    { "framework": "fw-beta", "norm_id": "n-disposal", "classification": "surfaced", "routes": { "static": false, "runtime": true } },
+    { "framework": "fw-beta", "norm_id": "n-async-race", "classification": "silent", "routes": { "static": false, "runtime": false } }
+  ]
+}

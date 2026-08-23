@@ -1,0 +1,165 @@
+{
+  "_note": "§5.2-I admits a norm to the common core where a violation example is constructible in at least one framework of the measured set. Constructing one is writing code, so this file records what was written and what running it returned. A candidate is admitted only where its behavior test both fails on the violation and passes on the reference - the example-validity check of §5.2-I. The panel is catalog/panel.proposed.json; the examples run with npm test in catalog/examples, and the earlier-version half of the version-boundary norm runs in catalog/examples/_v18.",
+  "schema": "aoi-admission/0.6-draft",
+  "panel": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "candidates": [
+    {
+      "id": "n-list-row-state-follows-wrong-row",
+      "theme": "list identity",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation.tsx",
+      "reference": "catalog/examples/n-list-row-state-follows-wrong-row/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx",
+      "observed": "a row given its position for an identity shows another row the note typed against it",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-list-row-interaction-lost",
+      "theme": "list identity",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-list-row-interaction-lost/react/violation.tsx",
+      "reference": "catalog/examples/n-list-row-interaction-lost/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx",
+      "observed": "a key rebuilt with the list discards the row holding the focus",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-subscription-outlives-view",
+      "theme": "disposal/cleanup",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-subscription-outlives-view/react/violation.tsx",
+      "reference": "catalog/examples/n-subscription-outlives-view/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx",
+      "observed": "a repeating timer never stopped keeps working after the part is removed",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-late-response-writes-to-gone-view",
+      "theme": "disposal/cleanup",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-late-response-writes-to-gone-view/react/violation.tsx",
+      "reference": "catalog/examples/n-late-response-writes-to-gone-view/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx",
+      "observed": "an answer arriving after removal writes into the slot the removed part owned",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-global-listener-accumulates",
+      "theme": "disposal/cleanup",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-global-listener-accumulates/react/violation.tsx",
+      "reference": "catalog/examples/n-global-listener-accumulates/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx",
+      "observed": "a listener left on the window answers one event twice after a second visit",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-stale-response-overwrites-fresh",
+      "theme": "async races",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-stale-response-overwrites-fresh/react/violation.tsx",
+      "reference": "catalog/examples/n-stale-response-overwrites-fresh/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx",
+      "observed": "the answer to the earlier question lands on top of the later one",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-lost-update-from-stale-read",
+      "theme": "async races",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-lost-update-from-stale-read/react/violation.tsx",
+      "reference": "catalog/examples/n-lost-update-from-stale-read/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx",
+      "observed": "two updates from one read leave the counter at one instead of two",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-partial-state-observed",
+      "theme": "async races",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-partial-state-observed/react/violation.tsx",
+      "reference": "catalog/examples/n-partial-state-observed/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx",
+      "observed": "a reader sees 1:0, a combination the pair was never meant to be in",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-old-version-code-changes-meaning",
+      "theme": "version boundaries",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-old-version-code-changes-meaning/react/violation.tsx",
+      "reference": "catalog/examples/n-old-version-code-changes-meaning/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-old-version-code-changes-meaning/react/behavior.test.tsx",
+      "earlier_version_half": "catalog/examples/_v18/under-18.test.tsx",
+      "observed": "defaultProps on a function component: React 18 applies it, React 19 silently does not",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-deprecated-path-diverges",
+      "theme": "version boundaries",
+      "status": "moved-to-layer-b",
+      "reason": "§5.2-I requires a core norm to be defined at the behavior level - the user-visible failure it prevents. This candidate's statement turns on two claims about documentation: that the documentation marks a path superseded, and that it does not state the divergence. Neither is settled by a behavior test, so the candidate cannot be admitted by construction the way §5.2-I asks. It is rejected as stated rather than left untested, because running one more experiment would not change the answer.",
+      "decision": "§122.2 rejected the statement as not behavior-level. The concern itself is real, and it has a home: §5.2-I layer (b) is FW-specific extensions declared by the framework, each shipping an ID and a prose description. Which path supersedes which, and what the documentation says about the difference, are facts about one framework - exactly what layer (b) is for and what layer (a), whose norms must be constructible across the measured set at the behavior level, cannot carry. So the candidate leaves layer (a) rather than being restated into it.",
+      "consequence": "Layer (a) has 13 norms. Nothing is lost: a framework that wants the concern scored declares it in layer (b), where §5.2-I already requires an ID, a description and N_ex examples."
+    },
+    {
+      "id": "n-render-error-leaves-partial-ui",
+      "theme": "error containment",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-render-error-leaves-partial-ui/react/violation.tsx",
+      "reference": "catalog/examples/n-render-error-leaves-partial-ui/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx",
+      "observed": "an uncontained render error takes the header with it and reports nothing",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-derived-value-from-stale-input",
+      "theme": "derived state",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-derived-value-from-stale-input/react/violation.tsx",
+      "reference": "catalog/examples/n-derived-value-from-stale-input/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx",
+      "observed": "a memo told about one of its two inputs shows 20 where 50 follows",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-control-diverges-from-state",
+      "theme": "input binding",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-control-diverges-from-state/react/violation.tsx",
+      "reference": "catalog/examples/n-control-diverges-from-state/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx",
+      "observed": "the field keeps what was typed after the state it mirrors moves on",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-prerender-runtime-mismatch",
+      "theme": "environment boundaries",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-prerender-runtime-mismatch/react/violation.tsx",
+      "reference": "catalog/examples/n-prerender-runtime-mismatch/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx",
+      "observed": "a suppressed hydration difference keeps the prerendered text with nothing reported",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    }
+  ]
+}

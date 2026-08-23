@@ -1,0 +1,107 @@
+{
+  "framework": "react",
+  "measured_at_utc": "2026-08-23T03:02:50.200Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build"
+  },
+  "gate3_grain": "scaffold build — the task core acceptance set of §3.6 needs Stage 2/3 artifacts and is not run here",
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 971,
+      "tail": "> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-react-UxYGyW\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 5417,
+      "tail": "added 27 packages, and audited 28 packages in 5s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "baseline_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3364,
+      "tail": "✓ 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/react-CHdo91hT.svg    4.12 kB │ gzip:  2.06 kB\ndist/assets/vite-BF8QNONU.svg     8.70 kB │ gzip:  1.60 kB\ndist/assets/hero-CLDdwZDr.png    13.05 kB\ndist/assets/index-D64VDMd1.css    4.10 kB │ gzip:  1.47 kB\ndist/assets/index-NFZp7ZRQ.js   193.28 kB │ gzip: 60.63 kB\n\n\u001b[32m✓ built in 1.73s\u001b[39m"
+    },
+    "joint_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1538,
+      "tail": "✓ 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/react-CHdo91hT.svg    4.12 kB │ gzip:  2.06 kB\ndist/assets/vite-BF8QNONU.svg     8.70 kB │ gzip:  1.60 kB\ndist/assets/hero-CLDdwZDr.png    13.05 kB\ndist/assets/index-D64VDMd1.css    4.10 kB │ gzip:  1.47 kB\ndist/assets/index-NFZp7ZRQ.js   193.28 kB │ gzip: 60.63 kB\n\n\u001b[32m✓ built in 81ms\u001b[39m"
+    }
+  },
+  "files": [
+    ".gitignore",
+    ".oxlintrc.json",
+    "README.md",
+    "index.html",
+    "package.json",
+    "public/favicon.svg",
+    "public/icons.svg",
+    "src/App.css",
+    "src/App.tsx",
+    "src/assets/hero.png",
+    "src/assets/react.svg",
+    "src/assets/vite.svg",
+    "src/index.css",
+    "src/main.tsx",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md"
+    ],
+    "code": [
+      ".gitignore",
+      ".oxlintrc.json",
+      "index.html",
+      "package.json",
+      "public/favicon.svg",
+      "public/icons.svg",
+      "src/App.css",
+      "src/App.tsx",
+      "src/assets/hero.png",
+      "src/assets/react.svg",
+      "src/assets/vite.svg",
+      "src/index.css",
+      "src/main.tsx",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "react",
+    "resolved": "19.2.8"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

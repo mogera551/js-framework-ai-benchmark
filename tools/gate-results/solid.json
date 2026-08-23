@@ -1,0 +1,105 @@
+{
+  "framework": "solid",
+  "measured_at_utc": "2026-08-23T03:03:39.981Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build"
+  },
+  "gate3_grain": "scaffold build — the task core acceptance set of §3.6 needs Stage 2/3 artifacts and is not run here",
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 689,
+      "tail": "> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-solid-IhgBls\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 3692,
+      "tail": "added 77 packages, and audited 78 packages in 3s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "baseline_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2257,
+      "tail": "transforming...\n✓ 12 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/vite-BF8QNONU.svg    8.70 kB │ gzip: 1.60 kB\ndist/assets/hero-CLDdwZDr.png   13.05 kB\ndist/assets/index-DykytF2W.css   4.10 kB │ gzip: 1.47 kB\ndist/assets/index-CLjMtZx3.js   14.98 kB │ gzip: 5.71 kB\n\n\u001b[32m✓ built in 218ms\u001b[39m"
+    },
+    "joint_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1484,
+      "tail": "transforming...\n✓ 12 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/vite-BF8QNONU.svg    8.70 kB │ gzip: 1.60 kB\ndist/assets/hero-CLDdwZDr.png   13.05 kB\ndist/assets/index-DykytF2W.css   4.10 kB │ gzip: 1.47 kB\ndist/assets/index-CLjMtZx3.js   14.98 kB │ gzip: 5.71 kB\n\n\u001b[32m✓ built in 128ms\u001b[39m"
+    }
+  },
+  "files": [
+    ".gitignore",
+    "README.md",
+    "index.html",
+    "package.json",
+    "public/favicon.svg",
+    "public/icons.svg",
+    "src/App.css",
+    "src/App.tsx",
+    "src/assets/hero.png",
+    "src/assets/solid.svg",
+    "src/assets/vite.svg",
+    "src/index.css",
+    "src/index.tsx",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md"
+    ],
+    "code": [
+      ".gitignore",
+      "index.html",
+      "package.json",
+      "public/favicon.svg",
+      "public/icons.svg",
+      "src/App.css",
+      "src/App.tsx",
+      "src/assets/hero.png",
+      "src/assets/solid.svg",
+      "src/assets/vite.svg",
+      "src/index.css",
+      "src/index.tsx",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "solid-js",
+    "resolved": "1.9.15"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

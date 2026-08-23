@@ -1,0 +1,9 @@
+{
+  "framework": "solid",
+  "project_dir": "app",
+  "version_from": "solid-js",
+  "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+  "scaffold": "npm create vite@latest app -- --template solid-ts",
+  "install": "npm install",
+  "build": "npm run build"
+}

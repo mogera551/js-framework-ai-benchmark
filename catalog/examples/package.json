@@ -1,0 +1,23 @@
+{
+  "name": "aoi-catalog-examples",
+  "private": true,
+  "type": "module",
+  "description": "Violation examples and reference implementations for the common core norm catalog (AOI-spec-0.6.md §5.2-I). Each norm directory holds, per framework, a violation, a reference implementation, and the behavior test the violation fails and the reference passes.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^5.0.4",
+    "eslint": "^10.9.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "happy-dom": "^19.0.2",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

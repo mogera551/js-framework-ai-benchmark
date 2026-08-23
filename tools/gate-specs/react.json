@@ -1,0 +1,9 @@
+{
+  "framework": "react",
+  "project_dir": "app",
+  "version_from": "react",
+  "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+  "scaffold": "npm create vite@latest app -- --template react-ts",
+  "install": "npm install",
+  "build": "npm run build"
+}

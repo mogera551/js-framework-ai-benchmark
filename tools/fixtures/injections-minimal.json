@@ -1,0 +1,12 @@
+{
+  "schema": "aoi-injections/0.6",
+  "task": { "id": "repair-L3-04", "version": "2026-07" },
+  "starting_repository": "repair-L3-04/start@sha256:0f1e2d",
+  "injections": [
+    { "inject_id": "i-01", "kind": "api", "file": "src/store/index.ts", "line_start": 42, "line_end": 44,
+      "note": "call replaced with a superseded overload that still type-checks" },
+    { "inject_id": "i-02", "kind": "import", "file": "src/store/index.ts", "line_start": 7, "line_end": 7 },
+    { "inject_id": "i-03", "kind": "state_update", "file": "src/views/list.ts", "line_start": 118, "line_end": 123 },
+    { "inject_id": "i-04", "kind": "old_syntax", "file": "src/views/detail.ts", "line_start": 9, "line_end": 12 }
+  ]
+}

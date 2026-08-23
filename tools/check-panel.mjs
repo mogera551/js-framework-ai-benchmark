@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+// Check a panel file, and refuse to let it call itself frozen while any of
+// §3.6's gates is unverified.
+//
+// §118.5 fixes the order: draw candidates, measure the gates and record the
+// evidence, then choose, then freeze the mode, and only then measure
+// applicability and classification. This tool is what makes the order hold -
+// the gates cannot be skipped by declaring the panel frozen.
+//
+//   node tools/check-panel.mjs <panel.json>
+//
+// Exit status: 0 when the file is consistent, 1 when it is not, 2 on usage error.
+
+import { readFileSync } from 'node:fs';
+
+const file = process.argv[2];
+if (!file) {
+  console.error('usage: node tools/check-panel.mjs <panel.json>');
+  process.exit(2);
+}
+
+const p = JSON.parse(readFileSync(file, 'utf8'));
+const problems = [];
+const fail = (rule, detail) => problems.push(`${rule}: ${detail}`);
+
+const GATES = ['g1', 'g2', 'g3', 'g4'];
+const chosen = (p.proposed || []).map((e) => e.framework);
+
+// §6.4's n_FW / n_model row fixes the size.
+if (chosen.length !== p.n_fw_required) {
+  fail('§6.4 n_FW', `${chosen.length} frameworks chosen, n_FW is ${p.n_fw_required}`);
+}
+{
+  const seen = new Set(), dupes = new Set();
+  for (const f of chosen) (seen.has(f) ? dupes : seen).add(f);
+  if (dupes.size) fail('a framework appears once', [...dupes].join(', '));
+}
+
+// Every chosen framework comes from the pool that was drawn.
+for (const f of chosen) {
+  if (!(p.candidate_pool || []).includes(f)) fail('chosen from the drawn pool', f);
+}
+
+// §118.4: the ground is spread, so two members of one family need saying.
+{
+  const byFamily = new Map();
+  for (const e of p.proposed || []) {
+    if (!byFamily.has(e.family)) byFamily.set(e.family, []);
+    byFamily.get(e.family).push(e.framework);
+  }
+  for (const [fam, members] of byFamily) {
+    if (members.length > 1) {
+      fail('§118.4 spread', `family ${fam} carries ${members.join(' and ')} — two members of one family need a ground beyond spread`);
+    }
+  }
+  // A family assignment has to name a family the file defines.
+  for (const e of p.proposed || []) {
+    if (!(p.mechanism_families || {})[e.family]) fail('family is defined', `${e.framework} claims family ${e.family}`);
+    else if (!p.mechanism_families[e.family].candidates.includes(e.framework)) {
+      fail('family membership', `${e.framework} is not listed under family ${e.family}`);
+    }
+  }
+}
+
+// Every chosen framework has a gate row, and no row is orphaned.
+{
+  const rows = new Map();
+  for (const r of p.gate_results || []) {
+    if (rows.has(r.framework)) fail('one gate row per framework', r.framework);
+    rows.set(r.framework, r);
+    if (!chosen.includes(r.framework)) fail('gate row belongs to a chosen framework', r.framework);
+  }
+  for (const f of chosen) if (!rows.has(f)) fail('every chosen framework has a gate row', f);
+
+  // A gate is verified only beside evidence.
+  for (const r of p.gate_results || []) {
+    const verified = GATES.filter((g) => r[g] === 'verified');
+    if (verified.length && !String(r.evidence || '').trim()) {
+      fail('§118.5 a verified gate carries its evidence', `${r.framework} marks ${verified.join(', ')} verified with no evidence`);
+    }
+    for (const g of GATES) {
+      if (!['verified', 'unverified', 'failed'].includes(r[g])) {
+        fail('a gate is verified, unverified or failed', `${r.framework}.${g} is ${JSON.stringify(r[g])}`);
+      }
+    }
+  }
+}
+
+// Freezing requires the gates and the pinned versions.
+if (p.frozen === true) {
+  for (const r of p.gate_results || []) {
+    for (const g of GATES) {
+      if (r[g] !== 'verified') fail('§118.5 freezing requires every gate', `${r.framework}.${g} is ${r[g]}`);
+    }
+  }
+  for (const e of p.proposed || []) {
+    if (!e.version) fail('§3.6 the frozen mode names a version', `${e.framework} has no version`);
+  }
+  if ((p.models?.chosen || []).length !== p.n_model_required) {
+    fail('§6.4 n_model', `${(p.models?.chosen || []).length} models chosen, n_model is ${p.n_model_required}`);
+  }
+  if (!p.models?.slice_model) fail('§6.4 slice_model is a named member', 'not set');
+  else if (!(p.models?.chosen || []).includes(p.models.slice_model)) {
+    fail('§6.4 slice_model is a member of the model set', p.models.slice_model);
+  }
+}
+
+if (problems.length) {
+  console.log(`FAIL ${file}  (${problems.length})`);
+  for (const x of problems) console.log(`  ${x}`);
+  process.exit(1);
+}
+
+const outstanding = [];
+for (const r of p.gate_results || []) {
+  for (const g of GATES) if (r[g] !== 'verified') outstanding.push(`${r.framework}.${g}`);
+}
+const unpinned = (p.proposed || []).filter((e) => !e.version).map((e) => e.framework);
+console.log(`OK   ${file}  — ${chosen.length} frameworks, frozen: ${p.frozen === true}`);
+if (outstanding.length) console.log(`     ${outstanding.length} gate(s) outstanding: ${outstanding.slice(0, 6).join(', ')}${outstanding.length > 6 ? ' …' : ''}`);
+if (unpinned.length) console.log(`     unpinned version(s): ${unpinned.join(', ')}`);
+if ((p.models?.chosen || []).length !== p.n_model_required) console.log(`     models not chosen (n_model is ${p.n_model_required})`);

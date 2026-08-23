@@ -1,0 +1,14 @@
+{
+  "name": "aoi-catalog-examples-react18",
+  "private": true,
+  "type": "module",
+  "description": "The earlier-version half of n-old-version-code-changes-meaning. It runs the same violation and reference files against React 18, which is what makes the norm's claim - that the code runs without error under the current version and means something else - a measurement rather than an assertion.",
+  "scripts": { "test": "vitest run" },
+  "devDependencies": {
+    "vitest": "^3.2.4",
+    "happy-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

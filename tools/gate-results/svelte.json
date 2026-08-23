@@ -1,0 +1,106 @@
+{
+  "framework": "svelte",
+  "measured_at_utc": "2026-08-23T03:03:20.045Z",
+  "spec": {
+    "framework": "svelte",
+    "project_dir": "app",
+    "version_from": "svelte",
+    "getting_started": "the sv CLI, the path svelte.dev documents",
+    "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+    "install": "npm install",
+    "build": "npm run build"
+  },
+  "gate3_grain": "scaffold build — the task core acceptance set of §3.6 needs Stage 2/3 artifacts and is not run here",
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+      "status": 0,
+      "ms": 901,
+      "tail": "│    2: npm i                                  │\n│    3: npm run dev -- --open                  │\n│                                              │\n│  To close the dev server, hit Ctrl-C         │\n│                                              │\n│  Stuck? Visit us at https://svelte.dev/chat  │\n│                                              │\n├──────────────────────────────────────────────╯\n│\n└  You're all set!"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 6755,
+      "tail": "added 58 packages, and audited 59 packages in 6s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "baseline_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3224,
+      "tail": ".svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   127.86 kB │ gzip: 33.21 kB\n\n\u001b[32m✓ built in 1.85s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "joint_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2633,
+      "tail": ".svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   127.86 kB │ gzip: 33.21 kB\n\n\u001b[32m✓ built in 1.73s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    }
+  },
+  "files": [
+    ".gitignore",
+    ".npmrc",
+    ".vscode/extensions.json",
+    "README.md",
+    "package.json",
+    "src/app.d.ts",
+    "src/app.html",
+    "src/lib/assets/favicon.svg",
+    "src/lib/index.ts",
+    "src/routes/+layout.svelte",
+    "src/routes/+page.svelte",
+    "static/robots.txt",
+    "tsconfig.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "static/robots.txt"
+    ],
+    "code": [
+      ".gitignore",
+      ".npmrc",
+      ".vscode/extensions.json",
+      "package.json",
+      "src/app.d.ts",
+      "src/app.html",
+      "src/lib/assets/favicon.svg",
+      "src/lib/index.ts",
+      "src/routes/+layout.svelte",
+      "src/routes/+page.svelte",
+      "tsconfig.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "static/robots.txt"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "static/robots.txt",
+      "build_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "svelte",
+    "resolved": "5.56.10"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

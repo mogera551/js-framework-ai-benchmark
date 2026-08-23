@@ -1,0 +1,78 @@
+{
+  "_note": "PROPOSED panel, not the frozen one. §118.5 fixes the order: draw candidates, measure §3.6's gates per candidate and record the evidence, then choose. This file records a choice made on the spread criterion of §118.4, which is decidable from how the frameworks update, and leaves every gate unverified, because each is a measurement made at freeze time and none has been run. tools/check-panel.mjs refuses to accept frozen: true while any gate is unverified.",
+
+  "schema": "aoi-panel/0.6-draft",
+  "frozen": false,
+  "n_fw_required": 5,
+  "n_model_required": 2,
+
+  "selection_ground": "§118.4: among candidates passing §3.6's gates, the five whose update mechanisms span most widely, subject to the drafted core norms staying constructible in at least one member. §5.2-I admits a core norm only where a violation is constructible in a member, so a near-identical five yields a thin catalog; §7.1 reads d_min as a cross-FW standard deviation, so a homogeneous panel degenerates (view, cell) pairs and loses cells. Whether a candidate carries a lint or a development-mode diagnostic was NOT used - §118.3: the two routes are a logical or, a framework with neither is still measurable, and screening on it would have the instrument measure its own selection.",
+
+  "candidate_pool": [
+    "react", "vue", "angular", "svelte", "alpine", "lit", "marko",
+    "mithril", "preact", "qwik", "riot", "solid", "stencil", "vanjs"
+  ],
+
+  "mechanism_families": {
+    "A": { "description": "virtual DOM with dependencies declared by hand", "candidates": ["react", "preact", "mithril"] },
+    "B": { "description": "proxy-based automatic tracking over a virtual DOM", "candidates": ["vue"] },
+    "C": { "description": "reactivity resolved at compile time", "candidates": ["svelte", "marko"] },
+    "D": { "description": "fine-grained runtime signals, no virtual DOM", "candidates": ["solid", "vanjs"] },
+    "E": { "description": "web components as the substrate", "candidates": ["lit", "stencil"] },
+    "F": { "description": "DOM attributes, no build step", "candidates": ["alpine"] },
+    "G": { "description": "resumability across a serialization boundary", "candidates": ["qwik"] },
+    "H": { "description": "dependency injection with a template compiler", "candidates": ["angular"] },
+    "I": { "description": "compiler over a simple update model", "candidates": ["riot"] }
+  },
+
+  "proposed": [
+    {
+      "framework": "react", "family": "A", "version": null,
+      "why": "The only family in which a dependency is declared by hand, which is where n-derived-value-from-stale-input is sharpest. Dropping family A would leave that norm constructible nowhere and admissible only on the other members' behalf."
+    },
+    {
+      "framework": "vue", "family": "B", "version": null,
+      "why": "Automatic tracking over a virtual DOM - the same rendering substrate as A with the opposite dependency discipline, which is what makes the pair discriminating rather than redundant."
+    },
+    {
+      "framework": "svelte", "family": "C", "version": null,
+      "why": "Reactivity resolved before the program runs. Several norms that are violable at runtime elsewhere are candidates for structural exclusion here, and §5.2-I makes an exclusion informative rather than free: it needs a documented failed construction and falls to one counterexample."
+    },
+    {
+      "framework": "solid", "family": "D", "version": null,
+      "why": "Fine-grained signals at runtime with component bodies that run once - distinct from C, which reaches a similar end at compile time. The pair separates 'the compiler knew' from 'the runtime tracked'."
+    },
+    {
+      "framework": "angular", "family": "H", "version": null,
+      "why": "Dependency injection and a template compiler, and the longest deprecation history in the pool, which is what the version-boundary norms need to be constructible. Also the strongest first-party scaffold, which bears directly on gates 2 and 3."
+    }
+  ],
+
+  "named_alternative": {
+    "swap": "angular -> lit",
+    "trade": "Family E puts the platform rather than the framework in charge of the element tree, which no other proposed member does; the cost is family H's dependency injection and template compiler, and a shorter deprecation history for the version-boundary norms. Take it if the web-components substrate matters more than the DI axis."
+  },
+
+  "models": {
+    "n_model_required": 2,
+    "chosen": [],
+    "slice_model": null,
+    "_note": "§6.4's n_FW / n_model row also registers slice_model as a named member of the version's model set, carried by registry@v. Choosing the models is a separate decision from choosing the panel and is not made here."
+  },
+
+  "gates": {
+    "_note": "§3.6, as set out in §118.2. Every entry starts unverified. 'verified' may only become true beside evidence that says what was run and what it returned.",
+    "g1_documented_default_development_configuration": "the mode a developer gets by following the framework's own getting-started instructions",
+    "g2_scaffold_classifiable_by_content": "the scaffold produces files the index can classify into code, documentation and build-consumed, by content and not by path or extension",
+    "g3_removal_leaves_a_buildable_tree": "each file classified as documentation removed on its own, build and core run repeated; then the survivors removed together",
+    "g4_version_pinnable": "the classification is made against a version that equals framework.version in every scored run"
+  },
+
+  "gate_results": [
+    { "framework": "react",   "g1": "unverified", "g2": "unverified", "g3": "unverified", "g4": "unverified", "evidence": "" },
+    { "framework": "vue",     "g1": "unverified", "g2": "unverified", "g3": "unverified", "g4": "unverified", "evidence": "" },
+    { "framework": "svelte",  "g1": "unverified", "g2": "unverified", "g3": "unverified", "g4": "unverified", "evidence": "" },
+    { "framework": "solid",   "g1": "unverified", "g2": "unverified", "g3": "unverified", "g4": "unverified", "evidence": "" },
+    { "framework": "angular", "g1": "unverified", "g2": "unverified", "g3": "unverified", "g4": "unverified", "evidence": "" }
+  ]
+}

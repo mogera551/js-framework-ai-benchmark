@@ -1,0 +1,87 @@
+{
+  "_note": "DRAFT — candidate core norms for layer (a), stated at the behavior level as §5.2-I requires: the user-visible failure the norm prevents, never in any framework's mechanism vocabulary. These are candidates, not catalog members. §5.2-I admits a norm to the common core only where a violation example is constructible in at least one framework of the measured set, so admission cannot be decided before the panel is fixed, and nothing here records applicability, classification or examples - those are measurements. This file is not aoi-catalog/0.6 and does not validate against that schema; it is the input the catalog is built from.",
+  "draft_of": "aoi-catalog/0.6 core_norms",
+  "themes_named_by_spec": ["list identity", "disposal/cleanup", "async races", "version boundaries"],
+  "themes_open": "§5.2-I says 'and other cross-FW norms', so the theme list is open by the document's own wording.",
+
+  "candidates": [
+    {
+      "id": "n-list-row-state-follows-wrong-row",
+      "theme": "list identity",
+      "statement": "After a list is reordered, filtered or has an item inserted, state that belonged to one row is shown against a different row."
+    },
+    {
+      "id": "n-list-row-interaction-lost",
+      "theme": "list identity",
+      "statement": "A change to a list discards interaction state a row was holding — focus, scroll position, a text selection, or text typed but not yet submitted."
+    },
+    {
+      "id": "n-subscription-outlives-view",
+      "theme": "disposal/cleanup",
+      "statement": "A subscription or repeating timer started for a part of the interface keeps running after that part is gone, so its work continues and its memory is retained."
+    },
+    {
+      "id": "n-late-response-writes-to-gone-view",
+      "theme": "disposal/cleanup",
+      "statement": "A request still in flight when a part of the interface is removed completes afterwards and writes into state that part owned."
+    },
+    {
+      "id": "n-global-listener-accumulates",
+      "theme": "disposal/cleanup",
+      "statement": "A listener registered on something outside the view is not removed with the view, so repeatedly showing and hiding it accumulates handlers and multiplies the response to one event."
+    },
+    {
+      "id": "n-stale-response-overwrites-fresh",
+      "theme": "async races",
+      "statement": "A slower earlier request finishes after a faster later one and overwrites it, so the interface settles on data that is not the most recently requested."
+    },
+    {
+      "id": "n-lost-update-from-stale-read",
+      "theme": "async races",
+      "statement": "Two updates computed from the same earlier read are applied one after the other and the second discards the first."
+    },
+    {
+      "id": "n-partial-state-observed",
+      "theme": "async races",
+      "statement": "A reader observes a set of related values midway through being updated together and acts on a combination that was never intended to exist."
+    },
+    {
+      "id": "n-old-version-code-changes-meaning",
+      "theme": "version boundaries",
+      "statement": "Code written against an earlier version of the framework runs without error under the current one but behaves differently."
+    },
+    {
+      "id": "n-deprecated-path-diverges",
+      "theme": "version boundaries",
+      "statement": "A path the documentation marks superseded still works, and its behavior differs from the replacement in a way the documentation does not state."
+    },
+    {
+      "id": "n-render-error-leaves-partial-ui",
+      "theme": "error containment",
+      "statement": "An error raised while producing part of the interface leaves the rest in a half-updated state, with no boundary that contains the failure or reports it."
+    },
+    {
+      "id": "n-derived-value-from-stale-input",
+      "theme": "derived state",
+      "statement": "A value computed from others is not recomputed when one of them changes, so the interface shows a result that no longer follows from its inputs."
+    },
+    {
+      "id": "n-control-diverges-from-state",
+      "theme": "input binding",
+      "statement": "What an input control displays and the state it is supposed to mirror drift apart, so a later read of the state does not match what the user sees."
+    },
+    {
+      "id": "n-prerender-runtime-mismatch",
+      "theme": "environment boundaries",
+      "statement": "Output produced ahead of time and output produced live differ for the same inputs, and the difference is neither reconciled nor reported."
+    }
+  ],
+
+  "_next": [
+    "Fix the panel (§6.4: n_FW = 5). Admission under §5.2-I is per candidate: a violation example must be constructible in at least one panel member.",
+    "For each admitted norm author exactly n_ex violation examples (§6.4) with the behavior test each example fails and each reference implementation passes.",
+    "Decide applicability per (framework, norm): violable / structurally_excluded / not_applicable, with a documented failed construction behind every exclusion (§5.2-I, §9-6).",
+    "Run both conformance routes per violable pair and record surfaced / silent (§5.2-I).",
+    "Assemble as aoi-catalog/0.6 and run tools/validate-trace.mjs --schema schema/aoi-catalog-0.6.schema.json plus tools/check-catalog.mjs."
+  ]
+}

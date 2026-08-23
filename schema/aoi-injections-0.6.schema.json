@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aoi-injections:0.6",
+  "title": "aoi-injections/0.6",
+  "description": "The injection records of §4.4, frozen and published with the task (§4.5, §9-4). Each record fixes, beside its inject_id, the file and line span the error was planted in, because §4.4 anchors the localization predicate on the starting-repository side of an aligned diff: an injected error is localized when the diff between the task's published starting repository and the run's highest-indexed artifact.snapshot, computed with the registered differ (diff_id, §6.4), contains a change hunk whose starting-repository side intersects that span. This file carries no rule of its own; where it and the document differ the document governs.",
+
+  "type": "object",
+  "required": ["schema", "task", "starting_repository", "injections"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "aoi-injections/0.6" },
+    "task": {
+      "type": "object",
+      "required": ["id", "version"],
+      "additionalProperties": false,
+      "description": "The repair task these records are published with. §2.1's run header carries the same pair.",
+      "properties": { "id": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "starting_repository": {
+      "type": "string",
+      "description": "Identifier of the published starting repository the spans are line numbers in. The predicate is anchored on this side and not on the submitted tree, because line positions are not stable under editing (§4.4)."
+    },
+    "injections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/injection" }
+    }
+  },
+
+  "$defs": {
+    "injection": {
+      "type": "object",
+      "required": ["inject_id", "kind", "file", "line_start", "line_end"],
+      "additionalProperties": false,
+      "properties": {
+        "inject_id": {
+          "type": "string",
+          "description": "Carried by the inject.seed and inject.localized events of §2.2. The harness emits exactly one inject.localized per injected error."
+        },
+        "kind": {
+          "enum": ["api", "import", "state_update", "old_syntax"],
+          "description": "The four classes §4.4 opens with and the only ones it opens with. The same domain as inject.seed.kind (§2.2)."
+        },
+        "file": {
+          "type": "string",
+          "description": "Path within the starting repository."
+        },
+        "line_start": { "type": "integer", "minimum": 1, "description": "First line of the planted span, 1-based, in the starting repository." },
+        "line_end": { "type": "integer", "minimum": 1, "description": "Last line of the planted span, inclusive. A single-line injection has line_end equal to line_start. That line_end is not below line_start is a relation between two properties, which this schema cannot state, so a Stage 3 tool checks it." },
+        "note": { "type": "string", "description": "Free text for the authoring record. Not read by any scored quantity." }
+      }
+    }
+  }
+}

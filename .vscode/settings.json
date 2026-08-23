@@ -1,0 +1,23 @@
+{
+  "//": "git already ignores node_modules, but .gitignore does not stop the editor from walking it. The two installs under catalog/examples hold about sixteen thousand files, and the file watcher, the search index and the TypeScript server each read them unless told not to. These settings are what actually stops that; .gitignore only decides what gets committed. Nothing here reformats anything — the record and the spec are compared line for line against git, so the editor is not given opinions about whitespace or line endings.",
+
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/dist/**": true,
+    "**/.vite/**": true,
+    "**/coverage/**": true
+  },
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/package-lock.json": true
+  },
+
+  "typescript.tsserver.watchOptions": {
+    "excludeDirectories": ["**/node_modules"]
+  }
+}

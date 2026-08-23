@@ -1,2 +1,49 @@
-.claude/settings.local.json
+# Installed dependencies.
+#
+# catalog/examples and catalog/examples/_v18 each carry a full install, and
+# between them that is about sixteen thousand files — the bulk of everything on
+# disk here. They are reproducible from the lockfiles, which ARE tracked,
+# because §3.6 asks for pinnable versions and a lockfile is how that is kept.
 node_modules/
+
+# Editor state that is one person's rather than the project's. The shared
+# .claude/settings.json is tracked; only the local override is not.
+.claude/settings.local.json
+
+# Build output. None of it exists yet, but the catalog gains a framework at a
+# time and each one brings its own: vite writes dist/, SvelteKit writes
+# .svelte-kit/, the Angular CLI writes .angular/ and dist/. Listing them now
+# means the first svelte or angular install does not arrive with a thousand
+# untracked files behind it.
+dist/
+build/
+out/
+.output/
+.vite/
+.svelte-kit/
+.angular/
+.next/
+.turbo/
+
+# Caches and incremental state.
+.cache/
+*.tsbuildinfo
+coverage/
+.nyc_output/
+
+# tools/measure-gates.mjs scaffolds a real project, installs it and builds it,
+# to answer §3.6's gates. It does that in the system temp directory and writes
+# only its JSON evidence back here — but if it is ever pointed at the repo, the
+# scaffolds land under this name and should not be committed.
+gate-scaffolds/
+
+# Logs and local environment.
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# Operating-system leavings.
+.DS_Store
+Thumbs.db

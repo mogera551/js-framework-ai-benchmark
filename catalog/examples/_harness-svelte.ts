@@ -30,3 +30,29 @@ export function type(input: HTMLInputElement, text: string) {
   input.value = text;
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
+
+/**
+ * Mount something whose props change. The props object comes from
+ * _props.svelte.ts so that Svelte tracks it, and setProps writes into it the
+ * way a parent would.
+ */
+export function mountWithProps<P extends Record<string, unknown>>(
+  component: Component<never>,
+  props: P,
+) {
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const instance = svelteMount(component as never, { target: host, props: props as never });
+  return {
+    host,
+    setProps: async (next: Partial<P>) => {
+      Object.assign(props, next);
+      await tick();
+      await new Promise<void>((r) => setTimeout(r, 0));
+    },
+    unmount: () => { svelteUnmount(instance); host.remove(); },
+    q: (sel: string) => host.querySelector(sel) as HTMLElement | null,
+    all: (sel: string) => [...host.querySelectorAll(sel)] as HTMLElement[],
+    settle: async () => { await tick(); await new Promise<void>((r) => setTimeout(r, 0)); },
+  };
+}

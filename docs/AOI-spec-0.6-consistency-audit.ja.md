@@ -44640,3 +44640,69 @@ L898 の太字をスタックで追うと、`calibrated for (**§5.3's past-n_co
 3. **規範候補14件の admission** —— 5FW の少なくとも1つで違反例が構成できるか。**構成は書くことなので、ここからは実際にコードを書く作業になる。**
 
 ---
+
+## 121. モデルの確定と、admission の開始 —— 違反例を実際に書く（2026-08-23）
+
+**モデルは §120.3 の推奨で確定した。** `claude-opus-5`（slice_model）と `claude-sonnet-5`。パネルファイルに根拠つきで書き込み、**未検証は g3 の5件だけになった**（課題待ち）。対象は仕様 HEAD = **efabbaa**。
+
+**本節から作業の性質が変わる。** §5.2-I の admission は「測定集合の少なくとも1つで違反例が**構成できる**か」であり、**構成は書くことであって判断ではない。** ここからはコードを書いて壊す。
+
+### 121.1 N_ex は14、admission は1で足りる
+
+**§6.4 の N_ex 行**: **14**。「one-sided 95% lower bound が sens_min を越える最小の数」で、sens_min = 0.8 のとき 13 では足りず 14 が値になる。**したがって完成したカタログは規範ごとに14件の違反例を持つ。**
+
+**admission はそれを要求しない。** §5.2-I が admission に課すのは「少なくとも1つで構成可能」であり、**どの候補が層(a)に入るかを先に決めてから14件を揃えるのが順序として安い。** 起草した14候補（§118.6）に対して、まず1件ずつ構成する。
+
+### 121.2 作業場
+
+**`catalog/examples/`** に vitest + happy-dom の作業場を作った。**規範ごと・フレームワークごとに、違反例・参照実装・挙動テストの3つを置く。**
+
+**挙動テストは §5.2-I の example-validity check をそのまま形にしたものである** —— **違反例がその挙動レベルの失敗を実際に生じさせ、参照実装が同じテストを通る**こと。**片側だけでは足りない**ので、各テストは2つの `it` を持ち、**参照が通ることと違反が落ちることの両方**を主張する。
+
+**途中で1つ直した。** React は `IS_REACT_ACT_ENVIRONMENT` が立っていないと `act()` が期待どおり flush しない。最初の走行はそれを立てずに通っていたので、**通ったこと自体が信用できなかった。** setup ファイルで立ててから測り直し、同じ結果を得た。
+
+### 121.3 admitted 3件
+
+| 規範 | テーマ | 構成した FW | 違反の作り方 | 挙動テストが読むもの |
+|---|---|---|---|---|
+| `n-list-row-state-follows-wrong-row` | list identity | react | 行の同一性を位置に置く | Apple の行に書いた文字が、並べ替え後に Cherry の行に付いている |
+| `n-subscription-outlives-view` | disposal/cleanup | react | 反復タイマーを止めない | 部品を取り除いた後もタイマーの仕事が進む |
+| `n-stale-response-overwrites-fresh` | async races | react | 追い越された要求が書き込むのを止めない | 後から尋ねた質問の答えが、先の遅い答えに上書きされる |
+
+**3件とも、違反例で挙動テストが落ち、参照実装で通る。** 計6テスト。
+
+**記録は `catalog/admission.json`** に置いた —— 候補ごとに status（admitted / untested）、構成したFW、違反例・参照・テストのパス、証拠。
+
+### 121.4 まだ untested の11件
+
+| テーマ | 残り |
+|---|---|
+| list identity | `n-list-row-interaction-lost` |
+| disposal/cleanup | `n-late-response-writes-to-gone-view`・`n-global-listener-accumulates` |
+| async races | `n-lost-update-from-stale-read`・`n-partial-state-observed` |
+| version boundaries | `n-old-version-code-changes-meaning`・`n-deprecated-path-diverges` |
+| その他 | `n-render-error-leaves-partial-ui`・`n-derived-value-from-stale-input`・`n-control-diverges-from-state`・`n-prerender-runtime-mismatch` |
+
+**このうち version boundaries の2件は、他と性格が違う。** 「古い版に対して書かれたコードが現行版で黙って意味を変える」を構成するには、**同じFWの2つの版を並べて走らせる必要がある。** 作業場は現在1版しか入れていないので、**版を2つ入れる形に広げてから構成する。**
+
+**`n-prerender-runtime-mismatch` も同様に、事前生成と実行時の両方を回す必要がある** —— react 単体では構成しにくく、SSR を持つメンバー（svelte・angular）の側で構成するほうが素直である。
+
+**残る7件は現在の作業場でそのまま構成できる見込みだが、見込みは admission ではない。** 書いて走らせるまで untested のままにしてある。
+
+### 121.5 検証
+
+| 対象 | 結果 |
+|---|---|
+| `catalog/examples` の挙動テスト | **6テスト・0失敗**（3規範 × 参照と違反） |
+| `tools/check-panel.mjs` | OK・`frozen: false`・**未検証は g3 の5件のみ**・モデル確定済み |
+| 4スイート（validator / catalog / injections / panel） | **58検査・0失敗** |
+
+**仕様は本節では編集していない。19式は全式が宣言どおり。** `node_modules/` は `.gitignore` に入れた。
+
+### 121.6 次
+
+1. **残り11件の admission。** 7件は現在の作業場で、2件は版を2つ入れてから、2件は SSR を持つメンバーで。
+2. **admitted になった規範について N_ex = 14 件の違反例を揃える。** 1件目が admission を通した時点で、残り13件は同じ形の反復になる。
+3. **適用可能性と分類** —— 5FW × admitted 規範。**ここで初めて structural exclusion の「失敗した構成の記録」が要る。**
+
+---

@@ -120,9 +120,13 @@
   },
   "models": {
     "n_model_required": 2,
-    "chosen": [],
-    "slice_model": null,
-    "_note": "§6.4's n_FW / n_model row also registers slice_model as a named member of the version's model set, carried by registry@v. Choosing the models is a separate decision from choosing the panel and is not made here."
+    "chosen": [
+      "claude-opus-5",
+      "claude-sonnet-5"
+    ],
+    "slice_model": "claude-opus-5",
+    "_note": "§6.4's n_FW / n_model row also registers slice_model as a named member of the version's model set, carried by registry@v. Choosing the models is a separate decision from choosing the panel and is not made here.",
+    "_ground": "§120.3: one frontier model and one a clear tier below, same tool-calling convention so the model axis is not confounded with a harness axis. slice_model is the stronger of the two because §13-2 says the model-sensitive quantities compress upward, so knots calibrated at the ceiling age in a predictable direction. Cost recorded: one lineage understates the between-model variance §7.4 reports; crossing lineages would report a wider spread but confound the model with its tool-calling convention."
   },
   "gates": {
     "_note": "§3.6, as set out in §118.2. Every entry starts unverified. 'verified' may only become true beside evidence that says what was run and what it returned.",

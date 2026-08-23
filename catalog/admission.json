@@ -1,0 +1,109 @@
+{
+  "_note": "§5.2-I admits a norm to the common core where a violation example is constructible in at least one framework of the measured set. Constructing one is writing code, so this file records what was written and what running it returned, not an opinion. A candidate is admitted only where its behavior test both fails on the violation and passes on the reference - the example-validity check of §5.2-I. The panel is catalog/panel.proposed.json; the examples are under catalog/examples and run with npm test there.",
+  "schema": "aoi-admission/0.6-draft",
+  "panel": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "candidates": [
+    {
+      "id": "n-list-row-state-follows-wrong-row",
+      "theme": "list identity",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation.tsx",
+      "reference": "catalog/examples/n-list-row-state-follows-wrong-row/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-list-row-interaction-lost",
+      "theme": "list identity",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-subscription-outlives-view",
+      "theme": "disposal/cleanup",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-subscription-outlives-view/react/violation.tsx",
+      "reference": "catalog/examples/n-subscription-outlives-view/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-late-response-writes-to-gone-view",
+      "theme": "disposal/cleanup",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-global-listener-accumulates",
+      "theme": "disposal/cleanup",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-stale-response-overwrites-fresh",
+      "theme": "async races",
+      "status": "admitted",
+      "constructed_in": "react",
+      "example": "catalog/examples/n-stale-response-overwrites-fresh/react/violation.tsx",
+      "reference": "catalog/examples/n-stale-response-overwrites-fresh/react/reference.tsx",
+      "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx",
+      "evidence": "vitest run: the behavior test fails on the violation and passes on the reference"
+    },
+    {
+      "id": "n-lost-update-from-stale-read",
+      "theme": "async races",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-partial-state-observed",
+      "theme": "async races",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-old-version-code-changes-meaning",
+      "theme": "version boundaries",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-deprecated-path-diverges",
+      "theme": "version boundaries",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-render-error-leaves-partial-ui",
+      "theme": "error containment",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-derived-value-from-stale-input",
+      "theme": "derived state",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-control-diverges-from-state",
+      "theme": "input binding",
+      "status": "untested",
+      "constructed_in": null
+    },
+    {
+      "id": "n-prerender-runtime-mismatch",
+      "theme": "environment boundaries",
+      "status": "untested",
+      "constructed_in": null
+    }
+  ]
+}

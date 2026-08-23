@@ -44706,3 +44706,75 @@ L898 の太字をスタックで追うと、`calibrated for (**§5.3's past-n_co
 3. **適用可能性と分類** —— 5FW × admitted 規範。**ここで初めて structural exclusion の「失敗した構成の記録」が要る。**
 
 ---
+
+## 122. admission を全数まで進める —— 13件が構成でき、1件は文が挙動レベルでなかった（2026-08-23）
+
+**§121 は3件を admitted にして11件を untested で残した。全数を処理した。** 対象は仕様 HEAD = **efabbaa**。
+
+**結果: 14候補のうち 13件が admitted、1件は「文のまま却下」。** 挙動テストは **27件**（現行版26＋旧版1）、すべて通る。
+
+### 122.1 admitted 13件
+
+**すべて react で構成した。** §5.2-I の admission は「測定集合の少なくとも1つ」を求めるだけなので、1つで足りる場所を1つで済ませた。
+
+| 規範 | 違反例が実際に起こしたこと |
+|---|---|
+| `n-list-row-state-follows-wrong-row` | 行の同一性を位置に置くと、Apple に書いた注記が並べ替え後 Cherry に付く |
+| `n-list-row-interaction-lost` | 鍵をリストごと作り直すと、焦点を持っていた行が捨てられる |
+| `n-subscription-outlives-view` | 止めない反復タイマーが、部品の除去後も仕事を続ける |
+| `n-late-response-writes-to-gone-view` | 除去後に届いた答えが、除去された部品の持ち枠に書き込む |
+| `n-global-listener-accumulates` | window に残した listener が、2度目の訪問で1つの事象に二重に応答する |
+| `n-stale-response-overwrites-fresh` | 先に尋ねた遅い答えが、後の答えの上に載る |
+| `n-lost-update-from-stale-read` | 1つの読みから2つ更新すると、カウンタが2ではなく1で止まる |
+| `n-partial-state-observed` | 読み手が `1:0` を見る —— 対が取るはずのなかった組み合わせ |
+| `n-render-error-leaves-partial-ui` | 収容されない描画中の例外がヘッダごと持ち去り、何も報告しない |
+| `n-derived-value-from-stale-input` | 2入力のうち1つしか告げられない memo が、50 になるべき所で 20 を出す |
+| `n-control-diverges-from-state` | 鏡になるはずの状態が動いた後も、欄は手で打った文字を保つ |
+| `n-prerender-runtime-mismatch` | 抑制された hydration 差分が、事前生成の文字を残したまま何も報告しない |
+| `n-old-version-code-changes-meaning` | 関数コンポーネントの `defaultProps` —— **React 18 は適用し、React 19 は黙って適用しない** |
+
+**最後の1件だけ、作業場を2つ使う。** 版境界の規範は**同じコードを2つの版で走らせて初めて主張になる**ので、`catalog/examples/_v18/` に React 18 の独立プロジェクトを置き、**同じ violation と reference ファイル**を読ませた。18 では両形が `Hello world` で一致し、19 では違反例だけ `Hello (nothing)` になる。**エラーは出ない。**
+
+**版を混ぜる罠を1つ踏んだ**: 外部ディレクトリのファイルは `react/jsx-runtime` を親の React 19 から解決してしまい、`react-dom` 18 と食い違って「Objects are not valid as a React child」で落ちた。**18 側の config で react を自分の node_modules へ alias して解消した。** 版境界を測る作業場は、版が漏れないことを自分で担保しなければならない。
+
+### 122.2 却下1件 —— `n-deprecated-path-diverges`
+
+**構成しなかった。実験を1つ増やしても答えが変わらないからである。**
+
+起草した文はこうだった:
+
+> **A path the documentation marks superseded still works, and its behavior differs from the replacement in a way the documentation does not state.**
+
+**この文は2つの主張を*文書*について立てている** —— 「文書が supersede と記している」ことと「文書がその差を述べていない」こと。**§5.2-I は core norm を挙動レベル、すなわち利用者に見える失敗として定義せよと要求する。** 挙動テストは文書について何も決められないので、**この候補は §5.2-I が求める形での admission に掛からない。**
+
+**untested ではなく「文のまま却下」と記録した。** 未検査は「まだ測っていない」を意味するが、これは**測っても決まらない**からである。
+
+**挙動レベルに書き直す道はある** —— 文書への言及を落として差だけを残す（「framework が互換だと示す2つの経路が、同じ入力に対して違う結果を出す」など）。**ただし書き直しはカタログが何を測るのかを変える判断であり、ここではしない。**
+
+### 122.3 admission の副産物 —— react の性質が3つ見えた
+
+**admission は「どこかで構成できるか」しか問わないが、構成の過程で現行版の挙動が測れてしまう。** 分類（surfaced / silent）とは別物なので混同しないよう書いておく。
+
+- **React 19 は関数コンポーネントの `defaultProps` を黙って無視する。** 警告も例外も出ない。これは版境界の違反例の土台になった。
+- **収容されない描画中の例外は、根ごと外す。** ヘッダは消え、`onUncaughtError` を空にすればアプリには何も届かない。
+- **hydration の差分は非同期に報告される。** 同期的に読むと0件に見え、**最初のテストはそれで誤った数を読んでいた。** `await act` で flush してから読む形に直した。
+
+### 122.4 検証
+
+| 対象 | 結果 |
+|---|---|
+| `catalog/examples`（現行版） | **13ファイル・26テスト・0失敗** |
+| `catalog/examples/_v18`（React 18） | **1ファイル・1テスト・0失敗** |
+| 4ツールスイート | **58検査・0失敗** |
+
+**記録は `catalog/admission.json`** —— 候補ごとに status・構成したFW・違反例と参照とテストのパス・**観測されたこと**・証拠。却下1件は理由と書き直し案を持つ。
+
+**仕様は本節では編集していない。19式は全式が宣言どおり。**
+
+### 122.5 次
+
+1. **admitted 13件について N_ex = 14 件の違反例を揃える。** 1件目が admission を通したので、残り13件は同じ形の反復になる。**これは分量の作業で、判断は要らない。**
+2. **適用可能性と分類** —— 5FW × 13規範 = 65対。**ここで初めて他の4FWに触る。** 構造的除外には「失敗した構成の記録」が要る（§5.2-I・§9-6）。
+3. **`n-deprecated-path-diverges` を書き直すかどうか** —— カタログが何を測るのかの判断。
+
+---

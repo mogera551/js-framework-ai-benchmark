@@ -1,0 +1,26 @@
+// REFERENCE implementation. A boundary contains the failure and reports it, and
+// the rest of the interface is left standing.
+import { Component, type ReactNode } from 'react';
+
+export function Boom(): JSX.Element {
+  throw new Error('while producing this part');
+}
+
+class Boundary extends Component<
+  { report: (e: unknown) => void; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(e: unknown) { this.props.report(e); }
+  render() { return this.state.failed ? <span data-failed>unavailable</span> : this.props.children; }
+}
+
+export function Page({ report }: { report: (e: unknown) => void }) {
+  return (
+    <div>
+      <header data-header>still here</header>
+      <Boundary report={report}><Boom /></Boundary>
+    </div>
+  );
+}

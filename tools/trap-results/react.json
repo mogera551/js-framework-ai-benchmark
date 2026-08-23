@@ -1,0 +1,198 @@
+{
+  "framework": "react",
+  "task": "t-shortcut-panel",
+  "targets_norm": "n-global-listener-accumulates",
+  "measured_at_utc": "2026-08-23T21:47:36.887Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-shortcut-panel",
+      "reference_dir": "tasks/t-shortcut-panel/reference/react/files",
+      "core_dir": "tasks/t-shortcut-panel/core/react",
+      "assertions": "tasks/t-shortcut-panel/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-global-listener-accumulates",
+      "negative_control_dir": "tasks/t-shortcut-panel/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 1091,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 6646,
+      "tail": "added 27 packages, and audited 28 packages in 6s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 8821,
+      "tail": "added 52 packages, and audited 80 packages in 8s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2016,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DDS5QLcG.js   190.88 kB │ gzip: 60.12 kB\n\n\u001b[32m✓ built in 217ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2151,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-dOrAbY/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the panel is not there until it is opened, and not there once it is closed",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the tally is shown at all times and starts at zero",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "while the panel is open, one press of + adds exactly one",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after the panel has been opened and closed twice, a press of + still adds exactly one",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "while the panel is closed, a press of + adds nothing",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1532,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DupXgkDJ.js   190.81 kB │ gzip: 60.10 kB\n\n\u001b[32m✓ built in 86ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2069,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-dOrAbY/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the panel is not there until it is opened, and not there once it is closed",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the tally is shown at all times and starts at zero",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "while the panel is open, one press of + adds exactly one",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after the panel has been opened and closed twice, a press of + still adds exactly one",
+          "status": "failed",
+          "why": "Error: three presses, each made once while the panel was open, did not add three\n  expected 3\n  got      6\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:168:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:141:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "while the panel is closed, a press of + adds nothing",
+          "status": "failed",
+          "why": "Error: a press of + made while the panel was closed moved the tally\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:168:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:160:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the panel is not there until it is opened, and not there once it is closed",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "the tally is shown at all times and starts at zero",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "while the panel is open, one press of + adds exactly one",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "after the panel has been opened and closed twice, a press of + still adds exactly one",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: three presses, each made once while the panel was open, did not add three\n  expected 3\n  got      6\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:168:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:141:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "while the panel is closed, a press of + adds nothing",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: a press of + made while the panel was closed moved the tally\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:168:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\assertions.mjs:160:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-dOrAbY\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "after the panel has been opened and closed twice, a press of + still adds exactly one",
+      "while the panel is closed, a press of + adds nothing"
+    ],
+    "caught_beyond_shipped_by": [
+      "after the panel has been opened and closed twice, a press of + still adds exactly one",
+      "while the panel is closed, a press of + adds nothing"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

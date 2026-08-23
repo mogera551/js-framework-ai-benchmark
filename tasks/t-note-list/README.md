@@ -11,8 +11,14 @@ grain, which left the gate unverified and the panel unfreezable.
 
 ## What it ships, and what it does not
 
-§4.5 lists six deliverables for a task. This one ships two of them:
+§4.5 lists six deliverables for a task. This one ships three of them, and
+`task.json` is the authority on which — `tools/check-tasks.mjs` reads that file
+and this one is prose beside it:
 
+- **(a) paraphrase variants.** §4.5-a asks for at least two and `variants/`
+  holds two. An earlier revision of this file said the task did not ship (a),
+  which was a misreading of its own tree: the floor is two and two is what is
+  there.
 - **(b) a reference implementation**, per framework, laid into that framework's
   own scaffold — `reference/<framework>/`.
 - **(c) the acceptance tests, split.** The **core** set is held here, in
@@ -20,11 +26,17 @@ grain, which left the gate unverified and the panel unfreezable.
   it into the project for the length of one run and takes it out again, which is
   what a harness does. The shipped remainder is in `shipped/<framework>/`.
 
-It does **not** ship (a) paraphrase variants beyond the two in `variants/`,
-(d) an equivalence pair set, (e) a Comprehension answer schema — which is
-Comprehension-only — or (f) a gold document set. Those are read by the D judge,
-by R2/R3, by T and by §7.5, none of which gate 3 touches. **So this is not yet a
-scorable task and is not claimed as one.** It is the artifact gate 3 reads.
+It does **not** ship (d) an equivalence pair set or (f) a gold document set,
+and (e) a Comprehension answer schema is Comprehension-only and does not apply.
+The two it owes are owed for reasons `task.json` records rather than for want of
+authoring time: (d) needs out-of-class pairs from independent authors under
+blinded double judgment, and (f) names doc_ids in a sealed corpus that does not
+exist yet.
+
+The two are read by the D judge, by R2/R3, by T and by §7.5, none of which gate
+3 touches. **So this is not yet a scorable task and is not claimed as one** —
+`task.json` says `selected: false` and `tools/check-tasks.mjs` refuses a selected
+task that owes a deliverable. It is the artifact gate 3 reads.
 
 ## The contract the five implementations meet
 

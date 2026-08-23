@@ -1,0 +1,47 @@
+{
+  "id": "t-note-list",
+  "type": "Generation",
+  "level": "L1",
+  "selected": false,
+  "_selected_why": "§4.5 makes (f) a deliverable of every task and the sealed corpus it names does not exist at this stage, so nothing here is gradable on R2, R3 or T. Authored and usable — §3.6's gate 3 is run against it — but not in the measurement.",
+  "authored_for": "§3.6's gate 3, which verifies at freeze time that removing the documentation leaves a tree that still builds AND still passes a task's core acceptance set. Until this existed there was nothing to run the second half against.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel, laid into that framework's own scaffold by measure-gates.mjs before the file walk.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "The core set is held outside the working tree and copied in for the length of one run; the shipped remainder is in the repository. Four assertions, which clears n_core_min. The core set is ONE file for all five frameworks, which is the strongest form of §4.5-c's fourth constraint rather than a convenience.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/"
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5-d's out-of-class pairs are 'idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment'. Independent authorship and a blinded double judgment are not things this repository can produce by itself, and authoring both sides of a pair and then judging them would be the instrument grading its own reading. The in-class half is authorable; shipping half a set would fail §4.5-d's exact counts, so neither half is shipped and the whole is recorded as owed."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Generation task."
+    },
+    "f": {
+      "state": "outstanding",
+      "why": "§4.5-f is a set of doc_ids in the sealed corpus together with the version_tag that counts as current. The sealed corpus is a Stage 3 artifact and does not exist, so there are no doc_ids to name. Fabricating identifiers for documents nobody has sealed would give R2 a recall denominator with nothing behind it."
+    }
+  },
+  "core_assertions": [
+    "rows render in order, with the labels the list gives",
+    "a note typed into a row reads back from that row",
+    "a note follows its item across a reorder",
+    "removing a row leaves the other rows' notes alone"
+  ],
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.json",
+    "result": "g1-g4 verified for all five frameworks; recorded in catalog/panel.proposed.json and tools/gate-results/"
+  }
+}

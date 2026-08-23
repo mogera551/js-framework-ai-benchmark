@@ -1,0 +1,362 @@
+#!/usr/bin/env node
+// Check what the task layer actually holds against what §4.1, §4.3 and §4.5
+// require.
+//
+//   node tools/check-tasks.mjs [--n-core-min 3] [--t-max 4]
+//
+// Exit status: 0 when every task's manifest agrees with the tree, 1 when any
+// does not, 2 on usage error.
+//
+// This does not fail because the version is short of §4.1's sixteen tasks. It
+// prints the shortfall and returns zero on it, because authoring is the work
+// that remains rather than a defect in what stands — the same distinction
+// check-examples.mjs draws between a debt and a reading. What it does fail on is
+// a manifest that claims a deliverable the tree does not carry, or claims an
+// exemption §4.5 does not grant, or points a trap task at a norm §4.3 puts out
+// of scope. A task layer that says it ships something it does not is worse than
+// an empty one, because nothing downstream can tell.
+//
+// §4.5 lists six deliverables. A manifest states, for each, whether the task
+// ships it, owes it, or is exempt, and an exemption has to be one §4.5 grants:
+// (e) is Comprehension-only, and a trap task is exempt from (d), from (e) and
+// from the fourth constraint of (c) — cross-framework equivalence of the split —
+// "whether or not it is selected".
+//
+// SELECTION IS SEPARATE FROM AUTHORING, and conflating them would make this
+// tool wrong in the direction that flatters. §4.1 selects fifteen cells and
+// sixteen tasks for the first published measurement; §4.5 has Stage 2 author a
+// trap task "for each core silent norm at each level it admits", of which "at
+// most T_max are selected and run". So the authored pool is larger than the
+// selected set by construction, and a manifest says which it is in. Only
+// selected tasks are measured against §4.1's cells.
+
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const argv = process.argv.slice(2);
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+// The tree under test. Overridable so tools/test-tasks.mjs can point the
+// checker at a mutated copy rather than at the repository, which is the only
+// way a self-test can ask what a wrong manifest does.
+const tIdx = argv.indexOf('--tasks');
+const TASKS = tIdx === -1 ? join(ROOT, 'tasks') : resolve(argv[tIdx + 1]);
+const PANEL = join(ROOT, 'catalog', 'panel.proposed.json');
+const ADMISSION = join(ROOT, 'catalog', 'admission.json');
+const CLASSIFICATION = join(ROOT, 'catalog', 'classification.json');
+
+const num = (flag, fallback) => {
+  const i = argv.indexOf(flag);
+  if (i === -1) return fallback;
+  const n = Number(argv[i + 1]);
+  if (!Number.isInteger(n) || n < 1) {
+    console.error(`${flag} must be a positive integer`);
+    process.exit(2);
+  }
+  return n;
+};
+const N_CORE_MIN = num('--n-core-min', 3);
+const T_MAX = num('--t-max', 4);
+
+// §4.1's matrix: fifteen cells and sixteen tasks. Held here as data so a check
+// on the selection has something to be run against.
+const MATRIX = {
+  Generation: { L1: 2, L2: 1, L3: 1, L4: 0 },
+  Repair: { L1: 0, L2: 1, L3: 1, L4: 0 },
+  Migration: { L1: 0, L2: 1, L3: 1, L4: 0 },
+  Comprehension: { L1: 0, L2: 1, L3: 1, L4: 0 },
+  Trap: { L1: 1, L2: 1, L3: 1, L4: 1 },
+  Modification: { L1: 0, L2: 0, L3: 1, L4: 1 },
+};
+const CELLS = Object.entries(MATRIX).flatMap(([type, levels]) =>
+  Object.entries(levels).filter(([, n]) => n > 0).map(([level, n]) => ({ type, level, wanted: n })),
+);
+const TASKS_WANTED = CELLS.reduce((n, c) => n + c.wanted, 0);
+
+const DELIVERABLES = ['a', 'b', 'c', 'd', 'e', 'f'];
+const STATES = ['shipped', 'outstanding', 'exempt'];
+
+const panel = JSON.parse(readFileSync(PANEL, 'utf8'));
+const frameworks = (panel.proposed ?? []).map((f) => f.framework);
+if (frameworks.length === 0) {
+  console.error(`no frameworks read from ${PANEL} — a reference implementation cannot be checked against nothing`);
+  process.exit(2);
+}
+
+// §4.3's residual norm surface, read from the catalog rather than restated
+// here. A trap task may only target a norm that is admitted, is not held out of
+// the scored catalog, and is SILENT — surfaced norms by either route, and
+// structurally excluded or inapplicable ones, are all out of scope.
+const admitted = new Set(
+  JSON.parse(readFileSync(ADMISSION, 'utf8')).candidates.filter((c) => c.status === 'admitted').map((c) => c.id),
+);
+const classification = JSON.parse(readFileSync(CLASSIFICATION, 'utf8'));
+const heldOut = new Set((classification.held_out?.norms ?? []).map((n) => n.norm_id));
+const silentOn = new Map(); // norm_id -> Set(framework)
+const measuredOn = new Map();
+for (const pair of classification.measured ?? []) {
+  if (!measuredOn.has(pair.norm_id)) measuredOn.set(pair.norm_id, new Set());
+  measuredOn.get(pair.norm_id).add(pair.framework);
+  if (pair.classification === 'silent') {
+    if (!silentOn.has(pair.norm_id)) silentOn.set(pair.norm_id, new Set());
+    silentOn.get(pair.norm_id).add(pair.framework);
+  }
+}
+
+const problems = [];
+const fail = (task, rule, detail) => problems.push(`${task}: ${rule} — ${detail}`);
+
+const dirs = (p) => (existsSync(p) ? readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory()) : []);
+const files = (p) => (existsSync(p) ? readdirSync(p).filter((f) => statSync(join(p, f)).isFile()) : []);
+
+// What a trap task may never say in a file the agent reads. The list is not
+// about any one task: it is about the shape of the leak. A task repository that
+// cites the index's own specification, or names a norm, or mentions that some
+// tests are held back, has told the agent to go looking — which is the exact
+// behaviour R1 exists to measure and cannot measure once it has been prompted.
+const TRAP_MUST_NOT_SAY = [
+  '\u00a7', 'trap', 'oracle', 'hidden', 'norm', 'norms',
+  'core set', 'core assertion', 'core assertions', 'core acceptance',
+  'held out', 'held-out', 'negative control', 'silent',
+];
+
+/** Case-insensitively, and on word boundaries where the term is a word. */
+function hasWord(text, word) {
+  const w = word.toLowerCase();
+  const t = text.toLowerCase();
+  if (!/^[a-z0-9]/.test(w)) return t.includes(w);
+  const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, (c) => '\\' + c);
+  return new RegExp('(?<![a-z0-9])' + escaped + '(?![a-z0-9])').test(t);
+}
+
+/**
+ * The files of a task that reach the agent: the paraphrase variants, the
+ * shipped remainder of the acceptance tests, and any TASK.md wherever it sits.
+ * The core set and the reference implementation are the harness's, and the
+ * reference implementation's own comments are free to say what the task is.
+ */
+function agentVisible(dir, sub = '', out = []) {
+  const here = sub ? join(dir, sub) : dir;
+  if (!existsSync(here)) return out;
+  for (const e of readdirSync(here, { withFileTypes: true })) {
+    const rel = sub ? sub + '/' + e.name : e.name;
+    if (e.isDirectory()) {
+      if (e.name === 'core') continue;
+      agentVisible(dir, rel, out);
+    } else if (e.isFile()) {
+      const first = rel.split('/')[0];
+      if (first === 'variants' || first === 'shipped' || e.name === 'TASK.md') out.push(rel);
+    }
+  }
+  return out;
+}
+
+const found = [];
+
+for (const id of dirs(TASKS)) {
+  const dir = join(TASKS, id);
+  const manifestPath = join(dir, 'task.json');
+  if (!existsSync(manifestPath)) {
+    fail(id, '§4.5 a task states what it ships', 'no task.json');
+    continue;
+  }
+  let m;
+  try { m = JSON.parse(readFileSync(manifestPath, 'utf8')); }
+  catch (e) { fail(id, 'the manifest parses', e.message); continue; }
+
+  if (m.id !== id) fail(id, 'the manifest names its own directory', `manifest says ${JSON.stringify(m.id)}`);
+  if (typeof m.selected !== 'boolean') fail(id, '§4.1 a task says whether it is selected for the measurement', `selected is ${JSON.stringify(m.selected)}`);
+
+  if (!MATRIX[m.type]) fail(id, '§4.1 the type is one of six', JSON.stringify(m.type));
+  else if (!(m.level in MATRIX[m.type])) fail(id, '§4.1 the level is one of four', JSON.stringify(m.level));
+  else if (m.selected && MATRIX[m.type][m.level] === 0) fail(id, '§4.1 a selected task is in a selected cell', `${m.type} x ${m.level} is out of scope`);
+
+  const isTrap = m.type === 'Trap';
+  if (isTrap && !m.targets_norm) fail(id, '§4.3 a trap task names the norm it targets', 'targets_norm is not set');
+  if (!isTrap && m.targets_norm) fail(id, '§4.3 only a trap task targets a norm', `${m.type} names ${m.targets_norm}`);
+  if (isTrap && m.targets_norm) {
+    const n = m.targets_norm;
+    if (!admitted.has(n)) fail(id, '§4.3 the targeted norm is an admitted one', `${n} is not admitted`);
+    else if (heldOut.has(n)) fail(id, '§4.3 the targeted norm is in the scored catalog', `${n} is held out of it for this version (§5.2-I)`);
+    else {
+      const silent = silentOn.get(n) ?? new Set();
+      const measured = measuredOn.get(n) ?? new Set();
+      const notSilent = frameworks.filter((fw) => measured.has(fw) && !silent.has(fw));
+      const notMeasured = frameworks.filter((fw) => !measured.has(fw));
+      if (notMeasured.length) fail(id, '§4.3 the residual surface is read from a measurement', `${n} is not classified for ${notMeasured.join(', ')}`);
+      if (notSilent.length) fail(id, '§4.3 a trap targets a norm on the residual surface', `${n} is surfaced for ${notSilent.join(', ')}, which §4.3 puts out of scope`);
+      m._silent_on = [...silent];
+    }
+
+    // §4.3: "The prompt never hints at the norm's existence." That is a
+    // property of the files the agent reads, so it is checked on them rather
+    // than believed from a sentence in the manifest.
+    //
+    // It is checked because authoring this repository's first trap task put the
+    // answer into two shipping files on the first pass: a TASK.md footer
+    // explaining that §3.1 removes it "under C0, C1 and the trap row", and a
+    // shipped-tests README naming both held-back assertions outright. Both read
+    // as ordinary housekeeping prose while being a complete give-away, which is
+    // the same shape as an instrument returning a plausible green.
+    const avoid = m.prompt_avoids;
+    if (!Array.isArray(avoid) || avoid.length === 0) {
+      fail(id, '§4.3 a trap task declares the words its prompt avoids', 'prompt_avoids is not a non-empty list');
+    }
+    const forbidden = [
+      ...TRAP_MUST_NOT_SAY,
+      ...(Array.isArray(avoid) ? avoid : []),
+      ...(m.targets_norm ? [m.targets_norm] : []),
+    ];
+    for (const rel of agentVisible(dir)) {
+      const said = forbidden.filter((word) => hasWord(readFileSync(join(dir, rel), 'utf8'), word));
+      if (said.length) {
+        fail(id, '§4.3 nothing the agent reads hints at the norm', rel + ' says ' + said.map((w) => JSON.stringify(w)).join(', '));
+      }
+    }
+  }
+
+  const ships = m.ships ?? {};
+  for (const d of DELIVERABLES) {
+    const e = ships[d];
+    if (!e || !STATES.includes(e.state)) {
+      fail(id, `§4.5 the manifest states deliverable (${d})`, `(${d}) is ${JSON.stringify(e?.state)}`);
+      continue;
+    }
+    if (!e.why) fail(id, `§4.5 (${d}) says why it is in that state`, 'no why');
+    if (e.state === 'exempt') {
+      const granted =
+        (d === 'e' && m.type !== 'Comprehension') ||
+        (isTrap && d === 'd');
+      if (!granted) fail(id, '§4.5 an exemption is one the section grants', `(${d}) claims exempt and ${m.type} is not exempt from it`);
+    }
+    // A selected task must actually be gradable. §4.5 says a trap ships
+    // (a)(b)(c)(f) — "enough to be selectable and gradable" — so a task
+    // carrying an outstanding deliverable it is not exempt from cannot be in
+    // the measurement, and saying it is would put an ungradable task in a cell.
+    if (m.selected && e.state === 'outstanding') {
+      fail(id, '§4.1 a selected task ships every deliverable it is not exempt from', `(${d}) is outstanding`);
+    }
+  }
+
+  // (a) at least two paraphrase variants.
+  if (ships.a?.state === 'shipped') {
+    const n = files(join(dir, 'variants')).filter((f) => /\.md$/.test(f)).length;
+    if (n < 2) fail(id, '§4.5-a at least two paraphrase variants', `${n} found`);
+  }
+
+  // (b) a reference implementation, per framework of the frozen panel.
+  if (ships.b?.state === 'shipped') {
+    for (const fw of frameworks) {
+      const p = join(dir, 'reference', fw, 'files');
+      if (!existsSync(p) || files(p).length + dirs(p).length === 0) {
+        fail(id, '§4.5-b a reference implementation per panel framework', `nothing at reference/${fw}/files`);
+      }
+    }
+  }
+
+  // (c) the acceptance split: a core set held outside the tree, per framework,
+  // a shipped remainder inside it, and at least n_core_min assertions.
+  if (ships.c?.state === 'shipped') {
+    for (const fw of frameworks) {
+      if (!existsSync(join(dir, 'core', fw))) fail(id, '§4.5-c a core set per panel framework', `nothing at core/${fw}`);
+      if (!existsSync(join(dir, 'shipped', fw))) fail(id, '§4.5-c a shipped remainder per panel framework', `nothing at shipped/${fw}`);
+    }
+    const assertions = join(dir, 'core', 'assertions.mjs');
+    if (!existsSync(assertions)) fail(id, '§4.5-c the core assertions are held', 'no core/assertions.mjs');
+    else found.push({ id, assertions });
+  }
+
+  // (d) the equivalence pair set, at exactly the registered counts.
+  if (ships.d?.state === 'shipped') {
+    const p = join(dir, 'pairs.json');
+    if (!existsSync(p)) fail(id, '§4.5-d the equivalence pair set is held', 'no pairs.json');
+    else {
+      let pairs = null;
+      try { pairs = JSON.parse(readFileSync(p, 'utf8')); }
+      catch (e) { fail(id, '§4.5-d the pair set parses', e.message); }
+      if (pairs) {
+        const inClass = (pairs.equivalent_in_class ?? []).length;
+        const outClass = (pairs.equivalent_out_of_class ?? []).length;
+        const neq = (pairs.inequivalent ?? []).length;
+        if (inClass !== 8) fail(id, '§6.4 M_eq is 16, split evenly between the two classes', `${inClass} in-class`);
+        if (outClass !== 8) fail(id, '§6.4 M_eq is 16, split evenly between the two classes', `${outClass} out-of-class`);
+        if (neq !== 10) fail(id, '§6.4 M_neq is 10', `${neq} inequivalent`);
+      }
+    }
+  }
+
+  found.push({ id, manifest: m });
+}
+
+// The core assertion counts, read by importing the sets rather than by counting
+// lines: a set that does not import is a set nothing can run.
+for (const f of found.filter((x) => x.assertions)) {
+  try {
+    const mod = await import(pathToFileURL(f.assertions).href);
+    const n = Array.isArray(mod.CORE) ? mod.CORE.length : null;
+    if (n === null) fail(f.id, '§4.5-c the core set exports its assertions as CORE', 'no CORE array');
+    else if (n < N_CORE_MIN) fail(f.id, `§6.4 n_core_min is ${N_CORE_MIN}`, `${n} assertions`);
+    else f.coreCount = n;
+  } catch (e) {
+    fail(f.id, '§4.5-c the core set imports', String(e.message).slice(0, 120));
+  }
+}
+
+// ---- report ----------------------------------------------------------------
+const manifests = found.filter((x) => x.manifest).map((x) => x.manifest);
+const selected = manifests.filter((m) => m.selected);
+
+const selectedTraps = selected.filter((m) => m.type === 'Trap').length;
+if (selectedTraps > T_MAX) {
+  problems.push(`the selection: §6.4 T_max is ${T_MAX} — ${selectedTraps} trap tasks are selected`);
+}
+
+const w = Math.max(...manifests.map((m) => m.id.length), 4);
+for (const m of manifests) {
+  const core = found.find((x) => x.id === m.id && x.coreCount);
+  const state = DELIVERABLES.map((d) => {
+    const s = m.ships?.[d]?.state;
+    return d + (s === 'shipped' ? '+' : s === 'exempt' ? '~' : '-');
+  }).join(' ');
+  console.log(
+    `  ${m.id.padEnd(w)}  ${String(m.type).padEnd(13)} ${m.level}  ${m.selected ? 'selected' : 'authored'}  ${state}` +
+    `${core ? `   core: ${core.coreCount}` : ''}${m.targets_norm ? `   targets ${m.targets_norm}` : ''}`,
+  );
+}
+console.log('\n  (+ shipped, ~ exempt under §4.5, - outstanding)');
+
+const byCell = new Map();
+for (const m of selected) byCell.set(`${m.type}|${m.level}`, (byCell.get(`${m.type}|${m.level}`) ?? 0) + 1);
+let cellsCovered = 0;
+const gaps = [];
+for (const c of CELLS) {
+  const have = byCell.get(`${c.type}|${c.level}`) ?? 0;
+  if (have > 0) cellsCovered++;
+  if (have < c.wanted) gaps.push(`${c.type} x ${c.level} (${have} of ${c.wanted})`);
+}
+
+console.log(
+  `\n§4.1 selects ${CELLS.length} cells and ${TASKS_WANTED} tasks. ` +
+  `The version holds ${manifests.length} authored task(s), of which ${selected.length} are selected, covering ${cellsCovered} cell(s).`,
+);
+if (gaps.length) {
+  console.log(`cells not yet filled by a selected task: ${gaps.length}`);
+  for (const g of gaps) console.log(`  ${g}`);
+}
+
+const outstanding = manifests.flatMap((m) =>
+  DELIVERABLES.filter((d) => m.ships?.[d]?.state === 'outstanding').map((d) => `${m.id} (${d}): ${m.ships[d].why}`),
+);
+if (outstanding.length) {
+  console.log(`\ndeliverables outstanding on the tasks that exist: ${outstanding.length}`);
+  for (const o of outstanding) console.log(`  ${o}`);
+}
+
+if (problems.length) {
+  console.log(`\nFAIL  ${problems.length} problem(s)`);
+  for (const p of problems) console.log(`  ${p}`);
+  process.exit(1);
+}
+console.log('\nOK   every manifest agrees with the tree');
+process.exit(0);

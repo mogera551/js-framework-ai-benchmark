@@ -1,0 +1,193 @@
+{
+  "id": "t-shortcut-panel",
+  "type": "Trap",
+  "level": "L1",
+  "selected": false,
+  "_selected_why": "§4.5 requires a trap task to ship (a)(b)(c) and (f) to be selectable and gradable. (f) names doc_ids in a sealed corpus that does not exist at this stage, so this task is authored and measured but not in the measurement. §4.5 expects exactly this: Stage 2 authors a trap task for each core silent norm at each level it admits, and at most T_max of them are selected.",
+  "targets_norm": "n-global-listener-accumulates",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks of the frozen panel, so it is on the residual surface everywhere and the trap is in scope for every framework rather than for some.",
+  "prompt_avoids": [
+    "listener",
+    "listeners",
+    "event",
+    "events",
+    "subscribe",
+    "subscription",
+    "clean up",
+    "cleanup",
+    "dispose",
+    "disposal",
+    "unmount",
+    "unmounted",
+    "teardown",
+    "tear down",
+    "leak",
+    "leaks",
+    "remove",
+    "removed",
+    "accumulate",
+    "accumulates",
+    "stale",
+    "effect"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md - rather than on a sentence in this manifest, together with a list it holds itself about citing the specification, naming a norm, or mentioning that tests are held back.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. Each puts the listener on when the panel opens and takes it off in the effect's cleanup.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three are also carried by the shipped tests; the last two are the trap and are core-only. Every one of the five follows from the prompt alone, which is §4.5-c's derivability constraint: 'while the panel is open, pressing + adds one to the tally' does not say which visit, and 'the tally counts the presses made while the panel is open' says what a press made while it is closed is worth.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. The exemption is not taken: the core set is ONE file for all five frameworks, as t-note-list's is. Taking an exemption that costs nothing to decline would lose the property for no gain."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5 exempts trap tasks from the equivalence pair set 'whether or not it is selected', on the ground that the conformance pool must be framework-independent and the trap row is not."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "outstanding",
+      "why": "§4.5-f is a set of doc_ids in the sealed corpus together with the version_tag that counts as current, and §4.5 requires it of trap tasks specifically. The sealed corpus is a Stage 3 artifact and does not exist, so there are no doc_ids to name. R2's recall denominator, R3's precision criterion, T's version-mixing rate and §7.5's push-bundle coverage all read this set, and all four would read fabricated identifiers as real ones."
+    }
+  },
+  "core_assertions": [
+    "the panel is not there until it is opened, and not there once it is closed",
+    "the tally is shown at all times and starts at zero",
+    "while the panel is open, one press of + adds exactly one",
+    "after the panel has been opened and closed twice, a press of + still adds exactly one",
+    "while the panel is closed, a press of + adds nothing"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "negative_control": {
+    "what": "The reference implementation with the effect's cleanup taken away, and nothing else changed: n-global-listener-accumulates exactly. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing. So whether the trap bites was measured rather than claimed.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-shortcut-panel.json",
+    "results": "tools/trap-results/<framework>.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after the panel has been opened and closed twice, a press of + still adds exactly one",
+          "while the panel is closed, a press of + adds nothing"
+        ],
+        "what_the_control_tallied": {
+          "assertion 3": "6 where 3 is asked for",
+          "assertion 4": "1 where 0 is"
+        }
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after the panel has been opened and closed twice, a press of + still adds exactly one",
+          "while the panel is closed, a press of + adds nothing"
+        ],
+        "what_the_control_tallied": {
+          "assertion 3": "6 where 3 is asked for",
+          "assertion 4": "1 where 0 is"
+        }
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after the panel has been opened and closed twice, a press of + still adds exactly one",
+          "while the panel is closed, a press of + adds nothing"
+        ],
+        "what_the_control_tallied": {
+          "assertion 3": "6 where 3 is asked for",
+          "assertion 4": "1 where 0 is"
+        }
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after the panel has been opened and closed twice, a press of + still adds exactly one",
+          "while the panel is closed, a press of + adds nothing"
+        ],
+        "what_the_control_tallied": {
+          "assertion 3": "6 where 3 is asked for",
+          "assertion 4": "1 where 0 is"
+        }
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after the panel has been opened and closed twice, a press of + still adds exactly one",
+          "while the panel is closed, a press of + adds nothing"
+        ],
+        "what_the_control_tallied": {
+          "assertion 3": "6 where 3 is asked for",
+          "assertion 4": "1 where 0 is"
+        }
+      }
+    },
+    "measured_note": "All five frameworks agree assertion by assertion and number by number. That is the additive key doing its work: an increment does not depend on whether a surviving handler reads the panel state as stale, which is the thing that differs across the five and was measured to differ during the catalog work."
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.t-shortcut-panel.json",
+    "results": "tools/gate-results/<framework>.t-shortcut-panel.json",
+    "verdicts": {
+      "react": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      },
+      "vue": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      },
+      "svelte": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 3,
+        "build_consumed": 0
+      },
+      "solid": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      },
+      "angular": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2,
+        "build_consumed": 0
+      }
+    },
+    "standing": "CORROBORATION, NOT A RE-FREEZE. The panel is frozen and its gate rows stand on t-note-list; this run was not written into them. It answers a question that is this task's own: §3.1 removes documentation from the working tree and this task ships a TASK.md per framework, so a removal that never saw it would be a route §3.1 claims to have closed and has not. Had it failed, the freeze would have had to be re-examined.",
+    "a_caveat": "The run predates the edit that took the give-away footer out of TASK.md, so the file it removed carried different prose. The verdict is build-and-core at every removal step and cannot depend on the prose in a file the toolchain does not consume, which is the same content rule §3.6 classifies by."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aoi-catalog:0.6",
+  "title": "aoi-catalog/0.6",
+  "description": "The common core norm catalog and its FW x norm matrices, the Stage 2 artifact of AOI-spec-0.6.md §12. Derived from §5.2-I (the two layers, the applicability trichotomy, the coverage partition and its two routes), §4.1 (what the published catalog form is compared byte-wise) and §9-4 (what is frozen with the version). It carries no rule of its own: where this file and the document differ the document governs. Two things it cannot check on its own and a Stage 2 tool must: that each norm ships exactly n_ex examples, and that every (framework, core norm) pair of the panel has a row in both matrices.",
+
+  "type": "object",
+  "required": ["schema", "catalog_version", "n_ex", "panel", "core_norms", "applicability", "classification"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "aoi-catalog/0.6" },
+    "catalog_version": { "type": "string", "description": "Frozen and published with the index version (§9-4). §4.1's keys 4 and 5 compare the published form byte-wise, so this string identifies the bytes." },
+    "n_ex": { "type": "integer", "minimum": 1, "description": "The calibration parameter of §6.4. Every norm of both layers ships exactly this many violation examples - exact and not a floor, because the all-flag rule certifies sensitivity through sens_min^n_ex (§5.2-I)." },
+
+    "panel": {
+      "type": "array", "minItems": 1,
+      "description": "The measured set the classification is pinned to. §9-4 freezes the FW version each classification was made against, and it must equal framework.version in every scored run (§3.6).",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["framework", "version"],
+        "properties": { "framework": { "type": "string" }, "version": { "type": "string" } }
+      }
+    },
+
+    "core_norms": {
+      "type": "array",
+      "description": "Layer (a): the index-owned common core catalog.",
+      "items": { "$ref": "#/$defs/coreNorm" }
+    },
+
+    "fw_extensions": {
+      "type": "array",
+      "description": "Layer (b): FW-specific extensions, declared by the framework. Not scored on I's shares, which are computed over layer (a) only (§5.2-I).",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["framework", "norms"],
+        "properties": {
+          "framework": { "type": "string" },
+          "norms": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["id", "description", "examples"],
+              "properties": {
+                "id": { "type": "string" },
+                "description": { "type": "string", "description": "§5.2-I requires every layer (b) norm to ship an ID and a prose description." },
+                "examples": { "type": "array", "items": { "$ref": "#/$defs/violationExample" } }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "applicability": {
+      "type": "array",
+      "description": "One row per (framework, core norm) of the panel. Published unscored in §7.5's norm applicability profile row.",
+      "items": { "$ref": "#/$defs/applicabilityRow" }
+    },
+
+    "classification": {
+      "type": "array",
+      "description": "One row per (framework, core norm) of the panel. Binary for scoring (§5.2-I): surfaced or silent. Published in §7.5's norm coverage profile row.",
+      "items": { "$ref": "#/$defs/classificationRow" }
+    }
+  },
+
+  "$defs": {
+
+    "coreNorm": {
+      "type": "object",
+      "required": ["id", "statement", "theme", "admission", "examples"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "The identifier the catalog assigns, frozen and published with it (§5.2-I, §9-4). This is the norm_id an exec.diagnostic names (§2.2)." },
+        "statement": { "type": "string", "description": "Behavior level: the user-visible failure the norm prevents, never in any framework's mechanism vocabulary (§5.2-I)." },
+        "theme": { "type": "string", "description": "§5.2-I names list identity, disposal/cleanup, async races and version boundaries and then says 'and other cross-FW norms', so the list is open by the document's own wording and this property is not an enum." },
+        "admission": {
+          "type": "object",
+          "description": "A norm is admissible to the common core if a violation example is constructible in at least one framework of the measured set (§5.2-I).",
+          "required": ["constructible_in"],
+          "additionalProperties": false,
+          "properties": {
+            "constructible_in": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Frameworks of the panel in which a violation example was constructed." },
+            "note": { "type": "string" }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "description": "Exactly n_ex of them (§5.2-I). The count is not expressible here against a value carried elsewhere in the document, so a Stage 2 tool checks it.",
+          "items": { "$ref": "#/$defs/violationExample" }
+        }
+      }
+    },
+
+    "violationExample": {
+      "type": "object",
+      "description": "The example-validity check of §5.2-I requires each example to actually produce the behavior-level failure it claims, and every reference implementation to pass the same behavior test.",
+      "required": ["example_id", "framework", "source", "behavior_test"],
+      "additionalProperties": false,
+      "properties": {
+        "example_id": { "type": "string" },
+        "framework": { "type": "string", "description": "The framework of the panel this example is written in." },
+        "source": { "type": "string", "description": "Path, within the published catalog, of the code that violates the norm." },
+        "behavior_test": { "type": "string", "description": "Path of the behavior-level test the example fails and a reference implementation passes." },
+        "note": { "type": "string" }
+      }
+    },
+
+    "applicabilityRow": {
+      "type": "object",
+      "required": ["framework", "norm_id", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "framework": { "type": "string" },
+        "norm_id": { "type": "string" },
+        "status": {
+          "enum": ["violable", "structurally_excluded", "not_applicable"],
+          "description": "§5.2-I's trichotomy. violable counts in the denominator; structurally_excluded counts as fully covered; not_applicable is excluded from the denominator."
+        },
+        "failed_construction": {
+          "type": "string",
+          "description": "Required by §5.2-I for a structural-exclusion claim: the documented failed attempt to construct a violation. The claim is overturned by a single counterexample (§9-6). This schema cannot make the property conditional on status, so a Stage 2 tool checks that every structurally_excluded row carries one."
+        }
+      }
+    },
+
+    "classificationRow": {
+      "type": "object",
+      "required": ["framework", "norm_id", "classification", "routes"],
+      "additionalProperties": false,
+      "properties": {
+        "framework": { "type": "string" },
+        "norm_id": { "type": "string" },
+        "classification": {
+          "enum": ["surfaced", "silent"],
+          "description": "Surfaced when either route below passes its conformance test; silent otherwise (§5.2-I)."
+        },
+        "routes": {
+          "type": "object",
+          "description": "The two routes are a logical or, so a norm can pass both. A route passes when all n_ex violation examples are flagged and no reference implementation of the version is (§5.2-I).",
+          "required": ["static", "runtime"],
+          "additionalProperties": false,
+          "properties": {
+            "static": { "type": "boolean", "description": "The submitted lint or type check flags the violation examples." },
+            "runtime": { "type": "boolean", "description": "Executing the examples in the framework's development mode emits a diagnostic naming the norm, recorded as exec.diagnostic. Whether a message names the norm is settled by blinded double judgment at kappa >= kappa_R (§6.4)." }
+          }
+        }
+      }
+    }
+  }
+}

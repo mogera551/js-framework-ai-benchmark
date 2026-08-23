@@ -2,7 +2,7 @@
   "name": "aoi-catalog-examples",
   "private": true,
   "type": "module",
-  "description": "Violation examples and reference implementations for the common core norm catalog (AOI-spec-0.6.md §5.2-I). Each norm directory holds, per framework, a violation, a reference implementation, and the behavior test the violation fails and the reference passes.",
+  "description": "Violation examples and reference implementations for the common core norm catalog (AOI-spec-0.6.md §5.2-I). Each norm directory holds, per framework, N_ex violation examples, a reference implementation beside each, and the behavior test the violations fail and the references pass. The framework versions here are the ones catalog/panel.proposed.json pins, so they are exact rather than ranges.",
   "scripts": {
     "test": "vitest run"
   },
@@ -10,14 +10,19 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^5.0.4",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/language-core": "^3.3.11",
     "eslint": "^10.9.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-vue": "^10.10.0",
     "happy-dom": "^19.0.2",
     "typescript-eslint": "^8.67.0",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.3.11"
   },
   "dependencies": {
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "vue": "3.5.41"
   }
 }

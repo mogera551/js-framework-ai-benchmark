@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aoi-trace:0.6",
+  "title": "aoi-trace/0.6",
+  "description": "The AOI run trace schema, frozen at Stage 1 of the roadmap (AOI-spec-0.6.md §12). Derived from §2.1 (run header) and §2.2 (event types); every field and every value domain here is taken from that text. Where the spec names a domain in prose without fixing literals, the property is typed as a string and the description says so - those are the places the freeze leaves open, and they are listed in the audit record. §9-4 is the only list of what is frozen; this file is the artifact of the schema member of that list, not a second list.",
+
+  "type": "object",
+  "required": ["schema", "run", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "aoi-trace/0.6" },
+    "run": { "$ref": "#/$defs/runHeader" },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" },
+      "description": "In emission order. §2.2 requires run.end.checkpoints[] to record its entries in order; array order carries it." }
+  },
+
+  "$defs": {
+
+    "runHeader": {
+      "type": "object",
+      "required": ["index_version", "task", "framework", "model", "components", "condition", "prompt_variant", "seed", "trial"],
+      "additionalProperties": false,
+      "properties": {
+        "index_version": { "type": "string", "description": "§2.1. Example: AOI@2026-07." },
+        "task": {
+          "type": "object",
+          "required": ["id", "version", "variant"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "version": { "type": "string" },
+            "variant": { "enum": ["public", "held-out"], "description": "§9-1 splits each task into a public and a held-out variant." }
+          }
+        },
+        "framework": {
+          "type": "object",
+          "required": ["name", "version"],
+          "additionalProperties": false,
+          "properties": { "name": { "type": "string" }, "version": { "type": "string" } }
+        },
+        "model": {
+          "type": "object",
+          "required": ["name", "version"],
+          "additionalProperties": false,
+          "properties": { "name": { "type": "string" }, "version": { "type": "string" } }
+        },
+        "components": {
+          "type": "object",
+          "description": "Ten fields, one per component group §9-4 freezes. §7.2's version stamp is read out of these, which is why they are recorded per run and not per publication (§10-4).",
+          "required": ["harness", "corpus", "retriever", "catalog", "tasks", "weights", "registry", "judge", "tokenizer", "mode"],
+          "additionalProperties": false,
+          "properties": {
+            "harness": { "type": "string", "description": "Covers the submission protocol and §10-1's run allocation." },
+            "corpus": { "type": "string" },
+            "retriever": { "type": "string" },
+            "catalog": { "type": "string" },
+            "tasks": { "type": "string", "description": "Carries the norm-intrinsic trap level data and the trap selection it feeds." },
+            "weights": { "type": "string", "description": "Axis weights, intra-axis view weights and §7.1's (view, cell) exclusion set." },
+            "registry": { "type": "string", "description": "Covers §6.4 in full, so the transfer functions and the hint-ladder parameters." },
+            "judge": { "type": "string" },
+            "tokenizer": { "type": "string" },
+            "mode": { "type": "string", "description": "The execution mode of §3.6 and the scaffold classification it carries. Scored runs use the documented default development configuration; §3.6 does not fix a literal for it." }
+          }
+        },
+        "condition": {
+          "type": "object",
+          "required": ["tau", "pull"],
+          "additionalProperties": false,
+          "properties": {
+            "tau": { "type": "integer", "minimum": 0, "description": "The push budget in tokens (§3.1). τ = 0 is the no-push case." },
+            "pull": { "enum": ["none", "clean", "adversarial", "open web"], "description": "ρ, the pull fidelity (§3.2). open web arises only under the unscored calibration condition C-obs." }
+          }
+        },
+        "prompt_variant": { "type": "string", "description": "§2.1. Example: p2." },
+        "seed": { "type": "integer", "description": "The random seed (§2.1)." },
+        "trial": { "type": "integer", "minimum": 1, "description": "The repetition number within an identical configuration (§2.1)." }
+      }
+    },
+
+    "event": {
+      "type": "object",
+      "required": ["type"],
+      "description": "The emitter column of §2.2 is normative but is a property of the type, so it is not carried as a field. §2.2 fixes no envelope beyond the type and the payload - no timestamp, no sequence number, no emitter field - and this schema adds none.",
+      "properties": { "type": { "$ref": "#/$defs/eventType" } },
+      "oneOf": [
+        { "$ref": "#/$defs/ev_retrieval_query" },
+        { "$ref": "#/$defs/ev_retrieval_results" },
+        { "$ref": "#/$defs/ev_doc_open" },
+        { "$ref": "#/$defs/ev_gen_edit" },
+        { "$ref": "#/$defs/ev_agent_step" },
+        { "$ref": "#/$defs/ev_artifact_snapshot" },
+        { "$ref": "#/$defs/ev_exec_accept" },
+        { "$ref": "#/$defs/ev_exec_build" },
+        { "$ref": "#/$defs/ev_exec_test" },
+        { "$ref": "#/$defs/ev_exec_diagnostic" },
+        { "$ref": "#/$defs/ev_inject_seed" },
+        { "$ref": "#/$defs/ev_inject_localized" },
+        { "$ref": "#/$defs/ev_hint_given" },
+        { "$ref": "#/$defs/ev_run_end" }
+      ]
+    },
+
+    "eventType": {
+      "enum": [
+        "retrieval.query", "retrieval.results", "doc.open", "gen.edit", "agent.step",
+        "artifact.snapshot", "exec.accept", "exec.build", "exec.test", "exec.diagnostic",
+        "inject.seed", "inject.localized", "hint.given", "run.end"
+      ],
+      "description": "The fourteen rows of §2.2. Adding an event type advances the schema version (§2.2)."
+    },
+
+    "ev_retrieval_query": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "query"],
+      "properties": {
+        "type": { "const": "retrieval.query" },
+        "query": { "type": "string", "description": "Emitter: agent. Whether it fires at all is R1's primary evidence (§5.2-R)." }
+      }
+    },
+
+    "ev_retrieval_results": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "doc_id"],
+      "properties": {
+        "type": { "const": "retrieval.results" },
+        "doc_id": { "type": "array", "items": { "type": "string" }, "description": "Emitter: harness. Read by R2." }
+      }
+    },
+
+    "ev_doc_open": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "doc_id", "version_tag", "tokens", "scaffold"],
+      "properties": {
+        "type": { "const": "doc.open" },
+        "doc_id": { "type": "string" },
+        "version_tag": { "type": "string", "description": "For an FW-shipped documentation file this is the FW version." },
+        "tokens": { "type": "integer", "minimum": 0 },
+        "scaffold": { "type": "boolean", "description": "True for a documentation file the FW's own scaffold placed in the working tree. Sealed-corpus documents and FW-shipped documentation only: reading a source file of the working tree is not a doc.open, and build-consumed documentation is not doc.open-able (§3.6)." }
+      }
+    },
+
+    "ev_gen_edit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "files", "tokens_out"],
+      "properties": {
+        "type": { "const": "gen.edit" },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "tokens_out": { "type": "integer", "minimum": 0, "description": "Emitter: agent. Read by K and B." }
+      }
+    },
+
+    "ev_agent_step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "tool", "args_digest"],
+      "properties": {
+        "type": { "const": "agent.step" },
+        "tool": { "type": "string" },
+        "args_digest": { "type": "string", "description": "One event per agent tool invocation that produces no other event, working-tree reads included (§2.2). N_idle of §2.3 is the only scored-side consumer." }
+      }
+    },
+
+    "ev_artifact_snapshot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "submission_index", "tree_hash", "files"],
+      "properties": {
+        "type": { "const": "artifact.snapshot" },
+        "submission_index": { "type": "integer", "minimum": 1, "description": "1-based (§2.2). The first artifact of §5.2-P is index 1; the final artifact is the highest index." },
+        "tree_hash": { "type": "string", "description": "The key §10-3 publishes the artifact under, and the only thing binding a trace to the code it produced (§2.4)." },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "answer": { "$ref": "#/$defs/structuredAnswer", "description": "Comprehension tasks only (§4.5-e). Absent for code-producing tasks; §2.2 does not state the encoding of its absence, so it is modelled as an optional property." }
+      }
+    },
+
+    "structuredAnswer": {
+      "type": "object",
+      "description": "§4.5-e: a machine-checkable object with three separately checkable parts. The classification vocabulary is per-task and is fixed with the task specifications at Stage 2, not here.",
+      "required": ["classification", "files", "symbols"],
+      "additionalProperties": false,
+      "properties": {
+        "classification": { "type": "string", "description": "A value of the task's fixed vocabulary for the behavior asked about." },
+        "files": { "type": "array", "items": { "type": "string" }, "description": "The set of impacted files." },
+        "symbols": { "type": "array", "items": { "type": "string" }, "description": "The set of impacted symbols." }
+      }
+    },
+
+    "ev_exec_accept": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "submission_index", "core", "new_regressions", "green"],
+      "properties": {
+        "type": { "const": "exec.accept" },
+        "submission_index": { "type": "integer", "minimum": 1 },
+        "core": {
+          "type": "array",
+          "description": "One entry per independently failable core assertion of the task (§4.5-c). Its length is that assertion count and is constant across the submissions of a run.",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["test_id", "passed"],
+            "properties": { "test_id": { "type": "string" }, "passed": { "type": "boolean" } }
+          }
+        },
+        "new_regressions": { "type": "array", "items": { "type": "string" }, "description": "test_ids of core acceptance tests that pass on the starting tree and fail here (§2.2)." },
+        "green": { "type": "boolean", "description": "True exactly when every core[] entry passed." }
+      }
+    },
+
+    "ev_exec_build": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "ok", "diagnostics"],
+      "properties": {
+        "type": { "const": "exec.build" },
+        "ok": { "type": "boolean" },
+        "diagnostics": {
+          "type": "array",
+          "description": "Carried in the published trace and nowhere else; no scored view is derived from this payload (§2.2).",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["file", "line", "code"],
+            "properties": { "file": { "type": "string" }, "line": { "type": "integer" }, "code": { "type": "string" } }
+          }
+        }
+      }
+    },
+
+    "ev_exec_test": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "passed", "failed"],
+      "properties": {
+        "type": { "const": "exec.test" },
+        "passed": { "type": "array", "items": { "type": "string" } },
+        "failed": { "type": "array", "items": { "type": "string" }, "description": "The repository-shipped tests only (§4.5-c). No scored quantity reads this event." }
+      }
+    },
+
+    "ev_exec_diagnostic": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "norm_id", "message", "mode"],
+      "properties": {
+        "type": { "const": "exec.diagnostic" },
+        "norm_id": { "type": "string" },
+        "message": { "type": "string" },
+        "mode": { "type": "string", "description": "The execution mode this diagnostic was emitted under (§3.6). §3.6 fixes the mode scored runs use but no literal for the field." }
+      }
+    },
+
+    "ev_inject_seed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "inject_id", "kind"],
+      "properties": {
+        "type": { "const": "inject.seed" },
+        "inject_id": { "type": "string" },
+        "kind": { "type": "string", "description": "The error class of §4.4's injection protocol. §4.4 does not fix a literal for the field." }
+      }
+    },
+
+    "ev_inject_localized": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "inject_id", "correct"],
+      "properties": {
+        "type": { "const": "inject.localized" },
+        "inject_id": { "type": "string" },
+        "correct": { "type": "boolean", "description": "Feeds V's error observation rate." }
+      }
+    },
+
+    "ev_hint_given": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "ladder_step", "kind"],
+      "properties": {
+        "type": { "const": "hint.given" },
+        "ladder_step": { "type": "integer", "minimum": 1, "description": "The ladder step of §2.3." },
+        "kind": { "enum": ["stall", "idle"], "description": "The trigger that produced the detection; §2.3 is its definition site." }
+      }
+    },
+
+    "ev_run_end": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "status", "gates", "checkpoints"],
+      "properties": {
+        "type": { "const": "run.end" },
+        "status": { "enum": ["green", "not_green", "aborted"], "description": "§2.2. Derived from §0.3's reading." },
+        "gates": {
+          "type": "object", "additionalProperties": false,
+          "required": ["boot", "core"],
+          "description": "The disjunction over the checkpoints[] entries carrying evidential: boot fails exactly where no evidential checkpoint had build_ok, core exactly where none had core_passed_any. A run holding no evidential checkpoint fails boot, a disjunction over an empty set being false.",
+          "properties": {
+            "boot": { "$ref": "#/$defs/gateVerdict", "description": "Recorded not-applicable exactly where build_ok is not-applicable at every checkpoint, which is every Comprehension run (§6.1)." },
+            "core": { "$ref": "#/$defs/gateVerdict" }
+          }
+        },
+        "checkpoints": {
+          "type": "array",
+          "description": "Every harness build checkpoint of the run, in order. Three kinds: one at every submission, one at every hint.given (§2.3), and one at run end whether or not the run ever submitted.",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["kind", "build_ok", "core_passed_any", "evidential"],
+            "properties": {
+              "kind": { "type": "string", "description": "Which of the three kinds this checkpoint is. §2.2 names the three in prose and fixes no literal for the field." },
+              "build_ok": { "$ref": "#/$defs/gateVerdict", "description": "Not-applicable for a Comprehension run." },
+              "core_passed_any": { "type": "boolean", "description": "Whether any core[] entry passed." },
+              "evidential": { "type": "boolean", "description": "Whether this checkpoint counts toward the gates. The predicate setting it lives in §2.2." }
+            }
+          }
+        }
+      }
+    },
+
+    "gateVerdict": {
+      "oneOf": [ { "type": "boolean" }, { "const": "not_applicable" } ],
+      "description": "§6.1 requires a not-applicable verdict distinct from failure. §2.2 does not fix how it is encoded; this schema encodes it as the string not_applicable beside the boolean."
+    }
+  }
+}

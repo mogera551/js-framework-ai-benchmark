@@ -1,0 +1,14 @@
+{
+  "//": "The type-check half of §5.2-I's static route for vue. vue-tsc is the checker Vue itself submits: it type-checks SFC templates as well as their script blocks, which plain tsc cannot do. Kept separate from tsconfig.json because the two frameworks need different jsx and different includes, and mixing them would mean neither is checked at its own settings.",
+  "compilerOptions": {
+    "noEmit": true,
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"]
+  },
+  "include": ["n-*/vue/**/*.vue", "n-*/vue/**/*.ts", "_harness-vue.ts", "_probe/vue-*.ts", "_probe/vue-subjects/**/*.vue"]
+}

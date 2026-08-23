@@ -1,0 +1,5 @@
+{
+  "//": "The Angular compiler's view of this workspace during a test run. @analogjs/vite-plugin-angular looks for a file with exactly this name when it is compiling for tests, and passing it any other path was not enough: it warned that every file with a decorator in it was 'not in the TypeScript program' and emitted an empty module, which surfaces as 'SyntaxError: Invalid or unexpected token'. It extends tsconfig.angular.json so the settings live in one place.",
+  "extends": "./tsconfig.angular.json",
+  "include": ["n-*/angular/**/*.ts", "_setup-angular.ts", "_probe/ng-*.ts"]
+}

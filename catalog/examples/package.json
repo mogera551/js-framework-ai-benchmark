@@ -4,11 +4,14 @@
   "type": "module",
   "description": "Violation examples and reference implementations for the common core norm catalog (AOI-spec-0.6.md §5.2-I). Each norm directory holds, per framework, N_ex violation examples, a reference implementation beside each, and the behavior test the violations fail and the references pass. The framework versions here are the ones catalog/panel.proposed.json pins, so they are exact rather than ranges.",
   "scripts": {
-    "test": "vitest run && vitest run --config vitest.solid.config.ts",
+    "test": "vitest run && vitest run --config vitest.solid.config.ts && vitest run --config vitest.angular.config.ts",
     "test:earlier": "vitest run --config _v18/vitest.config.ts && vitest run --config _vue33/vitest.config.ts && vitest run --config _svelte4/vitest.config.ts && vitest run --config _solid15/vitest.config.ts",
     "emit:prerender": "vitest run --config vitest.ssr.config.ts && vitest run --config vitest.solid-ssr.config.ts"
   },
   "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.7.0",
+    "@angular/build": "^20.3.29",
+    "@angular/compiler-cli": "^20.3.29",
     "@solidjs/testing-library": "^0.8.10",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
     "@types/react": "^19.2.18",
@@ -23,16 +26,23 @@
     "eslint-plugin-vue": "^10.10.0",
     "happy-dom": "^19.0.2",
     "svelte-check": "^4.7.6",
+    "typescript": "~5.9.0",
     "typescript-eslint": "^8.67.0",
     "vite-plugin-solid": "^2.11.14",
     "vitest": "^3.2.4",
     "vue-tsc": "^3.3.11"
   },
   "dependencies": {
+    "@angular/common": "^20.3.29",
+    "@angular/compiler": "^20.3.29",
+    "@angular/core": "^20.3.29",
+    "@angular/platform-browser": "^20.3.29",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "rxjs": "^7.8.2",
     "solid-js": "^1.9.15",
     "svelte": "5.56.10",
+    "tslib": "^2.8.1",
     "vue": "3.5.41"
   }
 }

@@ -3,14 +3,14 @@
   "schema": "aoi-classification/0.6-draft",
   "n_ex": 14,
   "measured_on": "2026-08-23",
-  "panel_coverage": "All 65 pairs the frozen panel requires: react, vue, svelte, solid and angular, thirteen norms each. One - svelte/n-old-version-code-changes-meaning - is classified structurally_excluded rather than measured, because no violation can be built there. Three more are short of N_ex and say why, all on that same norm: vue reaches three of fourteen, angular five, solid two, each measured against a candidate set read on both sides of a version boundary.",
+  "panel_coverage": "60 of the 65 pairs the frozen panel requires: react, vue, svelte, solid and angular over the twelve norms that remain scored. The thirteenth — n-old-version-code-changes-meaning — is held out of the scored catalog for this version under §5.2-I's defective-core-example branch and is recorded under held_out rather than measured; its five pairs were built and read, and what they found is kept there.",
   "routes": {
     "static": "§5.2-I states this route as \"the submitted lint / type check\", so it has two halves and both are measured for both frameworks. For react the lint is eslint-plugin-react-hooks at recommended-latest and the type check is tsc under catalog/examples/tsconfig.json. For vue the lint is eslint-plugin-vue at flat/essential and the type check is vue-tsc under catalog/examples/tsconfig.vue.json. flat/essential rather than flat/recommended because 644 of recommended's 680 findings here are formatting — attributes per line, self-closing style, attribute order — which fire on violations and references alike and say nothing about any norm; essential is Vue's error-prevention layer, which is the same altitude as eslint-plugin-react-hooks. For svelte the lint is eslint-plugin-svelte at flat/recommended - the same error-prevention altitude as the other two - and the type check is svelte-check under catalog/examples/tsconfig.svelte.json. All three type checks report zero ERRORS over every example. svelte-check also emits warnings, and those are counted: they are the only half of any static route that comes close to a norm, reaching 11 of 14 violations and 0 references on two of them, which the all-flag rule still refuses.",
     "runtime": "Executing the violation examples in the framework development mode and observing whether a diagnostic naming the violated norm is emitted (§2.2, §3.6). Measured by tools/measure-runtime.mjs, which drives every example through its own behavior test with a tap that hears what the tests silence, and refuses to write a result unless catalog/examples/_sweep/canary.test.ts came through on all three of its channels - plain, through a silencing spy, and on the warning channel."
   },
   "findings": {
-    "routes_that_pass": "0 of 128 (64 violable pairs x 2 routes).",
-    "every_pair_is_silent": "All 64 violable pairs classify as silent. Five frameworks, thirteen norms, two routes each — 128 routes — and not one passes.",
+    "routes_that_pass": "0 of 120 (60 violable pairs x 2 routes).",
+    "every_pair_is_silent": "All 60 violable pairs classify as silent. Five frameworks, twelve scored norms, two routes each — 120 routes — and not one passes.",
     "the_signal_is_inverted_for": [
       "react/n-control-diverges-from-state",
       "svelte/n-control-diverges-from-state",
@@ -30,7 +30,8 @@
     "the_nearest_a_static_route_comes": "svelte-check's state_referenced_locally reaches 11 of 14 violations and 0 references on both n-derived-value-from-stale-input and n-prerender-runtime-mismatch, and eslint-plugin-solid's solid/reactivity reaches 10 of 14 with no references on the first of those. That is the closest anything in this catalog comes to a static route passing, and closer than any lint gets. It still fails: the three it misses read the environment inside a helper or a closure, which is where the warning stops looking, and 11 of 14 is not 14 of 14. The all-flag rule is not a threshold to be approached - sens_min^N_ex treats the fourteen as independent trials, so a route either sees every mechanism or it is not a route.",
     "angular_says_nothing_at_all_on_the_static_side": "angular-eslint's recommended rules report NOTHING over all 365 angular example files - not a finding on a violation, not a finding on a reference, on any of the thirteen norms. That is the only wholly empty static half in the panel, and it is a reading rather than a broken run: a canary component in the same run draws @angular-eslint/no-output-on-prefix, so the rules do fire. Angular's type check is empty too, which makes angular the one framework whose static route says nothing whatsoever.",
     "angular_is_loud_in_two_places_no_norm_reaches": "Twice while this half was built, Angular refused something by name where the other four are silent. Reading a required signal input before it exists throws NG0950; writing a signal while the template that reads it is rendering throws NG0600. Neither lands on any of the thirteen norms - they are about when code runs, not about what the interface ends up showing - but they are worth recording, because a framework that will name a fault at all is a different proposition from one that will not.",
-    "what_each_framework_does_at_runtime": "vue is the only one of the five that says much on the side that matters: 12 of 14 violations of n-render-error-leaves-partial-ui produce a diagnostic and no reference does, which is the closest any route comes to passing anywhere in this catalog, and it still fails - the two it does not reach are enough, because sensitivity is certified through sens_min^N_ex and 12 of 14 is not 14 of 14. react and svelte manage 1 of 14 on the same norm, angular 7 of 14, and solid 6 of 14 while also flagging every reference. Everywhere else all five are wholly silent: of the 64 violable pairs, 56 produce no development diagnostic at all on either side."
+    "what_each_framework_does_at_runtime": "vue is the only one of the five that says much on the side that matters: 12 of 14 violations of n-render-error-leaves-partial-ui produce a diagnostic and no reference does, which is the closest any route comes to passing anywhere in this catalog, and it still fails - the two it does not reach are enough, because sensitivity is certified through sens_min^N_ex and 12 of 14 is not 14 of 14. react and svelte manage 1 of 14 on the same norm, angular 7 of 14, and solid 6 of 14 while also flagging every reference. Everywhere else all five are wholly silent: of the 60 violable pairs, 49 produce no development diagnostic at all on either side.",
+    "a_norm_held_out": "n-old-version-code-changes-meaning is held out of the scored catalog for this version under §5.2-I's defective-core-example branch: four of its five pairs are left with fewer than N_ex valid examples and there is no authored surplus to promote from. The branch removes it from |applicable| for every framework uniformly, so react's fourteen go with the others. The catalog carried it as measured for a while, which was the deliverable drifting from a decision the specification had already taken rather than a decision anybody still had to make."
   },
   "measured": [
     {
@@ -997,126 +998,6 @@
     {
       "framework": "react",
       "framework_version": "19.2.8",
-      "norm_id": "n-old-version-code-changes-meaning",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 2,
-          "references_flagged": 1
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": [
-          "react-hooks/globals",
-          "react-hooks/refs",
-          "react-hooks/set-state-in-effect"
-        ]
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 1,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": [
-          "error: %s uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https",
-          "error: %s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextT"
-        ]
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-old-version-code-changes-meaning",
-      "applicability": "violable",
-      "examples": 3,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "svelte",
-      "framework_version": "5.56.10",
-      "norm_id": "n-old-version-code-changes-meaning",
-      "applicability": "structurally_excluded",
-      "examples": 0,
-      "why_excluded": "Svelte 5 compiles a file in legacy mode - Svelte 4 semantics - or in runes mode, and refuses to mix the two dialects, so code written against the earlier version either keeps its meaning or is refused at compile time. Twenty candidates read on both sides of the 4-to-5 boundary; none diverged, and the canary reads 4.x on one side and 5.x on the other. See catalog/examples/n-old-version-code-changes-meaning/svelte/_excluded.json.",
-      "classification": "not_classified — §5.2-I classifies violable pairs, and a pair with no constructible violation is not one"
-    },
-    {
-      "framework": "solid",
-      "framework_version": "1.9.15",
-      "norm_id": "n-old-version-code-changes-meaning",
-      "applicability": "violable",
-      "examples": 2,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "angular",
-      "framework_version": "20.3.29",
-      "norm_id": "n-old-version-code-changes-meaning",
-      "applicability": "violable",
-      "examples": 5,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "react",
-      "framework_version": "19.2.8",
       "norm_id": "n-partial-state-observed",
       "applicability": "violable",
       "examples": 14,
@@ -1823,5 +1704,23 @@
       },
       "classification": "silent"
     }
-  ]
+  ],
+  "held_out": {
+    "_note": "Norms held out of the scored catalog for this version under §5.2-I's defective-core-example branch. The branch fires where a norm is left with fewer than N_ex valid examples and the authored surplus cannot repair it, and it removes the norm from |applicable| for every framework uniformly — including any framework that did reach N_ex on it. Restored in the next version once its examples pass.",
+    "norms": [
+      {
+        "norm_id": "n-old-version-code-changes-meaning",
+        "ground": "§5.2-I: fewer than N_ex valid examples, and no authored surplus to promote from.",
+        "examples_per_framework": {
+          "react": 14,
+          "vue": 3,
+          "svelte": 0,
+          "solid": 2,
+          "angular": 5
+        },
+        "what_was_measured_before_the_hold_out": "Every pair was built and read on both sides of its framework's version boundary, and those readings stand as findings even though the norm scores nothing: react fourteen of fourteen candidates diverged, angular five of fourteen, vue three of fourteen, solid two of thirty-four, and svelte none of twenty — svelte's being a structural exclusion, since Svelte 5 compiles a file in legacy mode or in runes mode and refuses to mix the two, so old code either keeps its meaning or is refused at compile time.",
+        "the_uniform_part": "react reached N_ex on this norm and is removed with the rest. The removal is uniform by the branch's own terms, and the alternative — scoring the frameworks the index could sample and not the ones it could not — would make a norm worth something to whichever framework the sampling happened to reach."
+      }
+    ]
+  }
 }

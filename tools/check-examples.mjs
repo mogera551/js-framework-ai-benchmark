@@ -31,6 +31,7 @@ const ROOT = join(HERE, '..');
 const EXAMPLES = join(ROOT, 'catalog', 'examples');
 const ADMISSION = join(ROOT, 'catalog', 'admission.json');
 const PANEL = join(ROOT, 'catalog', 'panel.proposed.json');
+const CLASSIFICATION = join(ROOT, 'catalog', 'classification.json');
 
 const argv = process.argv.slice(2);
 const nIdx = argv.indexOf('--n-ex');
@@ -42,6 +43,20 @@ if (!Number.isInteger(N_EX) || N_EX < 1) {
 
 const admission = JSON.parse(readFileSync(ADMISSION, 'utf8'));
 const admitted = admission.candidates.filter((c) => c.status === 'admitted');
+
+// §5.2-I's defective-core-example branch: a norm left with fewer than N_ex
+// valid examples, and with no authored surplus to repair it, is held out of the
+// scored catalog for the version and removed from |applicable| for every
+// framework uniformly. Such a norm is not short — it is out — and reporting it
+// as a debt would send a reader to author examples the specification has
+// already decided not to score. The hold-out is recorded in the classification,
+// which is where the removal takes effect, and read from there rather than
+// listed here.
+let heldOut = new Set();
+try {
+  const classification = JSON.parse(readFileSync(CLASSIFICATION, 'utf8'));
+  heldOut = new Set((classification.held_out?.norms ?? []).map((n) => n.norm_id));
+} catch { /* no classification yet: nothing is held out */ }
 
 const panel = JSON.parse(readFileSync(PANEL, 'utf8'));
 const panelFrameworks = (panel.proposed ?? []).map((f) => f.framework);
@@ -126,6 +141,13 @@ function readExclusion(fwDir, id, fw) {
 
 for (const c of admitted) {
   const normDir = join(EXAMPLES, c.id);
+  if (heldOut.has(c.id)) {
+    for (const fw of dirs(normDir)) {
+      const count = readdirSync(join(normDir, fw)).filter((f) => IS_VIOLATION.test(f)).length;
+      rows.push([c.id, fw, count, 'held out of the scored catalog for this version (§5.2-I)']);
+    }
+    continue;
+  }
   if (!existsSync(normDir)) { rows.push([c.id, '-', 0, 'no directory']); short++; continue; }
   for (const fw of dirs(normDir)) {
     const fwDir = join(normDir, fw);
@@ -152,15 +174,17 @@ for (const [id, fw, count, state] of rows) {
   console.log(`  ${id.padEnd(w)}  ${String(fw).padEnd(8)} ${String(count).padStart(3)} / ${N_EX}   ${state}`);
 }
 
-const pairsRequired = admitted.length * panelFrameworks.length;
+const scoredNorms = admitted.filter((c) => !heldOut.has(c.id));
+const pairsRequired = scoredNorms.length * panelFrameworks.length;
 const missingPairs = [];
-for (const c of admitted) {
+for (const c of scoredNorms) {
   for (const fw of panelFrameworks) {
     if (!built.has(`${c.id}|${fw}`)) missingPairs.push(`${c.id}/${fw}`);
   }
 }
 
-console.log(`\nadmitted norms: ${admitted.length}   panel frameworks: ${panelFrameworks.length} (${panelFrameworks.join(', ')})`);
+console.log(`\nadmitted norms: ${admitted.length}, of which ${scoredNorms.length} are scored and ${heldOut.size} held out (§5.2-I)   panel frameworks: ${panelFrameworks.length} (${panelFrameworks.join(', ')})`);
+for (const id of heldOut) console.log(`  ${id}: held out of the scored catalog for this version, removed from |applicable| for every framework uniformly`);
 console.log(`example sets exact: ${exact}, short: ${short}, over: ${over}, excluded by declaration: ${excludedPairs}`);
 for (const [id, fw, decl] of exclusions) {
   console.log(`  ${id}/${fw}: ${decl.classification} — ${decl.candidates_diverging ?? 0} of ${decl.candidates_tried ?? '?'} candidates diverged`);

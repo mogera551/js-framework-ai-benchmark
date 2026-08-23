@@ -4,12 +4,26 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "target": "es2022",
-    "lib": ["es2022", "dom", "dom.iterable"],
+    "lib": [
+      "es2022",
+      "dom",
+      "dom.iterable"
+    ],
     "module": "esnext",
     "moduleResolution": "bundler",
     "strict": true,
     "skipLibCheck": true,
-    "types": ["vite/client"]
+    "types": [
+      "vite/client"
+    ]
   },
-  "include": ["n-*/react/**/*.ts", "n-*/react/**/*.tsx", "_harness.tsx", "setup.ts", "_probe/**/*.tsx"]
+  "include": [
+    "n-*/react/**/*.ts",
+    "n-*/react/**/*.tsx",
+    "_harness.tsx",
+    "setup.ts",
+    "_probe/probe.test.tsx",
+    "_probe/render-error-runtime.test.tsx"
+  ],
+  "//include": "The probe files are named one by one rather than globbed. _probe/ holds probes for four frameworks now, and Solid JSX type-checked against react-jsx reports errors that are about the setting rather than the code."
 }

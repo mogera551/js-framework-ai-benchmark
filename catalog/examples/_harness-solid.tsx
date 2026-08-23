@@ -46,7 +46,7 @@ export const turn = (ms = 0) => new Promise<void>((r) => setTimeout(r, ms));
  * anyway. Passing new props through a re-render would be testing something
  * Solid does not do.
  */
-export function mountWith<P>(
+export function mountWith<P extends object>(
   component: (p: P) => JSX.Element,
   initial: P,
 ): Mounted & { set: (next: P) => void } {

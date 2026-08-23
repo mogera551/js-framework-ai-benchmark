@@ -1,0 +1,17 @@
+{
+  "//": "The type-check half of §5.2-I's static route for solid. Kept separate from the other three because Solid's JSX is its own: jsxImportSource points at solid-js, and compiling these files with react's jsx setting would type-check a different language than the one they are written in.",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["vite/client"]
+  },
+  "include": ["n-*/solid/**/*.tsx", "n-*/solid/**/*.ts", "_harness-solid.tsx", "_probe/solid-*.tsx", "_probe/so/**/*.tsx", "_probe/so15/**/*.tsx", "_probe/so15/*.ts"]
+}

@@ -64,6 +64,35 @@ const rows = [];
 const built = new Set();
 const exclusions = [];
 const unbacked = [];
+const shortfalls = [];
+
+/**
+ * A pair's own account of why it is short. Purely explanatory: it does not
+ * change the count, the tally, or the exit status. Like an exclusion it has to
+ * carry evidence that exists, or it is not printed.
+ */
+function readShortfall(fwDir, id, fw) {
+  const path = join(fwDir, '_shortfall.json');
+  if (!existsSync(path)) return null;
+  let decl;
+  try {
+    decl = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (e) {
+    unbacked.push([id, fw, 'the shortfall note does not parse: ' + e.message]);
+    return null;
+  }
+  if (!decl.why || !decl.limit) {
+    unbacked.push([id, fw, 'a shortfall note without a why and a stated limit is not evidence']);
+    return null;
+  }
+  const cited = decl.evidence ?? [];
+  const missing = cited.filter((rel) => !existsSync(join(EXAMPLES, rel)));
+  if (cited.length === 0 || missing.length) {
+    unbacked.push([id, fw, missing.length ? 'shortfall evidence not found: ' + missing.join(', ') : 'shortfall note cites no evidence']);
+    return null;
+  }
+  return decl;
+}
 
 // A pair's own declaration that the violation cannot be built there. Honoured
 // only when it names a classification §5.2-I allows this on, states why and how
@@ -112,7 +141,9 @@ for (const c of admitted) {
     }
     const state = count === N_EX ? 'exact' : count < N_EX ? `short by ${N_EX - count}` : `over by ${count - N_EX}`;
     if (count === N_EX) exact++; else if (count < N_EX) short++; else over++;
-    rows.push([c.id, fw, count, state]);
+    const note = count < N_EX ? readShortfall(fwDir, c.id, fw) : null;
+    if (note) shortfalls.push([c.id, fw, note]);
+    rows.push([c.id, fw, count, note ? `${state} — ${note.candidates_diverging ?? 0} of ${note.candidates_tried ?? '?'} candidates diverged` : state]);
   }
 }
 
@@ -133,6 +164,12 @@ console.log(`\nadmitted norms: ${admitted.length}   panel frameworks: ${panelFra
 console.log(`example sets exact: ${exact}, short: ${short}, over: ${over}, excluded by declaration: ${excludedPairs}`);
 for (const [id, fw, decl] of exclusions) {
   console.log(`  ${id}/${fw}: ${decl.classification} — ${decl.candidates_diverging ?? 0} of ${decl.candidates_tried ?? '?'} candidates diverged`);
+}
+// A pair that is short and knows why. This changes nothing about the count or
+// the exit status - it is still short and the run still fails - it only says
+// that the shortfall was looked for rather than queued.
+for (const [id, fw, note] of shortfalls) {
+  console.log(`  ${id}/${fw}: still counted short — ${note.candidates_diverging ?? 0} of ${note.candidates_tried ?? '?'} candidates diverged, which is a reading rather than unfinished work`);
 }
 // A declaration that does not carry its evidence is worse than no declaration:
 // it reads as a finding and is an empty directory. Those fail the run.

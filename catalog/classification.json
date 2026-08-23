@@ -3,19 +3,21 @@
   "schema": "aoi-classification/0.6-draft",
   "n_ex": 14,
   "measured_on": "2026-08-23",
-  "panel_coverage": "39 of the 65 pairs the frozen panel requires: react, vue and svelte. solid and angular have no examples yet, so their pairs are absent rather than assumed. One of the 39 - svelte/n-old-version-code-changes-meaning - is classified structurally_excluded rather than measured, because no violation can be built there.",
+  "panel_coverage": "52 of the 65 pairs the frozen panel requires: react, vue, svelte and solid. angular has no examples yet, so its thirteen pairs are absent rather than assumed. One of the 52 - svelte/n-old-version-code-changes-meaning - is classified structurally_excluded rather than measured, because no violation can be built there. Two more are short of N_ex and say why: vue reaches three of fourteen on that norm and solid two, both measured against candidate sets read on either side of a version boundary.",
   "routes": {
     "static": "§5.2-I states this route as \"the submitted lint / type check\", so it has two halves and both are measured for both frameworks. For react the lint is eslint-plugin-react-hooks at recommended-latest and the type check is tsc under catalog/examples/tsconfig.json. For vue the lint is eslint-plugin-vue at flat/essential and the type check is vue-tsc under catalog/examples/tsconfig.vue.json. flat/essential rather than flat/recommended because 644 of recommended's 680 findings here are formatting — attributes per line, self-closing style, attribute order — which fire on violations and references alike and say nothing about any norm; essential is Vue's error-prevention layer, which is the same altitude as eslint-plugin-react-hooks. For svelte the lint is eslint-plugin-svelte at flat/recommended - the same error-prevention altitude as the other two - and the type check is svelte-check under catalog/examples/tsconfig.svelte.json. All three type checks report zero ERRORS over every example. svelte-check also emits warnings, and those are counted: they are the only half of any static route that comes close to a norm, reaching 11 of 14 violations and 0 references on two of them, which the all-flag rule still refuses.",
     "runtime": "Executing the violation examples in the framework development mode and observing whether a diagnostic naming the violated norm is emitted (§2.2, §3.6). Measured by tools/measure-runtime.mjs, which drives every example through its own behavior test with a tap that hears what the tests silence, and refuses to write a result unless catalog/examples/_sweep/canary.test.ts came through on all three of its channels - plain, through a silencing spy, and on the warning channel."
   },
   "findings": {
-    "routes_that_pass": "0 of 76 (38 violable pairs x 2 routes).",
-    "every_pair_is_silent": "All 38 violable pairs classify as silent. Three frameworks, thirteen norms, two routes each, and not one route passes.",
+    "routes_that_pass": "0 of 102 (51 violable pairs x 2 routes).",
+    "every_pair_is_silent": "All 51 violable pairs classify as silent. Four frameworks, thirteen norms, two routes each, and not one route passes.",
     "the_signal_is_inverted_for": [
       "react/n-control-diverges-from-state",
       "svelte/n-control-diverges-from-state",
       "react/n-prerender-runtime-mismatch",
-      "svelte/n-prerender-runtime-mismatch"
+      "svelte/n-prerender-runtime-mismatch",
+      "solid/n-render-error-leaves-partial-ui",
+      "solid/n-stale-response-overwrites-fresh"
     ],
     "the_signal_is_saturated_for": [
       "vue/n-late-response-writes-to-gone-view"
@@ -23,9 +25,10 @@
     "what_inverted_means": "The framework flags the correct implementations more often than the broken ones. react/n-prerender-runtime-mismatch is the clearest: the static route flags 13 of 14 references and 1 of 14 violations, because the references read the environment in an effect and write the result to state, which is the fix for the norm and exactly what react-hooks/set-state-in-effect objects to. svelte/n-prerender-runtime-mismatch is the completest: eslint-plugin-svelte flags all 14 references and none of the 14 violations. The rewrite it asks for there was tried and is still a correct reference, so the lint is not pushing anyone into the violation - its whole attention is simply on the wrong side.",
     "what_saturated_means": "The framework flags every example on both sides. vue/n-late-response-writes-to-gone-view is the case: vue/no-mutating-props fires on all 14 violations AND all 14 references, because both write into an object handed in as a prop — the violation after the part is gone, the reference only while it is there. The lint sees the shared shape and cannot tell the broken implementation from the fix. Perfect sensitivity, no specificity; §5.2-I refuses to call that a route, and the \"no reference flagged\" clause is what refuses it.",
     "a_reading_that_was_corrected": "react/n-render-error-leaves-partial-ui was recorded as inverted on the strength of a runtime reading of 4 violations against 14 references. That reading came from an instrument that read raw stderr, which includes what the test runner itself prints when an error is thrown - not a diagnostic the framework emitted, and not one naming any norm. Read again with a tap that hears console.error and console.warn and nothing else, the pair is 1 violation against 0 references. It is not inverted; it is quiet. Two of the twenty-six earlier runtime readings moved, and neither changed a classification.",
-    "two_frameworks_invert_on_the_same_two_norms": "The four inverted pairs are react and svelte on n-control-diverges-from-state and n-prerender-runtime-mismatch - the same two norms, under two different lint plugins written by two different projects. Both norms are fixed the same way: read the outside world after the interface is live and write what you find into state. Both plugins object to exactly that shape. The inversion is not a bug in either plugin; it is what happens when a tool is built to keep effects out of the render path and a norm is satisfied by putting one there.",
-    "the_nearest_a_static_route_comes": "svelte-check's state_referenced_locally reaches 11 of 14 violations and 0 references on both n-derived-value-from-stale-input and n-prerender-runtime-mismatch. That is the closest anything in this catalog comes to a static route passing, and closer than any lint gets. It still fails: the three it misses read the environment inside a helper or a closure, which is where the warning stops looking, and 11 of 14 is not 14 of 14. The all-flag rule is not a threshold to be approached - sens_min^N_ex treats the fourteen as independent trials, so a route either sees every mechanism or it is not a route.",
-    "what_each_framework_does_at_runtime": "vue is the only one of the three that says much: 12 of 14 violations of n-render-error-leaves-partial-ui produce a diagnostic and no reference does, which is the closest any route comes to passing anywhere in this catalog, and it still fails - the two it does not reach are enough, because sensitivity is certified through sens_min^N_ex and 12 of 14 is not 14 of 14. react and svelte manage 1 of 14 on the same norm. Everywhere else all three are wholly silent."
+    "inversion_is_not_one_framework_s_accident": "react and svelte invert on the SAME two norms - n-control-diverges-from-state and n-prerender-runtime-mismatch - under two lint plugins written by two different projects. Both norms are fixed the same way: read the outside world after the interface is live and write what you find into state, and both plugins object to exactly that shape. The inversion is not a bug in either plugin; it is what happens when a tool is built to keep effects out of the render path and a norm is satisfied by putting one there. solid inverts on two others, and one of them is the first inversion in this catalog to appear on the RUNTIME route rather than the static one - see solid_inverts_at_runtime.",
+    "solid_inverts_at_runtime": "solid/n-render-error-leaves-partial-ui is the cleanest inversion measured anywhere here, and it is not a lint: ALL FOURTEEN references emit a development diagnostic and only six of the fourteen violations do. Solid logs an error its ErrorBoundary caught, and says nothing when nobody catches it - so containing a failure properly is what makes Solid speak, and letting it escape is what makes it quiet. A detector reading the console would learn to flag the fix.",
+    "the_nearest_a_static_route_comes": "svelte-check's state_referenced_locally reaches 11 of 14 violations and 0 references on both n-derived-value-from-stale-input and n-prerender-runtime-mismatch, and eslint-plugin-solid's solid/reactivity reaches 10 of 14 with no references on the first of those. That is the closest anything in this catalog comes to a static route passing, and closer than any lint gets. It still fails: the three it misses read the environment inside a helper or a closure, which is where the warning stops looking, and 11 of 14 is not 14 of 14. The all-flag rule is not a threshold to be approached - sens_min^N_ex treats the fourteen as independent trials, so a route either sees every mechanism or it is not a route.",
+    "what_each_framework_does_at_runtime": "vue is the only one of the four that says much on the side that matters: 12 of 14 violations of n-render-error-leaves-partial-ui produce a diagnostic and no reference does, which is the closest any route comes to passing anywhere in this catalog, and it still fails - the two it does not reach are enough, because sensitivity is certified through sens_min^N_ex and 12 of 14 is not 14 of 14. react and svelte manage 1 of 14 on the same norm, and solid manages 6 of 14 there while also flagging every reference. Everywhere else all four are wholly silent: of the 51 violable pairs, 44 produce no development diagnostic at all on either side."
   },
   "measured": [
     {
@@ -103,6 +106,34 @@
         "rules_that_fired": [
           "svelte-check/state_referenced_locally",
           "svelte/prefer-writable-derived"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-control-diverges-from-state",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 11,
+          "references_flagged": 10
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
         ]
       },
       "runtime": {
@@ -201,6 +232,34 @@
       "classification": "silent"
     },
     {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-derived-value-from-stale-input",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 10,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-global-listener-accumulates",
@@ -275,6 +334,36 @@
         "violations_with_a_diagnostic": 0,
         "references_with_a_diagnostic": 0,
         "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-global-listener-accumulates",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 3,
+          "references_flagged": 2
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 1,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "warn: cleanups created outside a `createRoot` or `render` will never be run"
+        ]
       },
       "classification": "silent"
     },
@@ -361,6 +450,36 @@
       "classification": "silent"
     },
     {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 7,
+          "references_flagged": 7
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 1,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "warn: cleanups created outside a `createRoot` or `render` will never be run"
+        ]
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-list-row-interaction-lost",
@@ -418,6 +537,32 @@
     {
       "framework": "svelte",
       "framework_version": "5.56.10",
+      "norm_id": "n-list-row-interaction-lost",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "solid",
+      "framework_version": "1.9.15",
       "norm_id": "n-list-row-interaction-lost",
       "applicability": "violable",
       "examples": 14,
@@ -528,6 +673,34 @@
       "classification": "silent"
     },
     {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 2,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-lost-update-from-stale-read",
@@ -596,6 +769,34 @@
           "references_flagged": 0
         },
         "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-lost-update-from-stale-read",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 1,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
       },
       "runtime": {
         "passes": false,
@@ -674,6 +875,32 @@
       "classification": "not_classified — §5.2-I classifies violable pairs, and a pair with no constructible violation is not one"
     },
     {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-old-version-code-changes-meaning",
+      "applicability": "violable",
+      "examples": 2,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-partial-state-observed",
@@ -731,6 +958,32 @@
     {
       "framework": "svelte",
       "framework_version": "5.56.10",
+      "norm_id": "n-partial-state-observed",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "solid",
+      "framework_version": "1.9.15",
       "norm_id": "n-partial-state-observed",
       "applicability": "violable",
       "examples": 14,
@@ -828,6 +1081,34 @@
         "rules_that_fired": [
           "svelte-check/state_referenced_locally",
           "svelte/prefer-writable-derived"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 4,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
         ]
       },
       "runtime": {
@@ -950,6 +1231,38 @@
       "classification": "silent"
     },
     {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 3,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 6,
+        "references_with_a_diagnostic": 14,
+        "diagnostics_seen": [
+          "warn: Unrecognized value. Skipped inserting {\"name\":\"[solid-refresh]FailingPart\"}",
+          "error: Error: while producing this part",
+          "error: boundary caught Error: while producing this part"
+        ]
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-stale-response-overwrites-fresh",
@@ -1028,6 +1341,34 @@
       "classification": "silent"
     },
     {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 1,
+          "references_flagged": 2
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-subscription-outlives-view",
@@ -1102,6 +1443,36 @@
         "violations_with_a_diagnostic": 0,
         "references_with_a_diagnostic": 0,
         "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "solid",
+      "framework_version": "1.9.15",
+      "norm_id": "n-subscription-outlives-view",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 2,
+          "references_flagged": 2
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "solid/reactivity"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 1,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "warn: cleanups created outside a `createRoot` or `render` will never be run"
+        ]
       },
       "classification": "silent"
     }

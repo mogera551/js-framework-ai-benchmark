@@ -1,0 +1,23 @@
+{
+  "name": "aoi-catalog-examples-solid15",
+  "private": true,
+  "type": "module",
+  "description": "The earlier-version half of n-old-version-code-changes-meaning for solid. It runs the same candidate files against Solid 1.5, which is what makes the norm's claim - that the code runs without error under the current version and means something else - a measurement rather than an assertion. 1.5 rather than something older because vite-plugin-solid requires solid-js ^1.3, and 1.5 is far enough back to cross several releases that changed how existing code behaves. Solid has had no 2.0, so this is the widest boundary the framework offers.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "babel-preset-solid": "1.5.7",
+    "happy-dom": "^19.0.2",
+    "solid-js": "1.5.7",
+    "vite-plugin-solid": "2.5.0",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "aoi-catalog-examples": "file:.."
+  },
+  "overrides": {
+    "babel-preset-solid": "1.5.7",
+    "babel-plugin-jsx-dom-expressions": "0.35.6"
+  }
+}

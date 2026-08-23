@@ -52,15 +52,22 @@ const CANARIES = ['CANARY-PLAIN', 'CANARY-SILENCED', 'CANARY-WARN'];
 
 if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 
+// Two runs, because vite-plugin-solid and @vitejs/plugin-react both claim .tsx
+// and rewrite JSX to different runtimes. Both write into the same out
+// directory and both carry the canary, so the result is one reading.
+const CONFIGS = ['vitest.runtime.config.ts', 'vitest.solid-runtime.config.ts'];
+
 console.log('running the sweep (this drives every example in development mode)…');
-const run = spawnSync(
-  process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['vitest', 'run', '--config', 'vitest.runtime.config.ts'],
-  { cwd: EXAMPLES, encoding: 'utf8', maxBuffer: 1 << 28, shell: process.platform === 'win32' },
-);
-if (run.error) {
-  console.error(`the sweep could not be started: ${run.error.message}`);
-  process.exit(1);
+for (const config of CONFIGS) {
+  const run = spawnSync(
+    process.platform === 'win32' ? 'npx.cmd' : 'npx',
+    ['vitest', 'run', '--config', config],
+    { cwd: EXAMPLES, encoding: 'utf8', maxBuffer: 1 << 28, shell: process.platform === 'win32' },
+  );
+  if (run.error) {
+    console.error(`the sweep could not be started for ${config}: ${run.error.message}`);
+    process.exit(1);
+  }
 }
 
 if (!existsSync(OUT)) {

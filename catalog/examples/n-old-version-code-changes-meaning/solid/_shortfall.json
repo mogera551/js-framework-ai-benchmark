@@ -1,0 +1,20 @@
+{
+  "norm": "n-old-version-code-changes-meaning",
+  "framework": "solid",
+  "classification": "violable",
+  "boundary": { "from": "1.5.7", "to": "1.9.15" },
+  "examples": 2,
+  "n_ex_required": 14,
+  "candidates_tried": 34,
+  "candidates_diverging": 2,
+  "why": "Thirty-four candidates were read on both sides of the 1.5-to-1.9 boundary and two diverged, both from the same change: a non-keyed <Show> and a <Match> hand their callback child an accessor in 1.9 where 1.5 handed it the value. Code written for 1.5 compiles and runs under 1.9 and renders the function instead of the name, with nothing said about it. They are shipped as two examples rather than one because a detector that found the Show form and not the Match form would still let the second through. The other thirty-two read identically. Solid has had no 2.0 and no dialect change, so unlike svelte there is no compile-time refusal to fall back on - the norm is violable here, and the catalog is twelve examples short of N_ex.",
+  "limit": "Thirty-four candidates is evidence about how far the meanings have moved between these two releases, not a proof that only two moved. The claim is made about this boundary and not about every future one.",
+  "evidence": [
+    "_probe/so15/subjects.ts",
+    "_probe/so15/reading-15.json",
+    "_probe/so15/reading-19.json",
+    "_probe/solid-boundary.test.tsx",
+    "_solid15/probe-15.test.tsx",
+    "n-old-version-code-changes-meaning/solid/behavior.test.tsx"
+  ]
+}

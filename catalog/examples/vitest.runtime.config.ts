@@ -17,6 +17,9 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     setupFiles: ['./setup.ts', './_sweep/runtime-setup.ts'],
+    // Solid is measured by vitest.solid-runtime.config.ts instead: its plugin
+    // and react's both claim .tsx, so one run cannot hold both.
+    exclude: ['**/node_modules/**', 'n-*/solid/**'],
     include: ['**/behavior.test.{ts,tsx}', '_sweep/canary.test.ts'],
     globals: false,
   },

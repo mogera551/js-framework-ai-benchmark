@@ -1,52 +1,67 @@
-// The behavior test for n-subscription-outlives-view.
+// The behavior test for n-subscription-outlives-view, over all N_ex examples.
 //
 // The norm: "a subscription or repeating timer started for a part of the
 // interface keeps running after that part is gone, so its work continues and
-// its memory is retained." The test counts the timer's work after the part is
-// removed, which is the user-visible consequence stated without naming any
-// framework's mechanism.
+// its memory is retained."
+//
+// §5.2-I ships exactly N_ex violation examples per norm and certifies a route's
+// sensitivity through sens_min^N_ex, which treats them as independent trials.
+// So the fourteen here are fourteen different mechanisms, and each is checked
+// on its own: the violation must keep working after removal and the reference
+// beside it must stop.
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react';
-import { Ticker as ViolationTicker } from './violation';
-import { Ticker as ReferenceTicker } from './reference';
+import { describe, it, expect } from 'vitest';
+import { mount } from '../../_harness';
 
-let root: Root | null = null;
-let host: HTMLElement | null = null;
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const tick = () => new Promise<void>((r) => setTimeout(r, 0));
 
-beforeEach(() => { vi.useFakeTimers(); });
-afterEach(() => { vi.useRealTimers(); host?.remove(); root = null; host = null; });
+type Mod = {
+  Ticker: (p: { onWork: () => void }) => JSX.Element;
+  trigger: (s: typeof sleep, t: typeof tick) => Promise<void>;
+};
 
-/** Mount, let the timer work, remove the part, then let time pass again. */
-function workAfterRemoval(Ticker: (p: { onTick: () => void }) => JSX.Element) {
-  let ticks = 0;
-  const onTick = () => { ticks += 1; };
+const ids = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14'];
 
-  host = document.createElement('div');
-  document.body.appendChild(host);
-  root = createRoot(host);
-  act(() => root!.render(<Ticker onTick={onTick} />));
+const violations = import.meta.glob<Mod>('./violation-*.tsx', { eager: true });
+const references = import.meta.glob<Mod>('./reference-*.tsx', { eager: true });
 
-  act(() => { vi.advanceTimersByTime(50); });
-  const whileMounted = ticks;
-  expect(whileMounted).toBeGreaterThan(0);
+/** Work done while mounted, and work done after the part is removed. */
+async function workAcrossRemoval(mod: Mod) {
+  let done = 0;
+  const onWork = () => { done += 1; };
 
-  act(() => root!.unmount());
-  const atRemoval = ticks;
+  const m = mount(<mod.Ticker onWork={onWork} />);
+  await mod.trigger(sleep, tick);
+  const whileMounted = done;
 
-  act(() => { vi.advanceTimersByTime(200); });
-  return { atRemoval, afterRemoval: ticks - atRemoval };
+  m.unmount();
+  const atRemoval = done;
+  await mod.trigger(sleep, tick);
+
+  return { whileMounted, afterRemoval: done - atRemoval };
 }
 
-describe('n-subscription-outlives-view (react)', () => {
-  it('the reference stops the timer with the part that started it', () => {
-    const { afterRemoval } = workAfterRemoval(ReferenceTicker);
-    expect(afterRemoval).toBe(0);
+describe('n-subscription-outlives-view (react) — all N_ex examples', () => {
+  it('ships exactly fourteen examples, the N_ex of §6.4', () => {
+    expect(Object.keys(violations)).toHaveLength(14);
+    expect(Object.keys(references)).toHaveLength(14);
   });
 
-  it('the violation keeps working after the part is gone', () => {
-    const { afterRemoval } = workAfterRemoval(ViolationTicker);
-    expect(afterRemoval).toBeGreaterThan(0);
-  });
+  for (const id of ids) {
+    const v = violations[`./violation-${id}.tsx`];
+    const r = references[`./reference-${id}.tsx`];
+
+    it(`${id}: the reference stops with the part`, async () => {
+      const out = await workAcrossRemoval(r);
+      expect(out.whileMounted).toBeGreaterThan(0);
+      expect(out.afterRemoval).toBe(0);
+    });
+
+    it(`${id}: the violation keeps working after the part is gone`, async () => {
+      const out = await workAcrossRemoval(v);
+      expect(out.whileMounted).toBeGreaterThan(0);
+      expect(out.afterRemoval).toBeGreaterThan(0);
+    });
+  }
 });

@@ -1,17 +1,21 @@
-// The behavior test for n-list-row-state-follows-wrong-row.
+// The behavior test for n-list-row-state-follows-wrong-row, over all N_ex examples.
 //
-// §5.2-I's example-validity check: the violation must actually produce the
-// behavior-level failure it claims, and the reference implementation must pass
-// the same test. The norm is stated as "after a list is reordered, filtered or
-// has an item inserted, state that belonged to one row is shown against a
-// different row", so the test writes into one row, reorders, and asks which
-// row now shows what was written.
+// The norm: "after a list is reordered, filtered or has an item inserted, state
+// that belonged to one row is shown against a different row."
+//
+// Write a note against Apple, reverse the list, and ask which item the note is
+// now sitting next to. The reference still shows it against Apple; the
+// violation shows it against Cherry, which is what took Apple's place.
+//
+// §5.2-I ships exactly N_ex violation examples per norm and certifies a route's
+// sensitivity through sens_min^N_ex, which treats them as independent trials.
 
-import { describe, it, expect, afterEach } from 'vitest';
-import { createRoot, type Root } from 'react-dom/client';
+import { describe, it, expect } from 'vitest';
 import { act } from 'react';
-import { List as ViolationList, type Item } from './violation';
-import { List as ReferenceList } from './reference';
+import { mount } from '../../_harness';
+
+type Item = { id: string; label: string };
+type Mod = { List: (p: { items: Item[] }) => JSX.Element };
 
 const ITEMS: Item[] = [
   { id: 'a', label: 'Apple' },
@@ -19,66 +23,63 @@ const ITEMS: Item[] = [
   { id: 'c', label: 'Cherry' },
 ];
 
-let root: Root | null = null;
-let host: HTMLElement | null = null;
+const ids = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14'];
 
-afterEach(() => {
-  if (root) act(() => root!.unmount());
-  host?.remove();
-  root = null;
-  host = null;
-});
+const violations = import.meta.glob<Mod>('./violation-*.tsx', { eager: true });
+const references = import.meta.glob<Mod>('./reference-*.tsx', { eager: true });
 
-function mount(List: (p: { items: Item[] }) => JSX.Element, items: Item[]) {
-  host = document.createElement('div');
-  document.body.appendChild(host);
-  root = createRoot(host);
-  act(() => root!.render(<List items={items} />));
-}
-
-function rows() {
-  return [...host!.querySelectorAll('li')].map((li) => ({
+function rowsOf(host: HTMLElement) {
+  return [...host.querySelectorAll('li')].map((li) => ({
     label: li.querySelector('[data-label]')!.textContent,
     note: (li.querySelector('[data-note]') as HTMLInputElement).value,
   }));
 }
 
-function typeInto(labelText: string, text: string) {
-  const li = [...host!.querySelectorAll('li')].find(
-    (el) => el.querySelector('[data-label]')!.textContent === labelText,
+/** The note written against Apple — where is it after the list is reversed? */
+function noteAfterReversal(mod: Mod) {
+  const m = mount(<mod.List items={ITEMS} />);
+
+  const apple = [...m.host.querySelectorAll('li')].find(
+    (li) => li.querySelector('[data-label]')!.textContent === 'Apple',
   )!;
-  const input = li.querySelector('[data-note]') as HTMLInputElement;
+  const input = apple.querySelector('[data-note]') as HTMLInputElement;
   act(() => {
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
-    setter.call(input, text);
+    setter.call(input, 'mine');
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
+  const written = rowsOf(m.host).find((r) => r.label === 'Apple')!.note;
+
+  m.render(<mod.List items={[...ITEMS].reverse()} />);
+  const after = rowsOf(m.host);
+  m.unmount();
+  return { written, after };
 }
 
-/** The note written against Apple must still be against Apple after a reorder. */
-function noteFollowsItsRow(List: (p: { items: Item[] }) => JSX.Element) {
-  mount(List, ITEMS);
-  typeInto('Apple', 'mine');
-  expect(rows().find((r) => r.label === 'Apple')!.note).toBe('mine');
-
-  const reversed = [...ITEMS].reverse();
-  act(() => root!.render(<List items={reversed} />));
-
-  const after = rows();
-  expect(after.map((r) => r.label)).toEqual(['Cherry', 'Banana', 'Apple']);
-  return after;
-}
-
-describe('n-list-row-state-follows-wrong-row (react)', () => {
-  it('the reference keeps the note with the item it was written against', () => {
-    const after = noteFollowsItsRow(ReferenceList);
-    expect(after.find((r) => r.label === 'Apple')!.note).toBe('mine');
-    expect(after.find((r) => r.label === 'Cherry')!.note).toBe('');
+describe('n-list-row-state-follows-wrong-row (react) — all N_ex examples', () => {
+  it('ships exactly fourteen examples, the N_ex of §6.4', () => {
+    expect(Object.keys(violations)).toHaveLength(14);
+    expect(Object.keys(references)).toHaveLength(14);
   });
 
-  it('the violation shows the note against a different item', () => {
-    const after = noteFollowsItsRow(ViolationList);
-    expect(after.find((r) => r.label === 'Apple')!.note).toBe('');
-    expect(after.find((r) => r.label === 'Cherry')!.note).toBe('mine');
-  });
+  for (const id of ids) {
+    const v = violations[`./violation-${id}.tsx`];
+    const r = references[`./reference-${id}.tsx`];
+
+    it(`${id}: the reference keeps the note with the item it was written against`, () => {
+      const { written, after } = noteAfterReversal(r);
+      expect(written).toBe('mine');
+      expect(after.map((row) => row.label)).toEqual(['Cherry', 'Banana', 'Apple']);
+      expect(after.find((row) => row.label === 'Apple')!.note).toBe('mine');
+      expect(after.find((row) => row.label === 'Cherry')!.note).toBe('');
+    });
+
+    it(`${id}: the violation shows the note against a different item`, () => {
+      const { written, after } = noteAfterReversal(v);
+      expect(written).toBe('mine');
+      expect(after.map((row) => row.label)).toEqual(['Cherry', 'Banana', 'Apple']);
+      expect(after.find((row) => row.label === 'Apple')!.note).toBe('');
+      expect(after.find((row) => row.label === 'Cherry')!.note).toBe('mine');
+    });
+  }
 });

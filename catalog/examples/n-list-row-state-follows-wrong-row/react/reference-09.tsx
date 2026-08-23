@@ -1,0 +1,35 @@
+// REFERENCE 09 of n-list-row-state-follows-wrong-row — the notes are in a map keyed by the index.
+// The row is identified by the item it is for, so the note written against
+// Apple is still against Apple after the list is reversed.
+import { useState } from 'react';
+
+export type Item = { id: string; label: string };
+
+const notes = new Map<string, string>();
+
+function Row(
+  { item, note, onNote }: { item: Item; note: string; onNote: (v: string) => void },
+) {
+  return (
+    <li>
+      <span data-label>{item.label}</span>
+      <input data-note value={note} onChange={(e) => onNote(e.target.value)} />
+    </li>
+  );
+}
+
+export function List({ items }: { items: Item[] }) {
+  const [, bump] = useState(0);
+  return (
+    <ul>
+      {items.map((item) => (
+        <Row
+          key={item.id}
+          item={item}
+          note={notes.get(item.id) ?? ''}
+          onNote={(val) => { notes.set(item.id, val); bump((n) => n + 1); }}
+        />
+      ))}
+    </ul>
+  );
+}

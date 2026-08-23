@@ -112,9 +112,10 @@
     {
       "id": "n-deprecated-path-diverges",
       "theme": "version boundaries",
-      "status": "rejected-as-stated",
+      "status": "moved-to-layer-b",
       "reason": "§5.2-I requires a core norm to be defined at the behavior level - the user-visible failure it prevents. This candidate's statement turns on two claims about documentation: that the documentation marks a path superseded, and that it does not state the divergence. Neither is settled by a behavior test, so the candidate cannot be admitted by construction the way §5.2-I asks. It is rejected as stated rather than left untested, because running one more experiment would not change the answer.",
-      "restatement_if_wanted": "A behavior-level form would drop the documentation clauses and keep the divergence, e.g. 'two paths the framework presents as interchangeable produce different results for the same inputs'. Restating is a decision about what the catalog is measuring and is not made here."
+      "decision": "§122.2 rejected the statement as not behavior-level. The concern itself is real, and it has a home: §5.2-I layer (b) is FW-specific extensions declared by the framework, each shipping an ID and a prose description. Which path supersedes which, and what the documentation says about the difference, are facts about one framework - exactly what layer (b) is for and what layer (a), whose norms must be constructible across the measured set at the behavior level, cannot carry. So the candidate leaves layer (a) rather than being restated into it.",
+      "consequence": "Layer (a) has 13 norms. Nothing is lost: a framework that wants the concern scored declares it in layer (b), where §5.2-I already requires an ID, a description and N_ex examples."
     },
     {
       "id": "n-render-error-leaves-partial-ui",

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:aoi-trace:0.6",
   "title": "aoi-trace/0.6",
-  "description": "The AOI run trace schema, frozen at Stage 1 of the roadmap (AOI-spec-0.6.md §12). Derived from §2.1 (run header) and §2.2 (event types); every field and every value domain here is taken from that text. Where the spec names a domain in prose without fixing literals, the property is typed as a string and the description says so - those are the places the freeze leaves open, and they are listed in the audit record. §9-4 is the only list of what is frozen; this file is the artifact of the schema member of that list, not a second list.",
+  "description": "The AOI run trace schema, frozen at Stage 1 of the roadmap (AOI-spec-0.6.md §12). Derived from §2.1 (run header) and §2.2 (event types); every field and every value domain here is taken from that text. Every value domain here is fixed by the document: §2.2 fixes the envelope, the payload notation, the checkpoint kinds and the not-applicable encoding; §3.6 fixes the diagnostic mode; §4.4 fixes the injection classes. Nothing in this file decides anything the document leaves open. §9-4 is the only list of what is frozen; this file is the artifact of the schema member of that list, not a second list.",
 
   "type": "object",
   "required": ["schema", "run", "events"],
@@ -80,7 +80,7 @@
     "event": {
       "type": "object",
       "required": ["type"],
-      "description": "The emitter column of §2.2 is normative but is a property of the type, so it is not carried as a field. §2.2 fixes no envelope beyond the type and the payload - no timestamp, no sequence number, no emitter field - and this schema adds none.",
+      "description": "§2.2 fixes the envelope: an event carries type and exactly the payload fields its row names and nothing besides - no timestamp, no sequence number, no emitter field, the emitter being a property of the type - and a trace carrying a field no row defines is not a trace of this schema.",
       "properties": { "type": { "$ref": "#/$defs/eventType" } },
       "oneOf": [
         { "$ref": "#/$defs/ev_retrieval_query" },
@@ -123,7 +123,7 @@
       "required": ["type", "doc_id"],
       "properties": {
         "type": { "const": "retrieval.results" },
-        "doc_id": { "type": "array", "items": { "type": "string" }, "description": "Emitter: harness. Read by R2." }
+        "doc_id": { "type": "array", "items": { "type": "string" }, "description": "Emitter: harness. Read by R2. §2.2 fixes name[] as a field named name whose value is an array." }
       }
     },
 
@@ -167,7 +167,7 @@
         "submission_index": { "type": "integer", "minimum": 1, "description": "1-based (§2.2). The first artifact of §5.2-P is index 1; the final artifact is the highest index." },
         "tree_hash": { "type": "string", "description": "The key §10-3 publishes the artifact under, and the only thing binding a trace to the code it produced (§2.4)." },
         "files": { "type": "array", "items": { "type": "string" } },
-        "answer": { "$ref": "#/$defs/structuredAnswer", "description": "Comprehension tasks only (§4.5-e). Absent for code-producing tasks; §2.2 does not state the encoding of its absence, so it is modelled as an optional property." }
+        "answer": { "$ref": "#/$defs/structuredAnswer", "description": "Present exactly where the task is a Comprehension task and absent otherwise (§2.2, §4.5-e). The absence is the field's absence and not a null." }
       }
     },
 
@@ -238,7 +238,7 @@
         "type": { "const": "exec.diagnostic" },
         "norm_id": { "type": "string" },
         "message": { "type": "string" },
-        "mode": { "type": "string", "description": "The execution mode this diagnostic was emitted under (§3.6). §3.6 fixes the mode scored runs use but no literal for the field." }
+        "mode": { "enum": ["development", "production"], "description": "The execution mode this diagnostic was emitted under (§3.6). Every scored run records development." }
       }
     },
 
@@ -248,7 +248,7 @@
       "properties": {
         "type": { "const": "inject.seed" },
         "inject_id": { "type": "string" },
-        "kind": { "type": "string", "description": "The error class of §4.4's injection protocol. §4.4 does not fix a literal for the field." }
+        "kind": { "enum": ["api", "import", "state_update", "old_syntax"], "description": "The error class of §4.4's injection protocol, which opens with these four and only these." }
       }
     },
 
@@ -294,7 +294,7 @@
             "type": "object", "additionalProperties": false,
             "required": ["kind", "build_ok", "core_passed_any", "evidential"],
             "properties": {
-              "kind": { "type": "string", "description": "Which of the three kinds this checkpoint is. §2.2 names the three in prose and fixes no literal for the field." },
+              "kind": { "enum": ["submission", "hint", "run_end"], "description": "Which of the three kinds this checkpoint is (§2.2): one at every submission, one at every hint.given, one at run end." },
               "build_ok": { "$ref": "#/$defs/gateVerdict", "description": "Not-applicable for a Comprehension run." },
               "core_passed_any": { "type": "boolean", "description": "Whether any core[] entry passed." },
               "evidential": { "type": "boolean", "description": "Whether this checkpoint counts toward the gates. The predicate setting it lives in §2.2." }
@@ -306,7 +306,7 @@
 
     "gateVerdict": {
       "oneOf": [ { "type": "boolean" }, { "const": "not_applicable" } ],
-      "description": "§6.1 requires a not-applicable verdict distinct from failure. §2.2 does not fix how it is encoded; this schema encodes it as the string not_applicable beside the boolean."
+      "description": "§2.2 records a verdict that is not applicable as the string not_applicable rather than as a boolean, because what §6.1 needs distinguished is not applicable from false."
     }
   }
 }

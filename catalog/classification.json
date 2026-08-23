@@ -3,25 +3,29 @@
   "schema": "aoi-classification/0.6-draft",
   "n_ex": 14,
   "measured_on": "2026-08-23",
-  "panel_coverage": "26 of the 65 pairs the frozen panel requires: react and vue. svelte, solid and angular have no examples yet, so their pairs are absent rather than assumed.",
+  "panel_coverage": "39 of the 65 pairs the frozen panel requires: react, vue and svelte. solid and angular have no examples yet, so their pairs are absent rather than assumed. One of the 39 - svelte/n-old-version-code-changes-meaning - is classified structurally_excluded rather than measured, because no violation can be built there.",
   "routes": {
-    "static": "§5.2-I states this route as \"the submitted lint / type check\", so it has two halves and both are measured for both frameworks. For react the lint is eslint-plugin-react-hooks at recommended-latest and the type check is tsc under catalog/examples/tsconfig.json. For vue the lint is eslint-plugin-vue at flat/essential and the type check is vue-tsc under catalog/examples/tsconfig.vue.json. flat/essential rather than flat/recommended because 644 of recommended's 680 findings here are formatting — attributes per line, self-closing style, attribute order — which fire on violations and references alike and say nothing about any norm; essential is Vue's error-prevention layer, which is the same altitude as eslint-plugin-react-hooks. Both type checks report zero errors over every example, so that half of the route flags nothing either way for either framework.",
-    "runtime": "Executing the violation examples in the framework development mode and observing whether a diagnostic naming the violated norm is emitted (§2.2, §3.6). Measured by running each norm suite and attributing every stderr block to the example that produced it, with a per-framework canary the sweep must still be able to see before it will write a result."
+    "static": "§5.2-I states this route as \"the submitted lint / type check\", so it has two halves and both are measured for both frameworks. For react the lint is eslint-plugin-react-hooks at recommended-latest and the type check is tsc under catalog/examples/tsconfig.json. For vue the lint is eslint-plugin-vue at flat/essential and the type check is vue-tsc under catalog/examples/tsconfig.vue.json. flat/essential rather than flat/recommended because 644 of recommended's 680 findings here are formatting — attributes per line, self-closing style, attribute order — which fire on violations and references alike and say nothing about any norm; essential is Vue's error-prevention layer, which is the same altitude as eslint-plugin-react-hooks. For svelte the lint is eslint-plugin-svelte at flat/recommended - the same error-prevention altitude as the other two - and the type check is svelte-check under catalog/examples/tsconfig.svelte.json. All three type checks report zero ERRORS over every example. svelte-check also emits warnings, and those are counted: they are the only half of any static route that comes close to a norm, reaching 11 of 14 violations and 0 references on two of them, which the all-flag rule still refuses.",
+    "runtime": "Executing the violation examples in the framework development mode and observing whether a diagnostic naming the violated norm is emitted (§2.2, §3.6). Measured by tools/measure-runtime.mjs, which drives every example through its own behavior test with a tap that hears what the tests silence, and refuses to write a result unless catalog/examples/_sweep/canary.test.ts came through on all three of its channels - plain, through a silencing spy, and on the warning channel."
   },
   "findings": {
-    "routes_that_pass": "0 of 52 (26 pairs x 2 routes).",
-    "every_pair_is_silent": "All 26 measured pairs classify as silent.",
+    "routes_that_pass": "0 of 76 (38 violable pairs x 2 routes).",
+    "every_pair_is_silent": "All 38 violable pairs classify as silent. Three frameworks, thirteen norms, two routes each, and not one route passes.",
     "the_signal_is_inverted_for": [
       "react/n-control-diverges-from-state",
+      "svelte/n-control-diverges-from-state",
       "react/n-prerender-runtime-mismatch",
-      "react/n-render-error-leaves-partial-ui"
+      "svelte/n-prerender-runtime-mismatch"
     ],
     "the_signal_is_saturated_for": [
       "vue/n-late-response-writes-to-gone-view"
     ],
-    "what_inverted_means": "The framework flags the correct implementations more often than the broken ones. react/n-prerender-runtime-mismatch is the clearest: the static route flags 13 of 14 references and 1 of 14 violations, because the references read the environment in an effect and write the result to state, which is the fix for the norm and exactly what react-hooks/set-state-in-effect objects to.",
+    "what_inverted_means": "The framework flags the correct implementations more often than the broken ones. react/n-prerender-runtime-mismatch is the clearest: the static route flags 13 of 14 references and 1 of 14 violations, because the references read the environment in an effect and write the result to state, which is the fix for the norm and exactly what react-hooks/set-state-in-effect objects to. svelte/n-prerender-runtime-mismatch is the completest: eslint-plugin-svelte flags all 14 references and none of the 14 violations. The rewrite it asks for there was tried and is still a correct reference, so the lint is not pushing anyone into the violation - its whole attention is simply on the wrong side.",
     "what_saturated_means": "The framework flags every example on both sides. vue/n-late-response-writes-to-gone-view is the case: vue/no-mutating-props fires on all 14 violations AND all 14 references, because both write into an object handed in as a prop — the violation after the part is gone, the reference only while it is there. The lint sees the shared shape and cannot tell the broken implementation from the fix. Perfect sensitivity, no specificity; §5.2-I refuses to call that a route, and the \"no reference flagged\" clause is what refuses it.",
-    "the_two_frameworks_fail_differently": "react and vue reach the same verdict by opposite routes. react reports almost nothing at runtime and what it does report lands on the references (4 violations against 14 references for the render-error norm). vue reports uncaught render errors well — 11 of 14 violations, no references — and fails only on the three it does not reach. On the static side react is quiet and vue is either quiet or saturated. A single number per framework would have hidden all of this."
+    "a_reading_that_was_corrected": "react/n-render-error-leaves-partial-ui was recorded as inverted on the strength of a runtime reading of 4 violations against 14 references. That reading came from an instrument that read raw stderr, which includes what the test runner itself prints when an error is thrown - not a diagnostic the framework emitted, and not one naming any norm. Read again with a tap that hears console.error and console.warn and nothing else, the pair is 1 violation against 0 references. It is not inverted; it is quiet. Two of the twenty-six earlier runtime readings moved, and neither changed a classification.",
+    "two_frameworks_invert_on_the_same_two_norms": "The four inverted pairs are react and svelte on n-control-diverges-from-state and n-prerender-runtime-mismatch - the same two norms, under two different lint plugins written by two different projects. Both norms are fixed the same way: read the outside world after the interface is live and write what you find into state. Both plugins object to exactly that shape. The inversion is not a bug in either plugin; it is what happens when a tool is built to keep effects out of the render path and a norm is satisfied by putting one there.",
+    "the_nearest_a_static_route_comes": "svelte-check's state_referenced_locally reaches 11 of 14 violations and 0 references on both n-derived-value-from-stale-input and n-prerender-runtime-mismatch. That is the closest anything in this catalog comes to a static route passing, and closer than any lint gets. It still fails: the three it misses read the environment inside a helper or a closure, which is where the warning stops looking, and 11 of 14 is not 14 of 14. The all-flag rule is not a threshold to be approached - sens_min^N_ex treats the fourteen as independent trials, so a route either sees every mechanism or it is not a route.",
+    "what_each_framework_does_at_runtime": "vue is the only one of the three that says much: 12 of 14 violations of n-render-error-leaves-partial-ui produce a diagnostic and no reference does, which is the closest any route comes to passing anywhere in this catalog, and it still fails - the two it does not reach are enough, because sensitivity is certified through sens_min^N_ex and 12 of 14 is not 14 of 14. react and svelte manage 1 of 14 on the same norm. Everywhere else all three are wholly silent."
   },
   "measured": [
     {
@@ -44,6 +48,61 @@
           "react-hooks/exhaustive-deps",
           "react-hooks/refs",
           "react-hooks/set-state-in-effect"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-control-diverges-from-state",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-control-diverges-from-state",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 2,
+          "references_flagged": 8
+        },
+        "type_check": {
+          "violations_flagged": 11,
+          "references_flagged": 10
+        },
+        "rules_that_fired": [
+          "svelte-check/state_referenced_locally",
+          "svelte/prefer-writable-derived"
         ]
       },
       "runtime": {
@@ -86,8 +145,116 @@
       "classification": "silent"
     },
     {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-derived-value-from-stale-input",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 1,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "vue/no-dupe-keys"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-derived-value-from-stale-input",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 11,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "svelte-check/state_referenced_locally"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
+      "norm_id": "n-global-listener-accumulates",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-global-listener-accumulates",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
       "norm_id": "n-global-listener-accumulates",
       "applicability": "violable",
       "examples": 14,
@@ -140,6 +307,60 @@
       "classification": "silent"
     },
     {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 14,
+          "references_flagged": 14
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "vue/no-mutating-props"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
       "framework": "react",
       "framework_version": "19.2.8",
       "norm_id": "n-list-row-interaction-lost",
@@ -159,6 +380,58 @@
           "react-hooks/globals",
           "react-hooks/refs"
         ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-list-row-interaction-lost",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-list-row-interaction-lost",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
       },
       "runtime": {
         "passes": false,
@@ -191,14 +464,124 @@
         "violations_with_a_diagnostic": 1,
         "references_with_a_diagnostic": 0,
         "diagnostics_seen": [
-          "Each child in a list should have a unique \"key\" prop."
+          "error: Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more inform"
         ]
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 2,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "vue/valid-v-for"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 2,
+          "references_flagged": 1
+        },
+        "type_check": {
+          "violations_flagged": 1,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "svelte-check/state_referenced_locally",
+          "svelte/prefer-svelte-reactivity",
+          "svelte/require-each-key"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
       },
       "classification": "silent"
     },
     {
       "framework": "react",
       "framework_version": "19.2.8",
+      "norm_id": "n-lost-update-from-stale-read",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-lost-update-from-stale-read",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
       "norm_id": "n-lost-update-from-stale-read",
       "applicability": "violable",
       "examples": 14,
@@ -249,11 +632,46 @@
         "violations_with_a_diagnostic": 1,
         "references_with_a_diagnostic": 0,
         "diagnostics_seen": [
-          "Parent uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https://",
-          "Child uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextType "
+          "error: %s uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https",
+          "error: %s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextT"
         ]
       },
       "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-old-version-code-changes-meaning",
+      "applicability": "violable",
+      "examples": 3,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-old-version-code-changes-meaning",
+      "applicability": "structurally_excluded",
+      "examples": 0,
+      "why_excluded": "Svelte 5 compiles a file in legacy mode - Svelte 4 semantics - or in runes mode, and refuses to mix the two dialects, so code written against the earlier version either keeps its meaning or is refused at compile time. Twenty candidates read on both sides of the 4-to-5 boundary; none diverged, and the canary reads 4.x on one side and 5.x on the other. See catalog/examples/n-old-version-code-changes-meaning/svelte/_excluded.json.",
+      "classification": "not_classified — §5.2-I classifies violable pairs, and a pair with no constructible violation is not one"
     },
     {
       "framework": "react",
@@ -275,6 +693,58 @@
           "react-hooks/refs",
           "react-hooks/set-state-in-effect"
         ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-partial-state-observed",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-partial-state-observed",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
       },
       "runtime": {
         "passes": false,
@@ -309,8 +779,62 @@
         "passes": false,
         "violations_with_a_diagnostic": 0,
         "references_with_a_diagnostic": 0,
-        "diagnostics_seen": [],
-        "how": "The behavior test already counts both console.error and onRecoverableError for every one of the fourteen pairs, and asserts zero."
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 14
+        },
+        "type_check": {
+          "violations_flagged": 11,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "svelte-check/state_referenced_locally",
+          "svelte/prefer-writable-derived"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
       },
       "classification": "silent"
     },
@@ -337,16 +861,149 @@
       },
       "runtime": {
         "passes": false,
-        "violations_with_a_diagnostic": 4,
-        "references_with_a_diagnostic": 14,
-        "diagnostics_seen": [],
-        "how": "catalog/examples/_probe/render-error-runtime.test.tsx mounts the same fourteen pairs on a default root, with React error reporting left in place and console.error watched rather than silenced. The one message the examples write themselves is excluded."
+        "violations_with_a_diagnostic": 1,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "error: boundary caught Error: while producing this part"
+        ]
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 12,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <FailingPart> \n  at <Violation01 report=fn<re",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <FailingPart> \n  at <Violation01 report=fn<report> > ",
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <BoomHoldingABoundary report=fn<report> > \n  ",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <BoomHoldingABoundary report=fn<report> > \n  at <Viol",
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <FailingPart> \n  at <TryingWrapper report=fn<",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <FailingPart> \n  at <TryingWrapper report=fn<report> ",
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <FailingPart> \n  at <Violation06 report=fn<re",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <FailingPart> \n  at <Violation06 report=fn<report> > ",
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <Violation07 report=fn<report> > \n  at <App>",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <Violation07 report=fn<report> > \n  at <App>",
+          "warn: [Vue warn]: Unhandled error during execution of errorCaptured hook \n  at <FailingHandlerCatchingBoundary report=fn",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <FailingPart> \n  at <FailingHandlerCatchingBoundary r",
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <FailingPart> \n  at <Violation09 report=fn<re",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <FailingPart> \n  at <Violation09 report=fn<report> > ",
+          "warn: [Vue warn]: Unhandled error during execution of mounted hook \n  at <BoomOnMounted> \n  at <Violation10 report=fn<re",
+          "warn: [Vue warn]: Unhandled error during execution of render function \n  at <BoomInComputed> \n  at <Violation11 report=f",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <BoomInComputed> \n  at <Violation11 report=fn<report>",
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <FailingPart> \n  at <PickyCatchingBoundary re",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <FailingPart> \n  at <PickyCatchingBoundary report=fn<",
+          "error: boundary caught Error: while producing this part",
+          "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <AlsoBoom> \n  at <Violation14 report=fn<repor",
+          "warn: [Vue warn]: Cannot unmount an app that is not mounted. \n  at <AlsoBoom> \n  at <Violation14 report=fn<report> > \n  "
+        ]
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 1,
+          "references_flagged": 0
+        },
+        "rules_that_fired": [
+          "svelte-check/non_reactive_update",
+          "svelte-check/state_referenced_locally"
+        ]
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 1,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": [
+          "error: boundary caught Error: while producing this part"
+        ]
       },
       "classification": "silent"
     },
     {
       "framework": "react",
       "framework_version": "19.2.8",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "vue",
+      "framework_version": "3.5.41",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "applicability": "violable",
+      "examples": 14,
+      "static": {
+        "passes": false,
+        "lint": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "type_check": {
+          "violations_flagged": 0,
+          "references_flagged": 0
+        },
+        "rules_that_fired": []
+      },
+      "runtime": {
+        "passes": false,
+        "violations_with_a_diagnostic": 0,
+        "references_with_a_diagnostic": 0,
+        "diagnostics_seen": []
+      },
+      "classification": "silent"
+    },
+    {
+      "framework": "svelte",
+      "framework_version": "5.56.10",
       "norm_id": "n-stale-response-overwrites-fresh",
       "applicability": "violable",
       "examples": 14,
@@ -399,7 +1056,7 @@
     {
       "framework": "vue",
       "framework_version": "3.5.41",
-      "norm_id": "n-control-diverges-from-state",
+      "norm_id": "n-subscription-outlives-view",
       "applicability": "violable",
       "examples": 14,
       "static": {
@@ -423,303 +1080,8 @@
       "classification": "silent"
     },
     {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-derived-value-from-stale-input",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 1,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": [
-          "vue/no-dupe-keys"
-        ]
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-global-listener-accumulates",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-late-response-writes-to-gone-view",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 14,
-          "references_flagged": 14
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": [
-          "vue/no-mutating-props"
-        ]
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-list-row-interaction-lost",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-list-row-state-follows-wrong-row",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 2,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": [
-          "vue/valid-v-for"
-        ]
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-lost-update-from-stale-read",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-old-version-code-changes-meaning",
-      "applicability": "violable",
-      "examples": 3,
-      "short_of_n_ex": "3 of 14",
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-partial-state-observed",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-prerender-runtime-mismatch",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": [],
-        "how": "The behavior test already counts both console.error and console.warn for every one of the fourteen pairs, and asserts zero."
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-render-error-leaves-partial-ui",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 11,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": [],
-        "how": "catalog/examples/_probe/vue-render-error-runtime.test.ts mounts the same fourteen pairs with console.error and console.warn watched rather than silenced, and with no app.config.errorHandler installed — installing one is the application saying it has handled the error, which is the thing under measurement."
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
-      "norm_id": "n-stale-response-overwrites-fresh",
-      "applicability": "violable",
-      "examples": 14,
-      "static": {
-        "passes": false,
-        "lint": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "type_check": {
-          "violations_flagged": 0,
-          "references_flagged": 0
-        },
-        "rules_that_fired": []
-      },
-      "runtime": {
-        "passes": false,
-        "violations_with_a_diagnostic": 0,
-        "references_with_a_diagnostic": 0,
-        "diagnostics_seen": []
-      },
-      "classification": "silent"
-    },
-    {
-      "framework": "vue",
-      "framework_version": "3.5.41",
+      "framework": "svelte",
+      "framework_version": "5.56.10",
       "norm_id": "n-subscription-outlives-view",
       "applicability": "violable",
       "examples": 14,

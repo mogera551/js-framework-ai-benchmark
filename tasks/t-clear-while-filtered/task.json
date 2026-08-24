@@ -3,7 +3,7 @@
   "type": "Comprehension",
   "level": "L2",
   "selected": false,
-  "_selected_why": "It owes (d), which §12 gives Stage 2, so it is not gradable on D and cannot be in the measurement. Everything else §12 gives Stage 2 is shipped; (f) is Stage 3's.",
+  "_selected_why": "§4.1 selects one Comprehension task at L2 and one at L3, and this version has authored one candidate rather than a selection over candidates. Nothing is owed: every deliverable §12 gives Stage 2 is shipped or exempt, and (f) is Stage 3's. What is missing is the selection and not the task.",
   "authored_for": "§12's Stage 2 row asks for 'Comprehension answer schemas and their answer keys'. The version held no Comprehension task at all, so both were empty rows rather than incomplete ones (§131.7).",
   "ships": {
     "a": {
@@ -22,8 +22,8 @@
       "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/"
     },
     "d": {
-      "state": "outstanding",
-      "why": "§4.5 exempts trap tasks from the equivalence pair set and this is not one. §4.5-d's out-of-class pairs are idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment; authoring both sides of a pair and then judging them would be the instrument grading its own reading. §12 gives (d) to Stage 2, so this is late rather than not due."
+      "state": "exempt",
+      "why": "§4.5-d fixes which tasks ship a pair set and puts this type outside it: \"A Comprehension artifact is a structured answer (§4.5-e) and code equivalence is not defined on it, so it is out on that ground\". The pool is \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\". This manifest recorded (d) as outstanding when the task was authored and the README said the same; both were wrong, and no rule in the checker could say so until §133."
     },
     "e": {
       "state": "shipped",

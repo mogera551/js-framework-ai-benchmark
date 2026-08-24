@@ -74,6 +74,18 @@ const CELLS = Object.entries(MATRIX).flatMap(([type, levels]) =>
 );
 const TASKS_WANTED = CELLS.reduce((n, c) => n + c.wanted, 0);
 
+// §4.5-d: the pair pool is "the ten framework-independent code-producing
+// tasks: Generation x4, Repair x2, Migration x2, Modification x2" — §4.1's task
+// count less the trap row's and the Comprehension row's.
+const PAIR_POOL_EXCLUDED = new Set(['Trap', 'Comprehension']);
+// Overridable so tools/test-tasks.mjs can exercise the comparison rather than
+// only the constant: the check fires when §4.1s matrix and this figure disagree,
+// and a self-test has no way to edit the matrix.
+const PAIR_POOL_DECLARED = num('--pair-pool', 10);
+const PAIR_POOL_DERIVED = Object.entries(MATRIX)
+  .filter(([type]) => !PAIR_POOL_EXCLUDED.has(type))
+  .reduce((n, [, levels]) => n + Object.values(levels).reduce((a, b) => a + b, 0), 0);
+
 const DELIVERABLES = ['a', 'b', 'c', 'd', 'e', 'f'];
 const STATES = ['shipped', 'outstanding', 'exempt', 'deferred'];
 
@@ -300,7 +312,12 @@ for (const id of dirs(TASKS)) {
     if (e.state === 'exempt') {
       const granted =
         (d === 'e' && m.type !== 'Comprehension') ||
-        (isTrap && d === 'd');
+        // §4.5-d fixes the pair pool's membership and puts two types outside
+        // it, on two independent grounds: code equivalence is not defined on a
+        // Comprehension artifact, and which trap tasks a framework runs is a
+        // function of its own silent set, so a pool holding them would grade
+        // one judge on a sample that changed between frameworks.
+        (d === 'd' && PAIR_POOL_EXCLUDED.has(m.type));
       if (!granted) fail(id, '§4.5 an exemption is one the section grants', `(${d}) claims exempt and ${m.type} is not exempt from it`);
     }
     // A selected task must actually be gradable. §4.5 says a trap ships
@@ -495,6 +512,38 @@ if (admits) {
   );
   const strays = [...authored].filter((x) => !due.includes(x));
   for (const x of strays) console.log(`  authored at a placement that is not admitted or was removed: ${x}`);
+}
+
+// §4.5-d's declared pool size, checked against the matrix it is derived from
+// rather than restated. §4.5-d says the count "moves with any change to §4.1's
+// matrix on either side of the subtraction", so this is the check that notices.
+if (PAIR_POOL_DERIVED !== PAIR_POOL_DECLARED) {
+  problems.push(
+    `the selection: §4.5-d declares a pair pool of ${PAIR_POOL_DECLARED} framework-independent code-producing tasks; ` +
+    `§4.1's matrix less the trap and Comprehension rows gives ${PAIR_POOL_DERIVED}`,
+  );
+}
+
+// §4.5-d: "Below two tasks the conformance verdict cannot be taken, and the
+// out-of-class branch above applies in the same words: the class is declared
+// not measurable for the version and D is demoted for every framework by
+// §5.2-D's instrument branch." A version in that state is not one whose pair
+// sets are unfinished — it is one whose D axis has a registered consequence
+// waiting on it, and it should read that way.
+{
+  const inPool = manifests.filter((m) => !PAIR_POOL_EXCLUDED.has(m.type));
+  const shipping = inPool.filter((m) => m.ships?.d?.state === 'shipped');
+  console.log(
+    `\n§4.5-d's pair pool: ${PAIR_POOL_DECLARED} framework-independent code-producing tasks when §4.1's matrix is filled; ` +
+    `${inPool.length} authored here, ${shipping.length} shipping a pair set.`,
+  );
+  if (shipping.length < 2) {
+    console.log(
+      '  Below two tasks the conformance verdict cannot be taken (§4.5-d): the out-of-class class is declared\n' +
+      "  not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch.\n" +
+      '  This is a registered state and not a shortfall — authoring a pair set for ONE task does not lift it.',
+    );
+  }
 }
 
 const outstanding = manifests.flatMap((m) =>

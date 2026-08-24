@@ -45790,3 +45790,67 @@ manifest は `selected` を持ち、§4.1 の15セルに数えるのは選抜さ
 4. **水準データの上界** —— 次版が最初に攻撃すべき場所。
 
 ---
+
+## §133 (d) —— 「道具では埋まらない」と二度書いたが、片方は最初から負っていなかった
+
+§132.8 は「(d) は §12 Stage 2 の四行のうち唯一『型ごと空』で、**独立した著者と盲検二重判定が要り、道具では埋まらない**。いま二課題が負っている」と書いた。**負っていたのは一課題である。七度目。**
+
+### 133.1 §4.5-d は池の構成員を自分で固定していた
+
+§4.5 の免除一覧は罠課題しか挙げない。それを「話はそれで決まり」と読んだ。**§4.5-d は自分の段落で池の membership を決めている：**
+
+> **Which tasks ship a pair set is fixed here and is deliberately not "all code-producing tasks"** … A Comprehension artifact is a structured answer (§4.5-e) and code equivalence is not defined on it, **so it is out on that ground**; the **trap tasks are out on a second and independent ground** … The pool is therefore the **ten framework-independent code-producing tasks**: Generation ×4, Repair ×2, Migration ×2, Modification ×2.
+
+**Comprehension は型そのものの理由で池の外である** —— 成果物が構造化された答えで、コードの等価がその上に定義されていないから。罠課題は**二つ目の独立した理由**で外である（どの罠を走らせるかは framework 自身の沈黙集合の関数なので、罠を含む池は framework ごとに変わる標本で一つの判定器を採点することになる）。
+
+**`t-clear-while-filtered` の manifest も README も (d) を「未了」と書いていた。** §132 で書いたばかりのもので、検査器にはそれを言える規則が無かった。両方直し、**(d) の免除は Trap と Comprehension に与えられ、池の四型は名乗れない**ようにした。
+
+### 133.2 池の大きさは §4.1 の行列からの減算であり、§4.5-d はそれを検査の相手だと言っている
+
+> **That count is the thing a check on this pool is run against, it moves with any change to the composition named here and with any change to §4.1's matrix on either side of the subtraction.**
+
+`check-tasks.mjs` は §4.1 の行列を既に持っているので、**十という数を書き写さずに引き算で確かめる**：16課題 − 罠行4 − Comprehension 行2 = 10。行列の側を誰かが編集すれば落ちる。自己試験は宣言値のほうを動かして比較そのものを試す（行列は fixture から編集できないため）。
+
+### 133.3 二未満では判定が取れない —— 登記された状態であって未完成ではない
+
+§4.5-d：
+
+> **Below two tasks the conformance verdict cannot be taken**, and the out-of-class branch above applies in the same words: the class is declared not measurable for the version and **D is demoted for every framework by §5.2-D's instrument branch**.
+
+**本版の池には課題が1本しかない**（`t-note-list`、Generation×L1）。だから：
+
+    §4.5-d's pair pool: 10 framework-independent code-producing tasks when §4.1's matrix is filled;
+    1 authored here, 0 shipping a pair set.
+      Below two tasks the conformance verdict cannot be taken (§4.5-d): the out-of-class class is declared
+      not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch.
+      This is a registered state and not a shortfall — authoring a pair set for ONE task does not lift it.
+
+**これは「対集合が未完成」ではなく、「D 軸に登記された帰結が待っている」状態である。** 版はそう読めなければならない。そして**順序が出た** —— 一課題ぶんの対を書いても持ち上がらない。**framework 非依存のコード生成課題がもう一本、先に要る。**
+
+### 133.4 厳密数の読み違い
+
+`t-note-list` の manifest はこう書いていた ——「in-class の半分は書けるが、半分だけ出荷すると §4.5-d の厳密数に反するので、どちらも出荷せず全体を負債として記録する」。**§4.5-d はそう言っていない：**
+
+> The exact per-class count and the replenishment that restores it are required **only while the out-of-class class is settled**; **in-class pairs keep theirs unconditionally**.
+
+厳密数は無条件ではない。**書かない理由は数ではなく池の大きさだった。** 直した理由は同じ結論に立つが、根拠が違えば次に何をすべきかが違う —— 数が理由なら「両方揃うまで待つ」、池が理由なら「**二本目の課題を書く**」である。
+
+### 133.5 数
+
+| | |
+|---|---|
+| 課題 | 4、選抜1。**(d) を負うのは1本のみ**（Comprehension は型の理由で外、罠は二つ目の理由で外） |
+| §4.5-d の池 | **10**（§4.1 の行列 − 罠行 − Comprehension 行、引き算で検査）。本版に **1本**、対集合を出荷しているのは **0本** |
+| D 軸 | **§4.5-d の登記された分岐の下にある** —— 判定が取れず、out-of-class は測定不能と宣言され、D は全 framework で降格 |
+| §12 Stage 2 の残り | 違反例の余剰 0/60対、罠の池 2/39 配置、対集合 0/10課題 |
+| 検査器・自己試験 | **8・8、164検査0失敗**（`test-tasks` 50） |
+| 仕様 | **編集なし** |
+
+### 133.6 次
+
+1. **framework 非依存のコード生成課題を二本目に** —— これが §4.5-d の判定を取れる状態への唯一の道で、いま順序の先頭にある。Generation×L1 はもう一枠あり、Repair・Migration・Modification は一本も無い。
+2. **その二本に in-class 8 と inequivalent 10 を書く。** out-of-class 8 は独立著者と盲検二重判定が要り、ここでは供給できない —— **その帰結は §4.5-d が登記済み**（測定不能と宣言し、D は降格）。
+3. **罠の池 2/39、違反例の余剰 0/60。** 著作量の問題で判断は要らない。
+4. **余剰の本数**と**水準データの上界** —— 未判断のまま。
+
+---

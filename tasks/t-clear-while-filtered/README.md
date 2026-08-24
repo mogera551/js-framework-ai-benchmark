@@ -82,11 +82,13 @@ the DOM, and the key is true of the tree in every one of the five.
 
 ## What it does not ship
 
-**(d), the equivalence pair set.** §4.5 exempts trap tasks from it and this is
-not one, so it is owed. §4.5-d's out-of-class pairs are idiomatic alternative
-solutions from independent authors adjudicated under blinded double judgment;
-authoring both sides and then judging them would be the instrument grading its
-own reading. §12 gives (d) to Stage 2, so it is late rather than not due.
+**(d), the equivalence pair set, is not owed.** §4.5's own list of exemptions
+names trap tasks alone, and an earlier revision of this file read that as
+settling the matter. §4.5-d fixes the pool's membership itself and puts this
+type outside it on its own ground: "A Comprehension artifact is a structured
+answer (§4.5-e) and code equivalence is not defined on it, so it is out on that
+ground". The pool is "the ten framework-independent code-producing tasks:
+Generation ×4, Repair ×2, Migration ×2, Modification ×2".
 
 **(f) is not due** — §12's Stage 3 row takes the gold document set by name.
 

@@ -32,11 +32,21 @@ schema is Comprehension-only and does not apply, and (f) a gold document set is
 §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed
 corpus and cannot exist before the corpus does"*.
 
-**(d) is the one real debt**, and it is owed for a reason `task.json` records
-rather than for want of authoring time: §4.5-d's out-of-class pairs are
-idiomatic alternative solutions from independent authors, adjudicated under
+**(d) is the one real debt.** §4.5-d puts Generation in the pair pool - "the ten
+framework-independent code-producing tasks" - so this task owes one, and §12
+gives it to Stage 2. The out-of-class half cannot be supplied here: those pairs
+are idiomatic alternative solutions from independent authors adjudicated under
 blinded double judgment, and authoring both sides and then judging them would be
-the instrument grading its own reading. §12 gives (d) to Stage 2, so it is late.
+the instrument grading its own reading.
+
+**§4.5-d registers what follows, and this version is under the second of two
+branches.** With no validated out-of-class class the class is declared not
+measurable and D is demoted for every framework by §5.2-D's instrument branch;
+and "below two tasks the conformance verdict cannot be taken", the same branch
+applying in the same words. **The pool here holds one task**, so the second
+branch holds whatever is authored for this one - which is why the in-class eight
+and the inequivalent ten are not authored yet. A second framework-independent
+code-producing task comes first.
 
 (d) is read by the D judge and (f) by R2/R3, by T and by §7.5, none of which gate
 3 touches. **So this is not yet a scorable task and is not claimed as one** —

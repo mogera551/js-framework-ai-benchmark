@@ -120,6 +120,13 @@ const cases = [
   ["§4.5-e: the key's classification is a value of the vocabulary", (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { k.answer.classification = 'something_else'; })],
   ['§4.5-e: the key names files the reference tree carries', (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { k.answer.files = [...k.answer.files, 'src/lib/nowhere.ts']; })],
   ["§4.5-e: a floor above the answer object's three parts removes the type", (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '4']],
+  // §4.5-d fixes the pair pool's membership and declares its size. The size is
+  // exercised through the flag because a self-test cannot edit §4.1's matrix,
+  // and what is under test is the comparison rather than the constant.
+  ["§4.5-d: the declared pool size is what §4.1's matrix gives", (d) => { /* the tree stands */ }, ['--pair-pool', '9']],
+  ['§4.5-d: a task in the pool may not claim the exemption', (d) => edit(d, NOTE, (m) => {
+    m.ships.d = { state: 'exempt', why: 'a Generation task is one of the ten' };
+  })],
   ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
   ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
   ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],
@@ -187,6 +194,22 @@ function check(ok, okWhy, failWhy) {
     r.status === 0 && /cells not yet filled/.test(r.stdout),
     'a shortfall against §4.1 is reported and does not fail the run',
     'the shortfall is not reported, or it failed the run\n' + r.stdout,
+  );
+}
+
+// The positive control for the pair-pool membership rule. §4.5-d puts
+// Comprehension outside the pool on its own ground — "code equivalence is not
+// defined on it" — and §4.5's list of exemptions names trap tasks alone, which
+// is what made this task's manifest and README both record (d) as owed. The
+// rule is only worth having if the exemption is actually accepted.
+{
+  const d = fresh();
+  const r = run(d);
+  const row = r.stdout.split('\n').find((l) => l.includes(COMP));
+  check(
+    r.status === 0 && /\bd~/.test(row ?? ''),
+    "§4.5-d: a Comprehension task's (d) exemption is accepted",
+    "the Comprehension task's (d) exemption was refused or is not shown as exempt\n" + (row ?? r.stdout),
   );
 }
 

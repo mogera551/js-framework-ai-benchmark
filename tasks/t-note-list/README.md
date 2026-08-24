@@ -26,17 +26,22 @@ and this one is prose beside it:
   it into the project for the length of one run and takes it out again, which is
   what a harness does. The shipped remainder is in `shipped/<framework>/`.
 
-It does **not** ship (d) an equivalence pair set or (f) a gold document set,
-and (e) a Comprehension answer schema is Comprehension-only and does not apply.
-The two it owes are owed for reasons `task.json` records rather than for want of
-authoring time: (d) needs out-of-class pairs from independent authors under
-blinded double judgment, and (f) names doc_ids in a sealed corpus that does not
-exist yet.
+It does **not** ship (d) an equivalence pair set. (e) a Comprehension answer
+schema is Comprehension-only and does not apply, and (f) a gold document set is
+**not due**: §12's Stage 3 row takes it by name — *"the gold document set of
+§4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed
+corpus and cannot exist before the corpus does"*.
 
-The two are read by the D judge, by R2/R3, by T and by §7.5, none of which gate
+**(d) is the one real debt**, and it is owed for a reason `task.json` records
+rather than for want of authoring time: §4.5-d's out-of-class pairs are
+idiomatic alternative solutions from independent authors, adjudicated under
+blinded double judgment, and authoring both sides and then judging them would be
+the instrument grading its own reading. §12 gives (d) to Stage 2, so it is late.
+
+(d) is read by the D judge and (f) by R2/R3, by T and by §7.5, none of which gate
 3 touches. **So this is not yet a scorable task and is not claimed as one** —
 `task.json` says `selected: false` and `tools/check-tasks.mjs` refuses a selected
-task that owes a deliverable. It is the artifact gate 3 reads.
+task that owes a deliverable this stage authors. It is the artifact gate 3 reads.
 
 ## The contract the five implementations meet
 

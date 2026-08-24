@@ -78,11 +78,22 @@ frozen and its gate rows stand on `t-note-list`. It answers this task's own
 question, which is that §3.1 removes documentation from the working tree and
 this task ships a `TASK.md` per framework.
 
-## What it does not ship
+## It is selected
 
-**(f), the gold document set**, for the reason every task here owes it: §4.5-f
-names doc_ids in a sealed corpus that does not exist at this stage, and R2, R3,
-T and §7.5 would all read fabricated identifiers as real ones. **(f) is now the
-only thing between this task and the measurement** — its placement is selected,
-its deliverables are otherwise shipped, and `tools/check-tasks.mjs` refuses a
-selected task that owes one.
+**This is the version's first selected task**, and it fills §4.1's Trap × L1
+cell. Being selected is not a claim this file or `task.json` makes: §4.1's trap
+selection is an argmax over published data, fixed at Stage 2 and frozen with the
+version, and `tools/check-tasks.mjs` fails a manifest that disagrees with it in
+either direction.
+
+**(f), the gold document set, is not missing — it is not due.** §12's Stage 3
+row takes it by name: *"the gold document set of §4.5-f is fixed here rather
+than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist
+before the corpus does"*. Everything §12 gives Stage 2 — (a), (b), (c) — is
+shipped, and (d) and (e) are exempt under §4.5.
+
+An earlier revision of this file called (f) the only thing between this task and
+the measurement, which read a Stage 3 deliverable as a debt of Stage 2 and left
+the task recorded as not selected for a reason the roadmap does not give. §12's
+dependency column has Stage 3 depending on Stage 1 alone, so it does not wait on
+this stage either.

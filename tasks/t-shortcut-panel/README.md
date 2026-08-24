@@ -91,14 +91,20 @@ read — and fails 3 and 4, at the same numbers everywhere: **6 where 3 is asked
 for, and 1 where 0 is.** That identity across five frameworks is the first in
 this repository, and it is the additive design and nothing else.
 
-## What it does not ship
+## Authored, and not selected
 
-**(f), the gold document set.** §4.5 requires it of trap tasks specifically —
-"(a), (b), (c) and (f) — enough to be selectable and gradable" — and it names
-doc_ids in a sealed corpus that does not exist at this stage. R2's recall
-denominator, R3's precision criterion, T's version-mixing rate and §7.5's
-push-bundle coverage all read that set, and all four would read fabricated
-identifiers as real ones. So the task is **authored and measured but not
-selected**, which is the state §4.5 already expects most trap tasks to be in:
-Stage 2 authors one for each core silent norm at each level it admits, and at
-most `T_max` are selected and run.
+§4.1's trap selection places `n-global-listener-accumulates` at **L3**. This task
+is the **L1** placement, so it is in the authored pool and not in the selection —
+which is the state §12 expects most trap tasks to be in: Stage 2 authors one for
+each core silent norm at every level it admits, "so that Stage 4 selects rather
+than authors", and at most `T_max` are selected and run.
+
+That is a fact about the selection and not about this task's deliverables.
+Everything §12 gives Stage 2 — (a), (b), (c) — is shipped; (d) and (e) are
+exempt under §4.5; and **(f) is not missing but not due**, §12's Stage 3 row
+taking it by name: *"the gold document set of §4.5-f is fixed here rather than
+at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before
+the corpus does"*.
+
+An earlier revision of this file gave (f) as the reason this task is not
+selected. The reason is the placement.

@@ -75,7 +75,22 @@ const CELLS = Object.entries(MATRIX).flatMap(([type, levels]) =>
 const TASKS_WANTED = CELLS.reduce((n, c) => n + c.wanted, 0);
 
 const DELIVERABLES = ['a', 'b', 'c', 'd', 'e', 'f'];
-const STATES = ['shipped', 'outstanding', 'exempt'];
+const STATES = ['shipped', 'outstanding', 'exempt', 'deferred'];
+
+// §12's roadmap, which stage authors which §4.5 deliverable. Stage 2 carries
+// "reference implementations + paraphrase variants + equivalence pair sets ...
+// + Comprehension answer schemas and their answer keys", and the acceptance
+// split with them — but §12's Stage 3 row takes (f) by name: "the gold document
+// set of §4.5-f is fixed HERE RATHER THAN AT STAGE 2, since it names doc_ids in
+// the sealed corpus and cannot exist before the corpus does".
+//
+// That distinction is not bookkeeping. A deliverable this stage owes and has
+// not produced is a debt; one a later stage owes is not late, and calling it
+// late made every trap task here read as blocked on something no stage has
+// reached yet. §12's dependency column has Stage 3 depending on Stage 1 alone,
+// so it does not even wait on this one.
+const STAGE_OF_DELIVERABLE = { a: 2, b: 2, c: 2, d: 2, e: 2, f: 3 };
+const STAGE = num('--stage', 2);
 
 const panel = JSON.parse(readFileSync(PANEL, 'utf8'));
 const frameworks = (panel.proposed ?? []).map((f) => f.framework);
@@ -223,8 +238,19 @@ for (const id of dirs(TASKS)) {
     // authored pool is larger than the selection by construction (§4.5 authors
     // for every admitted level, T_max are run), so being outside it is the
     // ordinary state; claiming a place in the measurement from outside it is not.
-    if (selectedPlacements && m.selected && !selectedPlacements.has(m.targets_norm + '@' + m.level)) {
-      fail(id, '§4.1 a selected trap task is one the selection chose', `${m.targets_norm}@${m.level} is not in catalog/trap-selection.json`);
+    if (selectedPlacements) {
+      const chosen = selectedPlacements.has(m.targets_norm + '@' + m.level);
+      if (m.selected && !chosen) {
+        fail(id, '§4.1 a selected trap task is one the selection chose', `${m.targets_norm}@${m.level} is not in catalog/trap-selection.json`);
+      }
+      // And the converse. §4.1's selection is an argmax over published data,
+      // fixed at Stage 2 and frozen per version; a task at a chosen placement
+      // is selected whether or not its manifest says so, and a manifest saying
+      // otherwise is understating what the version runs rather than declining
+      // anything.
+      if (!m.selected && chosen) {
+        fail(id, '§4.1 a trap task at a chosen placement is selected', `${m.targets_norm}@${m.level} is in catalog/trap-selection.json and this manifest says selected: false`);
+      }
     }
     m._in_the_selection = selectedPlacements ? selectedPlacements.has(m.targets_norm + '@' + m.level) : null;
 
@@ -263,6 +289,14 @@ for (const id of dirs(TASKS)) {
       continue;
     }
     if (!e.why) fail(id, `§4.5 (${d}) says why it is in that state`, 'no why');
+    if (e.state === 'deferred') {
+      const due = STAGE_OF_DELIVERABLE[d];
+      if (e.stage !== due) {
+        fail(id, '§12 a deferral names the stage the roadmap gives the deliverable', `(${d}) says stage ${JSON.stringify(e.stage)} and §12 fixes it at stage ${due}`);
+      } else if (due <= STAGE) {
+        fail(id, '§12 a deliverable this stage authors cannot be deferred', `(${d}) is a stage ${due} deliverable and this run is checking stage ${STAGE}`);
+      }
+    }
     if (e.state === 'exempt') {
       const granted =
         (d === 'e' && m.type !== 'Comprehension') ||
@@ -274,7 +308,7 @@ for (const id of dirs(TASKS)) {
     // carrying an outstanding deliverable it is not exempt from cannot be in
     // the measurement, and saying it is would put an ungradable task in a cell.
     if (m.selected && e.state === 'outstanding') {
-      fail(id, '§4.1 a selected task ships every deliverable it is not exempt from', `(${d}) is outstanding`);
+      fail(id, '§4.1 a selected task ships every deliverable that is due', `(${d}) is outstanding at stage ${STAGE}`);
     }
   }
 
@@ -356,7 +390,7 @@ for (const m of manifests) {
   const core = found.find((x) => x.id === m.id && x.coreCount);
   const state = DELIVERABLES.map((d) => {
     const s = m.ships?.[d]?.state;
-    return d + (s === 'shipped' ? '+' : s === 'exempt' ? '~' : '-');
+    return d + (s === 'shipped' ? '+' : s === 'exempt' ? '~' : s === 'deferred' ? '>' : '-');
   }).join(' ');
   console.log(
     `  ${m.id.padEnd(w)}  ${String(m.type).padEnd(13)} ${m.level}  ${m.selected ? 'selected' : 'authored'}  ${state}` +
@@ -369,7 +403,7 @@ if (!trapLevels) {
 } else if (!trapSelection) {
   console.log('\n  no catalog/trap-selection.json — the level data stands but nothing has been selected over it');
 }
-console.log('\n  (+ shipped, ~ exempt under §4.5, - outstanding)');
+console.log(`\n  (+ shipped, ~ exempt under §4.5, > authored by a later stage under §12, - outstanding at stage ${STAGE})`);
 
 const byCell = new Map();
 for (const m of selected) byCell.set(`${m.type}|${m.level}`, (byCell.get(`${m.type}|${m.level}`) ?? 0) + 1);
@@ -390,12 +424,44 @@ if (gaps.length) {
   for (const g of gaps) console.log(`  ${g}`);
 }
 
+// §12's Stage 2 row asks for a trap task at EVERY admitted placement, "so that
+// Stage 4 selects rather than authors", and calls itself the exhaustiveness
+// claim §5.2-I is read against. The count that matters is therefore placements
+// covered, not trap tasks written.
+if (admits) {
+  const authored = new Set(
+    manifests.filter((m) => m.type === 'Trap' && m.targets_norm).map((m) => m.targets_norm + '@' + m.level),
+  );
+  const all = Object.entries(admits).flatMap(([norm, levels]) => levels.map((l) => norm + '@' + l));
+  const removed = new Set(
+    Object.values(trapLevels.removed_placements?.by_framework ?? {}).flat().map((r) => r.norm + '@' + r.level),
+  );
+  const due = all.filter((x) => !removed.has(x));
+  const covered = due.filter((x) => authored.has(x));
+  console.log(
+    `\n§12 Stage 2 asks for a trap task at every admitted placement: ${covered.length} of ${due.length} authored` +
+    (removed.size ? `  (${removed.size} removed by §4.5-c's floor)` : ''),
+  );
+  const strays = [...authored].filter((x) => !due.includes(x));
+  for (const x of strays) console.log(`  authored at a placement that is not admitted or was removed: ${x}`);
+}
+
 const outstanding = manifests.flatMap((m) =>
   DELIVERABLES.filter((d) => m.ships?.[d]?.state === 'outstanding').map((d) => `${m.id} (${d}): ${m.ships[d].why}`),
 );
 if (outstanding.length) {
-  console.log(`\ndeliverables outstanding on the tasks that exist: ${outstanding.length}`);
+  console.log(`\ndeliverables outstanding at stage ${STAGE} on the tasks that exist: ${outstanding.length}`);
   for (const o of outstanding) console.log(`  ${o}`);
+}
+
+const deferred = manifests.flatMap((m) =>
+  DELIVERABLES
+    .filter((d) => m.ships?.[d]?.state === 'deferred')
+    .map((d) => `${m.id} (${d}): §12 fixes it at stage ${m.ships[d].stage}`),
+);
+if (deferred.length) {
+  console.log(`\ndeliverables a later stage authors, which are not debts of this one: ${deferred.length}`);
+  for (const o of deferred) console.log(`  ${o}`);
 }
 
 if (problems.length) {

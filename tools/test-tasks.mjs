@@ -93,6 +93,16 @@ const cases = [
     m.selected = true;
     m.ships.f = { state: 'shipped', why: 'for the test' };
   })],
+  // §12's roadmap. A deferral is a claim that a later stage authors the thing,
+  // and it has to be a claim §12 makes — the same shape as an exemption having
+  // to be one §4.5 grants.
+  ['§12: a deferral names the stage the roadmap gives the deliverable', (d) => edit(d, SELECTED_TRAP, (m) => {
+    m.ships.f = { state: 'deferred', stage: 5, why: 'claimed at the wrong stage' };
+  })],
+  ['§12: a deliverable this stage authors cannot be deferred', (d) => edit(d, NOTE, (m) => {
+    m.ships.b = { state: 'deferred', stage: 2, why: 'Stage 2 authors reference implementations' };
+  })],
+  ['§4.1: a trap task at a chosen placement is selected', (d) => edit(d, SELECTED_TRAP, (m) => { m.selected = false; })],
   ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
   ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
   ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],

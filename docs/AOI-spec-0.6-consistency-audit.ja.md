@@ -45626,3 +45626,90 @@ manifest は `selected` を持ち、§4.1 の15セルに数えるのは選抜さ
 4. **水準データの上界** —— 次版が最初に攻撃すべき場所（通れば選抜が動き、規則は動かない）。
 
 ---
+
+## §131 §12 の行を成果物一覧として読んだら、凍結済みパネルに欠落があった
+
+§130.7 は「§12 の行を成果物の一覧として読み直すこと自体が、次に一度やる価値のある作業である」と書いた。**やったら、凍結したパネルが §12 の言う二つを持っていなかった。**
+
+### 131.1 §12 Stage 2 の一行が、パネルについて言っていたこと
+
+> **The panel is named here and so is everything chosen with it**: the n_FW frameworks and the n_model models, **slice_model** … and **the pilot framework of §11-5 together with the reserve that section registers**, all recorded with the version and frozen before any Stage 4 run.
+
+パネルは framework 5つ・model 2つ・`slice_model` を持って凍結された。**pilot も reserve も無い。** そして `check-panel.mjs` は OK を返していた —— **その検査が無かったからである。**
+
+§11-5 が、名指さなかった場合に何を失うかを書いている：「the one framework this version-level check is decided on」が、**その検査が読む他のすべてに §0.2-4 が要求する事前登記の外に出る**。reserve も任意ではない —— §3.6 の mode-freeze exit は Stage 2 で名指された framework が Stage 4 入口で退場することを許すので、代替を後から名指すのは**結果を見てからの選択**になる。
+
+### 131.2 判断 —— pilot は angular、reserve は react
+
+§11-5 は**登記しているのは時期と記録であって、優劣の基準ではない**。だから選ぶのは著者であり、要るのは根拠を述べることである。
+
+**採った根拠：凍結パネルが公表する framework 識別子のバイト順、小さいほうから。** angular、次に react。**これは決定性規則であって優劣規則ではなく、本文書が同じ問題に対して既に登記している計器である** —— §4.1 は鍵4・5 にバイト順を固定し、その理由を「照合順は計器であり、公表データだけから再現できなければならない」とし、自分の同点処理について「選抜が要るのは、選択が著者のものでないことだけである」と書いている。返ってきた二つは、狙わずに異なる機構族（H と A）に落ちた。
+
+**却下した案：測定可能性で選ぶ。** パネルは angular について「the strongest first-party scaffold, which bears directly on gates 2 and 3」と記録しており、§11-5 の登記された失敗様式はまさに §3.6 の mode-freeze exit である。二つの理由で却下した。**第一に、手元の証拠は候補を分けない** —— 5 framework とも g1〜g4 verified で、測って優劣を言えるものが無い。**第二に、足場の強さは文書量と一緒に動き、この検査の retrieval 側は文書を読む。** §11-5 は n_trap についての語で「検査が読むものでスロットを制約するな」と言っており、pull-suppression の腕と相関する根拠は**別経路の同じ欠陥**である。
+
+**n_trap で制約していないことは二重に閉じている**：規則は識別子しか読まない。そして本版の `trap-selection.json` は **5 framework とも n_trap = 4** なので、罠選抜には framework を分ける情報が無い。
+
+### 131.3 凍結物を一度だけ修正したことの記録
+
+**§11-5 の窓は「before any Stage 4 run」であり、Stage 4 の走行は一度も無い。** だから記録は、節が与える窓の**内側で完成させた**のであって、外側で決め直したのではない。**既に凍結されていたものには触れていない** —— 構成員・版・model・`slice_model`・門の各行はそのまま。`_frozen_note` に修正した事実と根拠を書いた。
+
+**順序は反転している。** §11-5 は選択を「before any arm is run and **before the trap selection that decides n_trap is frozen**」に置く。実際は罠選抜（§129）が先で、命名が後である。**§118.5 の反転を `_frozen_note` に書いたのと同じく、均さずに記録した。** 順序が守るのは「pilot が n_trap で選ばれないこと」で、それは §131.2 の二重の理由で閉じている。**選抜が framework を分けていたなら、この命名は破棄して選抜の前でやり直さねばならなかった。**
+
+### 131.4 欠落が凍結を生き延びたのは、検査が無かったからである
+
+`check-panel.mjs` に §11-5 の検査を足し、`test-panel.mjs` に6件を足した（pilot 未記載／reserve 未記載／pilot がパネル外／reserve がパネル外／pilot と reserve が同一／根拠が無い）。**23検査。**
+
+これは §128.5 と同じ形である —— **主張を検査に変えるまで、主張は生き延びる。** 違うのは、あちらが自分の書いた出荷ファイルで、こちらが**自分が凍結した成果物**だったことである。
+
+### 131.5 自己試験が自分を数え違える欠陥は、一つではなかった
+
+§129.6 は `test-tasks.mjs` が **37走って36と表示**したことを直した。**同じ形が5ファイルに残っていた**（`mutations.length + 1` / `+ 2`）——今日は正しく、ループの外に検査を足した瞬間に黙って狂う。`test-select-traps.mjs` に至っては**リテラルの 21** を印字していた（§129 の修正は当てたつもりで当たっていなかった）。
+
+**6ファイルすべてを「走った数を数える」に変えた。** 数え方は包み込みにした —— 各検査はちょうど1行を `ok` か `FAIL` で始めて印字するので、その行を数えれば検査を数えたことになり、**`ran++` を前置して波括弧の無い `if (x) console.log(...)` を壊した §129 の失敗**を繰り返さない。
+
+### 131.6 余剰は一対も無く、それは一規範の事実ではなかった
+
+§12 Stage 2 は違反例について「**including the authored surplus §5.2-I's repair route promotes from** —— the route selects an existing example rather than writing one, so a version whose repair fires at Stage 4 would otherwise be authoring there」と言う。N_ex の集合は**厳密に14**で、余剰はその横の予備である。
+
+`check-examples.mjs` が数えて印字するようにした（落としはしない —— 未著作は未着手の対と同じ種類のものである）：
+
+    authored surplus for §5.2-I's repair route: 0 example(s) across 0 / 60 pair(s)
+      — the repair route has nothing to promote from, for any pair (§12 Stage 2)
+
+**§127.3 は「`n-old-version-code-changes-meaning` に surplus は無い」と書いた。それは一規範の事実として読まれたが、60対すべての状態だった。** 修復経路は本版のどの対でも発火できない。
+
+### 131.7 §12 Stage 2 で、まだ一つも無いもの
+
+行を成果物一覧として読み切った結果、記録しておく：
+
+| §12 Stage 2 が求めるもの | 本版 |
+|---|---|
+| 中核規範カタログ・適用性・沈黙/表面化行列 | **有り**（60/60対・840例） |
+| 違反例の**著作余剰** | **0 / 60対** |
+| norm-intrinsic 水準データ | **有り**（§129） |
+| 認められた全配置の罠課題 | **2 / 39** |
+| 参照実装・言い換え変種・受入分割 | 課題3本ぶん有り |
+| 等価対集合（**out-of-class 余剰を含む**） | **無し** |
+| Comprehension の答え図式**と答え鍵** | **無し**（Comprehension 課題自体が無い） |
+| パネル・model・slice_model | **有り**（凍結） |
+| **pilot framework と reserve** | **本節で追加** |
+
+### 131.8 数
+
+| | |
+|---|---|
+| パネル | 凍結。**pilot = angular、reserve = react**（バイト順の決定性規則） |
+| 課題 | 3、うち**選抜 1**（`t-shout-box`、Trap × L1） |
+| §12 Stage 2 の罠 | **2 / 39 配置** |
+| 違反例の余剰 | **0 / 60対** |
+| 検査器・自己試験 | **8・8、154検査0失敗**（`test-panel` 23、`test-tasks` 40） |
+| 仕様 | **編集なし** |
+
+### 131.9 次
+
+1. **§12 Stage 2 の残り** —— 上の表で「無し」「0」の四行。等価対集合と Comprehension は**課題の型ごと**の仕事で、罠の池 37配置と違って一本も無い。
+2. **罠の池 2/39** —— 依然として主費用。
+3. **余剰の設計** —— 一対あたり何本を予備に持つべきかは §5.2-I の修復経路の発火率次第で、本版は数を持っていない。**これは判断が要る箇所として残す。**
+4. **水準データの上界** —— 次版が最初に攻撃すべき場所。
+
+---

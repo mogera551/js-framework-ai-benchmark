@@ -124,6 +124,30 @@ if (p.frozen === true) {
   else if (!(p.models?.chosen || []).includes(p.models.slice_model)) {
     fail('§6.4 slice_model is a member of the model set', p.models.slice_model);
   }
+
+  // §12's Stage 2 row: "The panel is named here and so is everything chosen
+  // with it: the n_FW frameworks and the n_model models, slice_model ... and
+  // the pilot framework of §11-5 together with the reserve that section
+  // registers, all recorded with the version and frozen before any Stage 4
+  // run." This panel was frozen holding the first three and neither of the
+  // last two, and this tool said OK — the check did not exist.
+  //
+  // §11-5 states what leaving it unnamed costs: "the one framework this
+  // version-level check is decided on" would sit outside the pre-registration
+  // §0.2-4 requires of everything else the check reads. The reserve is not
+  // optional either — §3.6's mode-freeze exit lets a framework named at Stage 2
+  // leave the panel at Stage 4 entry, and naming the substitute afterwards
+  // would be a choice made after a result.
+  const pilot = p.pilot;
+  const members = new Set(chosen);
+  if (!pilot || !pilot.framework) fail('§11-5 a frozen panel names the pilot framework', 'pilot.framework is not set');
+  else if (!members.has(pilot.framework)) fail('§11-5 the pilot is a member of the panel', pilot.framework);
+  if (!pilot || !pilot.reserve) fail('§11-5 a frozen panel names the reserve, in the same record', 'pilot.reserve is not set');
+  else if (!members.has(pilot.reserve)) fail('§11-5 the reserve is a member of the panel', pilot.reserve);
+  if (pilot?.framework && pilot.framework === pilot.reserve) {
+    fail('§11-5 the reserve is a second framework', `both are ${pilot.framework}`);
+  }
+  if (pilot && !pilot.ground) fail('§11-5 the choice is recorded with the version', 'pilot.ground is not set');
 }
 
 if (problems.length) {

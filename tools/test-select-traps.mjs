@@ -179,5 +179,5 @@ const poolOf = (admits) =>
   try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ }
 }
 
-console.log(`\n${21} checks, ${failures} failing`);
+console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

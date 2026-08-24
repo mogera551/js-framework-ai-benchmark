@@ -201,6 +201,33 @@ for (const [id, fw, why] of unbacked) {
   console.log(`  ${id}/${fw}: EXCLUSION NOT HONOURED — ${why}`);
 }
 console.log(`pairs with examples: ${built.size} / ${pairsRequired}   examples present: ${examples} / ${pairsRequired * N_EX}`);
+
+// §12's Stage 2 row asks for the violation examples "including the authored
+// surplus §5.2-I's repair route promotes from ... the route selects an existing
+// example rather than writing one, so a version whose repair fires at Stage 4
+// would otherwise be authoring there". The N_ex set is exact and the surplus is
+// a reserve beside it, so it is counted from a _surplus/ directory per pair and
+// never from the set itself.
+//
+// This does not fail the run: the surplus is authoring that has not happened,
+// which is the same kind of thing as a pair not started. It is printed because
+// the consequence is precise and was already met once — §127.3 found the
+// repair route had nothing to promote from for the norm it held out, and that
+// was read there as a fact about one norm when it is the state of every pair.
+{
+  let withSurplus = 0, surplusFiles = 0;
+  for (const key of built) {
+    const [id, fw] = key.split('|');
+    const dir = join(EXAMPLES, id, fw, '_surplus');
+    if (!existsSync(dir)) continue;
+    const n = readdirSync(dir).filter((f) => IS_VIOLATION.test(f)).length;
+    if (n > 0) { withSurplus++; surplusFiles += n; }
+  }
+  console.log(
+    `authored surplus for §5.2-I's repair route: ${surplusFiles} example(s) across ${withSurplus} / ${built.size} pair(s)` +
+    (withSurplus === 0 ? '  — the repair route has nothing to promote from, for any pair (§12 Stage 2)' : ''),
+  );
+}
 if (missingPairs.length) {
   console.log(`pairs not started: ${missingPairs.length}`);
   const byFw = new Map();

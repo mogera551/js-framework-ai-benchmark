@@ -43,6 +43,15 @@ const mutations = [
   ['a gate value is one of three', (p) => { row(p, 'solid').g2 = 'probably'; }],
   ['§118.5: freezing requires every gate', (p) => { p.frozen = true; row(p, 'svelte').g3 = 'unverified'; }],
   ['§3.6: a frozen panel pins versions', (p) => { allGatesVerified(p); p.frozen = true; p.models.chosen = ['m1', 'm2']; p.models.slice_model = 'm1'; for (const e of p.proposed) e.version = null; }],
+  // §12's Stage 2 row names the pilot framework and its reserve among the
+  // things frozen with the panel. This panel was frozen holding neither and
+  // this file had no case for it, which is why the gap survived a freeze.
+  ['§11-5: a frozen panel names the pilot framework', (p) => { delete p.pilot.framework; }],
+  ['§11-5: a frozen panel names the reserve, in the same record', (p) => { delete p.pilot.reserve; }],
+  ['§11-5: the pilot is a member of the panel', (p) => { p.pilot.framework = 'lit'; }],
+  ['§11-5: the reserve is a member of the panel', (p) => { p.pilot.reserve = 'qwik'; }],
+  ['§11-5: the reserve is a second framework', (p) => { p.pilot.reserve = p.pilot.framework; }],
+  ['§11-5: the choice is recorded with the version', (p) => { delete p.pilot.ground; }],
   ['§3.6: a verified g3 names the task set it was verified against', (p) => { delete p.gate3_task_set; }],
   ['§3.6: a task g3 was verified against exists', (p) => { p.gate3_task_set = { ...p.gate3_task_set, tasks: ['t-does-not-exist'] }; }],
   ['§6.4: a frozen panel chooses n_model models', (p) => { allGatesVerified(p); p.frozen = true; for (const e of p.proposed) e.version = '1.0.0'; p.models.chosen = []; }],
@@ -50,6 +59,20 @@ const mutations = [
 ];
 
 let failures = 0;
+// Counted rather than computed. The total here was an arithmetic expression
+// over the mutation list, which is right until a check is added outside the
+// loop and then is quietly wrong — tools/test-tasks.mjs printed 36 through a
+// run of 37 that way. Every check below prints one line beginning "ok" or
+// "FAIL", so the wrapper counts checks by counting those.
+let ran = 0;
+{
+  const printed = console.log;
+  console.log = (...a) => {
+    if (/^(ok|FAIL)\b/.test(String(a[0]))) ran++;
+    printed(...a);
+  };
+}
+
 
 {
   const r = run(PANEL);
@@ -82,5 +105,5 @@ for (const [why, mutate] of mutations) {
   else { failures++; console.log(`FAIL  not caught (status ${r.status}) — ${why}`); }
 }
 
-console.log(`\n${mutations.length + 2} checks, ${failures} failing`);
+console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

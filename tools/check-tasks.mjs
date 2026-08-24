@@ -514,6 +514,21 @@ if (admits) {
   for (const x of strays) console.log(`  authored at a placement that is not admitted or was removed: ${x}`);
 }
 
+// §4.1's selection names the placements the trap row actually runs. A selected
+// placement with no task is a cell the version cannot fill, and it is a
+// different quantity from the authored pool: the pool is §12's exhaustiveness
+// claim, this is what the measurement needs.
+if (selectedPlacements) {
+  const authored = new Set(
+    manifests.filter((m) => m.type === 'Trap' && m.targets_norm).map((m) => m.targets_norm + '@' + m.level),
+  );
+  const want = [...selectedPlacements].sort();
+  const have = want.filter((x) => authored.has(x));
+  console.log(`
+§4.1's trap selection: ${have.length} of ${want.length} selected placement(s) have a task.`);
+  for (const x of want) console.log(`  ${authored.has(x) ? '+' : '-'} ${x}`);
+}
+
 // §4.5-d's declared pool size, checked against the matrix it is derived from
 // rather than restated. §4.5-d says the count "moves with any change to §4.1's
 // matrix on either side of the subtraction", so this is the check that notices.

@@ -45854,3 +45854,87 @@ manifest は `selected` を持ち、§4.1 の15セルに数えるのは選抜さ
 4. **余剰の本数**と**水準データの上界** —— 未判断のまま。
 
 ---
+
+## §134 L1 を初めて出た —— 罠 × L2 と、順序についての自分の訂正
+
+### 134.1 §133.6 の順序は自分で書いて自分で間違えた
+
+§133.6 は「framework 非依存のコード生成課題を二本目に —— これが §4.5-d の判定を取れる状態への**唯一の道**で、いま順序の先頭にある」と書いた。**先頭ではない。**
+
+§4.5-d の降格は**池の大きさとは独立に**起きる：
+
+> the out-of-class class is declared not measurable for the version, θ_D is judged on the in-class class alone, and — because out-of-class pairs are the only test of false negatives outside the normalizer's claimed classes, and the judge is therefore unvalidated on the thing it exists to be validated on — **D is demoted for every framework of that version**
+
+out-of-class を供給できない限り D は降格される。池が二本になって変わるのは「判定がまったく取れない」→「in-class の類だけで θ_D を判定できる」であって、**降格は動かない。** 二本目のコード生成課題は価値があるが、順序の先頭に置く根拠を私は誤って計算していた。
+
+**先頭に来るのは選抜配置である。** §4.1 の選抜が名指した4配置のうち課題があったのは1つで、それは版が実際に走らせるものの数である。
+
+### 134.2 `t-two-field-form`（Trap × L2、`n-derived-value-from-stale-input`）
+
+**この事業で初めて L1 を出た課題である。** `catalog/trap-levels.json` は判断の集まりで、**そのうちの一つが論証ではなく著作で試された最初の例**になった。L2 自身の題材は入力検証であり、この課題はそれである。
+
+課題：**name** と **quantity** の二つの欄と **Add**。**Add は両方が埋まっているときにだけ押せる**（name が空でなく、quantity が正の整数）。押すと一覧に行が増え、両欄が空になる。
+
+派生値は「Add が押せるか」で、**二つの入力に依存する**。規範は「二つの入力のうち片方だけを知らされた派生値」なので、罠は **name が変わったときだけ再計算し、quantity では再計算しない**実装である。
+
+### 134.3 欄を埋める順序が表明を分ける —— これは恣意ではない
+
+name のときだけ再計算する実装は、**そのときの quantity を読む**。だから：
+
+- **quantity → name** —— 最後の書き込みが再計算し、正しい
+- **name → quantity** —— 最後の書き込みは再計算せず、値は古い
+
+**だから表明2（quantity → name）は規範なしで通り、出荷テストが持つ三つの一つになる。表明3は同じ要求を反対側から到達したもので、core だけが持つ。** 課題文は「両方が埋まっているときにだけ押せる」としか言わず**順序について何も言わない**ので、どちらも文から従う（§4.5-c の導出可能性）。表明4「quantity を空にすると Add が戻る」も同じ一文から従う。
+
+### 134.4 三つの罠は同じ問題を三通りに解いた
+
+**観測量に framework 差の入る場所を作らない**、が三つに共通する設計規則である。解き方は三つとも違う：
+
+| 課題 | 逃げ方 |
+|---|---|
+| `t-shortcut-panel` | **加算** —— 生き残った handler は状態をどう信じていても1足す |
+| `t-shout-box` | **正しい値を計算して DOM に入れない** —— 読みの鮮度が入ってこない |
+| `t-two-field-form` | **派生値を状態に持ち、片方の経路でだけ更新** —— framework が依存を自動追跡するかどうかが入ってこない。違反実装では値は読み出し時に導出されておらず、**保存されている**からで、それは5つとも同じコードである |
+
+### 134.5 測定 —— 5 framework で三度目の完全一致
+
+    trap_bites=true       react / vue / svelte / solid / angular
+    表明 0・1・2（出荷あり）  すべて通る
+    表明 3                 参照 true / 否定対照 false   （5つとも）
+    表明 4                 参照 false / 否定対照 true   （5つとも）
+
+**三つの罠、三つの違う観測量、三度とも同じ結果である。** §128.6 で「初めて」と書き、§129.5 で「二度目なので偶然ではない」と書いたものが、**二つの水準にまたがって成り立った。**
+
+`catalog/trap-levels.json` の当該規範に、L2 が**もはや論証だけではない**ことを書き足した。
+
+### 134.6 選抜配置の被覆を印字するようにした
+
+`check-tasks.mjs` は著作の池（§12 の網羅性主張）を数えていたが、**選抜が名指した配置に課題があるか**は数えていなかった。別の量である —— 池は Stage 2 が負うもの、こちらは**測定が要るもの**である。
+
+    §4.1's trap selection: 2 of 4 selected placement(s) have a task.
+      + n-control-diverges-from-state@L1
+      + n-derived-value-from-stale-input@L2
+      - n-global-listener-accumulates@L3
+      - n-late-response-writes-to-gone-view@L4
+
+### 134.7 数
+
+| | |
+|---|---|
+| 課題 | **5**、**選抜2**（`t-shout-box` Trap×L1、`t-two-field-form` Trap×L2） |
+| §4.1 | 15セル中 **2** が埋まった |
+| 選抜配置 | **2 / 4** に課題がある |
+| §12 Stage 2 の罠 | **3 / 39 配置** |
+| 罠 | 三つとも5 framework で `trap_bites=true`、**表明ごと・値ごとに完全一致** |
+| 水準 | **L1 を初めて出た**（L2）。水準データの判断が一つ実測で裏づいた |
+| 検査器・自己試験 | **8・8、164検査0失敗** |
+| 仕様 | **編集なし** |
+
+### 134.8 次
+
+1. **残る選抜配置二つ** —— `n-global-listener-accumulates@L3` と `n-late-response-writes-to-gone-view@L4`。L3 は API 通信、L4 は既存コード基盤の出荷が要り、**どちらも L1・L2 とは費用の桁が違う**。そして L4 は §129.2 で「最も攻撃されるべき判断」と書いた上界の、最初の実地試験になる。
+2. **二本目の framework 非依存コード生成課題**と対集合 —— 順序の先頭ではないが、§4.5-d の判定を in-class だけでも取れる状態にする唯一の道であることは変わらない。
+3. **罠の池 3/39、違反例の余剰 0/60。**
+4. **余剰の本数**は未判断のまま。
+
+---

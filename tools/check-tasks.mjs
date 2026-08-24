@@ -340,6 +340,57 @@ for (const id of dirs(TASKS)) {
     else found.push({ id, assertions });
   }
 
+  // (e) §4.5-e's structured answer schema and its answer key. The two do not
+  // live in the same place and the checker knows it: the schema fixes the
+  // vocabulary the answer is written in and has to be visible, because §4.5-c
+  // asks the acceptance set to follow from what the subject can read; the key
+  // is the oracle the answer is graded against and is harness-held beside the
+  // assertions, since shipping it would be shipping the grade.
+  if (ships.e?.state === 'shipped') {
+    const schemaPath = join(dir, 'answer', 'schema.json');
+    const keyPath = join(dir, 'core', 'key.json');
+    let schema = null, key = null;
+    if (!existsSync(schemaPath)) fail(id, '§4.5-e the answer schema is visible to the subject', 'nothing at answer/schema.json');
+    else { try { schema = JSON.parse(readFileSync(schemaPath, 'utf8')); } catch (e) { fail(id, '§4.5-e the answer schema parses', e.message); } }
+    if (!existsSync(keyPath)) fail(id, '§4.5-e the answer key is held with the core set', 'nothing at core/key.json');
+    else { try { key = JSON.parse(readFileSync(keyPath, 'utf8')); } catch (e) { fail(id, '§4.5-e the answer key parses', e.message); } }
+
+    const vocabulary = schema?.classification_vocabulary;
+    if (schema && (!Array.isArray(vocabulary) || vocabulary.length === 0)) {
+      fail(id, '§4.5-e the classification is drawn from a fixed vocabulary', 'classification_vocabulary is missing or empty');
+    }
+    const answer = key?.answer;
+    if (key) {
+      const parts = answer && typeof answer === 'object' ? Object.keys(answer).sort() : [];
+      if (parts.join() !== 'classification,files,symbols') {
+        fail(id, '§4.5-e the answer has three parts: classification, files, symbols', 'the key holds ' + JSON.stringify(parts));
+      } else {
+        if (Array.isArray(vocabulary) && !vocabulary.includes(answer.classification)) {
+          fail(id, "§4.5-e the key's classification is a value of the vocabulary", JSON.stringify(answer.classification));
+        }
+        if (!Array.isArray(answer.files) || !Array.isArray(answer.symbols)) {
+          fail(id, '§4.5-e the impact scope is two sets', 'files or symbols is not an array');
+        }
+      }
+      // The key names files, and a key that names a file the reference tree
+      // does not carry is not a key. Checked against every panel framework,
+      // because §4.5-e's key is one object and the trees are five.
+      for (const rel of Array.isArray(answer?.files) ? answer.files : []) {
+        for (const fw of frameworks) {
+          if (!existsSync(join(dir, 'reference', fw, 'files', ...rel.split('/')))) {
+            fail(id, '§4.5-e the key names files the reference tree carries', `${rel} is not in reference/${fw}/files`);
+          }
+        }
+      }
+    }
+  }
+  // §4.5-e's own branch, evaluated rather than left to a reader: the answer
+  // object has three parts, so a floor above three is one no Comprehension task
+  // can meet and the version does not ship the type at all.
+  if (m.type === 'Comprehension' && N_CORE_MIN > 3) {
+    fail(id, '§4.5-e a floor above the answer object\'s three parts removes the type', `n_core_min is ${N_CORE_MIN}; §4.5-e says the version does not ship Comprehension and the cells it holds leave every population that reads them`);
+  }
+
   // (d) the equivalence pair set, at exactly the registered counts.
   if (ships.d?.state === 'shipped') {
     const p = join(dir, 'pairs.json');

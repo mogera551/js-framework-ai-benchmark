@@ -49,8 +49,16 @@ const append = (dir, rel, text) => {
   writeFileSync(p, readFileSync(p, 'utf8') + text);
 };
 
+const editJson = (dir, rel, fn) => {
+  const p = join(dir, rel);
+  const o = JSON.parse(readFileSync(p, 'utf8'));
+  fn(o);
+  writeFileSync(p, JSON.stringify(o, null, 2));
+};
+
 const NOTE = 't-note-list';
 const TRAP = 't-shortcut-panel';
+const COMP = 't-clear-while-filtered';
 // The trap task whose (norm, level) placement §4.1's selection actually chose.
 const SELECTED_TRAP = 't-shout-box';
 
@@ -103,6 +111,15 @@ const cases = [
     m.ships.b = { state: 'deferred', stage: 2, why: 'Stage 2 authors reference implementations' };
   })],
   ['§4.1: a trap task at a chosen placement is selected', (d) => edit(d, SELECTED_TRAP, (m) => { m.selected = false; })],
+  // §4.5-e, which had only ever been an exemption here until a Comprehension
+  // task existed to ship it.
+  ['§4.5-e: the answer schema is visible to the subject', (d) => rmSync(join(d, COMP, 'answer', 'schema.json'))],
+  ['§4.5-e: the answer key is held with the core set', (d) => rmSync(join(d, COMP, 'core', 'key.json'))],
+  ['§4.5-e: the classification is drawn from a fixed vocabulary', (d) => editJson(d, join(COMP, 'answer', 'schema.json'), (s) => { delete s.classification_vocabulary; })],
+  ['§4.5-e: the answer has three parts', (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { delete k.answer.symbols; })],
+  ["§4.5-e: the key's classification is a value of the vocabulary", (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { k.answer.classification = 'something_else'; })],
+  ['§4.5-e: the key names files the reference tree carries', (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { k.answer.files = [...k.answer.files, 'src/lib/nowhere.ts']; })],
+  ["§4.5-e: a floor above the answer object's three parts removes the type", (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '4']],
   ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
   ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
   ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],

@@ -157,6 +157,14 @@ if (spec.task) {
   const core = join(proj, '__core__');
   copyDir(join(ROOT, spec.task.core_dir), core);
   copyFileSync(join(ROOT, spec.task.assertions), join(core, 'assertions.mjs'));
+  // Anything else the acceptance set needs and the agent must not see. A
+  // Comprehension task's answer key is the case this exists for: it is the
+  // oracle the answer is graded against, so it is harness-held like the
+  // assertions, and it is not inside core/<framework>/ because one key stands
+  // for the whole panel.
+  for (const [name, from] of Object.entries(spec.task.harness_files || {})) {
+    copyFileSync(join(ROOT, from), join(core, name));
+  }
 }
 
 /** §3.6's step: the build and the core run, as one verdict. */

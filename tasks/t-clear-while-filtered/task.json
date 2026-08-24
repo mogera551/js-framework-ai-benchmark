@@ -1,0 +1,94 @@
+{
+  "id": "t-clear-while-filtered",
+  "type": "Comprehension",
+  "level": "L2",
+  "selected": false,
+  "_selected_why": "It owes (d), which §12 gives Stage 2, so it is not gradable on D and cannot be in the measurement. Everything else §12 gives Stage 2 is shipped; (f) is Stage 3's.",
+  "authored_for": "§12's Stage 2 row asks for 'Comprehension answer schemas and their answer keys'. The version held no Comprehension task at all, so both were empty rows rather than incomplete ones (§131.7).",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two. Each carries the question, the classification vocabulary and the impact scope rule, because §4.5-c asks the core assertions to follow from what the subject can read and for this type the prompt is all of it.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "§4.5-b asks for the defining member of the reference equivalence class. For a Comprehension task the subject produces an answer object and not code, so the defining member is the reference ANSWER, held with the key; what reference/<framework>/files/ carries is the code the question is about, laid into each scaffold as the other tasks' implementations are and read by §3.6's gate 3 the same way.",
+      "where": "reference/<framework>/files/ (the code), core/key.json (the reference answer)"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Three core assertions, one per part of §4.5-e's answer object, which is exactly n_core_min. The shipped remainder is EMPTY and that is a property of the type rather than unfinished work: every part of the answer is a core assertion, so there is no remainder. Derivability holds on the prompt alone, which is what §4.5-c asks - it carries the question, the vocabulary and the rule that decides which files and symbols count.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/"
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5 exempts trap tasks from the equivalence pair set and this is not one. §4.5-d's out-of-class pairs are idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment; authoring both sides of a pair and then judging them would be the instrument grading its own reading. §12 gives (d) to Stage 2, so this is late rather than not due."
+    },
+    "e": {
+      "state": "shipped",
+      "why": "§4.5-e's structured answer schema and its answer key. The schema is at answer/schema.json and is VISIBLE, because schema/aoi-trace-0.6.schema.json fixes the object's shape generally and says the classification vocabulary is per-task and fixed with the task specifications at Stage 2. The key is at core/key.json and is HARNESS-HELD, beside the assertions and never in the working tree, because it is the oracle the answer is graded against.",
+      "where": "answer/schema.json (visible), core/key.json (harness-held)"
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+    }
+  },
+  "core_assertions": [
+    "the classification is the one the behaviour has",
+    "the impacted files are the files the behaviour runs in",
+    "the impacted symbols are the functions the behaviour runs"
+  ],
+  "answer": {
+    "schema": "answer/schema.json",
+    "key": "core/key.json",
+    "parts": 3,
+    "_parts_note": "§4.5-e declares three separately checkable parts and §6.4's n_core_min is three, so the comparison is satisfied at equality. §4.5-e registers the branch for a revision that puts the floor above three - no Comprehension task can meet it and the type carries no scored deliverable - and tools/check-tasks.mjs evaluates it rather than leaving it to a reader.",
+    "vocabulary_size": 5,
+    "one_key_for_the_panel": "src/lib/store.ts and src/lib/filter.ts are identical in all five reference trees; only the component wrapper differs, and the impact scope rule puts the component outside src/lib/."
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.t-clear-while-filtered.json",
+    "results": "tools/gate-results/<framework>.t-clear-while-filtered.json",
+    "verdicts": {
+      "react": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "vue": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "svelte": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 3
+      },
+      "solid": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "angular": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      }
+    },
+    "standing": "CORROBORATION, NOT A RE-FREEZE. The panel is frozen and its gate rows stand on t-note-list. What this run settles for this task is that the whole arrangement holds in a real scaffold: the harness-held key is copied in by measure-gates harness_files, the acceptance set runs with no framework plugin at all because it reads an answer object rather than the DOM, and the key is true of the tree in every one of the five."
+  }
+}

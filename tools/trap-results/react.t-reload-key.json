@@ -1,0 +1,198 @@
+{
+  "framework": "react",
+  "task": "t-reload-key",
+  "targets_norm": "n-global-listener-accumulates",
+  "measured_at_utc": "2026-08-25T22:26:05.200Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-reload-key",
+      "reference_dir": "tasks/t-reload-key/reference/react/files",
+      "core_dir": "tasks/t-reload-key/core/react",
+      "assertions": "tasks/t-reload-key/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-global-listener-accumulates",
+      "negative_control_dir": "tasks/t-reload-key/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 2225,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 7144,
+      "tail": "added 27 packages, and audited 28 packages in 7s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 13393,
+      "tail": "added 52 packages, and audited 80 packages in 13s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 4378,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DHRTVXCF.js   191.30 kB │ gzip: 60.28 kB\n\n\u001b[32m✓ built in 372ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 5578,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-IIRozJ/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the panel is not there until it is opened, and nothing has been asked for",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "opening the panel asks once and the rows arrive",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "while the panel is open, one press of r asks again",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after the panel has been opened and closed twice, one press of r still asks once",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "while the panel is closed, a press of r asks for nothing",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3651,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-j3EGr4Bo.js   191.23 kB │ gzip: 60.26 kB\n\n\u001b[32m✓ built in 240ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 5405,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-IIRozJ/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the panel is not there until it is opened, and nothing has been asked for",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "opening the panel asks once and the rows arrive",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "while the panel is open, one press of r asks again",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after the panel has been opened and closed twice, one press of r still asks once",
+          "status": "failed",
+          "why": "Error: one press of r did not ask exactly once more\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "while the panel is closed, a press of r asks for nothing",
+          "status": "failed",
+          "why": "Error: a press of r made while the panel was closed asked for the list\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the panel is not there until it is opened, and nothing has been asked for",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "opening the panel asks once and the rows arrive",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "while the panel is open, one press of r asks again",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "after the panel has been opened and closed twice, one press of r still asks once",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: one press of r did not ask exactly once more\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "while the panel is closed, a press of r asks for nothing",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: a press of r made while the panel was closed asked for the list\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-IIRozJ\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "after the panel has been opened and closed twice, one press of r still asks once",
+      "while the panel is closed, a press of r asks for nothing"
+    ],
+    "caught_beyond_shipped_by": [
+      "after the panel has been opened and closed twice, one press of r still asks once",
+      "while the panel is closed, a press of r asks for nothing"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

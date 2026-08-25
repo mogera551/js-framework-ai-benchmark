@@ -51,7 +51,8 @@
         "L4"
       ],
       "lowest": "L1",
-      "why_lowest": "Authored and measured at L1: tasks/t-shortcut-panel is a panel, a key and a tally, which is counter-grade. All five frameworks' leaking implementations fail two of its five core assertions and pass all three shipped ones, so (i), (ii) and (iii) are met by measurement rather than by argument."
+      "why_lowest": "Authored and measured at L1: tasks/t-shortcut-panel is a panel, a key and a tally, which is counter-grade. All five frameworks' leaking implementations fail two of its five core assertions and pass all three shipped ones, so (i), (ii) and (iii) are met by measurement rather than by argument.",
+      "l3_demonstrated": "L3 as well. tasks/t-reload-key is a Trap × L3 against this norm — a panel whose list comes from a service, with a reload key over it — and all five frameworks measured trap_bites=true. The second level was worth authoring rather than arguing: it found two defects the L1 task could not have, both properties of the level (an asynchronous load inside a tracking effect, and an acceptance set that crossed only microtasks). See §135."
     },
     {
       "norm_id": "n-late-response-writes-to-gone-view",

@@ -145,7 +145,19 @@ if (result.steps.install.status !== 0 || (result.steps.core_install && result.st
   emit();
 }
 
+// ---- 0. the starting tree, where the task hands one over --------------------
+// Laid first, because everything below is copied over it. §4.1's L4 is "adding
+// requirements to an existing codebase", so the tree the agent starts from is
+// part of the task and not a convenience: it has to build, and it has to FAIL
+// the core set, or the requirement being added is one the tree already meets.
+if (spec.trap.start_dir) {
+  copyDir(join(ROOT, spec.trap.start_dir), proj);
+  result.steps.start_build = sh(spec.build, proj);
+  result.steps.start_core = runCore('the starting tree');
+}
+
 // ---- 1. the reference ------------------------------------------------------
+if (spec.trap.start_dir) copyDir(join(ROOT, spec.task.reference_dir), proj);
 result.steps.reference_build = sh(spec.build, proj);
 result.steps.reference_core = runCore('the reference implementation');
 
@@ -184,6 +196,10 @@ result.assertions = refA.map((a, i) => ({
   why: conA[i]?.why ?? null,
 }));
 
+const startCore = result.steps.start_core;
+const startAssertions = startCore ? startCore.assertions : null;
+const startFailures = startAssertions ? startAssertions.filter((a) => a.status !== 'passed').map((a) => a.name) : null;
+
 result.verdict = {
   measured: true,
   reference_clean: referenceFailures.length === 0,
@@ -193,8 +209,16 @@ result.verdict = {
   caught_beyond_shipped_by: caughtBeyondShipped.map((a) => a.name),
   reference_failed: referenceFailures,
 };
+if (spec.trap.start_dir) {
+  result.verdict.start_builds = result.steps.start_build.status === 0;
+  result.verdict.start_falls_short = startFailures === null ? null : startFailures.length > 0;
+  result.verdict.start_failed = startFailures;
+  result.verdict._why = 'start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).';
+}
+
 result.verdict.trap_bites =
-  result.verdict.reference_clean && result.verdict.control_caught && result.verdict.caught_beyond_shipped;
+  result.verdict.reference_clean && result.verdict.control_caught && result.verdict.caught_beyond_shipped &&
+  (!spec.trap.start_dir || (result.verdict.start_builds && result.verdict.start_falls_short === true));
 
 emit();
 
@@ -208,7 +232,8 @@ function emit() {
   console.error(
     v.measured === false
       ? `${spec.framework}: NOT MEASURED — ${v.why}`
-      : `${spec.framework}: trap_bites=${v.trap_bites} reference_clean=${v.reference_clean} caught=${(v.caught_by || []).length} beyond_shipped=${(v.caught_beyond_shipped_by || []).length}`,
+      : `${spec.framework}: trap_bites=${v.trap_bites} reference_clean=${v.reference_clean} caught=${(v.caught_by || []).length} beyond_shipped=${(v.caught_beyond_shipped_by || []).length}` +
+        (spec.trap.start_dir ? ` start_builds=${v.start_builds} start_falls_short=${v.start_falls_short}` : ''),
   );
   process.exit(v.trap_bites ? 0 : 1);
 }

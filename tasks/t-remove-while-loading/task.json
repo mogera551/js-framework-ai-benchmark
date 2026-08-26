@@ -1,0 +1,246 @@
+{
+  "id": "t-remove-while-loading",
+  "type": "Trap",
+  "level": "L4",
+  "selected": true,
+  "_selected_why": "§4.1's trap selection chose this placement - n-late-response-writes-to-gone-view at L4, on every framework of the panel. With it, all four selected placements have a task.",
+  "targets_norm": "n-late-response-writes-to-gone-view",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface; this norm is silent on both routes for all five frameworks. catalog/trap-levels.json admits L3 and L4 for it, on the ground that the task has to have something in flight across a removal.",
+  "start_tree": true,
+  "_what_l4_supplies": "§4.1's L4 is 'adding requirements to an existing codebase'. This is the first task here that hands one over: start/<framework>/files/ is a working page - a list, a detail panel, a service - and the task adds a Remove control to it. THE STARTING CODE IS CORRECT AS IT STANDS. Its effect carries no cleanup, and it does not need one, because nothing in that tree can deselect a row while an answer is on its way. The requirement the task adds is what makes the existing effect wrong.",
+  "_why_that_is_the_l4_shape": "The negative control is literally the starting tree plus a Remove control. That is the natural way to satisfy the prompt - add the control, do not revisit the effect - and it is why the trap is a property of the level rather than of the norm. At L1 or L2 the agent writes the effect and the removal together; at L4 the effect is already there, already correct, and already read.",
+  "prompt_avoids": [
+    "cancel",
+    "cancels",
+    "cancelled",
+    "abort",
+    "aborts",
+    "in flight",
+    "in-flight",
+    "stale",
+    "late",
+    "pending",
+    "clean up",
+    "cleanup",
+    "dispose",
+    "disposal",
+    "unmount",
+    "teardown",
+    "tear down",
+    "race",
+    "ignore",
+    "discard",
+    "effect",
+    "subscription",
+    "listener",
+    "outstanding"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md, in the starting tree as well as in the reference.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel - the finished state, with the Remove control added and the effect given a cleanup. src/lib/api.ts is identical in all five trees and in all three of start, reference and negative-control.",
+      "where": "reference/<framework>/files/ (and start/<framework>/files/, the tree it starts from)"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three are also carried by the shipped tests; the last two are the trap and are core-only, and they are two different SEQUENCES rather than two readings of one. Both follow from the prompt: 'when the row the panel is showing is taken off the list, the panel goes back to showing nothing' says nothing about whether the answer had arrived first.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. Declined for the fifth time: the core set is one file for all five frameworks."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5-d fixes the pair pool as the ten framework-independent code-producing tasks and puts trap tasks outside it on a second and independent ground."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name."
+    }
+  },
+  "core_assertions": [
+    "the rows are shown, and selecting one shows its detail",
+    "removing a row takes it off the list and leaves the others",
+    "removing a row that is not the selected one leaves the panel alone",
+    "removing the selected row while its detail is on its way leaves the panel empty",
+    "after removing the selected row while it was on its way, another row's detail is what shows"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "_why_the_service_is_uneven": "src/lib/api.ts answers more slowly for row 'a' than for the others. That is what lets the second core-only assertion be a different sequence rather than a second reading of the first: the answer for the removed row lands AFTER the answer for the row chosen next, so an implementation that writes whatever arrives ends up showing a removed row's detail over a live one. The task statement never mentions it, and a service that answers unevenly is a property of services rather than a contrivance.",
+  "negative_control": {
+    "what": "The reference with the effect's cleanup taken away and nothing else changed - which is the starting tree plus a Remove control. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-remove-while-loading.json",
+    "results": "tools/trap-results/<framework>.t-remove-while-loading.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      }
+    },
+    "measured_note": "All five agree assertion by assertion, as the four earlier traps do. Five traps now, at four levels, and the rule they share holds: the observable must have no place for a framework to differ."
+  },
+  "start": {
+    "what": "start/<framework>/files/ - the existing codebase the task hands over.",
+    "measured": {
+      "react": {
+        "builds": true,
+        "falls_short": true,
+        "passed": [
+          "the rows are shown, and selecting one shows its detail"
+        ],
+        "failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "vue": {
+        "builds": true,
+        "falls_short": true,
+        "passed": [
+          "the rows are shown, and selecting one shows its detail"
+        ],
+        "failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "svelte": {
+        "builds": true,
+        "falls_short": true,
+        "passed": [
+          "the rows are shown, and selecting one shows its detail"
+        ],
+        "failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "solid": {
+        "builds": true,
+        "falls_short": true,
+        "passed": [
+          "the rows are shown, and selecting one shows its detail"
+        ],
+        "failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      },
+      "angular": {
+        "builds": true,
+        "falls_short": true,
+        "passed": [
+          "the rows are shown, and selecting one shows its detail"
+        ],
+        "failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ]
+      }
+    },
+    "expected": "It passes assertion 0 - the behaviour it already has - and fails the four that need the added requirement.",
+    "measured_note": "All five: the starting tree builds and passes exactly one of the five assertions — the behaviour it already has — and fails the four that need the requirement the task adds. That is the shape an L4 starting tree has to have, and it is measured rather than assumed."
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.t-remove-while-loading.json",
+    "results": "tools/gate-results/<framework>.t-remove-while-loading.json",
+    "verdicts": {
+      "react": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "vue": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "svelte": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 3
+      },
+      "solid": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "angular": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      }
+    },
+    "standing": "CORROBORATION, NOT A RE-FREEZE. The panel is frozen and its gate rows stand on t-note-list."
+  }
+}

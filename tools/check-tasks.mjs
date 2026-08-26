@@ -345,6 +345,21 @@ for (const id of dirs(TASKS)) {
     }
   }
 
+  // §4.1s L4 is "adding requirements to an existing codebase", so a task at
+  // that level hands one over. The tree it starts from is a deliverable of its
+  // own - the reference implementation is where the task ENDS - and a manifest
+  // that declares one has to carry it for every framework of the panel.
+  if (m.start_tree === true) {
+    for (const fw of frameworks) {
+      const q = join(dir, 'start', fw, 'files');
+      if (!existsSync(q) || files(q).length + dirs(q).length === 0) {
+        fail(id, '§4.1 a task that hands over a starting tree carries one per panel framework', `nothing at start/${fw}/files`);
+      }
+    }
+  } else if (m.level === 'L4') {
+    fail(id, '§4.1 an L4 task adds a requirement to an existing codebase', 'start_tree is not declared');
+  }
+
   // (c) the acceptance split: a core set held outside the tree, per framework,
   // a shipped remainder inside it, and at least n_core_min assertions.
   if (ships.c?.state === 'shipped') {

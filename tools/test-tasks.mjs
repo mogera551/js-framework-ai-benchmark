@@ -61,6 +61,8 @@ const TRAP = 't-shortcut-panel';
 const COMP = 't-clear-while-filtered';
 // The trap task whose (norm, level) placement §4.1's selection actually chose.
 const SELECTED_TRAP = 't-shout-box';
+// The task that hands over a starting tree (§4.1 L4).
+const L4 = 't-remove-while-loading';
 
 // Each case: [what the checker must catch, mutate(dir), extra CLI args]
 const cases = [
@@ -127,6 +129,11 @@ const cases = [
   ['§4.5-d: a task in the pool may not claim the exemption', (d) => edit(d, NOTE, (m) => {
     m.ships.d = { state: 'exempt', why: 'a Generation task is one of the ten' };
   })],
+  // §4.1's L4: the tree the task starts from is a deliverable of its own.
+  ['§4.1: a task that hands over a starting tree carries one per panel framework',
+    (d) => rmSync(join(d, L4, 'start', 'solid'), { recursive: true })],
+  ['§4.1: an L4 task adds a requirement to an existing codebase',
+    (d) => edit(d, L4, (m) => { delete m.start_tree; })],
   ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
   ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
   ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],
@@ -153,7 +160,7 @@ const cases = [
   // so that T_max is the ONLY rule the case breaks. Built on t-shortcut-panel it
   // also broke "a selected trap task is one the selection chose", and would have
   // gone on passing with the T_max check deleted.
-  ['§6.4: more trap tasks selected than T_max', selectTwoTraps, ['--t-max', '1']],
+  ['§6.4: more trap tasks selected than T_max', selectTwoTraps, ['--t-max', '4']],
 ];
 
 function selectTwoTraps(d) {
@@ -213,16 +220,20 @@ function check(ok, okWhy, failWhy) {
   );
 }
 
-// The positive control for the T_max case below. The same two selected trap
-// tasks, under the registered T_max of four, must PASS — otherwise the case
-// proves only that something is wrong with the fixture.
+// The positive control for the T_max case below: the SAME fixture, one higher,
+// which must pass. Without it the case proves only that something is wrong with
+// the fixture — and its first form did exactly that. It asserted that two
+// selected trap tasks pass at the registered T_max, which held while the
+// repository had one; the repository then grew four of its own, the fixture
+// made five, and the control failed on a premise about the tree rather than on
+// the rule. A control stated as a comparison does not go stale that way.
 {
   const d = fresh();
   selectTwoTraps(d);
-  const r = run(d);
+  const r = run(d, ['--t-max', '5']);
   check(
     r.status === 0,
-    'two selected trap tasks pass under the registered T_max',
+    'the same selection passes one above T_max',
     'the T_max fixture is broken for another reason\n' + r.stdout,
   );
 }

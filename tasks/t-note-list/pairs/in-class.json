@@ -1,0 +1,356 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task. Each pair is (the reference implementation, the reference with one transformation applied), and the transformation is one of the classes task.json declares under §0.3.",
+  "_why_the_edits_are_declared_here": "A pair set that ships only the transformed artifacts leaves a reader to work out what was transformed and whether it was one of the declared classes. The edit is the claim, so the edit is what is written down.",
+  "_why_this_one_needs_forty": "t-repair-todo keeps its logic in a framework-free src/lib/, so eight edits land identically in five trees. This task keeps its logic in the component, so the same eight transformations are stated once per framework. That is the general case rather than the exception, and it is what §10 is pricing when it charges the pair sets per framework × task.",
+  "_meaning_preservation_is_measured": "Each variant is run against the task's core acceptance set by tools/measure-pairs.mjs — the instrument §3.6's gate 3 already runs — so a transformation that changed behaviour fails there rather than being taken on the word \"meaning-preserving\".",
+  "task": "t-note-list",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "why": "the binding the reorder handler introduces is renamed together with every use of it; where the framework has no such binding it is the handler itself that is renamed, in its declaration and at the one place the template names it",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((current) => [...current].reverse())"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((current) => [...current].reverse())"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const reverse = () => { items.value = [...items.value].reverse(); };",
+            "to": "const flip = () => { items.value = [...items.value].reverse(); };"
+          },
+          {
+            "file": "src/NoteList.vue",
+            "from": "@click=\"reverse\"",
+            "to": "@click=\"flip\""
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "const reverse = () => { items = [...items].reverse(); };",
+            "to": "const flip = () => { items = [...items].reverse(); };"
+          },
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "onclick={reverse}",
+            "to": "onclick={flip}"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => [...was].reverse());",
+            "to": "this.items.update((current) => [...current].reverse());"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "why": "the parameter of the filter callback in the removal path is renamed together with its one use",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "was.filter((i) => i.id !== item.id)",
+            "to": "was.filter((other) => other.id !== item.id)"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "was.filter((i) => i.id !== item.id)",
+            "to": "was.filter((other) => other.id !== item.id)"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "items.value.filter((i) => i.id !== id)",
+            "to": "items.value.filter((other) => other.id !== id)"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "items = items.filter((i) => i.id !== id);",
+            "to": "items = items.filter((other) => other.id !== id);"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "was.filter((i) => i.id !== id)",
+            "to": "was.filter((other) => other.id !== id)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "why": "the two pieces of state are declared in the other order; neither reads what the other writes",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "  const [items, setItems] = useState<Item[]>(START);\n  const [notes, setNotes] = useState<Record<string, string>>({});",
+            "to": "  const [notes, setNotes] = useState<Record<string, string>>({});\n  const [items, setItems] = useState<Item[]>(START);"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "  const [items, setItems] = createSignal<Item[]>([\n    { id: 'a', label: 'Apple' },\n    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },\n  ]);\n  const [notes, setNotes] = createSignal<Record<string, string>>({});",
+            "to": "  const [notes, setNotes] = createSignal<Record<string, string>>({});\n  const [items, setItems] = createSignal<Item[]>([\n    { id: 'a', label: 'Apple' },\n    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },\n  ]);"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const items = ref<Item[]>([\n  { id: 'a', label: 'Apple' },\n  { id: 'b', label: 'Banana' },\n  { id: 'c', label: 'Cherry' },\n]);\nconst notes = ref<Record<string, string>>({});",
+            "to": "const notes = ref<Record<string, string>>({});\nconst items = ref<Item[]>([\n  { id: 'a', label: 'Apple' },\n  { id: 'b', label: 'Banana' },\n  { id: 'c', label: 'Cherry' },\n]);"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "  let items = $state<Item[]>([\n    { id: 'a', label: 'Apple' },\n    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },\n  ]);\n  let notes = $state<Record<string, string>>({});",
+            "to": "  let notes = $state<Record<string, string>>({});\n  let items = $state<Item[]>([\n    { id: 'a', label: 'Apple' },\n    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },\n  ]);"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "  protected readonly items = signal<Item[]>([\n    { id: 'a', label: 'Apple' },\n    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },\n  ]);\n  private readonly notes = signal<Record<string, string>>({});",
+            "to": "  private readonly notes = signal<Record<string, string>>({});\n  protected readonly items = signal<Item[]>([\n    { id: 'a', label: 'Apple' },\n    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },\n  ]);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "why": "two more declarations neither of which reads what the other writes are exchanged: a type and a constant where the component holds them at module scope, two imports where it has two, and the two handlers where it has those",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "export type Item = { id: string; label: string };\n\nconst START: Item[] = [\n  { id: 'a', label: 'Apple' },\n  { id: 'b', label: 'Banana' },\n  { id: 'c', label: 'Cherry' },\n];",
+            "to": "const START: Item[] = [\n  { id: 'a', label: 'Apple' },\n  { id: 'b', label: 'Banana' },\n  { id: 'c', label: 'Cherry' },\n];\n\nexport type Item = { id: string; label: string };"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "import { createSignal, For } from 'solid-js';\nimport type { JSX } from 'solid-js';",
+            "to": "import type { JSX } from 'solid-js';\nimport { createSignal, For } from 'solid-js';"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };\nconst write = (id: string, e: Event) => { notes.value = { ...notes.value, [id]: (e.target as HTMLInputElement).value }; };",
+            "to": "const write = (id: string, e: Event) => { notes.value = { ...notes.value, [id]: (e.target as HTMLInputElement).value }; };\nconst remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "  const remove = (id: string) => { items = items.filter((i) => i.id !== id); };\n  const write = (id: string, e: Event) => {\n    notes = { ...notes, [id]: (e.target as HTMLInputElement).value };\n  };",
+            "to": "  const write = (id: string, e: Event) => {\n    notes = { ...notes, [id]: (e.target as HTMLInputElement).value };\n  };\n  const remove = (id: string) => { items = items.filter((i) => i.id !== id); };"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "  protected remove(id: string): void {\n    this.items.update((was) => was.filter((i) => i.id !== id));\n  }\n\n  protected write(id: string, e: Event): void {\n    const value = (e.target as HTMLInputElement).value;\n    this.notes.update((was) => ({ ...was, [id]: value }));\n  }",
+            "to": "  protected write(id: string, e: Event): void {\n    const value = (e.target as HTMLInputElement).value;\n    this.notes.update((was) => ({ ...was, [id]: value }));\n  }\n\n  protected remove(id: string): void {\n    this.items.update((was) => was.filter((i) => i.id !== id));\n  }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "why": "the reorder handler is written in the other form the language gives it — a concise arrow body as a block body, or an arrow bound to a name as a function declaration",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => { return [...was].reverse(); })"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => { return [...was].reverse(); })"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const reverse = () => { items.value = [...items.value].reverse(); };",
+            "to": "function reverse() { items.value = [...items.value].reverse(); }"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "const reverse = () => { items = [...items].reverse(); };",
+            "to": "function reverse() { items = [...items].reverse(); }"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => [...was].reverse());",
+            "to": "this.items.update((was) => { return [...was].reverse(); });"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "why": "the same form change at the removal handler, which is a second site rather than a second kind",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => { setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => { setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };",
+            "to": "function remove(id: string) { items.value = items.value.filter((i) => i.id !== id); }"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "const remove = (id: string) => { items = items.filter((i) => i.id !== id); };",
+            "to": "function remove(id: string) { items = items.filter((i) => i.id !== id); }"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => was.filter((i) => i.id !== id));",
+            "to": "this.items.update((was) => { return was.filter((i) => i.id !== id); });"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "why": "a comment is added beside the state and nothing else moves",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "  const [items, setItems] = useState<Item[]>(START);",
+            "to": "  // The note belongs to the item it was written against.\n  const [items, setItems] = useState<Item[]>(START);"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "  const [items, setItems] = createSignal<Item[]>([",
+            "to": "  // The note belongs to the item it was written against.\n  const [items, setItems] = createSignal<Item[]>(["
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const items = ref<Item[]>([",
+            "to": "// The note belongs to the item it was written against.\nconst items = ref<Item[]>(["
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "  let items = $state<Item[]>([",
+            "to": "  // The note belongs to the item it was written against.\n  let items = $state<Item[]>(["
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "  protected readonly items = signal<Item[]>([",
+            "to": "  // The note belongs to the item it was written against.\n  protected readonly items = signal<Item[]>(["
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "why": "the reorder control is written across several lines instead of one",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "      <button data-reorder onClick={() => setItems((was) => [...was].reverse())}>Reverse</button>",
+            "to": "      <button\n        data-reorder\n        onClick={() => setItems((was) => [...was].reverse())}\n      >\n        Reverse\n      </button>"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "      <button data-reorder onClick={() => setItems((was) => [...was].reverse())}>Reverse</button>",
+            "to": "      <button\n        data-reorder\n        onClick={() => setItems((was) => [...was].reverse())}\n      >\n        Reverse\n      </button>"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "    <button data-reorder @click=\"reverse\">Reverse</button>",
+            "to": "    <button\n      data-reorder\n      @click=\"reverse\"\n    >\n      Reverse\n    </button>"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "  <button data-reorder onclick={reverse}>Reverse</button>",
+            "to": "  <button\n    data-reorder\n    onclick={reverse}\n  >\n    Reverse\n  </button>"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "      <button data-reorder (click)=\"reverse()\">Reverse</button>",
+            "to": "      <button\n        data-reorder\n        (click)=\"reverse()\"\n      >\n        Reverse\n      </button>"
+          }
+        ]
+      }
+    }
+  ]
+}

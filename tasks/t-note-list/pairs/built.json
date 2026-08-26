@@ -1,0 +1,68 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-note-list",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "per framework",
+      "why": "the binding the reorder handler introduces is renamed together with every use of it; where the framework has no such binding it is the handler itself that is renamed, in its declaration and at the one place the template names it"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "per framework",
+      "why": "the parameter of the filter callback in the removal path is renamed together with its one use"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "per framework",
+      "why": "the two pieces of state are declared in the other order; neither reads what the other writes"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "per framework",
+      "why": "two more declarations neither of which reads what the other writes are exchanged: a type and a constant where the component holds them at module scope, two imports where it has two, and the two handlers where it has those"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "per framework",
+      "why": "the reorder handler is written in the other form the language gives it — a concise arrow body as a block body, or an arrow bound to a name as a function declaration"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "per framework",
+      "why": "the same form change at the removal handler, which is a second site rather than a second kind"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "per framework",
+      "why": "a comment is added beside the state and nothing else moves"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "per framework",
+      "why": "the reorder control is written across several lines instead of one"
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "variants": 40
+}

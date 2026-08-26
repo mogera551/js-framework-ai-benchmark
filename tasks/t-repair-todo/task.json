@@ -48,7 +48,7 @@
         "variants": "pairs/variants/<pair>/<framework>/files - 8 x 5 = 40 variant trees",
         "built_by": "node tools/build-pairs.mjs t-repair-todo",
         "measured_by": "tools/measure-pairs.mjs tools/gate-specs/<framework>.t-repair-todo.json",
-        "results": "tools/pair-results/<framework>.json",
+        "results": "tools/pair-results/<framework>.t-repair-todo.json",
         "measured": {
           "react": {
             "in_class_holds": true,

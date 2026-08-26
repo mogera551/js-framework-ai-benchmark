@@ -551,8 +551,16 @@ for (const id of dirs(TASKS)) {
           if (!declaredHere.has(pr.class)) {
             fail(id, '§0.3 an in-class pair names a class the task declares', `${pr.id} names ${JSON.stringify(pr.class)}`);
           }
-          if (!pr.from || !pr.to || !pr.file || !pr.why) {
-            fail(id, '§4.5-d an in-class pair writes down the transformation it is', `${pr.id} is missing file, from, to or why`);
+          // A task whose logic is framework-free states one edit; a task whose
+          // logic is in the component states one per framework, and a single
+          // transformation may need more than one replacement - renaming a
+          // binding a template also mentions is one rename in two places.
+          const shape = pr.edits
+            ? frameworks.every((fw) => Array.isArray(pr.edits[fw]) && pr.edits[fw].length > 0
+                && pr.edits[fw].every((e) => e.file && e.from && e.to))
+            : Boolean(pr.file && pr.from && pr.to);
+          if (!shape || !pr.why) {
+            fail(id, '§4.5-d an in-class pair writes down the transformation it is', `${pr.id} does not state its edit for every framework, or says no why`);
           }
           byClass.set(pr.class, (byClass.get(pr.class) ?? 0) + 1);
         }

@@ -25,7 +25,58 @@
       "state": "outstanding",
       "why": "§4.5-d puts Generation in the pair pool — \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" — so this task owes one and §12 gives it to Stage 2. What it cannot supply is the out-of-class half: those pairs are \"idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment\", and authoring both sides and then judging them would be the instrument grading its own reading.",
       "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach this version and the second is the one it is in. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch. (2) \"Below two tasks the conformance verdict cannot be taken\", and the same branch applies in the same words. This version has ONE task in the pool, so (2) holds whatever is authored here — which is also why authoring the in-class eight and the inequivalent ten for this task alone would not lift it. A second framework-independent code-producing task comes first.",
-      "order_note": "The earlier form of this entry said the in-class half was authorable and that shipping half a set would fail §4.5-d's exact counts, so neither half was shipped. That reads the exact-count rule as unconditional; §4.5-d says \"the exact per-class count and the replenishment that restores it are required ONLY WHILE THE OUT-OF-CLASS CLASS IS SETTLED; in-class pairs keep theirs unconditionally\". The reason not to author yet is the pool size, not the counts."
+      "order_note": "The earlier form of this entry said the in-class half was authorable and that shipping half a set would fail §4.5-d's exact counts, so neither half was shipped. That reads the exact-count rule as unconditional; §4.5-d says \"the exact per-class count and the replenishment that restores it are required ONLY WHILE THE OUT-OF-CLASS CLASS IS SETTLED; in-class pairs keep theirs unconditionally\". The reason not to author yet is the pool size, not the counts.",
+      "in_class_authored": {
+        "state": "authored and measured",
+        "count": 8,
+        "declared_edits": 42,
+        "_why_forty_two_and_not_eight": "t-repair-todo keeps its logic in a framework-free src/lib/, so its eight transformations are eight edits that land identically in five trees. This task keeps its logic in the component, so the same eight are stated once per framework - and two of them need two replacements, because renaming a binding a template also names is one transformation in two places. Eight against forty-two is the difference between the shortcut and the general case, and the general case is what §10 charges when it prices pair sets per framework x task.",
+        "declaration": "pairs/in-class.json",
+        "variants": "pairs/variants/<pair>/<framework>/files - 8 x 5 = 40 variant trees",
+        "built_by": "node tools/build-pairs.mjs t-note-list",
+        "measured_by": "tools/measure-pairs.mjs tools/gate-specs/<framework>.json",
+        "results": "tools/pair-results/<framework>.t-note-list.json",
+        "measured": {
+          "react": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "vue": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "svelte": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "solid": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "angular": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          }
+        },
+        "measured_note": "All five: the reference is green, all eight variants build, and all eight still pass the core acceptance set.",
+        "what_the_instrument_does_not_check": "That a transformation belongs to the class it names. That is a claim about the edit, which is why the edits are written down rather than inferred from the result.",
+        "why_d_is_still_outstanding": "One of three classes. The other two are products of the blinded double judgment (§0.3, §4.5-d) and are not available here."
+      }
     },
     "e": {
       "state": "exempt",

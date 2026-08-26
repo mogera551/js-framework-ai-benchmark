@@ -12,49 +12,49 @@
     {
       "id": "p-01",
       "class": "alpha-renaming",
-      "file": "src/lib/todo.ts",
+      "where": "src/lib/todo.ts",
       "why": "the parameter of addTodo is renamed together with every use inside its own body, which binds the same way"
     },
     {
       "id": "p-02",
       "class": "alpha-renaming",
-      "file": "src/lib/order.ts",
+      "where": "src/lib/order.ts",
       "why": "the parameter of byNewestFirst is renamed together with its one use"
     },
     {
       "id": "p-03",
       "class": "independent-statement-reordering",
-      "file": "src/lib/todo.ts",
+      "where": "src/lib/todo.ts",
       "why": "two function declarations neither of which reads what the other writes are exchanged; declarations are hoisted, so the order they are written in is not part of the meaning"
     },
     {
       "id": "p-04",
       "class": "independent-statement-reordering",
-      "file": "src/lib/todo.ts",
+      "where": "src/lib/todo.ts",
       "why": "the type alias and the first function declaration are exchanged; a type alias is erased before the program runs and reads nothing the function writes, and TypeScript resolves a type used above its declaration"
     },
     {
       "id": "p-05",
       "class": "equivalent-syntax-forms",
-      "file": "src/lib/order.ts",
+      "where": "src/lib/order.ts",
       "why": "a function declaration is written as a bound arrow; the binding is initialised at module evaluation, before any importer runs"
     },
     {
       "id": "p-06",
       "class": "equivalent-syntax-forms",
-      "file": "src/lib/share.ts",
+      "where": "src/lib/share.ts",
       "why": "a concatenation is written as a template literal"
     },
     {
       "id": "p-07",
       "class": "formatting-and-comment-differences",
-      "file": "src/lib/todo.ts",
+      "where": "src/lib/todo.ts",
       "why": "a comment is added and nothing else moves"
     },
     {
       "id": "p-08",
       "class": "formatting-and-comment-differences",
-      "file": "src/lib/share.ts",
+      "where": "src/lib/share.ts",
       "why": "quote style and line breaks differ"
     }
   ],

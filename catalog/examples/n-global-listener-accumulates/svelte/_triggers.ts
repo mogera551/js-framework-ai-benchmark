@@ -69,6 +69,16 @@ export const TRIGGERS: Record<string, (tick: Tick) => Promise<void>> = {
     shared.dispatchEvent(new Event('app:signal'));
     await tick();
   },
+  // The surplus §5.2-I s repair route promotes from. Both fire on the window: what
+  // is new in them is the way the REMOVAL misses, not the registry it misses in.
+  '15': async (tick) => {
+    window.dispatchEvent(new Event('app:signal-15'));
+    await tick();
+  },
+  '16': async (tick) => {
+    window.dispatchEvent(new Event('app:signal-16'));
+    await tick();
+  },
 };
 
 void bus; void store; void bump; void item; void shared; void CHANNEL; void runPlugins; void runNamed; void pulse;

@@ -46275,3 +46275,64 @@ core の表明も直した。**最初の版は「済みにする」だけを見�
 そのほかは罠の池 5/39 と違反例の余剰 0/60 で、どちらも著作量である。
 
 ---
+
+## §140 対集合の塊には値段がついていた —— §138 も §139 も「著作量」と数字なしで書いていた
+
+§4.5-d の対集合を書きに行って、まず §10 と §6.4 を読んだ。**九度目である。**
+
+### 140.1 §10 はこの塊を価格として登記している
+
+> **The equivalence pair sets are the other block this paragraph had not counted**: §4.5-d's pool × (M_eq + M_neq) — 10 × (M_eq + M_neq) at the declared pool size — = **260 pairs per framework** at the registered counts, of which the **80 out-of-class pairs are idiomatic alternative solutions produced by independent authors under blinded double judgment** — **400 independently authored solutions across the registered panel** — plus the out-of-class candidate surplus … **which is a standing cost of holding M_eq exact across versions**.
+
+そして §10 は **authoring cost is separate from run cost and is stated because it is larger** と書いている。
+
+§6.4 の M_eq 行が残りを登記している —— **M_eq = 16（in-class 8 + out-of-class 8）／M_neq = 10／out-of-class 候補の床は M_eq/2 + 2 = 10 課題あたり**、そして `pair_holdout = ½`。
+
+**「pair set exists per framework × task」**（§4.5-d）なので、本パネルでは **1,300対**、うち **400 が独立著者による解**である。
+
+**§138.8 と §139.6 は「著作量」とだけ書いた。数はここにあった。**
+
+### 140.2 §4.5-d が「登記時に検査せよ」と書いた検査が、走っていなかった
+
+> where a registration of M_eq and pair_holdout leaves the per-class held-out count non-integral, the pair set cannot be built as this paragraph requires and neither value is usable until one of them is re-registered — **a registration-time check on the revised pair**, exactly as §6.1's is for the cap ordering, **and not a state a version's data can reach**.
+
+**版のデータではなく登記値どうしの検査である。** どこでも走っていなかった。`check-tasks.mjs` がいま走らせる —— in-class 8・out-of-class 8・inequivalent 10 のそれぞれが `pair_holdout` で割り切れること。`--m-neq 9` で走らせると落ちる。
+
+### 140.3 分岐を検査に入れた
+
+§4.5-d：**「The exact per-class count and the replenishment that restores it are required only while the out-of-class class is settled; in-class pairs keep theirs unconditionally.」**
+
+だから対集合の検査は三段になった：
+
+- **in-class は無条件に 8。**
+- **out-of-class** は、集合が `out_of_class_not_measurable` を**理由と帰結つきで**宣言していれば 0 でよく、宣言していれば**一つも出荷してはならない**。
+- **M_neq は 10**。分岐は out-of-class の数しか緩めない。
+
+陽性対照も添えた —— この分岐の下の対集合が実際に受理されること。**陰性ケースだけでは、何かが別の理由で落ちているのと区別がつかない。**
+
+### 140.4 なぜ今日、対を書かなかったか
+
+**in-class 8 は書ける。** §4.5-d が変換の四類（α-renaming・独立文の並べ替え・等価な構文形・整形とコメントの差）を名指し、§10 が **in-class pairs being constructed from the normalizer's own transformations** と書いている。生成できるし、**変換が意味を保っていることは課題の core 集合を変換後の側に走らせれば確かめられる** —— この repository が既に持っている計器で。
+
+**inequivalent 10 は読みが定まらない。** §4.5-d は「drawn from green artifacts of genuinely different approaches」と言う。緑の成果物どうしが「等価でないと分かっている」のはどういう意味か —— out-of-class の等価対も「idiomatic alternative solutions」であり、両者を分けるのは盲検二重判定である。**その判定がここに無い以上、どちらの側に置くべきかを私が決めることになる。それは計器が自分の読みを採点する形である。**
+
+**だから今日は数えられるようにして、書かなかった。** 読みが定まらないまま 180対を生成すれば、**それらしく間違ったものが 180 できる。**
+
+### 140.5 数
+
+| | |
+|---|---|
+| §10 が登記する塊 | **26対/課題 × 10課題 = 260対/framework**、本パネルで **1,300対**。うち **400 が独立著者による解** |
+| §6.4 | M_eq 16（8+8）／M_neq 10／out-of-class 候補の床 **M_eq/2+2 = 10**／pair_holdout ½ |
+| 本版が出荷している対 | **0 / 260**（池の二課題 × 5 framework × 26） |
+| 登記時検査 | **走るようになった**（各類が `pair_holdout` で割り切れること） |
+| 検査器・自己試験 | **10・9、183検査0失敗**（`test-tasks` 59） |
+| 仕様 | **編集なし** |
+
+### 140.6 次
+
+1. **in-class 8 を生成し、core 集合で意味保存を確かめる。** 読みが定まっていて、検証手段が既にある唯一の類である。
+2. **inequivalent 10 は読みを固めてから。** §5.2-D の judge が何を等価と呼ぶのかを読み切ること。
+3. **out-of-class 8 は供給できない。** 帰結は §4.5-d が登記済みで、本版は既にその分岐の下にある。
+
+---

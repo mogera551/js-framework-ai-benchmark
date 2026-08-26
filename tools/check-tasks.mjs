@@ -86,6 +86,15 @@ const PAIR_POOL_EXCLUDED = new Set(['Trap', 'Comprehension']);
 // only the constant: the check fires when §4.1s matrix and this figure disagree,
 // and a self-test has no way to edit the matrix.
 const PAIR_POOL_DECLARED = num('--pair-pool', 10);
+
+// §6.4: "M_eq / M_neq (pairs per task) and the out-of-class candidate floor |
+// 16 (8 in-class + 8 out-of-class) / 10; out-of-class candidates authored at a
+// floor of M_eq/2 + 2 per task", and pair_holdout is ½.
+const PAIR_IN_CLASS = 8;
+const PAIR_OUT_CLASS = 8;
+const M_NEQ = num('--m-neq', 10);
+const OUT_CLASS_CANDIDATE_FLOOR = (PAIR_IN_CLASS + PAIR_OUT_CLASS) / 2 + 2;
+const PAIR_HOLDOUT_DENOM = num('--pair-holdout-denom', 2);
 const PAIR_POOL_DERIVED = Object.entries(MATRIX)
   .filter(([type]) => !PAIR_POOL_EXCLUDED.has(type))
   .reduce((n, [, levels]) => n + Object.values(levels).reduce((a, b) => a + b, 0), 0);
@@ -492,9 +501,24 @@ for (const id of dirs(TASKS)) {
         const inClass = (pairs.equivalent_in_class ?? []).length;
         const outClass = (pairs.equivalent_out_of_class ?? []).length;
         const neq = (pairs.inequivalent ?? []).length;
-        if (inClass !== 8) fail(id, '§6.4 M_eq is 16, split evenly between the two classes', `${inClass} in-class`);
-        if (outClass !== 8) fail(id, '§6.4 M_eq is 16, split evenly between the two classes', `${outClass} out-of-class`);
-        if (neq !== 10) fail(id, '§6.4 M_neq is 10', `${neq} inequivalent`);
+        // §4.5-d: "The exact per-class count and the replenishment that
+        // restores it are required ONLY WHILE THE OUT-OF-CLASS CLASS IS
+        // SETTLED; in-class pairs keep theirs unconditionally."
+        const notMeasurable = pairs.out_of_class_not_measurable;
+        if (inClass !== PAIR_IN_CLASS) {
+          fail(id, '§6.4 in-class pairs keep their count unconditionally', `${inClass} in-class, not ${PAIR_IN_CLASS}`);
+        }
+        if (notMeasurable) {
+          if (!notMeasurable.why || !notMeasurable.consequence) {
+            fail(id, '§4.5-d a class declared not measurable states its ground and what follows', 'out_of_class_not_measurable lacks why or consequence');
+          }
+          if (outClass !== 0) {
+            fail(id, '§4.5-d a class declared not measurable ships none of its pairs', `${outClass} out-of-class`);
+          }
+        } else if (outClass !== PAIR_OUT_CLASS) {
+          fail(id, '§6.4 M_eq is 16, split evenly between the two classes', `${outClass} out-of-class`);
+        }
+        if (neq !== M_NEQ) fail(id, `§6.4 M_neq is ${M_NEQ}`, `${neq} inequivalent`);
       }
     }
   }
@@ -601,6 +625,19 @@ if (selectedPlacements) {
   for (const x of want) console.log(`  ${authored.has(x) ? '+' : '-'} ${x}`);
 }
 
+// §4.5-d states a check between two registered values rather than on any
+// version's data: "where a registration of M_eq and pair_holdout leaves the
+// per-class held-out count non-integral, the pair set cannot be built as this
+// paragraph requires and neither value is usable until one of them is
+// re-registered". Nothing here was running it.
+for (const [name, count] of [['in-class', PAIR_IN_CLASS], ['out-of-class', PAIR_OUT_CLASS], ['inequivalent', M_NEQ]]) {
+  if (count % PAIR_HOLDOUT_DENOM !== 0) {
+    problems.push(
+      `the registry: §4.5-d requires each class to split at pair_holdout; ${name} is ${count} and 1/${PAIR_HOLDOUT_DENOM} of it is not a whole number`,
+    );
+  }
+}
+
 // §4.5-d's declared pool size, checked against the matrix it is derived from
 // rather than restated. §4.5-d says the count "moves with any change to §4.1's
 // matrix on either side of the subtraction", so this is the check that notices.
@@ -623,6 +660,14 @@ if (PAIR_POOL_DERIVED !== PAIR_POOL_DECLARED) {
   console.log(
     `\n§4.5-d's pair pool: ${PAIR_POOL_DECLARED} framework-independent code-producing tasks when §4.1's matrix is filled; ` +
     `${inPool.length} authored here, ${shipping.length} shipping a pair set.`,
+  );
+  const perTask = PAIR_IN_CLASS + PAIR_OUT_CLASS + M_NEQ;
+  console.log(
+    `  §10 prices the block: ${perTask} pairs per task, ${PAIR_POOL_DECLARED} × ${perTask} = ${PAIR_POOL_DECLARED * perTask} per framework at the declared pool size,\n` +
+    `  and a pair set exists per framework × task (§4.5-d), so ${PAIR_POOL_DECLARED * perTask * frameworks.length} across this panel.\n` +
+    `  Of those, ${PAIR_OUT_CLASS * PAIR_POOL_DECLARED * frameworks.length} are out-of-class — idiomatic alternative solutions from independent authors — with a candidate floor of\n` +
+    `  ${OUT_CLASS_CANDIDATE_FLOOR} per task (§6.4) beyond which replenishment has nothing to draw on. §10 states this block is larger than the run cost.\n` +
+    `  Authored here: ${inPool.length * perTask * frameworks.length === 0 ? 0 : shipping.length * perTask * frameworks.length} of ${inPool.length * perTask * frameworks.length} the tasks in this pool would need.`,
   );
   if (shipping.length < 2) {
     console.log(

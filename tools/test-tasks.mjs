@@ -160,6 +160,19 @@ const cases = [
   ['§4.5-c: the core set does not export CORE', (d) => writeFileSync(join(d, TRAP, 'core', 'assertions.mjs'), 'export const ASSERTIONS = [];')],
   ['§6.4: fewer assertions than n_core_min', (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '6']],
   ['§4.5-d: a shipped pair set that is not held', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; })],
+  // §4.5-d states a check between two REGISTERED values rather than on any
+  // version data: a per-class held-out count that is not a whole number means
+  // the pair set cannot be built and neither value is usable.
+  ['§4.5-d: a class that does not split at pair_holdout', (d) => { /* the tree stands */ }, ['--m-neq', '9']],
+  ['§4.5-d: a class declared not measurable states its ground and what follows', (d) => {
+    edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; });
+    writeFileSync(join(d, NOTE, 'pairs.json'), JSON.stringify({
+      equivalent_in_class: Array(8).fill(0),
+      equivalent_out_of_class: [],
+      out_of_class_not_measurable: { why: '' },
+      inequivalent: Array(10).fill(0),
+    }));
+  }],
   ['§4.5-d: a shipped pair set at the wrong counts', (d) => {
     edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; });
     writeFileSync(join(d, NOTE, 'pairs.json'), JSON.stringify({
@@ -211,6 +224,27 @@ function check(ok, okWhy, failWhy) {
     r.status === 0 && /cells not yet filled/.test(r.stdout),
     'a shortfall against §4.1 is reported and does not fail the run',
     'the shortfall is not reported, or it failed the run\n' + r.stdout,
+  );
+}
+
+// The positive control for §4.5-d s branch: in-class keeps its count
+// unconditionally, out-of-class ships none of its pairs when the class is
+// declared not measurable with a ground and a consequence, and M_neq stands.
+// Without this the case above proves only that something is wrong somewhere.
+{
+  const d = fresh();
+  edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'in-class and inequivalent, out-of-class declared not measurable' }; });
+  writeFileSync(join(d, NOTE, 'pairs.json'), JSON.stringify({
+    equivalent_in_class: Array(8).fill(0),
+    equivalent_out_of_class: [],
+    out_of_class_not_measurable: { why: 'independent authors and blinded double judgment cannot be supplied here', consequence: 'D is demoted for every framework by §5.2-D s instrument branch' },
+    inequivalent: Array(10).fill(0),
+  }));
+  const r = run(d);
+  check(
+    r.status === 0,
+    '§4.5-d: a pair set under the not-measurable branch is accepted',
+    'the branch was refused\n' + r.stdout,
   );
 }
 

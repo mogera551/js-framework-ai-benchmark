@@ -17,12 +17,23 @@
 import { describe, it, expect, vi } from 'vitest';
 import { hydrate, unmount } from 'svelte';
 import SSR from './ssr-output.json';
-import { IDS } from './_ids';
 
 type Mod = { default: unknown; attr: string };
 
 const violations = import.meta.glob<Mod>('./violation-*.svelte', { eager: true });
 const references = import.meta.glob<Mod>('./reference-*.svelte', { eager: true });
+
+// §5.2-I: the conformance SAMPLE is "the first N_ex valid examples in the order
+// the catalog publishes them", frozen with the catalog (§9-4). It is not the count
+// of files present: examples authored beyond it are the SURPLUS the repair route
+// promotes from, sized by n_surplus and ordered by example_order, both registered
+// in catalog/classification.json. The list this file used to import from _ids.ts
+// was hand-written, so it could not have known a surplus existed.
+const N_EX = 14;
+const idOf = (k: string) => k.slice(k.lastIndexOf('-') + 1, k.lastIndexOf('.'));
+const published = Object.keys(violations).sort().map(idOf);   // byte-wise = example_order
+const sample = published.slice(0, N_EX);
+const surplus = published.slice(N_EX);
 
 async function prerenderThenHydrate(mod: Mod, key: string) {
   const live = () => 'made live';
@@ -54,16 +65,27 @@ async function prerenderThenHydrate(mod: Mod, key: string) {
 }
 
 describe('n-prerender-runtime-mismatch (svelte) — all N_ex examples', () => {
-  it('ships exactly fourteen examples, the N_ex of §6.4', () => {
-    expect(Object.keys(violations)).toHaveLength(14);
-    expect(Object.keys(references)).toHaveLength(14);
+  it('the conformance sample is the first N_ex in the published order', () => {
+    expect(published.length).toBeGreaterThanOrEqual(N_EX);
+    expect(sample).toHaveLength(N_EX);
+    expect(Object.keys(references)).toHaveLength(published.length);
+  });
+
+  it('every authored example is paired with a reference, surplus included', () => {
+    // §5.2-I promotes "the next VALID example" in the published order, so the
+    // surplus is validated here beside the sample rather than at the moment the
+    // repair route reaches for it and finds out.
+    for (const i of published) {
+      expect(references[`./reference-${i}.svelte`], `reference-${i}`).toBeDefined();
+    }
+    expect(surplus.length, 'authored surplus').toBe(published.length - N_EX);
   });
 
   it('has ahead-of-time output for every one of them', () => {
-    expect(Object.keys(SSR)).toHaveLength(28);
+    expect(Object.keys(SSR)).toHaveLength(published.length * 2);   // one per violation and per reference
   });
 
-  for (const id of IDS) {
+  for (const id of published) {
     const v = violations[`./violation-${id}.svelte`];
     const r = references[`./reference-${id}.svelte`];
 

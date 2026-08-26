@@ -1729,5 +1729,15 @@
         "the_uniform_part": "react reached N_ex on this norm and is removed with the rest. The removal is uniform by the branch's own terms, and the alternative — scoring the frameworks the index could sample and not the ones it could not — would make a norm worth something to whichever framework the sampling happened to reach."
       }
     ]
+  },
+  "example_surplus": {
+    "_what": "How many violation examples each scored pair authors BEYOND the conformance sample. §5.2-I fixes the sample (exactly N_ex, positionally) and names the surplus as the first repair route, but it does not size the surplus. This is that judgement, registered here so it reads as a decision rather than as whatever the authoring happened to leave.",
+    "n_surplus": 2,
+    "_the_route_it_feeds": "§5.2-I: at Stage 4 entry, catalog acceptance tests example validity. A defective CORE example is the index s error, and the first repair route is the authored surplus, promoting the next valid example in the published order into the sample. Where the surplus cannot supply one, the norm is held out of the scored catalog for the version - removed from |applicable| for EVERY framework uniformly.",
+    "_why_two_and_not_one": "At one, the route empties on first use: a pair that has already repaired once meets the second defect with the uniform-removal branch, and a route that exists once is not a route. Two is the smallest count at which the first repair does not exhaust the reserve.",
+    "_why_two_and_not_more": "The surplus is sized for SPORADIC defects. A systematic one - an authoring mistake in the shape the whole pair is built on - reaches all N_ex at once, and no surplus short of N_ex helps; uniform removal is the right answer there and buying reserve against it is buying nothing. §10 prices authoring separately and says it is the larger cost.",
+    "_this_is_a_judgement_and_it_is_the_one_to_attack": "Nothing measures the defect rate that would justify a number. Two is argued, not derived. What would settle it is the count of defects the first catalog acceptance run actually finds, which is a Stage 4 observation; if it exceeds one per pair anywhere, this value is wrong and the version pays with a uniform removal.",
+    "_where_it_is_published": "§7.5 s norm coverage profile row: per norm, the count of violation examples authored and its difference from N_ex. §9-4 freezes the surplus on the same clause as the sample it feeds.",
+    "_positional_consequence": "The surplus must sort AFTER the sample under example_order, or authoring it would silently REPLACE members of the frozen sample. With the rule above and zero-padded two-digit names, violation-15 and violation-16 follow violation-14 and precede nothing."
   }
 }

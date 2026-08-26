@@ -2,6 +2,13 @@
   "_note": "Classification under §5.2-I: binary per violable (framework, norm) pair — surfaced where either route passes, silent otherwise. A route passes only when ALL N_ex violation examples are flagged and NO reference implementation is. A pair absent from `measured` has not been measured.",
   "schema": "aoi-classification/0.6-draft",
   "n_ex": 14,
+  "example_order": {
+    "_what": "§5.2-I: the conformance sample is \"the first N_ex valid examples in the order the catalog publishes them, frozen with the catalog (§9-4)\". This is that order, and the catalog had never published one.",
+    "_why_it_has_to_be_published": "§5.2-I registers the rule to remove a discretion: left unstated, the all-flag verdict - and through it the surfaced/silent classification, the trap row and R - would turn on which of a norms examples someone happened to put in the sample. It does not bite while every pair holds exactly N_ex, because every ordering picks the same set; it bites the moment a surplus exists, which is the state §12 Stage 2 asks for.",
+    "rule": "byte-wise ascending over the violation file name",
+    "_why_byte_wise": "The same instrument §4.1 registers for norm IDs, on the same ground: a locale-sensitive collation is an instrument, and this order has to be reproducible from published data alone.",
+    "_state": "Every scored pair holds exactly N_ex today, so the sample is the whole of each pair and the surplus is empty. tools/check-examples.mjs reads this rule rather than assuming one, and prints the sample/surplus split per pair once there is one to print."
+  },
   "measured_on": "2026-08-23",
   "panel_coverage": "60 of the 65 pairs the frozen panel requires: react, vue, svelte, solid and angular over the twelve norms that remain scored. The thirteenth — n-old-version-code-changes-meaning — is held out of the scored catalog for this version under §5.2-I's defective-core-example branch and is recorded under held_out rather than measured; its five pairs were built and read, and what they found is kept there.",
   "routes": {

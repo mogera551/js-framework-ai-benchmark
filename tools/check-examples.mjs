@@ -2,17 +2,32 @@
 // Count what catalog/examples actually holds against what §5.2-I requires, and
 // say what is missing.
 //
-// §5.2-I: both layers ship exactly N_ex violation examples per norm - exact and
-// not a floor, because the all-flag rule certifies sensitivity through
-// sens_min^N_ex. N_ex is 14 (§6.4). Admission needs one; the catalog needs all
-// of them, and it needs them per (norm, framework) pair, because that is the
-// grain §5.2-I classifies at.
+// §5.2-I: the CONFORMANCE SAMPLE is exactly N_ex violation examples per (norm,
+// framework) pair - exact and not a floor, because the all-flag rule certifies
+// sensitivity through sens_min^N_ex. N_ex is 14 (§6.4). Admission needs one;
+// the catalog needs all of them, per pair, because that is the grain §5.2-I
+// classifies at.
+//
+// EXACTLY N_EX IS A PROPERTY OF THE SAMPLE AND NOT OF WHAT A PAIR MAY HOLD, and
+// this tool had it the other way round from the day it was written. §5.2-I:
+// "the sample is the first N_ex valid examples in the order the catalog
+// publishes them, frozen with the catalog (§9-4), and the surplus is what the
+// repair branch below draws on". A pair may hold more than N_ex; the first
+// N_ex in the published order are the sample and the rest are the surplus that
+// §12's Stage 2 row requires and §5.2-I's repair route promotes from. Refusing
+// a pair for holding a surplus refused the thing the roadmap asks for.
+//
+// The order is read from the catalog rather than assumed here, because §5.2-I
+// makes the sample turn on it: left unstated, "which N_ex are the sample" is
+// exactly the authorial discretion that sentence exists to remove.
 //
 //   node tools/check-examples.mjs [--n-ex 14]
 //
-// Exit status: 0 when every pair that has any examples has exactly N_ex or is
-// declared excluded with evidence, 1 when any is short, over, or declares an
-// exclusion it cannot back, 2 on usage error.
+// Exit status: 0 when every pair that has any examples carries a full sample -
+// N_ex or more - or is declared excluded with evidence; 1 when any is SHORT of
+// N_ex or declares an exclusion it cannot back; 2 on usage error, which now
+// includes a catalog that publishes no example order. A surplus is not a
+// failure and never was one in §5.2-I.
 //
 // This tool was wrong until a second framework arrived, in two ways that both
 // only showed up then: it matched only .tsx/.jsx/.ts/.js, so every Vue example
@@ -28,12 +43,20 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
-const EXAMPLES = join(ROOT, 'catalog', 'examples');
-const ADMISSION = join(ROOT, 'catalog', 'admission.json');
-const PANEL = join(ROOT, 'catalog', 'panel.proposed.json');
-const CLASSIFICATION = join(ROOT, 'catalog', 'classification.json');
 
 const argv = process.argv.slice(2);
+// The inputs are overridable so tools/test-examples.mjs can run the whole tool
+// against a fixture. This checker was the only one here with no self-test, and
+// it is the one that carried a wrong reading of §5.2-I from the day it was
+// written: it refused a pair for holding the surplus §12 Stage 2 requires.
+const flag = (name, fallback) => {
+  const i = argv.indexOf(name);
+  return i === -1 ? fallback : argv[i + 1];
+};
+const EXAMPLES = flag('--examples', join(ROOT, 'catalog', 'examples'));
+const ADMISSION = flag('--admission', join(ROOT, 'catalog', 'admission.json'));
+const PANEL = flag('--panel', join(ROOT, 'catalog', 'panel.proposed.json'));
+const CLASSIFICATION = flag('--classification', join(ROOT, 'catalog', 'classification.json'));
 const nIdx = argv.indexOf('--n-ex');
 const N_EX = nIdx === -1 ? 14 : Number(argv[nIdx + 1]);
 if (!Number.isInteger(N_EX) || N_EX < 1) {
@@ -44,6 +67,18 @@ if (!Number.isInteger(N_EX) || N_EX < 1) {
 const admission = JSON.parse(readFileSync(ADMISSION, 'utf8'));
 const admitted = admission.candidates.filter((c) => c.status === 'admitted');
 
+// §5.2-I: the sample is "the first N_ex valid examples in the order the catalog
+// publishes them, frozen with the catalog (§9-4)". The catalog has to publish
+// that order, and this tool refuses to guess one: without it the sample is
+// whichever examples someone happened to put first, which is the discretion
+// §5.2-I registers the rule to remove. It does not bite while every pair holds
+// exactly N_ex - every ordering picks the same set - and it bites the moment a
+// surplus exists, which is the state §12 asks for.
+const ORDERS = {
+  'byte-wise ascending over the violation file name': (a, b) =>
+    Buffer.compare(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8')),
+};
+
 // §5.2-I's defective-core-example branch: a norm left with fewer than N_ex
 // valid examples, and with no authored surplus to repair it, is held out of the
 // scored catalog for the version and removed from |applicable| for every
@@ -53,10 +88,27 @@ const admitted = admission.candidates.filter((c) => c.status === 'admitted');
 // which is where the removal takes effect, and read from there rather than
 // listed here.
 let heldOut = new Set();
+let orderName = null;
+let order = null;
 try {
   const classification = JSON.parse(readFileSync(CLASSIFICATION, 'utf8'));
   heldOut = new Set((classification.held_out?.norms ?? []).map((n) => n.norm_id));
+  orderName = classification.example_order?.rule ?? null;
+  order = orderName === null ? null : ORDERS[orderName] ?? null;
 } catch { /* no classification yet: nothing is held out */ }
+
+if (orderName === null) {
+  console.error(
+    `no example_order.rule in ${CLASSIFICATION} — §5.2-I makes the conformance sample \"the first N_ex valid` +
+    ` examples in the order the catalog publishes them\", and a catalog that publishes no order leaves the sample` +
+    ` to whoever named the files`,
+  );
+  process.exit(2);
+}
+if (order === null) {
+  console.error(`the catalog publishes an order this tool cannot run: ${JSON.stringify(orderName)}`);
+  process.exit(2);
+}
 
 const panel = JSON.parse(readFileSync(PANEL, 'utf8'));
 const panelFrameworks = (panel.proposed ?? []).map((f) => f.framework);
@@ -74,7 +126,13 @@ const IS_VIOLATION = /^violation(-\d+)?\.(tsx?|jsx?|vue|svelte|mjs)$/;
 
 const dirs = (p) => (existsSync(p) ? readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory()) : []);
 
-let short = 0, over = 0, exact = 0, examples = 0, excludedPairs = 0;
+let short = 0, exact = 0, examples = 0, excludedPairs = 0;
+// The surplus, counted where §5.2-I puts it: past the first N_ex of a pair's own
+// examples, in the published order. Not a separate directory - an earlier
+// revision of this tool looked for one and found nothing, which was an
+// invention finding its own absence.
+let surplusPairs = 0, surplusExamples = 0;
+const surplus = [];
 const rows = [];
 const built = new Set();
 const exclusions = [];
@@ -151,7 +209,12 @@ for (const c of admitted) {
   if (!existsSync(normDir)) { rows.push([c.id, '-', 0, 'no directory']); short++; continue; }
   for (const fw of dirs(normDir)) {
     const fwDir = join(normDir, fw);
-    const count = readdirSync(fwDir).filter((f) => IS_VIOLATION.test(f)).length;
+    // Named in the published order, because §5.2-I makes the sample the FIRST
+    // N_ex of them: an order that is read and then not used to split anything
+    // is a value nobody could notice going wrong.
+    const violations = readdirSync(fwDir).filter((f) => IS_VIOLATION.test(f)).sort(order);
+    const count = violations.length;
+    const surplusHere = violations.slice(N_EX);
     examples += count;
     built.add(`${c.id}|${fw}`);
     const decl = count === 0 ? readExclusion(fwDir, c.id, fw) : null;
@@ -161,8 +224,14 @@ for (const c of admitted) {
       rows.push([c.id, fw, count, `${decl.classification}, ${decl.candidates_diverging ?? 0} of ${decl.candidates_tried ?? '?'} candidates diverged`]);
       continue;
     }
-    const state = count === N_EX ? 'exact' : count < N_EX ? `short by ${N_EX - count}` : `over by ${count - N_EX}`;
-    if (count === N_EX) exact++; else if (count < N_EX) short++; else over++;
+    const extra = Math.max(0, count - N_EX);
+    const state = count === N_EX
+      ? 'exact'
+      : count < N_EX
+        ? `short by ${N_EX - count}`
+        : `sample ${N_EX}, surplus ${extra}`;
+    if (count < N_EX) short++; else exact++;
+    if (extra > 0) { surplusPairs++; surplusExamples += extra; surplus.push([c.id, fw, surplusHere]); }
     const note = count < N_EX ? readShortfall(fwDir, c.id, fw) : null;
     if (note) shortfalls.push([c.id, fw, note]);
     rows.push([c.id, fw, count, note ? `${state} — ${note.candidates_diverging ?? 0} of ${note.candidates_tried ?? '?'} candidates diverged` : state]);
@@ -185,7 +254,7 @@ for (const c of scoredNorms) {
 
 console.log(`\nadmitted norms: ${admitted.length}, of which ${scoredNorms.length} are scored and ${heldOut.size} held out (§5.2-I)   panel frameworks: ${panelFrameworks.length} (${panelFrameworks.join(', ')})`);
 for (const id of heldOut) console.log(`  ${id}: held out of the scored catalog for this version, removed from |applicable| for every framework uniformly`);
-console.log(`example sets exact: ${exact}, short: ${short}, over: ${over}, excluded by declaration: ${excludedPairs}`);
+console.log(`pairs with a full sample: ${exact}, short: ${short}, excluded by declaration: ${excludedPairs}`);
 for (const [id, fw, decl] of exclusions) {
   console.log(`  ${id}/${fw}: ${decl.classification} — ${decl.candidates_diverging ?? 0} of ${decl.candidates_tried ?? '?'} candidates diverged`);
 }
@@ -205,29 +274,19 @@ console.log(`pairs with examples: ${built.size} / ${pairsRequired}   examples pr
 // §12's Stage 2 row asks for the violation examples "including the authored
 // surplus §5.2-I's repair route promotes from ... the route selects an existing
 // example rather than writing one, so a version whose repair fires at Stage 4
-// would otherwise be authoring there". The N_ex set is exact and the surplus is
-// a reserve beside it, so it is counted from a _surplus/ directory per pair and
-// never from the set itself.
+// would otherwise be authoring there".
 //
-// This does not fail the run: the surplus is authoring that has not happened,
-// which is the same kind of thing as a pair not started. It is printed because
-// the consequence is precise and was already met once — §127.3 found the
-// repair route had nothing to promote from for the norm it held out, and that
-// was read there as a fact about one norm when it is the state of every pair.
-{
-  let withSurplus = 0, surplusFiles = 0;
-  for (const key of built) {
-    const [id, fw] = key.split('|');
-    const dir = join(EXAMPLES, id, fw, '_surplus');
-    if (!existsSync(dir)) continue;
-    const n = readdirSync(dir).filter((f) => IS_VIOLATION.test(f)).length;
-    if (n > 0) { withSurplus++; surplusFiles += n; }
-  }
-  console.log(
-    `authored surplus for §5.2-I's repair route: ${surplusFiles} example(s) across ${withSurplus} / ${built.size} pair(s)` +
-    (withSurplus === 0 ? '  — the repair route has nothing to promote from, for any pair (§12 Stage 2)' : ''),
-  );
-}
+// Counted where §5.2-I puts it - past the first N_ex of a pair's own examples,
+// in the published order - and not in a directory of its own. This does not
+// fail the run: authoring a surplus is work that has not happened, which is the
+// same kind of thing as a pair not started.
+console.log(
+  `authored surplus for §5.2-I's repair route: ${surplusExamples} example(s) across ${surplusPairs} / ${built.size} pair(s)` +
+  (surplusPairs === 0 ? '  — the repair route has nothing to promote from, for any pair (§12 Stage 2)' : '') +
+  surplus.map(([id, fw, files]) => `
+  ${id}/${fw}: the repair route would promote ${files.join(', ')}`).join('') +
+  `\n  published order: ${orderName}`,
+);
 if (missingPairs.length) {
   console.log(`pairs not started: ${missingPairs.length}`);
   const byFw = new Map();
@@ -238,4 +297,4 @@ if (missingPairs.length) {
   for (const [fw, n] of byFw) console.log(`  ${fw}: ${n} norm(s)`);
 }
 
-process.exit(short || over || unbacked.length ? 1 : 0);
+process.exit(short || unbacked.length ? 1 : 0);

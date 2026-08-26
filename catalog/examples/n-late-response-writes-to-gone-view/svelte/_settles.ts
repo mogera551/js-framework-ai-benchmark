@@ -1,3 +1,5 @@
+import { drain } from './_queue';
+
 // What each variant's delivery path needs before the slot can be read, and
 // what the slot holds once its answer has been written.
 type Sleep = (ms: number) => Promise<void>;
@@ -18,6 +20,8 @@ export const EXPECTED: Record<string, string> = {
   '12': "detail of alpha",
   '13': "detail of alpha",
   '14': "detail of alpha",
+  '15': "detail of alpha",
+  '16': "detail of alpha",
 };
 
 export const SETTLES: Record<string, (sleep: Sleep, tick: Tick) => Promise<void>> = {
@@ -77,6 +81,16 @@ export const SETTLES: Record<string, (sleep: Sleep, tick: Tick) => Promise<void>
     void sleep;
   },
   '14': async (sleep, tick) => {
+    await tick();
+    void sleep;
+  },
+  // The surplus §5.2-I s repair route promotes from.
+  '15': async (sleep, tick) => {
+    await tick();
+    drain();
+    void sleep;
+  },
+  '16': async (sleep, tick) => {
     await tick();
     void sleep;
   },

@@ -189,5 +189,55 @@
       }
     },
     "standing": "CORROBORATION, NOT A RE-FREEZE. The panel is frozen and its gate rows stand on t-note-list; this run was not written into them. It answers this task's own question: §3.1 removes documentation from the working tree and this task ships a TASK.md per framework."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task’s gate spec names, with no task files laid in",
+    "scaffold": "tools/gate-specs/<framework>.t-shout-box.json — the scaffold command, the install command and the build command, all three of them the framework’s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
   }
 }

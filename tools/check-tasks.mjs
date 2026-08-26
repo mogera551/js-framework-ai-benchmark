@@ -352,6 +352,47 @@ for (const id of dirs(TASKS)) {
     }
   }
 
+  // §9-4 is the only list of what is frozen, and four of its members are this
+  // stage s rather than a later one. Every task was missing all four until §144.
+  //
+  // §9-1 splits each task into a public and a held-out variant, and §9-4 marks
+  // the held-out side as one of the three members it withholds. A task that
+  // does not say which of its variants is which leaves the withheld member
+  // unidentifiable, and §9-3 s contamination test reads the held-out side as
+  // the side a memorised answer cannot hit.
+  {
+    const vs = m.variant_split;
+    const pub = vs?.public ?? [], out = vs?.held_out ?? [];
+    if (!vs || pub.length === 0 || out.length === 0) {
+      fail(id, '§9-1 a task says which of its variants is public and which is held out', 'variant_split is missing or has an empty side');
+    } else {
+      for (const rel of [...pub, ...out]) {
+        if (!existsSync(join(dir, ...rel.split('/')))) {
+          fail(id, '§9-1 a variant the split names exists', rel);
+        }
+      }
+      if (pub.some((x) => out.includes(x))) {
+        fail(id, '§9-1 a variant is on one side of the split', 'a file is both public and held out');
+      }
+    }
+    if (!m.runner_manifest) {
+      fail(id, '§9-4 a task declares the runner manifest its shipped set is discovered under', 'runner_manifest is not set');
+    }
+    const h = m.handed_over_in;
+    if (!h?.repository) {
+      fail(id, '§9-4 a task declares the starting repository it is handed over in', 'handed_over_in.repository is not set');
+    }
+    if (!h?.tooling_writes || Object.keys(h.tooling_writes).length === 0) {
+      fail(id, '§9-4 a task declares what its tooling writes into that repository', 'handed_over_in.tooling_writes is missing or empty');
+    } else {
+      for (const fw of frameworks) {
+        if (!Array.isArray(h.tooling_writes[fw]) || h.tooling_writes[fw].length === 0) {
+          fail(id, '§9-4 the tooling declaration covers every panel framework', `nothing for ${fw}`);
+        }
+      }
+    }
+  }
+
   // (a) at least two paraphrase variants.
   if (ships.a?.state === 'shipped') {
     const n = files(join(dir, 'variants')).filter((f) => /\.md$/.test(f)).length;

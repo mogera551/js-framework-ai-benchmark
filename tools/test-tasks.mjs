@@ -163,6 +163,20 @@ const cases = [
   // §4.5-d states a check between two REGISTERED values rather than on any
   // version data: a per-class held-out count that is not a whole number means
   // the pair set cannot be built and neither value is usable.
+  // §9-4 s members that this stage owes. All four were missing from every task
+  // until §144, and the freeze inventory is what found them.
+  ['§9-1: a task says which of its variants is public and which is held out',
+    (d) => edit(d, NOTE, (m) => { delete m.variant_split; })],
+  ['§9-1: a variant the split names exists',
+    (d) => edit(d, NOTE, (m) => { m.variant_split.held_out = ['variants/v9.md']; })],
+  ['§9-1: a variant is on one side of the split',
+    (d) => edit(d, NOTE, (m) => { m.variant_split.held_out = ['variants/v1.md']; })],
+  ['§9-4: a task declares the runner manifest its shipped set is discovered under',
+    (d) => edit(d, NOTE, (m) => { delete m.runner_manifest; })],
+  ['§9-4: a task declares the starting repository it is handed over in',
+    (d) => edit(d, NOTE, (m) => { delete m.handed_over_in.repository; })],
+  ['§9-4: the tooling declaration covers every panel framework',
+    (d) => edit(d, NOTE, (m) => { delete m.handed_over_in.tooling_writes.solid; })],
   // §0.3: the class D is the probability of belonging to is defined by what the
   // TASK declares, and no task declared anything until §141.
   // §4.5-d s in-class pairs, now that a task has built some.

@@ -526,6 +526,46 @@ for (const id of dirs(TASKS)) {
     }
   }
 
+  // §4.5-d s in-class pairs, where a task has built some. (d) is not shipped
+  // until all three classes stand, but the in-class eight can exist and be
+  // checked on their own - and what is checked is that each names a class the
+  // TASK declares (§0.3), that there are exactly PAIR_IN_CLASS of them, and
+  // that the class counts come out even, since §4.5-d builds two per class.
+  {
+    const q = join(dir, 'pairs', 'in-class.json');
+    if (existsSync(q)) {
+      if (PAIR_POOL_EXCLUDED.has(m.type)) {
+        fail(id, '§4.5-d a task outside the pair pool builds no pairs', `${m.type} carries pairs/in-class.json`);
+      }
+      let ic = null;
+      try { ic = JSON.parse(readFileSync(q, 'utf8')); }
+      catch (e) { fail(id, '§4.5-d the in-class declaration parses', e.message); }
+      if (ic) {
+        const list = ic.pairs ?? [];
+        if (list.length !== PAIR_IN_CLASS) {
+          fail(id, '§6.4 in-class pairs keep their count unconditionally', `${list.length} declared, not ${PAIR_IN_CLASS}`);
+        }
+        const declaredHere = new Set((m.transformation_classes?.classes ?? []).filter((c) => c.declared).map((c) => c.id));
+        const byClass = new Map();
+        for (const pr of list) {
+          if (!declaredHere.has(pr.class)) {
+            fail(id, '§0.3 an in-class pair names a class the task declares', `${pr.id} names ${JSON.stringify(pr.class)}`);
+          }
+          if (!pr.from || !pr.to || !pr.file || !pr.why) {
+            fail(id, '§4.5-d an in-class pair writes down the transformation it is', `${pr.id} is missing file, from, to or why`);
+          }
+          byClass.set(pr.class, (byClass.get(pr.class) ?? 0) + 1);
+        }
+        const per = PAIR_IN_CLASS / Math.max(1, declaredHere.size);
+        for (const c of declaredHere) {
+          if ((byClass.get(c) ?? 0) !== per) {
+            fail(id, '§4.5-d the in-class pairs are spread evenly over the declared classes', `${c} has ${byClass.get(c) ?? 0}, not ${per}`);
+          }
+        }
+      }
+    }
+  }
+
   // (d) the equivalence pair set, at exactly the registered counts.
   if (ships.d?.state === 'shipped') {
     const p = join(dir, 'pairs.json');

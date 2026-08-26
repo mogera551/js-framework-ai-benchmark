@@ -40,7 +40,56 @@
     "d": {
       "state": "outstanding",
       "why": "§4.5-d puts Repair in the pair pool - 'the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2' - so this task owes one, and §12 gives it to Stage 2. The out-of-class half cannot be supplied here: those pairs are idiomatic alternative solutions from independent authors adjudicated under blinded double judgment.",
-      "the_branch_that_applies": "§4.5-d: below two tasks in the pool the conformance verdict cannot be taken, and the out-of-class branch applies in the same words - the class is declared not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch. WITH THIS TASK THE POOL HOLDS TWO (t-note-list and this one), so authoring both pair sets would lift the below-two branch, though not the demotion."
+      "the_branch_that_applies": "§4.5-d: below two tasks in the pool the conformance verdict cannot be taken, and the out-of-class branch applies in the same words - the class is declared not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch. WITH THIS TASK THE POOL HOLDS TWO (t-note-list and this one), so authoring both pair sets would lift the below-two branch, though not the demotion.",
+      "in_class_authored": {
+        "state": "authored and measured",
+        "count": 8,
+        "declaration": "pairs/in-class.json - the edits themselves, two per declared transformation class",
+        "variants": "pairs/variants/<pair>/<framework>/files - 8 x 5 = 40 variant trees",
+        "built_by": "node tools/build-pairs.mjs t-repair-todo",
+        "measured_by": "tools/measure-pairs.mjs tools/gate-specs/<framework>.t-repair-todo.json",
+        "results": "tools/pair-results/<framework>.json",
+        "measured": {
+          "react": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "vue": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "svelte": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "solid": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          },
+          "angular": {
+            "in_class_holds": true,
+            "reference_green": true,
+            "pairs_built": 8,
+            "every_variant_builds": true,
+            "every_variant_preserves_meaning": true
+          }
+        },
+        "measured_note": "All five: the reference is green, all eight variants build, and all eight still pass the core acceptance set. Meaning preservation is measured rather than taken from the construction - by construction is a claim about the author.",
+        "what_the_instrument_does_not_check": "That a transformation belongs to the class it names - that a rename really is a rename. That is a claim about the edit, which is why the edits are written down in pairs/in-class.json for a reader to hold the class against rather than inferred from the result.",
+        "why_d_is_still_outstanding": "One of three classes. §4.5-d needs 8 in-class AND 8 out-of-class AND 10 inequivalent; the branch relieves only the out-of-class count. The other two are products of the blinded double judgment (§0.3, §4.5-d) and are not available here."
+      }
     },
     "e": {
       "state": "exempt",

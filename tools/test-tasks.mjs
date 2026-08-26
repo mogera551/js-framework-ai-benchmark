@@ -165,6 +165,17 @@ const cases = [
   // the pair set cannot be built and neither value is usable.
   // §0.3: the class D is the probability of belonging to is defined by what the
   // TASK declares, and no task declared anything until §141.
+  // §4.5-d s in-class pairs, now that a task has built some.
+  ['§6.4: in-class pairs keep their count unconditionally',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { o.pairs.pop(); })],
+  ['§0.3: an in-class pair names a class the task declares',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { o.pairs[0].class = 'something-else'; })],
+  ['§4.5-d: an in-class pair writes down the transformation it is',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { delete o.pairs[0].from; })],
+  ['§4.5-d: the in-class pairs are spread evenly over the declared classes',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { o.pairs[0].class = o.pairs[2].class; })],
+  ['§4.5-d: a task outside the pair pool builds no pairs',
+    (d) => { cpSync(join(d, REPAIR, 'pairs'), join(d, TRAP, 'pairs'), { recursive: true }); }],
   ['§0.3: a task in the pair pool declares its transformation classes',
     (d) => edit(d, NOTE, (m) => { delete m.transformation_classes; })],
   ['§4.5-d: a declared transformation class is one the normalizer claims to absorb',

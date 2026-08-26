@@ -46541,3 +46541,95 @@ core の表明も直した。**最初の版は「済みにする」だけを見�
 最後のものは §144 が新しく見つけた形である：§9-4 は答え図式と鍵を**変種の粒で**凍結し、公開変種のものを公表し伏せ変種のものを withhold する。本版の Comprehension 課題は**一つの図式と一つの鍵を二つの変種で共有している**ので、§9-1 の分割を宣言した以上、伏せ側の鍵は公開側の鍵と同一である —— §4.5-e が「変種は語彙と鍵を交わらせない」と求めるのと衝突する。**次に直すのはそこである。**
 
 ---
+
+## §145 答え図式と鍵は変種の粒で凍結される —— 一つを二つで共有していたのは、§9-3 の一般化検査を空にする形だった
+
+### 145.1 §4.5-e はここでも先に書いてあった（十一度目）
+
+§144 の凍結棚卸しが partial と印した三行のうち、**新しく見つかったのは一行だけ**だった —— Comprehension の答え図式と鍵が、**課題の粒**にあって**変種の粒**にないこと。それを直そうとして §4.5-e を読み直したら、直し方も、直したあとに何が残るかも、**すでにそこに書いてあった**。
+
+> **disjoint answer vocabulary and key**: a fixed vocabulary is easy to memorise, so the paraphrase-based generalization test of §9-3 would otherwise be inert for this type — rewording the prompt leaves the correct label unchanged. **The disjoint vocabulary carries an acceptance condition**, because §9-3 reads the public / held-out score gap as contamination and a harder held-out vocabulary would produce the same gap: the two vocabularies must have **equal cardinality** and **equal confusability structure**, and the reference implementation must be shown to answer both **at the same rate** before the version is scored. A pair that fails that check is not used, and if no pair passes, Comprehension is declared outside §9-3's contamination test for the version and the report says so.
+
+出荷したのは §4.5-e の前半 —— 「三つの独立に落ちる部分」 —— であって、**そのすぐ後ろの、変種についての条項ではなかった**。節の一覧は読み、節の本体は読んでいない、という §129・§133 と同じ形である。
+
+**ただし今回、見つけたのは読み直しではない。** §144 が作った棚卸し器が、それを行として印字した。**主張を検査に変えると、次に自分が見落とすものを、その検査が見つける。**
+
+### 145.2 何が壊れていたか —— 差が構成上ゼロになる
+
+v1 と v2 は**同じ問いを言い換えていた**。語彙は一つ、鍵は一つ、両変種で共有。§9-1 の分割を宣言した以上、**伏せ側の鍵は公開側の鍵と同一**である。
+
+§9-3 は公開／伏せの得点差を汚染として読む。鍵が同一なら、**記憶した答えは伏せ側にも公開側とまったく同じだけ当たる**。差はゼロ —— 汚染が無いからではなく、**測る余地が無いから**である。§4.5-e の "inert" はそのことを言っている。
+
+### 145.3 直し —— 二つの問い、二つの語彙、二つの鍵
+
+| | v1（公開） | v2（伏せ） |
+|---|---|---|
+| 問い | active で絞ったまま Clear completed を押す | done で絞ったまま項目を足す |
+| 正答 | `nothing_visible_changes` | `the_new_item_is_stored_but_not_shown` |
+| files | `store.ts`, `filter.ts` | `store.ts`, `filter.ts` |
+| symbols | `clearCompleted`, `visibleTodos` | `addTodo`, `visibleTodos` |
+
+**二つとも同じ二つの module の合成を読ませる。** 片方だけ読むと外す、という**外し方の形**が同じで、語彙は五つずつ、共有ラベルは無い。難易度を「同じ種類」に保っているのはこれである。
+
+### 145.4 「同じ紛らわしさ」は数えられないので、書き下した
+
+**等数は数えられる**（五と五）ので数えた。**等構造は数えられない**ので、両図式に `_confusability_roles` を置き、五つのラベルが果たす五つの役を**同じ順で**書いた。読み手が突けるようにするためであって、検査が真偽を決めるからではない —— 検査が見るのは「語彙を覆っているか」だけである。
+
+**等率の条件は Stage 4 の測定である。** 参照実装が両方を同じ率で答えることは、走らせなければ示せない。だから `equal_rate_acceptance` を `"not discharged - a Stage 4 measurement"` と記し、**§4.5-e の分岐**（どの対も通らなければ Comprehension は当該版の §9-3 汚染検査の外と宣言し、報告書がそう書く）を引いて置いた。**通ったことにしない。**
+
+### 145.5 分割が、直書きしてあった反例を曖昧にした
+
+core のテストは「その部分だけで落ちる」ことを**主張ではなく実演**する反例を持つ。その反例が `'rows_disappear_from_the_visible_list'` を**直書き**していた。
+
+語彙が一つのあいだ、この直書きは曖昧ではなかった。**語彙が二つになり、交わらないと決めた瞬間、直書きは「どちらの語彙か」を言っていない文字列になる。** harness が伏せ側の鍵を通したとき、この反例は「紛らわしいラベルでも独立に落ちる」を実演しているつもりで、**相手の語彙に属さないラベル**を渡している。落ちはする。**実演しているものが違う。**
+
+直したのは三点：
+
+- 図式を鍵と**並べて** harness に渡す（`harness_files` に `schema.json`）。
+- 反例のラベルを**その図式から取る** —— `vocabulary.find((c) => c !== answer.classification)`。
+- 書いたきり一度も呼ばれていなかった `isWellFormed(answer, schema)` を使い、**鍵が自分の変種の語彙で well formed であること**を core の走りに確かめさせる。鍵と図式が同じ `question_id`・同じ `side` であることも同様。
+
+**ファイルを二つに割ったこと自体は正しかった。割ったせいで、正しかった文字列が曖昧になった。** これは読み返しでは出ず、編集が出す種類の欠陥である。
+
+五枠組みで門を測り直し、`g1..g4=verified` を確認した（経路の移動で一度、反例の付け替えでもう一度）。
+
+### 145.6 棚卸し器が、自分の消した場所を読み続けていた
+
+`check-freeze.mjs` の当該行は `answer/schema.json` と `core/key.json` を見ていた —— **どちらもこの節で意図的に消したファイル**である。結果は「0 of 1 が課題の粒で保持」。**存在しなくなった状態を報告していた。** `variant_split` を辿るよう直し、行は held に動いた（2 of 2 変種）。
+
+### 145.7 (e) の差し替えが §0.3 の検査を消し、検査器は通り続けた
+
+これが本節で一番強い所見である。
+
+(e) の塊を差し替えるとき、範囲を「`// (e)` から in-class 対の塊まで」で取った。**その間に §0.3 の変換類の検査が挟まっていた** —— D 軸が確率を測る相手の集合を、課題が宣言しているかを見る塊である（§141）。差し替えは、それを一緒に消した。
+
+**`check-tasks` は 0 で終わり続けた。** 落ちるものが無いからである。**検査器の緑は、「何も悪くない」と「何も見ていない」を区別しない。**
+
+区別したのは自己試験だった：
+
+```
+FAIL  not caught (status 0) — §0.3: the class is defined on artifacts read less their shipped test files
+```
+
+自己試験は**壊した木を渡して、検査器が捕らえることを確かめる**。検査が消えれば、壊した木が通る。**検査器を消したことを検出できるのは、検査器ではなく自己試験だけである。** 塊を復元し、77検査0失敗に戻した。
+
+### 145.8 数
+
+| | |
+|---|---|
+| §4.5-e の粒 | 課題 1 図式・1 鍵 → **変種 2 図式・2 鍵**、共有ラベル **0** |
+| 語彙 | 五・五（等数）、役は同順で書き下し |
+| 等率条件 | **未履行**と記録、§4.5-e の分岐つき |
+| 門 | 五枠組み × `g1..g4=verified` を**二度** |
+| §9-4 棚卸し | held **18**／partial **2**／absent **15**（§144 は 17／3／15） |
+| 検査器・測定器・自己試験 | **9・7・9、201検査0失敗**（`test-tasks` 73→77） |
+| 自己試験が捕らえた自作の欠陥 | **1**（§0.3 の塊の消失） |
+| 仕様 | **編集なし** |
+
+### 145.9 次
+
+partial は二行になった。**違反例の余剰（0/60対）**と**等価対集合の out-of-class・inequivalent** —— 後者は目隠し二重判定の産物で、ここでは作れない（§4.5-d の分岐は登録済み）。
+
+前者は作れる。§137 が置き場所を決めてある（公表順で N_ex より後ろが余剰）が、**対あたり何本かは未決の判断**である。**次はそこを決めて、修理経路が昇格させる先を実際に置く。**
+
+---

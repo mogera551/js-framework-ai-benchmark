@@ -27,8 +27,10 @@
     },
     "e": {
       "state": "shipped",
-      "why": "§4.5-e's structured answer schema and its answer key. The schema is at answer/schema.json and is VISIBLE, because schema/aoi-trace-0.6.schema.json fixes the object's shape generally and says the classification vocabulary is per-task and fixed with the task specifications at Stage 2. The key is at core/key.json and is HARNESS-HELD, beside the assertions and never in the working tree, because it is the oracle the answer is graded against.",
-      "where": "answer/schema.json (visible), core/key.json (harness-held)"
+      "why": "§4.5-e s structured answer schema and its answer key, at the grain §9-4 freezes them at: one per VARIANT. The public variant s pair is published with the version (§2.4); the held-out variant s is withheld, and is the side §9-3 s contamination test reads.",
+      "where": "answer/v1/ (public), answer/v2/ (held out)",
+      "disjointness": "§4.5-e requires a disjoint answer vocabulary and key, because a fixed vocabulary is easy to memorise and rewording a prompt would otherwise leave the correct label unchanged - which would make §9-3 s generalization test inert for this type. The two vocabularies share no label, have equal cardinality (five each), and each schema writes down the five roles its labels play so that equal confusability structure is a claim a reader can hold rather than one they have to take.",
+      "_was_task_grain": "Until §145 this task held one schema and one key shared by two variants that asked the same question. §144 s freeze inventory reported it as a partial; §4.5-e forbids it outright."
     },
     "f": {
       "state": "deferred",
@@ -100,7 +102,8 @@
       "variants/v2.md"
     ],
     "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
-    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit.",
+    "_at_variant_grain": "§9-4 freezes this task s answer schema and key at variant grain, so the split names not only which prompt is withheld but which schema and key are: answer/v2/ goes with variants/v2.md."
   },
   "runner_manifest": {
     "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
@@ -140,5 +143,12 @@
       ]
     },
     "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "equal_rate_acceptance": {
+    "state": "not discharged - a Stage 4 measurement",
+    "what_it_requires": "§4.5-e: the two vocabularies must have equal cardinality and equal confusability structure, and THE REFERENCE IMPLEMENTATION MUST BE SHOWN TO ANSWER BOTH AT THE SAME RATE before the version is scored. The condition exists because §9-3 reads the public/held-out score gap as contamination, and a harder held-out vocabulary would produce the same gap.",
+    "what_is_discharged_here": "Equal cardinality, disjointness, and the written statement of the confusability roles - all three checkable now and checked by tools/check-tasks.mjs.",
+    "what_is_not": "The equal-rate showing itself, which needs runs and belongs to the stage that has them.",
+    "branch_if_no_pair_passes": "§4.5-e: a pair that fails the check is not used, and if no pair passes, Comprehension is declared outside §9-3 s contamination test for the version and the report says so."
   }
 }

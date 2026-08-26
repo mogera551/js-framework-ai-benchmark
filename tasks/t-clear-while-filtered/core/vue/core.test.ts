@@ -22,10 +22,25 @@
 //      asserting it — the same job the trap tasks' negative controls do.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { CORE } from './assertions.mjs';
+import { CORE, isWellFormed } from './assertions.mjs';
 import key from './key.json';
+import schema from './schema.json';
 
 const answer = key.answer;
+
+// §4.5-e splits the schema and the key by VARIANT and requires the variants to
+// share no label. So the pair has to be read as a pair: a key names a label, and
+// which vocabulary that label belongs to is what the schema beside it says.
+// Before §145 there was one vocabulary and the question could not be asked.
+describe('the key and the schema are the same variant s', () => {
+  it('they name the same question', () => {
+    expect(key.question_id).toBe(schema.question_id);
+    expect(key.side).toBe(schema.side);
+  });
+  it('the key s answer is well formed against that variant s vocabulary', () => {
+    expect(isWellFormed(answer, schema)).toBe(true);
+  });
+});
 
 describe('t-clear-while-filtered — the core acceptance set', () => {
   for (const assertion of CORE) {
@@ -53,8 +68,13 @@ describe('the answer key is true of the tree it ships with', () => {
 });
 
 describe('each assertion fails on its own part alone', () => {
+  const confusable = schema.classification_vocabulary.find((c: string) => c !== answer.classification);
+  it('the vocabulary holds a label to be wrong with', () => { expect(confusable).toBeTypeOf('string'); });
   const wrong = [
-    { part: 'classification', answer: { ...answer, classification: 'rows_disappear_from_the_visible_list' } },
+    // The confusable label is TAKEN FROM the schema rather than written here.
+    // A literal was unambiguous while one vocabulary stood; §4.5-e now gives the
+    // task two disjoint ones, and a literal would silently name the other.
+    { part: 'classification', answer: { ...answer, classification: confusable } },
     { part: 'files', answer: { ...answer, files: [...answer.files, 'src/App.tsx'] } },
     { part: 'symbols', answer: { ...answer, symbols: answer.symbols.filter((s: string) => s !== 'visibleTodos') } },
   ];

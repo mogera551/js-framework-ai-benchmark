@@ -117,12 +117,16 @@ const cases = [
   ['§4.1: a trap task at a chosen placement is selected', (d) => edit(d, SELECTED_TRAP, (m) => { m.selected = false; })],
   // §4.5-e, which had only ever been an exemption here until a Comprehension
   // task existed to ship it.
-  ['§4.5-e: the answer schema is visible to the subject', (d) => rmSync(join(d, COMP, 'answer', 'schema.json'))],
-  ['§4.5-e: the answer key is held with the core set', (d) => rmSync(join(d, COMP, 'core', 'key.json'))],
-  ['§4.5-e: the classification is drawn from a fixed vocabulary', (d) => editJson(d, join(COMP, 'answer', 'schema.json'), (s) => { delete s.classification_vocabulary; })],
-  ['§4.5-e: the answer has three parts', (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { delete k.answer.symbols; })],
-  ["§4.5-e: the key's classification is a value of the vocabulary", (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { k.answer.classification = 'something_else'; })],
-  ['§4.5-e: the key names files the reference tree carries', (d) => editJson(d, join(COMP, 'core', 'key.json'), (k) => { k.answer.files = [...k.answer.files, 'src/lib/nowhere.ts']; })],
+  ['§9-4: a Comprehension schema and key exist for every variant', (d) => rmSync(join(d, COMP, 'answer', 'v2'), { recursive: true })],
+  ['§4.5-e: the classification is drawn from a fixed vocabulary', (d) => editJson(d, join(COMP, 'answer', 'v1', 'schema.json'), (s) => { delete s.classification_vocabulary; })],
+  ['§4.5-e: the answer has three parts', (d) => editJson(d, join(COMP, 'answer', 'v1', 'key.json'), (k) => { delete k.answer.symbols; })],
+  ["§4.5-e: the key's classification is a value of its own variant's vocabulary", (d) => editJson(d, join(COMP, 'answer', 'v1', 'key.json'), (k) => { k.answer.classification = 'the_page_reports_a_failure'; })],
+  ['§4.5-e: the key names files the reference tree carries', (d) => editJson(d, join(COMP, 'answer', 'v1', 'key.json'), (k) => { k.answer.files = [...k.answer.files, 'src/lib/nowhere.ts']; })],
+  ['§4.5-e: the two vocabularies are disjoint', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { s.classification_vocabulary[0] = 'nothing_visible_changes'; })],
+  ['§4.5-e: the two vocabularies have equal cardinality', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { s.classification_vocabulary.pop(); })],
+  ['§4.5-e: equal confusability structure is written down', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { delete s._confusability_roles; })],
+  ['§9-4: a schema and key say which side of the split they are on', (d) => editJson(d, join(COMP, 'answer', 'v2', 'key.json'), (k) => { k.side = 'public'; })],
+  ['§4.5-e: the equal-rate acceptance condition is stated with its branch', (d) => edit(d, COMP, (m) => { delete m.equal_rate_acceptance; })],
   ["§4.5-e: a floor above the answer object's three parts removes the type", (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '4']],
   // §4.5-d fixes the pair pool's membership and declares its size. The size is
   // exercised through the flag because a self-test cannot edit §4.1's matrix,

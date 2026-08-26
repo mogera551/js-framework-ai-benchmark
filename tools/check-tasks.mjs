@@ -489,55 +489,89 @@ for (const id of dirs(TASKS)) {
     else found.push({ id, assertions });
   }
 
-  // (e) §4.5-e's structured answer schema and its answer key. The two do not
-  // live in the same place and the checker knows it: the schema fixes the
-  // vocabulary the answer is written in and has to be visible, because §4.5-c
-  // asks the acceptance set to follow from what the subject can read; the key
-  // is the oracle the answer is graded against and is harness-held beside the
-  // assertions, since shipping it would be shipping the grade.
+  // (e) §4.5-e's structured answer schema and its answer key, at the grain
+  // §9-4 freezes them at: one per VARIANT, the public variant's published and
+  // the held-out variant's withheld. An earlier revision checked one of each per
+  // task, which §144's freeze inventory reported as a partial and §4.5-e forbids
+  // outright — a fixed vocabulary is easy to memorise, so a held-out variant
+  // sharing the public one's vocabulary leaves §9-3's generalization test inert
+  // for this type.
   if (ships.e?.state === 'shipped') {
-    const schemaPath = join(dir, 'answer', 'schema.json');
-    const keyPath = join(dir, 'core', 'key.json');
-    let schema = null, key = null;
-    if (!existsSync(schemaPath)) fail(id, '§4.5-e the answer schema is visible to the subject', 'nothing at answer/schema.json');
-    else { try { schema = JSON.parse(readFileSync(schemaPath, 'utf8')); } catch (e) { fail(id, '§4.5-e the answer schema parses', e.message); } }
-    if (!existsSync(keyPath)) fail(id, '§4.5-e the answer key is held with the core set', 'nothing at core/key.json');
-    else { try { key = JSON.parse(readFileSync(keyPath, 'utf8')); } catch (e) { fail(id, '§4.5-e the answer key parses', e.message); } }
-
-    const vocabulary = schema?.classification_vocabulary;
-    if (schema && (!Array.isArray(vocabulary) || vocabulary.length === 0)) {
-      fail(id, '§4.5-e the classification is drawn from a fixed vocabulary', 'classification_vocabulary is missing or empty');
-    }
-    const answer = key?.answer;
-    if (key) {
-      const parts = answer && typeof answer === 'object' ? Object.keys(answer).sort() : [];
-      if (parts.join() !== 'classification,files,symbols') {
-        fail(id, '§4.5-e the answer has three parts: classification, files, symbols', 'the key holds ' + JSON.stringify(parts));
-      } else {
-        if (Array.isArray(vocabulary) && !vocabulary.includes(answer.classification)) {
-          fail(id, "§4.5-e the key's classification is a value of the vocabulary", JSON.stringify(answer.classification));
+    const sides = { public: (m.variant_split?.public ?? []), held_out: (m.variant_split?.held_out ?? []) };
+    const variantOf = (rel) => rel.split('/').pop().replace(/\.md$/, '');
+    const seen = [];
+    for (const [side, list] of Object.entries(sides)) {
+      for (const rel of list) {
+        const v = variantOf(rel);
+        const sp = join(dir, 'answer', v, 'schema.json');
+        const kp = join(dir, 'answer', v, 'key.json');
+        if (!existsSync(sp) || !existsSync(kp)) {
+          fail(id, '§9-4 a Comprehension schema and key exist for every variant', `nothing at answer/${v}/`);
+          continue;
         }
-        if (!Array.isArray(answer.files) || !Array.isArray(answer.symbols)) {
-          fail(id, '§4.5-e the impact scope is two sets', 'files or symbols is not an array');
+        let sc = null, ky = null;
+        try { sc = JSON.parse(readFileSync(sp, 'utf8')); ky = JSON.parse(readFileSync(kp, 'utf8')); }
+        catch (e) { fail(id, '§4.5-e the schema and key parse', `${v}: ${e.message}`); continue; }
+        if (sc.side !== side || ky.side !== side) {
+          fail(id, '§9-4 a schema and key say which side of the split they are on', `${v} says ${JSON.stringify(sc.side)} / ${JSON.stringify(ky.side)}, the split says ${side}`);
         }
-      }
-      // The key names files, and a key that names a file the reference tree
-      // does not carry is not a key. Checked against every panel framework,
-      // because §4.5-e's key is one object and the trees are five.
-      for (const rel of Array.isArray(answer?.files) ? answer.files : []) {
-        for (const fw of frameworks) {
-          if (!existsSync(join(dir, 'reference', fw, 'files', ...rel.split('/')))) {
-            fail(id, '§4.5-e the key names files the reference tree carries', `${rel} is not in reference/${fw}/files`);
+        const vocab = sc.classification_vocabulary;
+        if (!Array.isArray(vocab) || vocab.length === 0) {
+          fail(id, '§4.5-e the classification is drawn from a fixed vocabulary', `${v} has no vocabulary`);
+          continue;
+        }
+        const answer = ky.answer;
+        const parts = answer && typeof answer === 'object' ? Object.keys(answer).sort() : [];
+        if (parts.join() !== 'classification,files,symbols') {
+          fail(id, '§4.5-e the answer has three parts: classification, files, symbols', `${v} holds ${JSON.stringify(parts)}`);
+        } else {
+          if (!vocab.includes(answer.classification)) {
+            fail(id, "§4.5-e the key's classification is a value of its own variant's vocabulary", `${v}: ${JSON.stringify(answer.classification)}`);
+          }
+          if (!Array.isArray(answer.files) || !Array.isArray(answer.symbols)) {
+            fail(id, '§4.5-e the impact scope is two sets', `${v}: files or symbols is not an array`);
+          }
+          for (const rel2 of Array.isArray(answer.files) ? answer.files : []) {
+            for (const fw of frameworks) {
+              if (!existsSync(join(dir, 'reference', fw, 'files', ...rel2.split('/')))) {
+                fail(id, '§4.5-e the key names files the reference tree carries', `${v}: ${rel2} is not in reference/${fw}/files`);
+              }
+            }
           }
         }
+        if (!Array.isArray(sc._confusability_roles) || sc._confusability_roles.length !== vocab.length) {
+          fail(id, '§4.5-e equal confusability structure is a claim and is written down', `${v}: _confusability_roles is missing or does not cover the vocabulary`);
+        }
+        seen.push({ v, side, vocab, answer });
       }
+    }
+    // §4.5-e: disjoint vocabulary AND key, of equal cardinality.
+    for (let i = 0; i < seen.length; i++) {
+      for (let j = i + 1; j < seen.length; j++) {
+        const a = seen[i], b = seen[j];
+        if (a.vocab.length !== b.vocab.length) {
+          fail(id, '§4.5-e the two vocabularies have equal cardinality', `${a.v} has ${a.vocab.length}, ${b.v} has ${b.vocab.length}`);
+        }
+        const shared = a.vocab.filter((x) => b.vocab.includes(x));
+        if (shared.length) {
+          fail(id, '§4.5-e the two vocabularies are disjoint', `${a.v} and ${b.v} share ${shared.join(', ')}`);
+        }
+        if (a.answer?.classification && a.answer.classification === b.answer?.classification) {
+          fail(id, '§4.5-e the two keys are disjoint', `${a.v} and ${b.v} classify alike`);
+        }
+      }
+    }
+    // The acceptance condition is a Stage 4 measurement. What is checked here is
+    // that the task says so rather than leaving a reader to assume it passed.
+    if (!m.equal_rate_acceptance?.state || !m.equal_rate_acceptance?.branch_if_no_pair_passes) {
+      fail(id, "§4.5-e the equal-rate acceptance condition is stated with its branch", 'equal_rate_acceptance is missing a state or the branch §4.5-e gives');
     }
   }
   // §4.5-e's own branch, evaluated rather than left to a reader: the answer
   // object has three parts, so a floor above three is one no Comprehension task
   // can meet and the version does not ship the type at all.
   if (m.type === 'Comprehension' && N_CORE_MIN > 3) {
-    fail(id, '§4.5-e a floor above the answer object\'s three parts removes the type', `n_core_min is ${N_CORE_MIN}; §4.5-e says the version does not ship Comprehension and the cells it holds leave every population that reads them`);
+    fail(id, "§4.5-e a floor above the answer object's three parts removes the type", `n_core_min is ${N_CORE_MIN}; §4.5-e says the version does not ship Comprehension and the cells it holds leave every population that reads them`);
   }
 
   // §0.3 defines the reference equivalence class - what D is the probability of

@@ -101,7 +101,26 @@ const MEMBERS = [
   },
   { name: 'the injection records of §4.4', section: '§4.4', state: () => { const r = tasks.filter((t) => t.m.type === 'Repair'); return [r.length && r.every((t) => has(`tasks/${t.id}/injections.json`)) ? 'held' : 'absent', r.length ? `${r.filter((t) => has(`tasks/${t.id}/injections.json`)).length} of ${r.length} Repair task(s)` : 'no Repair task']; } },
   { name: 'equivalence pair sets', section: '§4.5-d', state: () => { const p = tasks.filter((t) => !['Trap', 'Comprehension'].includes(t.m.type)); const n = p.filter((t) => has(`tasks/${t.id}/pairs/in-class.json`)).length; return ['partial', `${n} of ${p.length} pool task(s) hold the in-class class; the out-of-class and inequivalent classes are products of a judgment not available here`]; } },
-  { name: 'Comprehension answer schemas and keys, at variant grain', section: '§4.5-e', withheld: 'the held-out variant’s schema and key', state: () => { const c = tasks.filter((t) => t.m.type === 'Comprehension'); if (!c.length) return ['absent', 'no Comprehension task']; const n = c.filter((t) => has(`tasks/${t.id}/answer/schema.json`) && has(`tasks/${t.id}/core/key.json`)).length; return [n === c.length ? 'partial' : 'absent', `${n} of ${c.length} hold a schema and key, but at TASK grain — §9-4 freezes them at VARIANT grain, the public variant's published and the held-out variant's withheld`]; } },
+  {
+    name: 'Comprehension answer schemas and keys, at variant grain',
+    section: '§4.5-e',
+    withheld: 'the held-out variant’s schema and key',
+    state: () => {
+      const c = tasks.filter((t) => t.m.type === 'Comprehension');
+      if (!c.length) return ['absent', 'no Comprehension task'];
+      let variants = 0, held = 0;
+      for (const t of c) {
+        const all = [...(t.m.variant_split?.public ?? []), ...(t.m.variant_split?.held_out ?? [])];
+        for (const rel of all) {
+          variants++;
+          const v = rel.split('/').pop().replace(/.md$/, '');
+          if (has(`tasks/${t.id}/answer/${v}/schema.json`) && has(`tasks/${t.id}/answer/${v}/key.json`)) held++;
+        }
+      }
+      return [variants > 0 && held === variants ? 'held' : held === 0 ? 'absent' : 'partial',
+        `${held} of ${variants} variant(s) across ${c.length} Comprehension task(s) hold a schema and key of their own`];
+    },
+  },
   { name: 'gold document sets', section: '§4.5-f', state: () => ['absent', '§12 fixes them at Stage 3; every task here defers (f) on that ground'] },
   { name: 'the equivalence judge', section: '§5.2-D', state: () => ['absent', 'no judge in this repository; §5.2-D’s conformance test has nothing to run on'] },
   { name: 'the norm-intrinsic trap level data', section: '§4.1', state: () => [has('catalog/trap-levels.json') ? 'held' : 'absent', 'catalog/trap-levels.json'] },

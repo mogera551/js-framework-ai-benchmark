@@ -77,6 +77,10 @@ const TASKS_WANTED = CELLS.reduce((n, c) => n + c.wanted, 0);
 // §4.5-d: the pair pool is "the ten framework-independent code-producing
 // tasks: Generation x4, Repair x2, Migration x2, Modification x2" — §4.1's task
 // count less the trap row's and the Comprehension row's.
+// §4.4: "inject.seed.kind takes api, import, state_update or old_syntax, which
+// are the classes this section opens with and the only ones it opens with".
+const INJECT_KINDS = new Set(['api', 'import', 'state_update', 'old_syntax']);
+
 const PAIR_POOL_EXCLUDED = new Set(['Trap', 'Comprehension']);
 // Overridable so tools/test-tasks.mjs can exercise the comparison rather than
 // only the constant: the check fires when §4.1s matrix and this figure disagree,
@@ -360,6 +364,37 @@ for (const id of dirs(TASKS)) {
     fail(id, '§4.1 an L4 task adds a requirement to an existing codebase', 'start_tree is not declared');
   }
 
+  // §4.4: a Repair task hands over a repository with deliberately injected
+  // errors, and the records that fix where they are ship with the task (§4.5,
+  // §9-4). The record set validating is tools/check-injections.mjs and the
+  // schema validator, which the manifest names; what is checked here is that
+  // the task carries one, that its kinds are the four §4.4 opens with and
+  // registers as the only ones, and that each injection has the single-fault
+  // tree §4.5-c s injection-visibility constraint has to be measured on -
+  // because that constraint is per injection and not in bulk.
+  if (m.type === 'Repair') {
+    const q = join(dir, 'injections.json');
+    if (!existsSync(q)) fail(id, '§4.4 a Repair task carries its injection records', 'no injections.json');
+    else {
+      let doc = null;
+      try { doc = JSON.parse(readFileSync(q, 'utf8')); }
+      catch (e) { fail(id, '§4.4 the injection records parse', e.message); }
+      const list = doc?.injections ?? [];
+      if (list.length === 0) fail(id, '§4.4 a Repair task injects something', 'no injections');
+      for (const inj of list) {
+        if (!INJECT_KINDS.has(inj.kind)) {
+          fail(id, '§4.4 inject.seed.kind is one of the four the section opens with', `${inj.inject_id} is ${JSON.stringify(inj.kind)}`);
+        }
+        for (const fw of frameworks) {
+          const t = join(dir, 'injected', String(inj.inject_id), fw, 'files');
+          if (!existsSync(t) || files(t).length + dirs(t).length === 0) {
+            fail(id, '§4.5-c injection visibility is measured per injection', `nothing at injected/${inj.inject_id}/${fw}/files`);
+          }
+        }
+      }
+    }
+  }
+
   // (c) the acceptance split: a core set held outside the tree, per framework,
   // a shipped remainder inside it, and at least n_core_min assertions.
   if (ships.c?.state === 'shipped') {
@@ -571,7 +606,12 @@ if (PAIR_POOL_DERIVED !== PAIR_POOL_DECLARED) {
     console.log(
       '  Below two tasks the conformance verdict cannot be taken (§4.5-d): the out-of-class class is declared\n' +
       "  not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch.\n" +
-      '  This is a registered state and not a shortfall — authoring a pair set for ONE task does not lift it.',
+      '  This is a registered state and not a shortfall. What the branch counts is tasks SHIPPING a pair set,\n' +
+      `  not tasks authored.` +
+      (inPool.length >= 2
+        ? '\n  Two are in the pool now, so authoring both pair sets would lift this branch — though not the\n' +
+          '  demotion, which follows from the out-of-class class being unvalidated and is independent of the pool.'
+        : '\n  Fewer than two are in the pool, so no amount of pair authoring lifts it yet.'),
     );
   }
 }

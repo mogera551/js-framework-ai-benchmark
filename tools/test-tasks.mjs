@@ -63,6 +63,8 @@ const COMP = 't-clear-while-filtered';
 const SELECTED_TRAP = 't-shout-box';
 // The task that hands over a starting tree (§4.1 L4).
 const L4 = 't-remove-while-loading';
+// The Repair task, which carries §4.4 injection records.
+const REPAIR = 't-repair-todo';
 
 // Each case: [what the checker must catch, mutate(dir), extra CLI args]
 const cases = [
@@ -134,6 +136,12 @@ const cases = [
     (d) => rmSync(join(d, L4, 'start', 'solid'), { recursive: true })],
   ['§4.1: an L4 task adds a requirement to an existing codebase',
     (d) => edit(d, L4, (m) => { delete m.start_tree; })],
+  // §4.4, now that a Repair task exists to carry injection records.
+  ['§4.4: a Repair task carries its injection records', (d) => rmSync(join(d, REPAIR, 'injections.json'))],
+  ['§4.4: inject.seed.kind is one of the four the section opens with',
+    (d) => editJson(d, join(REPAIR, 'injections.json'), (o) => { o.injections[0].kind = 'typo'; })],
+  ['§4.5-c: injection visibility is measured per injection',
+    (d) => rmSync(join(d, REPAIR, 'injected', 'i-03', 'svelte'), { recursive: true })],
   ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
   ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
   ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],

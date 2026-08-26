@@ -1,0 +1,65 @@
+{
+  "id": "t-repair-todo",
+  "type": "Repair",
+  "level": "L2",
+  "selected": false,
+  "_selected_why": "§4.1 selects one Repair task at L2 and one at L3, and this version has authored one candidate rather than a selection over candidates. It also owes (d), which §12 gives Stage 2.",
+  "start_tree": true,
+  "_authored_for": "Three things existed and had never been run against a task: §4.4's injection protocol and its checker, §4.5-c's injection-visibility constraint, and shipped tests that are tests rather than a note describing them.",
+  "injections": {
+    "records": "injections.json",
+    "count": 4,
+    "kinds": ["api", "import", "state_update", "old_syntax"],
+    "_all_four": "§4.4 opens with four classes and registers them as the only ones. One of each is injected here.",
+    "_where": "All four are in src/lib/, which is framework-free and identical in all five trees, so the same faults sit at the same line spans everywhere and one record set serves the whole panel. The builder refuses to emit if the spans come out different.",
+    "_spans_are_computed": "The line spans are produced by the script that produces start/, not written beside it. §4.4 anchors localization on the starting repository's spans, so a hand-written span is a second register that drifts from the first.",
+    "_no_prose_in_the_record": "injections.json carries no explanatory keys. Its schema forbids properties it does not define, and the first version of it had two that the validator refused - correctly: an annotation in a validated document is a field nothing downstream knows how to read.",
+    "validated_by": "node tools/validate-trace.mjs --schema schema/aoi-injections-0.6.schema.json tasks/t-repair-todo/injections.json && node tools/check-injections.mjs tasks/t-repair-todo/injections.json"
+  },
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel - the repaired state. start/<framework>/files/ is the repository as handed over, and injected/i-0N/ holds the reference with one fault put back.",
+      "where": "reference/<framework>/files/, start/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min, and shipped tests that are actually tests: shipped/lib.test.ts is laid into the tree at src/lib/lib.test.ts, where exec.test can run it. The shipped side drives the modules under src/lib/ directly; the core side drives the same modules through the user interface.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/"
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5-d puts Repair in the pair pool - 'the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2' - so this task owes one, and §12 gives it to Stage 2. The out-of-class half cannot be supplied here: those pairs are idiomatic alternative solutions from independent authors adjudicated under blinded double judgment.",
+      "the_branch_that_applies": "§4.5-d: below two tasks in the pool the conformance verdict cannot be taken, and the out-of-class branch applies in the same words - the class is declared not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch. WITH THIS TASK THE POOL HOLDS TWO (t-note-list and this one), so authoring both pair sets would lift the below-two branch, though not the demotion."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Repair task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name."
+    }
+  },
+  "core_assertions": [
+    "an added item is shown with the text that was typed",
+    "marking an item done shows it done and takes one off the count",
+    "turning the order round and back shows the list as it was",
+    "the share link of an item encodes what needs encoding",
+    "taking an item off the list leaves the others"
+  ],
+  "injection_visibility": {
+    "state": "not measured",
+    "what_it_requires": "§4.5-c: each injected error must surface in at least one SHIPPED test, and must additionally cause at least one CORE test to fail on the repository as handed over. Both halves are per injection rather than in bulk.",
+    "what_exists": "injected/i-0N/<framework>/files/ - the reference with one fault put back - which is what makes the constraint measurable at all.",
+    "what_does_not": "The instrument that runs them. Until it does, the constraint is authored for rather than shown, and this manifest says so rather than claiming it.",
+    "aimed_at": { "i-01": "assertion 2", "i-02": "assertion 0", "i-03": "assertion 1", "i-04": "assertion 3" },
+    "_one_assertion_is_aimed_at_nothing": "Assertion 4 falls to no injection, deliberately: a core set whose every assertion falls to a planted fault says nothing about the repository that is left once they are all repaired."
+  }
+}

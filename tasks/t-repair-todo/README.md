@@ -68,9 +68,46 @@ The last is aimed at nothing on purpose: **a core set whose every assertion fall
 to a planted fault says nothing about the repository that is left once they are
 all repaired.**
 
-## What is not done yet
+## Measured
 
-**The injection-visibility constraint is not measured.** The trees that make it
-measurable exist; the instrument that runs them does not. Until it does, the
-constraint is authored-for rather than shown, and `task.json` says so rather than
-claiming it.
+**All five frameworks: `visibility_holds=true`.** Every injection surfaces in a
+shipped test, fails a core test, and fails the one it is *aimed at*. The
+repository as handed over fails four of the five core assertions everywhere —
+the fifth being the one aimed at no injection, which is what that assertion is
+for.
+
+    node tools/measure-injections.mjs tools/gate-specs/<framework>.t-repair-todo.json
+
+**The constraint cannot be measured in bulk.** A run over the repository as
+handed over says nothing: with four faults in the tree everything is red and
+nothing says which fault made which test fail. `injected/i-0N/` is the only
+shape it can be read on. The instrument adds a fourth clause of its own — each
+fault must fail the core assertion it is *aimed at*, not merely some core
+assertion — because a fault that breaks the build makes everything red and would
+satisfy a bulk reading of both halves while telling a reader nothing.
+
+### Two things the measurement found
+
+**The shipped test did not type-check everywhere.** It indexed a list without a
+guard. create-vue turns `noUncheckedIndexedAccess` on *and* type-checks test
+files; the Vite react template does neither. The same file was legal in one
+scaffold and not in another. One shipped test is laid into five trees, so it has
+to satisfy the strictest of them — and measuring on react alone would have
+passed.
+
+**The injection was framework-dependent, though its code is not.** i-03's first
+form mutated the item in place and handed the same list back, so nothing
+downstream saw a change. react bails out of rendering and the fault showed;
+**vue's reactivity sees a mutation inside the array and re-renders, so on vue it
+was not a fault at all.** The injected code is in `src/lib/` and is identical in
+all five trees, and whether it *was a fault* still differed by framework — the
+same family as the catalog's own finding, arriving in the injection layer.
+
+§4.5-c is a requirement rather than an observation, so the injection changed: a
+wrong update rather than an absent one, which is a fault everywhere. The core
+assertion moved with it, because the first version only marked an item done and
+this fault survives that — **writing `done` rather than turning it looks right
+until something is un-marked.**
+
+§3.6's removal loop was run on all five as well: g1 to g4 verified.
+Corroboration and not a re-freeze.

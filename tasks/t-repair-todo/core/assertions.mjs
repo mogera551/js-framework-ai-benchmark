@@ -19,7 +19,7 @@
 //
 //   i-01  api            -> assertion 2 (the order control disturbs the list)
 //   i-02  import         -> assertion 0 (added text is shouted, not stored)
-//   i-03  state_update   -> assertion 1 (the update is invisible)
+//   i-03  state_update   -> assertion 1 (an item cannot be un-marked)
 //   i-04  old_syntax     -> assertion 3 (the share link is encoded the old way)
 //
 // Assertion 4 is aimed at no injection, which is deliberate: a core set whose
@@ -87,7 +87,10 @@ export const CORE = [
     },
   },
   {
-    name: 'marking an item done shows it done and takes one off the count',
+    // Marking and un-marking, not just marking. The first version of this
+    // assertion only marked, which the fault it is aimed at survives: writing
+    // done rather than turning it looks right until something is un-marked.
+    name: 'an item can be marked done and un-marked again',
     aimed_at: 'i-03',
     async run({ mount }) {
       const m = mount();
@@ -95,11 +98,16 @@ export const CORE = [
       const before = stateOf(m.host).remaining;
       pressWithId(m.host, 'data-toggle', '1');
       await m.settle();
-      const after = stateOf(m.host);
+      const marked = stateOf(m.host);
+      pressWithId(m.host, 'data-toggle', '1');
+      await m.settle();
+      const back = stateOf(m.host);
       m.unmount();
       expectEqual(before, 2, 'the count does not start at the number of unfinished items');
-      expectEqual(after.rows.find((r) => r.id === '1')?.done, 'true', 'the item is not shown as done');
-      expectEqual(after.remaining, 1, 'the count did not follow');
+      expectEqual(marked.rows.find((r) => r.id === '1')?.done, 'true', 'the item is not shown as done');
+      expectEqual(marked.remaining, 1, 'the count did not follow the marking');
+      expectEqual(back.rows.find((r) => r.id === '1')?.done, 'false', 'the item could not be un-marked');
+      expectEqual(back.remaining, 2, 'the count did not come back');
     },
   },
   {

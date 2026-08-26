@@ -27,8 +27,8 @@
       "kind": "state_update",
       "file": "src/lib/todo.ts",
       "line_start": 11,
-      "line_end": 13,
-      "note": "the update is made in place and the same list is handed back, so nothing downstream sees a change"
+      "line_end": 11,
+      "note": "the update is written rather than turned, so an item can be marked done and never un-marked"
     },
     {
       "inject_id": "i-04",

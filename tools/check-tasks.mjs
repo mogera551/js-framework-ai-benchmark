@@ -395,6 +395,28 @@ for (const id of dirs(TASKS)) {
     }
   }
 
+  // §4.5-c: a Repair task either has measured its injection-visibility
+  // constraint or says it has not. Claiming it measured is a claim about files
+  // that either exist and say visibility_holds or do not, so it is checked
+  // rather than believed - the same rule the trap tasks measurement records
+  // are under.
+  if (m.type === 'Repair') {
+    const state = m.injection_visibility?.state;
+    if (state !== 'measured' && state !== 'not measured') {
+      fail(id, '§4.5-c a Repair task says whether injection visibility is measured', JSON.stringify(state));
+    } else if (state === 'measured') {
+      for (const fw of frameworks) {
+        const q = join(ROOT, 'tools', 'injection-results', fw + '.json');
+        if (!existsSync(q)) { fail(id, '§4.5-c the measurement it claims exists', `nothing at tools/injection-results/${fw}.json`); continue; }
+        let r = null;
+        try { r = JSON.parse(readFileSync(q, 'utf8')); } catch (e) { fail(id, '§4.5-c the measurement parses', e.message); continue; }
+        if (r.verdict?.visibility_holds !== true) {
+          fail(id, '§4.5-c the measurement it claims holds', `${fw}: visibility_holds is ${JSON.stringify(r.verdict?.visibility_holds)}`);
+        }
+      }
+    }
+  }
+
   // (c) the acceptance split: a core set held outside the tree, per framework,
   // a shipped remainder inside it, and at least n_core_min assertions.
   if (ships.c?.state === 'shipped') {

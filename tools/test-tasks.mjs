@@ -142,6 +142,8 @@ const cases = [
     (d) => editJson(d, join(REPAIR, 'injections.json'), (o) => { o.injections[0].kind = 'typo'; })],
   ['§4.5-c: injection visibility is measured per injection',
     (d) => rmSync(join(d, REPAIR, 'injected', 'i-03', 'svelte'), { recursive: true })],
+  ['§4.5-c: a Repair task says whether injection visibility is measured',
+    (d) => edit(d, REPAIR, (m) => { m.injection_visibility.state = 'probably fine'; })],
   ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
   ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
   ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],

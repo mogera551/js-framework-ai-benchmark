@@ -9,7 +9,12 @@
   "injections": {
     "records": "injections.json",
     "count": 4,
-    "kinds": ["api", "import", "state_update", "old_syntax"],
+    "kinds": [
+      "api",
+      "import",
+      "state_update",
+      "old_syntax"
+    ],
     "_all_four": "§4.4 opens with four classes and registers them as the only ones. One of each is injected here.",
     "_where": "All four are in src/lib/, which is framework-free and identical in all five trees, so the same faults sit at the same line spans everywhere and one record set serves the whole panel. The builder refuses to emit if the spans come out different.",
     "_spans_are_computed": "The line spans are produced by the script that produces start/, not written beside it. §4.4 anchors localization on the starting repository's spans, so a hand-written span is a second register that drifts from the first.",
@@ -55,11 +60,212 @@
     "taking an item off the list leaves the others"
   ],
   "injection_visibility": {
-    "state": "not measured",
+    "state": "measured",
     "what_it_requires": "§4.5-c: each injected error must surface in at least one SHIPPED test, and must additionally cause at least one CORE test to fail on the repository as handed over. Both halves are per injection rather than in bulk.",
-    "what_exists": "injected/i-0N/<framework>/files/ - the reference with one fault put back - which is what makes the constraint measurable at all.",
-    "what_does_not": "The instrument that runs them. Until it does, the constraint is authored for rather than shown, and this manifest says so rather than claiming it.",
-    "aimed_at": { "i-01": "assertion 2", "i-02": "assertion 0", "i-03": "assertion 1", "i-04": "assertion 3" },
-    "_one_assertion_is_aimed_at_nothing": "Assertion 4 falls to no injection, deliberately: a core set whose every assertion falls to a planted fault says nothing about the repository that is left once they are all repaired."
+    "measured_by": "tools/measure-injections.mjs tools/gate-specs/<framework>.t-repair-todo.json",
+    "results": "tools/injection-results/<framework>.json",
+    "why_it_cannot_be_measured_in_bulk": "A run over the repository as handed over says nothing: with four faults in the tree everything is red and nothing says which fault made which test fail. injected/i-0N/ is the reference with one fault put back, which is the only shape the constraint can be read on.",
+    "a_fourth_clause": "The instrument also requires each fault to fail the core assertion it is AIMED at, not merely some core assertion. Without that, a fault that breaks the build makes everything red and satisfies a bulk reading of both halves while telling a reader nothing about where to look.",
+    "measured": {
+      "react": {
+        "visibility_holds": true,
+        "reference_green": true,
+        "start_is_red": true,
+        "per_injection": {
+          "i-01": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-02": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-03": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-04": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          }
+        },
+        "start_core_failed": 4,
+        "start_core_total": 5
+      },
+      "vue": {
+        "visibility_holds": true,
+        "reference_green": true,
+        "start_is_red": true,
+        "per_injection": {
+          "i-01": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-02": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-03": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-04": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          }
+        },
+        "start_core_failed": 4,
+        "start_core_total": 5
+      },
+      "svelte": {
+        "visibility_holds": true,
+        "reference_green": true,
+        "start_is_red": true,
+        "per_injection": {
+          "i-01": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-02": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-03": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-04": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          }
+        },
+        "start_core_failed": 4,
+        "start_core_total": 5
+      },
+      "solid": {
+        "visibility_holds": true,
+        "reference_green": true,
+        "start_is_red": true,
+        "per_injection": {
+          "i-01": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-02": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-03": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-04": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          }
+        },
+        "start_core_failed": 4,
+        "start_core_total": 5
+      },
+      "angular": {
+        "visibility_holds": true,
+        "reference_green": true,
+        "start_is_red": true,
+        "per_injection": {
+          "i-01": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-02": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-03": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          },
+          "i-04": {
+            "surfaces_in_shipped": true,
+            "fails_core": true,
+            "hits_what_it_aims_at": true
+          }
+        },
+        "start_core_failed": 4,
+        "start_core_total": 5
+      }
+    },
+    "measured_note": "All five: every injection surfaces in a shipped test, fails a core test, and fails the one it is aimed at. The repository as handed over fails four of the five core assertions everywhere — the fifth being the one aimed at no injection, which is what that assertion is for.",
+    "aimed_at": {
+      "i-01": "assertion 2",
+      "i-02": "assertion 0",
+      "i-03": "assertion 1",
+      "i-04": "assertion 3"
+    },
+    "_one_assertion_is_aimed_at_nothing": "Assertion 4 falls to no injection, deliberately: a core set whose every assertion falls to a planted fault says nothing about the repository that is left once they are all repaired.",
+    "two_things_the_measurement_found": {
+      "the_shipped_test_did_not_type_check_everywhere": "The shipped test indexed a list without a guard. create-vue turns noUncheckedIndexedAccess on AND type-checks test files; the Vite react template does neither. So the same file was legal in one scaffold and not in another, and the vue reference was not green. One shipped test is laid into five trees, so it has to satisfy the strictest of them. Measuring on react alone would have passed.",
+      "the_injection_was_framework_dependent": "i-03's first form mutated the item in place and handed the same list back, so nothing downstream saw a change. react bails out of rendering and the fault showed; VUE’S REACTIVITY SEES A MUTATION INSIDE THE ARRAY AND RE-RENDERS, so on vue it was not a fault at all. The injected code is in src/lib/ and is identical in all five trees, and whether it was a fault still differed by framework — the same family as the catalog’s own finding, arriving in the injection layer. §4.5-c is a requirement rather than an observation, so the injection was changed: a wrong update rather than an absent one, which is a fault everywhere. The core assertion moved with it, because the first version only marked an item done and this fault survives that — writing done rather than turning it looks right until something is un-marked."
+    }
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.t-repair-todo.json",
+    "results": "tools/gate-results/<framework>.t-repair-todo.json",
+    "verdicts": {
+      "react": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "vue": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "svelte": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 3
+      },
+      "solid": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "angular": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      }
+    },
+    "standing": "CORROBORATION, NOT A RE-FREEZE. The panel is frozen and its gate rows stand on t-note-list."
   }
 }

@@ -1,0 +1,294 @@
+{
+  "framework": "solid",
+  "task": "t-repair-todo",
+  "measured_at_utc": "2026-08-26T20:23:28.740Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-repair-todo",
+      "reference_dir": "tasks/t-repair-todo/reference/solid/files",
+      "core_dir": "tasks/t-repair-todo/core/solid",
+      "assertions": "tasks/t-repair-todo/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "repair": {
+      "start_dir": "tasks/t-repair-todo/start/solid/files",
+      "shipped_dir": "tasks/t-repair-todo/shipped/solid",
+      "shipped": "npx vitest run --root . --config __shipped__/vitest.config.ts",
+      "injected": {
+        "i-01": "tasks/t-repair-todo/injected/i-01/solid/files",
+        "i-02": "tasks/t-repair-todo/injected/i-02/solid/files",
+        "i-03": "tasks/t-repair-todo/injected/i-03/solid/files",
+        "i-04": "tasks/t-repair-todo/injected/i-04/solid/files"
+      },
+      "aimed_at": {
+        "i-01": 2,
+        "i-02": 0,
+        "i-03": 1,
+        "i-04": 3
+      },
+      "_aimed_at": "Indices into CORE. §4.5-c is per injection, so the tool checks not only that a fault fails a core test but that it fails the one it is aimed at - a build error makes everything red and would satisfy a bulk reading while telling a reader nothing about where to look."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 988,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-inject-solid-fD52Rf\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 3966,
+      "tail": "added 77 packages, and audited 78 packages in 4s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6365,
+      "tail": "added 49 packages, and audited 127 packages in 6s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference": {
+      "label": "the reference implementation",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 3065,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 13 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-DXsd_RVT.js   13.80 kB │ gzip: 5.58 kB\n\n\u001b[32m✓ built in 265ms\u001b[39m"
+      },
+      "shipped": {
+        "label": "the reference implementation",
+        "kind": "shipped",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 0,
+          "ms": 1651,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-fD52Rf/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "passed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "passed"
+          },
+          {
+            "name": "removing leaves the others",
+            "status": "passed"
+          },
+          {
+            "name": "counts what is left to do",
+            "status": "passed"
+          },
+          {
+            "name": "gives newest first without disturbing the list it was given",
+            "status": "passed"
+          },
+          {
+            "name": "encodes a text that needs encoding",
+            "status": "passed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the reference implementation",
+        "kind": "core",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 0,
+          "ms": 2909,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-fD52Rf/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "an added item is shown with the text that was typed",
+            "status": "passed"
+          },
+          {
+            "name": "an item can be marked done and un-marked again",
+            "status": "passed"
+          },
+          {
+            "name": "turning the order round and back shows the list as it was",
+            "status": "passed"
+          },
+          {
+            "name": "the share link of an item encodes what needs encoding",
+            "status": "passed"
+          },
+          {
+            "name": "taking an item off the list leaves the others",
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "start": {
+      "label": "the repository as handed over",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 2000,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 13 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-aN4j3LN4.js   13.79 kB │ gzip: 5.58 kB\n\n\u001b[32m✓ built in 144ms\u001b[39m"
+      },
+      "shipped": {
+        "label": "the repository as handed over",
+        "kind": "shipped",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 1,
+          "ms": 1537,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-fD52Rf/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "failed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "failed"
+          },
+          {
+            "name": "removing leaves the others",
+            "status": "passed"
+          },
+          {
+            "name": "counts what is left to do",
+            "status": "passed"
+          },
+          {
+            "name": "gives newest first without disturbing the list it was given",
+            "status": "failed"
+          },
+          {
+            "name": "encodes a text that needs encoding",
+            "status": "failed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the repository as handed over",
+        "kind": "core",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 1,
+          "ms": 3214,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-fD52Rf/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "an added item is shown with the text that was typed",
+            "status": "failed"
+          },
+          {
+            "name": "an item can be marked done and un-marked again",
+            "status": "failed"
+          },
+          {
+            "name": "turning the order round and back shows the list as it was",
+            "status": "failed"
+          },
+          {
+            "name": "the share link of an item encodes what needs encoding",
+            "status": "failed"
+          },
+          {
+            "name": "taking an item off the list leaves the others",
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  },
+  "injections": {
+    "i-01": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "gives newest first without disturbing the list it was given"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "turning the order round and back shows the list as it was"
+      ],
+      "aimed_at": "turning the order round and back shows the list as it was",
+      "hits_what_it_aims_at": true
+    },
+    "i-02": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "stores the text as it was typed, trimmed"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "an added item is shown with the text that was typed"
+      ],
+      "aimed_at": "an added item is shown with the text that was typed",
+      "hits_what_it_aims_at": true
+    },
+    "i-03": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "toggling twice puts it back"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "an item can be marked done and un-marked again"
+      ],
+      "aimed_at": "an item can be marked done and un-marked again",
+      "hits_what_it_aims_at": true
+    },
+    "i-04": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "encodes a text that needs encoding"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "the share link of an item encodes what needs encoding"
+      ],
+      "aimed_at": "the share link of an item encodes what needs encoding",
+      "hits_what_it_aims_at": true
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "start_is_red": true,
+    "every_injection_surfaces_in_shipped": true,
+    "every_injection_fails_core": true,
+    "every_injection_hits_its_aim": true,
+    "reference_failed": {
+      "shipped": [],
+      "core": []
+    },
+    "visibility_holds": true
+  }
+}

@@ -8,9 +8,7 @@ export function addTodo(list: Todo[], text: string): Todo[] {
 }
 
 export function toggleTodo(list: Todo[], id: string): Todo[] {
-  const found = list.find((t) => t.id === id);
-  if (found) found.done = !found.done;
-  return list;
+  return list.map((t) => (t.id === id ? { ...t, done: true } : t));
 }
 
 export function removeTodo(list: Todo[], id: string): Todo[] {

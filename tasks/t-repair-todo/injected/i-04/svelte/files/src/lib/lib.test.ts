@@ -5,6 +5,10 @@
 //
 // They test the modules under src/lib/ directly. The core set, which is
 // withheld, drives the same modules through the user interface instead.
+// Indexed without a guard, this file type-checks under some of the panels
+// scaffolds and not others: create-vue turns noUncheckedIndexedAccess on and
+// type-checks test files, the Vite react template does neither. One shipped
+// test is laid into five trees, so it has to satisfy the strictest of them.
 import { describe, expect, it } from 'vitest';
 import { addTodo, remaining, removeTodo, toggleTodo, type Todo } from './todo';
 import { byNewestFirst } from './order';
@@ -24,8 +28,14 @@ describe('todo', () => {
   it('toggling returns a new list rather than the one it was given', () => {
     const after = toggleTodo(seed, '1');
     expect(after).not.toBe(seed);
-    expect(after[0].done).toBe(true);
-    expect(seed[0].done).toBe(false);
+    expect(after.find((t) => t.id === '1')?.done).toBe(true);
+    expect(seed.find((t) => t.id === '1')?.done).toBe(false);
+  });
+
+  it('toggling twice puts it back', () => {
+    const once = toggleTodo(seed, '1');
+    const twice = toggleTodo(once, '1');
+    expect(twice.find((x) => x.id === '1')?.done).toBe(false);
   });
 
   it('removing leaves the others', () => {

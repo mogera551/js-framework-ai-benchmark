@@ -90,6 +90,16 @@ const PAIR_POOL_DECLARED = num('--pair-pool', 10);
 // §6.4: "M_eq / M_neq (pairs per task) and the out-of-class candidate floor |
 // 16 (8 in-class + 8 out-of-class) / 10; out-of-class candidates authored at a
 // floor of M_eq/2 + 2 per task", and pair_holdout is ½.
+// §4.5-d: the meaning-preserving transformations the AST normalizer claims to
+// absorb, which are what §0.3s "the task's declared transformation classes" are
+// drawn from.
+const TRANSFORM_CLASSES = new Set([
+  'alpha-renaming',
+  'independent-statement-reordering',
+  'equivalent-syntax-forms',
+  'formatting-and-comment-differences',
+]);
+
 const PAIR_IN_CLASS = 8;
 const PAIR_OUT_CLASS = 8;
 const M_NEQ = num('--m-neq', 10);
@@ -487,6 +497,33 @@ for (const id of dirs(TASKS)) {
   // can meet and the version does not ship the type at all.
   if (m.type === 'Comprehension' && N_CORE_MIN > 3) {
     fail(id, '§4.5-e a floor above the answer object\'s three parts removes the type', `n_core_min is ${N_CORE_MIN}; §4.5-e says the version does not ship Comprehension and the cells it holds leave every population that reads them`);
+  }
+
+  // §0.3 defines the reference equivalence class - what D is the probability of
+  // belonging to - as the artifacts equivalent to the reference implementation
+  // under THE TASKS DECLARED meaning-preserving transformation classes. So a
+  // task in §4.5-ds pool has to declare them, and none did: the class the whole
+  // D axis is defined against turned on something no artifact here carried.
+  //
+  // §4.5-d names the four the normalizer claims to absorb, which supplies the
+  // list without making the declaration unnecessary - a task could declare
+  // fewer, and a reader cannot tell which without being told.
+  if (!PAIR_POOL_EXCLUDED.has(m.type)) {
+    const decl = m.transformation_classes;
+    const named = (decl?.classes ?? []).filter((c) => c.declared).map((c) => c.id);
+    if (!decl || named.length === 0) {
+      fail(id, '§0.3 a task in the pair pool declares its meaning-preserving transformation classes', 'transformation_classes is missing or declares none');
+    } else {
+      for (const c of decl.classes) {
+        if (!TRANSFORM_CLASSES.has(c.id)) {
+          fail(id, '§4.5-d a declared transformation class is one the normalizer claims to absorb', JSON.stringify(c.id));
+        }
+        if (!c.what) fail(id, '§0.3 a declared transformation class says what it is', c.id);
+      }
+      if (!decl.read_less_shipped_tests) {
+        fail(id, '§0.3 the class is defined on artifacts read less their shipped test files', 'read_less_shipped_tests is not stated');
+      }
+    }
   }
 
   // (d) the equivalence pair set, at exactly the registered counts.

@@ -46336,3 +46336,52 @@ core の表明も直した。**最初の版は「済みにする」だけを見�
 3. **out-of-class 8 は供給できない。** 帰結は §4.5-d が登記済みで、本版は既にその分岐の下にある。
 
 ---
+
+## §141 D 軸が確率を測る相手の集合は、課題が宣言することになっていた
+
+§140.6 は次を二つ挙げた —— in-class 8 を生成すること、inequivalent の読みを §5.2-D で固めること。**後者を先にやったら、十度目が出た。**
+
+### 141.1 judge は定義ではない、と §5.2-D が書いている
+
+> Equivalence judgment uses AST normalization + reference-implementation matching. **The judge is a measurement instrument for the reference equivalence class (§0.3), not its definition**
+
+だから定義は §0.3 にある。用語表：
+
+> **Reference equivalence class** — The set of artifacts equivalent to the reference implementation under **the task's declared meaning-preserving transformation classes** and the adjudication protocol (§4.5), **each artifact read less its shipped test files** (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two.
+
+**D は「成果物がこの集合に属する確率」である。そしてこの集合は、課題が宣言した変換類で定義される。どの課題も何も宣言していなかった。**
+
+§4.5-d が四類を名指しているので一覧は与えられている。**それは宣言を不要にしない** —— 課題はより少なく宣言することもでき（参照実装が文の順序に依存する課題はそうせざるを得ない）、**読み手は告げられなければどちらか分からない**。§0.3 が集合を normalizer ではなく課題に載せているのはそのためである。
+
+池の二課題が宣言するようにし、`check-tasks.mjs` が要求するようにした：宣言があること、宣言された類が normalizer の吸収を主張する四つのものであること、それぞれが何であるかを述べること、そして **「shipped test files を除いて読む」ことが述べられていること**。
+
+### 141.2 「shipped test files を除いて読む」
+
+§0.3 の但し書きは細かく見えて細かくない —— **手渡されたテストだけが違う二つの成果物は、二つではなく一つの成員である。** 対集合が存在するようになったとき、対が何を成果物として読むかはこの規則に従う。宣言に書かせた。
+
+### 141.3 そして inequivalent の読みは、固まった —— 私には作れないという形で
+
+集合は**参照実装に対して**定義される。in-class は宣言された変換で参照から到達できるもの。out-of-class は**裁定手続き**で等価と認められたもの。だから：
+
+**「green artifacts of genuinely different approaches」から引かれた対のうち、どれが out-of-class の等価対でどれが known-inequivalent かを分けるのは、盲検二重判定そのものである。**
+
+判定がここに無い以上、**分けるのは私になる**。§140.4 の読みは正しかったが、根拠が変わった —— あのときは「読みが定まらない」だった。いまは**読みは定まっていて、定まった読みが「これは判定の産物であり、判定は供給できない」と言っている**。
+
+**in-class 8 だけが、参照から機械的に到達でき、到達したことを課題の core 集合で確かめられる類である。**
+
+### 141.4 数
+
+| | |
+|---|---|
+| 変換類の宣言 | 池の**2課題**が宣言。四類とも、`read_less_shipped_tests` つき |
+| 対集合 | 依然 **0 / 260対**。in-class は生成可能、out-of-class と inequivalent は判定を要する |
+| 検査器・自己試験 | **10・9、186検査0失敗**（`test-tasks` 62） |
+| 仕様 | **編集なし** |
+
+### 141.5 次
+
+**in-class 8 の生成と検証。** 参照実装に四類の変換を二つずつ当て、**変換後の側に課題の core 集合を走らせて意味保存を確かめる** —— §3.6 の門3 が既に走らせている計器である。それが済めば (d) の三分の一が、検査つきで立つ。
+
+残る三分の二は判定の産物であり、この repository からは出ない。**帰結は §4.5-d が登記済みで、本版は既にその分岐の下にある。**
+
+---

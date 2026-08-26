@@ -163,6 +163,14 @@ const cases = [
   // §4.5-d states a check between two REGISTERED values rather than on any
   // version data: a per-class held-out count that is not a whole number means
   // the pair set cannot be built and neither value is usable.
+  // §0.3: the class D is the probability of belonging to is defined by what the
+  // TASK declares, and no task declared anything until §141.
+  ['§0.3: a task in the pair pool declares its transformation classes',
+    (d) => edit(d, NOTE, (m) => { delete m.transformation_classes; })],
+  ['§4.5-d: a declared transformation class is one the normalizer claims to absorb',
+    (d) => edit(d, NOTE, (m) => { m.transformation_classes.classes[0].id = 'whatever-i-like'; })],
+  ['§0.3: the class is defined on artifacts read less their shipped test files',
+    (d) => edit(d, NOTE, (m) => { delete m.transformation_classes.read_less_shipped_tests; })],
   ['§4.5-d: a class that does not split at pair_holdout', (d) => { /* the tree stands */ }, ['--m-neq', '9']],
   ['§4.5-d: a class declared not measurable states its ground and what follows', (d) => {
     edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; });

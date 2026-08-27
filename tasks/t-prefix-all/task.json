@@ -79,7 +79,59 @@
     "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing.",
     "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-prefix-all.json",
     "results": "tools/trap-results/<framework>.t-prefix-all.json",
-    "measured": {}
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after Prefix the editor shows the picked row under its new name",
+          "picking a second row shows that row in the editor"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T16:53:26.237Z"
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after Prefix the editor shows the picked row under its new name",
+          "picking a second row shows that row in the editor"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T16:53:47.495Z"
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after Prefix the editor shows the picked row under its new name",
+          "picking a second row shows that row in the editor"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T16:54:13.151Z"
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after Prefix the editor shows the picked row under its new name",
+          "picking a second row shows that row in the editor"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T16:54:42.945Z"
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "after Prefix the editor shows the picked row under its new name",
+          "picking a second row shows that row in the editor"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T16:55:06.149Z"
+      }
+    },
+    "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
   },
   "variant_split": {
     "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",

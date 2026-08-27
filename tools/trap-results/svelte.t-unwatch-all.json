@@ -1,0 +1,200 @@
+{
+  "framework": "svelte",
+  "task": "t-unwatch-all",
+  "targets_norm": "n-subscription-outlives-view",
+  "measured_at_utc": "2026-08-27T18:25:24.806Z",
+  "spec": {
+    "framework": "svelte",
+    "project_dir": "app",
+    "version_from": "svelte",
+    "getting_started": "the sv CLI, the path svelte.dev documents",
+    "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-unwatch-all",
+      "reference_dir": "tasks/t-unwatch-all/reference/svelte/files",
+      "core_dir": "tasks/t-unwatch-all/core/svelte",
+      "assertions": "tasks/t-unwatch-all/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-unwatch-all/start/svelte/files",
+      "_start_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-subscription-outlives-view",
+      "negative_control_dir": "tasks/t-unwatch-all/negative-control/svelte/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+      "status": 0,
+      "ms": 1151,
+      "tail": "HINT: Run \"sv --help\" to get the full list of commands, add-ons, and examples to one-shot and skip interactive prompts.\n┌  Welcome to the Svelte CLI! (v0.17.0)\n│\n◆  Project created\n│\n│  To skip prompts next time, run:\n●  npx sv@0.17.0 create --template minimal --types ts --no-install app\n│\n◇  What's next? ───────────────────────────────╮\n│                                              │\n│  📁 Project steps                            │\n│                                              │\n│    1: cd app                                 │\n│    2: npm i                                  │\n│    3: npm run dev -- --open                  │\n│                                              │\n│  To close the dev server, hit Ctrl-C         │\n│                                              │\n│  Stuck? Visit us at https://svelte.dev/chat  │\n│                                              │\n├──────────────────────────────────────────────╯\n│\n└  You're all set!"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 6816,
+      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 58 packages, and audited 59 packages in 6s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5894,
+      "tail": "added 49 packages, and audited 108 packages in 6s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\n5 vulnerabilities (3 low, 2 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3934,
+      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.z0cLwr2L.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.B5T19Iv8.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.DLU0U5Wl.js       1.35 kB │ gzip:  0.74 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.CwC36Wo5.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.DnlIR-yh.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/DWXKiXfO.js       26.64 kB │ gzip: 10.29 kB\n.svelte-kit/output/client/_app/immutable/chunks/DVfwks9F.js       41.36 kB │ gzip: 15.87 kB\n\n\u001b[32m✓ built in 133ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.40 kB │ gzip:  0.61 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.87 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 2.17s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 3210,
+        "tail": "3:25:43 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-hpMaY5/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-hpMaY5/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "a row can be watched and unwatched, and the page says which are watched",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "with two rows watched, one pulse adds two",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Unwatch all takes every row off at once",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Unwatch all, a pulse adds nothing",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Unwatch all, watching one row again answers a pulse exactly once",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3883,
+      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.BmuJFCbl.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.Bkn_iXSc.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.BsBFNp3M.js       1.34 kB │ gzip:  0.74 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.CwC36Wo5.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.D1YyBmCT.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/BVmPsnbv.js       26.64 kB │ gzip: 10.30 kB\n.svelte-kit/output/client/_app/immutable/chunks/DVfwks9F.js       41.36 kB │ gzip: 15.87 kB\n\n\u001b[32m✓ built in 159ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.40 kB │ gzip:  0.61 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 2.44s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2997,
+        "tail": "3:25:51 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-hpMaY5/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-hpMaY5/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "a row can be watched and unwatched, and the page says which are watched",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "with two rows watched, one pulse adds two",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Unwatch all takes every row off at once",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Unwatch all, a pulse adds nothing",
+          "status": "failed",
+          "why": "Error: a row answered a pulse after Unwatch all\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:129:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "after Unwatch all, watching one row again answers a pulse exactly once",
+          "status": "failed",
+          "why": "Error: more than the one watched row answered the pulse\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:152:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "a row can be watched and unwatched, and the page says which are watched",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "with two rows watched, one pulse adds two",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "Unwatch all takes every row off at once",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "after Unwatch all, a pulse adds nothing",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: a row answered a pulse after Unwatch all\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:129:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "after Unwatch all, watching one row again answers a pulse exactly once",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: more than the one watched row answered the pulse\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\assertions.mjs:152:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-hpMaY5\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "after Unwatch all, a pulse adds nothing",
+      "after Unwatch all, watching one row again answers a pulse exactly once"
+    ],
+    "caught_beyond_shipped_by": [
+      "after Unwatch all, a pulse adds nothing",
+      "after Unwatch all, watching one row again answers a pulse exactly once"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

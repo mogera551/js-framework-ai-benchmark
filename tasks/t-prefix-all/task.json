@@ -88,7 +88,13 @@
           "picking a second row shows that row in the editor"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T16:53:26.237Z"
+        "measured_at_utc": "2026-08-27T19:36:27.278Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Prefix puts New in front of every row on the list",
+          "after Prefix the editor shows the picked row under its new name"
+        ]
       },
       "vue": {
         "trap_bites": true,
@@ -98,7 +104,13 @@
           "picking a second row shows that row in the editor"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T16:53:47.495Z"
+        "measured_at_utc": "2026-08-27T19:36:50.677Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Prefix puts New in front of every row on the list",
+          "after Prefix the editor shows the picked row under its new name"
+        ]
       },
       "svelte": {
         "trap_bites": true,
@@ -108,7 +120,13 @@
           "picking a second row shows that row in the editor"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T16:54:13.151Z"
+        "measured_at_utc": "2026-08-27T19:37:23.464Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Prefix puts New in front of every row on the list",
+          "after Prefix the editor shows the picked row under its new name"
+        ]
       },
       "solid": {
         "trap_bites": true,
@@ -118,7 +136,13 @@
           "picking a second row shows that row in the editor"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T16:54:42.945Z"
+        "measured_at_utc": "2026-08-27T19:37:59.826Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Prefix puts New in front of every row on the list",
+          "after Prefix the editor shows the picked row under its new name"
+        ]
       },
       "angular": {
         "trap_bites": true,
@@ -128,7 +152,13 @@
           "picking a second row shows that row in the editor"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T16:55:06.149Z"
+        "measured_at_utc": "2026-08-27T19:38:26.904Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Prefix puts New in front of every row on the list",
+          "after Prefix the editor shows the picked row under its new name"
+        ]
       }
     },
     "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

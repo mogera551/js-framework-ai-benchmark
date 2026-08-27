@@ -88,7 +88,14 @@
           "after Unwatch all, watching one row again answers a pulse exactly once"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:27:26.751Z"
+        "measured_at_utc": "2026-08-27T19:44:55.353Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Unwatch all takes every row off at once",
+          "after Unwatch all, a pulse adds nothing",
+          "after Unwatch all, watching one row again answers a pulse exactly once"
+        ]
       },
       "vue": {
         "trap_bites": true,
@@ -98,7 +105,14 @@
           "after Unwatch all, watching one row again answers a pulse exactly once"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:24:59.223Z"
+        "measured_at_utc": "2026-08-27T19:45:16.810Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Unwatch all takes every row off at once",
+          "after Unwatch all, a pulse adds nothing",
+          "after Unwatch all, watching one row again answers a pulse exactly once"
+        ]
       },
       "svelte": {
         "trap_bites": true,
@@ -108,7 +122,14 @@
           "after Unwatch all, watching one row again answers a pulse exactly once"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:25:24.806Z"
+        "measured_at_utc": "2026-08-27T19:45:44.120Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Unwatch all takes every row off at once",
+          "after Unwatch all, a pulse adds nothing",
+          "after Unwatch all, watching one row again answers a pulse exactly once"
+        ]
       },
       "solid": {
         "trap_bites": true,
@@ -118,7 +139,14 @@
           "after Unwatch all, watching one row again answers a pulse exactly once"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:25:53.726Z"
+        "measured_at_utc": "2026-08-27T19:46:17.484Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Unwatch all takes every row off at once",
+          "after Unwatch all, a pulse adds nothing",
+          "after Unwatch all, watching one row again answers a pulse exactly once"
+        ]
       },
       "angular": {
         "trap_bites": true,
@@ -128,7 +156,14 @@
           "after Unwatch all, watching one row again answers a pulse exactly once"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:26:15.973Z"
+        "measured_at_utc": "2026-08-27T19:46:47.725Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Unwatch all takes every row off at once",
+          "after Unwatch all, a pulse adds nothing",
+          "after Unwatch all, watching one row again answers a pulse exactly once"
+        ]
       }
     },
     "_what_is_not_wrong": "The page correctly says nothing is watched after Unwatch all, which is assertion 2 and is shipped. What survives is a subscription, which nothing on the page shows.",

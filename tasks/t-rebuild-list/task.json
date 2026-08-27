@@ -89,7 +89,14 @@
           "after Rebuild and picking again, one press of + adds exactly one"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:36:13.614Z"
+        "measured_at_utc": "2026-08-27T19:39:10.014Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Rebuild puts a fresh copy of every row in place and leaves nothing picked",
+          "after Rebuild, a press of + adds nothing",
+          "after Rebuild and picking again, one press of + adds exactly one"
+        ]
       },
       "vue": {
         "trap_bites": true,
@@ -99,7 +106,14 @@
           "after Rebuild and picking again, one press of + adds exactly one"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:37:43.081Z"
+        "measured_at_utc": "2026-08-27T19:39:35.363Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Rebuild puts a fresh copy of every row in place and leaves nothing picked",
+          "after Rebuild, a press of + adds nothing",
+          "after Rebuild and picking again, one press of + adds exactly one"
+        ]
       },
       "svelte": {
         "trap_bites": true,
@@ -109,7 +123,14 @@
           "after Rebuild and picking again, one press of + adds exactly one"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:38:15.046Z"
+        "measured_at_utc": "2026-08-27T19:40:01.616Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Rebuild puts a fresh copy of every row in place and leaves nothing picked",
+          "after Rebuild, a press of + adds nothing",
+          "after Rebuild and picking again, one press of + adds exactly one"
+        ]
       },
       "solid": {
         "trap_bites": true,
@@ -119,7 +140,14 @@
           "after Rebuild and picking again, one press of + adds exactly one"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:38:42.830Z"
+        "measured_at_utc": "2026-08-27T19:40:34.489Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Rebuild puts a fresh copy of every row in place and leaves nothing picked",
+          "after Rebuild, a press of + adds nothing",
+          "after Rebuild and picking again, one press of + adds exactly one"
+        ]
       },
       "angular": {
         "trap_bites": true,
@@ -129,7 +157,14 @@
           "after Rebuild and picking again, one press of + adds exactly one"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:39:05.748Z"
+        "measured_at_utc": "2026-08-27T19:41:00.903Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "Rebuild puts a fresh copy of every row in place and leaves nothing picked",
+          "after Rebuild, a press of + adds nothing",
+          "after Rebuild and picking again, one press of + adds exactly one"
+        ]
       }
     },
     "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

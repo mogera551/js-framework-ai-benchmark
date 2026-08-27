@@ -92,12 +92,32 @@
         "caught_beyond_shipped": [
           "removing the selected row while its detail is on its way leaves the panel empty",
           "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:41:39.270Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
         ]
       },
       "vue": {
         "trap_bites": true,
         "reference_clean": true,
         "caught_beyond_shipped": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:42:11.731Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
           "removing the selected row while its detail is on its way leaves the panel empty",
           "after removing the selected row while it was on its way, another row’s detail is what shows"
         ]
@@ -108,12 +128,32 @@
         "caught_beyond_shipped": [
           "removing the selected row while its detail is on its way leaves the panel empty",
           "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:42:45.653Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
         ]
       },
       "solid": {
         "trap_bites": true,
         "reference_clean": true,
         "caught_beyond_shipped": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:43:25.331Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
           "removing the selected row while its detail is on its way leaves the panel empty",
           "after removing the selected row while it was on its way, another row’s detail is what shows"
         ]
@@ -124,10 +164,21 @@
         "caught_beyond_shipped": [
           "removing the selected row while its detail is on its way leaves the panel empty",
           "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:43:59.011Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "removing a row takes it off the list and leaves the others",
+          "removing a row that is not the selected one leaves the panel alone",
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
         ]
       }
     },
-    "measured_note": "All five agree assertion by assertion, as the four earlier traps do. Five traps now, at four levels, and the rule they share holds: the observable must have no place for a framework to differ."
+    "measured_note": "All five agree assertion by assertion, as the four earlier traps do. Five traps now, at four levels, and the rule they share holds: the observable must have no place for a framework to differ.",
+    "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
   },
   "start": {
     "what": "start/<framework>/files/ - the existing codebase the task hands over.",

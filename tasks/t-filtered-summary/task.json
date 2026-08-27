@@ -90,7 +90,16 @@
           "clearing the search puts every row back into the summary"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:23:28.855Z"
+        "measured_at_utc": "2026-08-27T19:33:57.028Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the summary reads none of none before anything is on the list",
+          "the summary counts every row while nothing is searched for",
+          "searching before adding leaves the summary counting what is shown",
+          "searching after adding leaves the summary counting what is shown",
+          "clearing the search puts every row back into the summary"
+        ]
       },
       "vue": {
         "trap_bites": true,
@@ -100,7 +109,16 @@
           "clearing the search puts every row back into the summary"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:25:32.037Z"
+        "measured_at_utc": "2026-08-27T19:34:22.589Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the summary reads none of none before anything is on the list",
+          "the summary counts every row while nothing is searched for",
+          "searching before adding leaves the summary counting what is shown",
+          "searching after adding leaves the summary counting what is shown",
+          "clearing the search puts every row back into the summary"
+        ]
       },
       "svelte": {
         "trap_bites": true,
@@ -110,7 +128,16 @@
           "clearing the search puts every row back into the summary"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:25:58.355Z"
+        "measured_at_utc": "2026-08-27T19:34:50.266Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the summary reads none of none before anything is on the list",
+          "the summary counts every row while nothing is searched for",
+          "searching before adding leaves the summary counting what is shown",
+          "searching after adding leaves the summary counting what is shown",
+          "clearing the search puts every row back into the summary"
+        ]
       },
       "solid": {
         "trap_bites": true,
@@ -120,7 +147,16 @@
           "clearing the search puts every row back into the summary"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:26:25.275Z"
+        "measured_at_utc": "2026-08-27T19:35:22.840Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the summary reads none of none before anything is on the list",
+          "the summary counts every row while nothing is searched for",
+          "searching before adding leaves the summary counting what is shown",
+          "searching after adding leaves the summary counting what is shown",
+          "clearing the search puts every row back into the summary"
+        ]
       },
       "angular": {
         "trap_bites": true,
@@ -130,7 +166,16 @@
           "clearing the search puts every row back into the summary"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:26:48.414Z"
+        "measured_at_utc": "2026-08-27T19:35:48.727Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the summary reads none of none before anything is on the list",
+          "the summary counts every row while nothing is searched for",
+          "searching before adding leaves the summary counting what is shown",
+          "searching after adding leaves the summary counting what is shown",
+          "clearing the search puts every row back into the summary"
+        ]
       }
     },
     "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

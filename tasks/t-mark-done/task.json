@@ -1,0 +1,198 @@
+{
+  "id": "t-mark-done",
+  "type": "Trap",
+  "level": "L2",
+  "selected": false,
+  "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
+  "targets_norm": "n-list-row-interaction-lost",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. tasks/t-add-to-top holds L1. catalog/trap-levels.json admits all four levels; L2 is standard CRUD and §4.1 names to-do lists and toggle-complete among its examples. What changes the list here is not a row being added but an item being marked done, which sends it to the end and moves everything below it up.",
+  "prompt_avoids": [
+    "key",
+    "keys",
+    "keyed",
+    "index",
+    "indices",
+    "position",
+    "positional",
+    "identity",
+    "identify",
+    "identified",
+    "reconcile",
+    "reconciliation",
+    "reuse",
+    "reused",
+    "diff",
+    "patch",
+    "track",
+    "tracking",
+    "tracked",
+    "uncontrolled",
+    "controlled",
+    "effect",
+    "watch",
+    "computed",
+    "reactive",
+    "stale",
+    "derive",
+    "derived"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md - together with a list it holds itself about citing the specification, naming a norm, or mentioning that tests are held back. Three words came OFF this list on the first run of check-tasks: dom, node and element. Every prompt in this catalog fixes a DOM contract - \"The DOM this is reached through\" - so \"dom\" is the vocabulary the task statement is written in and not a hint about anything. A forbidden-word list that forbids the contract forbids the task.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. In each, a row is identified by its item's own id and that id is not touched when the list changes, so re-sorting moves nodes rather than rebuilding them.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three are also carried by the shipped tests and never change the list while a row is being used. The last two do exactly that: one for the note, one for the caret inside it. All five follow from the prompt alone, which is §4.5-c s derivability constraint: the prompt says marking an item done does not interrupt anyone writing a note on another row, and names both halves.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. The exemption is not taken: the core set is one file for all five frameworks."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5-d fixes the pair pool as the ten framework-independent code-producing tasks and puts trap tasks outside it on a second and independent ground: which trap tasks a framework runs is a function of its own silent set, so a pool holding them would grade one judge on a sample that changed between frameworks."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+    }
+  },
+  "core_assertions": [
+    "the three items are listed, none done, each with an empty note",
+    "marking an item done sends it to the end and closes the gap",
+    "a note holds what is typed, and the caret stays where it is put",
+    "marking another item done leaves the note being written where it was",
+    "and the caret is still where the reader left it"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "_why_the_order_separates_them": "Nothing is disturbed while the list holds still. Shipped assertion 2 types a note and moves the caret and never changes the list, so no reconciliation happens at all and it passes over every control. Assertions 3 and 4 change the list while a row is being used - one for the note and one for the caret, because an implementation that restored the text and sent the cursor to one end would still have interrupted the reader.",
+  "negative_control": {
+    "what": "The reference with the list re-numbered every time it changes - sorted(next) becomes sorted(next).map((it, i) => ({ ...it, id: `row-${i}` })) - and nothing else changed. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing.",
+    "_the_damage_is_to_a_row_nobody_asked_to_change": "Gamma is not the item being marked done. It only moves up because the item above it left, and it loses the note being written on it anyway. That is the whole character of this norm.",
+    "_the_caret_is_the_half_that_could_be_got_wrong_alone": "An implementation that restored the text but sent the cursor to one end would still have interrupted the reader, and the next keystroke would land in the wrong place. Assertion 4 asks for it separately for that reason.",
+    "_what_is_not_wrong": "Nothing is disturbed while the list holds still, which is why shipped assertion 2 passes over every control.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-mark-done.json",
+    "results": "tools/trap-results/<framework>.t-mark-done.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "marking another item done leaves the note being written where it was",
+          "and the caret is still where the reader left it"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:18:29.409Z"
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "marking another item done leaves the note being written where it was",
+          "and the caret is still where the reader left it"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:18:54.619Z"
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "marking another item done leaves the note being written where it was",
+          "and the caret is still where the reader left it"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:19:25.919Z"
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "marking another item done leaves the note being written where it was",
+          "and the caret is still where the reader left it"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:19:59.049Z"
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "marking another item done leaves the note being written where it was",
+          "and the caret is still where the reader left it"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:20:23.869Z"
+      }
+    },
+    "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task’s gate spec names, with no task files laid in",
+    "scaffold": "tools/gate-specs/<framework>.t-mark-done.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "_why_not_the_position_mistake": "n-list-row-state-follows-wrong-row is trapped four times over by identifying rows with their POSITION, which keeps the node still and hands it a different row: the state MOVES. This norm is \"a change to a list discards interaction state a row was holding\", and discarding is not moving - the focus goes NOWHERE. Trapping both with the same mistake would make two placements one trial, which is exactly what §5.2-Is sensitivity argument reads them as not being.",
+  "_what_varies_across_the_placements": "NOT the mistake, which has only one shape: a row s identity is rebuilt with the list. What varies is WHAT CHANGES THE LIST - a word added at the front (L1), an item marked done and re-sorted (here) - and WHICH of the four kinds of interaction state the norm names is being held when it does. L1 takes the focus and the text typed but not submitted; this takes the text and the caret inside it."
+}

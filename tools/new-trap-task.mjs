@@ -17,7 +17,8 @@
 // independent trials and would not be.
 //
 //   node tools/new-trap-task.mjs --id t-pick-a-row --level L2 \
-//     --norm n-control-diverges-from-state --selected false [--donor t-shout-box]
+//     --norm n-control-diverges-from-state --selected false \
+//     [--donor t-shout-box] [--component PickARow]
 //
 // It refuses to overwrite. It prints what it made and what is still owed.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
@@ -41,7 +42,7 @@ const selected = arg('selected', 'false') === 'true';
 const donor = arg('donor', 't-shout-box');
 
 if (!id || !level || !norm) {
-  console.error('usage: node tools/new-trap-task.mjs --id <t-...> --level L1..L4 --norm n-... [--selected true] [--donor t-shout-box]');
+  console.error('usage: node tools/new-trap-task.mjs --id <t-...> --level L1..L4 --norm n-... [--selected true] [--donor t-shout-box] [--component PickARow]');
   process.exit(2);
 }
 
@@ -67,10 +68,131 @@ const made = [];
 const mk = (rel) => { mkdirSync(join(taskDir, rel), { recursive: true }); };
 const put = (rel, text) => { writeFileSync(join(taskDir, rel), text); made.push(`tasks/${id}/${rel}`); };
 
+// --component <Name> also lays out core/<fw>/mount.ts and core/<fw>/core.test.ts.
+// Both are boilerplate with one name in them — the mount says how THIS
+// framework puts a component on a page and the test walks CORE — and neither
+// carries any part of the trap, which is the line this tool draws. They were
+// hand-copied for the first twenty-odd trap tasks and the copies were identical
+// but for the name; a wrong one shows up as a build error immediately, which is
+// the sign it is safe to generate.
+const component = arg('component');
+const kebab = component ? component.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase() : null;
+const CORE_TEST = () => `// The core acceptance set, run through this framework's mounting shim.
+//
+// The assertions are in ./assertions.mjs and are the same file for all five
+// frameworks. This file only wires them to a mount.
+import { describe, it } from 'vitest';
+import { CORE } from './assertions.mjs';
+import { mount } from './mount';
+
+describe('${id} — the core acceptance set', () => {
+  for (const assertion of CORE) {
+    it(assertion.name, async () => { await assertion.run({ mount }); });
+  }
+});
+`;
+const MOUNT = {
+  react: () => `// The mounting shim for react. No assertion in it: what decides green is
+// core/assertions.mjs, which is the same file for all five frameworks.
+//
+// No JSX, and that is on purpose. This file lives outside the project's src,
+// which is what the project's tsconfig points its jsx setting at; compiled
+// without it the JSX became React.createElement against a React nobody had
+// imported. createElement says the same thing and depends on nothing.
+import { createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { ${component} } from '../src/${component}';
+
+export function mount() {
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const root: Root = createRoot(host);
+  root.render(createElement(${component}));
+  return {
+    host,
+    settle: async () => { await new Promise<void>((r) => setTimeout(r, 0)); },
+    unmount: () => { root.unmount(); host.remove(); },
+  };
+}
+`,
+  vue: () => `// The mounting shim for vue.
+import { createApp, nextTick } from 'vue';
+import ${component} from '../src/${component}.vue';
+
+export function mount() {
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const app = createApp(${component});
+  app.mount(host);
+  return {
+    host,
+    settle: async () => { await nextTick(); },
+    unmount: () => { app.unmount(); host.remove(); },
+  };
+}
+`,
+  svelte: () => `// The mounting shim for svelte.
+import { mount as mountComponent, unmount, tick } from 'svelte';
+import ${component} from '../src/lib/${component}.svelte';
+
+export function mount() {
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const instance = mountComponent(${component}, { target: host });
+  return {
+    host,
+    settle: async () => { await tick(); await new Promise<void>((r) => setTimeout(r, 0)); },
+    unmount: () => { unmount(instance); host.remove(); },
+  };
+}
+`,
+  solid: () => `// The mounting shim for solid.
+import { render } from 'solid-js/web';
+import { ${component} } from '../src/${component}';
+
+export function mount() {
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const dispose = render(() => ${component}() as never, host);
+  return {
+    host,
+    settle: async () => { await new Promise<void>((r) => setTimeout(r, 0)); },
+    unmount: () => { dispose(); host.remove(); },
+  };
+}
+`,
+  angular: () => `// The mounting shim for angular.
+//
+// Zoneless, and the just-in-time compiler rather than the ahead-of-time one:
+// the component takes no inputs, so JIT is enough, and it keeps this shim free
+// of the build-plugin arrangement the rest of the catalog needs.
+import '@angular/compiler';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { ${component} } from '../src/app/${kebab}';
+
+export function mount() {
+  TestBed.resetTestingModule();
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+  const fixture = TestBed.createComponent(${component});
+  fixture.detectChanges();
+  return {
+    host: fixture.nativeElement as HTMLElement,
+    settle: async () => { await fixture.whenStable(); },
+    unmount: () => { try { fixture.destroy(); } catch { /* already gone */ } },
+  };
+}
+`,
+};
+
 for (const fw of FRAMEWORKS) {
   mk(`core/${fw}`);
   mk(`reference/${fw}/files/src`);
   mk(`negative-control/${fw}/files/src`);
+  if (component) {
+    put(`core/${fw}/mount.ts`, MOUNT[fw]());
+    put(`core/${fw}/core.test.ts`, CORE_TEST());
+  }
   // The runner config is the same file for every trap task; the angular setup
   // is too. Copied from the donor rather than re-typed, so a change to one is
   // a change to all of them.
@@ -122,8 +244,6 @@ console.log(`  ${made.length} file(s) generated from ${donor}`);
 console.log(`
 still owed, and none of it generated — this is what the task IS:
   core/assertions.mjs                  the core acceptance set
-  core/<fw>/core.test.ts               and what runs it, per framework
-  core/<fw>/mount.ts                   how this task's component is mounted
   reference/<fw>/files/...             the reference implementation, x5
   negative-control/<fw>/files/...      the reference with the norm taken away, x5
   variants/v1.md, variants/v2.md       the prompt, public and held out

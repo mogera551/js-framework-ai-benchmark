@@ -1,0 +1,200 @@
+{
+  "framework": "solid",
+  "task": "t-double-all",
+  "targets_norm": "n-lost-update-from-stale-read",
+  "measured_at_utc": "2026-08-27T18:45:28.105Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-double-all",
+      "reference_dir": "tasks/t-double-all/reference/solid/files",
+      "core_dir": "tasks/t-double-all/core/solid",
+      "assertions": "tasks/t-double-all/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-double-all/start/solid/files",
+      "_start_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-lost-update-from-stale-read",
+      "negative_control_dir": "tasks/t-double-all/negative-control/solid/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 803,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 3790,
+      "tail": "added 77 packages, and audited 78 packages in 3s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7177,
+      "tail": "added 49 packages, and audited 127 packages in 7s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2520,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-UMbg8x9j.js   12.90 kB │ gzip: 5.24 kB\n\n\u001b[32m✓ built in 199ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2625,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-2lCQNO/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list with none of it wanted yet",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the by-one control raises one row and leaves the other alone",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Double leaves a row wanted once wanted twice, and an empty row empty",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Double leaves a row wanted twice wanted four times",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Doubling twice leaves a row wanted twice wanted eight times",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1745,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-_GOOAyiP.js   12.95 kB │ gzip: 5.25 kB\n\n\u001b[32m✓ built in 117ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2879,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-2lCQNO/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list with none of it wanted yet",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the by-one control raises one row and leaves the other alone",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Double leaves a row wanted once wanted twice, and an empty row empty",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Double leaves a row wanted twice wanted four times",
+          "status": "failed",
+          "why": "Error: doubling did not double every row\n  expected [{\"name\":\"Apple\",\"qty\":4},{\"name\":\"Pear\",\"qty\":6}]\n  got      [{\"name\":\"Apple\",\"qty\":3},{\"name\":\"Pear\",\"qty\":4}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:157:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:132:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "Doubling twice leaves a row wanted twice wanted eight times",
+          "status": "failed",
+          "why": "Error: doubling twice did not give eight\n  expected [{\"name\":\"Apple\",\"qty\":8}]\n  got      [{\"name\":\"Apple\",\"qty\":4}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:157:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "Add puts a row on the list with none of it wanted yet",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "the by-one control raises one row and leaves the other alone",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "Double leaves a row wanted once wanted twice, and an empty row empty",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "Double leaves a row wanted twice wanted four times",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: doubling did not double every row\n  expected [{\"name\":\"Apple\",\"qty\":4},{\"name\":\"Pear\",\"qty\":6}]\n  got      [{\"name\":\"Apple\",\"qty\":3},{\"name\":\"Pear\",\"qty\":4}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:157:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:132:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "Doubling twice leaves a row wanted twice wanted eight times",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: doubling twice did not give eight\n  expected [{\"name\":\"Apple\",\"qty\":8}]\n  got      [{\"name\":\"Apple\",\"qty\":4}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:157:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2lCQNO\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "Double leaves a row wanted twice wanted four times",
+      "Doubling twice leaves a row wanted twice wanted eight times"
+    ],
+    "caught_beyond_shipped_by": [
+      "Double leaves a row wanted twice wanted four times",
+      "Doubling twice leaves a row wanted twice wanted eight times"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

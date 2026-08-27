@@ -1,0 +1,30 @@
+{
+  "framework": "svelte",
+  "project_dir": "app",
+  "version_from": "svelte",
+  "getting_started": "the sv CLI, the path svelte.dev documents",
+  "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-double-all",
+    "reference_dir": "tasks/t-double-all/reference/svelte/files",
+    "core_dir": "tasks/t-double-all/core/svelte",
+    "assertions": "tasks/t-double-all/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+    "start_dir": "tasks/t-double-all/start/svelte/files",
+    "_start_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+  "trap": {
+    "targets_norm": "n-lost-update-from-stale-read",
+    "negative_control_dir": "tasks/t-double-all/negative-control/svelte/files",
+    "shipped_assertions": [
+      0,
+      1,
+      2
+    ],
+    "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+  }
+}

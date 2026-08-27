@@ -16,4 +16,8 @@ export const STEPS: Record<string, number[]> = {
   '12': [0, 0],
   '13': [0, 0],
   '14': [0, 0],
+  // The surplus §5.2-I s repair route promotes from: a channel message and a
+  // DOM observer, both of which land one pass after the first half.
+  '15': [0, 0],
+  '16': [0, 0],
 };

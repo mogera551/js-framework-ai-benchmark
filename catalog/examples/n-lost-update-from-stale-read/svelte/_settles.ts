@@ -73,4 +73,14 @@ export const SETTLES: Record<string, (sleep: Sleep, tick: Tick) => Promise<void>
     await tick();
     void sleep;
   },
+  // The surplus §5.2-I s repair route promotes from. Both land on a microtask
+  // or sooner, so a tick is all either needs.
+  '15': async (sleep, tick) => {
+    await tick();
+    void sleep;
+  },
+  '16': async (sleep, tick) => {
+    await tick();
+    void sleep;
+  },
 };

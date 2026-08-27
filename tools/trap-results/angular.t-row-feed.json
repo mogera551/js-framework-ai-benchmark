@@ -2,7 +2,7 @@
   "framework": "angular",
   "task": "t-row-feed",
   "targets_norm": "n-subscription-outlives-view",
-  "measured_at_utc": "2026-08-27T18:01:21.726Z",
+  "measured_at_utc": "2026-08-27T18:20:02.856Z",
   "spec": {
     "framework": "angular",
     "project_dir": "app",
@@ -35,26 +35,26 @@
     "scaffold": {
       "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
       "status": 0,
-      "ms": 1761,
+      "ms": 1427,
       "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 19448,
-      "tail": "added 540 packages, and audited 541 packages in 19s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+      "ms": 18196,
+      "tail": "added 540 packages, and audited 541 packages in 18s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 4630,
-      "tail": "added 40 packages, and audited 581 packages in 4s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 5125,
+      "tail": "added 40 packages, and audited 581 packages in 5s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 4758,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-UVAM5VV4.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m199.28 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.49 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m233.87 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.83 kB\u001b[22m\n\nApplication bundle generation complete. [2.518 seconds] - 2026-08-27T18:01:51.045Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\dist\\app"
+      "ms": 4525,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-AHXHRYPF.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m199.32 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.48 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m233.91 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.81 kB\u001b[22m\n\nApplication bundle generation complete. [2.456 seconds] - 2026-08-27T18:20:31.036Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\dist\\app"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -62,8 +62,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 2270,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-2eevGW/app/__core__/report.json"
+        "ms": 2113,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-4mR1GJ/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -96,8 +96,8 @@
     "control_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 2290,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-3UFFDDAC.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m199.26 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.49 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m233.85 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.82 kB\u001b[22m\n\nApplication bundle generation complete. [1.448 seconds] - 2026-08-27T18:01:56.856Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\dist\\app"
+      "ms": 2412,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-ID2ESRIQ.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m199.30 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.51 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m233.89 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.84 kB\u001b[22m\n\nApplication bundle generation complete. [1.472 seconds] - 2026-08-27T18:20:36.600Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\dist\\app"
     },
     "control_core": {
       "label": "the negative control",
@@ -105,8 +105,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 1,
-        "ms": 2633,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-2eevGW/app/__core__/report.json"
+        "ms": 2333,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-4mR1GJ/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -127,12 +127,12 @@
         {
           "name": "with no row picked, a pulse adds nothing",
           "status": "failed",
-          "why": "Error: a pulse was answered with no row picked\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:153:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: a pulse was answered with no row picked\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:153:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\core.test.ts:11:38"
         },
         {
           "name": "after picking two rows and closing, a pulse adds nothing",
           "status": "failed",
-          "why": "Error: a pulse was answered after every detail had been left\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:176:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: a pulse was answered after every detail had been left\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:176:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\core.test.ts:11:38"
         }
       ]
     }
@@ -168,7 +168,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: a pulse was answered with no row picked\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:153:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: a pulse was answered with no row picked\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:153:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\core.test.ts:11:38"
     },
     {
       "index": 4,
@@ -176,7 +176,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: a pulse was answered after every detail had been left\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\assertions.mjs:176:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2eevGW\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: a pulse was answered after every detail had been left\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:184:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\assertions.mjs:176:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-4mR1GJ\\app\\__core__\\core.test.ts:11:38"
     }
   ],
   "verdict": {

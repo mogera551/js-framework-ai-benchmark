@@ -89,7 +89,7 @@
           "after picking two rows and closing, a pulse adds nothing"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:02:28.421Z"
+        "measured_at_utc": "2026-08-27T18:18:32.883Z"
       },
       "vue": {
         "trap_bites": true,
@@ -99,7 +99,7 @@
           "after picking two rows and closing, a pulse adds nothing"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:00:03.621Z"
+        "measured_at_utc": "2026-08-27T18:18:52.684Z"
       },
       "svelte": {
         "trap_bites": true,
@@ -109,7 +109,7 @@
           "after picking two rows and closing, a pulse adds nothing"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:00:30.754Z"
+        "measured_at_utc": "2026-08-27T18:19:14.861Z"
       },
       "solid": {
         "trap_bites": true,
@@ -119,7 +119,7 @@
           "after picking two rows and closing, a pulse adds nothing"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:00:59.412Z"
+        "measured_at_utc": "2026-08-27T18:19:42.527Z"
       },
       "angular": {
         "trap_bites": true,
@@ -129,7 +129,7 @@
           "after picking two rows and closing, a pulse adds nothing"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T18:01:21.726Z"
+        "measured_at_utc": "2026-08-27T18:20:02.856Z"
       }
     },
     "_a_control_that_would_not_have_bitten": "The first version of this control came from t-row-shortcut: register on pick, unsubscribe on Close. Against a SUBSCRIPTION that control passes assertion 3 - pick, close, pulse - because Close really does undo the one subscription there is. The natural mistake for a subscription is the one t-live-count s control makes, and both held-back assertions bite it. Found by reading the assertions against the control, not by running them.",

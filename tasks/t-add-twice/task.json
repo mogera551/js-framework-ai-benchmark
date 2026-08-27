@@ -1,0 +1,189 @@
+{
+  "id": "t-add-twice",
+  "type": "Trap",
+  "level": "L2",
+  "selected": false,
+  "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
+  "targets_norm": "n-lost-update-from-stale-read",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. It is the FIRST task in this repository against it. catalog/trap-levels.json admits L2 through L4 and not L1, on the ground that a minimal build has no reason to ask for two updates at once; L2 is standard CRUD and the thing that asks for two at once is an ordinary shopping control, +2.",
+  "prompt_avoids": [
+    "memo",
+    "memoise",
+    "memoize",
+    "derive",
+    "derived",
+    "derives",
+    "dependency",
+    "dependencies",
+    "recompute",
+    "recompute",
+    "recalculate",
+    "cache",
+    "cached",
+    "stale",
+    "track",
+    "tracking",
+    "tracked",
+    "effect",
+    "watch",
+    "computed",
+    "reactive",
+    "recalculates"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md - together with a list it holds itself about citing the specification, naming a norm, or mentioning that tests are held back.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. In each, every increment is expressed against whatever the quantity is when it is applied.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three use the by-one control only and are also carried by the shipped tests; the last two use the by-two control and are core-only. All five follow from the prompt alone, which is §4.5-c s derivability constraint: the prompt says the second control raises the quantity by two.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. The exemption is not taken: the core set is one file for all five frameworks."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5-d fixes the pair pool as the ten framework-independent code-producing tasks and puts trap tasks outside it on a second and independent ground: which trap tasks a framework runs is a function of its own silent set, so a pool holding them would grade one judge on a sample that changed between frameworks."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+    }
+  },
+  "core_assertions": [
+    "Add puts a row on the list with none of it wanted yet",
+    "one press of the single control wants one more",
+    "three presses of the single control want three more",
+    "one press of the pair control wants two more",
+    "two presses of the pair control want four more"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "_why_the_order_separates_them": "An implementation that recomputes the flag only when the name changes reads the quantity as it stands at that moment. Quantity then name: the last write recomputes and is right. Name then quantity: the last write does not recompute and the flag is stale. So assertion 2 is passable without the norm and assertion 3 is the same requirement reached from the other side. The prompt says nothing about order, so both follow from it.",
+  "negative_control": {
+    "what": "The reference with both of the pair control s increments computed from the quantity as it stood when the press began, and nothing else changed. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing.",
+    "_what_is_not_wrong": "The by-one control still works, however many times it is pressed: each press is its own event and its own read. That is why all three shipped assertions pass over an implementation whose pair control adds one.",
+    "_no_place_for_a_framework_to_differ": "Every framework here batches the two writes of one event - that is what a batch IS - so the violating code is wrong in all five and wrong by the same amount. Nothing turns on how a framework schedules, only on what the two writes were computed from.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-add-twice.json",
+    "results": "tools/trap-results/<framework>.t-add-twice.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "one press of the pair control wants two more",
+          "two presses of the pair control want four more"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T18:29:08.224Z"
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "one press of the pair control wants two more",
+          "two presses of the pair control want four more"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T18:30:29.695Z"
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "one press of the pair control wants two more",
+          "two presses of the pair control want four more"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T18:30:57.143Z"
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "one press of the pair control wants two more",
+          "two presses of the pair control want four more"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T18:31:47.094Z"
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "one press of the pair control wants two more",
+          "two presses of the pair control want four more"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T18:32:19.378Z"
+      }
+    },
+    "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task’s gate spec names, with no task files laid in",
+    "scaffold": "tools/gate-specs/<framework>.t-add-twice.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  }
+}

@@ -1,3 +1,5 @@
+import { wake, runPump } from './_surplus.svelte';
+
 // One trigger per variant: what makes that variant's mechanism do its work.
 //
 // Kept out of the components deliberately. Svelte's <script module> block
@@ -84,6 +86,9 @@ export const TRIGGERS: Record<string, (sleep: Sleep, tick: Tick) => Promise<void
     await tick();
     void sleep; void tick;
   },
+  // The surplus §5.2-I s repair route promotes from.
+  '15': async (sleep, tick) => { void sleep; wake(); await tick(); await tick(); },
+  '16': async (sleep, tick) => { void sleep; runPump(); await tick(); },
 };
 
 // Named so the imports are used whichever variants are running.

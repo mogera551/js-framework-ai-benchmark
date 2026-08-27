@@ -137,7 +137,41 @@ const MEMBERS = [
   { name: 'hint-ladder parameters', section: '§2.3', state: () => ['absent', 'no artifact here'] },
   { name: 'the calibration registry', section: '§6.4', state: () => ['absent', 'the registry lives in the specification; no separate frozen artifact here'] },
   { name: 'the common core norm catalog and the FW × norm status matrix', section: '§5.2-I', state: () => [has('catalog/admission.json') && has('catalog/classification.json') ? 'held' : 'absent', 'catalog/admission.json + catalog/classification.json'] },
-  { name: 'the violation examples at each layer — the N_ex and the authored surplus beside them', section: '§5.2-I, §12', state: () => ['partial', 'the N_ex are held for every scored pair; the authored surplus is empty (0 of 60 pairs)'] },
+  // This row asserted its own state as a literal string for as long as it has
+  // existed, so it went on reporting an empty surplus after sixty pairs had one.
+  // §145 found the same shape in the Comprehension row and this is the worse
+  // version of it: that row read the wrong paths, this one read nothing at all.
+  {
+    name: 'the violation examples at each layer — the N_ex and the authored surplus beside them',
+    section: '§5.2-I, §12',
+    state: () => {
+      const cls = readJson('catalog/classification.json');
+      const nEx = cls?.n_ex?.value ?? cls?.n_ex ?? null;
+      const wanted = cls?.example_surplus?.n_surplus ?? null;
+      if (typeof nEx !== 'number' || typeof wanted !== 'number') {
+        return ['absent', 'catalog/classification.json does not register n_ex and n_surplus'];
+      }
+      const scored = new Set((cls?.measured ?? []).map((m) => m.norm_id));
+      let pairs = 0, withSurplus = 0, examples = 0, short = 0;
+      for (const norm of dirs('catalog/examples').filter((d) => d.startsWith('n-'))) {
+        if (scored.size && !scored.has(norm)) continue;
+        for (const fw of dirs(`catalog/examples/${norm}`)) {
+          const here = join(ROOT, 'catalog/examples', norm, fw);
+          const files = readdirSync(here).filter((f) => f.startsWith('violation-')).sort();
+          if (!files.length) continue;
+          pairs++;
+          const surplus = Math.max(0, files.length - nEx);
+          examples += surplus;
+          if (surplus >= wanted) withSurplus++; else short++;
+        }
+      }
+      const state = pairs === 0 ? 'absent' : withSurplus === pairs ? 'held' : withSurplus === 0 ? 'absent' : 'partial';
+      return [state,
+        `the N_ex are held for every scored pair; the authored surplus is ${examples} example(s) across ` +
+        `${withSurplus} / ${pairs} pair(s) at the registered n_surplus of ${wanted}` +
+        (short ? `, ${short} short of it` : '')];
+    },
+  },
   { name: 'the published order the sample is drawn from', section: '§5.2-I', state: () => { const c = readJson('catalog/classification.json'); return [c?.example_order?.rule ? 'held' : 'absent', c?.example_order?.rule ?? 'not published']; } },
   { name: 'the FW version the catalog was classified against', section: '§5.2-I, §9-4', state: () => { const c = readJson('catalog/classification.json'); const n = (c?.measured ?? []).filter((p) => p.framework_version).length; return [n > 0 ? 'held' : 'absent', `${n} measured pair(s) carry framework_version`]; } },
 ];

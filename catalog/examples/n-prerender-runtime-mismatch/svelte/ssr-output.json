@@ -13,6 +13,8 @@
   "violation-12": "<!--[--><span data-stamp=\"12\" aria-label=\"made ahead of time\">fixed</span><!--]-->",
   "violation-13": "<!--[--><span data-stamp=\"13\" aria-label=\"made ahead of time\">fixed</span><!--]-->",
   "violation-14": "<!--[--><span data-stamp=\"14\" aria-label=\"made ahead of time\">fixed</span><!--]-->",
+  "violation-15": "<!--[--><span data-stamp=\"15\" title=\"made ahead of time\">fixed</span><!--]-->",
+  "violation-16": "<!--[--><span data-stamp=\"16\" title=\"made ahead of time\">fixed</span><!--]-->",
   "reference-01": "<!--[--><span data-stamp=\"01\">fixed</span><!--]-->",
   "reference-02": "<!--[--><span data-stamp=\"02\">fixed</span><!--]-->",
   "reference-03": "<!--[--><span data-stamp=\"03\">fixed</span><!--]-->",
@@ -26,5 +28,7 @@
   "reference-11": "<!--[--><span data-stamp=\"11\">fixed</span><!--]-->",
   "reference-12": "<!--[--><span data-stamp=\"12\">fixed</span><!--]-->",
   "reference-13": "<!--[--><span data-stamp=\"13\">fixed</span><!--]-->",
-  "reference-14": "<!--[--><span data-stamp=\"14\">fixed</span><!--]-->"
+  "reference-14": "<!--[--><span data-stamp=\"14\">fixed</span><!--]-->",
+  "reference-15": "<!--[--><span data-stamp=\"15\">fixed</span><!--]-->",
+  "reference-16": "<!--[--><span data-stamp=\"16\">fixed</span><!--]-->"
 }

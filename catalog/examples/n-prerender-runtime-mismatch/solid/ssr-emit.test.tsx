@@ -24,13 +24,18 @@ const violations = import.meta.glob<Mod>('./violation-*.tsx', { eager: true });
 const references = import.meta.glob<Mod>('./reference-*.tsx', { eager: true });
 
 describe('n-prerender-runtime-mismatch (solid): emit the ahead-of-time output', () => {
-  it('renders all twenty-eight and writes them out', () => {
+  it('renders every authored example and writes them out', () => {
     const out: Record<string, string> = {};
     for (const [file, mod] of [...Object.entries(violations), ...Object.entries(references)]) {
       const key = file.replace('./', '').replace('.tsx', '');
       out[key] = renderToString(() => mod.Stamp({ readEnv: ahead }));
     }
     writeFileSync(join(here, 'ssr-output.json'), JSON.stringify(out, null, 2) + '\n');
-    expect(Object.keys(out)).toHaveLength(28);
+    // §5.2-I: the count is whatever is AUTHORED - the conformance sample plus
+    // the surplus its repair route promotes from - and not 2 x N_ex. A literal
+    // here would make the surplus unemittable, and the behavior test would then
+    // read a page that was never prerendered.
+    expect(Object.keys(out)).toHaveLength(
+      Object.keys(violations).length + Object.keys(references).length);
   });
 });

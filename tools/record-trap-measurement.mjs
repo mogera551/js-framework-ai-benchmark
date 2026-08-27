@@ -48,6 +48,18 @@ for (const fw of FRAMEWORKS) {
     reference_failed: v.reference_failed ?? [],
     measured_at_utc: r.measured_at_utc ?? null,
   };
+  // An L4 task hands over a starting tree, and §4.1 makes it part of the task:
+  // it has to build, and it has to fall short of the core set, or the
+  // requirement being added is one the tree already meets. measure-trap.mjs
+  // reports both whenever the gate spec names a start_dir. They are carried
+  // here for the same reason as everything else in this block — a manifest that
+  // says a starting tree was measured, beside no measurement, is the shape this
+  // repository keeps finding.
+  if (v.start_builds !== undefined) {
+    measured[fw].start_builds = v.start_builds === true;
+    measured[fw].start_falls_short = v.start_falls_short === true;
+    measured[fw].start_failed = v.start_failed ?? [];
+  }
 }
 
 if (missing.length) {
@@ -75,3 +87,14 @@ const disagree = FRAMEWORKS.filter(
 console.log(disagree.length
   ? `  frameworks that did not catch all of them: ${disagree.join(', ')}`
   : '  all five frameworks agree, assertion by assertion');
+
+const withStart = FRAMEWORKS.filter((f) => measured[f].start_builds !== undefined);
+if (withStart.length) {
+  const builds = withStart.filter((f) => measured[f].start_builds).length;
+  const short = withStart.filter((f) => measured[f].start_falls_short).length;
+  console.log(`  the starting tree: start_builds ${builds}/${withStart.length}, start_falls_short ${short}/${withStart.length}`);
+  if (withStart.length !== FRAMEWORKS.length) {
+    console.log(`  NOT measured on: ${FRAMEWORKS.filter((f) => measured[f].start_builds === undefined).join(', ')}`
+      + ' — their gate specs name no trap.start_dir, so the branch did not run');
+  }
+}

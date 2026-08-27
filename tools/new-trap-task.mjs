@@ -100,6 +100,16 @@ for (const fw of FRAMEWORKS) {
     shipped_assertions: [0, 1, 2],
     _note: spec.trap._note,
   };
+  // §4.1's L4 is "adding requirements to an existing codebase", so the tree the
+  // agent starts from is part of the task. measure-trap.mjs builds it and runs
+  // the core set on it when trap.start_dir is set — but this generator had
+  // never written trap.start_dir, so every L4 task laid out by it inherited a
+  // gate spec that skipped the check, and its "it builds, and it fails the core
+  // acceptance set" was a sentence in a header with nothing behind it. Five of
+  // the six L4 tasks were in that state when it was found; only
+  // t-remove-while-loading, whose gate spec was written by hand before this
+  // tool existed, had ever run the branch.
+  if (level === 'L4') spec.trap.start_dir = `tasks/${id}/start/${fw}/files`;
   const out = join(ROOT, 'tools/gate-specs', `${fw}.${id}.json`);
   writeFileSync(out, JSON.stringify(spec, null, 2) + LF);
   made.push(`tools/gate-specs/${fw}.${id}.json`);

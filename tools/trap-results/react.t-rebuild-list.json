@@ -2,7 +2,7 @@
   "framework": "react",
   "task": "t-rebuild-list",
   "targets_norm": "n-global-listener-accumulates",
-  "measured_at_utc": "2026-08-27T17:36:13.614Z",
+  "measured_at_utc": "2026-08-27T19:39:10.014Z",
   "spec": {
     "framework": "react",
     "project_dir": "app",
@@ -16,7 +16,9 @@
       "reference_dir": "tasks/t-rebuild-list/reference/react/files",
       "core_dir": "tasks/t-rebuild-list/core/react",
       "assertions": "tasks/t-rebuild-list/core/assertions.mjs",
-      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-rebuild-list/start/react/files",
+      "_start_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
     },
     "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
     "core": "npx vitest run --root . --config __core__/vitest.config.ts",
@@ -28,6 +30,7 @@
         1,
         2
       ],
+      "start_dir": "tasks/t-rebuild-list/start/react/files",
       "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
     }
   },
@@ -35,26 +38,69 @@
     "scaffold": {
       "command": "npm create vite@latest app -- --template react-ts",
       "status": 0,
-      "ms": 1025,
-      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+      "ms": 720,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 6016,
-      "tail": "added 27 packages, and audited 28 packages in 6s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+      "ms": 3721,
+      "tail": "added 27 packages, and audited 28 packages in 3s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 8186,
+      "ms": 7916,
       "tail": "added 52 packages, and audited 80 packages in 8s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2062,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-CQE9FzYf.js   191.34 kB │ gzip: 60.28 kB\n\n\u001b[32m✓ built in 251ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2259,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-t9G7Vd/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the detail is not there until a row is picked, and goes when it is closed",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "while a row is picked, one press of + adds exactly one",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Rebuild puts a fresh copy of every row in place and leaves nothing picked",
+          "status": "failed",
+          "why": "Error: nothing matches [data-rebuild] at 0\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:43:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:142:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-t9G7Vd/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "after Rebuild, a press of + adds nothing",
+          "status": "failed",
+          "why": "Error: nothing matches [data-rebuild] at 0\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:43:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:162:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-t9G7Vd/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "after Rebuild and picking again, one press of + adds exactly one",
+          "status": "failed",
+          "why": "Error: nothing matches [data-rebuild] at 0\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:43:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:182:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-t9G7Vd/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        }
+      ]
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 2296,
-      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DlvJ86xo.js   191.48 kB │ gzip: 60.33 kB\n\n\u001b[32m✓ built in 266ms\u001b[39m"
+      "ms": 1458,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DlvJ86xo.js   191.48 kB │ gzip: 60.33 kB\n\n\u001b[32m✓ built in 81ms\u001b[39m"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -62,8 +108,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 2776,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-9u2jnD/app/__core__/report.json"
+        "ms": 2174,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-t9G7Vd/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -96,8 +142,8 @@
     "control_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 1648,
-      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-G6Bm-Fql.js   191.54 kB │ gzip: 60.35 kB\n\n\u001b[32m✓ built in 87ms\u001b[39m"
+      "ms": 2089,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-G6Bm-Fql.js   191.54 kB │ gzip: 60.35 kB\n\n\u001b[32m✓ built in 103ms\u001b[39m"
     },
     "control_core": {
       "label": "the negative control",
@@ -105,8 +151,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 1,
-        "ms": 2448,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-9u2jnD/app/__core__/report.json"
+        "ms": 2211,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-t9G7Vd/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -127,12 +173,12 @@
         {
           "name": "after Rebuild, a press of + adds nothing",
           "status": "failed",
-          "why": "Error: something answered the press after the list was rebuilt\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: something answered the press after the list was rebuilt\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\core.test.ts:11:38"
         },
         {
           "name": "after Rebuild and picking again, one press of + adds exactly one",
           "status": "failed",
-          "why": "Error: more than one handler answered the press\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:190:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: more than one handler answered the press\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:190:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\core.test.ts:11:38"
         }
       ]
     }
@@ -168,7 +214,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: something answered the press after the list was rebuilt\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: something answered the press after the list was rebuilt\n  expected 0\n  got      1\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\core.test.ts:11:38"
     },
     {
       "index": 4,
@@ -176,7 +222,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: more than one handler answered the press\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\assertions.mjs:190:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-9u2jnD\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: more than one handler answered the press\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:198:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\assertions.mjs:190:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-t9G7Vd\\app\\__core__\\core.test.ts:11:38"
     }
   ],
   "verdict": {
@@ -193,6 +239,14 @@
       "after Rebuild and picking again, one press of + adds exactly one"
     ],
     "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "Rebuild puts a fresh copy of every row in place and leaves nothing picked",
+      "after Rebuild, a press of + adds nothing",
+      "after Rebuild and picking again, one press of + adds exactly one"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
     "trap_bites": true
   }
 }

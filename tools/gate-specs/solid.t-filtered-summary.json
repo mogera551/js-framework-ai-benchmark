@@ -25,6 +25,7 @@
       1,
       2
     ],
+    "start_dir": "tasks/t-filtered-summary/start/solid/files",
     "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
   }
 }

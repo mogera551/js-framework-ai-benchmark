@@ -2,7 +2,7 @@
   "framework": "solid",
   "task": "t-prefix-all",
   "targets_norm": "n-control-diverges-from-state",
-  "measured_at_utc": "2026-08-27T16:54:42.945Z",
+  "measured_at_utc": "2026-08-27T19:37:59.826Z",
   "spec": {
     "framework": "solid",
     "project_dir": "app",
@@ -30,6 +30,7 @@
         1,
         2
       ],
+      "start_dir": "tasks/t-prefix-all/start/solid/files",
       "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
     }
   },
@@ -37,26 +38,69 @@
     "scaffold": {
       "command": "npm create vite@latest app -- --template solid-ts",
       "status": 0,
-      "ms": 909,
-      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+      "ms": 780,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 3465,
+      "ms": 3411,
       "tail": "added 77 packages, and audited 78 packages in 3s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 7221,
-      "tail": "added 49 packages, and audited 127 packages in 7s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 6006,
+      "tail": "added 49 packages, and audited 127 packages in 6s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2335,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-DQvQZ6Oz.js   13.06 kB │ gzip: 5.31 kB\n\n\u001b[32m✓ built in 221ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3084,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-1Wv9zf/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list with the name it was given",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the count follows how many characters the picked row is called",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Prefix puts New in front of every row on the list",
+          "status": "failed",
+          "why": "Error: nothing matches [data-prefix] at 0\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:60:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:143:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-1Wv9zf/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "after Prefix the editor shows the picked row under its new name",
+          "status": "failed",
+          "why": "Error: nothing matches [data-prefix] at 0\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:60:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:164:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-1Wv9zf/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "picking a second row shows that row in the editor",
+          "status": "passed",
+          "why": null
+        }
+      ]
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 2368,
-      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BkF8UwLo.js   13.21 kB │ gzip: 5.36 kB\n\n\u001b[32m✓ built in 230ms\u001b[39m"
+      "ms": 1933,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BkF8UwLo.js   13.21 kB │ gzip: 5.36 kB\n\n\u001b[32m✓ built in 120ms\u001b[39m"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -64,8 +108,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 2795,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-889iHD/app/__core__/report.json"
+        "ms": 3123,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-1Wv9zf/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -98,8 +142,8 @@
     "control_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 1659,
-      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BtuJD7Du.js   13.19 kB │ gzip: 5.36 kB\n\n\u001b[32m✓ built in 115ms\u001b[39m"
+      "ms": 2252,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BtuJD7Du.js   13.19 kB │ gzip: 5.36 kB\n\n\u001b[32m✓ built in 232ms\u001b[39m"
     },
     "control_core": {
       "label": "the negative control",
@@ -107,8 +151,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 1,
-        "ms": 2626,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-889iHD/app/__core__/report.json"
+        "ms": 2836,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-1Wv9zf/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -129,12 +173,12 @@
         {
           "name": "after Prefix the editor shows the picked row under its new name",
           "status": "failed",
-          "why": "Error: the editor is still showing the name the row had before the change\n  expected \"New Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: the editor is still showing the name the row had before the change\n  expected \"New Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\core.test.ts:11:38"
         },
         {
           "name": "picking a second row shows that row in the editor",
           "status": "failed",
-          "why": "Error: the editor is not showing the row that was picked\n  expected \"Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: the editor is not showing the row that was picked\n  expected \"Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\core.test.ts:11:38"
         }
       ]
     }
@@ -170,7 +214,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: the editor is still showing the name the row had before the change\n  expected \"New Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: the editor is still showing the name the row had before the change\n  expected \"New Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\core.test.ts:11:38"
     },
     {
       "index": 4,
@@ -178,7 +222,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: the editor is not showing the row that was picked\n  expected \"Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-889iHD\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: the editor is not showing the row that was picked\n  expected \"Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-1Wv9zf\\app\\__core__\\core.test.ts:11:38"
     }
   ],
   "verdict": {
@@ -195,6 +239,13 @@
       "picking a second row shows that row in the editor"
     ],
     "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "Prefix puts New in front of every row on the list",
+      "after Prefix the editor shows the picked row under its new name"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
     "trap_bites": true
   }
 }

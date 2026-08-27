@@ -25,6 +25,7 @@
       1,
       2
     ],
+    "start_dir": "tasks/t-unwatch-all/start/angular/files",
     "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
   }
 }

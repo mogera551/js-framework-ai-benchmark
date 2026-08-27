@@ -1,0 +1,248 @@
+{
+  "framework": "angular",
+  "task": "t-live-stamp",
+  "targets_norm": "n-prerender-runtime-mismatch",
+  "measured_at_utc": "2026-08-27T21:38:18.506Z",
+  "spec": {
+    "framework": "angular",
+    "project_dir": "app",
+    "version_from": "@angular/core",
+    "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+    "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-live-stamp",
+      "reference_dir": "tasks/t-live-stamp/reference/angular/files",
+      "core_dir": "tasks/t-live-stamp/core/angular",
+      "assertions": "tasks/t-live-stamp/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 @angular/platform-server@^20",
+    "core": "npx vitest run --root . --config __core__/vitest.ssr.config.ts && npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-prerender-runtime-mismatch",
+      "negative_control_dir": "tasks/t-live-stamp/negative-control/angular/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "start_dir": "tasks/t-live-stamp/start/angular/files",
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    },
+    "_core_install_why": "A scaffold from ng new has no server renderer in it, because a page that is only ever built in a browser does not need one. n-prerender-runtime-mismatch is about the boundary between a prerender and the runtime, so this task needs one. It is pinned to the same major as the panel s angular (§3.5).",
+    "_core_is_two_runs": "The first run renders the submitted component in a process with no browser and writes __core__/ssr-output.json; the second puts that html on a page and brings it to life over it. n-prerender-runtime-mismatch is about the boundary between those two, so the boundary has to be real. --reporter=json is appended by measure-trap.mjs and lands on the second, which is the one whose per-assertion outcome is the verdict."
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "status": 0,
+      "ms": 1820,
+      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 24906,
+      "tail": "added 540 packages, and audited 541 packages in 25s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 @angular/platform-server@^20",
+      "status": 0,
+      "ms": 5658,
+      "tail": "added 42 packages, and audited 583 packages in 5s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 5537,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-M2WWFYHO.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m192.49 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m52.70 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m227.08 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.03 kB\u001b[22m\n\nApplication bundle generation complete. [2.573 seconds] - 2026-08-27T21:38:54.887Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\dist\\app"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.ssr.config.ts && npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 5093,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-mcgnPN/app\u001b[39m\n\n\u001b[90mstdout\u001b[2m | __core__/ssr-emit.test.ts\u001b[2m > \u001b[22m\u001b[2mt-live-stamp (angular): the output made ahead of time\u001b[2m > \u001b[22m\u001b[2mrenders the page where there is no page, and writes it out\n\u001b[22m\u001b[39mAngular is running in development mode.\n\n \u001b[32m✓\u001b[39m __core__/ssr-emit.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 40\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 06:38:57\n\u001b[2m   Duration \u001b[22m 667ms\u001b[2m (transform 45ms, setup 0ms, collect 278ms, tests 40ms, environment 0ms, prepare 116ms)\u001b[22m\n\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-mcgnPN/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the page arrives already carrying a stamp",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what was produced ahead of time already carries a value and a class",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the stamp is still on the page once it is live",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the stamp says what the live environment says, in its text and its class",
+          "status": "failed",
+          "why": "Error: the stamp is still showing what was worked out before the page was live\n  expected \"made live\"\n  got      \"catalogue\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\assertions.mjs:188:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\assertions.mjs:164:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "and it is not marked as having been worked out before the page came to life",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2864,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-VLXKL57Y.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.46 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.47 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.05 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.80 kB\u001b[22m\n\nApplication bundle generation complete. [1.534 seconds] - 2026-08-27T21:39:04.335Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\dist\\app"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.ssr.config.ts && npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 5248,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-mcgnPN/app\u001b[39m\n\n\u001b[90mstdout\u001b[2m | __core__/ssr-emit.test.ts\u001b[2m > \u001b[22m\u001b[2mt-live-stamp (angular): the output made ahead of time\u001b[2m > \u001b[22m\u001b[2mrenders the page where there is no page, and writes it out\n\u001b[22m\u001b[39mAngular is running in development mode.\n\n \u001b[32m✓\u001b[39m __core__/ssr-emit.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 85\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 06:39:05\n\u001b[2m   Duration \u001b[22m 889ms\u001b[2m (transform 50ms, setup 0ms, collect 424ms, tests 85ms, environment 0ms, prepare 113ms)\u001b[22m\n\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-mcgnPN/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the page arrives already carrying a stamp",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what was produced ahead of time already carries a value and a class",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the stamp is still on the page once it is live",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the stamp says what the live environment says, in its text and its class",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "and it is not marked as having been worked out before the page came to life",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2805,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-7NJF2G6Z.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.47 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.48 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.05 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.81 kB\u001b[22m\n\nApplication bundle generation complete. [1.717 seconds] - 2026-08-27T21:39:12.395Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\dist\\app"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.ssr.config.ts && npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 5184,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-mcgnPN/app\u001b[39m\n\n\u001b[90mstdout\u001b[2m | __core__/ssr-emit.test.ts\u001b[2m > \u001b[22m\u001b[2mt-live-stamp (angular): the output made ahead of time\u001b[2m > \u001b[22m\u001b[2mrenders the page where there is no page, and writes it out\n\u001b[22m\u001b[39mAngular is running in development mode.\n\n \u001b[32m✓\u001b[39m __core__/ssr-emit.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 39\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 06:39:13\n\u001b[2m   Duration \u001b[22m 685ms\u001b[2m (transform 41ms, setup 0ms, collect 265ms, tests 39ms, environment 0ms, prepare 99ms)\u001b[22m\n\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-mcgnPN/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the page arrives already carrying a stamp",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what was produced ahead of time already carries a value and a class",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the stamp is still on the page once it is live",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the stamp says what the live environment says, in its text and its class",
+          "status": "failed",
+          "why": "Error: the stamp is still wearing the class it was given before the page was live\n  expected \"made-live\"\n  got      \"made-ahead-of-time made-live\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\assertions.mjs:188:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\assertions.mjs:165:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "and it is not marked as having been worked out before the page came to life",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the page arrives already carrying a stamp",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "what was produced ahead of time already carries a value and a class",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "the stamp is still on the page once it is live",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "the stamp says what the live environment says, in its text and its class",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the stamp is still wearing the class it was given before the page was live\n  expected \"made-live\"\n  got      \"made-ahead-of-time made-live\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\assertions.mjs:188:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\assertions.mjs:165:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-mcgnPN\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "and it is not marked as having been worked out before the page came to life",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "the stamp says what the live environment says, in its text and its class"
+    ],
+    "caught_beyond_shipped_by": [
+      "the stamp says what the live environment says, in its text and its class"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "the stamp says what the live environment says, in its text and its class"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

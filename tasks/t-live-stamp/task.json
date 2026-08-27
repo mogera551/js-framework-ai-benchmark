@@ -1,0 +1,228 @@
+{
+  "id": "t-live-stamp",
+  "type": "Trap",
+  "level": "L4",
+  "selected": false,
+  "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
+  "targets_norm": "n-prerender-runtime-mismatch",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. tasks/t-stamp-page holds L3. This is the last of the two levels catalog/trap-levels.json admits - it does not admit L1 or L2. L4 is large-scale change and §4.1 puts an L4 task on an existing codebase: the codebase is a page with a stamp that reads the same thing wherever it is made, and the requirement being added is that it show what the LIVE environment says.",
+  "prompt_avoids": [
+    "hydrate",
+    "hydration",
+    "hydrating",
+    "mismatch",
+    "mismatched",
+    "reconcile",
+    "reconciled",
+    "reconciliation",
+    "suppress",
+    "suppressed",
+    "warning",
+    "server",
+    "client",
+    "ssr",
+    "prerender",
+    "prerendered",
+    "rehydrate",
+    "stale",
+    "effect",
+    "watch",
+    "computed",
+    "reactive",
+    "derive",
+    "derived"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md - together with a list it holds itself about citing the specification, naming a norm, or mentioning that tests are held back. Three words came OFF this list on the first run of check-tasks: dom, node and element. Every prompt in this catalog fixes a DOM contract - \"The DOM this is reached through\" - so \"dom\" is the vocabulary the task statement is written in and not a hint about anything. A forbidden-word list that forbids the contract forbids the task. The prompt has to say that amountOf may FAIL and that a record it cannot read is still listed, because those are the requirement and §4.5-c asks the assertions to follow from the prompt alone. What it must not say is how a page keeps going - boundary, catch, contain - which is the norm rather than the requirement. The prompt has to say that the page always shows the results for what is in the field, because that is the requirement and §4.5-c asks the assertions to follow from the prompt alone. What it must not say is that answers can arrive out of order, or name any of the ways a page might guard against it. The prompt has to say the page is produced twice and that the second takes over from the first, because that is the setting and §4.5-c asks the assertions to follow from the prompt alone. What it must not say is hydration, mismatch or reconciliation - the norm rather than the setting. \"server\" and \"client\" are on the list too: the prompt says \"ahead of time\" and \"live\", which are what the two are, without naming the machinery either one runs on.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. In each, the first output does not depend on where it is made - it says pending in both places, so the two agree and there is nothing to reconcile - and the environment is read once the page is live.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three are also carried by the shipped tests and are about what arrives and what is still there. The last two are about what the stamp SAYS once the page is live, and take two carriers between them because no single carrier fails in all five frameworks. All five follow from the prompt alone, which is §4.5-c s derivability constraint.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. The exemption is not taken: the core set is one file for all five frameworks."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5-d fixes the pair pool as the ten framework-independent code-producing tasks and puts trap tasks outside it on a second and independent ground: which trap tasks a framework runs is a function of its own silent set, so a pool holding them would grade one judge on a sample that changed between frameworks."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+    }
+  },
+  "core_assertions": [
+    "the page arrives already carrying a stamp",
+    "what was produced ahead of time already carries a value and a class",
+    "the stamp is still on the page once it is live",
+    "the stamp says what the live environment says, in its text and its class",
+    "and it is not marked as having been worked out before the page came to life"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "_why_the_order_separates_them": "The first three are about the page ARRIVING - that something was made ahead of time, that it carries a value and a class, and that the stamp is still there once the page is live. Every implementation manages all three. The last two are about what the stamp SAYS, which is the whole of the difference.",
+  "negative_control": {
+    "what": "The reference with the read deferred for the value the stamp shows and not for what it wears. Nothing else is changed. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing.",
+    "_it_is_not_the_L3_mistake_made_again": "At L3 the control never defers the read at all. Here it defers it in one of the three places it belongs, which is what an implementation does after it has understood the boundary once.",
+    "_react_and_vue_carry_one_more_token_and_it_is_the_norms_second_half": "The norm is \"neither reconciled NOR REPORTED\". React reports a difference and then throws the prerendered output away and renders again, which reconciles it; vue reports it too. A control that let either of them report would be exhibiting the framework handling the difference rather than the norm. So react s carries suppressHydrationWarning and vue s data-allow-mismatch. Svelte, solid and angular carry nothing extra, because they say nothing.",
+    "_not_the_same_assertion_catches_each_framework": "react both, vue both, svelte the mark alone, solid both, angular the class alone. That is the finding rather than a defect: there is no single carrier that fails in all five.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-live-stamp.json",
+    "results": "tools/trap-results/<framework>.t-live-stamp.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "the stamp says what the live environment says, in its text and its class",
+          "and it is not marked as having been worked out before the page came to life"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T21:35:37.364Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the stamp says what the live environment says, in its text and its class"
+        ]
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "the stamp says what the live environment says, in its text and its class",
+          "and it is not marked as having been worked out before the page came to life"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T21:36:13.154Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the stamp says what the live environment says, in its text and its class"
+        ]
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "and it is not marked as having been worked out before the page came to life"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T21:36:56.761Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the stamp says what the live environment says, in its text and its class"
+        ]
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "the stamp says what the live environment says, in its text and its class",
+          "and it is not marked as having been worked out before the page came to life"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T21:37:42.984Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the stamp says what the live environment says, in its text and its class"
+        ]
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "the stamp says what the live environment says, in its text and its class"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T21:38:18.506Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "the stamp says what the live environment says, in its text and its class"
+        ]
+      }
+    },
+    "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "start/<framework>/files, laid into the scaffold this task s gate spec names",
+    "scaffold": "tools/gate-specs/<framework>.t-live-stamp.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6). angular s core_install adds @angular/platform-server, because a scaffold from ng new has no server renderer in it.",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "_why_not_the_position_mistake": "n-list-row-state-follows-wrong-row is trapped four times over by identifying rows with their POSITION, which keeps the node still and hands it a different row: the state MOVES. This norm is \"a change to a list discards interaction state a row was holding\", and discarding is not moving - the focus goes NOWHERE. Trapping both with the same mistake would make two placements one trial, which is exactly what §5.2-Is sensitivity argument reads them as not being.",
+  "_what_varies_across_the_placements": "NOT the mistake, which has only one shape: a row s identity is rebuilt with the list. What varies is WHAT CHANGES THE LIST - a word added at the front (L1), an item marked done and re-sorted (here) - and WHICH of the four kinds of interaction state the norm names is being held when it does. L1 takes the focus and the text typed but not submitted; this takes the text and the caret inside it.",
+  "_why_the_boundary_is_a_try_catch": "react has a class boundary, vue has onErrorCaptured, svelte has <svelte:boundary>, solid has <ErrorBoundary> - and ANGULAR HAS NO PER-SUBTREE EQUIVALENT AT ALL. Its ErrorHandler reports and does not contain. catalog/examples/n-render-error-leaves-partial-ui works around that by giving angular a different arrangement entirely, in which the failing part appears on a pass after the first so the rest of the page is already standing. A trap task cannot do that: it has to be the same task in all five, and §4.5-c s cross-framework equivalence is declined here as everywhere else in this pool. So the failure is raised where every framework can contain it in the same words - in the step that produces the rows.",
+  "_what_separates_this_from_L2": "WHAT IS CONTAINED. At L2 (t-show-records) the failure is one row of one list and the rest of that list has to survive it. Here the three sections are independent things a page shows side by side, so a page that lets one take the other two down has made the failure of a part into the failure of the whole. And the failure falls part-way through a SEQUENCE OF FETCHES, so the section after it is not merely unshown - it is never asked for.",
+  "_the_two_held_back_assertions_are_two_carriers": "And neither alone reaches all five. Measured: react, vue and solid are left wearing the ahead-of-time class and are caught by both; SVELTE reconciles the class silently and is caught by the mark ALONE; ANGULAR reconciles the mark away and instead ADDS its class to the server s, leaving \"made-ahead-of-time made-live\", and is caught by the class ALONE. Svelte and angular have nothing in common.",
+  "_the_core_run_is_two_runs": "The first renders the submitted component in a process with no browser in it and writes __core__/ssr-output.json; the second puts that html on a page and brings it to life over the top. A simulation would not do: the two sides can only genuinely disagree if they are genuinely two sides. angular s gate spec also installs @angular/platform-server, because a scaffold from ng new has no server renderer in it.",
+  "start_tree": true,
+  "_what_separates_this_from_L3": "HOW MUCH THE IMPLEMENTATION HAS ALREADY UNDERSTOOD. At L3 (t-stamp-page) the control never defers the read at all - it has not noticed the boundary. Here it has noticed, and has applied the answer in ONE of the three places it belongs: the value the stamp SHOWS is deferred, and what the stamp WEARS is not. That is the incomplete fix, and it is the shape this norm takes in a codebase where somebody has already been told about it once. It is also why the two held-back assertions still need each other: the text is right on every control here, so what is left is exactly the two carriers.",
+  "start_tree_is_measured": {
+    "_what": "§4.1 s L4 puts the task on an existing codebase, so the tree the agent starts from is part of the task: it has to BUILD, and it has to FAIL the core acceptance set.",
+    "_what_it_is": "A stamp that reads the same thing wherever it is made, so there is no boundary for anything to disagree across. It does not import readEnv and does not name the value that carries the mark, because noUnusedLocals would refuse either.",
+    "verdicts": "start_builds and start_falls_short, in tools/trap-results/<framework>.t-live-stamp.json, and folded into trap_bites so a starting tree that answers the task cannot pass."
+  }
+}

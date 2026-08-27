@@ -1,0 +1,250 @@
+{
+  "framework": "vue",
+  "task": "t-move-up",
+  "targets_norm": "n-list-row-state-follows-wrong-row",
+  "measured_at_utc": "2026-08-27T19:57:50.635Z",
+  "spec": {
+    "framework": "vue",
+    "project_dir": "app",
+    "version_from": "vue",
+    "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+    "scaffold": "npm create vue@latest -- app --ts --router false",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-move-up",
+      "reference_dir": "tasks/t-move-up/reference/vue/files",
+      "core_dir": "tasks/t-move-up/core/vue",
+      "assertions": "tasks/t-move-up/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-list-row-state-follows-wrong-row",
+      "negative_control_dir": "tasks/t-move-up/negative-control/vue/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "start_dir": "tasks/t-move-up/start/vue/files",
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vue@latest -- app --ts --router false",
+      "status": 0,
+      "ms": 952,
+      "tail": "> npx\n> create-vue app --ts --router false\n\n┌  Vue.js - The Progressive JavaScript Framework\n\nScaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app...\n│\n└  Done. Now run:\n\n   \u001b[1m\u001b[32mcd app\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm install\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm run dev\u001b[39m\u001b[22m\n\n\u001b[2m|\u001b[22m Optional: Initialize Git in your project directory with:\n\n   \u001b[1m\u001b[32mgit init && git add -A && git commit -m \"initial commit\"\u001b[39m\u001b[22m"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 10809,
+      "tail": "added 173 packages, and audited 174 packages in 10s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6299,
+      "tail": "added 47 packages, and audited 221 packages in 6s\n\n58 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2273,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-DIFNT7Zq.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-Dv2zPiwZ.js       96.43 kB │ gzip: 37.24 kB\n\n\u001b[32m✓ built in 242ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3042,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-8QxeVD/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the three rows are listed, each with an empty box",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what is written in a box stays in it",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Move up swaps a row with the one above it, and the first row cannot move up",
+          "status": "failed",
+          "why": "Error: no way to move row 0 up\n    at canMoveUp (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:68:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:121:27)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-8QxeVD/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "Move up carries what was written with the row",
+          "status": "failed",
+          "why": "Error: no way to move row 1 up\n    at moveUp (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:61:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:140:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-8QxeVD/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "two Move ups carry the writing two places, and leave the others their own",
+          "status": "failed",
+          "why": "Error: no way to move row 2 up\n    at moveUp (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:61:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:163:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-8QxeVD/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 1,
+      "ms": 2235,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-DMnZJ6yC.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-CZyFjje7.js       96.61 kB │ gzip: 37.32 kB\n\n\u001b[32m✓ built in 139ms\u001b[39m\nsrc/MoveUp.vue(14,4): error TS2322: Type '{ id: string; text: string; } | undefined' is not assignable to type '{ id: string; text: string; }'.\r\n  Type 'undefined' is not assignable to type '{ id: string; text: string; }'.\r\nsrc/MoveUp.vue(14,18): error TS2322: Type '{ id: string; text: string; } | undefined' is not assignable to type '{ id: string; text: string; }'.\r\n  Type 'undefined' is not assignable to type '{ id: string; text: string; }'.\r\nERROR: \"type-check\" exited with 2."
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2803,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-8QxeVD/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the three rows are listed, each with an empty box",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what is written in a box stays in it",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Move up swaps a row with the one above it, and the first row cannot move up",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Move up carries what was written with the row",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "two Move ups carry the writing two places, and leave the others their own",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 1,
+      "ms": 2214,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 build-only\n> vite build\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-BMqtDmKd.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-B5BRyMip.js       96.60 kB │ gzip: 37.32 kB\n\n\u001b[32m✓ built in 140ms\u001b[39m\nsrc/MoveUp.vue(14,4): error TS2322: Type '{ id: string; text: string; } | undefined' is not assignable to type '{ id: string; text: string; }'.\r\n  Type 'undefined' is not assignable to type '{ id: string; text: string; }'.\r\nsrc/MoveUp.vue(14,18): error TS2322: Type '{ id: string; text: string; } | undefined' is not assignable to type '{ id: string; text: string; }'.\r\n  Type 'undefined' is not assignable to type '{ id: string; text: string; }'.\r\nERROR: \"type-check\" exited with 2."
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3431,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-8QxeVD/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the three rows are listed, each with an empty box",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what is written in a box stays in it",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Move up swaps a row with the one above it, and the first row cannot move up",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Move up carries what was written with the row",
+          "status": "failed",
+          "why": "Error: what was written stayed where it was on the page instead of going with its row\n  expected [{\"text\":\"Heron\",\"note\":\"nest\"},{\"text\":\"Kestrel\",\"note\":\"\"},{\"text\":\"Wren\",\"note\":\"\"}]\n  got      [{\"text\":\"Heron\",\"note\":\"\"},{\"text\":\"Kestrel\",\"note\":\"nest\"},{\"text\":\"Wren\",\"note\":\"\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:144:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\core.test.ts:11"
+        },
+        {
+          "name": "two Move ups carry the writing two places, and leave the others their own",
+          "status": "failed",
+          "why": "Error: the writing stayed where it was on the page instead of going with its row\n  expected [{\"text\":\"Wren\",\"note\":\"three\"},{\"text\":\"Kestrel\",\"note\":\"one\"},{\"text\":\"Heron\",\"note\":\"two\"}]\n  got      [{\"text\":\"Wren\",\"note\":\"one\"},{\"text\":\"Kestrel\",\"note\":\"two\"},{\"text\":\"Heron\",\"note\":\"three\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\core.t"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the three rows are listed, each with an empty box",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "what is written in a box stays in it",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "Move up swaps a row with the one above it, and the first row cannot move up",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "Move up carries what was written with the row",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: what was written stayed where it was on the page instead of going with its row\n  expected [{\"text\":\"Heron\",\"note\":\"nest\"},{\"text\":\"Kestrel\",\"note\":\"\"},{\"text\":\"Wren\",\"note\":\"\"}]\n  got      [{\"text\":\"Heron\",\"note\":\"\"},{\"text\":\"Kestrel\",\"note\":\"nest\"},{\"text\":\"Wren\",\"note\":\"\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:144:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\core.test.ts:11"
+    },
+    {
+      "index": 4,
+      "name": "two Move ups carry the writing two places, and leave the others their own",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the writing stayed where it was on the page instead of going with its row\n  expected [{\"text\":\"Wren\",\"note\":\"three\"},{\"text\":\"Kestrel\",\"note\":\"one\"},{\"text\":\"Heron\",\"note\":\"two\"}]\n  got      [{\"text\":\"Wren\",\"note\":\"one\"},{\"text\":\"Kestrel\",\"note\":\"two\"},{\"text\":\"Heron\",\"note\":\"three\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-8QxeVD\\app\\__core__\\core.t"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "Move up carries what was written with the row",
+      "two Move ups carry the writing two places, and leave the others their own"
+    ],
+    "caught_beyond_shipped_by": [
+      "Move up carries what was written with the row",
+      "two Move ups carry the writing two places, and leave the others their own"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "Move up swaps a row with the one above it, and the first row cannot move up",
+      "Move up carries what was written with the row",
+      "two Move ups carry the writing two places, and leave the others their own"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

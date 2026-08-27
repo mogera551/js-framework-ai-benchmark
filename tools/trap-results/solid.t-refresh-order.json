@@ -1,0 +1,198 @@
+{
+  "framework": "solid",
+  "task": "t-refresh-order",
+  "targets_norm": "n-list-row-state-follows-wrong-row",
+  "measured_at_utc": "2026-08-27T19:53:07.189Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-refresh-order",
+      "reference_dir": "tasks/t-refresh-order/reference/solid/files",
+      "core_dir": "tasks/t-refresh-order/core/solid",
+      "assertions": "tasks/t-refresh-order/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-list-row-state-follows-wrong-row",
+      "negative_control_dir": "tasks/t-refresh-order/negative-control/solid/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 943,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 4141,
+      "tail": "added 77 packages, and audited 78 packages in 4s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6250,
+      "tail": "added 49 packages, and audited 127 packages in 6s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2778,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-lZZAK17K.js   13.27 kB │ gzip: 5.42 kB\n\n\u001b[32m✓ built in 212ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 4745,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-iXUpAl/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the rows arrive from the service, in its order, with empty boxes",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what is written in a box stays in it",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Refresh brings the rows back in the order the service sends next",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after a Refresh, what was written beside a row is still beside it",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "with every box written in, a Refresh leaves each row its own",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2255,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-DBuvAsiW.js   12.86 kB │ gzip: 5.19 kB\n\n\u001b[32m✓ built in 108ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 4772,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-iXUpAl/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the rows arrive from the service, in its order, with empty boxes",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "what is written in a box stays in it",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Refresh brings the rows back in the order the service sends next",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after a Refresh, what was written beside a row is still beside it",
+          "status": "failed",
+          "why": "Error: what was written moved to a row it was not written beside\n  expected [{\"text\":\"Wren\",\"note\":\"\"},{\"text\":\"Kestrel\",\"note\":\"\"},{\"text\":\"Heron\",\"note\":\"nest\"}]\n  got      [{\"text\":\"Wren\",\"note\":\"\"},{\"text\":\"Kestrel\",\"note\":\"nest\"},{\"text\":\"Heron\",\"note\":\"\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:170:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:134:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "with every box written in, a Refresh leaves each row its own",
+          "status": "failed",
+          "why": "Error: the writing stayed where it was on the page instead of going with its row\n  expected [{\"text\":\"Wren\",\"note\":\"three\"},{\"text\":\"Kestrel\",\"note\":\"one\"},{\"text\":\"Heron\",\"note\":\"two\"}]\n  got      [{\"text\":\"Wren\",\"note\":\"one\"},{\"text\":\"Kestrel\",\"note\":\"two\"},{\"text\":\"Heron\",\"note\":\"three\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:170:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:158:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the rows arrive from the service, in its order, with empty boxes",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "what is written in a box stays in it",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "Refresh brings the rows back in the order the service sends next",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "after a Refresh, what was written beside a row is still beside it",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: what was written moved to a row it was not written beside\n  expected [{\"text\":\"Wren\",\"note\":\"\"},{\"text\":\"Kestrel\",\"note\":\"\"},{\"text\":\"Heron\",\"note\":\"nest\"}]\n  got      [{\"text\":\"Wren\",\"note\":\"\"},{\"text\":\"Kestrel\",\"note\":\"nest\"},{\"text\":\"Heron\",\"note\":\"\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:170:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:134:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "with every box written in, a Refresh leaves each row its own",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the writing stayed where it was on the page instead of going with its row\n  expected [{\"text\":\"Wren\",\"note\":\"three\"},{\"text\":\"Kestrel\",\"note\":\"one\"},{\"text\":\"Heron\",\"note\":\"two\"}]\n  got      [{\"text\":\"Wren\",\"note\":\"one\"},{\"text\":\"Kestrel\",\"note\":\"two\"},{\"text\":\"Heron\",\"note\":\"three\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:170:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\assertions.mjs:158:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-iXUpAl\\app\\__core__\\"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "after a Refresh, what was written beside a row is still beside it",
+      "with every box written in, a Refresh leaves each row its own"
+    ],
+    "caught_beyond_shipped_by": [
+      "after a Refresh, what was written beside a row is still beside it",
+      "with every box written in, a Refresh leaves each row its own"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

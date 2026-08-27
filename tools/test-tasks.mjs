@@ -15,10 +15,11 @@
 // finished task layer.
 
 import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cp } from 'node:fs/promises';
+import { availableParallelism, tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CHECK = join(HERE, 'check-tasks.mjs');
@@ -28,6 +29,17 @@ const work = mkdtempSync(join(tmpdir(), 'aoi-tasks-test-'));
 const run = (dir, extra = []) =>
   spawnSync(process.execPath, [CHECK, '--tasks', dir, ...extra], { encoding: 'utf8' });
 
+/** The same, without blocking the lane beside it. */
+function runAsync(dir, extra = []) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [CHECK, '--tasks', dir, ...extra]);
+    let stdout = '', stderr = '';
+    child.stdout.on('data', (b) => { stdout += b; });
+    child.stderr.on('data', (b) => { stderr += b; });
+    child.on('close', (status) => resolve({ status, stdout, stderr }));
+  });
+}
+
 /** A fresh copy of the task tree, for one case to spoil. */
 let n = 0;
 function fresh() {
@@ -35,6 +47,24 @@ function fresh() {
   cpSync(TASKS, dir, { recursive: true });
   return dir;
 }
+
+/** The same, awaited. Copying the tree is what this file spends its time on. */
+async function freshAsync() {
+  const dir = join(work, 'case-' + n++);
+  await cp(TASKS, dir, { recursive: true });
+  return dir;
+}
+
+/**
+ * Every check this file makes, as a list rather than as straight-line code, so
+ * that the copying and the spawning of one can overlap the next. A job says
+ * what it does to its own copy of the tree, what arguments the checker gets,
+ * and how to read the answer. Nothing about any of that changed when they were
+ * put in a list — the guard on that is the count this file prints, which the
+ * comment beside it explains at length.
+ */
+const jobs = [];
+const job = (mutate, extra, verify) => { jobs.push({ mutate, extra, verify }); };
 
 const manifest = (dir, id) => join(dir, id, 'task.json');
 const edit = (dir, id, fn) => {
@@ -244,32 +274,27 @@ function check(ok, okWhy, failWhy) {
   else { failures++; console.log(`FAIL  ${failWhy ?? okWhy}`); }
 }
 
-{
-  const d = fresh();
-  const r = run(d);
-  check(r.status === 0, 'the task layer passes as it stands', 'the task layer does not pass\n' + r.stdout + r.stderr);
-}
+job(() => {}, [], (r) => [
+  r.status === 0,
+  'the task layer passes as it stands',
+  'the task layer does not pass\n' + r.stdout + r.stderr,
+]);
 
 // A shortfall against §4.1's sixteen tasks is a debt and not a defect: the
 // checker must print it and still return zero, or the task layer can never be
 // green until it is complete and nothing else it checks can be trusted in the
 // meantime.
-{
-  const d = fresh();
-  const r = run(d);
-  check(
-    r.status === 0 && /cells not yet filled/.test(r.stdout),
-    'a shortfall against §4.1 is reported and does not fail the run',
-    'the shortfall is not reported, or it failed the run\n' + r.stdout,
-  );
-}
+job(() => {}, [], (r) => [
+  r.status === 0 && /cells not yet filled/.test(r.stdout),
+  'a shortfall against §4.1 is reported and does not fail the run',
+  'the shortfall is not reported, or it failed the run\n' + r.stdout,
+]);
 
 // The positive control for §4.5-d s branch: in-class keeps its count
 // unconditionally, out-of-class ships none of its pairs when the class is
 // declared not measurable with a ground and a consequence, and M_neq stands.
 // Without this the case above proves only that something is wrong somewhere.
-{
-  const d = fresh();
+job((d) => {
   edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'in-class and inequivalent, out-of-class declared not measurable' }; });
   writeFileSync(join(d, NOTE, 'pairs.json'), JSON.stringify({
     equivalent_in_class: Array(8).fill(0),
@@ -277,29 +302,25 @@ function check(ok, okWhy, failWhy) {
     out_of_class_not_measurable: { why: 'independent authors and blinded double judgment cannot be supplied here', consequence: 'D is demoted for every framework by §5.2-D s instrument branch' },
     inequivalent: Array(10).fill(0),
   }));
-  const r = run(d);
-  check(
-    r.status === 0,
-    '§4.5-d: a pair set under the not-measurable branch is accepted',
-    'the branch was refused\n' + r.stdout,
-  );
-}
+}, [], (r) => [
+  r.status === 0,
+  '§4.5-d: a pair set under the not-measurable branch is accepted',
+  'the branch was refused\n' + r.stdout,
+]);
 
 // The positive control for the pair-pool membership rule. §4.5-d puts
 // Comprehension outside the pool on its own ground — "code equivalence is not
 // defined on it" — and §4.5's list of exemptions names trap tasks alone, which
 // is what made this task's manifest and README both record (d) as owed. The
 // rule is only worth having if the exemption is actually accepted.
-{
-  const d = fresh();
-  const r = run(d);
+job(() => {}, [], (r) => {
   const row = r.stdout.split('\n').find((l) => l.includes(COMP));
-  check(
+  return [
     r.status === 0 && /\bd~/.test(row ?? ''),
     "§4.5-d: a Comprehension task's (d) exemption is accepted",
     "the Comprehension task's (d) exemption was refused or is not shown as exempt\n" + (row ?? r.stdout),
-  );
-}
+  ];
+});
 
 // The positive control for the T_max case below: the SAME fixture, one higher,
 // which must pass. Without it the case proves only that something is wrong with
@@ -308,23 +329,40 @@ function check(ok, okWhy, failWhy) {
 // repository had one; the repository then grew four of its own, the fixture
 // made five, and the control failed on a premise about the tree rather than on
 // the rule. A control stated as a comparison does not go stale that way.
-{
-  const d = fresh();
-  selectTwoTraps(d);
-  const r = run(d, ['--t-max', '5']);
-  check(
-    r.status === 0,
-    'the same selection passes one above T_max',
-    'the T_max fixture is broken for another reason\n' + r.stdout,
-  );
-}
+job(selectTwoTraps, ['--t-max', '5'], (r) => [
+  r.status === 0,
+  'the same selection passes one above T_max',
+  'the T_max fixture is broken for another reason\n' + r.stdout,
+]);
 
 for (const [why, mutate, extra = []] of cases) {
-  const d = fresh();
-  mutate(d);
-  const r = run(d, extra);
-  check(r.status === 1, `caught — ${why}`, `not caught (status ${r.status}) — ${why}\n${r.stdout}${r.stderr}`);
+  job(mutate, extra, (r) => [
+    r.status === 1,
+    `caught — ${why}`,
+    `not caught (status ${r.status}) — ${why}\n${r.stdout}${r.stderr}`,
+  ]);
 }
+
+// One lane per core, less one for the copying, and never fewer than two. The
+// cases share nothing: each has its own copy of the tree and its own checker
+// process, so the only thing lanes change is how long it takes.
+const LANES = Math.max(2, Math.min(8, (availableParallelism?.() ?? 4) - 1));
+const answers = new Array(jobs.length);
+let next = 0;
+await Promise.all(Array.from({ length: LANES }, async () => {
+  for (;;) {
+    const i = next++;
+    if (i >= jobs.length) return;
+    const { mutate, extra, verify } = jobs[i];
+    const d = await freshAsync();
+    mutate(d);
+    answers[i] = verify(await runAsync(d, extra));
+  }
+}));
+
+// Printed in the order they were written and not the order they finished, so
+// the output of a parallel run and a serial one are the same file.
+for (const [ok, okWhy, failWhy] of answers) check(ok, okWhy, failWhy);
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 

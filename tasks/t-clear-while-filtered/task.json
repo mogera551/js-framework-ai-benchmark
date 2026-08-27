@@ -2,8 +2,8 @@
   "id": "t-clear-while-filtered",
   "type": "Comprehension",
   "level": "L2",
-  "selected": false,
-  "_selected_why": "§4.1 selects one Comprehension task at L2 and one at L3, and this version has authored one candidate rather than a selection over candidates. Nothing is owed: every deliverable §12 gives Stage 2 is shipped or exempt, and (f) is Stage 3's. What is missing is the selection and not the task.",
+  "selected": true,
+  "_selected_why": "§4.1 authors the selection itself - \"the first published measurement selects the following fifteen cells and sixteen tasks\" - and the cells are what it selects. A separate selection over candidates is the TRAP ROW s, which §4.1 gives a procedure for: n_lev <= n_trap <= T_max, taken in a lexicographic order over the candidate pool. No such procedure exists for the other five rows, and none is needed: a cell is filled by the task authored into it. This manifest previously said \"this version has authored one candidate rather than a selection over candidates\" and held the task out of the matrix on that ground, which read §4.1 s trap-row procedure onto a row it does not reach. Every deliverable §12 gives Stage 2 is shipped or exempt here and (f) is Stage 3 s, so the cell is filled.",
   "authored_for": "§12's Stage 2 row asks for 'Comprehension answer schemas and their answer keys'. The version held no Comprehension task at all, so both were empty rows rather than incomplete ones (§131.7).",
   "ships": {
     "a": {

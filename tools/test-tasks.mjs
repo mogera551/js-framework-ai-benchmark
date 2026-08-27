@@ -222,6 +222,25 @@ const cases = [
     (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { delete o.pairs[0].from; })],
   ['§4.5-d: the in-class pairs are spread evenly over the declared classes',
     (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { o.pairs[0].class = o.pairs[2].class; })],
+  // The drift case. tools/build-pairs.mjs refuses an edit whose text is not in
+  // the file, but it runs once, by hand, when the pairs are authored; a
+  // reference edited afterwards leaves a declaration that still parses, still
+  // counts eight and still names declared classes, and no longer transforms
+  // anything. Nothing was asking after that until the checker was.
+  ['§4.5-d: an in-class pair whose edit no longer applies to the reference',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => {
+      const first = o.pairs[0];
+      if (first.edits) first.edits[Object.keys(first.edits)[0]][0].from = 'text no reference carries';
+      else first.from = 'text no reference carries';
+    })],
+  ['§4.5-d: an in-class pair that replaces text with itself',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => {
+      const first = o.pairs[0];
+      if (first.edits) {
+        const e = first.edits[Object.keys(first.edits)[0]][0];
+        e.to = e.from;
+      } else first.to = first.from;
+    })],
   ['§4.5-d: a task outside the pair pool builds no pairs',
     (d) => { cpSync(join(d, REPAIR, 'pairs'), join(d, TRAP, 'pairs'), { recursive: true }); }],
   ['§0.3: a task in the pair pool declares its transformation classes',

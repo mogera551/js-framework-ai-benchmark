@@ -189,6 +189,51 @@ const TRAP_MUST_NOT_SAY = [
 ];
 
 /** Case-insensitively, and on word boundaries where the term is a word. */
+/**
+ * An in-class pair says it is a transformation OF THE REFERENCE, and whether it
+ * still is one is a question about the reference. tools/build-pairs.mjs asks it
+ * when the pairs are built — it refuses an edit whose text is not there and a
+ * replacement that changes nothing — but that tool runs by hand, once, when a
+ * pair set is authored. This runs every time. What it is here for is DRIFT: a
+ * reference edited after its pairs were built leaves a declaration that still
+ * parses, still counts eight, still names declared classes, and no longer
+ * transforms anything.
+ *
+ * The path is relative to the framework's reference tree, which is the
+ * convention pairs/in-class.json uses and build-pairs.mjs resolves — a pair is
+ * an edit to an artifact, and the artifact is that tree. A pair stating one
+ * edit for all five is applied at the same path in each of them.
+ *
+ * Line endings are normalised before the comparison, as build-pairs.mjs does,
+ * because git may hand the working tree CRLF and a pair that applies on one
+ * machine and not another would be a property of the checkout.
+ */
+function inClassEditsApply(id, dir, list) {
+  const norm = (s) => s.split('\r\n').join('\n');
+  for (const pr of list ?? []) {
+    const perFramework = pr.edits
+      ? Object.entries(pr.edits).map(([fw, es]) => [fw, es ?? []])
+      : frameworks.map((fw) => [fw, pr.file ? [pr] : []]);
+    for (const [fw, edits] of perFramework) {
+      for (const e of edits) {
+        // The shape is checked beside this; here, only what a well-shaped edit says.
+        if (!e?.file || typeof e.from !== 'string' || typeof e.to !== 'string') continue;
+        const p = join(dir, 'reference', fw, 'files', e.file);
+        if (!existsSync(p)) {
+          fail(id, '§4.5-d an in-class pair edits a file the reference carries', `${pr.id} (${fw}) names ${e.file}`);
+          continue;
+        }
+        if (!norm(readFileSync(p, 'utf8')).includes(norm(e.from))) {
+          fail(id, "§4.5-d an in-class pair's edit still applies to the reference", `${pr.id} (${fw}): what it replaces is not in ${e.file}`);
+        }
+        if (e.from === e.to) {
+          fail(id, '§4.5-d an in-class pair changes something', `${pr.id} (${fw}) replaces text with itself`);
+        }
+      }
+    }
+  }
+}
+
 function hasWord(text, word) {
   const w = word.toLowerCase();
   const t = text.toLowerCase();
@@ -645,6 +690,7 @@ for (const id of dirs(TASKS)) {
             fail(id, '§4.5-d the in-class pairs are spread evenly over the declared classes', `${c} has ${byClass.get(c) ?? 0}, not ${per}`);
           }
         }
+        inClassEditsApply(id, dir, list);
       }
     }
   }
@@ -668,6 +714,9 @@ for (const id of dirs(TASKS)) {
         if (inClass !== PAIR_IN_CLASS) {
           fail(id, '§6.4 in-class pairs keep their count unconditionally', `${inClass} in-class, not ${PAIR_IN_CLASS}`);
         }
+        // The same reading the partial declaration above gets: a pair is a
+        // transformation of the reference or it is not a pair.
+        inClassEditsApply(id, dir, pairs.equivalent_in_class);
         if (notMeasurable) {
           if (!notMeasurable.why || !notMeasurable.consequence) {
             fail(id, '§4.5-d a class declared not measurable states its ground and what follows', 'out_of_class_not_measurable lacks why or consequence');

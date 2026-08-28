@@ -1,5 +1,5 @@
 {
-  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
   "task": "t-note-list",
   "frameworks": [
     "react",
@@ -64,5 +64,67 @@
     "equivalent-syntax-forms": 2,
     "formatting-and-comment-differences": 2
   },
-  "variants": 40
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "a note follows its item across a reorder",
+      "where": "per framework",
+      "why": "The reorder re-issues every item id, so the notes — which are held by id — are orphaned by the reorder that was supposed to carry them. A page that re-normalises its ids on every change does this."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "where": "per framework",
+      "why": "The note is held by position rather than by id, so removing a row shifts every note below it up one."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "a note follows its item across a reorder",
+      "where": "per framework",
+      "why": "Reverse mutates the array the page is holding instead of copying it first, so the framework is handed the same reference and does not re-render."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "where": "per framework",
+      "why": "Remove drops the first row rather than the row whose button was pressed, so the data-remove-id each button carries is decoration."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "where": "per framework",
+      "why": "Writing a note replaces the whole record instead of extending it, so a note written on a second row clears the first."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "rows render in order, with the labels the list gives",
+      "where": "per framework",
+      "why": "The starting list holds two items rather than three. Nothing about the code is wrong; it is a different page."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "rows render in order, with the labels the list gives",
+      "where": "per framework",
+      "why": "The row shows the item id where it should show the label."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "a note typed into a row reads back from that row",
+      "where": "per framework",
+      "why": "Every row shows the first row's note, so what is typed into one row reads back from all of them and what reads back from a row is not what was typed into it."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "a note follows its item across a reorder",
+      "where": "per framework",
+      "why": "Reverse sorts by label instead of reversing. It agrees with the reference on no ordering but the sorted one, and the starting list is not sorted backwards."
+    },
+    {
+      "id": "ne-10",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "where": "per framework",
+      "why": "Removing a row also clears every note, so the rows that stayed lose what was written on them."
+    }
+  ],
+  "variants": 90
 }

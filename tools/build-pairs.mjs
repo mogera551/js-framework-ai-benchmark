@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build a task's in-class equivalence pairs from the transformations it declares.
+// Build a task's equivalence pairs from the transformations it declares.
 //
 //   node tools/build-pairs.mjs <task-id>
 //
@@ -19,6 +19,13 @@
 // tools/measure-pairs.mjs, which runs the task's core acceptance set against
 // every variant — the instrument §3.6's gate 3 already runs, applied to the
 // side of the pair that is not the reference.
+//
+// It also builds the INEQUIVALENT ten, from tasks/<task>/pairs/inequivalent.json,
+// in the same way and into the same place. Those are the other side of the
+// judge's sample (§4.5-d, §5.2-D): artifacts that are not in the reference's
+// class. They carry no transformation class — belonging to none is what makes
+// them inequivalent — and they name the core assertion they break instead, which
+// measure-pairs.mjs then checks by requiring the core set to fail on them.
 
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -41,6 +48,12 @@ if (!existsSync(declPath)) {
 }
 
 const decl = JSON.parse(readFileSync(declPath, 'utf8'));
+
+// The inequivalent side, where a task has authored it. Optional: a task may
+// hold its in-class class alone while the other two are still owed, which is
+// the state every task in the pool was in until one of them was not.
+const neqPath = join(taskDir, 'pairs', 'inequivalent.json');
+const neq = existsSync(neqPath) ? JSON.parse(readFileSync(neqPath, 'utf8')) : { pairs: [] };
 const manifest = JSON.parse(readFileSync(join(taskDir, 'task.json'), 'utf8'));
 const declared = new Set((manifest.transformation_classes?.classes ?? []).filter((c) => c.declared).map((c) => c.id));
 const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
@@ -54,8 +67,10 @@ if (declared.size === 0) {
 const read = (p) => readFileSync(p, 'utf8').split(CR + LF).join(LF);
 
 const built = [];
-for (const pair of decl.pairs) {
-  if (!declared.has(pair.class)) {
+const builtNeq = [];
+for (const pair of [...decl.pairs, ...neq.pairs]) {
+  const inClass = pair.class !== undefined;
+  if (inClass && !declared.has(pair.class)) {
     console.error(`${pair.id}: class ${JSON.stringify(pair.class)} is not one this task declares`);
     process.exit(1);
   }
@@ -93,21 +108,56 @@ for (const pair of decl.pairs) {
     }
   }
   const where = pair.edits ? 'per framework' : pair.file;
-  built.push({ id: pair.id, class: pair.class, where, why: pair.why });
-  console.log(`built: ${pair.id}  ${pair.class}  ${where}`);
+  if (inClass) {
+    built.push({ id: pair.id, class: pair.class, where, why: pair.why });
+    console.log(`built: ${pair.id}  ${pair.class}  ${where}`);
+  } else {
+    builtNeq.push({ id: pair.id, breaks: pair.breaks, where, why: pair.why });
+    console.log(`built: ${pair.id}  inequivalent — breaks "${pair.breaks}"`);
+  }
 }
 
 const byClass = {};
 for (const b of built) byClass[b.class] = (byClass[b.class] ?? 0) + 1;
 
 writeFileSync(join(taskDir, 'pairs', 'built.json'), JSON.stringify({
-  _what: 'What tools/build-pairs.mjs produced from pairs/in-class.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.',
+  _what: 'What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.',
   task: taskId,
   frameworks,
   pairs: built,
   per_class: byClass,
-  variants: built.length * frameworks.length,
+  inequivalent: builtNeq,
+  variants: (built.length + builtNeq.length) * frameworks.length,
 }, null, 2) + LF);
 
-console.log(`\n${built.length} pairs x ${frameworks.length} frameworks = ${built.length * frameworks.length} variant trees`);
+// ---- and the pair set itself, which is what §4.5-d's (d) deliverable is ------
+//
+// pairs.json is NOT authored. It is the three classes put together from the two
+// files that are authored — pairs/in-class.json and pairs/inequivalent.json —
+// plus the out-of-class class's not-measurable declaration, whose ground is the
+// same for every task in the pool and is stated once here rather than copied
+// into each. A hand-written pairs.json would be a third place the counts live,
+// and the first attempt at this repository's was exactly that: it duplicated
+// eight pairs that already existed, under different ids, with the file paths
+// resolved against the wrong root.
+if (neq.pairs.length) {
+  writeFileSync(join(taskDir, 'pairs.json'), JSON.stringify({
+    _what: "§4.5-d's equivalence pair set for this task: the sample the D judge's conformance verdict is taken on (§5.2-D). §0.3 defines the class as the artifacts equivalent to the reference under THE TASK'S DECLARED transformation classes, which task.json declares; the judge is a measurement instrument for that class rather than its definition.",
+    _built_not_written: 'tools/build-pairs.mjs assembles this from pairs/in-class.json and pairs/inequivalent.json. Editing it by hand puts the counts in a third place; edit those two and run the tool.',
+    _measured_by: 'tools/measure-pairs.mjs, per framework, from tools/pair-specs/. It requires the core acceptance set to PASS on every in-class variant and to FAIL on every inequivalent one.',
+    task: taskId,
+    equivalent_in_class: decl.pairs,
+    equivalent_out_of_class: [],
+    out_of_class_not_measurable: {
+      why: "§4.5-d's out-of-class pairs are \"idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment\". Neither half can be supplied here: the alternatives would come from the hand that wrote the reference, and the adjudication would be that hand judging its own reading. Authoring them anyway would produce pairs shaped like the deliverable that measure nothing.",
+      consequence: "The class is declared not measurable for the version. θ_D is judged on the in-class class alone and D is demoted for every framework by §5.2-D's instrument branch. §4.5-d registers this branch rather than leaving it to collide with the exact-count rule, and the demotion follows from the class being unvalidated rather than from the pool being short.",
+    },
+    inequivalent: neq.pairs,
+  }, null, 2) + LF);
+  console.log('wrote pairs.json: the three classes, assembled from the two that are authored');
+}
+
+const total = built.length + builtNeq.length;
+console.log(`\n${total} pairs x ${frameworks.length} frameworks = ${total * frameworks.length} variant trees`);
 for (const [k, v] of Object.entries(byClass)) console.log(`  ${k}: ${v}`);
+if (builtNeq.length) console.log(`  inequivalent: ${builtNeq.length}`);

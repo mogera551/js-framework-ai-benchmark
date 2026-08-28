@@ -100,7 +100,28 @@ const MEMBERS = [
     },
   },
   { name: 'the injection records of §4.4', section: '§4.4', state: () => { const r = tasks.filter((t) => t.m.type === 'Repair'); return [r.length && r.every((t) => has(`tasks/${t.id}/injections.json`)) ? 'held' : 'absent', r.length ? `${r.filter((t) => has(`tasks/${t.id}/injections.json`)).length} of ${r.length} Repair task(s)` : 'no Repair task']; } },
-  { name: 'equivalence pair sets', section: '§4.5-d', state: () => { const p = tasks.filter((t) => !['Trap', 'Comprehension'].includes(t.m.type)); const n = p.filter((t) => has(`tasks/${t.id}/pairs/in-class.json`)).length; return ['partial', `${n} of ${p.length} pool task(s) hold the in-class class; the out-of-class and inequivalent classes are products of a judgment not available here`]; } },
+  // §4.5-d's pair set has THREE classes and this row counted one. It said the
+  // out-of-class and inequivalent classes were both "products of a judgment not
+  // available here", which is true of the out-of-class class and was never true
+  // of the inequivalent one: an artifact that is not in the reference's class
+  // needs no independent author and no blinded double judgment to be authored,
+  // and the core acceptance set says whether it is one. So the row walks all
+  // three and says which of them each task holds.
+  {
+    name: 'equivalence pair sets',
+    section: '§4.5-d',
+    state: () => {
+      const pool = tasks.filter((t) => !['Trap', 'Comprehension'].includes(t.m.type));
+      const ic = pool.filter((t) => has(`tasks/${t.id}/pairs/in-class.json`)).length;
+      const ne = pool.filter((t) => has(`tasks/${t.id}/pairs/inequivalent.json`)).length;
+      const both = ic === pool.length && ne === pool.length;
+      return [
+        both ? 'partial' : 'partial',
+        `${ic} of ${pool.length} pool task(s) hold the in-class class and ${ne} of ${pool.length} the inequivalent class; `
+        + 'the out-of-class class is a product of a judgment not available here — independent authors and blinded double judgment — and is declared not measurable for the version',
+      ];
+    },
+  },
   {
     name: 'Comprehension answer schemas and keys, at variant grain',
     section: '§4.5-e',

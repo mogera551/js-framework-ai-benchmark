@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Check that a task's equivalence pairs are what they claim to be.
 //
-//   node tools/measure-pairs.mjs <spec.json> [--out <file.json>] [--keep]
+//   node tools/measure-pairs.mjs <spec.json> [--out <file.json>] [--keep] [--work <dir>]
 //
 // §4.5-d builds the in-class pairs from the transformations the AST normalizer
 // claims to absorb, and those are meaning-preserving by construction. "By
@@ -44,7 +44,7 @@ const outIdx = args.indexOf('--out');
 const outPath = outIdx === -1 ? null : args[outIdx + 1];
 const keep = args.includes('--keep');
 if (!specPath) {
-  console.error('usage: node tools/measure-pairs.mjs <spec.json> [--out <file.json>] [--keep]');
+  console.error('usage: node tools/measure-pairs.mjs <spec.json> [--out <file.json>] [--keep] [--work <dir>]');
   process.exit(2);
 }
 const spec = JSON.parse(readFileSync(specPath, 'utf8'));
@@ -75,37 +75,63 @@ function sh(cmd, cwd, timeoutMs = 900000) {
 }
 
 /**
- * npm's optional-dependency bug, and the remedy npm itself prints for it.
+ * Two failures wear the same message and only one of them is npm's.
  *
- * An install can come back with status 0 and leave the platform-specific half
- * of an optional dependency missing — @rollup/rollup-win32-x64-msvc here — and
- * nothing says so until something loads rollup, which is every build and every
- * vitest run. It is npm/cli#4828, the error message names it, and the remedy it
- * gives is to remove node_modules and package-lock.json and install again.
+ * Rollup's loader prints "Cannot find module @rollup/rollup-<platform>. npm has
+ * a bug related to optional dependencies (npm/cli#4828)" whenever its native
+ * binding will not load — including when the file is right there and the
+ * OPERATING SYSTEM refused to load it. On this machine the real cause was in
+ * the [cause] at the bottom of that error:
  *
- * It is worth automating because of what it does to a measurement rather than
- * because of what it does to a build: it took three runs of this tool in a row,
- * and a tool that cannot install cannot measure anything. The verdict it
- * produced was `measured: false`, which is honest — an instrument that reported
- * a verdict here would have been reporting the environment — but honest and
- * useless. Repaired ONCE per run: a second occurrence is not this bug.
+ *     An Application Control policy has blocked this file.
+ *     \\?\...\Temp\...\node_modules\@rollup\rollup-win32-x64-msvc\rollup.win32-x64-msvc.node
+ *
+ * Three remedies were tried against the message before the cause was read:
+ * npm's own (remove node_modules and the lock, install again), clearing npm's
+ * cache, and installing the named package directly — which returned 0 and put
+ * the file exactly where the block names it. None could have worked, and a
+ * tool that keeps retrying an install against an operating-system policy is an
+ * instrument reporting the environment while looking like it is measuring.
+ *
+ * So the cause is read rather than the message. A policy block is reported and
+ * not repaired: nothing this tool can do fixes it, and what does fix it is
+ * running the work somewhere the policy permits, which is what --work is for.
  */
-const NPM_OPTIONAL_BUG = /Cannot find module @rollup\/rollup-|Cannot find module @esbuild\//;
+const BLOCKED_BY_POLICY = /Application Control policy has blocked this file/;
+const NPM_OPTIONAL_BUG = /Cannot find module (@rollup\/rollup-[\w-]+|@esbuild\/[\w-]+)/;
 let repairedInstall = false;
 function shRepairingNpm(cmd, cwd) {
   const first = sh(cmd, cwd);
-  if (first.status === 0 || repairedInstall || !NPM_OPTIONAL_BUG.test(first.tail ?? '')) return first;
+  if (first.status === 0) return first;
+  if (BLOCKED_BY_POLICY.test(first.tail ?? '')) {
+    result.steps.blocked_by_policy ??= {
+      _what: "The operating system refused to load a native module. Rollup's loader reports this as npm/cli#4828, which it is not: the file is installed and the block is on loading it. Nothing this tool installs can change that.",
+      _what_would: 'Run the work somewhere the policy permits — tools/measure-pairs.mjs --work <dir> — rather than under the system temp directory.',
+      seen_in: cmd,
+      blocked: (/blocked this file\.\s*(\S+)/.exec(first.tail ?? '') ?? [])[1] ?? null,
+    };
+    return first;
+  }
+  const met = NPM_OPTIONAL_BUG.exec(first.tail ?? '');
+  if (repairedInstall || !met) return first;
   repairedInstall = true;
-  result.steps.npm_optional_bug = {
-    _what: 'npm/cli#4828: an install returned 0 and left a platform-specific optional dependency out. Detected by the message npm prints for it, repaired the way npm says to, and recorded here so a run that needed the repair is not indistinguishable from one that did not.',
+  const missing = met[1];
+  const note = {
+    _what: 'npm/cli#4828: an install returned 0 and left a platform-specific optional dependency out. Nothing says so until something loads it, which here is every vitest run. Recorded so a run that needed the repair is not indistinguishable from one that did not.',
     seen_in: cmd,
+    missing,
   };
-  try { rmSync(join(cwd, 'node_modules'), { recursive: true, force: true }); } catch { /* not there */ }
-  try { rmSync(join(cwd, 'package-lock.json'), { force: true }); } catch { /* not there */ }
-  result.steps.npm_optional_bug.reinstall = sh(spec.install, cwd);
-  if (spec.core_install) result.steps.npm_optional_bug.core_reinstall = sh(spec.core_install, cwd);
-  const second = sh(cmd, cwd);
-  result.steps.npm_optional_bug.repaired = second.status === 0;
+  result.steps.npm_optional_bug = note;
+  note.direct = sh(`npm i -D ${missing}`, cwd);
+  let second = sh(cmd, cwd);
+  if (second.status !== 0 && NPM_OPTIONAL_BUG.test(second.tail ?? '') && !BLOCKED_BY_POLICY.test(second.tail ?? '')) {
+    try { rmSync(join(cwd, 'node_modules'), { recursive: true, force: true }); } catch { /* not there */ }
+    try { rmSync(join(cwd, 'package-lock.json'), { force: true }); } catch { /* not there */ }
+    note.reinstall = sh(spec.install, cwd);
+    if (spec.core_install) note.core_reinstall = sh(spec.core_install, cwd);
+    second = sh(cmd, cwd);
+  }
+  note.repaired = second.status === 0;
   return second;
 }
 
@@ -146,7 +172,16 @@ function copyDir(from, to) {
   }
 }
 
-const work = mkdtempSync(join(tmpdir(), `aoi-pairs-${spec.framework}-`));
+// Where the scaffold is built. The system temp directory by default, and
+// somewhere else where an application-control policy blocks native modules
+// there — which is not hypothetical: it blocked rollup s binding on the
+// machine this was written on, and rollup reports that as an npm bug.
+const workRoot = (() => {
+  const i = args.indexOf('--work');
+  return i === -1 ? tmpdir() : args[i + 1];
+})();
+mkdirSync(workRoot, { recursive: true });
+const work = mkdtempSync(join(workRoot, `aoi-pairs-${spec.framework}-`));
 const proj = join(work, spec.project_dir || 'app');
 const REPORT = '__core__/report.json';
 
@@ -259,6 +294,14 @@ const refFailed = failed(result.steps.reference_core);
 const ids = Object.keys(result.pairs);
 result.verdict = {
   measured: refFailed !== null,
+  // A run that could not read the reference says WHY rather than saying
+  // undefined. It printed "NOT MEASURED — undefined" three times before this,
+  // which is the instrument declining to answer and declining to say what
+  // stopped it.
+  why: refFailed !== null ? undefined
+    : (result.steps.blocked_by_policy
+      ? 'the operating system blocked a native module the runner loads; see steps.blocked_by_policy'
+      : 'the core acceptance set produced no per-assertion report on the reference, so no variant can be read against it'),
   reference_green: result.steps.reference_build.status === 0 && (refFailed ?? ['unread']).length === 0,
   pairs_built: ids.filter((id) => result.pairs[id].built).length,
   pairs_declared: decl.pairs.length,

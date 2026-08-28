@@ -1,7 +1,8 @@
 {
   "framework": "svelte",
   "task": "t-repair-todo",
-  "measured_at_utc": "2026-08-28T13:58:41.938Z",
+  "measured_at_utc": "2026-08-28T20:49:13.335Z",
+  "pairs_sha256": "2af8aecbbaf57afdaa14f920ca213076fb1f901ec70da144a184e9ae98804498",
   "spec": {
     "framework": "svelte",
     "project_dir": "app",
@@ -15,7 +16,8 @@
       "reference_dir": "tasks/t-repair-todo/reference/svelte/files",
       "core_dir": "tasks/t-repair-todo/core/svelte",
       "assertions": "tasks/t-repair-todo/core/assertions.mjs",
-      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-repair-todo/start/svelte/files"
     },
     "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
     "core": "npx vitest run --root . --config __core__/vitest.config.ts",
@@ -42,26 +44,26 @@
     "scaffold": {
       "command": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
       "status": 0,
-      "ms": 1276,
+      "ms": 949,
       "tail": "HINT: Run \"sv --help\" to get the full list of commands, add-ons, and examples to one-shot and skip interactive prompts.\n┌  Welcome to the Svelte CLI! (v0.17.0)\n│\n◆  Project created\n│\n│  To skip prompts next time, run:\n●  npx sv@0.17.0 create --template minimal --types ts --no-install app\n│\n◇  What's next? ───────────────────────────────╮\n│                                              │\n│  📁 Project steps                            │\n│                                              │\n│    1: cd app                                 │\n│    2: npm i                                  │\n│    3: npm run dev -- --open                  │\n│                                              │\n│  To close the dev server, hit Ctrl-C         │\n│                                              │\n│  Stuck? Visit us at https://svelte.dev/chat  │\n│                                              │\n├──────────────────────────────────────────────╯\n│\n└  You're all set!"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 6002,
-      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 58 packages, and audited 59 packages in 6s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 6983,
+      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 58 packages, and audited 59 packages in 7s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 5151,
-      "tail": "added 49 packages, and audited 108 packages in 5s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\n5 vulnerabilities (3 low, 2 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 7882,
+      "tail": "added 49 packages, and audited 108 packages in 7s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\n5 vulnerabilities (3 low, 2 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 4282,
-      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.BiPddPaH.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.C778UGlJ.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.DDQzEdnI.js       1.77 kB │ gzip:  0.89 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.C2OdEOz5.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.BWdr92qC.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/C-iwW89z.js       26.64 kB │ gzip: 10.30 kB\n.svelte-kit/output/client/_app/immutable/chunks/CJhw1H-x.js       41.95 kB │ gzip: 16.11 kB\n\n\u001b[32m✓ built in 153ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.66 kB │ gzip:  0.72 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 2.56s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+      "ms": 5615,
+      "tail": ".svelte-kit/output/client/_app/immutable/nodes/2.DDQzEdnI.js       1.77 kB │ gzip:  0.89 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.C2OdEOz5.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.DuJnoP2F.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/Ddjbk5UP.js       26.64 kB │ gzip: 10.29 kB\n.svelte-kit/output/client/_app/immutable/chunks/CJhw1H-x.js       41.95 kB │ gzip: 16.11 kB\n\n\u001b[32m✓ built in 140ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.66 kB │ gzip:  0.72 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 3.14s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done\n\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent 99% of 3.1s inside plugin hooks (3.1s).\nMeasured inside the callback, so queue time is excluded and time the callback itself awaited is not:\n  - vite-plugin-sveltekit-compile writeBundle (93%, 2.9s, 1 call)\nThose rows are 93% of the build; the rest of the 99% is below.\nNot measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:\n  - vite-plugin-sveltekit-guard resolveId (621 calls)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -69,8 +71,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 3573,
-        "tail": "22:59:00 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/aoi-work/aoi-pairs-svelte-6detCj/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/aoi-work/aoi-pairs-svelte-6detCj/app/__core__/report.json"
+        "ms": 4127,
+        "tail": "5:49:36 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork3/aoi-pairs-svelte-p0Xtpw/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork3/aoi-pairs-svelte-p0Xtpw/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -94,6 +96,20 @@
           "status": "passed"
         }
       ]
+    },
+    "start": {
+      "dir": "tasks/t-repair-todo/start/svelte/files",
+      "builds": true,
+      "build_tail": null,
+      "already_held": [
+        "taking an item off the list leaves the others"
+      ],
+      "not_yet_held": [
+        "an added item is shown with the text that was typed",
+        "an item can be marked done and un-marked again",
+        "turning the order round and back shows the list as it was",
+        "the share link of an item encodes what needs encoding"
+      ]
     }
   },
   "pairs": {
@@ -103,6 +119,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -112,6 +129,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -121,6 +139,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -130,6 +149,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -139,6 +159,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -148,6 +169,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -157,6 +179,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -166,6 +189,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     }
@@ -178,6 +202,7 @@
       "core_failed": [
         "an added item is shown with the text that was typed"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -189,6 +214,7 @@
       "core_failed": [
         "an item can be marked done and un-marked again"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -200,6 +226,7 @@
       "core_failed": [
         "an item can be marked done and un-marked again"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -211,6 +238,7 @@
       "core_failed": [
         "an item can be marked done and un-marked again"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -222,6 +250,7 @@
       "core_failed": [
         "turning the order round and back shows the list as it was"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -233,6 +262,7 @@
       "core_failed": [
         "turning the order round and back shows the list as it was"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -244,6 +274,7 @@
       "core_failed": [
         "the share link of an item encodes what needs encoding"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -255,6 +286,7 @@
       "core_failed": [
         "the share link of an item encodes what needs encoding"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -266,6 +298,7 @@
       "core_failed": [
         "taking an item off the list leaves the others"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -277,6 +310,7 @@
       "core_failed": [
         "taking an item off the list leaves the others"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -290,6 +324,10 @@
     "every_variant_builds": true,
     "every_variant_preserves_meaning": true,
     "reference_failed": [],
+    "start_builds": true,
+    "start_already_held": [
+      "taking an item off the list leaves the others"
+    ],
     "inequivalent_declared": 10,
     "inequivalent_built": 10,
     "every_inequivalent_builds": true,

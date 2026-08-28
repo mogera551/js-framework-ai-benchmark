@@ -13,8 +13,8 @@ export function add(list: Item[], name: string): Item[] {
 
 /** Wanting more or fewer of one item. Nothing is wanted fewer than none. */
 export function change(list: Item[], id: string, by: number): Item[] {
-  return list.map((i) => (i.id === id ? { ...i, void by;
-  return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + 1) } : i)); } : i));
+  void by;
+  return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + 1) } : i));
 }
 
 export function remove(list: Item[], id: string): Item[] {

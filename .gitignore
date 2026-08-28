@@ -53,3 +53,4 @@ Thumbs.db
 # tools/measure-runtime.mjs on every run, so committing them would only ever
 # record which machine ran last.
 catalog/examples/_sweep/out/
+.pairwork*/

@@ -28,16 +28,15 @@ export function serialise(notes: Note[]): string {
  * page that has saved nothing yet.
  */
 export function parse(raw: string | null): Note[] | null {
-  if (raw === null) return [];
   let held: unknown;
+  if (raw === null) return [];
   try {
     held = JSON.parse(raw);
   } catch {
     return null;
   }
-  const isList = Array.isArray(held);
-  const ok = isList && held.every((n: unknown) => n !== null && typeof n === 'object'
+  if (!Array.isArray(held)) return null;
+  const ok = held.every((n) => n !== null && typeof n === 'object'
     && typeof (n as Note).id === 'string' && typeof (n as Note).text === 'string');
-  if (!isList) return null;
   return ok ? (held as Note[]) : null;
 }

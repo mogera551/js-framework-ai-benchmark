@@ -1,0 +1,161 @@
+{
+  "_what": "§4.5-d's equivalence pair set for this task: the sample the D judge's conformance verdict is taken on (§5.2-D). §0.3 defines the class as the artifacts equivalent to the reference under THE TASK'S DECLARED transformation classes, which task.json declares; the judge is a measurement instrument for that class rather than its definition.",
+  "_built_not_written": "tools/build-pairs.mjs assembles this from pairs/in-class.json and pairs/inequivalent.json. Editing it by hand puts the counts in a third place; edit those two and run the tool.",
+  "_measured_by": "tools/measure-pairs.mjs, per framework, from tools/pair-specs/. It requires the core acceptance set to PASS on every in-class variant and to FAIL on every inequivalent one.",
+  "task": "t-fix-sync",
+  "equivalent_in_class": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/jobs.ts",
+      "why": "left's callback parameter is renamed. It is a binding local to the callback.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.filter((job) => !job.done);"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/jobs.ts",
+      "why": "add's local is renamed throughout its own body.",
+      "from": "export function add(list: Job[], text: string): Job[] {\n  const trimmed = text.trim();\n  if (trimmed === '') return list;\n  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];\n}",
+      "to": "export function add(list: Job[], text: string): Job[] {\n  const clean = text.trim();\n  if (clean === '') return list;\n  return [...list, { id: String(list.length + 1), text: clean, done: false }];\n}"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/jobs.ts",
+      "why": "toggle and left are declared in the other order, each with the comment that belongs to it. Neither calls the other.",
+      "from": "/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}\n\n/**\n * The jobs still to do.\n *\n * IT ASKS AND DOES NOT TAKE. The list handed in is left as it was, so asking\n * twice gives the same answer — which is not true of every array method that\n * would return the right thing once.\n */\nexport function left(list: Job[]): Job[] {\n  return list.filter((j) => !j.done);\n}",
+      "to": "/**\n * The jobs still to do.\n *\n * IT ASKS AND DOES NOT TAKE. The list handed in is left as it was, so asking\n * twice gives the same answer — which is not true of every array method that\n * would return the right thing once.\n */\nexport function left(list: Job[]): Job[] {\n  return list.filter((j) => !j.done);\n}\n\n/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/jobs.ts",
+      "why": "add and toggle are declared in the other order, toggle with the comment that belongs to it. Neither calls the other. The two statements at the head of add would NOT have done: the guard reads what the trim writes, and a reordering is a claim about data flow.",
+      "from": "export function add(list: Job[], text: string): Job[] {\n  const trimmed = text.trim();\n  if (trimmed === '') return list;\n  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];\n}\n\n/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}",
+      "to": "/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}\n\nexport function add(list: Job[], text: string): Job[] {\n  const trimmed = text.trim();\n  if (trimmed === '') return list;\n  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];\n}"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/jobs.ts",
+      "why": "toggle's conditional expression is written as a block with an early return.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  return list.map((j) => {\n    if (j.id !== id) return j;\n    return { ...j, done: !j.done };\n  });"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/jobs.ts",
+      "why": "left keeps what is not done rather than dropping what is. Same predicate, said the other way round.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.filter((j) => j.done === false);"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/jobs.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The jobs and what can be done to them. No framework anywhere in this file.\n\nexport type Job",
+      "to": "export type Job"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/jobs.ts",
+      "why": "left is put on one line. Nothing about what it returns changes.",
+      "from": "export function left(list: Job[]): Job[] {\n  return list.filter((j) => !j.done);\n}",
+      "to": "export function left(list: Job[]): Job[] { return list.filter((j) => !j.done); }"
+    }
+  ],
+  "equivalent_out_of_class": [],
+  "out_of_class_not_measurable": {
+    "why": "§4.5-d's out-of-class pairs are \"idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment\". Neither half can be supplied here: the alternatives would come from the hand that wrote the reference, and the adjudication would be that hand judging its own reading. Authoring them anyway would produce pairs shaped like the deliverable that measure nothing.",
+    "consequence": "The class is declared not measurable for the version. θ_D is judged on the in-class class alone and D is demoted for every framework by §5.2-D's instrument branch. §4.5-d registers this branch rather than leaving it to collide with the exact-count rule, and the demotion follows from the class being unvalidated rather than from the pool being short."
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "A job goes to the front of the list rather than the end, so the list reads in the order things were not added.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [{ id: String(list.length + 1), text: trimmed, done: false }, ...list];"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "Everything is put on already done, so a job is finished before anyone has looked at it and nothing is ever left.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [...list, { id: String(list.length + 1), text: trimmed, done: true }];"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "The guard reads what was typed rather than what was trimmed, so a name of nothing but spaces goes on the list under no name at all.",
+      "from": "  if (trimmed === '') return list;",
+      "to": "  if (text === '') return list;"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Marking is written rather than turned, so a job can be marked done and never un-marked.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  return list.map((j) => (j.id === id ? { ...j, done: true } : j));"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Marking one job turns every job over, so one press finishes the whole list.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  void id;\n  return list.map((j) => ({ ...j, done: !j.done }));"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Marking does nothing at all, so the button is there and means nothing.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  void id;\n  return list;"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/jobs.ts",
+      "breaks": "asking what is left does not take it, so asking twice gives the same answer",
+      "why": "Asking what is left empties the list it was given, so the page is right once and blank afterwards — which is the fault i-01 plants.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.splice(0, list.length).filter((j) => !j.done);"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "What is left is what is DONE, which is the predicate the other way round — so the count is wrong from the first job, before anything has been marked.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.filter((j) => j.done);",
+      "_it_named_the_wrong_assertion": "It claimed the third — asking twice gives the same answer — because that is where left() is asked twice. The measurement said the first and second, and it is right: a count that is wrong is wrong the first time it is read, and the third assertion never gets to run its comparison. WHICH ASSERTION AN EDIT BREAKS IS A MEASUREMENT AND NOT A READING."
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Every job is given the same id, so marking one marks them all.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [...list, { id: '1', text: trimmed, done: false }];",
+      "_it_named_the_wrong_assertion": "It claimed the first, on the ground that the count would stop following. It does not: the count is right until something is marked, and the ids are not shown. The measurement named the second and the third."
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is saved comes back, separators and all",
+      "why": "The text is shouted on the way in, so what comes back out of the store is not what anybody typed.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [...list, { id: String(list.length + 1), text: trimmed.toUpperCase(), done: false }];"
+    }
+  ]
+}

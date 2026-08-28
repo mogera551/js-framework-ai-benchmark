@@ -1,0 +1,73 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task, two per declared transformation class.",
+  "_why_one_edit_and_not_five": "This task keeps its logic framework-free in src/lib/stock.ts, at the same path in every edition, so one edit lands identically in all five trees. For a Migration task that file has a second meaning: it is the part the migration does not touch.",
+  "_meaning_preservation_is_measured": "tools/measure-pairs.mjs runs the core acceptance set against every variant and requires it to pass. tools/build-pairs.mjs typechecks each variant first, because a variant that does not compile measures nothing.",
+  "task": "t-stock-list",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/stock.ts",
+      "why": "remove's callback parameter is renamed. It is a binding local to the callback.",
+      "from": "  return list.filter((i) => i.id !== id);",
+      "to": "  return list.filter((item) => item.id !== id);"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/stock.ts",
+      "why": "add's local is renamed throughout its own body. The edit takes the whole body because the same name is bound separately inside rename, and a rename of one binding must not reach the other.",
+      "from": "  const trimmed = name.trim();\n  if (trimmed === '' || !Number.isFinite(count) || count < 0) return list;\n  const id = String(list.length + 1);\n  return [...list, { id, name: trimmed, count, inStock: true }];",
+      "to": "  const clean = name.trim();\n  if (clean === '' || !Number.isFinite(count) || count < 0) return list;\n  const id = String(list.length + 1);\n  return [...list, { id, name: clean, count, inStock: true }];"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/stock.ts",
+      "why": "remove and toggle are declared in the other order, each with the comment that belongs to it. Neither calls the other.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}\n\n/** In stock becomes out of stock, and out of stock becomes in stock. */\nexport function toggle(list: Item[], id: string): Item[] {\n  return list.map((i) => (i.id === id ? { ...i, inStock: !i.inStock } : i));\n}",
+      "to": "/** In stock becomes out of stock, and out of stock becomes in stock. */\nexport function toggle(list: Item[], id: string): Item[] {\n  return list.map((i) => (i.id === id ? { ...i, inStock: !i.inStock } : i));\n}\n\nexport function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/stock.ts",
+      "why": "the two guards in shown are exchanged. Their conditions are mutually exclusive and each returns, so neither reads what the other writes — and neither narrows a type the other depends on, which is the way a reordering of two guards can fail to be one.",
+      "from": "  if (filter === 'in') return list.filter((i) => i.inStock);\n  if (filter === 'out') return list.filter((i) => !i.inStock);",
+      "to": "  if (filter === 'out') return list.filter((i) => !i.inStock);\n  if (filter === 'in') return list.filter((i) => i.inStock);"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/stock.ts",
+      "why": "the id is built with a template rather than with String(). Both produce the decimal form of the same number.",
+      "from": "  const id = String(list.length + 1);",
+      "to": "  const id = `${list.length + 1}`;"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/stock.ts",
+      "why": "toggle's conditional expression is written as a block with an early return. Both leave every row but the named one exactly as it was.",
+      "from": "  return list.map((i) => (i.id === id ? { ...i, inStock: !i.inStock } : i));",
+      "to": "  return list.map((i) => {\n    if (i.id !== id) return i;\n    return { ...i, inStock: !i.inStock };\n  });"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/stock.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The stock list and what can be done to it. No framework anywhere in this\n// file, and no version of one either.\n//\n// THIS IS THE PART A MIGRATION DOES NOT TOUCH. What moves between the previous\n// version's API and the current one is the component; the list and the work on\n// it are the same before and after. That is also what lets §4.5-d's pairs state\n// ONE edit each: a transformation of this file lands identically in all five\n// editions.\n\nexport type Item",
+      "to": "export type Item"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/stock.ts",
+      "why": "remove is put on one line. Nothing about what it returns changes.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}",
+      "to": "export function remove(list: Item[], id: string): Item[] { return list.filter((i) => i.id !== id); }"
+    }
+  ]
+}

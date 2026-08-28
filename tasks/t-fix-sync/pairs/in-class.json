@@ -1,0 +1,74 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task, two per declared transformation class.",
+  "_why_one_edit_and_not_five": "This task keeps its logic framework-free under src/lib/, at the same paths in every edition. That is also what lets §4.4’s four injections be one line each.",
+  "_the_from_text_is_taken_from_the_reference_and_not_typed": "The generator reads src/lib/jobs.ts and cuts the slabs out of it, so a pair cannot state a transformation of text the file does not carry.",
+  "_meaning_preservation_is_measured": "tools/measure-pairs.mjs runs the core acceptance set against every variant and requires it to pass. tools/build-pairs.mjs typechecks each variant first.",
+  "task": "t-fix-sync",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/jobs.ts",
+      "why": "left's callback parameter is renamed. It is a binding local to the callback.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.filter((job) => !job.done);"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/jobs.ts",
+      "why": "add's local is renamed throughout its own body.",
+      "from": "export function add(list: Job[], text: string): Job[] {\n  const trimmed = text.trim();\n  if (trimmed === '') return list;\n  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];\n}",
+      "to": "export function add(list: Job[], text: string): Job[] {\n  const clean = text.trim();\n  if (clean === '') return list;\n  return [...list, { id: String(list.length + 1), text: clean, done: false }];\n}"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/jobs.ts",
+      "why": "toggle and left are declared in the other order, each with the comment that belongs to it. Neither calls the other.",
+      "from": "/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}\n\n/**\n * The jobs still to do.\n *\n * IT ASKS AND DOES NOT TAKE. The list handed in is left as it was, so asking\n * twice gives the same answer — which is not true of every array method that\n * would return the right thing once.\n */\nexport function left(list: Job[]): Job[] {\n  return list.filter((j) => !j.done);\n}",
+      "to": "/**\n * The jobs still to do.\n *\n * IT ASKS AND DOES NOT TAKE. The list handed in is left as it was, so asking\n * twice gives the same answer — which is not true of every array method that\n * would return the right thing once.\n */\nexport function left(list: Job[]): Job[] {\n  return list.filter((j) => !j.done);\n}\n\n/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/jobs.ts",
+      "why": "add and toggle are declared in the other order, toggle with the comment that belongs to it. Neither calls the other. The two statements at the head of add would NOT have done: the guard reads what the trim writes, and a reordering is a claim about data flow.",
+      "from": "export function add(list: Job[], text: string): Job[] {\n  const trimmed = text.trim();\n  if (trimmed === '') return list;\n  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];\n}\n\n/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}",
+      "to": "/** Done becomes not done, and not done becomes done. It TURNS and does not set. */\nexport function toggle(list: Job[], id: string): Job[] {\n  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));\n}\n\nexport function add(list: Job[], text: string): Job[] {\n  const trimmed = text.trim();\n  if (trimmed === '') return list;\n  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];\n}"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/jobs.ts",
+      "why": "toggle's conditional expression is written as a block with an early return.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  return list.map((j) => {\n    if (j.id !== id) return j;\n    return { ...j, done: !j.done };\n  });"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/jobs.ts",
+      "why": "left keeps what is not done rather than dropping what is. Same predicate, said the other way round.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.filter((j) => j.done === false);"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/jobs.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The jobs and what can be done to them. No framework anywhere in this file.\n\nexport type Job",
+      "to": "export type Job"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/jobs.ts",
+      "why": "left is put on one line. Nothing about what it returns changes.",
+      "from": "export function left(list: Job[]): Job[] {\n  return list.filter((j) => !j.done);\n}",
+      "to": "export function left(list: Job[]): Job[] { return list.filter((j) => !j.done); }"
+    }
+  ]
+}

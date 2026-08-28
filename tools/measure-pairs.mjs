@@ -37,12 +37,20 @@ import { mkdtempSync, writeFileSync, rmSync, existsSync, mkdirSync, copyFileSync
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const args = process.argv.slice(2);
 const specPath = args.find((a) => !a.startsWith('--'));
 const outIdx = args.indexOf('--out');
 const outPath = outIdx === -1 ? null : args[outIdx + 1];
 const keep = args.includes('--keep');
+// --reference-only builds the reference and stops. It exists for the tasks that
+// have no pair set to drive the rest: §4.5-d's pool is "the ten
+// framework-independent CODE-PRODUCING tasks", so a Comprehension task owes no
+// pairs — and it shipped a reference implementation per framework that NO
+// INSTRUMENT HAD EVER COMPILED. That is the same shape as the starting trees
+// before task.start_dir: a deliverable whose only claim was that it was there.
+const referenceOnly = args.includes('--reference-only');
 if (!specPath) {
   console.error('usage: node tools/measure-pairs.mjs <spec.json> [--out <file.json>] [--keep] [--work <dir>]');
   process.exit(2);
@@ -55,11 +63,11 @@ if (!spec.task) {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const taskDir = join(ROOT, 'tasks', spec.task.id);
 const declPath = join(taskDir, 'pairs', 'in-class.json');
-if (!existsSync(declPath)) {
+if (!existsSync(declPath) && !referenceOnly) {
   console.error(`no ${declPath} — this task declares no in-class pairs`);
   process.exit(2);
 }
-const decl = JSON.parse(readFileSync(declPath, 'utf8'));
+const decl = existsSync(declPath) ? JSON.parse(readFileSync(declPath, 'utf8')) : { pairs: [] };
 const neqPath = join(taskDir, 'pairs', 'inequivalent.json');
 const neq = existsSync(neqPath) ? JSON.parse(readFileSync(neqPath, 'utf8')) : { pairs: [] };
 
@@ -185,10 +193,30 @@ const work = mkdtempSync(join(workRoot, `aoi-pairs-${spec.framework}-`));
 const proj = join(work, spec.project_dir || 'app');
 const REPORT = '__core__/report.json';
 
+// WHAT THE RESULT SAYS IT MEASURED. A result file and the pairs it came from
+// are two files that drift apart silently: edit a pair, and yesterday's result
+// still sits in tools/pair-results/ looking exactly like today's. It happened
+// here — t-basket's ne-05 was repaired and the solid and angular results from
+// before the repair stayed on disk, indistinguishable from fresh ones, ready to
+// be recorded as evidence for a pair set that no longer existed.
+//
+// So the result carries a digest of the two authored pair files. Nothing has to
+// remember to compare them: tools/record-pair-measurement.mjs refuses a result
+// whose digest is not the digest of the pairs on disk now.
+function digestOfPairs(dir) {
+  const parts = [];
+  for (const rel of ['in-class.json', 'inequivalent.json']) {
+    const path = join(dir, 'pairs', rel);
+    parts.push(rel + ':' + (existsSync(path) ? readFileSync(path, 'utf8') : ''));
+  }
+  return createHash('sha256').update(parts.join(String.fromCharCode(10))).digest('hex');
+}
+
 const result = {
   framework: spec.framework,
   task: spec.task.id,
   measured_at_utc: new Date().toISOString(),
+  pairs_sha256: digestOfPairs(taskDir),
   spec,
   steps: {},
   pairs: {},
@@ -231,9 +259,111 @@ if (result.steps.install.status !== 0 || (result.steps.core_install && result.st
 copyDir(join(ROOT, spec.task.core_dir), join(proj, '__core__'));
 copyFileSync(join(ROOT, spec.task.assertions), join(proj, '__core__', 'assertions.mjs'));
 
+// A Comprehension task's core test reads the answer key and the schema from
+// beside itself, because §4.5-e's acceptance set reads artifact.snapshot.answer
+// and the key is what the reference answer IS (§4.5-b). §9-4 freezes them at
+// VARIANT grain, so the spec names which variant's pair goes in — the public
+// one, since the held-out one is withheld from publication and a run that laid
+// it into a project would be publishing it.
+//
+// Without this the core test cannot resolve its own imports, which is why
+// neither Comprehension task's acceptance set had ever been run: the type is
+// outside §4.5-d's pool, a pair set is what drove every other build, and the
+// two facts together left the whole type unmeasured.
+if (spec.task.answer_dir) {
+  for (const name of ['key.json', 'schema.json']) {
+    const from = join(ROOT, spec.task.answer_dir, name);
+    if (!existsSync(from)) {
+      result.verdict = { measured: false, why: `the spec names an answer_dir with no ${name} in it` };
+      emit();
+    }
+    copyFileSync(from, join(proj, '__core__', name));
+  }
+}
+
 // ---- the reference, so a failure below is the variant's ---------------------
 result.steps.reference_build = shRepairingNpm(spec.build, proj);
 result.steps.reference_core = runCore('the reference implementation');
+
+// ---- the tree the task is handed over in, where there is one ------------------
+//
+// A GENERATION TASK IS HANDED THE BARE SCAFFOLD AND A MODIFICATION TASK IS NOT.
+// §9-4 freezes "the starting repository each task is handed over in", and §2.2
+// computes new_regressions[] against that repository — so for a Modification
+// task the starting tree is not a detail of the task, it is what a regression
+// is measured against. Two claims about it were sitting in the manifest with
+// nothing checking either: that the tree BUILDS, and WHICH assertions it
+// already met.
+//
+// Both are cheap here, because the scaffold is installed already. Five L4 trap
+// tasks shipped starting trees that did not compile, and were found only when
+// measure-trap's start branch was first wired up — a branch a tool has is not a
+// branch that has run.
+//
+// The reference's own files are removed before the starting tree is laid down,
+// rather than the starting tree being copied over the top. A Modification
+// reference may ADD a file the starting tree does not have, and copying over
+// the top would leave that file in place — so the tree measured would be the
+// starting tree plus whatever the answer added, which is not the tree anyone is
+// handed.
+if (spec.task.start_dir) {
+  const relatives = [];
+  (function walk(dir, prefix) {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const rel = prefix ? prefix + '/' + e.name : e.name;
+      if (e.isDirectory()) walk(join(dir, e.name), rel);
+      else if (e.isFile()) relatives.push(rel);
+    }
+  })(join(ROOT, spec.task.reference_dir), '');
+  for (const rel of relatives) rmSync(join(proj, rel), { force: true });
+
+  copyDir(join(ROOT, spec.task.start_dir), proj);
+  forgetBuildState(proj);
+  const build = sh(spec.build, proj);
+  const core = runCore('the starting tree');
+  const short = failed(core);
+  result.steps.start = {
+    dir: spec.task.start_dir,
+    builds: build.status === 0,
+    build_tail: build.status === 0 ? null : build.tail,
+    // What it ALREADY met. §4.1 measures the absence of regressions for
+    // Modification, and a regression is something that worked before and does
+    // not now — so this list IS the population the verdict is taken over. An
+    // assertion that throws on the starting tree (typing into a field it has
+    // not got) is not in it, and looks the same as one that fails.
+    already_held: Array.isArray(short) && core.assertions
+      ? core.assertions.filter((a) => a.status === 'passed').map((a) => a.name)
+      : null,
+    not_yet_held: short,
+  };
+}
+
+// ---- and, where that is all that was asked for, stop -------------------------
+//
+// The verdict a --reference-only run carries is one claim: the reference
+// implementation this task ships COMPILES under the framework's own documented
+// build. That is less than a pair run measures and more than nothing measured
+// it at all.
+if (referenceOnly) {
+  // The core set runs here as well as the build. §3.6's gate 3 asks for the core
+  // set on the untouched reference, and that is a claim about every task rather
+  // than about the ones that happen to have a pair set to drive it.
+  const refFailedOnly = failed(result.steps.reference_core);
+  result.verdict = {
+    measured: true,
+    reference_only: true,
+    reference_builds: result.steps.reference_build.status === 0,
+    reference_green: result.steps.reference_build.status === 0 && (refFailedOnly ?? ['unread']).length === 0,
+    reference_failed: refFailedOnly,
+    build_tail: result.steps.reference_build.status === 0 ? null : result.steps.reference_build.tail,
+    core_unread_tail: refFailedOnly === null ? result.steps.reference_core.run.tail : null,
+  };
+  if (result.steps.start) {
+    result.verdict.start_builds = result.steps.start.builds === true;
+    result.verdict.start_already_held = result.steps.start.already_held;
+  }
+  emit();
+}
 
 // ---- every variant -----------------------------------------------------------
 for (const pair of decl.pairs) {
@@ -254,6 +384,14 @@ for (const pair of decl.pairs) {
     built: true,
     builds: build.status === 0,
     core_failed: bad,
+    // WHY THERE IS NO LIST, WHERE THERE IS NO LIST. core_failed is null when
+    // the runner produced no per-assertion report at all, which is a
+    // different thing from every assertion passing — and the two read the
+    // same in a verdict that says only false. A variant whose test run dies
+    // is a variant nobody can say anything about, so it says what the runner
+    // said instead of leaving a reader to guess. The reference stage already
+    // had this and the variant stages did not.
+    core_unread_tail: bad === null ? core.run.tail : null,
     meaning_preserved: build.status === 0 && bad !== null && bad.length === 0,
     build_tail: build.status === 0 ? null : build.tail,
   };
@@ -283,6 +421,14 @@ for (const pair of neq.pairs) {
     builds: build.status === 0,
     breaks_claimed: pair.breaks,
     core_failed: bad,
+    // WHY THERE IS NO LIST, WHERE THERE IS NO LIST. core_failed is null when
+    // the runner produced no per-assertion report at all, which is a
+    // different thing from every assertion passing — and the two read the
+    // same in a verdict that says only false. A variant whose test run dies
+    // is a variant nobody can say anything about, so it says what the runner
+    // said instead of leaving a reader to guess. The reference stage already
+    // had this and the variant stages did not.
+    core_unread_tail: bad === null ? core.run.tail : null,
     breaks_what_it_says: Array.isArray(bad) && bad.includes(pair.breaks),
     is_inequivalent: build.status === 0 && Array.isArray(bad) && bad.length > 0,
     build_tail: build.status === 0 ? null : build.tail,
@@ -309,6 +455,13 @@ result.verdict = {
   every_variant_preserves_meaning: ids.every((id) => result.pairs[id].meaning_preserved === true),
   reference_failed: refFailed,
 };
+// The starting tree, where the task has one. A verdict that did not carry this
+// would leave "the tree the task is handed over in builds" as a claim in the
+// manifest with the measurement sitting one file away and nothing joining them.
+if (result.steps.start) {
+  result.verdict.start_builds = result.steps.start.builds === true;
+  result.verdict.start_already_held = result.steps.start.already_held;
+}
 const neqIds = Object.keys(result.inequivalent);
 result.verdict.inequivalent_declared = neq.pairs.length;
 result.verdict.inequivalent_built = neqIds.filter((id) => result.inequivalent[id].built).length;
@@ -339,6 +492,16 @@ function emit() {
   if (!keep) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
   else console.error('kept: ' + work);
   const v = result.verdict || {};
+  // A --reference-only run has a different verdict shape and would otherwise
+  // print a line of undefineds — which is the instrument declining to say what
+  // it found, the shape the why clause above was added to close.
+  if (v.reference_only) {
+    console.error(
+      spec.framework + ": reference_builds=" + v.reference_builds + " reference_green=" + v.reference_green
+      + (v.start_builds === undefined ? '' : '  start_builds=' + v.start_builds),
+    );
+    process.exit(v.reference_builds && v.reference_green ? 0 : 1);
+  }
   console.error(
     v.measured === false
       ? `${spec.framework}: NOT MEASURED — ${v.why}`

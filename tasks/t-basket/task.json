@@ -2,8 +2,8 @@
   "id": "t-basket",
   "type": "Generation",
   "level": "L2",
-  "selected": false,
-  "_selected_why": "§4.1 authors the selection itself and the cells are what it selects; a cell is filled by the task authored into it. Generation × L2 takes one task and this is it, but it is not in the matrix until it ships every deliverable §12 gives Stage 2, and (d) is still outstanding: the pair set is authored and not yet measured.",
+  "selected": true,
+  "_selected_why": "§4.1 authors the selection itself and the cells are what it selects; a cell is filled by the task authored into it. Generation × L2 takes one task and this is it, and it is in the matrix now that every deliverable §12 gives Stage 2 is shipped — (d) last, the pair set measured on all five frameworks.",
   "authored_for": "§4.1's Generation × L2 cell. §4.1's L2 is \"To-do list, edit / delete / toggle-complete, filters, input validation\", and this is four of those five: a list that is added to, edited, deleted from and filtered, with the validation that keeps a quantity from going below nothing.",
   "ships": {
     "a": {
@@ -23,9 +23,67 @@
       "fourth_constraint": "§4.5-c s cross-framework equivalence applies to this task in full - it is one of the framework-independent scored tasks and not a trap - and one assertions file for all five frameworks is how it is met rather than claimed."
     },
     "d": {
-      "state": "outstanding",
-      "why": "§4.5-d puts Generation in the pair pool - \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" - so this task owes one and §12 gives it to Stage 2. The in-class eight and the inequivalent ten are AUTHORED, in pairs/in-class.json and pairs/inequivalent.json, each stating one edit because the task s logic is framework-free. What is missing is the MEASUREMENT: §4.5-d s classes are claims about artifacts, and tools/measure-pairs.mjs decides them by running the core acceptance set against every variant - it must pass on the in-class side and fail on the inequivalent one.",
-      "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach this version and the second is the one it is in. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch. (2) \"Below two tasks the conformance verdict cannot be taken\", and the same branch applies in the same words. This version has ONE task in the pool, so (2) holds whatever is authored here — which is also why authoring the in-class eight and the inequivalent ten for this task alone would not lift it. A second framework-independent code-producing task comes first."
+      "state": "shipped",
+      "why": "§4.5-d puts Generation in the pair pool - \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" - so this task owes one and §12 gives it to Stage 2. The in-class eight and the inequivalent ten are AUTHORED, in pairs/in-class.json and pairs/inequivalent.json, each stating one edit because the task s logic is framework-free. And MEASURED: §4.5-d s classes are claims about artifacts, and tools/measure-pairs.mjs decided them by running the core acceptance set against every variant - it passes on the in-class side and fails on the inequivalent one, on all five frameworks of the panel.",
+      "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach a task in this pool. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch — this one applies, and applies to every task here. (2) \"Below two tasks the conformance verdict cannot be taken\" applied while the pool held fewer than two MEASURED tasks; it no longer does. NO COUNT IS WRITTEN HERE ON PURPOSE. Every manifest in the pool used to carry the sentence \"this version has ONE task in the pool\", typed when it was true and copied into every task authored afterwards; it stopped being true at the second one and nothing noticed, because a number in prose is a claim no checker reads. tools/check-freeze.mjs derives the count from the tree and prints it.",
+      "measured": {
+        "react": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T14:47:35.026Z",
+          "measured_over": "mtime",
+          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+        },
+        "vue": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:13:18.574Z",
+          "measured_over": "mtime",
+          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+        },
+        "svelte": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:15:21.034Z",
+          "measured_over": "mtime",
+          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+        },
+        "solid": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:18:18.298Z",
+          "measured_over": "mtime",
+          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+        },
+        "angular": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:20:27.468Z",
+          "measured_over": "digest"
+        }
+      },
+      "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks.",
+      "where": "pairs/in-class.json, pairs/inequivalent.json, pairs.json"
     },
     "e": {
       "state": "exempt",
@@ -71,7 +129,7 @@
     ],
     "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
     "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs.",
-    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/tally.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
+    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/basket.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
   },
   "gate3": {
     "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.json",

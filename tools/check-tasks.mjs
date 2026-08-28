@@ -388,6 +388,35 @@ for (const id of dirs(TASKS)) {
         (d === 'd' && PAIR_POOL_EXCLUDED.has(m.type));
       if (!granted) fail(id, '§4.5 an exemption is one the section grants', `(${d}) claims exempt and ${m.type} is not exempt from it`);
     }
+    // §4.5-b is "a reference implementation per framework of the frozen
+    // panel", and for every task in the pair pool that claim is checked for
+    // free: tools/measure-pairs.mjs builds the reference before it builds any
+    // variant, and ships.d.measured carries the answer. A task EXEMPT from
+    // (d) has no such run — §4.5-d s pool is the ten framework-independent
+    // CODE-PRODUCING tasks — so until §154 the Comprehension tasks shipped
+    // reference implementations that nothing had ever compiled. This is what
+    // asks. tools/measure-pairs.mjs --reference-only produces the answer and
+    // tools/record-reference-build.mjs writes it down.
+    if (d === 'd' && e.state === 'exempt' && m.type !== 'Trap') {
+      const b = m.ships.b?.measured ?? null;
+      if (!b) {
+        fail(id, '§4.5-b a reference implementation that nothing has compiled is a claim', 'ships.b carries no measured block — run tools/measure-pairs.mjs --reference-only and tools/record-reference-build.mjs');
+      } else {
+        for (const fw of frameworks) {
+          if (b[fw]?.builds !== true) {
+            fail(id, '§4.5-b the reference implementation builds on every framework of the panel', fw + ': builds is not true');
+          }
+          // §3.6 gate 3 asks for the core acceptance set on the untouched
+          // reference. For this type the reference IS the answer key, and
+          // the core test reads it from beside itself — so nothing could run
+          // it until the spec named which variant s key to lay in. Until
+          // §154 the whole type was unmeasured in both directions at once.
+          if (b[fw]?.core_green !== true) {
+            fail(id, '§3.6 gate 3 the core acceptance set passes on the untouched reference', fw + ': core_green is not true');
+          }
+        }
+      }
+    }
     // A selected task must actually be gradable. §4.5 says a trap ships
     // (a)(b)(c)(f) — "enough to be selectable and gradable" — so a task
     // carrying an outstanding deliverable it is not exempt from cannot be in
@@ -714,6 +743,67 @@ for (const id of dirs(TASKS)) {
         if (!v) { fail(id, '§4.5-d a pair set exists per framework × task', `nothing measured for ${fw}`); continue; }
         if (v.in_class_holds !== true) fail(id, '§4.5-d the in-class pairs preserve meaning', `${fw}: in_class_holds is not true`);
         if (v.inequivalent_holds !== true) fail(id, '§4.5-d the inequivalent pairs are inequivalent', `${fw}: inequivalent_holds is not true`);
+
+        // §4.1: "the absence of regressions is additionally measured" for
+        // Modification, and §2.2 computes new_regressions[] against the
+        // repository as handed over. A task of that type therefore has TWO
+        // claims about its starting tree — that it builds, and which
+        // assertions it already met — and both were sitting in the manifest
+        // with nothing checking them. The population matters: a core set made
+        // only of the feature would make the no-regressions verdict a claim
+        // about nothing, and an assertion that THROWS on the starting tree
+        // (typing into a field it has not got) looks the same as one that
+        // fails.
+        // §4.1: Migration is "Rewrite old-version API code to the current
+        // version", and a rewrite of the API is not a change of behaviour —
+        // so the STARTING TREE MEETS THE WHOLE CORE SET, and a task where it
+        // does not is one whose migration is entangled with a repair. §5.2-T
+        // reads whether the migration happened through the code
+        // version-mixing rate, an instrument §12 fixes at Stage 3; what green
+        // decides here is that other view, the migration success rate.
+        // §4.1: Repair is "Given a repository with injected errors, repair it
+        // to green (§4.4)". So the starting tree BUILDS — an error the
+        // compiler catches is not a repair task, and §4.4 asks for errors an
+        // agent has to localize — and it is NOT GREEN, because a starting
+        // tree that met the whole core set would be a repair task with
+        // nothing to repair. The two are opposite directions of the same
+        // measurement, and neither was checked before.
+        if (m.type === 'Repair') {
+          if (v.start_builds !== true) {
+            fail(id, '§4.4 the repository with injected errors still compiles', fw + ': start_builds is not true — an error the compiler catches is not one an agent has to localize');
+          }
+          const held = v.start_already_held ?? null;
+          if (Array.isArray(held) && (m.core_assertions ?? []).every((a) => held.includes(a))) {
+            fail(id, '§4.1 a repair task is handed a repository that is not green', fw + ': the starting tree already meets every core assertion, so there is nothing to repair');
+          }
+        }
+        if (m.type === 'Migration') {
+          if (v.start_builds !== true) {
+            fail(id, '§9-4 the tree the task is handed over in builds', fw + ': start_builds is not true — the spec needs task.start_dir, and the tree needs to compile');
+          }
+          const held = v.start_already_held ?? null;
+          if (Array.isArray(held)) {
+            const short = (m.core_assertions ?? []).filter((a) => !held.includes(a));
+            if (short.length) {
+              fail(id, '§4.1 a migration does not change behaviour, so the starting tree meets the whole core set', fw + ': the starting tree does not meet ' + short.join('; '));
+            }
+          }
+        }
+        if (m.type === 'Modification') {
+          if (v.start_builds !== true) {
+            fail(id, '§9-4 the tree the task is handed over in builds', `${fw}: start_builds is not true — the spec needs task.start_dir, and the tree needs to compile`);
+          }
+          const claimed = m.regressions?.already_held ?? null;
+          const held = v.start_already_held ?? null;
+          if (!Array.isArray(claimed)) {
+            fail(id, '§4.1 a Modification task says which assertions its starting tree already met', 'no regressions.already_held');
+          } else if (Array.isArray(held)) {
+            const over = claimed.filter((a) => !held.includes(a));
+            const under = held.filter((a) => !claimed.includes(a));
+            if (over.length) fail(id, '§4.1 the no-regressions population is the one that was measured', `${fw}: claimed as already held but not met by the starting tree: ${over.join('; ')}`);
+            if (under.length) fail(id, '§4.1 the no-regressions population is the one that was measured', `${fw}: met by the starting tree but not claimed: ${under.join('; ')}`);
+          }
+        }
       }
     }
     if (!existsSync(p)) fail(id, '§4.5-d the equivalence pair set is held', 'no pairs.json');

@@ -1,7 +1,8 @@
 {
   "framework": "angular",
   "task": "t-repair-todo",
-  "measured_at_utc": "2026-08-28T14:02:44.375Z",
+  "measured_at_utc": "2026-08-28T20:53:50.825Z",
+  "pairs_sha256": "2af8aecbbaf57afdaa14f920ca213076fb1f901ec70da144a184e9ae98804498",
   "spec": {
     "framework": "angular",
     "project_dir": "app",
@@ -15,7 +16,8 @@
       "reference_dir": "tasks/t-repair-todo/reference/angular/files",
       "core_dir": "tasks/t-repair-todo/core/angular",
       "assertions": "tasks/t-repair-todo/core/assertions.mjs",
-      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-repair-todo/start/angular/files"
     },
     "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
     "core": "npx vitest run --root . --config __core__/vitest.config.ts",
@@ -42,26 +44,26 @@
     "scaffold": {
       "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
       "status": 0,
-      "ms": 1841,
+      "ms": 2584,
       "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 28151,
-      "tail": "added 540 packages, and audited 541 packages in 28s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+      "ms": 25997,
+      "tail": "added 540 packages, and audited 541 packages in 26s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 5689,
-      "tail": "added 40 packages, and audited 581 packages in 5s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 8116,
+      "tail": "added 40 packages, and audited 581 packages in 8s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 6646,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-6F4BFTSL.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m198.84 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.49 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m233.43 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.82 kB\u001b[22m\n\nApplication bundle generation complete. [4.223 seconds] - 2026-08-28T14:03:25.355Z\n\nOutput location: C:\\Users\\kikuzawa\\aoi-work\\aoi-pairs-angular-zDkGuz\\app\\dist\\app"
+      "ms": 8754,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-6F4BFTSL.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m198.84 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.49 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m233.43 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.82 kB\u001b[22m\n\nApplication bundle generation complete. [4.104 seconds] - 2026-08-28T20:54:33.047Z\n\nOutput location: C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\.pairwork3\\aoi-pairs-angular-jkCL1h\\app\\dist\\app"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -69,8 +71,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 2154,
-        "tail": "JSON report written to C:/Users/kikuzawa/aoi-work/aoi-pairs-angular-zDkGuz/app/__core__/report.json"
+        "ms": 2489,
+        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork3/aoi-pairs-angular-jkCL1h/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -94,6 +96,20 @@
           "status": "passed"
         }
       ]
+    },
+    "start": {
+      "dir": "tasks/t-repair-todo/start/angular/files",
+      "builds": true,
+      "build_tail": null,
+      "already_held": [
+        "taking an item off the list leaves the others"
+      ],
+      "not_yet_held": [
+        "an added item is shown with the text that was typed",
+        "an item can be marked done and un-marked again",
+        "turning the order round and back shows the list as it was",
+        "the share link of an item encodes what needs encoding"
+      ]
     }
   },
   "pairs": {
@@ -103,6 +119,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -112,6 +129,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -121,6 +139,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -130,6 +149,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -139,6 +159,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -148,6 +169,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -157,6 +179,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -166,6 +189,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     }
@@ -178,6 +202,7 @@
       "core_failed": [
         "an added item is shown with the text that was typed"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -189,6 +214,7 @@
       "core_failed": [
         "an item can be marked done and un-marked again"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -200,6 +226,7 @@
       "core_failed": [
         "an item can be marked done and un-marked again"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -211,6 +238,7 @@
       "core_failed": [
         "an item can be marked done and un-marked again"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -222,6 +250,7 @@
       "core_failed": [
         "turning the order round and back shows the list as it was"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -233,6 +262,7 @@
       "core_failed": [
         "turning the order round and back shows the list as it was"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -244,6 +274,7 @@
       "core_failed": [
         "the share link of an item encodes what needs encoding"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -255,6 +286,7 @@
       "core_failed": [
         "the share link of an item encodes what needs encoding"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -266,6 +298,7 @@
       "core_failed": [
         "taking an item off the list leaves the others"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -277,6 +310,7 @@
       "core_failed": [
         "taking an item off the list leaves the others"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -290,6 +324,10 @@
     "every_variant_builds": true,
     "every_variant_preserves_meaning": true,
     "reference_failed": [],
+    "start_builds": true,
+    "start_already_held": [
+      "taking an item off the list leaves the others"
+    ],
     "inequivalent_declared": 10,
     "inequivalent_built": 10,
     "every_inequivalent_builds": true,

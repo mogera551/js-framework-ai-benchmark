@@ -41,7 +41,7 @@
       "state": "shipped",
       "why": "§4.5-d puts Repair in the pair pool — \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" — so this task owes one and §12 gives it to Stage 2. The in-class eight and the inequivalent ten are authored at their registered counts and MEASURED: tools/measure-pairs.mjs runs the task's own core acceptance set against every variant and requires it to pass on the in-class side and fail on the inequivalent one. This task keeps its logic framework-free in src/lib, so each pair states one edit that lands identically in all five editions. The out-of-class class is declared not measurable on the ground §4.5-d gives.",
       "where": "pairs.json, built by tools/build-pairs.mjs from pairs/in-class.json and pairs/inequivalent.json",
-      "the_branch_that_applies": "§4.5-d: below two tasks in the pool the conformance verdict cannot be taken, and the out-of-class branch applies in the same words - the class is declared not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch. WITH THIS TASK THE POOL HOLDS TWO (t-note-list and this one), so authoring both pair sets would lift the below-two branch, though not the demotion.",
+      "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach a task in this pool. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch — this one applies, and applies to every task here. (2) \"Below two tasks the conformance verdict cannot be taken\" applied while the pool held fewer than two MEASURED tasks; it no longer does. NO COUNT IS WRITTEN HERE ON PURPOSE. Every manifest in the pool used to carry the sentence \"this version has ONE task in the pool\", typed when it was true and copied into every task authored afterwards; it stopped being true at the second one and nothing noticed, because a number in prose is a claim no checker reads. tools/check-freeze.mjs derives the count from the tree and prints it.",
       "measured": {
         "react": {
           "in_class_holds": true,
@@ -50,7 +50,12 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:46:27.238Z"
+          "measured_at_utc": "2026-08-28T20:45:31.344Z",
+          "start_builds": true,
+          "start_already_held": [
+            "taking an item off the list leaves the others"
+          ],
+          "measured_over": "digest"
         },
         "vue": {
           "in_class_holds": true,
@@ -59,7 +64,12 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:56:42.574Z"
+          "measured_at_utc": "2026-08-28T20:47:14.916Z",
+          "start_builds": true,
+          "start_already_held": [
+            "taking an item off the list leaves the others"
+          ],
+          "measured_over": "digest"
         },
         "svelte": {
           "in_class_holds": true,
@@ -68,7 +78,12 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:58:41.938Z"
+          "measured_at_utc": "2026-08-28T20:49:13.335Z",
+          "start_builds": true,
+          "start_already_held": [
+            "taking an item off the list leaves the others"
+          ],
+          "measured_over": "digest"
         },
         "solid": {
           "in_class_holds": true,
@@ -77,7 +92,12 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T14:01:00.546Z"
+          "measured_at_utc": "2026-08-28T20:51:53.631Z",
+          "start_builds": true,
+          "start_already_held": [
+            "taking an item off the list leaves the others"
+          ],
+          "measured_over": "digest"
         },
         "angular": {
           "in_class_holds": true,
@@ -86,7 +106,12 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T14:02:44.375Z"
+          "measured_at_utc": "2026-08-28T20:53:50.825Z",
+          "start_builds": true,
+          "start_already_held": [
+            "taking an item off the list leaves the others"
+          ],
+          "measured_over": "digest"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

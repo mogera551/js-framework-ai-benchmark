@@ -48,11 +48,25 @@ describe('t-clear-while-filtered — the core acceptance set', () => {
   }
 });
 
+/**
+ * Whether a source file exports a function by this name.
+ *
+ * A REGEX AND NOT A SUBSTRING. This asked for the literal "export function
+ * <name>" until §154, which is what one export looks like rather than what an
+ * export looks like: t-retry-after-failure's fetchPage is "export async
+ * function", and the reference failed its own gate 3 on three assertions at
+ * once. The check had been fitted to the only task that existed when it was
+ * written.
+ */
+function exportsFunction(source: string, symbol: string): boolean {
+  return new RegExp('export\\s+(?:async\\s+)?function\\s+' + symbol + '\\b').test(source);
+}
+
 describe('the answer key is true of the tree it ships with', () => {
   for (const file of answer.files) {
     it(`${file} exists and exports what the key names`, () => {
       const source = readFileSync(file, 'utf8');
-      const exported = answer.symbols.filter((s) => source.includes(`export function ${s}`));
+      const exported = answer.symbols.filter((s) => exportsFunction(source, s));
       expect(exported.length, `${file} exports none of ${answer.symbols.join(', ')}`).toBeGreaterThan(0);
     });
   }
@@ -60,7 +74,7 @@ describe('the answer key is true of the tree it ships with', () => {
     const sources = answer.files.map((f) => readFileSync(f, 'utf8'));
     for (const symbol of answer.symbols) {
       expect(
-        sources.some((s) => s.includes(`export function ${symbol}`)),
+        sources.some((s) => exportsFunction(s, symbol)),
         `${symbol} is exported by none of ${answer.files.join(', ')}`,
       ).toBe(true);
     }
@@ -76,7 +90,13 @@ describe('each assertion fails on its own part alone', () => {
     // task two disjoint ones, and a literal would silently name the other.
     { part: 'classification', answer: { ...answer, classification: confusable } },
     { part: 'files', answer: { ...answer, files: [...answer.files, 'src/App.tsx'] } },
-    { part: 'symbols', answer: { ...answer, symbols: answer.symbols.filter((s: string) => s !== 'visibleTodos') } },
+    // THE SYMBOL IS DROPPED BY POSITION AND NOT BY NAME. This filtered out a
+    // literal until §154 — the name of a symbol in the task this file was
+    // first written for. Copied into a second task, it filtered nothing, the
+    // answer was not wrong, and the control passed by not being a control.
+    // The comment three lines above says exactly this about the classification
+    // label, and the line below it was left as a literal all the same.
+    { part: 'symbols', answer: { ...answer, symbols: answer.symbols.slice(1) } },
   ];
   for (const w of wrong) {
     it(`an answer wrong only in ${w.part} fails only that assertion`, () => {

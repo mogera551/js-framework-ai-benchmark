@@ -1,0 +1,122 @@
+{
+  "framework": "svelte",
+  "task": "t-retry-after-failure",
+  "measured_at_utc": "2026-08-28T21:32:57.253Z",
+  "pairs_sha256": "d418f02fe791f7256d0e72bdf1219ea6a7faddaa21aa7ad9d99c2a6e4e347946",
+  "spec": {
+    "framework": "svelte",
+    "project_dir": "app",
+    "version_from": "svelte",
+    "getting_started": "the sv CLI, the path svelte.dev documents",
+    "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-retry-after-failure",
+      "reference_dir": "tasks/t-retry-after-failure/reference/svelte/files",
+      "core_dir": "tasks/t-retry-after-failure/core/svelte",
+      "assertions": "tasks/t-retry-after-failure/core/assertions.mjs",
+      "answer_dir": "tasks/t-retry-after-failure/answer/v1",
+      "_which_variant": "§9-4 freezes the schema and the key at VARIANT grain and withholds the held-out side. The public variant s pair is what goes into a project; laying the other one in would publish it."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "_what": "A --reference-only spec. §4.5-d s pool is the ten framework-independent CODE-PRODUCING tasks, so a Comprehension task owes no pair set and there is nothing here to drive a pair run. What this spec drives is the one claim that was left unmeasured: the reference implementation this task ships COMPILES under the framework s own documented build."
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+      "status": 0,
+      "ms": 1083,
+      "tail": "HINT: Run \"sv --help\" to get the full list of commands, add-ons, and examples to one-shot and skip interactive prompts.\n┌  Welcome to the Svelte CLI! (v0.17.0)\n│\n◆  Project created\n│\n│  To skip prompts next time, run:\n●  npx sv@0.17.0 create --template minimal --types ts --no-install app\n│\n◇  What's next? ───────────────────────────────╮\n│                                              │\n│  📁 Project steps                            │\n│                                              │\n│    1: cd app                                 │\n│    2: npm i                                  │\n│    3: npm run dev -- --open                  │\n│                                              │\n│  To close the dev server, hit Ctrl-C         │\n│                                              │\n│  Stuck? Visit us at https://svelte.dev/chat  │\n│                                              │\n├──────────────────────────────────────────────╯\n│\n└  You're all set!"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 8236,
+      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 58 packages, and audited 59 packages in 8s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6334,
+      "tail": "added 49 packages, and audited 108 packages in 6s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\n5 vulnerabilities (3 low, 2 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3793,
+      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.D5sPqitO.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.BmMGgYt5.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.BNwjsWwK.js       1.32 kB │ gzip:  0.75 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.eU9w8o2e.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.zBmUq-do.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/Dm3bBNK3.js       26.64 kB │ gzip: 10.29 kB\n.svelte-kit/output/client/_app/immutable/chunks/DpJHEFuY.js       41.37 kB │ gzip: 15.87 kB\n\n\u001b[32m✓ built in 123ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        0.87 kB │ gzip:  0.42 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 1.93s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 1709,
+        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork4/aoi-pairs-svelte-kT3TBz/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "they name the same question",
+          "status": "passed"
+        },
+        {
+          "name": "the key s answer is well formed against that variant s vocabulary",
+          "status": "passed"
+        },
+        {
+          "name": "the classification is the one the behaviour has",
+          "status": "passed"
+        },
+        {
+          "name": "the impacted files are the files the behaviour runs in",
+          "status": "passed"
+        },
+        {
+          "name": "the impacted symbols are the functions the behaviour runs",
+          "status": "passed"
+        },
+        {
+          "name": "src/lib/paging.ts exists and exports what the key names",
+          "status": "passed"
+        },
+        {
+          "name": "src/lib/feed.ts exists and exports what the key names",
+          "status": "passed"
+        },
+        {
+          "name": "every symbol the key names is exported by one of the files it names",
+          "status": "passed"
+        },
+        {
+          "name": "the vocabulary holds a label to be wrong with",
+          "status": "passed"
+        },
+        {
+          "name": "an answer wrong only in classification fails only that assertion",
+          "status": "passed"
+        },
+        {
+          "name": "an answer wrong only in files fails only that assertion",
+          "status": "passed"
+        },
+        {
+          "name": "an answer wrong only in symbols fails only that assertion",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "pairs": {},
+  "verdict": {
+    "measured": true,
+    "reference_only": true,
+    "reference_builds": true,
+    "reference_green": true,
+    "reference_failed": [],
+    "build_tail": null,
+    "core_unread_tail": null
+  }
+}

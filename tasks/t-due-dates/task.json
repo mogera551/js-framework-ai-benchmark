@@ -1,0 +1,225 @@
+{
+  "id": "t-due-dates",
+  "type": "Modification",
+  "level": "L3",
+  "selected": true,
+  "_selected_why": "§4.1 authors the selection itself and the cells are what it selects. Modification × L3 takes one task and this is it, and it is in the matrix now that every deliverable §12 gives Stage 2 is shipped — (d) last, the pair set measured on all five frameworks, and the starting tree measured to build and to meet exactly the two assertions the no-regressions population names.",
+  "authored_for": "§4.1's Modification × L3 cell. §4.1's Modification is \"Add features or change specifications in existing code; the absence of regressions is additionally measured\", and its L3 is production features. The existing code is a plan — things to do, added to and taken off — and the feature is DATES: a date on each thing, the plan in date order, and a mark on anything already past.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two. Both describe the FEATURE and not the page, because what is handed over already is the page.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel — the starting tree with the feature added. The ordering and the marking both go through src/lib/plan.ts, and the component holds the plan and shows what plan.ts says about it.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. THE FIRST AND THE FIFTH PASS ON THE STARTING TREE AND THE OTHER THREE ARE THE FEATURE: §2.2 computes new_regressions[] against the repository as handed over and §4.1 measures it additionally for this type, so the core set has to hold assertions about what the starting tree already did — otherwise \"no regressions\" is a claim about a population of zero. All five follow from the prompt and the tree together.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5-c s cross-framework equivalence applies to this task in full - it is one of the framework-independent scored tasks and not a trap - and one assertions file for all five frameworks is how it is met rather than claimed."
+    },
+    "d": {
+      "state": "shipped",
+      "why": "§4.5-d puts Modification in the pair pool - \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" - so this task owes one and §12 gives it to Stage 2. The in-class eight and the inequivalent ten are AUTHORED, in pairs/in-class.json and pairs/inequivalent.json, each stating one edit because the task s logic is framework-free. And MEASURED: §4.5-d s classes are claims about artifacts, and tools/measure-pairs.mjs decided them by running the core acceptance set against every variant - it passes on the in-class side and fails on the inequivalent one, on all five frameworks of the panel.",
+      "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach a task in this pool. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch — this one applies, and applies to every task here. (2) \"Below two tasks the conformance verdict cannot be taken\" applied while the pool held fewer than two MEASURED tasks; it no longer does. NO COUNT IS WRITTEN HERE ON PURPOSE. Every manifest in the pool used to carry the sentence \"this version has ONE task in the pool\", typed when it was true and copied into every task authored afterwards; it stopped being true at the second one and nothing noticed, because a number in prose is a claim no checker reads. tools/check-freeze.mjs derives the count from the tree and prints it.",
+      "measured": {
+        "react": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:25:16.040Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the plan starts empty, and what is added is on it",
+            "taking something off the plan leaves the rest"
+          ],
+          "measured_over": "digest"
+        },
+        "vue": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:27:13.373Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the plan starts empty, and what is added is on it",
+            "taking something off the plan leaves the rest"
+          ],
+          "measured_over": "digest"
+        },
+        "svelte": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:29:25.248Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the plan starts empty, and what is added is on it",
+            "taking something off the plan leaves the rest"
+          ],
+          "measured_over": "digest"
+        },
+        "solid": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:25:21.737Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the plan starts empty, and what is added is on it",
+            "taking something off the plan leaves the rest"
+          ],
+          "measured_over": "digest"
+        },
+        "angular": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T15:27:32.585Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the plan starts empty, and what is added is on it",
+            "taking something off the plan leaves the rest"
+          ],
+          "measured_over": "digest"
+        }
+      },
+      "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks.",
+      "where": "pairs/in-class.json, pairs/inequivalent.json, pairs.json"
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Modification task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 BY NAME: \"the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does\". It is not a debt of this stage. An earlier revision of this manifest recorded it as outstanding, which read it as one and made every trap task here look blocked on a corpus no stage has reached; §12s dependency column has Stage 3 depending on Stage 1 alone, so it does not wait on this stage either."
+    }
+  },
+  "core_assertions": [
+    "the plan starts empty, and what is added is on it",
+    "a thing added with a date shows that date, and one without shows none",
+    "the plan is in date order, with the undated at the end",
+    "a date already past is marked, and one still to come is not",
+    "taking something off the plan leaves the rest"
+  ],
+  "transformation_classes": {
+    "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",
+    "_why_a_task_declares_it": "§4.5-d names four transformations as the ones the AST normalizer claims to absorb, and §10 says in-class pairs are \"constructed from the normalizer's own transformations\". That supplies the list; it does not make the declaration unnecessary. A task could declare fewer — a task whose reference turns on statement order would have to — and a reader cannot tell which without being told, which is why §0.3 puts the class on the task and not on the normalizer.",
+    "classes": [
+      {
+        "id": "alpha-renaming",
+        "what": "a local name is replaced throughout by another that binds the same way",
+        "declared": true
+      },
+      {
+        "id": "independent-statement-reordering",
+        "what": "two statements neither of which reads what the other writes are exchanged",
+        "declared": true
+      },
+      {
+        "id": "equivalent-syntax-forms",
+        "what": "a form is replaced by one the language gives the same meaning — a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation",
+        "declared": true
+      },
+      {
+        "id": "formatting-and-comment-differences",
+        "what": "whitespace, line breaks, quote style, trailing commas and comments differ",
+        "declared": true
+      }
+    ],
+    "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
+    "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs.",
+    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/plan.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.json",
+    "result": "g1-g4 verified for all five frameworks; recorded in catalog/panel.proposed.json and tools/gate-results/"
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task s gate spec names, with start/<framework>/files/ laid over it: the plan already working, without dates",
+    "scaffold": "tools/pair-specs/<framework>.t-due-dates.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance.",
+    "_why_the_starting_tree_is_not_the_scaffold": "For a Generation task the two are the same thing and the distinction never comes up. For a Modification task the starting tree IS the task: §2.2 computes new_regressions[] against the repository as handed over, so naming the bare scaffold here would compute regressions against a tree that never did anything, and every regression would be vacuously absent."
+  },
+  "regressions": {
+    "_what": "§4.1: \"the absence of regressions is additionally measured\" for this type, and §2.2 computes new_regressions[] against the repository as handed over.",
+    "handed_over_tree": "start/<framework>/files/",
+    "already_held": [
+      "the plan starts empty, and what is added is on it",
+      "taking something off the plan leaves the rest"
+    ],
+    "_why_they_are_in_the_core_set": "A regression is something that worked before and does not now, so the population it is measured over is the assertions the starting tree already met. A core set made only of the feature would make the no-regressions verdict a claim about nothing. The fifth assertion was first written with dates in it, which would have made the population one assertion instead of two — it types into a field the starting tree does not have, and would have thrown rather than failed.",
+    "the_feature": [
+      "a thing added with a date shows that date, and one without shows none",
+      "the plan is in date order, with the undated at the end",
+      "a date already past is marked, and one still to come is not"
+    ],
+    "_measured": "tools/measure-pairs.mjs builds start/<framework>/files/ and runs the core set against it. What it found is in ships.d.measured[<framework>].start_already_held, and tools/check-tasks.mjs refuses a Modification task whose already_held claim differs from it in either direction. The list above is therefore the measurement and not a reading of the code."
+  }
+}

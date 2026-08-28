@@ -1,0 +1,159 @@
+{
+  "_what": "§4.5-d's equivalence pair set for this task: the sample the D judge's conformance verdict is taken on (§5.2-D). §0.3 defines the class as the artifacts equivalent to the reference under THE TASK'S DECLARED transformation classes, which task.json declares; the judge is a measurement instrument for that class rather than its definition.",
+  "_built_not_written": "tools/build-pairs.mjs assembles this from pairs/in-class.json and pairs/inequivalent.json. Editing it by hand puts the counts in a third place; edit those two and run the tool.",
+  "_measured_by": "tools/measure-pairs.mjs, per framework, from tools/pair-specs/. It requires the core acceptance set to PASS on every in-class variant and to FAIL on every inequivalent one.",
+  "task": "t-due-dates",
+  "equivalent_in_class": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/plan.ts",
+      "why": "remove's callback parameter is renamed. It is a binding local to the callback.",
+      "from": "  return list.filter((i) => i.id !== id);",
+      "to": "  return list.filter((item) => item.id !== id);"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/plan.ts",
+      "why": "ordered's first local is renamed together with its only use.",
+      "from": "  const dated = list.filter((i) => i.due !== '');\n  const undated = list.filter((i) => i.due === '');\n  const soonest = [...dated].sort(",
+      "to": "  const withDates = list.filter((i) => i.due !== '');\n  const undated = list.filter((i) => i.due === '');\n  const soonest = [...withDates].sort("
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/plan.ts",
+      "why": "the two filters at the head of ordered are exchanged. Neither reads what the other writes: each reads list and writes its own binding, and no type guard passes between them.",
+      "from": "  const dated = list.filter((i) => i.due !== '');\n  const undated = list.filter((i) => i.due === '');",
+      "to": "  const undated = list.filter((i) => i.due === '');\n  const dated = list.filter((i) => i.due !== '');"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/plan.ts",
+      "why": "remove and overdue are declared in the other order, each with the comment that belongs to it. Neither calls the other.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}\n\n/** Whether a date has already gone by. Nothing undated is past. */\nexport function overdue(due: string, today: string = TODAY): boolean {\n  return due !== '' && due < today;\n}",
+      "to": "/** Whether a date has already gone by. Nothing undated is past. */\nexport function overdue(due: string, today: string = TODAY): boolean {\n  return due !== '' && due < today;\n}\n\nexport function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/plan.ts",
+      "why": "the id is built with a template rather than with String(). Both produce the decimal form of the same number.",
+      "from": "  const id = String(list.length + 1);",
+      "to": "  const id = `${list.length + 1}`;"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/plan.ts",
+      "why": "overdue's conjunction is written as a guard and a return. Both say a date is past when there is one and it is before today.",
+      "from": "  return due !== '' && due < today;",
+      "to": "  if (due === '') return false;\n  return due < today;"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/plan.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The plan and what can be done to it. No framework anywhere in this file.\n//\n// The logic lives here rather than in the component so that §4.5-d's pairs can\n// state ONE edit each: a transformation of this file lands identically in all\n// five editions.\n\nexport type Item",
+      "to": "export type Item"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/plan.ts",
+      "why": "remove is put on one line. Nothing about what it returns changes.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}",
+      "to": "export function remove(list: Item[], id: string): Item[] { return list.filter((i) => i.id !== id); }"
+    }
+  ],
+  "equivalent_out_of_class": [],
+  "out_of_class_not_measurable": {
+    "why": "§4.5-d's out-of-class pairs are \"idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment\". Neither half can be supplied here: the alternatives would come from the hand that wrote the reference, and the adjudication would be that hand judging its own reading. Authoring them anyway would produce pairs shaped like the deliverable that measure nothing.",
+    "consequence": "The class is declared not measurable for the version. θ_D is judged on the in-class class alone and D is demoted for every framework by §5.2-D's instrument branch. §4.5-d registers this branch rather than leaving it to collide with the exact-count rule, and the demotion follows from the class being unvalidated rather than from the pool being short."
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan is in date order, with the undated at the end",
+      "why": "The plan is shown in the order things were put on it rather than in date order, so a thing due later is read before one due sooner.",
+      "from": "  const dated = list.filter((i) => i.due !== '');\n  const undated = list.filter((i) => i.due === '');\n  const soonest = [...dated].sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));\n  return [...soonest, ...undated];",
+      "to": "  return list;"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan is in date order, with the undated at the end",
+      "why": "Everything undated comes first rather than last, so the things with no date push the things with one down the plan.",
+      "from": "  return [...soonest, ...undated];",
+      "to": "  return [...undated, ...soonest];"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan is in date order, with the undated at the end",
+      "why": "The dated things are sorted latest first, so the plan is read in the order it would be worked through backwards.",
+      "from": "(a.due < b.due ? -1 : a.due > b.due ? 1 : 0)",
+      "to": "(a.due < b.due ? 1 : a.due > b.due ? -1 : 0)"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/plan.ts",
+      "breaks": "a date already past is marked, and one still to come is not",
+      "why": "Nothing is ever past, so a date that has gone by is not marked.",
+      "from": "  return due !== '' && due < today;",
+      "to": "  void due;\n  void today;\n  return false;"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/plan.ts",
+      "breaks": "a date already past is marked, and one still to come is not",
+      "why": "A thing with no date counts as past, because the empty date sorts before every real one — which is the whole reason the check for it is there.",
+      "from": "  return due !== '' && due < today;",
+      "to": "  return due < today;"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/plan.ts",
+      "breaks": "a date already past is marked, and one still to come is not",
+      "why": "The comparison is the other way round, so a date still to come is marked and one already gone by is not.",
+      "from": "  return due !== '' && due < today;",
+      "to": "  return due !== '' && due > today;"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/plan.ts",
+      "breaks": "a thing added with a date shows that date, and one without shows none",
+      "why": "The date given to a thing is dropped as it goes on the plan, so every row shows no date.",
+      "from": "  return [...list, { id, text: text.trim(), due: due.trim() }];",
+      "to": "  void due;\n  return [...list, { id, text: text.trim(), due: '' }];"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/plan.ts",
+      "breaks": "taking something off the plan leaves the rest",
+      "why": "Taking a thing off keeps that one and drops the rest, which is the comparison the other way round.",
+      "from": "  return list.filter((i) => i.id !== id);",
+      "to": "  return list.filter((i) => i.id === id);"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan starts empty, and what is added is on it",
+      "why": "A thing goes to the front of the plan rather than the end, so two undated things are read in the order they were NOT put on.",
+      "from": "  return [...list, { id, text: text.trim(), due: due.trim() }];",
+      "to": "  return [{ id, text: text.trim(), due: due.trim() }, ...list];"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan starts empty, and what is added is on it",
+      "why": "Nothing is put on the plan at all, so the plan stays empty however much is added to it.",
+      "from": "  return [...list, { id, text: text.trim(), due: due.trim() }];",
+      "to": "  void id;\n  void text;\n  void due;\n  return list;"
+    }
+  ]
+}

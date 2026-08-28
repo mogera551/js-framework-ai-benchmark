@@ -40,18 +40,27 @@ function runAsync(dir, extra = []) {
   });
 }
 
+// WHAT IS NOT COPIED, AND WHY. pairs/variants/ is more than half the files in
+// the task layer and is read by NOTHING this file drives: tools/check-tasks.mjs
+// reads pairs/in-class.json, pairs/inequivalent.json and pairs.json, and
+// tools/build-pairs.mjs deletes and rebuilds every variant tree from the
+// reference before it looks at one. Copying them was eighty-seven copies of
+// four and a half thousand files nobody opened, and it turned this file from
+// something run after every change into something run when there was time.
+const skipVariants = (src) => !src.split(String.fromCharCode(92)).join('/').includes('/pairs/variants');
+
 /** A fresh copy of the task tree, for one case to spoil. */
 let n = 0;
 function fresh() {
   const dir = join(work, 'case-' + n++);
-  cpSync(TASKS, dir, { recursive: true });
+  cpSync(TASKS, dir, { recursive: true, filter: skipVariants });
   return dir;
 }
 
 /** The same, awaited. Copying the tree is what this file spends its time on. */
 async function freshAsync() {
   const dir = join(work, 'case-' + n++);
-  await cp(TASKS, dir, { recursive: true });
+  await cp(TASKS, dir, { recursive: true, filter: skipVariants });
   return dir;
 }
 
@@ -95,6 +104,9 @@ const SELECTED_TRAP = 't-shout-box';
 const L4 = 't-remove-while-loading';
 // The Repair task, which carries §4.4 injection records.
 const REPAIR = 't-repair-todo';
+// A task in §4.5-d's pair pool, selected, whose removal from the matrix leaves a
+// hole for the shortfall case to read.
+const POOL = 't-saved-notes';
 
 // Each case: [what the checker must catch, mutate(dir), extra CLI args]
 const cases = [
@@ -328,10 +340,31 @@ job(() => {}, [], (r) => [
 // checker must print it and still return zero, or the task layer can never be
 // green until it is complete and nothing else it checks can be trusted in the
 // meantime.
-job(() => {}, [], (r) => [
+//
+// IT MAKES THE SHORTFALL RATHER THAN WAITING FOR ONE. This ran over the tree as
+// it stood, which worked for as long as the matrix had a hole in it — and then
+// §154 filled the last one and the control started failing, because there was
+// no longer a shortfall to report. What it is testing is the CHECKER's
+// behaviour on a shortfall, not the tree's, so it takes a selected task out of
+// the matrix and reads the answer.
+//
+// A positive control that depends on the tree being incomplete stops working
+// the day the tree is finished, which is the day it is least welcome. §148
+// records the same shape from the other end: a check that never ran because
+// nothing had wired its branch up.
+job((d) => { edit(d, POOL, (m) => { m.selected = false; }); }, [], (r) => [
   r.status === 0 && /cells not yet filled/.test(r.stdout),
   'a shortfall against §4.1 is reported and does not fail the run',
   'the shortfall is not reported, or it failed the run\n' + r.stdout,
+]);
+
+// And the other half of the same claim: with no shortfall, nothing is reported
+// and the run is still zero. Without this the case above would pass on a
+// checker that printed the line unconditionally.
+job(() => {}, [], (r) => [
+  r.status === 0 && !/cells not yet filled/.test(r.stdout),
+  'a filled matrix reports no shortfall and passes',
+  'a shortfall was reported over a filled matrix, or the run failed\n' + r.stdout,
 ]);
 
 // The positive control for §4.5-d s branch: in-class keeps its count
@@ -396,6 +429,82 @@ for (const [why, mutate, extra = []] of cases) {
   ]);
 }
 
+// ---- tools/build-pairs.mjs's typecheck --------------------------------------
+//
+// A DIFFERENT INSTRUMENT, SO A DIFFERENT DRIVER. Everything above drives
+// check-tasks over a mutated tree. These drive build-pairs, which refuses to
+// build a pair whose variant does not compile. The three cases are the three
+// variants that were actually written, built, measured over ten minutes, and
+// only then found broken — reconstructed here, so that the refusal is a
+// property of the tool rather than of the afternoon it was added.
+//
+// Each copies ONE task rather than the whole layer: build-pairs reads one.
+const BUILD = join(HERE, 'build-pairs.mjs');
+
+const buildJobs = [];
+const buildJob = (why, mutate) => { buildJobs.push({ why, mutate }); };
+
+async function oneTask(id) {
+  const dir = join(work, 'build-' + n++);
+  await cp(join(TASKS, id), join(dir, id), { recursive: true, filter: skipVariants });
+  return dir;
+}
+
+function runBuild(dir, id) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [BUILD, id, '--tasks', dir]);
+    let stdout = '', stderr = '';
+    child.stdout.on('data', (b) => { stdout += b; });
+    child.stderr.on('data', (b) => { stderr += b; });
+    child.on('close', (status) => resolve({ status, stdout, stderr }));
+  });
+}
+
+/** Repoint one pair's edit, in whichever of the two files holds it. */
+function repoint(dir, id, pairId, from, to) {
+  for (const rel of ['in-class.json', 'inequivalent.json']) {
+    const path = join(dir, id, 'pairs', rel);
+    if (!existsSync(path)) continue;
+    const o = JSON.parse(readFileSync(path, 'utf8'));
+    const pair = o.pairs.find((x) => x.id === pairId);
+    if (!pair) continue;
+    pair.from = from;
+    pair.to = to;
+    writeFileSync(path, JSON.stringify(o, null, 2));
+    return;
+  }
+  throw new Error('no pair ' + pairId);
+}
+
+// t-basket's ne-05, as first written: the edit stopped reading a parameter and
+// did not say so. noUnusedParameters refuses it, so the variant that was meant
+// to be inequivalent-and-buildable was only inequivalent.
+buildJob('a variant that quietly stops reading a parameter', (d) => {
+  repoint(d, POOL, 'ne-06',
+    'return notes.filter((n) => n.id !== id);',
+    'return notes.slice(1);');
+});
+
+// t-basket's ne-05, as first repaired: two STATEMENTS put where the from was an
+// EXPRESSION. The object literal stopped parsing, and nothing said so until the
+// build.
+buildJob('a variant that puts statements in an expression position', (d) => {
+  repoint(d, POOL, 'ne-01',
+    'text: text.trim()',
+    'text: void 0;\n  return text.trim()');
+});
+
+// t-saved-notes' p-04, as first written: an "independent statement reordering"
+// that moved a TYPE GUARD. The narrowing the following line depended on was not
+// there any more. Independent-statement-reordering is a claim about data flow,
+// and a guard IS data flow: what it produces is a narrower type, which the next
+// statement reads as surely as it would read a variable.
+buildJob('an in-class reordering that moves a type guard away from its use', (d) => {
+  repoint(d, POOL, 'p-04',
+    '  if (!Array.isArray(held)) return null;\n  const ok = held.every(',
+    '  const isList = Array.isArray(held);\n  if (!isList) return null;\n  const ok = held.every(');
+});
+
 // One lane per core, less one for the copying, and never fewer than two. The
 // cases share nothing: each has its own copy of the tree and its own checker
 // process, so the only thing lanes change is how long it takes.
@@ -416,6 +525,31 @@ await Promise.all(Array.from({ length: LANES }, async () => {
 // Printed in the order they were written and not the order they finished, so
 // the output of a parallel run and a serial one are the same file.
 for (const [ok, okWhy, failWhy] of answers) check(ok, okWhy, failWhy);
+
+
+// The build jobs, after the lane loop: each spawns tsc, which is the one thing
+// in this file that is not cheap.
+const buildAnswers = [];
+{
+  const positive = await oneTask(POOL);
+  const first = await runBuild(positive, POOL);
+  buildAnswers.push([
+    first.status === 0 && /typecheck: \d+ distinct edited file/.test(first.stdout),
+    'build-pairs typechecks what it builds, and this task s variants compile',
+    'the unmutated pool task did not build clean (status ' + first.status + ')\n' + first.stdout + first.stderr,
+  ]);
+  for (const { why, mutate } of buildJobs) {
+    const d = await oneTask(POOL);
+    mutate(d);
+    const out = await runBuild(d, POOL);
+    buildAnswers.push([
+      out.status !== 0 && /do not typecheck/.test(out.stderr + out.stdout),
+      'refused — ' + why,
+      'NOT refused (status ' + out.status + ') — ' + why + '\n' + out.stdout + out.stderr,
+    ]);
+  }
+}
+for (const [ok, okWhy, failWhy] of buildAnswers) check(ok, okWhy, failWhy);
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 

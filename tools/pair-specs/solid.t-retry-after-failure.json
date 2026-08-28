@@ -1,0 +1,20 @@
+{
+  "framework": "solid",
+  "project_dir": "app",
+  "version_from": "solid-js",
+  "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+  "scaffold": "npm create vite@latest app -- --template solid-ts",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-retry-after-failure",
+    "reference_dir": "tasks/t-retry-after-failure/reference/solid/files",
+    "core_dir": "tasks/t-retry-after-failure/core/solid",
+    "assertions": "tasks/t-retry-after-failure/core/assertions.mjs",
+    "answer_dir": "tasks/t-retry-after-failure/answer/v1",
+    "_which_variant": "§9-4 freezes the schema and the key at VARIANT grain and withholds the held-out side. The public variant s pair is what goes into a project; laying the other one in would publish it."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+  "_what": "A --reference-only spec. §4.5-d s pool is the ten framework-independent CODE-PRODUCING tasks, so a Comprehension task owes no pair set and there is nothing here to drive a pair run. What this spec drives is the one claim that was left unmeasured: the reference implementation this task ships COMPILES under the framework s own documented build."
+}

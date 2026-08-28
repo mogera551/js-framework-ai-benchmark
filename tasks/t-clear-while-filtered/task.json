@@ -14,7 +14,45 @@
     "b": {
       "state": "shipped",
       "why": "§4.5-b asks for the defining member of the reference equivalence class. For a Comprehension task the subject produces an answer object and not code, so the defining member is the reference ANSWER, held with the key; what reference/<framework>/files/ carries is the code the question is about, laid into each scaffold as the other tasks' implementations are and read by §3.6's gate 3 the same way.",
-      "where": "reference/<framework>/files/ (the code), core/key.json (the reference answer)"
+      "where": "reference/<framework>/files/ (the code), core/key.json (the reference answer)",
+      "measured": {
+        "react": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:34:29.536Z"
+        },
+        "vue": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:34:48.560Z"
+        },
+        "svelte": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:35:11.147Z"
+        },
+        "solid": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:35:35.074Z"
+        },
+        "angular": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:35:56.484Z"
+        }
+      },
+      "_measured_note": "Copied from tools/pair-results/ by tools/record-reference-build.mjs rather than typed. Until §154 nothing had ever compiled this task’s reference implementations: §4.5-d’s pool is the ten framework-independent CODE-PRODUCING tasks, so a Comprehension task has no pair set, and a pair set is what drove every build this repository ran."
     },
     "c": {
       "state": "shipped",

@@ -31,7 +31,7 @@
       "id": "p-04",
       "class": "independent-statement-reordering",
       "where": "src/lib/notes.ts",
-      "why": "the two checks inside parse are exchanged. Neither reads what the other writes, and both must hold for the answer to be notes."
+      "why": "the declaration of held and the empty-store guard are exchanged. Neither reads what the other writes: the guard does not mention held, and the declaration does not mention raw."
     },
     {
       "id": "p-05",

@@ -33,9 +33,10 @@
       "id": "p-04",
       "class": "independent-statement-reordering",
       "file": "src/lib/notes.ts",
-      "why": "the two checks inside parse are exchanged. Neither reads what the other writes, and both must hold for the answer to be notes.",
-      "from": "  if (!Array.isArray(held)) return null;\n  const ok = held.every((n) => n !== null && typeof n === 'object'\n    && typeof (n as Note).id === 'string' && typeof (n as Note).text === 'string');\n  return ok ? (held as Note[]) : null;",
-      "to": "  const isList = Array.isArray(held);\n  const ok = isList && held.every((n: unknown) => n !== null && typeof n === 'object'\n    && typeof (n as Note).id === 'string' && typeof (n as Note).text === 'string');\n  if (!isList) return null;\n  return ok ? (held as Note[]) : null;"
+      "why": "the declaration of held and the empty-store guard are exchanged. Neither reads what the other writes: the guard does not mention held, and the declaration does not mention raw.",
+      "from": "  if (raw === null) return [];\n  let held: unknown;",
+      "to": "  let held: unknown;\n  if (raw === null) return [];",
+      "_what_it_was": "It exchanged the two checks at the foot of parse. They are not independent: Array.isArray(held) is what narrows held from unknown to unknown[], and every() is only callable on the narrowed form. Putting the narrowing behind a boolean lost it, and TS2339 said so. INDEPENDENT-STATEMENT-REORDERING IS A CLAIM ABOUT DATA FLOW, AND A TYPE GUARD IS DATA FLOW — the value a guard produces is a narrower type, which the next statement reads as surely as it would read a variable."
     },
     {
       "id": "p-05",

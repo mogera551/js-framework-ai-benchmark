@@ -112,9 +112,10 @@
       "file": "src/lib/basket.ts",
       "breaks": "more and fewer move one row, and fewer stops at nothing",
       "why": "Every change raises by one whatever it was asked for, so Fewer is another More.",
-      "from": "qty: Math.max(0, i.qty + by)",
+      "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));",
       "to": "void by;\n  return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + 1) } : i));",
-      "_it_did_not_build_at_first": "The first form dropped the by parameter without saying so, and noUnusedParameters refused it. An inequivalent variant that does not build is inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them — the same shape §152.1 records for t-note-list s vue edition. ne-06 in this same file already had void id; for the same reason and this one did not."
+      "_it_did_not_build_at_first": "The first form dropped the by parameter without saying so, and noUnusedParameters refused it. An inequivalent variant that does not build is inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them — the same shape §152.1 records for t-note-list s vue edition. ne-06 in this same file already had void id; for the same reason and this one did not.",
+      "_it_did_not_build_twice": "The first form dropped the by parameter without saying so and noUnusedParameters refused it. The second said void by; but replaced an EXPRESSION — qty: Math.max(...) — so a statement landed inside an object literal and the file no longer parsed. The edit replaces the whole return statement now. Both failures are the same shape §152.1 calls a variant that does not build: inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them."
     },
     {
       "id": "ne-06",

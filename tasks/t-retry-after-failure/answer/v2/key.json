@@ -1,0 +1,19 @@
+{
+  "_what": "The answer key of §4.5-e for this variant, and the defining member of its answer equivalence class.",
+  "_publication": "§9-4 withholds it, for the same reason it withholds the held-out variant itself.",
+  "variant": "v2",
+  "side": "held_out",
+  "question_id": "what-retry-brings-back-after-a-failed-ask",
+  "_why_this_is_the_answer": "asked() advances the paging when a batch is ASKED FOR and not when one comes back — its own comment says so, and says why: two requests in flight must not ask for the same batch twice. The page therefore advances before it awaits. So the first ask takes batch 1 and leaves the paging at 2; that ask fails; Retry reads the paging, which is now 2, and fetchPage gives back the batch it is asked for and no other. Batch 1 is never seen. Reading feed.ts alone gives the near-miss: fetchPage does hand back what it is asked for, and the question is what it is asked for.",
+  "answer": {
+    "classification": "what_comes_back_is_the_one_after_the_batch_that_failed",
+    "files": [
+      "src/lib/paging.ts",
+      "src/lib/feed.ts"
+    ],
+    "symbols": [
+      "asked",
+      "fetchPage"
+    ]
+  }
+}

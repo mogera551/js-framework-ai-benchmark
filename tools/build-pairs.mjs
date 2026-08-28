@@ -27,20 +27,31 @@
 // them inequivalent — and they name the core assertion they break instead, which
 // measure-pairs.mjs then checks by requiring the core set to fail on them.
 
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const taskId = process.argv[2];
+const args = process.argv.slice(2);
+const flagValues = new Set(args.flatMap((a, i) => (a === '--tasks' ? [args[i + 1]] : [])));
+const taskId = args.find((a) => !a.startsWith('--') && !flagValues.has(a));
 if (!taskId) {
   console.error('usage: node tools/build-pairs.mjs <task-id>');
   process.exit(2);
 }
 
-const taskDir = join(ROOT, 'tasks', taskId);
+// --tasks <dir> points the tool at a copy of the task layer rather than the
+// one in the repository, so tools/test-tasks.mjs can drive it over a mutated
+// tree the way it drives check-tasks. The panel is still read from ROOT: the
+// frameworks are frozen and are not a property of the copy.
+const tasksRoot = (() => {
+  const i = args.indexOf('--tasks');
+  return i >= 0 && args[i + 1] ? args[i + 1] : join(ROOT, 'tasks');
+})();
+const taskDir = join(tasksRoot, taskId);
 const declPath = join(taskDir, 'pairs', 'in-class.json');
 if (!existsSync(declPath)) {
   console.error(`no ${declPath} — the transformations a pair set is built from are declared, not inferred`);
@@ -161,3 +172,141 @@ const total = built.length + builtNeq.length;
 console.log(`\n${total} pairs x ${frameworks.length} frameworks = ${total * frameworks.length} variant trees`);
 for (const [k, v] of Object.entries(byClass)) console.log(`  ${k}: ${v}`);
 if (builtNeq.length) console.log(`  inequivalent: ${builtNeq.length}`);
+
+// ---- and whether the variants parse and typecheck ---------------------------
+//
+// WHY THIS RUNS HERE AND NOT IN measure-pairs. A variant that does not compile
+// is worthless in both classes: an in-class one cannot show meaning preserved,
+// and an inequivalent one is inequivalent for a reason the judge never sees,
+// since a judge reads artifacts rather than running them. measure-pairs already
+// reports it — but it reports it after scaffolding, installing and building
+// eighteen trees, which is ten minutes to learn something tsc says in three
+// seconds. Three variants in this repository were written, built, measured and
+// found broken in exactly that order:
+//
+//   t-basket ne-05    TS6133  a parameter quietly stopped being read
+//   t-basket ne-05    TS1005  a repair put two STATEMENTS where the from was an
+//                             EXPRESSION, and the object literal stopped parsing
+//   t-saved-notes p-04 TS2339 an "independent statement reordering" moved a TYPE
+//                             GUARD, and the narrowing the next line depended on
+//                             was not there any more
+//
+// The third is the one worth keeping: independent-statement-reordering is a
+// claim about data flow, and a guard is data flow — what it produces is a
+// narrower type, which the following statement reads as surely as a variable.
+//
+// WHAT IT CHECKS AND WHAT IT CANNOT. One tsc program over every edited file,
+// deduplicated by content, so a framework-free module edited identically in five
+// trees is checked once. Errors that only say an import could not be resolved
+// are dropped: this is a check on the edited file and not on the scaffold, whose
+// packages are not installed here. So a component file that leans on its
+// framework's types is checked shallowly, and a framework-free module — which is
+// what the pool tasks keep their logic in — is checked as the build would.
+// Passing here is not the build passing. Failing here is the build failing.
+// HOW IT FINDS A COMPILER, AND WHAT IT DOES WHEN IT CANNOT. The first version
+// of this check spawned npx.cmd with shell:false, which Node 22 refuses with
+// EINVAL — so tsc never ran, stdout was empty, no line matched /error TS/, and
+// the tool printed "18 distinct edited file(s), no errors" over ninety variants
+// it had not looked at. It was green for four tasks before the self-test's
+// negative controls said otherwise. THAT IS THE THIRD TIME IN THIS REPOSITORY
+// THAT A GREEN MEANT NOTHING WAS LOOKED AT, so this one refuses rather than
+// passes when it cannot run: no compiler is a failure of the check and not an
+// absence of errors.
+function findTsc() {
+  const tried = [];
+  const candidates = [join(ROOT, 'node_modules', 'typescript', 'lib', 'tsc.js')];
+  // npx keeps its own copies, and this repository declares typescript in
+  // package.json without vendoring it. Using one of those is better than
+  // refusing; saying which keeps the version from being a thing nobody names.
+  for (const base of [
+    join(homedir(), 'AppData', 'Local', 'npm-cache', '_npx'),
+    join(homedir(), '.npm', '_npx'),
+  ]) {
+    if (!existsSync(base)) continue;
+    for (const d of readdirSync(base)) {
+      candidates.push(join(base, d, 'node_modules', 'typescript', 'lib', 'tsc.js'));
+    }
+  }
+  for (const c of candidates) {
+    tried.push(c);
+    if (existsSync(c)) return { path: c, tried };
+  }
+  return { path: null, tried };
+}
+
+if (!args.includes('--no-typecheck')) {
+  // Deduplicated by CONTENT: a framework-free module edited identically in five
+  // trees is one file to check and not five. A task whose logic lives in the
+  // component states an edit per framework, and those are five distinct files.
+  const seen = new Map();
+  for (const pair of [...decl.pairs, ...neq.pairs]) {
+    for (const fw of frameworks) {
+      const edits = pair.edits ? pair.edits[fw] : [{ file: pair.file }];
+      for (const edit of edits ?? []) {
+        const path = join(taskDir, 'pairs', 'variants', pair.id, fw, 'files', edit.file);
+        if (!existsSync(path) || !/\.(ts|tsx)$/.test(path)) continue;
+        const key = readFileSync(path, 'utf8');
+        if (!seen.has(key)) seen.set(key, { path, pairs: new Set() });
+        seen.get(key).pairs.add(pair.id);
+      }
+    }
+  }
+  const files = [...seen.values()];
+  if (files.length) {
+    const tsc = findTsc();
+    if (!tsc.path) {
+      console.error(LF + 'no typescript to check the variants with. Looked in:');
+      for (const t of tsc.tried.slice(0, 4)) console.error('  ' + t);
+      console.error('Run npm install at the repository root, or pass --no-typecheck');
+      console.error('and accept that the variants are unchecked until they are built.');
+      process.exit(1);
+    }
+    const { spawnSync } = await import('node:child_process');
+    const run = spawnSync(process.execPath, [
+      tsc.path, '--noEmit', '--skipLibCheck', '--strict',
+      '--noUnusedLocals', '--noUnusedParameters', '--target', 'es2022',
+      '--module', 'esnext', '--moduleResolution', 'bundler', '--jsx', 'react-jsx',
+      ...files.map((f) => f.path),
+    ], { encoding: 'utf8', cwd: ROOT, maxBuffer: 32 * 1024 * 1024 });
+
+    // Errors that only say an import could not be resolved are dropped: this
+    // checks the edited file and not the scaffold, whose packages are not
+    // installed here. So a component file leaning on its framework's types is
+    // checked shallowly, and a framework-free module as the build would.
+    const noise = /Cannot find module|Could not find a declaration file|JSX element implicitly has type/;
+    const all = String(run.stdout ?? '').concat(String(run.stderr ?? '')).split(/\r?\n/);
+    const lines = all.filter((l) => /error TS/.test(l) && !noise.test(l));
+
+    // The check malfunctioning and the check passing look the same from outside
+    // unless this is here. tsc exits 0 clean, 1 with diagnostics, and 2 when it
+    // did not understand its own arguments.
+    if (run.error || (run.status !== 0 && lines.length === 0)) {
+      const said = run.error ? run.error.code : 'exit ' + run.status;
+      console.error(LF + 'the typecheck did not run (' + said + ')');
+      console.error(all.filter(Boolean).slice(0, 6).map((l) => '  ' + l).join(LF));
+      process.exit(1);
+    }
+
+    // tsc reports paths relative to its cwd, so both ends are resolved before
+    // they are compared. Matching on the raw string left every error unblamed.
+    const byPath = new Map(files.map((f) => [resolve(f.path), f]));
+    const blamed = new Set();
+    for (const line of lines) {
+      const where = /^(.*?)\((\d+),(\d+)\): error TS/.exec(line);
+      const hit = where ? byPath.get(resolve(ROOT, where[1])) : undefined;
+      for (const id of hit?.pairs ?? []) blamed.add(id);
+      console.error('  ' + line.trim());
+    }
+    if (lines.length && !blamed.size) {
+      console.error(LF + 'the typecheck found errors it could not attribute to a pair.');
+      process.exit(1);
+    }
+    if (blamed.size) {
+      console.error(LF + blamed.size + ' pair(s) do not typecheck: ' + [...blamed].sort().join(', '));
+      console.error('Fix them before measuring. A variant that does not compile measures nothing.');
+      process.exit(1);
+    }
+    const which = tsc.path.includes('_npx') ? 'npx-cached' : 'local';
+    console.log('typecheck: ' + files.length + ' distinct edited file(s), no errors (' + which + ' tsc)');
+  }
+}

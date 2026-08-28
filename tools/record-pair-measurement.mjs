@@ -19,7 +19,8 @@
 // It refuses if any framework of the panel is missing a result, because a pair
 // set exists per framework x task (§4.5-d) and four fifths of one is not one.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,7 +43,52 @@ const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
 const FRAMEWORKS = (panel.proposed ?? []).map((f) => f.framework);
 
+
+// THE RESULT AND THE PAIRS IT CAME FROM. A result file does not go stale
+// visibly: repair one pair, and the results measured before the repair sit in
+// tools/pair-results/ looking exactly like fresh ones. That is not a
+// hypothetical — t-basket's ne-05 was repaired twice, and both times the solid
+// and angular results from before the repair stayed on disk.
+//
+// A result now carries pairs_sha256, and this refuses one whose digest is not
+// the digest of the pairs on disk. Results measured before that field existed
+// cannot be checked that way, so they are checked the weaker way — the
+// measurement must be NEWER than both pair files — and the block records which
+// of the two tests was applied, because a weaker check silently substituted for
+// a stronger one is the shape this repository keeps finding.
+function digestOfPairs(dir) {
+  const parts = [];
+  for (const rel of ['in-class.json', 'inequivalent.json']) {
+    const path = join(dir, 'pairs', rel);
+    parts.push(rel + ':' + (existsSync(path) ? readFileSync(path, 'utf8') : ''));
+  }
+  return createHash('sha256').update(parts.join(LF)).digest('hex');
+}
+
+function freshnessOf(result, taskDir) {
+  const want = digestOfPairs(taskDir);
+  if (typeof result.pairs_sha256 === 'string') {
+    return result.pairs_sha256 === want
+      ? { ok: true, how: 'digest' }
+      : { ok: false, how: 'digest', why: 'the result was measured over different pairs than the ones on disk' };
+  }
+  const when = Date.parse(result.measured_at_utc ?? '');
+  if (!Number.isFinite(when)) {
+    return { ok: false, how: 'none', why: 'the result carries neither a digest of the pairs nor a time it was measured' };
+  }
+  let newest = 0;
+  for (const rel of ['in-class.json', 'inequivalent.json']) {
+    const path = join(taskDir, 'pairs', rel);
+    if (existsSync(path)) newest = Math.max(newest, statSync(path).mtimeMs);
+  }
+  return when >= newest
+    ? { ok: true, how: 'mtime', _weaker: 'measured before results carried a digest; checked by time instead, which a checkout can reset' }
+    : { ok: false, how: 'mtime', why: 'the pairs were edited after this result was measured' };
+}
+
+const taskDir = join(ROOT, 'tasks', task);
 const measured = {};
+const stale = [];
 const missing = [];
 for (const fw of FRAMEWORKS) {
   const p = join(ROOT, 'tools', 'pair-results', `${fw}.${task}.json`);
@@ -58,7 +104,28 @@ for (const fw of FRAMEWORKS) {
     reference_green: v.reference_green === true,
     measured_at_utc: r.measured_at_utc ?? null,
   };
+  // The tree the task is handed over in, where the spec names one. §2.2
+  // computes new_regressions[] against it, so for a Modification task the
+  // question "which assertions did it already meet" is not background: it is
+  // the population the no-regressions verdict is taken over.
+  if (v.start_builds !== undefined) {
+    measured[fw].start_builds = v.start_builds === true;
+    measured[fw].start_already_held = v.start_already_held ?? null;
+  }
   if (v.measured === false) measured[fw].not_measured_why = v.why ?? null;
+
+  const fresh = freshnessOf(r, taskDir);
+  measured[fw].measured_over = fresh.how;
+  if (fresh._weaker) measured[fw]._freshness_is_the_weaker_test = fresh._weaker;
+  if (!fresh.ok) stale.push(`${fw}: ${fresh.why}`);
+}
+
+if (stale.length) {
+  console.error('these results did not measure the pairs that are on disk:');
+  for (const line of stale) console.error(`  ${line}`);
+  console.error('Re-run tools/measure-pairs.mjs for each. Recording them would put a');
+  console.error('measurement of one pair set beside a different one and call it evidence.');
+  process.exit(1);
 }
 
 if (missing.length) {

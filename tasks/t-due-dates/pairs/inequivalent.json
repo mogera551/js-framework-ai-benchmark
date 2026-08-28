@@ -1,0 +1,90 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each is the reference with one behaviour changed, and each names the core assertion it breaks.",
+  "_how_they_were_chosen": "By deciding which assertion would fail before writing the edit, and by keeping every change inside src/lib/plan.ts so that none of them can turn on a difference between the frameworks. §152 records why both rules exist.",
+  "_a_dropped_parameter_is_said_out_loud": "Where a change stops reading an argument, the edit says void on it. noUnusedParameters refuses a parameter that quietly stops being read, and an inequivalent variant that does not build is inequivalent for a reason the judge never sees.",
+  "_which_assertions_they_reach": "Two break the first, one the second, three the third, three the fourth and one the fifth. The feature is the second, third and fourth; the first and fifth are what the starting tree already did, and a pair that breaks one of those is a pair that would show a regression.",
+  "task": "t-due-dates",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan is in date order, with the undated at the end",
+      "why": "The plan is shown in the order things were put on it rather than in date order, so a thing due later is read before one due sooner.",
+      "from": "  const dated = list.filter((i) => i.due !== '');\n  const undated = list.filter((i) => i.due === '');\n  const soonest = [...dated].sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));\n  return [...soonest, ...undated];",
+      "to": "  return list;"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan is in date order, with the undated at the end",
+      "why": "Everything undated comes first rather than last, so the things with no date push the things with one down the plan.",
+      "from": "  return [...soonest, ...undated];",
+      "to": "  return [...undated, ...soonest];"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan is in date order, with the undated at the end",
+      "why": "The dated things are sorted latest first, so the plan is read in the order it would be worked through backwards.",
+      "from": "(a.due < b.due ? -1 : a.due > b.due ? 1 : 0)",
+      "to": "(a.due < b.due ? 1 : a.due > b.due ? -1 : 0)"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/plan.ts",
+      "breaks": "a date already past is marked, and one still to come is not",
+      "why": "Nothing is ever past, so a date that has gone by is not marked.",
+      "from": "  return due !== '' && due < today;",
+      "to": "  void due;\n  void today;\n  return false;"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/plan.ts",
+      "breaks": "a date already past is marked, and one still to come is not",
+      "why": "A thing with no date counts as past, because the empty date sorts before every real one — which is the whole reason the check for it is there.",
+      "from": "  return due !== '' && due < today;",
+      "to": "  return due < today;"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/plan.ts",
+      "breaks": "a date already past is marked, and one still to come is not",
+      "why": "The comparison is the other way round, so a date still to come is marked and one already gone by is not.",
+      "from": "  return due !== '' && due < today;",
+      "to": "  return due !== '' && due > today;"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/plan.ts",
+      "breaks": "a thing added with a date shows that date, and one without shows none",
+      "why": "The date given to a thing is dropped as it goes on the plan, so every row shows no date.",
+      "from": "  return [...list, { id, text: text.trim(), due: due.trim() }];",
+      "to": "  void due;\n  return [...list, { id, text: text.trim(), due: '' }];"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/plan.ts",
+      "breaks": "taking something off the plan leaves the rest",
+      "why": "Taking a thing off keeps that one and drops the rest, which is the comparison the other way round.",
+      "from": "  return list.filter((i) => i.id !== id);",
+      "to": "  return list.filter((i) => i.id === id);"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan starts empty, and what is added is on it",
+      "why": "A thing goes to the front of the plan rather than the end, so two undated things are read in the order they were NOT put on.",
+      "from": "  return [...list, { id, text: text.trim(), due: due.trim() }];",
+      "to": "  return [{ id, text: text.trim(), due: due.trim() }, ...list];"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/plan.ts",
+      "breaks": "the plan starts empty, and what is added is on it",
+      "why": "Nothing is put on the plan at all, so the plan stays empty however much is added to it.",
+      "from": "  return [...list, { id, text: text.trim(), due: due.trim() }];",
+      "to": "  void id;\n  void text;\n  void due;\n  return list;"
+    }
+  ]
+}

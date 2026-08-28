@@ -1,0 +1,74 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task, two per declared transformation class.",
+  "_why_they_are_on_history_ts": "The pairs transform the module the FEATURE lives in. src/lib/board.ts is what the starting tree already had, and a pair there would be a pair on code this task did not ask for.",
+  "_the_from_text_is_taken_from_the_reference_and_not_typed": "The generator reads src/lib/history.ts and cuts the slabs out of it.",
+  "_meaning_preservation_is_measured": "tools/measure-pairs.mjs runs the core acceptance set against every variant and requires it to pass. tools/build-pairs.mjs typechecks each variant first.",
+  "task": "t-take-back",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/history.ts",
+      "why": "undo's two locals are renamed. The shorthand in the return has to be written out, and history.past is NOT renamed — it is a property of the argument and not a binding this function introduces, which is the line an alpha-renaming stops at.",
+      "from": "export function undo(history: History): History {\n  if (!canUndo(history)) return history;\n  const past = history.past.slice(0, -1);\n  const was = history.past[history.past.length - 1] as Board;\n  return { past, now: was, ahead: [history.now, ...history.ahead] };\n}",
+      "to": "export function undo(history: History): History {\n  if (!canUndo(history)) return history;\n  const behind = history.past.slice(0, -1);\n  const previous = history.past[history.past.length - 1] as Board;\n  return { past: behind, now: previous, ahead: [history.now, ...history.ahead] };\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/history.ts",
+      "why": "did's second parameter is renamed together with both of its uses.",
+      "from": "export function did(history: History, next: Board): History {\n  if (next === history.now) return history;\n  return { past: [...history.past, history.now], now: next, ahead: [] };\n}",
+      "to": "export function did(history: History, after: Board): History {\n  if (after === history.now) return history;\n  return { past: [...history.past, history.now], now: after, ahead: [] };\n}"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/history.ts",
+      "why": "begin and did are declared in the other order, did with the comment that belongs to it. Neither calls the other, and a reordering that left the doc block behind would move a function away from what it says.",
+      "from": "export function begin(now: Board): History {\n  return { past: [], now, ahead: [] };\n}\n\n/**\n * A change has happened.\n *\n * WHAT IS AHEAD IS FORGOTTEN. Once a new change is made, the boards that were\n * undone no longer follow from the one that is here, and offering to redo them\n * would offer a future that has stopped being one.\n */\nexport function did(history: History, next: Board): History {\n  if (next === history.now) return history;\n  return { past: [...history.past, history.now], now: next, ahead: [] };\n}",
+      "to": "/**\n * A change has happened.\n *\n * WHAT IS AHEAD IS FORGOTTEN. Once a new change is made, the boards that were\n * undone no longer follow from the one that is here, and offering to redo them\n * would offer a future that has stopped being one.\n */\nexport function did(history: History, next: Board): History {\n  if (next === history.now) return history;\n  return { past: [...history.past, history.now], now: next, ahead: [] };\n}\n\nexport function begin(now: Board): History {\n  return { past: [], now, ahead: [] };\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/history.ts",
+      "why": "canUndo and canRedo are declared in the other order, canUndo with the comment that belongs to it. Neither calls the other.",
+      "from": "/** Whether there is anything to take back. */\nexport function canUndo(history: History): boolean {\n  return history.past.length > 0;\n}\n\nexport function canRedo(history: History): boolean {\n  return history.ahead.length > 0;\n}",
+      "to": "export function canRedo(history: History): boolean {\n  return history.ahead.length > 0;\n}\n\n/** Whether there is anything to take back. */\nexport function canUndo(history: History): boolean {\n  return history.past.length > 0;\n}"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/history.ts",
+      "why": "canUndo asks whether the past is not empty rather than whether it is longer than nothing. Same question.",
+      "from": "  return history.past.length > 0;",
+      "to": "  return history.past.length !== 0;"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/history.ts",
+      "why": "redo takes the head of what is ahead by index rather than by destructuring.",
+      "from": "  const [next, ...ahead] = history.ahead as [Board, ...Board[]];",
+      "to": "  const next = history.ahead[0] as Board;\n  const ahead = history.ahead.slice(1);"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/history.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// What has happened to the board, so that it can be taken back. No framework\n// anywhere in this file.\n//\n// THE HISTORY HOLDS BOARDS AND NOT CHANGES. Undoing a change by running its\n// opposite means writing an opposite for every change there is, and getting one\n// of them wrong is a history that is right three times in four. Holding what the\n// board WAS is one rule for all of them, and adding a fifth way to change the\n// board cannot break it — which is the property this feature is asked for.\n\nimport type { Board } from './board';",
+      "to": "import type { Board } from './board';"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/history.ts",
+      "why": "begin is put on one line. Nothing about what it returns changes.",
+      "from": "export function begin(now: Board): History {\n  return { past: [], now, ahead: [] };\n}",
+      "to": "export function begin(now: Board): History { return { past: [], now, ahead: [] }; }"
+    }
+  ]
+}

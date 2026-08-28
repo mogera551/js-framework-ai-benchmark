@@ -346,6 +346,15 @@ job((d) => {
     out_of_class_not_measurable: { why: 'independent authors and blinded double judgment cannot be supplied here', consequence: 'D is demoted for every framework by §5.2-D s instrument branch' },
     inequivalent: Array(10).fill(0),
   }));
+  // The point of this control is the not-measurable BRANCH, not whether the
+  // set was measured. check-tasks now asks a shipped (d) what measuring it
+  // found, so the fixture carries that too — without it this control fails on
+  // a rule it is not about, which is what it did the first time the new check
+  // ran.
+  edit(d, NOTE, (m) => {
+    m.ships.d.measured = Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular']
+      .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+  });
 }, [], (r) => [
   r.status === 0,
   '§4.5-d: a pair set under the not-measurable branch is accepted',

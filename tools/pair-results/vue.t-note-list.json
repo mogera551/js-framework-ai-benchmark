@@ -1,7 +1,7 @@
 {
   "framework": "vue",
   "task": "t-note-list",
-  "measured_at_utc": "2026-08-28T13:31:21.045Z",
+  "measured_at_utc": "2026-08-28T13:48:27.154Z",
   "spec": {
     "framework": "vue",
     "project_dir": "app",
@@ -24,26 +24,26 @@
     "scaffold": {
       "command": "npm create vue@latest -- app --ts --router false",
       "status": 0,
-      "ms": 1460,
-      "tail": "> npx\n> create-vue app --ts --router false\n\n┌  Vue.js - The Progressive JavaScript Framework\n\nScaffolding project in C:\\Users\\kikuzawa\\aoi-work\\aoi-pairs-vue-NLkoxM\\app...\n│\n└  Done. Now run:\n\n   \u001b[1m\u001b[32mcd app\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm install\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm run dev\u001b[39m\u001b[22m\n\n\u001b[2m|\u001b[22m Optional: Initialize Git in your project directory with:\n\n   \u001b[1m\u001b[32mgit init && git add -A && git commit -m \"initial commit\"\u001b[39m\u001b[22m"
+      "ms": 912,
+      "tail": "> npx\n> create-vue app --ts --router false\n\n┌  Vue.js - The Progressive JavaScript Framework\n\nScaffolding project in C:\\Users\\kikuzawa\\aoi-work\\aoi-pairs-vue-GCi5aZ\\app...\n│\n└  Done. Now run:\n\n   \u001b[1m\u001b[32mcd app\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm install\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm run dev\u001b[39m\u001b[22m\n\n\u001b[2m|\u001b[22m Optional: Initialize Git in your project directory with:\n\n   \u001b[1m\u001b[32mgit init && git add -A && git commit -m \"initial commit\"\u001b[39m\u001b[22m"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 13514,
-      "tail": "added 173 packages, and audited 174 packages in 13s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+      "ms": 11392,
+      "tail": "added 173 packages, and audited 174 packages in 11s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 7156,
-      "tail": "added 47 packages, and audited 221 packages in 7s\n\n58 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+      "ms": 5258,
+      "tail": "added 47 packages, and audited 221 packages in 5s\n\n58 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 2077,
-      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 40 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-BmMIjcpt.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-DEozACwL.js       96.84 kB │ gzip: 37.44 kB\n\n\u001b[32m✓ built in 228ms\u001b[39m"
+      "ms": 2130,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 40 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-BmMIjcpt.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-DEozACwL.js       96.84 kB │ gzip: 37.44 kB\n\n\u001b[32m✓ built in 219ms\u001b[39m"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -51,8 +51,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 2226,
-        "tail": "JSON report written to C:/Users/kikuzawa/aoi-work/aoi-pairs-vue-NLkoxM/app/__core__/report.json"
+        "ms": 2116,
+        "tail": "JSON report written to C:/Users/kikuzawa/aoi-work/aoi-pairs-vue-GCi5aZ/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -168,9 +168,11 @@
       "built": true,
       "builds": true,
       "breaks_claimed": "a note follows its item across a reorder",
-      "core_failed": [],
-      "breaks_what_it_says": false,
-      "is_inequivalent": false,
+      "core_failed": [
+        "a note follows its item across a reorder"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
       "build_tail": null
     },
     "ne-04": {
@@ -225,7 +227,7 @@
     },
     "ne-08": {
       "built": true,
-      "builds": false,
+      "builds": true,
       "breaks_claimed": "a note typed into a row reads back from that row",
       "core_failed": [
         "a note typed into a row reads back from that row",
@@ -233,8 +235,8 @@
         "removing a row leaves the other rows’ notes alone"
       ],
       "breaks_what_it_says": true,
-      "is_inequivalent": false,
-      "build_tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 40 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-DuW0VSOV.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-C_N5TOee.js       96.85 kB │ gzip: 37.45 kB\n\n\u001b[32m✓ built in 141ms\u001b[39m\nsrc/NoteList.vue(28,40): error TS2532: Object is possibly 'undefined'.\r\nERROR: \"type-check\" exited with 2."
+      "is_inequivalent": true,
+      "build_tail": null
     },
     "ne-09": {
       "built": true,
@@ -269,10 +271,10 @@
     "reference_failed": [],
     "inequivalent_declared": 10,
     "inequivalent_built": 10,
-    "every_inequivalent_builds": false,
-    "every_inequivalent_fails_the_core_set": false,
-    "every_inequivalent_breaks_what_it_says": false,
-    "inequivalent_holds": false,
+    "every_inequivalent_builds": true,
+    "every_inequivalent_fails_the_core_set": true,
+    "every_inequivalent_breaks_what_it_says": true,
+    "inequivalent_holds": true,
     "in_class_holds": true
   }
 }

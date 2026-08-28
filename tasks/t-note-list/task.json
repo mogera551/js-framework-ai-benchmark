@@ -2,8 +2,8 @@
   "id": "t-note-list",
   "type": "Generation",
   "level": "L1",
-  "selected": false,
-  "_selected_why": "§4.5 makes (f) a deliverable of every task and the sealed corpus it names does not exist at this stage, so nothing here is gradable on R2, R3 or T. Authored and usable — §3.6's gate 3 is run against it — but not in the measurement.",
+  "selected": true,
+  "_selected_why": "§4.1 authors the selection itself — \"the first published measurement selects the following fifteen cells and sixteen tasks\" — and the cells are what it selects. A selection over candidates is the trap row's, which §4.1 gives a procedure for; no such procedure exists for the other five rows and none is needed: a cell is filled by the task authored into it. Generation x L1 takes two tasks and this is the first of them, so the cell is half filled and the shortfall check still reports it.",
   "authored_for": "§3.6's gate 3, which verifies at freeze time that removing the documentation leaves a tree that still builds AND still passes a task's core acceptance set. Until this existed there was nothing to run the second half against.",
   "ships": {
     "a": {
@@ -22,9 +22,58 @@
       "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/"
     },
     "d": {
-      "state": "outstanding",
-      "why": "§4.5-d puts Generation in the pair pool - \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" - so this task owes one and §12 gives it to Stage 2. The in-class and inequivalent classes are authored here at their registered counts; the out-of-class class is declared not measurable, with the ground and the consequence §4.5-d asks for, because its pairs are \"idiomatic alternative solutions produced by independent authors adjudicated under blinded double judgment\" and authoring both sides here would be the instrument grading its own reading.",
-      "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach this version and the second is the one it is in. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch. (2) \"Below two tasks the conformance verdict cannot be taken\", and the same branch applies in the same words. This version has ONE task in the pool, so (2) holds whatever is authored here — which is also why authoring the in-class eight and the inequivalent ten for this task alone would not lift it. A second framework-independent code-producing task comes first."
+      "state": "shipped",
+      "why": "§4.5-d puts Generation in the pair pool — \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" — so this task owes one and §12 gives it to Stage 2. The in-class eight and the inequivalent ten are authored at their registered counts and MEASURED: tools/measure-pairs.mjs runs the task's own core acceptance set against every variant and requires it to pass on the in-class side and fail on the inequivalent one. The out-of-class class is declared not measurable, with the ground and the consequence §4.5-d asks for, because its pairs are \"idiomatic alternative solutions produced by independent authors adjudicated under blinded double judgment\" and authoring both sides here would be the instrument grading its own reading.",
+      "where": "pairs.json, built by tools/build-pairs.mjs from pairs/in-class.json and pairs/inequivalent.json",
+      "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach this version and the second is the one it is in. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch. (2) \"Below two tasks the conformance verdict cannot be taken\", and the same branch applies in the same words. This version has ONE task in the pool, so (2) holds whatever is authored here — which is also why authoring the in-class eight and the inequivalent ten for this task alone would not lift it. A second framework-independent code-producing task comes first.",
+      "measured": {
+        "react": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:45:06.102Z"
+        },
+        "vue": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:48:27.154Z"
+        },
+        "svelte": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:50:12.701Z"
+        },
+        "solid": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:52:32.756Z"
+        },
+        "angular": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:54:10.050Z"
+        }
+      },
+      "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
     },
     "e": {
       "state": "exempt",

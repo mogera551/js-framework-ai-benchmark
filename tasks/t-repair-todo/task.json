@@ -2,8 +2,8 @@
   "id": "t-repair-todo",
   "type": "Repair",
   "level": "L2",
-  "selected": false,
-  "_selected_why": "§4.1 selects one Repair task at L2 and one at L3, and this version has authored one candidate rather than a selection over candidates. It also owes (d), which §12 gives Stage 2.",
+  "selected": true,
+  "_selected_why": "§4.1 authors the selection itself and the cells are what it selects; a selection over candidates is the trap row's alone. Repair x L2 takes one task and this is it, so the cell is filled.",
   "start_tree": true,
   "_authored_for": "Three things existed and had never been run against a task: §4.4's injection protocol and its checker, §4.5-c's injection-visibility constraint, and shipped tests that are tests rather than a note describing them.",
   "injections": {
@@ -38,58 +38,58 @@
       "where": "core/assertions.mjs, core/<framework>/, shipped/"
     },
     "d": {
-      "state": "outstanding",
-      "why": "§4.5-d puts Repair in the pair pool - 'the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2' - so this task owes one, and §12 gives it to Stage 2. The out-of-class half cannot be supplied here: those pairs are idiomatic alternative solutions from independent authors adjudicated under blinded double judgment.",
+      "state": "shipped",
+      "why": "§4.5-d puts Repair in the pair pool — \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" — so this task owes one and §12 gives it to Stage 2. The in-class eight and the inequivalent ten are authored at their registered counts and MEASURED: tools/measure-pairs.mjs runs the task's own core acceptance set against every variant and requires it to pass on the in-class side and fail on the inequivalent one. This task keeps its logic framework-free in src/lib, so each pair states one edit that lands identically in all five editions. The out-of-class class is declared not measurable on the ground §4.5-d gives.",
+      "where": "pairs.json, built by tools/build-pairs.mjs from pairs/in-class.json and pairs/inequivalent.json",
       "the_branch_that_applies": "§4.5-d: below two tasks in the pool the conformance verdict cannot be taken, and the out-of-class branch applies in the same words - the class is declared not measurable for the version and D is demoted for every framework by §5.2-D's instrument branch. WITH THIS TASK THE POOL HOLDS TWO (t-note-list and this one), so authoring both pair sets would lift the below-two branch, though not the demotion.",
-      "in_class_authored": {
-        "state": "authored and measured",
-        "count": 8,
-        "declaration": "pairs/in-class.json - the edits themselves, two per declared transformation class",
-        "variants": "pairs/variants/<pair>/<framework>/files - 8 x 5 = 40 variant trees",
-        "built_by": "node tools/build-pairs.mjs t-repair-todo",
-        "measured_by": "tools/measure-pairs.mjs tools/gate-specs/<framework>.t-repair-todo.json",
-        "results": "tools/pair-results/<framework>.t-repair-todo.json",
-        "measured": {
-          "react": {
-            "in_class_holds": true,
-            "reference_green": true,
-            "pairs_built": 8,
-            "every_variant_builds": true,
-            "every_variant_preserves_meaning": true
-          },
-          "vue": {
-            "in_class_holds": true,
-            "reference_green": true,
-            "pairs_built": 8,
-            "every_variant_builds": true,
-            "every_variant_preserves_meaning": true
-          },
-          "svelte": {
-            "in_class_holds": true,
-            "reference_green": true,
-            "pairs_built": 8,
-            "every_variant_builds": true,
-            "every_variant_preserves_meaning": true
-          },
-          "solid": {
-            "in_class_holds": true,
-            "reference_green": true,
-            "pairs_built": 8,
-            "every_variant_builds": true,
-            "every_variant_preserves_meaning": true
-          },
-          "angular": {
-            "in_class_holds": true,
-            "reference_green": true,
-            "pairs_built": 8,
-            "every_variant_builds": true,
-            "every_variant_preserves_meaning": true
-          }
+      "measured": {
+        "react": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:46:27.238Z"
         },
-        "measured_note": "All five: the reference is green, all eight variants build, and all eight still pass the core acceptance set. Meaning preservation is measured rather than taken from the construction - by construction is a claim about the author.",
-        "what_the_instrument_does_not_check": "That a transformation belongs to the class it names - that a rename really is a rename. That is a claim about the edit, which is why the edits are written down in pairs/in-class.json for a reader to hold the class against rather than inferred from the result.",
-        "why_d_is_still_outstanding": "One of three classes. §4.5-d needs 8 in-class AND 8 out-of-class AND 10 inequivalent; the branch relieves only the out-of-class count. The other two are products of the blinded double judgment (§0.3, §4.5-d) and are not available here."
-      }
+        "vue": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:56:42.574Z"
+        },
+        "svelte": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T13:58:41.938Z"
+        },
+        "solid": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T14:01:00.546Z"
+        },
+        "angular": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T14:02:44.375Z"
+        }
+      },
+      "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
     },
     "e": {
       "state": "exempt",

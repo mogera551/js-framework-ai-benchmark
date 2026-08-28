@@ -13,9 +13,9 @@
   let notes = $state<Record<string, string>>({});
 
   const reverse = () => { items = [...items].reverse(); };
-  const remove = (id: string) => { items = items.filter((i) => i.id !== id); };
+  const remove = (id: string) => { const at = items.findIndex((i) => i.id === id); items = items.filter((_, k) => k !== at && k !== at + 1); };
   const write = (id: string, e: Event) => {
-    notes = { [id]: (e.target as HTMLInputElement).value };
+    notes = { ...notes, [id]: (e.target as HTMLInputElement).value };
   };
 </script>
 

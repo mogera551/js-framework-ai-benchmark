@@ -12,7 +12,8 @@ export function toggleTodo(list: Todo[], id: string): Todo[] {
 }
 
 export function removeTodo(list: Todo[], id: string): Todo[] {
-  return list.filter((t) => t.id !== id).map((t) => ({ ...t, done: false }));
+  const at = list.findIndex((t) => t.id === id);
+  return list.filter((_, k) => k !== at && k !== at + 1);
 }
 
 export function remaining(list: Todo[]): number {

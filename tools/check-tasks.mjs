@@ -698,6 +698,24 @@ for (const id of dirs(TASKS)) {
   // (d) the equivalence pair set, at exactly the registered counts.
   if (ships.d?.state === 'shipped') {
     const p = join(dir, 'pairs.json');
+    // Shipping (d) is a claim about three classes of artifact, and two of them
+    // are measurable: the in-class eight must leave the core acceptance set
+    // passing and the inequivalent ten must leave it failing. A manifest that
+    // says (d) is shipped beside no measurement is a claim sitting next to the
+    // thing that would have checked it — the shape §144, §146 and §148 each
+    // found somewhere else. tools/record-pair-measurement.mjs writes the block;
+    // this refuses to accept the claim without it.
+    const m5 = m.ships.d.measured ?? null;
+    if (!m5) {
+      fail(id, '§4.5-d a shipped pair set says what measuring it found', 'ships.d carries no measured block — run tools/record-pair-measurement.mjs');
+    } else {
+      for (const fw of frameworks) {
+        const v = m5[fw];
+        if (!v) { fail(id, '§4.5-d a pair set exists per framework × task', `nothing measured for ${fw}`); continue; }
+        if (v.in_class_holds !== true) fail(id, '§4.5-d the in-class pairs preserve meaning', `${fw}: in_class_holds is not true`);
+        if (v.inequivalent_holds !== true) fail(id, '§4.5-d the inequivalent pairs are inequivalent', `${fw}: inequivalent_holds is not true`);
+      }
+    }
     if (!existsSync(p)) fail(id, '§4.5-d the equivalence pair set is held', 'no pairs.json');
     else {
       let pairs = null;

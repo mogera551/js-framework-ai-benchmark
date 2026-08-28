@@ -470,41 +470,42 @@
     {
       "id": "ne-03",
       "breaks": "a note follows its item across a reorder",
-      "why": "Reverse mutates the array the page is holding instead of copying it first, so the framework is handed the same reference and does not re-render.",
+      "why": "Reverse moves the last item to the front and leaves the rest where they were, rather than turning the list round. The list it shows is a different list.",
+      "_first_attempt": "Reversing the array in place instead of on a copy. It bit react and solid, where identity decides whether the framework re-renders, and passed in vue, svelte and angular, which detect the mutation. A pair that turns on how a framework notices a change is not an inequivalent artifact.",
       "edits": {
         "react": [
           {
             "file": "src/NoteList.tsx",
             "from": "setItems((was) => [...was].reverse())",
-            "to": "setItems((was) => { was.reverse(); return was; })"
+            "to": "setItems((was) => [was[was.length - 1]!, ...was.slice(0, -1)])"
           }
         ],
         "vue": [
           {
             "file": "src/NoteList.vue",
             "from": "items.value = [...items.value].reverse();",
-            "to": "items.value.reverse();"
+            "to": "items.value = [items.value[items.value.length - 1]!, ...items.value.slice(0, -1)];"
           }
         ],
         "svelte": [
           {
             "file": "src/lib/NoteList.svelte",
             "from": "items = [...items].reverse();",
-            "to": "items.reverse();"
+            "to": "items = [items[items.length - 1]!, ...items.slice(0, -1)];"
           }
         ],
         "solid": [
           {
             "file": "src/NoteList.tsx",
             "from": "setItems((was) => [...was].reverse())",
-            "to": "setItems((was) => { was.reverse(); return was; })"
+            "to": "setItems((was) => [was[was.length - 1]!, ...was.slice(0, -1)])"
           }
         ],
         "angular": [
           {
             "file": "src/app/note-list.ts",
             "from": "this.items.update((was) => [...was].reverse());",
-            "to": "this.items.update((was) => { was.reverse(); return was; });"
+            "to": "this.items.update((was) => [was[was.length - 1]!, ...was.slice(0, -1)]);"
           }
         ]
       }
@@ -555,45 +556,45 @@
     {
       "id": "ne-05",
       "breaks": "removing a row leaves the other rows’ notes alone",
-      "why": "Writing a note replaces the whole record instead of extending it, so a note written on a second row clears the first.",
+      "why": "Removing a row takes the row after it as well, so a row nobody asked to remove leaves the list along with its note.",
+      "_first_attempt": "Writing a note replacing the whole record instead of extending it. It bit react, vue and solid and passed in svelte and angular, which write an input value only when the expression they last wrote changes — so clearing another row s note to the empty string does not touch a field that already read the empty string. The note that was typed is still in the DOM, and the assertion reads the DOM.",
       "edits": {
         "react": [
           {
             "file": "src/NoteList.tsx",
-            "from": "setNotes((was) => ({ ...was, [item.id]: e.target.value }))",
-            "to": "setNotes(() => ({ [item.id]: e.target.value }))"
+            "from": "setItems((was) => was.filter((i) => i.id !== item.id))",
+            "to": "setItems((was) => { const at = was.findIndex((i) => i.id === item.id); return was.filter((_, k) => k !== at && k !== at + 1); })"
           }
         ],
         "vue": [
           {
             "file": "src/NoteList.vue",
-            "from": "notes.value = { ...notes.value, [id]: (e.target as HTMLInputElement).value };",
-            "to": "notes.value = { [id]: (e.target as HTMLInputElement).value };"
+            "from": "const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { const at = items.value.findIndex((i) => i.id === id); items.value = items.value.filter((_, k) => k !== at && k !== at + 1); };"
           }
         ],
         "svelte": [
           {
             "file": "src/lib/NoteList.svelte",
-            "from": "notes = { ...notes, [id]: (e.target as HTMLInputElement).value };",
-            "to": "notes = { [id]: (e.target as HTMLInputElement).value };"
+            "from": "const remove = (id: string) => { items = items.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { const at = items.findIndex((i) => i.id === id); items = items.filter((_, k) => k !== at && k !== at + 1); };"
           }
         ],
         "solid": [
           {
             "file": "src/NoteList.tsx",
-            "from": "setNotes((was) => ({ ...was, [item.id]: e.currentTarget.value }))",
-            "to": "setNotes(() => ({ [item.id]: e.currentTarget.value }))"
+            "from": "setItems((was) => was.filter((i) => i.id !== item.id))",
+            "to": "setItems((was) => { const at = was.findIndex((i) => i.id === item.id); return was.filter((_, k) => k !== at && k !== at + 1); })"
           }
         ],
         "angular": [
           {
             "file": "src/app/note-list.ts",
-            "from": "this.notes.update((was) => ({ ...was, [id]: value }));",
-            "to": "this.notes.set({ [id]: value });"
+            "from": "this.items.update((was) => was.filter((i) => i.id !== id));",
+            "to": "this.items.update((was) => { const at = was.findIndex((i) => i.id === id); return was.filter((_, k) => k !== at && k !== at + 1); });"
           }
         ]
-      },
-      "_the_claim_was_corrected": "This said it broke \"a note typed into a row reads back from that row\". It does not: that assertion writes one note, and replacing the whole record only loses something when there is something to lose. The assertion that writes two is the removal one, and that is the one it breaks. Measured."
+      }
     },
     {
       "id": "ne-06",
@@ -696,7 +697,7 @@
           {
             "file": "src/NoteList.vue",
             "from": ":value=\"notes[item.id] ?? ''\"",
-            "to": ":value=\"notes[items[0].id] ?? ''\""
+            "to": ":value=\"notes[items[0]?.id ?? ''] ?? ''\""
           }
         ],
         "svelte": [
@@ -720,7 +721,8 @@
             "to": "[value]=\"noteFor(items()[0].id)\""
           }
         ]
-      }
+      },
+      "_vue_reads_the_index_defensively": "The edit bit vue — three assertions failed — and did not compile: an indexed read of the list is possibly undefined under this project's tsconfig. A variant that does not build is inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them."
     },
     {
       "id": "ne-09",

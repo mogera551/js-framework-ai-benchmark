@@ -114,10 +114,23 @@ const MEMBERS = [
       const pool = tasks.filter((t) => !['Trap', 'Comprehension'].includes(t.m.type));
       const ic = pool.filter((t) => has(`tasks/${t.id}/pairs/in-class.json`)).length;
       const ne = pool.filter((t) => has(`tasks/${t.id}/pairs/inequivalent.json`)).length;
-      const both = ic === pool.length && ne === pool.length;
+      // Holding the declaration and having measured it are two things. A task
+      // that ships (d) carries what measuring it found, written by
+      // tools/record-pair-measurement.mjs; this counts those rather than the
+      // files, because a class nobody measured is a class nobody validated.
+      const measured = pool.filter((t) => {
+        const m = t.m.ships?.d?.measured;
+        return m && Object.values(m).length &&
+          Object.values(m).every((v) => v.in_class_holds && v.inequivalent_holds);
+      }).length;
       return [
-        both ? 'partial' : 'partial',
-        `${ic} of ${pool.length} pool task(s) hold the in-class class and ${ne} of ${pool.length} the inequivalent class; `
+        // held once every pool task has been MEASURED to hold on every
+        // framework. The out-of-class class being absent does not make this
+        // partial: it is declared not measurable with a registered branch, which
+        // is a state this version holds rather than a member it is missing.
+        measured === pool.length ? 'held' : 'partial',
+        `${ic} of ${pool.length} pool task(s) hold the in-class class and ${ne} of ${pool.length} the inequivalent class, `
+        + `and ${measured} of ${pool.length} have been measured to hold on every framework of the panel; `
         + 'the out-of-class class is a product of a judgment not available here — independent authors and blinded double judgment — and is declared not measurable for the version',
       ];
     },

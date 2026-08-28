@@ -75,7 +75,7 @@
       "id": "ne-02",
       "breaks": "an item can be marked done and un-marked again",
       "where": "src/lib/todo.ts",
-      "why": "Every item is given the same id, so marking one marks all of them and un-marking one un-marks all of them."
+      "why": "Marking clears done rather than turning it, so an item can never be shown as done at all."
     },
     {
       "id": "ne-03",
@@ -93,7 +93,7 @@
       "id": "ne-05",
       "breaks": "turning the order round and back shows the list as it was",
       "where": "src/lib/order.ts",
-      "why": "The order is sorted by text rather than turned round, so turning it twice does not return the list to where it started unless it was already sorted."
+      "why": "Turning the order round drops the first item as well, so the list that comes back is shorter than the one that went in."
     },
     {
       "id": "ne-06",
@@ -123,7 +123,7 @@
       "id": "ne-10",
       "breaks": "taking an item off the list leaves the others",
       "where": "src/lib/todo.ts",
-      "why": "Taking an item off also un-marks every item that is left, so the rows that stayed lose what was done to them."
+      "why": "Taking an item off takes the one after it as well, so an item nobody asked to remove leaves the list with it."
     }
   ],
   "variants": 90

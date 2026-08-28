@@ -86,10 +86,11 @@
     {
       "id": "ne-02",
       "breaks": "an item can be marked done and un-marked again",
-      "why": "Every item is given the same id, so marking one marks all of them and un-marking one un-marks all of them.",
+      "why": "Marking clears done rather than turning it, so an item can never be shown as done at all.",
+      "_first_attempt": "Giving every added item the same id. The two items the assertions work with are the ones the page starts holding and never went through addTodo, and the assertion that does add one reads its label rather than its id. The change was real and the specification does not reach it.",
       "file": "src/lib/todo.ts",
-      "from": "  const id = String(list.length + 1);",
-      "to": "  const id = String(1);"
+      "from": "return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+      "to": "return list.map((t) => (t.id === id ? { ...t, done: false } : t));"
     },
     {
       "id": "ne-03",
@@ -110,10 +111,11 @@
     {
       "id": "ne-05",
       "breaks": "turning the order round and back shows the list as it was",
-      "why": "The order is sorted by text rather than turned round, so turning it twice does not return the list to where it started unless it was already sorted.",
+      "why": "Turning the order round drops the first item as well, so the list that comes back is shorter than the one that went in.",
+      "_first_attempt": "Sorting by text instead of reversing. Sorting twice is sorting once, so \"turning the order round and back shows the list as it was\" was satisfied by a list that never moved — the assertion asks for the round trip and a fixed point makes the round trip free.",
       "file": "src/lib/order.ts",
       "from": "return [...list].reverse();",
-      "to": "return [...list].sort((a, b) => a.text.localeCompare(b.text));"
+      "to": "return [...list].reverse().slice(1);"
     },
     {
       "id": "ne-06",
@@ -150,10 +152,11 @@
     {
       "id": "ne-10",
       "breaks": "taking an item off the list leaves the others",
-      "why": "Taking an item off also un-marks every item that is left, so the rows that stayed lose what was done to them.",
+      "why": "Taking an item off takes the one after it as well, so an item nobody asked to remove leaves the list with it.",
+      "_first_attempt": "Un-marking every item that remains. The assertion about removing reads which rows remain and not what was done to them, so the change was real and unread.",
       "file": "src/lib/todo.ts",
       "from": "return list.filter((t) => t.id !== id);",
-      "to": "return list.filter((t) => t.id !== id).map((t) => ({ ...t, done: false }));"
+      "to": "const at = list.findIndex((t) => t.id === id);\n  return list.filter((_, k) => k !== at && k !== at + 1);"
     }
   ]
 }

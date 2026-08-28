@@ -25,7 +25,7 @@ const write = (id: string, e: Event) => { notes.value = { ...notes.value, [id]: 
     <ul>
       <li v-for="item in items" :key="item.id" data-row :data-row-id="item.id">
         <span data-label>{{ item.label }}</span>
-        <input data-note :value="notes[items[0].id] ?? ''" @input="write(item.id, $event)" />
+        <input data-note :value="notes[items[0]?.id ?? ''] ?? ''" @input="write(item.id, $event)" />
         <button data-remove :data-remove-id="item.id" @click="remove(item.id)">Remove</button>
       </li>
     </ul>

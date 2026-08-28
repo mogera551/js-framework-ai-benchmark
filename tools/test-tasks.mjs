@@ -194,6 +194,31 @@ const cases = [
   ['§4.5-c: the core set does not export CORE', (d) => writeFileSync(join(d, TRAP, 'core', 'assertions.mjs'), 'export const ASSERTIONS = [];')],
   ['§6.4: fewer assertions than n_core_min', (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '6']],
   ['§4.5-d: a shipped pair set that is not held', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; })],
+  // Shipping (d) is a claim about three classes of artifact and two of them are
+  // measurable. A manifest that says it ships them beside no measurement is a
+  // claim sitting next to the thing that would have checked it.
+  ['§4.5-d: a shipped pair set says what measuring it found',
+    (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json' }; })],
+  ['§4.5-d: a shipped pair set whose in-class half did not hold',
+    (d) => edit(d, NOTE, (m) => {
+      const green = Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular']
+        .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+      green.svelte.in_class_holds = false;
+      m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json', measured: green };
+    })],
+  ['§4.5-d: a shipped pair set whose inequivalent half did not hold',
+    (d) => edit(d, NOTE, (m) => {
+      const green = Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular']
+        .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+      green.angular.inequivalent_holds = false;
+      m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json', measured: green };
+    })],
+  ['§4.5-d: a shipped pair set measured on four frameworks of five',
+    (d) => edit(d, NOTE, (m) => {
+      const green = Object.fromEntries(['react', 'vue', 'svelte', 'solid']
+        .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+      m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json', measured: green };
+    })],
   // §4.5-d states a check between two REGISTERED values rather than on any
   // version data: a per-class held-out count that is not a whole number means
   // the pair set cannot be built and neither value is usable.

@@ -27,12 +27,12 @@ export function NoteList() {
             <input
               data-note
               value={notes[item.id] ?? ''}
-              onChange={(e) => setNotes(() => ({ [item.id]: e.target.value }))}
+              onChange={(e) => setNotes((was) => ({ ...was, [item.id]: e.target.value }))}
             />
             <button
               data-remove
               data-remove-id={item.id}
-              onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}
+              onClick={() => setItems((was) => { const at = was.findIndex((i) => i.id === item.id); return was.filter((_, k) => k !== at && k !== at + 1); })}
             >
               Remove
             </button>

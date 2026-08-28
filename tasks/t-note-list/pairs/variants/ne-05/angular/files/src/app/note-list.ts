@@ -42,11 +42,11 @@ export class NoteList {
   }
 
   protected remove(id: string): void {
-    this.items.update((was) => was.filter((i) => i.id !== id));
+    this.items.update((was) => { const at = was.findIndex((i) => i.id === id); return was.filter((_, k) => k !== at && k !== at + 1); });
   }
 
   protected write(id: string, e: Event): void {
     const value = (e.target as HTMLInputElement).value;
-    this.notes.set({ [id]: value });
+    this.notes.update((was) => ({ ...was, [id]: value }));
   }
 }

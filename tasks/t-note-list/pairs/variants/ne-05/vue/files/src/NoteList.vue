@@ -15,8 +15,8 @@ const items = ref<Item[]>([
 const notes = ref<Record<string, string>>({});
 
 const reverse = () => { items.value = [...items.value].reverse(); };
-const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };
-const write = (id: string, e: Event) => { notes.value = { [id]: (e.target as HTMLInputElement).value }; };
+const remove = (id: string) => { const at = items.value.findIndex((i) => i.id === id); items.value = items.value.filter((_, k) => k !== at && k !== at + 1); };
+const write = (id: string, e: Event) => { notes.value = { ...notes.value, [id]: (e.target as HTMLInputElement).value }; };
 </script>
 
 <template>

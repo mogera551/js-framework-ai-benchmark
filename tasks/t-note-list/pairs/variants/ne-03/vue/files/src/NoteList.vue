@@ -14,7 +14,7 @@ const items = ref<Item[]>([
 ]);
 const notes = ref<Record<string, string>>({});
 
-const reverse = () => { items.value.reverse(); };
+const reverse = () => { items.value = [items.value[items.value.length - 1]!, ...items.value.slice(0, -1)]; };
 const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };
 const write = (id: string, e: Event) => { notes.value = { ...notes.value, [id]: (e.target as HTMLInputElement).value }; };
 </script>

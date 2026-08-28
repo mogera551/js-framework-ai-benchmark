@@ -26,12 +26,12 @@ export function NoteList(): JSX.Element {
             <input
               data-note
               value={notes()[item.id] ?? ''}
-              onInput={(e) => setNotes(() => ({ [item.id]: e.currentTarget.value }))}
+              onInput={(e) => setNotes((was) => ({ ...was, [item.id]: e.currentTarget.value }))}
             />
             <button
               data-remove
               data-remove-id={item.id}
-              onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}
+              onClick={() => setItems((was) => { const at = was.findIndex((i) => i.id === item.id); return was.filter((_, k) => k !== at && k !== at + 1); })}
             >
               Remove
             </button>

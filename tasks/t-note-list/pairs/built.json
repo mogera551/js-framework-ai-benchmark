@@ -81,7 +81,7 @@
       "id": "ne-03",
       "breaks": "a note follows its item across a reorder",
       "where": "per framework",
-      "why": "Reverse mutates the array the page is holding instead of copying it first, so the framework is handed the same reference and does not re-render."
+      "why": "Reverse moves the last item to the front and leaves the rest where they were, rather than turning the list round. The list it shows is a different list."
     },
     {
       "id": "ne-04",
@@ -93,7 +93,7 @@
       "id": "ne-05",
       "breaks": "removing a row leaves the other rows’ notes alone",
       "where": "per framework",
-      "why": "Writing a note replaces the whole record instead of extending it, so a note written on a second row clears the first."
+      "why": "Removing a row takes the row after it as well, so a row nobody asked to remove leaves the list along with its note."
     },
     {
       "id": "ne-06",

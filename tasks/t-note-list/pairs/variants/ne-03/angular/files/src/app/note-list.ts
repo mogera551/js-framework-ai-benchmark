@@ -38,7 +38,7 @@ export class NoteList {
   }
 
   protected reverse(): void {
-    this.items.update((was) => { was.reverse(); return was; });
+    this.items.update((was) => [was[was.length - 1]!, ...was.slice(0, -1)]);
   }
 
   protected remove(id: string): void {

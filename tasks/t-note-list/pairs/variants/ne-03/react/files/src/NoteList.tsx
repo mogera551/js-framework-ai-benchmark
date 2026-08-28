@@ -19,7 +19,7 @@ export function NoteList() {
 
   return (
     <div data-app>
-      <button data-reorder onClick={() => setItems((was) => { was.reverse(); return was; })}>Reverse</button>
+      <button data-reorder onClick={() => setItems((was) => [was[was.length - 1]!, ...was.slice(0, -1)])}>Reverse</button>
       <ul>
         {items.map((item) => (
           <li key={item.id} data-row data-row-id={item.id}>

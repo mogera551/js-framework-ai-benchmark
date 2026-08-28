@@ -1,0 +1,88 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each pair is (the reference implementation, the reference with one behaviour changed), and the change is written down here rather than left to be inferred from the result.",
+  "_why_they_are_measured_too": "An inequivalent pair the core acceptance set still PASSES is a pair labelled rather than measured, and it would put a member of the wrong class into the sample θ_D is judged on. Of the first twenty inequivalent pairs authored in this repository, ten were not inequivalent — every one of them changed something the core set does not read, or bet on a difference between the frameworks. Each of these changes what an assertion reads.",
+  "task": "t-tally-board",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "breaks": "counting one tally raises that one and leaves the other alone",
+      "why": "Counting adds two rather than one.",
+      "file": "src/lib/tally.ts",
+      "from": "count: t.count + 1",
+      "to": "count: t.count + 2"
+    },
+    {
+      "id": "ne-02",
+      "breaks": "counting one tally raises that one and leaves the other alone",
+      "why": "Counting raises every tally, because the id is not consulted.",
+      "file": "src/lib/tally.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));",
+      "to": "void id;\n  return list.map((t) => ({ ...t, count: t.count + 1 }));"
+    },
+    {
+      "id": "ne-03",
+      "breaks": "the total is what the tallies come to, however they were counted",
+      "why": "Counting sets the tally to one rather than adding one, so a tally counted three times still reads one.",
+      "file": "src/lib/tally.ts",
+      "from": "count: t.count + 1",
+      "to": "count: 1"
+    },
+    {
+      "id": "ne-04",
+      "breaks": "Start again puts every tally back to nothing",
+      "why": "Starting again clears only the first tally.",
+      "file": "src/lib/tally.ts",
+      "from": "return list.map((t) => ({ ...t, count: 0 }));",
+      "to": "return list.map((t, at) => (at === 0 ? { ...t, count: 0 } : t));"
+    },
+    {
+      "id": "ne-05",
+      "breaks": "Start again puts every tally back to nothing",
+      "why": "Starting again sets every tally to one rather than to nothing.",
+      "file": "src/lib/tally.ts",
+      "from": "return list.map((t) => ({ ...t, count: 0 }));",
+      "to": "return list.map((t) => ({ ...t, count: 1 }));"
+    },
+    {
+      "id": "ne-06",
+      "breaks": "the total is what the tallies come to, however they were counted",
+      "why": "The total is the first tally rather than the tallies added together.",
+      "file": "src/lib/tally.ts",
+      "from": "return list.reduce((sum, t) => sum + t.count, 0);",
+      "to": "return list[0]?.count ?? 0;"
+    },
+    {
+      "id": "ne-07",
+      "breaks": "the board starts with every tally at nothing, and a total of nothing",
+      "why": "The total counts how many tallies there are rather than what they hold, so a board that has counted nothing reports two.",
+      "file": "src/lib/tally.ts",
+      "from": "return list.reduce((sum, t) => sum + t.count, 0);",
+      "to": "return list.length;"
+    },
+    {
+      "id": "ne-08",
+      "breaks": "the board starts with every tally at nothing, and a total of nothing",
+      "why": "The board starts with three tallies rather than two. Nothing about the code is wrong; it is a different board.",
+      "file": "src/lib/tally.ts",
+      "from": "  { id: 'b', label: 'Pears', count: 0 },\n];",
+      "to": "  { id: 'b', label: 'Pears', count: 0 },\n  { id: 'c', label: 'Plums', count: 0 },\n];"
+    },
+    {
+      "id": "ne-09",
+      "breaks": "the board starts with every tally at nothing, and a total of nothing",
+      "why": "The two tallies are named the other way round, so the board is showing the wrong name against each count.",
+      "file": "src/lib/tally.ts",
+      "from": "  { id: 'a', label: 'Apples', count: 0 },\n  { id: 'b', label: 'Pears', count: 0 },",
+      "to": "  { id: 'a', label: 'Pears', count: 0 },\n  { id: 'b', label: 'Apples', count: 0 },"
+    },
+    {
+      "id": "ne-10",
+      "breaks": "counting one tally raises that one and leaves the other alone",
+      "why": "Counting one tally takes one off every other, so the board is a transfer rather than a count.",
+      "file": "src/lib/tally.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));",
+      "to": "return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : { ...t, count: t.count - 1 }));"
+    }
+  ]
+}

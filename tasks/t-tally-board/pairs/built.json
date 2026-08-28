@@ -1,0 +1,130 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-tally-board",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "src/lib/tally.ts",
+      "why": "bump's first parameter is renamed together with every use inside its own body. It binds the same way and nothing outside the function can see which name was used."
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "src/lib/tally.ts",
+      "why": "the accumulator total's reduce introduces is renamed. It is a binding local to the callback."
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/tally.ts",
+      "why": "bump and reset are declared in the other order. Neither calls the other and neither reads what the other writes."
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/tally.ts",
+      "why": "reset and total are declared in the other order, on the same ground: neither reaches the other."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/tally.ts",
+      "why": "reset builds each tally by naming its parts rather than by spreading and overriding. A Tally has exactly three, so the two forms build the same object."
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/tally.ts",
+      "why": "total adds the counts with a loop instead of a reduce. Same order, same additions, same answer."
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/tally.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files, and a comment is read by nobody the measurement consults."
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/tally.ts",
+      "why": "bump is put on one line. Nothing about what it returns changes; only where the line breaks fall."
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "counting one tally raises that one and leaves the other alone",
+      "where": "src/lib/tally.ts",
+      "why": "Counting adds two rather than one."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "counting one tally raises that one and leaves the other alone",
+      "where": "src/lib/tally.ts",
+      "why": "Counting raises every tally, because the id is not consulted."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "the total is what the tallies come to, however they were counted",
+      "where": "src/lib/tally.ts",
+      "why": "Counting sets the tally to one rather than adding one, so a tally counted three times still reads one."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "Start again puts every tally back to nothing",
+      "where": "src/lib/tally.ts",
+      "why": "Starting again clears only the first tally."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "Start again puts every tally back to nothing",
+      "where": "src/lib/tally.ts",
+      "why": "Starting again sets every tally to one rather than to nothing."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "the total is what the tallies come to, however they were counted",
+      "where": "src/lib/tally.ts",
+      "why": "The total is the first tally rather than the tallies added together."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "the board starts with every tally at nothing, and a total of nothing",
+      "where": "src/lib/tally.ts",
+      "why": "The total counts how many tallies there are rather than what they hold, so a board that has counted nothing reports two."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "the board starts with every tally at nothing, and a total of nothing",
+      "where": "src/lib/tally.ts",
+      "why": "The board starts with three tallies rather than two. Nothing about the code is wrong; it is a different board."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "the board starts with every tally at nothing, and a total of nothing",
+      "where": "src/lib/tally.ts",
+      "why": "The two tallies are named the other way round, so the board is showing the wrong name against each count."
+    },
+    {
+      "id": "ne-10",
+      "breaks": "counting one tally raises that one and leaves the other alone",
+      "where": "src/lib/tally.ts",
+      "why": "Counting one tally takes one off every other, so the board is a transfer rather than a count."
+    }
+  ],
+  "variants": 90
+}

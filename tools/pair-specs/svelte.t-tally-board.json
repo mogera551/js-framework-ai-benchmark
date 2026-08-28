@@ -1,0 +1,18 @@
+{
+  "framework": "svelte",
+  "project_dir": "app",
+  "version_from": "svelte",
+  "getting_started": "the sv CLI, the path svelte.dev documents",
+  "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-tally-board",
+    "reference_dir": "tasks/t-tally-board/reference/svelte/files",
+    "core_dir": "tasks/t-tally-board/core/svelte",
+    "assertions": "tasks/t-tally-board/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+}

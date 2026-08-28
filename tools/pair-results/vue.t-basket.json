@@ -1,0 +1,287 @@
+{
+  "framework": "vue",
+  "task": "t-basket",
+  "measured_at_utc": "2026-08-28T14:35:17.129Z",
+  "spec": {
+    "framework": "vue",
+    "project_dir": "app",
+    "version_from": "vue",
+    "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+    "scaffold": "npm create vue@latest -- app --ts --router false",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-basket",
+      "reference_dir": "tasks/t-basket/reference/vue/files",
+      "core_dir": "tasks/t-basket/core/vue",
+      "assertions": "tasks/t-basket/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vue@latest -- app --ts --router false",
+      "status": 0,
+      "ms": 1246,
+      "tail": "> npx\n> create-vue app --ts --router false\n\n┌  Vue.js - The Progressive JavaScript Framework\n\nScaffolding project in C:\\Users\\kikuzawa\\aoi-work\\aoi-pairs-vue-ODP1ba\\app...\n│\n└  Done. Now run:\n\n   \u001b[1m\u001b[32mcd app\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm install\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm run dev\u001b[39m\u001b[22m\n\n\u001b[2m|\u001b[22m Optional: Initialize Git in your project directory with:\n\n   \u001b[1m\u001b[32mgit init && git add -A && git commit -m \"initial commit\"\u001b[39m\u001b[22m"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 10790,
+      "tail": "added 173 packages, and audited 174 packages in 10s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6850,
+      "tail": "added 47 packages, and audited 221 packages in 7s\n\n58 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2071,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 build-only\n> vite build\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-epmK4cNy.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-CxfsgEXa.js       97.38 kB │ gzip: 37.57 kB\n\n\u001b[32m✓ built in 219ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2967,
+        "tail": "JSON report written to C:/Users/kikuzawa/aoi-work/aoi-pairs-vue-ODP1ba/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the basket starts empty, with nothing wanted",
+          "status": "passed"
+        },
+        {
+          "name": "an added item is on the list, wanted once, and the field is cleared",
+          "status": "passed"
+        },
+        {
+          "name": "more and fewer move one row, and fewer stops at nothing",
+          "status": "passed"
+        },
+        {
+          "name": "taking an item out leaves the others as they were",
+          "status": "passed"
+        },
+        {
+          "name": "showing only what is wanted hides the rows at nothing",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "p-01": {
+      "class": "alpha-renaming",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-02": {
+      "class": "alpha-renaming",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-03": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-04": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-05": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-06": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-07": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-08": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/basket.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    }
+  },
+  "inequivalent": {
+    "ne-01": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "an added item is on the list, wanted once, and the field is cleared",
+      "core_failed": [
+        "an added item is on the list, wanted once, and the field is cleared",
+        "more and fewer move one row, and fewer stops at nothing",
+        "taking an item out leaves the others as they were",
+        "showing only what is wanted hides the rows at nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-02": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "an added item is on the list, wanted once, and the field is cleared",
+      "core_failed": [
+        "an added item is on the list, wanted once, and the field is cleared",
+        "more and fewer move one row, and fewer stops at nothing",
+        "taking an item out leaves the others as they were",
+        "showing only what is wanted hides the rows at nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-03": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "an added item is on the list, wanted once, and the field is cleared",
+      "core_failed": [
+        "an added item is on the list, wanted once, and the field is cleared",
+        "more and fewer move one row, and fewer stops at nothing",
+        "taking an item out leaves the others as they were",
+        "showing only what is wanted hides the rows at nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-04": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "more and fewer move one row, and fewer stops at nothing",
+      "core_failed": [
+        "more and fewer move one row, and fewer stops at nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-05": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "more and fewer move one row, and fewer stops at nothing",
+      "core_failed": [
+        "more and fewer move one row, and fewer stops at nothing",
+        "showing only what is wanted hides the rows at nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-06": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "more and fewer move one row, and fewer stops at nothing",
+      "core_failed": [
+        "more and fewer move one row, and fewer stops at nothing",
+        "taking an item out leaves the others as they were",
+        "showing only what is wanted hides the rows at nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-07": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "taking an item out leaves the others as they were",
+      "core_failed": null,
+      "breaks_what_it_says": false,
+      "is_inequivalent": false,
+      "build_tail": null
+    },
+    "ne-08": {
+      "built": true,
+      "builds": false,
+      "breaks_claimed": "showing only what is wanted hides the rows at nothing",
+      "core_failed": null,
+      "breaks_what_it_says": false,
+      "is_inequivalent": false,
+      "build_tail": ""
+    },
+    "ne-09": {
+      "built": true,
+      "builds": false,
+      "breaks_claimed": "more and fewer move one row, and fewer stops at nothing",
+      "core_failed": null,
+      "breaks_what_it_says": false,
+      "is_inequivalent": false,
+      "build_tail": ""
+    },
+    "ne-10": {
+      "built": true,
+      "builds": false,
+      "breaks_claimed": "taking an item out leaves the others as they were",
+      "core_failed": null,
+      "breaks_what_it_says": false,
+      "is_inequivalent": false,
+      "build_tail": ""
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "pairs_built": 8,
+    "pairs_declared": 8,
+    "every_variant_builds": true,
+    "every_variant_preserves_meaning": true,
+    "reference_failed": [],
+    "inequivalent_declared": 10,
+    "inequivalent_built": 10,
+    "every_inequivalent_builds": false,
+    "every_inequivalent_fails_the_core_set": false,
+    "every_inequivalent_breaks_what_it_says": false,
+    "inequivalent_holds": false,
+    "in_class_holds": true
+  }
+}

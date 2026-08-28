@@ -1,0 +1,89 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each is the reference with one behaviour changed, and each names the core assertion it breaks.",
+  "_how_they_were_chosen": "By deciding which assertion would fail before writing the edit, and by keeping every change inside the module so that none of them can turn on a difference between the frameworks. §152 records why both rules exist.",
+  "_a_dropped_parameter_is_said_out_loud": "Where a change stops using an argument, the edit says void on it. An inequivalent variant that does not build is inequivalent for a reason the judge never sees, and noUnusedParameters refuses a parameter that quietly stops being read — which is how t-basket s ne-05 failed its first measurement.",
+  "task": "t-saved-notes",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/notes.ts",
+      "breaks": "a note that is written down is on the list, and the field is cleared",
+      "why": "A note is stored shouted, so the list shows words nobody typed.",
+      "from": "return [...notes, { id, text: text.trim() }];",
+      "to": "return [...notes, { id, text: text.trim().toUpperCase() }];"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/notes.ts",
+      "breaks": "a note that is written down is on the list, and the field is cleared",
+      "why": "A note goes to the front of the list rather than the end, so the notes are in the other order.",
+      "from": "return [...notes, { id, text: text.trim() }];",
+      "to": "return [{ id, text: text.trim() }, ...notes];"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "What goes into the store is always empty, so a page that saved two notes loads none.",
+      "from": "return JSON.stringify(notes);",
+      "to": "void notes;\n  return JSON.stringify([]);"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/notes.ts",
+      "breaks": "a store holding something the page did not write is reported, not obeyed",
+      "why": "Something the page cannot read is taken as no notes rather than reported, so a store the page cannot make sense of looks like a store with nothing in it.",
+      "from": "  } catch {\n    return null;\n  }",
+      "to": "  } catch {\n    return [];\n  }"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/notes.ts",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "why": "Taking a note off keeps that one and drops the others, which is the comparison the other way round.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "return notes.filter((n) => n.id === id);"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/notes.ts",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "why": "Taking a note off drops the first note rather than the one it names.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "void id;\n  return notes.slice(1);"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "What goes into the store is the words run together rather than something that can be read back, so the page cannot load what it just saved.",
+      "from": "return JSON.stringify(notes);",
+      "to": "return notes.map((n) => n.text).join(', ');"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/notes.ts",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "why": "Every note is given the same id, so taking one off takes them all.",
+      "from": "const id = String(notes.length + 1);",
+      "to": "const id = '1';"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "What goes into the store is in the other order, so what comes back is the list backwards.",
+      "from": "return JSON.stringify(notes);",
+      "to": "return JSON.stringify([...notes].reverse());"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "The last note is left out of what goes into the store, so saving loses whatever was written down most recently.",
+      "from": "return JSON.stringify(notes);",
+      "to": "return JSON.stringify(notes.slice(0, -1));"
+    }
+  ]
+}

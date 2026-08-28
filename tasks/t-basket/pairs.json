@@ -1,0 +1,160 @@
+{
+  "_what": "§4.5-d's equivalence pair set for this task: the sample the D judge's conformance verdict is taken on (§5.2-D). §0.3 defines the class as the artifacts equivalent to the reference under THE TASK'S DECLARED transformation classes, which task.json declares; the judge is a measurement instrument for that class rather than its definition.",
+  "_built_not_written": "tools/build-pairs.mjs assembles this from pairs/in-class.json and pairs/inequivalent.json. Editing it by hand puts the counts in a third place; edit those two and run the tool.",
+  "_measured_by": "tools/measure-pairs.mjs, per framework, from tools/pair-specs/. It requires the core acceptance set to PASS on every in-class variant and to FAIL on every inequivalent one.",
+  "task": "t-basket",
+  "equivalent_in_class": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/basket.ts",
+      "why": "add's first parameter is renamed together with every use inside its own body.",
+      "from": "export function add(list: Item[], name: string): Item[] {\n  const id = String(list.length + 1);\n  return [...list, { id, name: name.trim(), qty: 1 }];\n}",
+      "to": "export function add(items: Item[], name: string): Item[] {\n  const id = String(items.length + 1);\n  return [...items, { id, name: name.trim(), qty: 1 }];\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/basket.ts",
+      "why": "the accumulator total's reduce introduces is renamed. It is a binding local to the callback.",
+      "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
+      "to": "return list.reduce((running, i) => running + i.qty, 0);"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/basket.ts",
+      "why": "remove and wanted are declared in the other order. Neither calls the other and neither reads what the other writes.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}\n\n/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}",
+      "to": "/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}\n\nexport function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/basket.ts",
+      "why": "wanted and total are declared in the other order, on the same ground: neither reaches the other.",
+      "from": "/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}\n\nexport function total(list: Item[]): number {\n  return list.reduce((sum, i) => sum + i.qty, 0);\n}",
+      "to": "export function total(list: Item[]): number {\n  return list.reduce((sum, i) => sum + i.qty, 0);\n}\n\n/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/basket.ts",
+      "why": "the floor at nothing is written as a conditional rather than as Math.max. For two numbers the two forms answer the same.",
+      "to": "return list.map((i) => (i.id === id ? { ...i, qty: i.qty + by < 0 ? 0 : i.qty + by } : i));",
+      "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/basket.ts",
+      "why": "total adds the quantities with a loop instead of a reduce. Same order, same additions, same answer.",
+      "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
+      "to": "let sum = 0;\n  for (const i of list) sum += i.qty;\n  return sum;"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/basket.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The basket and what can be done to it. No framework anywhere in this file.\n//\n// The logic lives here rather than in the component so that §4.5-d's pairs can\n// state ONE edit each: a transformation of this file lands identically in all\n// five editions.\n\nexport type Item",
+      "to": "export type Item"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/basket.ts",
+      "why": "remove is put on one line. Nothing about what it returns changes; only where the line breaks fall.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}",
+      "to": "export function remove(list: Item[], id: string): Item[] { return list.filter((i) => i.id !== id); }"
+    }
+  ],
+  "equivalent_out_of_class": [],
+  "out_of_class_not_measurable": {
+    "why": "§4.5-d's out-of-class pairs are \"idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment\". Neither half can be supplied here: the alternatives would come from the hand that wrote the reference, and the adjudication would be that hand judging its own reading. Authoring them anyway would produce pairs shaped like the deliverable that measure nothing.",
+    "consequence": "The class is declared not measurable for the version. θ_D is judged on the in-class class alone and D is demoted for every framework by §5.2-D's instrument branch. §4.5-d registers this branch rather than leaving it to collide with the exact-count rule, and the demotion follows from the class being unvalidated rather than from the pool being short."
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/basket.ts",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "why": "An added item is wanted none of, so a basket that has just had something put in it wants nothing.",
+      "from": "return [...list, { id, name: name.trim(), qty: 1 }];",
+      "to": "return [...list, { id, name: name.trim(), qty: 0 }];"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/basket.ts",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "why": "An added item is stored shouted, so the list shows a name nobody typed.",
+      "from": "name: name.trim()",
+      "to": "name: name.trim().toUpperCase()"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/basket.ts",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "why": "An added item goes to the front of the list rather than the end, so the basket is in the other order.",
+      "from": "return [...list, { id, name: name.trim(), qty: 1 }];",
+      "to": "return [{ id, name: name.trim(), qty: 1 }, ...list];"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "Wanting fewer goes below nothing, because the floor is gone.",
+      "from": "qty: Math.max(0, i.qty + by)",
+      "to": "qty: i.qty + by"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "Every change raises by one whatever it was asked for, so Fewer is another More.",
+      "from": "qty: Math.max(0, i.qty + by)",
+      "to": "void by;\n  return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + 1) } : i));",
+      "_it_did_not_build_at_first": "The first form dropped the by parameter without saying so, and noUnusedParameters refused it. An inequivalent variant that does not build is inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them — the same shape §152.1 records for t-note-list s vue edition. ne-06 in this same file already had void id; for the same reason and this one did not."
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "A change moves every row rather than the one it names, because the id is not consulted.",
+      "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));",
+      "to": "void id;\n  return list.map((i) => ({ ...i, qty: Math.max(0, i.qty + by) }));"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/basket.ts",
+      "breaks": "taking an item out leaves the others as they were",
+      "why": "Taking an item out keeps that one and drops the others, which is the comparison the other way round.",
+      "from": "return list.filter((i) => i.id !== id);\n}\n\n/** The items there is any point buying. */",
+      "to": "return list.filter((i) => i.id === id);\n}\n\n/** The items there is any point buying. */"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/basket.ts",
+      "breaks": "showing only what is wanted hides the rows at nothing",
+      "why": "Showing only what is wanted keeps the rows at nothing as well, so the filter shows everything.",
+      "from": "return list.filter((i) => i.qty > 0);",
+      "to": "return list.filter((i) => i.qty >= 0);"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "The total counts how many rows there are rather than how many things are wanted.",
+      "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
+      "to": "return list.length;"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/basket.ts",
+      "breaks": "taking an item out leaves the others as they were",
+      "why": "Taking an item out puts every row that remains back to wanting one, so the rows that stayed lose what was asked of them.",
+      "from": "return list.filter((i) => i.id !== id);\n}\n\n/** The items there is any point buying. */",
+      "to": "return list.filter((i) => i.id !== id).map((i) => ({ ...i, qty: 1 }));\n}\n\n/** The items there is any point buying. */"
+    }
+  ]
+}

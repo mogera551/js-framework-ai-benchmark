@@ -1,0 +1,19 @@
+{
+  "_what": "The answer key of §4.5-e for this variant, and the defining member of its answer equivalence class.",
+  "_publication": "§9-4 publishes it: §9-1 assumes the public side enters training sets, and §9-3 reads the HELD-OUT side as the one a memorised answer cannot hit.",
+  "variant": "v1",
+  "side": "public",
+  "question_id": "clear-completed-while-filtered-to-active",
+  "_why_this_is_the_answer": "clearCompleted removes the done rows. visibleTodos, with the filter at active, returns the rows that are not done. The rows removed are exactly the rows the filter was already hiding, so the set the reader sees is the same before and after.",
+  "answer": {
+    "classification": "nothing_visible_changes",
+    "files": [
+      "src/lib/store.ts",
+      "src/lib/filter.ts"
+    ],
+    "symbols": [
+      "clearCompleted",
+      "visibleTodos"
+    ]
+  }
+}

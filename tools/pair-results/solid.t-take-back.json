@@ -1,0 +1,331 @@
+{
+  "framework": "solid",
+  "task": "t-take-back",
+  "measured_at_utc": "2026-08-28T21:20:26.118Z",
+  "pairs_sha256": "3dade515b3d1b1b878867c5ba040ce22958f80c70d6f14a0f5f05cd06bdeed22",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-take-back",
+      "reference_dir": "tasks/t-take-back/reference/solid/files",
+      "core_dir": "tasks/t-take-back/core/solid",
+      "assertions": "tasks/t-take-back/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-take-back/start/solid/files"
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 1046,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\.pairwork3\\aoi-pairs-solid-ohubGM\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 6933,
+      "tail": "added 77 packages, and audited 78 packages in 7s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 10349,
+      "tail": "added 49 packages, and audited 127 packages in 10s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3299,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 11 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-UYMtZEWY.js   14.39 kB │ gzip: 5.74 kB\n\n\u001b[32m✓ built in 325ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 6905,
+        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork3/aoi-pairs-solid-ohubGM/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "what is added is on the board, and taking one off leaves the rest",
+          "status": "passed"
+        },
+        {
+          "name": "renaming one card changes that card, and turning one over turns that one",
+          "status": "passed"
+        },
+        {
+          "name": "undo puts back what the last change took away, whatever kind of change it was",
+          "status": "passed"
+        },
+        {
+          "name": "redo does the change again, and a change after an undo forgets what was redone",
+          "status": "passed"
+        },
+        {
+          "name": "undo with nothing to undo leaves the board alone and says so",
+          "status": "passed"
+        }
+      ]
+    },
+    "start": {
+      "dir": "tasks/t-take-back/start/solid/files",
+      "builds": true,
+      "build_tail": null,
+      "already_held": [
+        "what is added is on the board, and taking one off leaves the rest",
+        "renaming one card changes that card, and turning one over turns that one"
+      ],
+      "not_yet_held": [
+        "undo puts back what the last change took away, whatever kind of change it was",
+        "redo does the change again, and a change after an undo forgets what was redone",
+        "undo with nothing to undo leaves the board alone and says so"
+      ]
+    }
+  },
+  "pairs": {
+    "p-01": {
+      "class": "alpha-renaming",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-02": {
+      "class": "alpha-renaming",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-03": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-04": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-05": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-06": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-07": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-08": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/history.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    }
+  },
+  "inequivalent": {
+    "ne-01": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "undo puts back what the last change took away, whatever kind of change it was",
+      "core_failed": [
+        "undo puts back what the last change took away, whatever kind of change it was",
+        "redo does the change again, and a change after an undo forgets what was redone",
+        "undo with nothing to undo leaves the board alone and says so"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-02": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "undo puts back what the last change took away, whatever kind of change it was",
+      "core_failed": [
+        "undo puts back what the last change took away, whatever kind of change it was",
+        "redo does the change again, and a change after an undo forgets what was redone"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-03": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "undo puts back what the last change took away, whatever kind of change it was",
+      "core_failed": [
+        "undo puts back what the last change took away, whatever kind of change it was",
+        "redo does the change again, and a change after an undo forgets what was redone",
+        "undo with nothing to undo leaves the board alone and says so"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-04": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "redo does the change again, and a change after an undo forgets what was redone",
+      "core_failed": [
+        "redo does the change again, and a change after an undo forgets what was redone"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-05": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "redo does the change again, and a change after an undo forgets what was redone",
+      "core_failed": [
+        "redo does the change again, and a change after an undo forgets what was redone"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-06": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "redo does the change again, and a change after an undo forgets what was redone",
+      "core_failed": [
+        "redo does the change again, and a change after an undo forgets what was redone"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-07": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "undo puts back what the last change took away, whatever kind of change it was",
+      "core_failed": [
+        "undo puts back what the last change took away, whatever kind of change it was",
+        "redo does the change again, and a change after an undo forgets what was redone",
+        "undo with nothing to undo leaves the board alone and says so"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-08": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "undo with nothing to undo leaves the board alone and says so",
+      "core_failed": [
+        "undo with nothing to undo leaves the board alone and says so"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-09": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "undo puts back what the last change took away, whatever kind of change it was",
+      "core_failed": [
+        "undo puts back what the last change took away, whatever kind of change it was",
+        "redo does the change again, and a change after an undo forgets what was redone",
+        "undo with nothing to undo leaves the board alone and says so"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-10": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "redo does the change again, and a change after an undo forgets what was redone",
+      "core_failed": [
+        "redo does the change again, and a change after an undo forgets what was redone"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "pairs_built": 8,
+    "pairs_declared": 8,
+    "every_variant_builds": true,
+    "every_variant_preserves_meaning": true,
+    "reference_failed": [],
+    "start_builds": true,
+    "start_already_held": [
+      "what is added is on the board, and taking one off leaves the rest",
+      "renaming one card changes that card, and turning one over turns that one"
+    ],
+    "inequivalent_declared": 10,
+    "inequivalent_built": 10,
+    "every_inequivalent_builds": true,
+    "every_inequivalent_fails_the_core_set": true,
+    "every_inequivalent_breaks_what_it_says": true,
+    "inequivalent_holds": true,
+    "in_class_holds": true
+  }
+}

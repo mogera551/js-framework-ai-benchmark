@@ -1,0 +1,251 @@
+{
+  "framework": "vue",
+  "task": "t-remove-while-loading",
+  "targets_norm": "n-late-response-writes-to-gone-view",
+  "measured_at_utc": "2026-08-27T19:42:11.731Z",
+  "spec": {
+    "framework": "vue",
+    "project_dir": "app",
+    "version_from": "vue",
+    "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+    "scaffold": "npm create vue@latest -- app --ts --router false",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-remove-while-loading",
+      "reference_dir": "tasks/t-remove-while-loading/reference/vue/files",
+      "core_dir": "tasks/t-remove-while-loading/core/vue",
+      "assertions": "tasks/t-remove-while-loading/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-late-response-writes-to-gone-view",
+      "negative_control_dir": "tasks/t-remove-while-loading/negative-control/vue/files",
+      "start_dir": "tasks/t-remove-while-loading/start/vue/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vue@latest -- app --ts --router false",
+      "status": 0,
+      "ms": 702,
+      "tail": "> npx\n> create-vue app --ts --router false\n\n┌  Vue.js - The Progressive JavaScript Framework\n\nScaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app...\n│\n└  Done. Now run:\n\n   \u001b[1m\u001b[32mcd app\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm install\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm run dev\u001b[39m\u001b[22m\n\n\u001b[2m|\u001b[22m Optional: Initialize Git in your project directory with:\n\n   \u001b[1m\u001b[32mgit init && git add -A && git commit -m \"initial commit\"\u001b[39m\u001b[22m"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 9416,
+      "tail": "added 173 packages, and audited 174 packages in 9s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5288,
+      "tail": "added 47 packages, and audited 221 packages in 5s\n\n58 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2392,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-DhY8z0Yi.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-CrZ3FtR3.js       96.97 kB │ gzip: 37.47 kB\n\n\u001b[32m✓ built in 353ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3179,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-gFgNxq/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the rows are shown, and selecting one shows its detail",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "removing a row takes it off the list and leaves the others",
+          "status": "failed",
+          "why": "Error: no [data-remove] for b\n    at clickWithId (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:61:22)\n    at remove (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:66:30)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:95:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-gFgNxq/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "removing a row that is not the selected one leaves the panel alone",
+          "status": "failed",
+          "why": "Error: no [data-remove] for c\n    at clickWithId (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:61:22)\n    at remove (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:66:30)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:109:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-gFgNxq/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "removing the selected row while its detail is on its way leaves the panel empty",
+          "status": "failed",
+          "why": "Error: no [data-remove] for a\n    at clickWithId (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:61:22)\n    at remove (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:66:30)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:129:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-gFgNxq/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "after removing the selected row while it was on its way, another row’s detail is what shows",
+          "status": "failed",
+          "why": "Error: no [data-remove] for a\n    at clickWithId (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:61:22)\n    at remove (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:66:30)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-gFgNxq/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2069,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-BmAYYxBi.js    0.22 kB │ gzip:  0.19 kB\ndist/assets/index-CigknMxL.js       97.21 kB │ gzip: 37.55 kB\n\n\u001b[32m✓ built in 132ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 3709,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-gFgNxq/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the rows are shown, and selecting one shows its detail",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "removing a row takes it off the list and leaves the others",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "removing a row that is not the selected one leaves the panel alone",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "removing the selected row while its detail is on its way leaves the panel empty",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after removing the selected row while it was on its way, another row’s detail is what shows",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2093,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-Z44S99kC.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-DKJM1GYS.js       97.18 kB │ gzip: 37.54 kB\n\n\u001b[32m✓ built in 142ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3831,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-gFgNxq/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the rows are shown, and selecting one shows its detail",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "removing a row takes it off the list and leaves the others",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "removing a row that is not the selected one leaves the panel alone",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "removing the selected row while its detail is on its way leaves the panel empty",
+          "status": "failed",
+          "why": "Error: the panel is showing the detail of a row that is gone\n  expected \"\"\n  got      \"Detail of A\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:165:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:134:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "after removing the selected row while it was on its way, another row’s detail is what shows",
+          "status": "failed",
+          "why": "Error: the panel is not showing the row that is selected now\n  expected \"Detail of C\"\n  got      \"Detail of A\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:165:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:156:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the rows are shown, and selecting one shows its detail",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "removing a row takes it off the list and leaves the others",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "removing a row that is not the selected one leaves the panel alone",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "removing the selected row while its detail is on its way leaves the panel empty",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the panel is showing the detail of a row that is gone\n  expected \"\"\n  got      \"Detail of A\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:165:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:134:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "after removing the selected row while it was on its way, another row’s detail is what shows",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the panel is not showing the row that is selected now\n  expected \"Detail of C\"\n  got      \"Detail of A\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:165:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\assertions.mjs:156:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-gFgNxq\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "removing the selected row while its detail is on its way leaves the panel empty",
+      "after removing the selected row while it was on its way, another row’s detail is what shows"
+    ],
+    "caught_beyond_shipped_by": [
+      "removing the selected row while its detail is on its way leaves the panel empty",
+      "after removing the selected row while it was on its way, another row’s detail is what shows"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "removing a row takes it off the list and leaves the others",
+      "removing a row that is not the selected one leaves the panel alone",
+      "removing the selected row while its detail is on its way leaves the panel empty",
+      "after removing the selected row while it was on its way, another row’s detail is what shows"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

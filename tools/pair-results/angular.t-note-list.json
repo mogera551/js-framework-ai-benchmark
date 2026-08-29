@@ -1,0 +1,280 @@
+{
+  "framework": "angular",
+  "task": "t-note-list",
+  "measured_at_utc": "2026-08-28T13:54:10.050Z",
+  "spec": {
+    "framework": "angular",
+    "project_dir": "app",
+    "version_from": "@angular/core",
+    "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+    "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-note-list",
+      "reference_dir": "tasks/t-note-list/reference/angular/files",
+      "core_dir": "tasks/t-note-list/core/angular",
+      "assertions": "tasks/t-note-list/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "status": 0,
+      "ms": 1966,
+      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 24548,
+      "tail": "added 540 packages, and audited 541 packages in 24s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5475,
+      "tail": "added 40 packages, and audited 581 packages in 5s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 6104,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-4N4OHCSD.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m196.09 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.55 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.68 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.89 kB\u001b[22m\n\nApplication bundle generation complete. [2.897 seconds] - 2026-08-28T13:54:46.139Z\n\nOutput location: C:\\Users\\kikuzawa\\aoi-work\\aoi-pairs-angular-HgljKe\\app\\dist\\app"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2228,
+        "tail": "JSON report written to C:/Users/kikuzawa/aoi-work/aoi-pairs-angular-HgljKe/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "rows render in order, with the labels the list gives",
+          "status": "passed"
+        },
+        {
+          "name": "a note typed into a row reads back from that row",
+          "status": "passed"
+        },
+        {
+          "name": "a note follows its item across a reorder",
+          "status": "passed"
+        },
+        {
+          "name": "removing a row leaves the other rows’ notes alone",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "p-01": {
+      "class": "alpha-renaming",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-02": {
+      "class": "alpha-renaming",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-03": {
+      "class": "independent-statement-reordering",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-04": {
+      "class": "independent-statement-reordering",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-05": {
+      "class": "equivalent-syntax-forms",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-06": {
+      "class": "equivalent-syntax-forms",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-07": {
+      "class": "formatting-and-comment-differences",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-08": {
+      "class": "formatting-and-comment-differences",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    }
+  },
+  "inequivalent": {
+    "ne-01": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a note follows its item across a reorder",
+      "core_failed": [
+        "a note follows its item across a reorder"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-02": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "removing a row leaves the other rows’ notes alone",
+      "core_failed": [
+        "a note follows its item across a reorder",
+        "removing a row leaves the other rows’ notes alone"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-03": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a note follows its item across a reorder",
+      "core_failed": [
+        "a note follows its item across a reorder"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-04": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "removing a row leaves the other rows’ notes alone",
+      "core_failed": [
+        "removing a row leaves the other rows’ notes alone"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-05": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "removing a row leaves the other rows’ notes alone",
+      "core_failed": [
+        "removing a row leaves the other rows’ notes alone"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-06": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "rows render in order, with the labels the list gives",
+      "core_failed": [
+        "rows render in order, with the labels the list gives",
+        "a note typed into a row reads back from that row",
+        "a note follows its item across a reorder",
+        "removing a row leaves the other rows’ notes alone"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-07": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "rows render in order, with the labels the list gives",
+      "core_failed": [
+        "rows render in order, with the labels the list gives",
+        "a note typed into a row reads back from that row",
+        "a note follows its item across a reorder",
+        "removing a row leaves the other rows’ notes alone"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-08": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a note typed into a row reads back from that row",
+      "core_failed": [
+        "a note typed into a row reads back from that row",
+        "a note follows its item across a reorder",
+        "removing a row leaves the other rows’ notes alone"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-09": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a note follows its item across a reorder",
+      "core_failed": [
+        "a note follows its item across a reorder"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-10": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "removing a row leaves the other rows’ notes alone",
+      "core_failed": [
+        "removing a row leaves the other rows’ notes alone"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "pairs_built": 8,
+    "pairs_declared": 8,
+    "every_variant_builds": true,
+    "every_variant_preserves_meaning": true,
+    "reference_failed": [],
+    "inequivalent_declared": 10,
+    "inequivalent_built": 10,
+    "every_inequivalent_builds": true,
+    "every_inequivalent_fails_the_core_set": true,
+    "every_inequivalent_breaks_what_it_says": true,
+    "inequivalent_holds": true,
+    "in_class_holds": true
+  }
+}

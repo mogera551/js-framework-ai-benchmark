@@ -1,0 +1,130 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-saved-notes",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "src/lib/notes.ts",
+      "why": "addNote's first parameter is renamed together with every use inside its own body."
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "src/lib/notes.ts",
+      "why": "removeNote's callback parameter is renamed. It is a binding local to the callback."
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/notes.ts",
+      "why": "addNote and removeNote are declared in the other order. Neither calls the other."
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/notes.ts",
+      "why": "the declaration of held and the empty-store guard are exchanged. Neither reads what the other writes: the guard does not mention held, and the declaration does not mention raw."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/notes.ts",
+      "why": "the id is built with a template rather than with String(). Both produce the decimal form of the same number."
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/notes.ts",
+      "why": "removeNote keeps what does not match rather than dropping what does. Same predicate, said the other way round."
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/notes.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files."
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/notes.ts",
+      "why": "serialise is put on one line. Nothing about what it returns changes."
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "a note that is written down is on the list, and the field is cleared",
+      "where": "src/lib/notes.ts",
+      "why": "A note is stored shouted, so the list shows words nobody typed."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "a note that is written down is on the list, and the field is cleared",
+      "where": "src/lib/notes.ts",
+      "why": "A note goes to the front of the list rather than the end, so the notes are in the other order."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "what is saved comes back when it is loaded",
+      "where": "src/lib/notes.ts",
+      "why": "What goes into the store is always empty, so a page that saved two notes loads none."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "a store holding something the page did not write is reported, not obeyed",
+      "where": "src/lib/notes.ts",
+      "why": "Something the page cannot read is taken as no notes rather than reported, so a store the page cannot make sense of looks like a store with nothing in it."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "where": "src/lib/notes.ts",
+      "why": "Taking a note off keeps that one and drops the others, which is the comparison the other way round."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "where": "src/lib/notes.ts",
+      "why": "Taking a note off drops the first note rather than the one it names."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "what is saved comes back when it is loaded",
+      "where": "src/lib/notes.ts",
+      "why": "What goes into the store is the words run together rather than something that can be read back, so the page cannot load what it just saved."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "where": "src/lib/notes.ts",
+      "why": "Every note is given the same id, so taking one off takes them all."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "what is saved comes back when it is loaded",
+      "where": "src/lib/notes.ts",
+      "why": "What goes into the store is in the other order, so what comes back is the list backwards."
+    },
+    {
+      "id": "ne-10",
+      "breaks": "what is saved comes back when it is loaded",
+      "where": "src/lib/notes.ts",
+      "why": "The last note is left out of what goes into the store, so saving loses whatever was written down most recently."
+    }
+  ],
+  "variants": 90
+}

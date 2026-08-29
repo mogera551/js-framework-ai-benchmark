@@ -1,0 +1,31 @@
+{
+  "framework": "angular",
+  "project_dir": "app",
+  "version_from": "@angular/core",
+  "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+  "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-live-stamp",
+    "reference_dir": "tasks/t-live-stamp/reference/angular/files",
+    "core_dir": "tasks/t-live-stamp/core/angular",
+    "assertions": "tasks/t-live-stamp/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 @angular/platform-server@^20",
+  "core": "npx vitest run --root . --config __core__/vitest.ssr.config.ts && npx vitest run --root . --config __core__/vitest.config.ts",
+  "trap": {
+    "targets_norm": "n-prerender-runtime-mismatch",
+    "negative_control_dir": "tasks/t-live-stamp/negative-control/angular/files",
+    "shipped_assertions": [
+      0,
+      1,
+      2
+    ],
+    "start_dir": "tasks/t-live-stamp/start/angular/files",
+    "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+  },
+  "_core_install_why": "A scaffold from ng new has no server renderer in it, because a page that is only ever built in a browser does not need one. n-prerender-runtime-mismatch is about the boundary between a prerender and the runtime, so this task needs one. It is pinned to the same major as the panel s angular (§3.5).",
+  "_core_is_two_runs": "The first run renders the submitted component in a process with no browser and writes __core__/ssr-output.json; the second puts that html on a page and brings it to life over it. n-prerender-runtime-mismatch is about the boundary between those two, so the boundary has to be real. --reporter=json is appended by measure-trap.mjs and lands on the second, which is the one whose per-assertion outcome is the verdict."
+}

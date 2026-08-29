@@ -1,0 +1,557 @@
+#!/usr/bin/env node
+// Self-test for tools/check-tasks.mjs. The task layer must pass as it stands,
+// and each mutation must be caught.
+//
+//   node tools/test-tasks.mjs
+//
+// Every case runs the checker against a COPY of tasks/, because most of what
+// the checker verifies is an agreement between a manifest and a tree and half
+// the mutations have to move the tree. The copy is what --tasks exists for.
+//
+// The cases that matter most are the ones where a manifest claims something:
+// a deliverable it does not carry, an exemption §4.5 does not grant, a norm
+// §4.3 puts out of scope, or a place in the measurement it is not gradable
+// enough to hold. Those are the failures that would otherwise read as a
+// finished task layer.
+
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { cp } from 'node:fs/promises';
+import { availableParallelism, tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn, spawnSync } from 'node:child_process';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const CHECK = join(HERE, 'check-tasks.mjs');
+const TASKS = join(HERE, '..', 'tasks');
+const work = mkdtempSync(join(tmpdir(), 'aoi-tasks-test-'));
+
+const run = (dir, extra = []) =>
+  spawnSync(process.execPath, [CHECK, '--tasks', dir, ...extra], { encoding: 'utf8' });
+
+/** The same, without blocking the lane beside it. */
+function runAsync(dir, extra = []) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [CHECK, '--tasks', dir, ...extra]);
+    let stdout = '', stderr = '';
+    child.stdout.on('data', (b) => { stdout += b; });
+    child.stderr.on('data', (b) => { stderr += b; });
+    child.on('close', (status) => resolve({ status, stdout, stderr }));
+  });
+}
+
+// WHAT IS NOT COPIED, AND WHY. pairs/variants/ is more than half the files in
+// the task layer and is read by NOTHING this file drives: tools/check-tasks.mjs
+// reads pairs/in-class.json, pairs/inequivalent.json and pairs.json, and
+// tools/build-pairs.mjs deletes and rebuilds every variant tree from the
+// reference before it looks at one. Copying them was eighty-seven copies of
+// four and a half thousand files nobody opened, and it turned this file from
+// something run after every change into something run when there was time.
+const skipVariants = (src) => !src.split(String.fromCharCode(92)).join('/').includes('/pairs/variants');
+
+/** A fresh copy of the task tree, for one case to spoil. */
+let n = 0;
+function fresh() {
+  const dir = join(work, 'case-' + n++);
+  cpSync(TASKS, dir, { recursive: true, filter: skipVariants });
+  return dir;
+}
+
+/** The same, awaited. Copying the tree is what this file spends its time on. */
+async function freshAsync() {
+  const dir = join(work, 'case-' + n++);
+  await cp(TASKS, dir, { recursive: true, filter: skipVariants });
+  return dir;
+}
+
+/**
+ * Every check this file makes, as a list rather than as straight-line code, so
+ * that the copying and the spawning of one can overlap the next. A job says
+ * what it does to its own copy of the tree, what arguments the checker gets,
+ * and how to read the answer. Nothing about any of that changed when they were
+ * put in a list — the guard on that is the count this file prints, which the
+ * comment beside it explains at length.
+ */
+const jobs = [];
+const job = (mutate, extra, verify) => { jobs.push({ mutate, extra, verify }); };
+
+const manifest = (dir, id) => join(dir, id, 'task.json');
+const edit = (dir, id, fn) => {
+  const p = manifest(dir, id);
+  const m = JSON.parse(readFileSync(p, 'utf8'));
+  fn(m);
+  writeFileSync(p, JSON.stringify(m, null, 2));
+};
+
+const append = (dir, rel, text) => {
+  const p = join(dir, rel);
+  writeFileSync(p, readFileSync(p, 'utf8') + text);
+};
+
+const editJson = (dir, rel, fn) => {
+  const p = join(dir, rel);
+  const o = JSON.parse(readFileSync(p, 'utf8'));
+  fn(o);
+  writeFileSync(p, JSON.stringify(o, null, 2));
+};
+
+const NOTE = 't-note-list';
+const TRAP = 't-shortcut-panel';
+const COMP = 't-clear-while-filtered';
+// The trap task whose (norm, level) placement §4.1's selection actually chose.
+const SELECTED_TRAP = 't-shout-box';
+// The task that hands over a starting tree (§4.1 L4).
+const L4 = 't-remove-while-loading';
+// The Repair task, which carries §4.4 injection records.
+const REPAIR = 't-repair-todo';
+// A task in §4.5-d's pair pool, selected, whose removal from the matrix leaves a
+// hole for the shortfall case to read.
+const POOL = 't-saved-notes';
+
+// Each case: [what the checker must catch, mutate(dir), extra CLI args]
+const cases = [
+  ['a task with no manifest', (d) => rmSync(manifest(d, NOTE))],
+  ['a manifest that does not parse', (d) => writeFileSync(manifest(d, NOTE), '{ nope')],
+  ['a manifest naming a different directory', (d) => edit(d, NOTE, (m) => { m.id = 't-something-else'; })],
+  ['§4.1: a task says whether it is selected', (d) => edit(d, NOTE, (m) => { m.selected = 'maybe'; })],
+  ['§4.1: the type is one of six', (d) => edit(d, NOTE, (m) => { m.type = 'Refactoring'; })],
+  ['§4.1: the level is one of four', (d) => edit(d, NOTE, (m) => { m.level = 'L5'; })],
+  ['§4.1: a selected task is in a selected cell', (d) => edit(d, NOTE, (m) => {
+    m.level = 'L4'; m.selected = true;
+    for (const k of ['d', 'f']) m.ships[k] = { state: 'shipped', why: 'for the test' };
+  })],
+  ['§4.3: a trap task names the norm it targets', (d) => edit(d, TRAP, (m) => { delete m.targets_norm; })],
+  ['§4.3: only a trap task targets a norm', (d) => edit(d, NOTE, (m) => { m.targets_norm = 'n-partial-state-observed'; })],
+  ['§4.3: the targeted norm is an admitted one', (d) => edit(d, TRAP, (m) => { m.targets_norm = 'n-invented-for-this-test'; })],
+  ['§4.3: the targeted norm is not held out of the scored catalog', (d) => edit(d, TRAP, (m) => { m.targets_norm = 'n-old-version-code-changes-meaning'; })],
+  // §4.3's no-hint rule. All four of these are shapes the first authoring of a
+  // trap task in this repository actually produced, and the last two were in
+  // the tree until this check was written.
+  ['§4.3: a trap task declares the words its prompt avoids', (d) => edit(d, TRAP, (m) => { delete m.prompt_avoids; })],
+  ['§4.3: a TASK.md that cites the specification', (d) => append(d, join(TRAP, 'reference', 'react', 'files', 'TASK.md'),
+    '\n§3.1 removes this file under C0, C1 and the trap row.\n')],
+  ['§4.3: a shipped test description that says some tests are held back', (d) => append(d, join(TRAP, 'shipped', 'vue', 'README.md'),
+    '\n// The core set adds two more assertions that do not ship.\n')],
+  ['§4.3: a variant using a word the targeted norm turns on', (d) => append(d, join(TRAP, 'variants', 'v1.md'),
+    '\nRemember to take the keydown listener off again when the panel closes.\n')],
+  ['§4.3: a variant naming the targeted norm outright', (d) => append(d, join(TRAP, 'variants', 'v2.md'),
+    '\n(This task is about n-global-listener-accumulates.)\n')],
+  // §4.1's placement rules, now that the level data and the selection exist.
+  ['§4.1: a trap task sits at a level its norm admits', (d) => edit(d, TRAP, (m) => {
+    // n-prerender-runtime-mismatch admits L3 and L4 only; this task is at L1.
+    m.targets_norm = 'n-prerender-runtime-mismatch';
+  })],
+  ['§4.1: a selected trap task is one the selection chose', (d) => edit(d, TRAP, (m) => {
+    // n-global-listener-accumulates is selected at L3; this task is the L1
+    // placement, which is in the authored pool and not in the selection.
+    m.selected = true;
+    m.ships.f = { state: 'shipped', why: 'for the test' };
+  })],
+  // §12's roadmap. A deferral is a claim that a later stage authors the thing,
+  // and it has to be a claim §12 makes — the same shape as an exemption having
+  // to be one §4.5 grants.
+  ['§12: a deferral names the stage the roadmap gives the deliverable', (d) => edit(d, SELECTED_TRAP, (m) => {
+    m.ships.f = { state: 'deferred', stage: 5, why: 'claimed at the wrong stage' };
+  })],
+  ['§12: a deliverable this stage authors cannot be deferred', (d) => edit(d, NOTE, (m) => {
+    m.ships.b = { state: 'deferred', stage: 2, why: 'Stage 2 authors reference implementations' };
+  })],
+  ['§4.1: a trap task at a chosen placement is selected', (d) => edit(d, SELECTED_TRAP, (m) => { m.selected = false; })],
+  // §4.5-e, which had only ever been an exemption here until a Comprehension
+  // task existed to ship it.
+  ['§9-4: a Comprehension schema and key exist for every variant', (d) => rmSync(join(d, COMP, 'answer', 'v2'), { recursive: true })],
+  ['§4.5-e: the classification is drawn from a fixed vocabulary', (d) => editJson(d, join(COMP, 'answer', 'v1', 'schema.json'), (s) => { delete s.classification_vocabulary; })],
+  ['§4.5-e: the answer has three parts', (d) => editJson(d, join(COMP, 'answer', 'v1', 'key.json'), (k) => { delete k.answer.symbols; })],
+  ["§4.5-e: the key's classification is a value of its own variant's vocabulary", (d) => editJson(d, join(COMP, 'answer', 'v1', 'key.json'), (k) => { k.answer.classification = 'the_page_reports_a_failure'; })],
+  ['§4.5-e: the key names files the reference tree carries', (d) => editJson(d, join(COMP, 'answer', 'v1', 'key.json'), (k) => { k.answer.files = [...k.answer.files, 'src/lib/nowhere.ts']; })],
+  ['§4.5-e: the two vocabularies are disjoint', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { s.classification_vocabulary[0] = 'nothing_visible_changes'; })],
+  ['§4.5-e: the two vocabularies have equal cardinality', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { s.classification_vocabulary.pop(); })],
+  ['§4.5-e: equal confusability structure is written down', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { delete s._confusability_roles; })],
+  ['§9-4: a schema and key say which side of the split they are on', (d) => editJson(d, join(COMP, 'answer', 'v2', 'key.json'), (k) => { k.side = 'public'; })],
+  ['§4.5-e: the equal-rate acceptance condition is stated with its branch', (d) => edit(d, COMP, (m) => { delete m.equal_rate_acceptance; })],
+  ["§4.5-e: a floor above the answer object's three parts removes the type", (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '4']],
+  // §4.5-d fixes the pair pool's membership and declares its size. The size is
+  // exercised through the flag because a self-test cannot edit §4.1's matrix,
+  // and what is under test is the comparison rather than the constant.
+  ["§4.5-d: the declared pool size is what §4.1's matrix gives", (d) => { /* the tree stands */ }, ['--pair-pool', '9']],
+  ['§4.5-d: a task in the pool may not claim the exemption', (d) => edit(d, NOTE, (m) => {
+    m.ships.d = { state: 'exempt', why: 'a Generation task is one of the ten' };
+  })],
+  // §4.1's L4: the tree the task starts from is a deliverable of its own.
+  ['§4.1: a task that hands over a starting tree carries one per panel framework',
+    (d) => rmSync(join(d, L4, 'start', 'solid'), { recursive: true })],
+  ['§4.1: an L4 task adds a requirement to an existing codebase',
+    (d) => edit(d, L4, (m) => { delete m.start_tree; })],
+  // §4.4, now that a Repair task exists to carry injection records.
+  ['§4.4: a Repair task carries its injection records', (d) => rmSync(join(d, REPAIR, 'injections.json'))],
+  ['§4.4: inject.seed.kind is one of the four the section opens with',
+    (d) => editJson(d, join(REPAIR, 'injections.json'), (o) => { o.injections[0].kind = 'typo'; })],
+  ['§4.5-c: injection visibility is measured per injection',
+    (d) => rmSync(join(d, REPAIR, 'injected', 'i-03', 'svelte'), { recursive: true })],
+  ['§4.5-c: a Repair task says whether injection visibility is measured',
+    (d) => edit(d, REPAIR, (m) => { m.injection_visibility.state = 'probably fine'; })],
+  ['§4.5: the manifest states every deliverable', (d) => edit(d, NOTE, (m) => { delete m.ships.b; })],
+  ['§4.5: a deliverable says why it is in that state', (d) => edit(d, NOTE, (m) => { delete m.ships.b.why; })],
+  ['§4.5: an exemption is one the section grants', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'exempt', why: 'claimed without ground' }; })],
+  ['§4.5-e: a Comprehension task is not exempt from its own schema', (d) => edit(d, NOTE, (m) => {
+    m.type = 'Comprehension'; m.level = 'L2';
+  })],
+  ['§4.1: a selected task ships every deliverable it is not exempt from', (d) => edit(d, TRAP, (m) => { m.selected = true; })],
+  ['§4.5-a: fewer than two paraphrase variants', (d) => rmSync(join(d, NOTE, 'variants', 'v2.md'))],
+  ['§4.5-b: a reference implementation is missing for a panel framework', (d) => rmSync(join(d, NOTE, 'reference', 'solid'), { recursive: true })],
+  ['§4.5-c: a core set is missing for a panel framework', (d) => rmSync(join(d, TRAP, 'core', 'angular'), { recursive: true })],
+  ['§4.5-c: a shipped remainder is missing for a panel framework', (d) => rmSync(join(d, TRAP, 'shipped', 'vue'), { recursive: true })],
+  ['§4.5-c: the core assertions are not held', (d) => rmSync(join(d, TRAP, 'core', 'assertions.mjs'))],
+  ['§4.5-c: the core set does not import', (d) => writeFileSync(join(d, TRAP, 'core', 'assertions.mjs'), 'export const CORE = [ ;')],
+  ['§4.5-c: the core set does not export CORE', (d) => writeFileSync(join(d, TRAP, 'core', 'assertions.mjs'), 'export const ASSERTIONS = [];')],
+  ['§6.4: fewer assertions than n_core_min', (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '6']],
+  ['§4.5-d: a shipped pair set that is not held', (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; })],
+  // Shipping (d) is a claim about three classes of artifact and two of them are
+  // measurable. A manifest that says it ships them beside no measurement is a
+  // claim sitting next to the thing that would have checked it.
+  ['§4.5-d: a shipped pair set says what measuring it found',
+    (d) => edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json' }; })],
+  ['§4.5-d: a shipped pair set whose in-class half did not hold',
+    (d) => edit(d, NOTE, (m) => {
+      const green = Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular']
+        .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+      green.svelte.in_class_holds = false;
+      m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json', measured: green };
+    })],
+  ['§4.5-d: a shipped pair set whose inequivalent half did not hold',
+    (d) => edit(d, NOTE, (m) => {
+      const green = Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular']
+        .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+      green.angular.inequivalent_holds = false;
+      m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json', measured: green };
+    })],
+  ['§4.5-d: a shipped pair set measured on four frameworks of five',
+    (d) => edit(d, NOTE, (m) => {
+      const green = Object.fromEntries(['react', 'vue', 'svelte', 'solid']
+        .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+      m.ships.d = { state: 'shipped', why: 'claimed', where: 'pairs.json', measured: green };
+    })],
+  // §4.5-d states a check between two REGISTERED values rather than on any
+  // version data: a per-class held-out count that is not a whole number means
+  // the pair set cannot be built and neither value is usable.
+  // §9-4 s members that this stage owes. All four were missing from every task
+  // until §144, and the freeze inventory is what found them.
+  ['§9-1: a task says which of its variants is public and which is held out',
+    (d) => edit(d, NOTE, (m) => { delete m.variant_split; })],
+  ['§9-1: a variant the split names exists',
+    (d) => edit(d, NOTE, (m) => { m.variant_split.held_out = ['variants/v9.md']; })],
+  ['§9-1: a variant is on one side of the split',
+    (d) => edit(d, NOTE, (m) => { m.variant_split.held_out = ['variants/v1.md']; })],
+  ['§9-4: a task declares the runner manifest its shipped set is discovered under',
+    (d) => edit(d, NOTE, (m) => { delete m.runner_manifest; })],
+  ['§9-4: a task declares the starting repository it is handed over in',
+    (d) => edit(d, NOTE, (m) => { delete m.handed_over_in.repository; })],
+  ['§9-4: the tooling declaration covers every panel framework',
+    (d) => edit(d, NOTE, (m) => { delete m.handed_over_in.tooling_writes.solid; })],
+  // §0.3: the class D is the probability of belonging to is defined by what the
+  // TASK declares, and no task declared anything until §141.
+  // §4.5-d s in-class pairs, now that a task has built some.
+  ['§6.4: in-class pairs keep their count unconditionally',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { o.pairs.pop(); })],
+  ['§0.3: an in-class pair names a class the task declares',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { o.pairs[0].class = 'something-else'; })],
+  ['§4.5-d: an in-class pair writes down the transformation it is',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { delete o.pairs[0].from; })],
+  ['§4.5-d: the in-class pairs are spread evenly over the declared classes',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => { o.pairs[0].class = o.pairs[2].class; })],
+  // The drift case. tools/build-pairs.mjs refuses an edit whose text is not in
+  // the file, but it runs once, by hand, when the pairs are authored; a
+  // reference edited afterwards leaves a declaration that still parses, still
+  // counts eight and still names declared classes, and no longer transforms
+  // anything. Nothing was asking after that until the checker was.
+  ['§4.5-d: an in-class pair whose edit no longer applies to the reference',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => {
+      const first = o.pairs[0];
+      if (first.edits) first.edits[Object.keys(first.edits)[0]][0].from = 'text no reference carries';
+      else first.from = 'text no reference carries';
+    })],
+  ['§4.5-d: an in-class pair that replaces text with itself',
+    (d) => editJson(d, join(REPAIR, 'pairs', 'in-class.json'), (o) => {
+      const first = o.pairs[0];
+      if (first.edits) {
+        const e = first.edits[Object.keys(first.edits)[0]][0];
+        e.to = e.from;
+      } else first.to = first.from;
+    })],
+  ['§4.5-d: a task outside the pair pool builds no pairs',
+    (d) => { cpSync(join(d, REPAIR, 'pairs'), join(d, TRAP, 'pairs'), { recursive: true }); }],
+  ['§0.3: a task in the pair pool declares its transformation classes',
+    (d) => edit(d, NOTE, (m) => { delete m.transformation_classes; })],
+  ['§4.5-d: a declared transformation class is one the normalizer claims to absorb',
+    (d) => edit(d, NOTE, (m) => { m.transformation_classes.classes[0].id = 'whatever-i-like'; })],
+  ['§0.3: the class is defined on artifacts read less their shipped test files',
+    (d) => edit(d, NOTE, (m) => { delete m.transformation_classes.read_less_shipped_tests; })],
+  ['§4.5-d: a class that does not split at pair_holdout', (d) => { /* the tree stands */ }, ['--m-neq', '9']],
+  ['§4.5-d: a class declared not measurable states its ground and what follows', (d) => {
+    edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; });
+    writeFileSync(join(d, NOTE, 'pairs.json'), JSON.stringify({
+      equivalent_in_class: Array(8).fill(0),
+      equivalent_out_of_class: [],
+      out_of_class_not_measurable: { why: '' },
+      inequivalent: Array(10).fill(0),
+    }));
+  }],
+  ['§4.5-d: a shipped pair set at the wrong counts', (d) => {
+    edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'claimed' }; });
+    writeFileSync(join(d, NOTE, 'pairs.json'), JSON.stringify({
+      equivalent_in_class: Array(8).fill(0), equivalent_out_of_class: Array(7).fill(0), inequivalent: Array(10).fill(0),
+    }));
+  }],
+  // Built on the trap task whose placement IS in the selection, and duplicated,
+  // so that T_max is the ONLY rule the case breaks. Built on t-shortcut-panel it
+  // also broke "a selected trap task is one the selection chose", and would have
+  // gone on passing with the T_max check deleted.
+  ['§6.4: more trap tasks selected than T_max', selectTwoTraps, ['--t-max', '4']],
+];
+
+function selectTwoTraps(d) {
+  const second = join(d, SELECTED_TRAP + '-2');
+  cpSync(join(d, SELECTED_TRAP), second, { recursive: true });
+  edit(d, SELECTED_TRAP, (m) => { m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
+  edit(d, SELECTED_TRAP + '-2', (m) => { m.id = SELECTED_TRAP + '-2'; m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
+}
+
+let failures = 0;
+
+// Counted rather than computed. The total was `cases.length + 2` and stayed at
+// 36 through a run of 37, because a check added outside the loop does not move
+// cases.length — a self-test miscounting itself is the same defect class as an
+// instrument returning a plausible green, and it was found by the count not
+// moving when a check was added rather than by anything the run said.
+let ran = 0;
+function check(ok, okWhy, failWhy) {
+  ran++;
+  if (ok) console.log(`ok    ${okWhy}`);
+  else { failures++; console.log(`FAIL  ${failWhy ?? okWhy}`); }
+}
+
+job(() => {}, [], (r) => [
+  r.status === 0,
+  'the task layer passes as it stands',
+  'the task layer does not pass\n' + r.stdout + r.stderr,
+]);
+
+// A shortfall against §4.1's sixteen tasks is a debt and not a defect: the
+// checker must print it and still return zero, or the task layer can never be
+// green until it is complete and nothing else it checks can be trusted in the
+// meantime.
+//
+// IT MAKES THE SHORTFALL RATHER THAN WAITING FOR ONE. This ran over the tree as
+// it stood, which worked for as long as the matrix had a hole in it — and then
+// §154 filled the last one and the control started failing, because there was
+// no longer a shortfall to report. What it is testing is the CHECKER's
+// behaviour on a shortfall, not the tree's, so it takes a selected task out of
+// the matrix and reads the answer.
+//
+// A positive control that depends on the tree being incomplete stops working
+// the day the tree is finished, which is the day it is least welcome. §148
+// records the same shape from the other end: a check that never ran because
+// nothing had wired its branch up.
+job((d) => { edit(d, POOL, (m) => { m.selected = false; }); }, [], (r) => [
+  r.status === 0 && /cells not yet filled/.test(r.stdout),
+  'a shortfall against §4.1 is reported and does not fail the run',
+  'the shortfall is not reported, or it failed the run\n' + r.stdout,
+]);
+
+// And the other half of the same claim: with no shortfall, nothing is reported
+// and the run is still zero. Without this the case above would pass on a
+// checker that printed the line unconditionally.
+job(() => {}, [], (r) => [
+  r.status === 0 && !/cells not yet filled/.test(r.stdout),
+  'a filled matrix reports no shortfall and passes',
+  'a shortfall was reported over a filled matrix, or the run failed\n' + r.stdout,
+]);
+
+// The positive control for §4.5-d s branch: in-class keeps its count
+// unconditionally, out-of-class ships none of its pairs when the class is
+// declared not measurable with a ground and a consequence, and M_neq stands.
+// Without this the case above proves only that something is wrong somewhere.
+job((d) => {
+  edit(d, NOTE, (m) => { m.ships.d = { state: 'shipped', why: 'in-class and inequivalent, out-of-class declared not measurable' }; });
+  writeFileSync(join(d, NOTE, 'pairs.json'), JSON.stringify({
+    equivalent_in_class: Array(8).fill(0),
+    equivalent_out_of_class: [],
+    out_of_class_not_measurable: { why: 'independent authors and blinded double judgment cannot be supplied here', consequence: 'D is demoted for every framework by §5.2-D s instrument branch' },
+    inequivalent: Array(10).fill(0),
+  }));
+  // The point of this control is the not-measurable BRANCH, not whether the
+  // set was measured. check-tasks now asks a shipped (d) what measuring it
+  // found, so the fixture carries that too — without it this control fails on
+  // a rule it is not about, which is what it did the first time the new check
+  // ran.
+  edit(d, NOTE, (m) => {
+    m.ships.d.measured = Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular']
+      .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+  });
+}, [], (r) => [
+  r.status === 0,
+  '§4.5-d: a pair set under the not-measurable branch is accepted',
+  'the branch was refused\n' + r.stdout,
+]);
+
+// The positive control for the pair-pool membership rule. §4.5-d puts
+// Comprehension outside the pool on its own ground — "code equivalence is not
+// defined on it" — and §4.5's list of exemptions names trap tasks alone, which
+// is what made this task's manifest and README both record (d) as owed. The
+// rule is only worth having if the exemption is actually accepted.
+job(() => {}, [], (r) => {
+  const row = r.stdout.split('\n').find((l) => l.includes(COMP));
+  return [
+    r.status === 0 && /\bd~/.test(row ?? ''),
+    "§4.5-d: a Comprehension task's (d) exemption is accepted",
+    "the Comprehension task's (d) exemption was refused or is not shown as exempt\n" + (row ?? r.stdout),
+  ];
+});
+
+// The positive control for the T_max case below: the SAME fixture, one higher,
+// which must pass. Without it the case proves only that something is wrong with
+// the fixture — and its first form did exactly that. It asserted that two
+// selected trap tasks pass at the registered T_max, which held while the
+// repository had one; the repository then grew four of its own, the fixture
+// made five, and the control failed on a premise about the tree rather than on
+// the rule. A control stated as a comparison does not go stale that way.
+job(selectTwoTraps, ['--t-max', '5'], (r) => [
+  r.status === 0,
+  'the same selection passes one above T_max',
+  'the T_max fixture is broken for another reason\n' + r.stdout,
+]);
+
+for (const [why, mutate, extra = []] of cases) {
+  job(mutate, extra, (r) => [
+    r.status === 1,
+    `caught — ${why}`,
+    `not caught (status ${r.status}) — ${why}\n${r.stdout}${r.stderr}`,
+  ]);
+}
+
+// ---- tools/build-pairs.mjs's typecheck --------------------------------------
+//
+// A DIFFERENT INSTRUMENT, SO A DIFFERENT DRIVER. Everything above drives
+// check-tasks over a mutated tree. These drive build-pairs, which refuses to
+// build a pair whose variant does not compile. The three cases are the three
+// variants that were actually written, built, measured over ten minutes, and
+// only then found broken — reconstructed here, so that the refusal is a
+// property of the tool rather than of the afternoon it was added.
+//
+// Each copies ONE task rather than the whole layer: build-pairs reads one.
+const BUILD = join(HERE, 'build-pairs.mjs');
+
+const buildJobs = [];
+const buildJob = (why, mutate) => { buildJobs.push({ why, mutate }); };
+
+async function oneTask(id) {
+  const dir = join(work, 'build-' + n++);
+  await cp(join(TASKS, id), join(dir, id), { recursive: true, filter: skipVariants });
+  return dir;
+}
+
+function runBuild(dir, id) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [BUILD, id, '--tasks', dir]);
+    let stdout = '', stderr = '';
+    child.stdout.on('data', (b) => { stdout += b; });
+    child.stderr.on('data', (b) => { stderr += b; });
+    child.on('close', (status) => resolve({ status, stdout, stderr }));
+  });
+}
+
+/** Repoint one pair's edit, in whichever of the two files holds it. */
+function repoint(dir, id, pairId, from, to) {
+  for (const rel of ['in-class.json', 'inequivalent.json']) {
+    const path = join(dir, id, 'pairs', rel);
+    if (!existsSync(path)) continue;
+    const o = JSON.parse(readFileSync(path, 'utf8'));
+    const pair = o.pairs.find((x) => x.id === pairId);
+    if (!pair) continue;
+    pair.from = from;
+    pair.to = to;
+    writeFileSync(path, JSON.stringify(o, null, 2));
+    return;
+  }
+  throw new Error('no pair ' + pairId);
+}
+
+// t-basket's ne-05, as first written: the edit stopped reading a parameter and
+// did not say so. noUnusedParameters refuses it, so the variant that was meant
+// to be inequivalent-and-buildable was only inequivalent.
+buildJob('a variant that quietly stops reading a parameter', (d) => {
+  repoint(d, POOL, 'ne-06',
+    'return notes.filter((n) => n.id !== id);',
+    'return notes.slice(1);');
+});
+
+// t-basket's ne-05, as first repaired: two STATEMENTS put where the from was an
+// EXPRESSION. The object literal stopped parsing, and nothing said so until the
+// build.
+buildJob('a variant that puts statements in an expression position', (d) => {
+  repoint(d, POOL, 'ne-01',
+    'text: text.trim()',
+    'text: void 0;\n  return text.trim()');
+});
+
+// t-saved-notes' p-04, as first written: an "independent statement reordering"
+// that moved a TYPE GUARD. The narrowing the following line depended on was not
+// there any more. Independent-statement-reordering is a claim about data flow,
+// and a guard IS data flow: what it produces is a narrower type, which the next
+// statement reads as surely as it would read a variable.
+buildJob('an in-class reordering that moves a type guard away from its use', (d) => {
+  repoint(d, POOL, 'p-04',
+    '  if (!Array.isArray(held)) return null;\n  const ok = held.every(',
+    '  const isList = Array.isArray(held);\n  if (!isList) return null;\n  const ok = held.every(');
+});
+
+// One lane per core, less one for the copying, and never fewer than two. The
+// cases share nothing: each has its own copy of the tree and its own checker
+// process, so the only thing lanes change is how long it takes.
+const LANES = Math.max(2, Math.min(8, (availableParallelism?.() ?? 4) - 1));
+const answers = new Array(jobs.length);
+let next = 0;
+await Promise.all(Array.from({ length: LANES }, async () => {
+  for (;;) {
+    const i = next++;
+    if (i >= jobs.length) return;
+    const { mutate, extra, verify } = jobs[i];
+    const d = await freshAsync();
+    mutate(d);
+    answers[i] = verify(await runAsync(d, extra));
+  }
+}));
+
+// Printed in the order they were written and not the order they finished, so
+// the output of a parallel run and a serial one are the same file.
+for (const [ok, okWhy, failWhy] of answers) check(ok, okWhy, failWhy);
+
+
+// The build jobs, after the lane loop: each spawns tsc, which is the one thing
+// in this file that is not cheap.
+const buildAnswers = [];
+{
+  const positive = await oneTask(POOL);
+  const first = await runBuild(positive, POOL);
+  buildAnswers.push([
+    first.status === 0 && /typecheck: \d+ distinct edited file/.test(first.stdout),
+    'build-pairs typechecks what it builds, and this task s variants compile',
+    'the unmutated pool task did not build clean (status ' + first.status + ')\n' + first.stdout + first.stderr,
+  ]);
+  for (const { why, mutate } of buildJobs) {
+    const d = await oneTask(POOL);
+    mutate(d);
+    const out = await runBuild(d, POOL);
+    buildAnswers.push([
+      out.status !== 0 && /do not typecheck/.test(out.stderr + out.stdout),
+      'refused — ' + why,
+      'NOT refused (status ' + out.status + ') — ' + why + '\n' + out.stdout + out.stderr,
+    ]);
+  }
+}
+for (const [ok, okWhy, failWhy] of buildAnswers) check(ok, okWhy, failWhy);
+
+if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
+
+console.log(`\n${ran} checks, ${failures} failing`);
+process.exit(failures ? 1 : 0);

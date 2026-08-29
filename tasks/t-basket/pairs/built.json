@@ -1,0 +1,130 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-basket",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "src/lib/basket.ts",
+      "why": "add's first parameter is renamed together with every use inside its own body."
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "src/lib/basket.ts",
+      "why": "the accumulator total's reduce introduces is renamed. It is a binding local to the callback."
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/basket.ts",
+      "why": "remove and wanted are declared in the other order. Neither calls the other and neither reads what the other writes."
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/basket.ts",
+      "why": "wanted and total are declared in the other order, on the same ground: neither reaches the other."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/basket.ts",
+      "why": "the floor at nothing is written as a conditional rather than as Math.max. For two numbers the two forms answer the same."
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/basket.ts",
+      "why": "total adds the quantities with a loop instead of a reduce. Same order, same additions, same answer."
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/basket.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files."
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/basket.ts",
+      "why": "remove is put on one line. Nothing about what it returns changes; only where the line breaks fall."
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "where": "src/lib/basket.ts",
+      "why": "An added item is wanted none of, so a basket that has just had something put in it wants nothing."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "where": "src/lib/basket.ts",
+      "why": "An added item is stored shouted, so the list shows a name nobody typed."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "where": "src/lib/basket.ts",
+      "why": "An added item goes to the front of the list rather than the end, so the basket is in the other order."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "where": "src/lib/basket.ts",
+      "why": "Wanting fewer goes below nothing, because the floor is gone."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "where": "src/lib/basket.ts",
+      "why": "Every change raises by one whatever it was asked for, so Fewer is another More."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "where": "src/lib/basket.ts",
+      "why": "A change moves every row rather than the one it names, because the id is not consulted."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "taking an item out leaves the others as they were",
+      "where": "src/lib/basket.ts",
+      "why": "Taking an item out keeps that one and drops the others, which is the comparison the other way round."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "showing only what is wanted hides the rows at nothing",
+      "where": "src/lib/basket.ts",
+      "why": "Showing only what is wanted keeps the rows at nothing as well, so the filter shows everything."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "where": "src/lib/basket.ts",
+      "why": "The total counts how many rows there are rather than how many things are wanted."
+    },
+    {
+      "id": "ne-10",
+      "breaks": "taking an item out leaves the others as they were",
+      "where": "src/lib/basket.ts",
+      "why": "Taking an item out puts every row that remains back to wanting one, so the rows that stayed lose what was asked of them."
+    }
+  ],
+  "variants": 90
+}

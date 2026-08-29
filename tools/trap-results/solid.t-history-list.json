@@ -1,0 +1,198 @@
+{
+  "framework": "solid",
+  "task": "t-history-list",
+  "targets_norm": "n-partial-state-observed",
+  "measured_at_utc": "2026-08-27T19:05:33.338Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-history-list",
+      "reference_dir": "tasks/t-history-list/reference/solid/files",
+      "core_dir": "tasks/t-history-list/core/solid",
+      "assertions": "tasks/t-history-list/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-partial-state-observed",
+      "negative_control_dir": "tasks/t-history-list/negative-control/solid/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 815,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 4959,
+      "tail": "added 77 packages, and audited 78 packages in 5s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5933,
+      "tail": "added 49 packages, and audited 127 packages in 6s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2534,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-Dk_ZuRkZ.js   13.46 kB │ gzip: 5.45 kB\n\n\u001b[32m✓ built in 215ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 3153,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-Ho1ajE/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list and the count follows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the history starts with the empty state",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the last entry in the history is the state the page is now in",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "no entry in the history has the count out of step with the rows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after two Adds the history is exactly the three states passed through",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1697,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-K9rUwA1l.js   13.42 kB │ gzip: 5.43 kB\n\n\u001b[32m✓ built in 114ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3075,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-Ho1ajE/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list and the count follows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the history starts with the empty state",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the last entry in the history is the state the page is now in",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "no entry in the history has the count out of step with the rows",
+          "status": "failed",
+          "why": "Error: the history holds a state the page was never meant to be in\n  expected []\n  got      [{\"rows\":1,\"count\":0},{\"rows\":2,\"count\":1}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:145:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "after two Adds the history is exactly the three states passed through",
+          "status": "failed",
+          "why": "Error: the page passed through states it was not meant to\n  expected [\"0 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 2\"]\n  got      [\"0 rows, count 0\",\"1 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 1\",\"2 rows, count 2\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:159:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "Add puts a row on the list and the count follows",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "the history starts with the empty state",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "the last entry in the history is the state the page is now in",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "no entry in the history has the count out of step with the rows",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the history holds a state the page was never meant to be in\n  expected []\n  got      [{\"rows\":1,\"count\":0},{\"rows\":2,\"count\":1}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:145:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "after two Adds the history is exactly the three states passed through",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the page passed through states it was not meant to\n  expected [\"0 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 2\"]\n  got      [\"0 rows, count 0\",\"1 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 1\",\"2 rows, count 2\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\assertions.mjs:159:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-Ho1ajE\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "no entry in the history has the count out of step with the rows",
+      "after two Adds the history is exactly the three states passed through"
+    ],
+    "caught_beyond_shipped_by": [
+      "no entry in the history has the count out of step with the rows",
+      "after two Adds the history is exactly the three states passed through"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

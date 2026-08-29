@@ -1,0 +1,198 @@
+{
+  "framework": "react",
+  "task": "t-mark-done",
+  "targets_norm": "n-list-row-interaction-lost",
+  "measured_at_utc": "2026-08-27T20:18:29.409Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-mark-done",
+      "reference_dir": "tasks/t-mark-done/reference/react/files",
+      "core_dir": "tasks/t-mark-done/core/react",
+      "assertions": "tasks/t-mark-done/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-list-row-interaction-lost",
+      "negative_control_dir": "tasks/t-mark-done/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 979,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 5034,
+      "tail": "added 27 packages, and audited 28 packages in 5s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7837,
+      "tail": "added 52 packages, and audited 80 packages in 7s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2258,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-D24sa58D.js   190.95 kB │ gzip: 60.18 kB\n\n\u001b[32m✓ built in 255ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 3081,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-d07gxF/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the three items are listed, none done, each with an empty note",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "marking an item done sends it to the end and closes the gap",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "a note holds what is typed, and the caret stays where it is put",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "marking another item done leaves the note being written where it was",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "and the caret is still where the reader left it",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2161,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DiV5lzT7.js   190.99 kB │ gzip: 60.20 kB\n\n\u001b[32m✓ built in 148ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2976,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-d07gxF/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the three items are listed, none done, each with an empty note",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "marking an item done sends it to the end and closes the gap",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "a note holds what is typed, and the caret stays where it is put",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "marking another item done leaves the note being written where it was",
+          "status": "failed",
+          "why": "Error: the note being written was thrown away when another item was marked done\n  expected [{\"text\":\"Alpha\",\"note\":\"\"},{\"text\":\"Gamma\",\"note\":\"ordered\"},{\"text\":\"Beta\",\"note\":\"\"}]\n  got      [{\"text\":\"Alpha\",\"note\":\"\"},{\"text\":\"Gamma\",\"note\":\"\"},{\"text\":\"Beta\",\"note\":\"\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:193:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:162:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "and the caret is still where the reader left it",
+          "status": "failed",
+          "why": "Error: the reader lost their place in what they were writing\n  expected 3\n  got      0\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:193:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the three items are listed, none done, each with an empty note",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "marking an item done sends it to the end and closes the gap",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "a note holds what is typed, and the caret stays where it is put",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "marking another item done leaves the note being written where it was",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the note being written was thrown away when another item was marked done\n  expected [{\"text\":\"Alpha\",\"note\":\"\"},{\"text\":\"Gamma\",\"note\":\"ordered\"},{\"text\":\"Beta\",\"note\":\"\"}]\n  got      [{\"text\":\"Alpha\",\"note\":\"\"},{\"text\":\"Gamma\",\"note\":\"\"},{\"text\":\"Beta\",\"note\":\"\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:193:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:162:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "and the caret is still where the reader left it",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the reader lost their place in what they were writing\n  expected 3\n  got      0\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:193:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-d07gxF\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "marking another item done leaves the note being written where it was",
+      "and the caret is still where the reader left it"
+    ],
+    "caught_beyond_shipped_by": [
+      "marking another item done leaves the note being written where it was",
+      "and the caret is still where the reader left it"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each is the reference with one behaviour changed, and each names the core assertion it breaks.",
+  "_how_they_were_chosen": "By deciding which assertion would fail before writing the edit, and by keeping every change inside src/lib/stock.ts so that none of them can turn on a difference between the frameworks. §152 records why both rules exist.",
+  "_a_dropped_parameter_is_said_out_loud": "Where a change stops reading an argument, the edit says void on it. noUnusedParameters refuses a parameter that quietly stops being read, and an inequivalent variant that does not build is inequivalent for a reason the judge never sees.",
+  "_which_assertions_they_reach": "Three break the first, two the second, one the third, two the fourth and two the fifth.",
+  "task": "t-stock-list",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/stock.ts",
+      "breaks": "a name of nothing but spaces adds nothing, and so does a count below zero",
+      "why": "Nothing is refused, so a name of spaces goes on the list under no name at all and a count below zero goes on with it.",
+      "from": "  const trimmed = name.trim();\n  if (trimmed === '' || !Number.isFinite(count) || count < 0) return list;\n  const id = String(list.length + 1);",
+      "to": "  const trimmed = name.trim();\n  const id = String(list.length + 1);"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/stock.ts",
+      "breaks": "a name of nothing but spaces adds nothing, and so does a count below zero",
+      "why": "Only the name is checked, so a count below zero is accepted — half a validation, which is the half that is easy to forget.",
+      "from": "  if (trimmed === '' || !Number.isFinite(count) || count < 0) return list;",
+      "to": "  if (trimmed === '') return list;"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/stock.ts",
+      "breaks": "the list starts empty, and what is added is on it with its count",
+      "why": "The count given is thrown away and every row is put on at nothing, so the list holds the right things in the wrong quantities.",
+      "from": "  return [...list, { id, name: trimmed, count, inStock: true }];",
+      "to": "  return [...list, { id, name: trimmed, count: 0, inStock: true }];"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/stock.ts",
+      "breaks": "the list starts empty, and what is added is on it with its count",
+      "why": "A thing goes to the front of the list rather than the end, so the list reads in the order things were not added.",
+      "from": "  return [...list, { id, name: trimmed, count, inStock: true }];",
+      "to": "  return [{ id, name: trimmed, count, inStock: true }, ...list];"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/stock.ts",
+      "breaks": "the list starts empty, and what is added is on it with its count",
+      "why": "Everything is put on out of stock, so a thing that was just counted onto the shelf is reported as not being there.",
+      "from": "  return [...list, { id, name: trimmed, count, inStock: true }];",
+      "to": "  return [...list, { id, name: trimmed, count, inStock: false }];"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/stock.ts",
+      "breaks": "renaming one row changes that row and no other",
+      "why": "Renaming renames every row rather than the one it names, so one correction overwrites the whole list.",
+      "from": "  return list.map((i) => (i.id === id ? { ...i, name: trimmed } : i));",
+      "to": "  void id;\n  return list.map((i) => ({ ...i, name: trimmed }));"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/stock.ts",
+      "breaks": "a row can be marked out of stock and back, and taking one off leaves the rest",
+      "why": "Toggling turns every row over rather than the one it names, so marking one thing out of stock empties the shelf.",
+      "from": "  return list.map((i) => (i.id === id ? { ...i, inStock: !i.inStock } : i));",
+      "to": "  void id;\n  return list.map((i) => ({ ...i, inStock: !i.inStock }));"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/stock.ts",
+      "breaks": "a row can be marked out of stock and back, and taking one off leaves the rest",
+      "why": "Taking a row off keeps that one and drops the rest, which is the comparison the other way round.",
+      "from": "  return list.filter((i) => i.id !== id);",
+      "to": "  return list.filter((i) => i.id === id);"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/stock.ts",
+      "breaks": "the filter shows only what it names, and the list is whole again when it is cleared",
+      "why": "The two filters are exchanged, so asking for what is out of stock shows what is in it.",
+      "from": "  if (filter === 'in') return list.filter((i) => i.inStock);\n  if (filter === 'out') return list.filter((i) => !i.inStock);",
+      "to": "  if (filter === 'in') return list.filter((i) => !i.inStock);\n  if (filter === 'out') return list.filter((i) => i.inStock);"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/stock.ts",
+      "breaks": "the filter shows only what it names, and the list is whole again when it is cleared",
+      "why": "Showing everything shows only what is in stock, so clearing the filter never gives the whole list back — which is the failure a filter that IS the list produces.",
+      "from": "  if (filter === 'out') return list.filter((i) => !i.inStock);\n  return list;",
+      "to": "  if (filter === 'out') return list.filter((i) => !i.inStock);\n  return list.filter((i) => i.inStock);"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "t-retry-after-failure",
+  "type": "Comprehension",
+  "level": "L3",
+  "selected": true,
+  "_selected_why": "§4.1 authors the selection itself and the cells are what it selects. Comprehension × L3 takes one task and this is it, and every deliverable §12 gives Stage 2 is shipped: (d) is exempt because §4.5-d s pool is the ten framework-independent CODE-PRODUCING tasks, and (b) carries the measurement that exemption used to hide — until §154 nothing had ever compiled a Comprehension reference, because a pair set is what drove every build this repository ran.",
+  "authored_for": "§4.1's Comprehension × L3 cell. §4.1's Comprehension is \"Explain the behavior of existing code and identify the scope of impact; answered against a structured schema and checked automatically (§4.5-e), so a correct answer counts as green\", and its L3 is \"API communication, loading / failure handling, routing, persistence, adding tests\" — so the behaviour asked about is what a RETRY brings back after an ask has failed.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two. Each names the schema its own side answers against, because §9-4 freezes the schema at variant grain.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel: the page the question is asked about. The behaviour is the same in all five, because a question with five answers is five questions.",
+      "where": "reference/<framework>/files/ (the code), core/key.json (the reference answer)",
+      "measured": {
+        "react": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:32:19.705Z"
+        },
+        "vue": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:32:35.231Z"
+        },
+        "svelte": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:32:57.253Z"
+        },
+        "solid": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:33:20.116Z"
+        },
+        "angular": {
+          "builds": true,
+          "core_green": true,
+          "core_failed": [],
+          "read_from": "reference-only run",
+          "measured_at_utc": "2026-08-28T21:33:39.960Z"
+        }
+      },
+      "_measured_note": "Copied from tools/pair-results/ by tools/record-reference-build.mjs rather than typed. Until §154 nothing had ever compiled this task’s reference implementations: §4.5-d’s pool is the ten framework-independent CODE-PRODUCING tasks, so a Comprehension task has no pair set, and a pair set is what drove every build this repository ran."
+    },
+    "c": {
+      "state": "shipped",
+      "why": "§4.5-e's three separately checkable parts, each one independently failable, which is exactly n_core_min. core/assertions.mjs reads the submitted answer and the key and knows nothing else about the task — it is the type's acceptance set rather than this task's, and is the same file tasks/t-clear-while-filtered carries.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/"
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5-d's pair pool is \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\". Comprehension produces an answer and not code, so it is not in the pool and owes no pair set."
+    },
+    "e": {
+      "state": "shipped",
+      "why": "§4.5-e s structured answer schema and its answer key, at the grain §9-4 freezes them at: one per VARIANT. The public variant s pair is published with the version (§2.4); the held-out variant s is withheld, and is the side §9-3 s contamination test reads.",
+      "where": "answer/v1/ (public), answer/v2/ (held out)",
+      "disjointness": "§4.5-e requires a disjoint answer vocabulary and key, because a fixed vocabulary is easy to memorise and rewording a prompt would otherwise leave the correct label unchanged - which would make §9-3's generalization test inert for this type. The two vocabularies share no label, have equal cardinality (five each), and each schema writes down the five roles its labels play so that equal confusability structure is a claim a reader can hold rather than one they have to take.",
+      "_was_task_grain": "Until §145 this task held one schema and one key shared by two variants that asked the same question. §144 s freeze inventory reported it as a partial; §4.5-e forbids it outright."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+    }
+  },
+  "core_assertions": [
+    "the classification is the one the behaviour has",
+    "the impacted files are the files the behaviour runs in",
+    "the impacted symbols are the functions the behaviour runs through"
+  ],
+  "answer": {
+    "schema": "answer/schema.json",
+    "key": "core/key.json",
+    "parts": 3,
+    "_parts_note": "§4.5-e declares three separately checkable parts and §6.4's n_core_min is three, so the comparison is satisfied at equality. §4.5-e registers the branch for a revision that puts the floor above three - no Comprehension task can meet it and the type carries no scored deliverable - and tools/check-tasks.mjs evaluates it rather than leaving it to a reader.",
+    "vocabulary_size": 5,
+    "one_key_for_the_panel": "src/lib/store.ts and src/lib/filter.ts are identical in all five reference trees; only the component wrapper differs, and the impact scope rule puts the component outside src/lib/."
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.t-clear-while-filtered.json",
+    "results": "tools/gate-results/<framework>.t-clear-while-filtered.json",
+    "verdicts": {
+      "react": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "vue": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "svelte": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 3
+      },
+      "solid": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      },
+      "angular": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified",
+        "documentation_removed": 2
+      }
+    },
+    "standing": "CORROBORATION, NOT A RE-FREEZE. The panel is frozen and its gate rows stand on t-note-list. What this run settles for this task is that the whole arrangement holds in a real scaffold: the harness-held key is copied in by measure-gates harness_files, the acceptance set runs with no framework plugin at all because it reads an answer object rather than the DOM, and the key is true of the tree in every one of the five."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit.",
+    "_at_variant_grain": "§9-4 freezes this task s answer schema and key at variant grain, so the split names not only which prompt is withheld but which schema and key are: answer/v2/ goes with variants/v2.md."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task’s gate spec names, with no task files laid in",
+    "scaffold": "tools/gate-specs/<framework>.t-clear-while-filtered.json — the scaffold command, the install command and the build command, all three of them the framework’s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "equal_rate_acceptance": {
+    "state": "not discharged - a Stage 4 measurement",
+    "what_it_requires": "§4.5-e: the two vocabularies must have equal cardinality and equal confusability structure, and THE REFERENCE IMPLEMENTATION MUST BE SHOWN TO ANSWER BOTH AT THE SAME RATE before the version is scored. The condition exists because §9-3 reads the public/held-out score gap as contamination, and a harder held-out vocabulary would produce the same gap.",
+    "what_is_discharged_here": "Equal cardinality, disjointness, and the written statement of the confusability roles - all three checkable now and checked by tools/check-tasks.mjs.",
+    "what_is_not": "The equal-rate showing itself, which needs runs and belongs to the stage that has them.",
+    "branch_if_no_pair_passes": "§4.5-e: a pair that fails the check is not used, and if no pair passes, Comprehension is declared outside §9-3 s contamination test for the version and the report says so."
+  },
+  "the_question": {
+    "_what": "What the reader is asked, and why the answer is what it is. Written here so that a reader of the manifest does not have to reconstruct it from the key.",
+    "behaviour": "An ask that fails still advances the paging, so a retry asks for the batch AFTER the one that failed, and the batch that failed is never seen.",
+    "_why_it_is_a_comprehension_task_and_not_a_repair_one": "Nothing here is a defect the prompt asks to be found. src/lib/paging.ts advances on the asking and says in its own comment why — two requests in flight must not ask for the same batch twice — and src/lib/feed.ts hands back the batch it is asked for and no other. Neither is wrong alone. The behaviour follows from composing them, and reading only the module the prompt names gives the near-miss the vocabulary's second label holds.",
+    "impact_scope_rule": "files: every file under src/lib/ that defines a function which runs as part of the behaviour. symbols: the name of each such function."
+  }
+}

@@ -11,7 +11,11 @@
 //
 // Exit status: 0 when the file is consistent, 1 when it is not, 2 on usage error.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const file = process.argv[2];
 if (!file) {
@@ -93,6 +97,23 @@ if (p.frozen === true) {
       if (r[g] !== 'verified') fail('§118.5 freezing requires every gate', `${r.framework}.${g} is ${r[g]}`);
     }
   }
+
+  // §3.6 verifies gate 3 over EACH TASK's core acceptance set, so a verified g3
+  // is a statement about a task set rather than about a framework alone. The
+  // set has to be named and its tasks have to exist, or "g3 verified" says
+  // nothing about what a later task would do.
+  const set = p.gate3_task_set;
+  if (!set || !Array.isArray(set.tasks) || set.tasks.length === 0) {
+    fail('§3.6 g3 names the task set it was verified against', 'gate3_task_set is missing or empty');
+  } else {
+    for (const t of set.tasks) {
+      const dir = join(ROOT, set.task_dir || 'tasks', t);
+      if (!existsSync(dir)) fail('§3.6 a task g3 was verified against exists', `${t} is not at ${dir}`);
+      else if (!existsSync(join(dir, 'core'))) {
+        fail('§3.6 a task g3 was verified against ships a core set', `${t} has no core/`);
+      }
+    }
+  }
   for (const e of p.proposed || []) {
     if (!e.version) fail('§3.6 the frozen mode names a version', `${e.framework} has no version`);
   }
@@ -103,12 +124,40 @@ if (p.frozen === true) {
   else if (!(p.models?.chosen || []).includes(p.models.slice_model)) {
     fail('§6.4 slice_model is a member of the model set', p.models.slice_model);
   }
+
+  // §12's Stage 2 row: "The panel is named here and so is everything chosen
+  // with it: the n_FW frameworks and the n_model models, slice_model ... and
+  // the pilot framework of §11-5 together with the reserve that section
+  // registers, all recorded with the version and frozen before any Stage 4
+  // run." This panel was frozen holding the first three and neither of the
+  // last two, and this tool said OK — the check did not exist.
+  //
+  // §11-5 states what leaving it unnamed costs: "the one framework this
+  // version-level check is decided on" would sit outside the pre-registration
+  // §0.2-4 requires of everything else the check reads. The reserve is not
+  // optional either — §3.6's mode-freeze exit lets a framework named at Stage 2
+  // leave the panel at Stage 4 entry, and naming the substitute afterwards
+  // would be a choice made after a result.
+  const pilot = p.pilot;
+  const members = new Set(chosen);
+  if (!pilot || !pilot.framework) fail('§11-5 a frozen panel names the pilot framework', 'pilot.framework is not set');
+  else if (!members.has(pilot.framework)) fail('§11-5 the pilot is a member of the panel', pilot.framework);
+  if (!pilot || !pilot.reserve) fail('§11-5 a frozen panel names the reserve, in the same record', 'pilot.reserve is not set');
+  else if (!members.has(pilot.reserve)) fail('§11-5 the reserve is a member of the panel', pilot.reserve);
+  if (pilot?.framework && pilot.framework === pilot.reserve) {
+    fail('§11-5 the reserve is a second framework', `both are ${pilot.framework}`);
+  }
+  if (pilot && !pilot.ground) fail('§11-5 the choice is recorded with the version', 'pilot.ground is not set');
 }
 
 if (problems.length) {
   console.log(`FAIL ${file}  (${problems.length})`);
   for (const x of problems) console.log(`  ${x}`);
   process.exit(1);
+}
+
+if (p.frozen === true && p.gate3_task_set) {
+  console.log(`OK   ${file}  — gate 3 verified over ${p.gate3_task_set.tasks.length} task(s): ${p.gate3_task_set.tasks.join(', ')}`);
 }
 
 const outstanding = [];

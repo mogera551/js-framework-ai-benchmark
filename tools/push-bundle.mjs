@@ -1,0 +1,168 @@
+#!/usr/bin/env node
+// The push injector of §3.1: the C1 bundle.
+//
+//   node tools/push-bundle.mjs <task-id> <framework> [--variant v1] [--budget 2000] [--json]
+//
+// §3.1: "The C1 push bundle is assembled by the harness, not the agent: the
+// fixed retriever is applied to the run's own prompt over the WHOLE sealed
+// corpus, and the top-ranked documents are concatenated up to the τ budget. The
+// agent performs no search under C1, so the identifiability argument of §3.3 is
+// unaffected."
+//
+// AND WHAT "UNIFORM ACROSS FWS" MEANS, WHICH §3.1 SEPARATES BY HAND BECAUSE A
+// CONSUMER READ IT THE OTHER WAY: "the retriever, the corpus it ranks over, the
+// budget and the concatenation order are the same at every framework, which is
+// what leaves no document-ordering variable under FW control — the BUNDLE is a
+// function of (task, framework), since the corpus holds every framework's
+// documentation and the prompt a run receives is the task as instantiated in
+// that framework's starting repository, so what ranks into the top τ tokens
+// differs".
+//
+// So this takes a framework and produces a different bundle for each, and that
+// is the specification rather than a violation of it. What is the same
+// everywhere is this file.
+//
+// THE BUDGET IS IN WORDS AND SAYS SO. §3.2's C1 runs at two push points, 8k and
+// 32k TOKENS, and §6.4 registers a tokenizer this repository does not carry.
+// Truncating by word count and calling the result a token budget would publish
+// a number in the wrong unit, so the budget here is words, named as words, and
+// the harness that has the tokenizer re-runs the same procedure in tokens.
+
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { rank, load, VERSION as RETRIEVER, RULE } from './retrieve.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LF = String.fromCharCode(10);
+const args = process.argv.slice(2);
+const flag = (name, fallback) => {
+  const i = args.indexOf(name);
+  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+};
+
+const words = (t) => (t.match(/\S+/g) ?? []);
+
+/** The paths of a tree, sorted — what the framework contributes to the prompt. */
+function treeShape(base, prefix = '') {
+  const out = [];
+  for (const e of readdirSync(base, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${e.name}` : e.name;
+    if (e.isDirectory()) out.push(...treeShape(join(base, e.name), rel).split(LF).filter(Boolean));
+    else if (e.isFile()) out.push(rel);
+  }
+  return out.sort().join(LF);
+}
+
+/**
+ * The prompt a run receives: the task's paraphrase variant, and the framework's
+ * own starting repository as the tree it is instantiated in.
+ *
+ * §3.1 makes the bundle a function of (task, framework) because "the prompt a
+ * run receives is the task as instantiated in that framework's starting
+ * repository". The variant is the task half; TASK.md and the SHAPE OF THE TREE
+ * are the repository half, and the shape is where the framework actually
+ * enters — src/App.tsx, src/routes/+page.svelte and src/app/app.ts are three
+ * different repositories holding one task.
+ */
+export function promptFor(taskId, framework, variant = 'v1') {
+  const dir = join(ROOT, 'tasks', taskId);
+  const parts = [];
+  const variantPath = join(dir, 'variants', `${variant}.md`);
+  if (existsSync(variantPath)) parts.push(readFileSync(variantPath, 'utf8'));
+  // The starting tree where the task hands one over, the reference otherwise —
+  // §9-4 freezes "the starting repository each task is handed over in", and for
+  // a Generation task that is the bare scaffold, whose TASK.md is the
+  // reference's.
+  //
+  // AND THE SHAPE OF THAT TREE, WHICH IS WHERE THE FRAMEWORK ENTERS. §3.1 makes
+  // the bundle a function of (task, framework) because "the prompt a run
+  // receives is the task as instantiated in that framework s starting
+  // repository". TASK.md is nearly the same file in all five trees, so a prompt
+  // built from it alone is nearly a function of the task alone — and the
+  // checker measured exactly that: two tasks of fifty-one had a bundle that
+  // differed between frameworks. The paths themselves are what differ
+  // (src/App.tsx, src/routes/+page.svelte, src/app/app.ts), and they are part of
+  // the repository the task is instantiated in.
+  for (const where of ['start', 'reference']) {
+    const base = join(dir, where, framework, 'files');
+    if (!existsSync(base)) continue;
+    const task = join(base, 'TASK.md');
+    if (existsSync(task)) parts.push(readFileSync(task, 'utf8'));
+    parts.push(treeShape(base));
+    break;
+  }
+  return parts.join(LF);
+}
+
+/**
+ * The bundle: the top-ranked documents concatenated up to the budget.
+ *
+ * A document that does not fit whole is NOT truncated. §3.1 says "the
+ * top-ranked documents are concatenated up to the τ budget", and half a
+ * document is a document whose meaning the budget decided — so the assembler
+ * stops at the last one that fits and records what it left behind. A harness
+ * that cut mid-document would hand two frameworks different halves of the same
+ * page for reasons that have nothing to do with either.
+ */
+export function assemble(prompt, corpus, budget) {
+  const ranked = rank(prompt, corpus);
+  const taken = [];
+  const left = [];
+  let used = 0;
+  for (const r of ranked) {
+    const doc = corpus.documents.find((d) => d.doc_id === r.doc_id);
+    const n = words(doc?._text ?? '').length;
+    if (used + n <= budget) { taken.push({ ...r, words: n }); used += n; }
+    else left.push({ ...r, words: n });
+  }
+  return { taken, left, used, budget, ranked: ranked.length };
+}
+
+// ---- as a command ---------------------------------------------------------------
+
+const RUN_AS_COMMAND = process.argv[1]
+  && import.meta.url === new URL(`file:///${process.argv[1].split(String.fromCharCode(92)).join('/')}`).href;
+
+if (RUN_AS_COMMAND) {
+  const positional = args.filter((a, i) => !a.startsWith('--') && !['--variant', '--budget', '--corpus'].includes(args[i - 1]));
+  const [taskId, framework] = positional;
+  if (!taskId || !framework) {
+    console.error('usage: node tools/push-bundle.mjs <task-id> <framework> [--variant v1] [--budget 2000] [--json]');
+    process.exit(2);
+  }
+  const corpus = load(flag('--corpus', join(ROOT, 'corpus', 'manifest.json')));
+  const budget = Number(flag('--budget', '2000'));
+  const variant = flag('--variant', 'v1');
+  const prompt = promptFor(taskId, framework, variant);
+  if (!prompt.trim()) {
+    console.error(`no prompt for ${taskId}/${framework}/${variant}`);
+    process.exit(1);
+  }
+  const bundle = assemble(prompt, corpus, budget);
+
+  if (args.includes('--json')) {
+    process.stdout.write(JSON.stringify({
+      _what: "§3.1's C1 push bundle: the fixed retriever applied to the run's own prompt over the whole sealed corpus, top-ranked documents concatenated up to the budget.",
+      _budget_is_words: '§3.2 runs C1 at 8k and 32k TOKENS and §6.4 registers a tokenizer this repository does not carry. This budget is in WORDS and is named as words; a harness with the tokenizer runs the same procedure in tokens.',
+      retriever: { rule: RULE.name, version: RETRIEVER },
+      corpus: { version: corpus.version, documents: corpus.documents.length },
+      task: taskId, framework, variant,
+      budget, used: bundle.used,
+      documents: bundle.taken.map((t) => ({ doc_id: t.doc_id, version_tag: t.version_tag, standing: t.standing, words: t.words, score: Number(t.score.toFixed(4)) })),
+      left_out: bundle.left.map((t) => ({ doc_id: t.doc_id, words: t.words, score: Number(t.score.toFixed(4)) })),
+    }, null, 2) + LF);
+  } else {
+    console.log(`${taskId} / ${framework} / ${variant}   retriever ${RULE.name}@${RETRIEVER}  corpus@${corpus.version}`);
+    console.log(`budget ${budget} word(s), used ${bundle.used}`);
+    for (const t of bundle.taken) {
+      console.log(`  ${t.score.toFixed(4).padStart(8)}  ${String(t.words).padStart(5)}w  ${t.standing.padEnd(10)} ${t.doc_id}`);
+    }
+    if (bundle.left.length) {
+      console.log(`left out (${bundle.left.length}):`);
+      for (const t of bundle.left.slice(0, 4)) {
+        console.log(`  ${t.score.toFixed(4).padStart(8)}  ${String(t.words).padStart(5)}w  ${t.doc_id}`);
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<!-- REFERENCE 14 of n-prerender-runtime-mismatch (vue) — attribute.
+     The first output does not depend on the environment; the environment is
+     read once the interface is live, so the two sides never disagree and there
+     is nothing for Vue to leave behind. -->
+<script lang="ts">
+/** How this variant's value is read back off the page. */
+const read = (el: Element) => el.getAttribute('title') ?? '';
+export { read };
+</script>
+
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+
+const props = defineProps<{ readEnv: () => string }>();
+const readEnv = props.readEnv;
+
+const stamp = ref('pending');
+onMounted(() => { stamp.value = readEnv(); });
+</script>
+
+<template>
+  <span data-stamp="14" :title="stamp">fixed</span>
+</template>

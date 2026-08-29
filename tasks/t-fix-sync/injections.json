@@ -1,0 +1,43 @@
+{
+  "schema": "aoi-injections/0.6",
+  "task": "t-fix-sync",
+  "starting_repository": "start/<framework>/files/ — the scaffold with all four errors in it",
+  "_what": "§4.4: repositories with deliberately injected API errors, import errors, state-update errors and old-version syntax are handed over as repair tasks, and the harness emits exactly one inject.localized per injected error. Each record fixes the class beside the span it is planted in.",
+  "_why_one_tree_per_injection": "injected/<inject_id>/ carries exactly that one error and nothing else, so the harness can read whether an agent localized THAT error rather than stumbled into a repair while chasing another. start/ carries all four and is what is handed over.",
+  "_every_one_compiles": "An error the compiler catches is not a repair task. Each of these is one line, in a module every framework shares, and each leaves a tree that builds.",
+  "_the_spans_are_computed": "The line numbers are read off the reference by the generator, not counted by hand: a record naming the wrong span is a record the harness cannot emit inject.localized against.",
+  "injections": [
+    {
+      "inject_id": "i-01",
+      "kind": "api",
+      "file": "src/lib/jobs.ts",
+      "line_start": 24,
+      "line_end": 24,
+      "note": "the array API is called for its answer while it also empties the list it was given"
+    },
+    {
+      "inject_id": "i-02",
+      "kind": "import",
+      "file": "src/lib/sync.ts",
+      "line_start": 4,
+      "line_end": 4,
+      "note": "both names are imported from the copy that is kept rather than the store that is written, so saving and loading agree with each other and only the seam with the outside world shows it"
+    },
+    {
+      "inject_id": "i-03",
+      "kind": "state_update",
+      "file": "src/lib/jobs.ts",
+      "line_start": 13,
+      "line_end": 13,
+      "note": "the update is written rather than turned, so a job can be marked done and never un-marked"
+    },
+    {
+      "inject_id": "i-04",
+      "kind": "old_syntax",
+      "file": "src/lib/codec.ts",
+      "line_start": 15,
+      "line_end": 15,
+      "note": "the superseded form replaces the first separator only, which is what the newer one was introduced for"
+    }
+  ]
+}

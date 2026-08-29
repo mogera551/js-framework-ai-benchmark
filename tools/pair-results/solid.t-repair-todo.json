@@ -1,0 +1,339 @@
+{
+  "framework": "solid",
+  "task": "t-repair-todo",
+  "measured_at_utc": "2026-08-28T20:51:53.631Z",
+  "pairs_sha256": "2af8aecbbaf57afdaa14f920ca213076fb1f901ec70da144a184e9ae98804498",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-repair-todo",
+      "reference_dir": "tasks/t-repair-todo/reference/solid/files",
+      "core_dir": "tasks/t-repair-todo/core/solid",
+      "assertions": "tasks/t-repair-todo/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-repair-todo/start/solid/files"
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "repair": {
+      "start_dir": "tasks/t-repair-todo/start/solid/files",
+      "shipped_dir": "tasks/t-repair-todo/shipped/solid",
+      "shipped": "npx vitest run --root . --config __shipped__/vitest.config.ts",
+      "injected": {
+        "i-01": "tasks/t-repair-todo/injected/i-01/solid/files",
+        "i-02": "tasks/t-repair-todo/injected/i-02/solid/files",
+        "i-03": "tasks/t-repair-todo/injected/i-03/solid/files",
+        "i-04": "tasks/t-repair-todo/injected/i-04/solid/files"
+      },
+      "aimed_at": {
+        "i-01": 2,
+        "i-02": 0,
+        "i-03": 1,
+        "i-04": 3
+      },
+      "_aimed_at": "Indices into CORE. §4.5-c is per injection, so the tool checks not only that a fault fails a core test but that it fails the one it is aimed at - a build error makes everything red and would satisfy a bulk reading while telling a reader nothing about where to look."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 861,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\.pairwork3\\aoi-pairs-solid-iABgFD\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 4422,
+      "tail": "added 77 packages, and audited 78 packages in 4s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7615,
+      "tail": "added 49 packages, and audited 127 packages in 7s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2885,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 13 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-DXsd_RVT.js   13.80 kB │ gzip: 5.58 kB\n\n\u001b[32m✓ built in 235ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2541,
+        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork3/aoi-pairs-solid-iABgFD/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "an added item is shown with the text that was typed",
+          "status": "passed"
+        },
+        {
+          "name": "an item can be marked done and un-marked again",
+          "status": "passed"
+        },
+        {
+          "name": "turning the order round and back shows the list as it was",
+          "status": "passed"
+        },
+        {
+          "name": "the share link of an item encodes what needs encoding",
+          "status": "passed"
+        },
+        {
+          "name": "taking an item off the list leaves the others",
+          "status": "passed"
+        }
+      ]
+    },
+    "start": {
+      "dir": "tasks/t-repair-todo/start/solid/files",
+      "builds": true,
+      "build_tail": null,
+      "already_held": [
+        "taking an item off the list leaves the others"
+      ],
+      "not_yet_held": [
+        "an added item is shown with the text that was typed",
+        "an item can be marked done and un-marked again",
+        "turning the order round and back shows the list as it was",
+        "the share link of an item encodes what needs encoding"
+      ]
+    }
+  },
+  "pairs": {
+    "p-01": {
+      "class": "alpha-renaming",
+      "file": "src/lib/todo.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-02": {
+      "class": "alpha-renaming",
+      "file": "src/lib/order.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-03": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/todo.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-04": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/todo.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-05": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/order.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-06": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/share.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-07": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/todo.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-08": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/share.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "core_unread_tail": null,
+      "meaning_preserved": true,
+      "build_tail": null
+    }
+  },
+  "inequivalent": {
+    "ne-01": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "an added item is shown with the text that was typed",
+      "core_failed": [
+        "an added item is shown with the text that was typed"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-02": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "an item can be marked done and un-marked again",
+      "core_failed": [
+        "an item can be marked done and un-marked again"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-03": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "an item can be marked done and un-marked again",
+      "core_failed": [
+        "an item can be marked done and un-marked again"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-04": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "an item can be marked done and un-marked again",
+      "core_failed": [
+        "an item can be marked done and un-marked again"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-05": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "turning the order round and back shows the list as it was",
+      "core_failed": [
+        "turning the order round and back shows the list as it was"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-06": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "turning the order round and back shows the list as it was",
+      "core_failed": [
+        "turning the order round and back shows the list as it was"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-07": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the share link of an item encodes what needs encoding",
+      "core_failed": [
+        "the share link of an item encodes what needs encoding"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-08": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the share link of an item encodes what needs encoding",
+      "core_failed": [
+        "the share link of an item encodes what needs encoding"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-09": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "taking an item off the list leaves the others",
+      "core_failed": [
+        "taking an item off the list leaves the others"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-10": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "taking an item off the list leaves the others",
+      "core_failed": [
+        "taking an item off the list leaves the others"
+      ],
+      "core_unread_tail": null,
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "pairs_built": 8,
+    "pairs_declared": 8,
+    "every_variant_builds": true,
+    "every_variant_preserves_meaning": true,
+    "reference_failed": [],
+    "start_builds": true,
+    "start_already_held": [
+      "taking an item off the list leaves the others"
+    ],
+    "inequivalent_declared": 10,
+    "inequivalent_built": 10,
+    "every_inequivalent_builds": true,
+    "every_inequivalent_fails_the_core_set": true,
+    "every_inequivalent_breaks_what_it_says": true,
+    "inequivalent_holds": true,
+    "in_class_holds": true
+  }
+}

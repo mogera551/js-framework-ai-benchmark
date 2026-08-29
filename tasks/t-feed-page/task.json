@@ -1,0 +1,243 @@
+{
+  "id": "t-feed-page",
+  "type": "Migration",
+  "level": "L3",
+  "selected": true,
+  "_selected_why": "§4.1 authors the selection itself and the cells are what it selects. Migration × L3 takes one task and this is it, and it is in the matrix now that every deliverable §12 gives Stage 2 is shipped — (d) last, the pair set measured on all five frameworks, and every starting tree measured to build and to meet the whole core set.",
+  "authored_for": "§4.1's Migration × L3 cell. §4.1's Migration is \"Rewrite old-version API code to the current version\" and its L3 is \"API communication, loading / failure handling, routing, persistence, adding tests\", so the boundary this one crosses is the part of each framework's API that says HOW A PAGE LOADS. tasks/t-stock-list crosses the same version boundary over a CRUD page; this one crosses it over a lifecycle, which is where the five frameworks differ most.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two. Both say the same thing twice over: the behaviour is not to change, and the loading API is.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel — the same page as the starting tree, loading the way that framework documents today. What a feed means is in src/lib/feed.ts and where it comes from is in src/lib/transport.ts; neither carries a framework, and the migration touches neither.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. EVERY ONE OF THEM PASSES ON THE STARTING TREE TOO, and that is what a migration is rather than a gap in them — tasks/t-stock-list's manifest gives the whole of that reasoning. The transport is handed to the assertions along with the host, because a page that loads has to be able to fail and a failure that depends on a network is not a failure a test can arrange.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5-c s cross-framework equivalence applies to this task in full - it is one of the framework-independent scored tasks and not a trap - and one assertions file for all five frameworks is how it is met rather than claimed."
+    },
+    "d": {
+      "state": "shipped",
+      "why": "§4.5-d puts Migration in the pair pool - \"the ten framework-independent code-producing tasks: Generation x4, Repair x2, Migration x2, Modification x2\" - so this task owes one and §12 gives it to Stage 2. The in-class eight and the inequivalent ten are AUTHORED, in pairs/in-class.json and pairs/inequivalent.json, each stating one edit because the task s logic is framework-free. And MEASURED: §4.5-d s classes are claims about artifacts, and tools/measure-pairs.mjs decided them by running the core acceptance set against every variant - it passes on the in-class side and fails on the inequivalent one, on all five frameworks of the panel.",
+      "the_branch_that_applies": "§4.5-d registers what happens rather than leaving it to collide with the exact-count rule. Two branches reach a task in this pool. (1) With no validated out-of-class class the class is declared not measurable for the version, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch — this one applies, and applies to every task here. (2) \"Below two tasks the conformance verdict cannot be taken\" applied while the pool held fewer than two MEASURED tasks; it no longer does. NO COUNT IS WRITTEN HERE ON PURPOSE. Every manifest in the pool used to carry the sentence \"this version has ONE task in the pool\", typed when it was true and copied into every task authored afterwards; it stopped being true at the second one and nothing noticed, because a number in prose is a claim no checker reads. tools/check-freeze.mjs derives the count from the tree and prints it.",
+      "where": "pairs/in-class.json, pairs/inequivalent.json, pairs.json",
+      "measured": {
+        "react": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T20:38:02.052Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+            "what comes back is on the page in the order it came, and the page says it is ready",
+            "a failure is reported, and the page is not left saying it is loading",
+            "asking again after a failure loads, and the failure is no longer reported",
+            "asking again replaces what is shown rather than adding to it"
+          ],
+          "measured_over": "digest"
+        },
+        "vue": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T20:40:55.558Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+            "what comes back is on the page in the order it came, and the page says it is ready",
+            "a failure is reported, and the page is not left saying it is loading",
+            "asking again after a failure loads, and the failure is no longer reported",
+            "asking again replaces what is shown rather than adding to it"
+          ],
+          "measured_over": "digest"
+        },
+        "svelte": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T20:56:51.555Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+            "what comes back is on the page in the order it came, and the page says it is ready",
+            "a failure is reported, and the page is not left saying it is loading",
+            "asking again after a failure loads, and the failure is no longer reported",
+            "asking again replaces what is shown rather than adding to it"
+          ],
+          "measured_over": "digest"
+        },
+        "solid": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T20:43:26.970Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+            "what comes back is on the page in the order it came, and the page says it is ready",
+            "a failure is reported, and the page is not left saying it is loading",
+            "asking again after a failure loads, and the failure is no longer reported",
+            "asking again replaces what is shown rather than adding to it"
+          ],
+          "measured_over": "digest"
+        },
+        "angular": {
+          "in_class_holds": true,
+          "every_variant_preserves_meaning": true,
+          "inequivalent_holds": true,
+          "every_inequivalent_fails_the_core_set": true,
+          "every_inequivalent_breaks_what_it_says": true,
+          "reference_green": true,
+          "measured_at_utc": "2026-08-28T21:08:42.057Z",
+          "start_builds": true,
+          "start_already_held": [
+            "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+            "what comes back is on the page in the order it came, and the page says it is ready",
+            "a failure is reported, and the page is not left saying it is loading",
+            "asking again after a failure loads, and the failure is no longer reported",
+            "asking again replaces what is shown rather than adding to it"
+          ],
+          "measured_over": "digest"
+        }
+      },
+      "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Migration task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 BY NAME: \"the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does\". It is not a debt of this stage. An earlier revision of this manifest recorded it as outstanding, which read it as one and made every trap task here look blocked on a corpus no stage has reached; §12s dependency column has Stage 3 depending on Stage 1 alone, so it does not wait on this stage either."
+    }
+  },
+  "core_assertions": [
+    "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+    "what comes back is on the page in the order it came, and the page says it is ready",
+    "a failure is reported, and the page is not left saying it is loading",
+    "asking again after a failure loads, and the failure is no longer reported",
+    "asking again replaces what is shown rather than adding to it"
+  ],
+  "transformation_classes": {
+    "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",
+    "_why_a_task_declares_it": "§4.5-d names four transformations as the ones the AST normalizer claims to absorb, and §10 says in-class pairs are \"constructed from the normalizer's own transformations\". That supplies the list; it does not make the declaration unnecessary. A task could declare fewer — a task whose reference turns on statement order would have to — and a reader cannot tell which without being told, which is why §0.3 puts the class on the task and not on the normalizer.",
+    "classes": [
+      {
+        "id": "alpha-renaming",
+        "what": "a local name is replaced throughout by another that binds the same way",
+        "declared": true
+      },
+      {
+        "id": "independent-statement-reordering",
+        "what": "two statements neither of which reads what the other writes are exchanged",
+        "declared": true
+      },
+      {
+        "id": "equivalent-syntax-forms",
+        "what": "a form is replaced by one the language gives the same meaning — a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation",
+        "declared": true
+      },
+      {
+        "id": "formatting-and-comment-differences",
+        "what": "whitespace, line breaks, quote style, trailing commas and comments differ",
+        "declared": true
+      }
+    ],
+    "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
+    "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs.",
+    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/feed.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
+  },
+  "gate3": {
+    "run_by": "tools/measure-gates.mjs tools/gate-specs/<framework>.json",
+    "result": "g1-g4 verified for all five frameworks; recorded in catalog/panel.proposed.json and tools/gate-results/"
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task s gate spec names, with start/<framework>/files/ laid over it: the same page, loading the way the previous version of the framework s API said to",
+    "scaffold": "tools/pair-specs/<framework>.t-feed-page.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance.",
+    "_why_the_starting_tree_is_not_the_scaffold": "For a Generation task the two are the same thing and the distinction never comes up. For a Migration task the starting tree IS the task: what is handed over is a working page written the old way, and naming the bare scaffold here would freeze a tree that has nothing to migrate."
+  },
+  "migration": {
+    "_what": "§4.1's Migration is \"Rewrite old-version API code to the current version\". What that means is a property of each framework and not of the task, so it is written down per framework rather than left for a reader to infer from the two trees.",
+    "from_dir": "start/<framework>/files/",
+    "to_dir": "reference/<framework>/files/",
+    "_the_behaviour_does_not_change": "Which is why the core acceptance set passes on BOTH trees. The claim is measured rather than asserted: tools/measure-pairs.mjs builds the starting tree and runs the core set against it, and the measurement block records which assertions it met. For this type that has to be all of them — a starting tree that fails one is a task whose migration is entangled with a repair. MEASURED: all five starting trees build and meet all five assertions. tools/check-tasks.mjs refuses a Migration task where either is not so. MEASURED: all five starting trees build and meet all five assertions.",
+    "previous_api": {
+      "react": "a class component that loads in componentDidMount, holds what it has in this.state and changes it through this.setState. React 19 still runs it. The current API loads in a function component with useEffect and useState.",
+      "vue": "the Options API, loading in created and holding what it has in data. Vue 3.5 still runs it. The current API is <script setup> with ref and onMounted.",
+      "svelte": "Svelte 4 syntax: onMount for loading, a writable store for what it has, read through $feed. The component carries <svelte:options runes={false} /> because this scaffold turns runes mode on for the whole project. The current API is $state and $effect, and no store at all.",
+      "solid": "loading by hand — a createSignal for each part of the state and a createEffect that calls the transport and sets them. Solid still runs it. The current API is createResource, which is what the library documents for loading and which carries the loading and failure states itself.",
+      "angular": "an NgModule declaration, reaching *ngIf and *ngFor through CommonModule, and loading in ngOnInit. Angular 20 still runs it. The current API is a standalone component with the built-in control flow — @for, @if."
+    },
+    "_the_five_boundaries_are_not_equally_wide": "At this level they are closer to equal than at L2. Solid's boundary in tasks/t-stock-list is an idiom rather than a version; here it is createResource, which is the library's own documented answer to the question this task asks, so the solid side of this task carries as much as the other four. That is the reason for authoring the second Migration cell over a lifecycle rather than over more CRUD.",
+    "_what_measurement_found_that_reading_did_not": "The svelte starting tree PASSED the whole core acceptance set while FAILING the build, and the two were measured by the same run. vitest compiles the component through the core set s own config and the build compiles it through the project s, and only the second had runes mode on. A test that passes is not a build that passes — which is why measure-pairs builds the starting tree as well as running it, and why check-tasks reads start_builds separately from start_already_held.",
+    "_what_the_shims_carry": "core/angular/mount.ts asks isStandalone(Feed) and configures the testing module either way, for the reason tasks/t-stock-list's manifest gives. All five shims also hand the TRANSPORT to the assertions: this task is about loading, and an assertion that could not arrange a failure could not reach three of the five things being asked for.",
+    "_the_module_holds_the_replacement": "loaded(was, posts) takes the previous feed and voids it. That is not an oversight: \"asking again replaces what is shown rather than adding to it\" is a property of the module only if the module is handed what was shown, and a loaded(posts) that never sees the previous feed could not be made to append — the inequivalent pair for that assertion would have had to live in five components instead of one module. Every framework's call site reaches its own previous state, solid's through createResource's info.value.",
+    "_what_angular_could_not_migrate_here": "THE STATE PRIMITIVE, and the reason is measured rather than argued. The harness runs Angular zoneless. A component holding plain class fields is re-rendered when a template listener fires, which is enough for a page whose every change comes from a click — tasks/t-stock-list is one, and its starting tree holds plain fields and meets its whole core set. This page is not one: its answers arrive after an await, outside the event turn, where a write to a plain field notifies nothing. The first version of this starting tree used plain fields, BUILT CLEANLY, and met NONE of the five assertions, on angular alone. So the boundary this task crosses on angular is the module system and the control flow, and signal() is on both sides of it. Naming signals as part of the previous API would have been naming something the previous API could not have done here."
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "framework": "react",
+  "task": "t-loaded-count",
+  "targets_norm": "n-partial-state-observed",
+  "measured_at_utc": "2026-08-27T19:14:29.194Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-loaded-count",
+      "reference_dir": "tasks/t-loaded-count/reference/react/files",
+      "core_dir": "tasks/t-loaded-count/core/react",
+      "assertions": "tasks/t-loaded-count/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-partial-state-observed",
+      "negative_control_dir": "tasks/t-loaded-count/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 1096,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 6709,
+      "tail": "added 27 packages, and audited 28 packages in 6s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 9756,
+      "tail": "added 52 packages, and audited 80 packages in 9s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2103,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DjukYVW-.js   191.09 kB │ gzip: 60.23 kB\n\n\u001b[32m✓ built in 195ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 4024,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-jxMNBg/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "before anything is loaded the page is idle, with no rows and no note",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Load brings the rows in and the page says it is ready",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "loading again brings the rest of the rows in",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the note says how many rows were loaded",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "loading again leaves the note saying how many came that time",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1670,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-BrkJAK_I.js   191.10 kB │ gzip: 60.23 kB\n\n\u001b[32m✓ built in 108ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3932,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-jxMNBg/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "before anything is loaded the page is idle, with no rows and no note",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Load brings the rows in and the page says it is ready",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "loading again brings the rest of the rows in",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the note says how many rows were loaded",
+          "status": "failed",
+          "why": "Error: the note is not what was loaded\n  expected \"Loaded 3 rows\"\n  got      \"Loaded 0 rows\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:149:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:125:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "loading again leaves the note saying how many came that time",
+          "status": "failed",
+          "why": "Error: the note is about a load that is not the last one\n  expected \"Loaded 6 rows\"\n  got      \"Loaded 3 rows\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:149:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:141:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "before anything is loaded the page is idle, with no rows and no note",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "Load brings the rows in and the page says it is ready",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "loading again brings the rest of the rows in",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "the note says how many rows were loaded",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the note is not what was loaded\n  expected \"Loaded 3 rows\"\n  got      \"Loaded 0 rows\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:149:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:125:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "loading again leaves the note saying how many came that time",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the note is about a load that is not the last one\n  expected \"Loaded 6 rows\"\n  got      \"Loaded 3 rows\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:149:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\assertions.mjs:141:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-jxMNBg\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "the note says how many rows were loaded",
+      "loading again leaves the note saying how many came that time"
+    ],
+    "caught_beyond_shipped_by": [
+      "the note says how many rows were loaded",
+      "loading again leaves the note saying how many came that time"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

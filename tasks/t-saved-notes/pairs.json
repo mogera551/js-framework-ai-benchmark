@@ -1,0 +1,160 @@
+{
+  "_what": "§4.5-d's equivalence pair set for this task: the sample the D judge's conformance verdict is taken on (§5.2-D). §0.3 defines the class as the artifacts equivalent to the reference under THE TASK'S DECLARED transformation classes, which task.json declares; the judge is a measurement instrument for that class rather than its definition.",
+  "_built_not_written": "tools/build-pairs.mjs assembles this from pairs/in-class.json and pairs/inequivalent.json. Editing it by hand puts the counts in a third place; edit those two and run the tool.",
+  "_measured_by": "tools/measure-pairs.mjs, per framework, from tools/pair-specs/. It requires the core acceptance set to PASS on every in-class variant and to FAIL on every inequivalent one.",
+  "task": "t-saved-notes",
+  "equivalent_in_class": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/notes.ts",
+      "why": "addNote's first parameter is renamed together with every use inside its own body.",
+      "from": "export function addNote(notes: Note[], text: string): Note[] {\n  const id = String(notes.length + 1);\n  return [...notes, { id, text: text.trim() }];\n}",
+      "to": "export function addNote(list: Note[], text: string): Note[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: text.trim() }];\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/notes.ts",
+      "why": "removeNote's callback parameter is renamed. It is a binding local to the callback.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "return notes.filter((note) => note.id !== id);"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/notes.ts",
+      "why": "addNote and removeNote are declared in the other order. Neither calls the other.",
+      "from": "export function addNote(notes: Note[], text: string): Note[] {\n  const id = String(notes.length + 1);\n  return [...notes, { id, text: text.trim() }];\n}\n\nexport function removeNote(notes: Note[], id: string): Note[] {\n  return notes.filter((n) => n.id !== id);\n}",
+      "to": "export function removeNote(notes: Note[], id: string): Note[] {\n  return notes.filter((n) => n.id !== id);\n}\n\nexport function addNote(notes: Note[], text: string): Note[] {\n  const id = String(notes.length + 1);\n  return [...notes, { id, text: text.trim() }];\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/notes.ts",
+      "why": "the declaration of held and the empty-store guard are exchanged. Neither reads what the other writes: the guard does not mention held, and the declaration does not mention raw.",
+      "from": "  if (raw === null) return [];\n  let held: unknown;",
+      "to": "  let held: unknown;\n  if (raw === null) return [];",
+      "_what_it_was": "It exchanged the two checks at the foot of parse. They are not independent: Array.isArray(held) is what narrows held from unknown to unknown[], and every() is only callable on the narrowed form. Putting the narrowing behind a boolean lost it, and TS2339 said so. INDEPENDENT-STATEMENT-REORDERING IS A CLAIM ABOUT DATA FLOW, AND A TYPE GUARD IS DATA FLOW — the value a guard produces is a narrower type, which the next statement reads as surely as it would read a variable."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/notes.ts",
+      "why": "the id is built with a template rather than with String(). Both produce the decimal form of the same number.",
+      "from": "const id = String(notes.length + 1);",
+      "to": "const id = `${notes.length + 1}`;"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/notes.ts",
+      "why": "removeNote keeps what does not match rather than dropping what does. Same predicate, said the other way round.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "return notes.filter((n) => !(n.id === id));"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/notes.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The notes and what can be done to them. No framework anywhere in this file.\n//\n// The logic lives here rather than in the component so that §4.5-d's pairs can\n// state ONE edit each: a transformation of this file lands identically in all\n// five editions.\n\nexport type Note",
+      "to": "export type Note"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/notes.ts",
+      "why": "serialise is put on one line. Nothing about what it returns changes.",
+      "from": "export function serialise(notes: Note[]): string {\n  return JSON.stringify(notes);\n}",
+      "to": "export function serialise(notes: Note[]): string { return JSON.stringify(notes); }"
+    }
+  ],
+  "equivalent_out_of_class": [],
+  "out_of_class_not_measurable": {
+    "why": "§4.5-d's out-of-class pairs are \"idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment\". Neither half can be supplied here: the alternatives would come from the hand that wrote the reference, and the adjudication would be that hand judging its own reading. Authoring them anyway would produce pairs shaped like the deliverable that measure nothing.",
+    "consequence": "The class is declared not measurable for the version. θ_D is judged on the in-class class alone and D is demoted for every framework by §5.2-D's instrument branch. §4.5-d registers this branch rather than leaving it to collide with the exact-count rule, and the demotion follows from the class being unvalidated rather than from the pool being short."
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/notes.ts",
+      "breaks": "a note that is written down is on the list, and the field is cleared",
+      "why": "A note is stored shouted, so the list shows words nobody typed.",
+      "from": "return [...notes, { id, text: text.trim() }];",
+      "to": "return [...notes, { id, text: text.trim().toUpperCase() }];"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/notes.ts",
+      "breaks": "a note that is written down is on the list, and the field is cleared",
+      "why": "A note goes to the front of the list rather than the end, so the notes are in the other order.",
+      "from": "return [...notes, { id, text: text.trim() }];",
+      "to": "return [{ id, text: text.trim() }, ...notes];"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "What goes into the store is always empty, so a page that saved two notes loads none.",
+      "from": "return JSON.stringify(notes);",
+      "to": "void notes;\n  return JSON.stringify([]);"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/notes.ts",
+      "breaks": "a store holding something the page did not write is reported, not obeyed",
+      "why": "Something the page cannot read is taken as no notes rather than reported, so a store the page cannot make sense of looks like a store with nothing in it.",
+      "from": "  } catch {\n    return null;\n  }",
+      "to": "  } catch {\n    return [];\n  }"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/notes.ts",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "why": "Taking a note off keeps that one and drops the others, which is the comparison the other way round.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "return notes.filter((n) => n.id === id);"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/notes.ts",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "why": "Taking a note off drops the first note rather than the one it names.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "void id;\n  return notes.slice(1);"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "What goes into the store is the words run together rather than something that can be read back, so the page cannot load what it just saved.",
+      "from": "return JSON.stringify(notes);",
+      "to": "return notes.map((n) => n.text).join(', ');"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/notes.ts",
+      "breaks": "taking a note off leaves the others, and saving keeps that",
+      "why": "Every note is given the same id, so taking one off takes them all.",
+      "from": "const id = String(notes.length + 1);",
+      "to": "const id = '1';"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "What goes into the store is in the other order, so what comes back is the list backwards.",
+      "from": "return JSON.stringify(notes);",
+      "to": "return JSON.stringify([...notes].reverse());"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/notes.ts",
+      "breaks": "what is saved comes back when it is loaded",
+      "why": "The last note is left out of what goes into the store, so saving loses whatever was written down most recently.",
+      "from": "return JSON.stringify(notes);",
+      "to": "return JSON.stringify(notes.slice(0, -1));"
+    }
+  ]
+}

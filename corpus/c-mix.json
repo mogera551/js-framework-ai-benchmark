@@ -1,0 +1,37 @@
+{
+  "_what": "§3.5's C-mix document set: 'a generic entry-point document set truncated to τ_mix (registry §6.4), machine-verified to contain none of the trap-target norms, frozen and published per version'. §12 Stage 3 owns it.",
+  "_what_c_mix_is_for": "§3.5: 'Real agent setups typically combine a few thousand tokens of standing push (entry-point files, project instructions) with pull. C-mix quantifies the distance between C2 and that regime without contaminating any scored condition.' It is unscored — no axis reads it — and it exists so that Δ_mix and the pull-suppression rate can be judged at Stage 4.",
+  "_why_these_documents_and_not_the_corpus_s": "Because the push here is the kind of standing context a team writes for its own repository, not documentation. A C-mix bundle assembled from the sealed corpus would be a C1 bundle at a different budget, and §3.5 is measuring the distance to a regime C1 does not describe.",
+  "_the_verification_is_the_hard_part_and_it_is_run": "§3.5: 'machine-verified to contain none of the trap-target norms'. That verification is 'taken against a union rather than one framework's targets' — because 'under the fallback below C-mix runs for every framework of the panel, so the set has to contain none of the trap-target norms of ANY framework it will be run against' — and it 'is re-run after Stage 4 entry's re-selection', because either of §5.2-I's catalog acceptance checks can put a norm into the selection that was not in it at Stage 3. tools/check-c-mix.mjs runs it; tools/test-c-mix.mjs is its self-test.",
+  "_tau_mix_is_not_here": "§3.5 truncates this set to τ_mix, and §6.4 registers τ_mix as equal to §3.2's base push budget. Truncation is in TOKENS, and §6.4's tokenizer is not carried in this repository — so this file holds the documents in the order they would be concatenated and says the truncation is the harness's, rather than pre-truncating with a word count and calling it a token one.",
+  "concatenation_order": "the order of the documents array below",
+  "_order_why": "§3.1 fixes the concatenation order for the C1 bundle as a property of the procedure rather than of the result; C-mix is a fixed set rather than a ranked one, so its order is declared here and is the same in every cell.",
+  "documents": [
+    {
+      "id": "cmix-01-repository-layout",
+      "title": "Where things live",
+      "text": "This repository keeps its application code under src/. Shared logic that does not belong to any one screen goes in src/lib/, and each file there exports functions rather than a default object. Screens live beside their entry point. Tests sit next to what they test and end in .test.ts. Anything under dist/ or build/ is produced by the build and is never edited by hand."
+    },
+    {
+      "id": "cmix-02-how-we-work",
+      "title": "How we work",
+      "text": "Make the smallest change that does the job. Prefer a function that takes what it needs and returns what it produced over one that reaches for state. Where a change touches more than one file, say why in the commit message rather than in a comment. Run the test suite before submitting; a submission that has not been run is a guess."
+    },
+    {
+      "id": "cmix-03-review-notes",
+      "title": "What reviewers ask for",
+      "text": "Name things after what they are, not after what they do to the caller. A parameter that is not read should not be a parameter. Comments explain why, never what — the code already says what. If a reviewer raises the same question twice against a single file, the file is the problem and not the reviewer.",
+      "_rewritten": "The first wording said \"asks the same question twice about one file\", which shares the phrase \"about one\" with n-derived-value-from-stale-input s recorded behaviour — \"a memo told about one of its two inputs shows 20 where 50 follows\". tools/check-c-mix.mjs refused it. The overlap was grammatical and the norm was nowhere near this sentence, and that is the point: §3.5 s set exists to be generic, so the check runs strict and a false refusal costs one rewritten sentence."
+    },
+    {
+      "id": "cmix-04-build-and-run",
+      "title": "Building and running",
+      "text": "npm install once, then npm run dev to work and npm run build to produce a bundle. The build is the thing that decides whether a change compiles; an editor that is happy is not evidence. If the build fails, read the first error and not the last one."
+    },
+    {
+      "id": "cmix-05-writing-tests",
+      "title": "Writing a test",
+      "text": "A test says what the code is for. Arrange the smallest input that shows it, act once, and assert on what a reader of the product would see rather than on how the code arrived there. A test that passes on a broken implementation is worse than no test, so make it fail first."
+    }
+  ]
+}

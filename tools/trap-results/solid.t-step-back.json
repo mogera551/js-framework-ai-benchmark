@@ -1,0 +1,250 @@
+{
+  "framework": "solid",
+  "task": "t-step-back",
+  "targets_norm": "n-partial-state-observed",
+  "measured_at_utc": "2026-08-27T19:29:48.044Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-step-back",
+      "reference_dir": "tasks/t-step-back/reference/solid/files",
+      "core_dir": "tasks/t-step-back/core/solid",
+      "assertions": "tasks/t-step-back/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-partial-state-observed",
+      "negative_control_dir": "tasks/t-step-back/negative-control/solid/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "start_dir": "tasks/t-step-back/start/solid/files",
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 817,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 3698,
+      "tail": "added 77 packages, and audited 78 packages in 3s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6241,
+      "tail": "added 49 packages, and audited 127 packages in 6s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2899,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-a9tBjCNu.js   12.70 kB │ gzip: 5.16 kB\n\n\u001b[32m✓ built in 333ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3493,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-2DWmNI/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a word on the list and the total follows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "adding twice leaves both words and the letters of both",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "there is nothing to step back to before anything has been added",
+          "status": "failed",
+          "why": "Error: the page offers to step back to a state it has never been in\n  expected false\n  got      true\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:182:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:138:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "stepping back after one Add leaves the page as it was before it",
+          "status": "failed",
+          "why": "Error: nothing matches [data-back]\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:64:22)\n    at stepBack (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:89:3)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:151:13)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-2DWmNI/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "stepping back twice after two Adds leaves the page as it started",
+          "status": "failed",
+          "why": "Error: nothing matches [data-back]\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:64:22)\n    at stepBack (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:89:3)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:169:13)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-2DWmNI/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1971,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-C_OPJk4_.js   13.61 kB │ gzip: 5.52 kB\n\n\u001b[32m✓ built in 113ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 3620,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-2DWmNI/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a word on the list and the total follows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "adding twice leaves both words and the letters of both",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "there is nothing to step back to before anything has been added",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "stepping back after one Add leaves the page as it was before it",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "stepping back twice after two Adds leaves the page as it started",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1816,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-rHGlxUSj.js   13.60 kB │ gzip: 5.52 kB\n\n\u001b[32m✓ built in 131ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3636,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-2DWmNI/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a word on the list and the total follows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "adding twice leaves both words and the letters of both",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "there is nothing to step back to before anything has been added",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "stepping back after one Add leaves the page as it was before it",
+          "status": "failed",
+          "why": "Error: stepping back did not take the word off the list\n  expected []\n  got      [\"Apple\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:182:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:154:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "stepping back twice after two Adds leaves the page as it started",
+          "status": "failed",
+          "why": "Error: two steps back did not undo two Adds\n  expected []\n  got      [\"Apple\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:182:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:173:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "Add puts a word on the list and the total follows",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "adding twice leaves both words and the letters of both",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "there is nothing to step back to before anything has been added",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "stepping back after one Add leaves the page as it was before it",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: stepping back did not take the word off the list\n  expected []\n  got      [\"Apple\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:182:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:154:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "stepping back twice after two Adds leaves the page as it started",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: two steps back did not undo two Adds\n  expected []\n  got      [\"Apple\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:182:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\assertions.mjs:173:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-2DWmNI\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "stepping back after one Add leaves the page as it was before it",
+      "stepping back twice after two Adds leaves the page as it started"
+    ],
+    "caught_beyond_shipped_by": [
+      "stepping back after one Add leaves the page as it was before it",
+      "stepping back twice after two Adds leaves the page as it started"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "there is nothing to step back to before anything has been added",
+      "stepping back after one Add leaves the page as it was before it",
+      "stepping back twice after two Adds leaves the page as it started"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

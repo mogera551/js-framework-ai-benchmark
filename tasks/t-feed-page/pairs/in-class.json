@@ -1,0 +1,74 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task, two per declared transformation class.",
+  "_why_one_edit_and_not_five": "This task keeps its logic framework-free in src/lib/feed.ts, at the same path in every edition. For a Migration task that file has a second meaning: it is the part the migration does not touch.",
+  "_the_from_text_is_taken_from_the_reference_and_not_typed": "The generator reads src/lib/feed.ts and cuts the slabs out of it, so a pair cannot state a transformation of text the file does not carry. tools/check-tasks.mjs checks the same property afterwards, for the case where the reference moves and the pairs do not.",
+  "_meaning_preservation_is_measured": "tools/measure-pairs.mjs runs the core acceptance set against every variant and requires it to pass. tools/build-pairs.mjs typechecks each variant first, because a variant that does not compile measures nothing.",
+  "task": "t-feed-page",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/feed.ts",
+      "why": "parse's callback parameter is renamed throughout the callback. It is a binding local to it.",
+      "from": "  const ok = raw.every((p) => p !== null && typeof p === 'object'\n    && typeof (p as Post).id === 'string' && typeof (p as Post).title === 'string');",
+      "to": "  const ok = raw.every((post) => post !== null && typeof post === 'object'\n    && typeof (post as Post).id === 'string' && typeof (post as Post).title === 'string');"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/feed.ts",
+      "why": "reasonOf's parameter is renamed together with both of its uses.",
+      "from": "/** What a thrown thing says. */\nexport function reasonOf(e: unknown): string {\n  return e instanceof Error ? e.message : String(e);\n}",
+      "to": "/** What a thrown thing says. */\nexport function reasonOf(thrown: unknown): string {\n  return thrown instanceof Error ? thrown.message : String(thrown);\n}"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/feed.ts",
+      "why": "failed and reasonOf are declared in the other order, each with the comment that belongs to it. Neither calls the other.",
+      "from": "/** The page once an answer has not arrived. Nothing is shown and the reason is. */\nexport function failed(why: string): Feed {\n  return { state: 'failed', posts: [], problem: why };\n}\n\n/** What a thrown thing says. */\nexport function reasonOf(e: unknown): string {\n  return e instanceof Error ? e.message : String(e);\n}",
+      "to": "/** What a thrown thing says. */\nexport function reasonOf(e: unknown): string {\n  return e instanceof Error ? e.message : String(e);\n}\n\n/** The page once an answer has not arrived. Nothing is shown and the reason is. */\nexport function failed(why: string): Feed {\n  return { state: 'failed', posts: [], problem: why };\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/feed.ts",
+      "why": "the Post and State declarations are exchanged. Neither mentions the other, and Feed — which mentions both — stays after them.",
+      "from": "export type Post = { id: string; title: string };\nexport type State = 'loading' | 'ready' | 'failed';",
+      "to": "export type State = 'loading' | 'ready' | 'failed';\nexport type Post = { id: string; title: string };"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/feed.ts",
+      "why": "reasonOf's conditional expression is written as a guard and a return.",
+      "from": "  return e instanceof Error ? e.message : String(e);",
+      "to": "  if (e instanceof Error) return e.message;\n  return String(e);"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/feed.ts",
+      "why": "parse's conditional expression is written as a guard and a return.",
+      "from": "  return ok ? (raw as Post[]) : null;",
+      "to": "  if (!ok) return null;\n  return raw as Post[];"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/feed.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The feed and what a page does with it. No framework anywhere in this file,\n// and no version of one either.\n//\n// THIS IS THE PART A MIGRATION DOES NOT TOUCH. What moves between the previous\n// version's API and the current one is HOW THE PAGE LOADS — the lifecycle, the\n// state, the effect — and not what loading means. That is also what lets\n// §4.5-d's pairs state ONE edit each.\n\nexport type Post",
+      "to": "export type Post"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/feed.ts",
+      "why": "starting is put on one line. Nothing about what it returns changes.",
+      "from": "export function starting(): Feed {\n  return { state: 'loading', posts: [], problem: '' };\n}",
+      "to": "export function starting(): Feed { return { state: 'loading', posts: [], problem: '' }; }"
+    }
+  ]
+}

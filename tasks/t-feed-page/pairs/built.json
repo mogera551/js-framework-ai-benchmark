@@ -1,0 +1,130 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-feed-page",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "src/lib/feed.ts",
+      "why": "parse's callback parameter is renamed throughout the callback. It is a binding local to it."
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "src/lib/feed.ts",
+      "why": "reasonOf's parameter is renamed together with both of its uses."
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/feed.ts",
+      "why": "failed and reasonOf are declared in the other order, each with the comment that belongs to it. Neither calls the other."
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/feed.ts",
+      "why": "the Post and State declarations are exchanged. Neither mentions the other, and Feed — which mentions both — stays after them."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/feed.ts",
+      "why": "reasonOf's conditional expression is written as a guard and a return."
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/feed.ts",
+      "why": "parse's conditional expression is written as a guard and a return."
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/feed.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files."
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/feed.ts",
+      "why": "starting is put on one line. Nothing about what it returns changes."
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+      "where": "src/lib/feed.ts",
+      "why": "A page that is waiting calls itself ready, so a reader cannot tell waiting from finished."
+    },
+    {
+      "id": "ne-11",
+      "breaks": "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+      "where": "src/lib/feed.ts",
+      "why": "The page empties itself the moment a refresh starts, so it flickers through blank every time it reloads — and a load that appends becomes indistinguishable from one that replaces, which is how this task first measured wrong."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "what comes back is on the page in the order it came, and the page says it is ready",
+      "where": "src/lib/feed.ts",
+      "why": "What came back is shown backwards, so the newest post is read last."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "what comes back is on the page in the order it came, and the page says it is ready",
+      "where": "src/lib/feed.ts",
+      "why": "The page goes on saying it is loading after the answer has arrived, which is the failure a reader cannot tell from a slow network."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "a failure is reported, and the page is not left saying it is loading",
+      "where": "src/lib/feed.ts",
+      "why": "A failure leaves the page calling itself ready, so nothing coming back looks the same as nothing being there."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "a failure is reported, and the page is not left saying it is loading",
+      "where": "src/lib/feed.ts",
+      "why": "The reason is thrown away, so the page reports that something went wrong and not what."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "a failure is reported, and the page is not left saying it is loading",
+      "where": "src/lib/feed.ts",
+      "why": "A failure leaves the page saying it is loading — the one state a page must not be left in, because it is the state a reader waits in."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "asking again after a failure loads, and the failure is no longer reported",
+      "where": "src/lib/feed.ts",
+      "why": "A load that worked leaves the last problem standing, so a page that has recovered goes on saying it has not."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "asking again replaces what is shown rather than adding to it",
+      "where": "src/lib/feed.ts",
+      "why": "Reading the previous feed is what makes a load an ADDITION rather than a replacement, so asking twice shows everything twice."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "what comes back is on the page in the order it came, and the page says it is ready",
+      "where": "src/lib/feed.ts",
+      "why": "A post is only a post if its id is a number, which no post is, so every answer is reported as one the page could not read."
+    }
+  ],
+  "variants": 90
+}

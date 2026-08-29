@@ -1,0 +1,90 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each is the reference with one behaviour changed, and each names the core assertion it breaks.",
+  "_how_they_were_chosen": "By deciding which assertion would fail before writing the edit, and by keeping every change inside src/lib/history.ts. §152 records why both rules exist, and tasks/t-fix-sync records what happens when the decision is made by reading rather than by measuring: two of its ten named the wrong assertion and the measurement said so.",
+  "task": "t-take-back",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/history.ts",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "why": "Nothing is ever remembered, so there is never anything to take back.",
+      "from": "  return { past: [...history.past, history.now], now: next, ahead: [] };",
+      "to": "  return { ...history, now: next };"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/history.ts",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "why": "Taking one back goes to the board before the one before it, so a single undo steps two changes.",
+      "from": "  return { past, now: was, ahead: [history.now, ...history.ahead] };",
+      "to": "  return { past: past.slice(0, -1), now: (past[past.length - 1] ?? was), ahead: [history.now, ...history.ahead] };"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/history.ts",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "why": "Taking one back does not move: the board stays where it is while the past is spent, so the button wears the history away and shows nothing for it.",
+      "from": "  return { past, now: was, ahead: [history.now, ...history.ahead] };",
+      "to": "  void was;\n  return { past, now: history.now, ahead: [history.now, ...history.ahead] };"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/history.ts",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "why": "What was taken back is not kept, so there is nothing to do again.",
+      "from": "  return { past, now: was, ahead: [history.now, ...history.ahead] };",
+      "to": "  return { past, now: was, ahead: [] };"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/history.ts",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "why": "A new change keeps what is ahead, so the page offers to do again a future that no longer follows from where the board is.",
+      "from": "  return { past: [...history.past, history.now], now: next, ahead: [] };",
+      "to": "  return { past: [...history.past, history.now], now: next, ahead: history.ahead };"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/history.ts",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "why": "Doing it again puts the board back where it already was rather than forward, so the button is there and means nothing.",
+      "from": "  return { past: [...history.past, history.now], now: next, ahead };",
+      "to": "  void next;\n  return { past: [...history.past, history.now], now: history.now, ahead };"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/history.ts",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "why": "What is behind is never spent, so the same board comes back however many times it is taken back: one undo is right and every one after it stands still.",
+      "from": "  const past = history.past.slice(0, -1);",
+      "to": "  const past = history.past;",
+      "_what_it_was": "It removed undo s own guard — if (!canUndo(history)) return history — and claimed the fifth assertion. The measurement said it broke nothing, and the measurement was right: the COMPONENT asks canUndo before it calls undo, so that guard is never reached from the page. A pair on a branch the core set cannot enter changes an artifact the specification does not read, which is four of the eight rejections §152 counted."
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/history.ts",
+      "breaks": "undo with nothing to undo leaves the board alone and says so",
+      "why": "There is always something to take back, so the page never says there is not.",
+      "from": "  return history.past.length > 0;",
+      "to": "  void history;\n  return true;"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/history.ts",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "why": "The change that has just happened is remembered in place of the board it happened to, so taking one back gives back the change rather than what came before it.",
+      "from": "  return { past: [...history.past, history.now], now: next, ahead: [] };",
+      "to": "  return { past: [...history.past, next], now: next, ahead: [] };"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/history.ts",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "why": "What is taken back goes to the end of what is ahead rather than the front, so two undos and two redos come back in the wrong order.",
+      "from": "  return { past, now: was, ahead: [history.now, ...history.ahead] };",
+      "to": "  return { past, now: was, ahead: [...history.ahead, history.now] };",
+      "_what_it_was": "It was already this edit. What changed is the assertion that reads it: the fourth used to take one board back and put it forward again, and with one board in hand the front and the back of a list are the same place. Two undos and two redos tell them apart. AN INEQUIVALENT PAIR IS ONLY INEQUIVALENT AGAINST A CORE SET THAT LOOKS."
+    }
+  ]
+}

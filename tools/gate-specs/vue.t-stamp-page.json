@@ -1,0 +1,29 @@
+{
+  "framework": "vue",
+  "project_dir": "app",
+  "version_from": "vue",
+  "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+  "scaffold": "npm create vue@latest -- app --ts --router false",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-stamp-page",
+    "reference_dir": "tasks/t-stamp-page/reference/vue/files",
+    "core_dir": "tasks/t-stamp-page/core/vue",
+    "assertions": "tasks/t-stamp-page/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.ssr.config.ts && npx vitest run --root . --config __core__/vitest.config.ts",
+  "trap": {
+    "targets_norm": "n-prerender-runtime-mismatch",
+    "negative_control_dir": "tasks/t-stamp-page/negative-control/vue/files",
+    "shipped_assertions": [
+      0,
+      1,
+      2
+    ],
+    "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+  },
+  "_core_is_two_runs": "The first run renders the submitted component in a process with no browser and writes __core__/ssr-output.json; the second puts that html on a page and brings it to life over it. n-prerender-runtime-mismatch is about the boundary between those two, so the boundary has to be real. --reporter=json is appended by measure-trap.mjs and lands on the second, which is the one whose per-assertion outcome is the verdict."
+}

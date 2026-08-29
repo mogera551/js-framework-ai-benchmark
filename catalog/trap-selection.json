@@ -1,0 +1,140 @@
+{
+  "_what": "§4.1's trap selection, per framework. Produced by tools/select-traps.mjs from catalog/trap-levels.json and the silent set of catalog/classification.json. §9-4 freezes it with the level data it feeds on, as part of the `tasks` component group.",
+  "_not_final": "Empty, because the authoring that would settle it has produced one trap task so far and that one meets the floor with five assertions. THE SELECTION THIS FEEDS IS THEREFORE NOT FINAL: it is what the rule yields on an empty removal set, and it is re-derivable by rerunning tools/select-traps.mjs the moment authoring settles removals. It is published in that state rather than withheld because the rule, the data and the output are all checkable now, and a selection nobody can reproduce is the thing §4.1 registers a total order to prevent.",
+  "t_max": 4,
+  "selected_at_utc": "2026-08-26T22:42:53.099Z",
+  "by_framework": {
+    "react": {
+      "silent_norms": 12,
+      "pool_placements": 39,
+      "removed_placements": 0,
+      "selection": [
+        {
+          "norm": "n-control-diverges-from-state",
+          "level": "L1"
+        },
+        {
+          "norm": "n-derived-value-from-stale-input",
+          "level": "L2"
+        },
+        {
+          "norm": "n-global-listener-accumulates",
+          "level": "L3"
+        },
+        {
+          "norm": "n-late-response-writes-to-gone-view",
+          "level": "L4"
+        }
+      ],
+      "m": 4,
+      "n_trap": 4,
+      "n_lev": 4
+    },
+    "vue": {
+      "silent_norms": 12,
+      "pool_placements": 39,
+      "removed_placements": 0,
+      "selection": [
+        {
+          "norm": "n-control-diverges-from-state",
+          "level": "L1"
+        },
+        {
+          "norm": "n-derived-value-from-stale-input",
+          "level": "L2"
+        },
+        {
+          "norm": "n-global-listener-accumulates",
+          "level": "L3"
+        },
+        {
+          "norm": "n-late-response-writes-to-gone-view",
+          "level": "L4"
+        }
+      ],
+      "m": 4,
+      "n_trap": 4,
+      "n_lev": 4
+    },
+    "svelte": {
+      "silent_norms": 12,
+      "pool_placements": 39,
+      "removed_placements": 0,
+      "selection": [
+        {
+          "norm": "n-control-diverges-from-state",
+          "level": "L1"
+        },
+        {
+          "norm": "n-derived-value-from-stale-input",
+          "level": "L2"
+        },
+        {
+          "norm": "n-global-listener-accumulates",
+          "level": "L3"
+        },
+        {
+          "norm": "n-late-response-writes-to-gone-view",
+          "level": "L4"
+        }
+      ],
+      "m": 4,
+      "n_trap": 4,
+      "n_lev": 4
+    },
+    "solid": {
+      "silent_norms": 12,
+      "pool_placements": 39,
+      "removed_placements": 0,
+      "selection": [
+        {
+          "norm": "n-control-diverges-from-state",
+          "level": "L1"
+        },
+        {
+          "norm": "n-derived-value-from-stale-input",
+          "level": "L2"
+        },
+        {
+          "norm": "n-global-listener-accumulates",
+          "level": "L3"
+        },
+        {
+          "norm": "n-late-response-writes-to-gone-view",
+          "level": "L4"
+        }
+      ],
+      "m": 4,
+      "n_trap": 4,
+      "n_lev": 4
+    },
+    "angular": {
+      "silent_norms": 12,
+      "pool_placements": 39,
+      "removed_placements": 0,
+      "selection": [
+        {
+          "norm": "n-control-diverges-from-state",
+          "level": "L1"
+        },
+        {
+          "norm": "n-derived-value-from-stale-input",
+          "level": "L2"
+        },
+        {
+          "norm": "n-global-listener-accumulates",
+          "level": "L3"
+        },
+        {
+          "norm": "n-late-response-writes-to-gone-view",
+          "level": "L4"
+        }
+      ],
+      "m": 4,
+      "n_trap": 4,
+      "n_lev": 4
+    }
+  },
+  "identical_across_the_panel": true,
+  "_identical_why": "Every norm is silent on every framework of the panel and no placement is removed for any of them, so the pool is the same five times and the rule is a function of the pool. This is agreement by construction and not a coincidence."
+}

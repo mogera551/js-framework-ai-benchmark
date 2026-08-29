@@ -1,0 +1,58 @@
+{
+  "_what": "§4.5-e's structured answer schema for one variant of this task, and the fixed vocabulary that goes with it. schema/aoi-trace-0.6.schema.json shapes the object generally and says the vocabulary is per-task and fixed with the task specifications at Stage 2; §9-4 freezes it at VARIANT grain, which is finer again.",
+  "_three_parts": "§4.5-e: three separately checkable parts - a fixed-vocabulary classification, the set of impacted files, and the set of impacted symbols. Each is one independently failable core assertion.",
+  "impact_scope_rule": "files: every file under src/lib/ that defines a function which runs as part of the behaviour. symbols: the name of each such function.",
+  "_confusability_roles": [
+    "the reading that follows from composing the two modules",
+    "the near-miss that follows from reading only the one the prompt names",
+    "a side effect on the filter that neither module has",
+    "a wholesale change to the view that neither module has",
+    "a failure the code cannot produce"
+  ],
+  "_why_the_roles_are_written_down": "§4.5-e requires the two vocabularies to have equal cardinality AND equal confusability structure. Equal cardinality is countable; equal structure is a claim, so the claim is written as the roles each label plays, in the same order in both vocabularies, for a reader to hold against.",
+  "variant": "v1",
+  "side": "public",
+  "_publication": "§9-4: the public variant's schema and key are published with the version (§2.4).",
+  "question_id": "clear-completed-while-filtered-to-active",
+  "question": "The filter is set to active. The reader presses Clear completed. What happens to the list they see?",
+  "classification_vocabulary": [
+    "nothing_visible_changes",
+    "rows_disappear_from_the_visible_list",
+    "the_filter_returns_to_all",
+    "every_row_disappears",
+    "an_error_is_raised"
+  ],
+  "answer_shape": {
+    "type": "object",
+    "required": [
+      "classification",
+      "files",
+      "symbols"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "classification": {
+        "type": "string",
+        "enum": [
+          "nothing_visible_changes",
+          "rows_disappear_from_the_visible_list",
+          "the_filter_returns_to_all",
+          "every_row_disappears",
+          "an_error_is_raised"
+        ]
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "symbols": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

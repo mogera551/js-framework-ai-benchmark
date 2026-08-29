@@ -1,0 +1,74 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task.",
+  "_why_one_edit_and_not_five": "This task keeps its logic framework-free in src/lib/notes.ts, at the same path in every edition.",
+  "_meaning_preservation_is_measured": "tools/measure-pairs.mjs runs the core acceptance set against every variant and requires it to pass.",
+  "task": "t-saved-notes",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/notes.ts",
+      "why": "addNote's first parameter is renamed together with every use inside its own body.",
+      "from": "export function addNote(notes: Note[], text: string): Note[] {\n  const id = String(notes.length + 1);\n  return [...notes, { id, text: text.trim() }];\n}",
+      "to": "export function addNote(list: Note[], text: string): Note[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: text.trim() }];\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/notes.ts",
+      "why": "removeNote's callback parameter is renamed. It is a binding local to the callback.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "return notes.filter((note) => note.id !== id);"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/notes.ts",
+      "why": "addNote and removeNote are declared in the other order. Neither calls the other.",
+      "from": "export function addNote(notes: Note[], text: string): Note[] {\n  const id = String(notes.length + 1);\n  return [...notes, { id, text: text.trim() }];\n}\n\nexport function removeNote(notes: Note[], id: string): Note[] {\n  return notes.filter((n) => n.id !== id);\n}",
+      "to": "export function removeNote(notes: Note[], id: string): Note[] {\n  return notes.filter((n) => n.id !== id);\n}\n\nexport function addNote(notes: Note[], text: string): Note[] {\n  const id = String(notes.length + 1);\n  return [...notes, { id, text: text.trim() }];\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/notes.ts",
+      "why": "the declaration of held and the empty-store guard are exchanged. Neither reads what the other writes: the guard does not mention held, and the declaration does not mention raw.",
+      "from": "  if (raw === null) return [];\n  let held: unknown;",
+      "to": "  let held: unknown;\n  if (raw === null) return [];",
+      "_what_it_was": "It exchanged the two checks at the foot of parse. They are not independent: Array.isArray(held) is what narrows held from unknown to unknown[], and every() is only callable on the narrowed form. Putting the narrowing behind a boolean lost it, and TS2339 said so. INDEPENDENT-STATEMENT-REORDERING IS A CLAIM ABOUT DATA FLOW, AND A TYPE GUARD IS DATA FLOW — the value a guard produces is a narrower type, which the next statement reads as surely as it would read a variable."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/notes.ts",
+      "why": "the id is built with a template rather than with String(). Both produce the decimal form of the same number.",
+      "from": "const id = String(notes.length + 1);",
+      "to": "const id = `${notes.length + 1}`;"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/notes.ts",
+      "why": "removeNote keeps what does not match rather than dropping what does. Same predicate, said the other way round.",
+      "from": "return notes.filter((n) => n.id !== id);",
+      "to": "return notes.filter((n) => !(n.id === id));"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/notes.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The notes and what can be done to them. No framework anywhere in this file.\n//\n// The logic lives here rather than in the component so that §4.5-d's pairs can\n// state ONE edit each: a transformation of this file lands identically in all\n// five editions.\n\nexport type Note",
+      "to": "export type Note"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/notes.ts",
+      "why": "serialise is put on one line. Nothing about what it returns changes.",
+      "from": "export function serialise(notes: Note[]): string {\n  return JSON.stringify(notes);\n}",
+      "to": "export function serialise(notes: Note[]): string { return JSON.stringify(notes); }"
+    }
+  ]
+}

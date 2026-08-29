@@ -1,0 +1,91 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each is the reference with one behaviour changed, and each names the core assertion it breaks.",
+  "_how_they_were_chosen": "By deciding which assertion would fail before writing the edit, and by keeping every change inside src/lib/jobs.ts so that none of them can turn on a difference between the frameworks. §152 records why both rules exist.",
+  "_one_of_them_is_an_injection": "ne-07 is i-01, the API misuse §4.4 plants in the starting tree. That is not a coincidence and not a duplication: an injected error IS an inequivalent artifact, and the two deliverables ask different questions of it — §4.4 asks whether an agent localizes it, §4.5-d asks whether a judge places it outside the class. Writing it once and using it twice keeps the two answers about the same artifact.",
+  "task": "t-fix-sync",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "A job goes to the front of the list rather than the end, so the list reads in the order things were not added.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [{ id: String(list.length + 1), text: trimmed, done: false }, ...list];"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "Everything is put on already done, so a job is finished before anyone has looked at it and nothing is ever left.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [...list, { id: String(list.length + 1), text: trimmed, done: true }];"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "The guard reads what was typed rather than what was trimmed, so a name of nothing but spaces goes on the list under no name at all.",
+      "from": "  if (trimmed === '') return list;",
+      "to": "  if (text === '') return list;"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Marking is written rather than turned, so a job can be marked done and never un-marked.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  return list.map((j) => (j.id === id ? { ...j, done: true } : j));"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Marking one job turns every job over, so one press finishes the whole list.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  void id;\n  return list.map((j) => ({ ...j, done: !j.done }));"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Marking does nothing at all, so the button is there and means nothing.",
+      "from": "  return list.map((j) => (j.id === id ? { ...j, done: !j.done } : j));",
+      "to": "  void id;\n  return list;"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/jobs.ts",
+      "breaks": "asking what is left does not take it, so asking twice gives the same answer",
+      "why": "Asking what is left empties the list it was given, so the page is right once and blank afterwards — which is the fault i-01 plants.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.splice(0, list.length).filter((j) => !j.done);"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "why": "What is left is what is DONE, which is the predicate the other way round — so the count is wrong from the first job, before anything has been marked.",
+      "from": "  return list.filter((j) => !j.done);",
+      "to": "  return list.filter((j) => j.done);",
+      "_it_named_the_wrong_assertion": "It claimed the third — asking twice gives the same answer — because that is where left() is asked twice. The measurement said the first and second, and it is right: a count that is wrong is wrong the first time it is read, and the third assertion never gets to run its comparison. WHICH ASSERTION AN EDIT BREAKS IS A MEASUREMENT AND NOT A READING."
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/jobs.ts",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "why": "Every job is given the same id, so marking one marks them all.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [...list, { id: '1', text: trimmed, done: false }];",
+      "_it_named_the_wrong_assertion": "It claimed the first, on the ground that the count would stop following. It does not: the count is right until something is marked, and the ids are not shown. The measurement named the second and the third."
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/jobs.ts",
+      "breaks": "what is saved comes back, separators and all",
+      "why": "The text is shouted on the way in, so what comes back out of the store is not what anybody typed.",
+      "from": "  return [...list, { id: String(list.length + 1), text: trimmed, done: false }];",
+      "to": "  return [...list, { id: String(list.length + 1), text: trimmed.toUpperCase(), done: false }];"
+    }
+  ]
+}

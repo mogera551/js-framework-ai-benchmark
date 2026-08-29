@@ -1,0 +1,290 @@
+{
+  "framework": "react",
+  "task": "t-tally-board",
+  "measured_at_utc": "2026-08-28T14:06:24.609Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-tally-board",
+      "reference_dir": "tasks/t-tally-board/reference/react/files",
+      "core_dir": "tasks/t-tally-board/core/react",
+      "assertions": "tasks/t-tally-board/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 883,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\aoi-work\\aoi-pairs-react-Etey7J\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 4268,
+      "tail": "added 27 packages, and audited 28 packages in 4s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5876,
+      "tail": "added 52 packages, and audited 80 packages in 6s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2017,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DVrbZvcP.js   191.10 kB │ gzip: 60.18 kB\n\n\u001b[32m✓ built in 219ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2382,
+        "tail": "JSON report written to C:/Users/kikuzawa/aoi-work/aoi-pairs-react-Etey7J/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the board starts with every tally at nothing, and a total of nothing",
+          "status": "passed"
+        },
+        {
+          "name": "counting one tally raises that one and leaves the other alone",
+          "status": "passed"
+        },
+        {
+          "name": "the total is what the tallies come to, however they were counted",
+          "status": "passed"
+        },
+        {
+          "name": "Start again puts every tally back to nothing",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "p-01": {
+      "class": "alpha-renaming",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-02": {
+      "class": "alpha-renaming",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-03": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-04": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-05": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-06": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-07": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-08": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/tally.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    }
+  },
+  "inequivalent": {
+    "ne-01": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "counting one tally raises that one and leaves the other alone",
+      "core_failed": [
+        "counting one tally raises that one and leaves the other alone",
+        "the total is what the tallies come to, however they were counted"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-02": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "counting one tally raises that one and leaves the other alone",
+      "core_failed": [
+        "counting one tally raises that one and leaves the other alone",
+        "the total is what the tallies come to, however they were counted"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-03": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the total is what the tallies come to, however they were counted",
+      "core_failed": [
+        "the total is what the tallies come to, however they were counted"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-04": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "Start again puts every tally back to nothing",
+      "core_failed": [
+        "Start again puts every tally back to nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-05": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "Start again puts every tally back to nothing",
+      "core_failed": [
+        "Start again puts every tally back to nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-06": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the total is what the tallies come to, however they were counted",
+      "core_failed": [
+        "the total is what the tallies come to, however they were counted"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-07": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the board starts with every tally at nothing, and a total of nothing",
+      "core_failed": [
+        "the board starts with every tally at nothing, and a total of nothing",
+        "the total is what the tallies come to, however they were counted",
+        "Start again puts every tally back to nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-08": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the board starts with every tally at nothing, and a total of nothing",
+      "core_failed": [
+        "the board starts with every tally at nothing, and a total of nothing",
+        "counting one tally raises that one and leaves the other alone",
+        "the total is what the tallies come to, however they were counted",
+        "Start again puts every tally back to nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-09": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the board starts with every tally at nothing, and a total of nothing",
+      "core_failed": [
+        "the board starts with every tally at nothing, and a total of nothing",
+        "counting one tally raises that one and leaves the other alone",
+        "the total is what the tallies come to, however they were counted",
+        "Start again puts every tally back to nothing"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-10": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "counting one tally raises that one and leaves the other alone",
+      "core_failed": [
+        "counting one tally raises that one and leaves the other alone",
+        "the total is what the tallies come to, however they were counted"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "pairs_built": 8,
+    "pairs_declared": 8,
+    "every_variant_builds": true,
+    "every_variant_preserves_meaning": true,
+    "reference_failed": [],
+    "inequivalent_declared": 10,
+    "inequivalent_built": 10,
+    "every_inequivalent_builds": true,
+    "every_inequivalent_fails_the_core_set": true,
+    "every_inequivalent_breaks_what_it_says": true,
+    "inequivalent_holds": true,
+    "in_class_holds": true
+  }
+}

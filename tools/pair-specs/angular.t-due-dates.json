@@ -1,0 +1,19 @@
+{
+  "framework": "angular",
+  "project_dir": "app",
+  "version_from": "@angular/core",
+  "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+  "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-due-dates",
+    "reference_dir": "tasks/t-due-dates/reference/angular/files",
+    "core_dir": "tasks/t-due-dates/core/angular",
+    "assertions": "tasks/t-due-dates/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+    "start_dir": "tasks/t-due-dates/start/angular/files"
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+}

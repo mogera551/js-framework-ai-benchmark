@@ -1,0 +1,293 @@
+{
+  "framework": "svelte",
+  "task": "t-saved-notes",
+  "measured_at_utc": "2026-08-28T15:15:20.704Z",
+  "spec": {
+    "framework": "svelte",
+    "project_dir": "app",
+    "version_from": "svelte",
+    "getting_started": "the sv CLI, the path svelte.dev documents",
+    "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-saved-notes",
+      "reference_dir": "tasks/t-saved-notes/reference/svelte/files",
+      "core_dir": "tasks/t-saved-notes/core/svelte",
+      "assertions": "tasks/t-saved-notes/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+      "status": 0,
+      "ms": 1425,
+      "tail": "HINT: Run \"sv --help\" to get the full list of commands, add-ons, and examples to one-shot and skip interactive prompts.\n┌  Welcome to the Svelte CLI! (v0.17.0)\n│\n◆  Project created\n│\n│  To skip prompts next time, run:\n●  npx sv@0.17.0 create --template minimal --types ts --no-install app\n│\n◇  What's next? ───────────────────────────────╮\n│                                              │\n│  📁 Project steps                            │\n│                                              │\n│    1: cd app                                 │\n│    2: npm i                                  │\n│    3: npm run dev -- --open                  │\n│                                              │\n│  To close the dev server, hit Ctrl-C         │\n│                                              │\n│  Stuck? Visit us at https://svelte.dev/chat  │\n│                                              │\n├──────────────────────────────────────────────╯\n│\n└  You're all set!"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 6208,
+      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 58 packages, and audited 59 packages in 6s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6530,
+      "tail": "added 49 packages, and audited 108 packages in 6s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\n5 vulnerabilities (3 low, 2 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 4360,
+      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.DE5dRdO3.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.BwX4spuo.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.Dfp_vIRr.js       1.59 kB │ gzip:  0.87 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.C2OdEOz5.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.CcVgfYTX.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/hhDDXyum.js       26.64 kB │ gzip: 10.30 kB\n.svelte-kit/output/client/_app/immutable/chunks/CJhw1H-x.js       41.95 kB │ gzip: 16.11 kB\n\n\u001b[32m✓ built in 148ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        0.99 kB │ gzip:  0.49 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 2.32s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 4842,
+        "tail": "0:15:40 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork2/aoi-pairs-svelte-jqKDXv/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork2/aoi-pairs-svelte-jqKDXv/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the page starts with no notes and nothing to report",
+          "status": "passed"
+        },
+        {
+          "name": "a note that is written down is on the list, and the field is cleared",
+          "status": "passed"
+        },
+        {
+          "name": "what is saved comes back when it is loaded",
+          "status": "passed"
+        },
+        {
+          "name": "a store holding something the page did not write is reported, not obeyed",
+          "status": "passed"
+        },
+        {
+          "name": "taking a note off leaves the others, and saving keeps that",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "p-01": {
+      "class": "alpha-renaming",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-02": {
+      "class": "alpha-renaming",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-03": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-04": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-05": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-06": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-07": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-08": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/notes.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    }
+  },
+  "inequivalent": {
+    "ne-01": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a note that is written down is on the list, and the field is cleared",
+      "core_failed": [
+        "a note that is written down is on the list, and the field is cleared",
+        "what is saved comes back when it is loaded",
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-02": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a note that is written down is on the list, and the field is cleared",
+      "core_failed": [
+        "a note that is written down is on the list, and the field is cleared",
+        "what is saved comes back when it is loaded",
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-03": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "what is saved comes back when it is loaded",
+      "core_failed": [
+        "what is saved comes back when it is loaded",
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-04": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a store holding something the page did not write is reported, not obeyed",
+      "core_failed": [
+        "a store holding something the page did not write is reported, not obeyed"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-05": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "taking a note off leaves the others, and saving keeps that",
+      "core_failed": [
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-06": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "taking a note off leaves the others, and saving keeps that",
+      "core_failed": [
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-07": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "what is saved comes back when it is loaded",
+      "core_failed": [
+        "what is saved comes back when it is loaded",
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-08": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "taking a note off leaves the others, and saving keeps that",
+      "core_failed": [
+        "a note that is written down is on the list, and the field is cleared",
+        "what is saved comes back when it is loaded",
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-09": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "what is saved comes back when it is loaded",
+      "core_failed": [
+        "what is saved comes back when it is loaded",
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-10": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "what is saved comes back when it is loaded",
+      "core_failed": [
+        "what is saved comes back when it is loaded",
+        "taking a note off leaves the others, and saving keeps that"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "pairs_built": 8,
+    "pairs_declared": 8,
+    "every_variant_builds": true,
+    "every_variant_preserves_meaning": true,
+    "reference_failed": [],
+    "inequivalent_declared": 10,
+    "inequivalent_built": 10,
+    "every_inequivalent_builds": true,
+    "every_inequivalent_fails_the_core_set": true,
+    "every_inequivalent_breaks_what_it_says": true,
+    "inequivalent_holds": true,
+    "in_class_holds": true
+  }
+}

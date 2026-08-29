@@ -1,0 +1,90 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each is the reference with one behaviour changed, and each names the core assertion it breaks.",
+  "_how_they_were_chosen": "By deciding which assertion would fail before writing the edit, and by keeping every change inside src/lib/feed.ts so that none of them can turn on a difference between the frameworks. §152 records why both rules exist.",
+  "_which_assertions_they_reach": "Two break the first, three the second, three the third, one the fourth and one the fifth.",
+  "_why_loaded_takes_a_parameter_it_does_not_read": "So that ne-08 can exist. \"Asking again replaces what is shown rather than adding to it\" is a property of the module only if the module is handed what was shown — a loaded(posts) that never sees the previous feed cannot be made to append, and the pair would have had to live in five components instead. Every framework's call site reaches its own previous state, solid's through createResource's info.value, and that was checked rather than assumed: a call site handing in a fresh starting() would make the appending variant EQUAL to the replacing one for that framework alone, which is the pair betting on a framework difference that §152 records twice.",
+  "task": "t-feed-page",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/feed.ts",
+      "breaks": "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+      "why": "A page that is waiting calls itself ready, so a reader cannot tell waiting from finished.",
+      "from": "  return { state: 'loading', posts: was.posts, problem: '' };",
+      "to": "  return { state: 'ready', posts: was.posts, problem: '' };"
+    },
+    {
+      "id": "ne-11",
+      "file": "src/lib/feed.ts",
+      "breaks": "the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives",
+      "why": "The page empties itself the moment a refresh starts, so it flickers through blank every time it reloads — and a load that appends becomes indistinguishable from one that replaces, which is how this task first measured wrong.",
+      "from": "  return { state: 'loading', posts: was.posts, problem: '' };",
+      "to": "  void was;\n  return { state: 'loading', posts: [], problem: '' };"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/feed.ts",
+      "breaks": "what comes back is on the page in the order it came, and the page says it is ready",
+      "why": "What came back is shown backwards, so the newest post is read last.",
+      "from": "  return { state: 'ready', posts, problem: '' };",
+      "to": "  return { state: 'ready', posts: [...posts].reverse(), problem: '' };"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/feed.ts",
+      "breaks": "what comes back is on the page in the order it came, and the page says it is ready",
+      "why": "The page goes on saying it is loading after the answer has arrived, which is the failure a reader cannot tell from a slow network.",
+      "from": "  return { state: 'ready', posts, problem: '' };",
+      "to": "  return { state: 'loading', posts, problem: '' };"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/feed.ts",
+      "breaks": "a failure is reported, and the page is not left saying it is loading",
+      "why": "A failure leaves the page calling itself ready, so nothing coming back looks the same as nothing being there.",
+      "from": "  return { state: 'failed', posts: [], problem: why };",
+      "to": "  return { state: 'ready', posts: [], problem: why };"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/feed.ts",
+      "breaks": "a failure is reported, and the page is not left saying it is loading",
+      "why": "The reason is thrown away, so the page reports that something went wrong and not what.",
+      "from": "  return { state: 'failed', posts: [], problem: why };",
+      "to": "  void why;\n  return { state: 'failed', posts: [], problem: '' };"
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/feed.ts",
+      "breaks": "a failure is reported, and the page is not left saying it is loading",
+      "why": "A failure leaves the page saying it is loading — the one state a page must not be left in, because it is the state a reader waits in.",
+      "from": "  return { state: 'failed', posts: [], problem: why };",
+      "to": "  return { state: 'loading', posts: [], problem: why };"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/feed.ts",
+      "breaks": "asking again after a failure loads, and the failure is no longer reported",
+      "why": "A load that worked leaves the last problem standing, so a page that has recovered goes on saying it has not.",
+      "from": "  return { state: 'ready', posts, problem: '' };",
+      "to": "  return { state: 'ready', posts, problem: 'the feed could not be reached' };"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/feed.ts",
+      "breaks": "asking again replaces what is shown rather than adding to it",
+      "why": "Reading the previous feed is what makes a load an ADDITION rather than a replacement, so asking twice shows everything twice.",
+      "from": "  void was;\n  return { state: 'ready', posts, problem: '' };",
+      "to": "  return { state: 'ready', posts: [...was.posts, ...posts], problem: '' };"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/feed.ts",
+      "breaks": "what comes back is on the page in the order it came, and the page says it is ready",
+      "why": "A post is only a post if its id is a number, which no post is, so every answer is reported as one the page could not read.",
+      "from": "  const ok = raw.every((p) => p !== null && typeof p === 'object'\n    && typeof (p as Post).id === 'string' && typeof (p as Post).title === 'string');",
+      "to": "  const ok = raw.every((p) => p !== null && typeof p === 'object'\n    && typeof (p as Post).id === 'number' && typeof (p as Post).title === 'string');"
+    }
+  ]
+}

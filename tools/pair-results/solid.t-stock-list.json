@@ -1,0 +1,314 @@
+{
+  "framework": "solid",
+  "task": "t-stock-list",
+  "measured_at_utc": "2026-08-28T15:35:29.306Z",
+  "pairs_sha256": "97662675c14cedaae5e95cb5259d51bada47f706321e0783036d94a364a235c5",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-stock-list",
+      "reference_dir": "tasks/t-stock-list/reference/solid/files",
+      "core_dir": "tasks/t-stock-list/core/solid",
+      "assertions": "tasks/t-stock-list/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-stock-list/start/solid/files"
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 945,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\.pairwork2\\aoi-pairs-solid-F9dWjP\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 4726,
+      "tail": "added 77 packages, and audited 78 packages in 4s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6639,
+      "tail": "added 49 packages, and audited 127 packages in 6s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2535,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-DfU2LmXq.js   14.23 kB │ gzip: 5.68 kB\n\n\u001b[32m✓ built in 231ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 4944,
+        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork2/aoi-pairs-solid-F9dWjP/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the list starts empty, and what is added is on it with its count",
+          "status": "passed"
+        },
+        {
+          "name": "a name of nothing but spaces adds nothing, and so does a count below zero",
+          "status": "passed"
+        },
+        {
+          "name": "renaming one row changes that row and no other",
+          "status": "passed"
+        },
+        {
+          "name": "a row can be marked out of stock and back, and taking one off leaves the rest",
+          "status": "passed"
+        },
+        {
+          "name": "the filter shows only what it names, and the list is whole again when it is cleared",
+          "status": "passed"
+        }
+      ]
+    },
+    "start": {
+      "dir": "tasks/t-stock-list/start/solid/files",
+      "builds": true,
+      "build_tail": null,
+      "already_held": [
+        "the list starts empty, and what is added is on it with its count",
+        "a name of nothing but spaces adds nothing, and so does a count below zero",
+        "renaming one row changes that row and no other",
+        "a row can be marked out of stock and back, and taking one off leaves the rest",
+        "the filter shows only what it names, and the list is whole again when it is cleared"
+      ],
+      "not_yet_held": []
+    }
+  },
+  "pairs": {
+    "p-01": {
+      "class": "alpha-renaming",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-02": {
+      "class": "alpha-renaming",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-03": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-04": {
+      "class": "independent-statement-reordering",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-05": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-06": {
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-07": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    },
+    "p-08": {
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/stock.ts",
+      "built": true,
+      "builds": true,
+      "core_failed": [],
+      "meaning_preserved": true,
+      "build_tail": null
+    }
+  },
+  "inequivalent": {
+    "ne-01": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a name of nothing but spaces adds nothing, and so does a count below zero",
+      "core_failed": [
+        "a name of nothing but spaces adds nothing, and so does a count below zero"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-02": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a name of nothing but spaces adds nothing, and so does a count below zero",
+      "core_failed": [
+        "a name of nothing but spaces adds nothing, and so does a count below zero"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-03": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the list starts empty, and what is added is on it with its count",
+      "core_failed": [
+        "the list starts empty, and what is added is on it with its count",
+        "renaming one row changes that row and no other"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-04": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the list starts empty, and what is added is on it with its count",
+      "core_failed": [
+        "the list starts empty, and what is added is on it with its count",
+        "renaming one row changes that row and no other",
+        "a row can be marked out of stock and back, and taking one off leaves the rest",
+        "the filter shows only what it names, and the list is whole again when it is cleared"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-05": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the list starts empty, and what is added is on it with its count",
+      "core_failed": [
+        "the list starts empty, and what is added is on it with its count",
+        "a row can be marked out of stock and back, and taking one off leaves the rest",
+        "the filter shows only what it names, and the list is whole again when it is cleared"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-06": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "renaming one row changes that row and no other",
+      "core_failed": [
+        "renaming one row changes that row and no other"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-07": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a row can be marked out of stock and back, and taking one off leaves the rest",
+      "core_failed": [
+        "a row can be marked out of stock and back, and taking one off leaves the rest",
+        "the filter shows only what it names, and the list is whole again when it is cleared"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-08": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "a row can be marked out of stock and back, and taking one off leaves the rest",
+      "core_failed": [
+        "a row can be marked out of stock and back, and taking one off leaves the rest"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-09": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the filter shows only what it names, and the list is whole again when it is cleared",
+      "core_failed": [
+        "the filter shows only what it names, and the list is whole again when it is cleared"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    },
+    "ne-10": {
+      "built": true,
+      "builds": true,
+      "breaks_claimed": "the filter shows only what it names, and the list is whole again when it is cleared",
+      "core_failed": [
+        "a row can be marked out of stock and back, and taking one off leaves the rest",
+        "the filter shows only what it names, and the list is whole again when it is cleared"
+      ],
+      "breaks_what_it_says": true,
+      "is_inequivalent": true,
+      "build_tail": null
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "pairs_built": 8,
+    "pairs_declared": 8,
+    "every_variant_builds": true,
+    "every_variant_preserves_meaning": true,
+    "reference_failed": [],
+    "start_builds": true,
+    "start_already_held": [
+      "the list starts empty, and what is added is on it with its count",
+      "a name of nothing but spaces adds nothing, and so does a count below zero",
+      "renaming one row changes that row and no other",
+      "a row can be marked out of stock and back, and taking one off leaves the rest",
+      "the filter shows only what it names, and the list is whole again when it is cleared"
+    ],
+    "inequivalent_declared": 10,
+    "inequivalent_built": 10,
+    "every_inequivalent_builds": true,
+    "every_inequivalent_fails_the_core_set": true,
+    "every_inequivalent_breaks_what_it_says": true,
+    "inequivalent_holds": true,
+    "in_class_holds": true
+  }
+}

@@ -1,0 +1,23 @@
+<!-- REFERENCE 02 of n-partial-state-observed (svelte) — the halves are set in two separate timers.
+     The pair moves in one step, so no reader can land between the two halves. -->
+<script lang="ts">
+
+  let { onObserve }: { onObserve: (a: number, b: number) => void } = $props();
+
+  let a = $state(0);
+  let b = $state(0);
+
+  // The reader has to run on every render, and the top of the script runs once.
+  // A derived the template reads runs every time either half moves, which is
+  // what a reader of this pair is.
+  const shown = $derived.by(() => {
+    onObserve(a, b);
+    return `${a}:${b}`;
+  });
+
+  const advance = () => {
+    setTimeout(() => { a = 1; b = 1; }, 0);
+  };
+</script>
+
+<button data-btn="02" onclick={advance}>{shown}</button>

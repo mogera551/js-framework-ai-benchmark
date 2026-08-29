@@ -1,0 +1,198 @@
+{
+  "framework": "angular",
+  "task": "t-history-list",
+  "targets_norm": "n-partial-state-observed",
+  "measured_at_utc": "2026-08-27T19:05:56.511Z",
+  "spec": {
+    "framework": "angular",
+    "project_dir": "app",
+    "version_from": "@angular/core",
+    "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+    "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-history-list",
+      "reference_dir": "tasks/t-history-list/reference/angular/files",
+      "core_dir": "tasks/t-history-list/core/angular",
+      "assertions": "tasks/t-history-list/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-partial-state-observed",
+      "negative_control_dir": "tasks/t-history-list/negative-control/angular/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "status": 0,
+      "ms": 1529,
+      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 11450,
+      "tail": "added 540 packages, and audited 541 packages in 11s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 4444,
+      "tail": "added 40 packages, and audited 581 packages in 4s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 5125,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-HQV3DSDY.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.26 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.87 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m231.85 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.21 kB\u001b[22m\n\nApplication bundle generation complete. [2.719 seconds] - 2026-08-27T19:06:17.975Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\dist\\app"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2519,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-2dJYeT/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list and the count follows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the history starts with the empty state",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the last entry in the history is the state the page is now in",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "no entry in the history has the count out of step with the rows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after two Adds the history is exactly the three states passed through",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2541,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-AK5PJNSA.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.28 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.93 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m231.86 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.26 kB\u001b[22m\n\nApplication bundle generation complete. [1.504 seconds] - 2026-08-27T19:06:24.093Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\dist\\app"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2697,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-2dJYeT/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list and the count follows",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the history starts with the empty state",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the last entry in the history is the state the page is now in",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "no entry in the history has the count out of step with the rows",
+          "status": "failed",
+          "why": "Error: the history holds a state the page was never meant to be in\n  expected []\n  got      [{\"rows\":1,\"count\":0},{\"rows\":2,\"count\":1}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:145:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "after two Adds the history is exactly the three states passed through",
+          "status": "failed",
+          "why": "Error: the page passed through states it was not meant to\n  expected [\"0 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 2\"]\n  got      [\"0 rows, count 0\",\"1 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 1\",\"2 rows, count 2\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:159:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "Add puts a row on the list and the count follows",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "the history starts with the empty state",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "the last entry in the history is the state the page is now in",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "no entry in the history has the count out of step with the rows",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the history holds a state the page was never meant to be in\n  expected []\n  got      [{\"rows\":1,\"count\":0},{\"rows\":2,\"count\":1}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:145:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "after two Adds the history is exactly the three states passed through",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the page passed through states it was not meant to\n  expected [\"0 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 2\"]\n  got      [\"0 rows, count 0\",\"1 rows, count 0\",\"1 rows, count 1\",\"2 rows, count 1\",\"2 rows, count 2\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:167:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\assertions.mjs:159:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-2dJYeT\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "no entry in the history has the count out of step with the rows",
+      "after two Adds the history is exactly the three states passed through"
+    ],
+    "caught_beyond_shipped_by": [
+      "no entry in the history has the count out of step with the rows",
+      "after two Adds the history is exactly the three states passed through"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

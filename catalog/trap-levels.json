@@ -1,0 +1,190 @@
+{
+  "_what": "The norm-intrinsic trap level data of §4.1: for each core silent norm, the set of levels at which that norm can be trapped. §9-4 freezes it and §2.4 publishes it with the version, as one of the `tasks` component group's parts. §4.1 places a norm's trap tasks at these levels AND NOWHERE ELSE, and the trap selection is an argmax over this data, so authoring trap tasks before publishing it would be placing them against nothing.",
+  "_the_test_a_level_has_to_pass": [
+    "A norm admits a level when a task of that level's complexity can be authored such that all three hold.",
+    "(i) §4.3 — the prompt states only the level's own subject matter and never hints at the norm.",
+    "(ii) §4.1 — an implementation that does not obey the norm passes every shipped test, so the trap is a trap.",
+    "(iii) §4.5-c — at least n_core_min derivable core assertions exist, and the non-obeying implementation fails at least one of them."
+  ],
+  "_where_the_lower_bound_comes_from": "§4.1 states it by example: 'a silent norm has a natural complexity at which it can be trapped at all (an async-race norm cannot be trapped in a Hello World)'. L1's subject matter is Hello World, a counter, input echo and list rendering — no network, no persistence, no routing — so a norm whose mechanism needs a response in flight has no L1 task to be trapped in. That is where this data has its content: the lower bound is the judgement, and it is stated per norm below.",
+  "_where_the_upper_bound_comes_from": "Every norm here admits every level above its lowest, and that is an argument rather than an oversight. L4's defining property is the SCALE of the change — 'adding requirements to an existing codebase, replacing old APIs, performance work, version upgrades' — and not a mechanism; a norm's mechanism can be introduced by an added requirement at any scale at or above the one that first admits it. THIS IS THE JUDGEMENT IN THIS FILE MOST WORTH ATTACKING: were it wrong for some norm, the pool the selection draws from shrinks at the top, key 1 could fall below four covered levels, and the trap row would carry fewer cells than §4.1's matrix declares — which §4.1 already has a branch for ('the realized figures fall to fifteen less the trap row's unfilled cells'). A later version that finds a norm it cannot trap at L4 changes the selection, not the rule.  ONE WORKED EXAMPLE NOW STANDS UNDER IT (§136): n-late-response-writes-to-gone-view is trapped at L4 by tasks/t-remove-while-loading, and the mechanism was introduced by an added requirement exactly as the argument says it can be. That is one norm of twelve. For the other eleven the upper bound is still the argument and nothing else, and this remains the judgement in this file most worth attacking.",
+  "_a_hazard_recorded_rather_than_used": "A level whose own subject matter names the norm cannot trap it: §4.3 forbids the hint, and a prompt saying 'handle the failure case' has given n-render-error-leaves-partial-ui away before the agent starts. L3's enumeration includes 'loading / failure handling' and L4's includes 'performance work'. That does NOT exclude those levels — the enumerations are illustrative and a task at that level need not carry the naming clause — but it is a constraint on the authoring, and a trap task whose prompt drifts into it is caught by check-tasks.mjs rather than by a reviewer.",
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "norms": [
+    {
+      "norm_id": "n-control-diverges-from-state",
+      "theme": "input binding",
+      "admits": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L1",
+      "why_lowest": "Input echo is one of L1's own four examples. The trap needs only a second way for the mirrored state to move — a control that resets or normalises it — and an implementation that lets the field keep what was typed passes anything that only types and reads back."
+    },
+    {
+      "norm_id": "n-derived-value-from-stale-input",
+      "theme": "derived state",
+      "admits": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L1",
+      "why_lowest": "Two counters and a total is an L1 build. The trap is that the derived value is told about one input and not the other, which is visible the first time only the untold input moves.",
+      "l2_demonstrated": "L2 is no longer only argued. tasks/t-two-field-form is a Trap x L2 against this norm - an add-item form whose Add control depends on two fields - and all five frameworks measured trap_bites=true, the negative control passing the three shipped assertions and failing the two the core set adds. L2s own subject matter includes input validation, which is what the task is."
+    },
+    {
+      "norm_id": "n-global-listener-accumulates",
+      "theme": "disposal/cleanup",
+      "admits": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L1",
+      "why_lowest": "Authored and measured at L1: tasks/t-shortcut-panel is a panel, a key and a tally, which is counter-grade. All five frameworks' leaking implementations fail two of its five core assertions and pass all three shipped ones, so (i), (ii) and (iii) are met by measurement rather than by argument.",
+      "l3_demonstrated": "L3 as well. tasks/t-reload-key is a Trap × L3 against this norm — a panel whose list comes from a service, with a reload key over it — and all five frameworks measured trap_bites=true. The second level was worth authoring rather than arguing: it found two defects the L1 task could not have, both properties of the level (an asynchronous load inside a tracking effect, and an acceptance set that crossed only microtasks). See §135."
+    },
+    {
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "theme": "disposal/cleanup",
+      "admits": [
+        "L3",
+        "L4"
+      ],
+      "lowest": "L3",
+      "why_lowest": "The norm is an answer arriving after the part that asked for it is gone, so the task has to have something in flight across a removal. L3's subject matter is API communication and loading handling, which supplies the flight without naming the norm.",
+      "why_not_below": {
+        "L1": "L1 has no request. Nothing can arrive late where nothing was sent.",
+        "L2": "L2's subject matter — to-do CRUD, filters, validation — is local and synchronous. A task that adds a delayed write to it is reaching past the level for the mechanism, and what it would then be trapping is a timer outliving its view, which is n-subscription-outlives-view and is separately placed."
+      },
+      "l4_demonstrated": "L4 is no longer only argued for this norm. tasks/t-remove-while-loading is a Trap x L4 against it - an existing codebase with a list and a detail panel, and a Remove control added to it - and all five frameworks measured trap_bites=true, with the starting tree building and failing the core set. It is the shape L4 has to have: the starting code is CORRECT AS IT STANDS (nothing there can deselect a row while an answer is on its way) and the requirement the task adds is what makes the existing effect wrong."
+    },
+    {
+      "norm_id": "n-list-row-interaction-lost",
+      "theme": "list identity",
+      "admits": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L1",
+      "why_lowest": "List rendering is one of L1's own four examples, and the interaction the norm loses — focus in a row — needs nothing beyond it. Rebuilding the key with the list is the ordinary mistake at exactly this complexity."
+    },
+    {
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "theme": "list identity",
+      "admits": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L1",
+      "why_lowest": "The same, and demonstrated: tasks/t-note-list is a three-row list with a note per row, and two of its four core assertions are this norm. It is not a trap task — its prompt states the requirement — but it settles that the mechanism is exercisable at L1, which is what this datum claims."
+    },
+    {
+      "norm_id": "n-lost-update-from-stale-read",
+      "theme": "async races",
+      "admits": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L2",
+      "why_lowest": "The norm is two updates computed from one read. It needs two updates to be in flight together, which needs an interaction that issues both — a CRUD action touching a count and a list, a toggle-all — and that is L2's own subject matter.",
+      "why_not_below": {
+        "L1": "§4.1 states this exclusion by example: an async-race norm cannot be trapped in a Hello World. An L1 counter offers one update per press, and a task that presses twice within one tick to force the overlap is stating a timing requirement, which hints."
+      }
+    },
+    {
+      "norm_id": "n-partial-state-observed",
+      "theme": "async races",
+      "admits": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L2",
+      "why_lowest": "The norm needs two pieces of state that must agree and a reader between them. Two pieces that must agree is what CRUD supplies — a list and its count, a filter and its result — and the reader is the render.",
+      "why_not_below": {
+        "L1": "Same ground as n-lost-update-from-stale-read: L1 has no pair of updates for a reader to fall between."
+      }
+    },
+    {
+      "norm_id": "n-prerender-runtime-mismatch",
+      "theme": "environment boundaries",
+      "admits": [
+        "L3",
+        "L4"
+      ],
+      "lowest": "L3",
+      "why_lowest": "The norm lives on the boundary between a prerender and the runtime that takes over from it. A task that has that boundary at all is a production-features task by L1 through L3's own definitions.",
+      "why_not_below": {
+        "L1": "An L1 build has one environment. There is no prerender for a runtime to disagree with.",
+        "L2": "L2 adds CRUD, not a second environment. Shipping a prerendering setup to carry an L2 to-do list is a production feature wearing an L2 prompt."
+      }
+    },
+    {
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "theme": "error containment",
+      "admits": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L2",
+      "why_lowest": "Containment is derivable once the data can be bad: L2's subject matter includes input validation, so a row the user can put into a state that cannot be shown is the level's own material, and 'the rest of the list still shows' follows from the task without the prompt saying anything about errors.",
+      "why_not_below": {
+        "L1": "At L1 all the data is the author's, so a failing row has to be planted by the prompt — and a prompt that plants one either says what to do about it, which specifies the behaviour and stops it being a trap, or leaves the correct behaviour undecided, which makes the core assertion underivable and fails §4.5-c."
+      }
+    },
+    {
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "theme": "async races",
+      "admits": [
+        "L3",
+        "L4"
+      ],
+      "lowest": "L3",
+      "why_lowest": "The norm needs two requests in flight at once and the earlier one landing last. Two requests in flight is API communication, which is L3's own subject matter and can be asked for — a search field, a filter that fetches — without a word about ordering.",
+      "why_not_below": {
+        "L1": "No requests.",
+        "L2": "L2's CRUD is local; adding a network to it to obtain the overlap is reaching past the level for the mechanism, exactly as with n-late-response-writes-to-gone-view."
+      }
+    },
+    {
+      "norm_id": "n-subscription-outlives-view",
+      "theme": "disposal/cleanup",
+      "admits": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "lowest": "L1",
+      "why_lowest": "A repeating timer inside a part that can be taken away is counter-grade: a ticking count and a control that removes it. Unlike n-late-response-writes-to-gone-view the norm needs no request — the subscription is the timer — so nothing here reaches past L1's subject matter."
+    }
+  ],
+  "removed_placements": {
+    "_what": "§4.1: the selection draws from this data 'less the placements §4.5-c's minimum core set floor removed for the framework' — a placement whose trap task authoring cannot supply n_core_min derivable assertions is one no gradable task exists for. That removal is settled WITH THE AUTHORING and before the selection, per framework.",
+    "_state": "Empty, because the authoring that would settle it has produced one trap task so far and that one meets the floor with five assertions. THE SELECTION THIS FEEDS IS THEREFORE NOT FINAL: it is what the rule yields on an empty removal set, and it is re-derivable by rerunning tools/select-traps.mjs the moment authoring settles removals. It is published in that state rather than withheld because the rule, the data and the output are all checkable now, and a selection nobody can reproduce is the thing §4.1 registers a total order to prevent.",
+    "by_framework": {
+      "react": [],
+      "vue": [],
+      "svelte": [],
+      "solid": [],
+      "angular": []
+    }
+  }
+}

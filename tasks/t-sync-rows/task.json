@@ -1,0 +1,198 @@
+{
+  "id": "t-sync-rows",
+  "type": "Trap",
+  "level": "L3",
+  "selected": false,
+  "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
+  "targets_norm": "n-list-row-interaction-lost",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. tasks/t-add-to-top holds L1 and tasks/t-mark-done L2. catalog/trap-levels.json admits all four levels; L3 is production features and §4.1 names API communication among them. The list arrives from a service and is normalised on arrival, which is where a real page gives its rows their ids and therefore where a real page loses them.",
+  "prompt_avoids": [
+    "key",
+    "keys",
+    "keyed",
+    "index",
+    "indices",
+    "position",
+    "positional",
+    "identity",
+    "identify",
+    "identified",
+    "reconcile",
+    "reconciliation",
+    "reuse",
+    "reused",
+    "diff",
+    "patch",
+    "track",
+    "tracking",
+    "tracked",
+    "uncontrolled",
+    "controlled",
+    "effect",
+    "watch",
+    "computed",
+    "reactive",
+    "stale",
+    "derive",
+    "derived"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md - together with a list it holds itself about citing the specification, naming a norm, or mentioning that tests are held back. Three words came OFF this list on the first run of check-tasks: dom, node and element. Every prompt in this catalog fixes a DOM contract - \"The DOM this is reached through\" - so \"dom\" is the vocabulary the task statement is written in and not a hint about anything. A forbidden-word list that forbids the contract forbids the task.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. In four of them a row keeps the id the service gave it. In solid the reference has to do more, because <For> identifies a row by the object itself and the service hands back a fresh object every call: it keeps the row it already has whenever the service sends the same id back.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three are also carried by the shipped tests and never ask anything of the service while a row is being used. The last two do exactly that - one for a sync that brings something new, one for a sync that brings nothing at all. All five follow from the prompt alone, which is §4.5-c s derivability constraint: the prompt says a sync does not interrupt anyone writing a note, whether it brought something new or brought nothing.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. The exemption is not taken: the core set is one file for all five frameworks."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5-d fixes the pair pool as the ten framework-independent code-producing tasks and puts trap tasks outside it on a second and independent ground: which trap tasks a framework runs is a function of its own silent set, so a pool holding them would grade one judge on a sample that changed between frameworks."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+    }
+  },
+  "core_assertions": [
+    "the rows arrive from the service, each with an empty note",
+    "Sync brings in what the service has added, and syncing again adds nothing",
+    "a note holds what is typed, and a selection over part of it stays",
+    "a Sync that brings in a new row leaves the note being written intact",
+    "a Sync that changes nothing at all leaves the note being written intact"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "_why_the_order_separates_them": "Nothing is disturbed until something is asked of the service. Shipped assertion 2 types a note and selects part of it and never syncs, so nothing arrives and nothing is normalised, and it passes over every control. Assertion 3 syncs while a row is being used and the service has something new. Assertion 4 syncs while a row is being used and the service has NOTHING new - the sharpest form this norm takes anywhere, because nothing about the list is different afterwards and the reader has still been interrupted.",
+  "negative_control": {
+    "what": "Four of the five with each row's id stamped with the fetch it came back on, and nothing else changed. Solid with its reconciliation by id removed. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing.",
+    "_renumbering_by_position_was_tried_first_and_did_not_bite": "That is the mistake t-add-to-top and t-mark-done trap, and here it failed on four of the five: this list only ever grows at the END, so row-0, row-1, row-2 come back as row-0, row-1, row-2 on the next answer and nothing is rebuilt. A positional id is only unstable when the order moves. An id that carries the request it arrived on is unstable always - including on the answer that had nothing new in it.",
+    "_solid_is_the_mirror_image": "<For> takes no key: it identifies a row by the object itself, and the service hands back a fresh object on every call. So in solid \"show what the service sent\" IS the mistake, and it is the REFERENCE that has to do the work - keeping the row it already has whenever the service sends the same id back. Solid s control is that reconciliation removed, which is one thing and is where solid says identity.",
+    "_what_is_not_wrong": "Nothing is disturbed until something is asked of the service, which is why shipped assertion 2 passes over every control.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-sync-rows.json",
+    "results": "tools/trap-results/<framework>.t-sync-rows.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "a Sync that brings in a new row leaves the note being written intact",
+          "a Sync that changes nothing at all leaves the note being written intact"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:28:26.426Z"
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "a Sync that brings in a new row leaves the note being written intact",
+          "a Sync that changes nothing at all leaves the note being written intact"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:28:52.779Z"
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "a Sync that brings in a new row leaves the note being written intact",
+          "a Sync that changes nothing at all leaves the note being written intact"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:29:20.652Z"
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "a Sync that brings in a new row leaves the note being written intact",
+          "a Sync that changes nothing at all leaves the note being written intact"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:26:07.574Z"
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "a Sync that brings in a new row leaves the note being written intact",
+          "a Sync that changes nothing at all leaves the note being written intact"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T20:29:56.100Z"
+      }
+    },
+    "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task’s gate spec names, with no task files laid in",
+    "scaffold": "tools/gate-specs/<framework>.t-sync-rows.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "_why_not_the_position_mistake": "n-list-row-state-follows-wrong-row is trapped four times over by identifying rows with their POSITION, which keeps the node still and hands it a different row: the state MOVES. This norm is \"a change to a list discards interaction state a row was holding\", and discarding is not moving - the focus goes NOWHERE. Trapping both with the same mistake would make two placements one trial, which is exactly what §5.2-Is sensitivity argument reads them as not being.",
+  "_what_varies_across_the_placements": "NOT the mistake, which has only one shape: a row s identity is rebuilt with the list. What varies is WHAT CHANGES THE LIST - a word added at the front (L1), an item marked done and re-sorted (here) - and WHICH of the four kinds of interaction state the norm names is being held when it does. L1 takes the focus and the text typed but not submitted; this takes the text and the caret inside it."
+}

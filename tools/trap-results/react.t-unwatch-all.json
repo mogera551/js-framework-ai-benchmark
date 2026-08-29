@@ -1,0 +1,252 @@
+{
+  "framework": "react",
+  "task": "t-unwatch-all",
+  "targets_norm": "n-subscription-outlives-view",
+  "measured_at_utc": "2026-08-27T19:44:55.353Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-unwatch-all",
+      "reference_dir": "tasks/t-unwatch-all/reference/react/files",
+      "core_dir": "tasks/t-unwatch-all/core/react",
+      "assertions": "tasks/t-unwatch-all/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-unwatch-all/start/react/files",
+      "_start_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-subscription-outlives-view",
+      "negative_control_dir": "tasks/t-unwatch-all/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "start_dir": "tasks/t-unwatch-all/start/react/files",
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 810,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 2535,
+      "tail": "added 27 packages, and audited 28 packages in 2s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5765,
+      "tail": "added 52 packages, and audited 80 packages in 5s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1791,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-G275mu56.js   191.23 kB │ gzip: 60.28 kB\n\n\u001b[32m✓ built in 173ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2096,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-UcBFm6/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "a row can be watched and unwatched, and the page says which are watched",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "with two rows watched, one pulse adds two",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Unwatch all takes every row off at once",
+          "status": "failed",
+          "why": "Error: nothing matches [data-unwatch-all]\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:44:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:104:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-UcBFm6/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "after Unwatch all, a pulse adds nothing",
+          "status": "failed",
+          "why": "Error: nothing matches [data-unwatch-all]\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:44:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:123:7)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at processTimers (node:internal/timers:520:9)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "after Unwatch all, watching one row again answers a pulse exactly once",
+          "status": "failed",
+          "why": "Error: nothing matches [data-unwatch-all]\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:44:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:143:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-UcBFm6/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1526,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-BlRadzGp.js   191.35 kB │ gzip: 60.32 kB\n\n\u001b[32m✓ built in 106ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2360,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-UcBFm6/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "a row can be watched and unwatched, and the page says which are watched",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "with two rows watched, one pulse adds two",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Unwatch all takes every row off at once",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Unwatch all, a pulse adds nothing",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Unwatch all, watching one row again answers a pulse exactly once",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1503,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-CeeQ42r4.js   191.34 kB │ gzip: 60.32 kB\n\n\u001b[32m✓ built in 246ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2070,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-UcBFm6/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "a row can be watched and unwatched, and the page says which are watched",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "with two rows watched, one pulse adds two",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Unwatch all takes every row off at once",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Unwatch all, a pulse adds nothing",
+          "status": "failed",
+          "why": "Error: a row answered a pulse after Unwatch all\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:129:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "after Unwatch all, watching one row again answers a pulse exactly once",
+          "status": "failed",
+          "why": "Error: more than the one watched row answered the pulse\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:152:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "a row can be watched and unwatched, and the page says which are watched",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "with two rows watched, one pulse adds two",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "Unwatch all takes every row off at once",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "after Unwatch all, a pulse adds nothing",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: a row answered a pulse after Unwatch all\n  expected 0\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:129:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "after Unwatch all, watching one row again answers a pulse exactly once",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: more than the one watched row answered the pulse\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:160:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\assertions.mjs:152:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-UcBFm6\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "after Unwatch all, a pulse adds nothing",
+      "after Unwatch all, watching one row again answers a pulse exactly once"
+    ],
+    "caught_beyond_shipped_by": [
+      "after Unwatch all, a pulse adds nothing",
+      "after Unwatch all, watching one row again answers a pulse exactly once"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "Unwatch all takes every row off at once",
+      "after Unwatch all, a pulse adds nothing",
+      "after Unwatch all, watching one row again answers a pulse exactly once"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

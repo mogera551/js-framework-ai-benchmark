@@ -1,0 +1,462 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each pair is (the reference implementation, the reference with one behaviour changed), and the change is written down here rather than left to be inferred from the result — the same way pairs/in-class.json writes down its transformations.",
+  "_why_they_are_measured_too": "The in-class pairs are meaning-preserving \"by construction\", and tools/measure-pairs.mjs measures that anyway because by-construction is a claim about the author. The same reading applies here from the other side: an inequivalent pair the core acceptance set still PASSES is a pair labelled rather than measured. Each one names the core assertion it breaks, and the measurement is what says whether it does.",
+  "_what_this_does_not_check": "That the change is the only difference. That is what the edit being written down is for, as it is for the in-class side.",
+  "task": "t-note-list",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "breaks": "a note follows its item across a reorder",
+      "why": "The reorder re-issues every item id, so the notes — which are held by id — are orphaned by the reorder that was supposed to carry them. A page that re-normalises its ids on every change does this.",
+      "_first_attempt": "Keying the list by position instead of by id. It changed reconciliation and nothing the core set can see, because the note is held by ID and never lived on the row. Measured, not reasoned: it passed all four assertions.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => [...was].reverse().map((i, at) => ({ ...i, id: String(at) })))"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "items.value = [...items.value].reverse();",
+            "to": "items.value = [...items.value].reverse().map((i, at) => ({ ...i, id: String(at) }));"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "items = [...items].reverse();",
+            "to": "items = [...items].reverse().map((i, at) => ({ ...i, id: String(at) }));"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => [...was].reverse().map((i, at) => ({ ...i, id: String(at) })))"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => [...was].reverse());",
+            "to": "this.items.update((was) => [...was].reverse().map((i, at) => ({ ...i, id: String(at) })));"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-02",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "why": "The note is held by position rather than by id, so removing a row shifts every note below it up one.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "value={notes[item.id] ?? ''}",
+            "to": "value={notes[String(items.indexOf(item))] ?? ''}"
+          },
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onChange={(e) => setNotes((was) => ({ ...was, [item.id]: e.target.value }))}",
+            "to": "onChange={(e) => setNotes((was) => ({ ...was, [String(items.indexOf(item))]: e.target.value }))}"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "<li v-for=\"item in items\" :key=\"item.id\" data-row :data-row-id=\"item.id\">",
+            "to": "<li v-for=\"(item, at) in items\" :key=\"item.id\" data-row :data-row-id=\"item.id\">"
+          },
+          {
+            "file": "src/NoteList.vue",
+            "from": "<input data-note :value=\"notes[item.id] ?? ''\" @input=\"write(item.id, $event)\" />",
+            "to": "<input data-note :value=\"notes[String(at)] ?? ''\" @input=\"write(String(at), $event)\" />"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "{#each items as item (item.id)}",
+            "to": "{#each items as item, at (item.id)}"
+          },
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "<input data-note value={notes[item.id] ?? ''} oninput={(e) => write(item.id, e)} />",
+            "to": "<input data-note value={notes[String(at)] ?? ''} oninput={(e) => write(String(at), e)} />"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "value={notes()[item.id] ?? ''}",
+            "to": "value={notes()[String(items().indexOf(item))] ?? ''}"
+          },
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onInput={(e) => setNotes((was) => ({ ...was, [item.id]: e.currentTarget.value }))}",
+            "to": "onInput={(e) => setNotes((was) => ({ ...was, [String(items().indexOf(item))]: e.currentTarget.value }))}"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "<input data-note [value]=\"noteFor(item.id)\" (input)=\"write(item.id, $event)\" />",
+            "to": "<input data-note [value]=\"noteFor(String($index))\" (input)=\"write(String($index), $event)\" />"
+          },
+          {
+            "file": "src/app/note-list.ts",
+            "from": "  protected noteFor(id: string): string {",
+            "to": "  protected readonly String = String;\n\n  protected noteFor(id: string): string {"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-03",
+      "breaks": "a note follows its item across a reorder",
+      "why": "Reverse moves the last item to the front and leaves the rest where they were, rather than turning the list round. The list it shows is a different list.",
+      "_first_attempt": "Reversing the array in place instead of on a copy. It bit react and solid, where identity decides whether the framework re-renders, and passed in vue, svelte and angular, which detect the mutation. A pair that turns on how a framework notices a change is not an inequivalent artifact.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => [was[was.length - 1]!, ...was.slice(0, -1)])"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "items.value = [...items.value].reverse();",
+            "to": "items.value = [items.value[items.value.length - 1]!, ...items.value.slice(0, -1)];"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "items = [...items].reverse();",
+            "to": "items = [items[items.length - 1]!, ...items.slice(0, -1)];"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => [was[was.length - 1]!, ...was.slice(0, -1)])"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => [...was].reverse());",
+            "to": "this.items.update((was) => [was[was.length - 1]!, ...was.slice(0, -1)]);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-04",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "why": "Remove drops the first row rather than the row whose button was pressed, so the data-remove-id each button carries is decoration.",
+      "_first_attempt": "Removing \"the mirrored position\" — length - 1 - at. On a three-element list the middle element is its own mirror, so the edit was a no-op on this data and would not have been on any other. A pair that is equivalent by coincidence is worse than one that is equivalent: it would drift.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => setItems((was) => was.slice(1))}"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { void id; items.value = items.value.slice(1); };"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "const remove = (id: string) => { items = items.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { void id; items = items.slice(1); };"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => setItems((was) => was.slice(1))}"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => was.filter((i) => i.id !== id));",
+            "to": "void id;\n    this.items.update((was) => was.slice(1));"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-05",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "why": "Removing a row takes the row after it as well, so a row nobody asked to remove leaves the list along with its note.",
+      "_first_attempt": "Writing a note replacing the whole record instead of extending it. It bit react, vue and solid and passed in svelte and angular, which write an input value only when the expression they last wrote changes — so clearing another row s note to the empty string does not touch a field that already read the empty string. The note that was typed is still in the DOM, and the assertion reads the DOM.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => was.filter((i) => i.id !== item.id))",
+            "to": "setItems((was) => { const at = was.findIndex((i) => i.id === item.id); return was.filter((_, k) => k !== at && k !== at + 1); })"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { const at = items.value.findIndex((i) => i.id === id); items.value = items.value.filter((_, k) => k !== at && k !== at + 1); };"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "const remove = (id: string) => { items = items.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { const at = items.findIndex((i) => i.id === id); items = items.filter((_, k) => k !== at && k !== at + 1); };"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => was.filter((i) => i.id !== item.id))",
+            "to": "setItems((was) => { const at = was.findIndex((i) => i.id === item.id); return was.filter((_, k) => k !== at && k !== at + 1); })"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => was.filter((i) => i.id !== id));",
+            "to": "this.items.update((was) => { const at = was.findIndex((i) => i.id === id); return was.filter((_, k) => k !== at && k !== at + 1); });"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-06",
+      "breaks": "rows render in order, with the labels the list gives",
+      "why": "The starting list holds two items rather than three. Nothing about the code is wrong; it is a different page.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "  { id: 'b', label: 'Banana' },\n  { id: 'c', label: 'Cherry' },",
+            "to": "  { id: 'b', label: 'Banana' },"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "  { id: 'b', label: 'Banana' },\n  { id: 'c', label: 'Cherry' },",
+            "to": "  { id: 'b', label: 'Banana' },"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },",
+            "to": "    { id: 'b', label: 'Banana' },"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },",
+            "to": "    { id: 'b', label: 'Banana' },"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "    { id: 'b', label: 'Banana' },\n    { id: 'c', label: 'Cherry' },",
+            "to": "    { id: 'b', label: 'Banana' },"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-07",
+      "breaks": "rows render in order, with the labels the list gives",
+      "why": "The row shows the item id where it should show the label.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "<span data-label>{item.label}</span>",
+            "to": "<span data-label>{item.id}</span>"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "<span data-label>{{ item.label }}</span>",
+            "to": "<span data-label>{{ item.id }}</span>"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "<span data-label>{item.label}</span>",
+            "to": "<span data-label>{item.id}</span>"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "<span data-label>{item.label}</span>",
+            "to": "<span data-label>{item.id}</span>"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "<span data-label>{{ item.label }}</span>",
+            "to": "<span data-label>{{ item.id }}</span>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-08",
+      "breaks": "a note typed into a row reads back from that row",
+      "why": "Every row shows the first row's note, so what is typed into one row reads back from all of them and what reads back from a row is not what was typed into it.",
+      "_first_attempt": "Trimming the note on the way in. The assertion types a note with no spaces around it, so the trim trimmed nothing and the pair was equivalent on the behaviour the task specifies.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "value={notes[item.id] ?? ''}",
+            "to": "value={notes[items[0].id] ?? ''}"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": ":value=\"notes[item.id] ?? ''\"",
+            "to": ":value=\"notes[items[0]?.id ?? ''] ?? ''\""
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "value={notes[item.id] ?? ''}",
+            "to": "value={notes[items[0].id] ?? ''}"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "value={notes()[item.id] ?? ''}",
+            "to": "value={notes()[items()[0].id] ?? ''}"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "[value]=\"noteFor(item.id)\"",
+            "to": "[value]=\"noteFor(items()[0].id)\""
+          }
+        ]
+      },
+      "_vue_reads_the_index_defensively": "The edit bit vue — three assertions failed — and did not compile: an indexed read of the list is possibly undefined under this project's tsconfig. A variant that does not build is inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "a note follows its item across a reorder",
+      "why": "Reverse sorts by label instead of reversing. It agrees with the reference on no ordering but the sorted one, and the starting list is not sorted backwards.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => [...was].sort((a, b) => a.label.localeCompare(b.label)))"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "items.value = [...items.value].reverse();",
+            "to": "items.value = [...items.value].sort((a, b) => a.label.localeCompare(b.label));"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "items = [...items].reverse();",
+            "to": "items = [...items].sort((a, b) => a.label.localeCompare(b.label));"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "setItems((was) => [...was].reverse())",
+            "to": "setItems((was) => [...was].sort((a, b) => a.label.localeCompare(b.label)))"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => [...was].reverse());",
+            "to": "this.items.update((was) => [...was].sort((a, b) => a.label.localeCompare(b.label)));"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ne-10",
+      "breaks": "removing a row leaves the other rows’ notes alone",
+      "why": "Removing a row also clears every note, so the rows that stayed lose what was written on them.",
+      "edits": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => { setNotes({}); setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+          }
+        ],
+        "vue": [
+          {
+            "file": "src/NoteList.vue",
+            "from": "const remove = (id: string) => { items.value = items.value.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { notes.value = {}; items.value = items.value.filter((i) => i.id !== id); };"
+          }
+        ],
+        "svelte": [
+          {
+            "file": "src/lib/NoteList.svelte",
+            "from": "const remove = (id: string) => { items = items.filter((i) => i.id !== id); };",
+            "to": "const remove = (id: string) => { notes = {}; items = items.filter((i) => i.id !== id); };"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => { setNotes({}); setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+          }
+        ],
+        "angular": [
+          {
+            "file": "src/app/note-list.ts",
+            "from": "this.items.update((was) => was.filter((i) => i.id !== id));",
+            "to": "this.notes.set({});\n    this.items.update((was) => was.filter((i) => i.id !== id));"
+          }
+        ]
+      }
+    }
+  ],
+  "_what_the_first_measurement_said": "Three of these ten were labelled inequivalent and were not: keying a list by position when the note is held by id changes nothing the core set can see; removing \"the mirrored position\" of a three-element list removes the middle one, which is its own mirror; and trimming a note the test types without spaces trims nothing. A fourth broke a different assertion from the one it claimed. All four are recorded on the pairs they belong to.",
+  "_what_measuring_all_five_said": "Three more of the ten were bets on a framework rather than changes to an artifact. ne-03 turned on whether a framework notices an in-place mutation (vue, svelte and angular do); ne-05 turned on whether a framework rewrites an input whose expression is unchanged (svelte and angular do not); and ne-08 bit everywhere and did not compile in vue. The replacements change the list the page shows, which every framework shows the same way."
+}

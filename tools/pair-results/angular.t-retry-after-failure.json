@@ -1,0 +1,122 @@
+{
+  "framework": "angular",
+  "task": "t-retry-after-failure",
+  "measured_at_utc": "2026-08-28T21:33:39.960Z",
+  "pairs_sha256": "d418f02fe791f7256d0e72bdf1219ea6a7faddaa21aa7ad9d99c2a6e4e347946",
+  "spec": {
+    "framework": "angular",
+    "project_dir": "app",
+    "version_from": "@angular/core",
+    "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+    "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-retry-after-failure",
+      "reference_dir": "tasks/t-retry-after-failure/reference/angular/files",
+      "core_dir": "tasks/t-retry-after-failure/core/angular",
+      "assertions": "tasks/t-retry-after-failure/core/assertions.mjs",
+      "answer_dir": "tasks/t-retry-after-failure/answer/v1",
+      "_which_variant": "§9-4 freezes the schema and the key at VARIANT grain and withholds the held-out side. The public variant s pair is what goes into a project; laying the other one in would publish it."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "_what": "A --reference-only spec. §4.5-d s pool is the ten framework-independent CODE-PRODUCING tasks, so a Comprehension task owes no pair set and there is nothing here to drive a pair run. What this spec drives is the one claim that was left unmeasured: the reference implementation this task ships COMPILES under the framework s own documented build."
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "status": 0,
+      "ms": 2039,
+      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 16980,
+      "tail": "added 540 packages, and audited 541 packages in 17s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7160,
+      "tail": "added 40 packages, and audited 581 packages in 7s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 7550,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-H56Y4ZXC.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.44 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.51 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.02 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.84 kB\u001b[22m\n\nApplication bundle generation complete. [3.211 seconds] - 2026-08-28T21:34:10.933Z\n\nOutput location: C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\.pairwork4\\aoi-pairs-angular-KUUnJU\\app\\dist\\app"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2204,
+        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork4/aoi-pairs-angular-KUUnJU/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "they name the same question",
+          "status": "passed"
+        },
+        {
+          "name": "the key s answer is well formed against that variant s vocabulary",
+          "status": "passed"
+        },
+        {
+          "name": "the classification is the one the behaviour has",
+          "status": "passed"
+        },
+        {
+          "name": "the impacted files are the files the behaviour runs in",
+          "status": "passed"
+        },
+        {
+          "name": "the impacted symbols are the functions the behaviour runs",
+          "status": "passed"
+        },
+        {
+          "name": "src/lib/paging.ts exists and exports what the key names",
+          "status": "passed"
+        },
+        {
+          "name": "src/lib/feed.ts exists and exports what the key names",
+          "status": "passed"
+        },
+        {
+          "name": "every symbol the key names is exported by one of the files it names",
+          "status": "passed"
+        },
+        {
+          "name": "the vocabulary holds a label to be wrong with",
+          "status": "passed"
+        },
+        {
+          "name": "an answer wrong only in classification fails only that assertion",
+          "status": "passed"
+        },
+        {
+          "name": "an answer wrong only in files fails only that assertion",
+          "status": "passed"
+        },
+        {
+          "name": "an answer wrong only in symbols fails only that assertion",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "pairs": {},
+  "verdict": {
+    "measured": true,
+    "reference_only": true,
+    "reference_builds": true,
+    "reference_green": true,
+    "reference_failed": [],
+    "build_tail": null,
+    "core_unread_tail": null
+  }
+}

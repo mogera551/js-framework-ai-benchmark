@@ -1,0 +1,386 @@
+{
+  "_what": "Whether the sealed corpus says anything about the core norms — the question §4.5-f's gold document sets stand or fall on.",
+  "_measured_not_judged": "Whether a document STATES a norm is a reading and this tool does not read. It bounds the question from below, on phrases: a corpus sharing no two-word sequence with a norm s own words is not stating it. A zero is decisive; a positive number is not.",
+  "_two_earlier_versions_did_not_bind": "The first two counted single words — distinctive at half the corpus, then rare at a quarter — and both returned 12 of 12, because every English sentence shares words with every English document. A bound whose decisive side cannot fire is not a bound.",
+  "corpus": {
+    "version": "31f02536593cb1e4",
+    "documents": 12
+  },
+  "retriever": {
+    "rule": "bm25",
+    "version": "6e6f2469529678d6"
+  },
+  "norms": 12,
+  "norms_the_corpus_states_nothing_about": 7,
+  "norms_sharing_only_grammatical_phrases": 2,
+  "rows": [
+    {
+      "norm": "n-control-diverges-from-state",
+      "theme": "input binding",
+      "observed": "the field keeps what was typed after the state it mirrors moves on",
+      "phrases_asked": 14,
+      "phrases_shared": [],
+      "states_nothing": true,
+      "top": [
+        {
+          "doc_id": "vue@3.5.41/README.md",
+          "score": 6.2567,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 4.484,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 4.4794,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-derived-value-from-stale-input",
+      "theme": "derived state",
+      "observed": "a memo told about one of its two inputs shows 20 where 50 follows",
+      "phrases_asked": 15,
+      "phrases_shared": [],
+      "states_nothing": true,
+      "top": [
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 4.4099,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 4.4051,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "vue@2.7.16/README.md",
+          "score": 2.9458,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-global-listener-accumulates",
+      "theme": "disposal/cleanup",
+      "observed": "a listener left on the window answers one event twice after a second visit",
+      "phrases_asked": 15,
+      "phrases_shared": [
+        {
+          "phrase": "on the",
+          "df": 4
+        }
+      ],
+      "states_nothing": false,
+      "top": [
+        {
+          "doc_id": "vue@3.5.41/README.md",
+          "score": 3.8141,
+          "shared_phrases": [
+            "on the"
+          ]
+        },
+        {
+          "doc_id": "vue@2.7.16/README.md",
+          "score": 3.1273,
+          "shared_phrases": [
+            "on the"
+          ]
+        },
+        {
+          "doc_id": "svelte@4.2.19/LICENSE.md",
+          "score": 2.7531,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-late-response-writes-to-gone-view",
+      "theme": "disposal/cleanup",
+      "observed": "an answer arriving after removal writes into the slot the removed part owned",
+      "phrases_asked": 14,
+      "phrases_shared": [],
+      "states_nothing": true,
+      "top": [
+        {
+          "doc_id": "svelte@4.2.19/README.md",
+          "score": 3.3282,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "svelte@5.56.10/README.md",
+          "score": 3.2764,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "vue@3.5.41/README.md",
+          "score": 2.2477,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-list-row-interaction-lost",
+      "theme": "list identity",
+      "observed": "a key rebuilt with the list discards the row holding the focus",
+      "phrases_asked": 13,
+      "phrases_shared": [
+        {
+          "phrase": "with the",
+          "df": 5
+        }
+      ],
+      "states_nothing": false,
+      "top": [
+        {
+          "doc_id": "vue@2.7.16/README.md",
+          "score": 3.229,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 1.7238,
+          "shared_phrases": [
+            "with the"
+          ]
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 1.7215,
+          "shared_phrases": [
+            "with the"
+          ]
+        }
+      ]
+    },
+    {
+      "norm": "n-list-row-state-follows-wrong-row",
+      "theme": "list identity",
+      "observed": "a row given its position for an identity shows another row the note typed against it",
+      "phrases_asked": 17,
+      "phrases_shared": [],
+      "states_nothing": true,
+      "top": [
+        {
+          "doc_id": "vue@2.7.16/README.md",
+          "score": 5.5938,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "svelte@4.2.19/README.md",
+          "score": 3.3212,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "svelte@5.56.10/README.md",
+          "score": 3.3016,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-lost-update-from-stale-read",
+      "theme": "async races",
+      "observed": "two updates from one read leave the counter at one instead of two",
+      "phrases_asked": 14,
+      "phrases_shared": [
+        {
+          "phrase": "instead of",
+          "df": 2
+        }
+      ],
+      "states_nothing": false,
+      "top": [
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 6.4988,
+          "shared_phrases": [
+            "instead of"
+          ]
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 6.4889,
+          "shared_phrases": [
+            "instead of"
+          ]
+        },
+        {
+          "doc_id": "vue@2.7.16/README.md",
+          "score": 3.2675,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-partial-state-observed",
+      "theme": "async races",
+      "observed": "a reader sees 1:0, a combination the pair was never meant to be in",
+      "phrases_asked": 16,
+      "phrases_shared": [
+        {
+          "phrase": "to be",
+          "df": 2
+        },
+        {
+          "phrase": "be in",
+          "df": 2
+        }
+      ],
+      "states_nothing": false,
+      "top": [
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 4.1848,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 4.1814,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/README.md",
+          "score": 3.9838,
+          "shared_phrases": [
+            "be in"
+          ]
+        }
+      ]
+    },
+    {
+      "norm": "n-prerender-runtime-mismatch",
+      "theme": "environment boundaries",
+      "observed": "a suppressed hydration difference keeps the prerendered text with nothing reported",
+      "phrases_asked": 12,
+      "phrases_shared": [],
+      "states_nothing": true,
+      "top": [
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 3.5837,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 3.5774,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "vue@3.5.41/README.md",
+          "score": 2.6965,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-render-error-leaves-partial-ui",
+      "theme": "error containment",
+      "observed": "an uncontained render error takes the header with it and reports nothing",
+      "phrases_asked": 13,
+      "phrases_shared": [],
+      "states_nothing": true,
+      "top": [
+        {
+          "doc_id": "svelte@4.2.19/README.md",
+          "score": 4.2911,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "svelte@5.56.10/README.md",
+          "score": 4.2261,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/README.md",
+          "score": 4.1022,
+          "shared_phrases": []
+        }
+      ]
+    },
+    {
+      "norm": "n-stale-response-overwrites-fresh",
+      "theme": "async races",
+      "observed": "the answer to the earlier question lands on top of the later one",
+      "phrases_asked": 14,
+      "phrases_shared": [
+        {
+          "phrase": "to the",
+          "df": 6
+        },
+        {
+          "phrase": "on top",
+          "df": 2
+        },
+        {
+          "phrase": "top of",
+          "df": 2
+        },
+        {
+          "phrase": "of the",
+          "df": 5
+        }
+      ],
+      "states_nothing": false,
+      "top": [
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 3.3805,
+          "shared_phrases": [
+            "to the",
+            "on top",
+            "top of",
+            "of the"
+          ]
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 3.3769,
+          "shared_phrases": [
+            "to the",
+            "on top",
+            "top of",
+            "of the"
+          ]
+        },
+        {
+          "doc_id": "vue@3.5.41/README.md",
+          "score": 2.6122,
+          "shared_phrases": [
+            "to the",
+            "of the"
+          ]
+        }
+      ]
+    },
+    {
+      "norm": "n-subscription-outlives-view",
+      "theme": "disposal/cleanup",
+      "observed": "a repeating timer never stopped keeps working after the part is removed",
+      "phrases_asked": 13,
+      "phrases_shared": [],
+      "states_nothing": true,
+      "top": [
+        {
+          "doc_id": "vue@3.5.41/README.md",
+          "score": 3.041,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.9.15/README.md",
+          "score": 1.7279,
+          "shared_phrases": []
+        },
+        {
+          "doc_id": "solid-js@1.8.22/README.md",
+          "score": 1.7256,
+          "shared_phrases": []
+        }
+      ]
+    }
+  ]
+}

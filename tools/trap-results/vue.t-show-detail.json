@@ -1,0 +1,198 @@
+{
+  "framework": "vue",
+  "task": "t-show-detail",
+  "targets_norm": "n-list-row-state-follows-wrong-row",
+  "measured_at_utc": "2026-08-27T19:44:00.872Z",
+  "spec": {
+    "framework": "vue",
+    "project_dir": "app",
+    "version_from": "vue",
+    "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+    "scaffold": "npm create vue@latest -- app --ts --router false",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-show-detail",
+      "reference_dir": "tasks/t-show-detail/reference/vue/files",
+      "core_dir": "tasks/t-show-detail/core/vue",
+      "assertions": "tasks/t-show-detail/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-list-row-state-follows-wrong-row",
+      "negative_control_dir": "tasks/t-show-detail/negative-control/vue/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vue@latest -- app --ts --router false",
+      "status": 0,
+      "ms": 887,
+      "tail": "> npx\n> create-vue app --ts --router false\n\n┌  Vue.js - The Progressive JavaScript Framework\n\nScaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app...\n│\n└  Done. Now run:\n\n   \u001b[1m\u001b[32mcd app\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm install\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm run dev\u001b[39m\u001b[22m\n\n\u001b[2m|\u001b[22m Optional: Initialize Git in your project directory with:\n\n   \u001b[1m\u001b[32mgit init && git add -A && git commit -m \"initial commit\"\u001b[39m\u001b[22m"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 5238,
+      "tail": "added 173 packages, and audited 174 packages in 5s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7252,
+      "tail": "added 47 packages, and audited 221 packages in 7s\n\n58 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2381,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 build-only\n> vite build\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 43 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-BxuHdb9C.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-JYeRFYJf.js       97.24 kB │ gzip: 37.57 kB\n\n\u001b[32m✓ built in 454ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2749,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-TThwBV/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the three items are listed, none of them open",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "opening a row shows its detail and leaves the others closed",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the Active filter shows the items that are not done",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the row opened under All is the row that is open under Active",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "marking an earlier item done leaves the same row open",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2118,
+      "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 43 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-CvhgudR4.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-BuNAPNIa.js       97.24 kB │ gzip: 37.57 kB\n\n\u001b[32m✓ built in 231ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2835,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-vue-TThwBV/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the three items are listed, none of them open",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "opening a row shows its detail and leaves the others closed",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the Active filter shows the items that are not done",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the row opened under All is the row that is open under Active",
+          "status": "failed",
+          "why": "Error: what was open moved to an item it was not opened on\n  expected [{\"text\":\"Water the plants\",\"open\":true},{\"text\":\"Call the bank\",\"open\":false}]\n  got      [{\"text\":\"Water the plants\",\"open\":false},{\"text\":\"Call the bank\",\"open\":true}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:162:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:129:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "marking an earlier item done leaves the same row open",
+          "status": "failed",
+          "why": "Error: the row that was open did not stay open when the item above it left the list\n  expected [{\"text\":\"Call the bank\",\"open\":true}]\n  got      [{\"text\":\"Call the bank\",\"open\":false}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:162:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:152:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the three items are listed, none of them open",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "opening a row shows its detail and leaves the others closed",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "the Active filter shows the items that are not done",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "the row opened under All is the row that is open under Active",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: what was open moved to an item it was not opened on\n  expected [{\"text\":\"Water the plants\",\"open\":true},{\"text\":\"Call the bank\",\"open\":false}]\n  got      [{\"text\":\"Water the plants\",\"open\":false},{\"text\":\"Call the bank\",\"open\":true}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:162:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:129:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "marking an earlier item done leaves the same row open",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the row that was open did not stay open when the item above it left the list\n  expected [{\"text\":\"Call the bank\",\"open\":true}]\n  got      [{\"text\":\"Call the bank\",\"open\":false}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:162:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\assertions.mjs:152:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-vue-TThwBV\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "the row opened under All is the row that is open under Active",
+      "marking an earlier item done leaves the same row open"
+    ],
+    "caught_beyond_shipped_by": [
+      "the row opened under All is the row that is open under Active",
+      "marking an earlier item done leaves the same row open"
+    ],
+    "reference_failed": [],
+    "trap_bites": true
+  }
+}

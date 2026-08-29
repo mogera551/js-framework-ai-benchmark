@@ -1,0 +1,246 @@
+{
+  "id": "t-step-back",
+  "type": "Trap",
+  "level": "L4",
+  "selected": false,
+  "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
+  "targets_norm": "n-partial-state-observed",
+  "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. tasks/t-history-list holds L2 and tasks/t-loaded-count L3; this is the last of the three levels catalog/trap-levels.json admits - it does not admit L1, on the ground that a minimal build has no second value for the first to be out of step with. L4 is large-scale change and §4.1 puts an L4 task on an existing codebase: the codebase is the list with its running total, and the requirement being added is Step back.",
+  "prompt_avoids": [
+    "batch",
+    "batched",
+    "batching",
+    "flush",
+    "flushed",
+    "microtask",
+    "tick",
+    "atomic",
+    "atomically",
+    "transient",
+    "intermediate",
+    "partial",
+    "torn",
+    "stale",
+    "track",
+    "tracking",
+    "tracked",
+    "effect",
+    "watch",
+    "computed",
+    "reactive",
+    "rerender",
+    "re-render",
+    "schedule",
+    "scheduled",
+    "synchronous",
+    "asynchronous",
+    "defer",
+    "deferred",
+    "snapshot",
+    "derive",
+    "derived",
+    "memo",
+    "memoise",
+    "memoize"
+  ],
+  "_prompt_avoids_why": "§4.3 says the prompt never hints at the norm. check-tasks.mjs enforces it on the files the agent actually reads - variants/, shipped/ and any TASK.md - together with a list it holds itself about citing the specification, naming a norm, or mentioning that tests are held back.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are two, and neither hints at the norm.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. In each, the list and the total move in one step, so no state written down is a state the page was never meant to be in. In solid that step is batch() and is load-bearing; in the other four the framework supplies it.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Five core assertions, which clears n_core_min. The first three are also carried by the shipped tests. The last two press Step back, which is the only thing on the page that can reach a state that lasted one render. All five follow from the prompt alone, which is §4.5-c s derivability constraint: the prompt says Step back returns the page to the state it was in before the last change.",
+      "where": "core/assertions.mjs, core/<framework>/, shipped/<framework>/",
+      "fourth_constraint": "§4.5 exempts a trap task from cross-framework equivalence of the split. The exemption is not taken: the core set is one file for all five frameworks."
+    },
+    "d": {
+      "state": "exempt",
+      "why": "§4.5-d fixes the pair pool as the ten framework-independent code-producing tasks and puts trap tasks outside it on a second and independent ground: which trap tasks a framework runs is a function of its own silent set, so a pool holding them would grade one judge on a sample that changed between frameworks."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Trap task."
+    },
+    "f": {
+      "state": "deferred",
+      "stage": 3,
+      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+    }
+  },
+  "core_assertions": [
+    "Add puts a word on the list and the total follows",
+    "adding twice leaves both words and the letters of both",
+    "there is nothing to step back to before anything has been added",
+    "stepping back after one Add leaves the page as it was before it",
+    "stepping back twice after two Adds leaves the page as it started"
+  ],
+  "shipped_assertions": [
+    0,
+    1,
+    2
+  ],
+  "_why_the_order_separates_them": "Everything about what the page ends up showing after an Add passes over the violation, because the total does arrive - just late. Nothing has been done yet when assertion 2 runs, so nothing has been written down yet either and there is nothing to step back to whichever way the page keeps its record. Only assertions 3 and 4 press Step back, and only a press of Step back can reach a state that lasted one render.",
+  "negative_control": {
+    "what": "The reference with the one step in which the list and the total move taken apart, and nothing else changed. Held at negative-control/<framework>/files/.",
+    "why": "A trap nothing fails is not a trap, and this repository has repeatedly found an instrument returning a plausible green over an implementation that had been told nothing.",
+    "_nothing_here_reads_a_record": "Every assertion reads the page. One press of Step back after one Add leaves a list one word long under a total of zero - not a diagnostic that is wrong, but the page itself, in a state it was never meant to be in, after an ordinary press. Two presses after two Adds do not get past the first Add, because half the states written down are ones the page was never meant to be in and each press spends itself on one.",
+    "_what_is_not_wrong": "The total does arrive. Everything about what the page ends up showing after an Add passes over every control, which is why all three shipped assertions do.",
+    "_the_later_write_is_a_later_task": "setTimeout(0) and not queueMicrotask. angular s zoneless scheduler runs change detection on a task, so a microtask write lands BEFORE the render and there is nothing torn to write down. Measured in t-history-list, where queueMicrotask returned caught_beyond_shipped 0 over a control that was genuinely violating.",
+    "_and_solid_drops_a_batch_instead": "Solid does not batch the two writes of one handler, so two plain writes are written down as two states and the first is torn. Solid s reference says batch() around Add and solid s control is that batch removed - exactly one thing. Solid s Step back keeps its batch: taking THAT apart would be a second change and a different fault.",
+    "measured_by": "tools/measure-trap.mjs tools/gate-specs/<framework>.t-step-back.json",
+    "results": "tools/trap-results/<framework>.t-step-back.json",
+    "measured": {
+      "react": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:27:53.545Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "there is nothing to step back to before anything has been added",
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ]
+      },
+      "vue": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:28:24.291Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "there is nothing to step back to before anything has been added",
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ]
+      },
+      "svelte": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:29:03.785Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "there is nothing to step back to before anything has been added",
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ]
+      },
+      "solid": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:29:48.044Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "there is nothing to step back to before anything has been added",
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ]
+      },
+      "angular": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "caught_beyond_shipped": [
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ],
+        "reference_failed": [],
+        "measured_at_utc": "2026-08-27T19:30:17.294Z",
+        "start_builds": true,
+        "start_falls_short": true,
+        "start_failed": [
+          "there is nothing to step back to before anything has been added",
+          "stepping back after one Add leaves the page as it was before it",
+          "stepping back twice after two Adds leaves the page as it started"
+        ]
+      }
+    },
+    "_measured_note": "Copied from tools/trap-results/ by tools/record-trap-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md"
+    ],
+    "held_out": [
+      "variants/v2.md"
+    ],
+    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": null,
+    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "start/<framework>/files, laid into the scaffold this task s gate spec names",
+    "scaffold": "tools/gate-specs/<framework>.t-step-back.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "start_tree": true,
+  "_what_separates_the_three_levels": "WHAT READS THE TORN STATE. At L2 (t-history-list) the page keeps a record of every state it has shown and the assertion reads the record - nothing else can, because a state that lasted one render is gone by the time a settled page is looked at. At L3 (t-loaded-count) the page s own note reads the torn state once, when loading finishes, and keeps what it read; the assertion reads the note. Here nothing reads it: it is RETURNED TO, and every assertion reads the page. A stack that records every state is still what makes it reachable, which is not hidden - a state that lasted one render has to have been written down by something for anything later to reach it.",
+  "start_tree_is_measured": {
+    "_what": "§4.1 s L4 puts the task on an existing codebase, so the tree the agent starts from is part of the task: it has to BUILD, and it has to FAIL the core acceptance set, or the requirement being added is one the tree already meets.",
+    "_it_had_never_been": "tools/measure-trap.mjs has always had the branch - it builds the starting tree and runs the core set on it whenever trap.start_dir is set - but tools/new-trap-task.mjs had never written trap.start_dir. So every L4 task the generator laid out inherited a gate spec that skipped the check, and five of the six L4 tasks here carried \"it builds, and it fails the core acceptance set\" in a header with nothing behind it. Only t-remove-while-loading, whose gate spec predates the generator, had ever run the branch. The generator writes it now, the five gate specs were backfilled, and all six were re-measured.",
+    "verdicts": "start_builds and start_falls_short, in tools/trap-results/<framework>.t-step-back.json, and folded into trap_bites so a starting tree that answers the task cannot pass."
+  }
+}

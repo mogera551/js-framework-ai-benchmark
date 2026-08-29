@@ -1,0 +1,329 @@
+{
+  "framework": "svelte",
+  "task": "t-fix-sync",
+  "measured_at_utc": "2026-08-29T13:04:48.326Z",
+  "spec": {
+    "framework": "svelte",
+    "project_dir": "app",
+    "version_from": "svelte",
+    "getting_started": "the sv CLI, the path svelte.dev documents",
+    "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-fix-sync",
+      "reference_dir": "tasks/t-fix-sync/reference/svelte/files",
+      "core_dir": "tasks/t-fix-sync/core/svelte",
+      "assertions": "tasks/t-fix-sync/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "repair": {
+      "start_dir": "tasks/t-fix-sync/start/svelte/files",
+      "shipped_dir": "tasks/t-fix-sync/shipped/svelte",
+      "shipped": "npx vitest run --root . --config __shipped__/vitest.config.ts",
+      "injected": {
+        "i-01": "tasks/t-fix-sync/injected/i-01/svelte/files",
+        "i-02": "tasks/t-fix-sync/injected/i-02/svelte/files",
+        "i-03": "tasks/t-fix-sync/injected/i-03/svelte/files",
+        "i-04": "tasks/t-fix-sync/injected/i-04/svelte/files"
+      },
+      "aimed_at": {
+        "i-01": 2,
+        "i-02": 4,
+        "i-03": 1,
+        "i-04": 3
+      },
+      "_aimed_at": "Indices into CORE. §4.5-c is per injection, so the tool checks not only that a fault fails a core test but that it fails the one it is aimed at - a build error makes everything red and would satisfy a bulk reading while telling a reader nothing about where to look. i-01 aims at the third assertion (asking twice), i-02 and i-04 at the fourth (the round trip, separators and all), i-03 at the second (marking and un-marking). i-02 WAS AIMED AT THE FOURTH AND THE MEASUREMENT SAID THE FIFTH: the injection moves BOTH read and write to the backup module, so saving and loading agree with each other and the round trip passes with the fault in place. What breaks is the seam with the outside world — a store holding something the page did not write is read from a module nothing wrote to, so it comes back empty and is reported as ready. Which assertion a fault breaks is a measurement, and this one was a reading."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+      "status": 0,
+      "ms": 925,
+      "tail": "HINT: Run \"sv --help\" to get the full list of commands, add-ons, and examples to one-shot and skip interactive prompts.\n┌  Welcome to the Svelte CLI! (v0.17.0)\n│\n◆  Project created\n│\n│  To skip prompts next time, run:\n●  npx sv@0.17.0 create --template minimal --types ts --no-install app\n│\n◇  What's next? ───────────────────────────────╮\n│                                              │\n│  📁 Project steps                            │\n│                                              │\n│    1: cd app                                 │\n│    2: npm i                                  │\n│    3: npm run dev -- --open                  │\n│                                              │\n│  To close the dev server, hit Ctrl-C         │\n│                                              │\n│  Stuck? Visit us at https://svelte.dev/chat  │\n│                                              │\n├──────────────────────────────────────────────╯\n│\n└  You're all set!"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 6999,
+      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 57 packages, and audited 58 packages in 7s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7509,
+      "tail": "added 49 packages, and audited 107 packages in 7s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\n5 vulnerabilities (3 low, 2 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference": {
+      "label": "the reference implementation",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 4542,
+        "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.CRizU5BN.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.C08xdE1n.js       0.57 kB │ gzip:  0.32 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.D-kW0zSi.js       2.14 kB │ gzip:  1.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.C_Rtntyj.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.Cn4_8vzw.js     3.94 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/CcQNcedp.js       26.64 kB │ gzip: 10.30 kB\n.svelte-kit/output/client/_app/immutable/chunks/kgl33RZs.js       42.42 kB │ gzip: 16.30 kB\n\n\u001b[32m✓ built in 104ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.15 kB │ gzip:  0.53 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/chunks/internal.js                  39.98 kB │ gzip: 11.46 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/chunks/server.js                   118.81 kB │ gzip: 31.12 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n\n\u001b[32m✓ built in 2.10s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+      },
+      "shipped": {
+        "label": "the reference implementation",
+        "kind": "shipped",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 0,
+          "ms": 1800,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-svelte-RRWzpd/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "passed"
+          },
+          {
+            "name": "adds nothing when there is nothing but spaces",
+            "status": "passed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "passed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "passed"
+          },
+          {
+            "name": "a list survives being turned into a string and back",
+            "status": "passed"
+          },
+          {
+            "name": "text carrying the separator comes back as it went in",
+            "status": "passed"
+          },
+          {
+            "name": "a store holding something else is reported and not obeyed",
+            "status": "passed"
+          },
+          {
+            "name": "an empty store is no jobs and not a failure",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is what is loaded",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is in the store the page writes to",
+            "status": "passed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the reference implementation",
+        "kind": "core",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 0,
+          "ms": 6603,
+          "tail": "22:05:11 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-svelte-RRWzpd/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-svelte-RRWzpd/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "what is added is on the list, and what is left is counted",
+            "status": "passed"
+          },
+          {
+            "name": "marking one job done marks that one and no other, and marking it again un-marks it",
+            "status": "passed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved comes back, separators and all",
+            "status": "passed"
+          },
+          {
+            "name": "a store the page cannot read is reported, not obeyed",
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "start": {
+      "label": "the repository as handed over",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 4154,
+        "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.BDOA3M6J.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.B-UUvLkg.js       0.57 kB │ gzip:  0.32 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.BpNxesAm.js       2.15 kB │ gzip:  1.09 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.C_Rtntyj.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.B1kYA4sY.js     3.94 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/Dt4O0r8e.js       26.64 kB │ gzip: 10.29 kB\n.svelte-kit/output/client/_app/immutable/chunks/kgl33RZs.js       42.42 kB │ gzip: 16.30 kB\n\n\u001b[32m✓ built in 149ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.15 kB │ gzip:  0.53 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/chunks/internal.js                  39.98 kB │ gzip: 11.46 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/chunks/server.js                   118.81 kB │ gzip: 31.12 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n\n\u001b[32m✓ built in 2.74s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+      },
+      "shipped": {
+        "label": "the repository as handed over",
+        "kind": "shipped",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 1,
+          "ms": 1873,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-svelte-RRWzpd/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "passed"
+          },
+          {
+            "name": "adds nothing when there is nothing but spaces",
+            "status": "passed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "failed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "failed"
+          },
+          {
+            "name": "a list survives being turned into a string and back",
+            "status": "passed"
+          },
+          {
+            "name": "text carrying the separator comes back as it went in",
+            "status": "failed"
+          },
+          {
+            "name": "a store holding something else is reported and not obeyed",
+            "status": "passed"
+          },
+          {
+            "name": "an empty store is no jobs and not a failure",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is what is loaded",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is in the store the page writes to",
+            "status": "failed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the repository as handed over",
+        "kind": "core",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 1,
+          "ms": 4988,
+          "tail": "22:05:24 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-svelte-RRWzpd/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-svelte-RRWzpd/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "what is added is on the list, and what is left is counted",
+            "status": "failed"
+          },
+          {
+            "name": "marking one job done marks that one and no other, and marking it again un-marks it",
+            "status": "failed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "failed"
+          },
+          {
+            "name": "what is saved comes back, separators and all",
+            "status": "failed"
+          },
+          {
+            "name": "a store the page cannot read is reported, not obeyed",
+            "status": "failed"
+          }
+        ]
+      }
+    }
+  },
+  "injections": {
+    "i-01": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "asking what is left does not take it, so asking twice gives the same answer"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "what is added is on the list, and what is left is counted",
+        "marking one job done marks that one and no other, and marking it again un-marks it",
+        "asking what is left does not take it, so asking twice gives the same answer",
+        "what is saved comes back, separators and all"
+      ],
+      "aimed_at": "asking what is left does not take it, so asking twice gives the same answer",
+      "hits_what_it_aims_at": true
+    },
+    "i-02": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "what is saved is in the store the page writes to"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "a store the page cannot read is reported, not obeyed"
+      ],
+      "aimed_at": "a store the page cannot read is reported, not obeyed",
+      "hits_what_it_aims_at": true
+    },
+    "i-03": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "toggling twice puts it back"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "marking one job done marks that one and no other, and marking it again un-marks it"
+      ],
+      "aimed_at": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "hits_what_it_aims_at": true
+    },
+    "i-04": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "text carrying the separator comes back as it went in"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "what is saved comes back, separators and all"
+      ],
+      "aimed_at": "what is saved comes back, separators and all",
+      "hits_what_it_aims_at": true
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "start_is_red": true,
+    "every_injection_surfaces_in_shipped": true,
+    "every_injection_fails_core": true,
+    "every_injection_hits_its_aim": true,
+    "reference_failed": {
+      "shipped": [],
+      "core": []
+    },
+    "visibility_holds": true
+  }
+}

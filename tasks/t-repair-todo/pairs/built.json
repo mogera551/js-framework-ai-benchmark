@@ -1,0 +1,130 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-repair-todo",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "src/lib/todo.ts",
+      "why": "the parameter of addTodo is renamed together with every use inside its own body, which binds the same way"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "src/lib/order.ts",
+      "why": "the parameter of byNewestFirst is renamed together with its one use"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/todo.ts",
+      "why": "two function declarations neither of which reads what the other writes are exchanged; declarations are hoisted, so the order they are written in is not part of the meaning"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/todo.ts",
+      "why": "the type alias and the first function declaration are exchanged; a type alias is erased before the program runs and reads nothing the function writes, and TypeScript resolves a type used above its declaration"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/order.ts",
+      "why": "a function declaration is written as a bound arrow; the binding is initialised at module evaluation, before any importer runs"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/share.ts",
+      "why": "a concatenation is written as a template literal"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/todo.ts",
+      "why": "a comment is added and nothing else moves"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/share.ts",
+      "why": "quote style and line breaks differ"
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "an added item is shown with the text that was typed",
+      "where": "src/lib/todo.ts",
+      "why": "An added item is stored shouted, using the heading normaliser instead of the text one. The two export the same name, which is what makes this the mistake it is."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "an item can be marked done and un-marked again",
+      "where": "src/lib/todo.ts",
+      "why": "Marking clears done rather than turning it, so an item can never be shown as done at all."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "an item can be marked done and un-marked again",
+      "where": "src/lib/todo.ts",
+      "why": "Marking sets done rather than flipping it, so an item can be marked and never un-marked."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "an item can be marked done and un-marked again",
+      "where": "src/lib/todo.ts",
+      "why": "Marking one item marks every item, because the id is not consulted."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "turning the order round and back shows the list as it was",
+      "where": "src/lib/order.ts",
+      "why": "Turning the order round drops the first item as well, so the list that comes back is shorter than the one that went in."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "turning the order round and back shows the list as it was",
+      "where": "src/lib/order.ts",
+      "why": "The order is turned round in place rather than on a copy, so the list the caller is holding is turned round under it — which is what the reference says in its own comment it does not do."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "the share link of an item encodes what needs encoding",
+      "where": "src/lib/share.ts",
+      "why": "The text is put into the link as it stands, so anything in it that needs encoding is not encoded."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "the share link of an item encodes what needs encoding",
+      "where": "src/lib/share.ts",
+      "why": "The link encodes the whole query rather than the text, so the separator between the parameter and its value is encoded along with it and the link no longer carries a parameter at all."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "taking an item off the list leaves the others",
+      "where": "src/lib/todo.ts",
+      "why": "Taking an item off keeps that one and drops the others, which is the comparison the other way round."
+    },
+    {
+      "id": "ne-10",
+      "breaks": "taking an item off the list leaves the others",
+      "where": "src/lib/todo.ts",
+      "why": "Taking an item off takes the one after it as well, so an item nobody asked to remove leaves the list with it."
+    }
+  ],
+  "variants": 90
+}

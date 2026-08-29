@@ -1,0 +1,254 @@
+{
+  "framework": "solid",
+  "task": "t-filtered-summary",
+  "targets_norm": "n-derived-value-from-stale-input",
+  "measured_at_utc": "2026-08-27T19:35:22.840Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-filtered-summary",
+      "reference_dir": "tasks/t-filtered-summary/reference/solid/files",
+      "core_dir": "tasks/t-filtered-summary/core/solid",
+      "assertions": "tasks/t-filtered-summary/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-filtered-summary/start/solid/files",
+      "_start_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-derived-value-from-stale-input",
+      "negative_control_dir": "tasks/t-filtered-summary/negative-control/solid/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "start_dir": "tasks/t-filtered-summary/start/solid/files",
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 938,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 3700,
+      "tail": "added 77 packages, and audited 78 packages in 3s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5927,
+      "tail": "added 49 packages, and audited 127 packages in 6s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2842,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BTYEmHhG.js   12.78 kB │ gzip: 5.17 kB\n\n\u001b[32m✓ built in 249ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2654,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-XQgeEr/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the summary reads none of none before anything is on the list",
+          "status": "failed",
+          "why": "Error: the summary does not read zero of zero on an empty list\n  expected \"0 of 0 shown\"\n  got      null\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:107:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "the summary counts every row while nothing is searched for",
+          "status": "failed",
+          "why": "Error: the summary does not count every row\n  expected \"3 of 3 shown\"\n  got      null\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:119:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "searching before adding leaves the summary counting what is shown",
+          "status": "failed",
+          "why": "Error: the summary does not count what is shown\n  expected \"2 of 3 shown\"\n  got      null\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:133:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "searching after adding leaves the summary counting what is shown",
+          "status": "failed",
+          "why": "Error: the summary was not told what is being searched for\n  expected \"2 of 3 shown\"\n  got      null\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:151:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "clearing the search puts every row back into the summary",
+          "status": "failed",
+          "why": "Error: the summary is still counting against a search that has been cleared\n  expected \"3 of 3 shown\"\n  got      null\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1857,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-B0PiZByD.js   12.87 kB │ gzip: 5.21 kB\n\n\u001b[32m✓ built in 103ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2567,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-XQgeEr/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the summary reads none of none before anything is on the list",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the summary counts every row while nothing is searched for",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "searching before adding leaves the summary counting what is shown",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "searching after adding leaves the summary counting what is shown",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "clearing the search puts every row back into the summary",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1813,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-C7b3S-lY.js   12.91 kB │ gzip: 5.23 kB\n\n\u001b[32m✓ built in 194ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2606,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-solid-XQgeEr/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the summary reads none of none before anything is on the list",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the summary counts every row while nothing is searched for",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "searching before adding leaves the summary counting what is shown",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "searching after adding leaves the summary counting what is shown",
+          "status": "failed",
+          "why": "Error: the summary was not told what is being searched for\n  expected \"2 of 3 shown\"\n  got      \"3 of 3 shown\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:151:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "clearing the search puts every row back into the summary",
+          "status": "failed",
+          "why": "Error: the summary is still counting against a search that has been cleared\n  expected \"3 of 3 shown\"\n  got      \"2 of 3 shown\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:169:7)\n    at runNextTicks (node:internal/process/task_queues:65:5)"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the summary reads none of none before anything is on the list",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "the summary counts every row while nothing is searched for",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "searching before adding leaves the summary counting what is shown",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "searching after adding leaves the summary counting what is shown",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the summary was not told what is being searched for\n  expected \"2 of 3 shown\"\n  got      \"3 of 3 shown\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:151:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "clearing the search puts every row back into the summary",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the summary is still counting against a search that has been cleared\n  expected \"3 of 3 shown\"\n  got      \"2 of 3 shown\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-solid-XQgeEr\\app\\__core__\\assertions.mjs:169:7)\n    at runNextTicks (node:internal/process/task_queues:65:5)"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "searching after adding leaves the summary counting what is shown",
+      "clearing the search puts every row back into the summary"
+    ],
+    "caught_beyond_shipped_by": [
+      "searching after adding leaves the summary counting what is shown",
+      "clearing the search puts every row back into the summary"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "the summary reads none of none before anything is on the list",
+      "the summary counts every row while nothing is searched for",
+      "searching before adding leaves the summary counting what is shown",
+      "searching after adding leaves the summary counting what is shown",
+      "clearing the search puts every row back into the summary"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

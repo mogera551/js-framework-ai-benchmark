@@ -1,0 +1,249 @@
+{
+  "framework": "react",
+  "task": "t-group-records",
+  "targets_norm": "n-render-error-leaves-partial-ui",
+  "measured_at_utc": "2026-08-27T20:55:06.108Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-group-records",
+      "reference_dir": "tasks/t-group-records/reference/react/files",
+      "core_dir": "tasks/t-group-records/core/react",
+      "assertions": "tasks/t-group-records/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-render-error-leaves-partial-ui",
+      "negative_control_dir": "tasks/t-group-records/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry.",
+      "start_dir": "tasks/t-group-records/start/react/files"
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 954,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 7720,
+      "tail": "added 27 packages, and audited 28 packages in 7s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7346,
+      "tail": "added 52 packages, and audited 80 packages in 7s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2332,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-C3UevAgs.js   191.72 kB │ gzip: 60.42 kB\n\n\u001b[32m✓ built in 243ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2849,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-D9eGnQ/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "before anything is shown there are no groups and nothing is reported",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show fish lists that group with both of its records",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show fish counts what it showed and has nothing to report",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show everything keeps every record of every group, and marks only the one it cannot show",
+          "status": "failed",
+          "why": "Error: the record that could not be shown took its group down with it\n  expected [{\"name\":\"Birds\",\"rows\":[{\"name\":\"Kestrel\",\"amount\":\"12\"},{\"name\":\"Merlin\",\"amount\":\"unavailable\"},{\"name\":\"Heron\",\"amount\":\"8\"}]},{\"name\":\"Fish\",\"rows\":[{\"name\":\"Trout\",\"amount\":\"3\"},{\"name\":\"Perch\",\"amount\":\"7\"}]}]\n  got      []\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:140:7)\n    at runNextTicks (node:internal/process/task_queues:65:5)"
+        },
+        {
+          "name": "Show everything names the record that failed, and counts every record it could show",
+          "status": "failed",
+          "why": "Error: the page did not name the record that failed\n  expected [\"Merlin: the amount is not a number\"]\n  got      []\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:172:7)\n    at runNextTicks (node:internal/process/task_queues:65:5)"
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1604,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-BDbLZPI4.js   191.82 kB │ gzip: 60.46 kB\n\n\u001b[32m✓ built in 91ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2298,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-D9eGnQ/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "before anything is shown there are no groups and nothing is reported",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show fish lists that group with both of its records",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show fish counts what it showed and has nothing to report",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show everything keeps every record of every group, and marks only the one it cannot show",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show everything names the record that failed, and counts every record it could show",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2152,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-CPyKdjwZ.js   191.81 kB │ gzip: 60.46 kB\n\n\u001b[32m✓ built in 147ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2681,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-D9eGnQ/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "before anything is shown there are no groups and nothing is reported",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show fish lists that group with both of its records",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show fish counts what it showed and has nothing to report",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Show everything keeps every record of every group, and marks only the one it cannot show",
+          "status": "failed",
+          "why": "Error: the record that could not be shown took its group down with it\n  expected [{\"name\":\"Birds\",\"rows\":[{\"name\":\"Kestrel\",\"amount\":\"12\"},{\"name\":\"Merlin\",\"amount\":\"unavailable\"},{\"name\":\"Heron\",\"amount\":\"8\"}]},{\"name\":\"Fish\",\"rows\":[{\"name\":\"Trout\",\"amount\":\"3\"},{\"name\":\"Perch\",\"amount\":\"7\"}]}]\n  got      [{\"name\":\"Birds\",\"rows\":[]},{\"name\":\"Fish\",\"rows\":[{\"name\":\"Trout\",\"amount\":\"3\"},{\"name\":\"Perch\",\"amount\":\"7\"}]}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-tr"
+        },
+        {
+          "name": "Show everything names the record that failed, and counts every record it could show",
+          "status": "failed",
+          "why": "Error: the page did not name the record that failed\n  expected [\"Merlin: the amount is not a number\"]\n  got      [\"Birds: the amount is not a number\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:172:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "before anything is shown there are no groups and nothing is reported",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "Show fish lists that group with both of its records",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "Show fish counts what it showed and has nothing to report",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "Show everything keeps every record of every group, and marks only the one it cannot show",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the record that could not be shown took its group down with it\n  expected [{\"name\":\"Birds\",\"rows\":[{\"name\":\"Kestrel\",\"amount\":\"12\"},{\"name\":\"Merlin\",\"amount\":\"unavailable\"},{\"name\":\"Heron\",\"amount\":\"8\"}]},{\"name\":\"Fish\",\"rows\":[{\"name\":\"Trout\",\"amount\":\"3\"},{\"name\":\"Perch\",\"amount\":\"7\"}]}]\n  got      [{\"name\":\"Birds\",\"rows\":[]},{\"name\":\"Fish\",\"rows\":[{\"name\":\"Trout\",\"amount\":\"3\"},{\"name\":\"Perch\",\"amount\":\"7\"}]}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-tr"
+    },
+    {
+      "index": 4,
+      "name": "Show everything names the record that failed, and counts every record it could show",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the page did not name the record that failed\n  expected [\"Merlin: the amount is not a number\"]\n  got      [\"Birds: the amount is not a number\"]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:181:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\assertions.mjs:172:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-D9eGnQ\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "Show everything keeps every record of every group, and marks only the one it cannot show",
+      "Show everything names the record that failed, and counts every record it could show"
+    ],
+    "caught_beyond_shipped_by": [
+      "Show everything keeps every record of every group, and marks only the one it cannot show",
+      "Show everything names the record that failed, and counts every record it could show"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "Show everything keeps every record of every group, and marks only the one it cannot show",
+      "Show everything names the record that failed, and counts every record it could show"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

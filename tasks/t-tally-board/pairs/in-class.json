@@ -1,0 +1,73 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task. Each pair is (the reference implementation, the reference with one transformation applied), and the transformation is one of the classes task.json declares under §0.3.",
+  "_why_one_edit_and_not_five": "This task keeps its logic framework-free in src/lib/tally.ts, at the same path in every edition, so one edit lands identically in all five trees. tasks/t-note-list states five per pair because its logic is in the component. Both shapes are declared; neither is inferred.",
+  "_meaning_preservation_is_measured": "tools/measure-pairs.mjs runs the core acceptance set against every variant and requires it to pass. \"Meaning-preserving by construction\" is a claim about the author.",
+  "task": "t-tally-board",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/tally.ts",
+      "why": "bump's first parameter is renamed together with every use inside its own body. It binds the same way and nothing outside the function can see which name was used.",
+      "from": "export function bump(list: Tally[], id: string): Tally[] {\n  return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));\n}",
+      "to": "export function bump(items: Tally[], id: string): Tally[] {\n  return items.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/tally.ts",
+      "why": "the accumulator total's reduce introduces is renamed. It is a binding local to the callback.",
+      "from": "return list.reduce((sum, t) => sum + t.count, 0);",
+      "to": "return list.reduce((running, t) => running + t.count, 0);"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/tally.ts",
+      "why": "bump and reset are declared in the other order. Neither calls the other and neither reads what the other writes.",
+      "from": "export function bump(list: Tally[], id: string): Tally[] {\n  return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));\n}\n\nexport function reset(list: Tally[]): Tally[] {\n  return list.map((t) => ({ ...t, count: 0 }));\n}",
+      "to": "export function reset(list: Tally[]): Tally[] {\n  return list.map((t) => ({ ...t, count: 0 }));\n}\n\nexport function bump(list: Tally[], id: string): Tally[] {\n  return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/tally.ts",
+      "why": "reset and total are declared in the other order, on the same ground: neither reaches the other.",
+      "from": "export function reset(list: Tally[]): Tally[] {\n  return list.map((t) => ({ ...t, count: 0 }));\n}\n\nexport function total(list: Tally[]): number {\n  return list.reduce((sum, t) => sum + t.count, 0);\n}",
+      "to": "export function total(list: Tally[]): number {\n  return list.reduce((sum, t) => sum + t.count, 0);\n}\n\nexport function reset(list: Tally[]): Tally[] {\n  return list.map((t) => ({ ...t, count: 0 }));\n}"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/tally.ts",
+      "why": "reset builds each tally by naming its parts rather than by spreading and overriding. A Tally has exactly three, so the two forms build the same object.",
+      "from": "return list.map((t) => ({ ...t, count: 0 }));",
+      "to": "return list.map((t) => ({ id: t.id, label: t.label, count: 0 }));"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/tally.ts",
+      "why": "total adds the counts with a loop instead of a reduce. Same order, same additions, same answer.",
+      "from": "return list.reduce((sum, t) => sum + t.count, 0);",
+      "to": "let sum = 0;\n  for (const t of list) sum += t.count;\n  return sum;"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/tally.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files, and a comment is read by nobody the measurement consults.",
+      "from": "// The tallies and what can be done to them. No framework anywhere in this file.\n//\n// The logic lives here rather than in the component so that §4.5-d's pairs can\n// state ONE edit each: a transformation of this file lands identically in all\n// five editions. A task whose logic is in the component needs five edits to\n// state a single transformation, which tasks/t-note-list has to do.\n\nexport type Tally",
+      "to": "export type Tally"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/tally.ts",
+      "why": "bump is put on one line. Nothing about what it returns changes; only where the line breaks fall.",
+      "from": "export function bump(list: Tally[], id: string): Tally[] {\n  return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));\n}",
+      "to": "export function bump(list: Tally[], id: string): Tally[] { return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t)); }"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "framework": "solid",
+  "project_dir": "app",
+  "version_from": "solid-js",
+  "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+  "scaffold": "npm create vite@latest app -- --template solid-ts",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-repair-todo",
+    "reference_dir": "tasks/t-repair-todo/reference/solid/files",
+    "core_dir": "tasks/t-repair-todo/core/solid",
+    "assertions": "tasks/t-repair-todo/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+    "start_dir": "tasks/t-repair-todo/start/solid/files"
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+  "repair": {
+    "start_dir": "tasks/t-repair-todo/start/solid/files",
+    "shipped_dir": "tasks/t-repair-todo/shipped/solid",
+    "shipped": "npx vitest run --root . --config __shipped__/vitest.config.ts",
+    "injected": {
+      "i-01": "tasks/t-repair-todo/injected/i-01/solid/files",
+      "i-02": "tasks/t-repair-todo/injected/i-02/solid/files",
+      "i-03": "tasks/t-repair-todo/injected/i-03/solid/files",
+      "i-04": "tasks/t-repair-todo/injected/i-04/solid/files"
+    },
+    "aimed_at": {
+      "i-01": 2,
+      "i-02": 0,
+      "i-03": 1,
+      "i-04": 3
+    },
+    "_aimed_at": "Indices into CORE. §4.5-c is per injection, so the tool checks not only that a fault fails a core test but that it fails the one it is aimed at - a build error makes everything red and would satisfy a bulk reading while telling a reader nothing about where to look."
+  }
+}

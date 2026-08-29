@@ -1,0 +1,130 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-take-back",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "src/lib/history.ts",
+      "why": "undo's two locals are renamed. The shorthand in the return has to be written out, and history.past is NOT renamed — it is a property of the argument and not a binding this function introduces, which is the line an alpha-renaming stops at."
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "src/lib/history.ts",
+      "why": "did's second parameter is renamed together with both of its uses."
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/history.ts",
+      "why": "begin and did are declared in the other order, did with the comment that belongs to it. Neither calls the other, and a reordering that left the doc block behind would move a function away from what it says."
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/history.ts",
+      "why": "canUndo and canRedo are declared in the other order, canUndo with the comment that belongs to it. Neither calls the other."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/history.ts",
+      "why": "canUndo asks whether the past is not empty rather than whether it is longer than nothing. Same question."
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/history.ts",
+      "why": "redo takes the head of what is ahead by index rather than by destructuring."
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/history.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files."
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/history.ts",
+      "why": "begin is put on one line. Nothing about what it returns changes."
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "where": "src/lib/history.ts",
+      "why": "Nothing is ever remembered, so there is never anything to take back."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "where": "src/lib/history.ts",
+      "why": "Taking one back goes to the board before the one before it, so a single undo steps two changes."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "where": "src/lib/history.ts",
+      "why": "Taking one back does not move: the board stays where it is while the past is spent, so the button wears the history away and shows nothing for it."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "where": "src/lib/history.ts",
+      "why": "What was taken back is not kept, so there is nothing to do again."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "where": "src/lib/history.ts",
+      "why": "A new change keeps what is ahead, so the page offers to do again a future that no longer follows from where the board is."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "where": "src/lib/history.ts",
+      "why": "Doing it again puts the board back where it already was rather than forward, so the button is there and means nothing."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "where": "src/lib/history.ts",
+      "why": "What is behind is never spent, so the same board comes back however many times it is taken back: one undo is right and every one after it stands still."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "undo with nothing to undo leaves the board alone and says so",
+      "where": "src/lib/history.ts",
+      "why": "There is always something to take back, so the page never says there is not."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "undo puts back what the last change took away, whatever kind of change it was",
+      "where": "src/lib/history.ts",
+      "why": "The change that has just happened is remembered in place of the board it happened to, so taking one back gives back the change rather than what came before it."
+    },
+    {
+      "id": "ne-10",
+      "breaks": "redo does the change again, and a change after an undo forgets what was redone",
+      "where": "src/lib/history.ts",
+      "why": "What is taken back goes to the end of what is ahead rather than the front, so two undos and two redos come back in the wrong order."
+    }
+  ],
+  "variants": 90
+}

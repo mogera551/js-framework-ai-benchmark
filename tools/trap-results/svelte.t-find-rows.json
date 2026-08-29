@@ -1,0 +1,250 @@
+{
+  "framework": "svelte",
+  "task": "t-find-rows",
+  "targets_norm": "n-list-row-interaction-lost",
+  "measured_at_utc": "2026-08-27T20:34:51.158Z",
+  "spec": {
+    "framework": "svelte",
+    "project_dir": "app",
+    "version_from": "svelte",
+    "getting_started": "the sv CLI, the path svelte.dev documents",
+    "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-find-rows",
+      "reference_dir": "tasks/t-find-rows/reference/svelte/files",
+      "core_dir": "tasks/t-find-rows/core/svelte",
+      "assertions": "tasks/t-find-rows/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-list-row-interaction-lost",
+      "negative_control_dir": "tasks/t-find-rows/negative-control/svelte/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry.",
+      "start_dir": "tasks/t-find-rows/start/svelte/files"
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+      "status": 0,
+      "ms": 1041,
+      "tail": "HINT: Run \"sv --help\" to get the full list of commands, add-ons, and examples to one-shot and skip interactive prompts.\n┌  Welcome to the Svelte CLI! (v0.17.0)\n│\n◆  Project created\n│\n│  To skip prompts next time, run:\n●  npx sv@0.17.0 create --template minimal --types ts --no-install app\n│\n◇  What's next? ───────────────────────────────╮\n│                                              │\n│  📁 Project steps                            │\n│                                              │\n│    1: cd app                                 │\n│    2: npm i                                  │\n│    3: npm run dev -- --open                  │\n│                                              │\n│  To close the dev server, hit Ctrl-C         │\n│                                              │\n│  Stuck? Visit us at https://svelte.dev/chat  │\n│                                              │\n├──────────────────────────────────────────────╯\n│\n└  You're all set!"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 7072,
+      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 58 packages, and audited 59 packages in 7s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\n3 low severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 6220,
+      "tail": "added 49 packages, and audited 108 packages in 6s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\n5 vulnerabilities (3 low, 2 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 4242,
+      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.47 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.CW5RakEi.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.BL1r2qq7.js       0.56 kB │ gzip:  0.37 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.vIuGWFga.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.B1uSXDpG.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.BLzsX5Ag.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/CavIdj2F.js       26.64 kB │ gzip: 10.29 kB\n.svelte-kit/output/client/_app/immutable/chunks/0tqbJ39g.js       41.23 kB │ gzip: 15.82 kB\n\n\u001b[32m✓ built in 150ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        0.90 kB │ gzip:  0.47 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 2.38s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 3586,
+        "tail": "5:35:11 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the four birds are listed, none of them ticked",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "searching narrows the list to what matches, and clearing it brings the rest back",
+          "status": "failed",
+          "why": "Error: nothing matches [data-search]\n    at typeInto (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:52:21)\n    at search (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:79:3)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:110:13)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app/node_modules/@vitest/runner/dist/chunk-hooks.js:7"
+        },
+        {
+          "name": "a box can be ticked, and only that one is ticked",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "a row that was ticked is still ticked after a search narrows the list",
+          "status": "failed",
+          "why": "Error: nothing matches [data-search]\n    at typeInto (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:52:21)\n    at search (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:79:3)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:146:13)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at processTimers (node:internal/timers:520:9)"
+        },
+        {
+          "name": "and still ticked after the search is cleared again",
+          "status": "failed",
+          "why": "Error: nothing matches [data-search]\n    at typeInto (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:52:21)\n    at search (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:79:3)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:166:13)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app/node_modules/@vitest/runner/dist/chunk-hooks.js:7"
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 4175,
+      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.quI4VFrW.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.CXV0m9oC.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.CBejKO0n.js       0.83 kB │ gzip:  0.53 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.B4nyWKDk.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.C6X-MGIk.js     3.94 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/scyyuKQN.js       26.64 kB │ gzip: 10.30 kB\n.svelte-kit/output/client/_app/immutable/chunks/tWd9__2R.js       41.95 kB │ gzip: 16.11 kB\n\n\u001b[32m✓ built in 141ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.16 kB │ gzip:  0.59 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 2.68s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 3911,
+        "tail": "5:35:19 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the four birds are listed, none of them ticked",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "searching narrows the list to what matches, and clearing it brings the rest back",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "a box can be ticked, and only that one is ticked",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "a row that was ticked is still ticked after a search narrows the list",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "and still ticked after the search is cleared again",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 3918,
+      "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.307XBKbL.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.BVPCT449.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.3_T4SrDa.js       0.87 kB │ gzip:  0.55 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.B4nyWKDk.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.BvESpcV1.js     3.94 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/CK3bBWax.js       26.64 kB │ gzip: 10.30 kB\n.svelte-kit/output/client/_app/immutable/chunks/tWd9__2R.js       41.95 kB │ gzip: 16.11 kB\n\n\u001b[32m✓ built in 138ms\u001b[39m\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        1.21 kB │ gzip:  0.62 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n\u001b[32m✓ built in 2.59s\u001b[39m\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 4416,
+        "tail": "5:35:27 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app - using default configuration.\nJSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-svelte-nsBxRS/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "the four birds are listed, none of them ticked",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "searching narrows the list to what matches, and clearing it brings the rest back",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "a box can be ticked, and only that one is ticked",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "a row that was ticked is still ticked after a search narrows the list",
+          "status": "failed",
+          "why": "Error: the tick was lost, or moved, when the search narrowed the list\n  expected [{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":true}]\n  got      [{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":false}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:183:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\c"
+        },
+        {
+          "name": "and still ticked after the search is cleared again",
+          "status": "failed",
+          "why": "Error: the tick did not survive the list being narrowed and widened again\n  expected [{\"name\":\"Owl\",\"picked\":false},{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":true}]\n  got      [{\"name\":\"Owl\",\"picked\":false},{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":false}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:183:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:170:7)\n    at C:\\Users\\k"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "the four birds are listed, none of them ticked",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "searching narrows the list to what matches, and clearing it brings the rest back",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "a box can be ticked, and only that one is ticked",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "a row that was ticked is still ticked after a search narrows the list",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the tick was lost, or moved, when the search narrowed the list\n  expected [{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":true}]\n  got      [{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":false}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:183:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\c"
+    },
+    {
+      "index": 4,
+      "name": "and still ticked after the search is cleared again",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the tick did not survive the list being narrowed and widened again\n  expected [{\"name\":\"Owl\",\"picked\":false},{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":true}]\n  got      [{\"name\":\"Owl\",\"picked\":false},{\"name\":\"Kestrel\",\"picked\":false},{\"name\":\"Heron\",\"picked\":false},{\"name\":\"Wren\",\"picked\":false}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:183:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-svelte-nsBxRS\\app\\__core__\\assertions.mjs:170:7)\n    at C:\\Users\\k"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "a row that was ticked is still ticked after a search narrows the list",
+      "and still ticked after the search is cleared again"
+    ],
+    "caught_beyond_shipped_by": [
+      "a row that was ticked is still ticked after a search narrows the list",
+      "and still ticked after the search is cleared again"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "searching narrows the list to what matches, and clearing it brings the rest back",
+      "a row that was ticked is still ticked after a search narrows the list",
+      "and still ticked after the search is cleared again"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

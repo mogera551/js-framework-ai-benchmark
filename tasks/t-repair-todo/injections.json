@@ -1,0 +1,42 @@
+{
+  "schema": "aoi-injections/0.6",
+  "task": {
+    "id": "t-repair-todo",
+    "version": "0.6"
+  },
+  "starting_repository": "t-repair-todo/start",
+  "injections": [
+    {
+      "inject_id": "i-01",
+      "kind": "api",
+      "file": "src/lib/order.ts",
+      "line_start": 5,
+      "line_end": 5,
+      "note": "the array API is called for its return value while it also mutates the caller’s list"
+    },
+    {
+      "inject_id": "i-02",
+      "kind": "import",
+      "file": "src/lib/todo.ts",
+      "line_start": 1,
+      "line_end": 1,
+      "note": "the same name is imported from the module that shouts it rather than the one that stores it"
+    },
+    {
+      "inject_id": "i-03",
+      "kind": "state_update",
+      "file": "src/lib/todo.ts",
+      "line_start": 11,
+      "line_end": 11,
+      "note": "the update is written rather than turned, so an item can be marked done and never un-marked"
+    },
+    {
+      "inject_id": "i-04",
+      "kind": "old_syntax",
+      "file": "src/lib/share.ts",
+      "line_start": 3,
+      "line_end": 3,
+      "note": "a superseded encoder that differs on the characters the newer one was introduced for"
+    }
+  ]
+}

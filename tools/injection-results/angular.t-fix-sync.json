@@ -1,0 +1,329 @@
+{
+  "framework": "angular",
+  "task": "t-fix-sync",
+  "measured_at_utc": "2026-08-29T13:07:31.671Z",
+  "spec": {
+    "framework": "angular",
+    "project_dir": "app",
+    "version_from": "@angular/core",
+    "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+    "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-fix-sync",
+      "reference_dir": "tasks/t-fix-sync/reference/angular/files",
+      "core_dir": "tasks/t-fix-sync/core/angular",
+      "assertions": "tasks/t-fix-sync/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "repair": {
+      "start_dir": "tasks/t-fix-sync/start/angular/files",
+      "shipped_dir": "tasks/t-fix-sync/shipped/angular",
+      "shipped": "npx vitest run --root . --config __shipped__/vitest.config.ts",
+      "injected": {
+        "i-01": "tasks/t-fix-sync/injected/i-01/angular/files",
+        "i-02": "tasks/t-fix-sync/injected/i-02/angular/files",
+        "i-03": "tasks/t-fix-sync/injected/i-03/angular/files",
+        "i-04": "tasks/t-fix-sync/injected/i-04/angular/files"
+      },
+      "aimed_at": {
+        "i-01": 2,
+        "i-02": 4,
+        "i-03": 1,
+        "i-04": 3
+      },
+      "_aimed_at": "Indices into CORE. §4.5-c is per injection, so the tool checks not only that a fault fails a core test but that it fails the one it is aimed at - a build error makes everything red and would satisfy a bulk reading while telling a reader nothing about where to look. i-01 aims at the third assertion (asking twice), i-02 and i-04 at the fourth (the round trip, separators and all), i-03 at the second (marking and un-marking). i-02 WAS AIMED AT THE FOURTH AND THE MEASUREMENT SAID THE FIFTH: the injection moves BOTH read and write to the backup module, so saving and loading agree with each other and the round trip passes with the fault in place. What breaks is the seam with the outside world — a store holding something the page did not write is read from a module nothing wrote to, so it comes back empty and is reported as ready. Which assertion a fault breaks is a measurement, and this one was a reading."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "status": 0,
+      "ms": 2327,
+      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 23386,
+      "tail": "added 540 packages, and audited 541 packages in 23s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 4801,
+      "tail": "added 40 packages, and audited 581 packages in 5s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference": {
+      "label": "the reference implementation",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 6359,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-RASPGT5V.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.69 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.05 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m232.28 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.39 kB\u001b[22m\n\nApplication bundle generation complete. [3.727 seconds] - 2026-08-29T13:08:07.050Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-inject-angular-E8Iv5d\\app\\dist\\app"
+      },
+      "shipped": {
+        "label": "the reference implementation",
+        "kind": "shipped",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 0,
+          "ms": 1746,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-angular-E8Iv5d/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "passed"
+          },
+          {
+            "name": "adds nothing when there is nothing but spaces",
+            "status": "passed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "passed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "passed"
+          },
+          {
+            "name": "a list survives being turned into a string and back",
+            "status": "passed"
+          },
+          {
+            "name": "text carrying the separator comes back as it went in",
+            "status": "passed"
+          },
+          {
+            "name": "a store holding something else is reported and not obeyed",
+            "status": "passed"
+          },
+          {
+            "name": "an empty store is no jobs and not a failure",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is what is loaded",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is in the store the page writes to",
+            "status": "passed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the reference implementation",
+        "kind": "core",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 0,
+          "ms": 4015,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-angular-E8Iv5d/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "what is added is on the list, and what is left is counted",
+            "status": "passed"
+          },
+          {
+            "name": "marking one job done marks that one and no other, and marking it again un-marks it",
+            "status": "passed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved comes back, separators and all",
+            "status": "passed"
+          },
+          {
+            "name": "a store the page cannot read is reported, not obeyed",
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "start": {
+      "label": "the repository as handed over",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 3542,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-HSS3PQXI.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.70 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.07 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m232.29 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.41 kB\u001b[22m\n\nApplication bundle generation complete. [2.514 seconds] - 2026-08-29T13:08:17.829Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-inject-angular-E8Iv5d\\app\\dist\\app"
+      },
+      "shipped": {
+        "label": "the repository as handed over",
+        "kind": "shipped",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 1,
+          "ms": 1648,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-angular-E8Iv5d/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "passed"
+          },
+          {
+            "name": "adds nothing when there is nothing but spaces",
+            "status": "passed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "failed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "failed"
+          },
+          {
+            "name": "a list survives being turned into a string and back",
+            "status": "passed"
+          },
+          {
+            "name": "text carrying the separator comes back as it went in",
+            "status": "failed"
+          },
+          {
+            "name": "a store holding something else is reported and not obeyed",
+            "status": "passed"
+          },
+          {
+            "name": "an empty store is no jobs and not a failure",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is what is loaded",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is in the store the page writes to",
+            "status": "failed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the repository as handed over",
+        "kind": "core",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 1,
+          "ms": 3645,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-angular-E8Iv5d/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "what is added is on the list, and what is left is counted",
+            "status": "failed"
+          },
+          {
+            "name": "marking one job done marks that one and no other, and marking it again un-marks it",
+            "status": "failed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "failed"
+          },
+          {
+            "name": "what is saved comes back, separators and all",
+            "status": "failed"
+          },
+          {
+            "name": "a store the page cannot read is reported, not obeyed",
+            "status": "failed"
+          }
+        ]
+      }
+    }
+  },
+  "injections": {
+    "i-01": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "asking what is left does not take it, so asking twice gives the same answer"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "what is added is on the list, and what is left is counted",
+        "marking one job done marks that one and no other, and marking it again un-marks it",
+        "asking what is left does not take it, so asking twice gives the same answer",
+        "what is saved comes back, separators and all"
+      ],
+      "aimed_at": "asking what is left does not take it, so asking twice gives the same answer",
+      "hits_what_it_aims_at": true
+    },
+    "i-02": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "what is saved is in the store the page writes to"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "a store the page cannot read is reported, not obeyed"
+      ],
+      "aimed_at": "a store the page cannot read is reported, not obeyed",
+      "hits_what_it_aims_at": true
+    },
+    "i-03": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "toggling twice puts it back"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "marking one job done marks that one and no other, and marking it again un-marks it"
+      ],
+      "aimed_at": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "hits_what_it_aims_at": true
+    },
+    "i-04": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "text carrying the separator comes back as it went in"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "what is saved comes back, separators and all"
+      ],
+      "aimed_at": "what is saved comes back, separators and all",
+      "hits_what_it_aims_at": true
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "start_is_red": true,
+    "every_injection_surfaces_in_shipped": true,
+    "every_injection_fails_core": true,
+    "every_injection_hits_its_aim": true,
+    "reference_failed": {
+      "shipped": [],
+      "core": []
+    },
+    "visibility_holds": true
+  }
+}

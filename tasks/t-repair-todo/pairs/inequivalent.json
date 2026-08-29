@@ -1,0 +1,93 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each pair is (the reference implementation, the reference with one behaviour changed), and the change is written down here rather than left to be inferred from the result — the same way pairs/in-class.json writes down its transformations.",
+  "_why_one_edit_and_not_five": "This task keeps its logic framework-free in src/lib, at the same path in every edition, so one edit lands identically in all five trees. tasks/t-note-list states five per pair because its logic is in the component. Both shapes are declared; neither is inferred.",
+  "_why_they_are_measured_too": "The in-class pairs are meaning-preserving \"by construction\", and tools/measure-pairs.mjs measures that anyway because by-construction is a claim about the author. The same reading applies from the other side: an inequivalent pair the core acceptance set still PASSES is a pair labelled rather than measured. Each one names the core assertion it breaks, and the measurement is what says whether it does.",
+  "task": "t-repair-todo",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "breaks": "an added item is shown with the text that was typed",
+      "why": "An added item is stored shouted, using the heading normaliser instead of the text one. The two export the same name, which is what makes this the mistake it is.",
+      "file": "src/lib/todo.ts",
+      "from": "import { normalise } from './text';",
+      "to": "import { normalise } from './label';"
+    },
+    {
+      "id": "ne-02",
+      "breaks": "an item can be marked done and un-marked again",
+      "why": "Marking clears done rather than turning it, so an item can never be shown as done at all.",
+      "_first_attempt": "Giving every added item the same id. The two items the assertions work with are the ones the page starts holding and never went through addTodo, and the assertion that does add one reads its label rather than its id. The change was real and the specification does not reach it.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+      "to": "return list.map((t) => (t.id === id ? { ...t, done: false } : t));"
+    },
+    {
+      "id": "ne-03",
+      "breaks": "an item can be marked done and un-marked again",
+      "why": "Marking sets done rather than flipping it, so an item can be marked and never un-marked.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+      "to": "return list.map((t) => (t.id === id ? { ...t, done: true } : t));"
+    },
+    {
+      "id": "ne-04",
+      "breaks": "an item can be marked done and un-marked again",
+      "why": "Marking one item marks every item, because the id is not consulted.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+      "to": "void id;\n  return list.map((t) => ({ ...t, done: !t.done }));"
+    },
+    {
+      "id": "ne-05",
+      "breaks": "turning the order round and back shows the list as it was",
+      "why": "Turning the order round drops the first item as well, so the list that comes back is shorter than the one that went in.",
+      "_first_attempt": "Sorting by text instead of reversing. Sorting twice is sorting once, so \"turning the order round and back shows the list as it was\" was satisfied by a list that never moved — the assertion asks for the round trip and a fixed point makes the round trip free.",
+      "file": "src/lib/order.ts",
+      "from": "return [...list].reverse();",
+      "to": "return [...list].reverse().slice(1);"
+    },
+    {
+      "id": "ne-06",
+      "breaks": "turning the order round and back shows the list as it was",
+      "why": "The order is turned round in place rather than on a copy, so the list the caller is holding is turned round under it — which is what the reference says in its own comment it does not do.",
+      "file": "src/lib/order.ts",
+      "from": "return [...list].reverse();",
+      "to": "return list.reverse();"
+    },
+    {
+      "id": "ne-07",
+      "breaks": "the share link of an item encodes what needs encoding",
+      "why": "The text is put into the link as it stands, so anything in it that needs encoding is not encoded.",
+      "file": "src/lib/share.ts",
+      "from": "return '/share?text=' + encodeURIComponent(text);",
+      "to": "return '/share?text=' + text;"
+    },
+    {
+      "id": "ne-08",
+      "breaks": "the share link of an item encodes what needs encoding",
+      "why": "The link encodes the whole query rather than the text, so the separator between the parameter and its value is encoded along with it and the link no longer carries a parameter at all.",
+      "file": "src/lib/share.ts",
+      "from": "return '/share?text=' + encodeURIComponent(text);",
+      "to": "return '/share?' + encodeURIComponent('text=' + text);"
+    },
+    {
+      "id": "ne-09",
+      "breaks": "taking an item off the list leaves the others",
+      "why": "Taking an item off keeps that one and drops the others, which is the comparison the other way round.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.filter((t) => t.id !== id);",
+      "to": "return list.filter((t) => t.id === id);"
+    },
+    {
+      "id": "ne-10",
+      "breaks": "taking an item off the list leaves the others",
+      "why": "Taking an item off takes the one after it as well, so an item nobody asked to remove leaves the list with it.",
+      "_first_attempt": "Un-marking every item that remains. The assertion about removing reads which rows remain and not what was done to them, so the change was real and unread.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.filter((t) => t.id !== id);",
+      "to": "const at = list.findIndex((t) => t.id === id);\n  return list.filter((_, k) => k !== at && k !== at + 1);"
+    }
+  ],
+  "_what_measuring_said": "Three of the ten changed something the core acceptance set does not read: the id addTodo issues (the items the assertions use never go through it), the done flags of the rows that remain after a removal (the assertion reads which rows remain), and reversing replaced by sorting (sorting twice is sorting once, so the round trip the assertion asks for was free). A pair is inequivalent when the artifacts differ in the behaviour the TASK specifies, and what the task specifies is what its core set reads."
+}

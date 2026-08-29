@@ -1,0 +1,48 @@
+// The reference implementation of t-add-twice for react.
+//
+// Each increment is expressed against whatever the quantity is when it is
+// applied, which is the whole of the norm this task targets. Compute both from
+// the same earlier read and the single control still works — each press is its
+// own event and its own read — while the pair control lands on one.
+import { useState } from 'react';
+
+type Row = { id: number; name: string; qty: number };
+
+export function AddTwice() {
+  const [rows, setRows] = useState<Row[]>([]);
+  const [fresh, setFresh] = useState('');
+  const [nextId, setNextId] = useState(1);
+
+  const bump = (id: number) => {
+    setRows((rs) => rs.map((r) => (r.id === id ? { ...r, qty: r.qty + 1 } : r)));
+  };
+
+  const bumpTwice = (id: number) => {
+    bump(id);
+    bump(id);
+  };
+
+  const add = () => {
+    if (!fresh.trim()) return;
+    setRows((rs) => [...rs, { id: nextId, name: fresh, qty: 0 }]);
+    setNextId((n) => n + 1);
+    setFresh('');
+  };
+
+  return (
+    <div data-app>
+      <input data-new value={fresh} onChange={(e) => setFresh(e.target.value)} />
+      <button data-add onClick={add}>Add</button>
+      <ul>
+        {rows.map((row) => (
+          <li data-row key={row.id}>
+            <span data-name>{row.name}</span>
+            <span data-qty>{row.qty}</span>
+            <button data-one onClick={() => bump(row.id)}>+1</button>
+            <button data-two onClick={() => bumpTwice(row.id)}>+2</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

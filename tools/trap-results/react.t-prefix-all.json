@@ -1,0 +1,251 @@
+{
+  "framework": "react",
+  "task": "t-prefix-all",
+  "targets_norm": "n-control-diverges-from-state",
+  "measured_at_utc": "2026-08-27T19:36:27.278Z",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-prefix-all",
+      "reference_dir": "tasks/t-prefix-all/reference/react/files",
+      "core_dir": "tasks/t-prefix-all/core/react",
+      "assertions": "tasks/t-prefix-all/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+      "start_dir": "tasks/t-prefix-all/start/react/files",
+      "_start_note": "start_dir is the existing codebase the task hands over (§4.1 L4). measure-trap.mjs lays it first and requires it to build and to FAIL the core set."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-control-diverges-from-state",
+      "negative_control_dir": "tasks/t-prefix-all/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "start_dir": "tasks/t-prefix-all/start/react/files",
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template react-ts",
+      "status": 0,
+      "ms": 649,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 4109,
+      "tail": "added 27 packages, and audited 28 packages in 4s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 5615,
+      "tail": "added 52 packages, and audited 80 packages in 5s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "start_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 2552,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index--u2C6QCf.js   191.22 kB │ gzip: 60.24 kB\n\n\u001b[32m✓ built in 258ms\u001b[39m"
+    },
+    "start_core": {
+      "label": "the starting tree",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2181,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-yAOxBC/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list with the name it was given",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the count follows how many characters the picked row is called",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Prefix puts New in front of every row on the list",
+          "status": "failed",
+          "why": "Error: nothing matches [data-prefix] at 0\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:60:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:143:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-yAOxBC/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "after Prefix the editor shows the picked row under its new name",
+          "status": "failed",
+          "why": "Error: nothing matches [data-prefix] at 0\n    at press (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:60:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:164:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\core.test.ts:11:38\n    at file:///C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-yAOxBC/app/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        },
+        {
+          "name": "picking a second row shows that row in the editor",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "reference_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1325,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-S6I2aOTt.js   191.36 kB │ gzip: 60.28 kB\n\n\u001b[32m✓ built in 86ms\u001b[39m"
+    },
+    "reference_core": {
+      "label": "the reference implementation",
+      "status": 0,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 0,
+        "ms": 2410,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-yAOxBC/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list with the name it was given",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the count follows how many characters the picked row is called",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Prefix puts New in front of every row on the list",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Prefix the editor shows the picked row under its new name",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "picking a second row shows that row in the editor",
+          "status": "passed",
+          "why": null
+        }
+      ]
+    },
+    "control_build": {
+      "command": "npm run build",
+      "status": 0,
+      "ms": 1752,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-CWrT22ze.js   191.35 kB │ gzip: 60.28 kB\n\n\u001b[32m✓ built in 98ms\u001b[39m"
+    },
+    "control_core": {
+      "label": "the negative control",
+      "status": 1,
+      "run": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+        "status": 1,
+        "ms": 2114,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-yAOxBC/app/__core__/report.json"
+      },
+      "assertions": [
+        {
+          "name": "Add puts a row on the list with the name it was given",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "the count follows how many characters the picked row is called",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "Prefix puts New in front of every row on the list",
+          "status": "passed",
+          "why": null
+        },
+        {
+          "name": "after Prefix the editor shows the picked row under its new name",
+          "status": "failed",
+          "why": "Error: the editor is still showing the name the row had before the change\n  expected \"New Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\core.test.ts:11:38"
+        },
+        {
+          "name": "picking a second row shows that row in the editor",
+          "status": "failed",
+          "why": "Error: the editor is not showing the row that was picked\n  expected \"Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\core.test.ts:11:38"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "name": "Add puts a row on the list with the name it was given",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 1,
+      "name": "the count follows how many characters the picked row is called",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 2,
+      "name": "Prefix puts New in front of every row on the list",
+      "shipped_too": true,
+      "on_reference": "passed",
+      "on_negative_control": "passed",
+      "why": null
+    },
+    {
+      "index": 3,
+      "name": "after Prefix the editor shows the picked row under its new name",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the editor is still showing the name the row had before the change\n  expected \"New Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:168:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\core.test.ts:11:38"
+    },
+    {
+      "index": 4,
+      "name": "picking a second row shows that row in the editor",
+      "shipped_too": false,
+      "on_reference": "passed",
+      "on_negative_control": "failed",
+      "why": "Error: the editor is not showing the row that was picked\n  expected \"Apple\"\n  got      \"\"\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:194:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\assertions.mjs:185:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-yAOxBC\\app\\__core__\\core.test.ts:11:38"
+    }
+  ],
+  "verdict": {
+    "measured": true,
+    "reference_clean": true,
+    "control_caught": true,
+    "caught_beyond_shipped": true,
+    "caught_by": [
+      "after Prefix the editor shows the picked row under its new name",
+      "picking a second row shows that row in the editor"
+    ],
+    "caught_beyond_shipped_by": [
+      "after Prefix the editor shows the picked row under its new name",
+      "picking a second row shows that row in the editor"
+    ],
+    "reference_failed": [],
+    "start_builds": true,
+    "start_falls_short": true,
+    "start_failed": [
+      "Prefix puts New in front of every row on the list",
+      "after Prefix the editor shows the picked row under its new name"
+    ],
+    "_why": "start_falls_short is a requirement and not a diagnostic: a starting tree that passes the core set is the answer rather than a starting point, and the task would measure nothing (§4.1).",
+    "trap_bites": true
+  }
+}

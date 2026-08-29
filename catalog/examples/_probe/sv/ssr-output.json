@@ -1,0 +1,9 @@
+{
+  "text": "<!--[--><span data-stamp=\"\">made ahead of time</span><!--]-->",
+  "title": "<!--[--><span data-stamp=\"\" title=\"made ahead of time\">fixed</span><!--]-->",
+  "class": "<!--[--><span data-stamp=\"\" class=\"made-ahead-of-time\">fixed</span><!--]-->",
+  "style": "<!--[--><span data-stamp=\"\" style=\"--stamp: made-ahead-of-time\">fixed</span><!--]-->",
+  "serverOnly": "<!--[--><span data-stamp=\"true\" title=\"made ahead of time\">fixed</span><!--]-->",
+  "derivedRef": "<!--[--><span data-stamp=\"derived-ref\" title=\"made ahead of time\">fixed</span><!--]-->",
+  "effectRef": "<!--[--><span data-stamp=\"effect-ref\">fixed</span><!--]-->"
+}

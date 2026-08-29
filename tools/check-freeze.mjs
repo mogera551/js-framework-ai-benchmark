@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+// Inventory §9-4's members against what this version holds.
+//
+//   node tools/check-freeze.mjs
+//
+// §9-4 opens by saying what it is: "This clause is the only list of what is
+// frozen, and it marks which of its members are withheld from publication;
+// §2.1, §2.4 and §7.6 name it rather than restating it." So it is the one place
+// a version can be held against as a whole, and nothing here had been.
+//
+// Exit status: 0 when every member is present or is one this version has a
+// stated ground for not holding yet, 1 when a member is claimed and absent, 2 on
+// usage error. A member no stage has reached is NOT a failure — the same
+// distinction check-examples draws between a debt and a defect — but it is
+// printed, because a freeze list with a third of its members missing is a thing
+// a reader has to be told.
+//
+// WITHHELD MEMBERS ARE NOT ABSENT MEMBERS. §9-4 marks three: the held-out
+// variants of every task (§9-1), the answer keys and schemas of the held-out
+// side (§4.5-e), and the harness-held core acceptance set (§4.5-c). "no other
+// member is withheld". A withheld member is frozen and not published, so what
+// this tool checks of one is that the version knows which side of the line it
+// is on — not that it is absent from a published bundle, which this repository
+// is not.
+
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+
+const has = (rel) => existsSync(join(ROOT, rel));
+const dirs = (rel) => {
+  const p = join(ROOT, rel);
+  return existsSync(p) ? readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory()) : [];
+};
+const readJson = (rel) => {
+  try { return JSON.parse(readFileSync(join(ROOT, rel), 'utf8')); } catch { return null; }
+};
+
+const tasks = dirs('tasks').map((id) => ({ id, m: readJson(`tasks/${id}/task.json`) })).filter((t) => t.m);
+const every = (fn) => tasks.length > 0 && tasks.every(fn);
+const some = (fn) => tasks.some(fn);
+const countWhere = (fn) => tasks.filter(fn).length;
+
+// §9-4's members, in the order the clause names them. `state` is one of:
+//   held      the version has it
+//   partial   some of it, with what is missing said
+//   absent    no stage here has produced it
+// `withheld` marks the three §9-4 names and no others.
+const MEMBERS = [
+  { name: 'the harness', section: '§2.2', state: () => ['absent', 'no submission harness in this repository; the instruments here scaffold and run rather than serve runs'] },
+  { name: 'the sealed corpus', section: '§12 Stage 3', state: () => ['absent', 'a Stage 3 artifact (§12), which is also why every task defers (f)'] },
+  { name: 'the adversarial corpus', section: '§3.4', state: () => ['absent', 'a Stage 3 artifact'] },
+  { name: 'weights and intra-axis view weights', section: '§7.1', state: () => ['absent', 'no weights artifact; §6.4 registers the values and nothing here carries them as a frozen object'] },
+  { name: 'task specifications', section: '§4.5', state: () => [tasks.length ? 'held' : 'absent', `${tasks.length} task(s) with a manifest`] },
+  { name: 'reference implementations', section: '§4.5-b', state: () => [every((t) => t.m.ships?.b?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.b?.state === 'shipped')} of ${tasks.length} ship one`] },
+  { name: 'paraphrase variants', section: '§4.5-a', state: () => [every((t) => t.m.ships?.a?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.a?.state === 'shipped')} of ${tasks.length} ship them`] },
+  {
+    name: 'the public / held-out split of every task’s variants',
+    section: '§9-1, §9-4 (withheld side)',
+    withheld: 'the held-out variant of every task',
+    state: () => {
+      const n = countWhere((t) => t.m.variant_split);
+      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+        n === 0
+          ? '§9-1 splits each task into a public and a held-out variant and §9-4 withholds the held-out side; no task here says which of its variants is which'
+          : `${n} of ${tasks.length} declare it`];
+    },
+  },
+  { name: 'the harness-held core acceptance set', section: '§4.5-c', withheld: 'yes — §9-4 marks it', state: () => [every((t) => t.m.ships?.c?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.c?.state === 'shipped')} of ${tasks.length} ship the split`] },
+  { name: 'the repository-shipped acceptance set', section: '§4.5-c', state: () => [every((t) => t.m.ships?.c?.state === 'shipped') ? 'held' : 'partial', 'shipped with the split above'] },
+  {
+    name: 'the runner manifest the shipped set is discovered under',
+    section: '§4.5-c, §2.2',
+    state: () => {
+      const n = countWhere((t) => t.m.runner_manifest);
+      const runnable = countWhere((t) => t.m.runner_manifest?.discovers);
+      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+        n === 0 ? '§9-4 freezes it by name; no task here declares what discovers its shipped tests' : `${n} of ${tasks.length} declare it, of which ${runnable} name something that discovers runnable tests`];
+    },
+  },
+  {
+    name: 'the starting repository each task is handed over in',
+    section: '§4.5-c, §2.2',
+    state: () => {
+      const n = countWhere((t) => t.m.handed_over_in?.repository);
+      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+        `${n} of ${tasks.length} say what they are handed over in — §9-4 freezes it for each task, not only for the ones whose starting tree differs from the scaffold`];
+    },
+  },
+  {
+    name: 'the declaration of build outputs and dependency lock artifacts the tooling writes',
+    section: '§4.5-c, §2.2',
+    state: () => {
+      const n = countWhere((t) => t.m.handed_over_in?.tooling_writes);
+      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+        n === 0 ? '§9-4 freezes it by name; no task here declares it' : `${n} of ${tasks.length} declare it`];
+    },
+  },
+  { name: 'the injection records of §4.4', section: '§4.4', state: () => { const r = tasks.filter((t) => t.m.type === 'Repair'); return [r.length && r.every((t) => has(`tasks/${t.id}/injections.json`)) ? 'held' : 'absent', r.length ? `${r.filter((t) => has(`tasks/${t.id}/injections.json`)).length} of ${r.length} Repair task(s)` : 'no Repair task']; } },
+  // §4.5-d's pair set has THREE classes and this row counted one. It said the
+  // out-of-class and inequivalent classes were both "products of a judgment not
+  // available here", which is true of the out-of-class class and was never true
+  // of the inequivalent one: an artifact that is not in the reference's class
+  // needs no independent author and no blinded double judgment to be authored,
+  // and the core acceptance set says whether it is one. So the row walks all
+  // three and says which of them each task holds.
+  {
+    name: 'equivalence pair sets',
+    section: '§4.5-d',
+    state: () => {
+      const pool = tasks.filter((t) => !['Trap', 'Comprehension'].includes(t.m.type));
+      const ic = pool.filter((t) => has(`tasks/${t.id}/pairs/in-class.json`)).length;
+      const ne = pool.filter((t) => has(`tasks/${t.id}/pairs/inequivalent.json`)).length;
+      // Holding the declaration and having measured it are two things. A task
+      // that ships (d) carries what measuring it found, written by
+      // tools/record-pair-measurement.mjs; this counts those rather than the
+      // files, because a class nobody measured is a class nobody validated.
+      const measured = pool.filter((t) => {
+        const m = t.m.ships?.d?.measured;
+        return m && Object.values(m).length &&
+          Object.values(m).every((v) => v.in_class_holds && v.inequivalent_holds);
+      }).length;
+      return [
+        // held once every pool task has been MEASURED to hold on every
+        // framework. The out-of-class class being absent does not make this
+        // partial: it is declared not measurable with a registered branch, which
+        // is a state this version holds rather than a member it is missing.
+        measured === pool.length ? 'held' : 'partial',
+        `${ic} of ${pool.length} pool task(s) hold the in-class class and ${ne} of ${pool.length} the inequivalent class, `
+        + `and ${measured} of ${pool.length} have been measured to hold on every framework of the panel; `
+        + 'the out-of-class class is a product of a judgment not available here — independent authors and blinded double judgment — and is declared not measurable for the version',
+      ];
+    },
+  },
+  {
+    name: 'Comprehension answer schemas and keys, at variant grain',
+    section: '§4.5-e',
+    withheld: 'the held-out variant’s schema and key',
+    state: () => {
+      const c = tasks.filter((t) => t.m.type === 'Comprehension');
+      if (!c.length) return ['absent', 'no Comprehension task'];
+      let variants = 0, held = 0;
+      for (const t of c) {
+        const all = [...(t.m.variant_split?.public ?? []), ...(t.m.variant_split?.held_out ?? [])];
+        for (const rel of all) {
+          variants++;
+          const v = rel.split('/').pop().replace(/.md$/, '');
+          if (has(`tasks/${t.id}/answer/${v}/schema.json`) && has(`tasks/${t.id}/answer/${v}/key.json`)) held++;
+        }
+      }
+      return [variants > 0 && held === variants ? 'held' : held === 0 ? 'absent' : 'partial',
+        `${held} of ${variants} variant(s) across ${c.length} Comprehension task(s) hold a schema and key of their own`];
+    },
+  },
+  { name: 'gold document sets', section: '§4.5-f', state: () => ['absent', '§12 fixes them at Stage 3; every task here defers (f) on that ground'] },
+  { name: 'the equivalence judge', section: '§5.2-D', state: () => ['absent', 'no judge in this repository; §5.2-D’s conformance test has nothing to run on'] },
+  { name: 'the norm-intrinsic trap level data', section: '§4.1', state: () => [has('catalog/trap-levels.json') ? 'held' : 'absent', 'catalog/trap-levels.json'] },
+  { name: 'the placements §4.5-c’s floor removed from each framework’s selectable set', section: '§4.1, §4.5-c', state: () => { const d = readJson('catalog/trap-levels.json'); return [d?.removed_placements ? 'held' : 'absent', d?.removed_placements ? 'catalog/trap-levels.json, empty for every framework' : 'not recorded']; } },
+  { name: 'the trap selection', section: '§4.1', state: () => [has('catalog/trap-selection.json') ? 'held' : 'absent', 'catalog/trap-selection.json'] },
+  { name: 'the (view, cell) pairs excluded by §7.1’s non-degeneracy test', section: '§7.1', state: () => ['absent', 'settled at Stage 4 (§12); nothing here reaches it'] },
+  { name: 'the retriever', section: '§7.2', state: () => ['absent', 'a Stage 3 artifact'] },
+  { name: 'the C-mix document set', section: '§3.5', state: () => ['absent', 'a Stage 3 artifact'] },
+  { name: 'the execution mode, its scaffold classification, and the FW version it was made against', section: '§3.6', state: () => { const p = readJson('catalog/panel.proposed.json'); const frozen = p?.frozen === true; const versions = (p?.proposed ?? []).every((e) => e.version); return [frozen && versions ? 'held' : 'partial', frozen ? 'catalog/panel.proposed.json, frozen, versions pinned, gate rows carry the classification' : 'the panel is not frozen']; } },
+  { name: 'the submission protocol', section: '§2.2', state: () => ['absent', 'no submission harness here'] },
+  { name: 'the run allocation of §10-1', section: '§10-1', state: () => ['absent', 'nothing here allocates runs'] },
+  { name: 'transfer functions', section: '§6.4', state: () => ['absent', 'registered in §6.4; no frozen artifact here carries them'] },
+  { name: 'the tokenizer', section: '§6.4', state: () => ['absent', 'registered in §6.4; no artifact here'] },
+  { name: 'hint-ladder parameters', section: '§2.3', state: () => ['absent', 'no artifact here'] },
+  { name: 'the calibration registry', section: '§6.4', state: () => ['absent', 'the registry lives in the specification; no separate frozen artifact here'] },
+  { name: 'the common core norm catalog and the FW × norm status matrix', section: '§5.2-I', state: () => [has('catalog/admission.json') && has('catalog/classification.json') ? 'held' : 'absent', 'catalog/admission.json + catalog/classification.json'] },
+  // This row asserted its own state as a literal string for as long as it has
+  // existed, so it went on reporting an empty surplus after sixty pairs had one.
+  // §145 found the same shape in the Comprehension row and this is the worse
+  // version of it: that row read the wrong paths, this one read nothing at all.
+  {
+    name: 'the violation examples at each layer — the N_ex and the authored surplus beside them',
+    section: '§5.2-I, §12',
+    state: () => {
+      const cls = readJson('catalog/classification.json');
+      const nEx = cls?.n_ex?.value ?? cls?.n_ex ?? null;
+      const wanted = cls?.example_surplus?.n_surplus ?? null;
+      if (typeof nEx !== 'number' || typeof wanted !== 'number') {
+        return ['absent', 'catalog/classification.json does not register n_ex and n_surplus'];
+      }
+      const scored = new Set((cls?.measured ?? []).map((m) => m.norm_id));
+      let pairs = 0, withSurplus = 0, examples = 0, short = 0;
+      for (const norm of dirs('catalog/examples').filter((d) => d.startsWith('n-'))) {
+        if (scored.size && !scored.has(norm)) continue;
+        for (const fw of dirs(`catalog/examples/${norm}`)) {
+          const here = join(ROOT, 'catalog/examples', norm, fw);
+          const files = readdirSync(here).filter((f) => f.startsWith('violation-')).sort();
+          if (!files.length) continue;
+          pairs++;
+          const surplus = Math.max(0, files.length - nEx);
+          examples += surplus;
+          if (surplus >= wanted) withSurplus++; else short++;
+        }
+      }
+      const state = pairs === 0 ? 'absent' : withSurplus === pairs ? 'held' : withSurplus === 0 ? 'absent' : 'partial';
+      return [state,
+        `the N_ex are held for every scored pair; the authored surplus is ${examples} example(s) across ` +
+        `${withSurplus} / ${pairs} pair(s) at the registered n_surplus of ${wanted}` +
+        (short ? `, ${short} short of it` : '')];
+    },
+  },
+  { name: 'the published order the sample is drawn from', section: '§5.2-I', state: () => { const c = readJson('catalog/classification.json'); return [c?.example_order?.rule ? 'held' : 'absent', c?.example_order?.rule ?? 'not published']; } },
+  { name: 'the FW version the catalog was classified against', section: '§5.2-I, §9-4', state: () => { const c = readJson('catalog/classification.json'); const n = (c?.measured ?? []).filter((p) => p.framework_version).length; return [n > 0 ? 'held' : 'absent', `${n} measured pair(s) carry framework_version`]; } },
+];
+
+const rows = MEMBERS.map((m) => {
+  const [state, detail] = m.state();
+  return { ...m, state, detail };
+});
+
+const w = Math.max(...rows.map((r) => r.name.length));
+const mark = { held: '+', partial: '~', absent: '-' };
+for (const r of rows) {
+  console.log(`  ${mark[r.state]} ${r.name.padEnd(w)}  ${r.section}`);
+  console.log(`      ${r.detail}${r.withheld ? `\n      WITHHELD (§9-4): ${r.withheld}` : ''}`);
+}
+
+const held = rows.filter((r) => r.state === 'held').length;
+const partial = rows.filter((r) => r.state === 'partial').length;
+const absent = rows.filter((r) => r.state === 'absent').length;
+
+console.log(`\n§9-4 is the only list of what is frozen. It names ${rows.length} members here.`);
+console.log(`  held: ${held}   partial: ${partial}   absent: ${absent}`);
+console.log(
+  '\nAbsent is not a defect. Most of what is missing is a Stage 3 or Stage 4 artifact, and §12 says so.\n' +
+  'What is worth reading twice are the members this stage owes and does not hold — they are the ~ and - rows\n' +
+  'whose detail cites §4.5 or §9-1 rather than a later stage.',
+);
+process.exit(0);

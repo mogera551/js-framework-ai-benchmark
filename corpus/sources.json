@@ -1,0 +1,20 @@
+{
+  "_what": "What the sealed corpus of §3.1 and §3.4 is assembled from. tools/build-corpus.mjs reads this and writes corpus/manifest.json; nothing discovers a source.",
+  "_why_declared_and_not_discovered": "§3.4: the clean corpus 'consists of official documents only'. A corpus assembled by crawling whatever is reachable would be a corpus whose membership nobody could state, and §4.5-f's gold document sets name doc_ids in it — a set whose membership moves is a set no gold set can point into.",
+  "_the_standing_field": "§3.4 asks the clean corpus to carry 'contradiction pairs between old and current versions'. Each framework therefore appears twice: once at the panel's frozen version, which is what version_tag matching counts as CURRENT (§5.2-R's R3, §5.2-T's version-mixing rate), and once at the last version before it that a reader could still be following. standing says which.",
+  "_the_frozen_versions_are_the_panel_s": "catalog/panel.proposed.json freezes them and tools/check-corpus.mjs reads them from there rather than from this file, so a panel that moves and a corpus that does not is a state a checker reports.",
+  "document_pattern": "\\.(md|mdx|txt)$",
+  "_document_pattern_why": "What a package ships as prose. Source files are not documents: §2.2 is explicit that 'reading a source file of the working tree is not a doc.open', and a corpus that held them would price code as documentation.",
+  "packages": [
+    { "framework": "react", "package": "react", "version": "19.2.8", "standing": "current" },
+    { "framework": "react", "package": "react", "version": "18.3.1", "standing": "superseded" },
+    { "framework": "vue", "package": "vue", "version": "3.5.41", "standing": "current" },
+    { "framework": "vue", "package": "vue", "version": "2.7.16", "standing": "superseded" },
+    { "framework": "svelte", "package": "svelte", "version": "5.56.10", "standing": "current" },
+    { "framework": "svelte", "package": "svelte", "version": "4.2.19", "standing": "superseded" },
+    { "framework": "solid", "package": "solid-js", "version": "1.9.15", "standing": "current" },
+    { "framework": "solid", "package": "solid-js", "version": "1.8.22", "standing": "superseded" },
+    { "framework": "angular", "package": "@angular/core", "version": "20.3.29", "standing": "current" },
+    { "framework": "angular", "package": "@angular/core", "version": "19.2.15", "standing": "superseded" }
+  ]
+}

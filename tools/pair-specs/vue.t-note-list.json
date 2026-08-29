@@ -1,0 +1,18 @@
+{
+  "framework": "vue",
+  "project_dir": "app",
+  "version_from": "vue",
+  "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+  "scaffold": "npm create vue@latest -- app --ts --router false",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-note-list",
+    "reference_dir": "tasks/t-note-list/reference/vue/files",
+    "core_dir": "tasks/t-note-list/core/vue",
+    "assertions": "tasks/t-note-list/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+}

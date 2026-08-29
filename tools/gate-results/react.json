@@ -1,6 +1,6 @@
 {
   "framework": "react",
-  "measured_at_utc": "2026-08-23T03:02:50.200Z",
+  "measured_at_utc": "2026-08-23T19:35:06.385Z",
   "spec": {
     "framework": "react",
     "project_dir": "app",
@@ -8,45 +8,87 @@
     "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
     "scaffold": "npm create vite@latest app -- --template react-ts",
     "install": "npm install",
-    "build": "npm run build"
+    "build": "npm run build",
+    "task": {
+      "id": "t-note-list",
+      "reference_dir": "tasks/t-note-list/reference/react/files",
+      "core_dir": "tasks/t-note-list/core/react",
+      "assertions": "tasks/t-note-list/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
   },
-  "gate3_grain": "scaffold build — the task core acceptance set of §3.6 needs Stage 2/3 artifacts and is not run here",
+  "gate3_grain": "build and the core acceptance set of t-note-list — gate 3 in the form §3.6 states",
   "steps": {
     "scaffold": {
       "command": "npm create vite@latest app -- --template react-ts",
       "status": 0,
-      "ms": 971,
-      "tail": "> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-react-UxYGyW\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+      "ms": 937,
+      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-react-x1k3Mr\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 5417,
-      "tail": "added 27 packages, and audited 28 packages in 5s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+      "ms": 2820,
+      "tail": "added 27 packages, and audited 28 packages in 2s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
     },
-    "baseline_build": {
-      "command": "npm run build",
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 3364,
-      "tail": "✓ 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/react-CHdo91hT.svg    4.12 kB │ gzip:  2.06 kB\ndist/assets/vite-BF8QNONU.svg     8.70 kB │ gzip:  1.60 kB\ndist/assets/hero-CLDdwZDr.png    13.05 kB\ndist/assets/index-D64VDMd1.css    4.10 kB │ gzip:  1.47 kB\ndist/assets/index-NFZp7ZRQ.js   193.28 kB │ gzip: 60.63 kB\n\n\u001b[32m✓ built in 1.73s\u001b[39m"
+      "ms": 7395,
+      "tail": "added 52 packages, and audited 80 packages in 7s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
     },
-    "joint_build": {
-      "command": "npm run build",
+    "baseline": {
+      "label": "baseline",
       "status": 0,
-      "ms": 1538,
-      "tail": "✓ 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/react-CHdo91hT.svg    4.12 kB │ gzip:  2.06 kB\ndist/assets/vite-BF8QNONU.svg     8.70 kB │ gzip:  1.60 kB\ndist/assets/hero-CLDdwZDr.png    13.05 kB\ndist/assets/index-D64VDMd1.css    4.10 kB │ gzip:  1.47 kB\ndist/assets/index-NFZp7ZRQ.js   193.28 kB │ gzip: 60.63 kB\n\n\u001b[32m✓ built in 81ms\u001b[39m"
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1969,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DOzf9tel.js   191.04 kB │ gzip: 60.20 kB\n\n\u001b[32m✓ built in 183ms\u001b[39m"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 1954,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-x1k3Mr/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 62\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 04:35:20\n\u001b[2m   Duration \u001b[22m 710ms\u001b[2m (transform 47ms, setup 0ms, collect 75ms, tests 62ms, environment 229ms, prepare 96ms)\u001b[22m"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1795,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DOzf9tel.js   191.04 kB │ gzip: 60.20 kB\n\n\u001b[32m✓ built in 143ms\u001b[39m"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2046,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-x1k3Mr/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 78\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 04:35:31\n\u001b[2m   Duration \u001b[22m 740ms\u001b[2m (transform 44ms, setup 0ms, collect 79ms, tests 78ms, environment 214ms, prepare 93ms)\u001b[22m"
+      }
     }
+  },
+  "task": {
+    "id": "t-note-list",
+    "reference_dir": "tasks/t-note-list/reference/react/files",
+    "core_dir": "tasks/t-note-list/core/react"
   },
   "files": [
     ".gitignore",
     ".oxlintrc.json",
     "README.md",
+    "TASK.md",
     "index.html",
     "package.json",
     "public/favicon.svg",
     "public/icons.svg",
     "src/App.css",
     "src/App.tsx",
+    "src/NoteList.tsx",
     "src/assets/hero.png",
     "src/assets/react.svg",
     "src/assets/vite.svg",
@@ -60,7 +102,8 @@
   "classification": {
     "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
     "candidate_prose": [
-      "README.md"
+      "README.md",
+      "TASK.md"
     ],
     "code": [
       ".gitignore",
@@ -71,6 +114,7 @@
       "public/icons.svg",
       "src/App.css",
       "src/App.tsx",
+      "src/NoteList.tsx",
       "src/assets/hero.png",
       "src/assets/react.svg",
       "src/assets/vite.svg",
@@ -82,7 +126,8 @@
       "vite.config.ts"
     ],
     "documentation": [
-      "README.md"
+      "README.md",
+      "TASK.md"
     ],
     "build_consumed_documentation": []
   },
@@ -90,6 +135,14 @@
     {
       "file": "README.md",
       "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
       "survives": true,
       "tail": ""
     }

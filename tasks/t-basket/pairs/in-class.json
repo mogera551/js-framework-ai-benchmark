@@ -1,0 +1,73 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task. Each pair is (the reference implementation, the reference with one transformation applied), and the transformation is one of the classes task.json declares under §0.3.",
+  "_why_one_edit_and_not_five": "This task keeps its logic framework-free in src/lib/basket.ts, at the same path in every edition, so one edit lands identically in all five trees.",
+  "_meaning_preservation_is_measured": "tools/measure-pairs.mjs runs the core acceptance set against every variant and requires it to pass.",
+  "task": "t-basket",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/basket.ts",
+      "why": "add's first parameter is renamed together with every use inside its own body.",
+      "from": "export function add(list: Item[], name: string): Item[] {\n  const id = String(list.length + 1);\n  return [...list, { id, name: name.trim(), qty: 1 }];\n}",
+      "to": "export function add(items: Item[], name: string): Item[] {\n  const id = String(items.length + 1);\n  return [...items, { id, name: name.trim(), qty: 1 }];\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/basket.ts",
+      "why": "the accumulator total's reduce introduces is renamed. It is a binding local to the callback.",
+      "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
+      "to": "return list.reduce((running, i) => running + i.qty, 0);"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/basket.ts",
+      "why": "remove and wanted are declared in the other order. Neither calls the other and neither reads what the other writes.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}\n\n/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}",
+      "to": "/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}\n\nexport function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/basket.ts",
+      "why": "wanted and total are declared in the other order, on the same ground: neither reaches the other.",
+      "from": "/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}\n\nexport function total(list: Item[]): number {\n  return list.reduce((sum, i) => sum + i.qty, 0);\n}",
+      "to": "export function total(list: Item[]): number {\n  return list.reduce((sum, i) => sum + i.qty, 0);\n}\n\n/** The items there is any point buying. */\nexport function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/basket.ts",
+      "why": "the floor at nothing is written as a conditional rather than as Math.max. For two numbers the two forms answer the same.",
+      "to": "return list.map((i) => (i.id === id ? { ...i, qty: i.qty + by < 0 ? 0 : i.qty + by } : i));",
+      "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/basket.ts",
+      "why": "total adds the quantities with a loop instead of a reduce. Same order, same additions, same answer.",
+      "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
+      "to": "let sum = 0;\n  for (const i of list) sum += i.qty;\n  return sum;"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/basket.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files.",
+      "from": "// The basket and what can be done to it. No framework anywhere in this file.\n//\n// The logic lives here rather than in the component so that §4.5-d's pairs can\n// state ONE edit each: a transformation of this file lands identically in all\n// five editions.\n\nexport type Item",
+      "to": "export type Item"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/basket.ts",
+      "why": "remove is put on one line. Nothing about what it returns changes; only where the line breaks fall.",
+      "from": "export function remove(list: Item[], id: string): Item[] {\n  return list.filter((i) => i.id !== id);\n}",
+      "to": "export function remove(list: Item[], id: string): Item[] { return list.filter((i) => i.id !== id); }"
+    }
+  ]
+}

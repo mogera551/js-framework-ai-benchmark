@@ -1,0 +1,28 @@
+{
+  "framework": "react",
+  "project_dir": "app",
+  "version_from": "react",
+  "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+  "scaffold": "npm create vite@latest app -- --template react-ts",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-open-tab",
+    "reference_dir": "tasks/t-open-tab/reference/react/files",
+    "core_dir": "tasks/t-open-tab/core/react",
+    "assertions": "tasks/t-open-tab/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+  "trap": {
+    "targets_norm": "n-late-response-writes-to-gone-view",
+    "negative_control_dir": "tasks/t-open-tab/negative-control/react/files",
+    "shipped_assertions": [
+      0,
+      1,
+      2
+    ],
+    "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
+  }
+}

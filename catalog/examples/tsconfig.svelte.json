@@ -1,0 +1,16 @@
+{
+  "//": "The type-check half of §5.2-I's static route for svelte. svelte-check is the checker Svelte itself submits: it type-checks markup as well as the script block, which plain tsc cannot do for a .svelte file. Kept separate from tsconfig.json and tsconfig.vue.json because the three frameworks need different settings and different includes, and mixing them would mean none is checked at its own.",
+  "compilerOptions": {
+    "noEmit": true,
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "types": ["vite/client"]
+  },
+  "include": ["n-*/svelte/**/*.svelte", "n-*/svelte/**/*.ts", "_harness-svelte.ts", "_props.svelte.ts", "_probe/sv/**/*.svelte", "_probe/sv4/**/*.svelte", "_probe/sv4/*.ts"]
+}

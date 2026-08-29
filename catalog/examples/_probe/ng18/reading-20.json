@@ -1,0 +1,17 @@
+{
+  "C00": "\"20.x\"",
+  "C01": "\"effect>before write>after write>microtask>effect\"",
+  "C02": "\"written at 0\"",
+  "C03": "\"effect>afterNextRender\"",
+  "C04": "\"2\"",
+  "C05": "\"1\"",
+  "C06": "\"before=undefined,after=answered\"",
+  "C07": "\"runs=4,n=3\"",
+  "C08": "\"1\"",
+  "C09": "\"rendered\"",
+  "C10": "\"ngOnInit>effect\"",
+  "C11": "\"number:7|number:7\"",
+  "C12": "\"computes=2,value=4\"",
+  "C13": "\"after=1\"",
+  "C14": "\"effect sees source=0 derived=0 | effect sees source=3 derived=0 | effect sees source=3 derived=6\""
+}

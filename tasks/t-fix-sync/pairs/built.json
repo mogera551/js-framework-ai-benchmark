@@ -1,0 +1,130 @@
+{
+  "_what": "What tools/build-pairs.mjs produced from pairs/in-class.json and pairs/inequivalent.json. One variant tree per pair per framework; the second member of each pair is the reference implementation itself.",
+  "task": "t-fix-sync",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "where": "src/lib/jobs.ts",
+      "why": "left's callback parameter is renamed. It is a binding local to the callback."
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "where": "src/lib/jobs.ts",
+      "why": "add's local is renamed throughout its own body."
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/jobs.ts",
+      "why": "toggle and left are declared in the other order, each with the comment that belongs to it. Neither calls the other."
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "where": "src/lib/jobs.ts",
+      "why": "add and toggle are declared in the other order, toggle with the comment that belongs to it. Neither calls the other. The two statements at the head of add would NOT have done: the guard reads what the trim writes, and a reordering is a claim about data flow."
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/jobs.ts",
+      "why": "toggle's conditional expression is written as a block with an early return."
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "where": "src/lib/jobs.ts",
+      "why": "left keeps what is not done rather than dropping what is. Same predicate, said the other way round."
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/jobs.ts",
+      "why": "the comment at the head of the file is removed. §0.3 defines the class on the artifacts read less their shipped test files."
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "where": "src/lib/jobs.ts",
+      "why": "left is put on one line. Nothing about what it returns changes."
+    }
+  ],
+  "per_class": {
+    "alpha-renaming": 2,
+    "independent-statement-reordering": 2,
+    "equivalent-syntax-forms": 2,
+    "formatting-and-comment-differences": 2
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "where": "src/lib/jobs.ts",
+      "why": "A job goes to the front of the list rather than the end, so the list reads in the order things were not added."
+    },
+    {
+      "id": "ne-02",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "where": "src/lib/jobs.ts",
+      "why": "Everything is put on already done, so a job is finished before anyone has looked at it and nothing is ever left."
+    },
+    {
+      "id": "ne-03",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "where": "src/lib/jobs.ts",
+      "why": "The guard reads what was typed rather than what was trimmed, so a name of nothing but spaces goes on the list under no name at all."
+    },
+    {
+      "id": "ne-04",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "where": "src/lib/jobs.ts",
+      "why": "Marking is written rather than turned, so a job can be marked done and never un-marked."
+    },
+    {
+      "id": "ne-05",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "where": "src/lib/jobs.ts",
+      "why": "Marking one job turns every job over, so one press finishes the whole list."
+    },
+    {
+      "id": "ne-06",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "where": "src/lib/jobs.ts",
+      "why": "Marking does nothing at all, so the button is there and means nothing."
+    },
+    {
+      "id": "ne-07",
+      "breaks": "asking what is left does not take it, so asking twice gives the same answer",
+      "where": "src/lib/jobs.ts",
+      "why": "Asking what is left empties the list it was given, so the page is right once and blank afterwards — which is the fault i-01 plants."
+    },
+    {
+      "id": "ne-08",
+      "breaks": "what is added is on the list, and what is left is counted",
+      "where": "src/lib/jobs.ts",
+      "why": "What is left is what is DONE, which is the predicate the other way round — so the count is wrong from the first job, before anything has been marked."
+    },
+    {
+      "id": "ne-09",
+      "breaks": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "where": "src/lib/jobs.ts",
+      "why": "Every job is given the same id, so marking one marks them all."
+    },
+    {
+      "id": "ne-10",
+      "breaks": "what is saved comes back, separators and all",
+      "where": "src/lib/jobs.ts",
+      "why": "The text is shouted on the way in, so what comes back out of the store is not what anybody typed."
+    }
+  ],
+  "variants": 90
+}

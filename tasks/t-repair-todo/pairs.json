@@ -1,0 +1,162 @@
+{
+  "_what": "§4.5-d's equivalence pair set for this task: the sample the D judge's conformance verdict is taken on (§5.2-D). §0.3 defines the class as the artifacts equivalent to the reference under THE TASK'S DECLARED transformation classes, which task.json declares; the judge is a measurement instrument for that class rather than its definition.",
+  "_built_not_written": "tools/build-pairs.mjs assembles this from pairs/in-class.json and pairs/inequivalent.json. Editing it by hand puts the counts in a third place; edit those two and run the tool.",
+  "_measured_by": "tools/measure-pairs.mjs, per framework, from tools/pair-specs/. It requires the core acceptance set to PASS on every in-class variant and to FAIL on every inequivalent one.",
+  "task": "t-repair-todo",
+  "equivalent_in_class": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/todo.ts",
+      "why": "the parameter of addTodo is renamed together with every use inside its own body, which binds the same way",
+      "from": "export function addTodo(list: Todo[], text: string): Todo[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: normalise(text), done: false }];\n}",
+      "to": "export function addTodo(items: Todo[], text: string): Todo[] {\n  const id = String(items.length + 1);\n  return [...items, { id, text: normalise(text), done: false }];\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/order.ts",
+      "why": "the parameter of byNewestFirst is renamed together with its one use",
+      "from": "export function byNewestFirst(list: Todo[]): Todo[] {\n  return [...list].reverse();\n}",
+      "to": "export function byNewestFirst(rows: Todo[]): Todo[] {\n  return [...rows].reverse();\n}"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/todo.ts",
+      "why": "two function declarations neither of which reads what the other writes are exchanged; declarations are hoisted, so the order they are written in is not part of the meaning",
+      "from": "export function removeTodo(list: Todo[], id: string): Todo[] {\n  return list.filter((t) => t.id !== id);\n}\n\nexport function remaining(list: Todo[]): number {\n  return list.filter((t) => !t.done).length;\n}",
+      "to": "export function remaining(list: Todo[]): number {\n  return list.filter((t) => !t.done).length;\n}\n\nexport function removeTodo(list: Todo[], id: string): Todo[] {\n  return list.filter((t) => t.id !== id);\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/todo.ts",
+      "why": "the type alias and the first function declaration are exchanged; a type alias is erased before the program runs and reads nothing the function writes, and TypeScript resolves a type used above its declaration",
+      "from": "export type Todo = { id: string; text: string; done: boolean };\n\nexport function addTodo(list: Todo[], text: string): Todo[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: normalise(text), done: false }];\n}",
+      "to": "export function addTodo(list: Todo[], text: string): Todo[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: normalise(text), done: false }];\n}\n\nexport type Todo = { id: string; text: string; done: boolean };"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/order.ts",
+      "why": "a function declaration is written as a bound arrow; the binding is initialised at module evaluation, before any importer runs",
+      "from": "export function byNewestFirst(list: Todo[]): Todo[] {\n  return [...list].reverse();\n}",
+      "to": "export const byNewestFirst = (list: Todo[]): Todo[] => [...list].reverse();"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/share.ts",
+      "why": "a concatenation is written as a template literal",
+      "from": "  return '/share?text=' + encodeURIComponent(text);",
+      "to": "  return `/share?text=${encodeURIComponent(text)}`;"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/todo.ts",
+      "why": "a comment is added and nothing else moves",
+      "from": "import { normalise } from './text';",
+      "to": "// The list and what can be done to it. Every operation here hands back a new\n// list rather than changing the one it was given.\nimport { normalise } from './text';"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/share.ts",
+      "why": "quote style and line breaks differ",
+      "from": "// The link a single item is shared under.\nexport function shareLink(text: string): string {\n  return '/share?text=' + encodeURIComponent(text);\n}",
+      "to": "// The link a single item is shared under.\nexport function shareLink(text: string): string {\n  return (\n    \"/share?text=\" +\n    encodeURIComponent(text)\n  );\n}"
+    }
+  ],
+  "equivalent_out_of_class": [],
+  "out_of_class_not_measurable": {
+    "why": "§4.5-d's out-of-class pairs are \"idiomatic alternative solutions produced by independent authors and adjudicated equivalent under blinded double judgment\". Neither half can be supplied here: the alternatives would come from the hand that wrote the reference, and the adjudication would be that hand judging its own reading. Authoring them anyway would produce pairs shaped like the deliverable that measure nothing.",
+    "consequence": "The class is declared not measurable for the version. θ_D is judged on the in-class class alone and D is demoted for every framework by §5.2-D's instrument branch. §4.5-d registers this branch rather than leaving it to collide with the exact-count rule, and the demotion follows from the class being unvalidated rather than from the pool being short."
+  },
+  "inequivalent": [
+    {
+      "id": "ne-01",
+      "breaks": "an added item is shown with the text that was typed",
+      "why": "An added item is stored shouted, using the heading normaliser instead of the text one. The two export the same name, which is what makes this the mistake it is.",
+      "file": "src/lib/todo.ts",
+      "from": "import { normalise } from './text';",
+      "to": "import { normalise } from './label';"
+    },
+    {
+      "id": "ne-02",
+      "breaks": "an item can be marked done and un-marked again",
+      "why": "Marking clears done rather than turning it, so an item can never be shown as done at all.",
+      "_first_attempt": "Giving every added item the same id. The two items the assertions work with are the ones the page starts holding and never went through addTodo, and the assertion that does add one reads its label rather than its id. The change was real and the specification does not reach it.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+      "to": "return list.map((t) => (t.id === id ? { ...t, done: false } : t));"
+    },
+    {
+      "id": "ne-03",
+      "breaks": "an item can be marked done and un-marked again",
+      "why": "Marking sets done rather than flipping it, so an item can be marked and never un-marked.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+      "to": "return list.map((t) => (t.id === id ? { ...t, done: true } : t));"
+    },
+    {
+      "id": "ne-04",
+      "breaks": "an item can be marked done and un-marked again",
+      "why": "Marking one item marks every item, because the id is not consulted.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+      "to": "void id;\n  return list.map((t) => ({ ...t, done: !t.done }));"
+    },
+    {
+      "id": "ne-05",
+      "breaks": "turning the order round and back shows the list as it was",
+      "why": "Turning the order round drops the first item as well, so the list that comes back is shorter than the one that went in.",
+      "_first_attempt": "Sorting by text instead of reversing. Sorting twice is sorting once, so \"turning the order round and back shows the list as it was\" was satisfied by a list that never moved — the assertion asks for the round trip and a fixed point makes the round trip free.",
+      "file": "src/lib/order.ts",
+      "from": "return [...list].reverse();",
+      "to": "return [...list].reverse().slice(1);"
+    },
+    {
+      "id": "ne-06",
+      "breaks": "turning the order round and back shows the list as it was",
+      "why": "The order is turned round in place rather than on a copy, so the list the caller is holding is turned round under it — which is what the reference says in its own comment it does not do.",
+      "file": "src/lib/order.ts",
+      "from": "return [...list].reverse();",
+      "to": "return list.reverse();"
+    },
+    {
+      "id": "ne-07",
+      "breaks": "the share link of an item encodes what needs encoding",
+      "why": "The text is put into the link as it stands, so anything in it that needs encoding is not encoded.",
+      "file": "src/lib/share.ts",
+      "from": "return '/share?text=' + encodeURIComponent(text);",
+      "to": "return '/share?text=' + text;"
+    },
+    {
+      "id": "ne-08",
+      "breaks": "the share link of an item encodes what needs encoding",
+      "why": "The link encodes the whole query rather than the text, so the separator between the parameter and its value is encoded along with it and the link no longer carries a parameter at all.",
+      "file": "src/lib/share.ts",
+      "from": "return '/share?text=' + encodeURIComponent(text);",
+      "to": "return '/share?' + encodeURIComponent('text=' + text);"
+    },
+    {
+      "id": "ne-09",
+      "breaks": "taking an item off the list leaves the others",
+      "why": "Taking an item off keeps that one and drops the others, which is the comparison the other way round.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.filter((t) => t.id !== id);",
+      "to": "return list.filter((t) => t.id === id);"
+    },
+    {
+      "id": "ne-10",
+      "breaks": "taking an item off the list leaves the others",
+      "why": "Taking an item off takes the one after it as well, so an item nobody asked to remove leaves the list with it.",
+      "_first_attempt": "Un-marking every item that remains. The assertion about removing reads which rows remain and not what was done to them, so the change was real and unread.",
+      "file": "src/lib/todo.ts",
+      "from": "return list.filter((t) => t.id !== id);",
+      "to": "const at = list.findIndex((t) => t.id === id);\n  return list.filter((_, k) => k !== at && k !== at + 1);"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_what": "The answer key of §4.5-e for this variant, and the defining member of its answer equivalence class.",
+  "_publication": "§9-4 withholds it. This is the side §9-3's contamination test reads.",
+  "variant": "v2",
+  "side": "held_out",
+  "question_id": "add-while-filtered-to-done",
+  "_why_this_is_the_answer": "addTodo appends the item with done false. visibleTodos, with the filter at done, returns only the rows that are done, so the item is in the list and not in the view. Reading either module alone gives the wrong answer, as in the public variant.",
+  "answer": {
+    "classification": "the_new_item_is_stored_but_not_shown",
+    "files": [
+      "src/lib/store.ts",
+      "src/lib/filter.ts"
+    ],
+    "symbols": [
+      "addTodo",
+      "visibleTodos"
+    ]
+  }
+}

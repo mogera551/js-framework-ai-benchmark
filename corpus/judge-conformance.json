@@ -1,0 +1,173 @@
+{
+  "_what": "§5.2-D's conformance test for the equivalence judge, and what it found. tools/check-judge.mjs runs it; tools/judge.mjs is the judge.",
+  "_the_test": "§5.2-D: the judge 'is valid only if it passes a conformance test mirroring §5.2-I: false-negative rate ≤ θ_D on known-equivalent pairs — measured separately for in-class and out-of-class pairs (§4.5-d) — and false-positive rate ≤ θ'_D on known-inequivalent pairs, each judged on the one-sided 95% lower limit of the measured rate rather than on the point estimate, evaluated on the held-out side of the pair set pooled across tasks and across the frameworks of the panel'.",
+  "_what_is_not_run_and_why": {
+    "held_out_side": "pair_holdout is registry §6.4's and this repository carries no registry, so the split is not applied and the test runs on the WHOLE pair set. More pairs than the held-out evaluation would have, and a weaker claim: the judge was written against these.",
+    "out_of_class": "§4.5-d's out-of-class class is declared not measurable for this version — its pairs need independent authors and blinded double judgment, neither available here — so the false-negative rate is the in-class one alone and D takes §5.2-D's instrument branch for every framework.",
+    "thresholds": "θ_D and θ′_D are registry values this repository does not carry. What is published is the pair of rates and their one-sided 95% lower limits; no pass or fail is declared against a number nobody has registered."
+  },
+  "_the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. THEY WERE NOT, because the pairs were authored before a normalizer existed and nothing constrained them to one. The conformance test is the instrument that says so.",
+  "judge": {
+    "version": "223810fb862f3c11",
+    "rule": {
+      "absorbs": [
+        "formatting-and-comment-differences",
+        "alpha-renaming",
+        "independent-statement-reordering",
+        "equivalent-syntax-forms"
+      ],
+      "_absorbs_why": "§4.5-d names these four as the ones the normalizer claims to absorb, and §0.3 puts the equivalence class on the task's DECLARED classes. Every pool task in this repository declares exactly these four.",
+      "alpha": "a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; properties and imports left alone",
+      "reordering": "top-level declarations sorted by normalized body; statements inside a function are NOT reordered",
+      "_reordering_why": "Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted inside a function would absorb a transformation that is not always meaning-preserving.",
+      "syntax": "a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value",
+      "reordering_inside": "runs of adjacent SIMPLE statements — a declaration or an assignment — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs."
+    }
+  },
+  "tasks": [
+    "t-basket",
+    "t-due-dates",
+    "t-feed-page",
+    "t-fix-sync",
+    "t-note-list",
+    "t-repair-todo",
+    "t-saved-notes",
+    "t-stock-list",
+    "t-take-back",
+    "t-tally-board"
+  ],
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "in_class": {
+    "judged": 384,
+    "false_negatives": 46,
+    "rate": 0.11979166666666667,
+    "lower_limit_95": 0.09515900353627675
+  },
+  "inequivalent": {
+    "judged": 483,
+    "false_positives": 0,
+    "rate": 0,
+    "lower_limit_95": 0
+  },
+  "rounds": [
+    {
+      "judge": "9c0e2f95db2d9467",
+      "false_negatives": 117,
+      "of": 384,
+      "rate": 0.3047,
+      "what_it_absorbed": "the four classes read narrowly: a ternary only as an if-with-else, no reordering inside a function, a concise arrow body rendered differently from a block holding one return"
+    },
+    {
+      "judge": "10d41cbf68e285a4",
+      "false_negatives": 71,
+      "of": 384,
+      "rate": 0.1849,
+      "added": "a guard-and-return folds to a conditional; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality; String() of one thing is a substitution; runs of adjacent simple statements sort by def-use, with control flow as a barrier"
+    },
+    {
+      "judge": "399674db3712e1ec",
+      "false_negatives": 51,
+      "of": 384,
+      "rate": 0.1328,
+      "added": "one place builds every conditional, and a conditional on a negative condition is flipped to the positive one with its branches exchanged — which reaches a ternary, an if-with-else, a guard-and-return and a && or || alike"
+    },
+    {
+      "judge": "98936a173e3e9e2e",
+      "false_negatives": 51,
+      "of": 384,
+      "rate": 0.1328,
+      "added": "a local is named after the digest of its own initializer rather than after its position — positional names fight the reordering rule, since exchanging two declarations exchanges which name means which slot",
+      "_and_it_moved_nothing": "It absorbed three reordering pairs and broke one alpha-renaming pair in the same edit, because a local naming ANOTHER local kept the raw name in its seed. The count stood still while both sides moved, which is the state a total would have hidden."
+    },
+    {
+      "judge": "223810fb862f3c11",
+      "false_negatives": 46,
+      "of": 384,
+      "rate": 0.11979166666666667,
+      "added": "the naming is iterated to a fixpoint, so a local whose initializer names another local settles too"
+    }
+  ],
+  "false_positives": {
+    "count": 0,
+    "of": 483,
+    "_note": "No known-inequivalent pair has been called equivalent, in any of the five rounds. The judge s error runs one way: it refuses pairs it should accept and accepts none it should refuse. tools/test-judge.mjs is where that is defended rather than observed — it holds a case for each thing the normalizer must NOT absorb, because a rule that erased a real difference would hide in exactly this zero."
+  },
+  "remaining": {
+    "_count": "12 pairs, 46 framework judgments",
+    "_split_by": "whether an AST normalizer could reach them at all",
+    "a_normalizer_could_still_reach": [
+      {
+        "pairs": [
+          "t-note-list/p-03",
+          "t-note-list/p-04"
+        ],
+        "what": "two declarations exchanged inside a component file",
+        "why_it_still_fails": "The file is .tsx, .vue or .svelte. Only the first is TypeScript the parser reads as TypeScript, and a judge for the other two needs their own parsers — which is a framework-specific instrument where §5.2-D asks for one shared one.",
+        "reachable": true
+      },
+      {
+        "pairs": [
+          "t-saved-notes/p-04",
+          "t-stock-list/p-04"
+        ],
+        "what": "a declaration exchanged with a guard, and two mutually exclusive guards exchanged",
+        "why_it_still_fails": "CONTROL FLOW IS A BARRIER, deliberately. A guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs — which §153 records a pair getting wrong. Absorbing these needs more than def-use: that a pure declaration may cross a guard, and that two guards with mutually exclusive conditions commute.",
+        "reachable": true
+      },
+      {
+        "pairs": [
+          "t-take-back/p-05"
+        ],
+        "what": "length > 0 written as length !== 0",
+        "why_it_still_fails": "A comparison against zero is not one of §4.5-d s named forms, and canonicalizing every relational operator against every literal is a rule with more edges than the four classes have.",
+        "reachable": true
+      }
+    ],
+    "no_ast_normalizer_can": [
+      {
+        "pairs": [
+          "t-basket/p-05"
+        ],
+        "what": "Math.max(0, x) written as x < 0 ? 0 : x",
+        "why": "An identity of a library function, not of the language. A normalizer that knew it would have to know Math.min next, and then every function whose behaviour has a written-out form."
+      },
+      {
+        "pairs": [
+          "t-basket/p-06",
+          "t-tally-board/p-06"
+        ],
+        "what": "a reduce written as a for-of loop",
+        "why": "A control-flow rewrite. Deciding that a loop computes what a reduce computes is program equivalence, which §5.2-D says the judge is not."
+      },
+      {
+        "pairs": [
+          "t-tally-board/p-05"
+        ],
+        "what": "an object built by spreading and overriding, written by naming its parts",
+        "why": "The two agree only because the reader knows every field of the type. A normalizer would have to resolve the type to know the spread contributes nothing the naming leaves out."
+      },
+      {
+        "pairs": [
+          "t-take-back/p-06"
+        ],
+        "what": "array destructuring written as an index and a slice",
+        "why": "Same shape as the loop case: the two agree because of what Array.prototype.slice does, not because of what the syntax means."
+      },
+      {
+        "pairs": [
+          "t-note-list/p-06"
+        ],
+        "what": "a form change inside a component file",
+        "why": "The parser reads .vue and .svelte as text. See the reachable list above — it is the same cause and the repair is a parser rather than a rule."
+      }
+    ]
+  },
+  "_what_follows": "Two repairs, and they are different. The reachable ones are normalizer work: two of them want parsers for .vue and .svelte, two want a reordering rule that knows a pure declaration may cross a guard, one wants a comparison canonicalization. The others say that §4.5-d's in-class pairs, in this version, were authored under a broader reading of 'equivalent syntax forms' than any AST normalizer implements — so either the pairs are re-authored to the normalizer's transformations, which is what §4.5-d's own words ask for, or the class is declared to include semantic equivalences and the judge is something other than an AST normalizer, which §5.2-D says it is not. This version records the state rather than choosing, because choosing moves a frozen deliverable (§9-4) and the pair sets are measured and shipped.",
+  "measured_by": "tools/check-judge.mjs"
+}

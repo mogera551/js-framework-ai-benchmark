@@ -1,0 +1,18 @@
+{
+  "name": "aoi-catalog-examples-angular-lint",
+  "private": true,
+  "type": "module",
+  "description": "The lint half of §5.2-I's static route for angular, in a workspace of its own. angular-eslint 20 declares support for eslint 8 and 9; the catalog workspace runs eslint 10, and under it angular-eslint's template processor crashes inside eslint-scope before any rule is reached. Downgrading the shared eslint would change what the other four frameworks are measured with, which is worse than running Angular's lint at the version Angular's lint supports. What is measured is angular-eslint's own recommended rules, which is the same altitude as the other four.",
+  "scripts": {
+    "lint": "eslint --config eslint.config.mjs"
+  },
+  "devDependencies": {
+    "angular-eslint": "^20.7.0",
+    "eslint": "^9.39.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.67.0"
+  },
+  "dependencies": {
+    "aoi-catalog-examples": "file:.."
+  }
+}

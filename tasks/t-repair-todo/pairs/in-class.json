@@ -1,0 +1,75 @@
+{
+  "_what": "§4.5-d's eight in-class pairs for this task. Each pair is (the reference implementation, the reference with one transformation applied), and the transformation is one of the classes task.json declares under §0.3.",
+  "_why_the_edits_are_declared_here": "A pair set that ships only the transformed artifacts leaves a reader to work out what was transformed and whether it was one of the declared classes. The edit is the claim, so the edit is what is written down; tools/build-pairs.mjs applies these and tools/measure-pairs.mjs checks the result still passes the task's core acceptance set.",
+  "_why_they_are_all_in_src_lib": "src/lib/ is framework-free and identical in all five trees, so eight transformations produce forty variants that are the same transformation everywhere — the property that let this task's injections share one record set.",
+  "_meaning_preservation_is_measured": "§4.5-d builds in-class pairs from the transformations the AST normalizer claims to absorb, which are meaning-preserving by construction — but 'by construction' is a claim about the author. Each variant is run against the task's core acceptance set, which is the instrument §3.6's gate 3 already runs, and a transformation that changed behaviour fails there.",
+
+  "task": "t-repair-todo",
+  "count": 8,
+  "pairs": [
+    {
+      "id": "p-01",
+      "class": "alpha-renaming",
+      "file": "src/lib/todo.ts",
+      "why": "the parameter of addTodo is renamed together with every use inside its own body, which binds the same way",
+      "from": "export function addTodo(list: Todo[], text: string): Todo[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: normalise(text), done: false }];\n}",
+      "to": "export function addTodo(items: Todo[], text: string): Todo[] {\n  const id = String(items.length + 1);\n  return [...items, { id, text: normalise(text), done: false }];\n}"
+    },
+    {
+      "id": "p-02",
+      "class": "alpha-renaming",
+      "file": "src/lib/order.ts",
+      "why": "the parameter of byNewestFirst is renamed together with its one use",
+      "from": "export function byNewestFirst(list: Todo[]): Todo[] {\n  return [...list].reverse();\n}",
+      "to": "export function byNewestFirst(rows: Todo[]): Todo[] {\n  return [...rows].reverse();\n}"
+    },
+    {
+      "id": "p-03",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/todo.ts",
+      "why": "two function declarations neither of which reads what the other writes are exchanged; declarations are hoisted, so the order they are written in is not part of the meaning",
+      "from": "export function removeTodo(list: Todo[], id: string): Todo[] {\n  return list.filter((t) => t.id !== id);\n}\n\nexport function remaining(list: Todo[]): number {\n  return list.filter((t) => !t.done).length;\n}",
+      "to": "export function remaining(list: Todo[]): number {\n  return list.filter((t) => !t.done).length;\n}\n\nexport function removeTodo(list: Todo[], id: string): Todo[] {\n  return list.filter((t) => t.id !== id);\n}"
+    },
+    {
+      "id": "p-04",
+      "class": "independent-statement-reordering",
+      "file": "src/lib/todo.ts",
+      "why": "the type alias and the first function declaration are exchanged; a type alias is erased before the program runs and reads nothing the function writes, and TypeScript resolves a type used above its declaration",
+      "from": "export type Todo = { id: string; text: string; done: boolean };\n\nexport function addTodo(list: Todo[], text: string): Todo[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: normalise(text), done: false }];\n}",
+      "to": "export function addTodo(list: Todo[], text: string): Todo[] {\n  const id = String(list.length + 1);\n  return [...list, { id, text: normalise(text), done: false }];\n}\n\nexport type Todo = { id: string; text: string; done: boolean };"
+    },
+    {
+      "id": "p-05",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/order.ts",
+      "why": "a function declaration is written as a bound arrow; the binding is initialised at module evaluation, before any importer runs",
+      "from": "export function byNewestFirst(list: Todo[]): Todo[] {\n  return [...list].reverse();\n}",
+      "to": "export const byNewestFirst = (list: Todo[]): Todo[] => [...list].reverse();"
+    },
+    {
+      "id": "p-06",
+      "class": "equivalent-syntax-forms",
+      "file": "src/lib/share.ts",
+      "why": "a concatenation is written as a template literal",
+      "from": "  return '/share?text=' + encodeURIComponent(text);",
+      "to": "  return `/share?text=${encodeURIComponent(text)}`;"
+    },
+    {
+      "id": "p-07",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/todo.ts",
+      "why": "a comment is added and nothing else moves",
+      "from": "import { normalise } from './text';",
+      "to": "// The list and what can be done to it. Every operation here hands back a new\n// list rather than changing the one it was given.\nimport { normalise } from './text';"
+    },
+    {
+      "id": "p-08",
+      "class": "formatting-and-comment-differences",
+      "file": "src/lib/share.ts",
+      "why": "quote style and line breaks differ",
+      "from": "// The link a single item is shared under.\nexport function shareLink(text: string): string {\n  return '/share?text=' + encodeURIComponent(text);\n}",
+      "to": "// The link a single item is shared under.\nexport function shareLink(text: string): string {\n  return (\n    \"/share?text=\" +\n    encodeURIComponent(text)\n  );\n}"
+    }
+  ]
+}

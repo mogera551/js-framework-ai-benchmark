@@ -1,0 +1,90 @@
+{
+  "_what": "§4.5-d's ten inequivalent pairs for this task. Each is the reference with one behaviour changed, and each names the core assertion it breaks.",
+  "_how_they_were_chosen": "By deciding which assertion would fail before writing the edit. §152 records why: of the first twenty inequivalent pairs authored in this repository, eight were not inequivalent, and every one of them either changed something the core set does not read or bet on a difference between the frameworks. A module cannot make the second mistake and this rule avoids the first.",
+  "task": "t-basket",
+  "count": 10,
+  "pairs": [
+    {
+      "id": "ne-01",
+      "file": "src/lib/basket.ts",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "why": "An added item is wanted none of, so a basket that has just had something put in it wants nothing.",
+      "from": "return [...list, { id, name: name.trim(), qty: 1 }];",
+      "to": "return [...list, { id, name: name.trim(), qty: 0 }];"
+    },
+    {
+      "id": "ne-02",
+      "file": "src/lib/basket.ts",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "why": "An added item is stored shouted, so the list shows a name nobody typed.",
+      "from": "name: name.trim()",
+      "to": "name: name.trim().toUpperCase()"
+    },
+    {
+      "id": "ne-03",
+      "file": "src/lib/basket.ts",
+      "breaks": "an added item is on the list, wanted once, and the field is cleared",
+      "why": "An added item goes to the front of the list rather than the end, so the basket is in the other order.",
+      "from": "return [...list, { id, name: name.trim(), qty: 1 }];",
+      "to": "return [{ id, name: name.trim(), qty: 1 }, ...list];"
+    },
+    {
+      "id": "ne-04",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "Wanting fewer goes below nothing, because the floor is gone.",
+      "from": "qty: Math.max(0, i.qty + by)",
+      "to": "qty: i.qty + by"
+    },
+    {
+      "id": "ne-05",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "Every change raises by one whatever it was asked for, so Fewer is another More.",
+      "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));",
+      "to": "void by;\n  return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + 1) } : i));",
+      "_it_did_not_build_at_first": "The first form dropped the by parameter without saying so, and noUnusedParameters refused it. An inequivalent variant that does not build is inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them — the same shape §152.1 records for t-note-list s vue edition. ne-06 in this same file already had void id; for the same reason and this one did not.",
+      "_it_did_not_build_twice": "The first form dropped the by parameter without saying so and noUnusedParameters refused it. The second said void by; but replaced an EXPRESSION — qty: Math.max(...) — so a statement landed inside an object literal and the file no longer parsed. The edit replaces the whole return statement now. Both failures are the same shape §152.1 calls a variant that does not build: inequivalent for a reason the judge never sees, since a judge reads artifacts rather than running them."
+    },
+    {
+      "id": "ne-06",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "A change moves every row rather than the one it names, because the id is not consulted.",
+      "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));",
+      "to": "void id;\n  return list.map((i) => ({ ...i, qty: Math.max(0, i.qty + by) }));"
+    },
+    {
+      "id": "ne-07",
+      "file": "src/lib/basket.ts",
+      "breaks": "taking an item out leaves the others as they were",
+      "why": "Taking an item out keeps that one and drops the others, which is the comparison the other way round.",
+      "from": "return list.filter((i) => i.id !== id);\n}\n\n/** The items there is any point buying. */",
+      "to": "return list.filter((i) => i.id === id);\n}\n\n/** The items there is any point buying. */"
+    },
+    {
+      "id": "ne-08",
+      "file": "src/lib/basket.ts",
+      "breaks": "showing only what is wanted hides the rows at nothing",
+      "why": "Showing only what is wanted keeps the rows at nothing as well, so the filter shows everything.",
+      "from": "return list.filter((i) => i.qty > 0);",
+      "to": "return list.filter((i) => i.qty >= 0);"
+    },
+    {
+      "id": "ne-09",
+      "file": "src/lib/basket.ts",
+      "breaks": "more and fewer move one row, and fewer stops at nothing",
+      "why": "The total counts how many rows there are rather than how many things are wanted.",
+      "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
+      "to": "return list.length;"
+    },
+    {
+      "id": "ne-10",
+      "file": "src/lib/basket.ts",
+      "breaks": "taking an item out leaves the others as they were",
+      "why": "Taking an item out puts every row that remains back to wanting one, so the rows that stayed lose what was asked of them.",
+      "from": "return list.filter((i) => i.id !== id);\n}\n\n/** The items there is any point buying. */",
+      "to": "return list.filter((i) => i.id !== id).map((i) => ({ ...i, qty: 1 }));\n}\n\n/** The items there is any point buying. */"
+    }
+  ]
+}

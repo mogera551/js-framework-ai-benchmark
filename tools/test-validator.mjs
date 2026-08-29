@@ -42,6 +42,20 @@ const mutations = [
 ];
 
 let failures = 0;
+// Counted rather than computed. The total here was an arithmetic expression
+// over the mutation list, which is right until a check is added outside the
+// loop and then is quietly wrong — tools/test-tasks.mjs printed 36 through a
+// run of 37 that way. Every check below prints one line beginning "ok" or
+// "FAIL", so the wrapper counts checks by counting those.
+let ran = 0;
+{
+  const printed = console.log;
+  console.log = (...a) => {
+    if (/^(ok|FAIL)\b/.test(String(a[0]))) ran++;
+    printed(...a);
+  };
+}
+
 
 const base = run(FIXTURE);
 if (base.status === 0) {
@@ -65,5 +79,5 @@ for (const [why, mutate] of mutations) {
   }
 }
 
-console.log(`\n${mutations.length + 1} checks, ${failures} failing`);
+console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

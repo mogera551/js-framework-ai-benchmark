@@ -1,0 +1,13 @@
+# THE SEALED CORPUS IS SEALED BY DIGEST, AND A LINE-ENDING CONVERSION BREAKS IT.
+#
+# corpus/manifest.json carries a sha256 per document and tools/retrieve.mjs
+# refuses a corpus whose bytes do not match — which is what §3.1 means by every
+# scored condition operating on the sealed corpus rather than on whatever is on
+# disk today. On a checkout with core.autocrlf on, git rewrites every LF in
+# these files and the seal fails on the first read. It did: the merge to main
+# broke it, and tools/check-retriever.mjs said so on the first run afterwards.
+#
+# These are not source files this repository edits. They are bytes it received
+# from a published package and took a digest of, so they are handed through
+# unchanged.
+corpus/documents/** -text

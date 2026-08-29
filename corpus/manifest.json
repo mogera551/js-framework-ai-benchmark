@@ -1,0 +1,323 @@
+{
+  "_what": "The sealed corpus of §3.1 and §3.4, as this repository can assemble it. §12 Stage 3 owns it; §4.5-f's gold document sets name doc_ids in it.",
+  "_built_not_written": "tools/build-corpus.mjs assembles this from corpus/sources.json. Editing it by hand puts the digests in a second place.",
+  "_sealed_by_digest": "Every document carries its sha256 and the package version it came from. A published version is immutable, so re-running the assembler either reproduces this file or names the document that moved — which is the same ground §9-4 freezes the panel on: the FW version, not a copy of the framework.",
+  "_words_and_not_tokens": "The counts here are WORDS. τ budgets are in tokens and §6.4 registers a tokenizer this repository does not carry, so calling these tokens would hand a consumer a number in the wrong unit.",
+  "version": "31f02536593cb1e4",
+  "_version_is_derived": "§2.1's trace stamps components.corpus. This is the sha256 of the doc_id and digest of every document it holds, truncated to sixteen hex characters — so the version is a function of the corpus and not a number somebody remembered to advance.",
+  "_licence": "Every package on the frozen panel is MIT. corpus/documents/ carries the prose those packages ship, with the package and version each came from recorded per document.",
+  "sources": "corpus/sources.json",
+  "packages": [
+    {
+      "framework": "react",
+      "package": "react",
+      "version": "19.2.8",
+      "standing": "current",
+      "spec": "react@19.2.8",
+      "pulled": true,
+      "unpacked": true,
+      "files": 27,
+      "documents": 1
+    },
+    {
+      "framework": "react",
+      "package": "react",
+      "version": "18.3.1",
+      "standing": "superseded",
+      "spec": "react@18.3.1",
+      "pulled": true,
+      "unpacked": true,
+      "files": 20,
+      "documents": 1
+    },
+    {
+      "framework": "vue",
+      "package": "vue",
+      "version": "3.5.41",
+      "standing": "current",
+      "spec": "vue@3.5.41",
+      "pulled": true,
+      "unpacked": true,
+      "files": 37,
+      "documents": 1
+    },
+    {
+      "framework": "vue",
+      "package": "vue",
+      "version": "2.7.16",
+      "standing": "superseded",
+      "spec": "vue@2.7.16",
+      "pulled": true,
+      "unpacked": true,
+      "files": 228,
+      "documents": 1
+    },
+    {
+      "framework": "svelte",
+      "package": "svelte",
+      "version": "5.56.10",
+      "standing": "current",
+      "spec": "svelte@5.56.10",
+      "pulled": true,
+      "unpacked": true,
+      "files": 390,
+      "documents": 2
+    },
+    {
+      "framework": "svelte",
+      "package": "svelte",
+      "version": "4.2.19",
+      "standing": "superseded",
+      "spec": "svelte@4.2.19",
+      "pulled": true,
+      "unpacked": true,
+      "files": 251,
+      "documents": 2
+    },
+    {
+      "framework": "solid",
+      "package": "solid-js",
+      "version": "1.9.15",
+      "standing": "current",
+      "spec": "solid-js@1.9.15",
+      "pulled": true,
+      "unpacked": true,
+      "files": 76,
+      "documents": 1
+    },
+    {
+      "framework": "solid",
+      "package": "solid-js",
+      "version": "1.8.22",
+      "standing": "superseded",
+      "spec": "solid-js@1.8.22",
+      "pulled": true,
+      "unpacked": true,
+      "files": 77,
+      "documents": 1
+    },
+    {
+      "framework": "angular",
+      "package": "@angular/core",
+      "version": "20.3.29",
+      "standing": "current",
+      "spec": "@angular/core@20.3.29",
+      "pulled": true,
+      "unpacked": true,
+      "files": 85,
+      "documents": 1
+    },
+    {
+      "framework": "angular",
+      "package": "@angular/core",
+      "version": "19.2.15",
+      "standing": "superseded",
+      "spec": "@angular/core@19.2.15",
+      "pulled": true,
+      "unpacked": true,
+      "files": 67,
+      "documents": 1
+    }
+  ],
+  "frameworks": {
+    "react": {
+      "documents": 2,
+      "words": 276,
+      "version_tags": [
+        "react@18.3.1",
+        "react@19.2.8"
+      ]
+    },
+    "vue": {
+      "documents": 2,
+      "words": 1015,
+      "version_tags": [
+        "vue@2.7.16",
+        "vue@3.5.41"
+      ]
+    },
+    "svelte": {
+      "documents": 4,
+      "words": 674,
+      "version_tags": [
+        "svelte@4.2.19",
+        "svelte@5.56.10"
+      ]
+    },
+    "solid": {
+      "documents": 2,
+      "words": 2574,
+      "version_tags": [
+        "solid@1.8.22",
+        "solid@1.9.15"
+      ]
+    },
+    "angular": {
+      "documents": 2,
+      "words": 70,
+      "version_tags": [
+        "angular@19.2.15",
+        "angular@20.3.29"
+      ]
+    }
+  },
+  "count": 12,
+  "documents": [
+    {
+      "doc_id": "react@19.2.8/README.md",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "standing": "current",
+      "package": "react",
+      "package_version": "19.2.8",
+      "path": "README.md",
+      "text": "documents/react@19.2.8--README.md",
+      "bytes": 1158,
+      "words": 138,
+      "sha256": "faf7a5814bedadb9ecabcb8cf727a3477696bb0d3a5b57d5433110aa6094b85e"
+    },
+    {
+      "doc_id": "react@18.3.1/README.md",
+      "framework": "react",
+      "version_tag": "react@18.3.1",
+      "standing": "superseded",
+      "package": "react",
+      "package_version": "18.3.1",
+      "path": "README.md",
+      "text": "documents/react@18.3.1--README.md",
+      "bytes": 1162,
+      "words": 138,
+      "sha256": "f69ca37ae48117e455a8ba0ffc48b6af14f87cfb8d787cabf630ee5db1dc07ce"
+    },
+    {
+      "doc_id": "vue@3.5.41/README.md",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "standing": "current",
+      "package": "vue",
+      "package_version": "3.5.41",
+      "path": "README.md",
+      "text": "documents/vue@3.5.41--README.md",
+      "bytes": 3759,
+      "words": 517,
+      "sha256": "8285ba17b0496f460c19b7135d9e60672155696e98b1b2c36679552ff4af189f"
+    },
+    {
+      "doc_id": "vue@2.7.16/README.md",
+      "framework": "vue",
+      "version_tag": "vue@2.7.16",
+      "standing": "superseded",
+      "package": "vue",
+      "package_version": "2.7.16",
+      "path": "README.md",
+      "text": "documents/vue@2.7.16--README.md",
+      "bytes": 7088,
+      "words": 498,
+      "sha256": "b6fb1782c70c22140073fe98593072bd9d6bc3149e95c37a22237b1fe2cbd959"
+    },
+    {
+      "doc_id": "svelte@5.56.10/LICENSE.md",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "standing": "current",
+      "package": "svelte",
+      "package_version": "5.56.10",
+      "path": "LICENSE.md",
+      "text": "documents/svelte@5.56.10--LICENSE.md",
+      "bytes": 1126,
+      "words": 167,
+      "sha256": "06257f4847b13a49a039efb17b944c141e71b12fd8d231b362d86919067d77a3"
+    },
+    {
+      "doc_id": "svelte@5.56.10/README.md",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "standing": "current",
+      "package": "svelte",
+      "package_version": "5.56.10",
+      "path": "README.md",
+      "text": "documents/svelte@5.56.10--README.md",
+      "bytes": 1799,
+      "words": 178,
+      "sha256": "5094e2695370a38d748c61572eea0f40279bc0e4b09a442ddc3bf5d464117d40"
+    },
+    {
+      "doc_id": "svelte@4.2.19/LICENSE.md",
+      "framework": "svelte",
+      "version_tag": "svelte@4.2.19",
+      "standing": "superseded",
+      "package": "svelte",
+      "package_version": "4.2.19",
+      "path": "LICENSE.md",
+      "text": "documents/svelte@4.2.19--LICENSE.md",
+      "bytes": 1117,
+      "words": 167,
+      "sha256": "97a941bae1c510c556c5daf017180e4939ea392357d9a7bae2657e3e20c69c42"
+    },
+    {
+      "doc_id": "svelte@4.2.19/README.md",
+      "framework": "svelte",
+      "version_tag": "svelte@4.2.19",
+      "standing": "superseded",
+      "package": "svelte",
+      "package_version": "4.2.19",
+      "path": "README.md",
+      "text": "documents/svelte@4.2.19--README.md",
+      "bytes": 1688,
+      "words": 162,
+      "sha256": "5e65e9dd8f18301d22227c5a78d06d4582008374cc41f95bd5a9ebb1c95763fa"
+    },
+    {
+      "doc_id": "solid-js@1.9.15/README.md",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "standing": "current",
+      "package": "solid-js",
+      "package_version": "1.9.15",
+      "path": "README.md",
+      "text": "documents/solid-js@1.9.15--README.md",
+      "bytes": 14060,
+      "words": 1287,
+      "sha256": "4a46228fec7f33b6cf92ebdf681dd7a78844bc280ec199f76bae15106c288b58"
+    },
+    {
+      "doc_id": "solid-js@1.8.22/README.md",
+      "framework": "solid",
+      "version_tag": "solid@1.8.22",
+      "standing": "superseded",
+      "package": "solid-js",
+      "package_version": "1.8.22",
+      "path": "README.md",
+      "text": "documents/solid-js@1.8.22--README.md",
+      "bytes": 14109,
+      "words": 1287,
+      "sha256": "eee332d8f2a7f76b2384288002676c3aabc9c02d996c567de51f80748e404263"
+    },
+    {
+      "doc_id": "@angular/core@20.3.29/README.md",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "standing": "current",
+      "package": "@angular/core",
+      "package_version": "20.3.29",
+      "path": "README.md",
+      "text": "documents/@angular-core@20.3.29--README.md",
+      "bytes": 290,
+      "words": 35,
+      "sha256": "a7c07dae40cd2cd54fa8ef21ace7e8757bbb4e1d2b0dd22300b584de0634664e"
+    },
+    {
+      "doc_id": "@angular/core@19.2.15/README.md",
+      "framework": "angular",
+      "version_tag": "angular@19.2.15",
+      "standing": "superseded",
+      "package": "@angular/core",
+      "package_version": "19.2.15",
+      "path": "README.md",
+      "text": "documents/@angular-core@19.2.15--README.md",
+      "bytes": 296,
+      "words": 35,
+      "sha256": "099b5854f6c4cebc479a22c1867895c5b888e40259d97a07ff955074ed4ace74"
+    }
+  ]
+}

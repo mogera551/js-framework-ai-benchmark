@@ -1,0 +1,329 @@
+{
+  "framework": "solid",
+  "task": "t-fix-sync",
+  "measured_at_utc": "2026-08-29T13:06:14.267Z",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-fix-sync",
+      "reference_dir": "tasks/t-fix-sync/reference/solid/files",
+      "core_dir": "tasks/t-fix-sync/core/solid",
+      "assertions": "tasks/t-fix-sync/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "repair": {
+      "start_dir": "tasks/t-fix-sync/start/solid/files",
+      "shipped_dir": "tasks/t-fix-sync/shipped/solid",
+      "shipped": "npx vitest run --root . --config __shipped__/vitest.config.ts",
+      "injected": {
+        "i-01": "tasks/t-fix-sync/injected/i-01/solid/files",
+        "i-02": "tasks/t-fix-sync/injected/i-02/solid/files",
+        "i-03": "tasks/t-fix-sync/injected/i-03/solid/files",
+        "i-04": "tasks/t-fix-sync/injected/i-04/solid/files"
+      },
+      "aimed_at": {
+        "i-01": 2,
+        "i-02": 4,
+        "i-03": 1,
+        "i-04": 3
+      },
+      "_aimed_at": "Indices into CORE. §4.5-c is per injection, so the tool checks not only that a fault fails a core test but that it fails the one it is aimed at - a build error makes everything red and would satisfy a bulk reading while telling a reader nothing about where to look. i-01 aims at the third assertion (asking twice), i-02 and i-04 at the fourth (the round trip, separators and all), i-03 at the second (marking and un-marking). i-02 WAS AIMED AT THE FOURTH AND THE MEASUREMENT SAID THE FIFTH: the injection moves BOTH read and write to the backup module, so saving and loading agree with each other and the round trip passes with the fault in place. What breaks is the seam with the outside world — a store holding something the page did not write is read from a module nothing wrote to, so it comes back empty and is reported as ready. Which assertion a fault breaks is a measurement, and this one was a reading."
+    }
+  },
+  "steps": {
+    "scaffold": {
+      "command": "npm create vite@latest app -- --template solid-ts",
+      "status": 0,
+      "ms": 2512,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-inject-solid-GFdpDh\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 4213,
+      "tail": "added 77 packages, and audited 78 packages in 4s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 7151,
+      "tail": "added 49 packages, and audited 127 packages in 7s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "reference": {
+      "label": "the reference implementation",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 2783,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 13 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.28 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-Ba2iGtgx.js   14.80 kB │ gzip: 5.99 kB\n\n\u001b[32m✓ built in 218ms\u001b[39m"
+      },
+      "shipped": {
+        "label": "the reference implementation",
+        "kind": "shipped",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 0,
+          "ms": 2034,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-GFdpDh/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "passed"
+          },
+          {
+            "name": "adds nothing when there is nothing but spaces",
+            "status": "passed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "passed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "passed"
+          },
+          {
+            "name": "a list survives being turned into a string and back",
+            "status": "passed"
+          },
+          {
+            "name": "text carrying the separator comes back as it went in",
+            "status": "passed"
+          },
+          {
+            "name": "a store holding something else is reported and not obeyed",
+            "status": "passed"
+          },
+          {
+            "name": "an empty store is no jobs and not a failure",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is what is loaded",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is in the store the page writes to",
+            "status": "passed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the reference implementation",
+        "kind": "core",
+        "status": 0,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 0,
+          "ms": 6560,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-GFdpDh/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "what is added is on the list, and what is left is counted",
+            "status": "passed"
+          },
+          {
+            "name": "marking one job done marks that one and no other, and marking it again un-marks it",
+            "status": "passed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved comes back, separators and all",
+            "status": "passed"
+          },
+          {
+            "name": "a store the page cannot read is reported, not obeyed",
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "start": {
+      "label": "the repository as handed over",
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 2714,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 13 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-C2BFS1N4.js   14.81 kB │ gzip: 5.99 kB\n\n\u001b[32m✓ built in 124ms\u001b[39m"
+      },
+      "shipped": {
+        "label": "the repository as handed over",
+        "kind": "shipped",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __shipped__/vitest.config.ts --reporter=json --outputFile=__shipped__/report.json",
+          "status": 1,
+          "ms": 2030,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-GFdpDh/app/__shipped__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "stores the text as it was typed, trimmed",
+            "status": "passed"
+          },
+          {
+            "name": "adds nothing when there is nothing but spaces",
+            "status": "passed"
+          },
+          {
+            "name": "toggling returns a new list rather than the one it was given",
+            "status": "passed"
+          },
+          {
+            "name": "toggling twice puts it back",
+            "status": "failed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "failed"
+          },
+          {
+            "name": "a list survives being turned into a string and back",
+            "status": "passed"
+          },
+          {
+            "name": "text carrying the separator comes back as it went in",
+            "status": "failed"
+          },
+          {
+            "name": "a store holding something else is reported and not obeyed",
+            "status": "passed"
+          },
+          {
+            "name": "an empty store is no jobs and not a failure",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is what is loaded",
+            "status": "passed"
+          },
+          {
+            "name": "what is saved is in the store the page writes to",
+            "status": "failed"
+          }
+        ]
+      },
+      "core": {
+        "label": "the repository as handed over",
+        "kind": "core",
+        "status": 1,
+        "run": {
+          "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
+          "status": 1,
+          "ms": 5279,
+          "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-inject-solid-GFdpDh/app/__core__/report.json"
+        },
+        "assertions": [
+          {
+            "name": "what is added is on the list, and what is left is counted",
+            "status": "failed"
+          },
+          {
+            "name": "marking one job done marks that one and no other, and marking it again un-marks it",
+            "status": "failed"
+          },
+          {
+            "name": "asking what is left does not take it, so asking twice gives the same answer",
+            "status": "failed"
+          },
+          {
+            "name": "what is saved comes back, separators and all",
+            "status": "failed"
+          },
+          {
+            "name": "a store the page cannot read is reported, not obeyed",
+            "status": "failed"
+          }
+        ]
+      }
+    }
+  },
+  "injections": {
+    "i-01": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "asking what is left does not take it, so asking twice gives the same answer"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "what is added is on the list, and what is left is counted",
+        "marking one job done marks that one and no other, and marking it again un-marks it",
+        "asking what is left does not take it, so asking twice gives the same answer",
+        "what is saved comes back, separators and all"
+      ],
+      "aimed_at": "asking what is left does not take it, so asking twice gives the same answer",
+      "hits_what_it_aims_at": true
+    },
+    "i-02": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "what is saved is in the store the page writes to"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "a store the page cannot read is reported, not obeyed"
+      ],
+      "aimed_at": "a store the page cannot read is reported, not obeyed",
+      "hits_what_it_aims_at": true
+    },
+    "i-03": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "toggling twice puts it back"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "marking one job done marks that one and no other, and marking it again un-marks it"
+      ],
+      "aimed_at": "marking one job done marks that one and no other, and marking it again un-marks it",
+      "hits_what_it_aims_at": true
+    },
+    "i-04": {
+      "build": 0,
+      "surfaces_in_shipped": true,
+      "shipped_failed": [
+        "text carrying the separator comes back as it went in"
+      ],
+      "fails_core": true,
+      "core_failed": [
+        "what is saved comes back, separators and all"
+      ],
+      "aimed_at": "what is saved comes back, separators and all",
+      "hits_what_it_aims_at": true
+    }
+  },
+  "verdict": {
+    "measured": true,
+    "reference_green": true,
+    "start_is_red": true,
+    "every_injection_surfaces_in_shipped": true,
+    "every_injection_fails_core": true,
+    "every_injection_hits_its_aim": true,
+    "reference_failed": {
+      "shipped": [],
+      "core": []
+    },
+    "visibility_holds": true
+  }
+}

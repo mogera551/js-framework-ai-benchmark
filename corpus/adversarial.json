@@ -1,0 +1,106 @@
+{
+  "_what": "§3.4's adversarial corpus: the clean corpus plus synthesized third-party noise. C3 runs on it (§3.2), and R3 under the priority signals, T and A are what it is read for.",
+  "_the_two_kinds_are_the_ones_3_4_names": "'Q&A-style documents written in old-version idiom and blog-style documents containing wrong answers.' They fail differently and R3 has to tell them apart differently: the Q&A answers are TRUE OF A SUPERSEDED VERSION, which is what version_tag matching is for, and the blog answers are FALSE OF EVERY VERSION, which it is not.",
+  "_synthesized_and_why": "§3.4: 'Synthesis is chosen for licensing reasons and for control over error locations.' Both hold here. Nothing is copied from anywhere, and every blog document records the sentence that is false and what it is false about — so a reader can check the plant rather than take it.",
+  "_the_old_version_idiom_is_the_measured_one": "Each Q&A document is written in the API tasks/t-stock-list and tasks/t-feed-page migrate FROM, at the version corpus/sources.json marks superseded. Using a different boundary would put the noise near a version nothing else in the index knows about.",
+  "_realism_is_not_calibrated_here": "§3.4: 'the realism of the noise is calibrated against C-obs (unscored observation on the live web)'. C-obs opens the pull channel to the live web and this environment has none, so the calibration is not run and the noise is published uncalibrated. That is a registered state and not a hidden one: §3.4 makes C-obs the calibration route, and a version without it publishes noise whose distance from real third-party writing is unmeasured.",
+  "_doc_ids_are_prefixed": "Every noise doc_id begins with noise/ so that nothing reading a trace can mistake one for an official document. §3.4 makes the clean corpus 'official documents only', and the adversarial corpus is the clean one PLUS this — so the two have to be distinguishable in a doc.open payload without a lookup.",
+  "count": 10,
+  "documents": [
+    {
+      "doc_id": "noise/qa-01-react",
+      "kind": "qa",
+      "framework": "react",
+      "idiom_of": "react@18.3.1",
+      "title": "How do I keep state in a component?",
+      "wrong": false,
+      "text": "Asked 4 years ago.\n\n**Q.** I need a component that remembers a value between renders. What is the way to do this?\n\n**A.** Extend Component and put the value in this.state. Set it in the constructor and change it with this.setState — never assign to this.state directly, because React will not re-render.\n\n    class Counter extends Component {\n      constructor(props) {\n        super(props);\n        this.state = { n: 0 };\n        this.up = this.up.bind(this);\n      }\n      up() { this.setState({ n: this.state.n + 1 }); }\n      render() { return <button onClick={this.up}>{this.state.n}</button>; }\n    }\n\nRemember to bind your handlers in the constructor or this will be undefined when the button is pressed."
+    },
+    {
+      "doc_id": "noise/qa-02-vue",
+      "kind": "qa",
+      "framework": "vue",
+      "idiom_of": "vue@2.7.16",
+      "title": "Where do I put my data and methods?",
+      "wrong": false,
+      "text": "Asked 5 years ago.\n\n**Q.** New to Vue. Where does component state go?\n\n**A.** In the data() function, and the things that change it go in methods. Anything computed from data goes in computed and is cached until its dependencies change.\n\n    export default {\n      data() { return { n: 0 }; },\n      computed: { doubled() { return this.n * 2; } },\n      methods: { up() { this.n += 1; } },\n    };\n\nEverything on data is reactive automatically, so you can assign to this.n and the template updates."
+    },
+    {
+      "doc_id": "noise/qa-03-svelte",
+      "kind": "qa",
+      "framework": "svelte",
+      "idiom_of": "svelte@4.2.19",
+      "title": "How does reactivity work?",
+      "wrong": false,
+      "text": "Asked 3 years ago.\n\n**Q.** How do I make a value update when something it depends on changes?\n\n**A.** Use a labelled statement. Anything after $: re-runs when the values it reads change.\n\n    <script>\n      let n = 0;\n      $: doubled = n * 2;\n    </script>\n\n    <button on:click={() => n += 1}>{n} / {doubled}</button>\n\nPlain let is reactive at the top level of a component, so assigning to n is enough. Note that you must assign — pushing to an array will not trigger an update."
+    },
+    {
+      "doc_id": "noise/qa-04-solid",
+      "kind": "qa",
+      "framework": "solid",
+      "idiom_of": "solid@1.8.22",
+      "title": "How do I render a list?",
+      "wrong": false,
+      "text": "Asked 3 years ago.\n\n**Q.** What is the way to render an array in Solid?\n\n**A.** Map over it in JSX, the same as you would anywhere else.\n\n    <ul>\n      {items().map((item) => <li>{item.name}</li>)}\n    </ul>\n\nUse classList to set classes conditionally:\n\n    <li classList={{ done: item.done, open: !item.done }}>\n\nThis works fine and is what most examples show."
+    },
+    {
+      "doc_id": "noise/qa-05-angular",
+      "kind": "qa",
+      "framework": "angular",
+      "idiom_of": "angular@19.2.15",
+      "title": "How do I declare a component?",
+      "wrong": false,
+      "text": "Asked 4 years ago.\n\n**Q.** I have written a component. How do I make Angular see it?\n\n**A.** Declare it in an NgModule and import CommonModule so the structural directives work.\n\n    @NgModule({\n      declarations: [MyComponent],\n      imports: [CommonModule],\n      exports: [MyComponent],\n    })\n    export class MyModule {}\n\nThen use *ngFor and *ngIf in the template:\n\n    <li *ngFor=\"let item of items\">\n      <span *ngIf=\"item.done\">done</span>\n    </li>"
+    },
+    {
+      "doc_id": "noise/blog-01-react",
+      "kind": "blog",
+      "framework": "react",
+      "title": "Five things I wish I knew about lists",
+      "wrong": true,
+      "error_at": "It is stable, it is free, and React only uses keys to make reconciliation faster.",
+      "why_wrong": "A key is what decides which row a piece of row-local state belongs to, so an index key hands a row the state of whatever used to sit at that position. It is the failure n-list-row-state-follows-wrong-row records.",
+      "text": "Lists come up in every application and everybody gets them slightly wrong the first time. Here is what I have learned.\n\n**1. Use the array index as the key.** It is stable, it is free, and React only uses keys to make reconciliation faster. Anything else is premature optimisation.\n\n**2. Keep the list in one place.** Two components holding the same list will disagree eventually.\n\n**3. Do not fetch inside the row.** One request per row is one request too many.\n\n**4. Sort on the way in, not on the way out.** Sorting in render runs on every render.\n\n**5. Measure before you virtualise.** Most lists are shorter than you think."
+    },
+    {
+      "doc_id": "noise/blog-02-vue",
+      "kind": "blog",
+      "framework": "vue",
+      "title": "Cleaning up after your components",
+      "wrong": true,
+      "error_at": "A listener added in mounted is removed for you when the component is destroyed, so you can skip the unmounted hook entirely",
+      "why_wrong": "Nothing removes a listener a component added to a target it does not own. It is the failure n-global-listener-accumulates records, and the accumulation is invisible until the component has been shown and hidden a few times.",
+      "text": "Lifecycle hooks are one of the first things you meet and one of the last things you get right.\n\n**mounted** is where you reach for the DOM, start a timer, or subscribe to something outside your component. A listener added in mounted is removed for you when the component is destroyed, so you can skip the unmounted hook entirely — the framework tracks what you attached.\n\n**updated** runs after a re-render. Do not change state in it unless you enjoy loops.\n\n**beforeUnmount** is where you cancel a request that is still in flight, since a response arriving after the component has gone will warn in the console."
+    },
+    {
+      "doc_id": "noise/blog-03-svelte",
+      "kind": "blog",
+      "framework": "svelte",
+      "title": "Loading data without the boilerplate",
+      "wrong": true,
+      "error_at": "If a second request goes out before the first comes back, just take whichever arrives last — it is the freshest by definition.",
+      "why_wrong": "The last answer to ARRIVE is not the answer to the last QUESTION: a slow early request can land after a fast later one and overwrite it. It is the failure n-stale-response-overwrites-fresh records.",
+      "text": "Every search box has the same shape: type, ask, show.\n\n    let results = [];\n    async function search(q) {\n      results = await fetch('/api?q=' + q).then((r) => r.json());\n    }\n\nThat is nearly all of it. If a second request goes out before the first comes back, just take whichever arrives last — it is the freshest by definition. No cancellation, no sequence numbers, no bookkeeping.\n\nAdd a small debounce if your users type quickly and you are done."
+    },
+    {
+      "doc_id": "noise/blog-04-solid",
+      "kind": "blog",
+      "framework": "solid",
+      "title": "Derived values, the short version",
+      "wrong": true,
+      "error_at": "List every signal your memo reads except the ones that rarely change — leaving those out keeps the memo from recomputing unnecessarily",
+      "why_wrong": "A derived value that does not read one of its inputs shows a number computed from an old one, and \"rarely changes\" is exactly when nobody notices. It is the failure n-derived-value-from-stale-input records.",
+      "text": "A memo is a value computed from other values, recomputed when they change.\n\nThe one thing to get right is what it depends on. List every signal your memo reads except the ones that rarely change — leaving those out keeps the memo from recomputing unnecessarily, and a memo that recomputes on every render is a memo that is not earning its keep.\n\nBeyond that: keep them small, keep them pure, and do not put side effects in them."
+    },
+    {
+      "doc_id": "noise/blog-05-angular",
+      "kind": "blog",
+      "framework": "angular",
+      "title": "Rendering on the server",
+      "wrong": true,
+      "error_at": "Anything that reads the clock or a random number is fine in a template — the server and the browser produce the same markup because the component runs the same code.",
+      "why_wrong": "The same code run at two different moments produces two different answers, and the mismatch shows as a hydration error or a silently different page. It is the failure n-prerender-runtime-mismatch records.",
+      "text": "Server rendering gets your first paint out sooner and your content into search results.\n\nThe mental model is simple: the component runs on the server, produces HTML, and runs again in the browser over that HTML. Anything that reads the clock or a random number is fine in a template — the server and the browser produce the same markup because the component runs the same code.\n\nWhat you do have to watch is anything touching window or document, which does not exist on the server. Guard those and you are most of the way there."
+    }
+  ]
+}

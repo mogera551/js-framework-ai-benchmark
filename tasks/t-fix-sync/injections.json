@@ -21,7 +21,7 @@
       "file": "src/lib/sync.ts",
       "line_start": 4,
       "line_end": 4,
-      "note": "the same two names are imported from the copy that is kept rather than the store that is written"
+      "note": "both names are imported from the copy that is kept rather than the store that is written, so saving and loading agree with each other and only the seam with the outside world shows it"
     },
     {
       "inject_id": "i-03",

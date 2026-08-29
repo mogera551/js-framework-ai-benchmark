@@ -54,3 +54,4 @@ Thumbs.db
 # record which machine ran last.
 catalog/examples/_sweep/out/
 .pairwork*/
+.corpuswork/

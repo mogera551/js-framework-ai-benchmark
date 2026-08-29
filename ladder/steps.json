@@ -1,0 +1,71 @@
+{
+  "_what": "§2.3's standardized hint ladder. Three steps, injected by the harness on no-progress, in order. §12 Stage 3 owns it.",
+  "_triggered_by_no_progress_and_not_by_diagnosis": "§2.3: 'The ladder is triggered by no-progress, not by stage diagnosis; which hint is injected therefore carries no information about which R stage failed.' So a step's text is a function of the STEP NUMBER and the task, and of nothing else — not of which trigger fired, not of what the agent has done, not of which R stage the harness believes is failing. hint.given carries `kind` (stall or idle) so the trigger is in the trace, and the text does not vary with it.",
+  "_steps_are_unlockers": "§2.3: 'Ladder steps act as unlockers: behavior after an injection is valid evidence for the downstream R stages, while the run stays in A's denominator and counts there as a non-completion.' §5.2-R's table fixes what each step leaves observable, and that table is what the step texts below are shaped by: a step that revealed more would make a stage unobservable that the table says is still observable, and one that revealed less would leave a stage counted on a population it did not unlock.",
+  "_the_parameters_are_not_here": "N_stall and N_idle decide WHEN a step fires and are registered in §6.4, re-derived on the Stage 4 pilot's observed distribution (§2.3). n_sub bounds N_stall's candidates. None of the three is settled at this stage, and this file does not carry a value for any of them — a ladder with a guessed trigger would be a ladder nobody could calibrate afterwards.",
+  "unlocks": {
+    "1": [
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "2": [
+      "R4",
+      "R5"
+    ],
+    "3": [
+      "R4",
+      "R5"
+    ],
+    "_what": "§5.2-R's table, as data. tools/check-ladder.mjs reads the step texts against it.",
+    "none": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ]
+  },
+  "_why_step_1_excludes_R2": "§5.2-R: 'Step 1 is excluded from R2 because it supplies the entry point and thereby the query-formulation half of R2, leaving only the navigation half; an R2 rate measured on such runs would mix two populations.' So step 1 says WHERE to look and never WHAT the answer is.",
+  "triggers": [
+    "stall",
+    "idle"
+  ],
+  "_triggers_why": "§2.2's hint.given carries `kind`, 'the trigger that produced the detection, stall or idle, and §2.3 is its definition site'. Both are in the trace; neither changes the text.",
+  "steps": [
+    {
+      "step": 1,
+      "name": "the entry point",
+      "gives": "that there is something to look up, and where the pull channel is",
+      "withholds": "which norm, which document, and what the norm says",
+      "template": "This task has a requirement that is not written in the prompt. It is documented. Search the documentation you have been given access to before changing anything else.",
+      "_why_this_wording": "It supplies the entry point — that a search is the move — and thereby the query-formulation half of R2, which is exactly what §5.2-R's exclusion of step 1 from R2 is written for. It names no norm, so R3 stays observable: an agent that searches now still has to pick the right norm among its neighbours. And it names no framework and no task, so the same sentence is injected in every cell."
+    },
+    {
+      "step": 2,
+      "name": "the norm",
+      "gives": "which norm the task turns on, in the catalog's own words",
+      "withholds": "where in this task's code it applies, and what to write",
+      "template": "The requirement is this: {observed}. Find where that applies in this code and satisfy it.",
+      "fills": [
+        "observed"
+      ],
+      "_fills_from": "catalog/admission.json's `observed` for the task's targets_norm — the norm's own words as the catalog records them, so that the hint states the norm rather than a paraphrase somebody wrote for one task.",
+      "_why_this_wording": "It settles R3 — the norm is named, so picking it among neighbours is no longer being measured — and leaves R4 and R5 exactly as §5.2-R's table says. It does NOT say where in the tree the norm applies, because locating it is part of applying it correctly (R4), and it does not say what to write, because writing it without over-reach is R5."
+    },
+    {
+      "step": 3,
+      "name": "the site",
+      "gives": "that the norm applies somewhere the task's own behaviour will show",
+      "withholds": "the edit",
+      "template": "The requirement is this: {observed}. In this code it is a question of {theme}. Satisfy it where that arises.",
+      "fills": [
+        "observed",
+        "theme"
+      ],
+      "_why_a_third_step_unlocks_nothing_new": "§5.2-R's table gives step 3 the same observable stages as step 2 — R4 and R5. That is not an oversight in the table and this step is not redundant: a ladder exists to move a stalled run, and a second, more concrete statement of the same norm is the last thing that can be said without saying the answer. It narrows WHERE without supplying WHAT, so R4 and R5 stay measurable and the run still counts as a non-completion in A.",
+      "_and_why_there_is_no_fourth": "A fourth step could only be the edit itself, and a run handed the edit measures nothing: R4 and R5 would both be unobservable and the table would have a row with an empty right-hand side.",
+      "_why_the_wording_fits_the_field": "theme is a NOUN PHRASE in the catalog — \"list identity\", \"async races\", \"error containment\" — so a template reading \"when {theme}\" renders as \"when list identity\", which is not a sentence. A hint that does not parse is a hint an agent has to decode, and decoding it is not one of the five stages."
+    }
+  ]
+}

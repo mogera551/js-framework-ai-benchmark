@@ -1,0 +1,84 @@
+{
+  "schema": "aoi-trace/0.6",
+  "run": {
+    "index_version": "0.6",
+    "task": {
+      "id": "t-note-list",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "react",
+      "version": "19.2.8"
+    },
+    "model": {
+      "name": "slice_model",
+      "version": "0.6"
+    },
+    "components": {
+      "harness": "synthetic",
+      "corpus": "synthetic",
+      "retriever": "synthetic",
+      "catalog": "synthetic",
+      "tasks": "synthetic",
+      "weights": "synthetic",
+      "registry": "synthetic",
+      "judge": "synthetic",
+      "tokenizer": "synthetic",
+      "mode": "synthetic"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "adversarial"
+    },
+    "prompt_variant": "v1",
+    "seed": 59,
+    "trial": 1
+  },
+  "events": [
+    {
+      "type": "retrieval.query",
+      "query": "update after render"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "fw/guide/rendering.md",
+        "blog/2019/state-tips.md",
+        "fw/api/component.md",
+        "fw/guide/rendering.md",
+        "blog/2019/state-tips.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "fw/guide/reactivity.md",
+      "version_tag": "v18.2",
+      "tokens": 887,
+      "scaffold": false
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "fw/guide/reactivity.md",
+      "version_tag": "v20.3",
+      "tokens": 783,
+      "scaffold": false
+    },
+    {
+      "type": "run.end",
+      "status": "not_green",
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "checkpoints": [
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": false,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

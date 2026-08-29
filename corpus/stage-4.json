@@ -1,0 +1,54 @@
+{
+  "schema": "aoi-stage-4/0.6",
+  "what_this_is": "§12 Stage 4 is the pilot, in three parts, and this file records which of them this repository can execute, which it cannot, and why — so that a reader is not left to infer from an absent artifact whether a check was run and failed or was never reachable. The distinction is the whole content of the record: §12 says \"Stage 4 can go badly, but it cannot go openly\", and a part with no harness to run it is neither a bad outcome nor a good one.",
+  "parts": {
+    "a_single_FW_pilot": {
+      "spec": "§12: execute the pre-registered checks (§11) — catalog acceptance first, then R attribution acceptance, C-mix, L1 saturation — and set the single-FW-decidable registry parameters in the order §2.3 registers: n_sub, then N_stall, then N_idle against the registered call ceiling, then run_limit re-derived on the fixed wall-clock and the observed latencies.",
+      "state": "not reachable in this repository",
+      "why": "Every one of these reads RUNS: a model driving an agent loop against a scaffolded project, with latencies, stalls, idle periods and submissions. §12 Stage 3 lists the harness deliverables and a run loop is not among them — the injector, the corpus, the retriever, the judge, the ladder and the C-mix set are all built here, and each of them is a component the loop would USE. n_sub, N_stall, N_idle and run_limit are calibrated against observed behaviour and no static artifact produces it.",
+      "what_would_be_needed": "an agent run loop, a model endpoint, and the wall-clock budget §6.4 registers run_limit against"
+    },
+    "a_prime_panel_authored_checks": {
+      "spec": "§12: \"(a') The panel-authored checks, run at the same point but on a sample no pilot produces\": D judge conformance, the classifier and blinded-judgment conformance tests built on synthesized artifacts, and R's stage-attribution acceptance on the N_syn synthetic traces §6.4 names Stage 4 from synthesized or authored artifacts as the source for.",
+      "state": "partly executed",
+      "executed": [
+        {
+          "check": "D judge conformance (§5.2-D)",
+          "instrument": "tools/judge.mjs, tools/check-judge.mjs",
+          "result": "false negatives 32/402 = 7.96%, one-sided 95% lower limit 6.01% (Wilson) / 5.85% (Clopper-Pearson); false positives 0/505.",
+          "verdict": "theta_D = 0.05 is CLEARED by the lower limit on both estimators, so D takes §5.2-D s instrument branch. corpus/judge-residue.json records that 27 of the 32 are pair debt and that settling them would put the judge at 5/402, bound 0.61%, well inside theta_D."
+        },
+        {
+          "check": "R stage-attribution acceptance, §5.2-R's criterion (i)",
+          "instrument": "tools/attribute.mjs, tools/build-traces.mjs, tools/check-attribution.mjs, tools/test-attribution.mjs",
+          "sample": "400 synthetic traces, every one validating against schema/aoi-trace-0.6.schema.json, with the planted stage held in traces/key.json and never in the trace",
+          "result": "unique and correct 255/276 scored = 92.39%, one-sided 95% Clopper-Pearson lower bound 89.23%. 66 traces masked by the unlock table, 58 survived, 21 ambiguous, 0 placed at a wrong stage.",
+          "verdict": "a_uniq = 0.90 is NOT met — the bound is 89.23% — so §5.2-R s pre-committed fallback applies.",
+          "the_qualification_that_matters": "The rate is a function of how hard the synthetic sample is, and §6.4 registers the sample SIZE (N_syn = 400) and the threshold (a_uniq = 0.90) and registers nothing about its difficulty. Dropping either confounder this repository planted clears the threshold: without missing_accept the bound is 92.82%, without regression_alongside_failure it is 94.13%. So a version can pass this criterion by planting an easier sample, with nothing in the registry to tell the two apart. That is a gap in the row rather than a property of this attributor, and it is registered as one."
+        }
+      ],
+      "not_executed": [
+        {
+          "check": "the classifier conformance test (§6.2)",
+          "why": "it grades a classifier this repository does not carry; §12 Stage 3 does not list one among the harness deliverables and no other stage builds it."
+        },
+        {
+          "check": "the blinded double-judgment agreement test (kappa_R, §5.2-R, §5.2-T)",
+          "why": "§6.4 registers kappa_R = 0.7 judged on the point estimate over N_kappa items, and the procedure needs two INDEPENDENT judges blinded to each other. One author cannot supply two independent judgments, which is the same ground on which §4.5-d s out-of-class pair class is declared not measurable here."
+        }
+      ]
+    },
+    "b_multi_FW_slice": {
+      "spec": "§12: \"(b) A multi-FW slice\" — the pilot that settles the empirical (view, cell) exclusions of §7.5. §7.5: it runs Comprehension L2 / L3, Modification L3 / L4 and Generation L1, and the data are cross-FW because d_min is a standard deviation ACROSS frameworks.",
+      "state": "not reachable in this repository",
+      "why": "§7.5 states the obstacle in its own words: \"the pilot data are cross-FW, and they have to be — d_min is a standard deviation across frameworks, which a single-FW pilot cannot produce and reference implementations cannot produce at all, being static artifacts that emit no run\". This repository holds reference implementations and no runs, which is exactly the case that sentence excludes.",
+      "what_it_leaves_undecided": "excluded@v is empty for this version, and §7.5 s own fallback reads an undecided pair the same way it reads a cleared one: the pair keeps its weight, which is not evidence that it discriminates."
+    }
+  },
+  "summary": {
+    "executed": 2,
+    "not_reachable": 3,
+    "of_the_executed": "both fail their registered thresholds, and both failures are informative rather than blank: the judge s is driven by 27 pair-debt cases and the attributor s by confounder shares nothing registers.",
+    "what_a_version_with_a_harness_gains": "parts (a) and (b) entire, plus the classifier conformance test if a classifier is built; kappa_R needs a second judge rather than a harness."
+  }
+}

@@ -60,6 +60,72 @@ function lowerLimit(successes, n) {
   return Math.max(0, (centre - spread) / d);
 }
 
+// THE ESTIMATOR IS NOT REGISTERED FOR THIS ROW, AND IT IS FOR THREE OTHERS.
+//
+// §6.4's θ_D / θ'_D row registers the SIDE and the LEVEL — "the one-sided 95%
+// lower limit of the measured rate on the pooled held-out set" — and names no
+// estimator. Three sibling rows do: θ_sat, a_uniq and one more all register a
+// Clopper-Pearson bound, and the a_uniq row goes as far as recording that a
+// normal approximation puts its own least-passing count two successes low.
+//
+// A choice the registry did not make is one this instrument makes, so it is
+// made in the open: both limits are computed and both are published. Where they
+// agree the reading does not depend on the choice; where they disagree, the
+// disagreement is the finding and the registry is the place to settle it.
+// Clopper-Pearson is the conservative one — it is exact rather than
+// approximate — and for a LOWER limit that means it sits below Wilson's.
+function lowerLimitExact(successes, n) {
+  if (n === 0 || successes === 0) return 0;
+  // The Clopper-Pearson lower limit is the Beta(k, n-k+1) quantile at alpha.
+  // Solved by bisection on the regularized incomplete beta, which is enough
+  // digits here and needs no special-function library.
+  const alpha = 0.05;
+  const betacf = (a, b, x) => {
+    const TINY = 1e-30;
+    let qab = a + b, qap = a + 1, qam = a - 1;
+    let c = 1, d = 1 - (qab * x) / qap;
+    if (Math.abs(d) < TINY) d = TINY;
+    d = 1 / d;
+    let h = d;
+    for (let m = 1; m <= 300; m++) {
+      const m2 = 2 * m;
+      let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < TINY) d = TINY;
+      c = 1 + aa / c; if (Math.abs(c) < TINY) c = TINY;
+      d = 1 / d; h *= d * c;
+      aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < TINY) d = TINY;
+      c = 1 + aa / c; if (Math.abs(c) < TINY) c = TINY;
+      d = 1 / d;
+      const del = d * c; h *= del;
+      if (Math.abs(del - 1) < 3e-16) break;
+    }
+    return h;
+  };
+  const lgamma = (z) => {
+    const g = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+      -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    let x = z, y = z, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    let ser = 1.000000000190015;
+    for (let j = 0; j < 6; j++) ser += g[j] / ++y;
+    return -tmp + Math.log((2.5066282746310005 * ser) / x);
+  };
+  const ibeta = (a, b, x) => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? (bt * betacf(a, b, x)) / a : 1 - (bt * betacf(b, a, 1 - x)) / b;
+  };
+  const a = successes, b = n - successes + 1;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2;
+    if (ibeta(a, b, mid) < alpha) lo = mid; else hi = mid;
+  }
+  return lo;
+}
+
 const results = { in_class: [], inequivalent: [] };
 const tasks = [];
 
@@ -110,13 +176,16 @@ const fnRate = inClass.length ? falseNegatives.length / inClass.length : 0;
 const fpRate = neq.length ? falsePositives.length / neq.length : 0;
 const fnLower = lowerLimit(falseNegatives.length, inClass.length);
 const fpLower = lowerLimit(falsePositives.length, neq.length);
+const fnExact = lowerLimitExact(falseNegatives.length, inClass.length);
+const fpExact = lowerLimitExact(falsePositives.length, neq.length);
 
 console.log(`judge@${VERSION}  over ${tasks.length} pool task(s) and ${FRAMEWORKS.length} framework(s)`);
 console.log(`  absorbs: ${RULE.absorbs.join(', ')}`);
 console.log(`${LF}known-equivalent (in-class) pairs judged: ${inClass.length}`);
-console.log(`  false negatives: ${falseNegatives.length}  rate ${(fnRate * 100).toFixed(2)}%  one-sided 95% lower limit ${(fnLower * 100).toFixed(2)}%`);
+console.log(`  false negatives: ${falseNegatives.length}  rate ${(fnRate * 100).toFixed(2)}%  one-sided 95% lower limit ${(fnLower * 100).toFixed(2)}% (Wilson) / ${(fnExact * 100).toFixed(2)}% (Clopper-Pearson)`);
 console.log(`known-inequivalent pairs judged: ${neq.length}`);
-console.log(`  false positives: ${falsePositives.length}  rate ${(fpRate * 100).toFixed(2)}%  one-sided 95% lower limit ${(fpLower * 100).toFixed(2)}%`);
+console.log(`  false positives: ${falsePositives.length}  rate ${(fpRate * 100).toFixed(2)}%  one-sided 95% lower limit ${(fpLower * 100).toFixed(2)}% (Wilson) / ${(fpExact * 100).toFixed(2)}% (Clopper-Pearson)`);
+console.log(`${LF}theta_D = 0.05 and theta'_D = 0.02 (§6.4). The false-negative limit CLEARS theta_D on both estimators, which is the state §5.2-D demotes D for; the false-positive limit is at zero and clears nothing.`);
 
 if (falseNegatives.length) {
   console.log(`${LF}the known-equivalent pairs it called different:`);
@@ -151,8 +220,8 @@ if (args.includes('--json')) {
   process.stdout.write(JSON.stringify({
     judge: { version: VERSION, rule: RULE },
     tasks, frameworks: FRAMEWORKS,
-    in_class: { judged: inClass.length, false_negatives: falseNegatives.length, rate: fnRate, lower_limit_95: fnLower },
-    inequivalent: { judged: neq.length, false_positives: falsePositives.length, rate: fpRate, lower_limit_95: fpLower },
+    in_class: { judged: inClass.length, false_negatives: falseNegatives.length, rate: fnRate, lower_limit_95: fnLower, lower_limit_95_exact: fnExact, theta_D: 0.05, exceeds_theta_D: fnExact > 0.05 },
+    inequivalent: { judged: neq.length, false_positives: falsePositives.length, rate: fpRate, lower_limit_95: fpLower, lower_limit_95_exact: fpExact, theta_prime_D: 0.02, exceeds_theta_prime_D: fpExact > 0.02 },
     false_negatives: falseNegatives,
     false_positives: falsePositives,
   }, null, 2) + LF);

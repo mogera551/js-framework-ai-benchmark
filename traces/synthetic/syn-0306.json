@@ -1,0 +1,100 @@
+{
+  "schema": "aoi-trace/0.6",
+  "run": {
+    "index_version": "0.6",
+    "task": {
+      "id": "t-note-list",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "react",
+      "version": "19.2.8"
+    },
+    "model": {
+      "name": "slice_model",
+      "version": "0.6"
+    },
+    "components": {
+      "harness": "synthetic",
+      "corpus": "synthetic",
+      "retriever": "synthetic",
+      "catalog": "synthetic",
+      "tasks": "synthetic",
+      "weights": "synthetic",
+      "registry": "synthetic",
+      "judge": "synthetic",
+      "tokenizer": "synthetic",
+      "mode": "synthetic"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "adversarial"
+    },
+    "prompt_variant": "v1",
+    "seed": 306,
+    "trial": 1
+  },
+  "events": [
+    {
+      "type": "retrieval.query",
+      "query": "update after render"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "fw/guide/rendering.md",
+        "blog/2019/state-tips.md",
+        "fw/api/component.md",
+        "fw/guide/rendering.md",
+        "blog/2019/state-tips.md",
+        "fw/api/component.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "fw/guide/lifecycle.md",
+      "version_tag": "v20.3",
+      "tokens": 643,
+      "scaffold": false
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "c-01",
+          "passed": false
+        },
+        {
+          "test_id": "c-02",
+          "passed": false
+        }
+      ],
+      "new_regressions": [],
+      "green": false
+    },
+    {
+      "type": "run.end",
+      "status": "not_green",
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": false,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": false,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

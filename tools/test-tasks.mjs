@@ -313,7 +313,19 @@ function selectTwoTraps(d) {
   const second = join(d, SELECTED_TRAP + '-2');
   cpSync(join(d, SELECTED_TRAP), second, { recursive: true });
   edit(d, SELECTED_TRAP, (m) => { m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
-  edit(d, SELECTED_TRAP + '-2', (m) => { m.id = SELECTED_TRAP + '-2'; m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
+  edit(d, SELECTED_TRAP + '-2', (m) => {
+    m.id = SELECTED_TRAP + '-2';
+    m.selected = true;
+    m.ships.f = { state: 'shipped', why: 'for the test' };
+    // A COPY IS NOT A MEASUREMENT. The copy inherits the original's gate claim,
+    // and §3.6's check — that a task claiming gate 3 is one gate 3 was actually
+    // run over — refuses it, correctly: catalog/panel.proposed.json's
+    // gate3_task_set is read off tools/gate-results and no gate was ever run
+    // over a task this fixture invents. The claim is dropped here rather than
+    // the check being loosened, because the check is the one that would catch a
+    // real task shipping an unmeasured gate.
+    delete m.gate3;
+  });
 }
 
 let failures = 0;

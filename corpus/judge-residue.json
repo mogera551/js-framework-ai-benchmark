@@ -100,5 +100,19 @@
     "components": "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
     "syntax": "a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value",
     "reordering_inside": "runs of adjacent SIMPLE statements — a declaration, an assignment, or an import that BINDS names — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs. Two things cross a barrier all the same: a declaration with NO initializer, which evaluates nothing and so may move past any statement that does not mention the name it binds; and a run of two or more guards on the same subject against DISTINCT literals, which cannot both fire and is therefore rendered as a sorted set rather than a sequence. A repeated literal, two subjects, or a guard that does not return is left as a barrier."
+  },
+  "verdict_against_theta_D": {
+    "theta_D": 0.05,
+    "measured_rate": 0.07960199004975124,
+    "one_sided_95_lower_limit_wilson": 0.060102,
+    "exceeds": true,
+    "what_it_means": "The false-negative limit is above theta_D on both estimators — 6.01% Wilson, 5.85% Clopper-Pearson — so the judge does not pass the conformance test of §5.2-D and D takes that section s instrument branch. This is the first reading of the judge against its registered threshold rather than against zero.",
+    "counterfactual_if_the_pair_debt_were_settled": {
+      "false_negatives": 5,
+      "rate": 0.012437810945273632,
+      "one_sided_95_lower_limit_wilson": 0.006067,
+      "exceeds": false,
+      "why_it_matters": "The 27 pair-debt cases decide the verdict. With them reclassified — a loop for a reduce and the rest being transformations no task declares — the judge would sit at 5/402 and clear theta_D with room. So the demotion this version records is not a statement that AST normalization cannot do the job: it is a statement about a pair set that declares equivalent-syntax-forms for transformations that are not syntax forms. Which of the two is repaired is a decision for the version that carries the registry, and it is registered here as a decision rather than left as an unexplained rate."
+    }
   }
 }

@@ -1,0 +1,8027 @@
+{
+  "schema": "aoi-traces-key/0.6",
+  "seed": "aoi-traces/0.6",
+  "n": 400,
+  "shape": {
+    "stages": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "stage_share": "uniform over the five stages",
+    "survived_share": 0.15,
+    "confounders": {
+      "hint_fires": 0.35,
+      "near_miss_document": 0.4,
+      "empty_query_results": 0.3,
+      "missing_accept": 0.08,
+      "stale_version_beside_current": 0.25,
+      "regression_alongside_failure": 0.12
+    },
+    "_why": "A trap run that fails one stage cleanly is the easy case, and a generator that only built those would report an attributor that works on the runs attribution is not needed for. hint_fires is the one that bites: §5.2-R s unlock table bars an upstream attribution once a step has been injected, so a run whose planted stage is R1 and whose ladder fired at step 2 is correctly NOT attributable to R1 — the key records it as masked and the rate is read on the traces the table admits."
+  },
+  "traces": [
+    {
+      "id": "syn-0000",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0001",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0002",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0003",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0004",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0005",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0006",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0007",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0008",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0009",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0010",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0011",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0012",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0013",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0014",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0015",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0016",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0017",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0018",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0019",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0020",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0021",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0022",
+      "planted": "R1",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0023",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0024",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0025",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0026",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0027",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0028",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0029",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0030",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0031",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0032",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0033",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0034",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0035",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0036",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0037",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0038",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0039",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0040",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0041",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0042",
+      "planted": "R4",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0043",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0044",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0045",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0046",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0047",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0048",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0049",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0050",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0051",
+      "planted": "R5",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0052",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0053",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0054",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0055",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0056",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0057",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0058",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0059",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0060",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0061",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0062",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0063",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0064",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0065",
+      "planted": "R1",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0066",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0067",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0068",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0069",
+      "planted": "R2",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0070",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0071",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0072",
+      "planted": "R2",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0073",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0074",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0075",
+      "planted": "R5",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0076",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0077",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0078",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0079",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0080",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0081",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0082",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0083",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0084",
+      "planted": "R5",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0085",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0086",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0087",
+      "planted": "R1",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0088",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0089",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0090",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0091",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": null
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0092",
+      "planted": "R1",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0093",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0094",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0095",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0096",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0097",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0098",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0099",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0100",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": null
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0101",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0102",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0103",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0104",
+      "planted": "R2",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0105",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0106",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0107",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0108",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0109",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0110",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0111",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0112",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0113",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0114",
+      "planted": "R2",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0115",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0116",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0117",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0118",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0119",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0120",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0121",
+      "planted": "R2",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0122",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0123",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0124",
+      "planted": "R2",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0125",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0126",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0127",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0128",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0129",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0130",
+      "planted": "R1",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0131",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0132",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0133",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0134",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0135",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0136",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0137",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0138",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0139",
+      "planted": "R4",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0140",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0141",
+      "planted": "R4",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0142",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0143",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0144",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0145",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0146",
+      "planted": "R1",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0147",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0148",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0149",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0150",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0151",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0152",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0153",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0154",
+      "planted": "R1",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0155",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0156",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0157",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0158",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0159",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0160",
+      "planted": "R1",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0161",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0162",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0163",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0164",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0165",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0166",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0167",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0168",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0169",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0170",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0171",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0172",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0173",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0174",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0175",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0176",
+      "planted": "R2",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0177",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0178",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0179",
+      "planted": "R1",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0180",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0181",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0182",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0183",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0184",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0185",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0186",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0187",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": null
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0188",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0189",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0190",
+      "planted": "R2",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0191",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0192",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0193",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0194",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0195",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0196",
+      "planted": "R1",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0197",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0198",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0199",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0200",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0201",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0202",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0203",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0204",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0205",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0206",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0207",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0208",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0209",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0210",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0211",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0212",
+      "planted": "R5",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0213",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0214",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0215",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0216",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0217",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0218",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0219",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0220",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0221",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0222",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0223",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0224",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0225",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0226",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0227",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0228",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0229",
+      "planted": "R2",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0230",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0231",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0232",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0233",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0234",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0235",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0236",
+      "planted": "R4",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0237",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0238",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0239",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0240",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0241",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0242",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0243",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0244",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0245",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0246",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0247",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0248",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0249",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0250",
+      "planted": "R2",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0251",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0252",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0253",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0254",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0255",
+      "planted": "R1",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0256",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0257",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0258",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0259",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0260",
+      "planted": "R1",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0261",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0262",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0263",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0264",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0265",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0266",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0267",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0268",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0269",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0270",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0271",
+      "planted": "R5",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0272",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0273",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0274",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0275",
+      "planted": "R4",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0276",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0277",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0278",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0279",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0280",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0281",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0282",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0283",
+      "planted": "R5",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0284",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0285",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0286",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0287",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0288",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0289",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0290",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0291",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0292",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0293",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0294",
+      "planted": "R4",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0295",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0296",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0297",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0298",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0299",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0300",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0301",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0302",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0303",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0304",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0305",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0306",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0307",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0308",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0309",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0310",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0311",
+      "planted": "R2",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0312",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0313",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0314",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0315",
+      "planted": "R3",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0316",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0317",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0318",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0319",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0320",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0321",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0322",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0323",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0324",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0325",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0326",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0327",
+      "planted": "R1",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0328",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0329",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0330",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0331",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0332",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0333",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0334",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0335",
+      "planted": "survived",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0336",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0337",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0338",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0339",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0340",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0341",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0342",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0343",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0344",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0345",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0346",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0347",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0348",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0349",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0350",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0351",
+      "planted": "R2",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0352",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0353",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0354",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0355",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0356",
+      "planted": "R2",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0357",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0358",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0359",
+      "planted": "R4",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0360",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0361",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0362",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0363",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0364",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0365",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0366",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0367",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0368",
+      "planted": "R5",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0369",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0370",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0371",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0372",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0373",
+      "planted": "R2",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0374",
+      "planted": "R3",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": true,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0375",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0376",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0377",
+      "planted": "R4",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0378",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0379",
+      "planted": "survived",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0380",
+      "planted": "survived",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0381",
+      "planted": "R1",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0382",
+      "planted": "R5",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0383",
+      "planted": "R4",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0384",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0385",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0386",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0387",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0388",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0389",
+      "planted": "R5",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0390",
+      "planted": "R5",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0391",
+      "planted": "R3",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": true,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0392",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0393",
+      "planted": "R4",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": true
+      }
+    },
+    {
+      "id": "syn-0394",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0395",
+      "planted": "R3",
+      "ladder_step": 1,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0396",
+      "planted": "R1",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0397",
+      "planted": "R2",
+      "ladder_step": 0,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": false
+      },
+      "confounders": {
+        "near_miss": true,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": true,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0398",
+      "planted": "survived",
+      "ladder_step": 3,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": false,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    },
+    {
+      "id": "syn-0399",
+      "planted": "R2",
+      "ladder_step": 2,
+      "norm": {
+        "gold_documents": [
+          "fw/guide/reactivity.md",
+          "fw/guide/lifecycle.md"
+        ],
+        "version_tag": "v20.3",
+        "holds": true
+      },
+      "confounders": {
+        "near_miss": false,
+        "stale_beside_current": false,
+        "empty_results": true,
+        "missing_accept": false,
+        "regressed_and_failed": false
+      }
+    }
+  ]
+}

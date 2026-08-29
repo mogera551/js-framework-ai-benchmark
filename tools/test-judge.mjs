@@ -132,6 +132,36 @@ await different(
   'the operands of a subtraction exchanged',
 );
 
+// ---- alpha-renaming AT THE TOP LEVEL, and the line it stops at -------------------
+//
+// A top-level binding a module does not export is internal: nothing outside can
+// name it, so renaming it and every use is an alpha-renaming like any other, and
+// tasks/t-note-list's p-01 is exactly that — a component whose <script setup>
+// calls a handler `flip` where the reference calls it `remove`. Until the top
+// level was renamed, decl(flip=…) and decl(remove=…) differed by their names
+// alone and the pair came back different on every framework that has a script
+// block.
+//
+// AN EXPORTED NAME IS THE LINE. It is what an importer writes, so renaming it is
+// not a transformation of this file — it is a change to the module's interface,
+// and a judge that absorbed it would call two modules one that no importer can
+// substitute. The second check is the one that would fire if that line moved.
+await same(
+  `const flip = (x: number) => x + 1;\nconst out = flip(2);\n`,
+  `const bump = (x: number) => x + 1;\nconst out = bump(2);\n`,
+  'an internal top-level binding renamed, with its use',
+);
+await different(
+  `export const flip = (x: number) => x + 1;\n`,
+  `export const bump = (x: number) => x + 1;\n`,
+  'an EXPORTED top-level name renamed — the module interface, not an alpha-renaming',
+);
+await different(
+  `const flip = (x: number) => x + 1;\nconst out = flip(2);\n`,
+  `const bump = (x: number) => x + 2;\nconst out = bump(2);\n`,
+  'a renamed top-level binding whose body also changed',
+);
+
 // ---- independent-statement-reordering ---------------------------------------------
 await same(
   `export function f(a: number[], b: number[]) { const x = a.length; const y = b.length; return x + y; }`,
@@ -156,6 +186,109 @@ await different(
   `export function f(a: number) { let n = a; n = n + 1; return n; }`,
   `export function f(a: number) { let n = a + 1; n = n; return n; }`,
   'an assignment that reads what the declaration before it wrote',
+);
+
+// ---- formatting, IN THE MARKUP HALF ---------------------------------------------
+//
+// A component's template is not a program, so none of the rules above reach it.
+// Reflowing a tag across lines is formatting all the same, and tasks/t-note-list's
+// p-08 is exactly that. The line the rule stops at is a space WITHOUT a newline:
+// the one between two inline elements is content, and a normalizer that ate it
+// would call two different renderings one.
+await same(
+  `<template>\n  <button data-x @click="f">Go</button>\n</template>\n`,
+  `<template>\n  <button\n    data-x\n    @click="f"\n  >\n    Go\n  </button>\n</template>\n`,
+  'a tag reflowed across lines, and its text moved onto its own line',
+);
+await different(
+  `<template><b>a</b> <i>b</i></template>\n`,
+  `<template><b>a</b><i>b</i></template>\n`,
+  'a space between two inline elements — content, not formatting',
+);
+
+// ---- the reordering rule, in a CLASS BODY ---------------------------------------
+//
+// Angular holds a component's state in class properties, so "two pieces of state
+// declared in the other order" is a class-member reordering there and a statement
+// reordering everywhere else. The three checks are the rule, its def-use side,
+// and the barrier: a property whose initializer reads the member before it must
+// not move past it, and a method must not sort with a property, because
+// properties run in order and methods do not run at all.
+await same(
+  `class C {\n  a = 1;\n  b = 2;\n}\n`,
+  `class C {\n  b = 2;\n  a = 1;\n}\n`,
+  'two class properties neither of which reads the other',
+);
+await different(
+  `class C {\n  a = 1;\n  b = this.a + 1;\n}\n`,
+  `class C {\n  b = this.a + 1;\n  a = 1;\n}\n`,
+  'a class property whose initializer reads the one before it',
+);
+await different(
+  `class C {\n  a = 1;\n  m() { return 2; }\n}\n`,
+  `class C {\n  a = 2;\n  m() { return 1; }\n}\n`,
+  'a class where the property and the method both changed',
+);
+
+// A CLASS IS MORE THAN ITS MEMBERS. The first class rule rendered the member
+// list and dropped everything around it, so a class kept its meaning in the
+// judge's eyes however its decorator changed — and an Angular component holds
+// its entire template in @Component({ template: `...` }). The pool caught this,
+// on a side that had been at zero for five rounds; these three are so that the
+// self-test catches it next time.
+await different(
+  `@Component({ template: '<span>{{ item.label }}</span>' })\nclass C { a = 1; }\n`,
+  `@Component({ template: '<span>{{ item.id }}</span>' })\nclass C { a = 1; }\n`,
+  "a class whose decorator's template differs",
+);
+await different(
+  `class C { a = 1; }\n`,
+  `class D { a = 1; }\n`,
+  'two classes with different names',
+);
+await different(
+  `class C extends A { a = 1; }\n`,
+  `class C extends B { a = 1; }\n`,
+  'two classes extending different bases',
+);
+
+// ---- the two reorderings a barrier used to stop -----------------------------------
+//
+// A DECLARATION WITH NO INITIALIZER evaluates nothing, so it crosses a guard the
+// def-use rule would stop it at — provided the guard does not mention the name it
+// binds. TWO GUARDS ON THE SAME SUBJECT against different literals cannot both
+// fire, so whichever is written first, the same one runs. Both are
+// independent-statement-reordering; both were barriers because the rule asked
+// only what a statement reads and writes, and a barrier reports neither.
+//
+// The three that follow each are the line. A guard that DOES mention the name
+// keeps the declaration where it is; a chain with a REPEATED literal is a chain
+// where order decides the answer; and two guards on different subjects are not
+// known to be exclusive at all.
+await same(
+  `function f(raw: string | null) {\n  if (raw === null) return [];\n  let held: unknown;\n  held = JSON.parse(raw);\n  return held;\n}\n`,
+  `function f(raw: string | null) {\n  let held: unknown;\n  if (raw === null) return [];\n  held = JSON.parse(raw);\n  return held;\n}\n`,
+  'an uninitialized declaration crossing a guard that does not mention it',
+);
+await different(
+  `function f(held: unknown) {\n  if (held === null) return [];\n  let x: unknown;\n  x = held;\n  return x;\n}\n`,
+  `function f(held: unknown) {\n  let x: unknown;\n  if (x === null) return [];\n  x = held;\n  return x;\n}\n`,
+  'a guard that mentions the name the declaration binds',
+);
+await same(
+  `function f(k: string, l: number[]) {\n  if (k === 'in') return l;\n  if (k === 'out') return [];\n  return l;\n}\n`,
+  `function f(k: string, l: number[]) {\n  if (k === 'out') return [];\n  if (k === 'in') return l;\n  return l;\n}\n`,
+  'two guards on one subject against different literals, exchanged',
+);
+await different(
+  `function f(k: string, l: number[]) {\n  if (k === 'in') return l;\n  if (k === 'in') return [];\n  return l;\n}\n`,
+  `function f(k: string, l: number[]) {\n  if (k === 'in') return [];\n  if (k === 'in') return l;\n  return l;\n}\n`,
+  'two guards against the SAME literal — order decides the answer',
+);
+await different(
+  `function f(k: string, m: string, l: number[]) {\n  if (k === 'in') return l;\n  if (m === 'out') return [];\n  return l;\n}\n`,
+  `function f(k: string, m: string, l: number[]) {\n  if (m === 'out') return [];\n  if (k === 'in') return l;\n  return l;\n}\n`,
+  'two guards on DIFFERENT subjects — not known to be exclusive',
 );
 
 // ---- the parser is required, not optional ------------------------------------------

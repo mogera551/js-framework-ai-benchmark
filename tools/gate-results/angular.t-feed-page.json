@@ -1,0 +1,170 @@
+{
+  "framework": "angular",
+  "measured_at_utc": "2026-08-29T13:57:28.214Z",
+  "spec": {
+    "framework": "angular",
+    "project_dir": "app",
+    "version_from": "@angular/core",
+    "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+    "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-feed-page",
+      "reference_dir": "tasks/t-feed-page/reference/angular/files",
+      "core_dir": "tasks/t-feed-page/core/angular",
+      "assertions": "tasks/t-feed-page/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "gate3_grain": "build and the core acceptance set of t-feed-page — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "status": 0,
+      "ms": 1864,
+      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 21342,
+      "tail": "added 540 packages, and audited 541 packages in 21s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 4876,
+      "tail": "added 40 packages, and audited 581 packages in 5s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 6311,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-T734KSAA.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.79 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.57 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.37 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.90 kB\u001b[22m\n\nApplication bundle generation complete. [3.573 seconds] - 2026-08-29T13:58:01.171Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-R581vy\\app\\dist\\app"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 3885,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-R581vy/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1082\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 22:58:03\n\u001b[2m   Duration \u001b[22m 2.41s\u001b[2m (transform 87ms, setup 278ms, collect 93ms, tests 1.08s, environment 433ms, prepare 165ms)\u001b[22m"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 2474,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-T734KSAA.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.79 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.57 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.37 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.90 kB\u001b[22m\n\nApplication bundle generation complete. [1.519 seconds] - 2026-08-29T13:58:21.657Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-R581vy\\app\\dist\\app"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 3384,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-R581vy/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1065\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 22:58:22\n\u001b[2m   Duration \u001b[22m 2.18s\u001b[2m (transform 65ms, setup 293ms, collect 58ms, tests 1.07s, environment 319ms, prepare 104ms)\u001b[22m"
+      }
+    }
+  },
+  "task": {
+    "id": "t-feed-page",
+    "reference_dir": "tasks/t-feed-page/reference/angular/files",
+    "core_dir": "tasks/t-feed-page/core/angular"
+  },
+  "files": [
+    ".editorconfig",
+    ".gitignore",
+    ".vscode/extensions.json",
+    ".vscode/launch.json",
+    ".vscode/tasks.json",
+    "README.md",
+    "TASK.md",
+    "angular.json",
+    "package.json",
+    "public/favicon.ico",
+    "src/app/app.config.ts",
+    "src/app/app.css",
+    "src/app/app.html",
+    "src/app/app.routes.ts",
+    "src/app/app.spec.ts",
+    "src/app/app.ts",
+    "src/app/feed.ts",
+    "src/index.html",
+    "src/lib/feed.ts",
+    "src/lib/transport.ts",
+    "src/main.ts",
+    "src/styles.css",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.spec.json"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".editorconfig",
+      ".gitignore",
+      ".vscode/extensions.json",
+      ".vscode/launch.json",
+      ".vscode/tasks.json",
+      "angular.json",
+      "package.json",
+      "public/favicon.ico",
+      "src/app/app.config.ts",
+      "src/app/app.css",
+      "src/app/app.html",
+      "src/app/app.routes.ts",
+      "src/app/app.spec.ts",
+      "src/app/app.ts",
+      "src/app/feed.ts",
+      "src/index.html",
+      "src/lib/feed.ts",
+      "src/lib/transport.ts",
+      "src/main.ts",
+      "src/styles.css",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.spec.json"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "@angular/core",
+    "resolved": "20.3.30"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

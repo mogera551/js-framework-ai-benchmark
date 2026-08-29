@@ -80,7 +80,13 @@ for (const id of readdirSync(join(ROOT, 'tasks'))) {
           const variant = join(dir, 'pairs', 'variants', pair.id, fw, 'files', edit.file);
           const reference = join(dir, 'reference', fw, 'files', edit.file);
           if (!existsSync(variant) || !existsSync(reference)) continue;
-          if (!/\.(ts|tsx)$/.test(edit.file)) continue;
+          // COMPONENT FILES TOO. This skipped anything that was not TypeScript,
+          // so four known-equivalent pairs in .vue and .svelte files were never
+          // judged at all — and teaching the judge to read them moved the rate
+          // by nothing, because the test was not asking. A conformance test
+          // that drops the cases an instrument is worst at reports the
+          // instrument it wishes it had.
+          if (!/\.(ts|tsx|vue|svelte)$/.test(edit.file)) continue;
           const verdict = await judge(
             readFileSync(variant, 'utf8'),
             readFileSync(reference, 'utf8'),

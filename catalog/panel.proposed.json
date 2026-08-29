@@ -179,11 +179,39 @@
   ],
   "gates_note_g3": "§3.6 runs gate 3 over the task's core acceptance set on the untouched reference implementation, and it now does. tasks/t-note-list is authored for it: it ships §4.5's (b) and (c) — a reference implementation per framework and an acceptance split whose core set is held outside the working tree — and does not ship (a) beyond two variants, (d), (e) or (f), which gate 3 does not read. The core set is ONE file for all five frameworks, differing only in a fifteen-line mounting shim, which is the strongest form of §4.5-c's cross-framework equivalence constraint. That the gate can see a failure was checked rather than assumed: a copy of the react reference implementation holding the note by position instead of by id fails exactly the two assertions about identity, and the gate reports g3 failed on it.",
   "gate3_task_set": {
-    "_note": "What gate 3 was verified AGAINST. §3.6 verifies the removal over each task's core acceptance set, so \"g3 verified\" is a statement about a task set and not about a framework alone. A version that ships a task not in this list has not had gate 3 run over it, and tools/check-panel.mjs refuses to freeze unless the list is here and its tasks exist.",
+    "_note": "What gate 3 was verified AGAINST. §3.6 verifies the removal over each task's core acceptance set, so \"g3 verified\" is a statement about a task set and not about a framework alone. A version that ships a task not in this list has not had gate 3 run over it, and tools/check-panel.mjs refuses to freeze unless the list is here and its tasks exist. THE LIST IS READ OFF tools/gate-results BY tools/record-gate3.mjs: a task is here when gate 3 came back verified on every framework of the panel and absent otherwise, so the list cannot claim a measurement that was not made.",
     "tasks": [
-      "t-note-list"
+      "t-basket",
+      "t-clear-while-filtered",
+      "t-due-dates",
+      "t-feed-page",
+      "t-fix-sync",
+      "t-note-list",
+      "t-reload-key",
+      "t-remove-while-loading",
+      "t-repair-todo",
+      "t-retry-after-failure",
+      "t-saved-notes",
+      "t-shortcut-panel",
+      "t-shout-box",
+      "t-stock-list",
+      "t-take-back",
+      "t-tally-board",
+      "t-two-field-form"
     ],
-    "task_dir": "tasks"
+    "task_dir": "tasks",
+    "measured": {
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "angular"
+      ],
+      "tasks_verified": 17,
+      "tasks_seen": 17,
+      "results_dir": "tools/gate-results"
+    }
   },
   "_frozen_note": "Frozen once every gate was verified. §118.5 fixes the order as gates, then choose, then freeze, then measure applicability and classification — and the last two ran in the other order here, which is recorded rather than smoothed over: the catalog of §5.2-I was built and classified while this file still said frozen: false, because gate 3 could not be run until a task existed and the catalog was what made the panel worth freezing. What the freeze fixes is membership, versions and models, and none of the three moved in between: every classification in catalog/classification.json was measured against react 19.2.8, vue 3.5.41, svelte 5.56.10, solid 1.9.15 and angular 20.3.29, which are the versions pinned below and the versions the installed tree carries. The classification is re-runnable and was re-run in full after the fifth framework was in place. MODIFIED AFTER FREEZING, once, to add the `pilot` block. §12's Stage 2 row lists the pilot framework and its reserve among the things named with the panel and frozen with it, and this panel was frozen holding neither — check-panel.mjs said OK because the check did not exist. §11-5's window is 'before any Stage 4 run' and no Stage 4 run has happened, so the record is completed inside the window the section gives rather than re-decided outside it. Nothing already frozen was touched: membership, versions, models, slice_model and every gate row stand unchanged, and the addition is a completion of the Stage 2 panel record rather than a revision of it.",
   "pilot": {

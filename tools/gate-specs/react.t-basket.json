@@ -1,0 +1,18 @@
+{
+  "framework": "react",
+  "project_dir": "app",
+  "version_from": "react",
+  "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+  "scaffold": "npm create vite@latest app -- --template react-ts",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-basket",
+    "reference_dir": "tasks/t-basket/reference/react/files",
+    "core_dir": "tasks/t-basket/core/react",
+    "assertions": "tasks/t-basket/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+}

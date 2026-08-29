@@ -110,6 +110,23 @@ const PAIR_POOL_DERIVED = Object.entries(MATRIX)
   .reduce((n, [, levels]) => n + Object.values(levels).reduce((a, b) => a + b, 0), 0);
 
 const DELIVERABLES = ['a', 'b', 'c', 'd', 'e', 'f'];
+// §3.6 s gate 3 was verified against a TASK SET, and the set is data rather
+// than a number in prose: catalog/panel.proposed.json names it, and
+// tools/gate-results/ holds one file per (framework, task) it was run over.
+const gate3TaskSet = (() => {
+  try {
+    const panelPath = join(ROOT, 'catalog', 'panel.proposed.json');
+    const p = JSON.parse(readFileSync(panelPath, 'utf8'));
+    return p.gate3_task_set?.tasks ?? [];
+  } catch { return []; }
+})();
+
+function gateResult(taskId, framework) {
+  const p = join(ROOT, 'tools', 'gate-results', framework + '.' + taskId + '.json');
+  if (!existsSync(p)) return null;
+  try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; }
+}
+
 const STATES = ['shipped', 'outstanding', 'exempt', 'deferred'];
 
 // §12's roadmap, which stage authors which §4.5 deliverable. Stage 2 carries
@@ -417,6 +434,39 @@ for (const id of dirs(TASKS)) {
         }
       }
     }
+    // §3.6 GATE 3 IS A STATEMENT ABOUT A TASK SET, AND SEVENTEEN TASKS WERE
+    // MAKING IT WITH NOTHING READING THEM.
+    //
+    // catalog/panel.proposed.json carries gate3_task_set, whose own note says
+    // it is "what gate 3 was verified AGAINST" and that "a version that ships
+    // a task not in this list has not had gate 3 run over it". Seventeen
+    // manifests carried a gate3 block saying g1-g4 were verified for all five
+    // frameworks and recorded in that file. The list named one task.
+    //
+    // So the claim is read against the ledger and the ledger against the
+    // results: a task claiming gate 3 has to be IN the set, and the set has to
+    // have a result per framework with g3 verified. The evidence is
+    // tools/gate-results/<framework>.<task>.json, which is what
+    // tools/measure-gates.mjs writes.
+    if (d === 'b' && m.gate3) {
+      const named = new Set(gate3TaskSet);
+      if (!named.has(id)) {
+        fail(id, '§3.6 a task claiming gate 3 is one gate 3 was run over',
+          'the manifest claims g1-g4 and catalog/panel.proposed.json s gate3_task_set does not name this task');
+      } else {
+        for (const fw of frameworks) {
+          const r = gateResult(id, fw);
+          if (!r) {
+            fail(id, '§3.6 gate 3 is verified per framework, and the evidence says what was run',
+              fw + ': no tools/gate-results/' + fw + '.' + id + '.json');
+          } else if (r.verdict?.g3 !== 'verified') {
+            fail(id, '§3.6 gate 3 leaves a buildable tree with its core set passing',
+              fw + ': g3 is ' + JSON.stringify(r.verdict?.g3));
+          }
+        }
+      }
+    }
+
     // A selected task must actually be gradable. §4.5 says a trap ships
     // (a)(b)(c)(f) — "enough to be selectable and gradable" — so a task
     // carrying an outstanding deliverable it is not exempt from cannot be in

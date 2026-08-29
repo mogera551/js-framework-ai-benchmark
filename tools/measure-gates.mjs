@@ -165,6 +165,23 @@ if (spec.task) {
   for (const [name, from] of Object.entries(spec.task.harness_files || {})) {
     copyFileSync(join(ROOT, from), join(core, name));
   }
+  // A COMPREHENSION TASK'S ANSWER KEY IS THE SAME KIND OF FILE, UNDER THE NAME
+  // THE SPEC ACTUALLY USES. tools/measure-pairs.mjs already copied it from
+  // answer_dir; this runner only knew harness_files, so a Comprehension task's
+  // core test could not resolve ./key.json and gate 3 came back FAILED on all
+  // five frameworks — a red that said the untouched tree does not pass its core
+  // set when what had happened is that the oracle was never laid in. A gate
+  // that fails because the harness withheld a file it owns is measuring the
+  // harness.
+  if (spec.task.answer_dir) {
+    for (const name of ['key.json', 'schema.json']) {
+      const from = join(ROOT, spec.task.answer_dir, name);
+      if (!existsSync(from)) {
+        throw new Error(`the spec names an answer_dir with no ${name} in it: ${spec.task.answer_dir}`);
+      }
+      copyFileSync(from, join(core, name));
+    }
+  }
 }
 
 /** §3.6's step: the build and the core run, as one verdict. */

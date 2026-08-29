@@ -1,0 +1,182 @@
+{
+  "framework": "vue",
+  "measured_at_utc": "2026-08-29T13:48:04.224Z",
+  "spec": {
+    "framework": "vue",
+    "project_dir": "app",
+    "version_from": "vue",
+    "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+    "scaffold": "npm create vue@latest -- app --ts --router false",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-basket",
+      "reference_dir": "tasks/t-basket/reference/vue/files",
+      "core_dir": "tasks/t-basket/core/vue",
+      "assertions": "tasks/t-basket/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "gate3_grain": "build and the core acceptance set of t-basket — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "npm create vue@latest -- app --ts --router false",
+      "status": 0,
+      "ms": 962,
+      "tail": "> npx\n> create-vue app --ts --router false\n\n┌  Vue.js - The Progressive JavaScript Framework\n\nScaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-vue-pFmlGA\\app...\n│\n└  Done. Now run:\n\n   \u001b[1m\u001b[32mcd app\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm install\u001b[39m\u001b[22m\n   \u001b[1m\u001b[32mnpm run dev\u001b[39m\u001b[22m\n\n\u001b[2m|\u001b[22m Optional: Initialize Git in your project directory with:\n\n   \u001b[1m\u001b[32mgit init && git add -A && git commit -m \"initial commit\"\u001b[39m\u001b[22m"
+    },
+    "install": {
+      "command": "npm install",
+      "status": 0,
+      "ms": 8746,
+      "tail": "added 173 packages, and audited 174 packages in 8s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "core_install": {
+      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+      "status": 0,
+      "ms": 4734,
+      "tail": "added 47 packages, and audited 221 packages in 5s\n\n58 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '10.9.3' }\nnpm warn EBADENGINE }"
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1896,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-epmK4cNy.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-CxfsgEXa.js       97.38 kB │ gzip: 37.57 kB\n\n\u001b[32m✓ built in 236ms\u001b[39m"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2729,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-pFmlGA/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 754\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 22:48:21\n\u001b[2m   Duration \u001b[22m 1.45s\u001b[2m (transform 68ms, setup 0ms, collect 121ms, tests 754ms, environment 238ms, prepare 96ms)\u001b[22m"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1799,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-epmK4cNy.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-CxfsgEXa.js       97.38 kB │ gzip: 37.57 kB\n\n\u001b[32m✓ built in 140ms\u001b[39m"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2778,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-pFmlGA/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 767\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 22:48:35\n\u001b[2m   Duration \u001b[22m 1.50s\u001b[2m (transform 96ms, setup 0ms, collect 164ms, tests 767ms, environment 220ms, prepare 101ms)\u001b[22m"
+      }
+    }
+  },
+  "task": {
+    "id": "t-basket",
+    "reference_dir": "tasks/t-basket/reference/vue/files",
+    "core_dir": "tasks/t-basket/core/vue"
+  },
+  "files": [
+    ".gitignore",
+    ".vscode/extensions.json",
+    ".vscode/settings.json",
+    "README.md",
+    "TASK.md",
+    "env.d.ts",
+    "index.html",
+    "package.json",
+    "public/favicon.ico",
+    "src/App.vue",
+    "src/Basket.vue",
+    "src/assets/base.css",
+    "src/assets/logo.svg",
+    "src/assets/main.css",
+    "src/components/HelloWorld.vue",
+    "src/components/TheWelcome.vue",
+    "src/components/WelcomeItem.vue",
+    "src/components/icons/IconCommunity.vue",
+    "src/components/icons/IconDocumentation.vue",
+    "src/components/icons/IconEcosystem.vue",
+    "src/components/icons/IconSupport.vue",
+    "src/components/icons/IconTooling.vue",
+    "src/lib/basket.ts",
+    "src/main.ts",
+    "src/router/index.ts",
+    "src/views/AboutView.vue",
+    "src/views/HomeView.vue",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".gitignore",
+      ".vscode/extensions.json",
+      ".vscode/settings.json",
+      "env.d.ts",
+      "index.html",
+      "package.json",
+      "public/favicon.ico",
+      "src/App.vue",
+      "src/Basket.vue",
+      "src/assets/base.css",
+      "src/assets/logo.svg",
+      "src/assets/main.css",
+      "src/components/HelloWorld.vue",
+      "src/components/TheWelcome.vue",
+      "src/components/WelcomeItem.vue",
+      "src/components/icons/IconCommunity.vue",
+      "src/components/icons/IconDocumentation.vue",
+      "src/components/icons/IconEcosystem.vue",
+      "src/components/icons/IconSupport.vue",
+      "src/components/icons/IconTooling.vue",
+      "src/lib/basket.ts",
+      "src/main.ts",
+      "src/router/index.ts",
+      "src/views/AboutView.vue",
+      "src/views/HomeView.vue",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "vue",
+    "resolved": "3.5.42"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

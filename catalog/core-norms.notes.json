@@ -1,0 +1,11 @@
+{
+  "_about": "catalog/core-norms.json, which is aoi-catalog/0.6 and cannot carry these fields itself.",
+  "built_not_written": "tools/build-catalog.mjs assembles the catalog from catalog/admission.json, catalog/classification.json and catalog/panel.proposed.json. Editing it by hand puts the counts in a second place, and a classification disagreeing with the measurement it was copied from is a disagreement nobody would see.",
+  "what_the_draft_is": "catalog/core-norms.draft.json is the INPUT to the admission decision, and says so of itself. It is not the catalog and does not validate against its schema; tools/check-catalog.mjs pointed at it read a document of another shape and answered '0 core norms, 0 frameworks, 0 pairs' — a green over an empty reading, which is the shape §153 records three times.",
+  "catalog_version_why": "§12 asks for the matrix 'pinned to a frozen FW version'. The version is the panel it is pinned to, written out — so a catalog and a panel that disagree cannot carry the same string.",
+  "held_out": [
+    "n-old-version-code-changes-meaning"
+  ],
+  "held_out_why": "§5.2-I's defective-core-example branch: fewer than N_ex valid examples and no authored surplus to repair it. The branch removes the norm from |applicable| for every framework uniformly, so it is not in layer (a) here.",
+  "examples_are_the_conformance_sample": "§5.2-I: 'the conformance sample is the first N_ex valid examples in the order the catalog publishes them'. classification.json fixes that order and n_surplus more are authored beyond it as the repair route; the catalog carries the first n_ex and the surplus stays on disk."
+}

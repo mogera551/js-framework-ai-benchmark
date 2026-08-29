@@ -14,23 +14,5 @@
     "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
   },
   "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
-  "core": "npx vitest run --root . --config __core__/vitest.config.ts",
-  "repair": {
-    "start_dir": "tasks/t-fix-sync/start/angular/files",
-    "shipped_dir": "tasks/t-fix-sync/shipped/angular",
-    "shipped": "npx vitest run --root . --config __shipped__/vitest.config.ts",
-    "injected": {
-      "i-01": "tasks/t-fix-sync/injected/i-01/angular/files",
-      "i-02": "tasks/t-fix-sync/injected/i-02/angular/files",
-      "i-03": "tasks/t-fix-sync/injected/i-03/angular/files",
-      "i-04": "tasks/t-fix-sync/injected/i-04/angular/files"
-    },
-    "aimed_at": {
-      "i-01": 2,
-      "i-02": 4,
-      "i-03": 1,
-      "i-04": 3
-    },
-    "_aimed_at": "Indices into CORE. §4.5-c is per injection, so the tool checks not only that a fault fails a core test but that it fails the one it is aimed at - a build error makes everything red and would satisfy a bulk reading while telling a reader nothing about where to look. i-01 aims at the third assertion (asking twice), i-02 and i-04 at the fourth (the round trip, separators and all), i-03 at the second (marking and un-marking). i-02 WAS AIMED AT THE FOURTH AND THE MEASUREMENT SAID THE FIFTH: the injection moves BOTH read and write to the backup module, so saving and loading agree with each other and the round trip passes with the fault in place. What breaks is the seam with the outside world — a store holding something the page did not write is read from a module nothing wrote to, so it comes back empty and is reported as ready. Which assertion a fault breaks is a measurement, and this one was a reading."
-  }
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts"
 }

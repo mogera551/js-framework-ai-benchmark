@@ -93,15 +93,16 @@ export const RULE = {
     'equivalent-syntax-forms',
   ],
   _absorbs_why: "§4.5-d names these four as the ones the normalizer claims to absorb, and §0.3 puts the equivalence class on the task's DECLARED classes. Every pool task in this repository declares exactly these four.",
-  alpha: 'a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; properties and imports left alone',
-  reordering: 'top-level declarations sorted by normalized body; statements inside a function are NOT reordered',
-  _reordering_why: 'Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted inside a function would absorb a transformation that is not always meaning-preserving.',
+  alpha: 'a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone',
+  reordering: 'top-level declarations sorted by normalized body, and the top level s other statements put through the same run rule the inside of a function uses; a class body is a list too, so its properties and its methods sort by the same rule, with a property that names another member barred from crossing it',
+  _reordering_why: 'Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted them blind would absorb a transformation that is not always meaning-preserving. Sorting only the top-level DECLARATIONS was the other half of the mistake: it left `const items = ref(...)` beside `const notes = ref(...)` in source order, which is what a <script setup> is made of, and left an Angular component s state — held in class properties — unreachable altogether.',
+  components: "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
   syntax: 'a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value',
-  reordering_inside: 'runs of adjacent SIMPLE statements — a declaration or an assignment — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs.',
+  reordering_inside: 'runs of adjacent SIMPLE statements — a declaration, an assignment, or an import that BINDS names — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs. Two things cross a barrier all the same: a declaration with NO initializer, which evaluates nothing and so may move past any statement that does not mention the name it binds; and a run of two or more guards on the same subject against DISTINCT literals, which cannot both fire and is therefore rendered as a sorted set rather than a sequence. A repeated literal, two subjects, or a guard that does not return is left as a barrier.',
 };
 
 export const VERSION = createHash('sha256')
-  .update(JSON.stringify([RULE.absorbs, RULE.alpha, RULE.reordering, RULE.reordering_inside, RULE.syntax]))
+  .update(JSON.stringify([RULE.absorbs, RULE.alpha, RULE.reordering, RULE.reordering_inside, RULE.syntax, RULE.components]))
   .digest('hex').slice(0, 16);
 
 // ---- normalization ---------------------------------------------------------------
@@ -123,7 +124,7 @@ export const VERSION = createHash('sha256')
  * four classes it claims to absorb. Every rule below the first four is there
  * because a pair the pool had already measured landed on it.
  */
-export async function normalize(source, filename = 'x.ts') {
+export async function normalize(source, filename = 'x.ts', collect = null) {
   const T = await parser();
   const file = T.createSourceFile(filename, source, T.ScriptTarget.ES2022, true, T.ScriptKind.TS);
 
@@ -146,33 +147,104 @@ export async function normalize(source, filename = 'x.ts') {
   const defUse = (stmt) => {
     const writes = new Set();
     const reads = new Set();
+    // An already-rendered guard chain. It returns on every arm, so it is a
+    // barrier like the control flow it stands for.
+    if (typeof stmt === 'string') return { writes, reads, simple: false, mentions: new Set() };
     if (T.isVariableStatement(stmt)) {
       for (const d of stmt.declarationList.declarations) {
         if (T.isIdentifier(d.name)) writes.add(d.name.text);
         else idsOf(d.name, writes);
         idsOf(d.initializer, reads);
       }
-      return { writes, reads, simple: true };
+      // A DECLARATION WITH NO INITIALIZER RUNS NOTHING. See independent().
+      const pureDecl = stmt.declarationList.declarations.every((d) => !d.initializer);
+      return { writes, reads, simple: true, pureDecl, mentions: touches(stmt) };
+    }
+    // AN IMPORT THAT BINDS NAMES IS A DECLARATION. Two of them can be written in
+    // either order — tasks/t-note-list's p-04 exchanges `import { createSignal }`
+    // with `import type { JSX }` from the same module — and until this they were
+    // barriers, because defUse only knew variable statements and assignments.
+    //
+    // A BARE `import './x'` IS NOT. It binds nothing and is there for what
+    // evaluating the module does, so its position is the whole point and it
+    // stays a barrier. The order of two BINDING imports is still observable in
+    // principle, through the order their module bodies run in; the class §4.5-d
+    // declares treats them as independent, and this is that class rather than a
+    // claim about evaluation order.
+    if (T.isImportDeclaration(stmt)) {
+      const clause = stmt.importClause;
+      if (!clause) return { writes, reads, simple: false, mentions: touches(stmt) };
+      if (clause.name) writes.add(clause.name.text);
+      const b = clause.namedBindings;
+      if (b) {
+        if (T.isNamespaceImport(b)) writes.add(b.name.text);
+        else for (const e of b.elements) writes.add(e.name.text);
+      }
+      return { writes, reads, simple: true, mentions: touches(stmt) };
     }
     if (T.isExpressionStatement(stmt)) {
       const e = stmt.expression;
       if (T.isBinaryExpression(e) && e.operatorToken.kind === T.SyntaxKind.EqualsToken) {
         idsOf(e.left, writes);
         idsOf(e.right, reads);
-        return { writes, reads, simple: true };
+        return { writes, reads, simple: true, mentions: touches(stmt) };
       }
       // A call, an update, anything else: it may do anything, so it is a
       // barrier rather than a statement with a known effect.
-      return { writes, reads, simple: false };
+      return { writes, reads, simple: false, mentions: touches(stmt) };
     }
     // Control flow — a return, an if, a loop, a throw — is a BARRIER. A guard
     // writes nothing and reads one name, so a def-use rule alone would let it
     // move past the statement that depends on the narrowing it performs, which
     // is the case §153 records.
-    return { writes, reads, simple: false };
+    return { writes, reads, simple: false, mentions: touches(stmt), exclusive: exclusiveGuard(stmt) };
+  };
+
+  // A statement's whole name set, barrier or not. defUse reports the reads and
+  // writes of the shapes it understands and leaves both empty for a barrier,
+  // which is right for the def-use rule and useless for the two rules below —
+  // each of which has to ask what a barrier MENTIONS.
+  const touches = (stmt) => (typeof stmt === 'string' ? new Set() : idsOf(stmt));
+
+  /** `if (<x> === <literal>) return ...;` — the shape two guards are exclusive in. */
+  const exclusiveGuard = (stmt) => {
+    if (typeof stmt === 'string') return null;
+    if (!T.isIfStatement(stmt) || stmt.elseStatement) return null;
+    const then = T.isBlock(stmt.thenStatement)
+      ? (stmt.thenStatement.statements.length === 1 ? stmt.thenStatement.statements[0] : null)
+      : stmt.thenStatement;
+    if (!then || !T.isReturnStatement(then)) return null;
+    const e = stmt.expression;
+    if (!T.isBinaryExpression(e)) return null;
+    if (e.operatorToken.kind !== T.SyntaxKind.EqualsEqualsEqualsToken) return null;
+    const lit = e.right;
+    if (!T.isStringLiteral(lit) && !T.isNumericLiteral(lit) && !T.isNoSubstitutionTemplateLiteral(lit)) return null;
+    return { subject: e.left.getText(file), literal: lit.text };
   };
 
   const independent = (a, b) => {
+    // A DECLARATION WITH NO INITIALIZER EVALUATES NOTHING, so it can cross a
+    // barrier the def-use rule would stop it at — provided the barrier does not
+    // mention the name it binds. tasks/t-saved-notes' p-04 exchanges
+    // `let held: unknown;` with the guard `if (raw === null) return [];`: the
+    // guard does not mention held and the declaration does not mention raw, and
+    // there is nothing to run in either order.
+    if (a.pureDecl || b.pureDecl) {
+      const [d, other] = a.pureDecl ? [a, b] : [b, a];
+      if (other.pureDecl) return true;
+      for (const w of d.writes) if (other.mentions.has(w)) return false;
+      return true;
+    }
+    // TWO GUARDS ON THE SAME SUBJECT AGAINST DIFFERENT LITERALS CANNOT BOTH
+    // FIRE, so whichever is written first, the same one runs. tasks/t-stock-list's
+    // p-04 exchanges `if (filter === 'in') return …` with
+    // `if (filter === 'out') return …`. The exclusion is decided here rather
+    // than assumed: same subject text, two literals, and each guard returns —
+    // anything else stays a barrier, because two guards that can both be true
+    // are not independent at all.
+    if (a.exclusive && b.exclusive
+        && a.exclusive.subject === b.exclusive.subject
+        && a.exclusive.literal !== b.exclusive.literal) return true;
     if (!a.simple || !b.simple) return false;
     for (const w of a.writes) if (b.reads.has(w) || b.writes.has(w)) return false;
     for (const w of b.writes) if (a.reads.has(w) || a.writes.has(w)) return false;
@@ -213,6 +285,19 @@ export async function normalize(source, filename = 'x.ts') {
     }
     if (T.isPropertyAssignment(node)) {
       const key = T.isIdentifier(node.name) ? node.name.text : node.name.getText();
+      // A `template:` PROPERTY HOLDS MARKUP, NOT A STRING. §5.2-D asks for one
+      // judge, and RULE.components already says a .vue or .svelte file is split
+      // at its <script> block so the markup half goes through the markup rule.
+      // Angular puts the same markup inside @Component({ template: `...` }),
+      // where it reaches the normalizer as an ordinary literal — so reflowing a
+      // tag across lines was absorbed in four frameworks and not the fifth,
+      // although it is one transformation. Nothing else is treated as markup:
+      // the property must be named template and hold a literal with no
+      // substitution, because a substitution is a program and not markup.
+      if (key === 'template'
+          && (T.isNoSubstitutionTemplateLiteral(node.initializer) || T.isStringLiteral(node.initializer))) {
+        return `pair(template=markup:${normalizeMarkup(node.initializer.text)})`;
+      }
       return `pair(${key}=${render(node.initializer, scope)})`;
     }
     if (T.isShorthandPropertyAssignment(node)) {
@@ -378,6 +463,88 @@ export async function normalize(source, filename = 'x.ts') {
       return `fn(${node.parameters.length}){${body}}`;
     }
 
+    // --- a class body is a list too -------------------------------------------
+    //
+    // Its members are independent under the same rule the top level and the
+    // inside of a function use: a property whose initializer does not name
+    // another member can be written in either order. Angular holds a component's
+    // state in class properties, so two pieces of state declared in the other
+    // order is a class-member reordering there and a statement reordering in
+    // every other framework — the same transformation, and until this it was
+    // absorbed in four frameworks and not the fifth.
+    //
+    // A METHOD IS NOT SORTED WITH A PROPERTY. Methods are hoisted onto the
+    // prototype and properties run in order, so a run breaks at the first
+    // method: memberDefUse marks anything that is not a property declaration a
+    // barrier, which is the same shape defUse has for a call.
+    if (T.isClassDeclaration(node) || T.isClassExpression(node)) {
+      // WHAT A MEMBER READS IS WRITTEN `this.x`, AND idsOf DOES NOT SEE IT.
+      // idsOf drops the property half of a property access on purpose — a
+      // property name is not a reference to a binding — but inside a class body
+      // `this.a` IS the reference to the member named a, and without this the
+      // rule let `b = this.a + 1` sort past the `a = 1` it depends on.
+      const memberReads = (node, out = new Set()) => {
+        if (!node) return out;
+        if (T.isPropertyAccessExpression(node) && node.expression.kind === T.SyntaxKind.ThisKeyword) {
+          out.add(node.name.text);
+          return out;
+        }
+        if (T.isIdentifier(node)) { out.add(node.text); return out; }
+        if (T.isPropertyAccessExpression(node)) return memberReads(node.expression, out);
+        node.forEachChild((c) => memberReads(c, out));
+        return out;
+      };
+      const memberDefUse = (m) => {
+        if (T.isPropertyDeclaration(m) && T.isIdentifier(m.name)) {
+          const writes = new Set([m.name.text]);
+          const reads = memberReads(m.initializer);
+          return { writes, reads, simple: true };
+        }
+        // A METHOD GOES ON THE PROTOTYPE AND DOES NOT RUN AT DECLARATION TIME,
+        // so two of them can be written in either order: it declares its name
+        // and reads nothing until it is called. tasks/t-note-list's p-04
+        // exchanges an Angular component's two handlers, which is the same
+        // transformation the other frameworks make on two top-level consts.
+        // A property whose initializer names a method still cannot cross it,
+        // because memberReads puts that name in the property's reads.
+        if (T.isMethodDeclaration(m) && T.isIdentifier(m.name)) {
+          return { writes: new Set([m.name.text]), reads: new Set(), simple: true };
+        }
+        // A constructor, a getter, a setter, an index signature, a static block:
+        // each either runs or is not named, so each is a barrier.
+        return { writes: new Set(), reads: new Set(), simple: false };
+      };
+      const members = [...node.members];
+      const info = members.map(memberDefUse);
+      const out = [];
+      let i = 0;
+      while (i < members.length) {
+        let j = i;
+        while (j + 1 < members.length && (() => {
+          for (let k = i; k <= j; k++) if (!independent(info[k], info[j + 1])) return false;
+          return true;
+        })()) j += 1;
+        const run = members.slice(i, j + 1).map((m) => render(m, scope));
+        if (run.length > 1) run.sort();
+        out.push(...run);
+        i = j + 1;
+      }
+      // EVERYTHING THAT IS NOT A MEMBER GOES BACK IN. The first version of this
+      // rule rendered the members and nothing else, which dropped the class's
+      // name, its type parameters and — the one that fired — its DECORATORS.
+      // An Angular component carries its whole template inside
+      // @Component({ template: `...` }), so a rule that dropped the decorator
+      // made every template difference invisible: tasks/t-note-list's ne-07
+      // shows the item id where the reference shows the label, and the judge
+      // called the two the same. Two known-inequivalent pairs became false
+      // positives on a side that had run at zero through five rounds of
+      // rule-writing, which is what a side at zero is for.
+      const head = (node.modifiers ?? []).map((m) => render(m, scope)).join(',');
+      const name = node.name ? node.name.text : '';
+      const tp = (node.typeParameters ?? []).map((t2) => render(t2, scope)).join(',');
+      const heritage = (node.heritageClauses ?? []).map((h) => render(h, scope)).join(',');
+      return `class(${head}|${name}|${tp}|${heritage}){${out.join(';')}}`;
+    }
     // --- everything else ------------------------------------------------------
     const kids = node.getChildren(file).filter((c) => c.kind !== T.SyntaxKind.SyntaxList || c.getChildCount(file) > 0);
     if (kids.length === 0) {
@@ -396,13 +563,49 @@ export async function normalize(source, filename = 'x.ts') {
     const list = [...stmts];
     const out = [];
 
+    // A CHAIN OF MUTUALLY EXCLUSIVE GUARDS IS A SET, NOT A SEQUENCE.
+    //
+    // `if (f === 'in') return A; if (f === 'out') return B; return C;` runs
+    // whichever guard matches, so the two can be written in either order —
+    // which is what tasks/t-stock-list's p-04 exchanges. The rule below folds a
+    // guard and the return after it into a ternary, and doing that first left
+    // the FIRST guard beside a rendered string, where the reordering rule
+    // cannot reach it: the two halves of the same transformation were being
+    // absorbed by two rules that could not see each other.
+    //
+    // So a run of two or more such guards is rendered as a sorted set before
+    // anything else looks at it. The exclusion is decided, not assumed: same
+    // subject text, distinct literals, each guard returns. A repeated literal
+    // is a chain where order DOES decide the answer, and it is left alone.
+    for (let i = 0; i < list.length; i++) {
+      const chain = [];
+      let j = i;
+      while (j < list.length) {
+        const g = exclusiveGuard(list[j]);
+        if (!g || (chain.length && g.subject !== chain[0].g.subject)) break;
+        chain.push({ g, node: list[j] });
+        j += 1;
+      }
+      if (chain.length < 2) continue;
+      const literals = new Set(chain.map((c) => c.g.literal));
+      if (literals.size !== chain.length) continue;
+      const arms = chain.map((c) => {
+        const then = T.isBlock(c.node.thenStatement) ? c.node.thenStatement.statements[0] : c.node.thenStatement;
+        return `${JSON.stringify(c.g.literal)}=>${render(then.expression, scope)}`;
+      }).sort();
+      const subject = render(chain[0].node.expression.left, scope);
+      const tail = list[j] && T.isReturnStatement(list[j]) ? render(list[j], scope) : '';
+      list.splice(i, (tail ? j + 1 : j) - i, `guards(${subject}|${arms.join(',')}|${tail})`);
+    }
+
     // A guard and the return after it are a ternary. §4.5-d names "a ternary
     // for an if", and the guard form is the one an author reaches for when the
     // expression is long.
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
       const b = list[i + 1];
-      if (b && T.isIfStatement(a) && !a.elseStatement && T.isReturnStatement(b)) {
+      if (typeof a === 'string') { out.push(a); continue; }
+      if (b && typeof b !== 'string' && T.isIfStatement(a) && !a.elseStatement && T.isReturnStatement(b)) {
         const then = T.isBlock(a.thenStatement)
           ? (a.thenStatement.statements.length === 1 ? a.thenStatement.statements[0] : null)
           : a.thenStatement;
@@ -448,38 +651,226 @@ export async function normalize(source, filename = 'x.ts') {
   // Top-level declarations that do not call each other can be written in either
   // order, so they sort. A function declaration and a bound arrow assigned to a
   // const are one form, so both render as decl(name=fn(...)).
+  // AN EXPORTED NAME IS NOT A BINDING THIS FILE MAY RENAME. It is part of the
+  // module's interface: renaming it changes what an importer sees, so it is not
+  // an alpha-renaming and the catalog's name stands. A top-level binding that is
+  // NOT exported is internal — a component's <script setup> is all of that —
+  // and renaming it together with every use, the template included, is exactly
+  // the class §4.5-d names.
+  const exported = (s) => (s.modifiers ?? []).some((m) => m.kind === T.SyntaxKind.ExportKeyword);
+
+  // THE TOP-LEVEL BINDINGS, AND WHAT EACH WAS RENAMED TO.
+  //
+  // A component's template names the bindings its script declares —
+  // @click="reverse" is the same binding the script calls reverse. So an
+  // alpha-renaming in the script IS one in the template, and a judge that
+  // normalized the two halves separately called renaming pairs different
+  // because the template still carried the old name. `collect` is how a caller
+  // asks for the map, to carry the renaming across.
+  //
+  // The canonical name is the digest of what the binding is bound to, the same
+  // rule the locals use and for the same reason: a name that moved with its
+  // position would fight every reordering.
+  //
+  // AN EXPORTED NAME IS LEFT ALONE. It is part of the module's interface:
+  // renaming it changes what an importer sees, so it is not an alpha-renaming
+  // and the catalog's name stands. A top-level binding that is NOT exported is
+  // internal — a component's <script setup> is all of that — and renaming it
+  // together with every use, the template included, is the class §4.5-d names.
+  const topNames = new Map();
+  {
+    // ITERATED TO A FIXPOINT, for the reason the locals are. A binding's
+    // canonical name is the digest of what it is bound to, and what it is bound
+    // to may name another top-level binding — so the first pass renders the
+    // initializer with the raw names and the next renders it with the names the
+    // pass before assigned. Without this, `const out = flip(2)` and
+    // `const out = bump(2)` give `out` two different canonical names although
+    // the binding they call differs only by ITS name.
+    const collectOnce = (scope) => {
+      const round = new Map();
+      const taken = new Map();
+      const bind = (st, name, init) => {
+        if (exported(st)) return;
+        const seed = init ? render(init, new Map(scope)) : 'uninitialised';
+        const key = createHash('sha256').update(seed).digest('hex').slice(0, 8);
+        const nth = taken.get(key) ?? 0;
+        taken.set(key, nth + 1);
+        round.set(name, `t${key}${nth ? '_' + nth : ''}`);
+      };
+      for (const st of file.statements) {
+        if (T.isFunctionDeclaration(st) && st.name) bind(st, st.name.text, st);
+        if (T.isVariableStatement(st)) {
+          for (const d of st.declarationList.declarations) {
+            if (T.isIdentifier(d.name)) bind(st, d.name.text, d.initializer);
+          }
+        }
+      }
+      return round;
+    };
+    let scope = new Map();
+    for (let i = 0; i < 8; i++) {
+      const round = collectOnce(scope);
+      let settled = round.size === scope.size;
+      if (settled) for (const [k, v] of round) if (scope.get(k) !== v) { settled = false; break; }
+      scope = round;
+      if (settled) break;
+    }
+    for (const [k, v] of scope) topNames.set(k, v);
+    if (collect) for (const [k, v] of topNames) collect.set(k, v);
+  }
+
+  const topName = (s, name) => (exported(s) ? name : (topNames.get(name) ?? name));
+
+  const topScope = new Map(topNames);
   const topRender = (s) => {
     if (T.isFunctionDeclaration(s) && s.name) {
-      return `decl(${s.name.text}=${render(s, new Map())})`;
+      return `decl(${topName(s, s.name.text)}=${render(s, new Map(topScope))})`;
     }
     if (T.isVariableStatement(s) && s.declarationList.declarations.length === 1) {
       const d = s.declarationList.declarations[0];
       if (T.isIdentifier(d.name) && d.initializer
           && (T.isArrowFunction(d.initializer) || T.isFunctionExpression(d.initializer))) {
-        return `decl(${d.name.text}=${render(d.initializer, new Map())})`;
+        return `decl(${topName(s, d.name.text)}=${render(d.initializer, new Map(topScope))})`;
       }
     }
-    return render(s, new Map());
+    return render(s, new Map(topScope));
   };
 
+  // THE SAME RUN RULE AT THE TOP LEVEL. Sorting only the declarations left the
+  // top level's other statements in source order, so two pieces of state
+  // declared in the other order — `const items = ref(...)` beside
+  // `const notes = ref(...)`, which is what a <script setup> is made of — came
+  // back different although neither reads what the other writes. The rule that
+  // answers this inside a function answers it here, and it answers it the same
+  // way: a run of adjacent SIMPLE statements sorts, and anything that may do
+  // anything is a barrier.
   const declarations = [];
-  const rest = [];
+  const restNodes = [];
   for (const s of file.statements) {
     const isDecl = T.isFunctionDeclaration(s) || T.isTypeAliasDeclaration(s) || T.isInterfaceDeclaration(s)
       || (T.isVariableStatement(s) && s.declarationList.declarations.length === 1
         && s.declarationList.declarations[0].initializer
         && (T.isArrowFunction(s.declarationList.declarations[0].initializer)
           || T.isFunctionExpression(s.declarationList.declarations[0].initializer)));
-    (isDecl ? declarations : rest).push(topRender(s));
+    if (isDecl) declarations.push(topRender(s));
+    else restNodes.push(s);
   }
+  const rest = reorder(restNodes, topRender);
   declarations.sort();
   return [...rest, ...declarations].join(';\n');
 }
 
+/**
+ * A single-file component, split into the parts a shared judge can read.
+ *
+ * §5.2-D asks for ONE judge, not one per framework. A .vue or .svelte file is
+ * not TypeScript, and handing it to the TypeScript parser gives a parse of
+ * something that is not a program — which is why four known-equivalent pairs in
+ * component files came back different however the normalizer was improved.
+ *
+ * The split is the one every one of these formats already makes: a <script>
+ * block that IS TypeScript, and markup that is not. The script is normalized as
+ * a program. The markup is normalized as MARKUP — whitespace collapsed, so
+ * formatting-and-comment-differences is absorbed there too — and compared as
+ * text, because nothing in §4.5-d's four classes transforms a template and a
+ * judge that guessed at one would be absorbing a class no task declares.
+ *
+ * That is the honest reach: a component file's SCRIPT gets the four classes,
+ * and its markup gets the one of them a text comparison can carry.
+ */
+export function splitComponent(source, filename) {
+  if (!/\.(vue|svelte)$/.test(filename)) return null;
+  const scripts = [];
+  const rest = source.replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gi, (_m, body) => {
+    scripts.push(body);
+    return '\u0000script\u0000';
+  });
+  return { script: scripts.join('\n;\n'), markup: rest };
+}
+
+/** Replace whole-word occurrences of `from` with `to`, without a pattern. */
+function renameWord(text, from, to) {
+  const word = (c) => c !== undefined && /[A-Za-z0-9_$]/.test(c);
+  const parts = text.split(from);
+  if (parts.length === 1) return text;
+  let out = parts[0];
+  for (let i = 1; i < parts.length; i++) {
+    const before = out[out.length - 1];
+    const after = parts[i][0];
+    out += (word(before) || word(after)) ? from : to;
+    out += parts[i];
+  }
+  return out;
+}
+
+/** Markup, with the differences §4.5-d's formatting class covers taken out. */
+export function normalizeMarkup(text, names = null) {
+  let out = text;
+  if (names) {
+    // The script's renaming, applied to the template. Longest name first, so a
+    // binding whose name is a prefix of another does not rewrite half of it,
+    // and on word boundaries, so `items` does not rewrite `itemsLeft`.
+    for (const [from, to] of [...names].sort((a, b) => b[0].length - a[0].length)) {
+      // Split-and-join rather than a regular expression: a binding's name is a
+      // literal here, and building a pattern out of it means escaping every
+      // character a pattern gives a meaning to. The word-boundary work is done
+      // by checking the characters either side instead.
+      out = renameWord(out, from, to);
+    }
+  }
+  return out
+    // A comment is not markup.
+    .replace(/<!--[\s\S]*?-->/g, '')
+    // Whitespace between and inside tags is formatting. Collapsing it absorbs
+    // "written across several lines instead of one", which is what
+    // tasks/t-note-list's p-08 exchanges.
+    // A LINE BREAK IS A REFLOW; A PLAIN SPACE MAY BE CONTENT. Whitespace that
+    // contains a newline and sits against a tag boundary is the pretty-printer's
+    // — a tag whose attributes were spread over lines, or text moved onto its
+    // own line — and it goes. Whitespace WITHOUT a newline stays, because the
+    // space in `<b>a</b> <i>b</i>` is between two words and deleting it would
+    // call two different renderings one. This is the line tasks/t-note-list's
+    // p-08 sits on: it reflows one button across six lines and changes nothing.
+    .replace(/\s*\n\s*(?=[/]?>)/g, '')
+    .replace(/(?<=>)\s*\n\s*/g, '')
+    .replace(/\s*\n\s*(?=<)/g, '')
+    // Whatever line breaks are left are inside a run of attributes, where they
+    // separate one attribute from the next and a single space does as well.
+    .replace(/>\s+</g, '><')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /** Whether a candidate is the reference under the declared transformations. */
 export async function judge(candidate, reference, names = {}) {
-  const a = await normalize(candidate, names.candidate ?? 'candidate.ts');
-  const b = await normalize(reference, names.reference ?? 'reference.ts');
+  const ca = names.candidate ?? 'candidate.ts';
+  const cb = names.reference ?? 'reference.ts';
+  const sa = splitComponent(candidate, ca);
+  const sb = splitComponent(reference, cb);
+  if (sa && sb) {
+    // A component file: the script through the normalizer, the markup through
+    // the formatting rule AND the script's own renaming. A template names the
+    // bindings its script declares — @click="reverse" is the binding the script
+    // calls reverse — so an alpha-renaming in the script is one in the template,
+    // and normalizing the two halves separately called four renaming pairs
+    // different because the template still carried the old name.
+    //
+    // The halves are kept apart in the report so a reader can see which one
+    // differed.
+    const namesA = new Map();
+    const namesB = new Map();
+    const scriptA = await normalize(sa.script, 'component.ts', namesA);
+    const scriptB = await normalize(sb.script, 'component.ts', namesB);
+    const markupA = normalizeMarkup(sa.markup, namesA);
+    const markupB = normalizeMarkup(sb.markup, namesB);
+    return {
+      equivalent: scriptA === scriptB && markupA === markupB,
+      candidate: `script:${scriptA}\nmarkup:${markupA}`,
+      reference: `script:${scriptB}\nmarkup:${markupB}`,
+    };
+  }
+  const a = await normalize(candidate, ca);
+  const b = await normalize(reference, cb);
   return { equivalent: a === b, candidate: a, reference: b };
 }
 

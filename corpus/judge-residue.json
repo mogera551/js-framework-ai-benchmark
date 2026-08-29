@@ -1,0 +1,104 @@
+{
+  "schema": "aoi-judge-residue/0.6",
+  "judge_version": "be6414fd07f3ab6a",
+  "what_this_is": "The known-equivalent pairs the judge still calls different, with the reason each one is beyond it. §5.2-D makes the judge an INSTRUMENT for the equivalence class of §0.3, not its definition, so a false negative is not automatically a defect in the judge: it is either a rule the normalizer could have and does not, or a pair whose transformation is not in the class the task DECLARES. The two are different debts and they are settled by different work, so they are separated here rather than pooled into one rate with one owner.",
+  "measured": {
+    "in_class_pairs_judged": 402,
+    "false_negatives": 32,
+    "rate": 0.0796,
+    "one_sided_95_lower_limit": 0.0601,
+    "inequivalent_pairs_judged": 505,
+    "false_positives": 0,
+    "_note": "tools/check-judge.mjs, whole pair set — pair_holdout is a registry value this repository does not carry, so the split is not applied."
+  },
+  "pair_debt": [
+    {
+      "pairs": [
+        "t-basket/p-06",
+        "t-tally-board/p-06"
+      ],
+      "frameworks": "all five",
+      "count": 10,
+      "declared_class": "equivalent-syntax-forms",
+      "transformation": "a total computed with a for-of loop instead of a reduce",
+      "why_beyond": "This is not a syntax form. A loop and a reduce are two ALGORITHMS that compute the same number, and telling them apart from telling them together is program equivalence, not AST normalization. A normalizer that absorbed it would be a prover, and §5.2-D asks for a normalizer.",
+      "settled_by": "reclassifying the pair, or declaring a fifth transformation class the task carries and the normalizer does not claim"
+    },
+    {
+      "pairs": [
+        "t-basket/p-05"
+      ],
+      "frameworks": "all five",
+      "count": 5,
+      "declared_class": "equivalent-syntax-forms",
+      "transformation": "a floor at zero written as a conditional rather than as Math.max",
+      "why_beyond": "Absorbing it means knowing what Math.max does for two arguments. That is library semantics, not syntax.",
+      "settled_by": "the same reclassification"
+    },
+    {
+      "pairs": [
+        "t-tally-board/p-05"
+      ],
+      "frameworks": "all five",
+      "count": 5,
+      "declared_class": "equivalent-syntax-forms",
+      "transformation": "an object built by naming its three parts rather than by spreading and overriding",
+      "why_beyond": "The two forms agree only because a Tally has exactly three fields. That is a fact about the TYPE, and a normalizer would have to resolve it to absorb the pair — which is a type checker, not a normalizer, and would call the two forms one wherever the type had a fourth field.",
+      "settled_by": "the same reclassification"
+    },
+    {
+      "pairs": [
+        "t-take-back/p-05"
+      ],
+      "frameworks": "all five",
+      "count": 5,
+      "declared_class": "equivalent-syntax-forms",
+      "transformation": "past.length !== 0 for past.length > 0",
+      "why_beyond": "a !== 0 and a > 0 are the same question only where a cannot be negative. Absorbing it means knowing that .length is a length. The rule is three lines and it was NOT written, because it would hold a range fact about one property name and quietly fail on any object that carries a .length of its own.",
+      "settled_by": "a declared narrowing of the class to .length on arrays and strings, if the registry wants it"
+    },
+    {
+      "pairs": [
+        "t-note-list/p-06"
+      ],
+      "frameworks": "react, solid",
+      "count": 2,
+      "declared_class": "equivalent-syntax-forms",
+      "transformation": "() => f(x) written as () => { f(x); }",
+      "why_beyond": "These are not the same function. The first returns what f returns and the second returns undefined, and the difference is invisible here only because the value goes to an event handler that ignores it. RULE.syntax does absorb a concise body against a block holding a RETURN; absorbing it against a block holding an expression STATEMENT would call two functions one wherever the result is used.",
+      "settled_by": "reclassifying the pair, since the transformation is meaning-preserving in this position and not in general"
+    }
+  ],
+  "judge_debt": [
+    {
+      "pairs": [
+        "t-take-back/p-06"
+      ],
+      "frameworks": "all five",
+      "count": 5,
+      "declared_class": "equivalent-syntax-forms",
+      "transformation": "const [next, ...ahead] = xs taken as const next = xs[0]; const ahead = xs.slice(1)",
+      "why_reachable": "This one IS a syntax form and the normalizer could carry it: an array binding pattern with a rest element rewrites to an index for each named element and a slice for the rest. It is not written because the pair also moves a type assertion — `as [Board, ...Board[]]` becomes `as Board` — so absorbing it needs a decision about erasing type assertions, which changes what the judge does to every pair rather than to this one. That decision belongs with the registry that sets theta_D.",
+      "settled_by": "a destructuring-to-index rule plus a stated position on type assertions"
+    }
+  ],
+  "totals": {
+    "pair_debt": 27,
+    "judge_debt": 5
+  },
+  "rule_at_this_version": {
+    "absorbs": [
+      "formatting-and-comment-differences",
+      "alpha-renaming",
+      "independent-statement-reordering",
+      "equivalent-syntax-forms"
+    ],
+    "_absorbs_why": "§4.5-d names these four as the ones the normalizer claims to absorb, and §0.3 puts the equivalence class on the task's DECLARED classes. Every pool task in this repository declares exactly these four.",
+    "alpha": "a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone",
+    "reordering": "top-level declarations sorted by normalized body, and the top level s other statements put through the same run rule the inside of a function uses; a class body is a list too, so its properties and its methods sort by the same rule, with a property that names another member barred from crossing it",
+    "_reordering_why": "Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted them blind would absorb a transformation that is not always meaning-preserving. Sorting only the top-level DECLARATIONS was the other half of the mistake: it left `const items = ref(...)` beside `const notes = ref(...)` in source order, which is what a <script setup> is made of, and left an Angular component s state — held in class properties — unreachable altogether.",
+    "components": "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
+    "syntax": "a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value",
+    "reordering_inside": "runs of adjacent SIMPLE statements — a declaration, an assignment, or an import that BINDS names — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs. Two things cross a barrier all the same: a declaration with NO initializer, which evaluates nothing and so may move past any statement that does not mention the name it binds; and a run of two or more guards on the same subject against DISTINCT literals, which cannot both fire and is therefore rendered as a sorted set rather than a sequence. A repeated literal, two subjects, or a guard that does not return is left as a barrier."
+  }
+}

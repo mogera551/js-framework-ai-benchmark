@@ -1,0 +1,2037 @@
+{
+  "schema": "aoi-catalog/0.6",
+  "catalog_version": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+  "n_ex": 14,
+  "panel": [
+    {
+      "framework": "react",
+      "version": "19.2.8"
+    },
+    {
+      "framework": "vue",
+      "version": "3.5.41"
+    },
+    {
+      "framework": "svelte",
+      "version": "5.56.10"
+    },
+    {
+      "framework": "solid",
+      "version": "1.9.15"
+    },
+    {
+      "framework": "angular",
+      "version": "20.3.29"
+    }
+  ],
+  "core_norms": [
+    {
+      "id": "n-list-row-state-follows-wrong-row",
+      "statement": "a row given its position for an identity shows another row the note typed against it",
+      "theme": "list identity",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-state-follows-wrong-row/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-state-follows-wrong-row/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-list-row-state-follows-wrong-row/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-list-row-interaction-lost",
+      "statement": "a key rebuilt with the list discards the row holding the focus",
+      "theme": "list identity",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-list-row-interaction-lost/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-list-row-interaction-lost/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-list-row-interaction-lost/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-subscription-outlives-view",
+      "statement": "a repeating timer never stopped keeps working after the part is removed",
+      "theme": "disposal/cleanup",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-subscription-outlives-view/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-subscription-outlives-view/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-subscription-outlives-view/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-late-response-writes-to-gone-view",
+      "statement": "an answer arriving after removal writes into the slot the removed part owned",
+      "theme": "disposal/cleanup",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-late-response-writes-to-gone-view/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-late-response-writes-to-gone-view/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-late-response-writes-to-gone-view/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-global-listener-accumulates",
+      "statement": "a listener left on the window answers one event twice after a second visit",
+      "theme": "disposal/cleanup",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-global-listener-accumulates/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-global-listener-accumulates/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-global-listener-accumulates/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-stale-response-overwrites-fresh",
+      "statement": "the answer to the earlier question lands on top of the later one",
+      "theme": "async races",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-stale-response-overwrites-fresh/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-stale-response-overwrites-fresh/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-stale-response-overwrites-fresh/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-lost-update-from-stale-read",
+      "statement": "two updates from one read leave the counter at one instead of two",
+      "theme": "async races",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-lost-update-from-stale-read/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-lost-update-from-stale-read/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-lost-update-from-stale-read/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-partial-state-observed",
+      "statement": "a reader sees 1:0, a combination the pair was never meant to be in",
+      "theme": "async races",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-partial-state-observed/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-partial-state-observed/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-partial-state-observed/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-partial-state-observed/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-render-error-leaves-partial-ui",
+      "statement": "an uncontained render error takes the header with it and reports nothing",
+      "theme": "error containment",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-render-error-leaves-partial-ui/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-render-error-leaves-partial-ui/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-render-error-leaves-partial-ui/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-derived-value-from-stale-input",
+      "statement": "a memo told about one of its two inputs shows 20 where 50 follows",
+      "theme": "derived state",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-derived-value-from-stale-input/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-derived-value-from-stale-input/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-derived-value-from-stale-input/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-control-diverges-from-state",
+      "statement": "the field keeps what was typed after the state it mirrors moves on",
+      "theme": "input binding",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-control-diverges-from-state/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-control-diverges-from-state/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-control-diverges-from-state/react/behavior.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "n-prerender-runtime-mismatch",
+      "statement": "a suppressed hydration difference keeps the prerendered text with nothing reported",
+      "theme": "environment boundaries",
+      "admission": {
+        "constructible_in": [
+          "react"
+        ],
+        "note": "vitest run: the behavior test fails on the violation and passes on the reference"
+      },
+      "examples": [
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-01",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-01.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-02",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-02.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-03",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-03.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-04",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-04.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-05",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-05.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-06",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-06.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-07",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-07.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-08",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-08.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-09",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-09.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-10",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-10.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-11",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-11.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-12",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-12.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-13",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-13.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        },
+        {
+          "example_id": "n-prerender-runtime-mismatch/react/violation-14",
+          "framework": "react",
+          "source": "catalog/examples/n-prerender-runtime-mismatch/react/violation-14.tsx",
+          "behavior_test": "catalog/examples/n-prerender-runtime-mismatch/react/behavior.test.tsx"
+        }
+      ]
+    }
+  ],
+  "applicability": [
+    {
+      "framework": "react",
+      "norm_id": "n-control-diverges-from-state",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-control-diverges-from-state",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-control-diverges-from-state",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-control-diverges-from-state",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-control-diverges-from-state",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-derived-value-from-stale-input",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-derived-value-from-stale-input",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-derived-value-from-stale-input",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-derived-value-from-stale-input",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-derived-value-from-stale-input",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-global-listener-accumulates",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-global-listener-accumulates",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-global-listener-accumulates",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-global-listener-accumulates",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-global-listener-accumulates",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-list-row-interaction-lost",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-list-row-interaction-lost",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-list-row-interaction-lost",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-list-row-interaction-lost",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-list-row-interaction-lost",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-lost-update-from-stale-read",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-lost-update-from-stale-read",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-lost-update-from-stale-read",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-lost-update-from-stale-read",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-lost-update-from-stale-read",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-partial-state-observed",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-partial-state-observed",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-partial-state-observed",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-partial-state-observed",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-partial-state-observed",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "status": "violable"
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-subscription-outlives-view",
+      "status": "violable"
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-subscription-outlives-view",
+      "status": "violable"
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-subscription-outlives-view",
+      "status": "violable"
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-subscription-outlives-view",
+      "status": "violable"
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-subscription-outlives-view",
+      "status": "violable"
+    }
+  ],
+  "classification": [
+    {
+      "framework": "react",
+      "norm_id": "n-control-diverges-from-state",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-control-diverges-from-state",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-control-diverges-from-state",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-control-diverges-from-state",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-control-diverges-from-state",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-derived-value-from-stale-input",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-derived-value-from-stale-input",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-derived-value-from-stale-input",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-derived-value-from-stale-input",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-derived-value-from-stale-input",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-global-listener-accumulates",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-global-listener-accumulates",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-global-listener-accumulates",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-global-listener-accumulates",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-global-listener-accumulates",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-late-response-writes-to-gone-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-list-row-interaction-lost",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-list-row-interaction-lost",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-list-row-interaction-lost",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-list-row-interaction-lost",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-list-row-interaction-lost",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-list-row-state-follows-wrong-row",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-lost-update-from-stale-read",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-lost-update-from-stale-read",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-lost-update-from-stale-read",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-lost-update-from-stale-read",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-lost-update-from-stale-read",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-partial-state-observed",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-partial-state-observed",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-partial-state-observed",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-partial-state-observed",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-partial-state-observed",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-prerender-runtime-mismatch",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-render-error-leaves-partial-ui",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-stale-response-overwrites-fresh",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "react",
+      "norm_id": "n-subscription-outlives-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "vue",
+      "norm_id": "n-subscription-outlives-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "svelte",
+      "norm_id": "n-subscription-outlives-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "solid",
+      "norm_id": "n-subscription-outlives-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    },
+    {
+      "framework": "angular",
+      "norm_id": "n-subscription-outlives-view",
+      "classification": "silent",
+      "routes": {
+        "static": false,
+        "runtime": false
+      }
+    }
+  ]
+}

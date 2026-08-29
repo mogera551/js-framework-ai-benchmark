@@ -48,13 +48,19 @@
     "judged": 402,
     "false_negatives": 32,
     "rate": 0.07960199004975124,
-    "lower_limit_95": 0.06010187094096925
+    "lower_limit_95": 0.06010187094096925,
+    "lower_limit_95_exact": 0.0585249051486365,
+    "theta_D": 0.05,
+    "exceeds_theta_D": true
   },
   "inequivalent": {
     "judged": 505,
     "false_positives": 0,
     "rate": 0,
-    "lower_limit_95": 0
+    "lower_limit_95": 0,
+    "lower_limit_95_exact": 0,
+    "theta_prime_D": 0.02,
+    "exceeds_theta_prime_D": false
   },
   "rounds": [
     {

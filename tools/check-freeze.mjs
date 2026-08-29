@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Inventory §9-4's members against what this version holds.
 //
-//   node tools/check-freeze.mjs
+//   node tools/check-freeze.mjs [--root <dir>]
 //
 // §9-4 opens by saying what it is: "This clause is the only list of what is
 // frozen, and it marks which of its members are withheld from publication;
@@ -24,11 +24,23 @@
 // is not.
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(HERE, '..');
+
+// --root POINTS THE INVENTORY AT ANOTHER TREE, and it exists for
+// tools/test-freeze.mjs. That file's whole method is to remove one artifact at a
+// time and see whether the row for it moves — which is the only thing that tells
+// a row that READS from a row that ASSERTS — and doing it against the repository
+// would mean copying 700MB of node_modules per case. The option is checked by
+// the self-test too: a --root that quietly fell back to the real tree would make
+// every one of those controls pass while testing nothing.
+const rootArg = process.argv.indexOf('--root');
+const ROOT = rootArg >= 0 && process.argv[rootArg + 1]
+  ? resolve(process.argv[rootArg + 1])
+  : join(HERE, '..');
 
 const has = (rel) => existsSync(join(ROOT, rel));
 const dirs = (rel) => {
@@ -44,6 +56,149 @@ const every = (fn) => tasks.length > 0 && tasks.every(fn);
 const some = (fn) => tasks.some(fn);
 const countWhere = (fn) => tasks.filter(fn).length;
 
+// "EVERY TASK HAS IT" IS TRUE OF NO TASKS AT ALL, AND THAT IS NOT HELD.
+//
+// Five rows decided their state with `n === tasks.length ? 'held' : ...`, which
+// on an empty task set is `0 === 0` and reports the member HELD while printing
+// "0 of 0" beside it. The `every` helper above already carries the guard —
+// `tasks.length > 0 && ...` — and the rows that spelled the comparison out by
+// hand did not. tools/test-freeze.mjs runs check-freeze against an empty tree
+// for exactly this: a tree with nothing in it must hold nothing, and five
+// members were passing that test vacuously.
+//
+// `of` is the count's denominator, so a row over a subset — the pool tasks, the
+// Repair tasks — passes its own subset rather than every task.
+const allOf = (n, of = tasks.length) => (of === 0 ? 'absent' : n === of ? 'held' : n === 0 ? 'absent' : 'partial');
+
+// ---- the Stage 3 rows, which read the tree ---------------------------------------
+//
+// EVERY ONE OF THESE WAS A LITERAL, AND EVERY ONE OF THEM WENT STALE.
+//
+// This file already carries the lesson once, at the authored-surplus row: "This
+// row asserted its own state as a literal string for as long as it has existed,
+// so it went on reporting an empty surplus after sixty pairs had one." The
+// lesson was applied to that row and to no other. Six members went on being
+// reported ABSENT after Stage 3 built them — the sealed corpus, the adversarial
+// corpus, the retriever, the C-mix set, the ladder steps and the judge — and the
+// judge's line said in so many words that "§5.2-D's conformance test has nothing
+// to run on" while that test was running over nine hundred pairs.
+//
+// A red that does not look is the same defect as a green that does not look, and
+// it is worse in one way: an absent member reads as a debt §12 accounts for, so
+// nobody goes looking. Every row below reads an artifact. tools/test-freeze.mjs
+// removes each artifact in turn and asserts the row moves, which is the only
+// check that tells a row that looks from a row that asserts.
+
+/** The sealed corpus: a manifest whose every document still matches its digest. */
+function sealedCorpus() {
+  const m = readJson('corpus/manifest.json');
+  if (!m) return ['absent', 'no corpus/manifest.json — tools/build-corpus.mjs has not run'];
+  const docs = m.documents ?? [];
+  if (docs.length === 0) return ['partial', 'corpus/manifest.json holds no documents'];
+  // THE SEAL IS THE DIGEST AND NOT THE FILE. A manifest beside a documents
+  // directory is a corpus; a manifest whose digests do not match the bytes is a
+  // corpus edited since it was sealed, and git's own CRLF conversion did exactly
+  // that once. tools/retrieve.mjs refuses to load one; this row says so.
+  const broken = [];
+  for (const d of docs) {
+    const p = join(ROOT, 'corpus', d.text ?? '');
+    if (!existsSync(p)) { broken.push(`${d.doc_id} (missing)`); continue; }
+    const got = createHash('sha256').update(readFileSync(p)).digest('hex');
+    if (got !== d.sha256) broken.push(`${d.doc_id} (digest)`);
+  }
+  if (broken.length) {
+    return ['partial', `corpus/manifest.json at ${m.version}, ${docs.length} document(s), ${broken.length} broken: ${broken.slice(0, 3).join(', ')}`];
+  }
+  return ['held', `corpus/manifest.json at ${m.version} — ${docs.length} document(s) over ${(m.frameworks ?? []).length || (m.packages ?? []).length} package(s), every digest verified`];
+}
+
+/** The adversarial corpus of §3.4: synthesized noise in two kinds. */
+function adversarialCorpus() {
+  const a = readJson('corpus/adversarial.json');
+  if (!a) return ['absent', 'no corpus/adversarial.json'];
+  const docs = a.documents ?? [];
+  if (docs.length === 0) return ['partial', 'corpus/adversarial.json holds no documents'];
+  const kinds = new Set(docs.map((d) => d.kind).filter(Boolean));
+  return ['held', `corpus/adversarial.json — ${docs.length} document(s) in ${kinds.size} kind(s): ${[...kinds].sort().join(', ')}`];
+}
+
+/** The retriever of §7.2, which is frozen by its rule digest. */
+function retriever() {
+  if (!has('tools/retrieve.mjs')) return ['absent', 'no tools/retrieve.mjs'];
+  // The version is the digest of the ranking rule, which is what §7.2 freezes:
+  // a retriever that changed its k1 would rank differently and is a different
+  // component, whatever the file is called.
+  const src = readFileSync(join(ROOT, 'tools', 'retrieve.mjs'), 'utf8');
+  const m = /k1:\s*([0-9.]+)[\s\S]{0,80}?b:\s*([0-9.]+)/.exec(src);
+  const at = m ? ` at k1 ${m[1]}, b ${m[2]}` : '';
+  return ['held', `tools/retrieve.mjs — BM25${at}, versioned by the digest of its rule, with a total order on ties`];
+}
+
+/** The C-mix document set of §3.5. */
+function cMix() {
+  const c = readJson('corpus/c-mix.json');
+  if (!c) return ['absent', 'no corpus/c-mix.json'];
+  const docs = c.documents ?? [];
+  if (docs.length === 0) return ['partial', 'corpus/c-mix.json holds no documents'];
+  return ['held', `corpus/c-mix.json — ${docs.length} document(s), machine-verified against the union of the panel's trap-target norms`];
+}
+
+/**
+ * §2.3's ladder: the steps are here and the PARAMETERS are not.
+ *
+ * §9-4 names "hint-ladder parameters", and §2.3 has two things under that name:
+ * the three steps, which are authored, and N_stall / N_idle, which §12 sets at
+ * Stage 4 against observed no-progress. This version holds the first and cannot
+ * hold the second, so the row is partial rather than either extreme — and
+ * ladder/steps.json says so itself, in the field this reads.
+ */
+function ladder() {
+  const l = readJson('ladder/steps.json');
+  if (!l) return ['absent', 'no ladder/steps.json'];
+  const steps = l.steps ?? [];
+  if (steps.length === 0) return ['partial', 'ladder/steps.json holds no steps'];
+  return ['partial', `ladder/steps.json — ${steps.length} step(s) with the unlock table of §5.2-R; N_stall and N_idle are Stage 4's and are not here`];
+}
+
+/**
+ * §4.5-f's gold document sets: the artifact is held and it is EMPTY.
+ *
+ * This is neither of the two states the row used to have. corpus/gold-sets.json
+ * exists, was written after the corpus was sealed, and records that no set could
+ * be fixed against this corpus together with what each of the four consumers
+ * does in consequence. Reporting it absent would say Stage 3 never reached it;
+ * reporting it held would say the sets exist. The measurement that decided it is
+ * in the file and is named here.
+ */
+function goldSets() {
+  const g = readJson('corpus/gold-sets.json');
+  if (!g) return ['absent', 'no corpus/gold-sets.json; §12 fixes them at Stage 3'];
+  const sets = g.sets ?? [];
+  if (sets.length > 0) return ['held', `corpus/gold-sets.json — ${sets.length} set(s)`];
+  const by = g.measured_by ?? 'a measurement';
+  return ['partial', `corpus/gold-sets.json is held and EMPTY: ${by} found no set fixable against this corpus, and the file records what follows for each of the four consumers. Every task defers (f) on that ground.`];
+}
+
+/** §5.2-D's judge, and what its conformance test measured. */
+function judge() {
+  if (!has('tools/judge.mjs')) return ['absent', 'no tools/judge.mjs, so §5.2-D conformance has nothing to run on'];
+  const c = readJson('corpus/judge-conformance.json');
+  if (!c) return ['partial', 'tools/judge.mjs is here and corpus/judge-conformance.json is not, so the judge is unmeasured'];
+  const ic = c.in_class ?? {};
+  const ne = c.inequivalent ?? {};
+  const pct = (x) => (x === undefined ? '?' : `${(x * 100).toFixed(2)}%`);
+  // THE VERDICT AGAINST THETA_D BELONGS IN THE LEDGER. §9-4 freezes the judge,
+  // and a judge whose conformance test clears its threshold is frozen in a
+  // demoted state — which a reader of the freeze list has to be told, because
+  // §5.2-D's instrument branch follows from it.
+  const over = ic.exceeds_theta_D ?? (ic.lower_limit_95 !== undefined && ic.lower_limit_95 > 0.05);
+  const branch = over ? 'instrument branch' : 'scored branch';
+  const verb = over ? 'CLEARS' : 'does not clear';
+  return ['held',
+    `tools/judge.mjs at ${c.judge?.version ?? '?'} — FN ${ic.false_negatives}/${ic.judged} = ${pct(ic.rate)}, FP ${ne.false_positives}/${ne.judged}. `
+    + `The FN lower limit ${verb} theta_D = 0.05, so D takes §5.2-D's ${branch}; corpus/judge-residue.json splits the residue by owner.`];
+}
+
 // §9-4's members, in the order the clause names them. `state` is one of:
 //   held      the version has it
 //   partial   some of it, with what is missing said
@@ -51,8 +206,8 @@ const countWhere = (fn) => tasks.filter(fn).length;
 // `withheld` marks the three §9-4 names and no others.
 const MEMBERS = [
   { name: 'the harness', section: '§2.2', state: () => ['absent', 'no submission harness in this repository; the instruments here scaffold and run rather than serve runs'] },
-  { name: 'the sealed corpus', section: '§12 Stage 3', state: () => ['absent', 'a Stage 3 artifact (§12), which is also why every task defers (f)'] },
-  { name: 'the adversarial corpus', section: '§3.4', state: () => ['absent', 'a Stage 3 artifact'] },
+  { name: 'the sealed corpus', section: '§12 Stage 3', state: sealedCorpus },
+  { name: 'the adversarial corpus', section: '§3.4', state: adversarialCorpus },
   { name: 'weights and intra-axis view weights', section: '§7.1', state: () => ['absent', 'no weights artifact; §6.4 registers the values and nothing here carries them as a frozen object'] },
   { name: 'task specifications', section: '§4.5', state: () => [tasks.length ? 'held' : 'absent', `${tasks.length} task(s) with a manifest`] },
   { name: 'reference implementations', section: '§4.5-b', state: () => [every((t) => t.m.ships?.b?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.b?.state === 'shipped')} of ${tasks.length} ship one`] },
@@ -63,7 +218,7 @@ const MEMBERS = [
     withheld: 'the held-out variant of every task',
     state: () => {
       const n = countWhere((t) => t.m.variant_split);
-      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+      return [allOf(n),
         n === 0
           ? '§9-1 splits each task into a public and a held-out variant and §9-4 withholds the held-out side; no task here says which of its variants is which'
           : `${n} of ${tasks.length} declare it`];
@@ -77,7 +232,7 @@ const MEMBERS = [
     state: () => {
       const n = countWhere((t) => t.m.runner_manifest);
       const runnable = countWhere((t) => t.m.runner_manifest?.discovers);
-      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+      return [allOf(n),
         n === 0 ? '§9-4 freezes it by name; no task here declares what discovers its shipped tests' : `${n} of ${tasks.length} declare it, of which ${runnable} name something that discovers runnable tests`];
     },
   },
@@ -86,7 +241,7 @@ const MEMBERS = [
     section: '§4.5-c, §2.2',
     state: () => {
       const n = countWhere((t) => t.m.handed_over_in?.repository);
-      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+      return [allOf(n),
         `${n} of ${tasks.length} say what they are handed over in — §9-4 freezes it for each task, not only for the ones whose starting tree differs from the scaffold`];
     },
   },
@@ -95,7 +250,7 @@ const MEMBERS = [
     section: '§4.5-c, §2.2',
     state: () => {
       const n = countWhere((t) => t.m.handed_over_in?.tooling_writes);
-      return [n === tasks.length ? 'held' : n === 0 ? 'absent' : 'partial',
+      return [allOf(n),
         n === 0 ? '§9-4 freezes it by name; no task here declares it' : `${n} of ${tasks.length} declare it`];
     },
   },
@@ -128,7 +283,7 @@ const MEMBERS = [
         // framework. The out-of-class class being absent does not make this
         // partial: it is declared not measurable with a registered branch, which
         // is a state this version holds rather than a member it is missing.
-        measured === pool.length ? 'held' : 'partial',
+        allOf(measured, pool.length),
         `${ic} of ${pool.length} pool task(s) hold the in-class class and ${ne} of ${pool.length} the inequivalent class, `
         + `and ${measured} of ${pool.length} have been measured to hold on every framework of the panel; `
         + 'the out-of-class class is a product of a judgment not available here — independent authors and blinded double judgment — and is declared not measurable for the version',
@@ -155,20 +310,20 @@ const MEMBERS = [
         `${held} of ${variants} variant(s) across ${c.length} Comprehension task(s) hold a schema and key of their own`];
     },
   },
-  { name: 'gold document sets', section: '§4.5-f', state: () => ['absent', '§12 fixes them at Stage 3; every task here defers (f) on that ground'] },
-  { name: 'the equivalence judge', section: '§5.2-D', state: () => ['absent', 'no judge in this repository; §5.2-D’s conformance test has nothing to run on'] },
+  { name: 'gold document sets', section: '§4.5-f', state: goldSets },
+  { name: 'the equivalence judge', section: '§5.2-D', state: judge },
   { name: 'the norm-intrinsic trap level data', section: '§4.1', state: () => [has('catalog/trap-levels.json') ? 'held' : 'absent', 'catalog/trap-levels.json'] },
   { name: 'the placements §4.5-c’s floor removed from each framework’s selectable set', section: '§4.1, §4.5-c', state: () => { const d = readJson('catalog/trap-levels.json'); return [d?.removed_placements ? 'held' : 'absent', d?.removed_placements ? 'catalog/trap-levels.json, empty for every framework' : 'not recorded']; } },
   { name: 'the trap selection', section: '§4.1', state: () => [has('catalog/trap-selection.json') ? 'held' : 'absent', 'catalog/trap-selection.json'] },
   { name: 'the (view, cell) pairs excluded by §7.1’s non-degeneracy test', section: '§7.1', state: () => ['absent', 'settled at Stage 4 (§12); nothing here reaches it'] },
-  { name: 'the retriever', section: '§7.2', state: () => ['absent', 'a Stage 3 artifact'] },
-  { name: 'the C-mix document set', section: '§3.5', state: () => ['absent', 'a Stage 3 artifact'] },
+  { name: 'the retriever', section: '§7.2', state: retriever },
+  { name: 'the C-mix document set', section: '§3.5', state: cMix },
   { name: 'the execution mode, its scaffold classification, and the FW version it was made against', section: '§3.6', state: () => { const p = readJson('catalog/panel.proposed.json'); const frozen = p?.frozen === true; const versions = (p?.proposed ?? []).every((e) => e.version); return [frozen && versions ? 'held' : 'partial', frozen ? 'catalog/panel.proposed.json, frozen, versions pinned, gate rows carry the classification' : 'the panel is not frozen']; } },
   { name: 'the submission protocol', section: '§2.2', state: () => ['absent', 'no submission harness here'] },
   { name: 'the run allocation of §10-1', section: '§10-1', state: () => ['absent', 'nothing here allocates runs'] },
   { name: 'transfer functions', section: '§6.4', state: () => ['absent', 'registered in §6.4; no frozen artifact here carries them'] },
   { name: 'the tokenizer', section: '§6.4', state: () => ['absent', 'registered in §6.4; no artifact here'] },
-  { name: 'hint-ladder parameters', section: '§2.3', state: () => ['absent', 'no artifact here'] },
+  { name: 'hint-ladder parameters', section: '§2.3', state: ladder },
   { name: 'the calibration registry', section: '§6.4', state: () => ['absent', 'the registry lives in the specification; no separate frozen artifact here'] },
   { name: 'the common core norm catalog and the FW × norm status matrix', section: '§5.2-I', state: () => [has('catalog/admission.json') && has('catalog/classification.json') ? 'held' : 'absent', 'catalog/admission.json + catalog/classification.json'] },
   // This row asserted its own state as a literal string for as long as it has

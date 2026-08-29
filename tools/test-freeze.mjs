@@ -1,0 +1,257 @@
+#!/usr/bin/env node
+// The self-test of tools/check-freeze.mjs.
+//
+//   node tools/test-freeze.mjs
+//
+// WHAT THIS FILE EXISTS TO CATCH, IN ONE SENTENCE: a row that ASSERTS its state
+// instead of reading it.
+//
+// check-freeze inventories §9-4's members against what the version holds, and
+// for most of its life a third of its rows answered with a literal string. That
+// is invisible while the literal happens to be right and stays invisible after
+// it stops being right, because an absent member reads as a debt §12 accounts
+// for — so nobody goes looking. Six members went on being reported ABSENT after
+// Stage 3 built them, and the judge's row said in so many words that "§5.2-D's
+// conformance test has nothing to run on" while that test was running over nine
+// hundred pairs. The file had already found the defect once, at the
+// authored-surplus row, and fixed that row alone.
+//
+// A LITERAL AND A READ LOOK THE SAME FROM OUTSIDE. Only one thing tells them
+// apart: move the artifact and see whether the row moves. Every check below does
+// that — it copies the tree, removes or empties ONE artifact, and asserts the
+// row for it changes state. A row that answers the same either way is a row that
+// is not looking, whatever its detail says.
+//
+// The copy is of the files check-freeze reads and not of the repository, which
+// is 700MB of node_modules and takes minutes; check-freeze grows a --root option
+// for that, and the option is itself a thing this file has to check, because a
+// --root that silently fell back to the real tree would make every control below
+// pass while testing nothing.
+
+import { cpSync, rmSync, mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+
+let failures = 0;
+let ran = 0;
+const check = (ok, okWhy, failWhy) => {
+  ran++;
+  if (ok) console.log(`ok    ${okWhy}`);
+  else { failures++; console.log(`FAIL  ${failWhy ?? okWhy}`); }
+};
+
+// The paths check-freeze reads. Copying these and not the repository keeps the
+// run in seconds, and two of the directories have to be FILTERED rather than
+// copied — which is not a detail, because a test too slow to run is a test that
+// stops being run.
+//
+//   catalog/examples is 707MB and 65,386 files: it holds an installed project
+//   per violation example. check-freeze reads the NAMES of the files starting
+//   with violation- and no content at all, so the fixture writes empty stubs
+//   under the same names.
+//
+//   tasks/ is 8,724 files and check-freeze reads 81 of them — task.json,
+//   injections.json, the two pair files and the Comprehension answer pair.
+const NEEDED = [
+  'corpus', 'ladder', 'schema',
+  'tools/retrieve.mjs', 'tools/judge.mjs', 'tools/check-freeze.mjs',
+];
+const TASK_FILES = ['task.json', 'injections.json'];
+const TASK_SUBFILES = [['pairs', 'in-class.json'], ['pairs', 'inequivalent.json']];
+
+function fixture() {
+  const d = mkdtempSync(join(tmpdir(), 'aoi-freeze-'));
+  for (const rel of NEEDED) {
+    const from = join(ROOT, rel);
+    if (!existsSync(from)) continue;
+    const to = join(d, rel);
+    mkdirSync(dirname(to), { recursive: true });
+    cpSync(from, to, { recursive: true });
+  }
+
+  // catalog: the JSONs whole, and examples as names only.
+  mkdirSync(join(d, 'catalog'), { recursive: true });
+  for (const f of readdirSync(join(ROOT, 'catalog'))) {
+    if (f.endsWith('.json')) cpSync(join(ROOT, 'catalog', f), join(d, 'catalog', f));
+  }
+  const ex = join(ROOT, 'catalog', 'examples');
+  if (existsSync(ex)) {
+    for (const norm of readdirSync(ex)) {
+      // catalog/examples also holds loose config files beside the norm
+      // directories, and readdir does not tell them apart.
+      if (!statSync(join(ex, norm)).isDirectory()) continue;
+      for (const fw of readdirSync(join(ex, norm))) {
+        const here = join(ex, norm, fw);
+        if (!statSync(here).isDirectory()) continue;
+        const files = readdirSync(here).filter((f) => f.startsWith('violation-'));
+        if (!files.length) continue;
+        mkdirSync(join(d, 'catalog', 'examples', norm, fw), { recursive: true });
+        for (const f of files) writeFileSync(join(d, 'catalog', 'examples', norm, fw, f), '');
+      }
+    }
+  }
+
+  for (const id of readdirSync(join(ROOT, 'tasks'))) {
+    const src = join(ROOT, 'tasks', id);
+    if (!existsSync(join(src, 'task.json'))) continue;
+    mkdirSync(join(d, 'tasks', id), { recursive: true });
+    for (const f of TASK_FILES) {
+      if (existsSync(join(src, f))) cpSync(join(src, f), join(d, 'tasks', id, f));
+    }
+    for (const [sub, f] of TASK_SUBFILES) {
+      if (!existsSync(join(src, sub, f))) continue;
+      mkdirSync(join(d, 'tasks', id, sub), { recursive: true });
+      cpSync(join(src, sub, f), join(d, 'tasks', id, sub, f));
+    }
+    const ans = join(src, 'answer');
+    if (!existsSync(ans)) continue;
+    for (const v of readdirSync(ans)) {
+      mkdirSync(join(d, 'tasks', id, 'answer', v), { recursive: true });
+      for (const f of ['key.json', 'schema.json']) {
+        if (existsSync(join(ans, v, f))) cpSync(join(ans, v, f), join(d, 'tasks', id, 'answer', v, f));
+      }
+    }
+  }
+  return d;
+}
+
+/** check-freeze over a fixture, as { rows: Map<name, {mark, detail}> }. */
+function run(d) {
+  const r = spawnSync(process.execPath, [join(HERE, 'check-freeze.mjs'), '--root', d], { encoding: 'utf8' });
+  const rows = new Map();
+  const lines = (r.stdout ?? '').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^ {2}([+~-]) (.+?)\s{2,}(§.*)$/.exec(lines[i]);
+    if (!m) continue;
+    rows.set(m[2].trim(), { mark: m[1], detail: (lines[i + 1] ?? '').trim() });
+  }
+  return { rows, stdout: r.stdout ?? '', status: r.status };
+}
+
+const base = fixture();
+const baseline = run(base);
+
+// ---- the fixture is a working tree, or nothing below means anything ------------
+check(baseline.rows.size > 20,
+  `the fixture reproduces the inventory — ${baseline.rows.size} row(s)`,
+  `the fixture produced ${baseline.rows.size} row(s); --root is not being honoured or NEEDED is short\n${baseline.stdout.slice(0, 400)}`);
+
+// --root MUST ACTUALLY MOVE THE ROOT. A --root that fell back to the repository
+// would make every control below pass while testing nothing at all, which is the
+// same defect one layer up.
+{
+  const empty = mkdtempSync(join(tmpdir(), 'aoi-freeze-empty-'));
+  const r = run(empty);
+  const held = [...r.rows.values()].filter((x) => x.mark === '+').length;
+  check(held === 0,
+    '--root moves the root — an empty tree holds nothing',
+    `--root is not honoured: an empty tree still reports ${held} held member(s)`);
+}
+
+// ---- one artifact at a time: remove it, and the row must move -------------------
+//
+// This is the whole test. Each case names a member, the artifact it should be
+// reading, and what the row must become without it. A row that stays put is a
+// row that asserts.
+const CASES = [
+  { member: 'the sealed corpus', artifact: 'corpus/manifest.json', from: '+', to: '-' },
+  { member: 'the adversarial corpus', artifact: 'corpus/adversarial.json', from: '+', to: '-' },
+  { member: 'the retriever', artifact: 'tools/retrieve.mjs', from: '+', to: '-' },
+  { member: 'the C-mix document set', artifact: 'corpus/c-mix.json', from: '+', to: '-' },
+  { member: 'hint-ladder parameters', artifact: 'ladder/steps.json', from: '~', to: '-' },
+  { member: 'gold document sets', artifact: 'corpus/gold-sets.json', from: '~', to: '-' },
+  { member: 'the equivalence judge', artifact: 'tools/judge.mjs', from: '+', to: '-' },
+  { member: 'the norm-intrinsic trap level data', artifact: 'catalog/trap-levels.json', from: '+', to: '-' },
+  { member: 'the trap selection', artifact: 'catalog/trap-selection.json', from: '+', to: '-' },
+];
+
+for (const c of CASES) {
+  const had = baseline.rows.get(c.member);
+  if (!had) { check(false, `${c.member} is in the inventory`, `${c.member} is not a row of check-freeze at all`); continue; }
+  check(had.mark === c.from,
+    `${c.member} starts at ${c.from}`,
+    `${c.member} starts at ${had.mark}, not ${c.from} — the case is written against a state the tree is not in\n      ${had.detail}`);
+
+  const d = fixture();
+  rmSync(join(d, c.artifact), { recursive: true, force: true });
+  const got = run(d).rows.get(c.member);
+  check(got?.mark === c.to,
+    `without ${c.artifact} it moves to ${c.to} — the row reads`,
+    `without ${c.artifact} it stayed at ${got?.mark ?? '(gone)'} — THE ROW ASSERTS ITS STATE INSTEAD OF READING IT\n      ${got?.detail ?? ''}`);
+  rmSync(d, { recursive: true, force: true });
+}
+
+// ---- the seal is the digest, not the file ---------------------------------------
+//
+// A manifest beside a documents directory is not a sealed corpus. git's own CRLF
+// conversion broke this seal once, and the digest check is what found it — so the
+// row has to fall when a document's BYTES change and its manifest entry does not.
+{
+  const d = fixture();
+  const m = JSON.parse(readFileSync(join(d, 'corpus/manifest.json'), 'utf8'));
+  const first = (m.documents ?? [])[0];
+  if (!first) {
+    check(false, 'the corpus holds a document to tamper with', 'corpus/manifest.json holds no documents');
+  } else {
+    const p = join(d, 'corpus', first.text);
+    writeFileSync(p, readFileSync(p, 'utf8') + '\nan edit the manifest does not know about\n');
+    const got = run(d).rows.get('the sealed corpus');
+    check(got?.mark === '~',
+      'a document edited after sealing takes the corpus off held — the seal is the digest',
+      `a document was edited and the row still says ${got?.mark} — the row checks the FILE and not the SEAL\n      ${got?.detail ?? ''}`);
+  }
+  rmSync(d, { recursive: true, force: true });
+}
+
+// ---- an artifact that exists and is EMPTY is not an artifact that is held --------
+//
+// gold-sets.json is the case this exists for: it is held, it is empty, and both
+// of the two states the row used to have would misreport it. The same shape has
+// to hold for the sets that are not empty today.
+{
+  const d = fixture();
+  const a = JSON.parse(readFileSync(join(d, 'corpus/adversarial.json'), 'utf8'));
+  a.documents = [];
+  writeFileSync(join(d, 'corpus/adversarial.json'), JSON.stringify(a, null, 2));
+  const got = run(d).rows.get('the adversarial corpus');
+  check(got?.mark === '~',
+    'an adversarial corpus with no documents is partial, not held',
+    `an empty adversarial corpus still reports ${got?.mark} — the row checks the FILE and not its content`);
+  rmSync(d, { recursive: true, force: true });
+}
+
+// ---- and a row that should NOT move ---------------------------------------------
+//
+// The paired control. Without it these checks show only that removing files
+// changes output somewhere, which a single global counter would also do.
+{
+  const d = fixture();
+  rmSync(join(d, 'corpus/c-mix.json'), { force: true });
+  const got = run(d).rows.get('the sealed corpus');
+  check(got?.mark === '+',
+    'removing the C-mix set leaves the sealed corpus held — the rows are independent',
+    `removing corpus/c-mix.json also moved the sealed corpus to ${got?.mark}`);
+  rmSync(d, { recursive: true, force: true });
+}
+
+// ---- the judge row carries the verdict, not just the presence -------------------
+//
+// §9-4 freezes the judge, and a judge whose conformance test clears θ_D is
+// frozen in a demoted state. A freeze list that said "held" and stopped would
+// leave a reader to find that out somewhere else.
+{
+  const got = baseline.rows.get('the equivalence judge');
+  check(/theta_D/.test(got?.detail ?? '') && /(CLEARS|does not clear)/.test(got?.detail ?? ''),
+    'the judge row states its verdict against theta_D',
+    `the judge row does not carry the theta_D verdict: ${got?.detail ?? '(no row)'}`);
+}
+
+rmSync(base, { recursive: true, force: true });
+
+console.log(`\n${ran} checks, ${failures} failing`);
+process.exit(failures ? 1 : 0);

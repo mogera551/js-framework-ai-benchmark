@@ -15,6 +15,7 @@
 // finished task layer.
 
 import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { digestOfPairs } from './pair-digest.mjs';
 import { cp } from 'node:fs/promises';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -110,6 +111,32 @@ const POOL = 't-saved-notes';
 
 // Each case: [what the checker must catch, mutate(dir), extra CLI args]
 const cases = [
+  // A MEASUREMENT IS OF THE PAIRS THAT ARE ON DISK, and until this the checker
+  // could not ask. tools/record-pair-measurement.mjs refuses a stale result, so
+  // the guard fired once at the moment of writing and never again — and when six
+  // pairs were rewritten, twenty measurements went stale in one commit while
+  // check-tasks said "every manifest agrees with the tree".
+  //
+  // The first control edits the pairs and leaves the measurement alone, which is
+  // exactly that state. The second is the paired one: a measurement whose digest
+  // MATCHES must pass, or the check would be firing on something else and the
+  // first control would prove nothing.
+  ['§4.5-d: a measurement is of the pairs that are on disk', (d) => {
+    const p = join(d, POOL, 'pairs', 'in-class.json');
+    const doc = JSON.parse(readFileSync(p, 'utf8'));
+    doc._an_edit_the_measurement_does_not_know_about = true;
+    writeFileSync(p, JSON.stringify(doc, null, 2));
+  }],
+  ['§4.5-d: a measurement with no digest anywhere and pairs newer than it', (d) => {
+    edit(d, POOL, (m) => {
+      for (const fw of Object.keys(m.ships?.d?.measured ?? {})) {
+        delete m.ships.d.measured[fw].pairs_sha256;
+        m.ships.d.measured[fw].measured_at_utc = '2000-01-01T00:00:00.000Z';
+      }
+    });
+    const p = join(d, POOL, 'pairs', 'in-class.json');
+    writeFileSync(p, readFileSync(p, 'utf8'));
+  }],
   ['a task with no manifest', (d) => rmSync(manifest(d, NOTE))],
   ['a manifest that does not parse', (d) => writeFileSync(manifest(d, NOTE), '{ nope')],
   ['a manifest naming a different directory', (d) => edit(d, NOTE, (m) => { m.id = 't-something-else'; })],
@@ -395,10 +422,13 @@ job((d) => {
   // set was measured. check-tasks now asks a shipped (d) what measuring it
   // found, so the fixture carries that too — without it this control fails on
   // a rule it is not about, which is what it did the first time the new check
-  // ran.
+  // ran. And it asks WHICH pairs the measurement was of, so the block carries
+  // the digest tools/record-pair-measurement.mjs would have written — the same
+  // shape of failure, one rule later, the first time THAT check ran here.
   edit(d, NOTE, (m) => {
+    const pairs_sha256 = digestOfPairs(join(d, NOTE));
     m.ships.d.measured = Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular']
-      .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true }]));
+      .map((fw) => [fw, { in_class_holds: true, inequivalent_holds: true, pairs_sha256 }]));
   });
 }, [], (r) => [
   r.status === 0,

@@ -1,7 +1,8 @@
 {
   "framework": "solid",
   "task": "t-basket",
-  "measured_at_utc": "2026-08-28T15:18:18.298Z",
+  "measured_at_utc": "2026-08-30T00:02:44.961Z",
+  "pairs_sha256": "fd16bbc893744c941ac93eff7528f9995f80b6238930561be485527c6708c595",
   "spec": {
     "framework": "solid",
     "project_dir": "app",
@@ -24,26 +25,26 @@
     "scaffold": {
       "command": "npm create vite@latest app -- --template solid-ts",
       "status": 0,
-      "ms": 980,
-      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\.pairwork\\aoi-pairs-solid-s60BIL\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+      "ms": 1049,
+      "tail": "> npx\n> create-vite app --template solid-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-pairs-solid-NJ20AC\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 3367,
-      "tail": "added 77 packages, and audited 78 packages in 3s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+      "ms": 9238,
+      "tail": "added 77 packages, and audited 78 packages in 9s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 7019,
-      "tail": "added 49 packages, and audited 127 packages in 7s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 7687,
+      "tail": "added 49 packages, and audited 127 packages in 7s\n\n28 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 2663,
-      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-ySCcPAL6.js   13.36 kB │ gzip: 5.40 kB\n\n\u001b[32m✓ built in 321ms\u001b[39m"
+      "ms": 2813,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-ySCcPAL6.js   13.36 kB │ gzip: 5.40 kB\n\n\u001b[32m✓ built in 326ms\u001b[39m"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -51,8 +52,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 4561,
-        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork/aoi-pairs-solid-s60BIL/app/__core__/report.json"
+        "ms": 4114,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-pairs-solid-NJ20AC/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -85,6 +86,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -94,6 +96,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -103,6 +106,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -112,6 +116,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -121,6 +126,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -130,6 +136,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -139,6 +146,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -148,6 +156,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     }
@@ -163,6 +172,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -177,6 +187,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -191,6 +202,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -202,6 +214,7 @@
       "core_failed": [
         "more and fewer move one row, and fewer stops at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -214,6 +227,7 @@
         "more and fewer move one row, and fewer stops at nothing",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -227,6 +241,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -238,6 +253,7 @@
       "core_failed": [
         "taking an item out leaves the others as they were"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -249,6 +265,7 @@
       "core_failed": [
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -260,6 +277,7 @@
       "core_failed": [
         "more and fewer move one row, and fewer stops at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -271,6 +289,7 @@
       "core_failed": [
         "taking an item out leaves the others as they were"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null

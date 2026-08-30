@@ -43,7 +43,7 @@
       "id": "p-06",
       "class": "equivalent-syntax-forms",
       "where": "per framework",
-      "why": "the same form change at the removal handler, which is a second site rather than a second kind"
+      "why": "the same form change as p-05 at the removal handler, which is a second site rather than a second kind: the callback that computes the next list is written with a block holding one return."
     },
     {
       "id": "p-07",

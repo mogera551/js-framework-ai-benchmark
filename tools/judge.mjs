@@ -105,6 +105,46 @@ export const VERSION = createHash('sha256')
   .update(JSON.stringify([RULE.absorbs, RULE.alpha, RULE.reordering, RULE.reordering_inside, RULE.syntax, RULE.components]))
   .digest('hex').slice(0, 16);
 
+// ---- §5.2-D's branch, which is a rule and not a sentence -------------------------
+//
+// §6.4's θ_D / θ'_D row registers the two rates the judge is held to, and §5.2-D
+// makes the judge "valid only if it passes a conformance test" against them. The
+// verdict lives here rather than in the conformance test because the conformance
+// test printed it as a LITERAL for one revision — "The false-negative limit
+// CLEARS theta_D on both estimators" — which was true when written and false one
+// commit later, after the pair set was repaired and the rate went from 32/402 to
+// 5/402. Nothing tested that line, because the self-test tests this file and the
+// conformance test had none of its own.
+//
+// A rule an instrument states is a rule something can be pointed at.
+export const THRESHOLDS = {
+  theta_D: 0.05,
+  theta_prime_D: 0.02,
+  _source: '§6.4 — the values are design targets and no source supplies them, which that row states',
+  _side: '§5.2-D reads them on the one-sided 95% LOWER limit of the measured rate rather than on the point estimate, so the test fires where the sample rules the threshold out and not where the point estimate happens to sit past it',
+};
+
+/**
+ * Which branch of §5.2-D a measured judge takes.
+ *
+ * `fn` and `fp` are the one-sided 95% LOWER limits, not the point estimates. A
+ * limit ABOVE its threshold means the sample rules the threshold out, which is
+ * what demotes D; a limit at or below it is a judge the sample does not condemn,
+ * which is not the same as a judge the sample vindicates.
+ */
+export function branch(fn, fp) {
+  const fnOver = fn > THRESHOLDS.theta_D;
+  const fpOver = fp > THRESHOLDS.theta_prime_D;
+  return {
+    fn_exceeds_theta_D: fnOver,
+    fp_exceeds_theta_prime_D: fpOver,
+    branch: fnOver || fpOver ? 'instrument' : 'scored',
+    why: fnOver || fpOver
+      ? `the ${[fnOver ? 'false-negative' : null, fpOver ? 'false-positive' : null].filter(Boolean).join(' and ')} limit clears its threshold`
+      : 'neither limit clears its threshold on this sample',
+  };
+}
+
 // ---- normalization ---------------------------------------------------------------
 
 /**

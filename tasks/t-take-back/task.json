@@ -35,13 +35,14 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T21:09:35.626Z",
+          "measured_at_utc": "2026-08-29T22:39:00.166Z",
           "start_builds": true,
           "start_already_held": [
             "what is added is on the board, and taking one off leaves the rest",
             "renaming one card changes that card, and turning one over turns that one"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "165caecdfc45ebb26b4c10e4cb77fd09987164e2bd732c83be518e5387ae6fea"
         },
         "vue": {
           "in_class_holds": true,
@@ -50,13 +51,14 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T21:12:59.882Z",
+          "measured_at_utc": "2026-08-29T22:42:04.898Z",
           "start_builds": true,
           "start_already_held": [
             "what is added is on the board, and taking one off leaves the rest",
             "renaming one card changes that card, and turning one over turns that one"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "165caecdfc45ebb26b4c10e4cb77fd09987164e2bd732c83be518e5387ae6fea"
         },
         "svelte": {
           "in_class_holds": true,
@@ -65,13 +67,14 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T21:16:08.610Z",
+          "measured_at_utc": "2026-08-29T22:44:47.979Z",
           "start_builds": true,
           "start_already_held": [
             "what is added is on the board, and taking one off leaves the rest",
             "renaming one card changes that card, and turning one over turns that one"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "165caecdfc45ebb26b4c10e4cb77fd09987164e2bd732c83be518e5387ae6fea"
         },
         "solid": {
           "in_class_holds": true,
@@ -80,13 +83,14 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T21:20:26.118Z",
+          "measured_at_utc": "2026-08-29T22:49:18.653Z",
           "start_builds": true,
           "start_already_held": [
             "what is added is on the board, and taking one off leaves the rest",
             "renaming one card changes that card, and turning one over turns that one"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "165caecdfc45ebb26b4c10e4cb77fd09987164e2bd732c83be518e5387ae6fea"
         },
         "angular": {
           "in_class_holds": true,
@@ -95,13 +99,14 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T21:23:41.730Z",
+          "measured_at_utc": "2026-08-29T22:52:37.086Z",
           "start_builds": true,
           "start_already_held": [
             "what is added is on the board, and taking one off leaves the rest",
             "renaming one card changes that card, and turning one over turns that one"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "165caecdfc45ebb26b4c10e4cb77fd09987164e2bd732c83be518e5387ae6fea"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

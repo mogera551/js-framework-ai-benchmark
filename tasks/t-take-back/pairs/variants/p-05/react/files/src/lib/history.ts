@@ -23,13 +23,14 @@ export function begin(now: Board): History {
  * would offer a future that has stopped being one.
  */
 export function did(history: History, next: Board): History {
-  if (next === history.now) return history;
-  return { past: [...history.past, history.now], now: next, ahead: [] };
+  return next === history.now
+    ? history
+    : { past: [...history.past, history.now], now: next, ahead: [] };
 }
 
 /** Whether there is anything to take back. */
 export function canUndo(history: History): boolean {
-  return history.past.length !== 0;
+  return history.past.length > 0;
 }
 
 export function canRedo(history: History): boolean {

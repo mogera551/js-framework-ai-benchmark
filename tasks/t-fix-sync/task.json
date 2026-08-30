@@ -46,7 +46,8 @@
           "measured_at_utc": "2026-08-28T21:20:58.312Z",
           "start_builds": true,
           "start_already_held": [],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "7979b9ce6735362973e4066c6d8e08a53ff6c15862b9f5a35df49b3d8610c00b"
         },
         "vue": {
           "in_class_holds": true,
@@ -58,7 +59,8 @@
           "measured_at_utc": "2026-08-28T21:23:39.425Z",
           "start_builds": true,
           "start_already_held": [],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "7979b9ce6735362973e4066c6d8e08a53ff6c15862b9f5a35df49b3d8610c00b"
         },
         "svelte": {
           "in_class_holds": true,
@@ -70,7 +72,8 @@
           "measured_at_utc": "2026-08-28T21:26:43.744Z",
           "start_builds": true,
           "start_already_held": [],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "7979b9ce6735362973e4066c6d8e08a53ff6c15862b9f5a35df49b3d8610c00b"
         },
         "solid": {
           "in_class_holds": true,
@@ -82,7 +85,8 @@
           "measured_at_utc": "2026-08-28T21:14:15.061Z",
           "start_builds": true,
           "start_already_held": [],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "7979b9ce6735362973e4066c6d8e08a53ff6c15862b9f5a35df49b3d8610c00b"
         },
         "angular": {
           "in_class_holds": true,
@@ -94,7 +98,8 @@
           "measured_at_utc": "2026-08-28T21:17:36.546Z",
           "start_builds": true,
           "start_already_held": [],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "7979b9ce6735362973e4066c6d8e08a53ff6c15862b9f5a35df49b3d8610c00b"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

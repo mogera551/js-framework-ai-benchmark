@@ -40,17 +40,29 @@
       "id": "p-05",
       "class": "equivalent-syntax-forms",
       "file": "src/lib/tally.ts",
-      "why": "reset builds each tally by naming its parts rather than by spreading and overriding. A Tally has exactly three, so the two forms build the same object.",
-      "from": "return list.map((t) => ({ ...t, count: 0 }));",
-      "to": "return list.map((t) => ({ id: t.id, label: t.label, count: 0 }));"
+      "why": "reset is written as a bound arrow assigned to a const rather than as a function declaration, with the concise body the single return allows. §4.5-d names this pair.",
+      "from": "export function reset(list: Tally[]): Tally[] {\n  return list.map((t) => ({ ...t, count: 0 }));\n}",
+      "to": "export const reset = (list: Tally[]): Tally[] => list.map((t) => ({ ...t, count: 0 }));",
+      "_was": {
+        "why": "reset builds each tally by naming its parts rather than by spreading and overriding. A Tally has exactly three, so the two forms build the same object.",
+        "from": "return list.map((t) => ({ ...t, count: 0 }));",
+        "to": "return list.map((t) => ({ id: t.id, label: t.label, count: 0 }));",
+        "_why_replaced": "an object built by naming its three fields in place of a spread-and-override, which agrees only because the type has exactly three and is therefore a type resolution"
+      }
     },
     {
       "id": "p-06",
       "class": "equivalent-syntax-forms",
       "file": "src/lib/tally.ts",
-      "why": "total adds the counts with a loop instead of a reduce. Same order, same additions, same answer.",
-      "from": "return list.reduce((sum, t) => sum + t.count, 0);",
-      "to": "let sum = 0;\n  for (const t of list) sum += t.count;\n  return sum;"
+      "why": "bump's ternary is written as a guard and a return. §4.5-d names a ternary for an if, and the guard form is the one an author reaches for when the branch is long.",
+      "from": "  return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));",
+      "to": "  return list.map((t) => {\n    if (t.id === id) return { ...t, count: t.count + 1 };\n    return t;\n  });",
+      "_was": {
+        "why": "total adds the counts with a loop instead of a reduce. Same order, same additions, same answer.",
+        "from": "return list.reduce((sum, t) => sum + t.count, 0);",
+        "to": "let sum = 0;\n  for (const t of list) sum += t.count;\n  return sum;",
+        "_why_replaced": "a reduce written as a for-of loop, on the same ground as t-basket p-06"
+      }
     },
     {
       "id": "p-07",

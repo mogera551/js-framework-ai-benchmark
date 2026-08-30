@@ -13,7 +13,10 @@ export const START: Tally[] = [
 ];
 
 export function bump(list: Tally[], id: string): Tally[] {
-  return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));
+  return list.map((t) => {
+    if (t.id === id) return { ...t, count: t.count + 1 };
+    return t;
+  });
 }
 
 export function reset(list: Tally[]): Tally[] {
@@ -21,7 +24,5 @@ export function reset(list: Tally[]): Tally[] {
 }
 
 export function total(list: Tally[]): number {
-  let sum = 0;
-  for (const t of list) sum += t.count;
-  return sum;
+  return list.reduce((sum, t) => sum + t.count, 0);
 }

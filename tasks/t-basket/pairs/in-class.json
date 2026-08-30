@@ -41,17 +41,29 @@
       "id": "p-05",
       "class": "equivalent-syntax-forms",
       "file": "src/lib/basket.ts",
-      "why": "the floor at nothing is written as a conditional rather than as Math.max. For two numbers the two forms answer the same.",
-      "to": "return list.map((i) => (i.id === id ? { ...i, qty: i.qty + by < 0 ? 0 : i.qty + by } : i));",
-      "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));"
+      "why": "wanted is written as a bound arrow assigned to a const rather than as a function declaration, with the concise body the single return allows. §4.5-d names this pair.",
+      "to": "export const wanted = (list: Item[]): Item[] => list.filter((i) => i.qty > 0);",
+      "from": "export function wanted(list: Item[]): Item[] {\n  return list.filter((i) => i.qty > 0);\n}",
+      "_was": {
+        "why": "the floor at nothing is written as a conditional rather than as Math.max. For two numbers the two forms answer the same.",
+        "from": "return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));",
+        "to": "return list.map((i) => (i.id === id ? { ...i, qty: i.qty + by < 0 ? 0 : i.qty + by } : i));",
+        "_why_replaced": "a floor at zero written as a conditional in place of Math.max, which is library semantics rather than a form of the same expression"
+      }
     },
     {
       "id": "p-06",
       "class": "equivalent-syntax-forms",
       "file": "src/lib/basket.ts",
-      "why": "total adds the quantities with a loop instead of a reduce. Same order, same additions, same answer.",
-      "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
-      "to": "let sum = 0;\n  for (const i of list) sum += i.qty;\n  return sum;"
+      "why": "add builds the new id with a template literal rather than with String() of one thing. §4.5-d names a template literal for a concatenation, and String() of one expression is the third writing of it.",
+      "from": "  const id = String(list.length + 1);",
+      "to": "  const id = `${list.length + 1}`;",
+      "_was": {
+        "why": "total adds the quantities with a loop instead of a reduce. Same order, same additions, same answer.",
+        "from": "return list.reduce((sum, i) => sum + i.qty, 0);",
+        "to": "let sum = 0;\n  for (const i of list) sum += i.qty;\n  return sum;",
+        "_why_replaced": "a reduce written as a for-of loop, which is two algorithms computing one number rather than two forms of one expression"
+      }
     },
     {
       "id": "p-07",

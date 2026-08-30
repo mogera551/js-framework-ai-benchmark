@@ -35,9 +35,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T14:06:24.609Z",
-          "measured_over": "mtime",
-          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+          "measured_at_utc": "2026-08-30T00:07:36.752Z",
+          "measured_over": "digest",
+          "pairs_sha256": "be32dbc9c382a539f81a972c00d086b111cb22c50edc7f44db5003ef114b7450"
         },
         "vue": {
           "in_class_holds": true,
@@ -46,9 +46,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T14:08:01.182Z",
-          "measured_over": "mtime",
-          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+          "measured_at_utc": "2026-08-30T00:09:07.665Z",
+          "measured_over": "digest",
+          "pairs_sha256": "be32dbc9c382a539f81a972c00d086b111cb22c50edc7f44db5003ef114b7450"
         },
         "svelte": {
           "in_class_holds": true,
@@ -57,9 +57,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T14:10:26.026Z",
-          "measured_over": "mtime",
-          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+          "measured_at_utc": "2026-08-30T00:10:56.666Z",
+          "measured_over": "digest",
+          "pairs_sha256": "be32dbc9c382a539f81a972c00d086b111cb22c50edc7f44db5003ef114b7450"
         },
         "solid": {
           "in_class_holds": true,
@@ -68,9 +68,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T14:13:04.717Z",
-          "measured_over": "mtime",
-          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+          "measured_at_utc": "2026-08-30T00:13:20.251Z",
+          "measured_over": "digest",
+          "pairs_sha256": "be32dbc9c382a539f81a972c00d086b111cb22c50edc7f44db5003ef114b7450"
         },
         "angular": {
           "in_class_holds": true,
@@ -79,9 +79,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T14:15:01.739Z",
-          "measured_over": "mtime",
-          "_freshness_is_the_weaker_test": "measured before results carried a digest; checked by time instead, which a checkout can reset"
+          "measured_at_utc": "2026-08-30T00:14:58.067Z",
+          "measured_over": "digest",
+          "pairs_sha256": "be32dbc9c382a539f81a972c00d086b111cb22c50edc7f44db5003ef114b7450"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks.",

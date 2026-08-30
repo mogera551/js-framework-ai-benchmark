@@ -44,7 +44,8 @@
             "asking again after a failure loads, and the failure is no longer reported",
             "asking again replaces what is shown rather than adding to it"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "1f78f230cc22d18273e423339ccb88b326a8cecae5352b3629143d8a0e09716f"
         },
         "vue": {
           "in_class_holds": true,
@@ -62,7 +63,8 @@
             "asking again after a failure loads, and the failure is no longer reported",
             "asking again replaces what is shown rather than adding to it"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "1f78f230cc22d18273e423339ccb88b326a8cecae5352b3629143d8a0e09716f"
         },
         "svelte": {
           "in_class_holds": true,
@@ -80,7 +82,8 @@
             "asking again after a failure loads, and the failure is no longer reported",
             "asking again replaces what is shown rather than adding to it"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "1f78f230cc22d18273e423339ccb88b326a8cecae5352b3629143d8a0e09716f"
         },
         "solid": {
           "in_class_holds": true,
@@ -98,7 +101,8 @@
             "asking again after a failure loads, and the failure is no longer reported",
             "asking again replaces what is shown rather than adding to it"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "1f78f230cc22d18273e423339ccb88b326a8cecae5352b3629143d8a0e09716f"
         },
         "angular": {
           "in_class_holds": true,
@@ -116,7 +120,8 @@
             "asking again after a failure loads, and the failure is no longer reported",
             "asking again replaces what is shown rather than adding to it"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "1f78f230cc22d18273e423339ccb88b326a8cecae5352b3629143d8a0e09716f"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

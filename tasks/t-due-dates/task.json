@@ -40,7 +40,8 @@
             "the plan starts empty, and what is added is on it",
             "taking something off the plan leaves the rest"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "d1e06bdef602d933acf42087a67bcbca1deeef740dcddd0a27c904ff3e6d359a"
         },
         "vue": {
           "in_class_holds": true,
@@ -55,7 +56,8 @@
             "the plan starts empty, and what is added is on it",
             "taking something off the plan leaves the rest"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "d1e06bdef602d933acf42087a67bcbca1deeef740dcddd0a27c904ff3e6d359a"
         },
         "svelte": {
           "in_class_holds": true,
@@ -70,7 +72,8 @@
             "the plan starts empty, and what is added is on it",
             "taking something off the plan leaves the rest"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "d1e06bdef602d933acf42087a67bcbca1deeef740dcddd0a27c904ff3e6d359a"
         },
         "solid": {
           "in_class_holds": true,
@@ -85,7 +88,8 @@
             "the plan starts empty, and what is added is on it",
             "taking something off the plan leaves the rest"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "d1e06bdef602d933acf42087a67bcbca1deeef740dcddd0a27c904ff3e6d359a"
         },
         "angular": {
           "in_class_holds": true,
@@ -100,7 +104,8 @@
             "the plan starts empty, and what is added is on it",
             "taking something off the plan leaves the rest"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "d1e06bdef602d933acf42087a67bcbca1deeef740dcddd0a27c904ff3e6d359a"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks.",

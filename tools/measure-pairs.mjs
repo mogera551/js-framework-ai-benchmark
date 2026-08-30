@@ -38,6 +38,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { digestOfPairs } from './pair-digest.mjs';
 
 const args = process.argv.slice(2);
 const specPath = args.find((a) => !a.startsWith('--'));
@@ -193,24 +194,6 @@ const work = mkdtempSync(join(workRoot, `aoi-pairs-${spec.framework}-`));
 const proj = join(work, spec.project_dir || 'app');
 const REPORT = '__core__/report.json';
 
-// WHAT THE RESULT SAYS IT MEASURED. A result file and the pairs it came from
-// are two files that drift apart silently: edit a pair, and yesterday's result
-// still sits in tools/pair-results/ looking exactly like today's. It happened
-// here — t-basket's ne-05 was repaired and the solid and angular results from
-// before the repair stayed on disk, indistinguishable from fresh ones, ready to
-// be recorded as evidence for a pair set that no longer existed.
-//
-// So the result carries a digest of the two authored pair files. Nothing has to
-// remember to compare them: tools/record-pair-measurement.mjs refuses a result
-// whose digest is not the digest of the pairs on disk now.
-function digestOfPairs(dir) {
-  const parts = [];
-  for (const rel of ['in-class.json', 'inequivalent.json']) {
-    const path = join(dir, 'pairs', rel);
-    parts.push(rel + ':' + (existsSync(path) ? readFileSync(path, 'utf8') : ''));
-  }
-  return createHash('sha256').update(parts.join(String.fromCharCode(10))).digest('hex');
-}
 
 const result = {
   framework: spec.framework,

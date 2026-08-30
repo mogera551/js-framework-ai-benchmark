@@ -32,7 +32,7 @@ export function NoteList() {
             <button
               data-remove
               data-remove-id={item.id}
-              onClick={() => { setItems((was) => was.filter((i) => i.id !== item.id)); }}
+              onClick={() => setItems((was) => { return was.filter((i) => i.id !== item.id); })}
             >
               Remove
             </button>

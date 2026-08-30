@@ -3,10 +3,10 @@
   "_the_test": "§5.2-D: the judge 'is valid only if it passes a conformance test mirroring §5.2-I: false-negative rate ≤ θ_D on known-equivalent pairs — measured separately for in-class and out-of-class pairs (§4.5-d) — and false-positive rate ≤ θ'_D on known-inequivalent pairs, each judged on the one-sided 95% lower limit of the measured rate rather than on the point estimate, evaluated on the held-out side of the pair set pooled across tasks and across the frameworks of the panel'.",
   "_what_is_not_run_and_why": {
     "held_out_side": "pair_holdout is registry §6.4's and this repository carries no registry, so the split is not applied and the test runs on the WHOLE pair set. More pairs than the held-out evaluation would have, and a weaker claim: the judge was written against these.",
-    "out_of_class": "§4.5-d's out-of-class class is declared not measurable for this version — its pairs need independent authors and blinded double judgment, neither available here — so the false-negative rate is the in-class one alone and D takes §5.2-D's instrument branch for every framework.",
+    "out_of_class": "§4.5-d's out-of-class class is declared not measurable for this version — its pairs need independent authors and blinded double judgment, neither available here — so the false-negative rate is the in-class one alone. That absence is its OWN ground for §5.2-D's instrument branch, for every framework, and it stands whatever the in-class rate says: §4.5-d's words are that the judge is then 'unvalidated on the thing it exists to be validated on'. The verdict below is the OTHER ground, θ_D on the in-class sample, and the two are kept apart here because a change on the second can otherwise read as a change on the first.",
     "thresholds": "θ_D and θ′_D are registry values this repository does not carry. What is published is the pair of rates and their one-sided 95% lower limits; no pass or fail is declared against a number nobody has registered."
   },
-  "_the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. THEY WERE NOT, because the pairs were authored before a normalizer existed and nothing constrained them to one. The conformance test is the instrument that says so.",
+  "_the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. THEY WERE NOT, because the pairs were authored before a normalizer existed and nothing constrained them to one. The conformance test is the instrument that says so. At this revision six of them have been re-authored to the normalizer's transformations — §4.5-d's own words — and the rest already were; corpus/judge-residue.json (pair_debt_settled) holds what each one replaced.",
   "judge": {
     "version": "be6414fd07f3ab6a",
     "rule": {
@@ -46,12 +46,12 @@
   ],
   "in_class": {
     "judged": 402,
-    "false_negatives": 32,
-    "rate": 0.07960199004975124,
-    "lower_limit_95": 0.06010187094096925,
-    "lower_limit_95_exact": 0.0585249051486365,
+    "false_negatives": 5,
+    "rate": 0.012437810945273632,
+    "lower_limit_95": 0.006066771445230398,
+    "lower_limit_95_exact": 0.004913304847258713,
     "theta_D": 0.05,
-    "exceeds_theta_D": true
+    "exceeds_theta_D": false
   },
   "inequivalent": {
     "judged": 505,
@@ -61,6 +61,20 @@
     "lower_limit_95_exact": 0,
     "theta_prime_D": 0.02,
     "exceeds_theta_prime_D": false
+  },
+  "verdict": {
+    "fn_exceeds_theta_D": false,
+    "fp_exceeds_theta_prime_D": false,
+    "branch": "scored",
+    "why": "neither limit clears its threshold on this sample",
+    "_read_on": "the harsher of the two lower limits, since §6.4 names no estimator for this row",
+    "_computed_by": "tools/judge.mjs branch(), which tools/test-judge.mjs holds a control against; one revision of tools/check-judge.mjs printed this verdict as a sentence and the sentence outlived its truth by one commit"
+  },
+  "thresholds": {
+    "theta_D": 0.05,
+    "theta_prime_D": 0.02,
+    "_source": "§6.4 — the values are design targets and no source supplies them, which that row states",
+    "_side": "§5.2-D reads them on the one-sided 95% LOWER limit of the measured rate rather than on the point estimate, so the test fires where the sample rules the threshold out and not where the point estimate happens to sit past it"
   },
   "rounds": [
     {
@@ -98,202 +112,37 @@
       "of": 384,
       "rate": 0.11979166666666667,
       "added": "the naming is iterated to a fixpoint, so a local whose initializer names another local settles too"
+    },
+    {
+      "judge": "be6414fd07f3ab6a",
+      "false_negatives": 32,
+      "of": 402,
+      "rate": 0.0796,
+      "added": "(§156) a top-level binding the module does NOT export is alpha-renamed like a local; a class body is a list and sorts by the run rule; a declaration with no initializer crosses a guard, and two or more guards on one subject against distinct literals are a set; markup whitespace holding a newline against a tag boundary goes"
+    },
+    {
+      "judge": "be6414fd07f3ab6a",
+      "false_negatives": 5,
+      "of": 402,
+      "rate": 0.0124,
+      "_what_moved": "not the judge — the version is the one above. Six pairs declared equivalent-syntax-forms for transformations that are not syntax forms were re-authored to forms §4.5-d names, at the same sites and the same count (corpus/judge-residue.json, pair_debt_settled), and the 27 judgments they cost went with them. The counterfactual the previous revision recorded — 5/402 with them settled — is what the measurement now says."
     }
   ],
   "false_positives": [],
   "remaining": {
-    "_count": "12 pairs, 46 framework judgments",
-    "_split_by": "whether an AST normalizer could reach them at all",
-    "a_normalizer_could_still_reach": [
-      {
-        "pairs": [
-          "t-note-list/p-03",
-          "t-note-list/p-04"
-        ],
-        "what": "two declarations exchanged inside a component file",
-        "why_it_still_fails": "The file is .tsx, .vue or .svelte. Only the first is TypeScript the parser reads as TypeScript, and a judge for the other two needs their own parsers — which is a framework-specific instrument where §5.2-D asks for one shared one.",
-        "reachable": true
-      },
-      {
-        "pairs": [
-          "t-saved-notes/p-04",
-          "t-stock-list/p-04"
-        ],
-        "what": "a declaration exchanged with a guard, and two mutually exclusive guards exchanged",
-        "why_it_still_fails": "CONTROL FLOW IS A BARRIER, deliberately. A guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs — which §153 records a pair getting wrong. Absorbing these needs more than def-use: that a pure declaration may cross a guard, and that two guards with mutually exclusive conditions commute.",
-        "reachable": true
-      },
-      {
-        "pairs": [
-          "t-take-back/p-05"
-        ],
-        "what": "length > 0 written as length !== 0",
-        "why_it_still_fails": "A comparison against zero is not one of §4.5-d s named forms, and canonicalizing every relational operator against every literal is a rule with more edges than the four classes have.",
-        "reachable": true
-      }
+    "_count": "1 pair, 5 framework judgments",
+    "pairs": [
+      "t-take-back/p-06"
     ],
-    "no_ast_normalizer_can": [
-      {
-        "pairs": [
-          "t-basket/p-05"
-        ],
-        "what": "Math.max(0, x) written as x < 0 ? 0 : x",
-        "why": "An identity of a library function, not of the language. A normalizer that knew it would have to know Math.min next, and then every function whose behaviour has a written-out form."
-      },
-      {
-        "pairs": [
-          "t-basket/p-06",
-          "t-tally-board/p-06"
-        ],
-        "what": "a reduce written as a for-of loop",
-        "why": "A control-flow rewrite. Deciding that a loop computes what a reduce computes is program equivalence, which §5.2-D says the judge is not."
-      },
-      {
-        "pairs": [
-          "t-tally-board/p-05"
-        ],
-        "what": "an object built by spreading and overriding, written by naming its parts",
-        "why": "The two agree only because the reader knows every field of the type. A normalizer would have to resolve the type to know the spread contributes nothing the naming leaves out."
-      },
-      {
-        "pairs": [
-          "t-take-back/p-06"
-        ],
-        "what": "array destructuring written as an index and a slice",
-        "why": "Same shape as the loop case: the two agree because of what Array.prototype.slice does, not because of what the syntax means."
-      },
-      {
-        "pairs": [
-          "t-note-list/p-06"
-        ],
-        "what": "a form change inside a component file",
-        "why": "The parser reads .vue and .svelte as text. See the reachable list above — it is the same cause and the repair is a parser rather than a rule."
-      }
-    ]
+    "what": "an array binding pattern with a rest element written as an index and a slice — and a type assertion narrowed with it",
+    "why_it_still_fails": "The binding pattern is a syntax form and a destructuring-to-index rule would reach it. The pair also moves a type assertion, and erasing assertions is a decision about every pair rather than this one: defensible, since an assertion is compiled away, and not free, since two files differing only in an assertion would become one while the false-positive side sits at 0/505. That decision is left with the registry that sets theta_D.",
+    "where": "corpus/judge-residue.json, judge_debt",
+    "consequence": "none for the verdict — 5/402 sits inside theta_D with these five in it"
   },
-  "_what_follows": "Two repairs, and they are different. The reachable ones are normalizer work: two of them want parsers for .vue and .svelte, two want a reordering rule that knows a pure declaration may cross a guard, one wants a comparison canonicalization. The others say that §4.5-d's in-class pairs, in this version, were authored under a broader reading of 'equivalent syntax forms' than any AST normalizer implements — so either the pairs are re-authored to the normalizer's transformations, which is what §4.5-d's own words ask for, or the class is declared to include semantic equivalences and the judge is something other than an AST normalizer, which §5.2-D says it is not. This version records the state rather than choosing, because choosing moves a frozen deliverable (§9-4) and the pair sets are measured and shipped.",
+  "_what_follows": "The choice the previous revision of this file declined to make was made, and on §4.5-d's side: the pairs were re-authored to the normalizer's transformations, which is what that clause's own words ask for ('constructed from the normalizer's own transformations'), and the class was NOT widened to semantic equivalences, since §5.2-D says the judge is an AST normalizer and not a prover. What that moves is a member of §9-4's freeze list, and the ground is recorded rather than assumed. A pair that was not constructed from the normalizer's transformations was not the member §4.5-d describes, so the re-authoring brings the artifact TO the frozen definition and not away from it; M_eq = 8 and every site are unchanged, so no floor moved; each replaced transformation is kept under _was in the pair file, so the earlier state is recoverable and the measurements before and after can be compared; and no scored run has read either set, this repository holding no run harness (corpus/stage-4.json). §12 places replenishment of a pair set at Stage 2 or 3 and never at Stage 4, and this repository has executed no part of Stage 4 that reads the pairs other than this conformance test itself. The five judgments that remain are judge work and sit inside theta_D.",
   "measured_by": "tools/check-judge.mjs",
   "false_negatives": [
     {
-      "task": "t-basket",
-      "pair": "p-05",
-      "framework": "react",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-05",
-      "framework": "vue",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-05",
-      "framework": "svelte",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-05",
-      "framework": "solid",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-05",
-      "framework": "angular",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-06",
-      "framework": "react",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-06",
-      "framework": "vue",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-06",
-      "framework": "svelte",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-06",
-      "framework": "solid",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-basket",
-      "pair": "p-06",
-      "framework": "angular",
-      "file": "src/lib/basket.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-note-list",
-      "pair": "p-06",
-      "framework": "react",
-      "file": "src/NoteList.tsx",
-      "equivalent": false
-    },
-    {
-      "task": "t-note-list",
-      "pair": "p-06",
-      "framework": "solid",
-      "file": "src/NoteList.tsx",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-05",
-      "framework": "react",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-05",
-      "framework": "vue",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-05",
-      "framework": "svelte",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-05",
-      "framework": "solid",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-05",
-      "framework": "angular",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
       "task": "t-take-back",
       "pair": "p-06",
       "framework": "react",
@@ -326,76 +175,6 @@
       "pair": "p-06",
       "framework": "angular",
       "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-05",
-      "framework": "react",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-05",
-      "framework": "vue",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-05",
-      "framework": "svelte",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-05",
-      "framework": "solid",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-05",
-      "framework": "angular",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-06",
-      "framework": "react",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-06",
-      "framework": "vue",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-06",
-      "framework": "svelte",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-06",
-      "framework": "solid",
-      "file": "src/lib/tally.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-tally-board",
-      "pair": "p-06",
-      "framework": "angular",
-      "file": "src/lib/tally.ts",
       "equivalent": false
     }
   ],

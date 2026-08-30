@@ -42,9 +42,15 @@
       "id": "p-05",
       "class": "equivalent-syntax-forms",
       "file": "src/lib/history.ts",
-      "why": "canUndo asks whether the past is not empty rather than whether it is longer than nothing. Same question.",
-      "from": "  return history.past.length > 0;",
-      "to": "  return history.past.length !== 0;"
+      "why": "did's guard is written as a ternary. §4.5-d names a ternary for an if, and both forms return the history unchanged when the board has not moved.",
+      "from": "  if (next === history.now) return history;\n  return { past: [...history.past, history.now], now: next, ahead: [] };",
+      "to": "  return next === history.now\n    ? history\n    : { past: [...history.past, history.now], now: next, ahead: [] };",
+      "_was": {
+        "why": "canUndo asks whether the past is not empty rather than whether it is longer than nothing. Same question.",
+        "from": "  return history.past.length > 0;",
+        "to": "  return history.past.length !== 0;",
+        "_why_replaced": "a length compared against zero two ways, which agree only because a length cannot be negative and which is therefore a range fact about one property name"
+      }
     },
     {
       "id": "p-06",

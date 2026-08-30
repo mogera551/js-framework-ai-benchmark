@@ -227,20 +227,20 @@
     {
       "id": "p-06",
       "class": "equivalent-syntax-forms",
-      "why": "the same form change at the removal handler, which is a second site rather than a second kind",
+      "why": "the same form change as p-05 at the removal handler, which is a second site rather than a second kind: the callback that computes the next list is written with a block holding one return.",
       "edits": {
         "react": [
           {
             "file": "src/NoteList.tsx",
             "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
-            "to": "onClick={() => { setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+            "to": "onClick={() => setItems((was) => { return was.filter((i) => i.id !== item.id); })}"
           }
         ],
         "solid": [
           {
             "file": "src/NoteList.tsx",
             "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
-            "to": "onClick={() => { setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+            "to": "onClick={() => setItems((was) => { return was.filter((i) => i.id !== item.id); })}"
           }
         ],
         "vue": [
@@ -264,6 +264,23 @@
             "to": "this.items.update((was) => { return was.filter((i) => i.id !== id); });"
           }
         ]
+      },
+      "_was": {
+        "react": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => { setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+          }
+        ],
+        "solid": [
+          {
+            "file": "src/NoteList.tsx",
+            "from": "onClick={() => setItems((was) => was.filter((i) => i.id !== item.id))}",
+            "to": "onClick={() => { setItems((was) => was.filter((i) => i.id !== item.id)); }}"
+          }
+        ],
+        "_why_replaced": "the outer arrow became a block holding an expression STATEMENT, so the first form returns what setItems returns and the second returns undefined — invisible only because the value goes to an event handler that ignores it"
       }
     },
     {

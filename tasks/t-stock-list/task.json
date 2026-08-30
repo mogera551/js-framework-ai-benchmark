@@ -44,7 +44,8 @@
             "a row can be marked out of stock and back, and taking one off leaves the rest",
             "the filter shows only what it names, and the list is whole again when it is cleared"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "97662675c14cedaae5e95cb5259d51bada47f706321e0783036d94a364a235c5"
         },
         "vue": {
           "in_class_holds": true,
@@ -62,7 +63,8 @@
             "a row can be marked out of stock and back, and taking one off leaves the rest",
             "the filter shows only what it names, and the list is whole again when it is cleared"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "97662675c14cedaae5e95cb5259d51bada47f706321e0783036d94a364a235c5"
         },
         "svelte": {
           "in_class_holds": true,
@@ -80,7 +82,8 @@
             "a row can be marked out of stock and back, and taking one off leaves the rest",
             "the filter shows only what it names, and the list is whole again when it is cleared"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "97662675c14cedaae5e95cb5259d51bada47f706321e0783036d94a364a235c5"
         },
         "solid": {
           "in_class_holds": true,
@@ -98,7 +101,8 @@
             "a row can be marked out of stock and back, and taking one off leaves the rest",
             "the filter shows only what it names, and the list is whole again when it is cleared"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "97662675c14cedaae5e95cb5259d51bada47f706321e0783036d94a364a235c5"
         },
         "angular": {
           "in_class_holds": true,
@@ -116,7 +120,8 @@
             "a row can be marked out of stock and back, and taking one off leaves the rest",
             "the filter shows only what it names, and the list is whole again when it is cleared"
           ],
-          "measured_over": "digest"
+          "measured_over": "digest",
+          "pairs_sha256": "97662675c14cedaae5e95cb5259d51bada47f706321e0783036d94a364a235c5"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

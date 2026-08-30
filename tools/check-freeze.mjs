@@ -191,12 +191,20 @@ function judge() {
   // and a judge whose conformance test clears its threshold is frozen in a
   // demoted state — which a reader of the freeze list has to be told, because
   // §5.2-D's instrument branch follows from it.
+  //
+  // AND SO DOES THE OTHER GROUND. §4.5-d's out-of-class class is not measurable
+  // here, and on that ground alone D is on the instrument branch for every
+  // framework whatever the in-class rate says. A row that printed only the
+  // theta_D verdict read, once the pair set was repaired, as a validated judge —
+  // which is the sentence the rate change was allowed to write on its own.
   const over = ic.exceeds_theta_D ?? (ic.lower_limit_95 !== undefined && ic.lower_limit_95 > 0.05);
   const branch = over ? 'instrument branch' : 'scored branch';
   const verb = over ? 'CLEARS' : 'does not clear';
   return ['held',
     `tools/judge.mjs at ${c.judge?.version ?? '?'} — FN ${ic.false_negatives}/${ic.judged} = ${pct(ic.rate)}, FP ${ne.false_positives}/${ne.judged}. `
-    + `The FN lower limit ${verb} theta_D = 0.05, so D takes §5.2-D's ${branch}; corpus/judge-residue.json splits the residue by owner.`];
+    + `The FN lower limit ${verb} theta_D = 0.05, so on that ground D takes §5.2-D's ${branch}; `
+    + 'on the other ground — the out-of-class class declared not measurable for the version — D stays on the instrument branch for every framework whatever the rate says; '
+    + 'corpus/judge-residue.json splits the residue by owner.'];
 }
 
 // §9-4's members, in the order the clause names them. `state` is one of:

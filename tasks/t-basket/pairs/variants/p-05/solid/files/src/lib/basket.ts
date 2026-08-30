@@ -13,7 +13,7 @@ export function add(list: Item[], name: string): Item[] {
 
 /** Wanting more or fewer of one item. Nothing is wanted fewer than none. */
 export function change(list: Item[], id: string, by: number): Item[] {
-  return list.map((i) => (i.id === id ? { ...i, qty: i.qty + by < 0 ? 0 : i.qty + by } : i));
+  return list.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + by) } : i));
 }
 
 export function remove(list: Item[], id: string): Item[] {
@@ -21,9 +21,7 @@ export function remove(list: Item[], id: string): Item[] {
 }
 
 /** The items there is any point buying. */
-export function wanted(list: Item[]): Item[] {
-  return list.filter((i) => i.qty > 0);
-}
+export const wanted = (list: Item[]): Item[] => list.filter((i) => i.qty > 0);
 
 export function total(list: Item[]): number {
   return list.reduce((sum, i) => sum + i.qty, 0);

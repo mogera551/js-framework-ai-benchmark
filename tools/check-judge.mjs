@@ -21,8 +21,11 @@
 //   declared not measurable in this version — its pairs need independent
 //   authors and blinded double judgment, neither available here — so the
 //   false-negative rate is measured on the in-class side alone and the axis
-//   takes §5.2-D's instrument branch. That is the state corpus-independent, and
-//   the version already registers it in every pool task's manifest.
+//   takes §5.2-D's instrument branch ON THAT GROUND, whatever the in-class rate
+//   says. That is the state corpus-independent, and the version already
+//   registers it in every pool task's manifest. The verdict against theta_D
+//   below is the OTHER ground, and the two are printed apart because a change
+//   on the second reads as a change on the first when they share a sentence.
 //
 //   THE ONE-SIDED 95% LOWER LIMIT, NOT THE POINT ESTIMATE. §5.2-D gives the
 //   ground: "a rate sitting at a threshold is past it about half the time
@@ -40,7 +43,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { judge, VERSION, RULE } from './judge.mjs';
+import { judge, VERSION, RULE, THRESHOLDS, branch } from './judge.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -185,7 +188,30 @@ console.log(`${LF}known-equivalent (in-class) pairs judged: ${inClass.length}`);
 console.log(`  false negatives: ${falseNegatives.length}  rate ${(fnRate * 100).toFixed(2)}%  one-sided 95% lower limit ${(fnLower * 100).toFixed(2)}% (Wilson) / ${(fnExact * 100).toFixed(2)}% (Clopper-Pearson)`);
 console.log(`known-inequivalent pairs judged: ${neq.length}`);
 console.log(`  false positives: ${falsePositives.length}  rate ${(fpRate * 100).toFixed(2)}%  one-sided 95% lower limit ${(fpLower * 100).toFixed(2)}% (Wilson) / ${(fpExact * 100).toFixed(2)}% (Clopper-Pearson)`);
-console.log(`${LF}theta_D = 0.05 and theta'_D = 0.02 (§6.4). The false-negative limit CLEARS theta_D on both estimators, which is the state §5.2-D demotes D for; the false-positive limit is at zero and clears nothing.`);
+// THE VERDICT IS COMPUTED, AND THE FIRST VERSION OF THIS WAS A LITERAL.
+//
+// It read "The false-negative limit CLEARS theta_D on both estimators" as a
+// sentence, which was true on the day it was written and stopped being true the
+// moment the pair set was repaired: the rate went 32/402 to 5/402 and the line
+// went on saying the judge was demoted. That is the same defect
+// tools/check-freeze.mjs carried in seven rows, written by the same hand in the
+// same session and one commit later — which is the argument for the rule and not
+// against it: a literal that is right when written is invisible until it is not.
+//
+// The rule lives in tools/judge.mjs now, where tools/test-judge.mjs can point a
+// control at it. This file had no self-test of its own, which is why nothing
+// caught the sentence.
+//
+// BOTH ESTIMATORS ARE READ AND THE HARSHER ONE DECIDES. §6.4's θ_D row registers
+// the side and the level and names no estimator where three sibling rows name
+// Clopper-Pearson, so a version that reads only one of them is choosing for the
+// registry; taking the branch on either limit clearing is the reading that does
+// not depend on the choice.
+const fnV = branch(Math.max(fnLower, fnExact), Math.max(fpLower, fpExact));
+console.log(`${LF}theta_D = ${THRESHOLDS.theta_D} and theta'_D = ${THRESHOLDS.theta_prime_D} (§6.4).`);
+console.log(`  false-negative limit ${fnV.fn_exceeds_theta_D ? 'CLEARS' : 'is inside'} theta_D`);
+console.log(`  false-positive limit ${fnV.fp_exceeds_theta_prime_D ? 'CLEARS' : 'is inside'} theta'_D`);
+console.log(`  D takes §5.2-D's ${fnV.branch === 'instrument' ? 'INSTRUMENT' : 'scored'} branch on this sample — ${fnV.why}.`);
 
 if (falseNegatives.length) {
   console.log(`${LF}the known-equivalent pairs it called different:`);
@@ -212,7 +238,9 @@ console.log('  This repository carries no registry, so the split is not applied 
 console.log('  set: more pairs than the held-out evaluation would have, and a weaker claim, because the judge');
 console.log('  was written against these. A version with a registry runs it again on the half it did not see.');
 console.log('  §4.5-d s out-of-class class is declared not measurable here, so the false-negative rate is the');
-console.log('  in-class one alone and D takes §5.2-D s instrument branch for every framework.');
+console.log('  in-class one alone — and that absence is its own ground for §5.2-D s instrument branch, for every');
+console.log('  framework, whatever the verdict above says about theta_D. The verdict above is the other ground:');
+console.log('  what the normalizer does on the transformations it claims, not on the ones it does not.');
 console.log('  θ_D and θ′_D are registry values this repository does not carry, so no pass or fail is declared');
 console.log('  against them: what is published is the pair of rates and their lower limits.');
 
@@ -222,6 +250,7 @@ if (args.includes('--json')) {
     tasks, frameworks: FRAMEWORKS,
     in_class: { judged: inClass.length, false_negatives: falseNegatives.length, rate: fnRate, lower_limit_95: fnLower, lower_limit_95_exact: fnExact, theta_D: 0.05, exceeds_theta_D: fnExact > 0.05 },
     inequivalent: { judged: neq.length, false_positives: falsePositives.length, rate: fpRate, lower_limit_95: fpLower, lower_limit_95_exact: fpExact, theta_prime_D: 0.02, exceeds_theta_prime_D: fpExact > 0.02 },
+    verdict: branch(Math.max(fnLower, fnExact), Math.max(fpLower, fpExact)),
     false_negatives: falseNegatives,
     false_positives: falsePositives,
   }, null, 2) + LF);

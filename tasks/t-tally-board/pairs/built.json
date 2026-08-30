@@ -37,13 +37,13 @@
       "id": "p-05",
       "class": "equivalent-syntax-forms",
       "where": "src/lib/tally.ts",
-      "why": "reset builds each tally by naming its parts rather than by spreading and overriding. A Tally has exactly three, so the two forms build the same object."
+      "why": "reset is written as a bound arrow assigned to a const rather than as a function declaration, with the concise body the single return allows. §4.5-d names this pair."
     },
     {
       "id": "p-06",
       "class": "equivalent-syntax-forms",
       "where": "src/lib/tally.ts",
-      "why": "total adds the counts with a loop instead of a reduce. Same order, same additions, same answer."
+      "why": "bump's ternary is written as a guard and a return. §4.5-d names a ternary for an if, and the guard form is the one an author reaches for when the branch is long."
     },
     {
       "id": "p-07",

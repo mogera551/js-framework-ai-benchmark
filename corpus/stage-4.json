@@ -15,8 +15,9 @@
         {
           "check": "D judge conformance (§5.2-D)",
           "instrument": "tools/judge.mjs, tools/check-judge.mjs",
-          "result": "false negatives 32/402 = 7.96%, one-sided 95% lower limit 6.01% (Wilson) / 5.85% (Clopper-Pearson); false positives 0/505.",
-          "verdict": "theta_D = 0.05 is CLEARED by the lower limit on both estimators, so D takes §5.2-D s instrument branch. corpus/judge-residue.json records that 27 of the 32 are pair debt and that settling them would put the judge at 5/402, bound 0.61%, well inside theta_D."
+          "result": "false negatives 5/402 = 1.24%, one-sided 95% lower limit 0.61% (Wilson) / 0.49% (Clopper-Pearson); false positives 0/505. At the previous revision: 32/402 = 7.96%, limit 6.01% / 5.85%, on the same judge version — what moved was the pair set.",
+          "verdict": "theta_D = 0.05 is NOT cleared by the lower limit on either estimator, so on this ground D takes §5.2-D's scored branch. The previous revision sat at 32/402 and recorded that 27 of the 32 were pair debt — transformations declared equivalent-syntax-forms that were not syntax forms — and that settling them would put the judge at 5/402, bound 0.61%. corpus/judge-residue.json records the settlement, and the measurement now says what the counterfactual said, which is the check on that prediction.",
+          "the_qualification_that_matters": "Two grounds demote D and this check reads one of them. The other — §4.5-d's out-of-class class being declared not measurable for the version, so that the judge is unvalidated outside the normalizer's claimed classes — stands untouched, and on it D remains on the instrument branch for every framework. The in-class result is a statement about the normalizer on the transformations it claims; it is not a statement about the transformations it does not."
         },
         {
           "check": "R stage-attribution acceptance, §5.2-R's criterion (i)",
@@ -48,7 +49,7 @@
   "summary": {
     "executed": 2,
     "not_reachable": 3,
-    "of_the_executed": "both fail their registered thresholds, and both failures are informative rather than blank: the judge s is driven by 27 pair-debt cases and the attributor s by confounder shares nothing registers.",
+    "of_the_executed": "one now sits inside its registered threshold and one fails it, and both states are informative rather than blank: the judge's 32/402 was driven by 27 pair-debt cases, which were settled and took the rate to 5/402 with no change to the judge; the attributor's shortfall is driven by confounder shares nothing registers.",
     "what_a_version_with_a_harness_gains": "parts (a) and (b) entire, plus the classifier conformance test if a classifier is built; kappa_R needs a second judge rather than a harness."
   }
 }

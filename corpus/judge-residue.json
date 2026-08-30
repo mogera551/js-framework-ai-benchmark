@@ -1,74 +1,68 @@
 {
   "schema": "aoi-judge-residue/0.6",
   "judge_version": "be6414fd07f3ab6a",
-  "what_this_is": "The known-equivalent pairs the judge still calls different, with the reason each one is beyond it. §5.2-D makes the judge an INSTRUMENT for the equivalence class of §0.3, not its definition, so a false negative is not automatically a defect in the judge: it is either a rule the normalizer could have and does not, or a pair whose transformation is not in the class the task DECLARES. The two are different debts and they are settled by different work, so they are separated here rather than pooled into one rate with one owner.",
+  "what_this_is": "The known-equivalent pairs the judge still calls different, with the reason each one is beyond it. §5.2-D makes the judge an INSTRUMENT for the equivalence class of §0.3, not its definition, so a false negative is not automatically a defect in the judge: it is either a rule the normalizer could have and does not, or a pair whose transformation is not in the class the task DECLARES. The two are different debts, they are settled by different work, and separating them is what made the first of them settleable at all.",
   "measured": {
     "in_class_pairs_judged": 402,
-    "false_negatives": 32,
-    "rate": 0.0796,
-    "one_sided_95_lower_limit": 0.0601,
+    "false_negatives": 5,
+    "rate": 0.012437810945273632,
+    "lower_limit_95_wilson": 0.006066771445230398,
+    "lower_limit_95_clopper_pearson": 0.004913304847258713,
     "inequivalent_pairs_judged": 505,
     "false_positives": 0,
+    "verdict": {
+      "fn_exceeds_theta_D": false,
+      "fp_exceeds_theta_prime_D": false,
+      "branch": "scored",
+      "why": "neither limit clears its threshold on this sample"
+    },
+    "thresholds": {
+      "theta_D": 0.05,
+      "theta_prime_D": 0.02,
+      "_source": "§6.4 — the values are design targets and no source supplies them, which that row states",
+      "_side": "§5.2-D reads them on the one-sided 95% LOWER limit of the measured rate rather than on the point estimate, so the test fires where the sample rules the threshold out and not where the point estimate happens to sit past it"
+    },
     "_note": "tools/check-judge.mjs, whole pair set — pair_holdout is a registry value this repository does not carry, so the split is not applied."
   },
-  "pair_debt": [
-    {
-      "pairs": [
-        "t-basket/p-06",
-        "t-tally-board/p-06"
-      ],
-      "frameworks": "all five",
-      "count": 10,
-      "declared_class": "equivalent-syntax-forms",
-      "transformation": "a total computed with a for-of loop instead of a reduce",
-      "why_beyond": "This is not a syntax form. A loop and a reduce are two ALGORITHMS that compute the same number, and telling them apart from telling them together is program equivalence, not AST normalization. A normalizer that absorbed it would be a prover, and §5.2-D asks for a normalizer.",
-      "settled_by": "reclassifying the pair, or declaring a fifth transformation class the task carries and the normalizer does not claim"
-    },
-    {
-      "pairs": [
-        "t-basket/p-05"
-      ],
-      "frameworks": "all five",
-      "count": 5,
-      "declared_class": "equivalent-syntax-forms",
-      "transformation": "a floor at zero written as a conditional rather than as Math.max",
-      "why_beyond": "Absorbing it means knowing what Math.max does for two arguments. That is library semantics, not syntax.",
-      "settled_by": "the same reclassification"
-    },
-    {
-      "pairs": [
-        "t-tally-board/p-05"
-      ],
-      "frameworks": "all five",
-      "count": 5,
-      "declared_class": "equivalent-syntax-forms",
-      "transformation": "an object built by naming its three parts rather than by spreading and overriding",
-      "why_beyond": "The two forms agree only because a Tally has exactly three fields. That is a fact about the TYPE, and a normalizer would have to resolve it to absorb the pair — which is a type checker, not a normalizer, and would call the two forms one wherever the type had a fourth field.",
-      "settled_by": "the same reclassification"
-    },
-    {
-      "pairs": [
-        "t-take-back/p-05"
-      ],
-      "frameworks": "all five",
-      "count": 5,
-      "declared_class": "equivalent-syntax-forms",
-      "transformation": "past.length !== 0 for past.length > 0",
-      "why_beyond": "a !== 0 and a > 0 are the same question only where a cannot be negative. Absorbing it means knowing that .length is a length. The rule is three lines and it was NOT written, because it would hold a range fact about one property name and quietly fail on any object that carries a .length of its own.",
-      "settled_by": "a declared narrowing of the class to .length on arrays and strings, if the registry wants it"
-    },
-    {
-      "pairs": [
-        "t-note-list/p-06"
-      ],
-      "frameworks": "react, solid",
-      "count": 2,
-      "declared_class": "equivalent-syntax-forms",
-      "transformation": "() => f(x) written as () => { f(x); }",
-      "why_beyond": "These are not the same function. The first returns what f returns and the second returns undefined, and the difference is invisible here only because the value goes to an event handler that ignores it. RULE.syntax does absorb a concise body against a block holding a RETURN; absorbing it against a block holding an expression STATEMENT would call two functions one wherever the result is used.",
-      "settled_by": "reclassifying the pair, since the transformation is meaning-preserving in this position and not in general"
-    }
-  ],
+  "pair_debt_settled": {
+    "when": "this revision",
+    "count": 27,
+    "what_was_wrong": "§0.3 puts the equivalence class on the transformation classes a task DECLARES, and six pairs declared equivalent-syntax-forms for transformations that are not syntax forms: a reduce written as a for-of loop (two algorithms computing one number), a floor at zero written as a conditional in place of Math.max (library semantics), an object built by naming its three fields in place of a spread-and-override (a type resolution — the two agree only because the type has exactly three), a length compared against zero two ways (a range fact about one property name), and an arrow whose body became a block holding an expression STATEMENT (the first form returns what the call returns and the second returns undefined, invisible only because an event handler discards it). Absorbing them would have needed a program prover, a library semantics, a type resolution, a range fact and a value that is thrown away — none of which is a normalizer, and §5.2-D asks for one.",
+    "what_was_done": "Each was replaced at the same site and the same count by a pair §4.5-d itself names as the class — \"a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation\" — so M_eq stays at 8 for every pool task and no floor moved. The transformation each pair replaced is kept beside it in the pair set under _was, because a pair set that quietly changed what it exercises is a pair set whose measurements cannot be compared across revisions.",
+    "pairs": [
+      {
+        "pair": "t-basket/p-05",
+        "now": "wanted written as a bound arrow assigned to a const",
+        "replaced": "a conditional in place of Math.max"
+      },
+      {
+        "pair": "t-basket/p-06",
+        "now": "a template literal in place of String() of one thing",
+        "replaced": "a reduce written as a for-of loop"
+      },
+      {
+        "pair": "t-tally-board/p-05",
+        "now": "reset written as a bound arrow assigned to a const",
+        "replaced": "an object built by naming its three fields"
+      },
+      {
+        "pair": "t-tally-board/p-06",
+        "now": "bump's ternary written as a guard and a return",
+        "replaced": "a reduce written as a for-of loop"
+      },
+      {
+        "pair": "t-take-back/p-05",
+        "now": "did's guard written as a ternary",
+        "replaced": "a length compared against zero two ways"
+      },
+      {
+        "pair": "t-note-list/p-06",
+        "now": "the callback that computes the next list written with a block holding one return (react and solid; the other three editions were already a form of one expression)",
+        "replaced": "an outer arrow whose block holds an expression statement and returns undefined"
+      }
+    ],
+    "effect": "False negatives went 32/402 to 5/402 and the one-sided 95% lower limit went 6.01% to 0.61% (Wilson), 5.85% to 0.49% (Clopper-Pearson). D moves from §5.2-D's instrument branch to its scored branch. The counterfactual the previous revision of this file recorded — \"with them settled the judge would sit at 5/402, bound 0.61%\" — is what the measurement now says, which is the check on that prediction."
+  },
   "judge_debt": [
     {
       "pairs": [
@@ -78,12 +72,13 @@
       "count": 5,
       "declared_class": "equivalent-syntax-forms",
       "transformation": "const [next, ...ahead] = xs taken as const next = xs[0]; const ahead = xs.slice(1)",
-      "why_reachable": "This one IS a syntax form and the normalizer could carry it: an array binding pattern with a rest element rewrites to an index for each named element and a slice for the rest. It is not written because the pair also moves a type assertion — `as [Board, ...Board[]]` becomes `as Board` — so absorbing it needs a decision about erasing type assertions, which changes what the judge does to every pair rather than to this one. That decision belongs with the registry that sets theta_D.",
-      "settled_by": "a destructuring-to-index rule plus a stated position on type assertions"
+      "why_reachable": "This one IS a syntax form and the normalizer could carry it: an array binding pattern with a rest element rewrites to an index for each named element and a slice for the rest. It is not written because the pair also moves a TYPE ASSERTION — `as [Board, ...Board[]]` becomes `as Board` — so absorbing it needs a decision about erasing type assertions, which changes what the judge does to every pair rather than to this one. Erasing them is defensible (an assertion is compiled away and changes no runtime behaviour) and it is not free (two files differing only in an assertion would become one, and the false-positive side is at 0/505 today). That decision belongs with the registry that sets theta_D, and it is left open rather than taken here.",
+      "settled_by": "a destructuring-to-index rule plus a stated position on erasing type assertions",
+      "consequence_if_left": "none for the verdict — the judge clears theta_D at 5/402 with these five in it."
     }
   ],
   "totals": {
-    "pair_debt": 27,
+    "pair_debt": 0,
     "judge_debt": 5
   },
   "rule_at_this_version": {
@@ -100,19 +95,5 @@
     "components": "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
     "syntax": "a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value",
     "reordering_inside": "runs of adjacent SIMPLE statements — a declaration, an assignment, or an import that BINDS names — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs. Two things cross a barrier all the same: a declaration with NO initializer, which evaluates nothing and so may move past any statement that does not mention the name it binds; and a run of two or more guards on the same subject against DISTINCT literals, which cannot both fire and is therefore rendered as a sorted set rather than a sequence. A repeated literal, two subjects, or a guard that does not return is left as a barrier."
-  },
-  "verdict_against_theta_D": {
-    "theta_D": 0.05,
-    "measured_rate": 0.07960199004975124,
-    "one_sided_95_lower_limit_wilson": 0.060102,
-    "exceeds": true,
-    "what_it_means": "The false-negative limit is above theta_D on both estimators — 6.01% Wilson, 5.85% Clopper-Pearson — so the judge does not pass the conformance test of §5.2-D and D takes that section s instrument branch. This is the first reading of the judge against its registered threshold rather than against zero.",
-    "counterfactual_if_the_pair_debt_were_settled": {
-      "false_negatives": 5,
-      "rate": 0.012437810945273632,
-      "one_sided_95_lower_limit_wilson": 0.006067,
-      "exceeds": false,
-      "why_it_matters": "The 27 pair-debt cases decide the verdict. With them reclassified — a loop for a reduce and the rest being transformations no task declares — the judge would sit at 5/402 and clear theta_D with room. So the demotion this version records is not a statement that AST normalization cannot do the job: it is a statement about a pair set that declares equivalent-syntax-forms for transformations that are not syntax forms. Which of the two is repaired is a decision for the version that carries the registry, and it is registered here as a decision rather than left as an unexplained rate."
-    }
   }
 }

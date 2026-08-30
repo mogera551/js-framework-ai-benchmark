@@ -13,7 +13,7 @@
 // through three rounds of rule-writing, which is exactly the state a rule that
 // erased a real difference would hide in.
 
-import { normalize, judge, VERSION, RULE } from './judge.mjs';
+import { normalize, judge, VERSION, RULE, THRESHOLDS, branch } from './judge.mjs';
 
 let failures = 0;
 let ran = 0;
@@ -290,6 +290,34 @@ await different(
   `function f(k: string, m: string, l: number[]) {\n  if (m === 'out') return [];\n  if (k === 'in') return l;\n  return l;\n}\n`,
   'two guards on DIFFERENT subjects — not known to be exclusive',
 );
+
+// ---- §5.2-D's branch, and the reason it is a rule here --------------------------
+//
+// tools/check-judge.mjs printed this verdict as a SENTENCE for one revision:
+// "The false-negative limit CLEARS theta_D on both estimators" was true when it
+// was written, and false one commit later after the pair set was repaired and
+// the rate went from 32/402 to 5/402. Nothing caught it, because that file has
+// no self-test and this one tests the normalizer.
+//
+// The rule moved into judge.mjs so a control could be pointed at it. The four
+// checks are the two sides of each threshold: a limit above demotes, a limit at
+// or below does not, and the boundary belongs to the side that does NOT demote,
+// because §5.2-D fires only where a threshold is established as exceeded.
+{
+  const at = (fn, fp) => branch(fn, fp).branch;
+  check(at(0.0061, 0) === 'scored',
+    'a false-negative limit inside theta_D leaves D scored',
+    `0.61% against theta_D 5% gave ${at(0.0061, 0)}`);
+  check(at(0.0601, 0) === 'instrument',
+    'a false-negative limit above theta_D takes D to the instrument branch',
+    `6.01% against theta_D 5% gave ${at(0.0601, 0)}`);
+  check(at(0, 0.03) === 'instrument',
+    'a false-POSITIVE limit above theta prime_D demotes on its own',
+    `3% against theta prime_D 2% gave ${at(0, 0.03)}`);
+  check(at(THRESHOLDS.theta_D, THRESHOLDS.theta_prime_D) === 'scored',
+    'a limit exactly AT its threshold does not demote — §5.2-D fires where a threshold is established as exceeded',
+    'a limit at the threshold demoted, which reads a tie as a failure');
+}
 
 // ---- the parser is required, not optional ------------------------------------------
 {

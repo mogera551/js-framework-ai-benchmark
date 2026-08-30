@@ -31,8 +31,10 @@
 // selected tasks are measured against §4.1's cells.
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { digestOfPairs } from './pair-digest.mjs';
 
 const argv = process.argv.slice(2);
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -190,6 +192,8 @@ for (const pair of classification.measured ?? []) {
 
 const problems = [];
 const fail = (task, rule, detail) => problems.push(`${task}: ${rule} — ${detail}`);
+
+/** The digest of a task's pair set — the same bytes tools/record-pair-measurement.mjs hashes. */
 
 const dirs = (p) => (existsSync(p) ? readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory()) : []);
 const files = (p) => (existsSync(p) ? readdirSync(p).filter((f) => statSync(join(p, f)).isFile()) : []);
@@ -793,6 +797,63 @@ for (const id of dirs(TASKS)) {
         if (!v) { fail(id, '§4.5-d a pair set exists per framework × task', `nothing measured for ${fw}`); continue; }
         if (v.in_class_holds !== true) fail(id, '§4.5-d the in-class pairs preserve meaning', `${fw}: in_class_holds is not true`);
         if (v.inequivalent_holds !== true) fail(id, '§4.5-d the inequivalent pairs are inequivalent', `${fw}: inequivalent_holds is not true`);
+
+        // A MEASUREMENT OF WHICH PAIRS? tools/record-pair-measurement.mjs
+        // refuses a result whose pairs_sha256 is not the digest of the pairs on
+        // disk, and for as long as that guard lived only in the WRITER this
+        // checker read the manifest and had no way to ask the same question. A
+        // repository whose pair set changed and whose measurements were never
+        // redone therefore read as OK — which is what happened when six pairs
+        // were rewritten and every one of the twenty measurements went stale in
+        // one commit while this file said "every manifest agrees with the tree".
+        //
+        // A guard in the writer fires once, at the moment of writing. A guard in
+        // the reader fires every time the claim is read, which is the one that
+        // holds a claim to a tree that moves under it.
+        //
+        // THE DIGEST IS LOOKED FOR IN TWO PLACES AND MTIME IS THE LAST RESORT,
+        // because mtime is not content: a git checkout moves it without changing
+        // a byte, and the first version of this check condemned all fifty
+        // measurements on a repository where four tasks had actually changed.
+        // The manifest carries the digest going forward; the result file under
+        // tools/pair-results carries it for measurements taken before the
+        // manifest did; and only a measurement with neither is checked by time.
+        //
+        // THE RESULT FILE IS LOOKED FOR BESIDE THE TASKS BEING CHECKED, not
+        // beside this script. The first version read it from the repository
+        // whatever --tasks named, so a copy of the tree whose manifest had lost
+        // its digest was vouched for by the repository's own result — and the
+        // control tools/test-tasks.mjs holds for "no digest anywhere" could not
+        // reach the branch it was written to reach. A claim in a tree is held
+        // to that tree's evidence; a copy with no results beside it has none.
+        {
+          const want = digestOfPairs(dir);
+          const rp = join(dirname(TASKS), 'tools', 'pair-results', `${fw}.${id}.json`);
+          const fromResult = existsSync(rp)
+            ? (JSON.parse(readFileSync(rp, 'utf8')).pairs_sha256 ?? null)
+            : null;
+          const got = typeof v.pairs_sha256 === 'string' ? v.pairs_sha256 : fromResult;
+          const RULE5 = '§4.5-d a measurement is of the pairs that are on disk';
+          if (got) {
+            if (got !== want) {
+              fail(id, RULE5,
+                `${fw}: measured over pairs digesting to ${got.slice(0, 12)} and the pairs here digest to ${want.slice(0, 12)} — re-measure`);
+            }
+          } else {
+            const when = Date.parse(v.measured_at_utc ?? '');
+            let newest = 0;
+            for (const rel of ['in-class.json', 'inequivalent.json']) {
+              const pth = join(dir, 'pairs', rel);
+              if (existsSync(pth)) newest = Math.max(newest, statSync(pth).mtimeMs);
+            }
+            if (!Number.isFinite(when)) {
+              fail(id, RULE5, `${fw}: the block carries neither a digest of the pairs nor a time it was measured`);
+            } else if (when < newest) {
+              fail(id, RULE5, `${fw}: no digest anywhere, and the pairs are newer than the measurement — re-measure`);
+            }
+          }
+        }
+
 
         // §4.1: "the absence of regressions is additionally measured" for
         // Modification, and §2.2 computes new_regressions[] against the

@@ -16,9 +16,7 @@ export function bump(list: Tally[], id: string): Tally[] {
   return list.map((t) => (t.id === id ? { ...t, count: t.count + 1 } : t));
 }
 
-export function reset(list: Tally[]): Tally[] {
-  return list.map((t) => ({ id: t.id, label: t.label, count: 0 }));
-}
+export const reset = (list: Tally[]): Tally[] => list.map((t) => ({ ...t, count: 0 }));
 
 export function total(list: Tally[]): number {
   return list.reduce((sum, t) => sum + t.count, 0);

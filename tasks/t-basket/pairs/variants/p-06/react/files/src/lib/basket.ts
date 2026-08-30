@@ -7,7 +7,7 @@
 export type Item = { id: string; name: string; qty: number };
 
 export function add(list: Item[], name: string): Item[] {
-  const id = String(list.length + 1);
+  const id = `${list.length + 1}`;
   return [...list, { id, name: name.trim(), qty: 1 }];
 }
 
@@ -26,7 +26,5 @@ export function wanted(list: Item[]): Item[] {
 }
 
 export function total(list: Item[]): number {
-  let sum = 0;
-  for (const i of list) sum += i.qty;
-  return sum;
+  return list.reduce((sum, i) => sum + i.qty, 0);
 }

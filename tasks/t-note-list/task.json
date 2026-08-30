@@ -34,7 +34,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:45:06.102Z"
+          "measured_at_utc": "2026-08-29T22:56:30.943Z",
+          "measured_over": "digest",
+          "pairs_sha256": "9ec03155e8166a0cd94d17fa0e575cb371ebc68dc7900ada98991cf68554f79a"
         },
         "vue": {
           "in_class_holds": true,
@@ -43,7 +45,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:48:27.154Z"
+          "measured_at_utc": "2026-08-29T22:58:13.550Z",
+          "measured_over": "digest",
+          "pairs_sha256": "9ec03155e8166a0cd94d17fa0e575cb371ebc68dc7900ada98991cf68554f79a"
         },
         "svelte": {
           "in_class_holds": true,
@@ -52,7 +56,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:50:12.701Z"
+          "measured_at_utc": "2026-08-29T23:00:22.674Z",
+          "measured_over": "digest",
+          "pairs_sha256": "9ec03155e8166a0cd94d17fa0e575cb371ebc68dc7900ada98991cf68554f79a"
         },
         "solid": {
           "in_class_holds": true,
@@ -61,7 +67,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:52:32.756Z"
+          "measured_at_utc": "2026-08-29T23:03:11.510Z",
+          "measured_over": "digest",
+          "pairs_sha256": "9ec03155e8166a0cd94d17fa0e575cb371ebc68dc7900ada98991cf68554f79a"
         },
         "angular": {
           "in_class_holds": true,
@@ -70,7 +78,9 @@
           "every_inequivalent_fails_the_core_set": true,
           "every_inequivalent_breaks_what_it_says": true,
           "reference_green": true,
-          "measured_at_utc": "2026-08-28T13:54:10.050Z"
+          "measured_at_utc": "2026-08-29T23:05:15.060Z",
+          "measured_over": "digest",
+          "pairs_sha256": "9ec03155e8166a0cd94d17fa0e575cb371ebc68dc7900ada98991cf68554f79a"
         }
       },
       "_measured_note": "Copied from tools/pair-results/ by tools/record-pair-measurement.mjs rather than typed. A hand-written measurement block is a claim about a measurement sitting next to it that nothing checks."

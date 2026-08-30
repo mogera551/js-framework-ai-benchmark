@@ -23,6 +23,7 @@ import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { digestOfPairs } from './pair-digest.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -44,26 +45,6 @@ const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json
 const FRAMEWORKS = (panel.proposed ?? []).map((f) => f.framework);
 
 
-// THE RESULT AND THE PAIRS IT CAME FROM. A result file does not go stale
-// visibly: repair one pair, and the results measured before the repair sit in
-// tools/pair-results/ looking exactly like fresh ones. That is not a
-// hypothetical — t-basket's ne-05 was repaired twice, and both times the solid
-// and angular results from before the repair stayed on disk.
-//
-// A result now carries pairs_sha256, and this refuses one whose digest is not
-// the digest of the pairs on disk. Results measured before that field existed
-// cannot be checked that way, so they are checked the weaker way — the
-// measurement must be NEWER than both pair files — and the block records which
-// of the two tests was applied, because a weaker check silently substituted for
-// a stronger one is the shape this repository keeps finding.
-function digestOfPairs(dir) {
-  const parts = [];
-  for (const rel of ['in-class.json', 'inequivalent.json']) {
-    const path = join(dir, 'pairs', rel);
-    parts.push(rel + ':' + (existsSync(path) ? readFileSync(path, 'utf8') : ''));
-  }
-  return createHash('sha256').update(parts.join(LF)).digest('hex');
-}
 
 function freshnessOf(result, taskDir) {
   const want = digestOfPairs(taskDir);
@@ -116,6 +97,13 @@ for (const fw of FRAMEWORKS) {
 
   const fresh = freshnessOf(r, taskDir);
   measured[fw].measured_over = fresh.how;
+  // THE DIGEST GOES INTO THE MANIFEST TOO, and not only into the result.
+  // This tool refuses a stale result; tools/check-tasks.mjs reads the manifest
+  // and had no way to ask the same question, so a repository whose pairs
+  // changed and whose measurements were never redone read as OK — the guard
+  // existed in the writer and not in the reader, which is a guard that fires
+  // once and then stops being asked.
+  measured[fw].pairs_sha256 = digestOfPairs(taskDir);
   if (fresh._weaker) measured[fw]._freshness_is_the_weaker_test = fresh._weaker;
   if (!fresh.ok) stale.push(`${fw}: ${fresh.why}`);
 }

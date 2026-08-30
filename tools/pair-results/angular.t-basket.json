@@ -1,8 +1,8 @@
 {
   "framework": "angular",
   "task": "t-basket",
-  "measured_at_utc": "2026-08-28T15:20:27.468Z",
-  "pairs_sha256": "c96a937446640455e711dc2b8caed389a415f85b0c87013cde8e37fc71ac260e",
+  "measured_at_utc": "2026-08-30T00:04:57.065Z",
+  "pairs_sha256": "fd16bbc893744c941ac93eff7528f9995f80b6238930561be485527c6708c595",
   "spec": {
     "framework": "angular",
     "project_dir": "app",
@@ -25,26 +25,26 @@
     "scaffold": {
       "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
       "status": 0,
-      "ms": 1622,
+      "ms": 2305,
       "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
     },
     "install": {
       "command": "npm install",
       "status": 0,
-      "ms": 27423,
-      "tail": "added 540 packages, and audited 541 packages in 27s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
+      "ms": 21360,
+      "tail": "added 541 packages, and audited 542 packages in 21s\n\n114 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "core_install": {
       "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
       "status": 0,
-      "ms": 4738,
-      "tail": "added 40 packages, and audited 581 packages in 4s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 5583,
+      "tail": "added 40 packages, and audited 582 packages in 5s\n\n125 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node-gyp rebuild)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp rebuild)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp rebuild)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 6009,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-MDWIC6ET.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.27 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.90 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m231.85 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.24 kB\u001b[22m\n\nApplication bundle generation complete. [2.994 seconds] - 2026-08-28T15:21:05.354Z\n\nOutput location: C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\.pairwork\\aoi-pairs-angular-dhGLRQ\\app\\dist\\app"
+      "ms": 4547,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-MDWIC6ET.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.27 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.90 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m231.85 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.24 kB\u001b[22m\n\nApplication bundle generation complete. [2.353 seconds] - 2026-08-30T00:05:29.698Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-pairs-angular-RJSjs8\\app\\dist\\app"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -52,8 +52,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 3357,
-        "tail": "JSON report written to C:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark/.pairwork/aoi-pairs-angular-dhGLRQ/app/__core__/report.json"
+        "ms": 2927,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-pairs-angular-RJSjs8/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -86,6 +86,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -95,6 +96,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -104,6 +106,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -113,6 +116,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -122,6 +126,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -131,6 +136,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -140,6 +146,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     },
@@ -149,6 +156,7 @@
       "built": true,
       "builds": true,
       "core_failed": [],
+      "core_unread_tail": null,
       "meaning_preserved": true,
       "build_tail": null
     }
@@ -164,6 +172,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -178,6 +187,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -192,6 +202,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -203,6 +214,7 @@
       "core_failed": [
         "more and fewer move one row, and fewer stops at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -215,6 +227,7 @@
         "more and fewer move one row, and fewer stops at nothing",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -228,6 +241,7 @@
         "taking an item out leaves the others as they were",
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -239,6 +253,7 @@
       "core_failed": [
         "taking an item out leaves the others as they were"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -250,6 +265,7 @@
       "core_failed": [
         "showing only what is wanted hides the rows at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -261,6 +277,7 @@
       "core_failed": [
         "more and fewer move one row, and fewer stops at nothing"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null
@@ -272,6 +289,7 @@
       "core_failed": [
         "taking an item out leaves the others as they were"
       ],
+      "core_unread_tail": null,
       "breaks_what_it_says": true,
       "is_inequivalent": true,
       "build_tail": null

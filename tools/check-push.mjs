@@ -32,7 +32,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, rank, VERSION as RETRIEVER } from './retrieve.mjs';
-import { assemble, promptFor } from './push-bundle.mjs';
+import { assemble, promptFor, take } from './push-bundle.mjs';
+import { countTokens, RULE as TOKENIZER_RULE, VERSION as TOKENIZER } from './tokenizer.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -185,11 +186,48 @@ console.log(`  ${differing}/${byTask.size} task(s) whose bundle differs between 
     console.log(`  gold averages ${(mean * 100).toFixed(1)}% at a ${BUDGET}-word budget. A gold page is usually longer than this budget, and §3.1 takes a`);
     console.log('  document whole or not at all, so the coverage is a property of the budget as much as of the ranking.');
     console.log(`  ${bundles.length - withSet} bundle(s) belong to tasks §4.5-f defines no set for: undefined there, not zero.`);
+
+    // AND AT THE REGISTERED BUDGETS. §3.2 runs C1 at 8k and 32k TOKENS; the
+    // tokenizer this repository carries as a design target
+    // (tools/tokenizer.mjs, the rank table pinned by digest) makes those
+    // budgets measurable. The same ranking and the same whole-documents rule
+    // — take() is the one loop both units go through — with the cost counted
+    // in tokens. Each document is tokenized once and cached; each bundle is
+    // ranked once and taken at both budgets.
+    const tokenCache = new Map();
+    const tok = (doc) => {
+      let n = tokenCache.get(doc.doc_id);
+      if (n === undefined) { n = countTokens(doc._text ?? ''); tokenCache.set(doc.doc_id, n); }
+      return n;
+    };
+    const BUDGETS = [8000, 32000];
+    const atBudget = new Map(BUDGETS.map((B) => [B, { filled: 0, hit: 0, shares: [] }]));
+    for (const b of bundles) {
+      const s = setFor(b.task, b.framework);
+      if (!s || !(s.doc_ids ?? []).length) continue;
+      const goldIds = new Set(s.doc_ids);
+      const ranked = rank(b.prompt, corpus);
+      for (const B of BUDGETS) {
+        const row = atBudget.get(B);
+        row.filled += 1;
+        const t = take(ranked, corpus, B, tok);
+        const total = t.taken.reduce((n, x) => n + x.size, 0);
+        const goldTok = t.taken.filter((x) => goldIds.has(x.doc_id)).reduce((n, x) => n + x.size, 0);
+        row.shares.push(total ? goldTok / total : 0);
+        if (goldTok > 0) row.hit += 1;
+      }
+    }
+    for (const B of BUDGETS) {
+      const row = atBudget.get(B);
+      const mean = row.shares.length ? row.shares.reduce((a, b2) => a + b2, 0) / row.shares.length : 0;
+      console.log(`  at §3.2's ${B}-token budget (${TOKENIZER_RULE.name}@${TOKENIZER}): ${row.hit} of ${row.filled} bundle(s) hold a gold document; the gold share of bundle tokens averages ${(mean * 100).toFixed(1)}%.`);
+    }
   }
 }
-console.log('  §3.2 runs C1 at 8k and 32k TOKENS. The budget above is WORDS, because §6.4 registers a tokenizer');
-console.log('  this repository does not carry, and a word count published as a token budget is a number in the');
-console.log('  wrong unit.');
+console.log('  §3.2 runs C1 at 8k and 32k TOKENS. The structural checks above run at a WORDS budget and say so;');
+console.log('  the gold coverage is also measured at the registered token budgets, with the tokenizer this');
+console.log('  repository carries as a design target (tools/tokenizer.mjs — cl100k_base, the rank table pinned');
+console.log('  by digest). A registry that registers another tokenizer replaces it and re-measures.');
 
 if (problems.length) {
   console.log(`${LF}FAIL  ${problems.length} problem(s)`);

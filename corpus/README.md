@@ -1,0 +1,40 @@
+# The sealed corpus
+
+`manifest.json` is the seal: every document's `doc_id`, its source (a package
+at a version, or a repository at a pinned commit) and its sha256. §3.1 makes
+every scored condition operate on this corpus through the fixed retriever, and
+`tools/retrieve.mjs` refuses a manifest whose bytes on disk do not match it.
+
+## A fresh checkout must fetch the documentation sites
+
+`documents/` holds only the prose the panel's packages ship. The documentation
+sites — most of the corpus, 1,675 of its documents — live under
+`documents/repositories/`, which is **not committed**: react.dev and
+vuejs/docs are CC-BY-4.0, solidjs/solid-docs states no licence, and a
+repository that re-derives the corpus from pinned commits redistributes
+nothing. After cloning, run
+
+    node tools/build-corpus.mjs
+
+which fetches each repository `sources.json` declares — one commit deep,
+blobless outside the declared paths — and either reproduces `manifest.json`
+exactly or names the document that moved. Until then, `tools/retrieve.mjs`
+refuses to load the corpus rather than ranking an empty one, and
+`tools/check-freeze.mjs` reports the state as "not fetched" rather than
+"broken".
+
+## What the rest of the files are
+
+- `sources.json` — what the corpus is assembled from, and why each pin.
+  Nothing is discovered; a path not named there is not in the corpus.
+- `gold-readings.json` — for each core norm and framework, the page that
+  states the norm and the sentence it does so in; and for each Migration
+  task, the pages stating the API form it migrates to and from. Authored.
+- `gold-sets.json` — §4.5-f's gold document sets, derived from the readings
+  by `tools/build-gold-sets.mjs`, which refuses a reading whose sentence is
+  not on the page it names. Do not edit by hand.
+- `gold-reachability.json` — the phrase-level lower bound
+  `tools/measure-gold.mjs` measures; its decisive side is the zero.
+- `adversarial.json`, `c-mix.json` — §3.4's noise and §3.5's C-mix set.
+- `judge-conformance.json`, `judge-residue.json` — §5.2-D's judge, measured.
+- `stage-3.json`, `stage-4.json` — what each stage built or could not reach.

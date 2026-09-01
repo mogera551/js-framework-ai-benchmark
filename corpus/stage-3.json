@@ -117,6 +117,7 @@
     "push": 11,
     "_note": "Each is a set of negative controls over its own checker. §153 records why: an instrument that ran none of its own branches reported no errors over ninety variants for four tasks, and only a negative control said otherwise.",
     "tasks": 95,
-    "freeze": 24
+    "freeze": 26,
+    "tokenizer": 9
   }
 }

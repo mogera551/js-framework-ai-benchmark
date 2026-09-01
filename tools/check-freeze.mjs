@@ -186,6 +186,16 @@ function goldSets() {
   return ['partial', `corpus/gold-sets.json is held and EMPTY: ${by} found no set fixable against this corpus, and the file records what follows for each of the four consumers. Every task defers (f) on that ground.`];
 }
 
+/** §6.4's tokenizer, carried as a design target and pinned by digest. */
+function tokenizerRow() {
+  if (!has('tools/tokenizer.mjs')) return ['absent', 'registered in §6.4; no artifact here — the budgets are measured in words and say so'];
+  const src = readFileSync(join(ROOT, 'tools', 'tokenizer.mjs'), 'utf8');
+  const name = /name: '([^']+)'/.exec(src)?.[1] ?? '?';
+  const pinned = /pinned: '([^']+)'/.exec(src)?.[1] ?? '?';
+  const digest = /const PINNED_RANKS = '([0-9a-f]+)'/.exec(src)?.[1] ?? '';
+  return ['held', `tools/tokenizer.mjs — ${name} via js-tiktoken@${pinned}, the rank table pinned by digest ${digest.slice(0, 12)} and refused if it moves; §3.2's token budgets are measurable with it`];
+}
+
 /** §5.2-D's judge, and what its conformance test measured. */
 function judge() {
   if (!has('tools/judge.mjs')) return ['absent', 'no tools/judge.mjs, so §5.2-D conformance has nothing to run on'];
@@ -337,7 +347,7 @@ const MEMBERS = [
   { name: 'the submission protocol', section: '§2.2', state: () => ['absent', 'no submission harness here'] },
   { name: 'the run allocation of §10-1', section: '§10-1', state: () => ['absent', 'nothing here allocates runs'] },
   { name: 'transfer functions', section: '§6.4', state: () => ['absent', 'registered in §6.4; no frozen artifact here carries them'] },
-  { name: 'the tokenizer', section: '§6.4', state: () => ['absent', 'registered in §6.4; no artifact here'] },
+  { name: 'the tokenizer', section: '§6.4', state: tokenizerRow },
   { name: 'hint-ladder parameters', section: '§2.3', state: ladder },
   { name: 'the calibration registry', section: '§6.4', state: () => ['absent', 'the registry lives in the specification; no separate frozen artifact here'] },
   { name: 'the common core norm catalog and the FW × norm status matrix', section: '§5.2-I', state: () => [has('catalog/admission.json') && has('catalog/classification.json') ? 'held' : 'absent', 'catalog/admission.json + catalog/classification.json'] },

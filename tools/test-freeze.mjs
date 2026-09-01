@@ -59,7 +59,7 @@ const check = (ok, okWhy, failWhy) => {
 //   injections.json, the two pair files and the Comprehension answer pair.
 const NEEDED = [
   'corpus', 'ladder', 'schema',
-  'tools/retrieve.mjs', 'tools/judge.mjs', 'tools/check-freeze.mjs',
+  'tools/retrieve.mjs', 'tools/judge.mjs', 'tools/tokenizer.mjs', 'tools/check-freeze.mjs',
 ];
 const TASK_FILES = ['task.json', 'injections.json'];
 const TASK_SUBFILES = [['pairs', 'in-class.json'], ['pairs', 'inequivalent.json']];
@@ -166,6 +166,7 @@ const CASES = [
   { member: 'hint-ladder parameters', artifact: 'ladder/steps.json', from: '~', to: '-' },
   { member: 'gold document sets', artifact: 'corpus/gold-sets.json', from: '+', to: '-' },
   { member: 'the equivalence judge', artifact: 'tools/judge.mjs', from: '+', to: '-' },
+  { member: 'the tokenizer', artifact: 'tools/tokenizer.mjs', from: '+', to: '-' },
   { member: 'the norm-intrinsic trap level data', artifact: 'catalog/trap-levels.json', from: '+', to: '-' },
   { member: 'the trap selection', artifact: 'catalog/trap-selection.json', from: '+', to: '-' },
 ];

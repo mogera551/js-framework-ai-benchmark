@@ -105,18 +105,34 @@ export function promptFor(taskId, framework, variant = 'v1') {
  * that cut mid-document would hand two frameworks different halves of the same
  * page for reasons that have nothing to do with either.
  */
-export function assemble(prompt, corpus, budget) {
-  const ranked = rank(prompt, corpus);
+/**
+ * The taking half of assemble, split out so that a caller measuring in another
+ * unit — tools/check-push.mjs measures the gold coverage at §3.2's TOKEN
+ * budgets — reuses THIS loop rather than writing its own copy of "whole
+ * documents, in rank order, up to the budget". Two copies of that rule is the
+ * duplicated-definition shape §0 names, and the pair-digest had to be unified
+ * once already for exactly that reason.
+ *
+ * measure(doc) returns the cost of a document in the caller's unit; by default
+ * it is the word count, and every entry carries words either way so a reader
+ * of a bundle always sees the same field. size is the cost that was budgeted.
+ */
+export function take(ranked, corpus, budget, measure = null) {
   const taken = [];
   const left = [];
   let used = 0;
   for (const r of ranked) {
     const doc = corpus.documents.find((d) => d.doc_id === r.doc_id);
-    const n = words(doc?._text ?? '').length;
-    if (used + n <= budget) { taken.push({ ...r, words: n }); used += n; }
-    else left.push({ ...r, words: n });
+    const w = words(doc?._text ?? '').length;
+    const n = measure ? measure(doc) : w;
+    if (used + n <= budget) { taken.push({ ...r, words: w, size: n }); used += n; }
+    else left.push({ ...r, words: w, size: n });
   }
   return { taken, left, used, budget, ranked: ranked.length };
+}
+
+export function assemble(prompt, corpus, budget) {
+  return take(rank(prompt, corpus), corpus, budget);
 }
 
 // ---- as a command ---------------------------------------------------------------
@@ -144,7 +160,7 @@ if (RUN_AS_COMMAND) {
   if (args.includes('--json')) {
     process.stdout.write(JSON.stringify({
       _what: "§3.1's C1 push bundle: the fixed retriever applied to the run's own prompt over the whole sealed corpus, top-ranked documents concatenated up to the budget.",
-      _budget_is_words: '§3.2 runs C1 at 8k and 32k TOKENS and §6.4 registers a tokenizer this repository does not carry. This budget is in WORDS and is named as words; a harness with the tokenizer runs the same procedure in tokens.',
+      _budget_is_words: '§3.2 runs C1 at 8k and 32k TOKENS. This budget is in WORDS and is named as words; tools/check-push.mjs also measures the gold coverage at the registered token budgets, with the tokenizer tools/tokenizer.mjs carries as a design target',
       retriever: { rule: RULE.name, version: RETRIEVER },
       corpus: { version: corpus.version, documents: corpus.documents.length },
       task: taskId, framework, variant,

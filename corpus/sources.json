@@ -3,18 +3,223 @@
   "_why_declared_and_not_discovered": "§3.4: the clean corpus 'consists of official documents only'. A corpus assembled by crawling whatever is reachable would be a corpus whose membership nobody could state, and §4.5-f's gold document sets name doc_ids in it — a set whose membership moves is a set no gold set can point into.",
   "_the_standing_field": "§3.4 asks the clean corpus to carry 'contradiction pairs between old and current versions'. Each framework therefore appears twice: once at the panel's frozen version, which is what version_tag matching counts as CURRENT (§5.2-R's R3, §5.2-T's version-mixing rate), and once at the last version before it that a reader could still be following. standing says which.",
   "_the_frozen_versions_are_the_panel_s": "catalog/panel.proposed.json freezes them and tools/check-corpus.mjs reads them from there rather than from this file, so a panel that moves and a corpus that does not is a state a checker reports.",
+  "_repositories": "§3.4's clean corpus 'consists of official documents only', and the official documents of every framework on the panel are on its documentation site, whose source is a public repository. A repository at a COMMIT is as immutable as a package at a version, so a documentation site is declared here the way a package is: a repository, a commit, the paths that hold the documentation, and the licence the repository states. Nothing is discovered; a path not named here is not in the corpus.",
+  "_pinned_how": "A current side is pinned at the last commit on or before the day the panel was frozen (catalog/panel.proposed.json, gate results measured 2026-08-23), because §9-4 freezes the version at that moment and the documentation as it stood then is what the frozen version documents. A superseded side is pinned at the last commit before the documentation turned over to the current major — the day before React 19's pages landed, the day before solid-js 1.9.0 — or at the framework's own tag where the documentation lives in the framework's repository (svelte, angular). angular 20.3.29 has no tag in angular/angular, so it is pinned at the commit on the 20.3.x branch that cut the release.",
+  "_what_official_means_here": "The documentation: guides, references, tutorials, glossaries, error references and style guides. Not blogs, community pages, sponsor or partner pages, or translations. A release note is an announcement and states no norm; a deprecation notice is a property of the reference page that carries it (§3.4).",
+  "_fetched_not_committed": "corpus/documents/repositories/ is written by tools/build-corpus.mjs and is NOT committed: react.dev and vuejs/docs are CC-BY-4.0, solidjs/solid-docs states no licence, and a repository that re-derives the corpus from pinned commits redistributes nothing. The manifest — doc_ids, commits and digests — is committed, so the seal is checkable by anyone who runs the assembler; tools/retrieve.mjs refuses a manifest whose documents are not on disk rather than ranking an empty corpus.",
+  "repositories": [
+    {
+      "framework": "react",
+      "repo": "reactjs/react.dev",
+      "standing": "current",
+      "version_tag": "react@19.2.8",
+      "ref": "12d692da47e77cdc558b928fcfbaf4e71c6d0cec",
+      "ref_kind": "commit",
+      "commit": "12d692da47e77cdc558b928fcfbaf4e71c6d0cec",
+      "pinned_by": "last commit on or before the panel freeze, 2026-08-23 (committed 2026-08-20)",
+      "paths": [
+        "src/content/learn",
+        "src/content/reference",
+        "src/content/warnings"
+      ],
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "framework": "react",
+      "repo": "reactjs/react.dev",
+      "standing": "superseded",
+      "version_tag": "react@18.3.1",
+      "ref": "4bae717f59787b4c741f600ee2d2decb07fba226",
+      "ref_kind": "commit",
+      "commit": "4bae717f59787b4c741f600ee2d2decb07fba226",
+      "pinned_by": "last commit before 2024-12-05, the day React 19 and its pages were released (committed 2024-12-02)",
+      "paths": [
+        "src/content/learn",
+        "src/content/reference",
+        "src/content/warnings"
+      ],
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "framework": "vue",
+      "repo": "vuejs/docs",
+      "standing": "current",
+      "version_tag": "vue@3.5.41",
+      "ref": "b75d188ab16bf83bd1f364a77dfd2315be8f3fa4",
+      "ref_kind": "commit",
+      "commit": "b75d188ab16bf83bd1f364a77dfd2315be8f3fa4",
+      "pinned_by": "last commit on or before the panel freeze, 2026-08-23 (committed 2026-07-31)",
+      "paths": [
+        "src/guide",
+        "src/api",
+        "src/tutorial",
+        "src/glossary",
+        "src/error-reference",
+        "src/style-guide"
+      ],
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "framework": "vue",
+      "repo": "vuejs/v2.vuejs.org",
+      "standing": "superseded",
+      "version_tag": "vue@2.7.16",
+      "ref": "e468cc04e4da67ea758682609fc85e721916e7cf",
+      "ref_kind": "commit",
+      "commit": "e468cc04e4da67ea758682609fc85e721916e7cf",
+      "pinned_by": "the last commit of the Vue 2 documentation repository (committed 2024-07-02; Vue 2 reached end of life 2023-12-31)",
+      "paths": [
+        "src/v2/guide",
+        "src/v2/api",
+        "src/v2/cookbook",
+        "src/v2/style-guide"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "framework": "svelte",
+      "repo": "sveltejs/svelte",
+      "standing": "current",
+      "version_tag": "svelte@5.56.10",
+      "ref": "svelte@5.56.10",
+      "ref_kind": "tag",
+      "pinned_by": "the tag of the frozen version; the documentation lives in the framework repository",
+      "paths": [
+        "documentation/docs"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "framework": "svelte",
+      "repo": "sveltejs/svelte",
+      "standing": "superseded",
+      "version_tag": "svelte@4.2.19",
+      "ref": "svelte@4.2.19",
+      "ref_kind": "tag",
+      "pinned_by": "the tag of the superseded version",
+      "paths": [
+        "documentation/docs"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "framework": "solid",
+      "repo": "solidjs/solid-docs",
+      "standing": "current",
+      "version_tag": "solid@1.9.15",
+      "ref": "12dcb647014bd99a88f19d1bd70a7cc4450f3272",
+      "ref_kind": "commit",
+      "commit": "12dcb647014bd99a88f19d1bd70a7cc4450f3272",
+      "pinned_by": "last commit on or before the panel freeze, 2026-08-23 (committed 2026-08-21)",
+      "paths": [
+        "src/routes"
+      ],
+      "licence": "unstated — the repository carries no licence file, which is one reason these documents are fetched and not committed"
+    },
+    {
+      "framework": "solid",
+      "repo": "solidjs/solid-docs",
+      "standing": "superseded",
+      "version_tag": "solid@1.8.22",
+      "ref": "e06e73a21a645dca63469bbced36ce0a2a5ebdd6",
+      "ref_kind": "commit",
+      "commit": "e06e73a21a645dca63469bbced36ce0a2a5ebdd6",
+      "pinned_by": "last commit before 2024-09-24, the day solid-js 1.9.0 was published (committed 2024-09-22)",
+      "paths": [
+        "src/routes"
+      ],
+      "licence": "unstated"
+    },
+    {
+      "framework": "angular",
+      "repo": "angular/angular",
+      "standing": "current",
+      "version_tag": "angular@20.3.29",
+      "ref": "77f7b606b63d09db6d8359cd10025d1bf670ca55",
+      "ref_kind": "commit",
+      "commit": "77f7b606b63d09db6d8359cd10025d1bf670ca55",
+      "pinned_by": "the commit on the 20.3.x branch that cut the v20.3.29 release (2026-08-19); angular/angular carries no tag past 20.3.15",
+      "paths": [
+        "adev/src/content"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "framework": "angular",
+      "repo": "angular/angular",
+      "standing": "superseded",
+      "version_tag": "angular@19.2.15",
+      "ref": "19.2.15",
+      "ref_kind": "tag",
+      "pinned_by": "the tag of the superseded version",
+      "paths": [
+        "adev/src/content"
+      ],
+      "licence": "MIT"
+    }
+  ],
   "document_pattern": "\\.(md|mdx|txt)$",
   "_document_pattern_why": "What a package ships as prose. Source files are not documents: §2.2 is explicit that 'reading a source file of the working tree is not a doc.open', and a corpus that held them would price code as documentation.",
   "packages": [
-    { "framework": "react", "package": "react", "version": "19.2.8", "standing": "current" },
-    { "framework": "react", "package": "react", "version": "18.3.1", "standing": "superseded" },
-    { "framework": "vue", "package": "vue", "version": "3.5.41", "standing": "current" },
-    { "framework": "vue", "package": "vue", "version": "2.7.16", "standing": "superseded" },
-    { "framework": "svelte", "package": "svelte", "version": "5.56.10", "standing": "current" },
-    { "framework": "svelte", "package": "svelte", "version": "4.2.19", "standing": "superseded" },
-    { "framework": "solid", "package": "solid-js", "version": "1.9.15", "standing": "current" },
-    { "framework": "solid", "package": "solid-js", "version": "1.8.22", "standing": "superseded" },
-    { "framework": "angular", "package": "@angular/core", "version": "20.3.29", "standing": "current" },
-    { "framework": "angular", "package": "@angular/core", "version": "19.2.15", "standing": "superseded" }
+    {
+      "framework": "react",
+      "package": "react",
+      "version": "19.2.8",
+      "standing": "current"
+    },
+    {
+      "framework": "react",
+      "package": "react",
+      "version": "18.3.1",
+      "standing": "superseded"
+    },
+    {
+      "framework": "vue",
+      "package": "vue",
+      "version": "3.5.41",
+      "standing": "current"
+    },
+    {
+      "framework": "vue",
+      "package": "vue",
+      "version": "2.7.16",
+      "standing": "superseded"
+    },
+    {
+      "framework": "svelte",
+      "package": "svelte",
+      "version": "5.56.10",
+      "standing": "current"
+    },
+    {
+      "framework": "svelte",
+      "package": "svelte",
+      "version": "4.2.19",
+      "standing": "superseded"
+    },
+    {
+      "framework": "solid",
+      "package": "solid-js",
+      "version": "1.9.15",
+      "standing": "current"
+    },
+    {
+      "framework": "solid",
+      "package": "solid-js",
+      "version": "1.8.22",
+      "standing": "superseded"
+    },
+    {
+      "framework": "angular",
+      "package": "@angular/core",
+      "version": "20.3.29",
+      "standing": "current"
+    },
+    {
+      "framework": "angular",
+      "package": "@angular/core",
+      "version": "19.2.15",
+      "standing": "superseded"
+    }
   ]
 }

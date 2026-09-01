@@ -75,13 +75,19 @@ for (const norm of core) {
 
   // Where they land, so a reader can see the retriever is not the thing that
   // failed. The ranking works; there is nothing under it to rank.
-  const top = rank(query, corpus).slice(0, 3).map((r) => {
+  const top = rank(query, corpus).slice(0, 8).map((r) => {
     const doc = corpus.documents.find((d) => d.doc_id === r.doc_id);
     const mine = bigrams(doc?._text ?? '');
+    const sharedHere = [...wanted].filter((b) => mine.has(b));
     return {
       doc_id: r.doc_id,
+      standing: doc?.standing ?? null,
       score: Number(r.score.toFixed(4)),
-      shared_phrases: [...wanted].filter((b) => mine.has(b)),
+      shared_phrases: sharedHere,
+      // A phrase in less than a quarter of the corpus might be a subject; one
+      // in more is grammar. Reported so a reader authoring a gold set can see
+      // which candidates share something other than English.
+      distinctive_phrases: sharedHere.filter((b) => (PHRASE_DF.get(b) ?? 0) <= N / 4),
     };
   });
 
@@ -127,9 +133,19 @@ for (const r of rows) {
 console.log(`${LF}${nothing.length}/${core.length} norm(s) share NO phrase with any document in the corpus.`);
 console.log(`${core.length - nothing.length}/${core.length} share one or more, and ${onlyGlue.length} of those share only phrases the corpus holds`);
 console.log(`  in more than a quarter of its documents — "on the", "instead of", "top of".`);
-console.log(`${LF}  §4.5-f cannot be filled against this corpus. That is not a defect in the assembler,`);
-console.log('  the retriever, or this measurement: the panel s packages ship a README each, the');
-console.log('  frameworks put their documentation on their documentation sites, and a gold set names');
-console.log('  doc_ids that state a norm. tools/check-corpus.mjs carries the same ground, and every');
-console.log('  task in the layer already defers (f) on it (§12).');
+// THE VERDICT IS READ OFF THE COUNT, not printed as a sentence. An earlier form
+// of this tail said "§4.5-f cannot be filled against this corpus" whatever the
+// numbers above it were — true of twelve READMEs, and a literal.
+if (nothing.length === core.length) {
+  console.log(`${LF}  §4.5-f cannot be filled against this corpus: no core norm shares a phrase with any document,`);
+  console.log('  which is decisive. tools/check-corpus.mjs carries the same ground.');
+} else if (nothing.length > 0) {
+  console.log(`${LF}  §4.5-f can be filled for at most ${core.length - nothing.length} of ${core.length} core norm(s) against this corpus; the`);
+  console.log(`  ${nothing.length} sharing no phrase cannot be stated here, which is decisive. For the rest the bound is open:`);
+  console.log('  whether a candidate STATES the norm is a reading, recorded in corpus/gold-sets.json with the sentence.');
+} else {
+  console.log(`${LF}  Every core norm shares a phrase with some document here, so the decisive side fires for none of`);
+  console.log('  them and this measurement rules nothing out. Whether a candidate STATES the norm is a reading,');
+  console.log('  recorded in corpus/gold-sets.json with the sentence each set rests on.');
+}
 console.log(`${LF}wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1')}`);

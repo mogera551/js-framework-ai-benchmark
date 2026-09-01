@@ -147,6 +147,88 @@ for (const src of sources.packages ?? []) {
   });
 }
 
+// ---- documentation sites, from their repositories at pinned commits -------------
+//
+// WHAT A PINNED REPOSITORY IS. A published package at a version is immutable
+// and so is a repository at a commit, which is the ground both are sealed on.
+// A tag is not: it can be moved. So a source pinned by tag records nothing
+// more than the tag, the manifest records the commit the tag resolved to when
+// the corpus was built, and the digests catch a tag that moved the way they
+// catch a package that changed.
+//
+// WHAT IS FETCHED. The commit alone, shallow, without blobs outside the named
+// paths (sparse checkout in cone mode). angular/angular is a large repository
+// and its documentation is one directory of it.
+//
+// AND NOT COMMITTED. corpus/documents/repositories/ is in .gitignore:
+// react.dev and vuejs/docs are CC-BY-4.0, solidjs/solid-docs states no
+// licence, and a repository that re-derives the corpus from pinned commits
+// redistributes nothing. The seal is the manifest — doc_ids, commits, digests
+// — and the seal is checkable by anyone who runs this tool.
+const repositories = [];
+for (const src of sources.repositories ?? []) {
+  const short = src.repo.replace(/[^a-z0-9.]+/gi, '-');
+  const into = join(work, `${short}-${(src.commit || src.ref).replace(/[^a-z0-9.]+/gi, '-').slice(0, 24)}`);
+  mkdirSync(into, { recursive: true });
+  const steps = [
+    'git init -q',
+    `git remote add origin https://github.com/${src.repo}.git`,
+    'git sparse-checkout init --cone',
+    `git sparse-checkout set ${(src.paths ?? []).map((x) => `"${x}"`).join(' ')}`,
+    `git fetch -q --depth 1 --filter=blob:none origin ${src.ref}`,
+    'git checkout -q FETCH_HEAD',
+  ];
+  let failed = null;
+  for (const cmd of steps) {
+    const r = sh(cmd, into);
+    if (r.status !== 0) { failed = { cmd, why: r.tail }; break; }
+  }
+  if (failed) {
+    repositories.push({ ...src, fetched: false, failed_at: failed.cmd, why: failed.why.slice(0, 400) });
+    continue;
+  }
+  const head = sh('git rev-parse HEAD', into).tail.trim();
+  // THE COMMIT IS CHECKED WHERE ONE IS PINNED. A fetch that lands somewhere
+  // else is not the source that was declared, whatever it holds.
+  if (src.commit && head !== src.commit) {
+    repositories.push({ ...src, fetched: true, pinned: false, head, why: `HEAD is ${head} and the source pins ${src.commit}` });
+    continue;
+  }
+  const pattern = new RegExp(sources.document_pattern ?? '\\.(md|mdx|txt)$', 'i');
+  let files = 0;
+  let count = 0;
+  for (const dir of src.paths ?? []) {
+    const base = join(into, dir);
+    if (!existsSync(base)) continue;
+    for (const rel of walk(base, dir)) {
+      files += 1;
+      if (!pattern.test(rel)) continue;
+      const bytes = readFileSync(join(into, rel));
+      const stored = join('documents', 'repositories', src.version_tag, short, rel);
+      mkdirSync(dirname(join(dirname(outPath), stored)), { recursive: true });
+      writeFileSync(join(dirname(outPath), stored), bytes);
+      documents.push({
+        doc_id: `${src.version_tag}/${src.repo}/${rel}`,
+        framework: src.framework,
+        version_tag: src.version_tag,
+        standing: src.standing,
+        source: 'repository',
+        repo: src.repo,
+        ref: src.ref,
+        commit: head,
+        licence: src.licence ?? 'unstated',
+        path: rel,
+        text: stored.split(String.fromCharCode(92)).join('/'),
+        bytes: bytes.length,
+        words: words(bytes.toString('utf8')),
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+      });
+      count += 1;
+    }
+  }
+  repositories.push({ ...src, fetched: true, pinned: true, head, files, documents: count });
+}
+
 if (!keep) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 
 const byFramework = {};
@@ -173,9 +255,11 @@ const manifest = {
   _words_and_not_tokens: 'The counts here are WORDS. τ budgets are in tokens and §6.4 registers a tokenizer this repository does not carry, so calling these tokens would hand a consumer a number in the wrong unit.',
   version: corpusVersion,
   _version_is_derived: "§2.1's trace stamps components.corpus. This is the sha256 of the doc_id and digest of every document it holds, truncated to sixteen hex characters — so the version is a function of the corpus and not a number somebody remembered to advance.",
-  _licence: 'Every package on the frozen panel is MIT. corpus/documents/ carries the prose those packages ship, with the package and version each came from recorded per document.',
+  _licence: 'Every package on the frozen panel is MIT, and corpus/documents/ carries the prose those packages ship. The documentation sites are fetched from their repositories at pinned commits into corpus/documents/repositories/, which is NOT committed: react.dev and vuejs/docs are CC-BY-4.0, solidjs/solid-docs states no licence, and a repository that re-derives the corpus from pinned commits redistributes nothing. Each document records the licence its repository states.',
+  _fetched_not_committed: 'A checkout of this repository holds the manifest and not the repository documents. Run tools/build-corpus.mjs to fetch them; tools/retrieve.mjs refuses a manifest whose documents are not on disk rather than ranking an empty corpus, and tools/check-freeze.mjs reports the state.',
   sources: sourcesPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1'),
   packages,
+  repositories,
   frameworks: Object.fromEntries(Object.entries(byFramework).map(([k, v]) => [k, {
     documents: v.documents, words: v.words, version_tags: [...v.version_tags].sort(),
   }])),
@@ -186,10 +270,15 @@ const manifest = {
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, JSON.stringify(manifest, null, 2) + LF);
 
-console.log(`${documents.length} document(s) from ${packages.filter((p) => p.unpacked).length}/${packages.length} package(s)`);
+console.log(`${documents.length} document(s) from ${packages.filter((p) => p.unpacked).length}/${packages.length} package(s) and ${repositories.filter((r) => r.pinned).length}/${repositories.length} repositories`);
+for (const r of repositories) {
+  console.log(`  ${r.repo.padEnd(24)} ${r.version_tag.padEnd(16)} ${r.pinned ? `${String(r.documents).padStart(4)} doc(s) at ${r.head.slice(0, 12)}` : `NOT FETCHED — ${(r.why ?? '').split(LF)[0].slice(0, 80)}`}`);
+}
 for (const [fw, v] of Object.entries(manifest.frameworks)) {
   console.log(`  ${fw.padEnd(8)} ${String(v.documents).padStart(3)} doc(s)  ${String(v.words).padStart(7)} word(s)  ${v.version_tags.join(', ')}`);
 }
 const failed = packages.filter((p) => !p.unpacked);
 for (const p of failed) console.error(`  could not assemble ${p.spec}: ${(p.why ?? '').split(LF)[0]}`);
-process.exit(failed.length ? 1 : 0);
+const unfetched = repositories.filter((r) => !r.pinned);
+for (const r of unfetched) console.error(`  could not fetch ${r.repo} at ${r.ref}: ${(r.why ?? '').split(LF)[0]}`);
+process.exit(failed.length || unfetched.length ? 1 : 0);

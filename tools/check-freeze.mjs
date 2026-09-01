@@ -107,6 +107,13 @@ function sealedCorpus() {
     if (got !== d.sha256) broken.push(`${d.doc_id} (digest)`);
   }
   if (broken.length) {
+    // NOT FETCHED IS NOT BROKEN. The documentation sites are fetched and not
+    // committed, so a fresh checkout is missing every one of them and has
+    // edited none; the row says which of the two it is looking at.
+    const missing = broken.filter((b) => b.endsWith('(missing)')).length;
+    if (missing === broken.length) {
+      return ['partial', `corpus/manifest.json at ${m.version}, ${docs.length} document(s), ${missing} not on disk — run tools/build-corpus.mjs to fetch the documentation sites (corpus/sources.json pins them; they are not committed)`];
+    }
     return ['partial', `corpus/manifest.json at ${m.version}, ${docs.length} document(s), ${broken.length} broken: ${broken.slice(0, 3).join(', ')}`];
   }
   return ['held', `corpus/manifest.json at ${m.version} — ${docs.length} document(s) over ${(m.frameworks ?? []).length || (m.packages ?? []).length} package(s), every digest verified`];

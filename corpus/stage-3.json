@@ -5,12 +5,14 @@
     {
       "deliverable": "the sealed corpus",
       "section": "§3.1, §3.4",
-      "artifact": "corpus/manifest.json, corpus/documents/, corpus/sources.json",
+      "artifact": "corpus/manifest.json, corpus/sources.json, corpus/documents/ (packages, committed) and corpus/documents/repositories/ (documentation sites, fetched and not committed)",
       "built_by": "tools/build-corpus.mjs",
       "checked_by": "tools/check-corpus.mjs",
       "self_test": "tools/test-corpus.mjs",
       "version": "the digest of the doc_id and sha256 of every document it holds, so two assemblies producing the same documents produce the same version",
-      "and_what_it_cannot_serve": "§4.5-f's gold document sets. The panel's five packages ship one README each; their documentation is on their documentation sites. The corpus is twelve documents and about four and a half thousand words, and tools/measure-gold.mjs measures that it states none of the twelve core norms."
+      "what_it_holds": "1687 documents at corpus@6fb61f8e16cfbead: the README each package ships, and the documentation site of each framework at two standings — the panel's frozen version and the last version before it — fetched from the site's repository at a pinned commit (corpus/sources.json says which, and why that one). Every document carries its sha256, its repository and commit, and the licence its repository states.",
+      "what_it_serves": "the four quantities §4.5-f names read a gold set, and corpus/gold-sets.json now holds 195 of them; corpus/gold-reachability.json measures that every core norm shares a phrase with some document here, so the decisive side of that bound fires for none of them and the readings are what decide.",
+      "fetched_not_committed": "react.dev and vuejs/docs are CC-BY-4.0, solidjs/solid-docs states no licence. The repository re-derives the corpus from pinned commits and redistributes nothing; tools/retrieve.mjs refuses a manifest whose documents are not on disk, and tools/check-freeze.mjs says when they are not."
     },
     {
       "deliverable": "the fixed retriever",
@@ -76,17 +78,22 @@
       "what_it_is": "AST normalization plus reference-implementation matching, which is what §5.2-D names. Not a model.",
       "measured": "0 false positives of 483 known-inequivalent pairs, in every one of five rounds. 46 false negatives of 384 known-equivalent pairs, down from 117 in the first round.",
       "the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. They were not — they were authored before a normalizer existed. Twelve pairs remain outside it; five of those are things no AST normalizer can absorb, because they are identities of library functions and of control flow rather than of syntax."
-    }
-  ],
-  "not_built": [
+    },
     {
       "deliverable": "the gold document sets",
       "section": "§4.5-f",
-      "why": "A gold set names 'the doc_ids in the sealed corpus that state the norm the task turns on'. tools/measure-gold.mjs measures that the corpus states none of the twelve core norms: seven share no two-word sequence with a norm's own words at all, and the five that do share 'on the', 'with the', 'instead of', 'to be' and 'top of'.",
-      "the_ground": "The corpus assembled from published packages is not the corpus §3.4 describes. Reaching the frameworks' documentation sites is a licensing and access decision the index owns, not an authoring cost Stage 3 can pay.",
-      "what_follows": "corpus/gold-sets.json writes out what happens to each of the four quantities that read it — R2's recall denominator undefined rather than zero, R3 computable as a matching rate but not as a precision, T on §5.2-T's instrument branch, §7.5's push-bundle gold coverage undefined.",
-      "registered_in": "corpus/gold-sets.json, and every task in the layer already defers (f) on §12's own ground."
-    },
+      "artifact": "corpus/gold-readings.json (authored), corpus/gold-sets.json (derived)",
+      "built_by": "tools/build-gold-sets.mjs, from the readings and the sealed corpus; tools/record-gold-sets.mjs copies each task s set into its manifest",
+      "checked_by": "tools/check-corpus.mjs (a set names current-standing doc_ids of this corpus, at the version_tag the panel freezes, derived against this corpus); tools/check-tasks.mjs (a shipped (f) is the set the file holds)",
+      "self_test": "tools/test-corpus.mjs, tools/test-tasks.mjs",
+      "what_a_reading_is": "For each core norm and each framework, the page at the current standing that states the norm — names the failure, or the rule whose breach is that failure — and the sentence it does so in. tools/build-gold-sets.mjs refuses a reading whose page is not in the corpus or whose sentence is not on the page, so a reading is a claim the tree checks and not one beside it.",
+      "what_was_read": "60 readings: 52 state the norm somewhere, 8 nowhere — and an empty reading names what was searched and the nearest page, because a framework whose documentation states a norm nowhere is a state of that documentation and not a gap in the authoring.",
+      "the_sets": "195 sets over 39 tasks x 5 frameworks, 174 filled; each carries the version_tag that counts as current and the page at the superseded standing that corresponds to a gold page, as the stale neighbour §5.2-T reads a run against.",
+      "what_is_still_open": "12 tasks name no norm in their manifest — the framework-independent code-producing tasks of §4.5-d and the two Comprehension tasks — and get no set: which norm such a task turns on is a decision, not a reading, and it is put as one rather than guessed.",
+      "the_previous_state": "A gold set names 'the doc_ids in the sealed corpus that state the norm the task turns on'. tools/measure-gold.mjs measures that the corpus states none of the twelve core norms: seven share no two-word … (the entry this replaces recorded that the corpus of twelve READMEs stated no norm; the documentation sites do.)"
+    }
+  ],
+  "not_built": [
     {
       "deliverable": "the harness and the submission protocol",
       "section": "§2.2",
@@ -101,13 +108,15 @@
     }
   ],
   "_self_tests": {
-    "corpus": 14,
+    "corpus": 18,
     "retriever": 14,
     "ladder": 19,
     "c_mix": 10,
     "adversarial": 19,
-    "judge": 21,
+    "judge": 68,
     "push": 11,
-    "_note": "Each is a set of negative controls over its own checker. §153 records why: an instrument that ran none of its own branches reported no errors over ninety variants for four tasks, and only a negative control said otherwise."
+    "_note": "Each is a set of negative controls over its own checker. §153 records why: an instrument that ran none of its own branches reported no errors over ninety variants for four tasks, and only a negative control said otherwise.",
+    "tasks": 92,
+    "freeze": 24
   }
 }

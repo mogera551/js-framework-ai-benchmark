@@ -3,39 +3,145 @@
   "_measured_not_judged": "Whether a document STATES a norm is a reading and this tool does not read. It bounds the question from below, on phrases: a corpus sharing no two-word sequence with a norm s own words is not stating it. A zero is decisive; a positive number is not.",
   "_two_earlier_versions_did_not_bind": "The first two counted single words — distinctive at half the corpus, then rare at a quarter — and both returned 12 of 12, because every English sentence shares words with every English document. A bound whose decisive side cannot fire is not a bound.",
   "corpus": {
-    "version": "31f02536593cb1e4",
-    "documents": 12
+    "version": "6fb61f8e16cfbead",
+    "documents": 1687
   },
   "retriever": {
     "rule": "bm25",
     "version": "6e6f2469529678d6"
   },
   "norms": 12,
-  "norms_the_corpus_states_nothing_about": 7,
-  "norms_sharing_only_grammatical_phrases": 2,
+  "norms_the_corpus_states_nothing_about": 0,
+  "norms_sharing_only_grammatical_phrases": 0,
   "rows": [
     {
       "norm": "n-control-diverges-from-state",
       "theme": "input binding",
       "observed": "the field keeps what was typed after the state it mirrors moves on",
       "phrases_asked": 14,
-      "phrases_shared": [],
-      "states_nothing": true,
+      "phrases_shared": [
+        {
+          "phrase": "input binding",
+          "df": 3
+        },
+        {
+          "phrase": "binding the",
+          "df": 15
+        },
+        {
+          "phrase": "the field",
+          "df": 20
+        },
+        {
+          "phrase": "what was",
+          "df": 15
+        },
+        {
+          "phrase": "after the",
+          "df": 249
+        },
+        {
+          "phrase": "the state",
+          "df": 181
+        },
+        {
+          "phrase": "state it",
+          "df": 28
+        }
+      ],
+      "states_nothing": false,
       "top": [
         {
-          "doc_id": "vue@3.5.41/README.md",
-          "score": 6.2567,
-          "shared_phrases": []
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(3)configuration/(1)typescript.mdx",
+          "standing": "current",
+          "score": 17.7649,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 4.484,
-          "shared_phrases": []
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/configuration/typescript.mdx",
+          "standing": "superseded",
+          "score": 17.7501,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 4.4794,
-          "shared_phrases": []
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/forms/form-validation.md",
+          "standing": "current",
+          "score": 16.6598,
+          "shared_phrases": [
+            "after the",
+            "the state"
+          ],
+          "distinctive_phrases": [
+            "after the",
+            "the state"
+          ]
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/forms/form-validation.md",
+          "standing": "superseded",
+          "score": 16.6556,
+          "shared_phrases": [
+            "after the",
+            "the state"
+          ],
+          "distinctive_phrases": [
+            "after the",
+            "the state"
+          ]
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+          "standing": "superseded",
+          "score": 16.6109,
+          "shared_phrases": [
+            "the state",
+            "state it"
+          ],
+          "distinctive_phrases": [
+            "the state",
+            "state it"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+          "standing": "current",
+          "score": 16.5826,
+          "shared_phrases": [
+            "the state",
+            "state it"
+          ],
+          "distinctive_phrases": [
+            "the state",
+            "state it"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/tutorial-tic-tac-toe.md",
+          "standing": "current",
+          "score": 15.1452,
+          "shared_phrases": [
+            "after the",
+            "the state"
+          ],
+          "distinctive_phrases": [
+            "after the",
+            "the state"
+          ]
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/tutorial-tic-tac-toe.md",
+          "standing": "superseded",
+          "score": 15.1347,
+          "shared_phrases": [
+            "after the",
+            "the state"
+          ],
+          "distinctive_phrases": [
+            "after the",
+            "the state"
+          ]
         }
       ]
     },
@@ -44,23 +150,135 @@
       "theme": "derived state",
       "observed": "a memo told about one of its two inputs shows 20 where 50 follows",
       "phrases_asked": 15,
-      "phrases_shared": [],
-      "states_nothing": true,
+      "phrases_shared": [
+        {
+          "phrase": "derived state",
+          "df": 14
+        },
+        {
+          "phrase": "state a",
+          "df": 42
+        },
+        {
+          "phrase": "a memo",
+          "df": 12
+        },
+        {
+          "phrase": "one of",
+          "df": 268
+        },
+        {
+          "phrase": "of its",
+          "df": 140
+        },
+        {
+          "phrase": "its two",
+          "df": 2
+        },
+        {
+          "phrase": "two inputs",
+          "df": 7
+        }
+      ],
+      "states_nothing": false,
       "top": [
         {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 4.4099,
-          "shared_phrases": []
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+          "standing": "current",
+          "score": 23.1967,
+          "shared_phrases": [
+            "derived state",
+            "two inputs"
+          ],
+          "distinctive_phrases": [
+            "derived state",
+            "two inputs"
+          ]
         },
         {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 4.4051,
-          "shared_phrases": []
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx",
+          "standing": "current",
+          "score": 20.7926,
+          "shared_phrases": [
+            "derived state",
+            "a memo"
+          ],
+          "distinctive_phrases": [
+            "derived state",
+            "a memo"
+          ]
         },
         {
-          "doc_id": "vue@2.7.16/README.md",
-          "score": 2.9458,
-          "shared_phrases": []
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/derived-values/memos.mdx",
+          "standing": "superseded",
+          "score": 20.7783,
+          "shared_phrases": [
+            "derived state",
+            "a memo"
+          ],
+          "distinctive_phrases": [
+            "derived state",
+            "a memo"
+          ]
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(2)guides/(1)state-management.mdx",
+          "standing": "current",
+          "score": 18.401,
+          "shared_phrases": [
+            "derived state",
+            "a memo"
+          ],
+          "distinctive_phrases": [
+            "derived state",
+            "a memo"
+          ]
+        },
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/guides/state-management.mdx",
+          "standing": "superseded",
+          "score": 18.3566,
+          "shared_phrases": [
+            "derived state",
+            "a memo"
+          ],
+          "distinctive_phrases": [
+            "derived state",
+            "a memo"
+          ]
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/animations/transition-and-triggers.md",
+          "standing": "current",
+          "score": 17.6659,
+          "shared_phrases": [
+            "one of"
+          ],
+          "distinctive_phrases": [
+            "one of"
+          ]
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/animations/transition-and-triggers.md",
+          "standing": "superseded",
+          "score": 17.6398,
+          "shared_phrases": [
+            "one of"
+          ],
+          "distinctive_phrases": [
+            "one of"
+          ]
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/components/inputs.md",
+          "standing": "current",
+          "score": 17.0047,
+          "shared_phrases": [
+            "of its"
+          ],
+          "distinctive_phrases": [
+            "of its"
+          ]
         }
       ]
     },
@@ -71,30 +289,119 @@
       "phrases_asked": 15,
       "phrases_shared": [
         {
+          "phrase": "a listener",
+          "df": 15
+        },
+        {
           "phrase": "on the",
-          "df": 4
+          "df": 796
+        },
+        {
+          "phrase": "the window",
+          "df": 14
+        },
+        {
+          "phrase": "one event",
+          "df": 3
+        },
+        {
+          "phrase": "after a",
+          "df": 86
+        },
+        {
+          "phrase": "a second",
+          "df": 75
         }
       ],
       "states_nothing": false,
       "top": [
         {
-          "doc_id": "vue@3.5.41/README.md",
-          "score": 3.8141,
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "standing": "superseded",
+          "score": 26.8581,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/reference/react/useEffect.md",
+          "standing": "superseded",
+          "score": 25.9084,
           "shared_phrases": [
-            "on the"
+            "on the",
+            "the window"
+          ],
+          "distinctive_phrases": [
+            "the window"
           ]
         },
         {
-          "doc_id": "vue@2.7.16/README.md",
-          "score": 3.1273,
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+          "standing": "current",
+          "score": 25.9083,
           "shared_phrases": [
-            "on the"
+            "on the",
+            "the window"
+          ],
+          "distinctive_phrases": [
+            "the window"
           ]
         },
         {
-          "doc_id": "svelte@4.2.19/LICENSE.md",
-          "score": 2.7531,
-          "shared_phrases": []
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "standing": "current",
+          "score": 24.1748,
+          "shared_phrases": [
+            "on the"
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md",
+          "standing": "superseded",
+          "score": 23.0413,
+          "shared_phrases": [
+            "on the",
+            "a second"
+          ],
+          "distinctive_phrases": [
+            "a second"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md",
+          "standing": "current",
+          "score": 22.9868,
+          "shared_phrases": [
+            "on the",
+            "a second"
+          ],
+          "distinctive_phrases": [
+            "a second"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/reusing-logic-with-custom-hooks.md",
+          "standing": "current",
+          "score": 21.6726,
+          "shared_phrases": [
+            "on the",
+            "after a"
+          ],
+          "distinctive_phrases": [
+            "after a"
+          ]
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/reusing-logic-with-custom-hooks.md",
+          "standing": "superseded",
+          "score": 21.6047,
+          "shared_phrases": [
+            "on the",
+            "after a"
+          ],
+          "distinctive_phrases": [
+            "after a"
+          ]
         }
       ]
     },
@@ -103,23 +410,101 @@
       "theme": "disposal/cleanup",
       "observed": "an answer arriving after removal writes into the slot the removed part owned",
       "phrases_asked": 14,
-      "phrases_shared": [],
-      "states_nothing": true,
+      "phrases_shared": [
+        {
+          "phrase": "an answer",
+          "df": 5
+        },
+        {
+          "phrase": "arriving after",
+          "df": 1
+        },
+        {
+          "phrase": "into the",
+          "df": 345
+        },
+        {
+          "phrase": "the slot",
+          "df": 28
+        },
+        {
+          "phrase": "slot the",
+          "df": 5
+        },
+        {
+          "phrase": "the removed",
+          "df": 7
+        }
+      ],
+      "states_nothing": false,
       "top": [
         {
-          "doc_id": "svelte@4.2.19/README.md",
-          "score": 3.3282,
-          "shared_phrases": []
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/create-root.mdx",
+          "standing": "current",
+          "score": 23.8291,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "svelte@5.56.10/README.md",
-          "score": 3.2764,
-          "shared_phrases": []
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "standing": "superseded",
+          "score": 18.2313,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "vue@3.5.41/README.md",
-          "score": 2.2477,
-          "shared_phrases": []
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-mount.mdx",
+          "standing": "current",
+          "score": 16.6129,
+          "shared_phrases": [
+            "into the"
+          ],
+          "distinctive_phrases": [
+            "into the"
+          ]
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "standing": "current",
+          "score": 15.9539,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/v1/(1)getting-started.mdx",
+          "standing": "current",
+          "score": 15.5822,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/built-ins/transition.md",
+          "standing": "current",
+          "score": 15.1124,
+          "shared_phrases": [
+            "into the",
+            "the slot",
+            "slot the"
+          ],
+          "distinctive_phrases": [
+            "into the",
+            "the slot",
+            "slot the"
+          ]
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/07-misc/06-v4-migration-guide.md",
+          "standing": "current",
+          "score": 15.0294,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/05-misc/04-v4-migration-guide.md",
+          "standing": "superseded",
+          "score": 15.0245,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         }
       ]
     },
@@ -130,29 +515,123 @@
       "phrases_asked": 13,
       "phrases_shared": [
         {
+          "phrase": "a key",
+          "df": 89
+        },
+        {
           "phrase": "with the",
-          "df": 5
+          "df": 787
+        },
+        {
+          "phrase": "the list",
+          "df": 139
+        },
+        {
+          "phrase": "the row",
+          "df": 6
+        },
+        {
+          "phrase": "holding the",
+          "df": 4
+        },
+        {
+          "phrase": "the focus",
+          "df": 8
         }
       ],
       "states_nothing": false,
       "top": [
         {
-          "doc_id": "vue@2.7.16/README.md",
-          "score": 3.229,
-          "shared_phrases": []
-        },
-        {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 1.7238,
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/v1/(2)migrating-from-v0.mdx",
+          "standing": "current",
+          "score": 16.148,
           "shared_phrases": [
             "with the"
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0956.md",
+          "standing": "superseded",
+          "score": 12.8517,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0956.md",
+          "standing": "current",
+          "score": 12.8517,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/manipulating-the-dom-with-refs.md",
+          "standing": "superseded",
+          "score": 12.7785,
+          "shared_phrases": [
+            "with the",
+            "the list",
+            "the focus"
+          ],
+          "distinctive_phrases": [
+            "the list",
+            "the focus"
           ]
         },
         {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 1.7215,
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/manipulating-the-dom-with-refs.md",
+          "standing": "current",
+          "score": 12.7306,
           "shared_phrases": [
-            "with the"
+            "with the",
+            "the list",
+            "the focus"
+          ],
+          "distinctive_phrases": [
+            "the list",
+            "the focus"
+          ]
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+          "standing": "superseded",
+          "score": 12.0225,
+          "shared_phrases": [
+            "a key",
+            "with the",
+            "the list"
+          ],
+          "distinctive_phrases": [
+            "a key",
+            "the list"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+          "standing": "current",
+          "score": 11.9973,
+          "shared_phrases": [
+            "a key",
+            "with the",
+            "the list"
+          ],
+          "distinctive_phrases": [
+            "a key",
+            "the list"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/cloneElement.md",
+          "standing": "current",
+          "score": 11.8267,
+          "shared_phrases": [
+            "with the",
+            "the list",
+            "the row"
+          ],
+          "distinctive_phrases": [
+            "the list",
+            "the row"
           ]
         }
       ]
@@ -162,23 +641,135 @@
       "theme": "list identity",
       "observed": "a row given its position for an identity shows another row the note typed against it",
       "phrases_asked": 17,
-      "phrases_shared": [],
-      "states_nothing": true,
+      "phrases_shared": [
+        {
+          "phrase": "a row",
+          "df": 13
+        },
+        {
+          "phrase": "its position",
+          "df": 10
+        },
+        {
+          "phrase": "position for",
+          "df": 4
+        },
+        {
+          "phrase": "for an",
+          "df": 121
+        },
+        {
+          "phrase": "an identity",
+          "df": 4
+        },
+        {
+          "phrase": "shows another",
+          "df": 1
+        },
+        {
+          "phrase": "another row",
+          "df": 2
+        },
+        {
+          "phrase": "row the",
+          "df": 2
+        },
+        {
+          "phrase": "the note",
+          "df": 3
+        },
+        {
+          "phrase": "against it",
+          "df": 2
+        }
+      ],
+      "states_nothing": false,
       "top": [
         {
-          "doc_id": "vue@2.7.16/README.md",
-          "score": 5.5938,
-          "shared_phrases": []
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/tools/devtools/profiler.md",
+          "standing": "current",
+          "score": 17.5456,
+          "shared_phrases": [
+            "a row",
+            "for an",
+            "another row"
+          ],
+          "distinctive_phrases": [
+            "a row",
+            "for an",
+            "another row"
+          ]
         },
         {
-          "doc_id": "svelte@4.2.19/README.md",
-          "score": 3.3212,
-          "shared_phrases": []
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/tools/devtools.md",
+          "standing": "superseded",
+          "score": 17.2439,
+          "shared_phrases": [
+            "a row",
+            "for an",
+            "another row"
+          ],
+          "distinctive_phrases": [
+            "a row",
+            "for an",
+            "another row"
+          ]
         },
         {
-          "doc_id": "svelte@5.56.10/README.md",
-          "score": 3.3016,
-          "shared_phrases": []
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/map-array.mdx",
+          "standing": "current",
+          "score": 16.8576,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+          "standing": "current",
+          "score": 16.0984,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffectEvent.md",
+          "standing": "current",
+          "score": 15.3475,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/animations/complex-sequences.md",
+          "standing": "superseded",
+          "score": 15.2851,
+          "shared_phrases": [
+            "for an"
+          ],
+          "distinctive_phrases": [
+            "for an"
+          ]
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/animations/complex-sequences.md",
+          "standing": "current",
+          "score": 15.2226,
+          "shared_phrases": [
+            "for an"
+          ],
+          "distinctive_phrases": [
+            "for an"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/ViewTransition.md",
+          "standing": "current",
+          "score": 15.1406,
+          "shared_phrases": [
+            "its position",
+            "for an"
+          ],
+          "distinctive_phrases": [
+            "its position",
+            "for an"
+          ]
         }
       ]
     },
@@ -189,30 +780,129 @@
       "phrases_asked": 14,
       "phrases_shared": [
         {
-          "phrase": "instead of",
+          "phrase": "updates from",
+          "df": 15
+        },
+        {
+          "phrase": "from one",
+          "df": 51
+        },
+        {
+          "phrase": "leave the",
+          "df": 22
+        },
+        {
+          "phrase": "the counter",
+          "df": 39
+        },
+        {
+          "phrase": "at one",
+          "df": 4
+        },
+        {
+          "phrase": "one instead",
           "df": 2
+        },
+        {
+          "phrase": "instead of",
+          "df": 395
+        },
+        {
+          "phrase": "of two",
+          "df": 35
         }
       ],
       "states_nothing": false,
       "top": [
         {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 6.4988,
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md",
+          "standing": "superseded",
+          "score": 15.4209,
           "shared_phrases": [
+            "the counter",
+            "instead of"
+          ],
+          "distinctive_phrases": [
+            "the counter",
             "instead of"
           ]
         },
         {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 6.4889,
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md",
+          "standing": "current",
+          "score": 15.4209,
           "shared_phrases": [
+            "the counter",
+            "instead of"
+          ],
+          "distinctive_phrases": [
+            "the counter",
             "instead of"
           ]
         },
         {
-          "doc_id": "vue@2.7.16/README.md",
-          "score": 3.2675,
-          "shared_phrases": []
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/built-in-components.md",
+          "standing": "current",
+          "score": 14.8188,
+          "shared_phrases": [
+            "instead of"
+          ],
+          "distinctive_phrases": [
+            "instead of"
+          ]
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/19-await-expressions.md",
+          "standing": "current",
+          "score": 14.1898,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/client-warnings.md",
+          "standing": "current",
+          "score": 13.882,
+          "shared_phrases": [
+            "instead of"
+          ],
+          "distinctive_phrases": [
+            "instead of"
+          ]
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/built-ins/transition.md",
+          "standing": "current",
+          "score": 13.8347,
+          "shared_phrases": [
+            "instead of"
+          ],
+          "distinctive_phrases": [
+            "instead of"
+          ]
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/signals-interop.md",
+          "standing": "current",
+          "score": 13.7941,
+          "shared_phrases": [
+            "instead of"
+          ],
+          "distinctive_phrases": [
+            "instead of"
+          ]
+        },
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components.md",
+          "standing": "superseded",
+          "score": 13.7872,
+          "shared_phrases": [
+            "from one",
+            "instead of"
+          ],
+          "distinctive_phrases": [
+            "from one",
+            "instead of"
+          ]
         }
       ]
     },
@@ -223,32 +913,118 @@
       "phrases_asked": 16,
       "phrases_shared": [
         {
-          "phrase": "to be",
+          "phrase": "1 0",
+          "df": 263
+        },
+        {
+          "phrase": "0 a",
+          "df": 5
+        },
+        {
+          "phrase": "a combination",
+          "df": 15
+        },
+        {
+          "phrase": "combination the",
+          "df": 1
+        },
+        {
+          "phrase": "the pair",
+          "df": 4
+        },
+        {
+          "phrase": "was never",
           "df": 2
         },
         {
+          "phrase": "meant to",
+          "df": 15
+        },
+        {
+          "phrase": "to be",
+          "df": 534
+        },
+        {
           "phrase": "be in",
-          "df": 2
+          "df": 59
         }
       ],
       "states_nothing": false,
       "top": [
         {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 4.1848,
-          "shared_phrases": []
-        },
-        {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 4.1814,
-          "shared_phrases": []
-        },
-        {
-          "doc_id": "react@19.2.8/README.md",
-          "score": 3.9838,
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/shared-errors.md",
+          "standing": "current",
+          "score": 16.2733,
           "shared_phrases": [
-            "be in"
+            "to be"
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/your-first-component.md",
+          "standing": "superseded",
+          "score": 14.6935,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/your-first-component.md",
+          "standing": "current",
+          "score": 14.6158,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/server/resume.md",
+          "standing": "current",
+          "score": 13.7375,
+          "shared_phrases": [
+            "1 0",
+            "to be"
+          ],
+          "distinctive_phrases": [
+            "1 0"
           ]
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/general.md",
+          "standing": "current",
+          "score": 13.7175,
+          "shared_phrases": [
+            "meant to",
+            "to be"
+          ],
+          "distinctive_phrases": [
+            "meant to"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/prerender.md",
+          "standing": "current",
+          "score": 13.233,
+          "shared_phrases": [
+            "to be"
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/07-misc/07-v5-migration-guide.md",
+          "standing": "current",
+          "score": 12.6597,
+          "shared_phrases": [
+            "a combination",
+            "to be"
+          ],
+          "distinctive_phrases": [
+            "a combination"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/browser.md",
+          "standing": "current",
+          "score": 12.521,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         }
       ]
     },
@@ -257,23 +1033,89 @@
       "theme": "environment boundaries",
       "observed": "a suppressed hydration difference keeps the prerendered text with nothing reported",
       "phrases_asked": 12,
-      "phrases_shared": [],
-      "states_nothing": true,
+      "phrases_shared": [
+        {
+          "phrase": "environment boundaries",
+          "df": 1
+        },
+        {
+          "phrase": "keeps the",
+          "df": 55
+        },
+        {
+          "phrase": "the prerendered",
+          "df": 2
+        },
+        {
+          "phrase": "text with",
+          "df": 16
+        }
+      ],
+      "states_nothing": false,
       "top": [
         {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 3.5837,
-          "shared_phrases": []
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/prerender.md",
+          "standing": "current",
+          "score": 14.473,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 3.5774,
-          "shared_phrases": []
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/prerenderToNodeStream.md",
+          "standing": "current",
+          "score": 14.4508,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "vue@3.5.41/README.md",
-          "score": 2.6965,
-          "shared_phrases": []
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/resumeAndPrerender.md",
+          "standing": "current",
+          "score": 13.339,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/tools/cli/build.md",
+          "standing": "superseded",
+          "score": 13.1388,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/solid-router/guides/migration.mdx",
+          "standing": "superseded",
+          "score": 12.1376,
+          "shared_phrases": [
+            "keeps the"
+          ],
+          "distinctive_phrases": [
+            "keeps the"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/server/resume.md",
+          "standing": "current",
+          "score": 11.8548,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(5)guides/(0)migration.mdx",
+          "standing": "current",
+          "score": 11.7649,
+          "shared_phrases": [
+            "keeps the"
+          ],
+          "distinctive_phrases": [
+            "keeps the"
+          ]
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/resumeAndPrerenderToNodeStream.md",
+          "standing": "current",
+          "score": 11.7343,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         }
       ]
     },
@@ -282,23 +1124,93 @@
       "theme": "error containment",
       "observed": "an uncontained render error takes the header with it and reports nothing",
       "phrases_asked": 13,
-      "phrases_shared": [],
-      "states_nothing": true,
+      "phrases_shared": [
+        {
+          "phrase": "render error",
+          "df": 1
+        },
+        {
+          "phrase": "takes the",
+          "df": 24
+        },
+        {
+          "phrase": "the header",
+          "df": 18
+        },
+        {
+          "phrase": "header with",
+          "df": 10
+        },
+        {
+          "phrase": "with it",
+          "df": 48
+        },
+        {
+          "phrase": "it and",
+          "df": 82
+        },
+        {
+          "phrase": "and reports",
+          "df": 2
+        }
+      ],
+      "states_nothing": false,
       "top": [
         {
-          "doc_id": "svelte@4.2.19/README.md",
-          "score": 4.2911,
-          "shared_phrases": []
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/server/resume.md",
+          "standing": "current",
+          "score": 14.9117,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "svelte@5.56.10/README.md",
-          "score": 4.2261,
-          "shared_phrases": []
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/resumeAndPrerenderToNodeStream.md",
+          "standing": "current",
+          "score": 13.0408,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "react@19.2.8/README.md",
-          "score": 4.1022,
-          "shared_phrases": []
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/resumeAndPrerender.md",
+          "standing": "current",
+          "score": 13.0215,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/server/resumeToPipeableStream.md",
+          "standing": "current",
+          "score": 12.9159,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/prerenderToNodeStream.md",
+          "standing": "current",
+          "score": 11.7257,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/static/prerender.md",
+          "standing": "current",
+          "score": 11.6456,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/forms/template-driven-forms.md",
+          "standing": "current",
+          "score": 11.5788,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/forms/template-driven-forms.md",
+          "standing": "superseded",
+          "score": 11.5115,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         }
       ]
     },
@@ -309,51 +1221,115 @@
       "phrases_asked": 14,
       "phrases_shared": [
         {
+          "phrase": "the answer",
+          "df": 14
+        },
+        {
+          "phrase": "answer to",
+          "df": 1
+        },
+        {
           "phrase": "to the",
-          "df": 6
+          "df": 1071
+        },
+        {
+          "phrase": "the earlier",
+          "df": 21
         },
         {
           "phrase": "on top",
-          "df": 2
+          "df": 57
         },
         {
           "phrase": "top of",
-          "df": 2
+          "df": 106
         },
         {
           "phrase": "of the",
-          "df": 5
+          "df": 1034
+        },
+        {
+          "phrase": "the later",
+          "df": 2
         }
       ],
       "states_nothing": false,
       "top": [
         {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 3.3805,
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md",
+          "standing": "current",
+          "score": 20.0051,
           "shared_phrases": [
             "to the",
-            "on top",
-            "top of",
             "of the"
-          ]
+          ],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 3.3769,
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/forms/dynamic-forms.md",
+          "standing": "current",
+          "score": 16.5722,
           "shared_phrases": [
             "to the",
-            "on top",
-            "top of",
             "of the"
-          ]
+          ],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "vue@3.5.41/README.md",
-          "score": 2.6122,
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/forms/dynamic-forms.md",
+          "standing": "superseded",
+          "score": 16.5586,
           "shared_phrases": [
             "to the",
             "of the"
-          ]
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md",
+          "standing": "superseded",
+          "score": 15.7338,
+          "shared_phrases": [
+            "to the"
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/19-await-expressions.md",
+          "standing": "current",
+          "score": 15.6769,
+          "shared_phrases": [
+            "to the",
+            "of the"
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/02-if.md",
+          "standing": "current",
+          "score": 11.5362,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+          "standing": "superseded",
+          "score": 11.0598,
+          "shared_phrases": [
+            "to the",
+            "of the"
+          ],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/ai/overview.md",
+          "standing": "superseded",
+          "score": 10.6291,
+          "shared_phrases": [
+            "to the",
+            "of the"
+          ],
+          "distinctive_phrases": []
         }
       ]
     },
@@ -362,23 +1338,101 @@
       "theme": "disposal/cleanup",
       "observed": "a repeating timer never stopped keeps working after the part is removed",
       "phrases_asked": 13,
-      "phrases_shared": [],
-      "states_nothing": true,
+      "phrases_shared": [
+        {
+          "phrase": "keeps working",
+          "df": 1
+        },
+        {
+          "phrase": "working after",
+          "df": 1
+        },
+        {
+          "phrase": "after the",
+          "df": 249
+        },
+        {
+          "phrase": "the part",
+          "df": 21
+        },
+        {
+          "phrase": "part is",
+          "df": 10
+        },
+        {
+          "phrase": "is removed",
+          "df": 57
+        }
+      ],
+      "states_nothing": false,
       "top": [
         {
-          "doc_id": "vue@3.5.41/README.md",
-          "score": 3.041,
-          "shared_phrases": []
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "standing": "current",
+          "score": 18.8289,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         },
         {
-          "doc_id": "solid-js@1.9.15/README.md",
-          "score": 1.7279,
-          "shared_phrases": []
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "standing": "superseded",
+          "score": 18.6095,
+          "shared_phrases": [
+            "after the",
+            "is removed"
+          ],
+          "distinctive_phrases": [
+            "after the",
+            "is removed"
+          ]
         },
         {
-          "doc_id": "solid-js@1.8.22/README.md",
-          "score": 1.7256,
-          "shared_phrases": []
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/effects.mdx",
+          "standing": "superseded",
+          "score": 17.2841,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/eslint-plugin-react-hooks/lints/incompatible-library.md",
+          "standing": "current",
+          "score": 17.1083,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+          "standing": "current",
+          "score": 16.6846,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/StrictMode.md",
+          "standing": "current",
+          "score": 16.2972,
+          "shared_phrases": [
+            "after the",
+            "is removed"
+          ],
+          "distinctive_phrases": [
+            "after the",
+            "is removed"
+          ]
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/create-root.mdx",
+          "standing": "current",
+          "score": 14.6876,
+          "shared_phrases": [],
+          "distinctive_phrases": []
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/learn/separating-events-from-effects.md",
+          "standing": "superseded",
+          "score": 14.2817,
+          "shared_phrases": [],
+          "distinctive_phrases": []
         }
       ]
     }

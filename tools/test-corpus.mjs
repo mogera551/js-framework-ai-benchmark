@@ -114,13 +114,44 @@ for (const [why, mutate] of cases) {
       'not caught (status ' + r.status + ')' + LF + r.stdout);
   }
 
-  // The positive control for the pair: an EMPTY set list passes, because that
-  // is the branch this version is actually in and a checker that refused it
-  // would be refusing the state rather than checking it.
+  // The positive control for the pair: the sets file as it stands passes,
+  // because that is the branch this version is in and a checker that refused
+  // it would be refusing the state rather than checking it. An earlier form of
+  // this control held an EMPTY list to pass, which was the branch of a corpus
+  // of twelve READMEs; the branch moved with the corpus and so did the control.
   {
     const r = withGold(() => {});
-    check(r.status === 0, 'an empty gold set list passes, because that is the measured branch',
+    check(r.status === 0, 'the gold sets as they stand pass — held to the corpus, and passing',
       'the checker refuses the branch the version is in' + LF + r.stdout);
+  }
+
+  // And the negative side of each thing the checker now holds a set to. The
+  // first is the branch the previous control asserted: an empty list beside a
+  // measurement that found every norm stated somewhere is a version that has
+  // stopped saying why.
+  {
+    const r = withGold((g) => { g.sets = []; });
+    check(r.status !== 0 && r.stdout.includes('§4.5-f a version that fills no gold set says why, and the why is measured'),
+      'caught — an empty gold set list beside a measurement that found the norms stated',
+      'not caught (status ' + r.status + ')' + LF + r.stdout);
+  }
+  {
+    const r = withGold((g) => { const s = g.sets.find((x) => x.doc_ids.length); s.version_tag = s.framework + '@1.0.0'; });
+    check(r.status !== 0 && r.stdout.includes('§4.5-f a gold set carries the version_tag that counts as current'),
+      'caught — a gold set carrying a version_tag the panel does not freeze',
+      'not caught (status ' + r.status + ')' + LF + r.stdout);
+  }
+  {
+    const r = withGold((g) => { const s = g.sets.find((x) => x.superseded_doc_ids && x.superseded_doc_ids.length); s.doc_ids = [s.superseded_doc_ids[0]]; });
+    check(r.status !== 0 && r.stdout.includes('§4.5-f a gold set names documents at the CURRENT standing'),
+      'caught — a gold set naming a superseded page as gold',
+      'not caught (status ' + r.status + ')' + LF + r.stdout);
+  }
+  {
+    const r = withGold((g) => { g.corpus.version = 'another-corpus'; });
+    check(r.status !== 0 && r.stdout.includes('§4.5-f the gold sets were derived against the corpus that is here'),
+      'caught — a gold sets file derived against another corpus',
+      'not caught (status ' + r.status + ')' + LF + r.stdout);
   }
 }
 
@@ -130,8 +161,8 @@ for (const [why, mutate] of cases) {
 // state is one nobody reads.
 {
   const r = run(() => {});
-  check(/what this corpus cannot serve/.test(r.stdout),
-    'the checker says what the corpus cannot serve, whether or not it passes',
+  check(/what this corpus can serve, measured/.test(r.stdout),
+    'the checker says what the corpus can serve, measured, whether or not it passes',
     `the sufficiency report is missing\n${r.stdout}`);
 }
 

@@ -111,6 +111,16 @@ const POOL = 't-saved-notes';
 
 // Each case: [what the checker must catch, mutate(dir), extra CLI args]
 const cases = [
+  // A SHIPPED (f) IS THE SET THE FILE HOLDS. The block in the manifest is written
+  // from corpus/gold-sets.json by tools/record-gold-sets.mjs; a block that names
+  // other doc_ids, or another corpus version, is a claim that has come apart
+  // from the thing it was copied from.
+  ['§4.5-f a shipped gold set is the one corpus/gold-sets.json holds', (d) => {
+    edit(d, TRAP, (m) => { m.ships.f.frameworks.react.doc_ids = ['nowhere@0.0.0/README.md']; });
+  }],
+  ['§4.5-f a shipped gold set names the corpus it was derived against', (d) => {
+    edit(d, TRAP, (m) => { m.ships.f.corpus_version = 'not-the-corpus'; });
+  }],
   // A MEASUREMENT IS OF THE PAIRS THAT ARE ON DISK, and until this the checker
   // could not ask. tools/record-pair-measurement.mjs refuses a stale result, so
   // the guard fired once at the moment of writing and never again — and when six
@@ -339,11 +349,16 @@ const cases = [
 function selectTwoTraps(d) {
   const second = join(d, SELECTED_TRAP + '-2');
   cpSync(join(d, SELECTED_TRAP), second, { recursive: true });
-  edit(d, SELECTED_TRAP, (m) => { m.selected = true; m.ships.f = { state: 'shipped', why: 'for the test' }; });
+  // (f) IS LEFT AS THE TREE HAS IT for the real task — it ships the set
+  // corpus/gold-sets.json holds, and a bare "shipped" block written here would
+  // now be caught as a claim that came apart from the file. The copy is a task
+  // the sets file has never heard of, so it defers (f) the way the pool tasks
+  // do, which is a state stage 2 accepts.
+  edit(d, SELECTED_TRAP, (m) => { m.selected = true; });
   edit(d, SELECTED_TRAP + '-2', (m) => {
     m.id = SELECTED_TRAP + '-2';
     m.selected = true;
-    m.ships.f = { state: 'shipped', why: 'for the test' };
+    m.ships.f = { state: 'deferred', stage: 3, why: 'a copy this fixture invents; corpus/gold-sets.json holds no set for it, and §12 fixes (f) at Stage 3' };
     // A COPY IS NOT A MEASUREMENT. The copy inherits the original's gate claim,
     // and §3.6's check — that a task claiming gate 3 is one gate 3 was actually
     // run over — refuses it, correctly: catalog/panel.proposed.json's

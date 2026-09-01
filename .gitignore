@@ -55,3 +55,11 @@ Thumbs.db
 catalog/examples/_sweep/out/
 .pairwork*/
 .corpuswork/
+
+# The documentation sites of the panel, fetched by tools/build-corpus.mjs from
+# their repositories at the commits corpus/sources.json pins. Not committed:
+# two of them are CC-BY-4.0, one states no licence, and a repository that
+# re-derives the corpus from pinned commits redistributes nothing. The seal —
+# corpus/manifest.json — is committed, and tools/retrieve.mjs refuses to load
+# a corpus whose documents are not here.
+corpus/documents/repositories/

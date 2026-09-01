@@ -137,7 +137,15 @@ export function load(path = join(ROOT, 'corpus', 'manifest.json')) {
   const base = dirname(path);
   for (const d of m.documents ?? []) {
     const p = join(base, d.text ?? '');
-    d._text = d.text && existsSync(p) ? readFileSync(p, 'utf8') : '';
+    // A DOCUMENT NOT ON DISK IS REFUSED, not read as empty. The documentation
+    // sites are fetched and not committed (corpus/sources.json), so a fresh
+    // checkout holds the manifest and none of their bytes — and a load() that
+    // read those as '' would rank an empty corpus under the sealed version's
+    // stamp, which is a green that looked at nothing.
+    if (d.text && !existsSync(p)) {
+      throw new Error(`${d.doc_id}: the document is not on disk — run node tools/build-corpus.mjs to fetch the sealed corpus`);
+    }
+    d._text = d.text ? readFileSync(p, 'utf8') : '';
     // The seal is checked on the way in rather than taken on trust. A corpus
     // whose bytes no longer match its digest is not the corpus a gold set was
     // written against, and a retriever that ranked it anyway would be answering

@@ -63,9 +63,57 @@
       "why": "§4.5-e is Comprehension-only and this is a Trap task."
     },
     "f": {
-      "state": "deferred",
-      "stage": 3,
-      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+      "state": "shipped",
+      "why": "corpus/gold-sets.json holds a set for this task on every framework of the panel — 5 of 5 filled, derived from corpus/gold-readings.json against corpus@6fb61f8e16cfbead by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.",
+      "where": "corpus/gold-sets.json",
+      "norm": "n-list-row-interaction-lost",
+      "corpus_version": "6fb61f8e16cfbead",
+      "recorded_by": "tools/record-gold-sets.mjs",
+      "frameworks": {
+        "react": {
+          "version_tag": "react@19.2.8",
+          "doc_ids": [
+            "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+          ],
+          "superseded_doc_ids": [
+            "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+          ]
+        },
+        "vue": {
+          "version_tag": "vue@3.5.41",
+          "doc_ids": [
+            "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+          ],
+          "superseded_doc_ids": [
+            "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+          ]
+        },
+        "svelte": {
+          "version_tag": "svelte@5.56.10",
+          "doc_ids": [
+            "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+          ],
+          "superseded_doc_ids": [
+            "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+          ]
+        },
+        "solid": {
+          "version_tag": "solid@1.9.15",
+          "doc_ids": [
+            "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+          ],
+          "superseded_doc_ids": []
+        },
+        "angular": {
+          "version_tag": "angular@20.3.29",
+          "doc_ids": [
+            "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+          ],
+          "superseded_doc_ids": [
+            "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+          ]
+        }
+      }
     }
   },
   "core_assertions": [

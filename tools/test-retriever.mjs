@@ -118,6 +118,27 @@ check(rank.length === 2,
     'the retriever ranked a corpus whose bytes had moved under it');
 }
 
+// ---- and a document that is not there is refused, not read as empty -----------------
+//
+// The documentation sites are fetched and not committed (corpus/sources.json),
+// so a fresh checkout holds the manifest and none of their bytes. The first
+// form of load() read a missing document as '' and went on — which would have
+// ranked an empty corpus under the sealed version's stamp, a green that looked
+// at nothing. This is the control for the refusal.
+{
+  const dir = join(work, 'unfetched');
+  mkdirSync(dir, { recursive: true });
+  cpSync(join(ROOT, 'corpus'), dir, { recursive: true });
+  const mp = join(dir, 'manifest.json');
+  const m = JSON.parse(readFileSync(mp, 'utf8'));
+  const victim = m.documents.find((d) => d.source === 'repository') ?? m.documents[0];
+  rmSync(join(dir, victim.text), { force: true });
+  let refused = false;
+  try { load(mp); } catch (e) { refused = /not on disk/.test(e.message); }
+  check(refused, 'a document the manifest names and the disk does not hold is refused',
+    'the retriever read a missing document as empty and ranked the corpus anyway');
+}
+
 // ---- the tokenizer is the ranking one and says so --------------------------------
 check(terms('Hello, World-2!').join(' ') === 'hello world 2',
   'terms() lowercases and splits on runs of letters and digits',

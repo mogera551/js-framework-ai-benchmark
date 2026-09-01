@@ -62,9 +62,57 @@
       "why": "§4.5-e is Comprehension-only and this is a Trap task."
     },
     "f": {
-      "state": "deferred",
-      "stage": 3,
-      "why": "§12 fixes the gold document set at Stage 3 by name."
+      "state": "shipped",
+      "why": "corpus/gold-sets.json holds a set for this task on every framework of the panel — 3 of 5 filled, derived from corpus/gold-readings.json against corpus@6fb61f8e16cfbead by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.",
+      "where": "corpus/gold-sets.json",
+      "norm": "n-late-response-writes-to-gone-view",
+      "corpus_version": "6fb61f8e16cfbead",
+      "recorded_by": "tools/record-gold-sets.mjs",
+      "frameworks": {
+        "react": {
+          "version_tag": "react@19.2.8",
+          "doc_ids": [
+            "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+          ],
+          "superseded_doc_ids": [
+            "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+          ]
+        },
+        "vue": {
+          "version_tag": "vue@3.5.41",
+          "doc_ids": [
+            "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md",
+            "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+          ],
+          "superseded_doc_ids": [
+            "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+          ]
+        },
+        "svelte": {
+          "version_tag": "svelte@5.56.10",
+          "doc_ids": [],
+          "superseded_doc_ids": [],
+          "none": true,
+          "why": "the teardown is documented as a mechanism; no page says that an answer arriving after the component is destroyed must not write"
+        },
+        "solid": {
+          "version_tag": "solid@1.9.15",
+          "doc_ids": [],
+          "superseded_doc_ids": [],
+          "none": true,
+          "why": "onCleanup is documented as a mechanism; no page names a late answer writing into a disposed scope"
+        },
+        "angular": {
+          "version_tag": "angular@20.3.29",
+          "doc_ids": [
+            "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+            "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md"
+          ],
+          "superseded_doc_ids": [
+            "angular@19.2.15/angular/angular/adev/src/content/guide/signals/resource.md"
+          ]
+        }
+      }
     }
   },
   "core_assertions": [

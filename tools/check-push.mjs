@@ -149,11 +149,44 @@ console.log(`  ${differing}/${byTask.size} task(s) whose bundle differs between 
   console.log(`  ${Math.min(...sizes)}–${Math.max(...sizes)} document(s) per bundle`);
   console.log(`  ${cross}/${bundles.length} bundle(s) hold a document of a framework other than their own`);
 }
-console.log(`${LF}what the bundle cannot carry, and the ground:`);
-console.log('  §7.5 publishes a push-bundle GOLD COVERAGE — the share of a bundle that is gold. §4.5-f s gold');
-console.log('  document sets are empty for this version and corpus/gold-sets.json says why, so the coverage is');
-console.log('  undefined rather than zero. A version publishing it as zero would be reporting that the bundle');
-console.log('  missed documents that do not exist.');
+// GOLD COVERAGE IS COMPUTED WHERE A SET EXISTS AND CALLED UNDEFINED WHERE NONE
+// DOES. An earlier form of this block printed, as a sentence, that the gold
+// sets were empty and the coverage therefore undefined — true of a corpus of
+// twelve READMEs, and a literal.
+{
+  const goldPath = join(ROOT, 'corpus', 'gold-sets.json');
+  const gold = existsSync(goldPath) ? JSON.parse(readFileSync(goldPath, 'utf8')) : null;
+  console.log(`${LF}what the bundle carries of the gold set, measured:`);
+  if (!gold) {
+    console.log('  §7.5 push-bundle GOLD COVERAGE — no corpus/gold-sets.json, so the coverage is undefined rather than zero.');
+  } else if (gold.corpus?.version !== corpus.version) {
+    console.log(`  §7.5 push-bundle GOLD COVERAGE — corpus/gold-sets.json is for corpus@${gold.corpus?.version} and this is corpus@${corpus.version}; re-derive it before reading a coverage off it.`);
+  } else {
+    const setFor = (task, fw) => (gold.sets ?? []).find((s) => s.task === task && s.framework === fw);
+    let withSet = 0;
+    let filled = 0;
+    let hit = 0;
+    const shares = [];
+    for (const b of bundles) {
+      const s = setFor(b.task, b.framework);
+      if (!s) continue;
+      withSet += 1;
+      if (!(s.doc_ids ?? []).length) continue;
+      filled += 1;
+      const goldIds = new Set(s.doc_ids);
+      const words = b.bundle.taken.reduce((n, t) => n + t.words, 0);
+      const goldWords = b.bundle.taken.filter((t) => goldIds.has(t.doc_id)).reduce((n, t) => n + t.words, 0);
+      shares.push(words ? goldWords / words : 0);
+      if (goldWords > 0) hit += 1;
+    }
+    const mean = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : 0;
+    console.log(`  §7.5 push-bundle GOLD COVERAGE — ${withSet} of ${bundles.length} bundle(s) belong to a task that names a norm and so have a set,`);
+    console.log(`  ${filled} of those a filled one; ${hit} of ${filled} hold at least one gold document, and the share of bundle words that is`);
+    console.log(`  gold averages ${(mean * 100).toFixed(1)}% at a ${BUDGET}-word budget. A gold page is usually longer than this budget, and §3.1 takes a`);
+    console.log('  document whole or not at all, so the coverage is a property of the budget as much as of the ranking.');
+    console.log(`  ${bundles.length - withSet} bundle(s) belong to tasks that name no norm and have no set: undefined there, not zero.`);
+  }
+}
 console.log('  §3.2 runs C1 at 8k and 32k TOKENS. The budget above is WORDS, because §6.4 registers a tokenizer');
 console.log('  this repository does not carry, and a word count published as a token budget is a number in the');
 console.log('  wrong unit.');

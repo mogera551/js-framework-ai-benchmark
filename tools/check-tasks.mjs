@@ -624,6 +624,37 @@ for (const id of dirs(TASKS)) {
   // outright — a fixed vocabulary is easy to memorise, so a held-out variant
   // sharing the public one's vocabulary leaves §9-3's generalization test inert
   // for this type.
+  // §4.5-f, WHEN SHIPPED. The set lives in corpus/gold-sets.json and the block
+  // here is written FROM it by tools/record-gold-sets.mjs, so the block is held
+  // to the file and the file to the corpus: a set for every framework of the
+  // panel, the same doc_ids and version_tag per framework, and the corpus
+  // version the sets were derived against. The file is read from the
+  // repository and not beside --tasks, because it is not a task artifact: a
+  // copy of the task tree claims a set the one sets file holds or it does not.
+  if (ships.f?.state === 'shipped') {
+    const goldPath = join(ROOT, 'corpus', 'gold-sets.json');
+    const RULEF = '§4.5-f a shipped gold set is the one corpus/gold-sets.json holds';
+    if (!existsSync(goldPath)) {
+      fail(id, RULEF, 'no corpus/gold-sets.json');
+    } else {
+      const gold = JSON.parse(readFileSync(goldPath, 'utf8'));
+      if (ships.f.corpus_version !== gold.corpus?.version) {
+        fail(id, '§4.5-f a shipped gold set names the corpus it was derived against',
+          `the block says corpus@${ships.f.corpus_version} and the sets are corpus@${gold.corpus?.version}`);
+      }
+      for (const fw of frameworks) {
+        const s = (gold.sets ?? []).find((x) => x.task === id && x.framework === fw);
+        const blk = ships.f.frameworks?.[fw];
+        if (!s) { fail(id, RULEF, `${fw}: the file holds no set for this task`); continue; }
+        if (!blk) { fail(id, RULEF, `${fw}: the block holds no set`); continue; }
+        const a = JSON.stringify(blk.doc_ids ?? []);
+        const b = JSON.stringify(s.doc_ids ?? []);
+        if (a !== b) fail(id, RULEF, `${fw}: the block names ${a.slice(0, 60)} and the file ${b.slice(0, 60)}`);
+        if (blk.version_tag !== s.version_tag) fail(id, RULEF, `${fw}: version_tag ${blk.version_tag} against the file s ${s.version_tag}`);
+      }
+    }
+  }
+
   if (ships.e?.state === 'shipped') {
     const sides = { public: (m.variant_split?.public ?? []), held_out: (m.variant_split?.held_out ?? []) };
     const variantOf = (rel) => rel.split('/').pop().replace(/\.md$/, '');

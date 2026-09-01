@@ -114,29 +114,33 @@ for (const fw of FRAMEWORKS) {
   console.log(`  ${fw.padEnd(8)} ${String(mine.length).padStart(3)} doc(s)  ${String(mine.reduce((n, d) => n + d.words, 0)).padStart(6)} word(s)  ${tags.join(' ')}`);
 }
 
-console.log(`${LF}what this corpus cannot serve, and the ground:`);
-console.log('  §4.5-f gold document sets — a gold set names the doc_ids that STATE the norm a task turns on.');
-console.log(`     The corpus is ${words} words of package prose across ${docs.length} documents. The frameworks put`);
-console.log('     their documentation on their documentation sites and ship a README in the package; a corpus');
-console.log('     assembled from published packages therefore cannot carry a statement of a norm to point at.');
-if (norms !== null) console.log(`     The catalog holds ${norms} core norm(s), none of which this corpus states.`);
+// WHAT THE CORPUS CAN SERVE IS READ FROM THE MEASUREMENT. An earlier form of
+// this block printed, as literal sentences, that the corpus was package prose
+// which stated no norm — true of twelve READMEs and false the day the
+// documentation sites were added, which is the shape tools/check-judge.mjs and
+// tools/check-freeze.mjs each carried once. The numbers come from
+// corpus/gold-reachability.json, and a stale one is said to be stale.
+const reachPath = join(ROOT, 'corpus', 'gold-reachability.json');
+const fromRepos = docs.filter((d) => d.source === 'repository');
+console.log(`${LF}what this corpus can serve, measured:`);
+console.log(`  ${fromRepos.length} of ${docs.length} document(s) come from documentation sites at pinned commits (corpus/sources.json); ${docs.length - fromRepos.length} from packages.`);
+{
+  const reach = existsSync(reachPath) ? JSON.parse(readFileSync(reachPath, 'utf8')) : null;
+  if (!reach) {
+    console.log('  §4.5-f gold document sets — no corpus/gold-reachability.json; run tools/measure-gold.mjs');
+  } else if (reach.corpus?.version !== m.version) {
+    console.log(`  §4.5-f gold document sets — gold-reachability.json was measured on corpus@${reach.corpus?.version} and this is corpus@${m.version}; re-run tools/measure-gold.mjs`);
+  } else {
+    const none = reach.norms_the_corpus_states_nothing_about ?? 0;
+    console.log(`  §4.5-f gold document sets — ${reach.norms - none} of ${reach.norms} core norm(s) share a phrase with some document here and ${none} share none;`);
+    console.log('     a zero is decisive (that norm cannot be stated here) and a positive count is not. Whether a document');
+    console.log('     STATES a norm is a reading, and corpus/gold-sets.json holds what was read and the sentence each set rests on.');
+  }
+}
 console.log('  §3.4 priority signals — deprecation notices, version badges and canonical markers are properties of');
-console.log('     documentation pages. Two READMEs at two versions are a version PAIR without a contradiction in it.');
-// WHAT THE MEASUREMENT SAID, AGAINST WHAT THIS FILE FIRST CLAIMED. It said the
-// retriever "ranks the same handful of documents for every prompt, so R2 and R3
-// have no spread to read". tools/check-retriever.mjs measured it: eight queries
-// give eight distinct top-five sets, five documents are ever ranked first, and
-// eleven of the twelve are reachable. The spread is real. What is missing is not
-// separation between documents — it is that no document STATES A NORM, so there
-// is nothing for a gold set to point at and nothing for a reach rate to be a
-// rate over. Those are different failures and the first one was a guess.
-console.log('  §3.1 the C1 push bundle and the pull channel — the retriever DOES separate these documents:');
-console.log('     tools/check-retriever.mjs measures eight distinct top-five sets over eight queries. What R2 and');
-console.log('     R3 lack is not spread but a gold set to be a rate over, which is the first item above.');
-console.log(`${LF}  What follows is a branch and not a hole: §12 puts the corpus at Stage 3 and every task defers (f)`);
-console.log('  on that ground. What this file adds is that the corpus assembled from PUBLISHED PACKAGES is not');
-console.log('  the corpus §3.4 describes, and that the difference is a licensing and access decision the index');
-console.log('  owns rather than an authoring cost it can pay.');
+console.log(fromRepos.length
+  ? '     documentation pages, and the documentation pages are here at two standings per framework.'
+  : '     documentation pages, and none is here: two READMEs at two versions are a version PAIR without a contradiction in it.');
 
 // ---- and the branch §4.5-f is in, read against the measurement ----------------
 //
@@ -167,6 +171,29 @@ console.log('  owns rather than an authoring cost it can pay.');
         for (const id of set.doc_ids ?? []) {
           if (!ids.has(id)) fail('§4.5-f a gold set names doc_ids IN the sealed corpus', set.task + ': ' + id + ' is not in the corpus');
         }
+        for (const id of set.superseded_doc_ids ?? []) {
+          if (!ids.has(id)) fail('§4.5-f a gold set names doc_ids IN the sealed corpus', set.task + ': superseded ' + id + ' is not in the corpus');
+        }
+        // THE VERSION_TAG IS THE ONE THAT COUNTS AS CURRENT, and the pages are
+        // at that standing. §4.5-f pairs the doc_ids with the tag, §5.2-R's R3
+        // matches on it and §5.2-T decides version mixing against it; a set
+        // carrying another tag, or naming a superseded page as gold, would hand
+        // all three the wrong side of the boundary.
+        if (set.framework && set.version_tag !== `${set.framework}@${FROZEN[set.framework]}`) {
+          fail('§4.5-f a gold set carries the version_tag that counts as current',
+            `${set.task}/${set.framework}: ${set.version_tag}, and the panel freezes ${set.framework}@${FROZEN[set.framework]}`);
+        }
+        for (const id of set.doc_ids ?? []) {
+          const d = docs.find((x) => x.doc_id === id);
+          if (d && d.standing !== 'current') fail('§4.5-f a gold set names documents at the CURRENT standing', `${set.task}/${set.framework}: ${id} is ${d.standing}`);
+        }
+      }
+      // DERIVED AGAINST THIS CORPUS. A sets file carrying another corpus
+      // version is one whose doc_ids may all still exist and whose readings
+      // were taken on other bytes.
+      if (gold.corpus?.version && gold.corpus.version !== m.version) {
+        fail('§4.5-f the gold sets were derived against the corpus that is here',
+          `gold-sets.json is for corpus@${gold.corpus.version} and the corpus is corpus@${m.version}`);
       }
     }
     if (reach.corpus?.version !== m.version) {
@@ -180,5 +207,5 @@ if (problems.length) {
   for (const p of problems) console.log(`  ${p.rule} — ${p.detail}`);
   process.exit(1);
 }
-console.log(`${LF}OK   the corpus is what corpus/sources.json declares, and says what it cannot serve`);
+console.log(`${LF}OK   the corpus is what corpus/sources.json declares, and says what it can serve, measured`);
 process.exit(0);

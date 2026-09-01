@@ -164,7 +164,7 @@ const CASES = [
   { member: 'the retriever', artifact: 'tools/retrieve.mjs', from: '+', to: '-' },
   { member: 'the C-mix document set', artifact: 'corpus/c-mix.json', from: '+', to: '-' },
   { member: 'hint-ladder parameters', artifact: 'ladder/steps.json', from: '~', to: '-' },
-  { member: 'gold document sets', artifact: 'corpus/gold-sets.json', from: '~', to: '-' },
+  { member: 'gold document sets', artifact: 'corpus/gold-sets.json', from: '+', to: '-' },
   { member: 'the equivalence judge', artifact: 'tools/judge.mjs', from: '+', to: '-' },
   { member: 'the norm-intrinsic trap level data', artifact: 'catalog/trap-levels.json', from: '+', to: '-' },
   { member: 'the trap selection', artifact: 'catalog/trap-selection.json', from: '+', to: '-' },

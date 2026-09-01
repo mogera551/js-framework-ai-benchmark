@@ -48000,3 +48000,45 @@ prompt ranking の top-10 のうち、その run の枠組み自身の文書は 
 
 
 ---
+
+## §164 harness の第一段 —— loop を建て、stub で全分岐を走らせ、財布には先に弁を付けた
+
+Stage 4 (a)(b) が「届かない」のは run loop が無いからだった（§156 §4）。判断は「予算の執行は endpoint 呼び出しからで、loop 自体は無料」と整理して決まり、この節は**第一段：stub 駆動の配管**である。model は一度も呼ばれず、執行は 0 円。
+
+### 1. 建てたもの
+
+`tools/harness.mjs` —— §2.2 の loop。課題を pair spec から scaffold し、渡される木があれば敷き、prompt（variant＋TASK.md＋木の形 —— `promptFor` と同じ一つの定義）を driver に渡し、§2.2 の event stream を発し、no-progress で ladder を当て、submission ごとに snapshot と build＋core を回し、run 終端で checkpoint を取り、**自分の trace を `validate-trace` に通らなければ拒む**（§12 の「schema の trace でないものを harness は拒む」）。version は §159 と同じ token 列 digest（`harness@343cab2a…`）で、trace の `components.harness` に押される。
+
+### 2. 第一段が取った解釈（推定でなく記録）
+
+- **C1 の bundle は context であり event ではない。** §2.2 は `doc.open` を「agent が開いた文書」に定義し、§3.1 は τ を条件の名にしている。push された文書に `doc.open` を発すれば R1/R2 の読みが濁る。scaffold の文書は C1 で木から除く（§3.1 の文そのまま）。
+- **checkpoint は三種**（submission・hint・run_end）で、それぞれ build＋core を新しく回し、全部 `evidential: true`。狭める判定は §6.1 の較正でこの段の仕事ではない。
+- **ladder は 1→2→3 の順で、尽きたら以後は何も注入しない**（§2.3）。step 2/3 は catalog の `observed`／`theme` で埋まるため、**norm を持たない課題は step 1 しか受け取れない** —— これは §2.3 が norm 課題を前提に書かれていることの帰結で、そう記録した。
+- **n_sub・N_stall・N_idle・run_limit は保守的な stand-in**。§2.3 はこれらを「pilot の観測分布から再導出する」と書き、pilot はこの harness が要る —— 円環は「stand-in で回して較正で置き換える」以外に解けない。stand-in は `RULE` に名前と断りつきで居る。
+
+### 3. 財布の弁は、最初の執行の前に建てる
+
+`spendValve`：stub 以外の driver は、**上限が意図的に設定されていなければ**（`AOI_SPEND_CAP_USD` か `tools/run-ledger.json` の `cap_usd`。default では決して）起動を拒み、台帳が上限に達していても拒む。そして上限があっても**今は拒む** —— model driver は第二段であり、弁は最初の執行より先に在るべきだから。**超過の後に建てた停止弁は、超過の記録である。**
+
+### 4. 自己試験 —— 五つの run が五つの分岐
+
+`tools/test-harness.mjs`（本物の scaffold を四回建てる。偽の scaffold に対する harness は、誰も gate を回したことのない harness —— §153 の形）：
+
+1. **stub-green**（C1, τ=8k）：green で終わり、gates 両立、C1 では `doc.open` も `retrieval.query` も無い。
+2. **stub-stall**：core が前進しない submission が N_stall 続き、**step 1→2 の順で stall hint** が入り、hint 後に reference を書いて green に回復。checkpoint は三種が揃う。壊す編集は「build を壊さず core だけ進まない」形 —— boot gate を汚さないため。
+3. **stub-idle**：submission 無しの invocation が N_idle 続いて **idle hint（norm 無し課題なので step 1 まで）**、一度も submit しない run も run_end checkpoint に至る（§2.2）。読みは `agent.step` として trace に残る —— N_idle の単位そのもの。
+4. **stub-bad-open**：封印 corpus に無い doc_id を開こうとした run は **abort** され、それでも trace は validate する。
+5. **弁**：上限なしの paid driver は即拒否、上限ありでも「第二段が無い」で拒否。
+
+結果：**21/0**（初回で全緑。scaffold 四回で約 13 分）。`check-freeze` の harness 行は **~（partial）** —— 「loop は在り、model driver と較正が無い」という二つの根拠を行が言う。held 27・partial 2・absent **6**（harness が absent から partial へ動いた）。`test-freeze` **28/0**（harness の除去対照を含む）。
+
+### 5. 残っているもの（第二段の判断点）
+
+model driver（endpoint・上限・smoke → 見積もり → pilot の各点で確認）、§2.2 の agent 向け submission protocol の細目、§10-1 の run 割当。stage-3 は「loop は built、spend する側は not built」と分けて記録した。
+
+### 6. この節が残す一文
+
+> **円環（較正には pilot が要り、pilot には knob が要る）は、stand-in と名乗る stand-in でしか解けない。名乗らない stand-in は、較正されなかった登録値になる。**
+
+
+---

@@ -47824,3 +47824,61 @@ plain な参照（名前・`this`・その上の property 鎖。表明や括弧�
 
 
 ---
+
+## §160 封印 corpus を文書サイトで組み直し、gold document set を読んで書いた —— そして「述べる」を定義しなければ gold は gold にならなかった
+
+§156 以来、gold document set（§4.5-f）は「corpus が norm を述べていない」という測定済みの理由で空だった。理由は corpus の側にあった —— package が同梱する README 十二枚は norm を述べない。文書サイトを取り込む判断（§3.4 の「official documents only」の範囲、再配布、pin の仕方）は index 側のものとして提示し、推奨で決まった。この節はその実行である。
+
+### 1. 何を、どこから、どの commit で
+
+`corpus/sources.json` が `repositories` を宣言する。枠組みごとに二つ —— panel が凍結した版の側と、その前の版の側 —— で、それぞれ repository・commit・文書の path・license を名指す。
+
+- **pin の日付**：current 側は panel 凍結日（gate 測定 2026-08-23）以前の最新 commit。§9-4 が版を凍結した時点の文書、という意味が立つ。superseded 側は文書が次の major に切り替わる前日（React 19 の page が入る前日、solid-js 1.9.0 の前日）か、文書が枠組みの repository に住む場合はその版の tag（svelte、angular 19.2.15）。**angular 20.3.29 は angular/angular に tag が無い**（tag は 20.3.15 で止まっている）ので、`20.3.x` branch の「cut the v20.3.29 release」commit に pin した。
+- **範囲**：guide・reference・tutorial・glossary・error reference・style guide。blog・community・sponsor・翻訳は入れない。release note は告知であって norm を述べず、deprecation notice は reference page の属性である（§3.4）。
+- **取得**：commit を一つ、shallow、blob は named path の外を持たない（sparse checkout, cone）。angular/angular は巨大な repository で、文書はその一 directory である。
+- **再配布しない**：react.dev と vuejs/docs は CC-BY-4.0、solidjs/solid-docs は **license を述べていない**。`corpus/documents/repositories/` は `.gitignore` に入り、commit されるのは manifest —— doc_id・commit・digest —— だけである。「digest で封印し、同じ registry から再導出できる」という現行の設計そのもので、再配布が発生しない。
+
+結果：**1,687 文書、1,719,421 語、corpus@`6fb61f8e16cfbead`**（前は 12 文書、約 4,500 語）。tag で pin した二つは manifest が解決先の commit を記録する（svelte@5.56.10 は tag object `75870e2a` の先の `56a036f4`）。
+
+### 2. 取り込まれた文書が「無い」ことを、緑にしてはならない
+
+fresh checkout は manifest を持ち、文書サイトの byte を一つも持たない。`retrieve.load()` の最初の版は**無い文書を空文字として読んで先へ進んだ** —— 封印された版の stamp の下で空の corpus を rank する、何も見ていない緑である。無い文書は拒む（「run tools/build-corpus.mjs」）。`check-freeze` の corpus 行は「壊れている」と「取得されていない」を分けて言う。`test-retriever` に「manifest が名指し disk に無い文書は拒まれる」の負の対照を足した（15/0）。
+
+### 3. 「述べる」を定義しなければ、gold は gold にならない
+
+`measure-gold` は 12 norm すべてが**何かの文書と二語の並びを共有する**と測った。決定側（共有ゼロ＝述べていない）は一つも発火しない。**測定は何も除外せず、読みが決める。**
+
+読みは判断である。だから判断を検査可能にした。`corpus/gold-readings.json` が norm × 枠組み（12 × 5 = 60）ごとに、current 側の page と**文**を記録し、`tools/build-gold-sets.mjs` がそれを corpus に照らす —— page が corpus の current 文書であること、文が（空白を畳んだうえで）その page に byte 単位で在ること。どちらかが崩れた reading は拒まれ、file は書かれない。**「述べる」の定義**も file に書いた：**その norm が名指す失敗か、その破れが失敗になる規則を、自分の言葉で言っている**こと。使えば失敗を避けられる API を記述しているだけの page は述べていない —— それを gold にすれば、reach rate は「関係のある page」の率になる。
+
+60 のうち **52 が述べ、8 が述べない**。述べない 8 は何を探し、最も近い page がどれかを記録し、その最も近い page の文も corpus に照らされる（空であることの主張も、誰も見ていない page についての主張であってはならない）。**述べない**の内訳：solid の input binding（signal を value に束ねる例はあるが、どちらが source of truth かを言う文が無い）、svelte・solid の「遅れて届いた応答」（teardown／onCleanup は機構として書かれ、破棄後の書き込みを名指す文は無い）、vue・svelte の「stale read からの lost update」（state はその場で読まれ、pending value という概念が文書に無い）、angular の「部分状態の観測」、svelte・solid の「古い応答が新しい応答を上書き」。
+
+set は課題 × 枠組み。norm は manifest の `targets_norm`。trap 課題 39 × 5 = **195 set、174 充足・21 空**。各 set は current の version_tag と、superseded 側の**対応 page**（同じ path、旧文書の配置が違う vue2／svelte4 は reading が名指す path）を持つ —— §5.2-T の version-mixing が run を照らす「古い隣人」であって、norm を述べると主張するものではない。
+
+### 4. 主張の両側を器に
+
+- `tools/record-gold-sets.mjs` が 39 課題の `task.json` に (f) を**gold-sets.json から**書く（手で書かない）。`check-tasks` は shipped (f) を file に照らす —— 全枠組みの set、同じ doc_ids と version_tag、導出元の corpus 版。`test-tasks` に負の対照二つ（92/0）。
+- `check-corpus` は set を corpus に照らす —— doc_id が在る、current standing である、version_tag が panel の凍結版である、gold-sets が**この** corpus に対して導出されている。`test-corpus` の正の対照は「空の set list が通る」から「今ある set が通る」へ動き（枝が corpus とともに動いた）、負の対照を四つ足した（18/0）。
+- `check-push` は「gold set は空なので coverage は undefined」と**印字していた**。set がある今は計算する：**255 bundle のうち set を持つ 195、充足 174、そのうち gold 文書を一つでも持つのは 3、bundle の語のうち gold の割合は平均 0.4%**（2,000 語予算）。gold page は概ねこの予算より長く、§3.1 は文書を丸ごと取るか取らないかなので、coverage は ranking の性質である以上に**予算の性質**である —— そして予算は語であって token ではない（§6.4 の tokenizer は無い）。set の無い課題（norm を名指さない 12 課題）では undefined であって zero ではない。**この数は読むべき数である**：C1 の push bundle が gold に届かないなら、R2 の reach と push-bundle gold coverage は §3.2 の token 予算で測り直すまで、予算の下限の話にしかならない。
+- `check-corpus` と `measure-gold` の「この corpus は package の散文で norm を述べない」という文は**文字列だった**（§158・§159 と同じ形）。測定を読む文に置き換えた。
+
+### 5. 残った判断 —— norm を名指さない 12 課題
+
+pool の 10 課題（Generation・Modification・Migration・Repair）と Comprehension の 2 課題は manifest に norm を持たない。§4.5-f の「the norm the task turns on」は trap 課題にしか定義されておらず、pool 課題がどの norm を turn on するかは**読みではなく判断**である。この file は推測せず、`tasks_without_a_set` に記録した。判断は選択肢として出す。
+
+### 6. 数
+
+- corpus@`6fb61f8e16cfbead`：1,687 文書（package 12 ＋ repository 1,675）、1,719,421 語、10 version_tag。react 330 / vue 162 / svelte 134 / solid 462 / angular 599。
+- retriever：8 query で 8 の異なる top-5、**38/1,687** が top-5 に届く（12 文書のとき 11/12）。shared・deterministic・versioned は緑。
+- push：255 bundle、1〜7 文書、**250/255** が自枠組み以外の文書を持つ（retriever が枠組みを知らない、§3.1 の通り）。gold coverage は §4 の通り。
+- gold：readings 60（52 述べる／8 述べない）、set 195（174 充足／21 空）、(f) shipped 39 課題。
+- 自己試験：test-corpus 18/0（+4）、test-retriever 15/0（+1）、test-tasks 92/0（+2）、test-freeze 24/0、test-adversarial 19/0、test-push 11/0。check-freeze：held **26**（+1：gold document sets）・partial 1・absent 8。
+- 数は写していない。`build-corpus` / `check-corpus` / `measure-gold` / `build-gold-sets` / `check-push` / `check-freeze` が印字する。
+
+### 7. この節が残す一文
+
+> **読みは判断であり、判断は検査できない。検査できるのは、判断が寄りかかった文がその page に在るかどうかである —— だから文を記録する。**
+
+そしてもう一つ。**「述べていない」という空の主張も、最も近い page とその文を名指して初めて、誰かが反証できる主張になる。**
+
+
+---

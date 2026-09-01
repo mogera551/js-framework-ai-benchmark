@@ -47921,3 +47921,44 @@ Generation・Modification・Repair の 7 課題と Comprehension の 2 課題は
 
 
 ---
+
+## §162 tokenizer を設計目標として持ち、gold coverage を登録された token 予算で測った —— 併せて、穴の台帳と clone の一行
+
+三件の実行。いずれも選択肢と推奨で決まった（A-1・B-2・G）。
+
+### 1. tokenizer —— 単位の負債を返す
+
+§3.2 は C1 を **8k／32k token** で回すと登録し、§6.4 は tokenizer を凍結 member に数える。この repository は registry を持たず、これまで予算はすべて**語**で測り、そう名乗ってきた（「単位違いの数を token と呼ぶな」は §156 以来の規律）。`tools/tokenizer.mjs` がそれを設計目標として持つ —— θ_D を `THRESHOLDS` が持つのと同じ形（§159 の前例）。
+
+- **選んだもの**：cl100k_base。開かれた BPE ランキング、pure-JS 実装（js-tiktoken）を**exact 版で pin**、network も native module も無し。
+- **名前ではなく data で pin する**：tokenizer とは rank 表である。module は読み込んだ表を digest し、pin した値（`3e3644762e32…`）と違えば**数えずに拒む** —— 動いた依存は「新しい tokenizer」ではなく「別の tokenizer」。`VERSION` はその digest で、数え方が変わるときにだけ動く。実装の版も pin と照合して拒む。
+- **単位の注意も器に書いた**：これは cl100k_base の token であって、特定の model endpoint の token ではない。registry が別の tokenizer を登録した版は、この file を置き換えて測り直す。
+
+自己試験 9 件：値で pin した既知の数 5、**token ≠ 語**（この module の存在理由そのもの —— 句読点で割れる文で語数と一致したら語を数えている）、決定性、`VERSION`＝表の digest、そして**動いた表は違う digest になる**（拒否が発火できることの対照）。
+
+### 2. take() —— 「丸ごと・rank 順・予算まで」の loop を一つにする
+
+token 予算の coverage を測るのに、`assemble` の取り分け loop をもう一つ書けば §0 の「複製された定義」になる（pair-digest で一度払った授業料）。`push-bundle` の `assemble` から **`take(ranked, corpus, budget, measure)`** を切り出し、check-push は同じ loop を token の物差しで回す。`assemble` の引数は 3 のまま —— check-push が「agent は検索しない」の証跡として `assemble.length === 3` を検査しているからで、`measure` は default 引数として length に数えられない。
+
+測定：各文書の token 数は一度だけ数えて cache、各 bundle は一度だけ rank して両予算で取る。結果 —— **8,000 token で gold を持つ bundle は 0/189、32,000 token で 2/189、gold の token 割合は平均 0.0%**（2,000 語予算では 3/189 だった）。
+
+**予算を増やしたのに減った。** これは器の答えとして筋が通る：丸ごと取るか取らないかの規則の下では、予算を増やすと**それまで入らなかった大きな非 gold page が rank 順に先に予算を食い**、小さな予算なら（大きな page を飛ばした隙間に）入っていた小さな gold page が押し出される —— **coverage は予算に対して単調ではない**。そして単調でないことよりも大きい所見はこうである：**prompt に対する BM25 は、gold page をほとんど上位に置かない。** §160 の「coverage は予算の性質」という読みは半分で、登録された予算で測り直した今、残り半分は ranking の性質だと分かった。C1 の R2 がこの corpus で低く出るなら、それは予算のせいではない。
+
+### 3. 穴の台帳（B-2）と clone の一行（G）
+
+- `docs/AOI-spec-0.6-holes.md`：監査に散った**登録済みの穴**の索引 —— a_uniq の「試料の難しさ」（§156）、θ_D の推定量（§156）、pair_holdout の時系列（§159）、§4.5-f の「turns on する norm」が trap 以外に未定義（§161）、弱い一件（§5.2-D の二根拠が一文に潰れやすい）。**索引であって記録ではない** —— 記録は監査の節にあり、台帳は 0.7 の起草者が 47,000 行を読まずに済むための一枚。後段（harness・registry・κ_R）の**段階の負債**は載せない —— それは節の穴ではない。
+- `corpus/README.md`：fresh clone は manifest だけを持つので、`node tools/build-corpus.mjs` の一行と、corpus 系 file の一覧。
+
+### 4. 数
+
+- tokenizer `cl100k_base@3e3644762e322beb`（js-tiktoken@1.0.21、MIT）。test-tokenizer **9/0**。
+- check-freeze：**held 27**（+1：the tokenizer）・partial 1・absent 7。test-freeze **26/0**（+2：tokenizer の除去と正の対照。fixture の複製一覧に tokenizer.mjs を足すまで、対照は「木に無い状態」に対して書かれていた —— §156 の test-freeze と同じ形がもう一度）。
+- test-push 11/0。check-push は構造検査を語予算のまま、gold coverage を語と token の両方で印字。
+- 数は写していない。`test-tokenizer` / `check-freeze` / `check-push` が印字する。
+
+### 5. この節が残す一文
+
+> **tokenizer とは rank 表である。名前で pin した依存は動けるが、digest で pin した表は動けば拒まれる —— 単位を返すとは、その単位の定義を器に持たせることである。**
+
+
+---

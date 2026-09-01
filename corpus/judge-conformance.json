@@ -6,9 +6,9 @@
     "out_of_class": "§4.5-d's out-of-class class is declared not measurable for this version — its pairs need independent authors and blinded double judgment, neither available here — so the false-negative rate is the in-class one alone. That absence is its OWN ground for §5.2-D's instrument branch, for every framework, and it stands whatever the in-class rate says: §4.5-d's words are that the judge is then 'unvalidated on the thing it exists to be validated on'. The verdict below is the OTHER ground, θ_D on the in-class sample, and the two are kept apart here because a change on the second can otherwise read as a change on the first.",
     "thresholds": "θ_D and θ′_D are registry values this repository does not carry. What is published is the pair of rates and their one-sided 95% lower limits; no pass or fail is declared against a number nobody has registered."
   },
-  "_the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. THEY WERE NOT, because the pairs were authored before a normalizer existed and nothing constrained them to one. The conformance test is the instrument that says so. At this revision six of them have been re-authored to the normalizer's transformations — §4.5-d's own words — and the rest already were; corpus/judge-residue.json (pair_debt_settled) holds what each one replaced.",
+  "_the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. THEY WERE NOT, because the pairs were authored before a normalizer existed and nothing constrained them to one. The conformance test is the instrument that says so. At this revision six of them have been re-authored to the normalizer's transformations — §4.5-d's own words — and the rest already were; corpus/judge-residue.json (pair_debt_settled) holds what each one replaced. At this revision the last of them, t-take-back/p-06, is absorbed by the normalizer rather than re-authored: the pattern it moves is a syntax form, and the assertion it moves with it is erased under a position RULE.types now states.",
   "judge": {
-    "version": "be6414fd07f3ab6a",
+    "version": "8c250f15e2dcf312",
     "rule": {
       "absorbs": [
         "formatting-and-comment-differences",
@@ -17,11 +17,13 @@
         "equivalent-syntax-forms"
       ],
       "_absorbs_why": "§4.5-d names these four as the ones the normalizer claims to absorb, and §0.3 puts the equivalence class on the task's DECLARED classes. Every pool task in this repository declares exactly these four.",
-      "alpha": "a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone",
+      "alpha": "a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone, and an optional chain `?.` is printed as itself rather than as a dot, because whether an access short-circuits is behaviour",
       "reordering": "top-level declarations sorted by normalized body, and the top level s other statements put through the same run rule the inside of a function uses; a class body is a list too, so its properties and its methods sort by the same rule, with a property that names another member barred from crossing it",
       "_reordering_why": "Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted them blind would absorb a transformation that is not always meaning-preserving. Sorting only the top-level DECLARATIONS was the other half of the mistake: it left `const items = ref(...)` beside `const notes = ref(...)` in source order, which is what a <script setup> is made of, and left an Angular component s state — held in class properties — unreachable altogether.",
       "components": "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
-      "syntax": "a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value",
+      "syntax": "a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value; an array or object binding pattern whose source is a PLAIN REFERENCE — a name, this, or a property chain over one — is the index or property access it stands for, a rest element being a slice, so `const [a, ...r] = xs` and `const a = xs[0]; const r = xs.slice(1)` are one form. A default, a nested pattern, a computed key, an object rest, or a source that is a call is left alone: expanding those would evaluate something twice or change what a missing value means. The expansion reads the source as an ARRAY, which is what the pattern is written against in every pair here and what the normalizer cannot check without types; a pattern over a Set or a Map is not the same program as an index into it, and that limit is stated rather than hidden",
+      "types": "TYPES ARE NOT MEANING. A type annotation, a type assertion written as `as`, `!` or `satisfies`, a type argument list, a type parameter list, a type-only import or export, an interface, a type alias, an overload signature, a bodiless method, an index signature, an implements clause, and an accessibility, readonly or override modifier on a class MEMBER are erased at compile time and change nothing the core acceptance set can observe, so they are dropped before anything is rendered. What is KEPT because it runs: an enum, a namespace, a decorator, a static member, and any modifier on a CONSTRUCTOR PARAMETER, which is a parameter property and emits an assignment. An angle-bracket assertion `<T>x` is not unwrapped, because a .tsx file reads it as an element. A .tsx file is parsed as TSX rather than as TypeScript, and JSX text is read the way JSX reads it — lines trimmed and joined with one space, a whitespace-only line holding a newline dropped, a comment-only expression dropped — so that a line break inside markup is formatting there as it is everywhere else",
+      "_types_why": "§0.3 s equivalence class is the meaning-preserving transformations, and the meaning this benchmark can observe is what the core acceptance set observes: behaviour. Two artifacts that both BUILD and differ only in erased syntax cannot differ there. The position before this one — types as content — was never stated; it was the fallback renderer printing every child of every node, and its cost on the pair set was one pair (t-take-back/p-06, five judgments) while its cost on model output, which adds and omits annotations freely, is measured by no pair here. The cost of THIS position is the one corpus/judge-residue.json named: two files differing only in an assertion become one. On the 505 known-inequivalent pairs that cost is zero, because every one of them builds and differs at run time — which is what the false-positive side of the conformance test is for.",
       "reordering_inside": "runs of adjacent SIMPLE statements — a declaration, an assignment, or an import that BINDS names — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs. Two things cross a barrier all the same: a declaration with NO initializer, which evaluates nothing and so may move past any statement that does not mention the name it binds; and a run of two or more guards on the same subject against DISTINCT literals, which cannot both fire and is therefore rendered as a sorted set rather than a sequence. A repeated literal, two subjects, or a guard that does not return is left as a barrier."
     }
   },
@@ -46,10 +48,10 @@
   ],
   "in_class": {
     "judged": 402,
-    "false_negatives": 5,
-    "rate": 0.012437810945273632,
-    "lower_limit_95": 0.006066771445230398,
-    "lower_limit_95_exact": 0.004913304847258713,
+    "false_negatives": 0,
+    "rate": 0,
+    "lower_limit_95": 0,
+    "lower_limit_95_exact": 0,
     "theta_D": 0.05,
     "exceeds_theta_D": false
   },
@@ -126,57 +128,29 @@
       "of": 402,
       "rate": 0.0124,
       "_what_moved": "not the judge — the version is the one above. Six pairs declared equivalent-syntax-forms for transformations that are not syntax forms were re-authored to forms §4.5-d names, at the same sites and the same count (corpus/judge-residue.json, pair_debt_settled), and the 27 judgments they cost went with them. The counterfactual the previous revision recorded — 5/402 with them settled — is what the measurement now says."
+    },
+    {
+      "judge": "8c250f15e2dcf312",
+      "false_negatives": 0,
+      "of": 402,
+      "rate": 0,
+      "added": "RULE.types — a type annotation, an as / ! / satisfies assertion, a type argument or parameter list, a type-only import or export, an interface, a type alias, an overload signature, a bodiless method, an index signature, an implements clause and the accessibility, readonly and override modifiers on a class MEMBER are erased, and what runs — an enum, a namespace, a decorator, a static member, a modifier on a constructor PARAMETER — is kept. A binding pattern over a plain reference is expanded on the source to the accesses it stands for, a rest element to a slice. A .tsx file is parsed as TSX, with JSX text read the way JSX reads it.",
+      "_what_the_negative_side_found": "The property-access rule printed every access with a dot, so `x?.y` and `x.y` were one string. It had gone unseen for as long as `x!` was content, because the pair that shows it — `x!.y` against `x?.y` — differed on the `!`. The moment the `!` was erased, the control for it came back SAME, and what it had caught was the dot. `?.` is now printed as itself, and RULE.alpha says so.",
+      "_and_what_the_version_did_not": "VERSION is a digest of the RULE texts and not of the code. The dot fix changed what the judge answers and changed nothing in VERSION until a sentence about `?.` was added to RULE.alpha for it. A version that digests the rule as WRITTEN can stand still while the rule as RUN moves — which is recorded here as a limit of the version rather than repaired, since a version that moved on every comment edit would say nothing either."
     }
   ],
   "false_positives": [],
   "remaining": {
-    "_count": "1 pair, 5 framework judgments",
-    "pairs": [
-      "t-take-back/p-06"
-    ],
-    "what": "an array binding pattern with a rest element written as an index and a slice — and a type assertion narrowed with it",
-    "why_it_still_fails": "The binding pattern is a syntax form and a destructuring-to-index rule would reach it. The pair also moves a type assertion, and erasing assertions is a decision about every pair rather than this one: defensible, since an assertion is compiled away, and not free, since two files differing only in an assertion would become one while the false-positive side sits at 0/505. That decision is left with the registry that sets theta_D.",
-    "where": "corpus/judge-residue.json, judge_debt",
-    "consequence": "none for the verdict — 5/402 sits inside theta_D with these five in it"
+    "_count": "0 pairs, 0 framework judgments",
+    "_what_would_show_next": "Nothing in the pair set. The pairs are constructed from the normalizer s transformations — §4.5-d s words, true of every pair at this revision — so a false negative here would be a pair that moved something the normalizer does not claim, which corpus/judge-residue.json would have to name. What this sample does NOT measure is the judge on model output, which is what §5.2-D reads it on, and the held-out half §6.4 names and this repository cannot split.",
+    "_limits_stated_rather_than_hidden": [
+      "a binding pattern is expanded as if its source were an array; over a Set or a Map the two forms are different programs, and the normalizer has no types to tell",
+      "a value import of a name used only as a type is elided by the compiler and is NOT elided here, since that needs usage analysis; `import type` and an import whose every specifier is type-only are",
+      "a `declare` property on a class and an abstract property emit nothing and are printed as content"
+    ]
   },
-  "_what_follows": "The choice the previous revision of this file declined to make was made, and on §4.5-d's side: the pairs were re-authored to the normalizer's transformations, which is what that clause's own words ask for ('constructed from the normalizer's own transformations'), and the class was NOT widened to semantic equivalences, since §5.2-D says the judge is an AST normalizer and not a prover. What that moves is a member of §9-4's freeze list, and the ground is recorded rather than assumed. A pair that was not constructed from the normalizer's transformations was not the member §4.5-d describes, so the re-authoring brings the artifact TO the frozen definition and not away from it; M_eq = 8 and every site are unchanged, so no floor moved; each replaced transformation is kept under _was in the pair file, so the earlier state is recoverable and the measurements before and after can be compared; and no scored run has read either set, this repository holding no run harness (corpus/stage-4.json). §12 places replenishment of a pair set at Stage 2 or 3 and never at Stage 4, and this repository has executed no part of Stage 4 that reads the pairs other than this conformance test itself. The five judgments that remain are judge work and sit inside theta_D.",
+  "_what_follows": "The residue is empty and the number to read is 0/402 against 0/505 on a sample the judge was written against — a weaker claim than a held-out half would give, and the only claim this repository can make. The next thing that would move the rate is model output, and the two positions taken here — types are not meaning, a pattern is its accesses — are the two a model exercises most: annotations added and dropped, and patterns written where the reference indexes. Both are measured on the false-positive side too, where the cost of a wider equivalence would show, and it shows as 0/505 because every known-inequivalent artifact builds and differs at run time.",
   "measured_by": "tools/check-judge.mjs",
-  "false_negatives": [
-    {
-      "task": "t-take-back",
-      "pair": "p-06",
-      "framework": "react",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-06",
-      "framework": "vue",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-06",
-      "framework": "svelte",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-06",
-      "framework": "solid",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    },
-    {
-      "task": "t-take-back",
-      "pair": "p-06",
-      "framework": "angular",
-      "file": "src/lib/history.ts",
-      "equivalent": false
-    }
-  ],
+  "false_negatives": [],
   "residue": "corpus/judge-residue.json"
 }

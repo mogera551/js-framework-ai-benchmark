@@ -93,16 +93,18 @@ export const RULE = {
     'equivalent-syntax-forms',
   ],
   _absorbs_why: "§4.5-d names these four as the ones the normalizer claims to absorb, and §0.3 puts the equivalence class on the task's DECLARED classes. Every pool task in this repository declares exactly these four.",
-  alpha: 'a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone',
+  alpha: 'a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone, and an optional chain `?.` is printed as itself rather than as a dot, because whether an access short-circuits is behaviour',
   reordering: 'top-level declarations sorted by normalized body, and the top level s other statements put through the same run rule the inside of a function uses; a class body is a list too, so its properties and its methods sort by the same rule, with a property that names another member barred from crossing it',
   _reordering_why: 'Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted them blind would absorb a transformation that is not always meaning-preserving. Sorting only the top-level DECLARATIONS was the other half of the mistake: it left `const items = ref(...)` beside `const notes = ref(...)` in source order, which is what a <script setup> is made of, and left an Angular component s state — held in class properties — unreachable altogether.',
   components: "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
-  syntax: 'a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value',
+  syntax: 'a ternary, an if-with-else, a guard-and-return and a && or || are one form, and a conditional on a negative condition is flipped to the positive one with its branches exchanged; a template literal, a concatenation and String() of one thing are one form; a concise arrow body and a block holding one return are one form; a function declaration and a bound arrow assigned to a const are one form; a negated equality is the inequality and a comparison against a boolean literal is the value; an array or object binding pattern whose source is a PLAIN REFERENCE — a name, this, or a property chain over one — is the index or property access it stands for, a rest element being a slice, so `const [a, ...r] = xs` and `const a = xs[0]; const r = xs.slice(1)` are one form. A default, a nested pattern, a computed key, an object rest, or a source that is a call is left alone: expanding those would evaluate something twice or change what a missing value means. The expansion reads the source as an ARRAY, which is what the pattern is written against in every pair here and what the normalizer cannot check without types; a pattern over a Set or a Map is not the same program as an index into it, and that limit is stated rather than hidden',
+  types: 'TYPES ARE NOT MEANING. A type annotation, a type assertion written as `as`, `!` or `satisfies`, a type argument list, a type parameter list, a type-only import or export, an interface, a type alias, an overload signature, a bodiless method, an index signature, an implements clause, and an accessibility, readonly or override modifier on a class MEMBER are erased at compile time and change nothing the core acceptance set can observe, so they are dropped before anything is rendered. What is KEPT because it runs: an enum, a namespace, a decorator, a static member, and any modifier on a CONSTRUCTOR PARAMETER, which is a parameter property and emits an assignment. An angle-bracket assertion `<T>x` is not unwrapped, because a .tsx file reads it as an element. A .tsx file is parsed as TSX rather than as TypeScript, and JSX text is read the way JSX reads it — lines trimmed and joined with one space, a whitespace-only line holding a newline dropped, a comment-only expression dropped — so that a line break inside markup is formatting there as it is everywhere else',
+  _types_why: "§0.3 s equivalence class is the meaning-preserving transformations, and the meaning this benchmark can observe is what the core acceptance set observes: behaviour. Two artifacts that both BUILD and differ only in erased syntax cannot differ there. The position before this one — types as content — was never stated; it was the fallback renderer printing every child of every node, and its cost on the pair set was one pair (t-take-back/p-06, five judgments) while its cost on model output, which adds and omits annotations freely, is measured by no pair here. The cost of THIS position is the one corpus/judge-residue.json named: two files differing only in an assertion become one. On the 505 known-inequivalent pairs that cost is zero, because every one of them builds and differs at run time — which is what the false-positive side of the conformance test is for.",
   reordering_inside: 'runs of adjacent SIMPLE statements — a declaration, an assignment, or an import that BINDS names — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs. Two things cross a barrier all the same: a declaration with NO initializer, which evaluates nothing and so may move past any statement that does not mention the name it binds; and a run of two or more guards on the same subject against DISTINCT literals, which cannot both fire and is therefore rendered as a sorted set rather than a sequence. A repeated literal, two subjects, or a guard that does not return is left as a barrier.',
 };
 
 export const VERSION = createHash('sha256')
-  .update(JSON.stringify([RULE.absorbs, RULE.alpha, RULE.reordering, RULE.reordering_inside, RULE.syntax, RULE.components]))
+  .update(JSON.stringify([RULE.absorbs, RULE.alpha, RULE.reordering, RULE.reordering_inside, RULE.syntax, RULE.components, RULE.types]))
   .digest('hex').slice(0, 16);
 
 // ---- §5.2-D's branch, which is a rule and not a sentence -------------------------
@@ -164,9 +166,121 @@ export function branch(fn, fp) {
  * four classes it claims to absorb. Every rule below the first four is there
  * because a pair the pool had already measured landed on it.
  */
+/**
+ * A binding pattern over a plain reference, written out as the accesses it
+ * stands for. Done on the SOURCE and re-parsed, rather than on the tree, so
+ * that every rule after it — the locals' digest names first of all — sees
+ * `const next = xs[0]` and never a pattern.
+ *
+ * WHAT IS EXPANDED AND WHAT IS NOT. The source must be a plain reference — a
+ * name, `this`, or a property chain over one, possibly under an assertion or
+ * parentheses — because the expansion reads it once per element and a call
+ * would run once per element too. Each element must be a bare name: a default
+ * changes what an undefined slot means, a nested pattern is another statement,
+ * a computed key is an expression, an object rest is an omission. Anything else
+ * leaves the statement exactly as written.
+ *
+ * THE SOURCE IS TAKEN FOR AN ARRAY. A pattern over a Set or a Map destructures
+ * through the iterator and an index into it reads undefined, so the two are
+ * not one program; the normalizer has no types and cannot tell. Every pair in
+ * the pool destructures an array, and RULE.syntax says so rather than
+ * pretending the rule knows.
+ */
+function expandDestructuring(T, source, filename, scriptKind) {
+  const LF = String.fromCharCode(10);
+  const K = T.SyntaxKind;
+  const plain = (e) => T.isIdentifier(e) || e.kind === K.ThisKeyword
+    || (T.isPropertyAccessExpression(e) && !e.questionDotToken && plain(e.expression));
+  const pure = (e) => plain(e)
+    || ((T.isAsExpression(e) || T.isNonNullExpression(e) || T.isSatisfiesExpression(e) || T.isParenthesizedExpression(e)) && pure(e.expression));
+  const IDENT = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  for (let round = 0; round < 8; round++) {
+    const file = T.createSourceFile(filename, source, T.ScriptTarget.ES2022, true, scriptKind);
+    const edits = [];
+    const expand = (stmt) => {
+      const decls = stmt.declarationList.declarations;
+      if (!decls.some((d) => T.isArrayBindingPattern(d.name) || T.isObjectBindingPattern(d.name))) return null;
+      const flags = stmt.declarationList.flags;
+      const kw = (flags & T.NodeFlags.Const) ? 'const' : (flags & T.NodeFlags.Let) ? 'let' : 'var';
+      const mods = (stmt.modifiers ?? []).map((m) => m.getText(file)).join(' ');
+      const head = (mods ? mods + ' ' : '') + kw + ' ';
+      const out = [];
+      for (const d of decls) {
+        if (T.isIdentifier(d.name)) { out.push(head + d.getText(file) + ';'); continue; }
+        if (!d.initializer || !pure(d.initializer)) return null;
+        const src = plain(d.initializer) ? d.initializer.getText(file) : '(' + d.initializer.getText(file) + ')';
+        const els = d.name.elements;
+        if (T.isArrayBindingPattern(d.name)) {
+          for (let i = 0; i < els.length; i++) {
+            const el = els[i];
+            if (T.isOmittedExpression(el)) continue;
+            if (el.initializer || el.propertyName || !T.isIdentifier(el.name)) return null;
+            if (el.dotDotDotToken) {
+              if (i !== els.length - 1) return null;
+              out.push(head + el.name.text + ' = ' + src + '.slice(' + i + ');');
+            } else {
+              out.push(head + el.name.text + ' = ' + src + '[' + i + '];');
+            }
+          }
+        } else {
+          for (const el of els) {
+            if (el.dotDotDotToken || el.initializer || !T.isIdentifier(el.name)) return null;
+            let key;
+            if (!el.propertyName) key = el.name.text;
+            else if (T.isIdentifier(el.propertyName)) key = el.propertyName.text;
+            else if (T.isStringLiteral(el.propertyName)) key = el.propertyName.text;
+            else return null;
+            const access = IDENT.test(key) ? src + '.' + key : src + '[' + JSON.stringify(key) + ']';
+            out.push(head + el.name.text + ' = ' + access + ';');
+          }
+        }
+      }
+      return out.join(LF);
+    };
+    const visit = (nd) => {
+      if (T.isVariableStatement(nd)) {
+        const text = expand(nd);
+        // An expanded statement is not descended into: a declarator that holds
+        // a function with a pattern of its own is reached on the next round,
+        // after this edit has been applied, so no two edits overlap.
+        if (text !== null) { edits.push({ start: nd.getStart(file), end: nd.getEnd(), text }); return; }
+      }
+      nd.forEachChild(visit);
+    };
+    visit(file);
+    if (!edits.length) return source;
+    edits.sort((a, b) => b.start - a.start);
+    for (const e of edits) source = source.slice(0, e.start) + e.text + source.slice(e.end);
+  }
+  return source;
+}
+
 export async function normalize(source, filename = 'x.ts', collect = null) {
   const T = await parser();
-  const file = T.createSourceFile(filename, source, T.ScriptTarget.ES2022, true, T.ScriptKind.TS);
+  // A .tsx FILE IS PARSED AS TSX. Read as TypeScript, `<li>` is an assertion to
+  // the type li — a parse of something that is not a program, the defect
+  // RULE.components records for .vue and .svelte — and it happened to work for
+  // as long as every child of every node was printed. Under RULE.types a type
+  // node is dropped, and a tag name that the parser took for a type would be
+  // dropped with it.
+  const scriptKind = /\.tsx$/i.test(filename) ? T.ScriptKind.TSX : T.ScriptKind.TS;
+  source = expandDestructuring(T, source, filename, scriptKind);
+  const file = T.createSourceFile(filename, source, T.ScriptTarget.ES2022, true, scriptKind);
+
+  // A STATEMENT THAT IS ONLY A TYPE IS NOT A STATEMENT. See RULE.types. An
+  // import whose every binding is type-only is elided by the compiler whether
+  // or not it says `import type`, so it is read the same way.
+  const typeOnly = (s) => typeof s !== 'string' && (
+    T.isTypeAliasDeclaration(s) || T.isInterfaceDeclaration(s)
+    || (T.isImportDeclaration(s) && !!s.importClause && (
+      !!s.importClause.isTypeOnly
+      || (!s.importClause.name && !!s.importClause.namedBindings && T.isNamedImports(s.importClause.namedBindings)
+        && s.importClause.namedBindings.elements.length > 0
+        && s.importClause.namedBindings.elements.every((e) => e.isTypeOnly))))
+    || (T.isExportDeclaration(s) && !!s.isTypeOnly)
+    || (T.isFunctionDeclaration(s) && !s.body)
+    || (s.modifiers ?? []).some((m) => m.kind === T.SyntaxKind.DeclareKeyword)
+  );
 
   // --- what a statement reads and what it writes ----------------------------
   //
@@ -320,8 +434,14 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
     }
     // A property name is not a binding. history.past is a property of an
     // argument, and renaming it would make two different programs one.
+    //
+    // `?.` IS KEPT. The first version of this rule printed every access with a
+    // dot, so `x?.y` and `x.y` were one string — and it went unseen for as long
+    // as `x!` was content, because the pair that would have shown it, `x!.y`
+    // against `x?.y`, differed on the `!`. RULE.types erased the `!`, the
+    // negative control for it fired, and what it caught was this line.
     if (T.isPropertyAccessExpression(node)) {
-      return `prop(${render(node.expression, scope)}.${node.name.text})`;
+      return `prop(${render(node.expression, scope)}${node.questionDotToken ? '?.' : '.'}${node.name.text})`;
     }
     if (T.isPropertyAssignment(node)) {
       const key = T.isIdentifier(node.name) ? node.name.text : node.name.getText();
@@ -438,6 +558,25 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
     if (T.isStringLiteral(node)) return `str:${node.text}`;
     if (T.isParenthesizedExpression(node)) return render(node.expression, scope);
 
+    // --- types are not meaning (RULE.types) ------------------------------------
+    // `x as T`, `x!` and `x satisfies T` are x. The angle-bracket form is NOT
+    // unwrapped: a .tsx file reads `<T>x` as an element, and a rule that saw
+    // through it would see through a tag.
+    if (T.isAsExpression(node) || T.isNonNullExpression(node) || T.isSatisfiesExpression(node)) {
+      return render(node.expression, scope);
+    }
+    // JSX text, read the way JSX reads it. Text on one line is content, space
+    // included; text across lines is trimmed line by line and joined with one
+    // space, and a whitespace-only run holding a newline is nothing at all.
+    if (T.isJsxText(node)) {
+      const text = node.text;
+      if (!/[\r\n]/.test(text)) return `jsxtext:${text}`;
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      return lines.length ? `jsxtext:${lines.join(' ')}` : null;
+    }
+    // `{/* a comment */}` is an expression holding nothing.
+    if (T.isJsxExpression(node) && !node.expression) return null;
+
     // A return carries its expression and nothing else, so a concise arrow body
     // and a block holding one return land on the same string.
     if (T.isReturnStatement(node)) {
@@ -467,7 +606,7 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
         const outer = new Map(inner);
         const locals = [];
         for (const stmt of node.body.statements) {
-          if (!T.isVariableStatement(stmt)) continue;
+          if (!T.isVariableStatement(stmt) || typeOnly(stmt)) continue;
           for (const d of stmt.declarationList.declarations) {
             if (T.isIdentifier(d.name)) locals.push(d);
           }
@@ -554,7 +693,10 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
         // each either runs or is not named, so each is a barrier.
         return { writes: new Set(), reads: new Set(), simple: false };
       };
-      const members = [...node.members];
+      // RULE.types: an overload signature, an abstract method and an index
+      // signature emit nothing and are not members at run time.
+      const members = [...node.members].filter((m) =>
+        !(T.isMethodDeclaration(m) && !m.body) && !T.isIndexSignatureDeclaration(m));
       const info = members.map(memberDefUse);
       const out = [];
       let i = 0;
@@ -581,17 +723,66 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
       // rule-writing, which is what a side at zero is for.
       const head = (node.modifiers ?? []).map((m) => render(m, scope)).join(',');
       const name = node.name ? node.name.text : '';
-      const tp = (node.typeParameters ?? []).map((t2) => render(t2, scope)).join(',');
-      const heritage = (node.heritageClauses ?? []).map((h) => render(h, scope)).join(',');
-      return `class(${head}|${name}|${tp}|${heritage}){${out.join(';')}}`;
+      // RULE.types: the type parameters and the implements clause are erased;
+      // the extends clause runs, and stays.
+      const heritage = (node.heritageClauses ?? [])
+        .filter((h) => h.token !== T.SyntaxKind.ImplementsKeyword)
+        .map((h) => render(h, scope)).join(',');
+      return `class(${head}|${name}||${heritage}){${out.join(';')}}`;
     }
     // --- everything else ------------------------------------------------------
-    const kids = node.getChildren(file).filter((c) => c.kind !== T.SyntaxKind.SyntaxList || c.getChildCount(file) > 0);
-    if (kids.length === 0) {
+    //
+    // Every child is printed, EXCEPT the ones RULE.types erases. The filter is
+    // decided per child against its neighbours, because what a type takes with
+    // it is written around it: the colon before an annotation, the angle
+    // brackets around a type argument list, the comma beside a type-only import
+    // specifier.
+    const K = T.SyntaxKind;
+    const kids0 = node.getChildren(file);
+    if (kids0.length === 0) {
       const text = node.getText(file);
       return text === '' ? kind : `${kind}:${text}`;
     }
-    return `${kind}(${kids.map((c) => render(c, scope)).join(',')})`;
+    const drop = kids0.map((c) => c.kind === K.SyntaxList && c.getChildCount(file) === 0);
+    const isTypeArgList = (c) => c.kind === K.SyntaxList && c.getChildCount(file) > 0
+      && c.getChildren(file).every((k) => k.kind === K.CommaToken || T.isTypeNode(k) || T.isTypeParameterDeclaration(k));
+    const memberModifier = (c) => [K.PrivateKeyword, K.ProtectedKeyword, K.PublicKeyword, K.ReadonlyKeyword, K.OverrideKeyword].includes(c.kind);
+    for (let i = 0; i < kids0.length; i++) {
+      const c = kids0[i];
+      // A type node — but not `extends Base<T>`, which is a type node by kind
+      // and a run-time expression by nature; its own type arguments go below.
+      if (T.isTypeNode(c) && !T.isExpressionWithTypeArguments(c)) { drop[i] = true; continue; }
+      // The colon before an annotation.
+      if (c.kind === K.ColonToken && kids0[i + 1] && T.isTypeNode(kids0[i + 1]) && !T.isExpressionWithTypeArguments(kids0[i + 1])) { drop[i] = true; continue; }
+      // `?` on a parameter or a property, `!` on a property or a declaration.
+      if (c.kind === K.QuestionToken && (T.isParameter(node) || T.isPropertyDeclaration(node))) { drop[i] = true; continue; }
+      if (c.kind === K.ExclamationToken && (T.isPropertyDeclaration(node) || T.isVariableDeclaration(node))) { drop[i] = true; continue; }
+      // `<T, U>` — the list and the brackets around it.
+      if (isTypeArgList(c) && kids0[i - 1]?.kind === K.LessThanToken && kids0[i + 1]?.kind === K.GreaterThanToken) {
+        drop[i - 1] = drop[i] = drop[i + 1] = true; continue;
+      }
+      // `type A` inside an import or export list, with the comma beside it.
+      if ((T.isImportSpecifier(c) || T.isExportSpecifier(c)) && c.isTypeOnly) {
+        drop[i] = true;
+        if (kids0[i + 1]?.kind === K.CommaToken) drop[i + 1] = true;
+        else if (kids0[i - 1]?.kind === K.CommaToken) drop[i - 1] = true;
+        continue;
+      }
+      // private / protected / public / readonly / override on a class MEMBER.
+      // On a constructor PARAMETER the same word is a parameter property and
+      // emits an assignment, so there it stays.
+      if (memberModifier(c) && node.kind === K.SyntaxList && node.parent && !T.isParameter(node.parent)) { drop[i] = true; continue; }
+    }
+    const parts = [];
+    for (let i = 0; i < kids0.length; i++) {
+      if (drop[i]) continue;
+      const r = render(kids0[i], scope);
+      if (r !== null) parts.push(r);
+    }
+    // A list every member of which was erased is nothing, and its parent skips
+    // it — the same way it skips a list that was empty to begin with.
+    if (node.kind === K.SyntaxList && parts.length === 0) return null;
+    return parts.length ? `${kind}(${parts.join(',')})` : kind;
   };
 
   /**
@@ -600,7 +791,7 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
    * sort.
    */
   function statements(stmts, scope) {
-    const list = [...stmts];
+    const list = [...stmts].filter((s) => !typeOnly(s));
     const out = [];
 
     // A CHAIN OF MUTUALLY EXCLUSIVE GUARDS IS A SET, NOT A SEQUENCE.
@@ -738,6 +929,11 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
         round.set(name, `t${key}${nth ? '_' + nth : ''}`);
       };
       for (const st of file.statements) {
+        // RULE.types: a `declare function f` or an overload signature binds
+        // nothing at run time. The rendering loop already skipped it; this loop
+        // named it, so `f` was a renamed binding on one side and a free name on
+        // the other.
+        if (typeOnly(st)) continue;
         if (T.isFunctionDeclaration(st) && st.name) bind(st, st.name.text, st);
         if (T.isVariableStatement(st)) {
           for (const d of st.declarationList.declarations) {
@@ -787,7 +983,8 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
   const declarations = [];
   const restNodes = [];
   for (const s of file.statements) {
-    const isDecl = T.isFunctionDeclaration(s) || T.isTypeAliasDeclaration(s) || T.isInterfaceDeclaration(s)
+    if (typeOnly(s)) continue;
+    const isDecl = T.isFunctionDeclaration(s)
       || (T.isVariableStatement(s) && s.declarationList.declarations.length === 1
         && s.declarationList.declarations[0].initializer
         && (T.isArrowFunction(s.declarationList.declarations[0].initializer)

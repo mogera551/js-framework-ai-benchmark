@@ -15,8 +15,8 @@
         {
           "check": "D judge conformance (§5.2-D)",
           "instrument": "tools/judge.mjs, tools/check-judge.mjs",
-          "result": "false negatives 5/402 = 1.24%, one-sided 95% lower limit 0.61% (Wilson) / 0.49% (Clopper-Pearson); false positives 0/505. At the previous revision: 32/402 = 7.96%, limit 6.01% / 5.85%, on the same judge version — what moved was the pair set.",
-          "verdict": "theta_D = 0.05 is NOT cleared by the lower limit on either estimator, so on this ground D takes §5.2-D's scored branch. The previous revision sat at 32/402 and recorded that 27 of the 32 were pair debt — transformations declared equivalent-syntax-forms that were not syntax forms — and that settling them would put the judge at 5/402, bound 0.61%. corpus/judge-residue.json records the settlement, and the measurement now says what the counterfactual said, which is the check on that prediction.",
+          "result": "false negatives 0/402, one-sided 95% lower limit 0.00% on either estimator; false positives 0/505, on judge 8c250f15e2dcf312. Two revisions earlier: 32/402 (limit 6.01% / 5.85%), then 5/402 (0.61% / 0.49%) after the pair set was repaired, then this after the normalizer took a position on types and learned the binding pattern.",
+          "verdict": "theta_D = 0.05 is NOT cleared by the lower limit on either estimator, so on this ground D takes §5.2-D's scored branch. The residue is empty: corpus/judge-residue.json records the 27 judgments that were pair debt and the 5 that were judge debt, and how each was settled. The number is read on the whole pair set the judge was written against, which is the weaker claim §5.2-D's held-out half would strengthen and this repository cannot split.",
           "the_qualification_that_matters": "Two grounds demote D and this check reads one of them. The other — §4.5-d's out-of-class class being declared not measurable for the version, so that the judge is unvalidated outside the normalizer's claimed classes — stands untouched, and on it D remains on the instrument branch for every framework. The in-class result is a statement about the normalizer on the transformations it claims; it is not a statement about the transformations it does not."
         },
         {
@@ -49,7 +49,7 @@
   "summary": {
     "executed": 2,
     "not_reachable": 3,
-    "of_the_executed": "one now sits inside its registered threshold and one fails it, and both states are informative rather than blank: the judge's 32/402 was driven by 27 pair-debt cases, which were settled and took the rate to 5/402 with no change to the judge; the attributor's shortfall is driven by confounder shares nothing registers.",
+    "of_the_executed": "one now sits at zero inside its registered threshold and one fails it, and both states are informative rather than blank: the judge's 32/402 was 27 pair-debt cases and 5 judge-debt cases, all settled with the judge's rules and their controls; the attributor's shortfall is driven by confounder shares nothing registers.",
     "what_a_version_with_a_harness_gains": "parts (a) and (b) entire, plus the classifier conformance test if a classifier is built; kappa_R needs a second judge rather than a harness."
   }
 }

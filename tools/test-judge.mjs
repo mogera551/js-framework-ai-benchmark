@@ -319,6 +319,141 @@ await different(
     'a limit at the threshold demoted, which reads a tie as a failure');
 }
 
+// ---- types are not meaning (RULE.types) -----------------------------------------------
+//
+// The position is stated in RULE.types and its ground in RULE._types_why. The
+// controls are the two sides of it: erased syntax is absorbed, and syntax that
+// RUNS — a parameter property, an enum, a conversion, an optional chain — is
+// not. The negative side is what found the property-access rule printing every
+// access with a dot: `x!.y` against `x?.y` had differed on the `!` for as long
+// as the `!` was content, and the moment it was erased the pair came back one.
+await same(
+  `export function f(a: number[]) { const x: number = a[0] as number; return x; }`,
+  `export function f(a: number[]) { const x = a[0]; return x; }`,
+  'a type annotation and an as-assertion',
+);
+await same(
+  `export function f(x: { y?: number }) { return x.y!; }`,
+  `export function f(x: { y?: number }) { return x.y; }`,
+  'a non-null assertion',
+);
+await same(
+  `export const c = { kind: 'a' } satisfies { kind: string };`,
+  `export const c = { kind: 'a' };`,
+  'a satisfies clause',
+);
+await same(
+  `export const s = new Map<string, number>();\nexport const r = ref<number>(0);`,
+  `export const s = new Map();\nexport const r = ref(0);`,
+  'type arguments on a call and on a new',
+);
+await same(
+  `import type { A } from './a';\nimport { type B, b } from './b';\nexport interface I { x: number }\nexport type T = I;\nexport const f = (i: I): T => b(i);`,
+  `import { b } from './b';\nexport const f = (i) => b(i);`,
+  'type-only imports, an inline type specifier, an interface and a type alias',
+);
+await same(
+  `export class C implements I { private n = 0; readonly m: number = 1; protected go(): void {} }`,
+  `export class C { n = 0; m = 1; go() {} }`,
+  'an implements clause and the modifiers on class members',
+);
+await same(
+  `declare function g(x: number): number;\nexport const r = g(1);`,
+  `export const r = g(1);`,
+  'a declare — the top-level renaming loop once named it on one side and left it free on the other',
+);
+await different(
+  `export function f(x: unknown) { return x as number; }`,
+  `export function f(x: unknown) { return Number(x); }`,
+  'an assertion against a conversion, which runs',
+);
+await different(
+  `export class C { constructor(private x: number) {} }`,
+  `export class C { constructor(x: number) {} }`,
+  'a parameter property against a parameter — the modifier emits an assignment',
+);
+await different(
+  `export enum E { A, B }\nexport const x = E.A;`,
+  `export const x = 0;`,
+  'an enum, which runs',
+);
+await different(
+  `export function f(x?: { y: number }) { return x!.y; }`,
+  `export function f(x?: { y: number }) { return x?.y; }`,
+  'a non-null assertion against an optional chain — the chain runs',
+);
+await different(
+  `export function f(a: string[]) { return a?.[0]; }`,
+  `export function f(a: string[]) { return a[0]; }`,
+  'an optional element access against a plain one',
+);
+
+// ---- a .tsx file is parsed as TSX ---------------------------------------------------
+//
+// Read as TypeScript, `<li>` is an assertion to the type li, and RULE.types
+// would erase the tag with the type. The parse is chosen by the file name the
+// caller gives, which tools/check-judge.mjs gives as the path on disk.
+{
+  const tsx = { candidate: 'a.tsx', reference: 'b.tsx' };
+  const v1 = await judge(
+    `export const v = <div className="a">\n  hello\n  world\n</div>;`,
+    `export const v = <div className="a">hello world</div>;`, tsx);
+  check(v1.equivalent, 'absorbed — JSX text across lines is trimmed and joined', 'NOT absorbed — a line break inside JSX text');
+  const v2 = await judge(`export const v = <div>a</div>;`, `export const v = <span>a</span>;`, tsx);
+  check(!v2.equivalent, 'told apart — two JSX tags, which the TypeScript parse would have handed to RULE.types as types', 'WRONGLY absorbed — a tag name went with the types');
+  const v3 = await judge(`export const v = <b> hi </b>;`, `export const v = <b>hi</b>;`, tsx);
+  check(!v3.equivalent, 'told apart — spaces inside one-line JSX text are content', 'WRONGLY absorbed — one-line JSX text was trimmed');
+  const v4 = await judge(`export const v = <ul>{/* rows */}<li>a</li></ul>;`, `export const v = <ul><li>a</li></ul>;`, tsx);
+  check(v4.equivalent, 'absorbed — a comment-only JSX expression', 'NOT absorbed — a JSX comment');
+}
+
+// ---- a binding pattern is the accesses it stands for --------------------------------
+//
+// Expanded on the source before anything else runs (see expandDestructuring),
+// so the locals' digest names see the accesses and never the pattern. The
+// negative side is what the rule refuses: a wrong index is not the pattern, a
+// default is not an access, a call would run twice, an object rest omits.
+await same(
+  `export function f(a: number[]) { const [h, ...t] = a; return [h, t]; }`,
+  `export function f(a: number[]) { const h = a[0]; const t = a.slice(1); return [h, t]; }`,
+  'an array pattern with a rest, against an index and a slice',
+);
+await same(
+  `export function f(h: { ahead: B[] }) { const [next, ...ahead] = h.ahead as [B, ...B[]]; return { now: next, ahead }; }`,
+  `export function f(h: { ahead: B[] }) { const next = h.ahead[0] as B; const ahead = h.ahead.slice(1); return { now: next, ahead }; }`,
+  'tasks/t-take-back p-06 — the pattern under an assertion, the assertion on the element on the other side',
+);
+await same(
+  `export function f(p: { x: number; y: number }) { const { x, y: z } = p; return x + z; }`,
+  `export function f(p: { x: number; y: number }) { const x = p.x; const z = p.y; return x + z; }`,
+  'an object pattern with a rename, against two property accesses',
+);
+await same(
+  `export function f(a: number[]) { const [, b] = a; return b; }`,
+  `export function f(a: number[]) { const b = a[1]; return b; }`,
+  'a hole in an array pattern',
+);
+await different(
+  `export function f(p: number[]) { const [a, b] = p; return a + b; }`,
+  `export function f(p: number[]) { const a = p[0]; const b = p[2]; return a + b; }`,
+  'a pattern against the WRONG index',
+);
+await different(
+  `export function f(p: number[]) { const [a = 1] = p; return a; }`,
+  `export function f(p: number[]) { const a = p[0]; return a; }`,
+  'a default, which changes what an undefined slot means',
+);
+await different(
+  `export function f(g: () => number[]) { const [a, b] = g(); return a + b; }`,
+  `export function f(g: () => number[]) { const a = g()[0]; const b = g()[1]; return a + b; }`,
+  'a pattern over a CALL — expanding it would call twice',
+);
+await different(
+  `export function f(p: { a: number; b: number }) { const { a, ...rest } = p; return rest; }`,
+  `export function f(p: { a: number; b: number }) { const a = p.a; const rest = p; return rest; }`,
+  'an object rest, which is an omission and not an access',
+);
+
 // ---- the parser is required, not optional ------------------------------------------
 {
   // A judge that cannot parse must throw rather than answer. "No difference

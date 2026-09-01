@@ -71,9 +71,11 @@
       "_was_task_grain": "Until §145 this task held one schema and one key shared by two variants that asked the same question. §144 s freeze inventory reported it as a partial; §4.5-e forbids it outright."
     },
     "f": {
-      "state": "deferred",
-      "stage": 3,
-      "why": "§12 fixes the gold document set at Stage 3 by name: 'the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does'."
+      "state": "exempt",
+      "why": "Comprehension task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero.",
+      "where": "corpus/gold-sets.json",
+      "corpus_version": "6fb61f8e16cfbead",
+      "recorded_by": "tools/record-gold-sets.mjs"
     }
   },
   "core_assertions": [

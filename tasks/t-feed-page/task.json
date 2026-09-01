@@ -131,9 +131,78 @@
       "why": "§4.5-e is Comprehension-only and this is a Migration task."
     },
     "f": {
-      "state": "deferred",
-      "stage": 3,
-      "why": "§12 fixes the gold document set at Stage 3 BY NAME: \"the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does\". It is not a debt of this stage. An earlier revision of this manifest recorded it as outstanding, which read it as one and made every trap task here look blocked on a corpus no stage has reached; §12s dependency column has Stage 3 depending on Stage 1 alone, so it does not wait on this stage either."
+      "state": "shipped",
+      "why": "corpus/gold-sets.json holds a set for this task on every framework of the panel — 5 of 5 filled, on the api-form basis, derived from corpus/gold-readings.json against corpus@6fb61f8e16cfbead by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.",
+      "where": "corpus/gold-sets.json",
+      "basis": "api-form",
+      "corpus_version": "6fb61f8e16cfbead",
+      "recorded_by": "tools/record-gold-sets.mjs",
+      "frameworks": {
+        "react": {
+          "version_tag": "react@19.2.8",
+          "doc_ids": [
+            "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+            "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+          ],
+          "superseded_doc_ids": [
+            "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+          ],
+          "current_form": "a function component loading in useEffect and holding what it has in useState",
+          "previous_form": "a class component loading in componentDidMount, holding what it has in this.state and changing it through this.setState"
+        },
+        "vue": {
+          "version_tag": "vue@3.5.41",
+          "doc_ids": [
+            "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+            "vue@3.5.41/vuejs/docs/src/api/reactivity-core.md",
+            "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+          ],
+          "superseded_doc_ids": [
+            "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+            "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+          ],
+          "current_form": "<script setup> with ref and onMounted",
+          "previous_form": "the Options API, loading in created and holding what it has in data"
+        },
+        "svelte": {
+          "version_tag": "svelte@5.56.10",
+          "doc_ids": [
+            "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+            "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+          ],
+          "superseded_doc_ids": [
+            "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+            "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/02-svelte-store.md"
+          ],
+          "current_form": "$state and $effect, and no store",
+          "previous_form": "Svelte 4 syntax: onMount for loading, a writable store for what it has"
+        },
+        "solid": {
+          "version_tag": "solid@1.9.15",
+          "doc_ids": [
+            "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx"
+          ],
+          "superseded_doc_ids": [
+            "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-signal.mdx",
+            "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-effect.mdx"
+          ],
+          "current_form": "createResource, which carries the loading and failure states itself",
+          "previous_form": "loading by hand — a createSignal for each part of the state and a createEffect that calls the transport and sets them"
+        },
+        "angular": {
+          "version_tag": "angular@20.3.29",
+          "doc_ids": [
+            "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+            "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+          ],
+          "superseded_doc_ids": [
+            "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+            "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+          ],
+          "current_form": "a standalone component with the built-in control flow — @for, @if",
+          "previous_form": "an NgModule declaration, reaching *ngIf and *ngFor through CommonModule, and loading in ngOnInit"
+        }
+      }
     }
   },
   "core_assertions": [

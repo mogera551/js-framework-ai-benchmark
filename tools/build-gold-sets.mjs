@@ -66,9 +66,9 @@ const problems = [];
 const refuse = (what) => problems.push(what);
 
 /** Hold one cited sentence to the corpus; return the document it is in. */
-function cite(framework, c, where) {
-  const d = find(framework, 'current', c.doc);
-  if (!d) { refuse(`${where}: ${c.doc} is not a current-standing document of ${framework} in the sealed corpus`); return null; }
+function cite(framework, c, where, standing = 'current') {
+  const d = find(framework, standing, c.doc);
+  if (!d) { refuse(`${where}: ${c.doc} is not a ${standing}-standing document of ${framework} in the sealed corpus`); return null; }
   const text = collapse(textOf(d));
   if (!text.includes(collapse(c.sentence))) { refuse(`${where}: the sentence is not in ${d.doc_id} — "${c.sentence.slice(0, 60)}"`); return null; }
   return d;
@@ -123,6 +123,43 @@ for (const n of core) for (const fw of FRAMEWORKS) {
 }
 for (const x of norms) if (!core.includes(x.norm)) refuse(`${x.norm}: read, but not a core norm of the catalog`);
 
+// ---- the second basis: the API form a Migration task migrates to ---------------------
+//
+// A Migration task turns on no norm. Its manifest names, per framework, the
+// form it starts in and the form it migrates to (migration.previous_api), and
+// its gold pages are the ones that STATE the form it migrates to, at the
+// current standing; its superseded pages state the form it starts from, at
+// the superseded standing — which is exactly the pair §5.2-T's version-mixing
+// rate is decided over. Both sides are held to the corpus the way a norm
+// reading is.
+const forms = [];
+for (const r of readings.form_readings ?? []) {
+  const where = `${r.task} / ${r.framework} (form)`;
+  if (!FRAMEWORKS.includes(r.framework)) { refuse(`${where}: ${r.framework} is not on the panel`); continue; }
+  const evidence = [];
+  const ids = [];
+  for (const c of r.current ?? []) {
+    const d = cite(r.framework, c, where, 'current');
+    if (!d) continue;
+    evidence.push({ doc_id: d.doc_id, line: c.line, sentence: c.sentence });
+    if (!ids.includes(d.doc_id)) ids.push(d.doc_id);
+  }
+  const superseded = [];
+  const supersededEvidence = [];
+  for (const c of r.superseded ?? []) {
+    const d = cite(r.framework, c, `${where}, superseded side`, 'superseded');
+    if (!d) continue;
+    supersededEvidence.push({ doc_id: d.doc_id, line: c.line, sentence: c.sentence });
+    if (!superseded.includes(d.doc_id)) superseded.push(d.doc_id);
+  }
+  if (ids.length === 0) refuse(`${where}: no current page states the form`);
+  forms.push({
+    task: r.task, framework: r.framework, version_tag: CURRENT[r.framework],
+    current_form: r.current_form, previous_form: r.previous_form,
+    doc_ids: ids, evidence, superseded_doc_ids: superseded, superseded_evidence: supersededEvidence,
+  });
+}
+
 if (problems.length) {
   console.error(`REFUSED — ${problems.length} reading(s) the corpus does not bear out:`);
   for (const p of problems) console.error(`  ${p}`);
@@ -132,22 +169,59 @@ if (problems.length) {
 // ---- the sets, per task and framework -----------------------------------------------
 const TASKS = join(ROOT, 'tasks');
 const sets = [];
-const without = [];
+const exempt = [];
+const migrations = [];
 for (const id of readdirSync(TASKS).filter((d) => statSync(join(TASKS, d)).isDirectory()).sort()) {
   const mp = join(TASKS, id, 'task.json');
   if (!existsSync(mp)) continue;
   const m = JSON.parse(readFileSync(mp, 'utf8'));
-  const norm = m.targets_norm;
-  if (!norm) { without.push({ task: id, type: m.type }); continue; }
-  for (const fw of FRAMEWORKS) {
-    const x = norms.find((y) => y.norm === norm && y.framework === fw);
-    sets.push({
-      task: id, norm, framework: fw, version_tag: x.version_tag,
-      doc_ids: x.doc_ids, superseded_doc_ids: x.superseded_doc_ids,
-      ...(x.none ? { none: true, why: x.why } : {}),
-    });
+  // A trap task TARGETS a norm (§4.3); a task that is not one may say which
+  // norm it TURNS ON, in its own field, with the prompt sentence that does so.
+  const norm = m.targets_norm ?? m.turns_on_norm;
+  if (norm) {
+    if (!core.includes(norm)) { refuse(`${id}: names ${norm}, which is not a core norm of the catalog`); continue; }
+    for (const fw of FRAMEWORKS) {
+      const x = norms.find((y) => y.norm === norm && y.framework === fw);
+      sets.push({
+        task: id, basis: 'norm', named_by: m.targets_norm ? 'targets_norm' : 'turns_on_norm',
+        norm, framework: fw, version_tag: x.version_tag,
+        doc_ids: x.doc_ids, superseded_doc_ids: x.superseded_doc_ids,
+        ...(x.none ? { none: true, why: x.why } : {}),
+      });
+    }
+    continue;
   }
+  if (m.type === 'Migration') {
+    migrations.push(id);
+    for (const fw of FRAMEWORKS) {
+      const f = forms.find((y) => y.task === id && y.framework === fw);
+      if (!f) { refuse(`${id} / ${fw}: a Migration task with no form reading`); continue; }
+      sets.push({
+        task: id, basis: 'api-form', framework: fw, version_tag: f.version_tag,
+        current_form: f.current_form, previous_form: f.previous_form,
+        doc_ids: f.doc_ids, superseded_doc_ids: f.superseded_doc_ids,
+      });
+    }
+    continue;
+  }
+  // §4.5-f defines a gold set as the doc_ids that state THE NORM THE TASK
+  // TURNS ON. A task that targets none, turns on none and migrates nothing has
+  // no gold set by that definition: not a set nobody authored, a set the
+  // section defines nothing for. The four quantities that read a set are
+  // undefined for it, which is what corpus/gold-sets.json said of every task
+  // while the corpus was twelve READMEs, and what stays true of these.
+  exempt.push({
+    task: id, type: m.type,
+    why: `${m.type} task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero.`,
+  });
 }
+for (const f of forms) if (!migrations.includes(f.task)) refuse(`${f.task}: a form reading for a task that is not a Migration task`);
+if (problems.length) {
+  console.error(`REFUSED — ${problems.length} reading(s) the corpus or the task layer does not bear out:`);
+  for (const p of problems) console.error(`  ${p}`);
+  process.exit(1);
+}
+const without = exempt;
 
 const filled = sets.filter((s) => s.doc_ids.length > 0).length;
 const out = {
@@ -157,9 +231,10 @@ const out = {
   _the_unit: 'A set is per task and per framework. The norm is the one the task manifest names as targets_norm; the pages are the framework s own; the version_tag is the panel s frozen version of that framework.',
   _empty_sets_are_measured: 'A set with no doc_ids is a framework whose documentation, at the pinned commit, states the norm nowhere the reader could find — the reading says what was searched and names the nearest page. It is a state of that documentation and not a gap in the authoring, and it is a statement a page that did state the norm would refute.',
   _superseded_doc_ids: 'the page at the superseded standing that corresponds to a gold page — the stale neighbour §5.2-T s version-mixing reads a run against. Recorded, and not claimed to state the norm.',
-  _tasks_without_a_set: without.length
-    ? `${without.length} task(s) name no norm in their manifest (targets_norm) and get no set here: the framework-independent code-producing tasks of §4.5-d. What norm such a task turns on is not something this file guesses.`
-    : 'every task names a norm',
+  _bases: "A set rests on one of two bases and says which. 'norm': the task targets a norm (§4.3, trap tasks) or turns one on (turns_on_norm, with the prompt sentence that does), and the pages state that norm. 'api-form': the task is a Migration task and the pages state the API form it migrates to; its superseded pages state the form it starts from. A task on neither basis is exempt, with the ground beside it.",
+  _exempt: without.length
+    ? `${without.length} task(s) target no norm, turn on none and migrate nothing, and §4.5-f defines no gold set for them; tools/record-gold-sets.mjs writes (f) as exempt on that ground.`
+    : 'every task is on one basis or the other',
   corpus: { version: manifest.version, documents: docs.length },
   readings: 'corpus/gold-readings.json',
   measured_by: 'tools/measure-gold.mjs',
@@ -169,7 +244,9 @@ const out = {
   norms_stated_nowhere: norms.filter((x) => x.none).length,
   sets_count: sets.length,
   sets_filled: filled,
-  tasks_without_a_set: without,
+  sets_by_basis: { norm: sets.filter((s) => s.basis === 'norm').length, 'api-form': sets.filter((s) => s.basis === 'api-form').length },
+  exempt: without,
+  forms,
   norms,
   sets,
 };
@@ -177,5 +254,6 @@ const out = {
 writeFileSync(outPath, JSON.stringify(out, null, 2) + LF);
 console.log(`corpus@${manifest.version}  ${norms.length} reading(s): ${out.norms_stated_somewhere} state the norm somewhere, ${out.norms_stated_nowhere} nowhere`);
 console.log(`${sets.length} set(s) over ${new Set(sets.map((s) => s.task)).size} task(s) x ${FRAMEWORKS.length} framework(s); ${filled} filled, ${sets.length - filled} empty`);
-console.log(`${without.length} task(s) name no norm and get no set: ${without.map((w) => w.task).join(', ')}`);
+console.log(`${out.sets_by_basis.norm} set(s) on the norm basis, ${out.sets_by_basis['api-form']} on the api-form basis (${forms.length} form reading(s))`);
+console.log(`${without.length} task(s) exempt — target no norm, turn on none, migrate nothing: ${without.map((w) => w.task).join(', ')}`);
 console.log(`wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1')}`);

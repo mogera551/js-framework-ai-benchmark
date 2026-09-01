@@ -308,6 +308,18 @@ for (const id of dirs(TASKS)) {
   const isTrap = m.type === 'Trap';
   if (isTrap && !m.targets_norm) fail(id, '§4.3 a trap task names the norm it targets', 'targets_norm is not set');
   if (!isTrap && m.targets_norm) fail(id, '§4.3 only a trap task targets a norm', `${m.type} names ${m.targets_norm}`);
+  // §4.5-f reads a gold set against "the norm the task turns on". A trap task
+  // targets one (the line above reserves that word for it); a task that is not
+  // a trap may say which core norm its PROMPT turns on — t-note-list's does, in
+  // so many words — in its own field, with the sentence that does so beside it.
+  if (m.turns_on_norm) {
+    if (isTrap) fail(id, '§4.3 a trap task targets a norm rather than turning one on', `${id} is a Trap and names turns_on_norm`);
+    const core = existsSync(CLASSIFICATION)
+      ? new Set((JSON.parse(readFileSync(CLASSIFICATION, 'utf8')).measured ?? []).map((r) => r.norm_id))
+      : null;
+    if (core && !core.has(m.turns_on_norm)) fail(id, '§4.5-f a task that turns on a norm names a core norm', `${m.turns_on_norm} is not a norm of the catalog`);
+    if (!m._turns_on_why) fail(id, '§4.5-f a task that turns on a norm says where its prompt does', 'no _turns_on_why');
+  }
   if (isTrap && m.targets_norm) {
     const n = m.targets_norm;
     if (!admitted.has(n)) fail(id, '§4.3 the targeted norm is an admitted one', `${n} is not admitted`);
@@ -406,7 +418,14 @@ for (const id of dirs(TASKS)) {
         // Comprehension artifact, and which trap tasks a framework runs is a
         // function of its own silent set, so a pool holding them would grade
         // one judge on a sample that changed between frameworks.
-        (d === 'd' && PAIR_POOL_EXCLUDED.has(m.type));
+        (d === 'd' && PAIR_POOL_EXCLUDED.has(m.type)) ||
+        // §4.5-f defines a gold set as the doc_ids that state THE NORM THE TASK
+        // TURNS ON. A task that targets none, turns on none and migrates no API
+        // form has no gold set by that definition — not a set nobody authored,
+        // a set the section defines nothing for. A Migration task is read
+        // against the form it migrates to instead (corpus/gold-readings.json)
+        // and ships one; a task that names a norm ships one.
+        (d === 'f' && m.type !== 'Trap' && m.type !== 'Migration' && !m.targets_norm && !m.turns_on_norm);
       if (!granted) fail(id, '§4.5 an exemption is one the section grants', `(${d}) claims exempt and ${m.type} is not exempt from it`);
     }
     // §4.5-b is "a reference implementation per framework of the frozen

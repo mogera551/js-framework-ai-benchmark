@@ -86,11 +86,11 @@
       "built_by": "tools/build-gold-sets.mjs, from the readings and the sealed corpus; tools/record-gold-sets.mjs copies each task s set into its manifest",
       "checked_by": "tools/check-corpus.mjs (a set names current-standing doc_ids of this corpus, at the version_tag the panel freezes, derived against this corpus); tools/check-tasks.mjs (a shipped (f) is the set the file holds)",
       "self_test": "tools/test-corpus.mjs, tools/test-tasks.mjs",
-      "what_a_reading_is": "For each core norm and each framework, the page at the current standing that states the norm — names the failure, or the rule whose breach is that failure — and the sentence it does so in. tools/build-gold-sets.mjs refuses a reading whose page is not in the corpus or whose sentence is not on the page, so a reading is a claim the tree checks and not one beside it.",
-      "what_was_read": "60 readings: 52 state the norm somewhere, 8 nowhere — and an empty reading names what was searched and the nearest page, because a framework whose documentation states a norm nowhere is a state of that documentation and not a gap in the authoring.",
-      "the_sets": "195 sets over 39 tasks x 5 frameworks, 174 filled; each carries the version_tag that counts as current and the page at the superseded standing that corresponds to a gold page, as the stale neighbour §5.2-T reads a run against.",
-      "what_is_still_open": "12 tasks name no norm in their manifest — the framework-independent code-producing tasks of §4.5-d and the two Comprehension tasks — and get no set: which norm such a task turns on is a decision, not a reading, and it is put as one rather than guessed.",
-      "the_previous_state": "A gold set names 'the doc_ids in the sealed corpus that state the norm the task turns on'. tools/measure-gold.mjs measures that the corpus states none of the twelve core norms: seven share no two-word … (the entry this replaces recorded that the corpus of twelve READMEs stated no norm; the documentation sites do.)"
+      "what_a_reading_is": "For each core norm and each framework, the page at the current standing that states the norm — names the failure, or the rule whose breach is that failure — and the sentence it does so in; and for each Migration task and framework, the pages that state the API form the task migrates to (its manifest names it, migration.previous_api) and, at the superseded standing, the form it starts from. tools/build-gold-sets.mjs refuses a reading whose page is not in the corpus at the named standing or whose sentence is not on the page, so a reading is a claim the tree checks and not one beside it.",
+      "what_was_read": "60 norm readings: 52 state the norm somewhere, 8 nowhere — an empty reading names what was searched and the nearest page, because a framework whose documentation states a norm nowhere is a state of that documentation and not a gap in the authoring. 10 form readings, one per Migration task and framework, each with its current pages and its superseded pages held to their own standing.",
+      "the_sets": "210 sets over 42 tasks x 5 frameworks — 200 on the norm basis (39 trap tasks by targets_norm, t-note-list by turns_on_norm, whose prompt turns on list identity in so many words) and 10 on the api-form basis (the two Migration tasks) — 189 filled. Each carries the version_tag that counts as current and the superseded pages §5.2-T reads a mixed-version run against.",
+      "the_previous_state": "A gold set names 'the doc_ids in the sealed corpus that state the norm the task turns on'. tools/measure-gold.mjs measures that the corpus states none of the twelve core norms: seven share no two-word … (the entry this replaces recorded that the corpus of twelve READMEs stated no norm; the documentation sites do.)",
+      "what_is_exempt": "9 tasks target no norm, turn on none and migrate no API form — Generation, Modification, Repair and the two Comprehension tasks — and §4.5-f defines no gold set for them: the four quantities that read a set are undefined for those tasks rather than zero. tools/record-gold-sets.mjs writes (f) as exempt on that ground, and tools/check-tasks.mjs grants the exemption only on it."
     }
   ],
   "not_built": [
@@ -109,14 +109,14 @@
   ],
   "_self_tests": {
     "corpus": 18,
-    "retriever": 14,
+    "retriever": 15,
     "ladder": 19,
     "c_mix": 10,
     "adversarial": 19,
     "judge": 68,
     "push": 11,
     "_note": "Each is a set of negative controls over its own checker. §153 records why: an instrument that ran none of its own branches reported no errors over ninety variants for four tasks, and only a negative control said otherwise.",
-    "tasks": 92,
+    "tasks": 95,
     "freeze": 24
   }
 }

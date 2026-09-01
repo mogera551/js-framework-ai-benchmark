@@ -126,9 +126,11 @@
       "why": "§4.5-e is Comprehension-only and this is a Repair task."
     },
     "f": {
-      "state": "deferred",
-      "stage": 3,
-      "why": "§12 fixes the gold document set at Stage 3 by name."
+      "state": "exempt",
+      "why": "Repair task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero.",
+      "where": "corpus/gold-sets.json",
+      "corpus_version": "6fb61f8e16cfbead",
+      "recorded_by": "tools/record-gold-sets.mjs"
     }
   },
   "core_assertions": [

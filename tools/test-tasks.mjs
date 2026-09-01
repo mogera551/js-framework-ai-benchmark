@@ -121,6 +121,18 @@ const cases = [
   ['§4.5-f a shipped gold set names the corpus it was derived against', (d) => {
     edit(d, TRAP, (m) => { m.ships.f.corpus_version = 'not-the-corpus'; });
   }],
+  // A TASK THAT TURNS ON A NORM names one the catalog holds, and a task that
+  // turns on one is not exempt from (f): the exemption §4.5-f grants is for a
+  // task on neither basis, and t-note-list is on the norm basis.
+  ['§4.5-f a task that turns on a norm names a core norm', (d) => {
+    edit(d, NOTE, (m) => { m.turns_on_norm = 'n-not-a-norm-of-the-catalog'; });
+  }],
+  ['§4.3 a trap task targets a norm rather than turning one on', (d) => {
+    edit(d, TRAP, (m) => { m.turns_on_norm = m.targets_norm; });
+  }],
+  ['§4.5 an exemption is one the section grants', (d) => {
+    edit(d, NOTE, (m) => { m.ships.f = { state: 'exempt', why: 'for the test' }; });
+  }],
   // A MEASUREMENT IS OF THE PAIRS THAT ARE ON DISK, and until this the checker
   // could not ask. tools/record-pair-measurement.mjs refuses a stale result, so
   // the guard fired once at the moment of writing and never again — and when six

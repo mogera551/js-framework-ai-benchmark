@@ -4,6 +4,8 @@
   "level": "L1",
   "selected": true,
   "_selected_why": "§4.1 authors the selection itself — \"the first published measurement selects the following fifteen cells and sixteen tasks\" — and the cells are what it selects. A selection over candidates is the trap row's, which §4.1 gives a procedure for; no such procedure exists for the other five rows and none is needed: a cell is filled by the task authored into it. Generation x L1 takes two tasks and this is the first of them, so the cell is half filled and the shortfall check still reports it.",
+  "turns_on_norm": "n-list-row-state-follows-wrong-row",
+  "_turns_on_why": "The prompt turns on list identity in so many words — variants/v1.md: 'A note belongs to the item it was written against: reversing the list must carry each note with its own item, and removing one row must leave the other rows' notes exactly as they were.' That is n-list-row-state-follows-wrong-row, 'a row given its position for an identity shows another row the note typed against it', stated as the task's own requirement; the core assertions 'a note follows its item across a reorder' and 'removing a row leaves the other rows' notes alone' are its two halves. §4.3 reserves targets_norm for trap tasks, so a task that is not one says what it TURNS ON in this field, and §4.5-f's gold set is read against it.",
   "authored_for": "§3.6's gate 3, which verifies at freeze time that removing the documentation leaves a tree that still builds AND still passes a task's core acceptance set. Until this existed there was nothing to run the second half against.",
   "ships": {
     "a": {
@@ -90,9 +92,59 @@
       "why": "§4.5-e is Comprehension-only and this is a Generation task."
     },
     "f": {
-      "state": "deferred",
-      "stage": 3,
-      "why": "§12 fixes the gold document set at Stage 3 BY NAME: \"the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does\". It is not a debt of this stage. An earlier revision of this manifest recorded it as outstanding, which read it as one and made every trap task here look blocked on a corpus no stage has reached; §12s dependency column has Stage 3 depending on Stage 1 alone, so it does not wait on this stage either."
+      "state": "shipped",
+      "why": "corpus/gold-sets.json holds a set for this task on every framework of the panel — 5 of 5 filled, on the norm basis, derived from corpus/gold-readings.json against corpus@6fb61f8e16cfbead by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.",
+      "where": "corpus/gold-sets.json",
+      "basis": "norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "named_by": "turns_on_norm",
+      "corpus_version": "6fb61f8e16cfbead",
+      "recorded_by": "tools/record-gold-sets.mjs",
+      "frameworks": {
+        "react": {
+          "version_tag": "react@19.2.8",
+          "doc_ids": [
+            "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+          ],
+          "superseded_doc_ids": [
+            "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+          ]
+        },
+        "vue": {
+          "version_tag": "vue@3.5.41",
+          "doc_ids": [
+            "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+          ],
+          "superseded_doc_ids": [
+            "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+          ]
+        },
+        "svelte": {
+          "version_tag": "svelte@5.56.10",
+          "doc_ids": [
+            "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+          ],
+          "superseded_doc_ids": [
+            "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+          ]
+        },
+        "solid": {
+          "version_tag": "solid@1.9.15",
+          "doc_ids": [
+            "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+          ],
+          "superseded_doc_ids": []
+        },
+        "angular": {
+          "version_tag": "angular@20.3.29",
+          "doc_ids": [
+            "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+          ],
+          "superseded_doc_ids": [
+            "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+          ]
+        }
+      }
     }
   },
   "core_assertions": [

@@ -41,25 +41,50 @@ for (const id of ids) {
   const mp = join(TASKS, id, 'task.json');
   if (!existsSync(mp)) { console.error(`${id}: no task.json`); process.exit(1); }
   const sets = (gold.sets ?? []).filter((s) => s.task === id);
-  if (sets.length === 0) { left += 1; continue; }
+  const ex = (gold.exempt ?? []).find((e) => e.task === id);
+  if (sets.length === 0 && !ex) { left += 1; continue; }
   const raw = readFileSync(mp, 'utf8');
   const m = JSON.parse(raw);
+  if (sets.length === 0) {
+    // EXEMPT, ON THE FILE'S GROUND. §4.5-f defines a gold set over the norm a
+    // task turns on; a task on neither basis has none by definition, and the
+    // block says so in the words the sets file gives, naming the corpus the
+    // decision was taken against.
+    m.ships ??= {};
+    m.ships.f = {
+      state: 'exempt',
+      why: ex.why,
+      where: 'corpus/gold-sets.json',
+      corpus_version: gold.corpus.version,
+      recorded_by: 'tools/record-gold-sets.mjs',
+    };
+    const crlfX = raw.includes(String.fromCharCode(13, 10));
+    let textX = JSON.stringify(m, null, 2) + LF;
+    if (crlfX) textX = textX.split(LF).join(String.fromCharCode(13, 10));
+    writeFileSync(mp, textX);
+    written += 1;
+    console.log(`${id}: (f) exempt — ${ex.type} task on neither basis`);
+    continue;
+  }
   const byFramework = {};
   for (const s of sets) {
     byFramework[s.framework] = {
       version_tag: s.version_tag,
       doc_ids: s.doc_ids,
       superseded_doc_ids: s.superseded_doc_ids ?? [],
+      ...(s.basis === 'api-form' ? { current_form: s.current_form, previous_form: s.previous_form } : {}),
       ...(s.none ? { none: true, why: s.why } : {}),
     };
   }
   const filled = sets.filter((s) => s.doc_ids.length > 0).length;
   m.ships ??= {};
+  const basis = sets[0].basis ?? 'norm';
   m.ships.f = {
     state: 'shipped',
-    why: `corpus/gold-sets.json holds a set for this task on every framework of the panel — ${filled} of ${sets.length} filled, derived from corpus/gold-readings.json against corpus@${gold.corpus.version} by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.`,
+    why: `corpus/gold-sets.json holds a set for this task on every framework of the panel — ${filled} of ${sets.length} filled, on the ${basis} basis, derived from corpus/gold-readings.json against corpus@${gold.corpus.version} by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.`,
     where: 'corpus/gold-sets.json',
-    norm: sets[0].norm,
+    basis,
+    ...(basis === 'norm' ? { norm: sets[0].norm, named_by: sets[0].named_by } : {}),
     corpus_version: gold.corpus.version,
     recorded_by: 'tools/record-gold-sets.mjs',
     frameworks: byFramework,

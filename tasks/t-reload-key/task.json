@@ -59,9 +59,11 @@
     },
     "f": {
       "state": "shipped",
-      "why": "corpus/gold-sets.json holds a set for this task on every framework of the panel — 5 of 5 filled, derived from corpus/gold-readings.json against corpus@6fb61f8e16cfbead by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.",
+      "why": "corpus/gold-sets.json holds a set for this task on every framework of the panel — 5 of 5 filled, on the norm basis, derived from corpus/gold-readings.json against corpus@6fb61f8e16cfbead by tools/build-gold-sets.mjs; an empty set is a framework whose documentation states the norm nowhere, and says so.",
       "where": "corpus/gold-sets.json",
+      "basis": "norm",
       "norm": "n-global-listener-accumulates",
+      "named_by": "targets_norm",
       "corpus_version": "6fb61f8e16cfbead",
       "recorded_by": "tools/record-gold-sets.mjs",
       "frameworks": {

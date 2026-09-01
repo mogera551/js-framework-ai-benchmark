@@ -180,11 +180,11 @@ console.log(`  ${differing}/${byTask.size} task(s) whose bundle differs between 
       if (goldWords > 0) hit += 1;
     }
     const mean = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : 0;
-    console.log(`  §7.5 push-bundle GOLD COVERAGE — ${withSet} of ${bundles.length} bundle(s) belong to a task that names a norm and so have a set,`);
+    console.log(`  §7.5 push-bundle GOLD COVERAGE — ${withSet} of ${bundles.length} bundle(s) belong to a task that has a set — one that names a norm or migrates a form —,`);
     console.log(`  ${filled} of those a filled one; ${hit} of ${filled} hold at least one gold document, and the share of bundle words that is`);
     console.log(`  gold averages ${(mean * 100).toFixed(1)}% at a ${BUDGET}-word budget. A gold page is usually longer than this budget, and §3.1 takes a`);
     console.log('  document whole or not at all, so the coverage is a property of the budget as much as of the ranking.');
-    console.log(`  ${bundles.length - withSet} bundle(s) belong to tasks that name no norm and have no set: undefined there, not zero.`);
+    console.log(`  ${bundles.length - withSet} bundle(s) belong to tasks §4.5-f defines no set for: undefined there, not zero.`);
   }
 }
 console.log('  §3.2 runs C1 at 8k and 32k TOKENS. The budget above is WORDS, because §6.4 registers a tokenizer');

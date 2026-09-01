@@ -5,7 +5,8 @@
   "_the_unit": "A set is per task and per framework. The norm is the one the task manifest names as targets_norm; the pages are the framework s own; the version_tag is the panel s frozen version of that framework.",
   "_empty_sets_are_measured": "A set with no doc_ids is a framework whose documentation, at the pinned commit, states the norm nowhere the reader could find — the reading says what was searched and names the nearest page. It is a state of that documentation and not a gap in the authoring, and it is a statement a page that did state the norm would refute.",
   "_superseded_doc_ids": "the page at the superseded standing that corresponds to a gold page — the stale neighbour §5.2-T s version-mixing reads a run against. Recorded, and not claimed to state the norm.",
-  "_tasks_without_a_set": "12 task(s) name no norm in their manifest (targets_norm) and get no set here: the framework-independent code-producing tasks of §4.5-d. What norm such a task turns on is not something this file guesses.",
+  "_bases": "A set rests on one of two bases and says which. 'norm': the task targets a norm (§4.3, trap tasks) or turns one on (turns_on_norm, with the prompt sentence that does), and the pages state that norm. 'api-form': the task is a Migration task and the pages state the API form it migrates to; its superseded pages state the form it starts from. A task on neither basis is exempt, with the ground beside it.",
+  "_exempt": "9 task(s) target no norm, turn on none and migrate nothing, and §4.5-f defines no gold set for them; tools/record-gold-sets.mjs writes (f) as exempt on that ground.",
   "corpus": {
     "version": "6fb61f8e16cfbead",
     "documents": 1687
@@ -16,56 +17,453 @@
   "norms_read": 60,
   "norms_stated_somewhere": 52,
   "norms_stated_nowhere": 8,
-  "sets_count": 195,
-  "sets_filled": 174,
-  "tasks_without_a_set": [
+  "sets_count": 210,
+  "sets_filled": 189,
+  "sets_by_basis": {
+    "norm": 200,
+    "api-form": 10
+  },
+  "exempt": [
     {
       "task": "t-basket",
-      "type": "Generation"
+      "type": "Generation",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-clear-while-filtered",
-      "type": "Comprehension"
+      "type": "Comprehension",
+      "why": "Comprehension task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-due-dates",
-      "type": "Modification"
-    },
-    {
-      "task": "t-feed-page",
-      "type": "Migration"
+      "type": "Modification",
+      "why": "Modification task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-fix-sync",
-      "type": "Repair"
-    },
-    {
-      "task": "t-note-list",
-      "type": "Generation"
+      "type": "Repair",
+      "why": "Repair task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-repair-todo",
-      "type": "Repair"
+      "type": "Repair",
+      "why": "Repair task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-retry-after-failure",
-      "type": "Comprehension"
+      "type": "Comprehension",
+      "why": "Comprehension task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-saved-notes",
-      "type": "Generation"
-    },
-    {
-      "task": "t-stock-list",
-      "type": "Migration"
+      "type": "Generation",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-take-back",
-      "type": "Modification"
+      "type": "Modification",
+      "why": "Modification task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
     },
     {
       "task": "t-tally-board",
-      "type": "Generation"
+      "type": "Generation",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    }
+  ],
+  "forms": [
+    {
+      "task": "t-feed-page",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component loading in useEffect and holding what it has in useState",
+      "previous_form": "a class component loading in componentDidMount, holding what it has in this.state and changing it through this.setState",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+          "line": 7,
+          "sentence": "`useEffect` is a React Hook that lets you"
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md",
+          "line": 7,
+          "sentence": "`useState` is a React Hook that lets you add a"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md",
+          "line": 251,
+          "sentence": "If you define the `componentDidMount` method, React will call it when your component is added *(mounted)* to the screen."
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md",
+          "line": 7,
+          "sentence": "We recommend defining components as functions instead of classes."
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with ref and onMounted",
+      "previous_form": "the Options API, loading in created and holding what it has in data",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/api/reactivity-core.md",
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+          "line": 3,
+          "sentence": "`<script setup>` is a compile-time syntactic sugar for using Composition API inside Single-File Components (SFCs)."
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/reactivity-core.md",
+          "line": 12,
+          "sentence": "Takes an inner value and returns a reactive and mutable ref object"
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+          "line": 9,
+          "sentence": "Registers a callback to be called after the component has been mounted."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+          "line": 46,
+          "sentence": "When a Vue instance is created, it adds all the properties found in its `data` object to Vue's **reactivity system**."
+        },
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md",
+          "line": 804,
+          "sentence": "### created"
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "$state and $effect, and no store",
+      "previous_form": "Svelte 4 syntax: onMount for loading, a writable store for what it has",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+          "line": 6,
+          "sentence": "The `$state` rune allows you to create _reactive state_, which means that your UI _reacts_ when it changes."
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+          "line": 6,
+          "sentence": "Effects are functions that run when state updates, and can be used for things like calling third-party libraries"
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/02-svelte-store.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+          "line": 11,
+          "sentence": "The `onMount` function schedules a callback to run as soon as the component has been mounted to the DOM."
+        },
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/02-svelte-store.md",
+          "line": 15,
+          "sentence": "Function that creates a store which has values that can be set from 'outside' components."
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "createResource, which carries the loading and failure states itself",
+      "previous_form": "loading by hand — a createSignal for each part of the state and a createEffect that calls the transport and sets them",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx",
+          "line": 17,
+          "sentence": "Fetch async data with createResource."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-signal.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-effect.mdx"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-signal.mdx",
+          "line": 5,
+          "sentence": "Signals are the most basic reactive primitive."
+        },
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-effect.mdx",
+          "line": 2,
+          "sentence": "title: createEffect"
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow — @for, @if",
+      "previous_form": "an NgModule declaration, reaching *ngIf and *ngFor through CommonModule, and loading in ngOnInit",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+          "line": 73,
+          "sentence": "By default, Angular components are _standalone_, meaning that you can directly add them to the `imports` array of other components."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 41,
+          "sentence": "The `@for` block loops through a collection and repeatedly renders the content of a block."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 7,
+          "sentence": "The `@if` block conditionally displays its content when its condition expression is truthy:"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+          "line": 5,
+          "sentence": "An NgModule is a class marked by the `@NgModule` decorator."
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md",
+          "line": 148,
+          "sentence": "Add or remove an element by applying an `NgIf` directive to a host element."
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component with hooks",
+      "previous_form": "a class component: state in this.state, changed through this.setState, handlers bound in the constructor",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/hooks.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/hooks.md",
+          "line": 7,
+          "sentence": "*Hooks* let you use different React features from your components."
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md",
+          "line": 7,
+          "sentence": "`useState` is a React Hook that lets you add a"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md",
+          "line": 7,
+          "sentence": "We recommend defining components as functions instead of classes."
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with the Composition API",
+      "previous_form": "the Options API — defineComponent with data, methods and computed",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/guide/extras/composition-api-faq.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+          "line": 3,
+          "sentence": "`<script setup>` is a compile-time syntactic sugar for using Composition API inside Single-File Components (SFCs)."
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/extras/composition-api-faq.md",
+          "line": 15,
+          "sentence": "Composition API is a set of APIs that allows us to author Vue components using imported functions instead of declaring options."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+          "line": 27,
+          "sentence": "When you create a Vue instance, you pass in an **options object**."
+        },
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md",
+          "line": 621,
+          "sentence": "### methods"
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "runes — $state, $derived — and plain onclick",
+      "previous_form": "Svelte 4 syntax: let for state, $: for what is derived from it, on:click for handlers",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/01-basic-markup.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+          "line": 6,
+          "sentence": "The `$state` rune allows you to create _reactive state_, which means that your UI _reacts_ when it changes."
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md",
+          "line": 6,
+          "sentence": "Derived state is declared with the `$derived` rune:"
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/01-basic-markup.md",
+          "line": 97,
+          "sentence": "Listening to DOM events is possible by adding attributes to the element that start with `on`."
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md",
+          "line": 131,
+          "sentence": "Any top-level statement (i.e. not inside a block or a function) can be made reactive by prefixing it with the `$:`"
+        },
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md",
+          "line": 7,
+          "sentence": "## on:_eventname_"
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "rows rendered with <For>, and class rather than classList",
+      "previous_form": "rows built with .map(), which rebuilds every row whenever the list changes, and classList",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx",
+          "line": 29,
+          "sentence": "`<For>` is a looping component that allows you to render elements based on the contents of an array or object."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+          "line": 5,
+          "sentence": "It is similar to the `.map()` function in JavaScript."
+        },
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+          "line": 6,
+          "sentence": "Solid offers two ways to set the class of an element: class and classList attributes."
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow and signal()",
+      "previous_form": "an NgModule declaration with CommonModule for *ngFor and *ngIf, and plain class fields rather than signals",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+          "line": 73,
+          "sentence": "By default, Angular components are _standalone_, meaning that you can directly add them to the `imports` array of other components."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 41,
+          "sentence": "The `@for` block loops through a collection and repeatedly renders the content of a block."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md",
+          "line": 17,
+          "sentence": "You create writable signals by calling the `signal` function with the signal's initial value:"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+          "line": 5,
+          "sentence": "An NgModule is a class marked by the `@NgModule` decorator."
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md",
+          "line": 148,
+          "sentence": "Add or remove an element by applying an `NgIf` directive to a host element."
+        }
+      ]
     }
   ],
   "norms": [
@@ -1283,6 +1681,8 @@
   "sets": [
     {
       "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1295,6 +1695,8 @@
     },
     {
       "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1307,6 +1709,8 @@
     },
     {
       "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1319,6 +1723,8 @@
     },
     {
       "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1329,6 +1735,8 @@
     },
     {
       "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1341,6 +1749,8 @@
     },
     {
       "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1353,6 +1763,8 @@
     },
     {
       "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1363,6 +1775,8 @@
     },
     {
       "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1373,6 +1787,8 @@
     },
     {
       "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1383,6 +1799,8 @@
     },
     {
       "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1395,6 +1813,8 @@
     },
     {
       "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1407,6 +1827,8 @@
     },
     {
       "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1417,6 +1839,8 @@
     },
     {
       "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1427,6 +1851,8 @@
     },
     {
       "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1437,6 +1863,8 @@
     },
     {
       "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1449,6 +1877,8 @@
     },
     {
       "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1461,6 +1891,8 @@
     },
     {
       "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1473,6 +1905,8 @@
     },
     {
       "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1485,6 +1919,8 @@
     },
     {
       "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1495,6 +1931,8 @@
     },
     {
       "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1503,10 +1941,91 @@
       ],
       "superseded_doc_ids": [
         "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component loading in useEffect and holding what it has in useState",
+      "previous_form": "a class component loading in componentDidMount, holding what it has in this.state and changing it through this.setState",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with ref and onMounted",
+      "previous_form": "the Options API, loading in created and holding what it has in data",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/api/reactivity-core.md",
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "$state and $effect, and no store",
+      "previous_form": "Svelte 4 syntax: onMount for loading, a writable store for what it has",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/02-svelte-store.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "createResource, which carries the loading and failure states itself",
+      "previous_form": "loading by hand — a createSignal for each part of the state and a createEffect that calls the transport and sets them",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-signal.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-effect.mdx"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow — @for, @if",
+      "previous_form": "an NgModule declaration, reaching *ngIf and *ngFor through CommonModule, and loading in ngOnInit",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
       ]
     },
     {
       "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1521,6 +2040,8 @@
     },
     {
       "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1533,6 +2054,8 @@
     },
     {
       "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1543,6 +2066,8 @@
     },
     {
       "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1553,6 +2078,8 @@
     },
     {
       "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1565,6 +2092,8 @@
     },
     {
       "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1577,6 +2106,8 @@
     },
     {
       "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1589,6 +2120,8 @@
     },
     {
       "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1601,6 +2134,8 @@
     },
     {
       "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1611,6 +2146,8 @@
     },
     {
       "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1623,6 +2160,8 @@
     },
     {
       "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1635,6 +2174,8 @@
     },
     {
       "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1647,6 +2188,8 @@
     },
     {
       "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1659,6 +2202,8 @@
     },
     {
       "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1669,6 +2214,8 @@
     },
     {
       "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1681,6 +2228,8 @@
     },
     {
       "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1693,6 +2242,8 @@
     },
     {
       "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1705,6 +2256,8 @@
     },
     {
       "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1717,6 +2270,8 @@
     },
     {
       "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1727,6 +2282,8 @@
     },
     {
       "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1739,6 +2296,8 @@
     },
     {
       "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1751,6 +2310,8 @@
     },
     {
       "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1764,6 +2325,8 @@
     },
     {
       "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1774,6 +2337,8 @@
     },
     {
       "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1784,6 +2349,8 @@
     },
     {
       "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1796,6 +2363,8 @@
     },
     {
       "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1808,6 +2377,8 @@
     },
     {
       "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1820,6 +2391,8 @@
     },
     {
       "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1832,6 +2405,8 @@
     },
     {
       "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1844,6 +2419,8 @@
     },
     {
       "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1854,6 +2431,8 @@
     },
     {
       "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1866,6 +2445,8 @@
     },
     {
       "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1878,6 +2459,8 @@
     },
     {
       "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1891,6 +2474,8 @@
     },
     {
       "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1904,6 +2489,8 @@
     },
     {
       "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1917,6 +2504,8 @@
     },
     {
       "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1929,6 +2518,8 @@
     },
     {
       "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -1941,6 +2532,8 @@
     },
     {
       "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -1953,6 +2546,8 @@
     },
     {
       "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -1965,6 +2560,8 @@
     },
     {
       "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -1979,6 +2576,8 @@
     },
     {
       "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -1991,6 +2590,8 @@
     },
     {
       "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2004,6 +2605,8 @@
     },
     {
       "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2014,6 +2617,8 @@
     },
     {
       "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2024,6 +2629,8 @@
     },
     {
       "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2036,6 +2643,8 @@
     },
     {
       "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2048,6 +2657,8 @@
     },
     {
       "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2060,6 +2671,8 @@
     },
     {
       "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2072,6 +2685,8 @@
     },
     {
       "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2084,6 +2699,8 @@
     },
     {
       "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2094,6 +2711,8 @@
     },
     {
       "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2106,6 +2725,8 @@
     },
     {
       "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2118,6 +2739,8 @@
     },
     {
       "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2130,6 +2753,8 @@
     },
     {
       "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2140,6 +2765,8 @@
     },
     {
       "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2152,6 +2779,8 @@
     },
     {
       "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2164,6 +2793,8 @@
     },
     {
       "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2176,6 +2807,8 @@
     },
     {
       "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2188,6 +2821,8 @@
     },
     {
       "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2198,6 +2833,76 @@
     },
     {
       "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2210,6 +2915,8 @@
     },
     {
       "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2222,6 +2929,8 @@
     },
     {
       "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2235,6 +2944,8 @@
     },
     {
       "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2245,6 +2956,8 @@
     },
     {
       "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2255,6 +2968,8 @@
     },
     {
       "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2268,6 +2983,8 @@
     },
     {
       "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2280,6 +2997,8 @@
     },
     {
       "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2292,6 +3011,8 @@
     },
     {
       "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2304,6 +3025,8 @@
     },
     {
       "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2314,6 +3037,8 @@
     },
     {
       "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2326,6 +3051,8 @@
     },
     {
       "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2338,6 +3065,8 @@
     },
     {
       "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2350,6 +3079,8 @@
     },
     {
       "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2362,6 +3093,8 @@
     },
     {
       "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2372,6 +3105,8 @@
     },
     {
       "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2384,6 +3119,8 @@
     },
     {
       "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2396,6 +3133,8 @@
     },
     {
       "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2408,6 +3147,8 @@
     },
     {
       "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2420,6 +3161,8 @@
     },
     {
       "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2430,6 +3173,8 @@
     },
     {
       "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2442,6 +3187,8 @@
     },
     {
       "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2454,6 +3201,8 @@
     },
     {
       "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2466,6 +3215,8 @@
     },
     {
       "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2479,6 +3230,8 @@
     },
     {
       "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2492,6 +3245,8 @@
     },
     {
       "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2505,6 +3260,8 @@
     },
     {
       "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2517,6 +3274,8 @@
     },
     {
       "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2529,6 +3288,8 @@
     },
     {
       "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2541,6 +3302,8 @@
     },
     {
       "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2551,6 +3314,8 @@
     },
     {
       "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2563,6 +3328,8 @@
     },
     {
       "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2575,6 +3342,8 @@
     },
     {
       "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2587,6 +3356,8 @@
     },
     {
       "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2600,6 +3371,8 @@
     },
     {
       "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2613,6 +3386,8 @@
     },
     {
       "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2626,6 +3401,8 @@
     },
     {
       "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2638,6 +3415,8 @@
     },
     {
       "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2651,6 +3430,8 @@
     },
     {
       "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2661,6 +3442,8 @@
     },
     {
       "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2671,6 +3454,8 @@
     },
     {
       "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-late-response-writes-to-gone-view",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2684,6 +3469,8 @@
     },
     {
       "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2696,6 +3483,8 @@
     },
     {
       "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2706,6 +3495,8 @@
     },
     {
       "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2716,6 +3507,8 @@
     },
     {
       "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2726,6 +3519,8 @@
     },
     {
       "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-lost-update-from-stale-read",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2738,6 +3533,8 @@
     },
     {
       "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2750,6 +3547,8 @@
     },
     {
       "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2762,6 +3561,8 @@
     },
     {
       "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2775,6 +3576,8 @@
     },
     {
       "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2788,6 +3591,8 @@
     },
     {
       "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2801,6 +3606,8 @@
     },
     {
       "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2813,6 +3620,8 @@
     },
     {
       "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2825,6 +3634,8 @@
     },
     {
       "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2838,6 +3649,8 @@
     },
     {
       "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2851,6 +3664,8 @@
     },
     {
       "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2864,6 +3679,8 @@
     },
     {
       "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2878,6 +3695,8 @@
     },
     {
       "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2890,6 +3709,8 @@
     },
     {
       "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2900,6 +3721,8 @@
     },
     {
       "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2910,6 +3733,8 @@
     },
     {
       "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-stale-response-overwrites-fresh",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2922,6 +3747,8 @@
     },
     {
       "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2934,6 +3761,8 @@
     },
     {
       "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -2946,6 +3775,8 @@
     },
     {
       "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -2959,6 +3790,8 @@
     },
     {
       "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -2972,6 +3805,8 @@
     },
     {
       "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-global-listener-accumulates",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -2985,6 +3820,8 @@
     },
     {
       "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -2997,6 +3834,8 @@
     },
     {
       "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3009,6 +3848,8 @@
     },
     {
       "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3021,6 +3862,8 @@
     },
     {
       "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3031,6 +3874,8 @@
     },
     {
       "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3043,6 +3888,8 @@
     },
     {
       "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3055,6 +3902,8 @@
     },
     {
       "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3067,6 +3916,8 @@
     },
     {
       "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3079,6 +3930,8 @@
     },
     {
       "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3089,6 +3942,8 @@
     },
     {
       "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-state-follows-wrong-row",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3101,6 +3956,8 @@
     },
     {
       "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3113,6 +3970,8 @@
     },
     {
       "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3126,6 +3985,8 @@
     },
     {
       "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3136,6 +3997,8 @@
     },
     {
       "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3146,6 +4009,8 @@
     },
     {
       "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-render-error-leaves-partial-ui",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3158,6 +4023,8 @@
     },
     {
       "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3170,6 +4037,8 @@
     },
     {
       "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3182,6 +4051,8 @@
     },
     {
       "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3194,6 +4065,8 @@
     },
     {
       "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3206,6 +4079,8 @@
     },
     {
       "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-prerender-runtime-mismatch",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3220,6 +4095,8 @@
     },
     {
       "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3232,6 +4109,8 @@
     },
     {
       "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3244,6 +4123,8 @@
     },
     {
       "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3256,6 +4137,8 @@
     },
     {
       "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3268,6 +4151,8 @@
     },
     {
       "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-partial-state-observed",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3277,7 +4162,89 @@
       "why": "the signals guide describes lazy, memoized derivation and says nothing about whether a reader can observe two signals between two writes"
     },
     {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component with hooks",
+      "previous_form": "a class component: state in this.state, changed through this.setState, handlers bound in the constructor",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/hooks.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with the Composition API",
+      "previous_form": "the Options API — defineComponent with data, methods and computed",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/guide/extras/composition-api-faq.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "runes — $state, $derived — and plain onclick",
+      "previous_form": "Svelte 4 syntax: let for state, $: for what is derived from it, on:click for handlers",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/01-basic-markup.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "rows rendered with <For>, and class rather than classList",
+      "previous_form": "rows built with .map(), which rebuilds every row whenever the list changes, and classList",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow and signal()",
+      "previous_form": "an NgModule declaration with CommonModule for *ngFor and *ngIf, and plain class fields rather than signals",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+      ]
+    },
+    {
       "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3290,6 +4257,8 @@
     },
     {
       "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3302,6 +4271,8 @@
     },
     {
       "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3314,6 +4285,8 @@
     },
     {
       "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3324,6 +4297,8 @@
     },
     {
       "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-list-row-interaction-lost",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3336,6 +4311,8 @@
     },
     {
       "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3348,6 +4325,8 @@
     },
     {
       "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3360,6 +4339,8 @@
     },
     {
       "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3372,6 +4353,8 @@
     },
     {
       "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3382,6 +4365,8 @@
     },
     {
       "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-derived-value-from-stale-input",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3394,6 +4379,8 @@
     },
     {
       "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3406,6 +4393,8 @@
     },
     {
       "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3418,6 +4407,8 @@
     },
     {
       "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3430,6 +4421,8 @@
     },
     {
       "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3440,6 +4433,8 @@
     },
     {
       "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-control-diverges-from-state",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3452,6 +4447,8 @@
     },
     {
       "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3464,6 +4461,8 @@
     },
     {
       "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3476,6 +4475,8 @@
     },
     {
       "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3489,6 +4490,8 @@
     },
     {
       "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3502,6 +4505,8 @@
     },
     {
       "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "angular",
       "version_tag": "angular@20.3.29",
@@ -3515,6 +4520,8 @@
     },
     {
       "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "react",
       "version_tag": "react@19.2.8",
@@ -3527,6 +4534,8 @@
     },
     {
       "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "vue",
       "version_tag": "vue@3.5.41",
@@ -3539,6 +4548,8 @@
     },
     {
       "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "svelte",
       "version_tag": "svelte@5.56.10",
@@ -3552,6 +4563,8 @@
     },
     {
       "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "solid",
       "version_tag": "solid@1.9.15",
@@ -3565,6 +4578,8 @@
     },
     {
       "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
       "norm": "n-subscription-outlives-view",
       "framework": "angular",
       "version_tag": "angular@20.3.29",

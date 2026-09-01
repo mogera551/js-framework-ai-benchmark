@@ -1,0 +1,2523 @@
+{
+  "_what": "Where the fixed retriever ranks the gold pages — the fact under §7.5's gold coverage and §5.2-R's R2. Measured on the design as frozen; nothing here changes what the injector does.",
+  "_three_numbers": "best_prompt_rank is what the C1 bundle is downstream of; best_norm_words_rank is the ceiling a query-construction change could reach without touching the retriever; best_norm_words_rank_within_framework is that ceiling with the cross-framework competition read out, which §3.1 admits deliberately.",
+  "corpus": {
+    "version": "6fb61f8e16cfbead",
+    "documents": 1687
+  },
+  "measured_by": "tools/measure-gold-rank.mjs",
+  "cells": 189,
+  "under_the_prompt": {
+    "cells": 189,
+    "top5": 3,
+    "top10": 8,
+    "top20": 18,
+    "top50": 40,
+    "top100": 58,
+    "median": 197
+  },
+  "under_the_norm_words": {
+    "cells": 179,
+    "top5": 14,
+    "top10": 23,
+    "top20": 38,
+    "top50": 75,
+    "top100": 117,
+    "median": 65
+  },
+  "under_the_norm_words_within_framework": {
+    "cells": 179,
+    "top5": 60,
+    "top10": 98,
+    "top20": 122,
+    "top50": 164,
+    "top100": 175,
+    "median": 9
+  },
+  "top10_same_framework_share": 0.269,
+  "rows": [
+    {
+      "task": "t-add-to-top",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 44,
+      "prompt_ranks": [
+        44
+      ],
+      "top10_same_framework": 9,
+      "best_norm_words_rank": 89,
+      "best_norm_words_rank_within_framework": 34
+    },
+    {
+      "task": "t-add-to-top",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 102,
+      "prompt_ranks": [
+        102
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 34,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-add-to-top",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 286,
+      "prompt_ranks": [
+        286
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 16,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-add-to-top",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 420,
+      "prompt_ranks": [
+        420
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 354,
+      "best_norm_words_rank_within_framework": 49
+    },
+    {
+      "task": "t-add-to-top",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 330,
+      "prompt_ranks": [
+        330
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 14,
+      "best_norm_words_rank_within_framework": 5
+    },
+    {
+      "task": "t-add-twice",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 65,
+      "prompt_ranks": [
+        65
+      ],
+      "top10_same_framework": 10,
+      "best_norm_words_rank": 18,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-add-twice",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 552,
+      "prompt_ranks": [
+        552
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 367,
+      "best_norm_words_rank_within_framework": 49
+    },
+    {
+      "task": "t-add-twice",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 438,
+      "prompt_ranks": [
+        438
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 10,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-double-all",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 19,
+      "prompt_ranks": [
+        19
+      ],
+      "top10_same_framework": 9,
+      "best_norm_words_rank": 18,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-double-all",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 730,
+      "prompt_ranks": [
+        730
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 367,
+      "best_norm_words_rank_within_framework": 49
+    },
+    {
+      "task": "t-double-all",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 579,
+      "prompt_ranks": [
+        579
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 10,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-drop-first",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 44,
+      "prompt_ranks": [
+        44
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 20
+    },
+    {
+      "task": "t-drop-first",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 109,
+      "prompt_ranks": [
+        109
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 74,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-drop-first",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 126,
+      "prompt_ranks": [
+        126
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 219,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-drop-first",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 329,
+      "prompt_ranks": [
+        329
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 224,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-drop-first",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 288,
+      "prompt_ranks": [
+        288
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 22,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "react",
+      "basis": "api-form",
+      "gold": 2,
+      "best_prompt_rank": 11,
+      "prompt_ranks": [
+        11,
+        60
+      ],
+      "top10_same_framework": 8
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "vue",
+      "basis": "api-form",
+      "gold": 3,
+      "best_prompt_rank": 44,
+      "prompt_ranks": [
+        44,
+        129,
+        366
+      ],
+      "top10_same_framework": 5
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "svelte",
+      "basis": "api-form",
+      "gold": 2,
+      "best_prompt_rank": 122,
+      "prompt_ranks": [
+        122,
+        215
+      ],
+      "top10_same_framework": 3
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "solid",
+      "basis": "api-form",
+      "gold": 1,
+      "best_prompt_rank": 138,
+      "prompt_ranks": [
+        138
+      ],
+      "top10_same_framework": 1
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "angular",
+      "basis": "api-form",
+      "gold": 2,
+      "best_prompt_rank": 296,
+      "prompt_ranks": [
+        296,
+        411
+      ],
+      "top10_same_framework": 4
+    },
+    {
+      "task": "t-filter-books",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 28,
+      "prompt_ranks": [
+        28,
+        39
+      ],
+      "top10_same_framework": 6,
+      "best_norm_words_rank": 28,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-filter-books",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 149,
+      "prompt_ranks": [
+        149
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 1,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-filter-books",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 514,
+      "prompt_ranks": [
+        514
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 384,
+      "best_norm_words_rank_within_framework": 108
+    },
+    {
+      "task": "t-filtered-summary",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 67,
+      "prompt_ranks": [
+        67
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 18,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-filtered-summary",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 233,
+      "prompt_ranks": [
+        233
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 207,
+      "best_norm_words_rank_within_framework": 18
+    },
+    {
+      "task": "t-filtered-summary",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 261,
+      "prompt_ranks": [
+        261
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 77,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-filtered-summary",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 784,
+      "prompt_ranks": [
+        784
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 2,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-filtered-summary",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 370,
+      "prompt_ranks": [
+        370
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 190,
+      "best_norm_words_rank_within_framework": 55
+    },
+    {
+      "task": "t-find-rows",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 10,
+      "prompt_ranks": [
+        10
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 89,
+      "best_norm_words_rank_within_framework": 34
+    },
+    {
+      "task": "t-find-rows",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 23,
+      "prompt_ranks": [
+        23
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 34,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-find-rows",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 297,
+      "prompt_ranks": [
+        297
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 16,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-find-rows",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 192,
+      "prompt_ranks": [
+        192
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 354,
+      "best_norm_words_rank_within_framework": 49
+    },
+    {
+      "task": "t-find-rows",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 310,
+      "prompt_ranks": [
+        310
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 14,
+      "best_norm_words_rank_within_framework": 5
+    },
+    {
+      "task": "t-full-name",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 241,
+      "prompt_ranks": [
+        241
+      ],
+      "top10_same_framework": 6,
+      "best_norm_words_rank": 18,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-full-name",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 86,
+      "prompt_ranks": [
+        86
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 207,
+      "best_norm_words_rank_within_framework": 18
+    },
+    {
+      "task": "t-full-name",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 556,
+      "prompt_ranks": [
+        556
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 77,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-full-name",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 824,
+      "prompt_ranks": [
+        824
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 2,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-full-name",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 368,
+      "prompt_ranks": [
+        368
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 190,
+      "best_norm_words_rank_within_framework": 55
+    },
+    {
+      "task": "t-group-records",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 166,
+      "prompt_ranks": [
+        166
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 86,
+      "best_norm_words_rank_within_framework": 31
+    },
+    {
+      "task": "t-group-records",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 261,
+      "prompt_ranks": [
+        261,
+        483
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 286,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-group-records",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 425,
+      "prompt_ranks": [
+        425
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 175,
+      "best_norm_words_rank_within_framework": 12
+    },
+    {
+      "task": "t-group-records",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 747,
+      "prompt_ranks": [
+        747
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 43,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-group-records",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 564,
+      "prompt_ranks": [
+        564
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 35,
+      "best_norm_words_rank_within_framework": 15
+    },
+    {
+      "task": "t-history-list",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 71,
+      "prompt_ranks": [
+        71
+      ],
+      "top10_same_framework": 9,
+      "best_norm_words_rank": 100,
+      "best_norm_words_rank_within_framework": 45
+    },
+    {
+      "task": "t-history-list",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 79,
+      "prompt_ranks": [
+        79
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 181,
+      "best_norm_words_rank_within_framework": 30
+    },
+    {
+      "task": "t-history-list",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 38,
+      "prompt_ranks": [
+        38
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 110,
+      "best_norm_words_rank_within_framework": 12
+    },
+    {
+      "task": "t-history-list",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 1283,
+      "prompt_ranks": [
+        1283
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 284,
+      "best_norm_words_rank_within_framework": 51
+    },
+    {
+      "task": "t-live-count",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 11,
+      "prompt_ranks": [
+        11
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 31,
+      "best_norm_words_rank_within_framework": 14
+    },
+    {
+      "task": "t-live-count",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 399,
+      "prompt_ranks": [
+        399
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 28,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-live-count",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 118,
+      "prompt_ranks": [
+        118,
+        418
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 69,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-live-count",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 42,
+      "prompt_ranks": [
+        42,
+        867
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 1,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-live-count",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 258,
+      "prompt_ranks": [
+        258,
+        1599
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 27,
+      "best_norm_words_rank_within_framework": 7
+    },
+    {
+      "task": "t-live-stamp",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 23,
+      "prompt_ranks": [
+        23
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 53,
+      "best_norm_words_rank_within_framework": 19
+    },
+    {
+      "task": "t-live-stamp",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 7,
+      "prompt_ranks": [
+        7
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 54,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-live-stamp",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 69,
+      "prompt_ranks": [
+        69
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 67,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-live-stamp",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 644,
+      "prompt_ranks": [
+        644
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 154,
+      "best_norm_words_rank_within_framework": 23
+    },
+    {
+      "task": "t-live-stamp",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 7,
+      "prompt_ranks": [
+        7,
+        186
+      ],
+      "top10_same_framework": 7,
+      "best_norm_words_rank": 21,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-load-sections",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 196,
+      "prompt_ranks": [
+        196
+      ],
+      "top10_same_framework": 7,
+      "best_norm_words_rank": 86,
+      "best_norm_words_rank_within_framework": 31
+    },
+    {
+      "task": "t-load-sections",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 290,
+      "prompt_ranks": [
+        290,
+        303
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 286,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-load-sections",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 578,
+      "prompt_ranks": [
+        578
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 175,
+      "best_norm_words_rank_within_framework": 12
+    },
+    {
+      "task": "t-load-sections",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 671,
+      "prompt_ranks": [
+        671
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 43,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-load-sections",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 564,
+      "prompt_ranks": [
+        564
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 35,
+      "best_norm_words_rank_within_framework": 15
+    },
+    {
+      "task": "t-loaded-count",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 28,
+      "prompt_ranks": [
+        28
+      ],
+      "top10_same_framework": 7,
+      "best_norm_words_rank": 100,
+      "best_norm_words_rank_within_framework": 45
+    },
+    {
+      "task": "t-loaded-count",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 182,
+      "prompt_ranks": [
+        182
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 181,
+      "best_norm_words_rank_within_framework": 30
+    },
+    {
+      "task": "t-loaded-count",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 193,
+      "prompt_ranks": [
+        193
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 110,
+      "best_norm_words_rank_within_framework": 12
+    },
+    {
+      "task": "t-loaded-count",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 1445,
+      "prompt_ranks": [
+        1445
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 284,
+      "best_norm_words_rank_within_framework": 51
+    },
+    {
+      "task": "t-mark-done",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 27,
+      "prompt_ranks": [
+        27
+      ],
+      "top10_same_framework": 9,
+      "best_norm_words_rank": 89,
+      "best_norm_words_rank_within_framework": 34
+    },
+    {
+      "task": "t-mark-done",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 103,
+      "prompt_ranks": [
+        103
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 34,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-mark-done",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 159,
+      "prompt_ranks": [
+        159
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 16,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-mark-done",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 203,
+      "prompt_ranks": [
+        203
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 354,
+      "best_norm_words_rank_within_framework": 49
+    },
+    {
+      "task": "t-mark-done",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 259,
+      "prompt_ranks": [
+        259
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 14,
+      "best_norm_words_rank_within_framework": 5
+    },
+    {
+      "task": "t-move-up",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 25,
+      "prompt_ranks": [
+        25
+      ],
+      "top10_same_framework": 10,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 20
+    },
+    {
+      "task": "t-move-up",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 65,
+      "prompt_ranks": [
+        65
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 74,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-move-up",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 124,
+      "prompt_ranks": [
+        124
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 219,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-move-up",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 369,
+      "prompt_ranks": [
+        369
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 224,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-move-up",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 318,
+      "prompt_ranks": [
+        318
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 22,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-note-list",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 4,
+      "prompt_ranks": [
+        4
+      ],
+      "top10_same_framework": 5,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 20
+    },
+    {
+      "task": "t-note-list",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 41,
+      "prompt_ranks": [
+        41
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 74,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-note-list",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 92,
+      "prompt_ranks": [
+        92
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 219,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-note-list",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 169,
+      "prompt_ranks": [
+        169
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 224,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-note-list",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 282,
+      "prompt_ranks": [
+        282
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 22,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-open-tab",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 21,
+      "prompt_ranks": [
+        21
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 34,
+      "best_norm_words_rank_within_framework": 5
+    },
+    {
+      "task": "t-open-tab",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 234,
+      "prompt_ranks": [
+        234,
+        418
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 10,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-open-tab",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 423,
+      "prompt_ranks": [
+        423,
+        1604
+      ],
+      "top10_same_framework": 6,
+      "best_norm_words_rank": 960,
+      "best_norm_words_rank_within_framework": 358
+    },
+    {
+      "task": "t-pick-a-row",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 314,
+      "prompt_ranks": [
+        314
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 65,
+      "best_norm_words_rank_within_framework": 29
+    },
+    {
+      "task": "t-pick-a-row",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 144,
+      "prompt_ranks": [
+        144
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-pick-a-row",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 230,
+      "prompt_ranks": [
+        230
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 142,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-pick-a-row",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 403,
+      "prompt_ranks": [
+        403
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 113,
+      "best_norm_words_rank_within_framework": 42
+    },
+    {
+      "task": "t-prefix-all",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 342,
+      "prompt_ranks": [
+        342
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 65,
+      "best_norm_words_rank_within_framework": 29
+    },
+    {
+      "task": "t-prefix-all",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 197,
+      "prompt_ranks": [
+        197
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-prefix-all",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 346,
+      "prompt_ranks": [
+        346
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 142,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-prefix-all",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 355,
+      "prompt_ranks": [
+        355
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 113,
+      "best_norm_words_rank_within_framework": 42
+    },
+    {
+      "task": "t-price-with-code",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 51,
+      "prompt_ranks": [
+        51
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 18,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-price-with-code",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 190,
+      "prompt_ranks": [
+        190
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 207,
+      "best_norm_words_rank_within_framework": 18
+    },
+    {
+      "task": "t-price-with-code",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 196,
+      "prompt_ranks": [
+        196
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 77,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-price-with-code",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 526,
+      "prompt_ranks": [
+        526
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 2,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-price-with-code",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 454,
+      "prompt_ranks": [
+        454
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 190,
+      "best_norm_words_rank_within_framework": 55
+    },
+    {
+      "task": "t-rebuild-list",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 18,
+      "prompt_ranks": [
+        18
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 6,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-rebuild-list",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 564,
+      "prompt_ranks": [
+        564
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 460,
+      "best_norm_words_rank_within_framework": 58
+    },
+    {
+      "task": "t-rebuild-list",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 222,
+      "prompt_ranks": [
+        222,
+        519
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 44,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-rebuild-list",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 316,
+      "prompt_ranks": [
+        316,
+        1350
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 4,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-rebuild-list",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 293,
+      "prompt_ranks": [
+        293,
+        1627
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 162,
+      "best_norm_words_rank_within_framework": 32
+    },
+    {
+      "task": "t-refresh-order",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 45,
+      "prompt_ranks": [
+        45
+      ],
+      "top10_same_framework": 9,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 20
+    },
+    {
+      "task": "t-refresh-order",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 68,
+      "prompt_ranks": [
+        68
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 74,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-refresh-order",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 165,
+      "prompt_ranks": [
+        165
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 219,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-refresh-order",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 504,
+      "prompt_ranks": [
+        504
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 224,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-refresh-order",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 543,
+      "prompt_ranks": [
+        543
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 22,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-reload-key",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 10,
+      "prompt_ranks": [
+        10
+      ],
+      "top10_same_framework": 5,
+      "best_norm_words_rank": 6,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-reload-key",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 276,
+      "prompt_ranks": [
+        276
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 460,
+      "best_norm_words_rank_within_framework": 58
+    },
+    {
+      "task": "t-reload-key",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 40,
+      "prompt_ranks": [
+        40,
+        364
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 44,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-reload-key",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 216,
+      "prompt_ranks": [
+        216,
+        1278
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 4,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-reload-key",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 295,
+      "prompt_ranks": [
+        295,
+        1463
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 162,
+      "best_norm_words_rank_within_framework": 32
+    },
+    {
+      "task": "t-remove-while-loading",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 34,
+      "prompt_ranks": [
+        34
+      ],
+      "top10_same_framework": 5,
+      "best_norm_words_rank": 34,
+      "best_norm_words_rank_within_framework": 5
+    },
+    {
+      "task": "t-remove-while-loading",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 61,
+      "prompt_ranks": [
+        61,
+        384
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 10,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-remove-while-loading",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 304,
+      "prompt_ranks": [
+        304,
+        1446
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 960,
+      "best_norm_words_rank_within_framework": 358
+    },
+    {
+      "task": "t-reorder-last",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 16,
+      "prompt_ranks": [
+        16
+      ],
+      "top10_same_framework": 10,
+      "best_norm_words_rank": 18,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-reorder-last",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 737,
+      "prompt_ranks": [
+        737
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 367,
+      "best_norm_words_rank_within_framework": 49
+    },
+    {
+      "task": "t-reorder-last",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 360,
+      "prompt_ranks": [
+        360
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 10,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-row-feed",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 5,
+      "prompt_ranks": [
+        5
+      ],
+      "top10_same_framework": 7,
+      "best_norm_words_rank": 31,
+      "best_norm_words_rank_within_framework": 14
+    },
+    {
+      "task": "t-row-feed",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 478,
+      "prompt_ranks": [
+        478
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 28,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-row-feed",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 109,
+      "prompt_ranks": [
+        109,
+        426
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 69,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-row-feed",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 189,
+      "prompt_ranks": [
+        189,
+        1286
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 1,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-row-feed",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 254,
+      "prompt_ranks": [
+        254,
+        1619
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 27,
+      "best_norm_words_rank_within_framework": 7
+    },
+    {
+      "task": "t-row-shortcut",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 18,
+      "prompt_ranks": [
+        18
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 6,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-row-shortcut",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 600,
+      "prompt_ranks": [
+        600
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 460,
+      "best_norm_words_rank_within_framework": 58
+    },
+    {
+      "task": "t-row-shortcut",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 134,
+      "prompt_ranks": [
+        134,
+        480
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 44,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-row-shortcut",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 325,
+      "prompt_ranks": [
+        325,
+        1368
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 4,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-row-shortcut",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 323,
+      "prompt_ranks": [
+        323,
+        1628
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 162,
+      "best_norm_words_rank_within_framework": 32
+    },
+    {
+      "task": "t-search-books",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 13,
+      "prompt_ranks": [
+        13,
+        47
+      ],
+      "top10_same_framework": 7,
+      "best_norm_words_rank": 28,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-search-books",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 137,
+      "prompt_ranks": [
+        137
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 1,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-search-books",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 233,
+      "prompt_ranks": [
+        233
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 384,
+      "best_norm_words_rank_within_framework": 108
+    },
+    {
+      "task": "t-shortcut-panel",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 24,
+      "prompt_ranks": [
+        24
+      ],
+      "top10_same_framework": 5,
+      "best_norm_words_rank": 6,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-shortcut-panel",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 450,
+      "prompt_ranks": [
+        450
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 460,
+      "best_norm_words_rank_within_framework": 58
+    },
+    {
+      "task": "t-shortcut-panel",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 111,
+      "prompt_ranks": [
+        111,
+        375
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 44,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-shortcut-panel",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 186,
+      "prompt_ranks": [
+        186,
+        1177
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 4,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-shortcut-panel",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 376,
+      "prompt_ranks": [
+        376,
+        1644
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 162,
+      "best_norm_words_rank_within_framework": 32
+    },
+    {
+      "task": "t-shout-box",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 399,
+      "prompt_ranks": [
+        399
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 65,
+      "best_norm_words_rank_within_framework": 29
+    },
+    {
+      "task": "t-shout-box",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 190,
+      "prompt_ranks": [
+        190
+      ],
+      "top10_same_framework": 5,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-shout-box",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 91,
+      "prompt_ranks": [
+        91
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 142,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-shout-box",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 49,
+      "prompt_ranks": [
+        49
+      ],
+      "top10_same_framework": 6,
+      "best_norm_words_rank": 113,
+      "best_norm_words_rank_within_framework": 42
+    },
+    {
+      "task": "t-show-detail",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 13,
+      "prompt_ranks": [
+        13
+      ],
+      "top10_same_framework": 9,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 20
+    },
+    {
+      "task": "t-show-detail",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 39,
+      "prompt_ranks": [
+        39
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 74,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-show-detail",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 157,
+      "prompt_ranks": [
+        157
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 219,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-show-detail",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 273,
+      "prompt_ranks": [
+        273
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 224,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-show-detail",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 176,
+      "prompt_ranks": [
+        176
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 22,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-show-records",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 155,
+      "prompt_ranks": [
+        155
+      ],
+      "top10_same_framework": 7,
+      "best_norm_words_rank": 86,
+      "best_norm_words_rank_within_framework": 31
+    },
+    {
+      "task": "t-show-records",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 244,
+      "prompt_ranks": [
+        244,
+        387
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 286,
+      "best_norm_words_rank_within_framework": 22
+    },
+    {
+      "task": "t-show-records",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 534,
+      "prompt_ranks": [
+        534
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 175,
+      "best_norm_words_rank_within_framework": 12
+    },
+    {
+      "task": "t-show-records",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 663,
+      "prompt_ranks": [
+        663
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 43,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-show-records",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 635,
+      "prompt_ranks": [
+        635
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 35,
+      "best_norm_words_rank_within_framework": 15
+    },
+    {
+      "task": "t-stamp-page",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 76,
+      "prompt_ranks": [
+        76
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 53,
+      "best_norm_words_rank_within_framework": 19
+    },
+    {
+      "task": "t-stamp-page",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 5,
+      "prompt_ranks": [
+        5
+      ],
+      "top10_same_framework": 5,
+      "best_norm_words_rank": 54,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-stamp-page",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 78,
+      "prompt_ranks": [
+        78
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 67,
+      "best_norm_words_rank_within_framework": 4
+    },
+    {
+      "task": "t-stamp-page",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 744,
+      "prompt_ranks": [
+        744
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 154,
+      "best_norm_words_rank_within_framework": 23
+    },
+    {
+      "task": "t-stamp-page",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 15,
+      "prompt_ranks": [
+        15,
+        210
+      ],
+      "top10_same_framework": 5,
+      "best_norm_words_rank": 21,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-step-back",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 84,
+      "prompt_ranks": [
+        84
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 100,
+      "best_norm_words_rank_within_framework": 45
+    },
+    {
+      "task": "t-step-back",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 90,
+      "prompt_ranks": [
+        90
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 181,
+      "best_norm_words_rank_within_framework": 30
+    },
+    {
+      "task": "t-step-back",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 99,
+      "prompt_ranks": [
+        99
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 110,
+      "best_norm_words_rank_within_framework": 12
+    },
+    {
+      "task": "t-step-back",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 1119,
+      "prompt_ranks": [
+        1119
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 284,
+      "best_norm_words_rank_within_framework": 51
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "react",
+      "basis": "api-form",
+      "gold": 2,
+      "best_prompt_rank": 8,
+      "prompt_ranks": [
+        8,
+        495
+      ],
+      "top10_same_framework": 7
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "vue",
+      "basis": "api-form",
+      "gold": 2,
+      "best_prompt_rank": 46,
+      "prompt_ranks": [
+        46,
+        153
+      ],
+      "top10_same_framework": 4
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "svelte",
+      "basis": "api-form",
+      "gold": 3,
+      "best_prompt_rank": 205,
+      "prompt_ranks": [
+        205,
+        256,
+        294
+      ],
+      "top10_same_framework": 2
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "solid",
+      "basis": "api-form",
+      "gold": 1,
+      "best_prompt_rank": 402,
+      "prompt_ranks": [
+        402
+      ],
+      "top10_same_framework": 0
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "angular",
+      "basis": "api-form",
+      "gold": 3,
+      "best_prompt_rank": 141,
+      "prompt_ranks": [
+        141,
+        319,
+        414
+      ],
+      "top10_same_framework": 3
+    },
+    {
+      "task": "t-sync-rows",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 74,
+      "prompt_ranks": [
+        74
+      ],
+      "top10_same_framework": 8,
+      "best_norm_words_rank": 89,
+      "best_norm_words_rank_within_framework": 34
+    },
+    {
+      "task": "t-sync-rows",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 113,
+      "prompt_ranks": [
+        113
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 34,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-sync-rows",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 231,
+      "prompt_ranks": [
+        231
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 16,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-sync-rows",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 650,
+      "prompt_ranks": [
+        650
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 354,
+      "best_norm_words_rank_within_framework": 49
+    },
+    {
+      "task": "t-sync-rows",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 454,
+      "prompt_ranks": [
+        454
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 14,
+      "best_norm_words_rank_within_framework": 5
+    },
+    {
+      "task": "t-two-field-form",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 25,
+      "prompt_ranks": [
+        25
+      ],
+      "top10_same_framework": 10,
+      "best_norm_words_rank": 18,
+      "best_norm_words_rank_within_framework": 6
+    },
+    {
+      "task": "t-two-field-form",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 369,
+      "prompt_ranks": [
+        369
+      ],
+      "top10_same_framework": 4,
+      "best_norm_words_rank": 207,
+      "best_norm_words_rank_within_framework": 18
+    },
+    {
+      "task": "t-two-field-form",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 365,
+      "prompt_ranks": [
+        365
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 77,
+      "best_norm_words_rank_within_framework": 9
+    },
+    {
+      "task": "t-two-field-form",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 652,
+      "prompt_ranks": [
+        652
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 2,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-two-field-form",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 654,
+      "prompt_ranks": [
+        654
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 190,
+      "best_norm_words_rank_within_framework": 55
+    },
+    {
+      "task": "t-undo-rename",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 386,
+      "prompt_ranks": [
+        386
+      ],
+      "top10_same_framework": 9,
+      "best_norm_words_rank": 65,
+      "best_norm_words_rank_within_framework": 29
+    },
+    {
+      "task": "t-undo-rename",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 233,
+      "prompt_ranks": [
+        233
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 61,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-undo-rename",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 313,
+      "prompt_ranks": [
+        313
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 142,
+      "best_norm_words_rank_within_framework": 8
+    },
+    {
+      "task": "t-undo-rename",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 362,
+      "prompt_ranks": [
+        362
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 113,
+      "best_norm_words_rank_within_framework": 42
+    },
+    {
+      "task": "t-unwatch-all",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 18,
+      "prompt_ranks": [
+        18
+      ],
+      "top10_same_framework": 6,
+      "best_norm_words_rank": 31,
+      "best_norm_words_rank_within_framework": 14
+    },
+    {
+      "task": "t-unwatch-all",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 432,
+      "prompt_ranks": [
+        432
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 28,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-unwatch-all",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 142,
+      "prompt_ranks": [
+        142,
+        358
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 69,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-unwatch-all",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 147,
+      "prompt_ranks": [
+        147,
+        1168
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 1,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-unwatch-all",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 319,
+      "prompt_ranks": [
+        319,
+        1625
+      ],
+      "top10_same_framework": 2,
+      "best_norm_words_rank": 27,
+      "best_norm_words_rank_within_framework": 7
+    },
+    {
+      "task": "t-watch-rows",
+      "framework": "react",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 25,
+      "prompt_ranks": [
+        25
+      ],
+      "top10_same_framework": 6,
+      "best_norm_words_rank": 31,
+      "best_norm_words_rank_within_framework": 14
+    },
+    {
+      "task": "t-watch-rows",
+      "framework": "vue",
+      "basis": "norm",
+      "gold": 1,
+      "best_prompt_rank": 424,
+      "prompt_ranks": [
+        424
+      ],
+      "top10_same_framework": 3,
+      "best_norm_words_rank": 28,
+      "best_norm_words_rank_within_framework": 3
+    },
+    {
+      "task": "t-watch-rows",
+      "framework": "svelte",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 130,
+      "prompt_ranks": [
+        130,
+        351
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 69,
+      "best_norm_words_rank_within_framework": 2
+    },
+    {
+      "task": "t-watch-rows",
+      "framework": "solid",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 155,
+      "prompt_ranks": [
+        155,
+        1161
+      ],
+      "top10_same_framework": 0,
+      "best_norm_words_rank": 1,
+      "best_norm_words_rank_within_framework": 1
+    },
+    {
+      "task": "t-watch-rows",
+      "framework": "angular",
+      "basis": "norm",
+      "gold": 2,
+      "best_prompt_rank": 311,
+      "prompt_ranks": [
+        311,
+        1623
+      ],
+      "top10_same_framework": 1,
+      "best_norm_words_rank": 27,
+      "best_norm_words_rank_within_framework": 7
+    }
+  ]
+}

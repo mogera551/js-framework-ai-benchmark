@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// The self-test of tools/harness.mjs — phase 1's plumbing, driven by the stubs.
+//
+//   node tools/test-harness.mjs
+//
+// Five runs, each a branch of the plumbing: a run that goes green, a run that
+// stalls into the ladder and recovers, a run that idles and never submits, a
+// run the harness must abort, and the spend valve that refuses a paid driver
+// with no cap. Each of the first four scaffolds a real project and runs the
+// real gates, because a harness tested against a faked scaffold would be a
+// harness whose gates nobody ever ran — §153's shape. That makes this file
+// slow (four scaffolds), and it prints what it is doing so slow does not read
+// as stuck.
+//
+// WHAT THE GREEN OF EACH CASE MEANS. The harness validates its own trace and
+// exits non-zero otherwise, so "exit 0" already carries schema conformance;
+// the checks below read the TRACE for the things exit codes cannot carry —
+// the ladder fired in order, the checkpoint kinds are §2.2's, an aborted run
+// says so, a C1 run opened nothing.
+
+import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const HARNESS = join(HERE, 'harness.mjs');
+const work = mkdtempSync(join(tmpdir(), 'aoi-harness-test-'));
+
+let failures = 0;
+let ran = 0;
+const check = (ok, okWhy, failWhy) => {
+  ran += 1;
+  if (ok) console.log(`ok    ${okWhy}`);
+  else { failures += 1; console.log(`FAIL  ${failWhy ?? okWhy}`); }
+};
+
+function run(taskId, framework, driver, extra = []) {
+  const out = join(work, `${taskId}.${framework}.${driver}.json`);
+  console.log(`  running ${taskId}/${framework} with ${driver}...`);
+  const r = spawnSync(process.execPath, [HARNESS, taskId, framework, '--driver', driver, '--out', out, ...extra],
+    { encoding: 'utf8', timeout: 900000 });
+  const trace = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '', trace, out };
+}
+const eventsOf = (t, type) => (t?.events ?? []).filter((e) => e.type === type);
+const end = (t) => eventsOf(t, 'run.end')[0];
+
+// ---- a run that goes green, under C1 ------------------------------------------------
+{
+  const r = run('t-tally-board', 'react', 'stub-green', ['--condition', 'c1', '--tau', '8000']);
+  check(r.status === 0, 'stub-green exits 0 and its trace validates', `stub-green exited ${r.status}\n${r.stdout}${r.stderr}`);
+  check(end(r.trace)?.status === 'green', 'the run ends green', `run.end.status is ${end(r.trace)?.status}`);
+  check(end(r.trace)?.gates?.boot === true && end(r.trace)?.gates?.core === true,
+    'gates boot and core both hold', `gates are ${JSON.stringify(end(r.trace)?.gates)}`);
+  const accepts = eventsOf(r.trace, 'exec.accept');
+  check(accepts.length === 1 && accepts[0].green === true && accepts[0].core.length > 0,
+    'one submission, accepted green over a non-empty core',
+    `accepts: ${JSON.stringify(accepts.map((a) => ({ green: a.green, core: a.core.length })))}`);
+  check(eventsOf(r.trace, 'doc.open').length === 0 && eventsOf(r.trace, 'retrieval.query').length === 0,
+    'under C1 the bundle is context: nothing was opened and nothing queried',
+    'a C1 run emitted doc.open or retrieval.query');
+  check(r.trace?.run?.condition?.tau === 8000 && r.trace?.run?.condition?.pull === 'none',
+    'the condition stamps tau and a closed pull channel', JSON.stringify(r.trace?.run?.condition));
+}
+
+// ---- a run that stalls into the ladder and recovers ---------------------------------
+{
+  const r = run('t-note-list', 'react', 'stub-stall');
+  check(r.status === 0, 'stub-stall exits 0 and its trace validates', `stub-stall exited ${r.status}\n${r.stdout}${r.stderr}`);
+  const hintEvents = eventsOf(r.trace, 'hint.given');
+  check(hintEvents.length === 2 && hintEvents[0].ladder_step === 1 && hintEvents[1].ladder_step === 2,
+    'the ladder fired twice, steps 1 then 2, in order',
+    `hints: ${JSON.stringify(hintEvents)}`);
+  check(hintEvents.every((h) => h.kind === 'stall'),
+    'both detections were stalls', `kinds: ${JSON.stringify(hintEvents.map((h) => h.kind))}`);
+  check(end(r.trace)?.status === 'green', 'the run recovers to green after the hints', `run.end.status is ${end(r.trace)?.status}`);
+  const kinds = end(r.trace)?.checkpoints?.map((c) => c.kind) ?? [];
+  check(kinds.filter((k) => k === 'hint').length === 2 && kinds.at(-1) === 'run_end' && kinds.includes('submission'),
+    'checkpoints carry the three kinds: submissions, two hints, and a run end',
+    `checkpoint kinds: ${JSON.stringify(kinds)}`);
+}
+
+// ---- a run that idles and never submits ---------------------------------------------
+{
+  const r = run('t-tally-board', 'react', 'stub-idle', ['--n-idle', '4']);
+  check(r.status === 0, 'stub-idle exits 0 and its trace validates', `stub-idle exited ${r.status}\n${r.stdout}${r.stderr}`);
+  const hintEvents = eventsOf(r.trace, 'hint.given');
+  check(hintEvents.length === 1 && hintEvents[0].kind === 'idle' && hintEvents[0].ladder_step === 1,
+    'idle detection fired once, step 1 — and a task with no norm can receive no more',
+    `hints: ${JSON.stringify(hintEvents)}`);
+  check(eventsOf(r.trace, 'artifact.snapshot').length === 0 && end(r.trace)?.status === 'not_green',
+    'no submission was made and the run is not green', `status ${end(r.trace)?.status}`);
+  const cps = end(r.trace)?.checkpoints ?? [];
+  check(cps.length >= 2 && cps.at(-1)?.kind === 'run_end',
+    'a run that never submitted still reaches a run-end checkpoint (§2.2)',
+    `checkpoints: ${JSON.stringify(cps.map((c) => c.kind))}`);
+  check(eventsOf(r.trace, 'agent.step').length >= 4,
+    'the reads are in the trace as agent.step events — the unit N_idle is measured in',
+    'the idle reads left no agent.step events');
+}
+
+// ---- a run the harness must abort ---------------------------------------------------
+{
+  const r = run('t-tally-board', 'react', 'stub-bad-open');
+  check(r.status === 0, 'an aborted run still writes a validating trace', `stub-bad-open exited ${r.status}\n${r.stdout}${r.stderr}`);
+  check(end(r.trace)?.status === 'aborted', 'run.end says aborted', `status ${end(r.trace)?.status}`);
+  check(eventsOf(r.trace, 'doc.open').length === 0,
+    'the open of a doc_id the corpus does not hold emitted nothing',
+    'a doc.open of a non-corpus doc_id is in the trace');
+}
+
+// ---- the spend valve ----------------------------------------------------------------
+{
+  const r = spawnSync(process.execPath, [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic'],
+    { encoding: 'utf8', timeout: 60000, env: { ...process.env, AOI_SPEND_CAP_USD: '' } });
+  check(r.status === 3 && /no spend cap is set/.test(r.stderr),
+    'a paid driver with no cap is refused before anything runs',
+    `expected refusal, got status ${r.status}\n${r.stderr}`);
+  const r2 = spawnSync(process.execPath, [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic'],
+    { encoding: 'utf8', timeout: 60000, env: { ...process.env, AOI_SPEND_CAP_USD: '25' } });
+  check(r2.status === 3 && /phase 2/.test(r2.stderr),
+    'a paid driver under a cap is still refused: no model driver exists yet',
+    `expected the phase-2 refusal, got status ${r2.status}\n${r2.stderr}`);
+}
+
+if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
+console.log(`\n${ran} checks, ${failures} failing`);
+process.exit(failures ? 1 : 0);

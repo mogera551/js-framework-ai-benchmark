@@ -186,6 +186,14 @@ function goldSets() {
   return ['partial', `corpus/gold-sets.json is held and EMPTY: ${by} found no set fixable against this corpus, and the file records what follows for each of the four consumers. Every task defers (f) on that ground.`];
 }
 
+/** §2.2's harness — phase 1 is the loop, stub-driven; a model driver is not here. */
+function harnessRow() {
+  if (!has('tools/harness.mjs')) return ['absent', 'no submission harness in this repository; §12 Stage 3 lists what a run loop would call and no stage builds the loop'];
+  return ['partial',
+    'tools/harness.mjs — the §2.2 loop, stub-driven: scaffolds the task, emits aoi-trace/0.6 and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates, and holds a spend valve no paid driver passes without a deliberate cap. '
+    + 'Partial on two grounds: no model driver exists (phase 2), and n_sub / N_stall / N_idle / run_limit are stand-ins §2.3 calibrates on the Stage 4 pilot'];
+}
+
 /** §6.4's tokenizer, carried as a design target and pinned by digest. */
 function tokenizerRow() {
   if (!has('tools/tokenizer.mjs')) return ['absent', 'registered in §6.4; no artifact here — the budgets are measured in words and say so'];
@@ -230,7 +238,7 @@ function judge() {
 //   absent    no stage here has produced it
 // `withheld` marks the three §9-4 names and no others.
 const MEMBERS = [
-  { name: 'the harness', section: '§2.2', state: () => ['absent', 'no submission harness in this repository; the instruments here scaffold and run rather than serve runs'] },
+  { name: 'the harness', section: '§2.2', state: harnessRow },
   { name: 'the sealed corpus', section: '§12 Stage 3', state: sealedCorpus },
   { name: 'the adversarial corpus', section: '§3.4', state: adversarialCorpus },
   { name: 'weights and intra-axis view weights', section: '§7.1', state: () => ['absent', 'no weights artifact; §6.4 registers the values and nothing here carries them as a frozen object'] },

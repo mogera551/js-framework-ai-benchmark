@@ -91,20 +91,27 @@
       "the_sets": "210 sets over 42 tasks x 5 frameworks — 200 on the norm basis (39 trap tasks by targets_norm, t-note-list by turns_on_norm, whose prompt turns on list identity in so many words) and 10 on the api-form basis (the two Migration tasks) — 189 filled. Each carries the version_tag that counts as current and the superseded pages §5.2-T reads a mixed-version run against.",
       "the_previous_state": "A gold set names 'the doc_ids in the sealed corpus that state the norm the task turns on'. tools/measure-gold.mjs measures that the corpus states none of the twelve core norms: seven share no two-word … (the entry this replaces recorded that the corpus of twelve READMEs stated no norm; the documentation sites do.)",
       "what_is_exempt": "9 tasks target no norm, turn on none and migrate no API form — Generation, Modification, Repair and the two Comprehension tasks — and §4.5-f defines no gold set for them: the four quantities that read a set are undefined for those tasks rather than zero. tools/record-gold-sets.mjs writes (f) as exempt on that ground, and tools/check-tasks.mjs grants the exemption only on it."
+    },
+    {
+      "deliverable": "the run harness — the loop, stub-driven (phase 1)",
+      "section": "§2.2, §2.3",
+      "artifact": "tools/harness.mjs",
+      "self_test": "tools/test-harness.mjs — five runs over real scaffolds: green, stall-and-recover, idle, abort, and the spend valve",
+      "what_it_does": "Scaffolds the task from its pair spec, lays the starting tree where the task hands one over, holds the C1 bundle in context (tau in the header, no event — §2.2 ranges doc.open over what the agent opens) with the scaffold documentation removed (§3.1), serves the pull channel through the fixed retriever, emits the §2.2 event stream, applies the ladder on no-progress (steps 1..3 in order, nothing after; a task with no norm can only receive step 1), snapshots at every submission and runs build and core at every checkpoint, and REFUSES its own trace when aoi-trace/0.6 does.",
+      "what_it_is_driven_by": "Stub drivers — deterministic agents that cost nothing and exercise every branch. A model driver is phase 2, behind a spend valve that refuses any paid driver until a cap is set deliberately (AOI_SPEND_CAP_USD or tools/run-ledger.json), and refuses past the cap.",
+      "what_is_still_absent": "A model driver and §2.2's agent-facing submission protocol for one; §10-1's run allocation; and the four knobs n_sub, N_stall, N_idle, run_limit, which run on conservative stand-ins the harness names in its RULE and §2.3 calibrates on the pilot this harness exists to serve."
     }
   ],
   "not_built": [
     {
-      "deliverable": "the harness and the submission protocol",
-      "section": "§2.2",
-      "why": "A harness serves runs: it executes an agent against a task under a condition, emits the §2.2 event stream, applies the hint ladder on no-progress, snapshots artifacts and runs the acceptance gates. Every component it would call is here — the corpus, the retriever, the push injector, the ladder, the injector, the judge — and the thing that would call them is a service rather than an artifact, and needs an agent to serve.",
-      "what_is_here_instead": "The components, each versioned and each with a conformance test. §2.1's trace stamps components.corpus, components.retriever and components.judge, and this repository can supply all three; components.harness it cannot.",
-      "and_the_run_allocation": "§10-1's allocation and §2.2's submission protocol are the same kind of absence and are recorded by tools/check-freeze.mjs as such."
-    },
-    {
       "deliverable": "the C-obs calibration of the adversarial corpus",
       "section": "§3.4",
       "why": "C-obs opens the pull channel to the live web (§3.1) and there is none here. The noise is published uncalibrated; tools/check-adversarial.mjs says so on every run whether it passes or not."
+    },
+    {
+      "deliverable": "the model driver and the run allocation",
+      "section": "§2.2, §10-1",
+      "why": "The loop exists and is stub-driven; what spends is not written. A model driver needs an endpoint and a cap set deliberately — the valve in tools/harness.mjs is already in front of it — and §10-1 allocates runs this repository has no ground to allocate yet."
     }
   ],
   "_self_tests": {
@@ -117,7 +124,8 @@
     "push": 11,
     "_note": "Each is a set of negative controls over its own checker. §153 records why: an instrument that ran none of its own branches reported no errors over ninety variants for four tasks, and only a negative control said otherwise.",
     "tasks": 95,
-    "freeze": 26,
-    "tokenizer": 9
+    "freeze": 28,
+    "tokenizer": 9,
+    "harness": 21
   }
 }

@@ -103,9 +103,47 @@ export const RULE = {
   reordering_inside: 'runs of adjacent SIMPLE statements — a declaration, an assignment, or an import that BINDS names — sort when no two of them touch the same name. Control flow is a barrier: a guard writes nothing and reads one name, so a def-use rule alone would let it move past the statement that depends on the narrowing it performs. Two things cross a barrier all the same: a declaration with NO initializer, which evaluates nothing and so may move past any statement that does not mention the name it binds; and a run of two or more guards on the same subject against DISTINCT literals, which cannot both fire and is therefore rendered as a sorted set rather than a sequence. A repeated literal, two subjects, or a guard that does not return is left as a barrier.',
 };
 
-export const VERSION = createHash('sha256')
-  .update(JSON.stringify([RULE.absorbs, RULE.alpha, RULE.reordering, RULE.reordering_inside, RULE.syntax, RULE.components, RULE.types]))
-  .digest('hex').slice(0, 16);
+/**
+ * The version of a judge: a digest of its RULE texts AND of its code, the code
+ * taken as a token stream with comments, JSDoc and layout removed.
+ *
+ * WHY THE CODE IS IN IT. VERSION was a digest of the RULE texts alone, and §158
+ * records a fix to what the judge answers — `x?.y` printed as `x.y` — that
+ * moved nothing in it until a sentence was added to RULE.alpha for it. A
+ * version that digests the rule as WRITTEN can stand still while the rule as
+ * RUN moves, and a version that stands still across a behaviour change is a
+ * name for two different judges.
+ *
+ * WHY THE COMMENTS ARE NOT. A version that moved on every comment edit would
+ * move on nothing that matters and say nothing either. So the code is read
+ * through the parser this repository already needs, and only its tokens are
+ * digested: a comment, a JSDoc block, an indentation or a line break changes
+ * nothing; a token does. A refactor that changes no behaviour still moves it,
+ * which is the cost of not having to decide what a refactor is.
+ *
+ * WHY A TOKEN STREAM AND NOT A PRINTER. TypeScript's printer would strip the
+ * comments too, but its output is the printer's and moves with the compiler
+ * version; the tokens of a JavaScript file are the language's, and two
+ * versions of the parser agree on them.
+ */
+export function versionOf(rule, source) {
+  const T = ts;
+  const sf = T.createSourceFile('judge.mjs', source, T.ScriptTarget.ES2022, false, T.ScriptKind.JS);
+  const tokens = [];
+  const walk = (n) => {
+    if (n.kind === T.SyntaxKind.JSDoc) return;
+    const kids = n.getChildren(sf);
+    if (kids.length === 0) { const t = n.getText(sf); if (t) tokens.push(t); return; }
+    for (const k of kids) walk(k);
+  };
+  walk(sf);
+  return createHash('sha256')
+    .update(JSON.stringify([rule.absorbs, rule.alpha, rule.reordering, rule.reordering_inside, rule.syntax, rule.components, rule.types, tokens.join(' ')]))
+    .digest('hex').slice(0, 16);
+}
+
+await parser();
+export const VERSION = versionOf(RULE, readFileSync(fileURLToPath(import.meta.url), 'utf8'));
 
 // ---- §5.2-D's branch, which is a rule and not a sentence -------------------------
 //

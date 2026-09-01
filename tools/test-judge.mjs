@@ -13,7 +13,7 @@
 // through three rounds of rule-writing, which is exactly the state a rule that
 // erased a real difference would hide in.
 
-import { normalize, judge, VERSION, RULE, THRESHOLDS, branch } from './judge.mjs';
+import { normalize, judge, VERSION, RULE, THRESHOLDS, branch, versionOf } from './judge.mjs';
 
 let failures = 0;
 let ran = 0;
@@ -453,6 +453,30 @@ await different(
   `export function f(p: { a: number; b: number }) { const a = p.a; const rest = p; return rest; }`,
   'an object rest, which is an omission and not an access',
 );
+
+// ---- the version moves with the code and not with the comments ----------------------
+//
+// §158 records a behaviour change that left VERSION where it was, because
+// VERSION digested the rule texts alone. It digests the code too now, as a
+// token stream: the three controls are the two things that must NOT move it
+// and the one thing that must.
+{
+  const code = `export function f(a) {\n  return a + 1; // one more\n}\n/** doc */\nexport const g = (b) => f(b);\n`;
+  const commented = `// a leading comment\nexport function f(a) {\n  /* inside */ return a + 1; // more\n}\n/** a different doc */\nexport const g = (b) => f(b);\n`;
+  // The first form of this sample dropped the semicolon after `a + 1`, and the
+  // control failed: a semicolon is a token, and the version was right to move.
+  const reflowed = `export function f(a){return a+1;}\nexport const g=(b)=>f(b);\n`;
+  const changed = `export function f(a) {\n  return a + 2; // one more\n}\n/** doc */\nexport const g = (b) => f(b);\n`;
+  check(versionOf(RULE, code) === versionOf(RULE, commented),
+    'a comment or a JSDoc block does not move the version',
+    'a comment moved the version, so every annotation edit would rename the judge');
+  check(versionOf(RULE, code) === versionOf(RULE, reflowed),
+    'layout does not move the version',
+    'a line break or an indentation moved the version');
+  check(versionOf(RULE, code) !== versionOf(RULE, changed),
+    'a token does move the version — `a + 1` against `a + 2`',
+    'a code change left the version where it was, which is the state §158 records');
+}
 
 // ---- the parser is required, not optional ------------------------------------------
 {

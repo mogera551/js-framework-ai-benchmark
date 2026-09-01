@@ -2,13 +2,13 @@
   "_what": "§5.2-D's conformance test for the equivalence judge, and what it found. tools/check-judge.mjs runs it; tools/judge.mjs is the judge.",
   "_the_test": "§5.2-D: the judge 'is valid only if it passes a conformance test mirroring §5.2-I: false-negative rate ≤ θ_D on known-equivalent pairs — measured separately for in-class and out-of-class pairs (§4.5-d) — and false-positive rate ≤ θ'_D on known-inequivalent pairs, each judged on the one-sided 95% lower limit of the measured rate rather than on the point estimate, evaluated on the held-out side of the pair set pooled across tasks and across the frameworks of the panel'.",
   "_what_is_not_run_and_why": {
-    "held_out_side": "pair_holdout is registry §6.4's and this repository carries no registry, so the split is not applied and the test runs on the WHOLE pair set. More pairs than the held-out evaluation would have, and a weaker claim: the judge was written against these.",
+    "held_out_side": "§6.4 registers pair_holdout = ½, fixed now. The split is not applied here because no half of this set is held out: every pair was used to write the judge (the rounds below), so the test runs on the WHOLE pair set and the claim is the weaker one. A held-out half needs pairs authored after the judge was frozen — and since M_eq = 8 is exact (§4.5-d), such pairs replace four of the eight rather than join them. An earlier form of this sentence said the repository carried no registry, while the thresholds it read against came from the same table.",
     "out_of_class": "§4.5-d's out-of-class class is declared not measurable for this version — its pairs need independent authors and blinded double judgment, neither available here — so the false-negative rate is the in-class one alone. That absence is its OWN ground for §5.2-D's instrument branch, for every framework, and it stands whatever the in-class rate says: §4.5-d's words are that the judge is then 'unvalidated on the thing it exists to be validated on'. The verdict below is the OTHER ground, θ_D on the in-class sample, and the two are kept apart here because a change on the second can otherwise read as a change on the first.",
-    "thresholds": "θ_D and θ′_D are registry values this repository does not carry. What is published is the pair of rates and their one-sided 95% lower limits; no pass or fail is declared against a number nobody has registered."
+    "thresholds": "θ_D = 0.05 and θ′_D = 0.02 are registered as design targets (§6.4, fixed now; the row says no source supplies them). The verdict reads them on the one-sided 95% lower limits, and the rates are published beside it. An earlier form of this sentence said no pass or fail was declared against them while the verdict block declared one — two sentences disagreeing in one file."
   },
   "_the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. THEY WERE NOT, because the pairs were authored before a normalizer existed and nothing constrained them to one. The conformance test is the instrument that says so. At this revision six of them have been re-authored to the normalizer's transformations — §4.5-d's own words — and the rest already were; corpus/judge-residue.json (pair_debt_settled) holds what each one replaced. At this revision the last of them, t-take-back/p-06, is absorbed by the normalizer rather than re-authored: the pattern it moves is a syntax form, and the assertion it moves with it is erased under a position RULE.types now states.",
   "judge": {
-    "version": "8c250f15e2dcf312",
+    "version": "9a406a330d9d17f1",
     "rule": {
       "absorbs": [
         "formatting-and-comment-differences",
@@ -137,6 +137,13 @@
       "added": "RULE.types — a type annotation, an as / ! / satisfies assertion, a type argument or parameter list, a type-only import or export, an interface, a type alias, an overload signature, a bodiless method, an index signature, an implements clause and the accessibility, readonly and override modifiers on a class MEMBER are erased, and what runs — an enum, a namespace, a decorator, a static member, a modifier on a constructor PARAMETER — is kept. A binding pattern over a plain reference is expanded on the source to the accesses it stands for, a rest element to a slice. A .tsx file is parsed as TSX, with JSX text read the way JSX reads it.",
       "_what_the_negative_side_found": "The property-access rule printed every access with a dot, so `x?.y` and `x.y` were one string. It had gone unseen for as long as `x!` was content, because the pair that shows it — `x!.y` against `x?.y` — differed on the `!`. The moment the `!` was erased, the control for it came back SAME, and what it had caught was the dot. `?.` is now printed as itself, and RULE.alpha says so.",
       "_and_what_the_version_did_not": "VERSION is a digest of the RULE texts and not of the code. The dot fix changed what the judge answers and changed nothing in VERSION until a sentence about `?.` was added to RULE.alpha for it. A version that digests the rule as WRITTEN can stand still while the rule as RUN moves — which is recorded here as a limit of the version rather than repaired, since a version that moved on every comment edit would say nothing either."
+    },
+    {
+      "judge": "9a406a330d9d17f1",
+      "false_negatives": 0,
+      "of": 402,
+      "rate": 0,
+      "_the_version_scheme_changed": "No rule changed between this round and the one above. VERSION had been a digest of the RULE texts alone, and §158 records a fix to what the judge answers that moved nothing in it until a sentence was added for it. VERSION is now a digest of the RULE texts AND of the code as a token stream — comments, JSDoc and layout taken out — so it moves when the code moves and stands still when a comment does; tools/test-judge.mjs holds the three controls. The tokens are the parser s and not a printer s, so two versions of the compiler agree on them."
     }
   ],
   "false_positives": [],

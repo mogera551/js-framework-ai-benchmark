@@ -1,6 +1,6 @@
 {
   "schema": "aoi-judge-residue/0.6",
-  "judge_version": "8c250f15e2dcf312",
+  "judge_version": "9a406a330d9d17f1",
   "what_this_is": "The known-equivalent pairs the judge still calls different, with the reason each one is beyond it. §5.2-D makes the judge an INSTRUMENT for the equivalence class of §0.3, not its definition, so a false negative is not automatically a defect in the judge: it is either a rule the normalizer could have and does not, or a pair whose transformation is not in the class the task DECLARES. The two are different debts, they are settled by different work, and separating them is what made the first of them settleable at all. At this revision both are settled and the file is the record of how.",
   "measured": {
     "in_class_pairs_judged": 402,
@@ -72,7 +72,7 @@
     "what_was_wrong": "The pair moved two things: an array binding pattern with a rest element, which is a syntax form the normalizer could carry and did not, and a type assertion — `as [Board, ...Board[]]` on the tuple against `as Board` on the element — which the normalizer printed as content. The previous revision wrote the first rule as reachable and left the second as a decision about every pair rather than this one: whether to erase type assertions.",
     "what_was_done": "Both. The pattern is expanded on the source to the accesses it stands for (RULE.syntax), and the position on types is taken and stated (RULE.types, RULE._types_why): a type annotation, an assertion, a type argument, a type-only import, an interface and a type alias are erased at compile time and change nothing the core acceptance set observes, so they are not meaning and are dropped; what runs — an enum, a decorator, a static member, a parameter property — stays. The cost the previous revision named, two files differing only in an assertion becoming one, is measured on the false-positive side and is 0/505, because every known-inequivalent artifact builds and differs at run time.",
     "what_taking_it_found": "Two things, both on the negative side. The property-access rule printed `?.` as a dot, hidden until `!` stopped being content. And a .tsx file was being parsed as TypeScript, so `<li>` was an assertion to the type li — which had worked only because every child of every node was printed, and would have erased the tag with the type; .tsx is parsed as TSX now, with JSX text read as JSX reads it.",
-    "effect": "False negatives went 5/402 to 0/402 on judge 8c250f15e2dcf312; false positives stayed at 0/505."
+    "effect": "False negatives went 5/402 to 0/402 on judge 8c250f15e2dcf312 (9a406a330d9d17f1 under the code-digesting version scheme; no rule changed); false positives stayed at 0/505."
   },
   "totals": {
     "pair_debt": 0,

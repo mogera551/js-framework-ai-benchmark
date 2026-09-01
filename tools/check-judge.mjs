@@ -233,16 +233,16 @@ if (falsePositives.length) {
 }
 
 console.log(`${LF}what this test is not, and the ground:`);
-console.log('  §5.2-D reads these rates on the HELD-OUT side of the pair set, at pair_holdout (registry §6.4).');
-console.log('  This repository carries no registry, so the split is not applied and the test runs on the WHOLE');
-console.log('  set: more pairs than the held-out evaluation would have, and a weaker claim, because the judge');
-console.log('  was written against these. A version with a registry runs it again on the half it did not see.');
+console.log('  §5.2-D reads these rates on the HELD-OUT side of the pair set, at pair_holdout = 1/2 (§6.4, fixed now).');
+console.log('  The split is not applied here because no half of this set is held out: every pair was used to write');
+console.log('  the judge, so the test runs on the WHOLE set and the claim is the weaker one. A held-out half needs');
+console.log('  pairs authored after the judge was frozen — and M_eq = 8 is exact, so they replace rather than join.');
 console.log('  §4.5-d s out-of-class class is declared not measurable here, so the false-negative rate is the');
 console.log('  in-class one alone — and that absence is its own ground for §5.2-D s instrument branch, for every');
 console.log('  framework, whatever the verdict above says about theta_D. The verdict above is the other ground:');
 console.log('  what the normalizer does on the transformations it claims, not on the ones it does not.');
-console.log('  θ_D and θ′_D are registry values this repository does not carry, so no pass or fail is declared');
-console.log('  against them: what is published is the pair of rates and their lower limits.');
+console.log('  θ_D = 0.05 and θ′_D = 0.02 are registered as design targets (§6.4, fixed now — the row says no source');
+console.log('  supplies them); the verdict above reads them on the one-sided lower limits, and the rates are published beside it.');
 
 if (args.includes('--json')) {
   process.stdout.write(JSON.stringify({

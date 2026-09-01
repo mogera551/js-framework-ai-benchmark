@@ -47962,3 +47962,41 @@ token 予算の coverage を測るのに、`assemble` の取り分け loop を�
 
 
 ---
+
+## §163 gold が bundle に入らない真因を測った —— 支配要因は予算でも query でもなく、§3.1 が意図して許した競合だった
+
+§162 は「登録された token 予算でも C1 bundle は gold をほぼ持たない（8k で 0/189、32k で 2/189）」を測り、原因を ranking と名指した。§163 はその原因を三つの数に分けた節である。器 `tools/measure-gold-rank.mjs` が測り、`corpus/gold-rank.json` が持つ。設計は何も動かしていない —— 凍結された設計の性質の測定である。
+
+### 1. 三つの順位
+
+filled な gold set を持つ 189 cell（課題 × 枠組み）について、gold page の**最良順位**：
+
+| ranking | top-5 | top-10 | top-50 | 中央値 |
+|---|---|---|---|---|
+| **prompt**（C1 bundle が実際に使う query：variant 全文＋TASK.md＋木の形） | 3 | 8 | 40 | **197** |
+| **norm 自身の語**（theme＋observed —— query の作りを変えて届き得る天井） | 14 | 23 | 75 | **65** |
+| **同上、自枠組みの文書内に限る**（§3.1 が許す枠組み間競合を読みから外す） | 60 | 98 | 164 | **9** |
+
+prompt ranking の top-10 のうち、その run の枠組み自身の文書は **26.9%**。corpus の 4/5 は他枠組みの文書であり、課題語彙の prompt はどの枠組みの入門調 page とも同じくらい合う。
+
+### 2. 読み
+
+- **支配要因は枠組み間競合。** 競合を読みから外しただけで中央値は 65 → 9 になる。gold page は見つかる位置に**ある**。§3.1 は「retriever は whole corpus の上で共有」と意図して書き、`check-push` は「bundle が他枠組みの文書を持つこと」を whole-corpus の観測可能性として**要求**さえしている。つまりこれは欠陥の発見ではなく、**意図された設計が現実規模の corpus で持つ帰結**の測定である。
+- **副次要因は query。** norm の語ですら中央値 65 —— prompt（197）よりは良いが、whole corpus の上では gold に届かない。query の作りを変える改良の天井はここにある。
+- **C1 と R2 は別物であることに注意。** この測定は **C1（push）**の bundle についての言明である。R2 の reach は run の中で agent 自身が発する query（pull）で決まり、agent は失敗を見てから norm の語彙で探せる。C1 の gold coverage が 0 に近いことは、R2 が 0 に近いことを意味しない —— ただし §7.5 が publish する push-bundle gold coverage という行は、この設計の下では**ほぼ恒等的に 0 を publish する行**になる。
+
+### 3. 何を動かせるか —— 全部、凍結の向こう側
+
+考えうる手はどれも凍結された設計に触る：query の再構成（§3.1「bundle は run 自身の prompt への fixed retriever」）、per-framework filter（§3.1 の whole corpus と正面衝突 —— check-push が逆を検査している）、文書の分割（§3.1「丸ごと取るか取らないか」）、retriever の変更（§7.2 が rule digest で凍結）。**この版では動かさず、穴の台帳に登録した**（`docs/AOI-spec-0.6-holes.md` #6）：0.7 は「§7.5 の gold coverage 行をこの設計の性質として読む」か「C1 の query の作りを §3.1 で定義し直す」かを決めることになる。
+
+### 4. 数
+
+- 器：`tools/measure-gold-rank.mjs`、記録：`corpus/gold-rank.json`（corpus@`6fb61f8e16cfbead`、189 cell、norm-words 側 179 cell —— api-form 基準の 10 cell に norm-words は無い）。
+- 数は写していない。器が印字する。
+
+### 5. この節が残す一文
+
+> **「ほぼ常に 0 を publish する行」は、嘘をつかないまま何も言わない。設計が意図した性質でも、その帰結が測られて初めて、行は読める行になる。**
+
+
+---

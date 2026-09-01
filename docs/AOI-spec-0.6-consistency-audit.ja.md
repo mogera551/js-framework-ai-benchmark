@@ -47882,3 +47882,42 @@ pool の 10 課題（Generation・Modification・Migration・Repair）と Compre
 
 
 ---
+
+## §161 norm を名指さない十二の課題 —— 一つは turn on し、二つは form で読み、九つは定義上 gold set を持たない
+
+§160 は 12 課題を `tasks_without_a_set` に残した。「the norm the task turns on」（§4.5-f）は trap 課題の `targets_norm` にしか定義が無く、pool 課題がどの norm を turn on するかは読みではなく判断だからである。判断は選択肢（exempt／Migration は API form 基準／全課題に割り当て）で提示し、**B ＋ t-note-list** が推奨され、そう決まった。この節はその実行である。
+
+### 1. t-note-list は norm を turn on している —— prompt がそう言う
+
+`variants/v1.md`：「A note belongs to the item it was written against: reversing the list must carry each note with its own item, and removing one row must leave the other rows' notes exactly as they were.」これは `n-list-row-state-follows-wrong-row` —— 「a row given its position for an identity shows another row the note typed against it」 —— を課題自身の要求として述べた文であり、core assertions の「a note follows its item across a reorder」「removing a row leaves the other rows' notes alone」はその両半分である。
+
+§4.3 は `targets_norm` を trap 課題に**予約**している（`check-tasks` は「only a trap task targets a norm」で拒む）。だから trap でない課題は別の field `turns_on_norm` で言い、`_turns_on_why` に prompt の文を置く。`check-tasks` は三つ検める —— trap 課題は turn on ではなく target すること、名指す norm が catalog の core norm であること、prompt のどこで turn on するかが書かれていること。`test-tasks` に負の対照三つ。
+
+### 2. Migration は norm ではなく form を turn on する
+
+§4.1 の Migration は「rewrite old-version API code to the current version」で、課題は `migration.previous_api` に枠組みごとの**始点の form と到達 form** を書いている。gold set はそれに対して読む —— current 側は**到達 form を述べる page**、superseded 側は**始点の form を述べる page**、それぞれ自分の standing の corpus に文を照らして。これは §5.2-T の version-mixing がまさに判定する対（新旧の form）そのものである。
+
+「form を述べる」の定義も file に書いた：**その form が書かれる API を自分の言葉で名指す page**。通りすがりに触れる page は述べていない。
+
+10 form readings（2 課題 × 5 枠組み）、すべて受理。始点側の例 —— react 18 docs の Component.md「We recommend defining components as functions instead of classes.」、vue 2 の instance.md「When you create a Vue instance, you pass in an **options object**.」、svelte 4 の `$:` と `on:`、solid 1.8 の `<For>` reference「It is similar to the `.map()` function in JavaScript.」、angular 19 の NgModule と `NgIf`。到達側の例 —— `useEffect`／`useState`、`<script setup>`、`$state`／`$derived`／`on` 属性、`createResource`、standalone と `@for`／`@if`／`signal()`。
+
+### 3. 九つは定義上 gold set を持たない
+
+Generation・Modification・Repair の 7 課題と Comprehension の 2 課題は、norm を target せず（§4.3）、prompt が norm を turn on せず、API form も migrate しない。§4.5-f は gold set を「the norm the task turns on」の上に定義しているので、**これらには gold set が無い —— 誰も書かなかった set ではなく、節が何も定義していない set である。** R2 の reach、R3 の precision、§5.2-T の version-mixing rate、§7.5 の gold coverage はこれらの課題では zero ではなく undefined。
+
+`build-gold-sets` は `exempt` に根拠つきで列挙し、`record-gold-sets` が (f) を **exempt** として file の言葉で書き、`check-tasks` は (f) の exempt を**この根拠でだけ**認める（Trap でも Migration でもなく、norm を名指さない課題）。t-note-list に exempt を書けば拒まれる —— 対照がそれを確かめる。
+
+### 4. 数
+
+- set **210**（42 課題 × 5）：norm 基準 200（trap 39 ＋ t-note-list）、api-form 基準 10。充足 189、空 21（§160 の 8 readings ×課題数）。exempt 9。(f) は 51 課題すべてが shipped か exempt。
+- readings：norm 60（52／8）、form 10（10／0）。
+- 自己試験：test-tasks **95/0**（+3）、test-corpus 18/0、test-freeze 24/0（held 26）。check-tasks OK、check-corpus OK。
+- push coverage：255 bundle のうち set を持つ **210**（充足 189）、gold 文書を持つのは **3/189**、gold の語の割合は平均 **0.4%**（2,000 語予算）。§160 と同じ読み —— 予算の性質であり、token 予算で測り直すまで下限の話。set の無い 45 bundle は undefined。
+- 数は写していない。`build-gold-sets` / `record-gold-sets` / `check-tasks` / `check-push` が印字する。
+
+### 5. この節が残す一文
+
+> **「turn on する norm」が定義されていない課題に norm を割り当てることは読みではなく判断であり、判断は選択肢として出す。定義が何も定義していない場所では、空は欠落ではなく答えである。**
+
+
+---

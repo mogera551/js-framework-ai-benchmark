@@ -48042,3 +48042,43 @@ model driver（endpoint・上限・smoke → 見積もり → pilot の各点で
 
 
 ---
+
+## §165 model driver —— 財布に名前を付けてから、model に手を渡す
+
+上限は **$25** と決まった。二つの独立な弁に同じ値が入る：Anthropic Console の workspace spend limit（provider 側）と、`tools/run-ledger.json` の `cap_usd`（repo 側）。どちらか一方の設定ミスでは超過しない。この節は第二段 —— `anthropic` driver の実装である。**key はまだ無く、endpoint は一度も呼ばれていない。執行は依然 0 円。**
+
+### 1. 弁の完成 —— 拒否は四つ、訊く順に
+
+`spendValve` は paid driver に対して順に検める：**(i)** cap が意図的に設定されているか（`AOI_SPEND_CAP_USD` か台帳の `cap_usd`。default では決して）、**(ii)** 台帳の `spent_usd` が cap 未満か、**(iii)** `ANTHROPIC_API_KEY` が**明示的に**在るか、**(iv)** model が単価表（`PRICES`）に在るか。
+
+(iii) が §165 の追加で、理由がある：SDK は credential を env → auth token → **login profile** の順に解決するので、key を設定し忘れても Claude Code の login が拾われて動いてしまい得る。**誰も名指していない財布から出る run は、この弁が不可能にするために在るものそのもの**だから、driver は明示の key だけを受け取り、fallback を起こさない。(iv) は「費用を計上できない run は cap に照らせない」 —— 単価表に無い model は拒む。
+
+### 2. 台帳は事実の記録である
+
+各 API call の usage（input・output・cache read・cache creation）を単価表で価格化し、run 単位で `tools/run-ledger.json` に追記する。**台帳は trace の検証より先に書く** —— 使った金は、成果物がどうなろうと事実だから。そして cap は「越えたと報告する線」ではなく「止まる壁」：`charge()` は**次の call が台帳を cap の向こうへ出すか**を答え、driver は超える**前に** abort する。
+
+### 3. driver の中身
+
+- tool は五つ（`read_file`・`write_files`・`submit`・pull 条件でのみ `search_docs`・`open_doc`）。harness の action へ一対一に写り、event はすべて harness が発する —— driver は trace に触れない。
+- C1 の bundle は最初の user message に文書として入る（§164 の解釈のまま）。
+- ladder の hint は tool result に `[from the harness]` と札を付けて注入 —— model に「環境からの文」だと分かる形で。
+- `thinking` は**送らない**：各 model が自分の default で走る。harness が意見を持たないのが一番少ない仮定である。
+- smoke の model は **claude-haiku-4-5**（cap と同時に決定）。pilot の model は smoke の実測単価が出てから別途選択肢を出す。
+
+### 4. 数
+
+- test-harness **23/0**：stub の四分岐（green／stall→ladder→回復／idle／abort）は不変のまま、**弁の四拒否**が弁の訊く順に緑 —— cap 無し・台帳超過（`AOI_LEDGER_PATH` で自前の台帳に対して）・key 無し・単価表に無い model。
+- `check-freeze` の harness 行は**台帳を読む**：「paid run はまだ台帳に無い —— driver は一度も live endpoint に会っていない」と、走った後には run 数と支出を言う行になった。held 27・partial 2・absent 6、test-freeze 28/0。
+- 依存は `@anthropic-ai/sdk@0.124.0`（exact pin、package.json の description が三つの依存の理由を言う）。
+- 数は写していない。`test-harness` / `check-freeze` / 台帳が印字する。
+
+### 5. 残り —— key が来たら
+
+Console 側の手順（workspace 作成 → spend limit $25 → key 発行）はユーザーの手元。key が env に入り次第：smoke（stub-green と同じ課題で 2〜3 run、想定 $1 未満）→ 台帳の実測単価 → pilot の見積もり提示、の順で都度確認する。
+
+### 6. この節が残す一文
+
+> **cap は「越えたら知らせる線」ではなく「手前で止まる壁」として実装する。壁の位置を知っているのは、次の一歩の値段を数えられる者だけである。**
+
+
+---

@@ -249,7 +249,12 @@ const DRIVERS = {
     while (true) {
       let resp;
       try {
-        resp = await client.messages.create({ model: view.model, max_tokens: 8192, system, messages, tools });
+        // Top-level cache_control caches the request's prefix at the last
+        // cacheable block, so every later call reads the shared history at a
+        // tenth of the input price. The first live run re-sent 173k input
+        // tokens over 13 calls with zero cache reads — the model sees the
+        // same tokens either way; only the bill changes.
+        resp = await client.messages.create({ model: view.model, max_tokens: 8192, cache_control: { type: 'ephemeral' }, system, messages, tools });
       } catch (e) {
         yield { tool: 'abort', why: `the API call failed: ${e?.status ?? ''} ${e?.message ?? e}`.trim() };
         return;

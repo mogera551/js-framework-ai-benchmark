@@ -48105,3 +48105,42 @@ crash は **API call の後・台帳の書き込みの前**で起きた。金は
 
 
 ---
+
+## §167 smoke 3/3 全緑 —— そして ladder が、設計された通りに query の語彙を変えた
+
+smoke は三条件で三つ、すべて緑・すべて schema 適合・合計 **$0.28**（台帳 $0.314／$25）。単なる配管確認を超える所見が二つ出た。
+
+### 1. 実測
+
+| run | 条件 | call | 挙動 | 費用 |
+|---|---|---|---|---|
+| t-tally-board／react | C1 τ=8k | 13 | 読み10 → idle hint → 書き3 → submit 4/4 緑 | **$0.184**（cache 無し：input 173k 全額） |
+| t-note-list／react | pull | 17 | query 14・open 2 → 書き2 → submit 4/4 緑 | **$0.071**（cache read 96k・実 input 22k） |
+| t-stock-list／react | C1 τ=8k（Migration） | 5 | 一 file 編集 → submit 5/5 緑・**new_regressions []** | **$0.030**（cache read 51k・実 input 27 token） |
+
+1 run 目の後に driver へ prompt caching を一行入れた（model が見る token は同一、課金だけ 0.1×）。効果は 2 run 目から実測に出ている —— **同規模の run が 2.6〜6 倍安い**。較正 knob の初 datum も取れた：健全な run でも N_idle=10（stand-in）は発火する。
+
+### 2. ladder が query の語彙を変えた —— §2.3 の設計がそのまま観測された
+
+t-note-list（pull）の query 列は教科書のようだった：
+
+- 最初の 10 query は**課題の語彙**（"note list items Apple Banana Cherry"、"data-app data-row …"）—— §163 が測った通り、この語彙は gold に届かない。
+- idle で **step 1**（「文書化されている。探せ」）→ query は続くが語彙は変わらず。
+- **step 2**（norm を catalog の言葉で）→ query が**norm の語彙**に変わる："row position identity note typed against"・"preserving state across reordering" → **gold set の 2 page（rendering-lists.md・preserving-and-resetting-state.md）を open** → 緑。
+
+これは三つの主張の同時検証である：(i) ladder の step 2 は R3 以降を unlock する（§5.2-R の表）、(ii) **C1 の coverage と R2 の reach は別物** —— §163 の読みが実測で立った：prompt への BM25 は gold を 197 位に置くが、**norm の語彙を得た agent の query は gold に届く**、(iii) gold set（§160–161 で読んだもの）は agent が実際に開く page を名指せている。
+
+### 3. Migration の経路も paid で通った
+
+t-stock-list は渡された木（旧 API）から出発し、baseline が測られ、一 file の編集で 5/5 緑・退行ゼロ。`new_regressions` の配管が実 run で確認できた。
+
+### 4. 残った既知の隙間
+
+Comprehension 課題（2 件）は driver に **answer の道具が無い**（`artifact.snapshot.answer` を作れない）ので、pilot からは除外し、次に道具を足す。§167 の pilot 見積もりは 10 の code-producing 課題で立てる。
+
+### 5. この節が残す一文
+
+> **「予算の話」と「ranking の話」を分けた §163 の読みは、agent が hint で語彙を得た瞬間に実測になった。押し込む文書は届かず、探しに行く agent は届く。**
+
+
+---

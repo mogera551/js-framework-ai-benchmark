@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 25,
-  "spent_usd": 0.213658,
+  "spent_usd": 0.314341,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -28,6 +28,34 @@
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
       "cost_usd": 0.183658,
+      "status": "green"
+    },
+    {
+      "at": "2026-09-08T22:09:45.721Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-haiku-4-5",
+      "driver": "anthropic",
+      "calls": 17,
+      "input_tokens": 21902,
+      "output_tokens": 2729,
+      "cache_read_input_tokens": 95957,
+      "cache_creation_input_tokens": 20377,
+      "cost_usd": 0.070614,
+      "status": "green"
+    },
+    {
+      "at": "2026-09-08T22:11:02.503Z",
+      "task": "t-stock-list",
+      "framework": "react",
+      "model": "claude-haiku-4-5",
+      "driver": "anthropic",
+      "calls": 5,
+      "input_tokens": 27,
+      "output_tokens": 1388,
+      "cache_read_input_tokens": 50857,
+      "cache_creation_input_tokens": 14413,
+      "cost_usd": 0.030069,
       "status": "green"
     }
   ]

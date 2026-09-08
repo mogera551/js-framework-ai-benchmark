@@ -1,20 +1,19 @@
 #!/usr/bin/env node
-// The run harness of §2.2 — phase 1: the plumbing, driven by stubs.
+// The run harness of §2.2 — the loop, its stub drivers, and the model driver.
 //
-//   node tools/harness.mjs <task-id> <framework> [--driver stub-green|stub-stall|stub-idle|anthropic]
-//        [--condition pull|c1] [--tau 8000] [--variant v1] [--trial 1] [--seed 0]
+//   node tools/harness.mjs <task-id> <framework> [--driver stub-green|stub-stall|stub-idle|stub-bad-open|anthropic]
+//        [--model claude-haiku-4-5] [--condition pull|c1] [--tau 8000] [--variant v1] [--trial 1] [--seed 0]
 //        [--out traces/runs/<task>.<fw>.<driver>.json] [--work <dir>] [--keep]
 //        [--n-sub 6] [--run-limit 40] [--n-stall 2] [--n-idle 10]
 //
-// WHAT THIS IS, AND WHAT IT IS NOT. §12 Stage 3 lists the harness among what
-// no stage had built: the loop that executes an agent against a task under a
-// condition, emits the §2.2 event stream, applies the hint ladder on
-// no-progress, snapshots artifacts and runs the acceptance gates. This file is
-// that loop. What it is NOT, yet, is a caller of any model: the drivers here
-// are stubs — deterministic agents that exercise every branch of the plumbing
-// (a run that goes green, a run that stalls into the ladder, a run that idles)
-// at a cost of zero. A model driver is phase 2, and the SPEND VALVE below
-// refuses it until a cap is set deliberately.
+// WHAT THIS IS. §12 Stage 3 lists the harness among what no stage had built:
+// the loop that executes an agent against a task under a condition, emits the
+// §2.2 event stream, applies the hint ladder on no-progress, snapshots
+// artifacts and runs the acceptance gates. This file is that loop. The stub
+// drivers are deterministic agents that exercise every branch of the plumbing
+// at a cost of zero; the anthropic driver calls a model through the SPEND
+// VALVE below, which refuses it without a deliberate cap, without an explicit
+// key, past the ledger, and on any model the price table cannot account.
 //
 // THE KNOBS ARE STANDING IN FOR REGISTERED VALUES, AND SAY SO. n_sub, N_stall,
 // N_idle and run_limit are §6.4 rows, re-derived on the Stage 4 pilot's
@@ -134,9 +133,19 @@ function readTreeTexts(dir) {
 // never defaulted. The stub drivers cost nothing and do not consult it. The
 // valve exists NOW, before any driver can spend, because a stop built after
 // the first overrun is a record of the overrun.
-function spendValve(driver) {
-  if (driver.startsWith('stub-')) return;
-  const ledgerPath = join(ROOT, 'tools', 'run-ledger.json');
+// What a token costs, per model, in USD per million — the table the cap is
+// enforced against. A model this table does not price is refused: a run whose
+// cost cannot be accounted cannot be charged against a cap.
+const PRICES = {
+  'claude-haiku-4-5': { in: 1, out: 5 },
+  'claude-sonnet-5': { in: 2, out: 10 },
+  'claude-opus-5': { in: 5, out: 25 },
+  'claude-fable-5': { in: 10, out: 50 },
+};
+
+function spendValve(driver, model) {
+  if (driver.startsWith('stub-')) return null;
+  const ledgerPath = process.env.AOI_LEDGER_PATH || join(ROOT, 'tools', 'run-ledger.json');
   const ledger = existsSync(ledgerPath) ? JSON.parse(readFileSync(ledgerPath, 'utf8')) : {};
   const cap = Number(process.env.AOI_SPEND_CAP_USD ?? ledger.cap_usd ?? NaN);
   if (!Number.isFinite(cap) || cap <= 0) {
@@ -148,8 +157,18 @@ function spendValve(driver) {
     console.error(`REFUSED: the ledger records $${spent} spent against a cap of $${cap}.`);
     process.exit(3);
   }
-  console.error(`REFUSED: driver "${driver}" is phase 2 — no model driver is implemented yet. The valve you just passed is the one that will guard it.`);
-  process.exit(3);
+  // THE KEY IS EXPLICIT OR THE RUN DOES NOT START. The SDK would fall back to
+  // a login profile when the env var is unset, and a run that spends from a
+  // wallet nobody named is the thing this valve exists to make impossible.
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.error('REFUSED: ANTHROPIC_API_KEY is not set. The driver takes the explicit key only and never falls back to a login profile or any other ambient credential.');
+    process.exit(3);
+  }
+  if (!PRICES[model]) {
+    console.error(`REFUSED: no price table for model "${model}" — a run whose cost cannot be accounted cannot be charged against the cap.`);
+    process.exit(3);
+  }
+  return { ledgerPath, ledger, cap, spent };
 }
 
 // ---- the drivers ------------------------------------------------------------------
@@ -179,6 +198,69 @@ const DRIVERS = {
     obs = yield { tool: 'write', files: view.reference() };
     yield { tool: 'submit' };
   },
+  // The model driver — phase 2. The valve has already checked the cap, the
+  // ledger, the explicit key and the price table before this runs. Each API
+  // call is charged through view.charge, and the driver aborts the run the
+  // moment the ledger would cross the cap — before the next call, not after
+  // the overrun. Thinking configuration is omitted: each model runs its own
+  // default, which is the least opinionated thing a harness can send.
+  anthropic: async function* (view) {
+    const { default: Anthropic } = await import('@anthropic-ai/sdk');
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 2 });
+    const pull = view.condition.pull !== 'none';
+    const tools = [
+      { name: 'read_file', description: 'Read one file of the working tree. Returns its text, or null if there is no such file.', input_schema: { type: 'object', additionalProperties: false, required: ['path'], properties: { path: { type: 'string', description: 'Path relative to the project root.' } } } },
+      { name: 'write_files', description: 'Create or overwrite files in the working tree. Always write complete file contents.', input_schema: { type: 'object', additionalProperties: false, required: ['files'], properties: { files: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['path', 'content'], properties: { path: { type: 'string' }, content: { type: 'string' } } } } } } },
+      { name: 'submit', description: 'Snapshot the tree, build it, and run the acceptance tests. Returns whether everything passed. Submissions are limited — submit when the work might pass, not to explore.', input_schema: { type: 'object', additionalProperties: false, properties: {} } },
+      ...(pull ? [
+        { name: 'search_docs', description: 'Search the documentation corpus. Returns the ids of the top-ranked documents.', input_schema: { type: 'object', additionalProperties: false, required: ['query'], properties: { query: { type: 'string' } } } },
+        { name: 'open_doc', description: 'Open one document of the corpus by id. Returns its text.', input_schema: { type: 'object', additionalProperties: false, required: ['doc_id'], properties: { doc_id: { type: 'string' } } } },
+      ] : []),
+    ];
+    const system = 'You are completing a coding task inside a scaffolded project. The task statement and the shape of the working tree are in the first message. Work only through the tools: read what you need, write complete files, and call submit to build and run the acceptance tests. A submit that comes back green means the task is done — stop then. Text the harness injects into tool results, marked [from the harness], is guidance from the run environment.';
+    const bundleText = (view.bundle ?? []).map((d) => `<document id="${d.doc_id}">${LF}${d.text}${LF}</document>`).join(LF);
+    const messages = [{ role: 'user', content: (bundleText ? `Documentation pushed with this task:${LF}${bundleText}${LF}${LF}` : '') + view.prompt }];
+    while (true) {
+      let resp;
+      try {
+        resp = await client.messages.create({ model: view.model, max_tokens: 8192, system, messages, tools });
+      } catch (e) {
+        yield { tool: 'abort', why: `the API call failed: ${e?.status ?? ''} ${e?.message ?? e}`.trim() };
+        return;
+      }
+      const charged = view.charge(resp.usage, resp.model);
+      if (charged.over) {
+        yield { tool: 'abort', why: `the next call would take the ledger past the cap (this run so far: $${charged.run_cost_usd.toFixed(4)})` };
+        return;
+      }
+      messages.push({ role: 'assistant', content: resp.content });
+      const uses = resp.content.filter((b) => b.type === 'tool_use');
+      // end_turn, refusal, max_tokens with no tool call: the model is done or
+      // cannot go on; the run ends and run.end says what the tree earned.
+      if (resp.stop_reason !== 'tool_use' || uses.length === 0) return;
+      const results = [];
+      const hintTexts = [];
+      for (const tu of uses) {
+        let obs = null;
+        let summary = '';
+        if (tu.name === 'read_file') { obs = yield { tool: 'read', file: String(tu.input?.path ?? '') }; summary = obs?.text ?? 'null'; }
+        else if (tu.name === 'write_files') {
+          const files = Object.fromEntries((tu.input?.files ?? []).map((f) => [String(f.path), String(f.content)]));
+          obs = yield { tool: 'write', files };
+          summary = `wrote ${Object.keys(files).length} file(s)`;
+        } else if (tu.name === 'submit') {
+          obs = yield { tool: 'submit' };
+          summary = JSON.stringify({ green: obs?.green ?? false, submissions_used: obs?.submissions ?? 0 });
+        } else if (tu.name === 'search_docs') { obs = yield { tool: 'search', query: String(tu.input?.query ?? '') }; summary = JSON.stringify(obs?.results ?? []); }
+        else if (tu.name === 'open_doc') { obs = yield { tool: 'open', doc_id: String(tu.input?.doc_id ?? '') }; summary = obs?.text ?? 'null'; }
+        else summary = `there is no tool named ${tu.name}`;
+        if (typeof summary === 'string' && summary.length > 20000) summary = summary.slice(0, 20000) + LF + '[truncated by the harness]';
+        results.push({ type: 'tool_result', tool_use_id: tu.id, content: summary });
+        if (obs?.hint) hintTexts.push(obs.hint);
+      }
+      messages.push({ role: 'user', content: [...results, ...hintTexts.map((t) => ({ type: 'text', text: `[from the harness] ${t}` }))] });
+    }
+  },
   // Opens a doc_id the sealed corpus does not hold: the run the harness must
   // ABORT rather than serve, and whose trace must still validate.
   'stub-bad-open': function* () {
@@ -201,11 +283,14 @@ async function main() {
   const positional = args.filter((a, i) => !a.startsWith('--') && (i === 0 || !args[i - 1].startsWith('--')));
   const [taskId, framework] = positional;
   const driverName = flag('--driver', 'stub-green');
+  // The smoke model, decided with the cap: claude-haiku-4-5. The pilot's model
+  // is a separate decision the smoke's measured cost will inform.
+  const model = flag('--model', 'claude-haiku-4-5');
   if (!taskId || !framework) {
     console.error('usage: node tools/harness.mjs <task-id> <framework> [--driver stub-green|stub-stall|stub-idle] [--condition pull|c1] ...');
     process.exit(2);
   }
-  spendValve(driverName);
+  const valve = spendValve(driverName, model);
   const driver = DRIVERS[driverName];
   if (!driver) { console.error(`no driver "${driverName}"`); process.exit(2); }
 
@@ -299,7 +384,7 @@ async function main() {
       index_version: '0.6',
       task: { id: taskId, version: '0.6', variant: 'public' },
       framework: { name: framework, version: fwVersion },
-      model: { name: 'stub', version: driverName },
+      model: driverName.startsWith('stub-') ? { name: 'stub', version: driverName } : { name: model, version: model },
       components: {
         harness: `harness@${HARNESS}`,
         corpus: corpus.version,
@@ -365,18 +450,37 @@ async function main() {
   let lastGreen = false;
   let aborted = null;
 
+  // What one run has spent, accumulated per API call. charge() prices the
+  // call, adds it, and answers whether the NEXT call would cross the cap —
+  // the driver aborts on 'over' before calling again, so the cap is a wall
+  // the run stops at rather than a line it reports having crossed.
+  const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null };
   const view = {
     prompt,
     condition: trace.run.condition,
     bundle,
     rule,
+    model,
     reference: () => readTreeTexts(join(ROOT, spec.task.reference_dir)),
+    charge: (usage, resolvedModel) => {
+      spendState.calls += 1;
+      const u = usage ?? {};
+      spendState.input += u.input_tokens ?? 0;
+      spendState.output += u.output_tokens ?? 0;
+      spendState.cache_read += u.cache_read_input_tokens ?? 0;
+      spendState.cache_creation += u.cache_creation_input_tokens ?? 0;
+      const price = PRICES[model];
+      spendState.cost = (spendState.input * price.in + spendState.output * price.out
+        + spendState.cache_read * price.in * 0.1 + spendState.cache_creation * price.in * 1.25) / 1e6;
+      if (resolvedModel) spendState.resolved = resolvedModel;
+      return { over: valve ? valve.spent + spendState.cost >= valve.cap : false, run_cost_usd: spendState.cost };
+    },
   };
   const gen = driver(view);
   let obs;
 
   while (invocations < rule.run_limit) {
-    const { value: action, done } = gen.next(obs);
+    const { value: action, done } = await gen.next(obs);
     if (done || !action) break;
     invocations += 1;
     obs = { hints: hints.map((h) => h.text), submissions };
@@ -429,6 +533,9 @@ async function main() {
         stallCount += 1;
         if (stallCount >= rule.n_stall) { stallCount = 0; obs.hint = inject('stall'); obs.hints = hints.map((h) => h.text); }
       }
+    } else if (action.tool === 'abort') {
+      aborted = String(action.why ?? 'the driver aborted');
+      break;
     } else if (action.tool === 'stop') {
       break;
     } else {
@@ -455,6 +562,24 @@ async function main() {
     },
     checkpoints,
   });
+
+  // The ledger entry goes in NOW, before the trace is validated or anything
+  // else can fail: money spent is a fact whatever happens to the artifacts.
+  if (valve && spendState.calls > 0) {
+    if (spendState.resolved) trace.run.model.version = spendState.resolved;
+    valve.ledger.spent_usd = Number(((valve.ledger.spent_usd ?? 0) + spendState.cost).toFixed(6));
+    valve.ledger.runs = [...(valve.ledger.runs ?? []), {
+      at: new Date().toISOString(),
+      task: taskId, framework, model, driver: driverName,
+      calls: spendState.calls,
+      input_tokens: spendState.input, output_tokens: spendState.output,
+      cache_read_input_tokens: spendState.cache_read, cache_creation_input_tokens: spendState.cache_creation,
+      cost_usd: Number(spendState.cost.toFixed(6)),
+      status,
+    }];
+    writeFileSync(valve.ledgerPath, JSON.stringify(valve.ledger, null, 2) + LF);
+    console.log(`  spend: ${spendState.calls} call(s), $${spendState.cost.toFixed(4)} this run, $${valve.ledger.spent_usd} of $${valve.cap} on the ledger`);
+  }
 
   const outPath = flag('--out', join(ROOT, 'traces', 'runs', `${taskId}.${framework}.${driverName}.json`));
   mkdirSync(dirname(outPath), { recursive: true });

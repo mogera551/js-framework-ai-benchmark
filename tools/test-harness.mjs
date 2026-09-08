@@ -18,7 +18,7 @@
 // the ladder fired in order, the checkpoint kinds are §2.2's, an aborted run
 // says so, a C1 run opened nothing.
 
-import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -111,18 +111,32 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     'a doc.open of a non-corpus doc_id is in the trace');
 }
 
-// ---- the spend valve ----------------------------------------------------------------
+// ---- the spend valve: four refusals, in the order the valve asks --------------------
 {
-  const r = spawnSync(process.execPath, [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic'],
-    { encoding: 'utf8', timeout: 60000, env: { ...process.env, AOI_SPEND_CAP_USD: '' } });
+  const paid = (env, extra = []) => spawnSync(process.execPath,
+    [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic', ...extra],
+    { encoding: 'utf8', timeout: 60000, env });
+  const r = paid({ ...process.env, AOI_SPEND_CAP_USD: '' });
   check(r.status === 3 && /no spend cap is set/.test(r.stderr),
     'a paid driver with no cap is refused before anything runs',
     `expected refusal, got status ${r.status}\n${r.stderr}`);
-  const r2 = spawnSync(process.execPath, [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic'],
-    { encoding: 'utf8', timeout: 60000, env: { ...process.env, AOI_SPEND_CAP_USD: '25' } });
-  check(r2.status === 3 && /phase 2/.test(r2.stderr),
-    'a paid driver under a cap is still refused: no model driver exists yet',
-    `expected the phase-2 refusal, got status ${r2.status}\n${r2.stderr}`);
+  // Over the cap: a ledger of its own, so the repository's real one is not read.
+  const overLedger = join(work, 'over-ledger.json');
+  writeFileSync(overLedger, JSON.stringify({ cap_usd: 5, spent_usd: 6, runs: [] }));
+  const envOver = { ...process.env, AOI_LEDGER_PATH: overLedger, ANTHROPIC_API_KEY: 'k' };
+  delete envOver.AOI_SPEND_CAP_USD;
+  const r2 = paid(envOver);
+  check(r2.status === 3 && /against a cap of/.test(r2.stderr),
+    'a ledger at its cap refuses the next run',
+    `expected the over-cap refusal, got status ${r2.status}\n${r2.stderr}`);
+  const r3 = paid({ ...process.env, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: '' });
+  check(r3.status === 3 && /ANTHROPIC_API_KEY is not set/.test(r3.stderr),
+    'a paid driver without an explicit key is refused — no fallback to ambient credentials',
+    `expected the key refusal, got status ${r3.status}\n${r3.stderr}`);
+  const r4 = paid({ ...process.env, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: 'k' }, ['--model', 'no-such-model']);
+  check(r4.status === 3 && /no price table/.test(r4.stderr),
+    'a model the price table cannot account is refused',
+    `expected the price-table refusal, got status ${r4.status}\n${r4.stderr}`);
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }

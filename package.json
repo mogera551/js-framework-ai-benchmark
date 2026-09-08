@@ -1,8 +1,9 @@
 {
   "name": "js-framework-ai-benchmark",
   "private": true,
-  "description": "The AOI catalogue and the instruments that measure it. The tools are plain node scripts and need almost nothing installed: typescript is here because tools/build-pairs.mjs typechecks the pair variants it builds, and js-tiktoken because §3.2 registers TOKEN budgets and tools/tokenizer.mjs carries a pinned tokenizer as a design target — both are things a node script cannot stand in for.",
+  "description": "The AOI catalogue and the instruments that measure it. The tools are plain node scripts and need almost nothing installed: typescript because tools/build-pairs.mjs typechecks the pair variants it builds, js-tiktoken because §3.2 registers TOKEN budgets and tools/tokenizer.mjs carries a pinned tokenizer as a design target, and @anthropic-ai/sdk because tools/harness.mjs s model driver calls the API with it — each a thing a node script cannot stand in for.",
   "devDependencies": {
+    "@anthropic-ai/sdk": "0.124.0",
     "js-tiktoken": "1.0.21",
     "typescript": "^5.9.0"
   }

@@ -111,6 +111,22 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     'a doc.open of a non-corpus doc_id is in the trace');
 }
 
+// ---- a run whose driver throws ------------------------------------------------------
+//
+// The crash path the first live smoke took: the driver threw between an API
+// call and the ledger write, and the process died with money spent and
+// nothing recording it. A throw is an abort now, and the run still ends.
+{
+  const r = run('t-tally-board', 'react', 'stub-throw');
+  check(r.status === 0, 'a throwing driver still yields exit 0 and a validating trace', `stub-throw exited ${r.status}\n${r.stdout}${r.stderr}`);
+  check(end(r.trace)?.status === 'aborted' && /the driver threw/.test(r.stdout),
+    'the throw became an abort that names itself',
+    `status ${end(r.trace)?.status}, stdout: ${r.stdout.split('\n').find((l) => /ABORTED/.test(l)) ?? '(no abort line)'}`);
+  check((end(r.trace)?.checkpoints ?? []).at(-1)?.kind === 'run_end',
+    'the run-end checkpoint still happened after the throw',
+    'no run-end checkpoint after a driver throw');
+}
+
 // ---- the spend valve: four refusals, in the order the valve asks --------------------
 {
   const paid = (env, extra = []) => spawnSync(process.execPath,

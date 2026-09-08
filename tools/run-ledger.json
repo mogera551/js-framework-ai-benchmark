@@ -3,6 +3,32 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 25,
-  "spent_usd": 0,
-  "runs": []
+  "spent_usd": 0.213658,
+  "runs": [
+    {
+      "at": "2026-09-09T00:00:00.000Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-haiku-4-5",
+      "driver": "anthropic",
+      "calls": 1,
+      "cost_usd": 0.03,
+      "status": "crashed_unmetered",
+      "_note": "The first live smoke: the driver crashed on a malformed tool input AFTER one successful API call, and the process died before the ledger write. The API-reported usage was lost with the crash, so this entry is an ESTIMATE (about 10k input + a few k output tokens of claude-haiku-4-5, rounded up) recorded so the ledger errs on the side of having spent. The crash path is closed now: a driver throw becomes an abort and the ledger is written."
+    },
+    {
+      "at": "2026-09-08T22:02:38.511Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-haiku-4-5",
+      "driver": "anthropic",
+      "calls": 13,
+      "input_tokens": 173103,
+      "output_tokens": 2111,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.183658,
+      "status": "green"
+    }
+  ]
 }

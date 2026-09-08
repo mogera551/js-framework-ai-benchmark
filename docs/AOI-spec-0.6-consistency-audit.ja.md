@@ -48082,3 +48082,26 @@ Console 側の手順（workspace 作成 → spend limit $25 → key 発行）は
 
 
 ---
+
+## §166 最初の live smoke は crash した —— そして台帳の存在理由が破れる経路を一つ見せた
+
+key が入り、最初の smoke（t-tally-board／react、C1、claude-haiku-4-5）が走った。**1 call 目の応答処理で driver が落ち、process ごと死んだ。** 短い節だが、二つの欠陥は書き残す値打ちがある。
+
+### 1. model の tool 入力は主張であって、形ではない
+
+haiku は `write_files` の `files` を、宣言した配列（`[{path, content}]`）ではなく **object map** の形で返した。driver はそれを信じて `.map` を呼び、落ちた。schema は形を**宣言**するだけで、何も**強制**しない（strict tool use はあるが、model が拒めば全 call が 400 になる —— 意図したものは受け、違うものには答える方を取った）。`filesOf()` が配列／map／その JSON 文字列を正規化し、どれでもなければ **crash せず `is_error` の tool_result で正しい形を model に教えて続行**する。
+
+### 2. throw は台帳より先に process を殺していた
+
+crash は **API call の後・台帳の書き込みの前**で起きた。金は使われ、記録は無い —— **台帳が存在する理由そのものが破れる状態**である。driver の throw は abort に変換され、run_end checkpoint・台帳・trace・検証まで必ず到達するようにした。失われた 1 call の usage は復元できないので、**見積もり $0.03（多め）を `crashed_unmetered` として台帳に記録**した —— 台帳は「使ったかもしれない側」に倒す。
+
+### 3. 今回踏んだ道は、次からは対照が踏む
+
+`stub-throw` driver（1 action の後に throw）を足し、live で確認 —— throw → `run.end aborted`（理由を名乗る）→ trace validates → exit 0。test-harness **26/0**（+3）。規律 3 の形だが、§158 の教訓の再演でもある：**負の対照は、消した内容（今回は「例外」）の陰に何がいたかを訊くものを足す。**
+
+### 4. この節が残す一文
+
+> **「使った金は事実」という原則は、書き込みが crash より先にあるときだけ実装されている。例外の経路も台帳の経路である。**
+
+
+---

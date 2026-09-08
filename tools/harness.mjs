@@ -171,6 +171,32 @@ function spendValve(driver, model) {
   return { ledgerPath, ledger, cap, spent };
 }
 
+// A MODEL'S TOOL INPUT IS A CLAIM, NOT A SHAPE. The first live smoke sent
+// write_files with `files` as an object map instead of the declared array,
+// and the driver crashed on it. The schema declares the shape; nothing
+// enforces it here (strict tool use exists, but a model that rejected it
+// would turn every call into a 400 — normalization accepts what is meant and
+// answers is_error for what is not). Accepted: the declared array of
+// {path, content}, an object map of path -> content, and either of those as a
+// JSON string. Anything else returns null and the model is told the shape.
+function filesOf(input) {
+  let f = input?.files ?? input;
+  if (typeof f === 'string') { try { f = JSON.parse(f); } catch { return null; } }
+  if (Array.isArray(f)) {
+    const out = {};
+    for (const e of f) {
+      if (e && typeof e.path === 'string' && typeof e.content === 'string') out[e.path] = e.content;
+      else return null;
+    }
+    return Object.keys(out).length ? out : null;
+  }
+  if (f && typeof f === 'object') {
+    const entries = Object.entries(f).filter(([, v]) => typeof v === 'string');
+    if (entries.length && entries.length === Object.keys(f).length) return Object.fromEntries(entries);
+  }
+  return null;
+}
+
 // ---- the drivers ------------------------------------------------------------------
 //
 // A driver is a generator: it yields actions and receives observations. The
@@ -245,7 +271,11 @@ const DRIVERS = {
         let summary = '';
         if (tu.name === 'read_file') { obs = yield { tool: 'read', file: String(tu.input?.path ?? '') }; summary = obs?.text ?? 'null'; }
         else if (tu.name === 'write_files') {
-          const files = Object.fromEntries((tu.input?.files ?? []).map((f) => [String(f.path), String(f.content)]));
+          const files = filesOf(tu.input);
+          if (!files) {
+            results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'write_files takes {"files": [{"path": "...", "content": "..."}]} — resend in exactly that shape.' });
+            continue;
+          }
           obs = yield { tool: 'write', files };
           summary = `wrote ${Object.keys(files).length} file(s)`;
         } else if (tu.name === 'submit') {
@@ -265,6 +295,13 @@ const DRIVERS = {
   // ABORT rather than serve, and whose trace must still validate.
   'stub-bad-open': function* () {
     yield { tool: 'open', doc_id: 'nowhere@0.0.0/README.md' };
+  },
+  // Throws mid-run: the crash path the first live smoke actually took. The
+  // harness must turn the throw into an abort and still reach the run-end
+  // checkpoint, the ledger where one is owed, and a validating trace.
+  'stub-throw': function* () {
+    yield { tool: 'read', file: 'package.json' };
+    throw new Error('the stub threw on purpose');
   },
   // Reads without ever submitting: the run that exercises idle detection and
   // the run-end checkpoint of a run that never submitted.
@@ -480,7 +517,20 @@ async function main() {
   let obs;
 
   while (invocations < rule.run_limit) {
-    const { value: action, done } = await gen.next(obs);
+    let step;
+    try {
+      step = await gen.next(obs);
+    } catch (e) {
+      // A DRIVER THAT THROWS DOES NOT TAKE THE RUN DOWN WITH IT. The first
+      // live smoke crashed on a malformed tool input, and the process died
+      // BETWEEN the API call and the ledger write — money spent and nothing
+      // recording it, which is the exact state the ledger exists to prevent.
+      // A throw is now an abort: the run-end checkpoint, the ledger entry
+      // where one is owed, and the trace all still happen.
+      aborted = `the driver threw: ${e?.message ?? e}`;
+      break;
+    }
+    const { value: action, done } = step;
     if (done || !action) break;
     invocations += 1;
     obs = { hints: hints.map((h) => h.text), submissions };

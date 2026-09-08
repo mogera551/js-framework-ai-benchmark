@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Run a pilot plan through tools/harness.mjs, one run at a time.
+//
+//   node tools/pilot.mjs --plan p1 [--dry] [--model claude-haiku-4-5]
+//
+// WHAT A PLAN IS. A fixed, printed list of runs — task x framework x
+// condition x trial — executed in order, each a separate harness process with
+// the spend valve in front of it. The pilot adds nothing to the harness: no
+// budget of its own, no retries, no cleverness. Its three behaviours:
+//
+//   CONTINUE past a failed run — a red run is a datum, not a reason to stop.
+//   STOP at a refusal (exit 3) — the valve said no (cap, key, ledger), and
+//     forty more asks would produce forty more refusals.
+//   SKIP a run whose trace file already exists — so an interrupted pilot
+//     resumes where it stopped by running the same command again.
+//
+// P1 (decided 2026-09-09): the ten code-producing tasks x react x two
+// conditions (C1 at tau=8000, pull) x two trials = forty runs on
+// claude-haiku-4-5. The two Comprehension tasks stay out until the driver
+// has an answer tool. What P1 is for: §2.3's calibration data — the observed
+// distributions of invocations, submissions, hints and cost that n_sub,
+// N_stall, N_idle and run_limit are stand-ins for.
+
+import { readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LF = String.fromCharCode(10);
+const args = process.argv.slice(2);
+const flag = (name, fallback) => {
+  const i = args.indexOf(name);
+  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+};
+const dry = args.includes('--dry');
+const model = flag('--model', 'claude-haiku-4-5');
+const planName = flag('--plan', '');
+
+const P1_TASKS = [
+  't-basket', 't-due-dates', 't-feed-page', 't-fix-sync', 't-note-list',
+  't-repair-todo', 't-saved-notes', 't-stock-list', 't-take-back', 't-tally-board',
+];
+const PLANS = {
+  p1: () => {
+    const runs = [];
+    for (const task of P1_TASKS) {
+      for (const cond of [['c1', ['--condition', 'c1', '--tau', '8000']], ['pull', ['--condition', 'pull']]]) {
+        for (const trial of [1, 2]) {
+          runs.push({
+            task, framework: 'react', condition: cond[0], trial,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p1', `${task}.${cond[0]}.t${trial}.json`),
+            argv: [task, 'react', '--driver', 'anthropic', '--model', model,
+              ...cond[1], '--trial', String(trial), '--seed', String(trial)],
+          });
+        }
+      }
+    }
+    return runs;
+  },
+};
+
+if (!PLANS[planName]) {
+  console.error(`usage: node tools/pilot.mjs --plan ${Object.keys(PLANS).join('|')} [--dry] [--model <id>]`);
+  process.exit(2);
+}
+const runs = PLANS[planName]();
+
+console.log(`pilot ${planName}: ${runs.length} run(s), model ${model}${dry ? ' (dry — nothing executes)' : ''}`);
+if (dry) {
+  for (const r of runs) console.log(`  ${r.task} ${r.framework} ${r.condition} trial ${r.trial}${existsSync(r.out) ? '  [already done — would skip]' : ''}`);
+  process.exit(0);
+}
+
+const ledgerPath = process.env.AOI_LEDGER_PATH || join(ROOT, 'tools', 'run-ledger.json');
+const ledgerAt = () => (existsSync(ledgerPath) ? JSON.parse(readFileSync(ledgerPath, 'utf8')) : { runs: [], spent_usd: 0 });
+const startCount = ledgerAt().runs.length;
+const t0 = Date.now();
+const results = [];
+
+for (const [i, r] of runs.entries()) {
+  const label = `${r.task} ${r.condition} t${r.trial}`;
+  if (existsSync(r.out)) {
+    console.log(`[${i + 1}/${runs.length}] ${label} — already done, skipped`);
+    results.push({ ...r, skipped: true });
+    continue;
+  }
+  mkdirSync(dirname(r.out), { recursive: true });
+  const started = Date.now();
+  const p = spawnSync(process.execPath, [join(ROOT, 'tools', 'harness.mjs'), ...r.argv, '--out', r.out],
+    { encoding: 'utf8', timeout: 1800000 });
+  const mins = ((Date.now() - started) / 60000).toFixed(1);
+  const summary = (p.stdout ?? '').split(LF).filter((l) => /run\.end|spend:|ABORTED/.test(l)).map((l) => l.trim()).join('  |  ');
+  if (p.status === 3) {
+    // The valve refused. Asking again cannot help; stop and say why.
+    console.log(`[${i + 1}/${runs.length}] ${label} — REFUSED, pilot stops:`);
+    console.log((p.stderr ?? '').trim().split(LF)[0]);
+    break;
+  }
+  results.push({ ...r, status: p.status, minutes: Number(mins) });
+  console.log(`[${i + 1}/${runs.length}] ${label} — exit ${p.status} in ${mins}m  ${summary}`);
+}
+
+// ---- what the plan measured -------------------------------------------------------
+const ledger = ledgerAt();
+const mine = ledger.runs.slice(startCount);
+const executed = results.filter((r) => !r.skipped);
+console.log(`${LF}pilot ${planName}: ${executed.length} executed, ${results.length - executed.length} skipped, ` +
+  `${((Date.now() - t0) / 3600000).toFixed(2)}h wall clock`);
+if (mine.length) {
+  const cost = mine.reduce((n, e) => n + (e.cost_usd ?? 0), 0);
+  const green = mine.filter((e) => e.status === 'green').length;
+  const calls = mine.map((e) => e.calls).sort((a, b) => a - b);
+  const mid = (xs) => (xs.length ? xs[Math.floor(xs.length / 2)] : 0);
+  console.log(`  ${mine.length} paid run(s): ${green} green, $${cost.toFixed(4)} this pilot, $${ledger.spent_usd} of $${ledger.cap_usd} on the ledger`);
+  console.log(`  API calls per run: min ${calls[0]} / median ${mid(calls)} / max ${calls.at(-1)}`);
+  console.log(`${LF}The per-run detail is in the ledger and in traces/runs/pilot-${planName}/; the`);
+  console.log('calibration read-out (invocations, submissions, hints, per §2.3) comes from the traces.');
+}

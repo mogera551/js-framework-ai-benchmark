@@ -41,24 +41,32 @@ const P1_TASKS = [
   't-basket', 't-due-dates', 't-feed-page', 't-fix-sync', 't-note-list',
   't-repair-todo', 't-saved-notes', 't-stock-list', 't-take-back', 't-tally-board',
 ];
+// The two Comprehension tasks, which P1 left out because the driver had no way
+// to submit an answer. It has one now (§169), so they run on the same grid —
+// as their own plan rather than appended to p1, so the forty traces already on
+// disk stay the record of what p1 was.
+const P2_TASKS = ['t-clear-while-filtered', 't-retry-after-failure'];
 const PLANS = {
-  p1: () => {
-    const runs = [];
-    for (const task of P1_TASKS) {
-      for (const cond of [['c1', ['--condition', 'c1', '--tau', '8000']], ['pull', ['--condition', 'pull']]]) {
-        for (const trial of [1, 2]) {
-          runs.push({
-            task, framework: 'react', condition: cond[0], trial,
-            out: join(ROOT, 'traces', 'runs', 'pilot-p1', `${task}.${cond[0]}.t${trial}.json`),
-            argv: [task, 'react', '--driver', 'anthropic', '--model', model,
-              ...cond[1], '--trial', String(trial), '--seed', String(trial)],
-          });
-        }
+  p1: () => plan('p1', P1_TASKS),
+  p2: () => plan('p2', P2_TASKS),
+};
+
+function plan(name, tasks) {
+  const runs = [];
+  for (const task of tasks) {
+    for (const cond of [['c1', ['--condition', 'c1', '--tau', '8000']], ['pull', ['--condition', 'pull']]]) {
+      for (const trial of [1, 2]) {
+        runs.push({
+          task, framework: 'react', condition: cond[0], trial,
+          out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.${cond[0]}.t${trial}.json`),
+          argv: [task, 'react', '--driver', 'anthropic', '--model', model,
+            ...cond[1], '--trial', String(trial), '--seed', String(trial)],
+        });
       }
     }
-    return runs;
-  },
-};
+  }
+  return runs;
+}
 
 if (!PLANS[planName]) {
   console.error(`usage: node tools/pilot.mjs --plan ${Object.keys(PLANS).join('|')} [--dry] [--model <id>]`);

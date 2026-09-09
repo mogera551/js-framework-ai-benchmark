@@ -47,7 +47,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSy
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { load, rank, VERSION as RETRIEVER } from './retrieve.mjs';
 import { take, promptFor } from './push-bundle.mjs';
@@ -197,6 +197,30 @@ function filesOf(input) {
   return null;
 }
 
+/**
+ * A submitted Comprehension answer, normalized to §2.2's structuredAnswer.
+ *
+ * The trace schema fixes the object exactly — classification, files, symbols,
+ * and nothing else — so an answer that carries a fourth field would make the
+ * trace invalid, and one that carries a number where a string belongs would
+ * make the assertions read something they were not written for. Anything the
+ * three fields cannot be read out of returns null, and the model is told the
+ * shape rather than the run being lost. A JSON string is accepted for the same
+ * reason filesOf accepts one: it is what a model sends when it decides to
+ * serialize its own argument.
+ */
+function answerOf(input) {
+  let a = input;
+  if (typeof a === 'string') { try { a = JSON.parse(a); } catch { return null; } }
+  if (!a || typeof a !== 'object') return null;
+  const strings = (v) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? [...v] : null);
+  const classification = typeof a.classification === 'string' ? a.classification : null;
+  const files = strings(a.files);
+  const symbols = strings(a.symbols);
+  if (classification === null || files === null || symbols === null) return null;
+  return { classification, files, symbols };
+}
+
 // ---- the drivers ------------------------------------------------------------------
 //
 // A driver is a generator: it yields actions and receives observations. The
@@ -224,6 +248,19 @@ const DRIVERS = {
     obs = yield { tool: 'write', files: view.reference() };
     yield { tool: 'submit' };
   },
+  // Submits the key's own answer: the Comprehension counterpart of stub-green,
+  // and the same claim §3.6's gate 3 makes of a code task — the reference
+  // passes its own acceptance set. It reads the key through the view, so the
+  // stub knows the answer the way stub-green knows the reference tree.
+  'stub-answer': function* (view) {
+    yield { tool: 'answer', answer: view.answerKey };
+  },
+  // Submits an answer wrong in exactly one part: the negative control that
+  // says the three assertions are independently failable on a REAL submission
+  // and not only in the task's own test file.
+  'stub-answer-wrong': function* (view) {
+    yield { tool: 'answer', answer: { ...view.answerKey, symbols: [...view.answerKey.symbols].slice(1) } };
+  },
   // Submits broken work forever: the run that spends its n_sub submissions
   // without going green. It must end not_green (a non-completion in A's
   // denominator, §0.3) — NOT aborted, which the first pilot wrongly gave it.
@@ -245,16 +282,28 @@ const DRIVERS = {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 2 });
     const pull = view.condition.pull !== 'none';
+    // A COMPREHENSION TASK'S ARTIFACT IS AN ANSWER, NOT CODE (§4.5-e). Its
+    // deliverable is the structured object of §2.2's artifact.snapshot.answer,
+    // so the driver gets submit_answer instead of write_files and submit: the
+    // shape of the tool set is the shape of what the task asks for, and an
+    // agent handed a write tool on a question it was asked to answer would be
+    // measured on something the task never asked.
     const tools = [
       { name: 'read_file', description: 'Read one file of the working tree. Returns its text, or null if there is no such file.', input_schema: { type: 'object', additionalProperties: false, required: ['path'], properties: { path: { type: 'string', description: 'Path relative to the project root.' } } } },
-      { name: 'write_files', description: 'Create or overwrite files in the working tree. Always write complete file contents.', input_schema: { type: 'object', additionalProperties: false, required: ['files'], properties: { files: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['path', 'content'], properties: { path: { type: 'string' }, content: { type: 'string' } } } } } } },
-      { name: 'submit', description: 'Snapshot the tree, build it, and run the acceptance tests. Returns whether everything passed. Submissions are limited — submit when the work might pass, not to explore.', input_schema: { type: 'object', additionalProperties: false, properties: {} } },
+      ...(view.comprehension ? [
+        { name: 'submit_answer', description: 'Submit the answer to the question asked. The three fields are the ones the task statement names; the classification must be one of the values it lists. Submissions are limited — answer when you have read enough to be sure.', input_schema: { type: 'object', additionalProperties: false, required: ['classification', 'files', 'symbols'], properties: { classification: { type: 'string' }, files: { type: 'array', items: { type: 'string' } }, symbols: { type: 'array', items: { type: 'string' } } } } },
+      ] : [
+        { name: 'write_files', description: 'Create or overwrite files in the working tree. Always write complete file contents.', input_schema: { type: 'object', additionalProperties: false, required: ['files'], properties: { files: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['path', 'content'], properties: { path: { type: 'string' }, content: { type: 'string' } } } } } } },
+        { name: 'submit', description: 'Snapshot the tree, build it, and run the acceptance tests. Returns whether everything passed. Submissions are limited — submit when the work might pass, not to explore.', input_schema: { type: 'object', additionalProperties: false, properties: {} } },
+      ]),
       ...(pull ? [
         { name: 'search_docs', description: 'Search the documentation corpus. Returns the ids of the top-ranked documents.', input_schema: { type: 'object', additionalProperties: false, required: ['query'], properties: { query: { type: 'string' } } } },
         { name: 'open_doc', description: 'Open one document of the corpus by id. Returns its text.', input_schema: { type: 'object', additionalProperties: false, required: ['doc_id'], properties: { doc_id: { type: 'string' } } } },
       ] : []),
     ];
-    const system = 'You are completing a coding task inside a scaffolded project. The task statement and the shape of the working tree are in the first message. Work only through the tools: read what you need, write complete files, and call submit to build and run the acceptance tests. A submit that comes back green means the task is done — stop then. Text the harness injects into tool results, marked [from the harness], is guidance from the run environment.';
+    const system = view.comprehension
+      ? 'You are answering one question about a scaffolded project. The question and the exact shape of the answer are in the first message. Work only through the tools: read what you need to be sure, then call submit_answer. Submissions are limited. Text the harness injects into tool results, marked [from the harness], is guidance from the run environment.'
+      : 'You are completing a coding task inside a scaffolded project. The task statement and the shape of the working tree are in the first message. Work only through the tools: read what you need, write complete files, and call submit to build and run the acceptance tests. A submit that comes back green means the task is done — stop then. Text the harness injects into tool results, marked [from the harness], is guidance from the run environment.';
     const bundleText = (view.bundle ?? []).map((d) => `<document id="${d.doc_id}">${LF}${d.text}${LF}</document>`).join(LF);
     const messages = [{ role: 'user', content: (bundleText ? `Documentation pushed with this task:${LF}${bundleText}${LF}${LF}` : '') + view.prompt }];
     while (true) {
@@ -294,6 +343,14 @@ const DRIVERS = {
           }
           obs = yield { tool: 'write', files };
           summary = `wrote ${Object.keys(files).length} file(s)`;
+        } else if (tu.name === 'submit_answer') {
+          const answer = answerOf(tu.input);
+          if (!answer) {
+            results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'submit_answer takes {"classification": "<one label>", "files": ["..."], "symbols": ["..."]} — resend in exactly that shape.' });
+            continue;
+          }
+          obs = yield { tool: 'answer', answer };
+          summary = JSON.stringify({ green: obs?.green ?? false, submissions_used: obs?.submissions ?? 0 });
         } else if (tu.name === 'submit') {
           obs = yield { tool: 'submit' };
           summary = JSON.stringify({ green: obs?.green ?? false, submissions_used: obs?.submissions ?? 0 });
@@ -366,6 +423,28 @@ async function main() {
   }
   const spec = JSON.parse(readFileSync(specPath, 'utf8'));
   const manifest = JSON.parse(readFileSync(join(ROOT, 'tasks', taskId, 'task.json'), 'utf8'));
+  const fail = (why) => { console.error(`RUN NOT STARTED: ${why}`); process.exit(1); };
+
+  // A COMPREHENSION TASK IS ACCEPTED ON ITS ANSWER, AND THE ACCEPTANCE SET IS
+  // READ DIRECTLY. §4.5-e makes the three parts of the answer three
+  // independently failable core assertions, and they live in the task's frozen
+  // assertions.mjs as CORE. The task's core/<fw>/core.test.ts cannot serve a
+  // RUN: it reads `key.answer` — the key against itself — which is what §3.6's
+  // gate 3 asks (the reference passes its own set) and says nothing about a
+  // submitted answer. So the harness runs CORE against the submission itself,
+  // using the frozen assertions and the frozen key unchanged. That gap is a
+  // finding, not a workaround: §4.5-c does not say how a Comprehension
+  // acceptance set receives artifact.snapshot.answer, and 0.7 should.
+  const isComprehension = manifest.type === 'Comprehension';
+  let answerKey = null;
+  let CORE = null;
+  if (isComprehension) {
+    if (!spec.task.answer_dir) fail(`${taskId} is a Comprehension task and its pair spec names no answer_dir`);
+    answerKey = JSON.parse(readFileSync(join(ROOT, spec.task.answer_dir, 'key.json'), 'utf8')).answer;
+    ({ CORE } = await import(pathToFileURL(join(ROOT, spec.task.assertions)).href));
+    if (!Array.isArray(CORE) || CORE.length === 0) fail(`${spec.task.assertions} exports no CORE assertions`);
+  }
+
   const corpus = load();
   const catalog = JSON.parse(readFileSync(join(ROOT, 'catalog', 'core-norms.json'), 'utf8'));
   const admission = JSON.parse(readFileSync(join(ROOT, 'catalog', 'admission.json'), 'utf8'));
@@ -378,8 +457,6 @@ async function main() {
   mkdirSync(workRoot, { recursive: true });
   const work = mkdtempSync(join(workRoot, `aoi-run-${framework}-`));
   const proj = join(work, spec.project_dir || 'app');
-  const fail = (why) => { console.error(`RUN NOT STARTED: ${why}`); process.exit(1); };
-
   let step = sh(spec.scaffold, work);
   if (step.status !== 0 || !existsSync(proj)) fail(`scaffold failed: ${step.tail.split(LF)[0]}`);
 
@@ -515,6 +592,8 @@ async function main() {
     bundle,
     rule,
     model,
+    comprehension: isComprehension,
+    answerKey,
     reference: () => readTreeTexts(join(ROOT, spec.task.reference_dir)),
     charge: (usage, resolvedModel) => {
       spendState.calls += 1;
@@ -576,7 +655,19 @@ async function main() {
         writeFileSync(p, action.files[rel]);
       }
       events.push({ type: 'gen.edit', files, tokens_out: countTokens(files.map((f) => action.files[f]).join(LF)) });
-    } else if (action.tool === 'submit') {
+    } else if (action.tool === 'submit' || action.tool === 'answer') {
+      // ONE SUBMISSION PATH FOR BOTH KINDS OF ARTIFACT. §2.2 gives the harness
+      // one submission action; what a submission CARRIES is the task type's
+      // (§4.5-e), and the schema says artifact.snapshot.answer is "present
+      // exactly where the task is a Comprehension task and absent otherwise".
+      // So the two actions meet here and the branch differs only in what is
+      // snapshotted and what the acceptance set reads.
+      if ((action.tool === 'answer') !== isComprehension) {
+        aborted = isComprehension
+          ? 'a Comprehension task is submitted through its answer, and this submission carried none'
+          : 'an answer was submitted for a task that is not a Comprehension task';
+        break;
+      }
       // THE n_sub CEILING IS A NORMAL END, NOT AN ABORT. §2.2: the run
       // "continues to run_limit or to n_sub's submission cap, whichever binds
       // first" — a run that spends its submissions without going green is a
@@ -590,10 +681,24 @@ async function main() {
       idleSince = invocations;
       const files = walkTree(proj);
       const tree_hash = sha(files.map((f) => `${f} ${readFileSync(join(proj, f), 'utf8')}`).join(LF));
-      events.push({ type: 'artifact.snapshot', submission_index: submissions, tree_hash, files });
+      const answer = action.tool === 'answer' ? answerOf(action.answer) : null;
+      if (action.tool === 'answer' && !answer) {
+        aborted = 'the answer submitted is not the three-part object §4.5-e fixes';
+        break;
+      }
+      events.push({ type: 'artifact.snapshot', submission_index: submissions, tree_hash, files, ...(answer ? { answer } : {}) });
       const buildOk = runBuild();
       events.push({ type: 'exec.build', ok: buildOk, diagnostics: [] });
-      const core = runCore().assertions;
+      // The acceptance set of a Comprehension task is its three assertions run
+      // against the SUBMITTED answer and the frozen key (§4.5-e); of a code
+      // task, the core test suite run in the built tree (§4.5-c). Both give one
+      // core[] entry per independently failable assertion.
+      const core = answer
+        ? CORE.map((a) => {
+          try { a.run({ answer, key: answerKey }); return { test_id: a.name, passed: true }; }
+          catch { return { test_id: a.name, passed: false }; }
+        })
+        : runCore().assertions;
       // exec.accept.green is the SCHEMA field: "True exactly when every core[]
       // entry passed" — core alone, whatever the build did.
       const coreGreen = core.length > 0 && core.every((a) => a.passed);

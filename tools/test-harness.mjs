@@ -145,6 +145,37 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     `${eventsOf(r.trace, 'exec.accept').length} submissions, expected 3`);
 }
 
+// ---- a Comprehension task, accepted on its answer -----------------------------------
+//
+// §4.5-e: the artifact is a three-part object and each part is one
+// independently failable core assertion. The task's own core/<fw>/core.test.ts
+// runs those assertions against `key.answer` — the key against itself, which
+// is §3.6's gate 3 and says nothing about a submitted answer — so the harness
+// runs the frozen CORE against the SUBMISSION. These two controls are the
+// positive and negative sides of that: the key's answer passes all three, and
+// an answer wrong in exactly one part fails exactly that one.
+{
+  const r = run('t-clear-while-filtered', 'react', 'stub-answer');
+  check(r.status === 0 && end(r.trace)?.status === 'green',
+    'the key s own answer goes green — gate 3 s claim, on a real submission',
+    `stub-answer exited ${r.status}, status ${end(r.trace)?.status}\n${r.stdout}${r.stderr}`);
+  const snap = eventsOf(r.trace, 'artifact.snapshot')[0];
+  check(snap?.answer && typeof snap.answer.classification === 'string'
+    && Array.isArray(snap.answer.files) && Array.isArray(snap.answer.symbols),
+    'the snapshot carries the three-part answer §2.2 requires of this type',
+    `answer is ${JSON.stringify(snap?.answer)}`);
+  const core = eventsOf(r.trace, 'exec.accept')[0]?.core ?? [];
+  check(core.length === 3 && core.every((c) => c.passed),
+    'three core assertions, all passed', `core: ${JSON.stringify(core)}`);
+}
+{
+  const r = run('t-clear-while-filtered', 'react', 'stub-answer-wrong');
+  const core = eventsOf(r.trace, 'exec.accept')[0]?.core ?? [];
+  check(end(r.trace)?.status === 'not_green' && core.filter((c) => !c.passed).length === 1,
+    'an answer wrong in one part fails exactly one assertion, and the run is not green',
+    `status ${end(r.trace)?.status}, core ${JSON.stringify(core.map((c) => c.passed))}`);
+}
+
 // ---- the spend valve: four refusals, in the order the valve asks --------------------
 {
   const paid = (env, extra = []) => spawnSync(process.execPath,

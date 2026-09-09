@@ -48144,3 +48144,39 @@ Comprehension 課題（2 件）は driver に **answer の道具が無い**（`a
 
 
 ---
+
+## §168 pilot P1 —— 40 run 走らせ、その trace を読み返したら harness の欠陥が二つ出た
+
+P1 は決まっていた：10 の code-producing 課題 × react × 二条件（C1 τ=8k・pull）× 二 trial = **40 run**、claude-haiku-4-5。`tools/pilot.mjs` が印字された計画を一 run ずつ走らせ（赤は datum として続行、弁の拒否では停止、trace 済みは skip して再開可）、1.23 時間・**$2.93**（台帳 $3.24／$25）で 40/40 完走。`tools/measure-pilot.mjs` が 40 本の trace を §2.3 の較正 read-out（`corpus/pilot-p1.json`）にする。
+
+そして **read-out を読み返したことが、harness の欠陥を二つ見つけた** —— §153 の規律「器の緑は『何も悪くない』と『何も見ていない』を区別しない」の実演である。どちらも対照付きで直した。
+
+### 1. n_sub の上限は abort ではない
+
+7 run が「n_sub = 6 提出を使い切った」で終わり、**`aborted` と記録されていた**。だが §2.2 は「run は run_limit か n_sub の提出上限のいずれか先に達する方まで続く」と書き、6 回提出して緑にならなかった run は §0.3 の**非完了（not_green）** —— A の分母に**入る**。`aborted` は harness の失敗（driver の throw、bad-open）の status であり、これらを分母から**外して**しまう。`ceiling` を分けた：n_sub 上限は run_limit と同じく「緑でない正常終了」として loop を閉じ、not_green になる。対照 `stub-cap`（壊れた提出を上限まで繰り返す）が「n_sub を使い切った run は not_green であって aborted ではない」を確かめる。
+
+### 2. green は build を含む
+
+4 run が **build に失敗しながら green** と記録されていた。harness は `green = core が全通過` で計算し、build を見ていなかった。vitest は production build より寛容（file 単位で transpile、build は木全体を型検査）なので、**build しない木でも core が通る** —— §160 が svelte runes mode で見た「試験が通ることは build が通ることではない」の再演である。§0.3 は明示する：「編集して build に失敗した run は緑ではない」。§3.6 の gate3 も「build してから core」。
+
+分けた：`exec.accept.green` は schema の定義（「core が全通過したとき真」）どおり core のみのまま、**run の緑（run.end status・driver の停止信号・stall 判定）は build AND core**。read-out は旧 trace の label（21 green）と、build を読んだ**真の完了 17** を両方出す —— 差の 4 本を名指して。
+
+**再実行はしない。** 40 本の trace は旧 harness（`8e076e…`）の正直な出力であり、read-out が両欠陥を名指す（`runs_ended_by_n_sub: 7`・`green_with_failed_build: 4`）ので、正しい数は再実行せず導ける。較正の分布は提出数と緑で決まり、label では決まらない。$1〜2 と非決定性を払って撮り直す価値はない。harness は次の run から正しい。
+
+### 3. 較正 read-out —— §2.3 が読む最初の観測分布
+
+| 量 | 完了 run | 非完了 run |
+|---|---|---|
+| invocation（min/p50/p90/max） | 6 / 7 / 12 / 23 | 21 / 40 / **40** / 40 |
+| submission | **1 / 1 / 1 / 1** | 1 / 5 / 6 / 6 |
+
+- **完了する run は提出 1 回で緑**（中央値 1、最大 1）。非完了 run は run_limit=40 か n_sub=6 の壁まで挽く —— **run は一発で通るか、上限まで空回りするかのどちらか**。
+- hint 発火：idle:1 が 14、stall:1 が 8、stall:2/3・idle:2 は稀。**N_idle=10（stand-in）は健全な run でも頻繁に鳴る** —— idle 判定が eager すぎる兆候で、§2.3 較正の第一の材料。
+- 完了 17/40（C1 と pull で拮抗）。pull channel は query 中央値 10・doc.open 計 27。**これらは登録値ではない** —— §2.3 が読む観測分布であり、`pilot.mjs` の stand-in 値の妥当性を測る材料である。
+
+### 4. この節が残す一文
+
+> **器を走らせることと、その出力を読み返すことは別の作業である。40 run は緑を返し、read-out を読んで初めて、その緑の二種が「build しない緑」と「abort でない非完了」を隠していたと分かった。**
+
+
+---

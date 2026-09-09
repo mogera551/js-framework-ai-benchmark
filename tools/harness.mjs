@@ -224,6 +224,17 @@ const DRIVERS = {
     obs = yield { tool: 'write', files: view.reference() };
     yield { tool: 'submit' };
   },
+  // Submits broken work forever: the run that spends its n_sub submissions
+  // without going green. It must end not_green (a non-completion in A's
+  // denominator, §0.3) — NOT aborted, which the first pilot wrongly gave it.
+  'stub-cap': function* () {
+    let i = 0;
+    while (true) {
+      yield { tool: 'write', files: { [`src/never-${i}.ts`]: `export const n${i} = ${i};${LF}` } };
+      yield { tool: 'submit' };
+      i += 1;
+    }
+  },
   // The model driver — phase 2. The valve has already checked the cap, the
   // ledger, the explicit key and the price table before this runs. Each API
   // call is charged through view.charge, and the driver aborts the run the
@@ -491,6 +502,7 @@ async function main() {
   let best = new Set();
   let lastGreen = false;
   let aborted = null;
+  let ceiling = null;
 
   // What one run has spent, accumulated per API call. charge() prices the
   // call, adds it, and answers whether the NEXT call would cross the cap —
@@ -565,7 +577,15 @@ async function main() {
       }
       events.push({ type: 'gen.edit', files, tokens_out: countTokens(files.map((f) => action.files[f]).join(LF)) });
     } else if (action.tool === 'submit') {
-      if (submissions >= rule.n_sub) { aborted = `n_sub = ${rule.n_sub} submissions are spent`; break; }
+      // THE n_sub CEILING IS A NORMAL END, NOT AN ABORT. §2.2: the run
+      // "continues to run_limit or to n_sub's submission cap, whichever binds
+      // first" — a run that spends its submissions without going green is a
+      // non-completion (§0.3), which is `not_green` and counts in A's
+      // denominator. The first pilot marked seven such runs `aborted`, which
+      // is the harness-failure status (a driver throw, a bad open) — it would
+      // have pulled them out of the denominator they belong in. `ceiling`
+      // ends the loop the way run_limit already does: no green, not aborted.
+      if (submissions >= rule.n_sub) { ceiling = `n_sub = ${rule.n_sub} submissions are spent`; break; }
       submissions += 1;
       idleSince = invocations;
       const files = walkTree(proj);
@@ -574,9 +594,20 @@ async function main() {
       const buildOk = runBuild();
       events.push({ type: 'exec.build', ok: buildOk, diagnostics: [] });
       const core = runCore().assertions;
-      const green = core.length > 0 && core.every((a) => a.passed);
+      // exec.accept.green is the SCHEMA field: "True exactly when every core[]
+      // entry passed" — core alone, whatever the build did.
+      const coreGreen = core.length > 0 && core.every((a) => a.passed);
+      // THE RUN'S GREEN REQUIRES THE BUILD TOO. §0.3: a run that "edited the
+      // tree and failed to build" is not green, and §3.6's gate 3 is build
+      // THEN core. vitest is more lenient than the production build (it
+      // transpiles per-file; the build type-checks the whole tree), so core
+      // can pass on a tree that does not build — the first pilot called four
+      // such runs green. What drives run.end status, the driver's done signal
+      // and stall detection is build AND core; the exec.accept field stays
+      // core-only per the schema.
+      const green = buildOk && coreGreen;
       const newRegressions = [...baseline].filter((id) => core.some((a) => a.test_id === id && !a.passed));
-      events.push({ type: 'exec.accept', submission_index: submissions, core, new_regressions: newRegressions, green });
+      events.push({ type: 'exec.accept', submission_index: submissions, core, new_regressions: newRegressions, green: coreGreen });
       checkpoints.push({ kind: 'submission', build_ok: buildOk, core_passed_any: core.some((a) => a.passed), evidential: true });
       lastGreen = green;
       obs.green = green;
@@ -653,7 +684,8 @@ async function main() {
 
   if (!args.includes('--keep')) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
   console.log(`harness@${HARNESS}  ${taskId}/${framework}  driver ${driverName}  condition tau=${tau} pull=${trace.run.condition.pull}`);
-  console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ''}`);
+  if (!ceiling && !aborted && invocations >= rule.run_limit) ceiling = `run_limit = ${rule.run_limit} invocations reached`;
+  console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceiling ? `, ended: ${ceiling}` : ''}`);
   console.log(`  run.end ${status}; gates boot=${trace.events.at(-1).gates.boot} core=${trace.events.at(-1).gates.core}; ${events.length} event(s); trace validates`);
   console.log(`  wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(traces\/)/, '$1')}`);
   process.exit(0);

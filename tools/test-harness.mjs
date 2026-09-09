@@ -3,14 +3,14 @@
 //
 //   node tools/test-harness.mjs
 //
-// Five runs, each a branch of the plumbing: a run that goes green, a run that
-// stalls into the ladder and recovers, a run that idles and never submits, a
-// run the harness must abort, and the spend valve that refuses a paid driver
-// with no cap. Each of the first four scaffolds a real project and runs the
-// real gates, because a harness tested against a faked scaffold would be a
-// harness whose gates nobody ever ran — §153's shape. That makes this file
-// slow (four scaffolds), and it prints what it is doing so slow does not read
-// as stuck.
+// Each run is a branch of the plumbing: a run that goes green, one that stalls
+// into the ladder and recovers, one that idles and never submits, one the
+// harness must abort, one whose driver throws, one that spends its submission
+// cap without going green, and the spend valve's four refusals. Every run that
+// scaffolds does so against a real project and runs the real gates, because a
+// harness tested against a faked scaffold would be a harness whose gates
+// nobody ever ran — §153's shape. That makes this file slow, and it prints
+// what it is doing so slow does not read as stuck.
 //
 // WHAT THE GREEN OF EACH CASE MEANS. The harness validates its own trace and
 // exits non-zero otherwise, so "exit 0" already carries schema conformance;
@@ -125,6 +125,24 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check((end(r.trace)?.checkpoints ?? []).at(-1)?.kind === 'run_end',
     'the run-end checkpoint still happened after the throw',
     'no run-end checkpoint after a driver throw');
+}
+
+// ---- a run that spends its submissions without going green --------------------------
+//
+// §2.2: a run continues "to run_limit or to n_sub's submission cap, whichever
+// binds first". Spending the cap without green is a NON-COMPLETION (§0.3) —
+// not_green, counted in A's denominator — not `aborted`, which is the
+// harness-failure status. The first pilot (§168) marked seven such runs
+// aborted, which would pull them out of the denominator they belong in.
+{
+  const r = run('t-tally-board', 'react', 'stub-cap', ['--n-sub', '3']);
+  check(r.status === 0, 'a submission-cap run exits 0 and validates', `stub-cap exited ${r.status}\n${r.stdout}${r.stderr}`);
+  check(end(r.trace)?.status === 'not_green',
+    'a run that spends n_sub without green is not_green, NOT aborted',
+    `status is ${end(r.trace)?.status} — the submission cap was read as a harness failure`);
+  check(eventsOf(r.trace, 'exec.accept').length === 3,
+    'it made exactly n_sub submissions before the ceiling',
+    `${eventsOf(r.trace, 'exec.accept').length} submissions, expected 3`);
 }
 
 // ---- the spend valve: four refusals, in the order the valve asks --------------------

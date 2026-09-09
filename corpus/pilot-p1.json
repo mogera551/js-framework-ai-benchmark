@@ -2,22 +2,22 @@
   "_what": "The §2.3 calibration read-out of pilot P1: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
   "measured_by": "tools/measure-pilot.mjs",
   "runs": 40,
-  "completed_build_and_core": 17,
-  "green_by_trace_label": 21,
+  "completed_build_and_core": 19,
+  "green_by_trace_label": 19,
   "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
   "green_rate_by_condition": {
-    "c1": "11/20",
-    "pull": "10/20"
+    "c1": "10/20",
+    "pull": "9/20"
   },
   "invocations": {
     "green": {
       "min": 6,
-      "p50": 7,
-      "p90": 12,
-      "max": 23
+      "p50": 8,
+      "p90": 14,
+      "max": 19
     },
     "not_green": {
-      "min": 21,
+      "min": 20,
       "p50": 40,
       "p90": 40,
       "max": 40
@@ -27,8 +27,8 @@
     "green": {
       "min": 1,
       "p50": 1,
-      "p90": 1,
-      "max": 1
+      "p90": 2,
+      "max": 3
     },
     "not_green": {
       "min": 1,
@@ -38,27 +38,22 @@
     }
   },
   "hints_fired": {
-    "stall:1": 8,
+    "stall:1": 12,
     "idle:1": 14,
     "stall:2": 1,
     "stall:3": 3,
     "idle:2": 2
   },
-  "runs_ended_by_n_sub": 7,
-  "green_with_failed_build": [
-    "t-stock-list.c1.t2",
-    "t-take-back.c1.t2",
-    "t-take-back.pull.t1",
-    "t-take-back.pull.t2"
-  ],
+  "runs_ended_by_n_sub": 10,
+  "green_with_failed_build": [],
   "pull_channel": {
     "queries": {
       "min": 0,
-      "p50": 10,
-      "p90": 20,
-      "max": 22
+      "p50": 12,
+      "p90": 25,
+      "max": 25
     },
-    "opens_total": 27
+    "opens_total": 34
   },
   "rows": [
     {
@@ -68,37 +63,35 @@
       "trial": 1,
       "status": "not_green",
       "gates": {
-        "boot": false,
+        "boot": true,
         "core": false
       },
       "submissions": 6,
-      "invocations": 40,
+      "invocations": 20,
       "hints": [
         "stall:1"
       ],
       "queries": 0,
       "opens": 0,
       "final_core": "0/5",
-      "final_build_ok": false
+      "final_build_ok": true
     },
     {
       "file": "t-basket.c1.t2.json",
       "task": "t-basket",
       "condition": "c1",
       "trial": 2,
-      "status": "aborted",
+      "status": "green",
       "gates": {
         "boot": true,
-        "core": false
+        "core": true
       },
-      "submissions": 6,
-      "invocations": 23,
-      "hints": [
-        "stall:1"
-      ],
+      "submissions": 1,
+      "invocations": 8,
+      "hints": [],
       "queries": 0,
       "opens": 0,
-      "final_core": "0/5",
+      "final_core": "5/5",
       "final_build_ok": true
     },
     {
@@ -111,15 +104,15 @@
         "boot": true,
         "core": true
       },
-      "submissions": 2,
+      "submissions": 3,
       "invocations": 40,
       "hints": [
         "idle:1"
       ],
-      "queries": 22,
-      "opens": 1,
+      "queries": 13,
+      "opens": 5,
       "final_core": "4/5",
-      "final_build_ok": true
+      "final_build_ok": false
     },
     {
       "file": "t-basket.pull.t2.json",
@@ -131,13 +124,13 @@
         "boot": false,
         "core": false
       },
-      "submissions": 2,
+      "submissions": 1,
       "invocations": 40,
       "hints": [
         "idle:1"
       ],
-      "queries": 18,
-      "opens": 4,
+      "queries": 25,
+      "opens": 5,
       "final_core": "0/5",
       "final_build_ok": false
     },
@@ -146,33 +139,33 @@
       "task": "t-due-dates",
       "condition": "c1",
       "trial": 1,
-      "status": "aborted",
+      "status": "not_green",
       "gates": {
-        "boot": true,
+        "boot": false,
         "core": true
       },
       "submissions": 6,
-      "invocations": 22,
+      "invocations": 27,
       "hints": [
         "stall:1"
       ],
       "queries": 0,
       "opens": 0,
       "final_core": "4/5",
-      "final_build_ok": true
+      "final_build_ok": false
     },
     {
       "file": "t-due-dates.c1.t2.json",
       "task": "t-due-dates",
       "condition": "c1",
       "trial": 2,
-      "status": "aborted",
+      "status": "not_green",
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 6,
-      "invocations": 32,
+      "invocations": 25,
       "hints": [
         "stall:1"
       ],
@@ -188,18 +181,18 @@
       "trial": 1,
       "status": "not_green",
       "gates": {
-        "boot": true,
+        "boot": false,
         "core": true
       },
-      "submissions": 5,
+      "submissions": 4,
       "invocations": 40,
       "hints": [
         "stall:1"
       ],
-      "queries": 20,
+      "queries": 24,
       "opens": 0,
       "final_core": "4/5",
-      "final_build_ok": true
+      "final_build_ok": false
     },
     {
       "file": "t-due-dates.pull.t2.json",
@@ -211,13 +204,13 @@
         "boot": true,
         "core": true
       },
-      "submissions": 4,
+      "submissions": 3,
       "invocations": 40,
       "hints": [
         "stall:1"
       ],
-      "queries": 20,
-      "opens": 2,
+      "queries": 25,
+      "opens": 1,
       "final_core": "4/5",
       "final_build_ok": true
     },
@@ -232,7 +225,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 9,
+      "invocations": 7,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -250,8 +243,10 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 9,
-      "hints": [],
+      "invocations": 12,
+      "hints": [
+        "idle:1"
+      ],
       "queries": 0,
       "opens": 0,
       "final_core": "5/5",
@@ -268,7 +263,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 8,
+      "invocations": 7,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -285,8 +280,8 @@
         "boot": true,
         "core": true
       },
-      "submissions": 1,
-      "invocations": 7,
+      "submissions": 2,
+      "invocations": 9,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -304,7 +299,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 12,
+      "invocations": 11,
       "hints": [
         "idle:1"
       ],
@@ -324,7 +319,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 12,
+      "invocations": 13,
       "hints": [
         "idle:1"
       ],
@@ -344,12 +339,10 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 23,
-      "hints": [
-        "idle:1"
-      ],
-      "queries": 10,
-      "opens": 1,
+      "invocations": 8,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
       "final_core": "5/5",
       "final_build_ok": true
     },
@@ -364,7 +357,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 7,
+      "invocations": 8,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -376,6 +369,28 @@
       "task": "t-note-list",
       "condition": "c1",
       "trial": 1,
+      "status": "not_green",
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 6,
+      "invocations": 33,
+      "hints": [
+        "idle:1",
+        "stall:2",
+        "stall:3"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-note-list.c1.t2.json",
+      "task": "t-note-list",
+      "condition": "c1",
+      "trial": 2,
       "status": "green",
       "gates": {
         "boot": true,
@@ -387,28 +402,6 @@
       "queries": 0,
       "opens": 0,
       "final_core": "4/4",
-      "final_build_ok": true
-    },
-    {
-      "file": "t-note-list.c1.t2.json",
-      "task": "t-note-list",
-      "condition": "c1",
-      "trial": 2,
-      "status": "not_green",
-      "gates": {
-        "boot": true,
-        "core": false
-      },
-      "submissions": 5,
-      "invocations": 40,
-      "hints": [
-        "idle:1",
-        "stall:2",
-        "stall:3"
-      ],
-      "queries": 0,
-      "opens": 0,
-      "final_core": "0/4",
       "final_build_ok": true
     },
     {
@@ -428,8 +421,8 @@
         "idle:2",
         "stall:3"
       ],
-      "queries": 10,
-      "opens": 2,
+      "queries": 12,
+      "opens": 3,
       "final_core": "0/4",
       "final_build_ok": true
     },
@@ -450,8 +443,8 @@
         "idle:2",
         "stall:3"
       ],
-      "queries": 17,
-      "opens": 5,
+      "queries": 12,
+      "opens": 2,
       "final_core": "0/4",
       "final_build_ok": true
     },
@@ -484,8 +477,10 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 10,
-      "hints": [],
+      "invocations": 14,
+      "hints": [
+        "idle:1"
+      ],
       "queries": 0,
       "opens": 0,
       "final_core": "5/5",
@@ -502,7 +497,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 10,
+      "invocations": 8,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -520,10 +515,12 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 8,
-      "hints": [],
-      "queries": 0,
-      "opens": 0,
+      "invocations": 19,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 7,
+      "opens": 1,
       "final_core": "5/5",
       "final_build_ok": true
     },
@@ -532,15 +529,15 @@
       "task": "t-saved-notes",
       "condition": "c1",
       "trial": 1,
-      "status": "aborted",
+      "status": "not_green",
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 6,
-      "invocations": 28,
+      "invocations": 21,
       "hints": [
-        "idle:1"
+        "stall:1"
       ],
       "queries": 0,
       "opens": 0,
@@ -552,13 +549,13 @@
       "task": "t-saved-notes",
       "condition": "c1",
       "trial": 2,
-      "status": "aborted",
+      "status": "not_green",
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 6,
-      "invocations": 23,
+      "invocations": 31,
       "hints": [
         "stall:1"
       ],
@@ -577,12 +574,12 @@
         "boot": true,
         "core": false
       },
-      "submissions": 1,
+      "submissions": 5,
       "invocations": 40,
       "hints": [
         "idle:1"
       ],
-      "queries": 11,
+      "queries": 13,
       "opens": 5,
       "final_core": "0/5",
       "final_build_ok": true
@@ -600,10 +597,10 @@
       "submissions": 3,
       "invocations": 40,
       "hints": [
-        "idle:1"
+        "stall:1"
       ],
-      "queries": 13,
-      "opens": 3,
+      "queries": 24,
+      "opens": 4,
       "final_core": "0/5",
       "final_build_ok": true
     },
@@ -618,7 +615,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 6,
+      "invocations": 7,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -630,14 +627,16 @@
       "task": "t-stock-list",
       "condition": "c1",
       "trial": 2,
-      "status": "green",
+      "status": "not_green",
       "gates": {
         "boot": false,
         "core": true
       },
-      "submissions": 1,
-      "invocations": 6,
-      "hints": [],
+      "submissions": 6,
+      "invocations": 27,
+      "hints": [
+        "stall:1"
+      ],
       "queries": 0,
       "opens": 0,
       "final_core": "5/5",
@@ -690,7 +689,7 @@
         "core": true
       },
       "submissions": 1,
-      "invocations": 7,
+      "invocations": 6,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -702,14 +701,16 @@
       "task": "t-take-back",
       "condition": "c1",
       "trial": 2,
-      "status": "green",
+      "status": "not_green",
       "gates": {
         "boot": false,
         "core": true
       },
-      "submissions": 1,
-      "invocations": 7,
-      "hints": [],
+      "submissions": 6,
+      "invocations": 20,
+      "hints": [
+        "stall:1"
+      ],
       "queries": 0,
       "opens": 0,
       "final_core": "5/5",
@@ -720,16 +721,18 @@
       "task": "t-take-back",
       "condition": "pull",
       "trial": 1,
-      "status": "green",
+      "status": "not_green",
       "gates": {
         "boot": false,
         "core": true
       },
-      "submissions": 1,
-      "invocations": 7,
-      "hints": [],
-      "queries": 0,
-      "opens": 0,
+      "submissions": 4,
+      "invocations": 40,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 23,
+      "opens": 2,
       "final_core": "5/5",
       "final_build_ok": false
     },
@@ -740,16 +743,16 @@
       "trial": 2,
       "status": "green",
       "gates": {
-        "boot": false,
+        "boot": true,
         "core": true
       },
-      "submissions": 1,
-      "invocations": 7,
+      "submissions": 3,
+      "invocations": 13,
       "hints": [],
-      "queries": 0,
+      "queries": 1,
       "opens": 0,
       "final_core": "5/5",
-      "final_build_ok": false
+      "final_build_ok": true
     },
     {
       "file": "t-tally-board.c1.t1.json",
@@ -761,8 +764,8 @@
         "boot": true,
         "core": false
       },
-      "submissions": 5,
-      "invocations": 40,
+      "submissions": 6,
+      "invocations": 39,
       "hints": [
         "idle:1"
       ],
@@ -776,20 +779,20 @@
       "task": "t-tally-board",
       "condition": "c1",
       "trial": 2,
-      "status": "aborted",
+      "status": "not_green",
       "gates": {
-        "boot": true,
-        "core": false
+        "boot": false,
+        "core": true
       },
       "submissions": 6,
-      "invocations": 21,
+      "invocations": 23,
       "hints": [
         "stall:1"
       ],
       "queries": 0,
       "opens": 0,
       "final_core": "0/4",
-      "final_build_ok": true
+      "final_build_ok": false
     },
     {
       "file": "t-tally-board.pull.t1.json",
@@ -799,16 +802,16 @@
       "status": "not_green",
       "gates": {
         "boot": true,
-        "core": true
+        "core": false
       },
-      "submissions": 1,
+      "submissions": 2,
       "invocations": 40,
       "hints": [
         "idle:1"
       ],
       "queries": 15,
-      "opens": 3,
-      "final_core": "3/4",
+      "opens": 2,
+      "final_core": "0/4",
       "final_build_ok": true
     },
     {
@@ -826,8 +829,8 @@
       "hints": [
         "idle:1"
       ],
-      "queries": 19,
-      "opens": 1,
+      "queries": 23,
+      "opens": 4,
       "final_core": "0/4",
       "final_build_ok": true
     }

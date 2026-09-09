@@ -1,0 +1,198 @@
+{
+  "_what": "The §2.3 calibration read-out of pilot P1: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
+  "measured_by": "tools/measure-pilot.mjs",
+  "runs": 8,
+  "completed_build_and_core": 8,
+  "green_by_trace_label": 8,
+  "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
+  "green_rate_by_condition": {
+    "c1": "4/4",
+    "pull": "4/4"
+  },
+  "invocations": {
+    "green": {
+      "min": 4,
+      "p50": 5,
+      "p90": 14,
+      "max": 14
+    },
+    "not_green": {
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "max": 0
+    }
+  },
+  "submissions": {
+    "green": {
+      "min": 1,
+      "p50": 1,
+      "p90": 4,
+      "max": 4
+    },
+    "not_green": {
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "max": 0
+    }
+  },
+  "hints_fired": {},
+  "runs_ended_by_n_sub": 0,
+  "green_with_failed_build": [],
+  "pull_channel": {
+    "queries": {
+      "min": 0,
+      "p50": 1,
+      "p90": 3,
+      "max": 3
+    },
+    "opens_total": 0
+  },
+  "rows": [
+    {
+      "file": "t-clear-while-filtered.c1.t1.json",
+      "task": "t-clear-while-filtered",
+      "condition": "c1",
+      "trial": 1,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "invocations": 4,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-clear-while-filtered.c1.t2.json",
+      "task": "t-clear-while-filtered",
+      "condition": "c1",
+      "trial": 2,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "invocations": 4,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-clear-while-filtered.pull.t1.json",
+      "task": "t-clear-while-filtered",
+      "condition": "pull",
+      "trial": 1,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "invocations": 4,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-clear-while-filtered.pull.t2.json",
+      "task": "t-clear-while-filtered",
+      "condition": "pull",
+      "trial": 2,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "invocations": 4,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.c1.t1.json",
+      "task": "t-retry-after-failure",
+      "condition": "c1",
+      "trial": 1,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "invocations": 5,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.c1.t2.json",
+      "task": "t-retry-after-failure",
+      "condition": "c1",
+      "trial": 2,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "invocations": 9,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.pull.t1.json",
+      "task": "t-retry-after-failure",
+      "condition": "pull",
+      "trial": 1,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 4,
+      "invocations": 14,
+      "hints": [],
+      "queries": 1,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.pull.t2.json",
+      "task": "t-retry-after-failure",
+      "condition": "pull",
+      "trial": 2,
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 3,
+      "invocations": 12,
+      "hints": [],
+      "queries": 3,
+      "opens": 0,
+      "final_core": "3/3",
+      "final_build_ok": true
+    }
+  ]
+}

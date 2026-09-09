@@ -433,8 +433,24 @@ async function main() {
     n_stall: Number(flag('--n-stall', RULE.n_stall)),
     n_idle: Number(flag('--n-idle', RULE.n_idle)),
   };
-  const condition = flag('--condition', 'pull');
+  // §3's condition grid, by its own names. C0 is "τ = 0 with ρ = none" — bare
+  // correctness with no documents (§5.2-P's premise). C1 opens the push
+  // channel at a budget and closes the pull one. C2 is "documents reachable,
+  // no push budget" (§5.2 on why a C2 failure is a property of the framework
+  // and a C0 failure is an absence of training-corpus knowledge). `pull` is
+  // kept as the name C2 was reached by before the grid's names were used here,
+  // so the traces already on disk stay re-runnable under the name that made
+  // them.
+  const CONDITIONS = {
+    c0: { tau: 0, pull: 'none' },
+    c1: { tau: null, pull: 'none' },
+    c2: { tau: 0, pull: 'clean' },
+    pull: { tau: 0, pull: 'clean' },
+  };
+  const condition = flag('--condition', 'c2');
+  if (!CONDITIONS[condition]) fail(`no condition "${condition}" — §3's grid is c0, c1, c2`);
   const tau = condition === 'c1' ? Number(flag('--tau', 8000)) : 0;
+  const pullChannel = CONDITIONS[condition].pull;
   const variant = flag('--variant', 'v1');
   const trial = Number(flag('--trial', 1));
   const seed = Number(flag('--seed', 0));
@@ -563,7 +579,7 @@ async function main() {
         tokenizer: TOKENIZER,
         mode: 'documented default development configuration (§3.6)',
       },
-      condition: { tau, pull: condition === 'c1' ? 'none' : 'clean' },
+      condition: { tau, pull: pullChannel },
       prompt_variant: variant,
       seed,
       trial,

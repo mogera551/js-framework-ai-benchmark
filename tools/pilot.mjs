@@ -46,9 +46,50 @@ const P1_TASKS = [
 // as their own plan rather than appended to p1, so the forty traces already on
 // disk stay the record of what p1 was.
 const P2_TASKS = ['t-clear-while-filtered', 't-retry-after-failure'];
+// §12's multi-FW slice, by its own composition: "every framework of the panel,
+// at slice_model, at the floor seed allocation, over Comprehension L2 / L3,
+// Modification L3 / L4 and Generation L1 under C2, plus Generation L1 under
+// C0 — 6 tasks × n_para × s_base plus the C0 arm's 2 × n_para × s_base, which
+// is 80 runs per framework".
+//
+// WHAT IS FAITHFUL HERE AND WHAT IS REDUCED. The cells, the conditions and the
+// panel are §12's exactly. The ALLOCATION is not: n_para and s_base are §6.4
+// registry values this repository does not carry, and 80 runs per framework is
+// 400 across the panel — beyond the cap. p3 runs one paraphrase and one seed
+// per cell, which is a tenth of the floor, and the read-out says so. A slice
+// this thin cannot settle d_min (a standard deviation across frameworks wants
+// the seeds); what it can do is produce cross-FW data at all, which no
+// single-framework pilot can (§7.5).
+const SLICE_C2 = [
+  't-clear-while-filtered', // Comprehension L2
+  't-retry-after-failure', //  Comprehension L3
+  't-due-dates', //            Modification L3
+  't-take-back', //            Modification L4
+  't-note-list', //            Generation L1
+  't-tally-board', //          Generation L1
+];
+const SLICE_C0 = ['t-note-list', 't-tally-board']; // the Generation L1 arm
+const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular'];
+
 const PLANS = {
   p1: () => plan('p1', P1_TASKS),
   p2: () => plan('p2', P2_TASKS),
+  p3: () => {
+    const runs = [];
+    for (const framework of FRAMEWORKS) {
+      for (const [tasks, cond] of [[SLICE_C2, 'c2'], [SLICE_C0, 'c0']]) {
+        for (const task of tasks) {
+          runs.push({
+            task, framework, condition: cond, trial: 1,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p3', `${task}.${framework}.${cond}.json`),
+            argv: [task, framework, '--driver', 'anthropic', '--model', model,
+              '--condition', cond, '--trial', '1', '--seed', '1'],
+          });
+        }
+      }
+    }
+    return runs;
+  },
 };
 
 function plan(name, tasks) {

@@ -152,7 +152,7 @@
   },
   "handed_over_in": {
     "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
-    "repository": "the scaffold this task’s gate spec names, with no task files laid in",
+    "repository": "the scaffold this task s gate spec names, with reference/<framework>/files/ laid over it: the code the question is asked ABOUT",
     "scaffold": "tools/gate-specs/<framework>.t-clear-while-filtered.json — the scaffold command, the install command and the build command, all three of them the framework’s own documented path (§3.6)",
     "tooling_writes": {
       "react": [
@@ -182,7 +182,8 @@
         "package-lock.json"
       ]
     },
-    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance.",
+    "_why_the_reference_is_the_starting_tree": "§4.5-b gives every task a reference implementation, and for a Comprehension task that implementation IS the subject of the question - the prompt says to read the code in this repository, and §2.2 says reading a source file of the working tree is not a doc.open, which presumes there are source files to read. §3.6 gate 3 already runs against the reference laid in. This clause read the scaffold with no task files laid in until §170, which is the Generation sentence: right where the subject WRITES the code, and wrong where the subject reads it. Pilot P2 measured what it cost - eight runs against a bare scaffold, every one of them answering about code that was not there."
   },
   "equal_rate_acceptance": {
     "state": "not discharged - a Stage 4 measurement",

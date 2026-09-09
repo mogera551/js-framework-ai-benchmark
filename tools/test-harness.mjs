@@ -168,6 +168,23 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check(core.length === 3 && core.every((c) => c.passed),
     'three core assertions, all passed', `core: ${JSON.stringify(core)}`);
 }
+// The tree a Comprehension run is handed holds the code the question is about
+// (§9-4, corrected in §170). Before that, the run got a bare scaffold: every
+// read came back null and eight pilot runs answered about code that was not
+// there. This reads the files the key names and checks the snapshot lists them.
+{
+  const r = run('t-clear-while-filtered', 'react', 'stub-answer-read');
+  const snap = eventsOf(r.trace, 'artifact.snapshot')[0];
+  const key = JSON.parse(readFileSync(join(HERE, '..', 'tasks', 't-clear-while-filtered', 'answer', 'v1', 'key.json'), 'utf8')).answer;
+  check(r.status === 0 && end(r.trace)?.status === 'green',
+    'a Comprehension run over the handed-over tree goes green',
+    `status ${end(r.trace)?.status}\n${r.stdout}${r.stderr}`);
+  check(key.files.every((f) => (snap?.files ?? []).includes(f)),
+    'the handed-over tree holds the files the question is about',
+    `the tree holds ${JSON.stringify(snap?.files)} and the key names ${JSON.stringify(key.files)}`);
+  check(eventsOf(r.trace, 'agent.step').length === key.files.length,
+    'the run read each of them', `${eventsOf(r.trace, 'agent.step').length} read(s) for ${key.files.length} file(s)`);
+}
 {
   const r = run('t-clear-while-filtered', 'react', 'stub-answer-wrong');
   const core = eventsOf(r.trace, 'exec.accept')[0]?.core ?? [];

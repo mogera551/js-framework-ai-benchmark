@@ -255,6 +255,18 @@ const DRIVERS = {
   'stub-answer': function* (view) {
     yield { tool: 'answer', answer: view.answerKey };
   },
+  // Reads the files the key names, then submits the key's answer. The control
+  // for the defect P2 found: a Comprehension run whose tree does not hold the
+  // code cannot answer about it, and every read comes back null. This one
+  // reports what it read, so the check can say the subject was THERE.
+  'stub-answer-read': function* (view) {
+    const seen = {};
+    for (const file of view.answerKey.files) {
+      const obs = yield { tool: 'read', file };
+      seen[file] = typeof obs?.text === 'string' && obs.text.length > 0;
+    }
+    yield { tool: 'answer', answer: view.answerKey, _read: seen };
+  },
   // Submits an answer wrong in exactly one part: the negative control that
   // says the three assertions are independently failable on a REAL submission
   // and not only in the task's own test file.
@@ -291,7 +303,7 @@ const DRIVERS = {
     const tools = [
       { name: 'read_file', description: 'Read one file of the working tree. Returns its text, or null if there is no such file.', input_schema: { type: 'object', additionalProperties: false, required: ['path'], properties: { path: { type: 'string', description: 'Path relative to the project root.' } } } },
       ...(view.comprehension ? [
-        { name: 'submit_answer', description: 'Submit the answer to the question asked. The three fields are the ones the task statement names; the classification must be one of the values it lists. Submissions are limited — answer when you have read enough to be sure.', input_schema: { type: 'object', additionalProperties: false, required: ['classification', 'files', 'symbols'], properties: { classification: { type: 'string' }, files: { type: 'array', items: { type: 'string' } }, symbols: { type: 'array', items: { type: 'string' } } } } },
+        { name: 'submit_answer', description: 'Submit the answer to the question asked. The three fields are the ones the task statement names. Submissions are limited — answer when you have read enough to be sure.', input_schema: { type: 'object', additionalProperties: false, required: ['classification', 'files', 'symbols'], properties: { classification: view.vocabulary ? { type: 'string', enum: view.vocabulary } : { type: 'string' }, files: { type: 'array', items: { type: 'string' } }, symbols: { type: 'array', items: { type: 'string' } } } } },
       ] : [
         { name: 'write_files', description: 'Create or overwrite files in the working tree. Always write complete file contents.', input_schema: { type: 'object', additionalProperties: false, required: ['files'], properties: { files: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['path', 'content'], properties: { path: { type: 'string' }, content: { type: 'string' } } } } } } },
         { name: 'submit', description: 'Snapshot the tree, build it, and run the acceptance tests. Returns whether everything passed. Submissions are limited — submit when the work might pass, not to explore.', input_schema: { type: 'object', additionalProperties: false, properties: {} } },
@@ -347,6 +359,17 @@ const DRIVERS = {
           const answer = answerOf(tu.input);
           if (!answer) {
             results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'submit_answer takes {"classification": "<one label>", "files": ["..."], "symbols": ["..."]} — resend in exactly that shape.' });
+            continue;
+          }
+          // A MALFORMED ANSWER IS NOT A WRONG ANSWER, AND MUST NOT SPEND A
+          // SUBMISSION. §4.5-e's classification is "a value of the task's
+          // fixed vocabulary"; a label outside it is not an answer the object
+          // admits, and counting it as a failed classification assertion would
+          // score a formatting slip as a misreading of the code. The task's own
+          // isWellFormed is the judge of that — the same predicate its test
+          // file uses.
+          if (!view.wellFormed(answer)) {
+            results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: `classification must be exactly one of: ${(view.vocabulary ?? []).join(', ')}. Nothing was submitted; resend with one of those.` });
             continue;
           }
           obs = yield { tool: 'answer', answer };
@@ -437,12 +460,16 @@ async function main() {
   // acceptance set receives artifact.snapshot.answer, and 0.7 should.
   const isComprehension = manifest.type === 'Comprehension';
   let answerKey = null;
+  let answerSchema = null;
   let CORE = null;
+  let isWellFormed = null;
   if (isComprehension) {
     if (!spec.task.answer_dir) fail(`${taskId} is a Comprehension task and its pair spec names no answer_dir`);
     answerKey = JSON.parse(readFileSync(join(ROOT, spec.task.answer_dir, 'key.json'), 'utf8')).answer;
-    ({ CORE } = await import(pathToFileURL(join(ROOT, spec.task.assertions)).href));
+    answerSchema = JSON.parse(readFileSync(join(ROOT, spec.task.answer_dir, 'schema.json'), 'utf8'));
+    ({ CORE, isWellFormed } = await import(pathToFileURL(join(ROOT, spec.task.assertions)).href));
     if (!Array.isArray(CORE) || CORE.length === 0) fail(`${spec.task.assertions} exports no CORE assertions`);
+    if (typeof isWellFormed !== 'function') fail(`${spec.task.assertions} exports no isWellFormed`);
   }
 
   const corpus = load();
@@ -465,7 +492,16 @@ async function main() {
   const scaffoldDocs = walkTree(proj).filter((f) => /\.(md|mdx|txt)$/i.test(f));
   if (tau > 0) for (const f of scaffoldDocs) rmSync(join(proj, f), { force: true });
 
+  // THE STARTING TREE IS WHAT §9-4 SAYS THE TASK IS HANDED OVER IN. A
+  // Modification or Migration task hands over start/; a Generation task hands
+  // over the bare scaffold, because the subject writes the code. A
+  // COMPREHENSION TASK HANDS OVER THE REFERENCE: the code is the subject of
+  // the question, not the thing to be produced (§4.5-b), the prompt says to
+  // read the code in this repository, and §3.6's gate 3 already runs against
+  // the reference laid in. Pilot P2 ran before this line existed and measured
+  // eight runs answering about code that was not in the tree (§170).
   if (spec.task.start_dir) copyDir(join(ROOT, spec.task.start_dir), proj);
+  else if (isComprehension) copyDir(join(ROOT, spec.task.reference_dir), proj);
 
   step = sh(spec.install, proj);
   if (step.status !== 0) fail(`install failed: ${step.tail.split(LF)[0]}`);
@@ -594,6 +630,15 @@ async function main() {
     model,
     comprehension: isComprehension,
     answerKey,
+    // The task's own fixed vocabulary (§4.5-e), handed to the driver so the
+    // tool schema can constrain the classification to it. P2 measured what
+    // happens without this: on t-retry-after-failure the model invented
+    // labels — "same_batch_on_retry", "first-batch", "batch_1" — none of them
+    // in the vocabulary, and each counted as a WRONG classification when it
+    // was a MALFORMED one. The vocabulary is published with the task, so
+    // putting it in the enum takes nothing away that was being measured.
+    vocabulary: answerSchema?.classification_vocabulary ?? null,
+    wellFormed: (answer) => (isWellFormed ? isWellFormed(answer, answerSchema) : true),
     reference: () => readTreeTexts(join(ROOT, spec.task.reference_dir)),
     charge: (usage, resolvedModel) => {
       spendState.calls += 1;

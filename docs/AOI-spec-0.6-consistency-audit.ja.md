@@ -48226,3 +48226,55 @@ Comprehension の driver は `write_files` と `submit` の代わりに **`submi
 
 
 ---
+
+## §170 P2 は 0/8 で、原因は model ではなかった —— 問いが問う code が、木に無かった
+
+§169 で答える道具ができ、P2（Comprehension 2 課題 × 二条件 × 二 trial = 8 run）を回した。**0/8。** 器は動いていた（`stub-answer` は緑になる）。だから 0/8 は model についての言明に見えた。trace を読むまでは。
+
+### 1. 提出された木は素の足場だった
+
+`artifact.snapshot.files` が持っていたのは vite の足場だけ —— `src/App.tsx`、`vite.config.ts`、`public/favicon.svg`。**`src/lib/store.ts` も `src/lib/filter.ts` も無い。** 問いは「filter が active のとき Clear completed を押すと何が起きるか」であり、答えはその二つの module の合成から出る。model は 35 回読み、すべて null が返り、`files: [], symbols: []` と答えた。**正直な答えである** —— 木にその file は無かったのだから。
+
+そして課題自身の manifest がそう宣言していた：
+
+> `"repository": "the scaffold this task's gate spec names, with no task files laid in"`
+
+**Generation の文である。** Generation では正しい —— 主体が code を**書く**のだから足場は空でよい。Comprehension では主体が code を**読む**。同じ文が、一方では正しく、他方では問いを不能にする。
+
+門3 との食い違いがそれを裏づけていた。§3.6 の門3 は「手つかずの参照実装の上で core set が通る」ことを検証し、`measure-pairs` は**参照実装を足場に敷いてから**それを走らせる。**門が検証する木と、run が受け取る木が違っていた。**
+
+### 2. 直したのは宣言の側
+
+§4.5-b は全課題に参照実装を与え、Comprehension ではそれが**問いの対象そのもの**である。prompt は「この repository の code を読め」と言う。§2.2 は「作業木の source file を読むことは doc.open ではない」と言い、読むべき source file が在ることを前提にしている。門3 は既に参照実装を敷いた木で通っている。
+
+だから両 manifest の `handed_over_in.repository` を「足場 ＋ `reference/<framework>/files` を敷いたもの —— 問いが問うている当の code」に直し、根拠を `_why_the_reference_is_the_starting_tree` に書いた。§157 で対集合を作り直したときと同じ形である：**凍結された定義から離れる動きではなく、そこへ寄せる動き**。harness は Comprehension で参照実装を敷く。
+
+対照 `stub-answer-read` が、鍵の名指す file を実際に読み、snapshot がそれらを持つことを確かめる。**今回踏んだ道は、次からはこの対照が踏む。**
+
+### 3. 器の側にも二つあった
+
+- **語彙が tool に強制されていなかった。** `t-retry-after-failure` で model は `same_batch_on_retry`・`first-batch`・`batch_1` といった label を**発明**した。どれも固定語彙に無い。そして harness はそれを「**誤った分類**」として採点していた —— 実際は「**形の崩れた答え**」である。§4.5-e の classification は「課題の固定語彙の値」であり、語彙外はその object が認めるものではない。課題自身が `isWellFormed` を持っており、その test file はそれを使っていた。harness は使っていなかった。今は tool の enum に語彙を入れ、`isWellFormed` を通らない答えは**提出を消費せず**差し戻す。
+- **分類は総当たりできた。** `t-clear-while-filtered` で model は 5 回提出し、**5 つの label を順に全部試した**。§2.2 は「緑か否か」の 1 bit しか返さず、失敗した表明の名前は返さないと長く論じている。だが**語彙 5・n_sub 6 なら、その 1 bit だけで列挙が閉じる**。三部一致が要るので単独では勝てないが、他の二部が合った瞬間、分類は理解を測らなくなる。穴の台帳 #7 に登録した。
+
+### 4. 数
+
+| | 修正前（空の足場） | 修正後（参照実装を敷いた木） |
+|---|---|---|
+| 緑 | **0/8** | **8/8** |
+| 費用 | $0.597 | **$0.182** |
+| call/run 中央値 | 33 | **3** |
+| 読み | 何度読んでも null | 3〜9 回で足りる |
+
+**安くなったのは総当たりが消えたからである。** 分類を列挙する run は提出のたびに build と core を回し、履歴を積み、call を重ねる。読むべきものが在る run は、**読んで、一度で答える**。
+
+- 6/8 は**最初の提出で緑**。残る 2 つ（`t-retry-after-failure` の pull 側）は 3〜4 回提出して緑に達した —— 一つは files に `src/App.tsx` を、symbols に `start` と `App` を余分に挙げ、もう一つは分類を取り違えた。**総当たりではなく絞り込みである**（語彙が enum で強制され、形の崩れた答えは提出を消費しなくなった）。
+- 分類は 8/8 とも語彙の中の値。修正前に発明されていた `batch_1`・`first-batch` の類は一つも無い。
+- 自己試験 test-harness **36/0**（+3）、check-tasks は manifest 修正後も緑。台帳 $4.02/$25。
+- 数は写していない。`pilot` と `test-harness` が印字する。
+
+### 5. この節が残す一文
+
+> **0/8 は model についての数に見えた。trace を開くまでは。器が緑を返せることと、器が正しいものを測っていることは別であり —— 主体が読むべきものが木に無いとき、その run は「読めなかった」ではなく「間違えた」と記録される。**
+
+
+---

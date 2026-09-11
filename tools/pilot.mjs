@@ -55,11 +55,11 @@ const P2_TASKS = ['t-clear-while-filtered', 't-retry-after-failure'];
 // WHAT IS FAITHFUL HERE AND WHAT IS REDUCED. The cells, the conditions and the
 // panel are §12's exactly. The ALLOCATION is not: n_para and s_base are §6.4
 // registry values this repository does not carry, and 80 runs per framework is
-// 400 across the panel — beyond the cap. p3 runs one paraphrase and one seed
-// per cell, which is a tenth of the floor, and the read-out says so. A slice
-// this thin cannot settle d_min (a standard deviation across frameworks wants
-// the seeds); what it can do is produce cross-FW data at all, which no
-// single-framework pilot can (§7.5).
+// 400 across the panel — beyond the cap. p3 runs ONE paraphrase and as many
+// seeds as --seeds asks for, and the read-out prints the allocation beside
+// every number read from it. What the seeds buy: the separation between a cell
+// that discriminates nothing and a cell that had one unlucky run. What no
+// allocation short of §12's floor buys: d_min itself.
 const SLICE_C2 = [
   't-clear-while-filtered', // Comprehension L2
   't-retry-after-failure', //  Comprehension L3
@@ -74,17 +74,27 @@ const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular'];
 const PLANS = {
   p1: () => plan('p1', P1_TASKS),
   p2: () => plan('p2', P2_TASKS),
+  // SEEDS ARE WHAT SEPARATE DEGENERACY FROM NOISE. At one run per cell the
+  // slice showed two of six cells at 0/5 and 5/5 — the shape §7.1's
+  // non-degeneracy test reads — but a cell that is 0/5 once may be a cell that
+  // discriminates nothing or a cell that got unlucky five times, and nothing
+  // in a single run tells them apart. §12 asks n_para x s_base per cell for
+  // exactly this reason. --seeds raises s toward that floor; the filename
+  // carries the seed so earlier seeds stay on disk and are skipped.
   p3: () => {
+    const seeds = Number(flag('--seeds', '3'));
     const runs = [];
     for (const framework of FRAMEWORKS) {
       for (const [tasks, cond] of [[SLICE_C2, 'c2'], [SLICE_C0, 'c0']]) {
         for (const task of tasks) {
-          runs.push({
-            task, framework, condition: cond, trial: 1,
-            out: join(ROOT, 'traces', 'runs', 'pilot-p3', `${task}.${framework}.${cond}.json`),
-            argv: [task, framework, '--driver', 'anthropic', '--model', model,
-              '--condition', cond, '--trial', '1', '--seed', '1'],
-          });
+          for (let seed = 1; seed <= seeds; seed += 1) {
+            runs.push({
+              task, framework, condition: cond, trial: seed,
+              out: join(ROOT, 'traces', 'runs', 'pilot-p3', `${task}.${framework}.${cond}.s${seed}.json`),
+              argv: [task, framework, '--driver', 'anthropic', '--model', model,
+                '--condition', cond, '--trial', String(seed), '--seed', String(seed)],
+            });
+          }
         }
       }
     }

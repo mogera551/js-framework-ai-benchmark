@@ -38,7 +38,10 @@ for (const f of files) {
   const row = {
     file: f,
     task: t.run.task.id,
-    condition: t.run.condition.pull === 'none' ? 'c1' : 'pull',
+    framework: t.run.framework.name,
+    // §3's grid from the stamp itself: a push budget is C1, no budget with the
+    // pull channel open is C2, and neither is C0.
+    condition: t.run.condition.tau > 0 ? 'c1' : (t.run.condition.pull === 'none' ? 'c0' : 'c2'),
     trial: t.run.trial,
     status: end.status,
     gates: end.gates,
@@ -70,6 +73,35 @@ const green = rows.filter((r) => r.status === 'green');
 const notGreen = rows.filter((r) => r.status !== 'green');
 const byCond = (c) => rows.filter((r) => r.condition === c);
 const greenRate = (xs) => `${xs.filter((r) => r.status === 'green').length}/${xs.length}`;
+const conditionsPresent = [...new Set(rows.map((r) => r.condition))].sort();
+const frameworksPresent = [...new Set(rows.map((r) => r.framework))].sort();
+
+// ACROSS FRAMEWORKS, WHICH IS THE WHOLE POINT OF A MULTI-FW SLICE. §7.5's
+// d_min is a standard deviation ACROSS frameworks, and a single-framework
+// pilot cannot produce one. This block is the shape that quantity would be
+// read from: the completion rate per framework, and per (task, framework)
+// cell. It computes the spread and does NOT call it d_min — §12's slice runs
+// n_para x s_base per cell and this one runs 1 x 1, so the spread here mixes
+// the between-framework difference with the single-run noise that seeds exist
+// to average out. A number that cannot separate the two is not the registered
+// one, and saying which is which is the only thing that keeps it honest.
+const perFramework = Object.fromEntries(frameworksPresent.map((fw) => {
+  const mine = rows.filter((r) => r.framework === fw);
+  const done = mine.filter((r) => r.status === 'green' && r.final_build_ok !== false);
+  return [fw, {
+    runs: mine.length,
+    completed: done.length,
+    rate: mine.length ? Number((done.length / mine.length).toFixed(3)) : null,
+    by_condition: Object.fromEntries(conditionsPresent
+      .filter((c) => mine.some((r) => r.condition === c))
+      .map((c) => [c, greenRate(mine.filter((r) => r.condition === c))])),
+  }];
+}));
+const rates = frameworksPresent.map((fw) => perFramework[fw].rate).filter((x) => x !== null);
+const mean = rates.length ? rates.reduce((a, b) => a + b, 0) / rates.length : null;
+const sd = rates.length > 1
+  ? Math.sqrt(rates.reduce((n, x) => n + (x - mean) ** 2, 0) / (rates.length - 1))
+  : null;
 
 const out = {
   _what: "The §2.3 calibration read-out of pilot P1: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
@@ -78,22 +110,45 @@ const out = {
   completed_build_and_core: completed.length,
   green_by_trace_label: green.length,
   _label_note: 'green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.',
-  green_rate_by_condition: { c1: greenRate(byCond('c1')), pull: greenRate(byCond('pull')) },
+  green_rate_by_condition: Object.fromEntries(conditionsPresent.map((c) => [c, greenRate(byCond(c))])),
+  frameworks: frameworksPresent.length > 1 ? perFramework : undefined,
+  across_frameworks: frameworksPresent.length > 1 ? {
+    completion_rate_mean: mean === null ? null : Number(mean.toFixed(3)),
+    completion_rate_sd: sd === null ? null : Number(sd.toFixed(3)),
+    _not_d_min: "§7.5's d_min is a standard deviation across frameworks, and this is one — but not that one. This slice runs one paraphrase and one seed per cell where §12 asks n_para x s_base, so the spread here mixes the between-framework difference with the single-run noise seeds exist to average out. It is the shape d_min would be read from, at a tenth of the floor allocation.",
+  } : undefined,
   invocations: { green: dist(green.map((r) => r.invocations)), not_green: dist(notGreen.map((r) => r.invocations)) },
   submissions: { green: dist(green.map((r) => r.submissions)), not_green: dist(notGreen.map((r) => r.submissions)) },
   hints_fired: rows.flatMap((r) => r.hints).reduce((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 1 }), {}),
   runs_ended_by_n_sub: rows.filter((r) => r.submissions >= 6).length,
   green_with_failed_build: green.filter((r) => r.final_build_ok === false).map((r) => `${r.task}.${r.condition}.t${r.trial}`),
-  pull_channel: { queries: dist(byCond('pull').map((r) => r.queries)), opens_total: byCond('pull').reduce((n, r) => n + r.opens, 0) },
+  // The pull channel is open under C2 and closed under C0 and C1 (§3), so the
+  // queries and opens are counted over the C2 runs. This read byCond('pull')
+  // until the grid's names replaced that one, and an unmatched name would have
+  // reported an empty channel rather than no channel.
+  pull_channel: { queries: dist(byCond('c2').map((r) => r.queries)), opens_total: byCond('c2').reduce((n, r) => n + r.opens, 0) },
   rows,
 };
 writeFileSync(outPath, JSON.stringify(out, null, 2) + LF);
 
-console.log(`${rows.length} run(s): ${completed.length} completed (build AND core); trace labels say ${green.length} green — c1 ${out.green_rate_by_condition.c1}, pull ${out.green_rate_by_condition.pull} (label)`);
+const byCondText = Object.entries(out.green_rate_by_condition).map(([c, v]) => `${c} ${v}`).join(', ');
+console.log(`${rows.length} run(s): ${completed.length} completed (build AND core); trace labels say ${green.length} green — ${byCondText} (label)`);
 console.log(`invocations  green min/p50/p90/max ${Object.values(out.invocations.green).join('/')}   not-green ${Object.values(out.invocations.not_green).join('/')}`);
 console.log(`submissions  green ${Object.values(out.submissions.green).join('/')}   not-green ${Object.values(out.submissions.not_green).join('/')}`);
 console.log(`hints fired: ${JSON.stringify(out.hints_fired)}`);
 console.log(`runs ended by the n_sub ceiling: ${out.runs_ended_by_n_sub}`);
 console.log(`green runs whose final build FAILED: ${out.green_with_failed_build.length} — ${out.green_with_failed_build.join(', ') || 'none'}`);
-console.log(`pull channel: queries/run ${Object.values(out.pull_channel.queries).join('/')}, ${out.pull_channel.opens_total} doc.open total`);
+console.log(`pull channel (C2): queries/run ${Object.values(out.pull_channel.queries).join('/')}, ${out.pull_channel.opens_total} doc.open total`);
+if (out.frameworks) {
+  console.log(`${LF}across frameworks — completion rate per framework:`);
+  for (const fw of frameworksPresent) {
+    const p = out.frameworks[fw];
+    const conds = Object.entries(p.by_condition).map(([c, v]) => `${c} ${v}`).join('  ');
+    console.log(`  ${fw.padEnd(8)} ${p.completed}/${p.runs}  rate ${p.rate}   ${conds}`);
+  }
+  console.log(`  mean ${out.across_frameworks.completion_rate_mean}, sd ${out.across_frameworks.completion_rate_sd}`);
+  console.log('  This is the SHAPE d_min is read from and not d_min: one paraphrase and one seed');
+  console.log('  per cell against §12 s n_para x s_base, so the spread mixes the between-framework');
+  console.log('  difference with the single-run noise seeds exist to average out.');
+}
 console.log(`wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1')}`);

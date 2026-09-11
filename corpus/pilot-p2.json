@@ -7,7 +7,7 @@
   "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
   "green_rate_by_condition": {
     "c1": "4/4",
-    "pull": "4/4"
+    "c2": "4/4"
   },
   "invocations": {
     "green": {
@@ -53,6 +53,7 @@
     {
       "file": "t-clear-while-filtered.c1.t1.json",
       "task": "t-clear-while-filtered",
+      "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "green",
@@ -71,6 +72,7 @@
     {
       "file": "t-clear-while-filtered.c1.t2.json",
       "task": "t-clear-while-filtered",
+      "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "green",
@@ -89,7 +91,8 @@
     {
       "file": "t-clear-while-filtered.pull.t1.json",
       "task": "t-clear-while-filtered",
-      "condition": "pull",
+      "framework": "react",
+      "condition": "c2",
       "trial": 1,
       "status": "green",
       "gates": {
@@ -107,7 +110,8 @@
     {
       "file": "t-clear-while-filtered.pull.t2.json",
       "task": "t-clear-while-filtered",
-      "condition": "pull",
+      "framework": "react",
+      "condition": "c2",
       "trial": 2,
       "status": "green",
       "gates": {
@@ -125,6 +129,7 @@
     {
       "file": "t-retry-after-failure.c1.t1.json",
       "task": "t-retry-after-failure",
+      "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "green",
@@ -143,6 +148,7 @@
     {
       "file": "t-retry-after-failure.c1.t2.json",
       "task": "t-retry-after-failure",
+      "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "green",
@@ -161,7 +167,8 @@
     {
       "file": "t-retry-after-failure.pull.t1.json",
       "task": "t-retry-after-failure",
-      "condition": "pull",
+      "framework": "react",
+      "condition": "c2",
       "trial": 1,
       "status": "green",
       "gates": {
@@ -179,7 +186,8 @@
     {
       "file": "t-retry-after-failure.pull.t2.json",
       "task": "t-retry-after-failure",
-      "condition": "pull",
+      "framework": "react",
+      "condition": "c2",
       "trial": 2,
       "status": "green",
       "gates": {

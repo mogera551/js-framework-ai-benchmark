@@ -97,6 +97,33 @@ const perFramework = Object.fromEntries(frameworksPresent.map((fw) => {
       .map((c) => [c, greenRate(mine.filter((r) => r.condition === c))])),
   }];
 }));
+// PER CELL, ACROSS SEEDS — the question §7.1's non-degeneracy test asks. A
+// (task, condition) cell run on every framework either separates them or does
+// not, and one that lands every framework on the same rate discriminates
+// nothing: §7.1 excludes such a pair and §7.5 settles the empirical exclusions
+// from this slice. THE SEEDS ARE WHAT MAKE THE READING POSSIBLE. "0/1 in every
+// framework" is a guess — five unlucky runs look identical to a cell that
+// cannot be passed. "0/3 in every framework" is evidence. The cell is keyed by
+// task AND condition so the two Generation L1 tasks, which sit in both arms,
+// are not read as one.
+const cellKeys = [...new Set(rows.map((r) => `${r.task}|${r.condition}`))].sort();
+const perCell = Object.fromEntries(cellKeys.map((key) => {
+  const [task, cond] = key.split('|');
+  const by = Object.fromEntries(frameworksPresent.map((fw) => {
+    const mine = rows.filter((r) => r.task === task && r.condition === cond && r.framework === fw);
+    const done = mine.filter((r) => r.status === 'green' && r.final_build_ok !== false).length;
+    return [fw, { completed: done, runs: mine.length, rate: mine.length ? done / mine.length : null }];
+  }));
+  const rs = Object.values(by).map((c) => c.rate).filter((x) => x !== null);
+  const spread = rs.length ? Math.max(...rs) - Math.min(...rs) : null;
+  return [`${task} ${cond}`, {
+    by_framework: Object.fromEntries(Object.entries(by).map(([fw, c]) => [fw, `${c.completed}/${c.runs}`])),
+    spread: spread === null ? null : Number(spread.toFixed(3)),
+    separates_frameworks: spread !== null && spread > 0,
+    seeds_per_cell: Math.max(0, ...Object.values(by).map((c) => c.runs)),
+  }];
+}));
+
 const rates = frameworksPresent.map((fw) => perFramework[fw].rate).filter((x) => x !== null);
 const mean = rates.length ? rates.reduce((a, b) => a + b, 0) / rates.length : null;
 const sd = rates.length > 1
@@ -127,6 +154,7 @@ const out = {
   // until the grid's names replaced that one, and an unmatched name would have
   // reported an empty channel rather than no channel.
   pull_channel: { queries: dist(byCond('c2').map((r) => r.queries)), opens_total: byCond('c2').reduce((n, r) => n + r.opens, 0) },
+  cells: frameworksPresent.length > 1 ? perCell : undefined,
   rows,
 };
 writeFileSync(outPath, JSON.stringify(out, null, 2) + LF);
@@ -147,8 +175,25 @@ if (out.frameworks) {
     console.log(`  ${fw.padEnd(8)} ${p.completed}/${p.runs}  rate ${p.rate}   ${conds}`);
   }
   console.log(`  mean ${out.across_frameworks.completion_rate_mean}, sd ${out.across_frameworks.completion_rate_sd}`);
-  console.log('  This is the SHAPE d_min is read from and not d_min: one paraphrase and one seed');
-  console.log('  per cell against §12 s n_para x s_base, so the spread mixes the between-framework');
-  console.log('  difference with the single-run noise seeds exist to average out.');
+  // THE ALLOCATION IS READ, NOT ASSERTED. This said "one paraphrase and one
+  // seed per cell" until --seeds existed, at which point it was a sentence
+  // that had been true when written — the shape §162 records and the pilot's
+  // own header comment carried until it was caught.
+  const seedsSeen = [...new Set(Object.values(perCell).map((c) => c.seeds_per_cell))].sort((a, b) => a - b);
+  console.log(`  This is the SHAPE d_min is read from and not d_min: ${seedsSeen.join(' / ')} seed(s) per cell,`);
+  console.log('  one paraphrase, against §12 s n_para x s_base — so the spread still mixes the');
+  console.log('  between-framework difference with the run-to-run noise seeds exist to average out.');
+}
+if (out.cells) {
+  console.log(`${LF}per cell (task x condition), across seeds — does the cell separate frameworks?`);
+  console.log(`  ${'cell'.padEnd(28)}${frameworksPresent.map((f) => f.slice(0, 3).padStart(5)).join('')}   spread`);
+  for (const [key, c] of Object.entries(out.cells)) {
+    const line = frameworksPresent.map((fw) => (c.by_framework[fw] ?? '-').padStart(5)).join('');
+    console.log(`  ${key.padEnd(28)}${line}   ${c.spread}${c.separates_frameworks ? '' : '   <- separates nothing'}`);
+  }
+  console.log(`${LF}  A cell that separates nothing is what §7.1 s non-degeneracy test excludes and what`);
+  console.log('  §7.5 settles from this slice. At one seed per cell that reading is a guess — five');
+  console.log('  unlucky runs look exactly like a cell nobody can pass; it becomes evidence as the');
+  console.log('  seeds rise, which is what §12 s n_para x s_base is for.');
 }
 console.log(`wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1')}`);

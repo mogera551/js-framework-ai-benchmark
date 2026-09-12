@@ -177,6 +177,32 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     `the first hint followed ${acceptsFirst} submission(s); the running-minimum reading gives 2`);
 }
 
+// ---- the run's clock, split into the two halves §6.4 keeps apart ---------------------
+//
+// §6.4's run_limit row re-derives the call ceiling from "what the fixed
+// wall-clock buys at observed tool latencies" and puts the harness's own
+// evaluation time outside every ceiling. Until §177 the harness measured
+// neither, so the only latency the pilot could offer was seconds-per-call with
+// the build and the test suite inside it — which is not the quantity that row
+// asks for. The two accumulators are separate, and a stub run is where that
+// separation is cheapest to check: it spends real time in the build and none
+// at all on the API, so a harness that fed one counter from the other fails
+// here without a dollar being spent.
+{
+  const r = run('t-tally-board', 'react', 'stub-green');
+  const m = /timing: ([\d.]+)s harness \(build and core\), ([\d.]+)s api, trace (\S+)/.exec(r.stdout);
+  check(!!m, 'every run prints its own clock, paid or not', `no timing line in:\n${r.stdout}`);
+  check(!!m && Number(m[1]) > 0,
+    'the harness half is measured and is not zero — the build and the core suite ran',
+    `harness seconds read ${m?.[1]}`);
+  check(!!m && Number(m[2]) === 0,
+    'a stub run spends no API time, so the two accumulators are not one',
+    `api seconds read ${m?.[2]} on a run that made no API call`);
+  check(!!m && /\.json$/.test(m[3]),
+    'the run names the trace it wrote, which is the key the ledger had no field for',
+    `trace named as ${m?.[3]}`);
+}
+
 // ---- §2.3's ladder domain: the run before its first green -----------------------------
 //
 // "From the first `exec.accept` whose green distance is 0 ... neither trigger

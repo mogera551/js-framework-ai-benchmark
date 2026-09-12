@@ -48718,3 +48718,74 @@ N_idle だけは下限 2 を上回るので、規則を字義どおり適用す�
 
 
 ---
+
+## §177 解決順序の第 4 段 —— run_limit は再導出できなかった。二つの上限が、別々の理由で届いていない
+
+§2.3 は較正の解決順序を **n_sub → N_stall → N_idle（run_limit の登録 call ceiling に対して）→ run_limit 本体**と登録している。§176 が第 3 段まで終えたので、第 4 段に入った。**報告のほとんどは、pilot が供給していないものについてである。**
+
+### 1. ladder-paced bound は成立している
+
+§6.4 の run_limit 行が導く束縛は **(n_sub + n_ladder) · N_idle + n_sub** —— 「あらゆる種類の invocation」で書かれた量である。登録値で **(10+3)×30+10 = 400**、登録 call ceiling **600** の内側に**余裕 200** で収まる。
+
+方向も同じ行が明記している：**ceiling は自分の資源根拠（固定 wall-clock が観測 latency で何を買うか）で決まり、bound はそれに照合されるだけ**である。逆に読むと ceiling が N_idle の関数になり、**bound であることをやめる** —— 同行はその誤読を名指しで退けている。
+
+### 2. call ceiling —— 器械が時間を一度も測っていなかった
+
+§6.4 は call ceiling を「収束する run の **tool latency** 分布を観測し、固定 wall-clock がそこで何を買うかを返す」と登録し、**同じ行が「三つの上限のいずれも harness の行為に課金しない」**と書いている。理由も書いてある —— 採点者の仕事を主体に課金する上限は、**build が遅いという理由で枠組みを abort させる**からで、それは K と B が既に価格付けしている性質である。
+
+**harness は時間を一切記録していなかった。** 台帳が持つ時間情報は run 終了時刻 `at` だけである。そこから出るのは：
+
+- run の wall-clock（連続 `at` の差分）：p50 **94 秒**・p90 193 秒・最大 1274 秒。60 分の ceiling には**どの run も近づいていない**。
+- 「API request あたり 6.55 秒」 —— **この中に build と test 走行が入っている**。§6.4 が読む latency ではない。
+
+分離する記録は **220 entry 中 0 件**。**call ceiling はこの pilot からは再導出できない。**
+
+### 3. token ceiling —— 単位が invocation で、結ぶ key が無い
+
+token ceiling は「call ceiling × 1 call あたりの newly supplied-or-generated token」で導く。ここで **call は agent の invocation** である —— 同じ行の ladder-paced bound が「invocations of any kind」で書かれ、それを call ceiling に照合しているのだから、ceiling の単位も invocation である。**API request ではない**（一つの request が複数の tool_use を運ぶ）。
+
+すると導出は「この run の token」と「この run の invocation 数」を並べる必要がある。**token は台帳に run 単位で、invocation は trace に run 単位で**あり、**両者を結ぶ key が無い** —— §174 で登録したとおりである。実測すると台帳 **220 entry 対 trace 168 本**、(task, framework) の **36 key すべてが多対多**（最悪は `t-tally-board|react` の 16 entry）。後から復元できる join は残っていない。**token ceiling も再導出できない。**
+
+### 4. そしてもう一つ、行が統計量を名指していない
+
+仮に join があったとしても、もう一段ある。§6.4 は**量**（newly supplied-or-generated tokens per call）を名指し、**その分布のどの統計量が ceiling を返すのかを言っていない**。収束 run で計算すると、登録 call ceiling 600 に対して：
+
+| 統計量 | 600 × それ |
+|---|---|
+| p50 | 1,522,200 |
+| p90 | **1,998,300** |
+| max | 8,086,800 |
+
+**登録値は 2,000,000。** p90 を取れば **0.085% で一致する**。だがそれは「私が p90 を選んだから」であって、行はどれも等しく許している。**五倍以上動く選択が、行の文面に一つも制約されていない。** 穴の台帳 **#11** に登録した（#2 と同型：水準は登録され、推定量は登録されていない）。
+
+なお上表は **API request 単位**で計算してある —— 正しい単位ではない。**統計量の散らばりの大きさを示すために出しており、導出として出しているのではない。** read-out はその但し書きを数の隣に印字する。
+
+### 5. 器械を直した —— 三つの記録を足す
+
+- **`sh` が harness 時間を集計する。** build も core も例外なくこの一関数を通るので、harness 側の時間はここで一箇所に集まる。
+- **API 呼び出しの前後で api 時間を測り**、既に spendState を集約している `charge` に載せる。
+- **台帳 entry に `api_ms`・`harness_ms`・`trace`** を書く。三つ目が §174 の join を閉じる。`outPath` の宣言を台帳書き込みより**前**へ動かした（entry がそれを名指すため）。
+
+**対照をどう取ったか。** stub run は台帳 entry を書かない（`calls > 0` が条件）ので、新しい field を有償 run 抜きで検査する道が無い。そこで **timing 行を全 run で console に印字**した —— これが無償で読める唯一の経路である。対照は三つを主張する：**harness 側の秒数が 0 でない**（build と core が実際に走った）、**stub run の API 秒数が 0**（二つの集計器が一つになっていない）、**trace 名が出る**（台帳に無かった key）。
+
+`tools/measure-run-limit.mjs`（新設、対照 **16/0**）は、**記録の有無をデータから検出する** —— 「api_ms を持つ entry が何件か」「trace を名乗る entry が何件か」を数えて答えを決める。だから §177 以降に記録された run が入れば、**この file を一行も編集せずに答えが変わる**。対照はその移動そのものを検査する：同じ fixture を「記録なし」と「記録あり」で二度読ませ、**判定が動くこと**を主張する。動かない判定は判定ではない。
+
+### 6. 私が harness を壊した
+
+API 計測を入れるとき、**既にあった `try {` の上にもう一つ `try {` を重ねた**。構文エラーである。気づいたのは自己試験を回して**全 stub run が exit 1 を返したとき**で、24 件の FAIL が出た。`node --check` なら一秒で分かったことに、数分の build と test を費やした。
+
+**以後、parser に敏感な領域を触ったら suite より先に `node --check` を通す。** 今回の再実行はその順で鎖にしてある（構文が通らなければ suite は走らない）。
+
+### 7. 数
+
+- test-harness **41 → 45/0**（timing 対照 +4）、test-measure-run-limit **16/0**（新設）、test-measure-knobs 16/0、test-measure-pilot 23/0、test-validator 17/0、test-tasks 95/0、check-tasks 緑、check-freeze は held 27 / partial 2 / absent 6 で不変。
+- `corpus/run-limit.json`。穴の台帳 **10 → 11 件**。
+- **API 実行なし。** 台帳 $16.08／$25 据置。
+- 数は写していない。`measure-run-limit` が印字する。
+
+### 8. この節が残す一文
+
+> **Stage 4 が再導出せよと命じた二つの上限は、どちらも「測れなかった」のではない。「記録していなかった」のである。器械は、何を測るべきかを測る前に知っていなければならない —— 走り終えたあとの trace と台帳には、記録しなかったものを取り戻す道が無い。**
+
+
+---

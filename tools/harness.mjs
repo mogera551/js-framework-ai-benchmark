@@ -92,8 +92,21 @@ async function versionOfSelf() {
 
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 
+// THE HARNESS'S OWN EVALUATION TIME, ACCUMULATED IN THE ONE PLACE IT IS SPENT.
+// §6.4's run_limit row: "none of the three ceilings charges a harness action" —
+// a ceiling that charged an agent for the grader's work would abort a framework
+// for having a slow build, which is a property K and B already price. So the
+// call ceiling is re-derived from what the fixed wall-clock buys at observed
+// TOOL latencies, and that needs the agent's time and the harness's told apart.
+// Nothing here measured either until §177; every build and every core run goes
+// through this function, so this is where the harness's half is counted.
+let HARNESS_MS = 0;
+export const harnessMs = () => HARNESS_MS;
+
 function sh(cmd, cwd) {
+  const t0 = Date.now();
   const r = spawnSync(cmd, { cwd, shell: true, encoding: 'utf8', timeout: 600000, maxBuffer: 32 * 1024 * 1024 });
+  HARNESS_MS += Date.now() - t0;
   return {
     status: r.status === null ? 1 : r.status,
     tail: `${r.stdout ?? ''}${r.stderr ?? ''}`.split(LF).slice(-12).join(LF).trim().slice(0, 1500),
@@ -331,6 +344,10 @@ const DRIVERS = {
     const messages = [{ role: 'user', content: (bundleText ? `Documentation pushed with this task:${LF}${bundleText}${LF}${LF}` : '') + view.prompt }];
     while (true) {
       let resp;
+      // The clock starts before the request and stops when it returns: the
+      // agent's half of the run's wall-clock, against the harness's half in
+      // HARNESS_MS. §6.4's call ceiling is re-derived from the first alone.
+      const t0 = Date.now();
       try {
         // Top-level cache_control caches the request's prefix at the last
         // cacheable block, so every later call reads the shared history at a
@@ -342,7 +359,7 @@ const DRIVERS = {
         yield { tool: 'abort', why: `the API call failed: ${e?.status ?? ''} ${e?.message ?? e}`.trim() };
         return;
       }
-      const charged = view.charge(resp.usage, resp.model);
+      const charged = view.charge(resp.usage, resp.model, Date.now() - t0);
       if (charged.over) {
         yield { tool: 'abort', why: `the next call would take the ledger past the cap (this run so far: $${charged.run_cost_usd.toFixed(4)})` };
         return;
@@ -675,7 +692,7 @@ async function main() {
   // call, adds it, and answers whether the NEXT call would cross the cap —
   // the driver aborts on 'over' before calling again, so the cap is a wall
   // the run stops at rather than a line it reports having crossed.
-  const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null };
+  const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null, api_ms: 0 };
   const view = {
     prompt,
     condition: trace.run.condition,
@@ -694,8 +711,12 @@ async function main() {
     vocabulary: answerSchema?.classification_vocabulary ?? null,
     wellFormed: (answer) => (isWellFormed ? isWellFormed(answer, answerSchema) : true),
     reference: () => readTreeTexts(join(ROOT, spec.task.reference_dir)),
-    charge: (usage, resolvedModel) => {
+    // `ms` is the wall-clock the API call itself took. It is the agent's half
+    // of the run's time, against the harness's half in HARNESS_MS, and §6.4's
+    // call ceiling is re-derived from the first alone.
+    charge: (usage, resolvedModel, ms) => {
       spendState.calls += 1;
+      spendState.api_ms += Number.isFinite(ms) ? ms : 0;
       const u = usage ?? {};
       spendState.input += u.input_tokens ?? 0;
       spendState.output += u.output_tokens ?? 0;
@@ -886,6 +907,19 @@ async function main() {
     checkpoints,
   });
 
+  // THE TRACE PATH IS SETTLED BEFORE THE LEDGER ENTRY, BECAUSE THE ENTRY NAMES
+  // IT. §174 registered the join that was missing: an entry carried at, task,
+  // framework, model, driver, calls, tokens and cost, and no key naming the
+  // trace it paid for. §6.4 derives the token ceiling from the tokens per
+  // CALL, where a call is an agent invocation (§2.3's unit, which that row's
+  // ladder-paced bound is written in) — so the derivation needs this run's
+  // tokens, which live here, beside this run's invocations, which live in the
+  // trace. 220 entries against 168 traces and all 36 (task, framework) keys
+  // many-to-many: there was no join left to recover after the fact.
+  const outPath = flag('--out', join(ROOT, 'traces', 'runs', `${taskId}.${framework}.${driverName}.json`));
+  const traceRel = outPath.split(String.fromCharCode(92)).join('/')
+    .replace(`${ROOT.split(String.fromCharCode(92)).join('/')}/`, '');
+
   // The ledger entry goes in NOW, before the trace is validated or anything
   // else can fail: money spent is a fact whatever happens to the artifacts.
   if (valve && spendState.calls > 0) {
@@ -899,12 +933,21 @@ async function main() {
       cache_read_input_tokens: spendState.cache_read, cache_creation_input_tokens: spendState.cache_creation,
       cost_usd: Number(spendState.cost.toFixed(6)),
       status,
+      // §6.4's run_limit row re-derives the call ceiling from "what the fixed
+      // wall-clock buys at observed tool latencies", and the same row puts the
+      // harness's own evaluation time outside every ceiling — a ceiling that
+      // charged an agent for the grader's work would abort a framework for
+      // having a slow build. These two fields are that split. Until §177
+      // neither was measured, so the only latency the pilot could show was
+      // seconds-per-call with the build and the test suite inside it.
+      api_ms: Math.round(spendState.api_ms),
+      harness_ms: harnessMs(),
+      trace: traceRel,
     }];
     writeFileSync(valve.ledgerPath, JSON.stringify(valve.ledger, null, 2) + LF);
     console.log(`  spend: ${spendState.calls} call(s), $${spendState.cost.toFixed(4)} this run, $${valve.ledger.spent_usd} of $${valve.cap} on the ledger`);
   }
 
-  const outPath = flag('--out', join(ROOT, 'traces', 'runs', `${taskId}.${framework}.${driverName}.json`));
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, JSON.stringify(trace, null, 2) + LF);
 
@@ -924,6 +967,11 @@ async function main() {
   if (!ceiling && !aborted && invocations >= rule.run_limit) ceiling = `run_limit = ${rule.run_limit} invocations reached`;
   console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceiling ? `, ended: ${ceiling}` : ''}`);
   console.log(`  run.end ${status}; gates boot=${trace.events.at(-1).gates.boot} core=${trace.events.at(-1).gates.core}; ${events.length} event(s); trace validates`);
+  // PRINTED ON EVERY RUN, PAID OR NOT. The ledger entry carries the same split,
+  // but only a paid run writes one — so a stub run would exercise neither
+  // accumulator and the first thing to test them would have been a run that
+  // spends money. This line is what a control can read for free.
+  console.log(`  timing: ${(harnessMs() / 1000).toFixed(1)}s harness (build and core), ${(spendState.api_ms / 1000).toFixed(1)}s api, trace ${traceRel}`);
   console.log(`  wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(traces\/)/, '$1')}`);
   process.exit(0);
 }

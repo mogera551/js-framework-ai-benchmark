@@ -1,0 +1,79 @@
+{
+  "_what": "§2.3's fourth resolution step: what the pilot supplies for §6.4's run_limit row. This file registers nothing — §6.4 registers, and that is a spec-side act.",
+  "measured_by": "tools/measure-run-limit.mjs",
+  "registered": {
+    "wall_clock_minutes": 60,
+    "call_ceiling": 600,
+    "token_ceiling": 2000000,
+    "n_sub": 10,
+    "N_idle": 30,
+    "n_ladder": 3,
+    "_rows": "§6.4's run_limit, n_sub and N_idle rows; n_ladder is the step count §2.3 declares"
+  },
+  "paid_entries": 220,
+  "converging_entries": 111,
+  "ladder_paced_bound": {
+    "expression": "(n_sub + n_ladder) * N_idle + n_sub",
+    "at_registered_values": 400,
+    "call_ceiling": 600,
+    "holds": true,
+    "slack": 200
+  },
+  "call_ceiling": {
+    "rederivable": false,
+    "entries_carrying_the_split": 0,
+    "of_paid_entries": 220,
+    "why_not": "no entry carries api_ms and harness_ms, so the agent's time and the harness's cannot be told apart. §6.4 excludes the harness's evaluation from every ceiling, so seconds-per-call measured over the whole run is not the latency this row reads.",
+    "api_seconds_per_call": null,
+    "run_wall_clock_seconds_estimate": {
+      "n": 215,
+      "min": 27.094,
+      "p50": 94.186,
+      "p90": 193.06,
+      "max": 1273.973
+    },
+    "seconds_per_call_INCLUDING_HARNESS": {
+      "n": 215,
+      "min": 2.1204864864864863,
+      "p50": 6.551666666666667,
+      "p90": 14.6015,
+      "max": 424.65766666666667
+    },
+    "api_requests_per_run": {
+      "n": 220,
+      "min": 1,
+      "p50": 21,
+      "p90": 38,
+      "max": 54
+    },
+    "_unit_note": "api_requests_per_run counts API requests. §6.4's ceiling counts agent invocations, and one request can carry several tool_use blocks, so these are different units and the second is not derivable from the ledger alone."
+  },
+  "token_ceiling": {
+    "rederivable": false,
+    "entries_naming_their_trace": 0,
+    "of_paid_entries": 220,
+    "why_not": "the derivation is tokens per INVOCATION; tokens are recorded per run here and invocations per run in the trace, and no entry names the trace it paid for, so the two cannot be put side by side.",
+    "newly_supplied_or_generated_per_run": {
+      "n": 111,
+      "min": 2493,
+      "p50": 15222,
+      "p90": 32396,
+      "max": 175214
+    },
+    "newly_supplied_or_generated_per_API_REQUEST": {
+      "n": 111,
+      "min": 557.6666666666666,
+      "p50": 2537,
+      "p90": 3330.5,
+      "max": 13478
+    },
+    "_statistic_is_unnamed": "§6.4's run_limit row names the quantity — newly supplied-or-generated tokens per call — and does not say which statistic of its distribution returns the ceiling. The candidates below all satisfy the row as written.",
+    "candidates_at_the_registered_call_ceiling": {
+      "_unit_caveat": "computed per API request, which is NOT the ceiling's unit — shown to size the spread between statistics, not as a derivation.",
+      "from_p50": 1522200,
+      "from_p90": 1998300,
+      "from_max": 8086800,
+      "registered": 2000000
+    }
+  }
+}

@@ -195,16 +195,33 @@ for (const [i, r] of runs.entries()) {
     console.log((p.stderr ?? '').trim().split(LF)[0]);
     break;
   }
-  results.push({ ...r, status: p.status, minutes: Number(mins) });
-  console.log(`[${i + 1}/${runs.length}] ${label} — exit ${p.status} in ${mins}m  ${summary}`);
+  // A RUN THE OS KILLED IS NOT A RUN THAT EXECUTED. spawnSync returns a null
+  // status when the child dies on a signal, and such a run reaches neither the
+  // run-end checkpoint, nor the ledger write, nor the trace — so any money it
+  // spent before dying is unrecorded. That is §166's hole reached by a path a
+  // driver throw cannot cover: a throw becomes an abort and still writes the
+  // ledger; a signal catches nothing. p4 hit it twice, at 143.2 and 82.2
+  // minutes against the 30-minute timeout below, and the summary still
+  // reported both as executed. They are named as killed now, and counted apart.
+  const killed = p.status === null;
+  results.push({ ...r, status: p.status, minutes: Number(mins), killed, error: p.error?.message ?? null });
+  console.log(`[${i + 1}/${runs.length}] ${label} — ${killed
+    ? `KILLED after ${mins}m — no trace, no ledger entry; any spend before the kill is unrecorded${p.error ? ` (${p.error.message})` : ''}`
+    : `exit ${p.status} in ${mins}m`}  ${summary}`);
 }
 
 // ---- what the plan measured -------------------------------------------------------
 const ledger = ledgerAt();
 const mine = ledger.runs.slice(startCount);
-const executed = results.filter((r) => !r.skipped);
-console.log(`${LF}pilot ${planName}: ${executed.length} executed, ${results.length - executed.length} skipped, ` +
-  `${((Date.now() - t0) / 3600000).toFixed(2)}h wall clock`);
+const killedRuns = results.filter((r) => r.killed);
+const executed = results.filter((r) => !r.skipped && !r.killed);
+const skippedRuns = results.filter((r) => r.skipped);
+console.log(`${LF}pilot ${planName}: ${executed.length} executed, ${skippedRuns.length} skipped, ` +
+  `${killedRuns.length} killed, ${((Date.now() - t0) / 3600000).toFixed(2)}h wall clock`);
+for (const k of killedRuns) {
+  console.log(`  KILLED — ${k.task} ${k.framework} ${k.condition} t${k.trial} after ${k.minutes}m: `
+    + 'no trace was written and no ledger entry exists, so re-running retries it and any spend before the kill is unrecorded');
+}
 if (mine.length) {
   const cost = mine.reduce((n, e) => n + (e.cost_usd ?? 0), 0);
   const green = mine.filter((e) => e.status === 'green').length;

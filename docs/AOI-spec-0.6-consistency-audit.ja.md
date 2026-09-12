@@ -49166,3 +49166,77 @@ carve-out は L1 Generation の 2 課題（台帳の type と level から同定
 
 
 ---
+
+## §183 p4 を 2 seed に上げた —— そして死んだ 2 本の run が、生きた 18 本より多くを教えた
+
+ユーザーが `--seeds 2` で p4 を回した。40 計画・20 skip・**20 実行**、4.67 時間、**$2.2321**。だが実行された 20 のうち **2 本は完走していない**。
+
+```
+[18/40] t-due-dates c2 t2 — exit null in 143.2m
+[34/40] t-due-dates c2 t2 — exit null in  82.2m
+```
+
+順序から **svelte** と **angular** の `t-due-dates` seed 2。`exit null` は signal で殺されたことを意味し、spend 行も出ていない。
+
+### 1. 死んだ 2 本は、器械にとって存在しなかった
+
+- **trace が無い**（p4 の trace は 38/40。欠けているのは正確にその 2 本）。
+- **台帳 entry も無い**（直近 20 entry の `t-due-dates` は react・vue・solid のみ）。
+- **pilot はそれを「20 executed」と数えた。**
+
+§166 で「API call の後・台帳の前で process が死ぬと、金を使って記録が無い」と書き、driver の throw を abort に変換して塞いだ。**signal は catch できない。** 同じ穴に、塞げない側から入られた。
+
+**pilot の spawnSync には 30 分の timeout が渡してある。143.2 分走った run に対して、それは効いていない。** そして **API 呼び出しには timeout が無かった** —— 143 分の正体はこれで説明がつく。
+
+### 2. 台帳を、使った側に倒して補正した
+
+§166 が作った形（`crashed_unmetered`、見積もりであることと根拠を `_note` に書く）に倣い、**`killed_unmetered` を 2 件・各 $0.25** 記録した。
+
+**見積もりの根拠。** 同じ cell・同じ seed の兄弟三本（react / vue / solid）は **$0.1508 / $0.2312 / $0.1735**、56〜59 call で完走した。全 pilot の `t-due-dates` は p50 $0.1205・最大 $0.2733。**143 分生きていた run は、兄弟が完走に要した時間の何十倍も call を出し続けていた**ので、**兄弟の最大値は中心ではなく下限**である。$0.25 は全兄弟を上回り、課題の観測最大を下回る値として選んだ。失われた usage 報告が供給できない精度を装わない桁に丸めてある。
+
+台帳 **$20.738384 → $21.238384／$25、残 $3.76**。補正 script は `killed_unmetered` が既にあれば拒否する（二重計上しない）。
+
+### 3. 直したもの二つ
+
+- **pilot は kill された run を `executed` に数えない。** `status === null` を検出し、**「trace も台帳 entry も無い。kill 前の支出は未記録」**と名指しで印字し、要約でも別建てにする。
+- **API 呼び出しに timeout を付けた**（stand-in 120 秒、`--call-timeout-ms` で可変）。**SDK の typings を確かめてから書いた** —— `resources/messages/messages.d.ts` の `create(params, options?: RequestOptions)` と `client.d.ts` の `timeout?: number`（ミリ秒）により、**timeout は第二引数に置く**。body に混ぜれば API に送られるだけで、待ちを縛らない。推測で書けば静かに無効になっていた。
+
+**対照について正直に書く。** stub driver は SDK を呼ばないので、**この timeout は検査されていない**。初回の行使は次の有償 run である。空虚な検査を足すより、そう書く方が正しい。test-harness **51/0**。
+
+### 4. 支出が買ったもの
+
+| | 1 seed（§178） | 2 seed |
+|---|---|---|
+| N_idle の k | 20 | **38** |
+| N_idle 統計量 max | 15 | 16 |
+| **N_idle の返り値** | **10** | **13** |
+| 収束 run（run_limit） | 10 | **17** |
+| api 秒/invocation p90 | 7.03 | **5.19** |
+| 60 分が買う invocation（p90） | 512 | **693** |
+| harness が占める計測時間 | 34% | **43%** |
+
+**判定が一つ反転した。** §178 では「60 分が買うのは p90 で 512、登録 call ceiling 600 を**下回る**」だった。17 本では **693 で上回る** —— 「ceiling が先に binding し、登録値は保守的」に変わった。§178 が「保守値は 1 本の run に乗っている」と書いた通りで、**乗っていた run が代表でなかった**ということである。
+
+n_sub と N_stall は k=20 でも **1 を返して below-bound**。§176・§178 の予測どおり、割当では動かない。
+
+### 5. 見つけたが、直していない三つ
+
+**いずれも公表済みの率を動かすので、記録して判断を仰ぐ。**
+
+- **§2.2 は run_limit 到達を `aborted` と定めている。** 「`aborted` means the harness stopped the run on run_limit（登録簿 §6.4）、そして §0.3 の読みは not green。ceiling が green 到達後に止めた run は `green` であって `aborted` ではない」。**harness は run_limit 到達を `ceiling` → not_green で終えている。** §168 が n_sub の天井を not_green に移したのは §2.2 に照らして正しいが、**run_limit まで巻き込んだのは誤り**である。
+- **§5.2-A の分母は scored run すべてである。** 「its denominator is **every scored run** of the population defined below, including runs that received a ladder injection; those count as non-completions」。ところが **§174 で私が入れた規則は `aborted` を一律に全分母から外す。** §2.2 の `aborted` は器械の故障ではなく**資源上限**を指すので、外すべきでない run を外している。p3 の 1 件は実際に器械の欠陥（doc_id の綴り、§175 で解消）だったため影響は無害だったが、**規則が逆を向いている**。
+- **§6.4 の run_limit は三つの上限を登録している** —— 60 分 wall-clock／2,000,000 token／600 tool call、先に binding したもの。**harness は invocation 数しか実装していない。** 143.2 分の run は登録 wall-clock を 2.4 倍超えており、器械は最後まで気づかなかった。
+
+### 6. 数
+
+- p4：40 計画・20 skip・**18 完走・2 kill**、$2.2321、4.67h。台帳 **$21.24／$25**（補正込み）、残 **$3.76**。
+- `corpus/knob-calibration-p4.json`・`corpus/run-limit.json` 再生成。
+- test-harness **51/0**（背景実行、exit 0）。他の器械は未変更。
+- 数は写していない。`pilot`・`measure-knobs`・`measure-run-limit` が印字する。
+
+### 7. この節が残す一文
+
+> **器械に止められた run は、器械にとって存在しなかったことになる。trace も台帳 entry も書かれず、pilot はそれを「実行済み」と数えた。支出が記録されるかどうかは、支出が起きたかどうかではなく、器械が最後まで生きていたかどうかに懸かっていた —— そして生き延びなかった 2 本が、生き延びた 18 本より多くを教えた。**
+
+
+---

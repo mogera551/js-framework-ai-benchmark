@@ -67,6 +67,16 @@ export const RULE = {
   run_limit: 40,
   n_stall: 2,
   n_idle: 10,
+  // A CALL THAT NEVER RETURNS IS A RUN THAT NEVER ENDS. The SDK has no default
+  // timeout this harness relied on, and p4 showed what that costs: two runs sat
+  // for 143.2 and 82.2 minutes and were killed by the OS, writing no trace and
+  // no ledger entry, so whatever they spent before dying is unrecorded. A
+  // loop-level clock cannot catch this on its own — if one call never returns,
+  // the top of the loop is never reached again — so the bound belongs on the
+  // call. 120 s is a stand-in and says so: the p4 runs that completed spent
+  // 2.5 s per invocation at the median and 7.03 s at the worst, so this is
+  // seventeen times the worst observed and still finite.
+  call_timeout_ms: 120000,
   _stand_ins: '§6.4 registers these four and §2.3 re-derives them on the Stage 4 pilot. These are conservative stand-ins so the plumbing can run; a trace records the harness version, and the version moves with them.',
   stall: 'N_stall consecutive submissions whose passed set adds nothing over the best so far',
   idle: 'N_idle consecutive agent invocations without a submission',
@@ -362,7 +372,14 @@ const DRIVERS = {
         // tenth of the input price. The first live run re-sent 173k input
         // tokens over 13 calls with zero cache reads — the model sees the
         // same tokens either way; only the bill changes.
-        resp = await client.messages.create({ model: view.model, max_tokens: 8192, cache_control: { type: 'ephemeral' }, system, messages, tools });
+        // The timeout is a REQUEST OPTION and not a body field: the SDK's
+        // typings declare `create(params, options?: RequestOptions)` and put
+        // `timeout` (milliseconds) in the options, so a timeout written into
+        // the body would be sent to the API instead of bounding the wait.
+        resp = await client.messages.create(
+          { model: view.model, max_tokens: 8192, cache_control: { type: 'ephemeral' }, system, messages, tools },
+          { timeout: view.rule.call_timeout_ms },
+        );
       } catch (e) {
         yield { tool: 'abort', why: `the API call failed: ${e?.status ?? ''} ${e?.message ?? e}`.trim() };
         return;
@@ -480,6 +497,7 @@ async function main() {
     run_limit: Number(flag('--run-limit', RULE.run_limit)),
     n_stall: Number(flag('--n-stall', RULE.n_stall)),
     n_idle: Number(flag('--n-idle', RULE.n_idle)),
+    call_timeout_ms: Number(flag('--call-timeout-ms', RULE.call_timeout_ms)),
   };
   // §3's condition grid, by its own names. C0 is "τ = 0 with ρ = none" — bare
   // correctness with no documents (§5.2-P's premise). C1 opens the push

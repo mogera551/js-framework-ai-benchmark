@@ -4,7 +4,7 @@
   "read_from": [
     "pilot-p4"
   ],
-  "traces_read": 20,
+  "traces_read": 38,
   "registered": {
     "interruption_share": {
       "value": 0.1,
@@ -30,79 +30,79 @@
   "N_idle": {
     "registered_value": 30,
     "registered_bound": 2,
-    "k": 20,
-    "allowed_interruptions": 2,
+    "k": 38,
+    "allowed_interruptions": 3,
     "point_test": false,
     "statistic": {
       "min": 4,
       "p50": 7,
       "p90": 12,
-      "max": 15
+      "max": 16
     },
     "scan": [
       {
         "candidate": 1,
-        "would_interrupt": 20
+        "would_interrupt": 38
       },
       {
         "candidate": 2,
-        "would_interrupt": 20
+        "would_interrupt": 38
       },
       {
         "candidate": 3,
-        "would_interrupt": 20
+        "would_interrupt": 38
       },
       {
         "candidate": 4,
-        "would_interrupt": 20
+        "would_interrupt": 38
       },
       {
         "candidate": 5,
-        "would_interrupt": 18
+        "would_interrupt": 35
       },
       {
         "candidate": 6,
-        "would_interrupt": 16
+        "would_interrupt": 28
       },
       {
         "candidate": 7,
-        "would_interrupt": 10
+        "would_interrupt": 19
       },
       {
         "candidate": 8,
-        "would_interrupt": 6
+        "would_interrupt": 13
       },
       {
         "candidate": 9,
-        "would_interrupt": 5
+        "would_interrupt": 9
       },
       {
         "candidate": 10,
-        "would_interrupt": 2
+        "would_interrupt": 5
       },
       {
         "candidate": 11,
-        "would_interrupt": 2
+        "would_interrupt": 5
       },
       {
         "candidate": 12,
-        "would_interrupt": 2
+        "would_interrupt": 5
       },
       {
         "candidate": 13,
-        "would_interrupt": 1
+        "would_interrupt": 3
       },
       {
         "candidate": 14,
-        "would_interrupt": 1
+        "would_interrupt": 3
       },
       {
         "candidate": 15,
-        "would_interrupt": 1
+        "would_interrupt": 2
       },
       {
         "candidate": 16,
-        "would_interrupt": 0
+        "would_interrupt": 1
       },
       {
         "candidate": 17,
@@ -281,15 +281,15 @@
         "would_interrupt": 0
       }
     ],
-    "returns": 10,
+    "returns": 13,
     "branch": "resolved",
-    "disposition": "the criterion returns 10, at or above the registered bound of 2."
+    "disposition": "the criterion returns 13, at or above the registered bound of 2."
   },
   "N_stall": {
     "registered_value": 3,
     "registered_bound": 2,
-    "k": 11,
-    "allowed_interruptions": 1,
+    "k": 20,
+    "allowed_interruptions": 2,
     "point_test": false,
     "statistic": {
       "min": 0,
@@ -354,8 +354,8 @@
   "n_sub": {
     "registered_value": 10,
     "registered_bound": 3,
-    "k": 11,
-    "allowed_interruptions": 1,
+    "k": 20,
+    "allowed_interruptions": 2,
     "point_test": false,
     "statistic": {
       "min": 1,
@@ -419,7 +419,7 @@
   },
   "censoring": {
     "_what": "Whether the N_idle population is the subjects' or the stand-in's.",
-    "trigger_live_runs": 20,
+    "trigger_live_runs": 38,
     "cut_off_before_a_first_submission": 0,
     "of_those_by_the_idle_trigger": 0,
     "distinct_step_counts_at_those_firings": [],
@@ -427,7 +427,7 @@
     "verdict": "no run was cut off before its first submission; the N_idle population is not truncated by the ladder."
   },
   "post_green_firings": {
-    "runs_reaching_green": 12,
+    "runs_reaching_green": 21,
     "hints_before_first_green": 1,
     "hints_after_first_green": 0,
     "runs_with_a_post_green_hint": 0
@@ -472,6 +472,25 @@
       "hints_after_green": null
     },
     {
+      "file": "pilot-p4/t-due-dates.react.c2.s2.json",
+      "task": "t-due-dates",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 6,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 4,
+      "longest_non_shrinking_streak": 3,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
       "file": "pilot-p4/t-due-dates.solid.c2.s1.json",
       "task": "t-due-dates",
       "framework": "solid",
@@ -486,6 +505,25 @@
       "first_green_submission": null,
       "pre_green_submissions": 6,
       "longest_non_shrinking_streak": 4,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
+      "file": "pilot-p4/t-due-dates.solid.c2.s2.json",
+      "task": "t-due-dates",
+      "framework": "solid",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 6,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 3,
+      "longest_non_shrinking_streak": 2,
       "steps_at_pre_submission_hint": null,
       "hints_before_green": null,
       "hints_after_green": null
@@ -529,6 +567,25 @@
       "hints_after_green": null
     },
     {
+      "file": "pilot-p4/t-due-dates.vue.c2.s2.json",
+      "task": "t-due-dates",
+      "framework": "vue",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 6,
+      "longest_non_shrinking_streak": 5,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
       "file": "pilot-p4/t-note-list.angular.c2.s1.json",
       "task": "t-note-list",
       "framework": "angular",
@@ -548,7 +605,45 @@
       "hints_after_green": 0
     },
     {
+      "file": "pilot-p4/t-note-list.angular.c2.s2.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 8,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
       "file": "pilot-p4/t-note-list.react.c2.s1.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 4,
+      "longest_non_shrinking_streak": 3,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
+      "file": "pilot-p4/t-note-list.react.c2.s2.json",
       "task": "t-note-list",
       "framework": "react",
       "condition": "c2",
@@ -586,7 +681,45 @@
       "hints_after_green": null
     },
     {
+      "file": "pilot-p4/t-note-list.solid.c2.s2.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 16,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 3,
+      "longest_non_shrinking_streak": 2,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
       "file": "pilot-p4/t-note-list.svelte.c2.s1.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 7,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p4/t-note-list.svelte.c2.s2.json",
       "task": "t-note-list",
       "framework": "svelte",
       "condition": "c2",
@@ -624,6 +757,25 @@
       "hints_after_green": 0
     },
     {
+      "file": "pilot-p4/t-note-list.vue.c2.s2.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 12,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
       "file": "pilot-p4/t-take-back.angular.c2.s1.json",
       "task": "t-take-back",
       "framework": "angular",
@@ -643,6 +795,25 @@
       "hints_after_green": 0
     },
     {
+      "file": "pilot-p4/t-take-back.angular.c2.s2.json",
+      "task": "t-take-back",
+      "framework": "angular",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
       "file": "pilot-p4/t-take-back.react.c2.s1.json",
       "task": "t-take-back",
       "framework": "react",
@@ -652,6 +823,25 @@
       "submitted": true,
       "unaided_first_submission": true,
       "steps_to_first_submission": 6,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p4/t-take-back.react.c2.s2.json",
+      "task": "t-take-back",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
       "reached_green": true,
       "unaided_green": true,
       "first_green_submission": 1,
@@ -681,6 +871,25 @@
       "hints_after_green": 0
     },
     {
+      "file": "pilot-p4/t-take-back.solid.c2.s2.json",
+      "task": "t-take-back",
+      "framework": "solid",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 7,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
       "file": "pilot-p4/t-take-back.svelte.c2.s1.json",
       "task": "t-take-back",
       "framework": "svelte",
@@ -690,6 +899,25 @@
       "submitted": true,
       "unaided_first_submission": true,
       "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p4/t-take-back.svelte.c2.s2.json",
+      "task": "t-take-back",
+      "framework": "svelte",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
       "reached_green": true,
       "unaided_green": true,
       "first_green_submission": 1,
@@ -719,6 +947,25 @@
       "hints_after_green": 0
     },
     {
+      "file": "pilot-p4/t-take-back.vue.c2.s2.json",
+      "task": "t-take-back",
+      "framework": "vue",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
       "file": "pilot-p4/t-tally-board.angular.c2.s1.json",
       "task": "t-tally-board",
       "framework": "angular",
@@ -736,6 +983,25 @@
       "steps_at_pre_submission_hint": null,
       "hints_before_green": 0,
       "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p4/t-tally-board.angular.c2.s2.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 14,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 5,
+      "longest_non_shrinking_streak": 4,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
     },
     {
       "file": "pilot-p4/t-tally-board.react.c2.s1.json",
@@ -757,6 +1023,25 @@
       "hints_after_green": 0
     },
     {
+      "file": "pilot-p4/t-tally-board.react.c2.s2.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 8,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 5,
+      "longest_non_shrinking_streak": 4,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
       "file": "pilot-p4/t-tally-board.solid.c2.s1.json",
       "task": "t-tally-board",
       "framework": "solid",
@@ -771,6 +1056,25 @@
       "first_green_submission": null,
       "pre_green_submissions": 4,
       "longest_non_shrinking_streak": 3,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
+      "file": "pilot-p4/t-tally-board.solid.c2.s2.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 8,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 5,
+      "longest_non_shrinking_streak": 4,
       "steps_at_pre_submission_hint": null,
       "hints_before_green": null,
       "hints_after_green": null
@@ -795,7 +1099,45 @@
       "hints_after_green": 0
     },
     {
+      "file": "pilot-p4/t-tally-board.svelte.c2.s2.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 6,
+      "reached_green": false,
+      "unaided_green": false,
+      "first_green_submission": null,
+      "pre_green_submissions": 6,
+      "longest_non_shrinking_streak": 5,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": null,
+      "hints_after_green": null
+    },
+    {
       "file": "pilot-p4/t-tally-board.vue.c2.s1.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 9,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p4/t-tally-board.vue.c2.s2.json",
       "task": "t-tally-board",
       "framework": "vue",
       "condition": "c2",

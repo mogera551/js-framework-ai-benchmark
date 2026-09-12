@@ -2,6 +2,8 @@
   "_what": "The §2.3 calibration read-out of pilot-p2: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
   "measured_by": "tools/measure-pilot.mjs",
   "runs": 8,
+  "runs_scored": 8,
+  "excluded_as_harness_failure": [],
   "completed_build_and_core": 8,
   "green_by_trace_label": 8,
   "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",

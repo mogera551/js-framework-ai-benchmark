@@ -1,0 +1,244 @@
+#!/usr/bin/env node
+// The self-test of tools/measure-pilot.mjs.
+//
+//   node tools/test-measure-pilot.mjs
+//
+// WHY THIS FILE EXISTS AT ALL. measure-pilot is the instrument §171, §172 and
+// §173's numbers are read from, and until §174 it was the only tool in tools/
+// with no control of any kind. What that absence cost is on the record: three
+// separate sentences describing the data went stale inside it (the pilot it
+// names, the seed allocation, the framework-less key), and a run the HARNESS
+// ended sat in every denominator as though the subject had lost it. None of
+// those are subtle. They survived because nothing ever asked the tool what it
+// had computed — §153's shape, in the one place that publishes numbers.
+//
+// EVERY CHECK HERE MUST BE ABLE TO FAIL. A read-out over synthetic traces will
+// happily agree with whatever the tool does, so the fixtures are built so that
+// the excluded run WOULD move the numbers if it were counted: the rates below
+// are asserted to be the scored ones AND asserted not to be the counted-in
+// ones. A check that cannot fail is the green that means nothing was looked at.
+
+import {
+  writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync,
+} from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const TOOL = join(HERE, 'measure-pilot.mjs');
+const work = mkdtempSync(join(tmpdir(), 'aoi-measure-pilot-test-'));
+
+let failures = 0;
+let ran = 0;
+const check = (ok, okWhy, failWhy) => {
+  ran += 1;
+  if (ok) console.log(`ok    ${okWhy}`);
+  else { failures += 1; console.log(`FAIL  ${failWhy ?? okWhy}`); }
+};
+
+// §3's grid, as the harness stamps it into a trace. measure-pilot reads the
+// condition back OUT of these two fields rather than from a filename, so the
+// fixtures have to carry them the way a real run does.
+const CONDITION = {
+  c0: { tau: 0, pull: 'none' },
+  c1: { tau: 8000, pull: 'none' },
+  c2: { tau: 0, pull: 'clean' },
+};
+
+// The minimum a trace needs for this tool to read a row out of it. Not a
+// validating trace — validate-trace owns that, and the harness's own self-test
+// exercises it. What is faithful here is the SHAPE the row builder reads.
+function writeTrace(dir, name, o) {
+  const ev = [];
+  for (let i = 0; i < (o.steps ?? 0); i += 1) ev.push({ type: 'agent.step', tool: 'read' });
+  for (let i = 0; i < (o.queries ?? 0); i += 1) ev.push({ type: 'retrieval.query', query: 'q' });
+  for (let i = 0; i < (o.opens ?? 0); i += 1) ev.push({ type: 'doc.open', doc_id: 'd' });
+  for (const h of o.hints ?? []) {
+    const [kind, step] = h.split(':');
+    ev.push({ type: 'hint.given', kind, ladder_step: Number(step) });
+  }
+  const subs = o.submissions ?? 0;
+  for (let i = 0; i < subs; i += 1) {
+    const last = i === subs - 1;
+    const passed = last && o.status === 'green';
+    ev.push({ type: 'exec.build', ok: last ? (o.buildOk ?? true) : true });
+    ev.push({ type: 'exec.accept', green: passed, core: [{ id: 'a', passed }] });
+  }
+  ev.push({ type: 'run.end', status: o.status, gates: { boot: true, core: o.status === 'green' } });
+  writeFileSync(join(dir, name), JSON.stringify({
+    run: {
+      task: { id: o.task },
+      framework: { name: o.framework },
+      condition: CONDITION[o.condition],
+      trial: o.trial ?? 1,
+    },
+    events: ev,
+  }));
+}
+
+function measure(dirPath, label) {
+  const out = join(work, `${label}.out.json`);
+  const r = spawnSync(process.execPath, [TOOL, '--dir', dirPath, '--out', out], { encoding: 'utf8' });
+  return {
+    status: r.status,
+    stdout: r.stdout ?? '',
+    stderr: r.stderr ?? '',
+    json: r.status === 0 ? JSON.parse(readFileSync(out, 'utf8')) : null,
+  };
+}
+
+function fixture(name) {
+  const d = join(work, name);
+  mkdirSync(d, { recursive: true });
+  return d;
+}
+
+// The eight scored runs both arms share. react takes 1 of its 4, vue 3 of 4,
+// which is a spread the aborted run below would visibly disturb.
+function layScoredRuns(dir) {
+  writeTrace(dir, 'a.react.1.json', { task: 't-a', framework: 'react', condition: 'c2', trial: 1, status: 'green', submissions: 1, steps: 3, queries: 4, opens: 2, hints: ['stall:1'] });
+  writeTrace(dir, 'a.react.2.json', { task: 't-a', framework: 'react', condition: 'c2', trial: 2, status: 'not_green', submissions: 6, steps: 9, queries: 4, opens: 0 });
+  writeTrace(dir, 'a.vue.1.json', { task: 't-a', framework: 'vue', condition: 'c2', trial: 1, status: 'green', submissions: 1, steps: 3, queries: 2, opens: 1 });
+  writeTrace(dir, 'a.vue.2.json', { task: 't-a', framework: 'vue', condition: 'c2', trial: 2, status: 'green', submissions: 2, steps: 4, queries: 2, opens: 1 });
+  writeTrace(dir, 'b.react.1.json', { task: 't-b', framework: 'react', condition: 'c0', trial: 1, status: 'not_green', submissions: 6, steps: 8 });
+  writeTrace(dir, 'b.react.2.json', { task: 't-b', framework: 'react', condition: 'c0', trial: 2, status: 'not_green', submissions: 3, steps: 7 });
+  writeTrace(dir, 'b.vue.1.json', { task: 't-b', framework: 'vue', condition: 'c0', trial: 1, status: 'green', submissions: 1, steps: 3 });
+  writeTrace(dir, 'b.vue.2.json', { task: 't-b', framework: 'vue', condition: 'c0', trial: 2, status: 'not_green', submissions: 4, steps: 6 });
+}
+
+// ---- the exclusion is exactly an exclusion -------------------------------------------
+// Two directories differing by ONE aborted run. Every scored quantity must be
+// identical between them: that is what "out of every denominator" means, and
+// no weaker check states it. The aborted run is placed in a cell react already
+// occupies, so the cell keys and the attempted framework list match too.
+{
+  const without = fixture('pilot-alpha');
+  const with_ = fixture('pilot-beta');
+  layScoredRuns(without);
+  layScoredRuns(with_);
+  writeTrace(with_, 'a.react.3.json', {
+    task: 't-a', framework: 'react', condition: 'c2', trial: 3, status: 'aborted',
+    submissions: 0, steps: 5, queries: 5, opens: 1, hints: ['idle:1'],
+  });
+
+  const a = measure(without, 'alpha');
+  const b = measure(with_, 'beta');
+  check(a.status === 0 && b.status === 0, 'both fixtures read',
+    `exit codes ${a.status} / ${b.status}\n${a.stderr}${b.stderr}`);
+
+  const scoredView = (j) => JSON.stringify({
+    completed: j.completed_build_and_core,
+    by_condition: j.green_rate_by_condition,
+    frameworks: j.frameworks,
+    across: j.across_frameworks,
+    cells: j.cells,
+    invocations: j.invocations,
+    submissions: j.submissions,
+    hints: j.hints_fired,
+    ceiling: j.runs_ended_by_n_sub,
+    pull: j.pull_channel,
+  });
+  check(scoredView(a.json) === scoredView(b.json),
+    'one aborted run changes NOTHING a rate is read from',
+    `the scored read-out moved:\n  without: ${scoredView(a.json)}\n  with:    ${scoredView(b.json)}`);
+
+  // ...and it would have, had it been counted. Without these the check above
+  // passes just as happily on a tool that reads no statuses at all.
+  check(b.json.frameworks.react.rate === 0.25 && b.json.frameworks.react.runs === 4,
+    'react is 1/4 over its scored runs, not 1/5 over every trace',
+    `react is ${b.json.frameworks.react.completed}/${b.json.frameworks.react.runs} rate ${b.json.frameworks.react.rate}`);
+  check(b.json.across_frameworks.completion_rate_mean === 0.5,
+    'the cross-framework mean is the scored one (0.5), not the counted-in one (0.475)',
+    `mean is ${b.json.across_frameworks.completion_rate_mean}`);
+  check(!('idle:1' in b.json.hints_fired) && b.json.hints_fired['stall:1'] === 1,
+    'a hint fired inside an aborted run is not in the calibration distribution',
+    `hints_fired is ${JSON.stringify(b.json.hints_fired)}`);
+  check(b.json.pull_channel.opens_total === 4,
+    'the aborted run\'s doc.open is out of the pull-channel total',
+    `opens_total is ${b.json.pull_channel.opens_total}`);
+  check(b.json.cells['t-a c2'].by_framework.react === '1/2',
+    'the cell reports react over its scored runs',
+    `cell says ${b.json.cells['t-a c2'].by_framework.react}`);
+
+  // ---- excluded is not hidden --------------------------------------------------------
+  check(b.json.runs === 9 && b.json.runs_scored === 8,
+    'the read-out reports both the traces read and the runs scored',
+    `runs ${b.json.runs}, runs_scored ${b.json.runs_scored}`);
+  check(b.json.statuses.aborted === 1,
+    'the aborted run is still counted in statuses',
+    `statuses ${JSON.stringify(b.json.statuses)}`);
+  check(b.json.excluded_as_harness_failure.length === 1
+    && b.json.excluded_as_harness_failure[0].file === 'a.react.3.json',
+    'the excluded run is named, one by one, in the read-out',
+    `excluded: ${JSON.stringify(b.json.excluded_as_harness_failure)}`);
+  check(/OUT OF EVERY RATE/.test(b.stdout) && /a\.react\.3\.json/.test(b.stdout),
+    'the console says which run left the rates and why',
+    `stdout had no exclusion line:\n${b.stdout}`);
+  check(!/OUT OF EVERY RATE/.test(a.stdout),
+    'a pilot with no harness failure says nothing about exclusions',
+    `stdout claimed an exclusion with nothing to exclude:\n${a.stdout}`);
+
+  // ---- the three sentences that went stale, each one now a check ---------------------
+  check(/pilot-beta/.test(b.json._what) && !/pilot-p1/.test(b.json._what),
+    'the read-out names the directory it actually read',
+    `_what says: ${b.json._what}`);
+  check(/2 seed\(s\) per cell/.test(b.json.across_frameworks._not_d_min)
+    && !/one seed/.test(b.json.across_frameworks._not_d_min),
+    'the seed allocation in the JSON is read from the data, not asserted',
+    `_not_d_min says: ${b.json.across_frameworks._not_d_min}`);
+  check(/2 seed\(s\) per cell/.test(b.stdout),
+    'the console and the JSON report the same allocation',
+    `stdout disagreed:\n${b.stdout}`);
+}
+
+// ---- build AND core, and a key that keeps the frameworks apart -----------------------
+// §0.3: a run whose build failed is not green however the trace labels it. Two
+// frameworks failing the same task in the same condition must come out as two
+// entries — the key carried no framework until §173, which would have collapsed
+// exactly this pair into one indistinguishable string.
+{
+  const d = fixture('pilot-gamma');
+  writeTrace(d, 'c.react.json', { task: 't-c', framework: 'react', condition: 'c2', trial: 1, status: 'green', submissions: 1, buildOk: false, steps: 2 });
+  writeTrace(d, 'c.vue.json', { task: 't-c', framework: 'vue', condition: 'c2', trial: 1, status: 'green', submissions: 1, buildOk: false, steps: 2 });
+  const g = measure(d, 'gamma');
+  check(g.status === 0, 'the build-failure fixture reads', `exit ${g.status}\n${g.stderr}`);
+  check(g.json.green_by_trace_label === 2 && g.json.completed_build_and_core === 0,
+    'a green label over a failed build is not a completion',
+    `label ${g.json.green_by_trace_label}, completed ${g.json.completed_build_and_core}`);
+  check(new Set(g.json.green_with_failed_build).size === 2,
+    'two frameworks failing the same task in the same condition are two entries',
+    `green_with_failed_build: ${JSON.stringify(g.json.green_with_failed_build)}`);
+}
+
+// ---- the condition comes from the stamp, by §3's grid --------------------------------
+{
+  const d = fixture('pilot-delta');
+  writeTrace(d, 'd.c0.json', { task: 't-d', framework: 'react', condition: 'c0', trial: 1, status: 'green', submissions: 1 });
+  writeTrace(d, 'd.c1.json', { task: 't-d', framework: 'react', condition: 'c1', trial: 1, status: 'green', submissions: 1 });
+  writeTrace(d, 'd.c2.json', { task: 't-d', framework: 'react', condition: 'c2', trial: 1, status: 'not_green', submissions: 2 });
+  const e = measure(d, 'delta');
+  check(e.status === 0, 'the condition fixture reads', `exit ${e.status}\n${e.stderr}`);
+  check(JSON.stringify(e.json.green_rate_by_condition) === JSON.stringify({ c0: '1/1', c1: '1/1', c2: '0/1' }),
+    'a push budget reads c1, no budget with the pull channel closed reads c0, open reads c2',
+    `by condition: ${JSON.stringify(e.json.green_rate_by_condition)}`);
+  check(e.json.frameworks === undefined && e.json.cells === undefined,
+    'a single-framework pilot publishes no cross-framework block',
+    'a one-framework read-out carried a frameworks or cells block');
+}
+
+// ---- a read-out that cannot be taken refuses, rather than publishing zeros -----------
+{
+  const empty = fixture('pilot-empty');
+  const r = measure(empty, 'empty');
+  check(r.status === 2, 'a directory with no traces is refused, not read as a pilot of zero runs',
+    `exit ${r.status} — an empty read-out was published`);
+  const missing = measure(join(work, 'pilot-does-not-exist'), 'missing');
+  check(missing.status === 2, 'a directory that does not exist is refused',
+    `exit ${missing.status}`);
+}
+
+if (work) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
+console.log(`\n${ran} checks, ${failures} failing`);
+process.exit(failures ? 1 : 0);

@@ -1,17 +1,27 @@
 #!/usr/bin/env node
-// Read a pilot's traces and ledger entries into the §2.3 calibration read-out.
+// Read a pilot's traces into the §2.3 calibration read-out.
 //
 //   node tools/measure-pilot.mjs [--dir traces/runs/pilot-p1] [--out corpus/pilot-p1.json]
 //
 // §2.3 re-derives n_sub, N_stall, N_idle and run_limit "on the Stage 4
 // pilot's observed distribution". This tool computes those distributions from
-// the traces a pilot left behind — invocations, submissions, hints by kind
-// and step, API calls and cost from the ledger — split by outcome and by
-// condition, so the stand-ins the harness ran under can be judged against
-// what runs actually did. It measures; it registers nothing.
+// the traces a pilot left behind — invocations, submissions, hints by kind and
+// step — split by outcome and by condition, so the stand-ins the harness ran
+// under can be judged against what runs actually did. It measures; it
+// registers nothing.
+//
+// WHAT IT DOES NOT READ: the ledger. This file opened and parsed
+// tools/run-ledger.json and then used nothing from it, under a header
+// sentence that promised "API calls and cost from the ledger" — the promise
+// and the dead read propped each other up. The join is not available: a
+// ledger entry carries at/task/framework/model/driver/calls/tokens/cost and
+// NO key naming the trace it paid for, so entries cannot be attributed to
+// runs across trials, conditions and pilots. Per-run cost needs the harness
+// to write a trace key into the entry first; until then the pilot's own
+// output is where the money is reported.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,12 +31,19 @@ const flag = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const dir = join(ROOT, flag('--dir', 'traces/runs/pilot-p1'));
+// resolve, not join: an absolute --dir — a fixture in a temp directory, which
+// is how this tool's own control has to drive it — must replace ROOT, not be
+// pasted onto the end of it.
+const dir = resolve(ROOT, flag('--dir', 'traces/runs/pilot-p1'));
 const outPath = flag('--out', join(ROOT, 'corpus', 'pilot-p1.json'));
 
 if (!existsSync(dir)) { console.error(`no ${dir}`); process.exit(2); }
 const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-const ledger = JSON.parse(readFileSync(join(ROOT, 'tools', 'run-ledger.json'), 'utf8'));
+// A READ-OUT OVER NOTHING IS NOT A READ-OUT. Every distribution below is
+// defined on the empty set, so a directory with no traces would print a full
+// page of zeros and exit 0 — a green that says "nothing is wrong" where it
+// means "nothing was looked at". Refuse instead.
+if (!files.length) { console.error(`no traces in ${dir}`); process.exit(2); }
 
 const rows = [];
 for (const f of files) {
@@ -61,6 +78,26 @@ const dist = (xs) => {
   const at = (q) => (s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : 0);
   return { min: s[0] ?? 0, p50: at(0.5), p90: at(0.9), max: s.at(-1) ?? 0 };
 };
+// A HARNESS FAILURE IS NOT AN OBSERVATION OF THE SUBJECT. `aborted` is the
+// status the harness gives a run IT ended — the subject did not lose, it was
+// stopped — so such a run answers no question about how often a subject
+// completes a cell, and it is out of every denominator below.
+//
+// §168 is the precedent, and it cuts from the other side: seven runs that hit
+// the n_sub ceiling wore `aborted` WRONGLY, and that was a defect precisely
+// because the status pulls a run out of A's denominator. It did not pull them
+// out. Nothing here read the status at all, so every rate counted a stopped
+// run exactly like a run the subject lost — the mislabel of §168 and the
+// unread label here are the same hole entered from opposite ends.
+//
+// EXCLUDED IS NOT HIDDEN. The runs stay in `rows`, they stay counted in
+// `statuses`, and each one is named in excluded_as_harness_failure. Dropping a
+// run from a rate and concealing that it existed are different acts and only
+// the first is defensible.
+const HARNESS_FAILURE = new Set(['aborted']);
+const scored = rows.filter((r) => !HARNESS_FAILURE.has(r.status));
+const excluded = rows.filter((r) => HARNESS_FAILURE.has(r.status));
+
 // TRUE COMPLETION IS BUILD AND CORE. §0.3: a run that failed to build is not
 // green (§3.6 gate 3 is build THEN core). The pilot-p1 traces were produced by
 // a harness that marked green on core alone, so its `status: green` counts
@@ -68,11 +105,13 @@ const dist = (xs) => {
 // Both defects the harness now fixes are visible in these traces and named
 // below rather than re-run — the calibration distributions key off submission
 // count and greenness, not the mislabels.
-const completed = rows.filter((r) => r.status === 'green' && r.final_build_ok !== false);
-const green = rows.filter((r) => r.status === 'green');
-const notGreen = rows.filter((r) => r.status !== 'green');
-const byCond = (c) => rows.filter((r) => r.condition === c);
+const completed = scored.filter((r) => r.status === 'green' && r.final_build_ok !== false);
+const green = scored.filter((r) => r.status === 'green');
+const notGreen = scored.filter((r) => r.status !== 'green');
+const byCond = (c) => scored.filter((r) => r.condition === c);
 const greenRate = (xs) => `${xs.filter((r) => r.status === 'green').length}/${xs.length}`;
+// ATTEMPTED, not scored: a framework or condition whose every run was a
+// harness failure names itself here rather than vanishing from the read-out.
 const conditionsPresent = [...new Set(rows.map((r) => r.condition))].sort();
 const frameworksPresent = [...new Set(rows.map((r) => r.framework))].sort();
 
@@ -86,7 +125,7 @@ const frameworksPresent = [...new Set(rows.map((r) => r.framework))].sort();
 // to average out. A number that cannot separate the two is not the registered
 // one, and saying which is which is the only thing that keeps it honest.
 const perFramework = Object.fromEntries(frameworksPresent.map((fw) => {
-  const mine = rows.filter((r) => r.framework === fw);
+  const mine = scored.filter((r) => r.framework === fw);
   const done = mine.filter((r) => r.status === 'green' && r.final_build_ok !== false);
   return [fw, {
     runs: mine.length,
@@ -110,7 +149,7 @@ const cellKeys = [...new Set(rows.map((r) => `${r.task}|${r.condition}`))].sort(
 const perCell = Object.fromEntries(cellKeys.map((key) => {
   const [task, cond] = key.split('|');
   const by = Object.fromEntries(frameworksPresent.map((fw) => {
-    const mine = rows.filter((r) => r.task === task && r.condition === cond && r.framework === fw);
+    const mine = scored.filter((r) => r.task === task && r.condition === cond && r.framework === fw);
     const done = mine.filter((r) => r.status === 'green' && r.final_build_ok !== false).length;
     return [fw, { completed: done, runs: mine.length, rate: mine.length ? done / mine.length : null }];
   }));
@@ -144,6 +183,15 @@ const out = {
   _what: `The §2.3 calibration read-out of ${dir.split(/[\\/]/).filter(Boolean).at(-1)}: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.`,
   measured_by: 'tools/measure-pilot.mjs',
   runs: rows.length,
+  // EVERY RATE BELOW IS OVER THE SCORED RUNS, NOT OVER EVERY TRACE READ. When
+  // these two differ, excluded_as_harness_failure names every run in the gap,
+  // so the difference can never be a silent one.
+  runs_scored: scored.length,
+  excluded_as_harness_failure: excluded.map((r) => ({
+    file: r.file,
+    status: r.status,
+    why: 'the harness ended this run, so it measures the harness and not the subject (§168)',
+  })),
   completed_build_and_core: completed.length,
   green_by_trace_label: green.length,
   _label_note: 'green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.',
@@ -156,15 +204,12 @@ const out = {
   } : undefined,
   invocations: { green: dist(green.map((r) => r.invocations)), not_green: dist(notGreen.map((r) => r.invocations)) },
   submissions: { green: dist(green.map((r) => r.submissions)), not_green: dist(notGreen.map((r) => r.submissions)) },
-  hints_fired: rows.flatMap((r) => r.hints).reduce((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 1 }), {}),
-  runs_ended_by_n_sub: rows.filter((r) => r.submissions >= 6).length,
-  // EVERY STATUS THE RUNS ENDED IN, COUNTED. `aborted` is the harness-failure
-  // status — the run did not end because the subject failed but because the
-  // harness stopped it — and every rate above counts those runs in its
-  // denominator exactly like a run the subject lost. Which of the two is right
-  // is not settled here; what is settled is that the read-out no longer hides
-  // that the question exists. §168 is the precedent for how much a status can
-  // cost: seven runs wearing the wrong one moved the number A is read from.
+  hints_fired: scored.flatMap((r) => r.hints).reduce((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 1 }), {}),
+  runs_ended_by_n_sub: scored.filter((r) => r.submissions >= 6).length,
+  // EVERY STATUS THE RUNS ENDED IN — over every trace READ, not over the
+  // scored ones. This is the one place an excluded run has to remain visible,
+  // and it is why the exclusion above is a reading of the data rather than a
+  // deletion of it.
   statuses: rows.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] ?? 0) + 1 }), {}),
   // Keyed by framework too: two frameworks failing the same task in the same
   // condition would otherwise collapse into one entry and under-count.
@@ -180,13 +225,15 @@ const out = {
 writeFileSync(outPath, JSON.stringify(out, null, 2) + LF);
 
 const byCondText = Object.entries(out.green_rate_by_condition).map(([c, v]) => `${c} ${v}`).join(', ');
-console.log(`${rows.length} run(s): ${completed.length} completed (build AND core); trace labels say ${green.length} green — ${byCondText} (label)`);
+console.log(`${rows.length} trace(s) read, ${scored.length} scored: ${completed.length} completed (build AND core); trace labels say ${green.length} green — ${byCondText} (label)`);
 console.log(`invocations  green min/p50/p90/max ${Object.values(out.invocations.green).join('/')}   not-green ${Object.values(out.invocations.not_green).join('/')}`);
 console.log(`submissions  green ${Object.values(out.submissions.green).join('/')}   not-green ${Object.values(out.submissions.not_green).join('/')}`);
 console.log(`hints fired: ${JSON.stringify(out.hints_fired)}`);
 console.log(`runs ended by the n_sub ceiling: ${out.runs_ended_by_n_sub}`);
-console.log(`statuses: ${Object.entries(out.statuses).map(([s, n]) => `${s} ${n}`).join(', ')}` +
-  `${out.statuses.aborted ? '  <- aborted is a HARNESS failure, and every rate above counts it as a lost run' : ''}`);
+console.log(`statuses: ${Object.entries(out.statuses).map(([s, n]) => `${s} ${n}`).join(', ')}`);
+for (const e of out.excluded_as_harness_failure) {
+  console.log(`  OUT OF EVERY RATE — ${e.file} ended "${e.status}": the harness stopped this run, so it is not a datum about the subject (§168)`);
+}
 console.log(`green runs whose final build FAILED: ${out.green_with_failed_build.length} — ${out.green_with_failed_build.join(', ') || 'none'}`);
 console.log(`pull channel (C2): queries/run ${Object.values(out.pull_channel.queries).join('/')}, ${out.pull_channel.opens_total} doc.open total`);
 if (out.frameworks) {

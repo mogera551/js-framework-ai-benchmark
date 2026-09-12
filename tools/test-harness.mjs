@@ -177,6 +177,45 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     `the first hint followed ${acceptsFirst} submission(s); the running-minimum reading gives 2`);
 }
 
+// ---- §0.3's two rules for a Comprehension run, neither of which was implemented ------
+//
+// §0.3's green row: "a Comprehension run is capped at ONE submission — the cap
+// is defined on this row and nowhere else, §2.3 and §6.4's n_sub row citing it
+// — and the hint ladder does not fire in it (§2.3), so no later submission and
+// no injected hint can sit behind a verdict already decided." The harness ran
+// one submission ceiling for every type and had no ladder guard at all, which
+// is how pilot P2 watched a model try five classification labels in sequence:
+// §2.2 returns one bit per submission, and six submissions against a five-label
+// vocabulary close the enumeration. Registered as spec hole 7 at §170 and
+// withdrawn at §179 — the spec had capped it all along.
+{
+  const r = run('t-clear-while-filtered', 'react', 'stub-answer-twice');
+  check(r.status === 0, 'the twice-answering run exits 0 and its trace validates',
+    `stub-answer-twice exited ${r.status}\n${r.stdout}${r.stderr}`);
+  const accepts = eventsOf(r.trace, 'exec.accept');
+  check(accepts.length === 1,
+    'a Comprehension run is capped at one submission (§0.3)',
+    `${accepts.length} submission(s) were accepted; without the cap the second answer lands too`);
+  check(end(r.trace)?.status === 'not_green',
+    'the verdict stands on the first answer, which was wrong in one part',
+    `run.end.status is ${end(r.trace)?.status} — a second answer decided it`);
+}
+{
+  // Idles in a Comprehension task with the idle trigger set low enough that a
+  // firing ladder would certainly have fired. Asserting "no hints" alone would
+  // pass on a run too short to reach any trigger, so the step count is checked
+  // too: that is what makes this a control rather than a coincidence.
+  const r = run('t-clear-while-filtered', 'react', 'stub-idle', ['--n-idle', '2', '--run-limit', '8']);
+  check(r.status === 0, 'the idling Comprehension run exits 0 and its trace validates',
+    `stub-idle exited ${r.status}\n${r.stdout}${r.stderr}`);
+  const steps = eventsOf(r.trace, 'agent.step').length;
+  check(steps >= 2, 'it idled past the idle trigger, so a firing ladder would have fired',
+    `only ${steps} agent step(s) — the check below would pass for want of a trigger, not for want of firing`);
+  check(eventsOf(r.trace, 'hint.given').length === 0,
+    'the ladder does not fire in a Comprehension run, under any condition (§0.3, §2.3)',
+    `${eventsOf(r.trace, 'hint.given').length} hint(s) fired in a type §0.3 forbids them in`);
+}
+
 // ---- the run's clock, split into the two halves §6.4 keeps apart ---------------------
 //
 // §6.4's run_limit row re-derives the call ceiling from "what the fixed

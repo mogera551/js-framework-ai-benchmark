@@ -10,70 +10,70 @@
       "why": "the harness ended this run, so it measures the harness and not the subject (§168)"
     }
   ],
-  "completed_build_and_core": 60,
-  "green_by_trace_label": 60,
+  "completed_build_and_core": 52,
+  "green_by_trace_label": 52,
   "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
   "green_rate_by_condition": {
     "c0": "14/30",
-    "c2": "46/89"
+    "c2": "38/89"
   },
   "frameworks": {
     "angular": {
       "runs": 24,
-      "completed": 13,
-      "rate": 0.542,
+      "completed": 12,
+      "rate": 0.5,
       "by_condition": {
         "c0": "1/6",
-        "c2": "12/18"
+        "c2": "11/18"
       }
     },
     "react": {
       "runs": 23,
-      "completed": 11,
-      "rate": 0.478,
+      "completed": 9,
+      "rate": 0.391,
       "by_condition": {
         "c0": "2/6",
-        "c2": "9/17"
+        "c2": "7/17"
       }
     },
     "solid": {
       "runs": 24,
-      "completed": 8,
-      "rate": 0.333,
+      "completed": 6,
+      "rate": 0.25,
       "by_condition": {
         "c0": "2/6",
-        "c2": "6/18"
+        "c2": "4/18"
       }
     },
     "svelte": {
       "runs": 24,
-      "completed": 16,
-      "rate": 0.667,
+      "completed": 14,
+      "rate": 0.583,
       "by_condition": {
         "c0": "5/6",
-        "c2": "11/18"
+        "c2": "9/18"
       }
     },
     "vue": {
       "runs": 24,
-      "completed": 12,
-      "rate": 0.5,
+      "completed": 11,
+      "rate": 0.458,
       "by_condition": {
         "c0": "4/6",
-        "c2": "8/18"
+        "c2": "7/18"
       }
     }
   },
   "across_frameworks": {
-    "completion_rate_mean": 0.504,
-    "completion_rate_sd": 0.12,
+    "completion_rate_mean": 0.436,
+    "completion_rate_sd": 0.125,
     "_not_d_min": "§7.5's d_min is a standard deviation across frameworks, and this is one — but not that one. This slice runs one paraphrase and 3 seed(s) per cell where §12 asks n_para x s_base, so the spread here still mixes the between-framework difference with the run-to-run noise seeds exist to average out. It is the shape d_min would be read from, below the floor allocation."
   },
   "invocations": {
     "green": {
       "min": 4,
-      "p50": 8,
-      "p90": 32,
+      "p50": 7,
+      "p90": 29,
       "max": 40
     },
     "not_green": {
@@ -87,8 +87,8 @@
     "green": {
       "min": 1,
       "p50": 1,
-      "p90": 3,
-      "max": 5
+      "p90": 2,
+      "max": 3
     },
     "not_green": {
       "min": 0,
@@ -106,9 +106,26 @@
   },
   "runs_ended_by_n_sub": 8,
   "statuses": {
-    "green": 60,
-    "not_green": 59,
+    "green": 52,
+    "not_green": 67,
     "aborted": 1
+  },
+  "comprehension_read_at_index_1": {
+    "_rule": "§0.3's green row reads a Comprehension run's green at submission index 1 and caps that type at one submission; the harness ran one ceiling for every type until §179.",
+    "comprehension_runs": 30,
+    "submissions_beyond_the_cap": 41,
+    "hints_in_a_type_that_forbids_them": 9,
+    "readings_changed": 8,
+    "changed": [
+      "t-retry-after-failure.angular.c2.t2 (2 submissions, recorded green)",
+      "t-retry-after-failure.react.c2.t1 (4 submissions, recorded green)",
+      "t-retry-after-failure.react.c2.t3 (3 submissions, recorded green)",
+      "t-retry-after-failure.solid.c2.t1 (4 submissions, recorded green)",
+      "t-retry-after-failure.solid.c2.t2 (4 submissions, recorded green)",
+      "t-retry-after-failure.svelte.c2.t1 (4 submissions, recorded green)",
+      "t-retry-after-failure.svelte.c2.t3 (5 submissions, recorded green)",
+      "t-retry-after-failure.vue.c2.t3 (3 submissions, recorded green)"
+    ]
   },
   "green_with_failed_build": [],
   "pull_channel": {
@@ -171,13 +188,13 @@
     },
     "t-retry-after-failure c2": {
       "by_framework": {
-        "angular": "2/3",
-        "react": "3/3",
-        "solid": "2/3",
-        "svelte": "2/3",
-        "vue": "1/3"
+        "angular": "1/3",
+        "react": "1/3",
+        "solid": "0/3",
+        "svelte": "0/3",
+        "vue": "0/3"
       },
-      "spread": 0.667,
+      "spread": 0.333,
       "separates_frameworks": true,
       "seeds_per_cell": 3
     },
@@ -222,15 +239,19 @@
     {
       "file": "t-clear-while-filtered.angular.c2.s1.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "angular",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -241,15 +262,19 @@
     {
       "file": "t-clear-while-filtered.angular.c2.s2.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "angular",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -260,15 +285,19 @@
     {
       "file": "t-clear-while-filtered.angular.c2.s3.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "angular",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -279,15 +308,19 @@
     {
       "file": "t-clear-while-filtered.react.c2.s1.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -298,15 +331,19 @@
     {
       "file": "t-clear-while-filtered.react.c2.s2.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -317,15 +354,19 @@
     {
       "file": "t-clear-while-filtered.react.c2.s3.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "react",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -336,15 +377,19 @@
     {
       "file": "t-clear-while-filtered.solid.c2.s1.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "solid",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -355,15 +400,19 @@
     {
       "file": "t-clear-while-filtered.solid.c2.s2.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "solid",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -374,15 +423,19 @@
     {
       "file": "t-clear-while-filtered.solid.c2.s3.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "solid",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -393,15 +446,19 @@
     {
       "file": "t-clear-while-filtered.svelte.c2.s1.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "svelte",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -412,15 +469,19 @@
     {
       "file": "t-clear-while-filtered.svelte.c2.s2.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "svelte",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -431,15 +492,19 @@
     {
       "file": "t-clear-while-filtered.svelte.c2.s3.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "svelte",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -450,15 +515,19 @@
     {
       "file": "t-clear-while-filtered.vue.c2.s1.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "vue",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -469,15 +538,19 @@
     {
       "file": "t-clear-while-filtered.vue.c2.s2.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "vue",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -488,15 +561,19 @@
     {
       "file": "t-clear-while-filtered.vue.c2.s3.json",
       "task": "t-clear-while-filtered",
+      "task_type": "Comprehension",
       "framework": "vue",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 4,
       "hints": [],
       "queries": 0,
@@ -507,15 +584,19 @@
     {
       "file": "t-due-dates.angular.c2.s1.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "angular",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -528,15 +609,19 @@
     {
       "file": "t-due-dates.angular.c2.s2.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "angular",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -549,15 +634,19 @@
     {
       "file": "t-due-dates.angular.c2.s3.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "angular",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -570,15 +659,19 @@
     {
       "file": "t-due-dates.react.c2.s1.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -591,15 +684,19 @@
     {
       "file": "t-due-dates.react.c2.s2.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -612,15 +709,19 @@
     {
       "file": "t-due-dates.react.c2.s3.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -633,15 +734,19 @@
     {
       "file": "t-due-dates.solid.c2.s1.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "solid",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -654,15 +759,19 @@
     {
       "file": "t-due-dates.solid.c2.s2.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "solid",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -675,15 +784,19 @@
     {
       "file": "t-due-dates.solid.c2.s3.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "solid",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -696,15 +809,19 @@
     {
       "file": "t-due-dates.svelte.c2.s1.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "svelte",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -717,15 +834,19 @@
     {
       "file": "t-due-dates.svelte.c2.s2.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "svelte",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 5,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -738,15 +859,19 @@
     {
       "file": "t-due-dates.svelte.c2.s3.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "svelte",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -759,15 +884,19 @@
     {
       "file": "t-due-dates.vue.c2.s1.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "vue",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -780,15 +909,19 @@
     {
       "file": "t-due-dates.vue.c2.s2.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "vue",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -801,15 +934,19 @@
     {
       "file": "t-due-dates.vue.c2.s3.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "vue",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -822,15 +959,19 @@
     {
       "file": "t-note-list.angular.c0.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c0",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 16,
       "hints": [
         "idle:1"
@@ -843,15 +984,19 @@
     {
       "file": "t-note-list.angular.c0.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c0",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 28,
       "hints": [
         "idle:1",
@@ -866,15 +1011,19 @@
     {
       "file": "t-note-list.angular.c0.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c0",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 0,
+      "submissions_beyond_the_cap": 0,
       "invocations": 19,
       "hints": [
         "idle:1"
@@ -887,15 +1036,19 @@
     {
       "file": "t-note-list.angular.c2.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 29,
       "hints": [
         "idle:1",
@@ -909,15 +1062,19 @@
     {
       "file": "t-note-list.angular.c2.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 24,
       "hints": [
         "idle:1",
@@ -931,15 +1088,19 @@
     {
       "file": "t-note-list.angular.c2.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 5,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1",
@@ -954,15 +1115,19 @@
     {
       "file": "t-note-list.react.c0.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c0",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 5,
       "hints": [],
       "queries": 0,
@@ -973,15 +1138,19 @@
     {
       "file": "t-note-list.react.c0.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c0",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 9,
       "hints": [],
       "queries": 0,
@@ -992,15 +1161,19 @@
     {
       "file": "t-note-list.react.c0.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c0",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 34,
       "hints": [
         "idle:1",
@@ -1015,15 +1188,19 @@
     {
       "file": "t-note-list.react.c2.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 35,
       "hints": [
         "idle:1",
@@ -1037,15 +1214,19 @@
     {
       "file": "t-note-list.react.c2.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 24,
       "hints": [
         "idle:1",
@@ -1059,15 +1240,19 @@
     {
       "file": "t-note-list.react.c2.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 32,
       "hints": [
         "idle:1",
@@ -1082,15 +1267,19 @@
     {
       "file": "t-note-list.solid.c0.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c0",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 33,
       "hints": [
         "idle:1",
@@ -1105,15 +1294,19 @@
     {
       "file": "t-note-list.solid.c0.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c0",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 35,
       "hints": [
         "idle:1",
@@ -1128,15 +1321,19 @@
     {
       "file": "t-note-list.solid.c0.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c0",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 10,
       "hints": [],
       "queries": 0,
@@ -1147,15 +1344,19 @@
     {
       "file": "t-note-list.solid.c2.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1",
@@ -1170,15 +1371,19 @@
     {
       "file": "t-note-list.solid.c2.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 5,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1",
@@ -1193,15 +1398,19 @@
     {
       "file": "t-note-list.solid.c2.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1",
@@ -1216,15 +1425,19 @@
     {
       "file": "t-note-list.svelte.c0.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c0",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -1235,15 +1448,19 @@
     {
       "file": "t-note-list.svelte.c0.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c0",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -1254,15 +1471,19 @@
     {
       "file": "t-note-list.svelte.c0.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c0",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 5,
       "hints": [],
       "queries": 0,
@@ -1273,15 +1494,19 @@
     {
       "file": "t-note-list.svelte.c2.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 5,
       "hints": [],
       "queries": 0,
@@ -1292,15 +1517,19 @@
     {
       "file": "t-note-list.svelte.c2.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -1311,15 +1540,19 @@
     {
       "file": "t-note-list.svelte.c2.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 9,
       "hints": [],
       "queries": 0,
@@ -1330,15 +1563,19 @@
     {
       "file": "t-note-list.vue.c0.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c0",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 30,
       "hints": [
         "stall:1",
@@ -1352,15 +1589,19 @@
     {
       "file": "t-note-list.vue.c0.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c0",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 26,
       "hints": [
         "idle:1",
@@ -1374,15 +1615,19 @@
     {
       "file": "t-note-list.vue.c0.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c0",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 23,
       "hints": [
         "idle:1",
@@ -1396,15 +1641,19 @@
     {
       "file": "t-note-list.vue.c2.s1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -1415,15 +1664,19 @@
     {
       "file": "t-note-list.vue.c2.s2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1",
@@ -1438,15 +1691,19 @@
     {
       "file": "t-note-list.vue.c2.s3.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 9,
       "hints": [],
       "queries": 1,
@@ -1457,55 +1714,67 @@
     {
       "file": "t-retry-after-failure.angular.c2.s1.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "angular",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 5,
+      "submissions_beyond_the_cap": 4,
       "invocations": 40,
       "hints": [
         "stall:1"
       ],
       "queries": 24,
       "opens": 0,
-      "final_core": "2/3",
+      "final_core": "1/3",
       "final_build_ok": true
     },
     {
       "file": "t-retry-after-failure.angular.c2.s2.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "angular",
       "condition": "c2",
       "trial": 2,
-      "status": "green",
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 1,
       "invocations": 8,
       "hints": [],
       "queries": 0,
       "opens": 0,
-      "final_core": "3/3",
+      "final_core": "2/3",
       "final_build_ok": true
     },
     {
       "file": "t-retry-after-failure.angular.c2.s3.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "angular",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 1,
@@ -1516,36 +1785,44 @@
     {
       "file": "t-retry-after-failure.react.c2.s1.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
-      "status": "green",
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 3,
       "invocations": 18,
       "hints": [
         "stall:1"
       ],
       "queries": 7,
       "opens": 1,
-      "final_core": "3/3",
+      "final_core": "2/3",
       "final_build_ok": true
     },
     {
       "file": "t-retry-after-failure.react.c2.s2.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 1,
@@ -1556,76 +1833,215 @@
     {
       "file": "t-retry-after-failure.react.c2.s3.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "react",
       "condition": "c2",
       "trial": 3,
-      "status": "green",
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 2,
       "invocations": 8,
       "hints": [],
       "queries": 1,
       "opens": 0,
-      "final_core": "3/3",
+      "final_core": "1/3",
       "final_build_ok": true
     },
     {
       "file": "t-retry-after-failure.solid.c2.s1.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "solid",
       "condition": "c2",
       "trial": 1,
-      "status": "green",
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 3,
       "invocations": 33,
       "hints": [
         "stall:1"
       ],
       "queries": 17,
       "opens": 0,
-      "final_core": "3/3",
+      "final_core": "2/3",
       "final_build_ok": true
     },
     {
       "file": "t-retry-after-failure.solid.c2.s2.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "solid",
       "condition": "c2",
       "trial": 2,
-      "status": "green",
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 3,
       "invocations": 30,
       "hints": [
         "stall:1"
       ],
       "queries": 16,
       "opens": 0,
-      "final_core": "3/3",
+      "final_core": "2/3",
       "final_build_ok": true
     },
     {
       "file": "t-retry-after-failure.solid.c2.s3.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "solid",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 5,
+      "submissions_beyond_the_cap": 4,
+      "invocations": 40,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 17,
+      "opens": 0,
+      "final_core": "1/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.svelte.c2.s1.json",
+      "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
+      "framework": "svelte",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 4,
+      "submissions_beyond_the_cap": 3,
+      "invocations": 13,
+      "hints": [],
+      "queries": 1,
+      "opens": 0,
+      "final_core": "1/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.svelte.c2.s2.json",
+      "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
+      "framework": "svelte",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 5,
+      "invocations": 33,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 13,
+      "opens": 3,
+      "final_core": "2/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.svelte.c2.s3.json",
+      "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
+      "framework": "svelte",
+      "condition": "c2",
+      "trial": 3,
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 5,
+      "submissions_beyond_the_cap": 4,
+      "invocations": 32,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 18,
+      "opens": 0,
+      "final_core": "1/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.vue.c2.s1.json",
+      "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
+      "framework": "vue",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 2,
+      "invocations": 40,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 25,
+      "opens": 0,
+      "final_core": "2/3",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-retry-after-failure.vue.c2.s2.json",
+      "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
+      "framework": "vue",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 5,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -1636,139 +2052,44 @@
       "final_build_ok": true
     },
     {
-      "file": "t-retry-after-failure.svelte.c2.s1.json",
-      "task": "t-retry-after-failure",
-      "framework": "svelte",
-      "condition": "c2",
-      "trial": 1,
-      "status": "green",
-      "gates": {
-        "boot": true,
-        "core": true
-      },
-      "submissions": 4,
-      "invocations": 13,
-      "hints": [],
-      "queries": 1,
-      "opens": 0,
-      "final_core": "3/3",
-      "final_build_ok": true
-    },
-    {
-      "file": "t-retry-after-failure.svelte.c2.s2.json",
-      "task": "t-retry-after-failure",
-      "framework": "svelte",
-      "condition": "c2",
-      "trial": 2,
-      "status": "not_green",
-      "gates": {
-        "boot": true,
-        "core": true
-      },
-      "submissions": 6,
-      "invocations": 33,
-      "hints": [
-        "stall:1"
-      ],
-      "queries": 13,
-      "opens": 3,
-      "final_core": "1/3",
-      "final_build_ok": true
-    },
-    {
-      "file": "t-retry-after-failure.svelte.c2.s3.json",
-      "task": "t-retry-after-failure",
-      "framework": "svelte",
-      "condition": "c2",
-      "trial": 3,
-      "status": "green",
-      "gates": {
-        "boot": true,
-        "core": true
-      },
-      "submissions": 5,
-      "invocations": 32,
-      "hints": [
-        "stall:1"
-      ],
-      "queries": 18,
-      "opens": 0,
-      "final_core": "3/3",
-      "final_build_ok": true
-    },
-    {
-      "file": "t-retry-after-failure.vue.c2.s1.json",
-      "task": "t-retry-after-failure",
-      "framework": "vue",
-      "condition": "c2",
-      "trial": 1,
-      "status": "not_green",
-      "gates": {
-        "boot": true,
-        "core": true
-      },
-      "submissions": 3,
-      "invocations": 40,
-      "hints": [
-        "stall:1"
-      ],
-      "queries": 25,
-      "opens": 0,
-      "final_core": "0/3",
-      "final_build_ok": true
-    },
-    {
-      "file": "t-retry-after-failure.vue.c2.s2.json",
-      "task": "t-retry-after-failure",
-      "framework": "vue",
-      "condition": "c2",
-      "trial": 2,
-      "status": "not_green",
-      "gates": {
-        "boot": true,
-        "core": true
-      },
-      "submissions": 6,
-      "invocations": 40,
-      "hints": [
-        "stall:1"
-      ],
-      "queries": 17,
-      "opens": 0,
-      "final_core": "1/3",
-      "final_build_ok": true
-    },
-    {
       "file": "t-retry-after-failure.vue.c2.s3.json",
       "task": "t-retry-after-failure",
+      "task_type": "Comprehension",
       "framework": "vue",
       "condition": "c2",
       "trial": 3,
-      "status": "green",
+      "status": "not_green",
+      "status_recorded": "green",
+      "read_at_index_1": true,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 2,
       "invocations": 10,
       "hints": [],
       "queries": 1,
       "opens": 0,
-      "final_core": "3/3",
+      "final_core": "2/3",
       "final_build_ok": true
     },
     {
       "file": "t-take-back.angular.c2.s1.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "angular",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -1779,15 +2100,19 @@
     {
       "file": "t-take-back.angular.c2.s2.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "angular",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -1798,15 +2123,19 @@
     {
       "file": "t-take-back.angular.c2.s3.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "angular",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -1817,15 +2146,19 @@
     {
       "file": "t-take-back.react.c2.s1.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 37,
       "hints": [
         "stall:1"
@@ -1838,15 +2171,19 @@
     {
       "file": "t-take-back.react.c2.s2.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -1857,15 +2194,19 @@
     {
       "file": "t-take-back.react.c2.s3.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -1878,15 +2219,19 @@
     {
       "file": "t-take-back.solid.c2.s1.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "solid",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -1899,15 +2244,19 @@
     {
       "file": "t-take-back.solid.c2.s2.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "solid",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 5,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -1920,15 +2269,19 @@
     {
       "file": "t-take-back.solid.c2.s3.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "solid",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -1939,15 +2292,19 @@
     {
       "file": "t-take-back.svelte.c2.s1.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "svelte",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -1958,15 +2315,19 @@
     {
       "file": "t-take-back.svelte.c2.s2.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "svelte",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -1977,15 +2338,19 @@
     {
       "file": "t-take-back.svelte.c2.s3.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "svelte",
       "condition": "c2",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -1996,15 +2361,19 @@
     {
       "file": "t-take-back.vue.c2.s1.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "vue",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 37,
       "hints": [
         "stall:1"
@@ -2017,15 +2386,19 @@
     {
       "file": "t-take-back.vue.c2.s2.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "vue",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2038,15 +2411,19 @@
     {
       "file": "t-take-back.vue.c2.s3.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "vue",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -2059,15 +2436,19 @@
     {
       "file": "t-tally-board.angular.c0.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c0",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2080,15 +2461,19 @@
     {
       "file": "t-tally-board.angular.c0.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c0",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 0,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -2099,15 +2484,19 @@
     {
       "file": "t-tally-board.angular.c0.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c0",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2120,15 +2509,19 @@
     {
       "file": "t-tally-board.angular.c2.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 35,
       "hints": [
         "idle:1"
@@ -2141,15 +2534,19 @@
     {
       "file": "t-tally-board.angular.c2.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 21,
       "hints": [
         "idle:1"
@@ -2162,15 +2559,19 @@
     {
       "file": "t-tally-board.angular.c2.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "angular",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -2183,15 +2584,19 @@
     {
       "file": "t-tally-board.react.c0.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c0",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -2204,15 +2609,19 @@
     {
       "file": "t-tally-board.react.c0.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c0",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -2225,15 +2634,19 @@
     {
       "file": "t-tally-board.react.c0.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c0",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2246,15 +2659,19 @@
     {
       "file": "t-tally-board.react.c2.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2267,15 +2684,19 @@
     {
       "file": "t-tally-board.react.c2.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2288,15 +2709,19 @@
     {
       "file": "t-tally-board.react.c2.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 3,
       "status": "aborted",
+      "status_recorded": "aborted",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 0,
+      "submissions_beyond_the_cap": 0,
       "invocations": 28,
       "hints": [
         "idle:1"
@@ -2309,15 +2734,19 @@
     {
       "file": "t-tally-board.solid.c0.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c0",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -2328,15 +2757,19 @@
     {
       "file": "t-tally-board.solid.c0.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c0",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2349,15 +2782,19 @@
     {
       "file": "t-tally-board.solid.c0.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c0",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2370,15 +2807,19 @@
     {
       "file": "t-tally-board.solid.c2.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 0,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2391,15 +2832,19 @@
     {
       "file": "t-tally-board.solid.c2.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2412,15 +2857,19 @@
     {
       "file": "t-tally-board.solid.c2.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "solid",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2433,15 +2882,19 @@
     {
       "file": "t-tally-board.svelte.c0.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c0",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 19,
       "hints": [],
       "queries": 0,
@@ -2452,15 +2905,19 @@
     {
       "file": "t-tally-board.svelte.c0.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c0",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 0,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2473,15 +2930,19 @@
     {
       "file": "t-tally-board.svelte.c0.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c0",
       "trial": 3,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 19,
       "hints": [],
       "queries": 0,
@@ -2492,15 +2953,19 @@
     {
       "file": "t-tally-board.svelte.c2.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2513,15 +2978,19 @@
     {
       "file": "t-tally-board.svelte.c2.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -2534,15 +3003,19 @@
     {
       "file": "t-tally-board.svelte.c2.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "svelte",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -2555,15 +3028,19 @@
     {
       "file": "t-tally-board.vue.c0.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c0",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 28,
       "hints": [
         "idle:1"
@@ -2576,15 +3053,19 @@
     {
       "file": "t-tally-board.vue.c0.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c0",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 0,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2597,15 +3078,19 @@
     {
       "file": "t-tally-board.vue.c0.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c0",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 0,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2618,15 +3103,19 @@
     {
       "file": "t-tally-board.vue.c2.s1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -2639,15 +3128,19 @@
     {
       "file": "t-tally-board.vue.c2.s2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 35,
       "hints": [
         "idle:1"
@@ -2660,15 +3153,19 @@
     {
       "file": "t-tally-board.vue.c2.s3.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "vue",
       "condition": "c2",
       "trial": 3,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"

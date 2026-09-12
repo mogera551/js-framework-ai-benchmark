@@ -45,29 +45,62 @@ const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
 // means "nothing was looked at". Refuse instead.
 if (!files.length) { console.error(`no traces in ${dir}`); process.exit(2); }
 
+// THE TASK TYPE COMES FROM THE TASK CATALOGUE, NOT FROM A LIST TYPED HERE.
+// §0.3's reading below applies to one type, and a type is a property of the
+// task manifest — the field the harness itself reads. A list of task ids in
+// this file would be a literal describing data, which is the defect this
+// repository keeps finding; the catalogue moves and the list would not.
+const typeCache = new Map();
+const typeOf = (taskId) => {
+  if (!typeCache.has(taskId)) {
+    const p = join(ROOT, 'tasks', taskId, 'task.json');
+    typeCache.set(taskId, existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')).type ?? null) : null);
+  }
+  return typeCache.get(taskId);
+};
+
 const rows = [];
 for (const f of files) {
   const t = JSON.parse(readFileSync(join(dir, f), 'utf8'));
   const ev = (type) => t.events.filter((e) => e.type === type);
   const end = ev('run.end')[0] ?? {};
   const accepts = ev('exec.accept');
-  const last = accepts.at(-1);
+  const comprehension = typeOf(t.run.task.id) === 'Comprehension';
+  // §0.3's green row: green is "read at the HIGHEST submission index for every
+  // task type except Comprehension, where it is read at index 1", and the same
+  // row caps that type at one submission. The harness ran one ceiling for every
+  // type until §179, so traces written before it hold later submissions that
+  // §0.3 does not read — 46 of them across the pilots, and ten runs recorded
+  // green whose FIRST answer was not. A reader applies the rule the harness
+  // missed, exactly as §176 applied §2.3's ladder predicates to traces a
+  // harness without the domain boundary had produced.
+  const decisive = comprehension ? accepts[0] : accepts.at(-1);
+  const recorded = end.status;
+  const corrected = (comprehension && recorded !== 'aborted')
+    ? (decisive?.green === true ? 'green' : 'not_green')
+    : recorded;
   const row = {
     file: f,
     task: t.run.task.id,
+    task_type: typeOf(t.run.task.id),
     framework: t.run.framework.name,
     // §3's grid from the stamp itself: a push budget is C1, no budget with the
     // pull channel open is C2, and neither is C0.
     condition: t.run.condition.tau > 0 ? 'c1' : (t.run.condition.pull === 'none' ? 'c0' : 'c2'),
     trial: t.run.trial,
-    status: end.status,
+    status: corrected,
+    // NOT HIDDEN. What the harness wrote stays beside what §0.3 reads, and the
+    // two are listed by name wherever they differ.
+    status_recorded: recorded,
+    read_at_index_1: comprehension && corrected !== recorded,
     gates: end.gates,
     submissions: accepts.length,
+    submissions_beyond_the_cap: comprehension ? Math.max(0, accepts.length - 1) : 0,
     invocations: ev('agent.step').length + ev('gen.edit').length + ev('retrieval.query').length + ev('doc.open').length + accepts.length,
     hints: ev('hint.given').map((h) => `${h.kind}:${h.ladder_step}`),
     queries: ev('retrieval.query').length,
     opens: ev('doc.open').length,
-    final_core: last ? `${last.core.filter((c) => c.passed).length}/${last.core.length}` : null,
+    final_core: decisive ? `${decisive.core.filter((c) => c.passed).length}/${decisive.core.length}` : null,
     final_build_ok: ev('exec.build').at(-1)?.ok ?? null,
   };
   rows.push(row);
@@ -211,6 +244,21 @@ const out = {
   // and it is why the exclusion above is a reading of the data rather than a
   // deletion of it.
   statuses: rows.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] ?? 0) + 1 }), {}),
+  // §0.3's index-1 reading, and what applying it moved. A correction that
+  // changes a published rate has to be visible beside the rate, not folded
+  // into it: these are the runs §172 and §173 counted as completions and §0.3
+  // does not.
+  comprehension_read_at_index_1: {
+    _rule: "§0.3's green row reads a Comprehension run's green at submission index 1 and caps that type at one submission; the harness ran one ceiling for every type until §179.",
+    comprehension_runs: rows.filter((r) => r.task_type === 'Comprehension').length,
+    submissions_beyond_the_cap: rows.reduce((n, r) => n + r.submissions_beyond_the_cap, 0),
+    hints_in_a_type_that_forbids_them: rows
+      .filter((r) => r.task_type === 'Comprehension')
+      .reduce((n, r) => n + r.hints.length, 0),
+    readings_changed: rows.filter((r) => r.read_at_index_1).length,
+    changed: rows.filter((r) => r.read_at_index_1)
+      .map((r) => `${r.task}.${r.framework}.${r.condition}.t${r.trial} (${r.submissions} submissions, recorded ${r.status_recorded})`),
+  },
   // Keyed by framework too: two frameworks failing the same task in the same
   // condition would otherwise collapse into one entry and under-count.
   green_with_failed_build: green.filter((r) => r.final_build_ok === false).map((r) => `${r.task}.${r.framework}.${r.condition}.t${r.trial}`),
@@ -233,6 +281,13 @@ console.log(`runs ended by the n_sub ceiling: ${out.runs_ended_by_n_sub}`);
 console.log(`statuses: ${Object.entries(out.statuses).map(([s, n]) => `${s} ${n}`).join(', ')}`);
 for (const e of out.excluded_as_harness_failure) {
   console.log(`  OUT OF EVERY RATE — ${e.file} ended "${e.status}": the harness stopped this run, so it is not a datum about the subject (§168)`);
+}
+const c03 = out.comprehension_read_at_index_1;
+if (c03.comprehension_runs) {
+  console.log(`§0.3 index-1 reading over ${c03.comprehension_runs} Comprehension run(s): ${c03.readings_changed} reading(s) changed` +
+    `${c03.submissions_beyond_the_cap ? `, ${c03.submissions_beyond_the_cap} submission(s) past the one-submission cap` : ''}` +
+    `${c03.hints_in_a_type_that_forbids_them ? `, ${c03.hints_in_a_type_that_forbids_them} hint(s) in a type §0.3 forbids them in` : ''}`);
+  for (const x of c03.changed) console.log(`  recorded green, §0.3 reads not_green — ${x}`);
 }
 console.log(`green runs whose final build FAILED: ${out.green_with_failed_build.length} — ${out.green_with_failed_build.join(', ') || 'none'}`);
 console.log(`pull channel (C2): queries/run ${Object.values(out.pull_channel.queries).join('/')}, ${out.pull_channel.opens_total} doc.open total`);

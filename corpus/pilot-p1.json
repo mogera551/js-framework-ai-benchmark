@@ -51,6 +51,14 @@
     "not_green": 21,
     "green": 19
   },
+  "comprehension_read_at_index_1": {
+    "_rule": "§0.3's green row reads a Comprehension run's green at submission index 1 and caps that type at one submission; the harness ran one ceiling for every type until §179.",
+    "comprehension_runs": 0,
+    "submissions_beyond_the_cap": 0,
+    "hints_in_a_type_that_forbids_them": 0,
+    "readings_changed": 0,
+    "changed": []
+  },
   "green_with_failed_build": [],
   "pull_channel": {
     "queries": {
@@ -65,15 +73,19 @@
     {
       "file": "t-basket.c1.t1.json",
       "task": "t-basket",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 20,
       "hints": [
         "stall:1"
@@ -86,15 +98,19 @@
     {
       "file": "t-basket.c1.t2.json",
       "task": "t-basket",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -105,15 +121,19 @@
     {
       "file": "t-basket.pull.t1.json",
       "task": "t-basket",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -126,15 +146,19 @@
     {
       "file": "t-basket.pull.t2.json",
       "task": "t-basket",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -147,15 +171,19 @@
     {
       "file": "t-due-dates.c1.t1.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 27,
       "hints": [
         "stall:1"
@@ -168,15 +196,19 @@
     {
       "file": "t-due-dates.c1.t2.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 25,
       "hints": [
         "stall:1"
@@ -189,15 +221,19 @@
     {
       "file": "t-due-dates.pull.t1.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -210,15 +246,19 @@
     {
       "file": "t-due-dates.pull.t2.json",
       "task": "t-due-dates",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -231,15 +271,19 @@
     {
       "file": "t-feed-page.c1.t1.json",
       "task": "t-feed-page",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -250,15 +294,19 @@
     {
       "file": "t-feed-page.c1.t2.json",
       "task": "t-feed-page",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 12,
       "hints": [
         "idle:1"
@@ -271,15 +319,19 @@
     {
       "file": "t-feed-page.pull.t1.json",
       "task": "t-feed-page",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -290,15 +342,19 @@
     {
       "file": "t-feed-page.pull.t2.json",
       "task": "t-feed-page",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 9,
       "hints": [],
       "queries": 0,
@@ -309,15 +365,19 @@
     {
       "file": "t-fix-sync.c1.t1.json",
       "task": "t-fix-sync",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 11,
       "hints": [
         "idle:1"
@@ -330,15 +390,19 @@
     {
       "file": "t-fix-sync.c1.t2.json",
       "task": "t-fix-sync",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 13,
       "hints": [
         "idle:1"
@@ -351,15 +415,19 @@
     {
       "file": "t-fix-sync.pull.t1.json",
       "task": "t-fix-sync",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -370,15 +438,19 @@
     {
       "file": "t-fix-sync.pull.t2.json",
       "task": "t-fix-sync",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -389,15 +461,19 @@
     {
       "file": "t-note-list.c1.t1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 33,
       "hints": [
         "idle:1",
@@ -412,15 +488,19 @@
     {
       "file": "t-note-list.c1.t2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -431,15 +511,19 @@
     {
       "file": "t-note-list.pull.t1.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1",
@@ -454,15 +538,19 @@
     {
       "file": "t-note-list.pull.t2.json",
       "task": "t-note-list",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1",
@@ -477,15 +565,19 @@
     {
       "file": "t-repair-todo.c1.t1.json",
       "task": "t-repair-todo",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 10,
       "hints": [],
       "queries": 0,
@@ -496,15 +588,19 @@
     {
       "file": "t-repair-todo.c1.t2.json",
       "task": "t-repair-todo",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 14,
       "hints": [
         "idle:1"
@@ -517,15 +613,19 @@
     {
       "file": "t-repair-todo.pull.t1.json",
       "task": "t-repair-todo",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 8,
       "hints": [],
       "queries": 0,
@@ -536,15 +636,19 @@
     {
       "file": "t-repair-todo.pull.t2.json",
       "task": "t-repair-todo",
+      "task_type": "Repair",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 19,
       "hints": [
         "idle:1"
@@ -557,15 +661,19 @@
     {
       "file": "t-saved-notes.c1.t1.json",
       "task": "t-saved-notes",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 21,
       "hints": [
         "stall:1"
@@ -578,15 +686,19 @@
     {
       "file": "t-saved-notes.c1.t2.json",
       "task": "t-saved-notes",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 31,
       "hints": [
         "stall:1"
@@ -599,15 +711,19 @@
     {
       "file": "t-saved-notes.pull.t1.json",
       "task": "t-saved-notes",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 5,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -620,15 +736,19 @@
     {
       "file": "t-saved-notes.pull.t2.json",
       "task": "t-saved-notes",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -641,15 +761,19 @@
     {
       "file": "t-stock-list.c1.t1.json",
       "task": "t-stock-list",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 7,
       "hints": [],
       "queries": 0,
@@ -660,15 +784,19 @@
     {
       "file": "t-stock-list.c1.t2.json",
       "task": "t-stock-list",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 27,
       "hints": [
         "stall:1"
@@ -681,15 +809,19 @@
     {
       "file": "t-stock-list.pull.t1.json",
       "task": "t-stock-list",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -700,15 +832,19 @@
     {
       "file": "t-stock-list.pull.t2.json",
       "task": "t-stock-list",
+      "task_type": "Migration",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -719,15 +855,19 @@
     {
       "file": "t-take-back.c1.t1.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 6,
       "hints": [],
       "queries": 0,
@@ -738,15 +878,19 @@
     {
       "file": "t-take-back.c1.t2.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 20,
       "hints": [
         "stall:1"
@@ -759,15 +903,19 @@
     {
       "file": "t-take-back.pull.t1.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 4,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "stall:1"
@@ -780,15 +928,19 @@
     {
       "file": "t-take-back.pull.t2.json",
       "task": "t-take-back",
+      "task_type": "Modification",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": true
       },
       "submissions": 3,
+      "submissions_beyond_the_cap": 0,
       "invocations": 13,
       "hints": [],
       "queries": 1,
@@ -799,15 +951,19 @@
     {
       "file": "t-tally-board.c1.t1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 39,
       "hints": [
         "idle:1"
@@ -820,15 +976,19 @@
     {
       "file": "t-tally-board.c1.t2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c1",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": false,
         "core": true
       },
       "submissions": 6,
+      "submissions_beyond_the_cap": 0,
       "invocations": 23,
       "hints": [
         "stall:1"
@@ -841,15 +1001,19 @@
     {
       "file": "t-tally-board.pull.t1.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 1,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 2,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"
@@ -862,15 +1026,19 @@
     {
       "file": "t-tally-board.pull.t2.json",
       "task": "t-tally-board",
+      "task_type": "Generation",
       "framework": "react",
       "condition": "c2",
       "trial": 2,
       "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
       "gates": {
         "boot": true,
         "core": false
       },
       "submissions": 1,
+      "submissions_beyond_the_cap": 0,
       "invocations": 40,
       "hints": [
         "idle:1"

@@ -48861,3 +48861,95 @@ token ceiling は、登録値 2,000,000 が候補のいずれをも上回る **�
 
 
 ---
+
+## §179 §0.3 の二つの規則が実装されていなかった —— 穴 #7 は穴ではなく、公表済みの数が動いた
+
+0.7 の変更案を書き始める前に、穴 #7（「語彙 5・n_sub 6 で Comprehension の分類を総当たりできる」）の根拠を確かめた。**仕様が先に書いていた。**
+
+### 1. §0.3 の一文
+
+> a Comprehension run is capped at **one** submission — the cap is defined on this row and nowhere else, §2.3 and §6.4's n_sub row citing it — **and the hint ladder does not fire in it** (§2.3), so no later submission and no injected hint can sit behind a verdict already decided.
+
+一提出の上限も、ladder の沈黙も、**§0.3 の green 行が所有している**。§2.3 も §6.4 の n_sub 行も、それを**引用しているだけ**である。つまり n_sub はこの型に届かない。
+
+**harness はどちらも実装していなかった。** 提出上限の判定は `if (submissions >= rule.n_sub)` の一本きりで型の分岐が無く、`isComprehension` は `inject()` にも二つの trigger 地点にも一度も現れない。P2 が観測した「5 回提出して 5 つの label を順に試す」は、**仕様が許した振る舞いではなく、器械が上限を課さなかったから起きた**。
+
+これで「決めようとしたことを仕様が先に書いていた」は**十七度目**である。
+
+### 2. どこまで届いていたか
+
+全 pilot の Comprehension run **38 本**を数えた。
+
+| | §0.3 が許す | 実際 |
+|---|---|---|
+| 受理された提出 | 38（各 1 回） | **84** |
+| 上限超過 | 0 | **46** |
+| 複数提出した run | 0 | **15**（最大 6 回） |
+| hint を受けた run | 0 | **9** |
+
+15 本は**すべて `t-retry-after-failure`** だった —— 語彙の大きい方の課題である。`t-clear-while-filtered` は一度も二度目を必要としていない。
+
+### 3. 読み直すと、公表済みの数が動く
+
+§0.3 は green を「Comprehension では**提出 index 1 で**読む」と定める。trace は回し直さない（§168 の先例）—— **読み手が規則を適用できる**からで、§176 が ladder の定義域を旧 trace に後から正しく当てたのと同じ形である。
+
+**記録上 green の 33 本のうち 10 本は、§0.3 が読めば green ではない**（p2 が 2 本、p3 が 8 本）。動いた数：
+
+```
+p2   完了 8/8 → 6/8
+p3   完了 60 → 52
+
+枠組み別（p3）      §173 の公表   §0.3 適用後
+  svelte              .667          .583  (14/24)
+  angular             .542          .500  (12/24)
+  vue                 .500          .458  (11/24)
+  react               .478          .391  ( 9/23)
+  solid               .333          .250  ( 6/24)
+  平均                .500          .436      sd .120 → .125
+
+cell
+  t-clear-while-filtered c2   3/3 3/3 3/3 3/3 3/3  →  変わらず（退化のまま）
+  t-retry-after-failure  c2   2/3 3/3 2/3 2/3 1/3  →  1/3 1/3 0/3 0/3 0/3   spread .667 → .333
+```
+
+**順位は動かない**（svelte > angular > vue > react > solid）。§172 の主所見「react は panel の平均ではない」も、§173 の「退化した二つの cell は 3 seed で持ちこたえた」も立っている —— `t-clear-while-filtered c2` は 15/15 のままである。
+
+**動いたのは水準と、枠組み差を担うと読んだ cell の中身である。** §173 は `t-retry-after-failure c2` を「spread 0.667 で枠組み差を担う 4 cell の一つ」と書いた。正しく読めば spread は 0.333 で、五枠組み中三つが 0/3 である。
+
+### 4. 直したものと、旧 code で落ちる対照
+
+- **ladder の抑止を `inject()` に置いた** —— 二つの trigger 地点ではなく、あらゆる検出が通る**一箇所**に。後から trigger を足しても迂回できない。
+- **提出上限を型で分けた** —— `isComprehension ? 1 : rule.n_sub`。§0.3 が所有する上限なので、n_sub の値とは無関係である。
+- **`measure-pilot` が §0.3 の index-1 読みを適用する。** 記録された status は `status_recorded` として残し、読みが変わった run を**一件ずつ名指しで**印字する（§174 の「外すが隠さない」と同じ規律）。課題種別は**課題台帳 `tasks/<id>/task.json` の `type` から読む** —— ここに課題 id を直書きすれば、この監査が何度も直してきた「データを説明する literal」を自分で作ることになる。
+
+**対照は旧 code で落ちる形にした。**
+
+- `stub-answer-twice`（新設）：誤答→鍵の答えの順に二度提出する。**旧 code は 2 回受理して green**、新 code は 1 回で not_green。
+- Comprehension 課題で idle させ、**hint が 0 であること**と同時に「**旧 code なら発火していたはずの長さ idle した**」ことも主張する。後者が無ければ、run が短すぎて trigger に届かなかっただけでも通ってしまう。
+- `measure-pilot` の対照は**対**である：同一の event 列（1 回目が緑でなく 2 回目が緑）を、**Comprehension 課題では not_green、Generation 課題では green** と読むこと。片方だけでは、規則を全型に当てる器械も、どの型にも当てない器械も通ってしまう。
+
+test-harness **45 → 51/0**、test-measure-pilot **23 → 29/0**。
+
+### 5. 穴 #7 を撤回した
+
+台帳の前書き自身が「器械の欠陥は台帳に載せず、見つけた場所で直して監査に記録する」と定めている。#7 はまさにそれだった。**番号は再利用せず撤回として残す** —— §170 からの参照が解決しなくなるからである。残る生きた穴は **10 件**。
+
+### 6. 私の手順上の失敗、二つ
+
+- **対照を、別の file の helper で書いた。** `test-measure-pilot` は `fixture(dir)` と `writeTrace(dir, name, o)` を持つのに、`test-measure-knobs` の `reset()` と `DIR` で書いて `ReferenceError` を出した。**helper を確認せずに書いた。**
+- **そしてより悪く、`&&` の鎖の途中に `| tail` を挟んだ。** パイプラインの終了コードは最後の命令のものになるので、**対照の失敗が飲み込まれ、読み出しの再生成が走った** —— 順序を守るために組んだ防護を、自分で無効化したことになる。生成物は破棄せず、対照を直してから**同じ鎖をパイプ無しで回し直して**検証した。§177 で「suite より先に `node --check`」を学んだのと同じ場所で、**防護の書き方**を落としていた。
+
+### 7. 数
+
+- Comprehension run 38 本、上限超過 **46 提出**、禁じられた hint **9 件**、読みが変わった run **10 本**。
+- `corpus/pilot-p1.json`／`p2`／`p3`／`p4` を §0.3 適用で再生成。
+- test-harness **51/0**、test-measure-pilot **29/0**、test-measure-knobs 16/0、test-measure-run-limit 24/0、test-validator 17/0、test-tasks 95/0、check-tasks 緑、check-freeze は held 27 / partial 2 / absent 6 で不変。
+- 穴の台帳 **11 → 生きた 10 件**（#7 撤回）。
+- **API 実行なし。** 台帳 $18.51／$25 据置。
+
+### 8. この節が残す一文
+
+> **穴の台帳に「仕様が書いていないこと」を一件登録していた。実際には仕様が書いていて、書いていなかったのは私の器械だった。台帳を作った理由と、台帳を汚した理由は同じである —— 実装が仕様に届いているかを、誰も検査にしていなかった。**
+
+
+---

@@ -291,6 +291,14 @@ const DRIVERS = {
     }
     yield { tool: 'answer', answer: view.answerKey, _read: seen };
   },
+  // Answers twice — wrong first, then the key's. §0.3 caps this type at ONE
+  // submission, so the second must never be accepted and the verdict must
+  // stand on the first. A harness without the cap accepts both and reports
+  // green, which is the state pilot P2's enumeration ran in.
+  'stub-answer-twice': function* (view) {
+    yield { tool: 'answer', answer: { ...view.answerKey, symbols: [...view.answerKey.symbols].slice(1) } };
+    yield { tool: 'answer', answer: view.answerKey };
+  },
   // Submits an answer wrong in exactly one part: the negative control that
   // says the three assertions are independently failable on a REAL submission
   // and not only in the task's own test file.
@@ -649,6 +657,15 @@ async function main() {
   const hints = [];
   let ladderStep = 0;
   function inject(kind) {
+    // NOTHING FIRES IN A COMPREHENSION RUN, UNDER ANY CONDITION (§0.3, §2.3).
+    // §0.3's green row decides that type at submission index 1 and caps it
+    // there, "and the hint ladder does not fire in it ... so no later
+    // submission and no injected hint can sit behind a verdict already
+    // decided". The guard sits at the one choke point every detection passes
+    // through, so a trigger added later cannot route around it — the harness
+    // had no guard at all until §179, and `isComprehension` appeared nowhere
+    // near either trigger.
+    if (isComprehension) return null;
     if (ladderStep >= 3) return null; // exhausted (§2.3): further detections inject nothing
     const next = ladderStep + 1;
     if (next > 1 && !normWords) return null; // steps 2 and 3 state the norm, and this task has none
@@ -819,7 +836,21 @@ async function main() {
       // §175 took it off, for the same reason the ceiling came off) — it would
       // have pulled them out of the denominator they belong in. `ceiling`
       // ends the loop the way run_limit already does: no green, not aborted.
-      if (submissions >= rule.n_sub) { ceiling = `n_sub = ${rule.n_sub} submissions are spent`; break; }
+      // COMPREHENSION CARRIES ITS OWN CAP AND IT IS ONE (§0.3). That row is
+      // the cap's only definition site — §2.3 and §6.4's n_sub row cite it and
+      // do not own it — so n_sub does not reach this type at all. The harness
+      // ran one ceiling for every type until §179, which is how pilot P2 came
+      // to watch a model try five classification labels in sequence: §2.2
+      // returns one bit per submission, and six submissions against a
+      // five-label vocabulary close the enumeration. Under the cap the bit is
+      // returned once and there is nothing to enumerate with.
+      const subCap = isComprehension ? 1 : rule.n_sub;
+      if (submissions >= subCap) {
+        ceiling = isComprehension
+          ? 'a Comprehension run is capped at one submission (§0.3)'
+          : `n_sub = ${rule.n_sub} submissions are spent`;
+        break;
+      }
       submissions += 1;
       idleSince = invocations;
       const files = walkTree(proj);

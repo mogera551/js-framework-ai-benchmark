@@ -228,6 +228,49 @@ function layScoredRuns(dir) {
     'a one-framework read-out carried a frameworks or cells block');
 }
 
+// ---- §0.3 reads a Comprehension run's green at submission index 1 --------------------
+//
+// "Green ... read at the HIGHEST submission index for every task type except
+// Comprehension, where it is read at index 1", and that type is capped at one
+// submission on the same row. The harness ran one ceiling for every type until
+// §179, so the pilot traces hold Comprehension runs that answered wrong, tried
+// again and were recorded green — ten of them.
+//
+// THE CHECK IS A PAIR, BECAUSE ONE HALF CANNOT FAIL ALONE. The same event
+// sequence is read under a Comprehension task and under a Generation one: the
+// rule has to fire on the first and not on the second. A tool applying it to
+// everything, or to nothing, fails exactly one of the two.
+{
+  const d = fixture('c03-comprehension');
+  writeTrace(d, 'comp.json', { task: 't-clear-while-filtered', framework: 'react', condition: 'c2', trial: 1, status: 'green', submissions: 2, steps: 2 });
+  const m = measure(d, 'comp');
+  check(m.status === 0, 'the Comprehension fixture reads', `exit ${m.status}\n${m.stderr}`);
+  check(m.json.rows[0].status === 'not_green' && m.json.rows[0].status_recorded === 'green',
+    'a green reached on the second answer is not green at index 1, and what the harness wrote stays beside it',
+    `status ${m.json.rows[0].status}, recorded ${m.json.rows[0].status_recorded}`);
+  check(m.json.comprehension_read_at_index_1.readings_changed === 1
+    && m.json.comprehension_read_at_index_1.submissions_beyond_the_cap === 1,
+    'the read-out names the correction and counts the submissions past the cap',
+    JSON.stringify(m.json.comprehension_read_at_index_1));
+  check(m.json.completed_build_and_core === 0,
+    'and the corrected reading is what the completion rate counts',
+    `completed ${m.json.completed_build_and_core}`);
+}
+{
+  // The identical sequence on a Generation task: green is read at the highest
+  // index, so it stays green. Without this half, a tool that called every
+  // second submission not-green would pass the half above.
+  const d = fixture('c03-generation');
+  writeTrace(d, 'gen.json', { task: 't-note-list', framework: 'react', condition: 'c2', trial: 1, status: 'green', submissions: 2, steps: 2 });
+  const m = measure(d, 'gen');
+  check(m.json.rows[0].status === 'green' && m.json.rows[0].read_at_index_1 === false,
+    'the same sequence on a non-Comprehension task keeps the highest-index reading',
+    `status ${m.json.rows[0].status}, changed ${m.json.rows[0].read_at_index_1}`);
+  check(m.json.comprehension_read_at_index_1.comprehension_runs === 0,
+    'and the type is read from the task catalogue rather than from a list in the tool',
+    `${m.json.comprehension_read_at_index_1.comprehension_runs} run(s) were taken for Comprehension`);
+}
+
 // ---- a read-out that cannot be taken refuses, rather than publishing zeros -----------
 {
   const empty = fixture('pilot-empty');

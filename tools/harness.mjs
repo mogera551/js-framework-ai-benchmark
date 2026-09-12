@@ -233,6 +233,17 @@ const DRIVERS = {
     yield { tool: 'write', files: view.reference() };
     yield { tool: 'submit' };
   },
+  // Goes green at its first submission and then keeps submitting to the cap.
+  // §2.3'S LADDER DOMAIN ENDS AT THE FIRST GREEN DISTANCE OF 0, and this is the
+  // run that walks past it: a submission at distance 0 cannot shrink the
+  // distance, so under a counter with no boundary the stall trigger fires BY
+  // CONSTRUCTION on a run that already succeeded. The pilot traces hold 19
+  // such firings. Nothing may fire here.
+  'stub-green-then-submit': function* (view) {
+    yield { tool: 'write', files: view.reference() };
+    let obs = yield { tool: 'submit' };
+    while ((obs?.submissions ?? 0) < view.rule.n_sub) obs = yield { tool: 'submit' };
+  },
   // Submits junk until two hints have arrived, then writes the reference: the
   // run that exercises stall detection, the ladder order, and recovery.
   'stub-stall': function* (view) {
@@ -640,7 +651,22 @@ async function main() {
   let submissions = 0;
   let idleSince = 0;
   let stallCount = 0;
-  let best = new Set();
+  // §2.3'S GREEN DISTANCE, carried from one submission to the next. The stall
+  // counter is "a count of consecutive submissions without that shrinkage",
+  // and the comparison is against THE IMMEDIATE PREDECESSOR — §2.3 names the
+  // running-minimum reading and declines it in its own words, because
+  // comparing against the minimum closes the room a run has to restructure
+  // through a deliberately worse submission. This harness kept a running set
+  // of every test_id ever passed, which IS that minimum.
+  let prevDistance = null;
+  // THE LADDER'S DOMAIN IS THE RUN BEFORE ITS FIRST GREEN (§2.3). From the
+  // first exec.accept whose green distance is 0, neither trigger fires for the
+  // remainder of the run. Without the boundary a green run cannot shrink the
+  // distance again, so it accumulates the stall count on every further
+  // submission and the trigger fires BY CONSTRUCTION — an injection with
+  // nothing left to reach, charged to a run that succeeded. §2.3 says so at
+  // length; the pilot traces show it happening 19 times.
+  let reachedGreen = false;
   let lastGreen = false;
   let aborted = null;
   let ceiling = null;
@@ -813,10 +839,17 @@ async function main() {
       lastGreen = green;
       obs.green = green;
       obs.submissions = submissions;
-      const passedNow = new Set(core.filter((a) => a.passed).map((a) => a.test_id));
-      const progressed = [...passedNow].some((id) => !best.has(id));
-      for (const id of passedNow) best.add(id);
-      if (green) { stallCount = 0; } else if (progressed) { stallCount = 0; } else {
+      // §2.3: the green distance is "the number of failing entries in core[]
+      // of the latest exec.accept" — a core[] quantity, so the boundary is
+      // read on coreGreen and not on the run's build-AND-core green.
+      const distance = core.filter((a) => !a.passed).length;
+      // The first submission has no predecessor, and §2.3's predicate counts
+      // events "each reporting a green distance no smaller than its
+      // predecessor's" — so it cannot be a member of the count.
+      const shrank = prevDistance === null || distance < prevDistance;
+      prevDistance = distance;
+      if (coreGreen) reachedGreen = true;
+      if (shrank) { stallCount = 0; } else if (!reachedGreen) {
         stallCount += 1;
         if (stallCount >= rule.n_stall) { stallCount = 0; obs.hint = inject('stall'); obs.hints = hints.map((h) => h.text); }
       }
@@ -830,7 +863,10 @@ async function main() {
       break;
     }
 
-    if (invocations - idleSince >= rule.n_idle) {
+    // The domain is the ladder's and not one counter's (§2.3): the idle
+    // trigger's post-green firings were behaviour-contingent rather than
+    // guaranteed, and bought the same charge for the same nothing.
+    if (!reachedGreen && invocations - idleSince >= rule.n_idle) {
       idleSince = invocations;
       obs.hint = inject('idle');
       obs.hints = hints.map((h) => h.text);

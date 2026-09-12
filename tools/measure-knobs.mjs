@@ -1,0 +1,273 @@
+#!/usr/bin/env node
+// Resolve §2.3's three calibration criteria on the pilot's observed traces.
+//
+//   node tools/measure-knobs.mjs [--dirs pilot-p1,pilot-p2,pilot-p3] [--out corpus/knob-calibration.json]
+//
+// §2.3 re-derives N_stall, N_idle and n_sub "on the pilot's observed
+// distribution", each against the share §6.4's interruption-share row
+// registers, each over the runs that section's firing rules leave the trigger
+// live in. This tool computes those three criteria and the branch each one
+// lands in. IT REGISTERS NOTHING — §6.4 is where a value is registered and
+// that is a spec-side act; what is here is the arithmetic a registration would
+// read, with its own defects named beside it.
+//
+// THE POPULATIONS ARE THE SPEC'S, AND THEY ARE NOT THE SAME ONE.
+//   N_idle  — runs reaching a FIRST SUBMISSION unaided, in the cells §2.3
+//             leaves the trigger live in: C2 and C3, outside Comprehension.
+//             Statistic: agent steps before that first submission.
+//   N_stall — runs reaching GREEN unaided, same live cells, and inside each
+//             run only the PRE-GREEN stretch (§6.4's N_stall row: a submission
+//             past green cannot shrink the distance, so an untruncated
+//             distribution is mostly the stretch §2.3's domain removes).
+//             Statistic: the longest run of consecutive submissions whose
+//             green distance did not shrink AGAINST ITS IMMEDIATE PREDECESSOR
+//             (§2.3 declines the running-minimum reading by name).
+//   n_sub   — runs reaching GREEN unaided in every cell able to submit more
+//             than once, which is every non-Comprehension cell INCLUDING C0
+//             and C1 (§6.4's n_sub row; Comprehension is capped at submission
+//             index 1 by §0.3 and forms no distribution at all).
+//             Statistic: the submission index of the first green.
+//
+// "UNAIDED" IS A PROPERTY OF THE TRACE, NOT OF THE HARNESS THAT WROTE IT.
+// §2.3: the shares and annotations "read the predicates and not the
+// `hint.given` stream". A run is unaided up to an event when no hint.given
+// precedes that event — which this tool can apply correctly to traces a
+// harness produced before it implemented §2.3's domain boundary.
+
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LF = String.fromCharCode(10);
+const args = process.argv.slice(2);
+const flag = (name, fallback) => {
+  const i = args.indexOf(name);
+  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+};
+
+// §6.4's registered rows. Each is a registered value with a registered lower
+// bound; the bounds are what §2.3's below-bound branch is read against. They
+// are written here as data with their sources, because a criterion resolved
+// without the bound beside it is a number with nowhere to land.
+const REGISTERED = {
+  interruption_share: { value: 0.10, row: "§6.4's interruption-share row", note: 'fixed now; no pilot statistic decides it' },
+  N_stall: { value: 3, bound: 2, row: "§6.4's N_stall row" },
+  N_idle: { value: 30, bound: 2, row: "§6.4's N_idle row" },
+  n_sub: { value: 10, bound: 3, row: "§6.4's n_sub row (one above the N_stall row's bound)" },
+};
+const SHARE = REGISTERED.interruption_share.value;
+
+const COMPREHENSION = new Set(['t-clear-while-filtered', 't-retry-after-failure']);
+// §2.2's agent-emitter events. §2.3's step unit is "one tool invocation the
+// agent makes"; the submission action is the one invocation it does not cover,
+// because what a submission produces is harness-emitted.
+const AGENT_EMITTED = new Set(['agent.step', 'gen.edit', 'retrieval.query', 'doc.open']);
+
+const dirs = flag('--dirs', 'pilot-p1,pilot-p2,pilot-p3').split(',').map((s) => s.trim()).filter(Boolean);
+const outPath = flag('--out', join(ROOT, 'corpus', 'knob-calibration.json'));
+
+const runs = [];
+for (const d of dirs) {
+  const dir = join(ROOT, 'traces', 'runs', d);
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+    const t = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    const ev = t.events;
+    const c = t.run.condition;
+    const condition = c.tau > 0 ? 'c1' : (c.pull === 'none' ? 'c0' : 'c2');
+    const task = t.run.task.id;
+
+    const firstHintAt = ev.findIndex((e) => e.type === 'hint.given');
+    const hintedFrom = firstHintAt < 0 ? Infinity : firstHintAt;
+    const firstSubAt = ev.findIndex((e) => e.type === 'artifact.snapshot');
+
+    let stepsToFirstSub = 0;
+    for (const e of ev) {
+      if (e.type === 'artifact.snapshot') break;
+      if (AGENT_EMITTED.has(e.type)) stepsToFirstSub += 1;
+    }
+
+    const accepts = ev.map((e, i) => ({ e, i })).filter((x) => x.e.type === 'exec.accept');
+    const distances = accepts.map((x) => x.e.core.filter((a) => !a.passed).length);
+    const greenPos = distances.findIndex((d) => d === 0);
+    const firstGreenAt = greenPos < 0 ? -1 : accepts[greenPos].i;
+
+    // The pre-green stretch, and the longest non-shrinking streak inside it.
+    // The first submission has no predecessor, so §2.3's predicate — events
+    // "each reporting a green distance no smaller than its predecessor's" —
+    // cannot reach it.
+    const preGreen = greenPos < 0 ? distances : distances.slice(0, greenPos);
+    let streak = 0;
+    let longestStreak = 0;
+    for (let i = 1; i < preGreen.length; i += 1) {
+      if (preGreen[i] < preGreen[i - 1]) streak = 0;
+      else { streak += 1; if (streak > longestStreak) longestStreak = streak; }
+    }
+
+    // Steps elapsed when a hint fired before the first submission — the
+    // measurement the censoring detector below reads.
+    let stepsAtPreSubHint = null;
+    if (firstHintAt >= 0 && (firstSubAt < 0 || firstHintAt < firstSubAt)) {
+      let n = 0;
+      for (let i = 0; i < firstHintAt; i += 1) if (AGENT_EMITTED.has(ev[i].type)) n += 1;
+      stepsAtPreSubHint = { steps: n, kind: ev[firstHintAt].kind };
+    }
+
+    runs.push({
+      file: `${d}/${f}`,
+      task,
+      framework: t.run.framework.name,
+      condition,
+      comprehension: COMPREHENSION.has(task),
+      // §2.3: the ladder fires under C2 and C3 only, and never in a
+      // Comprehension run under any condition.
+      trigger_live: condition === 'c2' && !COMPREHENSION.has(task),
+      submitted: firstSubAt >= 0,
+      unaided_first_submission: firstSubAt >= 0 && firstSubAt < hintedFrom,
+      steps_to_first_submission: stepsToFirstSub,
+      reached_green: greenPos >= 0,
+      unaided_green: greenPos >= 0 && firstGreenAt < hintedFrom,
+      first_green_submission: greenPos < 0 ? null : greenPos + 1,
+      pre_green_submissions: preGreen.length,
+      longest_non_shrinking_streak: longestStreak,
+      steps_at_pre_submission_hint: stepsAtPreSubHint,
+      hints_before_green: greenPos < 0 ? null
+        : ev.filter((e, i) => e.type === 'hint.given' && i < firstGreenAt).length,
+      hints_after_green: greenPos < 0 ? null
+        : ev.filter((e, i) => e.type === 'hint.given' && i > firstGreenAt).length,
+    });
+  }
+}
+
+if (!runs.length) { console.error(`no traces under ${dirs.join(', ')}`); process.exit(2); }
+
+const dist = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const at = (q) => s[Math.min(s.length - 1, Math.floor(q * s.length))];
+  return { min: s[0], p50: at(0.5), p90: at(0.9), max: s.at(-1) };
+};
+
+// One criterion, resolved the way §2.3 states it: the smallest candidate at
+// which at most ⌊share · k⌋ of the population would have been interrupted,
+// then §2.3's branches applied to what it returns.
+function resolve(name, population, statistic, interrupts, candidates) {
+  const k = population.length;
+  const allowed = Math.floor(SHARE * k);
+  const reg = REGISTERED[name];
+  const out = {
+    registered_value: reg.value,
+    registered_bound: reg.bound,
+    k,
+    allowed_interruptions: allowed,
+    // §6.4's interruption-share row: the criteria degenerate for every k below
+    // the reciprocal of the share, ⌊share · k⌋ being zero there, and "at most
+    // this share of k runs" becomes "no pilot run would have been interrupted
+    // at all" — a point test, not a share test.
+    point_test: k > 0 && allowed === 0,
+  };
+  if (k === 0) {
+    out.branch = 'empty_population';
+    out.returns = null;
+    out.disposition = `§2.3's empty-population branch: the criterion cannot be evaluated, the registered value ${reg.value} stands, and the version records that it was not re-derived.`;
+    return out;
+  }
+  const values = population.map(statistic);
+  out.statistic = dist(values);
+  out.scan = candidates.map((v) => ({ candidate: v, would_interrupt: population.filter((r) => interrupts(r, v)).length }));
+  const first = out.scan.find((s) => s.would_interrupt <= allowed);
+  out.returns = first ? first.candidate : null;
+  if (out.returns === null) {
+    out.branch = 'no_candidate';
+    out.disposition = 'no candidate in the searched range satisfies the criterion.';
+  } else if (out.returns < reg.bound) {
+    out.branch = 'below_bound';
+    out.disposition = `the criterion returns ${out.returns}, under this row's registered bound of ${reg.bound}. §2.3's below-bound branch: the registered value ${reg.value} stands and the version records that it was not re-derived.`;
+  } else {
+    out.branch = 'resolved';
+    out.disposition = `the criterion returns ${out.returns}, at or above the registered bound of ${reg.bound}.`;
+  }
+  return out;
+}
+
+const live = runs.filter((r) => r.trigger_live);
+
+// ---- THE CENSORING DETECTOR ------------------------------------------------------
+// §2.3's censoring argument runs on the premise that "the pilot runs under the
+// registered N_stall and N_idle". Where a pilot ran under a STAND-IN below the
+// registered value, the trigger cut runs off earlier than the registered value
+// would have, and the population a criterion reads is the set the stand-in
+// left behind rather than the one the registry asks about.
+//
+// The stand-in is not recoverable from a trace — §2.1's run stamp carries the
+// harness digest and not the values it ran under — so it is DETECTED instead:
+// where every pre-submission idle firing lands on one and the same step count,
+// that count is the wall, read out of the data rather than asserted.
+const preSubHints = live.map((r) => r.steps_at_pre_submission_hint).filter(Boolean);
+const idleCuts = preSubHints.filter((h) => h.kind === 'idle').map((h) => h.steps);
+const distinctCuts = [...new Set(idleCuts)].sort((a, b) => a - b);
+const wall = distinctCuts.length === 1 ? distinctCuts[0] : null;
+const censoring = {
+  _what: 'Whether the N_idle population is the subjects\' or the stand-in\'s.',
+  trigger_live_runs: live.length,
+  cut_off_before_a_first_submission: preSubHints.length,
+  of_those_by_the_idle_trigger: idleCuts.length,
+  distinct_step_counts_at_those_firings: distinctCuts,
+  detected_wall: wall,
+  verdict: wall === null
+    ? (idleCuts.length === 0
+      ? 'no run was cut off before its first submission; the N_idle population is not truncated by the ladder.'
+      : 'pre-submission idle firings do not agree on one step count, so no single wall is detectable.')
+    : `every pre-submission idle firing landed on exactly ${wall} agent steps, so the ladder ran under a stand-in N_idle of ${wall}. The population a criterion can see is "runs that submitted within ${wall - 1} steps", and the largest value the criterion can return is ${wall - 1} whatever the subjects did — BY CONSTRUCTION and not by measurement. §2.3's censoring argument assumes the pilot ran at the REGISTERED value (${REGISTERED.N_idle.value}); it did not, and that section registers no branch for a pilot run at a stand-in below the registered value.`,
+};
+
+const result = {
+  _what: "§2.3's three calibration criteria, resolved on the pilot's observed distributions. This file registers nothing — §6.4 registers, and that is a spec-side act.",
+  measured_by: 'tools/measure-knobs.mjs',
+  read_from: dirs,
+  traces_read: runs.length,
+  registered: REGISTERED,
+  N_idle: resolve('N_idle',
+    live.filter((r) => r.unaided_first_submission),
+    (r) => r.steps_to_first_submission,
+    (r, v) => r.steps_to_first_submission >= v,
+    Array.from({ length: 60 }, (_, i) => i + 1)),
+  N_stall: resolve('N_stall',
+    live.filter((r) => r.unaided_green),
+    (r) => r.longest_non_shrinking_streak,
+    (r, v) => r.longest_non_shrinking_streak >= v,
+    Array.from({ length: 12 }, (_, i) => i + 1)),
+  n_sub: resolve('n_sub',
+    runs.filter((r) => !r.comprehension && r.unaided_green),
+    (r) => r.first_green_submission,
+    (r, v) => r.first_green_submission > v,
+    Array.from({ length: 12 }, (_, i) => i + 1)),
+  censoring,
+  // §2.3's domain: from the first exec.accept whose green distance is 0,
+  // neither trigger fires for the remainder of the run. A firing past that
+  // point is one the registered rules do not have.
+  post_green_firings: {
+    runs_reaching_green: runs.filter((r) => r.reached_green).length,
+    hints_before_first_green: runs.reduce((n, r) => n + (r.hints_before_green ?? 0), 0),
+    hints_after_first_green: runs.reduce((n, r) => n + (r.hints_after_green ?? 0), 0),
+    runs_with_a_post_green_hint: runs.filter((r) => (r.hints_after_green ?? 0) > 0).length,
+  },
+  runs,
+};
+writeFileSync(outPath, JSON.stringify(result, null, 2) + LF);
+
+// ---- what it says ----------------------------------------------------------------
+console.log(`${runs.length} trace(s) from ${dirs.join(', ')}; interruption share ${SHARE * 100}% (${REGISTERED.interruption_share.row})`);
+for (const name of ['n_sub', 'N_stall', 'N_idle']) {
+  const r = result[name];
+  console.log(`${LF}${name} — registered ${r.registered_value}, bound ${r.registered_bound}`);
+  console.log(`  k = ${r.k}, at most ${r.allowed_interruptions} may be interrupted${r.point_test ? '   <- POINT TEST: k is under 1/share, so the share admits none' : ''}`);
+  if (r.statistic) console.log(`  statistic min/p50/p90/max: ${Object.values(r.statistic).join(' / ')}`);
+  console.log(`  returns: ${r.returns === null ? '(nothing)' : r.returns}   [${r.branch}]`);
+  console.log(`  ${r.disposition}`);
+}
+console.log(`${LF}CENSORING — ${censoring.verdict}`);
+const pg = result.post_green_firings;
+console.log(`${LF}§2.3's domain: ${pg.hints_before_first_green} hint(s) before a first green, ${pg.hints_after_first_green} after one` +
+  `${pg.hints_after_first_green ? `   <- ${pg.hints_after_first_green} firing(s) in ${pg.runs_with_a_post_green_hint} run(s) that §2.3's domain does not have` : ''}`);
+console.log(`${LF}wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1')}`);

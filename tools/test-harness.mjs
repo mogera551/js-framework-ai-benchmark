@@ -161,6 +161,42 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check(eventsOf(r.trace, 'exec.accept').length === 3,
     'it made exactly n_sub submissions before the ceiling',
     `${eventsOf(r.trace, 'exec.accept').length} submissions, expected 3`);
+  // §2.3'S STALL COUNTER COMPARES AGAINST THE IMMEDIATE PREDECESSOR, and this
+  // run is where the two readings separate. Every submission here has the same
+  // green distance, so: the first has no predecessor and cannot be a member of
+  // the count (the predicate reads events "each reporting a green distance no
+  // smaller than its predecessor's"), the second is the first member, and the
+  // third completes N_stall = 2. Under the running-minimum reading this
+  // harness carried until §176 — a set of every test_id ever passed — the
+  // first submission already counted, and the hint arrived one submission
+  // earlier. §2.3 names that reading and declines it.
+  const beforeHint = r.trace.events.findIndex((e) => e.type === 'hint.given');
+  const acceptsFirst = r.trace.events.slice(0, beforeHint).filter((e) => e.type === 'exec.accept').length;
+  check(beforeHint >= 0 && acceptsFirst === 3,
+    'the stall fires after the THIRD identical submission, not the second',
+    `the first hint followed ${acceptsFirst} submission(s); the running-minimum reading gives 2`);
+}
+
+// ---- §2.3's ladder domain: the run before its first green -----------------------------
+//
+// "From the first `exec.accept` whose green distance is 0 ... neither trigger
+// fires for the remainder of the run." Without that boundary the stall counter
+// goes on accumulating past a green — a submission at distance 0 cannot shrink
+// the distance — and the trigger fires BY CONSTRUCTION on a run that already
+// succeeded, charging it a chain failure for R and a non-completion for A.
+// The pilot traces hold 19 such firings across 17 runs, which is what this
+// control exists to make impossible rather than to notice again later.
+{
+  const r = run('t-tally-board', 'react', 'stub-green-then-submit', ['--n-sub', '4']);
+  check(r.status === 0, 'a run that submits past its green exits 0 and validates',
+    `stub-green-then-submit exited ${r.status}\n${r.stdout}${r.stderr}`);
+  const accepts = eventsOf(r.trace, 'exec.accept');
+  check(accepts.length > 1 && accepts[0].green === true,
+    'it went green at its first submission and kept submitting',
+    `accepts: ${JSON.stringify(accepts.map((a) => a.green))}`);
+  check(eventsOf(r.trace, 'hint.given').length === 0,
+    'no trigger fires past the first green distance of 0',
+    `${eventsOf(r.trace, 'hint.given').length} hint(s) fired inside the domain §2.3 closes`);
 }
 
 // ---- a Comprehension task, accepted on its answer -----------------------------------

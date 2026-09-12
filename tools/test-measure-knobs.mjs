@@ -1,0 +1,227 @@
+#!/usr/bin/env node
+// The self-test of tools/measure-knobs.mjs.
+//
+//   node tools/test-measure-knobs.mjs
+//
+// measure-knobs resolves §2.3's three calibration criteria, and every one of
+// them is a statistic over a POPULATION the spec restricts three ways at once:
+// by condition and task type (the cells the ladder is live in), by whether the
+// run reached the event unaided, and — for N_stall — by a cut at the run's
+// first green. A tool that quietly dropped any one restriction would still
+// print a plausible number. So each fixture below is built so that removing
+// the restriction it tests CHANGES the answer, and the check asserts the
+// restricted value and denies the unrestricted one.
+
+import {
+  writeFileSync, readFileSync, mkdirSync, rmSync, existsSync,
+} from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+const TOOL = join(HERE, 'measure-knobs.mjs');
+// measure-knobs reads directories under traces/runs by name, so the fixtures
+// live there and are removed at the end. traces/runs is gitignored.
+const NAME = `test-knobs-${process.pid}`;
+const DIR = join(ROOT, 'traces', 'runs', NAME);
+
+let failures = 0;
+let ran = 0;
+const check = (ok, okWhy, failWhy) => {
+  ran += 1;
+  if (ok) console.log(`ok    ${okWhy}`);
+  else { failures += 1; console.log(`FAIL  ${failWhy ?? okWhy}`); }
+};
+
+const CONDITION = {
+  c0: { tau: 0, pull: 'none' },
+  c1: { tau: 8000, pull: 'none' },
+  c2: { tau: 0, pull: 'clean' },
+};
+
+// A trace built from an explicit script, because what these criteria read is
+// the ORDER of the events and not their counts: a hint before a submission and
+// a hint after it put the same run in different populations.
+//   'step'        one agent-emitter event
+//   'hint'        one hint.given
+//   number        one submission whose green distance is that number
+function writeTrace(name, o) {
+  const ev = [];
+  let subs = 0;
+  for (const item of o.script) {
+    if (item === 'step') ev.push({ type: 'agent.step', tool: 'read', args_digest: 'd' });
+    else if (item === 'hint') ev.push({ type: 'hint.given', ladder_step: 1, kind: o.hintKind ?? 'idle' });
+    else {
+      // §2.2 emits the snapshot, the build and the acceptance for one
+      // submission, and the criteria read different members of that triple:
+      // N_idle asks whether a SUBMISSION has occurred (the snapshot), N_stall
+      // and n_sub read the green distance (the acceptance). A fixture that
+      // emitted only the acceptance put every run outside the N_idle
+      // population, which is how this builder failed the first time it ran.
+      subs += 1;
+      const core = Array.from({ length: 3 }, (_, i) => ({ test_id: `a${i}`, passed: i >= item }));
+      ev.push({ type: 'artifact.snapshot', submission_index: subs, tree_hash: `h${subs}`, files: ['src/App.tsx'] });
+      ev.push({ type: 'exec.build', ok: true });
+      ev.push({ type: 'exec.accept', submission_index: subs, core, new_regressions: [], green: item === 0 });
+    }
+  }
+  ev.push({ type: 'run.end', status: 'not_green', gates: { boot: true, core: false } });
+  writeFileSync(join(DIR, `${name}.json`), JSON.stringify({
+    run: {
+      task: { id: o.task ?? 't-note-list' },
+      framework: { name: o.framework ?? 'react' },
+      condition: CONDITION[o.condition ?? 'c2'],
+      trial: 1,
+    },
+    events: ev,
+  }));
+}
+
+function measure() {
+  const out = join(DIR, 'out.json');
+  const r = spawnSync(process.execPath, [TOOL, '--dirs', NAME, '--out', out], { encoding: 'utf8' });
+  return {
+    status: r.status,
+    stdout: r.stdout ?? '',
+    stderr: r.stderr ?? '',
+    json: r.status === 0 && existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null,
+  };
+}
+const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force: true }); mkdirSync(DIR, { recursive: true }); };
+
+// ---- the populations are restricted, and each restriction changes the answer ---------
+{
+  reset();
+  // Four runs that submit after 3 steps — the N_idle population.
+  for (let i = 0; i < 4; i += 1) writeTrace(`live${i}`, { script: ['step', 'step', 'step', 2] });
+  // Three runs that would dominate the statistic if the restrictions were not
+  // applied: a C0 run, a C1 run and a Comprehension run, each taking 40 steps
+  // to a first submission, plus one C2 run that was hinted BEFORE submitting.
+  writeTrace('c0', { condition: 'c0', script: [...Array(40).fill('step'), 2] });
+  writeTrace('c1', { condition: 'c1', script: [...Array(40).fill('step'), 2] });
+  writeTrace('comp', { task: 't-clear-while-filtered', script: [...Array(40).fill('step'), 2] });
+  writeTrace('aided', { script: [...Array(40).fill('step'), 'hint', 2] });
+  const m = measure();
+  check(m.status === 0, 'the fixture reads', `exit ${m.status}\n${m.stderr}`);
+  check(m.json.N_idle.k === 4,
+    'C0, C1, Comprehension and hinted-first runs are all outside the N_idle population',
+    `k is ${m.json.N_idle.k}, expected 4 — a restriction is not being applied`);
+  // Read through a guard: a control that throws instead of reporting turns a
+  // clean FAIL into a crash, and the run stops before the checks after it.
+  check(m.json.N_idle.statistic?.max === 3,
+    'the statistic is the live unaided runs\' and not the 40-step runs\'',
+    `max is ${m.json.N_idle.statistic?.max}, expected 3`);
+}
+
+// ---- N_stall is cut at the first green, and counts from the second submission --------
+{
+  reset();
+  // Green at the first submission, then three worse submissions. The pre-green
+  // stretch is EMPTY, so the longest non-shrinking streak is 0. Without §2.3's
+  // domain cut the three post-green submissions give a streak of 2.
+  writeTrace('greenfirst', { script: ['step', 0, 5, 5, 5] });
+  const m = measure();
+  check(m.json.N_stall.k === 1, 'the unaided-green run is in the N_stall population', `k is ${m.json.N_stall.k}`);
+  check(m.json.N_stall.statistic.max === 0,
+    'the streak is read over the pre-green stretch only',
+    `streak is ${m.json.N_stall.statistic.max}, expected 0 — the post-green submissions were counted`);
+}
+{
+  reset();
+  // Distances 3, 3, 3 then green: the first submission has no predecessor and
+  // cannot be a member, so the streak is 2 and not 3.
+  writeTrace('streak', { script: ['step', 3, 3, 3, 0] });
+  const m = measure();
+  check(m.json.N_stall.statistic.max === 2,
+    'the first submission is not a member of the non-shrinking count',
+    `streak is ${m.json.N_stall.statistic.max}, expected 2`);
+}
+
+// ---- the branches §2.3 registers ----------------------------------------------------
+{
+  reset();
+  // Every unaided green arrives at the first submission, which is the pilot
+  // shape §6.4's n_sub row predicts: the criterion returns 1 and that is under
+  // the registered bound of 3.
+  for (let i = 0; i < 12; i += 1) writeTrace(`g${i}`, { script: ['step', 0] });
+  const m = measure();
+  check(m.json.n_sub.returns === 1 && m.json.n_sub.branch === 'below_bound',
+    'a criterion returning under a row\'s bound lands in §2.3\'s below-bound branch',
+    `n_sub returned ${m.json.n_sub.returns} in branch ${m.json.n_sub.branch}`);
+  check(/registered value 10 stands/.test(m.json.n_sub.disposition),
+    'the below-bound branch stands the registered value and records it',
+    m.json.n_sub.disposition);
+}
+{
+  reset();
+  // No run reaches a first submission unaided at all: k = 0.
+  writeTrace('nosub', { script: ['step', 'hint', 'step', 2] });
+  const m = measure();
+  check(m.json.N_idle.k === 0 && m.json.N_idle.branch === 'empty_population',
+    'a population with no qualifying run is §2.3\'s empty-population branch',
+    `k ${m.json.N_idle.k}, branch ${m.json.N_idle.branch}`);
+  check(m.json.N_idle.returns === null, 'an unevaluable criterion returns nothing', `returned ${m.json.N_idle.returns}`);
+}
+{
+  reset();
+  // k under the reciprocal of the share: ⌊0.10 · k⌋ is 0, so the share test
+  // degenerates into "no run would have been interrupted at all".
+  for (let i = 0; i < 5; i += 1) writeTrace(`few${i}`, { script: ['step', 'step', 2] });
+  const m = measure();
+  check(m.json.N_idle.k === 5 && m.json.N_idle.point_test === true,
+    'a population under 1/share is reported as a point test, not as a share test',
+    `k ${m.json.N_idle.k}, point_test ${m.json.N_idle.point_test}`);
+}
+
+// ---- the censoring detector ---------------------------------------------------------
+{
+  reset();
+  // Every pre-submission idle firing lands on the same step count: that count
+  // is the wall the harness ran under, read out of the data rather than named.
+  for (let i = 0; i < 3; i += 1) writeTrace(`wall${i}`, { script: [...Array(7).fill('step'), 'hint', 2] });
+  writeTrace('ok0', { script: ['step', 2] });
+  const m = measure();
+  check(m.json.censoring.detected_wall === 7,
+    'a stand-in the trace does not record is detected from where the firings land',
+    `detected wall ${m.json.censoring.detected_wall}, expected 7`);
+  check(/BY CONSTRUCTION/.test(m.json.censoring.verdict),
+    'the verdict says the returned value is the stand-in\'s and not the subjects\'',
+    m.json.censoring.verdict);
+}
+{
+  reset();
+  // Firings that disagree: there is no single wall, and the tool must not
+  // invent one.
+  writeTrace('a', { script: [...Array(5).fill('step'), 'hint', 2] });
+  writeTrace('b', { script: [...Array(9).fill('step'), 'hint', 2] });
+  writeTrace('c', { script: ['step', 2] });
+  const m = measure();
+  check(m.json.censoring.detected_wall === null,
+    'disagreeing firings detect no wall',
+    `detected wall ${m.json.censoring.detected_wall}, expected null`);
+}
+
+// ---- post-green firings are counted, because they are what §2.3 does not have --------
+{
+  reset();
+  writeTrace('post', { script: ['step', 0, 'hint', 5] });
+  writeTrace('pre', { script: ['step', 3, 'hint', 0] });
+  const m = measure();
+  check(m.json.post_green_firings.hints_after_first_green === 1
+    && m.json.post_green_firings.hints_before_first_green === 1,
+    'hints are split at the first green, which is where §2.3 closes the domain',
+    JSON.stringify(m.json.post_green_firings));
+}
+
+// ---- a read-out over nothing refuses ------------------------------------------------
+{
+  reset();
+  const m = measure();
+  check(m.status === 2, 'a directory with no traces is refused', `exit ${m.status}`);
+}
+
+if (existsSync(DIR)) { try { rmSync(DIR, { recursive: true, force: true }); } catch { /* leave it */ } }
+console.log(`\n${ran} checks, ${failures} failing`);
+process.exit(failures ? 1 : 0);

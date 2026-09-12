@@ -2,7 +2,13 @@
 
 An index, not a record: each hole is recorded in full in the section of
 `AOI-spec-0.6-consistency-audit.ja.md` that found it, and this file exists so
-that a 0.7 author reads one page instead of the audit's whole length. The
+that a 0.7 author reads one page instead of the audit's whole length.
+
+**What to do about them is in `AOI-spec-0.7-draft.md`**, which turns every live
+entry below into a change with its site, the consumers §0.4's move lists say it
+drags, and the instrument that would check it. This file says what is wrong;
+that one says what it would cost to fix. A reader who wants only the verdict
+can stop at its summary table. The
 spec body `AOI-spec-0.6.md` is frozen and none of these edits it; every entry
 is a debt a NEXT version would settle. A hole is listed here only after the
 audit has registered it and, where one applies, an instrument publishes the

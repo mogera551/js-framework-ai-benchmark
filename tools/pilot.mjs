@@ -81,6 +81,45 @@ const PLANS = {
   // in a single run tells them apart. §12 asks n_para x s_base per cell for
   // exactly this reason. --seeds raises s toward that floor; the filename
   // carries the seed so earlier seeds stay on disk and are skipped.
+  // P4 IS THE ONE RE-RUN A PAID RUN CAN STILL MOVE (§176, §177). N_idle's
+  // criterion reads "agent steps to a first submission" over the runs §2.3
+  // leaves the trigger live in — C2, outside Comprehension, which is four of
+  // SLICE_C2's six tasks. §176 showed the pilot's answer was the stand-in's
+  // and not the frameworks': every run cut off before a first submission fired
+  // at exactly 10 agent steps, the stand-in the harness ran, so the criterion
+  // could return at most 9 whatever the subjects did.
+  //
+  // WHAT MOVES AND WHAT DOES NOT. N_idle goes to its registered 30, which puts
+  // the wall past the statistic instead of inside it. run_limit stays far below
+  // its registered 600: the statistic ends at the first submission, so the
+  // ceiling is not what this criterion reads, and 600 would cost several times
+  // the whole cap (§177 measured it — 50 of p3's 120 runs ended AT 40, and 15x
+  // headroom on those alone projects $25 to $99). n_sub and N_stall are left
+  // where they are because no allocation moves them: their returns are
+  // properties of where unaided greens arrive, not of a stand-in.
+  //
+  // The runs also carry §177's records — api_ms, harness_ms and the trace path
+  // — so the same spend supplies run_limit's latency and the ledger-to-trace
+  // join that §174 registered as missing.
+  p4: () => {
+    const seeds = Number(flag('--seeds', '1'));
+    const tasks = SLICE_C2.filter((t) => !P2_TASKS.includes(t));
+    const runs = [];
+    for (const framework of FRAMEWORKS) {
+      for (const task of tasks) {
+        for (let seed = 1; seed <= seeds; seed += 1) {
+          runs.push({
+            task, framework, condition: 'c2', trial: seed,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p4', `${task}.${framework}.c2.s${seed}.json`),
+            argv: [task, framework, '--driver', 'anthropic', '--model', model,
+              '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+              '--n-idle', flag('--n-idle', '30'), '--run-limit', flag('--run-limit', '60')],
+          });
+        }
+      }
+    }
+    return runs;
+  },
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];

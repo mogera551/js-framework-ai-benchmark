@@ -123,6 +123,13 @@ const perCell = Object.fromEntries(cellKeys.map((key) => {
     seeds_per_cell: Math.max(0, ...Object.values(by).map((c) => c.runs)),
   }];
 }));
+// THE ALLOCATION IS READ, NOT ASSERTED — and read in ONE place, so the file
+// cannot say one thing in its JSON and another on its console. It said "one
+// seed per cell" in both until --seeds existed; the console half was corrected
+// and the JSON half, which is what gets committed, was not. Two copies of a
+// sentence about the data is two chances for one of them to go stale.
+const seedsSeen = [...new Set(Object.values(perCell).map((c) => c.seeds_per_cell))].sort((a, b) => a - b);
+const seedsText = `${seedsSeen.join(' / ')} seed(s) per cell`;
 
 const rates = frameworksPresent.map((fw) => perFramework[fw].rate).filter((x) => x !== null);
 const mean = rates.length ? rates.reduce((a, b) => a + b, 0) / rates.length : null;
@@ -131,7 +138,10 @@ const sd = rates.length > 1
   : null;
 
 const out = {
-  _what: "The §2.3 calibration read-out of pilot P1: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
+  // Named from the directory actually read, not from the pilot this tool was
+  // first written for: p2's and p3's read-outs both called themselves "pilot
+  // P1" while carrying p2's and p3's numbers.
+  _what: `The §2.3 calibration read-out of ${dir.split(/[\\/]/).filter(Boolean).at(-1)}: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.`,
   measured_by: 'tools/measure-pilot.mjs',
   runs: rows.length,
   completed_build_and_core: completed.length,
@@ -142,13 +152,23 @@ const out = {
   across_frameworks: frameworksPresent.length > 1 ? {
     completion_rate_mean: mean === null ? null : Number(mean.toFixed(3)),
     completion_rate_sd: sd === null ? null : Number(sd.toFixed(3)),
-    _not_d_min: "§7.5's d_min is a standard deviation across frameworks, and this is one — but not that one. This slice runs one paraphrase and one seed per cell where §12 asks n_para x s_base, so the spread here mixes the between-framework difference with the single-run noise seeds exist to average out. It is the shape d_min would be read from, at a tenth of the floor allocation.",
+    _not_d_min: `§7.5's d_min is a standard deviation across frameworks, and this is one — but not that one. This slice runs one paraphrase and ${seedsText} where §12 asks n_para x s_base, so the spread here still mixes the between-framework difference with the run-to-run noise seeds exist to average out. It is the shape d_min would be read from, below the floor allocation.`,
   } : undefined,
   invocations: { green: dist(green.map((r) => r.invocations)), not_green: dist(notGreen.map((r) => r.invocations)) },
   submissions: { green: dist(green.map((r) => r.submissions)), not_green: dist(notGreen.map((r) => r.submissions)) },
   hints_fired: rows.flatMap((r) => r.hints).reduce((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 1 }), {}),
   runs_ended_by_n_sub: rows.filter((r) => r.submissions >= 6).length,
-  green_with_failed_build: green.filter((r) => r.final_build_ok === false).map((r) => `${r.task}.${r.condition}.t${r.trial}`),
+  // EVERY STATUS THE RUNS ENDED IN, COUNTED. `aborted` is the harness-failure
+  // status — the run did not end because the subject failed but because the
+  // harness stopped it — and every rate above counts those runs in its
+  // denominator exactly like a run the subject lost. Which of the two is right
+  // is not settled here; what is settled is that the read-out no longer hides
+  // that the question exists. §168 is the precedent for how much a status can
+  // cost: seven runs wearing the wrong one moved the number A is read from.
+  statuses: rows.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] ?? 0) + 1 }), {}),
+  // Keyed by framework too: two frameworks failing the same task in the same
+  // condition would otherwise collapse into one entry and under-count.
+  green_with_failed_build: green.filter((r) => r.final_build_ok === false).map((r) => `${r.task}.${r.framework}.${r.condition}.t${r.trial}`),
   // The pull channel is open under C2 and closed under C0 and C1 (§3), so the
   // queries and opens are counted over the C2 runs. This read byCond('pull')
   // until the grid's names replaced that one, and an unmatched name would have
@@ -165,6 +185,8 @@ console.log(`invocations  green min/p50/p90/max ${Object.values(out.invocations.
 console.log(`submissions  green ${Object.values(out.submissions.green).join('/')}   not-green ${Object.values(out.submissions.not_green).join('/')}`);
 console.log(`hints fired: ${JSON.stringify(out.hints_fired)}`);
 console.log(`runs ended by the n_sub ceiling: ${out.runs_ended_by_n_sub}`);
+console.log(`statuses: ${Object.entries(out.statuses).map(([s, n]) => `${s} ${n}`).join(', ')}` +
+  `${out.statuses.aborted ? '  <- aborted is a HARNESS failure, and every rate above counts it as a lost run' : ''}`);
 console.log(`green runs whose final build FAILED: ${out.green_with_failed_build.length} — ${out.green_with_failed_build.join(', ') || 'none'}`);
 console.log(`pull channel (C2): queries/run ${Object.values(out.pull_channel.queries).join('/')}, ${out.pull_channel.opens_total} doc.open total`);
 if (out.frameworks) {
@@ -175,12 +197,7 @@ if (out.frameworks) {
     console.log(`  ${fw.padEnd(8)} ${p.completed}/${p.runs}  rate ${p.rate}   ${conds}`);
   }
   console.log(`  mean ${out.across_frameworks.completion_rate_mean}, sd ${out.across_frameworks.completion_rate_sd}`);
-  // THE ALLOCATION IS READ, NOT ASSERTED. This said "one paraphrase and one
-  // seed per cell" until --seeds existed, at which point it was a sentence
-  // that had been true when written — the shape §162 records and the pilot's
-  // own header comment carried until it was caught.
-  const seedsSeen = [...new Set(Object.values(perCell).map((c) => c.seeds_per_cell))].sort((a, b) => a - b);
-  console.log(`  This is the SHAPE d_min is read from and not d_min: ${seedsSeen.join(' / ')} seed(s) per cell,`);
+  console.log(`  This is the SHAPE d_min is read from and not d_min: ${seedsText},`);
   console.log('  one paraphrase, against §12 s n_para x s_base — so the spread still mixes the');
   console.log('  between-framework difference with the run-to-run noise seeds exist to average out.');
 }

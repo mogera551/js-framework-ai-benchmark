@@ -1,5 +1,5 @@
 {
-  "_what": "The §2.3 calibration read-out of pilot P1: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
+  "_what": "The §2.3 calibration read-out of pilot-p2: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
   "measured_by": "tools/measure-pilot.mjs",
   "runs": 8,
   "completed_build_and_core": 8,
@@ -39,6 +39,9 @@
   },
   "hints_fired": {},
   "runs_ended_by_n_sub": 0,
+  "statuses": {
+    "green": 8
+  },
   "green_with_failed_build": [],
   "pull_channel": {
     "queries": {

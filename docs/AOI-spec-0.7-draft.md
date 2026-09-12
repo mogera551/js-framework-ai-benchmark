@@ -1,6 +1,6 @@
 # AOI spec 0.7 — proposed changes
 
-What this is: the ten live holes of `AOI-spec-0.6-holes.md`, turned into
+What this is: the eleven live holes of `AOI-spec-0.6-holes.md`, turned into
 changes a 0.7 author can act on. Not a specification, and not an edit to 0.6 —
 **the 0.6 body is frozen and nothing here touches it.**
 
@@ -80,12 +80,17 @@ the row carry it alone.
   "the observed newly supplied-or-generated tokens per call".
 - **Change.** Name the statistic of that distribution — p50, p90 or the
   maximum — over the converging runs the row already fixes as the population.
-- **Why it matters, measured.** With the ledger-to-trace join in place
-  (§178), the candidates at the registered 600-invocation ceiling are
-  **1,444,125 (p50), 1,749,360 (p90), 1,749,360 (max)** newly supplied-or-
-  generated tokens (`corpus/run-limit.json`, `tools/measure-run-limit.mjs`).
-  Before the join, read per API request, the same row admitted 1,522,200 /
-  1,998,300 / 8,086,800. Every one of those satisfies the row as written.
+- **Why it matters, measured.** With the ledger-to-trace join in place, the
+  candidates at the registered 600-invocation ceiling over the seventeen
+  converging runs of audit §183 are **1,191,300 (p50), 1,712,600 (p90) and
+  1,749,360 (max)** newly supplied-or-generated tokens
+  (`corpus/run-limit.json`, `tools/measure-run-limit.mjs`). Over the ten runs
+  of audit §178 they were 1,444,125 / 1,749,360 / 1,749,360, and before the
+  join, read per API request, the same row admitted 1,522,200 / 1,998,300 /
+  8,086,800. Every one of those satisfies the row as written — and the p50
+  alone moved from 1,444,125 to 1,191,300 as the sample went from ten runs to
+  seventeen, which is the spread an unnamed statistic leaves two versions free
+  to report.
 - **Proposed text.**
   > *In §6.4's run_limit row, replacing the clause that derives the token
   > ceiling:* the token ceiling is the call ceiling times the **p90** of the
@@ -128,7 +133,7 @@ the row carry it alone.
 
 ---
 
-## B. The calibration machinery of §2.3
+## B. The calibration machinery of §2.3, and what the trace does not carry
 
 ### B1 — §2.3's censoring argument assumes the pilot ran at the registered values (hole 9, audit §176)
 
@@ -144,8 +149,9 @@ the row carry it alone.
   a first submission fired at **exactly 10 agent steps**, the stand-in, so the
   criterion could return at most 9 whatever the frameworks did — and it
   returned 9 (`corpus/knob-calibration.json`, `tools/measure-knobs.mjs`). Run
-  again at the registered 30, the same criterion returns **10** on an
-  uncensored population, k = 20 (`corpus/knob-calibration-p4.json`).
+  again at the registered 30, the same criterion returns **13** on an
+  uncensored population of k = 38 (`corpus/knob-calibration-p4.json`) — and
+  returned 10 when that population was 20, a movement B2 reads.
 - **Proposed text.**
   > *In §2.3's calibration paragraph, beside the empty-population and
   > below-bound branches:* **where the pilot ran a parameter at a stand-in
@@ -167,21 +173,29 @@ the row carry it alone.
   stand-in — and its control asserts that disagreeing firings detect none.
   The branch would be read off that detector rather than declared.
 
-### B2 — should 0.7 re-register N_idle at 10? Not on this evidence
+### B2 — should 0.7 re-register N_idle at 13? Not on this evidence
 
 This is the entry where §0.2-4 bites hardest, and the proposal is **to
 register the rule and not the value**.
 
-- §178 re-derived N_idle at **10** against a registered 30, on an uncensored
-  population of k = 20. §2.3's ratchet permits a lowering.
-- But **the sample is thin in the place that decides it.** The same runs give
-  API seconds per invocation of 2.78 at p50 and 7.03 at p90 over **ten**
-  converging runs, where p90 and the maximum are the same observation, so the
-  conservative figure rests on one run (`corpus/run-limit.json`).
+- The criterion has now resolved twice on uncensored populations, and **the
+  value moved between the two**: **10** at k = 20 (audit §178), **13** at
+  k = 38 (audit §183), against a registered 30
+  (`corpus/knob-calibration-p4.json`, `tools/measure-knobs.mjs`). §2.3's
+  ratchet permits a lowering, and both returns are one. But a value that moves
+  three steps when its population doubles is not a value to carry across a
+  version boundary.
+- **An earlier form of this entry argued thinness from a different fact, and
+  that fact no longer holds.** Over the ten converging runs audit §178 had, the
+  p90 and the maximum of API seconds per invocation were the same observation.
+  At seventeen they are not — 5.19 at p90, 7.03 at the maximum
+  (`corpus/run-limit.json`). The entry stands on the ground that survived the
+  larger sample, and not on the one that did not.
 - **What 0.7 should register instead:** the branch of B1, plus the requirement
   that the pilot runs each parameter at its registered value. Then 0.7's own
   Stage 4 returns a value by the rule already registered, which is what §0.2-4
-  asks, rather than 0.7 inheriting a digit chosen from 0.6's twenty runs.
+  asks, rather than 0.7 inheriting a digit chosen from the thirty-eight runs of
+  0.6's p4.
 - **Proposed text.**
   > *In §2.3, with the branch B1 registers:* the Stage 4 pilot runs N_stall,
   > N_idle and n_sub at the values §6.4 registers for them, that being the
@@ -194,8 +208,8 @@ register the rule and not the value**.
 - **If 0.7 does re-register N_idle, §0.4 obliges one more edit in the same
   pass.** Its registry-value list records that **N_idle moves run_limit's
   (iv)** — the check item, not the value — **and §2.3's ladder-paced pair
-  constraint**. At N_idle = 10 the bound `(n_sub + n_ladder) · N_idle + n_sub`
-  is **140**, against 400 at the registered 30, both inside the 600-invocation
+  constraint**. At N_idle = 13 the bound `(n_sub + n_ladder) · N_idle + n_sub`
+  is **179**, against 400 at the registered 30, both inside the 600-invocation
   call ceiling. The constraint holds with more room, not less; the point is
   that the re-check is owed whatever it returns.
 
@@ -211,11 +225,28 @@ Two routes, and they cost very differently.
 - **Route 2 — register in §2.4 that the pilot's own registry row is published
   beside its traces.** No schema bump; the reader gets the values from the
   publication set instead of from each trace.
-- **Recommendation: Route 2.** It closes the hole a reader actually has — "was
-  this distribution censored?" — without spending a schema version. Route 1
-  becomes attractive only if a later version needs per-run values because runs
-  within one version executed under different ones.
-- **Proposed text (Route 2).**
+- **Recommendation: Route 1 — and the recommendation has changed.** This entry
+  first recommended Route 2, and wrote down the one condition that would
+  reverse it: "Route 1 becomes attractive only if a later version needs per-run
+  values because runs within one version executed under different ones."
+  **0.6 met that condition.** Its p1 to p3 ran run_limit at 40 and p4 ran it at
+  60; p4 ran N_idle at 30 where the others ran 10. And audit §184 found that
+  §2.2's status rule could not be applied to 77 old traces, because the rule
+  reads each run's run_limit and no trace carries it. A registry row published
+  per version (Route 2) cannot say which of those values a given run executed
+  under. **B4 needs a schema version of its own**, for a field on `run.end`,
+  **so one `aoi-trace/0.7` pays for both holes** — which is exactly the cost
+  this entry first weighed against. Route 2 stays as the fallback for a 0.7
+  that declines a schema version, and its text is kept below for that case.
+- **Proposed text (Route 1).**
+  > *In §2.1's run stamp:* `run.knobs` carries the values this run executed
+  > under — n_sub, N_stall, N_idle and each of run_limit's registered ceilings
+  > — as the harness applied them, which is not necessarily as §6.4 registers
+  > them: a Stage 4 pilot may run a stand-in, and a version's plans may run
+  > different values from one another. A reader applying to a published trace
+  > a rule that reads one of these values reads it from here, and a rule that
+  > cannot be applied to a trace without it is one this field exists for.
+- **Proposed text (Route 2, the fallback).**
   > *In §2.4's publication set, with the calibration registry it already
   > names:* the registry is published **as it stood for the version and as the
   > Stage 4 pilot ran it**, the two being the same set of values except where
@@ -229,6 +260,49 @@ Two routes, and they cost very differently.
 - **Check.** `tools/measure-run-limit.mjs` reports how many ledger entries
   carry the split and the trace key and answers differently as the records
   arrive, with no edit; the same shape would read a published registry row.
+
+### B4 — a harness fault has nowhere in the trace to be recorded (hole 12, audit §184)
+
+- **Site.** §2.2, where the end statuses are defined, and `run.end` in §2.1's
+  schema.
+- **Change.** §2.2 gives `aborted` one meaning — "the harness stopped the run on
+  run_limit" — and the schema closes `run.end.status` to green / not_green /
+  aborted, with `additionalProperties: false` and no field that says why. A
+  harness that fails for its own reasons — a driver throw, an unknown tool, a
+  search on a channel §3 closed — must either borrow `aborted`, which §5.2-A
+  then counts as the subject's non-completion, or fall silent and report a
+  verdict it did not earn. Give the fault a place of its own.
+- **Why it matters, measured.** 77 of 206 pilot runs ended at the run_limit
+  ceiling. Audit §174 built a denominator exclusion on the borrowed meaning of
+  `aborted`; applied to those runs, it moves p3's completion rate from **.500
+  to .843** and reorders the panel (audit §184, `tools/measure-pilot.mjs`) —
+  the rate §5.2-A describes in its own words as "close to one by construction"
+  and measuring nothing.
+- **Route 1 (recommended, with B3).** A required `abort_reason` on `run.end`,
+  present exactly where the status is `aborted`, taking `run_limit` or
+  `harness_fault`. The status keeps its three values, so §0.3's reading and
+  every site that reads the status stay as they are; what the field adds is the
+  one distinction §5.2-A's denominator needs and the trace cannot express.
+- **Route 2 (the fallback).** Register in §2.2 that a harness fault is recorded
+  outside the trace, and name the artifact that records it — the spend ledger
+  is the only one that holds per-run instrument state today.
+- **Proposed text (Route 1).**
+  > *In §2.2, where the end statuses are defined:* `aborted` means the harness
+  > stopped the run before it ended on its own, and `run.end.abort_reason` says
+  > which of two things stopped it. **`run_limit`** is the resource ceiling of
+  > §6.4 — the subject's conduct, and a non-completion in every denominator
+  > that counts completions (§5.2-A). **`harness_fault`** is a failure of the
+  > instrument — not an observation of the subject, and it leaves those
+  > denominators by name. A run the ceiling stopped after a green verdict is
+  > `green` and not `aborted`, as before.
+- **Moves.** §2.1's schema, in the same version B3 spends; §5.2-A, whose
+  "every scored run" the field lets a reader apply without guessing whether a
+  faulted run was scored; and §7.5's gate evidence row, which publishes the
+  ceiling-stopped share and would publish the fault share beside it.
+- **Check.** `tools/test-measure-pilot.mjs` keeps the exclusion machinery with
+  an empty set today; the field is what would populate it. `tools/test-harness.mjs`
+  already asserts that a run_limit expiry ends `aborted` and that a run the
+  ceiling stops after a green stays `green`.
 
 ---
 
@@ -389,12 +463,17 @@ nine consumers.
 
 ## F. What this draft deliberately does not propose
 
-- **Re-registering N_idle at 10**, or run_limit's call ceiling at the ~512 the
-  p90 latency buys. Both are the right *direction* under the rules already
-  registered, and both rest on ten converging runs where p90 and maximum are
-  one observation. §0.2-4 wants the rule fixed ahead of the data, not a digit
-  carried across a version boundary from a thin sample. B1 and B2 register what
-  would make 0.7's own Stage 4 return them.
+- **Re-registering N_idle at 13.** It is the right *direction* under the rules
+  already registered, and it has already moved once — from 10 at k = 20 to 13
+  at k = 38 — which is the reason not to carry it across a version boundary.
+  §0.2-4 wants the rule fixed ahead of the data; B1 and B2 register what would
+  make 0.7's own Stage 4 return it.
+- **Lowering run_limit's call ceiling — withdrawn rather than declined.** An
+  earlier form of this list declined to propose it "at the ~512 the p90
+  latency buys", on ten converging runs. At seventeen, the p90 latency buys
+  **693** invocations against the registered 600 (`corpus/run-limit.json`).
+  The direction reversed: the registered ceiling is the conservative one, and
+  there is nothing to lower.
 - **Anything about n_sub or N_stall.** §176 and §178 showed their criteria
   return values below their registered bounds because unaided greens arrive at
   the first submission — a property of the subject and the tasks, not of a
@@ -432,14 +511,23 @@ meet this draft and are not duplicated by it:
 | 11 | token-ceiling statistic unnamed | A2 | one sentence, no consumers | take |
 | 1 | a_uniq sample difficulty unregistered | A3 | one registration, list walked and empty | take |
 | 9 | censoring assumes registered values | B1 | one branch in §2.3, named by three rows | take |
-| 10 | executed knobs absent from the trace | B3 | §2.4 alone (Route 2) or a schema version (Route 1) | Route 2 |
+| 10 | executed knobs absent from the trace | B3 | one schema version shared with #12 (Route 1), or §2.4 alone (Route 2) | Route 1, with #12 |
+| 12 | a harness fault has nowhere in the trace | B4 | the same schema version as #10 (Route 1), or §2.2 plus the ledger (Route 2) | Route 1, with #10 |
 | 4 | §4.5-f's basis undefined | C1 | §4.5-f, in one pass with D1 | take |
 | 6 | how the answer reaches the assertions | C2 | §4.5-c alone | take |
 | 5 | coverage ~0 by construction | D1 | one sentence (Option 1) or nine consumers (Option 2) | Option 1 |
 | 3 | pair_holdout ordering | E1 | §6.4 row + §12 Stage 6 | take |
 | 8 | two demotion grounds apart | E2 | one sentence | take |
 
-Eight of the ten are single-site edits that drag nothing. The two that are not
-— the coverage row and the trace stamp — each have a cheap route and an
-expensive one, and this draft recommends the cheap route for both, with the
-expensive one recorded as a question rather than deferred silently.
+Eight of the eleven carry one recommendation with no route to choose between.
+Three split into a cheap route and an expensive one. The coverage row takes the
+cheap route. The trace pair — the values a run executed under (#10) and the
+reason it aborted (#12) — first looked the same way, until 0.6's own pilots ran
+different values inside one version and the missing field blocked a correction
+(audit §184). One schema version now pays for both, so this draft takes the
+expensive route there and keeps the cheap one written out as the fallback.
+
+**An earlier form of this paragraph said "eight of the ten are single-site
+edits that drag nothing"**, and it had been false since audit §182 corrected A1
+to two sites: a count of what the entries cost stated once and not re-checked
+when an entry's cost moved.

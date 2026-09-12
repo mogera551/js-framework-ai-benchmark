@@ -10,8 +10,8 @@
     "n_ladder": 3,
     "_rows": "§6.4's run_limit, n_sub and N_idle rows; n_ladder is the step count §2.3 declares"
   },
-  "paid_entries": 220,
-  "converging_entries": 111,
+  "paid_entries": 240,
+  "converging_entries": 121,
   "ladder_paced_bound": {
     "expression": "(n_sub + n_ladder) * N_idle + n_sub",
     "at_registered_values": 400,
@@ -20,52 +20,94 @@
     "slack": 200
   },
   "call_ceiling": {
-    "rederivable": false,
-    "entries_carrying_the_split": 0,
-    "of_paid_entries": 220,
-    "why_not": "no entry carries api_ms and harness_ms, so the agent's time and the harness's cannot be told apart. §6.4 excludes the harness's evaluation from every ceiling, so seconds-per-call measured over the whole run is not the latency this row reads.",
-    "api_seconds_per_call": null,
+    "rederivable": true,
+    "entries_carrying_the_split": 20,
+    "of_paid_entries": 240,
+    "why_not": null,
+    "api_seconds_per_call": {
+      "n": 20,
+      "min": 1.768844827586207,
+      "p50": 2.8047999999999997,
+      "p90": 5.67884,
+      "max": 7.0274
+    },
+    "api_seconds_per_invocation": {
+      "n": 10,
+      "min": 1.8599375,
+      "p50": 2.7826,
+      "p90": 7.0274,
+      "max": 7.0274
+    },
+    "harness_share_of_measured_time": 0.344,
+    "wall_clock_buys_invocations": {
+      "_what": "60 minutes of API time at the observed seconds-per-invocation of the converging runs.",
+      "at_p50_latency": 1294,
+      "at_p90_latency": 512,
+      "at_worst_latency": 512,
+      "registered_call_ceiling": 600
+    },
     "run_wall_clock_seconds_estimate": {
-      "n": 215,
+      "n": 234,
       "min": 27.094,
-      "p50": 94.186,
-      "p90": 193.06,
+      "p50": 97.555,
+      "p90": 196.22,
       "max": 1273.973
     },
     "seconds_per_call_INCLUDING_HARNESS": {
-      "n": 215,
+      "n": 234,
       "min": 2.1204864864864863,
-      "p50": 6.551666666666667,
+      "p50": 6.533470588235295,
       "p90": 14.6015,
       "max": 424.65766666666667
     },
     "api_requests_per_run": {
-      "n": 220,
+      "n": 240,
       "min": 1,
       "p50": 21,
-      "p90": 38,
-      "max": 54
+      "p90": 39,
+      "max": 66
     },
     "_unit_note": "api_requests_per_run counts API requests. §6.4's ceiling counts agent invocations, and one request can carry several tool_use blocks, so these are different units and the second is not derivable from the ledger alone."
   },
   "token_ceiling": {
-    "rederivable": false,
-    "entries_naming_their_trace": 0,
-    "of_paid_entries": 220,
-    "why_not": "the derivation is tokens per INVOCATION; tokens are recorded per run here and invocations per run in the trace, and no entry names the trace it paid for, so the two cannot be put side by side.",
+    "rederivable": true,
+    "entries_naming_their_trace": 20,
+    "of_paid_entries": 240,
+    "why_not": null,
     "newly_supplied_or_generated_per_run": {
-      "n": 111,
+      "n": 121,
       "min": 2493,
-      "p50": 15222,
+      "p50": 15705,
       "p90": 32396,
       "max": 175214
     },
     "newly_supplied_or_generated_per_API_REQUEST": {
-      "n": 111,
+      "n": 121,
       "min": 557.6666666666666,
       "p50": 2537,
       "p90": 3330.5,
       "max": 13478
+    },
+    "newly_supplied_or_generated_per_INVOCATION": {
+      "n": 10,
+      "min": 1534.8125,
+      "p50": 2406.875,
+      "p90": 2915.6,
+      "max": 2915.6
+    },
+    "invocations_per_API_request": {
+      "n": 10,
+      "min": 0.8125,
+      "p50": 1.1428571428571428,
+      "p90": 1.6,
+      "max": 1.6
+    },
+    "candidates_per_invocation": {
+      "_what": "the registered 600-invocation call ceiling times the observed newly supplied-or-generated tokens per INVOCATION — the unit §6.4's ceiling counts.",
+      "from_p50": 1444125,
+      "from_p90": 1749360,
+      "from_max": 1749360,
+      "registered": 2000000
     },
     "_statistic_is_unnamed": "§6.4's run_limit row names the quantity — newly supplied-or-generated tokens per call — and does not say which statistic of its distribution returns the ceiling. The candidates below all satisfy the row as written.",
     "candidates_at_the_registered_call_ceiling": {

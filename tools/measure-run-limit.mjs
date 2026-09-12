@@ -37,7 +37,7 @@
 // answers differently once runs recorded under §177 exist, with no edit.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,6 +80,27 @@ const converging = paid.filter((e) => e.status === 'green');
 const withTiming = paid.filter((e) => Number.isFinite(e.api_ms) && Number.isFinite(e.harness_ms));
 const withTraceKey = paid.filter((e) => typeof e.trace === 'string' && e.trace.length > 0);
 
+// THE JOIN, PERFORMED. Announcing that a quantity has become derivable and not
+// deriving it is the shape this file was written to catch, committed by this
+// file: the first read-out after the records arrived said "re-derivable: yes"
+// and went on printing the figures of the unit it had settled for. An entry
+// that names its trace can be put beside the invocations that trace holds, and
+// the invocation is the unit §6.4's ceiling counts — the ladder-paced bound it
+// is checked against is written in "invocations of any kind ... plus the n_sub
+// submissions themselves", so a submission is inside the count.
+const AGENT_EMITTED = new Set(['agent.step', 'gen.edit', 'retrieval.query', 'doc.open']);
+const joined = withTraceKey.map((e) => {
+  const p = resolve(ROOT, e.trace);
+  if (!existsSync(p)) return null;
+  let t;
+  try { t = JSON.parse(readFileSync(p, 'utf8')); } catch { return null; }
+  const ev = t.events ?? [];
+  const invocations = ev.filter((x) => AGENT_EMITTED.has(x.type)).length
+    + ev.filter((x) => x.type === 'exec.accept').length;
+  return invocations > 0 ? { ...e, invocations } : null;
+}).filter(Boolean);
+const joinedConverging = joined.filter((e) => e.status === 'green');
+
 // ---- the ladder-paced bound ---------------------------------------------------------
 // (n_sub + n_ladder) · N_idle + n_sub invocations of any kind, checked against
 // the call ceiling. §6.4 states the direction: the ceiling is fixed on its own
@@ -111,6 +132,27 @@ const callCeiling = {
   why_not: withTiming.length > 0 ? null
     : "no entry carries api_ms and harness_ms, so the agent's time and the harness's cannot be told apart. §6.4 excludes the harness's evaluation from every ceiling, so seconds-per-call measured over the whole run is not the latency this row reads.",
   api_seconds_per_call: dist(withTiming.filter((e) => e.calls > 0).map((e) => e.api_ms / 1000 / e.calls)),
+  // THE DERIVATION §6.4 ASKS FOR: what the fixed wall-clock buys at observed
+  // latencies, in the unit the ceiling counts. The harness's own time is left
+  // out because that row leaves it out of every ceiling — a ceiling charging an
+  // agent for the grader's work would abort a framework for a slow build.
+  api_seconds_per_invocation: dist(joinedConverging.map((e) => e.api_ms / 1000 / e.invocations)),
+  harness_share_of_measured_time: withTiming.length
+    ? Number((withTiming.reduce((n, e) => n + e.harness_ms, 0)
+      / withTiming.reduce((n, e) => n + e.api_ms + e.harness_ms, 0)).toFixed(3))
+    : null,
+  wall_clock_buys_invocations: (() => {
+    const d = dist(joinedConverging.map((e) => e.api_ms / 1000 / e.invocations));
+    if (!d) return null;
+    const secs = REGISTERED.wall_clock_minutes * 60;
+    return {
+      _what: `${REGISTERED.wall_clock_minutes} minutes of API time at the observed seconds-per-invocation of the converging runs.`,
+      at_p50_latency: Math.round(secs / d.p50),
+      at_p90_latency: Math.round(secs / d.p90),
+      at_worst_latency: Math.round(secs / d.max),
+      registered_call_ceiling: REGISTERED.call_ceiling,
+    };
+  })(),
   // What the pilot does hold, named for what it is rather than used.
   run_wall_clock_seconds_estimate: dist(durations.map((d) => d.sec)),
   seconds_per_call_INCLUDING_HARNESS: dist(durations.filter((d) => d.calls > 0).map((d) => d.sec / d.calls)),
@@ -131,6 +173,20 @@ const tokenCeiling = {
     : 'the derivation is tokens per INVOCATION; tokens are recorded per run here and invocations per run in the trace, and no entry names the trace it paid for, so the two cannot be put side by side.',
   newly_supplied_or_generated_per_run: dist(converging.map(newTokens)),
   newly_supplied_or_generated_per_API_REQUEST: dist(converging.filter((e) => e.calls > 0).map((e) => newTokens(e) / e.calls)),
+  // THE UNIT THE ROW ACTUALLY READS, available only through the join.
+  newly_supplied_or_generated_per_INVOCATION: dist(joinedConverging.map((e) => newTokens(e) / e.invocations)),
+  invocations_per_API_request: dist(joinedConverging.map((e) => e.invocations / e.calls)),
+  candidates_per_invocation: (() => {
+    const d = dist(joinedConverging.map((e) => newTokens(e) / e.invocations));
+    if (!d) return null;
+    return {
+      _what: `the registered ${REGISTERED.call_ceiling}-invocation call ceiling times the observed newly supplied-or-generated tokens per INVOCATION — the unit §6.4's ceiling counts.`,
+      from_p50: Math.round(REGISTERED.call_ceiling * d.p50),
+      from_p90: Math.round(REGISTERED.call_ceiling * d.p90),
+      from_max: Math.round(REGISTERED.call_ceiling * d.max),
+      registered: REGISTERED.token_ceiling,
+    };
+  })(),
   // §6.4 names the quantity and not the order statistic, so a derivation that
   // reads p50 and one that reads the maximum both satisfy the row while
   // differing by a factor of several. The candidates are published rather than
@@ -175,12 +231,35 @@ if (callCeiling.seconds_per_call_INCLUDING_HARNESS) {
   const s = callCeiling.seconds_per_call_INCLUDING_HARNESS;
   console.log(`  seconds per API request WITH the build and core inside: p50 ${s.p50.toFixed(2)}, p90 ${s.p90.toFixed(2)}  <- not the latency §6.4 reads`);
 }
+// THE CALL CEILING'S OWN DERIVATION, UNDER THE CALL CEILING'S OWN HEADING.
+// These lines first printed under the token ceiling's, because they were added
+// where the old token-unit figures were printed — a latency filed under the
+// wrong ceiling is a number a reader attributes to the wrong row.
+if (callCeiling.api_seconds_per_invocation) {
+  const a = callCeiling.api_seconds_per_invocation;
+  console.log(`  API seconds per INVOCATION over ${a.n} converging run(s): p50 ${a.p50.toFixed(2)}, p90 ${a.p90.toFixed(2)}, max ${a.max.toFixed(2)}`);
+  console.log(`  the harness is ${(callCeiling.harness_share_of_measured_time * 100).toFixed(0)}% of measured time and is outside every ceiling (§6.4)`);
+  const w = callCeiling.wall_clock_buys_invocations;
+  console.log(`  ${REGISTERED.wall_clock_minutes} min of API time buys ${w.at_p50_latency.toLocaleString()} invocations at p50 latency, ` +
+    `${w.at_p90_latency.toLocaleString()} at p90, ${w.at_worst_latency.toLocaleString()} at the worst observed`);
+  console.log(`  against the registered call ceiling of ${REGISTERED.call_ceiling} — ${w.at_p90_latency >= REGISTERED.call_ceiling ? 'the wall-clock buys more than the ceiling admits, so the ceiling binds first and is conservative' : 'the wall-clock buys LESS than the ceiling admits, which is the state §2.3 branches on'}`);
+  console.log(`  the ladder-paced bound is ${ladderPaced.at_registered_values}, so what the wall-clock buys ${w.at_p90_latency >= ladderPaced.at_registered_values ? 'still covers the pacing' : 'does NOT cover the pacing — §2.3\'s repair applies'}`);
+  if (a.n < 20) console.log(`  read on ${a.n} converging run(s): at this count p90 and max are the same observation, so the conservative figure rests on one run`);
+}
+
 console.log(`${LF}token ceiling — re-derivable from this pilot: ${tokenCeiling.rederivable ? 'yes' : 'NO'}`);
 if (!tokenCeiling.rederivable) console.log(`  ${tokenCeiling.why_not}`);
 console.log(`  entries naming their trace: ${withTraceKey.length} of ${paid.length}`);
-if (tokenCeiling.candidates_at_the_registered_call_ceiling) {
+if (tokenCeiling.candidates_per_invocation) {
+  const c = tokenCeiling.candidates_per_invocation;
+  const ipc = tokenCeiling.invocations_per_API_request;
+  console.log(`  tokens per INVOCATION (the ceiling's unit; ${ipc.p50.toFixed(2)} invocations per API request at p50):`);
+  console.log(`    ${REGISTERED.call_ceiling} x p50 = ${c.from_p50.toLocaleString()}, x p90 = ${c.from_p90.toLocaleString()}, x max = ${c.from_max.toLocaleString()}  against the registered ${REGISTERED.token_ceiling.toLocaleString()}`);
+  console.log('    the row names no statistic, so each of these satisfies it as written (hole 11)');
+} else if (tokenCeiling.candidates_at_the_registered_call_ceiling) {
   const c = tokenCeiling.candidates_at_the_registered_call_ceiling;
   console.log(`  and the statistic is unnamed: ${REGISTERED.call_ceiling} calls x p50 = ${c.from_p50.toLocaleString()}, x p90 = ${c.from_p90.toLocaleString()}, x max = ${c.from_max.toLocaleString()}`);
   console.log(`  against the registered ${REGISTERED.token_ceiling.toLocaleString()} — the row names no statistic, so each of these satisfies it as written`);
+  console.log('  (computed per API REQUEST, which is not the ceiling\'s unit — no entry could be joined to its trace)');
 }
 console.log(`${LF}wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1')}`);

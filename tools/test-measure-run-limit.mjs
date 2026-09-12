@@ -13,7 +13,7 @@
 // to move. A verdict that cannot change is not a reading.
 
 import {
-  writeFileSync, readFileSync, mkdtempSync, rmSync, existsSync,
+  writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync, existsSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -21,6 +21,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
 const TOOL = join(HERE, 'measure-run-limit.mjs');
 const work = mkdtempSync(join(tmpdir(), 'aoi-run-limit-test-'));
 
@@ -158,6 +159,76 @@ const entry = (o) => {
   check(typeof m.json.token_ceiling._statistic_is_unnamed === 'string',
     'and the read-out says the row names no statistic',
     'nothing recorded that the statistic is unnamed');
+}
+
+// ---- the join, actually exercised ----------------------------------------------------
+//
+// Every check above passes without a single trace file existing on disk, so the
+// join path — the one that supplies the unit §6.4's ceiling counts — was never
+// entered by this control. That is the green that means nothing was looked at,
+// in the file written to catch it. These fixtures put real traces where the
+// ledger says they are, and every figure below is built so that reading the
+// WRONG field gives a different answer: invocations are deliberately not equal
+// to API requests, so a tool dividing by `calls` lands somewhere else.
+{
+  const traceDir = join(ROOT, 'traces', 'runs', `test-runlimit-${process.pid}`);
+  mkdirSync(traceDir, { recursive: true });
+  const rel = `traces/runs/test-runlimit-${process.pid}`;
+  // 10 invocations: 8 agent-emitted plus 2 submissions (§6.4's bound counts the
+  // submissions in, "invocations of any kind ... plus the n_sub submissions").
+  const writeTrace = (name) => {
+    const ev = [];
+    for (let i = 0; i < 8; i += 1) ev.push({ type: 'agent.step', tool: 'read', args_digest: 'd' });
+    for (let i = 0; i < 2; i += 1) {
+      ev.push({ type: 'artifact.snapshot', submission_index: i + 1, tree_hash: 'h', files: [] });
+      ev.push({ type: 'exec.build', ok: true });
+      ev.push({ type: 'exec.accept', submission_index: i + 1, core: [{ test_id: 'a', passed: true }], new_regressions: [], green: true });
+    }
+    ev.push({ type: 'run.end', status: 'green', gates: { boot: true, core: true } });
+    writeFileSync(join(traceDir, name), JSON.stringify({
+      run: { task: { id: 't-note-list' }, framework: { name: 'react' }, condition: { tau: 0, pull: 'clean' }, trial: 1 },
+      events: ev,
+    }));
+    return `${rel}/${name}`;
+  };
+  // calls = 5 against 10 invocations, api_ms = 20000, harness_ms = 20000,
+  // tokens newly supplied = 1500. Per invocation that is 2.0s and 150 tokens;
+  // per API request it would be 4.0s and 300 tokens.
+  const runs = ['a.json', 'b.json'].map((n) => entry({ calls: 5, api_ms: 20000, harness_ms: 20000, trace: writeTrace(n) }));
+  const m = measure(ledger('joined', runs), 'joined');
+  check(m.status === 0, 'the joined fixture reads', `exit ${m.status}`);
+
+  const a = m.json.call_ceiling.api_seconds_per_invocation;
+  check(!!a && a.p50 === 2,
+    'API seconds per invocation divide api_ms by the trace\'s invocations, not by API requests',
+    `p50 read ${a?.p50} — 4 would mean the API-request count was used instead of the trace's invocations`);
+  check(m.json.call_ceiling.harness_share_of_measured_time === 0.5,
+    'the harness share is api against harness and nothing else',
+    `share read ${m.json.call_ceiling.harness_share_of_measured_time}`);
+  const w = m.json.call_ceiling.wall_clock_buys_invocations;
+  check(!!w && w.at_p50_latency === 1800,
+    'what the fixed wall-clock buys is 3600 seconds of API time over that latency',
+    `at p50 the tool says ${w?.at_p50_latency}, expected 1800`);
+
+  const per = m.json.token_ceiling.newly_supplied_or_generated_per_INVOCATION;
+  check(!!per && per.p50 === 150,
+    'newly supplied-or-generated tokens are divided by invocations too',
+    `p50 read ${per?.p50} — 300 would be the per-API-request figure`);
+  const c = m.json.token_ceiling.candidates_per_invocation;
+  check(!!c && c.from_p50 === 90000,
+    'the candidates are the registered call ceiling times that, in the ceiling\'s own unit',
+    `from_p50 read ${c?.from_p50}, expected 600 x 150`);
+  check(/tokens per INVOCATION/.test(m.stdout) && /API seconds per INVOCATION/.test(m.stdout),
+    'and the console prints the derivation rather than only declaring it available',
+    m.stdout);
+
+  // A trace key naming a file that is not there falls back rather than throwing.
+  const gone = measure(ledger('gone', [entry({ api_ms: 1000, harness_ms: 1000, trace: `${rel}/missing.json` })]), 'gone');
+  check(gone.status === 0 && gone.json.token_ceiling.candidates_per_invocation === null,
+    'a trace key pointing at nothing falls back to the per-request figures instead of failing',
+    `exit ${gone.status}, candidates ${JSON.stringify(gone.json?.token_ceiling?.candidates_per_invocation)}`);
+
+  try { rmSync(traceDir, { recursive: true, force: true }); } catch { /* leave it */ }
 }
 
 // ---- a ledger that cannot be read refuses -------------------------------------------

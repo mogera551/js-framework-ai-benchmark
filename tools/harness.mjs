@@ -944,6 +944,22 @@ async function main() {
   }
 
   // ---- run end ---------------------------------------------------------------------
+  // §2.2 GIVES run_limit's EXPIRY ITS STATUS, AND IT IS `aborted`: "`aborted`
+  // means the harness stopped the run on run_limit (registry §6.4) and §0.3's
+  // reading is not green; a run the ceiling stopped after a green verdict is
+  // `green`, not `aborted`." This harness ended it not_green until §184, which
+  // is §168's correction applied one row too wide — that section moved the
+  // n_sub CAP to not_green, rightly, because §2.2 has the harness end the run
+  // at the cap and §0.3 reads such a run as a completed non-completion. The
+  // resource ceiling is the other case and the spec names it.
+  //
+  // The guards are the exception and the cap. `lastGreen` is §0.3's
+  // highest-index reading, so a run that reached green and was stopped by the
+  // ceiling keeps `green`; `ceiling` marks the n_sub path, which keeps its own
+  // ending.
+  if (!aborted && !ceiling && !lastGreen && invocations >= rule.run_limit) {
+    aborted = `run_limit = ${rule.run_limit} invocations reached`;
+  }
   checkpoint('run_end');
   const status = aborted ? 'aborted' : (lastGreen ? 'green' : 'not_green');
   events.push({

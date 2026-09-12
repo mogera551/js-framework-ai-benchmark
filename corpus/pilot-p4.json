@@ -1,61 +1,61 @@
 {
   "_what": "The §2.3 calibration read-out of pilot-p4: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
   "measured_by": "tools/measure-pilot.mjs",
-  "runs": 20,
-  "runs_scored": 20,
+  "runs": 38,
+  "runs_scored": 38,
   "excluded_as_harness_failure": [],
-  "completed_build_and_core": 10,
-  "green_by_trace_label": 10,
+  "completed_build_and_core": 17,
+  "green_by_trace_label": 17,
   "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
   "green_rate_by_condition": {
-    "c2": "10/20"
+    "c2": "17/38"
   },
   "frameworks": {
     "angular": {
-      "runs": 4,
-      "completed": 3,
-      "rate": 0.75,
+      "runs": 7,
+      "completed": 5,
+      "rate": 0.714,
       "by_condition": {
-        "c2": "3/4"
+        "c2": "5/7"
       }
     },
     "react": {
-      "runs": 4,
-      "completed": 1,
+      "runs": 8,
+      "completed": 2,
       "rate": 0.25,
       "by_condition": {
-        "c2": "1/4"
+        "c2": "2/8"
       }
     },
     "solid": {
-      "runs": 4,
-      "completed": 1,
+      "runs": 8,
+      "completed": 2,
       "rate": 0.25,
       "by_condition": {
-        "c2": "1/4"
+        "c2": "2/8"
       }
     },
     "svelte": {
-      "runs": 4,
-      "completed": 3,
-      "rate": 0.75,
+      "runs": 7,
+      "completed": 5,
+      "rate": 0.714,
       "by_condition": {
-        "c2": "3/4"
+        "c2": "5/7"
       }
     },
     "vue": {
-      "runs": 4,
-      "completed": 2,
-      "rate": 0.5,
+      "runs": 8,
+      "completed": 3,
+      "rate": 0.375,
       "by_condition": {
-        "c2": "2/4"
+        "c2": "3/8"
       }
     }
   },
   "across_frameworks": {
-    "completion_rate_mean": 0.5,
-    "completion_rate_sd": 0.25,
-    "_not_d_min": "§7.5's d_min is a standard deviation across frameworks, and this is one — but not that one. This slice runs one paraphrase and 1 seed(s) per cell where §12 asks n_para x s_base, so the spread here still mixes the between-framework difference with the run-to-run noise seeds exist to average out. It is the shape d_min would be read from, below the floor allocation."
+    "completion_rate_mean": 0.461,
+    "completion_rate_sd": 0.237,
+    "_not_d_min": "§7.5's d_min is a standard deviation across frameworks, and this is one — but not that one. This slice runs one paraphrase and 2 seed(s) per cell where §12 asks n_para x s_base, so the spread here still mixes the between-framework difference with the run-to-run noise seeds exist to average out. It is the shape d_min would be read from, below the floor allocation."
   },
   "invocations": {
     "green": {
@@ -65,7 +65,7 @@
       "max": 16
     },
     "not_green": {
-      "min": 26,
+      "min": 24,
       "p50": 60,
       "p90": 60,
       "max": 60
@@ -75,7 +75,7 @@
     "green": {
       "min": 1,
       "p50": 1,
-      "p90": 3,
+      "p90": 2,
       "max": 3
     },
     "not_green": {
@@ -86,13 +86,13 @@
     }
   },
   "hints_fired": {
-    "stall:1": 9,
+    "stall:1": 18,
     "idle:2": 1
   },
-  "runs_ended_by_n_sub": 2,
+  "runs_ended_by_n_sub": 6,
   "statuses": {
-    "not_green": 10,
-    "green": 10
+    "not_green": 21,
+    "green": 17
   },
   "comprehension_read_at_index_1": {
     "_rule": "§0.3's green row reads a Comprehension run's green at submission index 1 and caps that type at one submission; the harness ran one ceiling for every type until §179.",
@@ -106,60 +106,60 @@
   "pull_channel": {
     "queries": {
       "min": 0,
-      "p50": 4,
+      "p50": 6,
       "p90": 35,
       "max": 37
     },
-    "opens_total": 37
+    "opens_total": 77
   },
   "cells": {
     "t-due-dates c2": {
       "by_framework": {
         "angular": "0/1",
-        "react": "0/1",
-        "solid": "0/1",
+        "react": "0/2",
+        "solid": "0/2",
         "svelte": "0/1",
-        "vue": "0/1"
+        "vue": "0/2"
       },
       "spread": 0,
       "separates_frameworks": false,
-      "seeds_per_cell": 1
+      "seeds_per_cell": 2
     },
     "t-note-list c2": {
       "by_framework": {
-        "angular": "1/1",
-        "react": "0/1",
-        "solid": "0/1",
-        "svelte": "1/1",
-        "vue": "1/1"
+        "angular": "2/2",
+        "react": "0/2",
+        "solid": "0/2",
+        "svelte": "2/2",
+        "vue": "2/2"
       },
       "spread": 1,
       "separates_frameworks": true,
-      "seeds_per_cell": 1
+      "seeds_per_cell": 2
     },
     "t-take-back c2": {
       "by_framework": {
-        "angular": "1/1",
-        "react": "1/1",
-        "solid": "1/1",
-        "svelte": "1/1",
-        "vue": "0/1"
+        "angular": "2/2",
+        "react": "2/2",
+        "solid": "2/2",
+        "svelte": "2/2",
+        "vue": "0/2"
       },
       "spread": 1,
       "separates_frameworks": true,
-      "seeds_per_cell": 1
+      "seeds_per_cell": 2
     },
     "t-tally-board c2": {
       "by_framework": {
-        "angular": "1/1",
-        "react": "0/1",
-        "solid": "0/1",
-        "svelte": "1/1",
-        "vue": "1/1"
+        "angular": "1/2",
+        "react": "0/2",
+        "solid": "0/2",
+        "svelte": "1/2",
+        "vue": "1/2"
       },
-      "spread": 1,
+      "spread": 0.5,
       "separates_frameworks": true,
-      "seeds_per_cell": 1
+      "seeds_per_cell": 2
     }
   },
   "rows": [
@@ -214,6 +214,31 @@
       "final_build_ok": true
     },
     {
+      "file": "t-due-dates.react.c2.s2.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 4,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 37,
+      "opens": 2,
+      "final_core": "4/5",
+      "final_build_ok": true
+    },
+    {
       "file": "t-due-dates.solid.c2.s1.json",
       "task": "t-due-dates",
       "task_type": "Modification",
@@ -237,6 +262,31 @@
       "opens": 7,
       "final_core": "4/5",
       "final_build_ok": true
+    },
+    {
+      "file": "t-due-dates.solid.c2.s2.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "solid",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 35,
+      "opens": 5,
+      "final_core": "4/5",
+      "final_build_ok": false
     },
     {
       "file": "t-due-dates.svelte.c2.s1.json",
@@ -289,6 +339,31 @@
       "final_build_ok": true
     },
     {
+      "file": "t-due-dates.vue.c2.s2.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "vue",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 58,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 31,
+      "opens": 7,
+      "final_core": "4/5",
+      "final_build_ok": true
+    },
+    {
       "file": "t-note-list.angular.c2.s1.json",
       "task": "t-note-list",
       "task_type": "Generation",
@@ -307,6 +382,29 @@
       "invocations": 8,
       "hints": [],
       "queries": 0,
+      "opens": 0,
+      "final_core": "4/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-note-list.angular.c2.s2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "angular",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 2,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 12,
+      "hints": [],
+      "queries": 2,
       "opens": 0,
       "final_core": "4/4",
       "final_build_ok": true
@@ -338,6 +436,31 @@
       "final_build_ok": true
     },
     {
+      "file": "t-note-list.react.c2.s2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 4,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 26,
+      "opens": 4,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
       "file": "t-note-list.solid.c2.s1.json",
       "task": "t-note-list",
       "task_type": "Generation",
@@ -363,6 +486,31 @@
       "final_build_ok": false
     },
     {
+      "file": "t-note-list.solid.c2.s2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "solid",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 17,
+      "opens": 3,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
       "file": "t-note-list.svelte.c2.s1.json",
       "task": "t-note-list",
       "task_type": "Generation",
@@ -379,6 +527,29 @@
       "submissions": 1,
       "submissions_beyond_the_cap": 0,
       "invocations": 8,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "4/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-note-list.svelte.c2.s2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "svelte",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 10,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -409,6 +580,29 @@
       "final_build_ok": true
     },
     {
+      "file": "t-note-list.vue.c2.s2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "vue",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 13,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "4/4",
+      "final_build_ok": true
+    },
+    {
       "file": "t-take-back.angular.c2.s1.json",
       "task": "t-take-back",
       "task_type": "Modification",
@@ -427,6 +621,29 @@
       "invocations": 10,
       "hints": [],
       "queries": 1,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-take-back.angular.c2.s2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "angular",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 6,
+      "hints": [],
+      "queries": 0,
       "opens": 0,
       "final_core": "5/5",
       "final_build_ok": true
@@ -455,6 +672,29 @@
       "final_build_ok": true
     },
     {
+      "file": "t-take-back.react.c2.s2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 6,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
       "file": "t-take-back.solid.c2.s1.json",
       "task": "t-take-back",
       "task_type": "Modification",
@@ -478,6 +718,29 @@
       "final_build_ok": true
     },
     {
+      "file": "t-take-back.solid.c2.s2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "solid",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 2,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 16,
+      "hints": [],
+      "queries": 2,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
       "file": "t-take-back.svelte.c2.s1.json",
       "task": "t-take-back",
       "task_type": "Modification",
@@ -494,6 +757,29 @@
       "submissions": 1,
       "submissions_beyond_the_cap": 0,
       "invocations": 5,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-take-back.svelte.c2.s2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "svelte",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 6,
       "hints": [],
       "queries": 0,
       "opens": 0,
@@ -524,6 +810,29 @@
       "final_build_ok": false
     },
     {
+      "file": "t-take-back.vue.c2.s2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "vue",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 24,
+      "hints": [],
+      "queries": 3,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": false
+    },
+    {
       "file": "t-tally-board.angular.c2.s1.json",
       "task": "t-tally-board",
       "task_type": "Generation",
@@ -545,6 +854,31 @@
       "opens": 0,
       "final_core": "4/4",
       "final_build_ok": true
+    },
+    {
+      "file": "t-tally-board.angular.c2.s2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "angular",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": false
+      },
+      "submissions": 5,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 24,
+      "opens": 2,
+      "final_core": "0/4",
+      "final_build_ok": false
     },
     {
       "file": "t-tally-board.react.c2.s1.json",
@@ -572,6 +906,31 @@
       "final_build_ok": false
     },
     {
+      "file": "t-tally-board.react.c2.s2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 5,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 26,
+      "opens": 4,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
       "file": "t-tally-board.solid.c2.s1.json",
       "task": "t-tally-board",
       "task_type": "Generation",
@@ -593,6 +952,31 @@
       ],
       "queries": 26,
       "opens": 3,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-tally-board.solid.c2.s2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "solid",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 5,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 17,
+      "opens": 6,
       "final_core": "0/4",
       "final_build_ok": true
     },
@@ -620,6 +1004,31 @@
       "final_build_ok": true
     },
     {
+      "file": "t-tally-board.svelte.c2.s2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "svelte",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 37,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 14,
+      "opens": 5,
+      "final_core": "3/4",
+      "final_build_ok": true
+    },
+    {
       "file": "t-tally-board.vue.c2.s1.json",
       "task": "t-tally-board",
       "task_type": "Generation",
@@ -641,6 +1050,29 @@
       "opens": 0,
       "final_core": "4/4",
       "final_build_ok": true
+    },
+    {
+      "file": "t-tally-board.vue.c2.s2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "vue",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 43,
+      "hints": [],
+      "queries": 6,
+      "opens": 2,
+      "final_core": "4/4",
+      "final_build_ok": false
     }
   ]
 }

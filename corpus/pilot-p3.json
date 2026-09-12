@@ -2,20 +2,14 @@
   "_what": "The §2.3 calibration read-out of pilot-p3: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
   "measured_by": "tools/measure-pilot.mjs",
   "runs": 120,
-  "runs_scored": 119,
-  "excluded_as_harness_failure": [
-    {
-      "file": "t-tally-board.react.c2.s3.json",
-      "status": "aborted",
-      "why": "the harness ended this run, so it measures the harness and not the subject (§168)"
-    }
-  ],
+  "runs_scored": 120,
+  "excluded_as_harness_failure": [],
   "completed_build_and_core": 52,
   "green_by_trace_label": 52,
   "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
   "green_rate_by_condition": {
     "c0": "14/30",
-    "c2": "38/89"
+    "c2": "38/90"
   },
   "frameworks": {
     "angular": {
@@ -28,12 +22,12 @@
       }
     },
     "react": {
-      "runs": 23,
+      "runs": 24,
       "completed": 9,
-      "rate": 0.391,
+      "rate": 0.375,
       "by_condition": {
         "c0": "2/6",
-        "c2": "7/17"
+        "c2": "7/18"
       }
     },
     "solid": {
@@ -65,8 +59,8 @@
     }
   },
   "across_frameworks": {
-    "completion_rate_mean": 0.436,
-    "completion_rate_sd": 0.125,
+    "completion_rate_mean": 0.433,
+    "completion_rate_sd": 0.127,
     "_not_d_min": "§7.5's d_min is a standard deviation across frameworks, and this is one — but not that one. This slice runs one paraphrase and 3 seed(s) per cell where §12 asks n_para x s_base, so the spread here still mixes the between-framework difference with the run-to-run noise seeds exist to average out. It is the shape d_min would be read from, below the floor allocation."
   },
   "invocations": {
@@ -99,7 +93,7 @@
   },
   "hints_fired": {
     "stall:1": 32,
-    "idle:1": 43,
+    "idle:1": 44,
     "stall:2": 3,
     "stall:3": 10,
     "idle:2": 14
@@ -135,7 +129,7 @@
       "p90": 24,
       "max": 27
     },
-    "opens_total": 118
+    "opens_total": 119
   },
   "cells": {
     "t-clear-while-filtered c2": {
@@ -225,7 +219,7 @@
     "t-tally-board c2": {
       "by_framework": {
         "angular": "2/3",
-        "react": "0/2",
+        "react": "0/3",
         "solid": "0/3",
         "svelte": "0/3",
         "vue": "2/3"

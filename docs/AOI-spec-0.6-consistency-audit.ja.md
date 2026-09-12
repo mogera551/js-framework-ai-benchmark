@@ -49240,3 +49240,77 @@ n_sub と N_stall は k=20 でも **1 を返して below-bound**。§176・§178
 
 
 ---
+
+## §184 §2.2 の `aborted` を器械に戻した —— 除外は「測っていない」の別名だった
+
+§183 が三つの乖離を記録し、判断を仰いだ。ユーザーは推奨案（A）を選んだ。**仕様に合わせ、除外を狭める。**
+
+### 1. 仕様は二箇所で答えを持っていた
+
+**§2.2**（逐語）：
+
+> **`aborted` means the harness stopped the run on run_limit**（登録簿 §6.4）**and §0.3's reading is not green**; a run the ceiling stopped after a green verdict is `green`, not `aborted`.
+
+**§5.2-A**（逐語）：
+
+> its denominator is **every scored run** of the population defined below, including runs that received a ladder injection; those count as non-completions. **Excluding them would compute the rate over exactly the runs that never needed help, which is close to one by construction and measures nothing.**
+
+つまり `aborted` は**資源上限を使い切った run**＝主体の振る舞いであって、器械の故障ではない。そして分母から外してはならない。
+
+**外した場合の代償は測ってある** —— 全 206 run のうち **77 本（37%）が run_limit の天井で終了**しており、§174 の除外規則をそのまま当てると p3 の完了率は **.500 → .843**、**順位まで壊れる**（vue と solid が angular を抜き react が最下位）。§5.2-A が「構成上 1 に近く、何も測らない」と書いたものが、そのまま出る。
+
+### 2. 直したもの
+
+**harness** —— run_limit 到達は `aborted`。guard は二つで、どちらも §2.2 の文に対応する：`lastGreen`（§0.3 の最高 index 読み。green 到達後に ceiling が止めた run は `green` のまま）と `ceiling`（n_sub の天井は §2.2 が別に定めており、§168 の判断はそちらでは正しい）。**§168 は n_sub を正しく直し、run_limit まで一行広く適用してしまっていた。**
+
+**measure-pilot** —— `HARNESS_FAILURE` を**空集合**に。機構は残した：器械が自分の都合で失敗する run は実在の分類で、trace の外の成果物がそれを marker として持つようになれば、この集合に入り、名前付きで分母を離れる。**それまでは何も入らず、読み出しはそう書く**（推測で除外しない）。
+
+そして出力に、**反駁された根拠が文字列として三箇所埋まっていた** —— `runs_scored` の注釈、除外 entry の `why`、console の `OUT OF EVERY RATE … (§168)`。規則より長生きする文で、将来この集合が埋まったときに誤った正当化を印字するところだった。三つとも書き換えた。
+
+### 3. 対照が二つの誤りを捕らえた —— どちらも私の fixture
+
+- **天井の対照が、天井に一度も到達していなかった。** `stub-idle` は自分で `run_limit − 2` 回で止まる作りで、loop は run_limit ではなく **driver の終了**で抜けていた。invocations は 4、上限は 6。**規則は正しく発火せず、正しく発火しなかった**。`stub-cap`（`while(true)`）に差し替え、`--n-sub 99` で提出上限を退けて **run_limit だけが binding する形**にした。
+- **seed 配分の期待値が古くなった。** `_not_d_min` が「2 seed(s) per cell」から「**2 / 3**」へ動いた。aborted run を数えるようになった結果、fixture の `t-a c2` が react で 3 run になったからで、**規則変更の正しい帰結**である。期待値を実体に合わせた（意図は保った —— この検査は「配分を literal ではなくデータから読む」ことを見ている）。
+
+**そして防護が効いた。** 対照が落ちた時点で、`&&` の鎖は読み出しの再生成を実行しなかった。§179 で自分が `| tail` を挟んで壊したのと同じ形が、今回は正しく止めた。
+
+test-harness **51 → 56/0**、test-measure-pilot **29 → 28/0**（除外 block の検査が 5 → 4 になった分）。
+
+### 4. 実際に動いた数
+
+| p3 | §179 時点 | §184 |
+|---|---|---|
+| scored / read | 119 / 120 | **120 / 120** |
+| react | 9/23 = .391 | **9/24 = .375** |
+| 平均 | .436 | **.433** |
+| sd | .125 | .127 |
+| 順位 | svelte > angular > vue > react > solid | **不変** |
+
+**動いたのは 1 本**（§175 で解消した doc_id の run）。除外が開けていた差が閉じた。
+
+### 5. 修正が届かない範囲 —— 穴 #10 が実害として効いた
+
+**77 本の天井 run は、trace に `not_green` が焼き付いたままである。** harness の修正は**今後の run にしか効かない**。
+
+§176（ladder の定義域）と §179（§0.3 の index-1 読み）では、**読み手が規則を旧 trace に後から当てられた** —— 規則が読むもの（hint の位置、提出の順序）が trace にあったからである。**今回は当てられない。** §2.2 の規則を当てるには各 run の `run_limit` が要るが、**trace はそれを持っていない**。pilot 別に 40／60 と決め打てば、この監査が直し続けてきた「データを説明する literal」を自作することになる。
+
+**穴 #10（trace が実行時 knob 値を持たない）が、初めて実害として効いた場面である。** §176 で登録したときは「読み手が censored を見分けられない」という可読性の問題として書いたが、**規則の遡及適用そのものを塞ぐ**ことがここで分かった。
+
+### 6. 穴 #12 を登録した
+
+§2.2 は `aborted` に一つの意味しか与えず、凍結 schema は `run.end.status` を三値に閉じ `additionalProperties: false` を置いている。**自分の都合で失敗した器械には、trace に書く場所が無い。** 借りれば §5.2-A が主体の非完了として数え、黙れば得ていない判定を報告することになる。この repository は借り、§174 はその借りた意味の上に除外規則を建てた。
+
+### 7. 数
+
+- test-harness **56/0**、test-measure-pilot **28/0**、`corpus/pilot-p1..p4.json` 再生成。
+- p3：120/120 scored、react .375、平均 .433、順位不変。p4：38/38、平均 .461。
+- 穴の台帳 **12 件**（生きた 11 件、#7 は撤回）。
+- **API 実行なし。** 台帳 $21.24／$25 据置。
+- 数は写していない。`measure-pilot` が印字する。
+
+### 8. この節が残す一文
+
+> **除外は「測っていない」の別名だった。§5.2-A はその除外が何を生むかまで書いていた —— 構成上 1 に近く、何も測らない率。私はその率を作り（.843）、測り、戻した。そして戻してなお、77 本の run には旧い札が残る —— 規則を遡って当てるのに必要なものを、trace が持っていないからである。**
+
+
+---

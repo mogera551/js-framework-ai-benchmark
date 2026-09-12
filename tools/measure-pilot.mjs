@@ -111,23 +111,31 @@ const dist = (xs) => {
   const at = (q) => (s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : 0);
   return { min: s[0] ?? 0, p50: at(0.5), p90: at(0.9), max: s.at(-1) ?? 0 };
 };
-// A HARNESS FAILURE IS NOT AN OBSERVATION OF THE SUBJECT. `aborted` is the
-// status the harness gives a run IT ended — the subject did not lose, it was
-// stopped — so such a run answers no question about how often a subject
-// completes a cell, and it is out of every denominator below.
+// AN `aborted` RUN IS IN THE DENOMINATOR, AND §5.2-A SAYS SO IN ITS OWN WORDS:
+// "its denominator is EVERY SCORED RUN of the population defined below,
+// including runs that received a ladder injection; those count as
+// non-completions. Excluding them would compute the rate over exactly the runs
+// that never needed help, which is close to one by construction and measures
+// nothing."
 //
-// §168 is the precedent, and it cuts from the other side: seven runs that hit
-// the n_sub ceiling wore `aborted` WRONGLY, and that was a defect precisely
-// because the status pulls a run out of A's denominator. It did not pull them
-// out. Nothing here read the status at all, so every rate counted a stopped
-// run exactly like a run the subject lost — the mislabel of §168 and the
-// unread label here are the same hole entered from opposite ends.
+// §174 built the opposite rule here, on a reading of `aborted` the spec does
+// not have. §2.2 gives that status one meaning — "the harness stopped the run
+// on run_limit (registry §6.4) and §0.3's reading is not green" — so an
+// aborted run is a run that spent the resource ceiling, which is the subject's
+// conduct and not an instrument fault. Excluding those is precisely the
+// exclusion §5.2-A forbids, and the cost was measured before this was changed:
+// 77 of 206 pilot runs ended at that ceiling, and dropping them moves p3 from
+// .500 to .843 and reorders the panel. A rate close to one by construction.
 //
-// EXCLUDED IS NOT HIDDEN. The runs stay in `rows`, they stay counted in
-// `statuses`, and each one is named in excluded_as_harness_failure. Dropping a
-// run from a rate and concealing that it existed are different acts and only
-// the first is defensible.
-const HARNESS_FAILURE = new Set(['aborted']);
+// THE SET IS EMPTY AND THE MACHINERY STAYS. A harness that fails for its own
+// reasons — a driver throw, an unknown tool, a search on a channel §3 closed —
+// is a real category, and the frozen schema has nowhere to record it: status
+// is closed to green / not_green / aborted and run.end takes no further
+// properties (hole 12). When an artifact outside the trace carries that mark,
+// it goes in this set and every run it names leaves the denominators with its
+// name published. Until then nothing does, and the read-out says so rather
+// than quietly excluding on a guess.
+const HARNESS_FAILURE = new Set();
 const scored = rows.filter((r) => !HARNESS_FAILURE.has(r.status));
 const excluded = rows.filter((r) => HARNESS_FAILURE.has(r.status));
 
@@ -216,14 +224,19 @@ const out = {
   _what: `The §2.3 calibration read-out of ${dir.split(/[\\/]/).filter(Boolean).at(-1)}: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.`,
   measured_by: 'tools/measure-pilot.mjs',
   runs: rows.length,
-  // EVERY RATE BELOW IS OVER THE SCORED RUNS, NOT OVER EVERY TRACE READ. When
-  // these two differ, excluded_as_harness_failure names every run in the gap,
-  // so the difference can never be a silent one.
+  // EVERY RATE BELOW IS OVER THE SCORED RUNS, AND TODAY THAT IS EVERY TRACE
+  // READ. §5.2-A fixes A's denominator as "every scored run", so nothing is
+  // taken out for having ended badly — an `aborted` run spent the resource
+  // ceiling (§2.2) and is a non-completion, not an absence. The two numbers
+  // stay side by side because the set that would separate them is defined and
+  // empty: when an artifact outside the trace marks a run an instrument fault
+  // (hole 12), it lands in excluded_as_harness_failure and the gap opens with
+  // every run in it named.
   runs_scored: scored.length,
   excluded_as_harness_failure: excluded.map((r) => ({
     file: r.file,
     status: r.status,
-    why: 'the harness ended this run, so it measures the harness and not the subject (§168)',
+    why: 'an artifact outside the trace marks this run an instrument fault, which is the only ground that removes a run from A\'s denominator — §5.2-A counts every scored run, and §2.2\'s `aborted` is the resource ceiling and therefore the subject\'s conduct (§184, hole 12)',
   })),
   completed_build_and_core: completed.length,
   green_by_trace_label: green.length,
@@ -280,7 +293,7 @@ console.log(`hints fired: ${JSON.stringify(out.hints_fired)}`);
 console.log(`runs ended by the n_sub ceiling: ${out.runs_ended_by_n_sub}`);
 console.log(`statuses: ${Object.entries(out.statuses).map(([s, n]) => `${s} ${n}`).join(', ')}`);
 for (const e of out.excluded_as_harness_failure) {
-  console.log(`  OUT OF EVERY RATE — ${e.file} ended "${e.status}": the harness stopped this run, so it is not a datum about the subject (§168)`);
+  console.log(`  OUT OF EVERY RATE — ${e.file} ended "${e.status}" and is marked an instrument fault outside the trace; §5.2-A would otherwise count it (§184)`);
 }
 const c03 = out.comprehension_read_at_index_1;
 if (c03.comprehension_runs) {

@@ -177,6 +177,45 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     `the first hint followed ${acceptsFirst} submission(s); the running-minimum reading gives 2`);
 }
 
+// ---- §2.2 gives run_limit's expiry its status, and it is `aborted` -------------------
+//
+// "`aborted` means the harness stopped the run on run_limit (registry §6.4)
+// and §0.3's reading is not green; a run the ceiling stopped after a green
+// verdict is `green`, not `aborted`." The harness ended it not_green until
+// §184 — §168's correction applied one row too wide.
+//
+// THE CHECK IS A PAIR. A run that reaches the ceiling without green must be
+// aborted, and a run that reached green first must NOT be: a harness that
+// aborts on the ceiling unconditionally passes the first half and fails the
+// second, and one that never aborts fails the first.
+{
+  // stub-cap loops forever, so run_limit is what stops it — and n_sub is
+  // raised out of the way so the SUBMISSION cap cannot end the run first. The
+  // first fixture here used stub-idle, which stops itself at run_limit - 2, so
+  // the loop exited on the driver finishing and the ceiling was never reached:
+  // the check failed on a run that was never the case it describes.
+  const r = run('t-tally-board', 'react', 'stub-cap', ['--run-limit', '6', '--n-sub', '99']);
+  check(r.status === 0, 'the ceiling-bound run exits 0 and its trace validates',
+    `stub-cap exited ${r.status}\n${r.stdout}${r.stderr}`);
+  check(end(r.trace)?.status === 'aborted',
+    'a run that spends run_limit without green ends aborted (§2.2)',
+    `run.end.status is ${end(r.trace)?.status}`);
+  const accepts = eventsOf(r.trace, 'exec.accept');
+  check(accepts.length > 0 && accepts.every((a) => a.green !== true),
+    'it submitted and never went green, so the exception does not apply and the ceiling is what ended it',
+    `accepts: ${JSON.stringify(accepts.map((a) => a.green))}`);
+}
+{
+  // Green at submission 1, then it keeps submitting into a run_limit set below
+  // where it would otherwise stop. §2.2's exception holds the verdict.
+  const r = run('t-tally-board', 'react', 'stub-green-then-submit', ['--n-sub', '9', '--run-limit', '5']);
+  check(r.status === 0, 'the green-then-ceiling run exits 0 and its trace validates',
+    `stub-green-then-submit exited ${r.status}\n${r.stdout}${r.stderr}`);
+  check(end(r.trace)?.status === 'green',
+    'a run the ceiling stopped AFTER a green verdict stays green (§2.2)',
+    `run.end.status is ${end(r.trace)?.status} — the exception was not applied`);
+}
+
 // ---- §0.3's two rules for a Comprehension run, neither of which was implemented ------
 //
 // §0.3's green row: "a Comprehension run is capped at ONE submission — the cap

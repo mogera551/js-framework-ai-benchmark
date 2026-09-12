@@ -108,11 +108,18 @@ function layScoredRuns(dir) {
   writeTrace(dir, 'b.vue.2.json', { task: 't-b', framework: 'vue', condition: 'c0', trial: 2, status: 'not_green', submissions: 4, steps: 6 });
 }
 
-// ---- the exclusion is exactly an exclusion -------------------------------------------
-// Two directories differing by ONE aborted run. Every scored quantity must be
-// identical between them: that is what "out of every denominator" means, and
-// no weaker check states it. The aborted run is placed in a cell react already
-// occupies, so the cell keys and the attempted framework list match too.
+// ---- an aborted run is IN the denominator ---------------------------------------------
+// This block asserted the opposite until §184, and it was wrong in the way the
+// spec names: §5.2-A fixes A's denominator as "every scored run ... Excluding
+// them would compute the rate over exactly the runs that never needed help,
+// which is close to one by construction and measures nothing", and §2.2 gives
+// `aborted` one meaning — the harness stopped the run on run_limit — which is
+// the subject spending the resource ceiling, not an instrument fault.
+//
+// So the two directories differing by ONE aborted run must NOT read alike: the
+// aborted run is a non-completion and it moves every rate it belongs to. The
+// checks below name the moved values, so a tool that went back to excluding
+// fails on each of them rather than on a single aggregate.
 {
   const without = fixture('pilot-alpha');
   const with_ = fixture('pilot-beta');
@@ -140,55 +147,59 @@ function layScoredRuns(dir) {
     ceiling: j.runs_ended_by_n_sub,
     pull: j.pull_channel,
   });
-  check(scoredView(a.json) === scoredView(b.json),
-    'one aborted run changes NOTHING a rate is read from',
-    `the scored read-out moved:\n  without: ${scoredView(a.json)}\n  with:    ${scoredView(b.json)}`);
+  check(scoredView(a.json) !== scoredView(b.json),
+    'one aborted run MOVES the rates it belongs to — §5.2-A counts it',
+    `the read-out did not move, so the run was excluded:\n  ${scoredView(a.json)}`);
 
-  // ...and it would have, had it been counted. Without these the check above
-  // passes just as happily on a tool that reads no statuses at all.
-  check(b.json.frameworks.react.rate === 0.25 && b.json.frameworks.react.runs === 4,
-    'react is 1/4 over its scored runs, not 1/5 over every trace',
+  // The moved values, named one by one. An aggregate inequality would pass on
+  // a tool that moved the wrong thing; these say which rate took the run.
+  check(b.json.frameworks.react.rate === 0.2 && b.json.frameworks.react.runs === 5,
+    'react is 1/5 — the aborted run is a non-completion in its denominator',
     `react is ${b.json.frameworks.react.completed}/${b.json.frameworks.react.runs} rate ${b.json.frameworks.react.rate}`);
-  check(b.json.across_frameworks.completion_rate_mean === 0.5,
-    'the cross-framework mean is the scored one (0.5), not the counted-in one (0.475)',
+  check(b.json.across_frameworks.completion_rate_mean === 0.475,
+    'the cross-framework mean counts it too (0.475, not the excluded 0.5)',
     `mean is ${b.json.across_frameworks.completion_rate_mean}`);
-  check(!('idle:1' in b.json.hints_fired) && b.json.hints_fired['stall:1'] === 1,
-    'a hint fired inside an aborted run is not in the calibration distribution',
+  check(b.json.hints_fired['idle:1'] === 1 && b.json.hints_fired['stall:1'] === 1,
+    'a hint fired inside an aborted run is in the calibration distribution',
     `hints_fired is ${JSON.stringify(b.json.hints_fired)}`);
-  check(b.json.pull_channel.opens_total === 4,
-    'the aborted run\'s doc.open is out of the pull-channel total',
+  check(b.json.pull_channel.opens_total === 5,
+    'the aborted run\'s doc.open is in the pull-channel total',
     `opens_total is ${b.json.pull_channel.opens_total}`);
-  check(b.json.cells['t-a c2'].by_framework.react === '1/2',
-    'the cell reports react over its scored runs',
+  check(b.json.cells['t-a c2'].by_framework.react === '1/3',
+    'the cell counts it as one of react\'s runs in that cell',
     `cell says ${b.json.cells['t-a c2'].by_framework.react}`);
 
-  // ---- excluded is not hidden --------------------------------------------------------
-  check(b.json.runs === 9 && b.json.runs_scored === 8,
-    'the read-out reports both the traces read and the runs scored',
+  // ---- counted, and still visible as what it was --------------------------------------
+  // Two things have to hold at once: §5.2-A puts the run in the denominator,
+  // and §2.2 still calls it aborted. Counting it must not erase what it was,
+  // and showing what it was must not take it out of the rate. What closes is
+  // the GAP between traces read and runs scored.
+  check(b.json.runs === 9 && b.json.runs_scored === 9,
+    'every trace read is a run scored — the gap the exclusion opened is closed',
     `runs ${b.json.runs}, runs_scored ${b.json.runs_scored}`);
   check(b.json.statuses.aborted === 1,
-    'the aborted run is still counted in statuses',
+    'and the run is still visible as aborted in statuses',
     `statuses ${JSON.stringify(b.json.statuses)}`);
-  check(b.json.excluded_as_harness_failure.length === 1
-    && b.json.excluded_as_harness_failure[0].file === 'a.react.3.json',
-    'the excluded run is named, one by one, in the read-out',
+  check(b.json.excluded_as_harness_failure.length === 0,
+    'the exclusion set is empty: no artifact yet marks a harness fault (hole 12)',
     `excluded: ${JSON.stringify(b.json.excluded_as_harness_failure)}`);
-  check(/OUT OF EVERY RATE/.test(b.stdout) && /a\.react\.3\.json/.test(b.stdout),
-    'the console says which run left the rates and why',
-    `stdout had no exclusion line:\n${b.stdout}`);
-  check(!/OUT OF EVERY RATE/.test(a.stdout),
-    'a pilot with no harness failure says nothing about exclusions',
-    `stdout claimed an exclusion with nothing to exclude:\n${a.stdout}`);
+  check(!/OUT OF EVERY RATE/.test(b.stdout),
+    'and the console claims no exclusion it did not make',
+    `stdout still announced an exclusion:\n${b.stdout}`);
 
   // ---- the three sentences that went stale, each one now a check ---------------------
   check(/pilot-beta/.test(b.json._what) && !/pilot-p1/.test(b.json._what),
     'the read-out names the directory it actually read',
     `_what says: ${b.json._what}`);
-  check(/2 seed\(s\) per cell/.test(b.json.across_frameworks._not_d_min)
+  // "2 / 3" and not "2": counting the aborted run gives react three runs in
+  // t-a c2 where the other cells have two, and the allocation is read out of
+  // the data rather than asserted — which is the whole point of the check, and
+  // why its expected string moved when the counting rule did.
+  check(/2 \/ 3 seed\(s\) per cell/.test(b.json.across_frameworks._not_d_min)
     && !/one seed/.test(b.json.across_frameworks._not_d_min),
     'the seed allocation in the JSON is read from the data, not asserted',
     `_not_d_min says: ${b.json.across_frameworks._not_d_min}`);
-  check(/2 seed\(s\) per cell/.test(b.stdout),
+  check(/2 \/ 3 seed\(s\) per cell/.test(b.stdout),
     'the console and the JSON report the same allocation',
     `stdout disagreed:\n${b.stdout}`);
 }

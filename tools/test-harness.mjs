@@ -101,14 +101,32 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     'the idle reads left no agent.step events');
 }
 
-// ---- a run the harness must abort ---------------------------------------------------
+// ---- an open the corpus can serve, beside one it cannot ------------------------------
+//
+// A doc_id the corpus does not hold ended the whole run as `aborted` until
+// §175. It is the subject's miss, not the harness's failure — p3's one aborted
+// run had mis-copied an id the retriever itself had just returned — so it now
+// answers null, the way a read of a path that is not there answers null, and
+// the run goes on to end on its own merits.
+//
+// The stub does both halves in one run on purpose. "A miss returns null" would
+// be satisfied by a harness that returned null for EVERY open, so the hit is
+// what makes the miss mean anything; and a harness that still aborted on the
+// miss would never reach the end of the run at all.
 {
   const r = run('t-tally-board', 'react', 'stub-bad-open');
-  check(r.status === 0, 'an aborted run still writes a validating trace', `stub-bad-open exited ${r.status}\n${r.stdout}${r.stderr}`);
-  check(end(r.trace)?.status === 'aborted', 'run.end says aborted', `status ${end(r.trace)?.status}`);
-  check(eventsOf(r.trace, 'doc.open').length === 0,
-    'the open of a doc_id the corpus does not hold emitted nothing',
-    'a doc.open of a non-corpus doc_id is in the trace');
+  check(r.status === 0, 'the run completes and its trace validates', `stub-bad-open exited ${r.status}\n${r.stdout}${r.stderr}`);
+  check(end(r.trace)?.status === 'not_green',
+    'a doc_id the corpus does not hold does not abort the run',
+    `run.end.status is ${end(r.trace)?.status}, not not_green`);
+  const opens = eventsOf(r.trace, 'doc.open');
+  check(opens.length === 1 && opens[0].tokens > 0,
+    'the doc_id the corpus holds was opened and served',
+    `doc.open events: ${JSON.stringify(opens.map((o) => ({ id: o.doc_id, tokens: o.tokens })))}`);
+  const missed = eventsOf(r.trace, 'agent.step').filter((e) => e.tool === 'open');
+  check(missed.length === 1 && typeof missed[0].args_digest === 'string' && missed[0].args_digest.length > 0,
+    'the doc_id it does not hold is one agent.step and no doc.open',
+    `agent.step opens: ${JSON.stringify(missed)}`);
 }
 
 // ---- a run whose driver throws ------------------------------------------------------

@@ -387,10 +387,22 @@ const DRIVERS = {
       messages.push({ role: 'user', content: [...results, ...hintTexts.map((t) => ({ type: 'text', text: `[from the harness] ${t}` }))] });
     }
   },
-  // Opens a doc_id the sealed corpus does not hold: the run the harness must
-  // ABORT rather than serve, and whose trace must still validate.
+  // BOTH HALVES OF THE OPEN, IN ONE RUN. It searches, opens the top-ranked
+  // doc_id — one the corpus certainly holds, since the retriever just named it
+  // — and then opens THAT SAME id with a path segment dropped. That is not an
+  // invented case: p3's one aborted run asked for a doc_id exactly one segment
+  // off from the one the retriever had handed it a turn earlier.
+  //
+  // Why both halves have to be in one stub: a miss answers null, and a harness
+  // that answered null to EVERY open would satisfy a miss-only control without
+  // serving a single document. The hit is what makes the miss mean something.
   'stub-bad-open': function* () {
-    yield { tool: 'open', doc_id: 'nowhere@0.0.0/README.md' };
+    const found = yield { tool: 'search', query: 'state' };
+    const real = (found?.results ?? [])[0] ?? '';
+    yield { tool: 'open', doc_id: real };
+    // Drop one segment, the way a model mis-copies a long repetitive id.
+    const parts = real.split('/');
+    yield { tool: 'open', doc_id: parts.length > 2 ? [parts[0], ...parts.slice(2)].join('/') : `${real}.nowhere` };
   },
   // Throws mid-run: the crash path the first live smoke actually took. The
   // harness must turn the throw into an abort and still reach the run-end
@@ -700,10 +712,31 @@ async function main() {
       obs.results = ids;
     } else if (action.tool === 'open') {
       const d = byId.get(action.doc_id);
-      if (!d) { aborted = `${action.doc_id} is not a doc_id of the sealed corpus`; break; }
-      const text = d._text ?? '';
-      events.push({ type: 'doc.open', doc_id: d.doc_id, version_tag: d.version_tag, tokens: countTokens(text), scaffold: false });
-      obs.text = text;
+      // A doc_id THE CORPUS DOES NOT HOLD IS THE SUBJECT'S MISS, NOT THE
+      // HARNESS'S FAILURE. This ended the whole run as `aborted` until §175,
+      // and the seeded slice showed what that costs: p3's single aborted run
+      // asked for a doc_id one path segment off from the one the retriever had
+      // handed it a turn earlier — docs/src/tutorial/src/ carries "src" twice.
+      // Nothing about the sealed corpus was violated; retrieve.load()'s digest
+      // check is what guards the seal, not the spelling of an id. A subject
+      // that mistypes an id has behaved like a subject, which is what §168
+      // settled for the n_sub ceiling: the model's own conduct ends a run
+      // not_green, and only the harness's failure ends it aborted.
+      //
+      // So a miss answers the way `read` answers a path that is not there —
+      // null — and the run continues to green or not_green on its own merits.
+      // It is an agent.step because the frozen schema says so in its own
+      // words: "one event per agent tool invocation that produces no other
+      // event". No document was opened, so there is no doc.open; but the
+      // invocation stays counted and visible rather than silent.
+      if (!d) {
+        events.push({ type: 'agent.step', tool: 'open', args_digest: sha(String(action.doc_id ?? '')).slice(0, 16) });
+        obs.text = null;
+      } else {
+        const text = d._text ?? '';
+        events.push({ type: 'doc.open', doc_id: d.doc_id, version_tag: d.version_tag, tokens: countTokens(text), scaffold: false });
+        obs.text = text;
+      }
     } else if (action.tool === 'read') {
       const p = join(proj, action.file ?? '');
       events.push({ type: 'agent.step', tool: 'read', args_digest: sha(String(action.file ?? '')).slice(0, 16) });
@@ -734,7 +767,9 @@ async function main() {
       // first" — a run that spends its submissions without going green is a
       // non-completion (§0.3), which is `not_green` and counts in A's
       // denominator. The first pilot marked seven such runs `aborted`, which
-      // is the harness-failure status (a driver throw, a bad open) — it would
+      // is the harness-failure status (a driver throw, a search on a channel
+      // §3 closed, an unknown tool — a mistyped doc_id was on this list until
+      // §175 took it off, for the same reason the ceiling came off) — it would
       // have pulled them out of the denominator they belong in. `ceiling`
       // ends the loop the way run_limit already does: no green, not aborted.
       if (submissions >= rule.n_sub) { ceiling = `n_sub = ${rule.n_sub} submissions are spent`; break; }

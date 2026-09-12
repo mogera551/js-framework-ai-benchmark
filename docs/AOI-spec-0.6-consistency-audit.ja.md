@@ -48572,3 +48572,68 @@ B-1 を実装するにあたって `tools/` を見て、気付いた。**`measur
 
 
 ---
+
+## §175 判断 A を実行 —— 封印を守っていたのは digest であって、id の綴りではなかった
+
+§173 が開き §174 が持ち越した最後の判断に答えた。**A-1：存在しない `doc_id` は run を止めない。** `read_file` が無い path に null を返すのと同じく null を返し、run は自分の成否で green か not_green に終わる。
+
+### 1. 根拠は、実例が「幻覚ではなかった」こと
+
+p3 の唯一の abort は、model が id を発明した run ではなかった。**retriever が同じ turn に返した id を、一 segment 落として写した** run である。
+
+```
+retriever が返した:  vue@3.5.41/vuejs/docs/src/tutorial/src/step-4/description.md
+model が開こうとした: vue@3.5.41/vuejs/docs/tutorial/src/step-4/description.md
+```
+
+`docs/src/tutorial/src/` は `src` が二度出る。**器械が自分で手渡した文字列の転記ミスを、器械は「器械の失敗」と呼んでいた。**
+
+そして封印 corpus の不変条件は、この分岐が守っていたのではない。**`retrieve.load()` の digest 検査が守っている**（§160）。`byId.get()` が空を返すことは、封印が破れた徴候ではなく、**引数が corpus の鍵でなかった**というだけのことである。
+
+§168 が引いた線がそのまま当たる：**主体の振る舞いで終わる run は `not_green`、器械の失敗で終わる run が `aborted`。** n_sub 天井をこちら側へ移したのと同じ理由で、綴り違いもこちら側である。
+
+### 2. 表現は、凍結 schema が先に書いていた
+
+新しい event 型は作れない —— `schema/aoi-trace-0.6.schema.json` は凍結成果物である。では「開こうとしたが無かった」を何で表すか。schema を読んだら、**答えがその中に書いてあった**。
+
+`ev_agent_step` の `tool` は enum ではなく自由な string で、`args_digest` の説明文はこうである：
+
+> **"One event per agent tool invocation that produces no other event, working-tree reads included (§2.2)."**
+
+**他の event を生まない tool 呼び出し一回につき一つ。** 開けなかった `open_doc` はまさにそれである。だから miss は `agent.step { tool: 'open' }` を一つ出し、`doc.open` は出さない（文書は開かれていない）。**invocation は数えられ、見える。黙って消えるのではない。** 凍結物は一つも触っていない。
+
+**これで十五度以上になる** —— 決めようとしたことを、仕様が先に書いていた。
+
+### 3. 対照は、書き換えるだけでは足りなかった
+
+旧 `stub-bad-open` の対照は「`run.end` が `aborted` と言うこと」を主張していた。挙動を変えれば、この主張は当然書き換わる。だが**「miss は null を返す」だけを主張する対照は空虚になる** —— **全ての open に null を返す harness でも通ってしまう**からである。
+
+そこで stub を、p3 で実際に起きた形そのものにした：**検索し、上位の id（retriever が今名指したのだから corpus は確実に持っている）を開き、続けてその同じ id から segment を一つ落として開く。** 一回の run で両方の道を通る。
+
+- 全部 null を返す器械は、**前半**（`doc.open` が一つ、tokens > 0）で落ちる。
+- miss で abort する器械は、**後半に到達できない**。
+
+対照は 3 検査から 4 検査になった（test-harness **37/0**）。abort 経路そのものは `stub-throw` が引き続き守っている。
+
+### 4. 直した瞬間に古くなった一文
+
+n_sub 天井の注釈が、harness 失敗の原因を列挙していた —— 「**driver の throw、bad open**」。**`bad open` は、この commit でその一覧から外れた。** 変更がその変更を説明する文を置き去りにする、§162 以来この repository が何度も踏んでいる形である。同じ commit で直し、**いつ何の理由で外れたか**を文の中に残した。
+
+現在 `aborted` に残る原因：driver の throw／§3 が閉じた channel での検索／Comprehension と提出型の不一致／三部の形をなさない答え／未知の tool／driver 自身の abort。
+
+### 5. しないこと
+
+**p3 の abort した trace は回し直さない。** B-1（§174）が既にそれを全ての分母の外に置いており、あの trace は**当時の harness が何をしたかの記録**として正しい。器械を直したことは、過去の run を作り直す理由にはならない —— §168 が「再実行せず、読み出しで名指す」を選んだのと同じ判断である。
+
+### 6. 数
+
+- test-harness **37/0**（対照 +1）、test-measure-pilot 23/0、test-validator 緑、check-tasks 緑、check-freeze は held 27 / partial 2 / absent 6 で不変。
+- **API を一度も呼んでいない。** 台帳 $16.08／$25 のまま。
+- 凍結成果物の編集：**なし**。
+
+### 7. この節が残す一文
+
+> **封印を守っていたのは digest であって、id の綴りではなかった。器械が自分で手渡した文字列の写し間違いを「器械の失敗」と呼んでいる間、それは主体の振る舞いを一つ、測定から消していた。**
+
+
+---

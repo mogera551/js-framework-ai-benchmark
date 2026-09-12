@@ -1,0 +1,435 @@
+{
+  "_what": "§10-1's registered publication: what the allocation asks for, what was run, and which combinations were dropped and for which frameworks. This file registers nothing.",
+  "_obligation": "§10-1: 'The version publishes which combinations were dropped and for which frameworks ... since a framework's realized allocation is otherwise not re-derivable from §10's columns.'",
+  "measured_by": "tools/measure-allocation.mjs",
+  "registered": {
+    "conditions_by_type": {
+      "Generation": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "Repair": [
+        "c2"
+      ],
+      "Migration": [
+        "c2",
+        "c3"
+      ],
+      "Comprehension": [
+        "c2"
+      ],
+      "Trap": [
+        "c2",
+        "c3"
+      ],
+      "Modification": [
+        "c2"
+      ]
+    },
+    "_conditions_source": "§4.2, the Conditions run column (C-mix is a Stage 4 pilot addition and is not a scored condition here)",
+    "c1_counts_twice_for": "Generation",
+    "s_base_floor": 5,
+    "s_base_recommended": 10,
+    "n_para": 2,
+    "T_max": 4,
+    "n_FW": 5,
+    "n_model": 2,
+    "declared_combinations": 34,
+    "floor_runs_per_framework_model": 560,
+    "recommended_runs_per_framework_model": 800,
+    "slice_runs_per_framework": 80,
+    "theta_sat_carve_out": {
+      "_what": "the two L1 Generation tasks run C1 at tau_max with 20 seeds per paraphrase variant, because theta_sat is a one-sided bound computed on the worse of the task's two variants",
+      "seeds_per_variant": 20,
+      "type": "Generation",
+      "level": "L1",
+      "condition": "c1"
+    }
+  },
+  "reconstruction": {
+    "_what": "§10's declared task x condition count, rebuilt from §4.2's map, the task catalogue and §10's C1 convention. The tool refuses to publish unless this equals the declared figure.",
+    "non_trap_combinations": 26,
+    "trap_block_at_T_max": 8,
+    "rebuilt": 34,
+    "declared": 34,
+    "agrees": true
+  },
+  "realized": {
+    "runs": 188,
+    "by_pilot": {
+      "pilot-p1": 40,
+      "pilot-p2": 8,
+      "pilot-p3": 120,
+      "pilot-p4": 20
+    },
+    "paraphrase_variants": [
+      "v1"
+    ],
+    "frameworks": [
+      "angular",
+      "react",
+      "solid",
+      "svelte",
+      "vue"
+    ],
+    "tasks_with_a_run": 12,
+    "tasks_in_the_catalogue": 51,
+    "trap_tasks_authored": 39,
+    "trap_runs": 0,
+    "conditions": [
+      "c0",
+      "c1",
+      "c2"
+    ],
+    "cells": {
+      "t-basket|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-basket|c2": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-clear-while-filtered|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-clear-while-filtered|c2": {
+        "runs": 17,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      },
+      "t-due-dates|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-due-dates|c2": {
+        "runs": 22,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      },
+      "t-feed-page|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-feed-page|c2": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-fix-sync|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-fix-sync|c2": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-note-list|c0": {
+        "runs": 15,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      },
+      "t-note-list|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-note-list|c2": {
+        "runs": 22,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      },
+      "t-repair-todo|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-repair-todo|c2": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-retry-after-failure|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-retry-after-failure|c2": {
+        "runs": 17,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      },
+      "t-saved-notes|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-saved-notes|c2": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-stock-list|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-stock-list|c2": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-take-back|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-take-back|c2": {
+        "runs": 22,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      },
+      "t-tally-board|c0": {
+        "runs": 15,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      },
+      "t-tally-board|c1": {
+        "runs": 2,
+        "frameworks": 1,
+        "seeds": 2,
+        "meets_s_base_floor": false
+      },
+      "t-tally-board|c2": {
+        "runs": 22,
+        "frameworks": 5,
+        "seeds": 3,
+        "meets_s_base_floor": false
+      }
+    }
+  },
+  "read_from": {
+    "_what": "which directories under traces/runs were read as pilots, and which were not.",
+    "pilot_prefix": "pilot-",
+    "skipped": [
+      {
+        "dir": "test-knobs-47224",
+        "traces": 9,
+        "why": "not a pilot-* directory"
+      }
+    ]
+  },
+  "run_outside_the_registered_grid": {
+    "_what": "cells this repository ran that §4.2's condition assignment does not register. The allocation record needs both directions: what was not run, and what was run that the grid does not contain.",
+    "cells": [
+      {
+        "cell": "t-clear-while-filtered|c1",
+        "type": "Comprehension",
+        "runs": 2,
+        "why": "§4.2 runs Comprehension under c2"
+      },
+      {
+        "cell": "t-due-dates|c1",
+        "type": "Modification",
+        "runs": 2,
+        "why": "§4.2 runs Modification under c2"
+      },
+      {
+        "cell": "t-feed-page|c1",
+        "type": "Migration",
+        "runs": 2,
+        "why": "§4.2 runs Migration under c2, c3"
+      },
+      {
+        "cell": "t-fix-sync|c1",
+        "type": "Repair",
+        "runs": 2,
+        "why": "§4.2 runs Repair under c2"
+      },
+      {
+        "cell": "t-repair-todo|c1",
+        "type": "Repair",
+        "runs": 2,
+        "why": "§4.2 runs Repair under c2"
+      },
+      {
+        "cell": "t-retry-after-failure|c1",
+        "type": "Comprehension",
+        "runs": 2,
+        "why": "§4.2 runs Comprehension under c2"
+      },
+      {
+        "cell": "t-stock-list|c1",
+        "type": "Migration",
+        "runs": 2,
+        "why": "§4.2 runs Migration under c2, c3"
+      },
+      {
+        "cell": "t-take-back|c1",
+        "type": "Modification",
+        "runs": 2,
+        "why": "§4.2 runs Modification under c2"
+      }
+    ],
+    "runs": 16
+  },
+  "dropped": {
+    "_what": "registered task x condition combinations with no run, per framework of the realized panel.",
+    "_c1_note": "§10 counts C1 at the base budget and C1 at the top of the band as separate combinations; a trace stamps one tau, and this pilot ran a single push budget, so the two points collapse to one cell here and the count of dropped CELLS is below the count of dropped COMBINATIONS.",
+    "everywhere": [
+      "t-basket|c0",
+      "t-feed-page|c3",
+      "t-saved-notes|c0",
+      "t-stock-list|c3"
+    ],
+    "by_framework": {
+      "angular": {
+        "count": 14,
+        "cells": [
+          "t-basket|c0",
+          "t-basket|c1",
+          "t-basket|c2",
+          "t-feed-page|c2",
+          "t-feed-page|c3",
+          "t-fix-sync|c2",
+          "t-note-list|c1",
+          "t-repair-todo|c2",
+          "t-saved-notes|c0",
+          "t-saved-notes|c1",
+          "t-saved-notes|c2",
+          "t-stock-list|c2",
+          "t-stock-list|c3",
+          "t-tally-board|c1"
+        ]
+      },
+      "react": {
+        "count": 4,
+        "cells": [
+          "t-basket|c0",
+          "t-feed-page|c3",
+          "t-saved-notes|c0",
+          "t-stock-list|c3"
+        ]
+      },
+      "solid": {
+        "count": 14,
+        "cells": [
+          "t-basket|c0",
+          "t-basket|c1",
+          "t-basket|c2",
+          "t-feed-page|c2",
+          "t-feed-page|c3",
+          "t-fix-sync|c2",
+          "t-note-list|c1",
+          "t-repair-todo|c2",
+          "t-saved-notes|c0",
+          "t-saved-notes|c1",
+          "t-saved-notes|c2",
+          "t-stock-list|c2",
+          "t-stock-list|c3",
+          "t-tally-board|c1"
+        ]
+      },
+      "svelte": {
+        "count": 14,
+        "cells": [
+          "t-basket|c0",
+          "t-basket|c1",
+          "t-basket|c2",
+          "t-feed-page|c2",
+          "t-feed-page|c3",
+          "t-fix-sync|c2",
+          "t-note-list|c1",
+          "t-repair-todo|c2",
+          "t-saved-notes|c0",
+          "t-saved-notes|c1",
+          "t-saved-notes|c2",
+          "t-stock-list|c2",
+          "t-stock-list|c3",
+          "t-tally-board|c1"
+        ]
+      },
+      "vue": {
+        "count": 14,
+        "cells": [
+          "t-basket|c0",
+          "t-basket|c1",
+          "t-basket|c2",
+          "t-feed-page|c2",
+          "t-feed-page|c3",
+          "t-fix-sync|c2",
+          "t-note-list|c1",
+          "t-repair-todo|c2",
+          "t-saved-notes|c0",
+          "t-saved-notes|c1",
+          "t-saved-notes|c2",
+          "t-stock-list|c2",
+          "t-stock-list|c3",
+          "t-tally-board|c1"
+        ]
+      }
+    }
+  },
+  "shortfall": {
+    "_what": "§10's columns are per framework x model; this repository ran one model and a partial panel, so the comparison is stated and not reduced to a ratio.",
+    "floor_runs_per_framework_model": 560,
+    "realized_runs_total": 188,
+    "realized_runs_per_framework": {
+      "angular": 28,
+      "react": 76,
+      "solid": 28,
+      "svelte": 28,
+      "vue": 28
+    },
+    "cells_meeting_the_s_base_floor": 0,
+    "cells_realized": 26,
+    "paraphrase_variants_short_by": 1
+  },
+  "theta_sat_carve_out": {
+    "t-note-list": {
+      "required_seeds_per_variant": 20,
+      "realized_runs": 2,
+      "realized_seeds": 2,
+      "realized_frameworks": 1
+    },
+    "t-tally-board": {
+      "required_seeds_per_variant": 20,
+      "realized_runs": 2,
+      "realized_seeds": 2,
+      "realized_frameworks": 1
+    }
+  }
+}

@@ -49023,3 +49023,93 @@ test-harness **45 → 51/0**、test-measure-pilot **23 → 29/0**。
 
 
 ---
+
+## §181 §10-1 が課していた記録を初めて公表した —— 落ちた組み合わせと、格子の外で走った組み合わせ
+
+「順に実行」の三件目は §10-1 の割当だった。panel 規模（floor 約 5,600 run）は cap 上実行できないので「実現割当と登録割当の差を測る」形になる、と見ていた。**読んだら、それは §10-1 が自分で課している義務だった。**
+
+> The version **publishes which combinations were dropped and for which frameworks**, beside the record this clause already registers for a check run at an under-resolving allocation, **since a framework's realized allocation is otherwise not re-derivable from §10's columns**.
+
+理由まで書いてある —— §10 の cost columns は**完全な版が何を要するか**を述べる列であって、pilot が何を走らせたかは復元できない。この repository は一度も公表していなかった。「仕様が先に書いていた」の**十八度目**である。
+
+`tools/measure-allocation.mjs`（新設、対照 **17/0**）→ `corpus/allocation.json`。
+
+### 1. 登録側は組み直し、宣言値と合わなければ公表を拒む
+
+§4.2 の条件割当（Generation → C0/C1/C2、Repair → C2、Migration → C2/C3、Comprehension → C2、Trap → C2/C3、Modification → C2）は**仕様を書き写した表**である。この器械はそれを計算できない。
+
+だから**組み直した結果が §10 の宣言値を再現しなければ、器械は公表を拒否する**：非 Trap 26（§10 の「C1 は基本予算と帯域上端を別条件に数える／C1 は Generation に限る」規約込み）＋ Trap block 8（T_max=4 × 2 条件）＝ **34**、§10 の宣言も **34**。
+
+**宣言値を再現しない再構成は、書いた本人が規則を読み違えている証拠である。** 写した表を信じる代わりに、写した表から出る数を検査にした。
+
+### 2. 実現側 —— 足りないもの
+
+| | 登録 | 実現 |
+|---|---|---|
+| paraphrase variant | **2**（n_para） | **1**（`v1` のみ） |
+| seed / cell | **5**（s_base floor） | **26 cell 中 0 cell** が到達 |
+| 条件 | c0/c1/c2/**c3** | c0/c1/c2（**c3 は一度も走っていない**） |
+| Trap | 39 課題を著述、T_max=4 を走らせる | **0 run** |
+| 課題 | 51 | 走ったのは **12** |
+
+**Trap 行が丸ごと 0 である。** §10 の見積もりは floor 560 run のうち **160** をこの行に割り当てており、実現はその全部が欠けている。
+
+落ちた組み合わせ（22 の登録 cell に対して）：
+
+```
+どの枠組みでも落ちた 4 cell   t-basket|c0   t-feed-page|c3   t-saved-notes|c0   t-stock-list|c3
+枠組み別   react 4 落ち（76 run）   angular / solid / svelte / vue 各 14 落ち（各 28 run）
+```
+
+**react だけが 4 で、他の四つが 14。** p1 が react 単独で 10 課題 × 2 条件を回し、p3/p4 が 5 枠組みで少数の cell を回したという開発の歴史が、そのまま割当の形として出ている。
+
+### 3. 逆方向 —— 格子の外で走った 8 cell
+
+最初に器械を書いたとき、**不足だけを数えていた**。実現 cell が 26、登録 cell が 22 と合わないので調べたら、逆方向があった。
+
+```
+run OUTSIDE the registered grid: 8 cell(s), 16 run(s)
+  t-clear-while-filtered|c1   — §4.2 runs Comprehension under c2
+  t-due-dates|c1              — §4.2 runs Modification under c2
+  t-feed-page|c1              — §4.2 runs Migration under c2, c3
+  t-fix-sync|c1               — §4.2 runs Repair under c2
+  t-repair-todo|c1            — §4.2 runs Repair under c2
+  t-retry-after-failure|c1    — §4.2 runs Comprehension under c2
+  t-stock-list|c1             — §4.2 runs Migration under c2, c3
+  t-take-back|c1              — §4.2 runs Modification under c2
+```
+
+**全部 C1 である。** §4.2 は C1 を Generation にしか割り当てていないのに、p1 は十の code 課題すべてを C1 で回した。16 run —— p1 の 40 run の 4 割が、登録されていない条件での run だった。
+
+**不足だけを公表する記録は、差の半分である。** §10-1 が「そうでなければ再導出できない」と書いたのは、まさにこの両方向のことである。
+
+### 4. θ_sat は届かない
+
+carve-out は L1 Generation の 2 課題（台帳の type と level から同定：`t-note-list`・`t-tally-board`）を C1・τ_max で **variant あたり 20 seed** 走らせる。実現は **各 2 run・2 seed・1 枠組み**。§7.3 の L1 飽和検定は、この割当では評価できない。
+
+### 5. 残骸が、実際に測定を汚していた
+
+器械の最初の実行は **196 run**・paraphrase variant に**空文字が混入**と出した。原因は `traces/runs` 配下の全 dir を pilot として読んでいたことで、**§178 で削除を権限層に拒否された対照の残骸 `test-knobs-47224`（9 trace）** を数えていた。
+
+懸念していたことが起きた。`pilot-*` に限定し、**除外した dir を trace 数と理由付きで印字する**ようにした —— 黙って除くのは §174 の「外すが隠さない」に反する。
+
+### 6. 自分で直した規律を、新しいファイルで二度落とした
+
+- **`join` と `resolve`。** `--traces` に絶対 path を渡すと ROOT に貼り付いた（`…benchmark\C:\Users\…`）。**§176 で `measure-pilot.mjs` に対して直した当の欠陥**を、新しい器械で再現した。
+- **例外で落ちる対照。** 器械が失敗したとき `m.json` が null になり、対照は FAIL を報告せず TypeError で停止した。**§176 で `test-measure-knobs.mjs` に対して直した当の形**である。半分だけ硬化させるのは §174 で自分が批判した「半分の訂正」なので、深い読み取りを全部局所変数と optional chaining に直した。
+
+**一度書いた規律は、次のファイルには自動で移らない。**
+
+### 7. 数
+
+- `corpus/allocation.json`、`tools/measure-allocation.mjs`（新設）、対照 **17/0**（新設）。
+- 実現 **188 run**／26 cell／5 枠組み／variant 1（登録 2）／s_base floor 到達 **0/26**／c3 **0 run**／Trap **0 run**／格子外 **8 cell・16 run**／落ち **4（全枠組み）・react 4・他 14**。
+- **API 実行なし。** 台帳 $18.51／$25 据置。
+- 数は写していない。`measure-allocation` が印字する。
+
+### 8. この節が残す一文
+
+> **「何が足りないか」を数えるだけでは、割当の記録は半分である。足りない 4 cell の隣に、格子の外で走った 8 cell があった —— どちらも §10-1 が「そうでなければ再導出できない」と書いた当のものであり、片方だけを公表する版は、自分が何を測ったのかを公表していない。**
+
+
+---

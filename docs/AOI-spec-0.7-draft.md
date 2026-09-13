@@ -4,6 +4,10 @@ What this is: the eleven live holes of `AOI-spec-0.6-holes.md`, turned into
 changes a 0.7 author can act on. Not a specification, and not an edit to 0.6 —
 **the 0.6 body is frozen and nothing here touches it.**
 
+**Applied.** `AOI-spec-0.7.md` carries these changes at their sites. Where the
+body departs from a proposed text below, section H records the departure and
+the reason, and the entry is left as it was proposed.
+
 **The authority this draft operates under is §0.2-4.** That principle registers
 every numeric constant, acceptance test and fallback in §6.4 *before the data
 that will decide it is collected*, and closes with "Stages 4–5 evaluate the
@@ -531,3 +535,41 @@ expensive route there and keeps the cheap one written out as the fallback.
 edits that drag nothing"**, and it had been false since audit §182 corrected A1
 to two sites: a count of what the entries cost stated once and not re-checked
 when an entry's cost moved.
+
+---
+
+## H. Where the 0.7 body departs from this draft
+
+`AOI-spec-0.7.md` applies every entry above at its site. Dropping the proposed
+texts into the sentences they were written for found places where a text could
+not go in as written — a phrase the site does not contain, a clause the
+proposal would have deleted, a consumer the Moves line had not listed. Each is
+recorded here and not by rewriting the entry, so that the proposal and its
+correction can be read side by side.
+
+| Entry | What the proposed text assumed | What the body does |
+|---|---|---|
+| A2 | the token ceiling was the only ceiling in its clause with an unnamed statistic | names p90 for the call ceiling as well: the token ceiling is the call ceiling times a statistic, so naming one of the two left the derivation open (hole 13, decided at audit §186) |
+| B2 | "falls to the branch above" | names the stand-in branch — a positional reference is what (P1) returns, and §0.4 has a reference name its site |
+| B4 | its definition of `aborted` dropped 0.6's "**and §0.3's reading is not green**" | keeps the clause: without it the same run is green by §0.3 and not green by §2.2, the contradiction 0.6 added it to remove |
+| B4 | a fault is whatever the instrument fails at | adds that an action of the agent's the harness can answer is never a fault — otherwise an agent that can crash the harness moves its framework's runs out of the denominator |
+| B4 | its moves were §2.1, §5.2-A and §7.5's gate evidence row | also §6.4's θ_sat row, whose "no run-shortfall caveat, because the state cannot arise" rested on every abort staying in the denominator; §6.1 and the run_limit row, which read `aborted` as a ceiling stop; and §7.5's agent steps row, which breaks aborted runs down by ceiling. A faulted run is not re-run (decided at audit §186), and the θ_sat row now names a fault as the one stop that can shorten its sample |
+| C2 | "§3.6's gate 3" | names §3.6's freeze-time verification — "gate 3" is this repository's name for it and occurs nowhere in the specification |
+| D1 | §3.1 assembles "whole documents only" and admits the competition "deliberately" | neither phrase is in §3.1; the body states what §3.1 does say, cites §13-8 for the confound, and registers Option 2 inside §13-8 rather than as a further numbered question |
+| E1 | the split is taken "at Stage 2 or 3" | Stage 2, where the pair sets are authored: Stage 3 builds the judge, so a split taken there may already have been read. The body also names where the replacement record lands, §7.5's D judge FN / FP rates row, which a record needs |
+| E2 | the first ground is "the false-negative rate exceeding θ_D" | the first ground is failing the conformance test, which a false-positive rate past θ'_D fails as well; the proposed sentence named one of the test's two rates, the collapse the entry exists to prevent, one level down |
+
+Every change names 0.7 where it stands, because wording the body carries over
+from 0.6 unchanged — "at this revision", "the earlier form" — records 0.6's
+revisions; the body's status line says so (decided at audit §186).
+
+**What the application moved, measured**: `node tools/check-sweeps.mjs
+docs/AOI-spec-0.7.md` exits 0, every declared figure returning what is declared.
+(R3) is the one declared figure the application moved — from 19 to 21, the
+stand-in branch's record in §2.3 and the replacement record in the pair_holdout
+row — and §8.2's declaration now carries the new figure, both new sites and the
+§7.5 rows they land in. (N2)'s set total went from 343 to 349, the six new §7.5
+references each naming a row that exists; (P8) is unchanged at 71.
+
+The schema artifact `schema/aoi-trace-0.7.schema.json` is not cut: §12's Stage
+1 cuts it when that stage runs for 0.7, and the body's Stage 1 row says so.

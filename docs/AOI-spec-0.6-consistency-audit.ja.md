@@ -49733,3 +49733,55 @@ API 実行なし。器械は無変更。
 
 
 ---
+
+## §191 最終レビューを通して 0.7 を採択した
+
+### 1. 最終レビュー
+
+§190 の修正（`cd77dcc` の 9 箇所）だけを対象に、独立レビューを頼んだ。
+
+- **閉塞は 0 件。**
+- §13-11 に挙げた読み手 17 箇所は、すべて実在し、撤回した規則が当たる場所であることを、レビュー側が本文で照合した。
+- 任意の文言の指摘が 3 件あり、**3 件とも直した。**
+  - §13-11 の「Those the drafts reached」は偽だった。一覧には、草稿の修正が一度も入らなかった読み手（第三回の F1・F5 が挙げたもの）が含まれる。「the drafts and their reviews reached」に直した。
+  - §2.3 の「The branch reaches those rows」は、直前の文を「値」を名指す形にしたため、指す先の複数名詞が無くなっていた。「the rows holding those values」に直した。
+  - Gate evidence 行の「folded into the rest of the share」の係り方が曖昧だったので、読点で区切った。
+
+### 2. 採択（ユーザーの判断：「最終レビュー後に採択」）
+
+- **本文：**
+  - Version を 0.7、Date を 2026-09-16 にした。
+  - Status を「0.7, adopted; this edition is canonical and supersedes 0.6 and every earlier design document」にした。
+  - 引き継いだ文言（「at this revision」「the earlier form」）は 0.6 の改訂を指す、という宣言はそのまま残した。
+  - §12 の Stage 1 行は「this edition advances the schema」にした。
+- **schema の artifact はまだ作っていない。** §12 の Stage 1 は 0.7 について未実行で、凍結された artifact は 0.6 のままであることを Status に明記した。harness は変えていない。
+- 穴台帳の前書きは「adopted as the 0.7 body (audit §191)」、草稿の冒頭は「Applied and adopted」にした。
+
+### 3. 検証
+
+- 採択スクリプトは、3 ファイル 5 箇所を「ちょうど一回現れる」ことを確かめて置換した。本文に draft と名乗る文は残っていない。
+- `node tools/check-sweeps.mjs docs/AOI-spec-0.7.md` は exit 0。
+- 文言 3 件の修正は、それぞれ直後の文をスクリプトで並べて確かめた。
+
+### 4. 採択時点の 0.7
+
+- **草稿の 12 項目（A1〜E2）を適用した。** そのうち B4（穴 #12）は半分だけである。`stop_reason` の記録と fault 件数の公表までは入れ、fault の run を分母から外す規則は §13-11 に送った。
+- **stand-in 分岐は四つの行に限った**（穴 #14）。
+- **レビューは 5 回**（§187〜§191）。閉塞の件数は 4 → 3 → 4 → 1 → 0 と推移した。
+- 穴台帳は、#12 が半分適用、#13 が適用済み、#14 が新規。
+
+### 5. 次に残るもの
+
+- **§12 の Stage 1 を 0.7 について実行する**（判断事項。凍結物を新しく作ることになる）。`schema/aoi-trace-0.7.schema.json` を作り、harness に `run.knobs` と `stop_reason` を実装する。あわせて、0.6 に固定しているツール側を更新する：validate-trace の既定 schema、build-traces と合成 trace、fixture、test-validator、check-sweeps と test-sweeps の既定の仕様ファイル、test-attribution。
+- **0.8 への入力：** §13-11（fault の分母）と穴 #14（pilot を読む他の行の stand-in）。
+- **a_uniq の下限（7%・3%）の下では、現行の帰属器は閾値に届いていない**（89.23%）。§5.2-R の fallback が適用される状態は変わらない。
+- **監査文書の名前は 0.6 のまま**である。0.7 以降の監査を別の文書にするかは判断事項。
+
+### 6. この節が残す一文
+
+> **五回のレビューで閉塞が 0 になったのは、直し方を磨いたからではなく、範囲を絞ったからだった。**
+
+API 実行なし。器械は無変更。
+
+
+---

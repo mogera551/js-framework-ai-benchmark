@@ -9,7 +9,7 @@ entry below into a change with its site, the consumers §0.4's move lists say it
 drags, and the instrument that would check it. This file says what is wrong;
 that one says what it would cost to fix. A reader who wants only the verdict
 can stop at its summary table. **The changes are applied in
-`AOI-spec-0.7.md`**, a draft of the 0.7 body; hole 13 was found while applying
+`AOI-spec-0.7.md`**, adopted as the 0.7 body (audit §191); hole 13 was found while applying
 them, and the draft's section H is where it meets the draft. The
 spec body `AOI-spec-0.6.md` is frozen and none of these edits it; every entry
 is a debt a NEXT version would settle. A hole is listed here only after the

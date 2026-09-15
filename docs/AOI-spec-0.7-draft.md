@@ -4,7 +4,7 @@ What this is: the eleven live holes of `AOI-spec-0.6-holes.md`, turned into
 changes a 0.7 author can act on. Not a specification, and not an edit to 0.6 —
 **the 0.6 body is frozen and nothing here touches it.**
 
-**Applied.** `AOI-spec-0.7.md` carries these changes at their sites. Where the
+**Applied and adopted.** `AOI-spec-0.7.md` carries these changes at their sites and is the canonical 0.7 (audit §191). Where the
 body departs from a proposed text below, section H records the departure and
 the reason, and the entry is left as it was proposed.
 

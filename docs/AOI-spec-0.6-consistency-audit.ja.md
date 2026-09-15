@@ -49439,3 +49439,64 @@ A2 は p50 だけでも標本 10→17 で **1,444,125 → 1,191,300** と動い�
 
 
 ---
+
+## §187 0.7 草稿を採択前にレビューした —— 閉塞 4 件、要修正 6 件、私の所見 7 件。このままでは採択できない
+
+### 1. 何を、どうやったか
+
+ユーザーは「0.7 草稿を読み、採択するか決める」を選んだ。**採択はユーザーの判断**なので、この節ではその材料を作った。
+
+1. 0.6 → 0.7 の変更 41 件を、前後 600 字の文脈つきで抽出して読んだ。
+2. **自分が入れた文を自分で読むと、読み手の見落としが同じ形で繰り返される**（§186 で B4 の読み手を四つ拾った直後である）。そこで独立したレビューをサブエージェントに頼んだ。渡した規則は五つ（§0.4 の定義箇所、公表先の実在、宣言数、他の節についての主張、意味を変えた語の読み手）。**リポジトリには手を触れさせていない。**
+3. 返ってきた所見は、**引いている文言を本文で照合してから**採った。
+
+**私が既知事項として渡した一件は誤りだった。** 「T は no set の課題で判定できない」と書いたが、T の version-mixing rate は Migration の run だけを読み、Migration の基底は常に migrated API form である。途中で訂正を送った。
+
+### 2. 閉塞 —— 採択を止めるもの（すべて本文で照合済み）
+
+| # | 所見 | 本文の証拠 |
+|---|---|---|
+| B1 | **fault 件数の公表先が C2 だけの行だった。** A は C2 と C3 を読み、θ_sat の標本は C1 at τ_max を paraphrase variant ごとに取る。C3 や C1 の fault はどこにも出ない | §6.1「C2 runs only」、gate evidence 行「over the whole C2 population of the cell」、§5.2-A「C2 and C3 only」。条件別の粒度を持つのは Submission and green rates 行（「per FW, cell **and condition**」） |
+| B2 | **θ_sat 行で、持ち主ではない §7.3 の標本規則を変えた**（「the verdict is read on those runs」） | 同じ行が「the estimator, the sample … are §7.3's」と書く。§7.3 は「n_para × the carve-out's per-variant seed count runs」で数を固定したまま |
+| B3 | **stand-in 分岐が、§2.3 の同じ段落と四箇所で食い違う。** ①「criterion が下げた値と分岐の記録が並べば、下げた値を採る」という規則に対し、stand-in 分岐は「下げとして認めない」。② 登録値が立つ分岐の列挙に入っていない。③「Both branches stand the registered value … in §7.5's agent steps and unhinted phase row」が stand-in 分岐を含まず、登録する場所で公表先が無い。④ **挿入位置のせいで、直後の「The form this branch replaces」の「this branch」が別の分岐を指すようになり、文が壊れた。** 加えて「This branch and the fourth no longer overlap … none is needed」も、stand-in と k = 0 の重なりについては偽になった | §2.3 L216 の @11432、@10945、@16117、@13717、@15754 |
+| B4 | **D1 が、§7.3 の L1 飽和による除外を発火不能にした。** §7.3 は「gold coverage が complete な枠組み」の中の多数決で除外し、その集合が空なら「decided on no evidence」と注記して残す。coverage を「構成上低い」と宣言すれば、除外は事実上起きない。**D1 の Moves は §7.3 を落としていた** | §7.3 L791 @4314・@5432 |
+
+### 3. 要修正 —— 採択前に直すべきもの（S5〜S9 は本文で照合済み、S10 は論理）
+
+- **S5.** fault の run が「すべての分母を離れる」と、**割当どおりの run 数を前提にしている箇所**が崩れる。§6.1「the share is taken over every C2 run of the cell」、g_fire 行の (iv)「Every per-cell run count is even」、§7.6「run counts the allocation fixes」、§5.2-R「the s_trap sizing … assumes every allocated trap run is in R1's denominator」、§8.1 の「steps of 5 and 10 points」。
+- **S6.** §7.6 は、A・R・pass@1 を版をまたいで比べる条件に、`aborted` の意味が変わったことを入れていない（A と R の条件は発火の割合だけ）。
+- **S7.** C2 の文が §3.6 を誤って述べ、freeze 時（snapshot が無い時点）の Comprehension の検査を未定義にした。「0.6 は何も言っていない」も言い過ぎである。§2.2 は「答えを採点する」とは書いており、書いていないのは答えの届き方だけ。
+- **S8.** E2 の「降格した版は根拠を名指す」に公表先が無い。stamp は 14 field で閉じている（§7.2）。
+- **S9.** E1 の「split は Stage 2 で取る」が、§4.5-d の「Replenishment is authored at Stage 2 or Stage 3」と衝突する。
+- **S10.** green になった後の fault が記録に残らない（`abort_reason` は `aborted` のときだけ存在する）。green に早く届く枠組みほど fault が少なく見える。
+
+### 4. 私の所見（本文で照合済み）
+
+- **M1.** [11] で `aborted` を「run が自分で終わる前に harness が止めた」と広げたので、§2.2 の「the harness ends the run when the cap is reached」、つまり n_sub 上限の run も `aborted` と読めてしまう。
+- **M2.** **run_limit 行に導出が二つある。** 出所の欄は p90 の式、(iv) は「収束 run を切ったときだけ上げ、買える回数が暫定値を下回ったときだけ下げる」。p4 に当てると 693 と 600 になる。
+- **M3.** A3 の組成は、値の欄に値が無く、出所の欄にも無い（空の委任）。実際の組成は `traces/key.json` にある。400 本のうち 268 本が何らかの攪乱を持ち、near_miss 39.25%、empty_results 27.25%、stale_beside_current 17.75%、missing_accept 7.00%、regressed_and_failed 3.00%（重なりあり）。
+- **M4.** [15] の「the censoring argument this section opens with」は偽。§2.3 は ladder の定義から始まる。
+- **M5.** E1 の split の時期は、§6.4 の行ではなく pair set の持ち主である §4.5 に置くべきである（§0.4 の表）。
+- **M6.** C1 の「gold set を読む量は基底を名指す」を、R2・R3・T・coverage 行のどれも果たしていない。
+- **M7.** C1 の「基底は課題の型で決まり、作者の選択ではない」は、turned-on norm が「課題が宣言する」ものであることと矛盾する。
+
+### 5. 文言の小所見（サブエージェントの所見。照合したのは一件だけ）
+
+- **照合済み：** §13-8 の「§0.4's push-column list が名指す量がすべて動く」は偽。その一覧は §3.2 の push 列（予算点）を変えたとき用で、τ_mix の行や §10-1 の予算点ごとの割当を含み、query を変えても動かない。**草稿 D1 の Option 2 の Moves の誤りが本文に移っていた。**
+- **未照合：** [20] の「ceiling が止めた run は非完了」は、green になった後に止まった run には偽。[7] が許可に読める。[14] の「by name」が何も名指していない。[8] の `knobs` は誤読の基準ではなく構造変更として版を上げる。§7.2 の stamp の field 数の規則が、字義上 `knobs` を拾う。run_limit の stand-in にも同じ censoring が起きるのに分岐が無い。
+
+### 6. 採択の判断材料（ユーザーに提示した）
+
+- **A. このまま採択** —— 推奨しない。閉塞 4 件を抱えたまま正典になる。
+- **B. 修正パス → 再レビュー → 採択**（推奨）—— 機械的に直せるものと、設計判断が要るものに分ける。後者は B1・S10（fault の公表先と、green 後の fault の記録）、B2（fault で縮んだ carve-out の読み方）、B3（stand-in 分岐の優先順位）、B4（§7.3 の除外を不発と宣言するか、多数決の分母を変えるか）、S5（分母を離れる規則を保つか）、M2（候補値と方向規則の関係）、M3（組成を値として登録するか）。一件ずつ選択肢と推奨を出す。
+- **C. 範囲を絞って採択** —— 影響が広い B4（fault の扱い）と D1 を 0.7 から外し、残りを採択する。早いが、穴 #12 と #5 は 0.8 に持ち越しになる。
+- **D. 保留** —— 0.6 を正典のまま置く。
+
+### 7. この節が残す一文
+
+> **自分が入れた文を自分で読んでも、読み手の見落としは同じ形で繰り返す。** §186 で B4 の読み手を四つ拾った直後に、fault の公表先、§7.3、§2.3 の同じ段落をまた落としていた。**同じ規則を別の目に渡し、返ってきた引用を本文で照合する** —— それで閉塞 4 件が出た。
+
+API 実行なし。本文・器械は無変更（レビューのみ）。
+
+
+---

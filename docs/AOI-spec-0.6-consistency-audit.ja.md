@@ -49500,3 +49500,95 @@ API 実行なし。本文・器械は無変更（レビューのみ）。
 
 
 ---
+
+## §188 修正パスで 0.7 草稿を直した —— 設計判断 8 件と、判断を要しない修正、そして再レビュー
+
+### 1. 何を、どの順で
+
+ユーザーは §187 の選択肢から **B（修正パス → 再レビュー → 採択）** を選んだ。進め方は三段である。
+
+1. 設計判断が要る 8 件を、選択肢・メリデメ・推奨をつけて先に尋ねた。**8 件ともユーザーは推奨を選んだ。**
+2. 修正を三回のスクリプトで入れた。判断に依存しない修正 5 件、判断とそれに連なる修正 32 件、§7.6 の条件 1 件である。どれも「旧文字列が本文にちょうど一回現れること」を確かめ、外れたら何も書かない方式で入れた。
+3. 修正後の全変更（57 件）を、別の独立サブエージェントに再レビューさせた（結果は 5 節）。
+
+### 2. 設計判断 8 件（すべて推奨どおり）
+
+| # | 所見 | 決めたこと |
+|---|---|---|
+| D1 | B1・S10：fault 件数の公表先が C2 だけの行だった。green になった後の fault は記録に残らなかった | `run.end.stop_reason`（`run_limit`｜`harness_fault`）を、**harness が run を止めたときは status に関係なく付ける**。fault 件数は §7.5 の Submission and green rates 行に、枠組み×cell×条件の粒度で、`aborted` か `green` かに分けて出す |
+| D5 | S5：割当どおりの run 数を前提にした箇所が崩れる | fault の run は分母から外したまま、**前提にしていた側を直す**（§6.1・g_fire の (iv)・§7.6・§5.2-R・§8.1・FPSR 行） |
+| D2 | B2：θ_sat 行が §7.3 の標本規則を変えていた | θ_sat 行は §7.3 を名指すだけにした。**§7.3 は、fault で carve-out の run が減った枠組みを多数決の分母から外す**（coverage が不完全な枠組みと同じ扱い） |
+| D3 | B3：stand-in 分岐が §2.3 と食い違っていた | **stand-in 分岐を優先し、登録値が立つ。**「one outcome」の規則と、登録値が立つ分岐の列挙に明記した。分岐の文は、それが割り込んで壊していた場所から、「Both branches」の文の後ろへ移した |
+| D4 | B4：§7.3 の飽和による除外が発火しない | **発火しない見込みであることを §7.3 に明記**し、§13-8 の問いに結んだ |
+| D6 | M2：run_limit 行に導出が二つあった | **p90 で導いた数は候補**とし、(iv) の方向規則が上限をその候補まで動かす。統計量は二つの箇所の両方で名指した |
+| D7 | M3：A3 の組成が空の委任だった | §5.2-R が曖昧な帰属の原因として名指す 2 種に下限を登録した。`exec.accept` の無い trace を 7%、R4 と R5 の marker を両方持つ trace を 3% |
+| D8 | run_limit の stand-in にも同じ censoring が起きる | **stand-in 分岐を run_limit の call・token 上限まで広げた** |
+
+**D7 で開示が要ること。** この下限は 0.6 の合成標本が植えた割合そのものである。そしてその標本では、現行の帰属器は a_uniq を満たしていない（`corpus/stage-4.json`：一意かつ正しい 255/276 = 92.39%、片側 95% Clopper-Pearson 下限 89.23% < 0.90）。**0.7 の下限は、現行の器械が 0.6 で既に届いていなかった難しさを登録した**ことになる。§5.2-R の fallback が適用される状態は変わらない。
+
+### 3. 判断を要しない修正（§187 の所見）
+
+- M1：n_sub 上限で終わった run は「stop」ではない、と §2.2 に明記した（`stop_reason` は付かない）。
+- M4：「this section opens with」を「this paragraph makes」に直した。
+- M5・S9：split を取る時期の規則を、持ち主の §4.5-d へ移した。Stage 3 の補充で書かれる pair も含める。§6.4 の行は §4.5-d を名指すだけにした。
+- S8：E2 の「降格した根拠」と、置き換えの record を D judge FN / FP rates 行に落とした。
+- M6・M7：§4.5-f の基底は課題から決まるとし、各読み手の基底はその母集団から決まると書いた（R2・R3 は罠行、T は Migration、coverage 行は課題ごと）。
+- S7：§4.5-c の §3.6 についての誤った記述と、freeze 時の Comprehension の扱いを直した。
+- S6：§7.6 に、A・R・pass@1・Steps to Green を 0.6 と 0.7 の間で比べるときの条件を足した。
+- 小所見：§13-8 の push-column list の主張、§5.2-A の文言、knobs の「may run」、knobs は構造変更であること、§7.2 の stamp 規則が knobs を拾わないこと。
+- R3 の内訳は、§6.4 の pair_holdout 行から §4.5-d へ移し、21 のまま宣言を更新した。
+
+### 4. 検証（ファイルから数えた）
+
+- `node tools/check-sweeps.mjs docs/AOI-spec-0.7.md` は exit 0。宣言数はどれも動かなかった。(N2) の集合は 357、(P8) は 71。
+- R3 の節ごとの内訳を数え直した。§2.3 が 6、§4.5-d が 1、§6.4 は d_min / d_near 行だけで、宣言と一致した。
+- 新しく名指した §7.5 の行 5 つ（Submission and green rates・Gate evidence・D judge FN / FP rates・Agent steps and unhinted phase・Push bundle gold coverage）はすべて実在する。
+- `abort_reason` の出現は 0 になった。
+
+### 5. 再レビュー（独立サブエージェント。引用は本文で照合してから採った）
+
+**§187 の所見は大半が解消した。** 一部しか解消していないのは次の四つである。
+
+- B2：S_C1 の定義と branch (2) が手つかず。
+- B3：同じ壊れ方が別の場所で再発した（下の B-1）。
+- S5：持ち主の節が漏れた（下の B-3）。
+- M3：値は入ったが、値ごとの書式が無い（下の B-6）。
+
+§187 で「未照合」とした [20] は、解消せずに悪化していた（下の B-7）。
+
+**修正パスが新たに持ち込んだ欠陥**
+
+| # | 所見 | 照合 |
+|---|---|---|
+| B-1 **閉塞** | **§2.3 で、指示語の壊れ方が再発した。** stand-in の文のかたまりを「Both branches …」の直後へ移した。その結果、次の文「The three rows had each registered this branch in their own words …」の「this branch」が stand-in 分岐を指すようになった。三つの行は stand-in 分岐を自分の言葉で登録していないので、文が偽になる | 照合済み（塊は @15303、問題の文は @17128、塊の直後にある） |
+| B-2 **閉塞・判断** | **「for that row and for that row alone」は、分岐自身の論拠と矛盾する。** stand-in は他の行の母集団も変える。run_limit の stand-in は三つの行すべてに、N_idle の stand-in は N_stall と n_sub に、n_sub の stand-in は N_stall に効く | 文言は照合済み。論理は再レビューのとおり |
+| B-3 **閉塞** | **fault の規則を、持ち主の節が知らない。** §5.2-V「the population is every run of the cell」、§5.2-T「migration success rate … over all runs of the unit」、d_min / d_near 行「Steps to Green's sample is the allocation's」。§7.6 の新しい条件も、T の migration success rate、V の error observation rate、gate の share を落としている | 三つとも照合済み（引用のうち一つは本文に無かったが、趣旨は d_min 行の文で確認） |
+| B-4 | §7.3 の fault による除外が branch (2)（「the same denominator branch (1) takes」）と食い違う。L1 saturation rate 行の「the denominator §7.3's two majorities are taken over」が偽になった。どの枠組みが抜けたかを読み取る粒度も無い | 照合済み |
+| B-5 **判断** | run_limit への拡張の根拠（「bounded by the stand-in」）は、上げることもある再導出には当てはまらない。run_limit 行は stand-in を (iv) に置き、他の三行は (iii) に置いている。登録値より上の stand-in と wall-clock の stand-in には受け皿が無い | (iv) の位置は照合済み |
+| B-6 | a_uniq の下限に、値ごとの (ii)・(iii)・(iv) が無い（§0.4「a (iii) and a (iv) are owed per registered value of a row」）。**ただし行はすでに太字の (ii)・(iii)・(iv) を持っているので、その下に書けば §0.4 が数える marker 数は動かない**（再レビューの「数が動く」はここには当たらない） | 照合済み |
+| B-7 | green の run にも `stop_reason` が付くようになったので、§2.2 の「a ceiling stop … counts as a non-completion wherever completions are counted」が偽になった | 照合済み |
+| B-8 **判断** | fault で green の数が減ると、n_K・n_T・n_D の下限で 0 点になりうる。これは §2.2 が拒んでいる「器械の失敗を枠組みに負わせる」ことである | 論理 |
+| B-9 | 文言三つ：§7.6 の「which no 0.6 trace can show」は、同じ bullet が求める「publication set で確かめられる条件」になっていない。§8.1 の入れ子が読みにくい。Stage 2 の行で、足した文が「since」節の続きに読める | Stage 2 は照合済み |
+
+### 6. 収束の様子
+
+- 第一回：閉塞 4・要修正 6・自所見 7・小所見。
+- 第二回：閉塞 3・要修正 3・小所見 3。
+
+第二回の所見の大半は、**fault の分母規則と、stand-in 分岐の拡張が波及した先**である。**そして B-1 は、§187 の B3（挿入位置で直後の文の指示語を壊す）を、それを直すために移した先で再発させたものだった。**
+
+### 7. 次に要る判断（ユーザーに提示した）
+
+1. B-2：stand-in が触れた行すべてで登録値を立てるか（推奨）、波及を記録するだけにするか。
+2. B-5：stand-in 分岐を、登録値との上下を問わず、wall-clock を含む run_limit のどの上限にも広げるか（推奨）、低い call・token だけのままにするか。
+3. B-8：fault の分を足せば下限に届く単位を「測定不能」とするか（推奨）、0 点のまま開示するか。
+4. 進め方：B を続けるか（推奨）、fault を分母から外す規則を 0.8 に送るか。
+
+### 8. この節が残す一文
+
+> **挿入位置を直すために移した文が、移した先で同じ壊れ方をした。文を動かす編集は、動かした先の次の文の指示語を読むまでが一回である。**
+
+API 実行なし。器械は無変更。
+
+
+---

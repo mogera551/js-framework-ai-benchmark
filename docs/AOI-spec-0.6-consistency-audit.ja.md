@@ -49679,3 +49679,57 @@ API 実行なし。器械は無変更。
 
 
 ---
+
+## §190 第四回レビュー —— 範囲を絞ったら、閉塞は 1 件（一文）まで減った
+
+### 1. 何をしたか
+
+縮小パス（§189、`4412574`）のあと、範囲を絞った第四回の独立レビューを頼んだ。範囲は四つ。
+
+- 第三回の所見 F1〜F8 の行方。
+- 書き直した文。
+- `aborted` を読む全箇所。fault で止まった run も分母に残るようになったので、それと食い違う文が残っていないか。
+- 残りの編集に、まだ閉塞があるか。
+
+**返ってきた閉塞の引用は、本文で照合してから採った。**
+
+### 2. 結果
+
+- **F1〜F8 は、規則と一緒に撤回されたか、解消していた。** `harness_fault` や「harness fault」を含む行は 5 行だけで、§7.2・§5.2-K・§7.1 には fault の文が残っていない。
+- **閉塞は 1 件。** §7.5 の Gate evidence 行は、証拠となる checkpoint を持たない run のうち、何も作らないことを選んだ run と、上限に止められた run を分けて出す。§6.1 はこの分け方を「what separates difficulty from choice」として読んでいる。**ところが縮小パスで入れた文（fault の run は母集団に残り、上限による停止の側には入らない）では、fault で止まった run が「選択」の側に紛れる。** green になった後に fault で止まった run は、どちらの側にも入らない。
+- **非閉塞 4 件（どれも文言）。**
+  - §13-11 の読み手の一覧に漏れがある（§5.2-V の回帰率の floor、§7.1、§7.5 の discontinuity 行と L1 saturation rate 行、提出済み run の母集団と空の母集団、run_limit 行、Gate evidence 行の分け方）。
+  - §2.2 の「the runs one stopped」の「one」が、run_limit で止まった run まで指せる。
+  - stand-in の記録の文の係り方（「naming each of the rows that branch reaches the state was reached for」、「each such row」）。
+  - §2.2 の処分の規則を、別の条件で言い直している箇所が 2 つある（「a run of that status enters」「its status enters」）。ついでに「an abort is this ceiling working」と「whatever `status`」も直す。
+
+### 3. 直したこと（9 箇所、判断は要らなかった）
+
+- **閉塞：** Gate evidence 行で、fault が止めた run の部分（`aborted` で終わったものと、green の後に止まったもの）を独立した数字として出すようにした。fault の run は母集団に残し、「選択」には混ぜない。
+- §13-11 の読み手の一覧を補った。「その一覧を歩けばよい」という書き方はやめ、「三回のレビューで見つかった読み手であって、全数ではない」と書いた。
+- §2.2 は「the runs a fault stopped」とした。
+- stand-in の記録は「値」を名指す形に直した。run_limit の三つの上限は同じ一行にあるので、「行」では数が合わないため。
+- Submission and green rates 行と §13-11 は、§2.2 の処分を名指すようにした。run_limit 行の (iii) は「an abort on this ceiling」、run.end 行は「whether the run ended `green` or `aborted`」とした。
+
+### 4. 検証
+
+- 9 箇所とも、旧文字列が本文にちょうど一回現れることを確かめてから入れた。**編集ごとに直後の文をスクリプトで並べて読み、指示語が別のものを指すようになった箇所は無かった。**
+- `node tools/check-sweeps.mjs docs/AOI-spec-0.7.md` は exit 0（17 式が宣言どおり。R3 は 21、R4 は 32）。
+- `**` の数は全行で偶数。
+- 「harness fault」を名指す行は 5 行のまま：run.end 行、§2.2、Submission and green rates 行、Gate evidence 行、§13-11。
+
+**採択を止める所見は、これで残っていない。** 0.7 を採択するかどうかは、ユーザーに判断を仰いだ。API 実行なし。器械は無変更。
+
+### 5. 収束の様子
+
+| 回 | 閉塞 |
+|---|---|
+| 第一回（§187） | 4 |
+| 第二回（§188） | 3 |
+| 第三回（§189） | 4 |
+| 第四回（§190、縮小後） | 1（一文） |
+
+**範囲を絞ってから、はじめて減った。**
+
+
+---

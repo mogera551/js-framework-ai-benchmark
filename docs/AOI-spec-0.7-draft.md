@@ -573,3 +573,32 @@ references each naming a row that exists; (P8) is unchanged at 71.
 
 The schema artifact `schema/aoi-trace-0.7.schema.json` is not cut: §12's Stage
 1 cuts it when that stage runs for 0.7, and the body's Stage 1 row says so.
+
+**After the body was reviewed** (audit §187–§189), three review rounds and two
+fix passes moved it further from the entries above, each change taken as an
+explicit decision:
+
+- **B4.** The field is `stop_reason`, present on every run the harness stopped,
+  green ones included, and faults are counted in §7.5's submission and green
+  rates row. **The disposal that would take a faulted run out of the
+  denominators is withdrawn from 0.7**: each review found about as many blocking
+  defects in its consequences as the previous fix pass had removed, because
+  every quantity with a denominator reads it. It stands as §13-11, with the
+  readers the reviews found, for 0.8.
+- **B1 / B2.** The stand-in branch takes precedence over the other calibration
+  branches and the one-outcome rule, reaches run_limit's ceilings at a stand-in
+  in either direction, and holds the registered value for each of N_stall,
+  N_idle, n_sub and run_limit's ceilings whose population the stand-in touched.
+  Rows outside those four that read pilot runs are hole 14.
+- **A2.** The p90 figures are candidates that the run_limit row's direction rule
+  moves the ceilings to, not the ceilings themselves.
+- **A3.** The composition is registered as floors on the two confounders §5.2-R
+  names for an ambiguous attribution: 7% of traces without `exec.accept`, and
+  3% with markers of both R4 and R5. These are the shares on which the current
+  attributor's bound is 89.23%, under the threshold.
+- **D1.** §7.3 states that its saturation exclusion is expected not to fire
+  under §3.1's bundle.
+- **E1.** When the pair split is taken lives in §4.5-d, which owns the split,
+  and covers pairs that replenishment authors at Stage 3.
+- **C1.** Each reader's basis is fixed by its population rather than by an
+  obligation to name it.

@@ -49592,3 +49592,90 @@ API 実行なし。器械は無変更。
 
 
 ---
+
+## §189 第三回レビュー —— 前回の指摘はすべて直り、閉塞がまた 4 件入った。修正の繰り返しは収束していない
+
+### 1. 何をしたか
+
+§188 のあとに決めた 4 件を第二修正パスとして入れ（`f44dd4c`、check-sweeps exit 0、R4 宣言 32 → 33）、第三回の独立レビューを別のサブエージェントに頼んだ。レビューには、差分の抽出を自分で走らせることと、第二修正パスの差分（`git diff f6220dc f44dd4c`）を特定することを求めた。**返ってきた引用は、閉塞 4 件の分をすべて本文で照合した。**
+
+### 2. 前回の指摘（§188 の B-1〜B-9）
+
+**九件とも本文の上では解消していた。** B-1（stand-in の塊の位置）、B-2（触れた行すべて）、B-3（持ち主の節）、B-4（§7.3 の branch (2) と L1 行）、B-5（run_limit の根拠と (iii)）、B-6（a_uniq の下限の (ii)・(iii)・(iv)。下限 28 件と 12 件が `traces/key.json` の実標本と一致することもレビュー側が確かめた）、B-7、B-8、B-9 である。
+
+### 3. 第二修正パスが持ち込んだもの（閉塞は本文で照合済み）
+
+| # | 所見 | 照合 |
+|---|---|---|
+| F1 **閉塞** | **§7.2 の新しい「測定不能」処分に、それを読む節が追いついていない。** 同じ段落の「n_K, n_T … and n_D can fail only for want of the FW's own green or submitted runs, which is a result and scores 0」。§5.2-K の「Such a cell is therefore scored 0 and stays in the aggregation」と「Renormalization … applies only to cells where the side is *structurally* unmeasurable — … independent of results」。§5.2-V の「scores 0 on this view and stays in the aggregation」。§7.1 の「A unit that n_K or n_T sends to 0 … enters the aggregation」。§7.5 の discontinuity 行の「the 0 the floor imposes」 | すべて照合済み |
+| F2 **閉塞** | **§7.2 の「leaving the unit out opens none of the routes the 0 closes」は偽である。** fault が f 本を消したセルで、green 数 g が n_K − f 以上 n_K − 1 以下なら、セルは集計から外れて残りのセルで正規化される。g ≥ n_K なら、低い中央値で採点される。fault 自体はエージェントには作れないが、g はエージェントが決める。したがってこの範囲では green が少ない方が得になり得る | 論理（§5.2-K の「難しいセルを落として K を上げる」経路と同じ形） |
+| F3 **閉塞** | **§7.6 で、また指示語の先を壊した。** 挿入した「Across 0.6 and 0.7 … not comparable」の直後の文は「What that condition catches is the two endpoints and nothing between them」で、この「that condition」が挿入文の条件を指すようになった | 照合済み。**§188 で残した教訓（動かした先の次の文を読む）を、挿入のときに守らなかった** |
+| F4 **閉塞** | **stand-in 分岐の「which for a run_limit stand-in is every one of them」は、同じ文の判定「a run it changed would have entered or left」と矛盾する。** また「every row reading a population」には上限が無い。pilot の run を読む行は、ほかに ε_mix・σ_pull（「the Stage 4 single-FW pilot runs the check」）と K の knot（「Stage 4, on the multi-FW slice of the pilot」）がある | 照合済み |
+| F5 | fault で母集団が空になった場合の状態が登録されていない。F・B・V の回帰率・T の混在率の提出済み母集団から fault の run が抜けるのかも決まっていない | 未照合 |
+| F6 | §7.6 の「比較不可」の列挙から、floor の処分で意味が変わった K・D・T の混在率・V の回帰率が漏れている | 未照合 |
+| F7 | a_uniq の「synthesized again before Stage 4's check runs」は、再合成の段階を名指していない。「nothing may be authored at Stage 4」とぶつかって読める | 未照合 |
+| F8 | 文言：§5.2-V で挿入したダッシュが次の句を飲み込んでいる。run_limit (iii) のコロンの係り方。§2.2 の「Without that clause」の指す先。0.6 から継承した「the fourth branch」。L827 の粒度 | 未照合 |
+
+### 4. 収束の様子 —— 減っていない
+
+| 回 | 閉塞 | 主な出どころ |
+|---|---|---|
+| 第一回（§187） | 4 | 草稿の提案文そのもの |
+| 第二回（§188） | 3 | fault の分母規則の波及、stand-in の拡張、挿入位置 |
+| 第三回（§189） | 4 | fault の分母規則の派生（§7.2 の測定不能）、stand-in の範囲、挿入位置 |
+
+**fault の run を分母から外す規則は、分母を持つあらゆる量に触れる。** この文書では、そうした量ごとに持ち主の節があり、根拠の文があり、宣言の数がある。一箇所直すと、別の読み手とぶつかる。**挿入位置で次の文の指示語を壊す誤りは、三回のうち二回で起きた。**
+
+### 5. 判断（推奨を出し、ユーザーが推奨どおり決めた）
+
+1. **進め方：fault の run を分母から外す規則を 0.8 に送る。** §188 では「B を続ける」を推奨したが、**第三回でも閉塞が減らなかったので推奨を変えた。** 変えた理由も、提示した問いの中に書いた。
+2. **F4：stand-in 分岐は四つの行に限る**（N_stall・N_idle・n_sub・run_limit の上限）。
+
+### 6. 縮小パス（32 箇所）
+
+置換は一つのスクリプトにまとめた。旧文字列が本文にちょうど一回現れることを確かめ、外れたら何も書かない。加えて**「0.6 に戻すべき行が 0.6 の行と一字一句同じか」を比べ、一致しなければ何も書かない**ようにした。
+
+- **0.7 に残したもの：**
+  - `stop_reason`。harness が run を止めたときは status に関係なく付き、green になった後の fault も記録される。
+  - fault の件数。§7.5 の Submission and green rates 行に、`aborted` か `green` かに分けて出す。
+  - 「agent の操作に harness が答えられるなら、それは fault ではない」という条項。
+  - 「提出上限で終わった run は stop ではない」という文（M1）。
+- **0.6 の文に戻したもの：**
+  - §2.2 の分母の扱い。fault で止まった run も `aborted` として、すべての分母に残る。
+  - §5.2-A、§5.2-R、§5.2-V（Steps to Green と誤り観測率）、§5.2-T、§6.1。
+  - §6.4 の g_fire・θ_sat・d_min / d_near の各行。
+  - §7.3 の branch (2)、S_C1、fault による除外。
+  - L1 saturation rate 行。
+  - §7.2 の「測定不能」の扱い。
+  - §7.6 の「比較不可」の文と gate share。
+  - §8.1、FPSR 行、run_limit 行の aborted run。
+  - §8.2 の R4 の宣言（33 → 32）。
+- **書き直したもの：**
+  - §2.2 の理由の文。「理由は記録として分けるが、0.7 では同じに扱い、分母から外すかどうかは §13-11 の問い」とした。
+  - guard の文。
+  - gate evidence 行。
+  - Submission and green rates 行。
+- **第三回の所見の行方：**
+  - F1・F2・F5・F6 は、規則そのものを撤回したので消えた。
+  - F3 は、§7.6 の挿入文を撤回したので解消した。
+  - F8 は、§5.2-V のダッシュを戻して解消した。§2.2 の「Without that clause」は、提出上限の文をその後ろへ移して解消した。run_limit の (iii) のコロンは、stand-in の文を (iv) の直前に独立した文として置いて解消した。0.6 から引き継いだ「the fourth branch」は変えていない。
+  - F4 は、stand-in 分岐を四つの行に限り、それ以外の行には及ばないと本文に書いた。穴台帳の #14 にした。
+  - F7 は、a_uniq の標本の作り直しを Stage 3 と名指した。
+- **§13-11 を新設した。** 撤回した規則の読み手（三回のレビューで見つけたもの）と、最後まで未解決だった設計上の点（fault の件数が及ぶ範囲では、§5.2-K が 0 点で塞いでいる抜け道が開いてしまう）を、0.8 への入力として残した。穴台帳の #12 には「半分だけ適用」と注記し、草稿の H 節にはレビュー後の変更を足した。
+
+### 7. 検証（ファイルから数えた）
+
+- **0.6 に戻すべき 16 行が、0.6 の行と一字一句一致した**（スクリプトで比べた）。
+- 「harness fault」を名指す行は 5 行だけになった：run.end 行、§2.2、Submission and green rates 行、gate evidence 行、§13-11。
+- `node tools/check-sweeps.mjs docs/AOI-spec-0.7.md` は exit 0。R4 は宣言どおり 32。
+- **挿入・移動した文ごとに、その直後の文の出だしをスクリプトで並べて読んだ。** 指示語が別のものを指すようになった箇所は無かった。§188 の教訓を、今回は手で気をつけるのではなく、編集スクリプトの出力として並べる形にした。
+- `**` の数は全行で偶数。
+
+### 8. この節が残す一文
+
+> **直すたびに同じ数の閉塞が出るなら、問題は直し方ではなく範囲である。分母を持つあらゆる量に触れる規則は、版の途中で差し込む変更ではなく、それだけで一つの版の主題だった。**
+
+API 実行なし。器械は無変更。
+
+
+---

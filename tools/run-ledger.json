@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 25,
-  "spent_usd": 21.238384,
+  "spent_usd": 21.306243,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -3749,6 +3749,23 @@
       "cost_usd": 0.25,
       "status": "killed_unmetered",
       "_note": "A p4 run the OS killed: spawnSync reported a null exit status after it had run far past the pilot timeout, and the process died before the run-end checkpoint, the ledger write and the trace. The API-reported usage died with it, so this entry is an ESTIMATE recorded so the ledger errs on the side of having spent. Basis: the three siblings of this cell and seed that completed cost $0.1508, $0.2312 and $0.1735 over 56-59 calls, and this run outlived all three many times over, so the sibling maximum is a floor. The kill path is the one a driver throw cannot cover (§166 closed the throw path); what closes this one is a wall-clock ceiling in the harness and a timeout on the API call. This run was killed after 82.2 minutes."
+    },
+    {
+      "at": "2026-09-16T17:11:39.805Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-haiku-4-5",
+      "driver": "anthropic",
+      "calls": 27,
+      "input_tokens": 17757,
+      "output_tokens": 3280,
+      "cache_read_input_tokens": 165686,
+      "cache_creation_input_tokens": 13707,
+      "cost_usd": 0.067859,
+      "status": "green",
+      "api_ms": 37899,
+      "harness_ms": 26755,
+      "trace": "traces/runs/smoke-07.json"
     }
   ]
 }

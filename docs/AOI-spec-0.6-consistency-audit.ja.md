@@ -49841,3 +49841,44 @@ API 実行なし。器械は無変更。
 
 
 ---
+
+## §193 0.7 の trace を一本、実物で出した —— stand-in で走ったことが、はじめて trace に残った
+
+### 1. 何を走らせたか
+
+Stage 1（§192）のあと、**有料 run を一本だけ**回した（ユーザーの手元実行。私の環境に API キーは無い）。`t-tally-board` / react、C2、`claude-haiku-4-5`。28 invocation・1 提出・1 hint で **green**、44 event。$0.0679、台帳は **$21.306243 / $25**（残り約 $3.69）。
+
+対照は上限を 0 に置いてしか踏めない（stub は token を使わない）ので、**実トークンの計上と、登録値のまま走る run の形を、実物で一度見ておくのが目的**である。
+
+### 2. trace が持っていたもの
+
+- `schema` = `aoi-trace/0.7`、`index_version` = 0.7。harness 自身の検証を通っている。
+- `run.knobs` = `n_sub 6 / N_stall 2 / N_idle 10 / run_limit { wall_clock 60, tokens 2,000,000, tool_calls 40 }`。**tool_calls の 40 は stand-in（§6.4 の登録値は 600）で、wall-clock と token は登録値そのもの。** §184 が 77 本の旧 trace に §2.2 の規則を当てられなかったのは、この四つが trace に無かったからである。**同じ問いを、この trace には当てられる。**
+- `run.end`：status = green、`stop_reason` **無し**、`ceiling` **無し**。自分で終わった run が持つべき形。
+- hint は **idle・step 1** が一回。**N_idle を stand-in の 10 で走らせた結果**であり、§2.3 の stand-in 分岐が読むべき状態が、今回から trace に残る。
+
+### 3. トークンの計上（実測）
+
+| 量 | 値 |
+|---|---|
+| uncached input | 17,757 |
+| cache creation | 13,707 |
+| output | 3,280 |
+| **newly supplied-or-generated（三つの和）** | **34,744** |
+| cache read（定義上は除外） | 165,686 |
+
+- この run の token 上限（2,000,000）の **1.74%**。
+- **1 invocation あたり 1,241 token。** §183 の読み出し（invocation あたり p50 1,985.5・p90 2,854.3）より低い一本である。
+- 登録値 2,000,000 は「call ceiling × invocation あたり token の p90」＝ 600 × 2,854 ≒ 1.71M と整合する（A2 が 0.7 で名指した導出）。
+- **cache read 165,686 を足せば 200,430 になる。** 「新たに供給されたか生成された」の定義が、この run では実際に 5.8 倍の差を生んでいる。
+
+### 4. これで確かめられたこと
+
+- 三つの上限のうち **token の計上が実データで動くこと**（対照は 0 でしか踏めていなかった）。
+- **stand-in で走った run が、stand-in で走ったと trace から読めること**（穴 #10 の本体）。
+- 自分で終わった run が `stop_reason` を持たないこと。
+
+API 実行 1 本、$0.0679。器械は無変更（走らせただけ）。
+
+
+---

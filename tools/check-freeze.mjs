@@ -192,7 +192,7 @@ function harnessRow() {
   const ledger = readJson('tools/run-ledger.json');
   const paidRuns = (ledger?.runs ?? []).length;
   return ['partial',
-    'tools/harness.mjs — the §2.2 loop: scaffolds the task, emits aoi-trace/0.6 and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates. The model driver runs behind a spend valve that refuses without a deliberate cap, without an explicit key, past the ledger, and on any model the price table cannot account. '
+    'tools/harness.mjs — the §2.2 loop: scaffolds the task, emits aoi-trace/0.7 and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates. The model driver runs behind a spend valve that refuses without a deliberate cap, without an explicit key, past the ledger, and on any model the price table cannot account. '
     + `Partial on two grounds: ${paidRuns === 0 ? 'no paid run is on the ledger yet — the driver has never met a live endpoint' : `${paidRuns} paid run(s) on the ledger, $${ledger?.spent_usd ?? 0} of $${ledger?.cap_usd ?? '?'} spent`}, and n_sub / N_stall / N_idle / run_limit are stand-ins §2.3 calibrates on the Stage 4 pilot`];
 }
 

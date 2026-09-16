@@ -16,7 +16,7 @@ import { spawnSync } from 'node:child_process';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CHECK = join(HERE, 'check-sweeps.mjs');
-const SPEC = join(HERE, '..', 'docs', 'AOI-spec-0.6.md');
+const SPEC = join(HERE, '..', 'docs', 'AOI-spec-0.7.md');
 const work = mkdtempSync(join(tmpdir(), 'aoi-sweeps-test-'));
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);

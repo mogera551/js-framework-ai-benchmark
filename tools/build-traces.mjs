@@ -196,6 +196,13 @@ function build(n) {
   events.push(ev.end(green ? 'green' : 'not_green', checkpoints));
 
   const trace = {
+    // 0.6 DELIBERATELY. This sample is 0.6's Stage 3 artifact, and §12's
+    // Stage 1 row has a version that advances the schema cut a SUCCESSOR
+    // artifact rather than edit the one the older traces are traces of — so
+    // restamping these would make them 0.7 documents that no 0.7 run produced.
+    // A 0.7 sample is built when 0.7 reaches Stage 3; until then
+    // tools/validate-trace.mjs validates every trace against the version it
+    // names, which is what keeps this sample checkable after 0.7 is adopted.
     schema: 'aoi-trace/0.6',
     run: {
       index_version: '0.6',

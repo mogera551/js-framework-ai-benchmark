@@ -64,7 +64,16 @@ const flag = (name, fallback) => {
 
 export const RULE = {
   n_sub: 6,
+  // run_limit IS THREE CEILINGS AND NOT ONE (§6.4): sixty minutes wall-clock,
+  // 2,000,000 newly supplied-or-generated tokens and 600 tool calls per run,
+  // whichever binds first. This harness applied the call count alone until
+  // Stage 1 for 0.7, which is how a p4 run sat for 143.2 minutes against a
+  // registered sixty with nothing to stop it. The call ceiling here is still a
+  // stand-in and run.knobs records it as executed (§2.1, §2.3); the other two
+  // are the registered values themselves.
   run_limit: 40,
+  wall_clock_min: 60,
+  token_limit: 2000000,
   n_stall: 2,
   n_idle: 10,
   // A CALL THAT NEVER RETURNS IS A RUN THAT NEVER ENDS. The SDK has no default
@@ -495,6 +504,8 @@ async function main() {
   const rule = {
     n_sub: Number(flag('--n-sub', RULE.n_sub)),
     run_limit: Number(flag('--run-limit', RULE.run_limit)),
+    wall_clock_min: Number(flag('--wall-clock-min', RULE.wall_clock_min)),
+    token_limit: Number(flag('--token-limit', RULE.token_limit)),
     n_stall: Number(flag('--n-stall', RULE.n_stall)),
     n_idle: Number(flag('--n-idle', RULE.n_idle)),
     call_timeout_ms: Number(flag('--call-timeout-ms', RULE.call_timeout_ms)),
@@ -627,9 +638,9 @@ async function main() {
   const events = [];
   const checkpoints = [];
   const trace = {
-    schema: 'aoi-trace/0.6',
+    schema: 'aoi-trace/0.7',
     run: {
-      index_version: '0.6',
+      index_version: '0.7',
       task: { id: taskId, version: '0.6', variant: 'public' },
       framework: { name: framework, version: fwVersion },
       model: driverName.startsWith('stub-') ? { name: 'stub', version: driverName } : { name: model, version: model },
@@ -649,6 +660,17 @@ async function main() {
       prompt_variant: variant,
       seed,
       trial,
+      // WHAT THIS RUN EXECUTED UNDER, WHICH IS NOT NECESSARILY WHAT §6.4
+      // REGISTERS (§2.1, added at 0.7). Hole #10 was that no field carried
+      // them: §184 could not apply §2.2's status rule to 77 traces, because
+      // the rule reads each run's run_limit and no trace held one — a registry
+      // row published once per version cannot say which value a given run ran.
+      knobs: {
+        n_sub: rule.n_sub,
+        N_stall: rule.n_stall,
+        N_idle: rule.n_idle,
+        run_limit: { wall_clock: rule.wall_clock_min, tokens: rule.token_limit, tool_calls: rule.run_limit },
+      },
     },
     events,
   };
@@ -722,6 +744,9 @@ async function main() {
   let lastGreen = false;
   let aborted = null;
   let ceiling = null;
+  // Which of run_limit's three ceilings stopped the run, where one did. §2.2
+  // carries it on run.end and §7.5's agent steps row publishes the breakdown.
+  let ceilingKind = null;
 
   // What one run has spent, accumulated per API call. charge() prices the
   // call, adds it, and answers whether the NEXT call would cross the cap —
@@ -767,7 +792,27 @@ async function main() {
   const gen = driver(view);
   let obs;
 
-  while (invocations < rule.run_limit) {
+  // THE THREE CEILINGS, CHECKED WHERE A RUN CAN STOP AT ONE. §6.4 registers
+  // them together and binds whichever comes first. The wall-clock is the
+  // agent's half of the run: §6.4 charges no harness action to any of the
+  // three, so the build and core time this harness spends is subtracted, the
+  // same split the call ceiling is re-derived under. "Newly supplied-or-
+  // generated" excludes a cache read, which is neither supplied anew nor
+  // generated, and counts uncached input, cache creation and output — the
+  // definition tools/measure-run-limit.mjs reads the ledger under.
+  const startedAt = Date.now();
+  const harnessAtStart = harnessMs();
+  const agentMinutes = () => (Date.now() - startedAt - (harnessMs() - harnessAtStart)) / 60000;
+  const newTokens = () => spendState.input + spendState.output + spendState.cache_creation;
+  const ceilingBound = () => {
+    if (agentMinutes() >= rule.wall_clock_min) return 'wall_clock';
+    if (newTokens() >= rule.token_limit) return 'tokens';
+    if (invocations >= rule.run_limit) return 'tool_calls';
+    return null;
+  };
+  while (true) {
+    const bound = ceilingBound();
+    if (bound) { ceilingKind = bound; break; }
     let step;
     try {
       step = await gen.next(obs);
@@ -953,18 +998,21 @@ async function main() {
   // at the cap and §0.3 reads such a run as a completed non-completion. The
   // resource ceiling is the other case and the spec names it.
   //
-  // The guards are the exception and the cap. `lastGreen` is §0.3's
-  // highest-index reading, so a run that reached green and was stopped by the
-  // ceiling keeps `green`; `ceiling` marks the n_sub path, which keeps its own
-  // ending.
-  if (!aborted && !ceiling && !lastGreen && invocations >= rule.run_limit) {
-    aborted = `run_limit = ${rule.run_limit} invocations reached`;
-  }
+  // §2.2 AT 0.7. `aborted` is the harness stopping the run — on run_limit or
+  // on a fault of its own — where §0.3's reading is not green; a run stopped
+  // after a green verdict is `green` and carries its `stop_reason` all the
+  // same, so a fault after a verdict is recorded rather than lost with the
+  // status. The submission cap is not a stop in that sense and carries none:
+  // `ceiling` marks that path, which keeps its own ending (§0.3, §2.2).
+  if (!aborted && !ceiling && !ceilingKind) ceilingKind = ceilingBound();
   checkpoint('run_end');
-  const status = aborted ? 'aborted' : (lastGreen ? 'green' : 'not_green');
+  const stopReason = aborted ? 'harness_fault' : ceilingKind ? 'run_limit' : null;
+  const status = lastGreen ? 'green' : stopReason ? 'aborted' : 'not_green';
   events.push({
     type: 'run.end',
     status,
+    ...(stopReason ? { stop_reason: stopReason } : {}),
+    ...(stopReason === 'run_limit' ? { ceiling: ceilingKind } : {}),
     gates: {
       boot: checkpoints.some((c) => c.evidential && c.build_ok === true),
       core: checkpoints.some((c) => c.evidential && c.core_passed_any),
@@ -1022,15 +1070,14 @@ async function main() {
     const rejected = outPath.replace(/\.json$/, '.rejected.json');
     writeFileSync(rejected, readFileSync(outPath, 'utf8'));
     rmSync(outPath, { force: true });
-    console.error(`the trace does not validate against aoi-trace/0.6 and was refused (kept at ${rejected}):`);
+    console.error(`the trace does not validate against ${trace.schema} and was refused (kept at ${rejected}):`);
     console.error((v.stdout + v.stderr).split(LF).slice(0, 8).join(LF));
     process.exit(1);
   }
 
   if (!args.includes('--keep')) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
   console.log(`harness@${HARNESS}  ${taskId}/${framework}  driver ${driverName}  condition tau=${tau} pull=${trace.run.condition.pull}`);
-  if (!ceiling && !aborted && invocations >= rule.run_limit) ceiling = `run_limit = ${rule.run_limit} invocations reached`;
-  console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceiling ? `, ended: ${ceiling}` : ''}`);
+  console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceilingKind ? `, ended: run_limit on ${ceilingKind}` : ceiling ? `, ended: ${ceiling}` : ''}`);
   console.log(`  run.end ${status}; gates boot=${trace.events.at(-1).gates.boot} core=${trace.events.at(-1).gates.core}; ${events.length} event(s); trace validates`);
   // PRINTED ON EVERY RUN, PAID OR NOT. The ledger entry carries the same split,
   // but only a paid run writes one — so a stub run would exercise neither

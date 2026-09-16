@@ -65,6 +65,6 @@ catalog/examples/_sweep/out/
 corpus/documents/repositories/
 
 # Run traces the harness writes. Machine- and run-specific; the trace format is
-# frozen (schema/aoi-trace-0.6.schema.json) and the synthetic conformance
+# frozen (schema/aoi-trace-0.6.schema.json, and schema/aoi-trace-0.7.schema.json beside it) and the synthetic conformance
 # sample lives in traces/, but a live run's output is not a repository record.
 traces/runs/

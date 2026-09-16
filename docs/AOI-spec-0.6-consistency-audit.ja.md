@@ -49785,3 +49785,59 @@ API 実行なし。器械は無変更。
 
 
 ---
+
+## §192 §12 の Stage 1 を 0.7 について実行した —— schema を切り、harness が三つの上限を実際に掛けるようにした
+
+### 1. 判断（推奨を出し、ユーザーが推奨どおり決めた）
+
+| # | 問い | 決めたこと |
+|---|---|---|
+| 1 | harness は run_limit の三つの上限のうち invocation 数しか実装していない。`knobs` に何を書くか | **三つとも実装する。** wall-clock と token の上限を harness に入れ、先に当たった上限で run を止める |
+| 2 | 合成 trace 400 本（`aoi-trace/0.6`）をどうするか | **0.6 のまま残す。** `validate-trace` が trace 自身の `schema` を読んで検証先を選ぶ。0.7 の標本は 0.7 の Stage 3 で作る |
+| 3 | `run.knobs` を必須にするか | **必須にする** |
+| 4 | run_limit で止まったとき、三つのどれが縛ったかを trace にどう残すか | **`run.end` に field を一つ足す**（`ceiling`。値は `wall_clock`／`tokens`／`tool_calls`）。§7.5 の agent steps 行が求める内訳は、これが無いと公表 trace から復元できない |
+
+### 2. 切った凍結物
+
+`schema/aoi-trace-0.7.schema.json`。0.6 の artifact を編集せず**後継として切った**（§12 Stage 1 行の規則）。0.6 の artifact は、それを名乗る trace の artifact として残る。0.6 との差は三つである。
+
+- `run.knobs`（必須）。`n_sub`・`N_stall`・`N_idle` と、run_limit の三つの上限（`wall_clock`・`tokens`・`tool_calls`）。
+- `run.end.stop_reason`。harness が止めたときだけ存在し、値は `run_limit` か `harness_fault`。
+- `run.end.ceiling`。`stop_reason` が `run_limit` のときだけ存在し、どの上限が縛ったかを名指す。
+
+### 3. 仕様に書き足したこと
+
+- §2.2 の `run.end` 行と本文に `ceiling` の定義。§2.1 の版上げの列挙にも名前を入れた。
+- §12 の Stage 1 行を「**Executed for 0.7**」に、Status 行を「Stage 1 of §12 is executed for 0.7 — the trace schema is frozen at `aoi-trace/0.7`」に変えた。
+
+### 4. 器械
+
+- **harness**：三つの上限を掛ける。wall-clock は **agent の側の時間**で測る（§6.4 は三つのどれも harness の行為に課金しないと書くので、build と core に費やした時間は差し引く）。token は「新たに供給されたか生成された」分で、cache read を除き、uncached input・cache creation・output を足す（`measure-run-limit` が台帳を読む定義と同じ）。trace は `aoi-trace/0.7` を名乗り、`knobs` を載せ、止めたときは `stop_reason` と `ceiling` を書く。**green になった後に止まった run は green のまま `stop_reason` を持つ**（0.6 では記録できなかった状態）。提出上限で終わった run は「止められた」ではないので、どちらの field も持たない。
+- **validate-trace**：trace 自身の `schema` から artifact を選ぶ。どちらの版でもない名前なら**拒む**（この file が未対応の keyword に対して取る fail-closed の規律と同じ）。
+- **check-sweeps / test-sweeps**：既定の仕様ファイルを 0.7 に向けた。
+- **build-traces**：0.6 のまま。理由を stamp の隣に書いた。
+- **check-freeze**：harness の説明が 0.7 を名乗る。
+
+### 5. 検証
+
+- **harness の自己試験 68 検査、失敗 0。** 今回足した対照は 11 件で、**二つの field が分ける四つの状態を、実際にその状態へ達する run で読んでいる**。
+  - trace が `aoi-trace/0.7` を名乗り、`index_version` も 0.7。
+  - `knobs` が登録値ではなく**この run が走った値**を持つ（`--n-sub 5 --run-limit 12 --n-idle 7 --wall-clock-min 30 --token-limit 900000` を渡した run で、5／2／7 と 30 分・900,000 token・12 invocation を確認）。
+  - **自分で終わった run**は `stop_reason` も `ceiling` も持たない。
+  - **提出上限で終わった run**も持たない（上限に達したのではなく、提出の規則が run を終えたため）。
+  - **call 上限で止まった run**は `run_limit` と `tool_calls`。
+  - **wall-clock 上限（0 分）で止まった run**は `wall_clock`。しかも最初の提出より前に止まっており、上限が本当に縛ったことが分かる。
+  - **token 上限（0）で止まった run**は `tokens`。
+  - **driver の throw** は `harness_fault` で、`ceiling` を持たず、status は `aborted`。
+  - **green になった後に上限が止めた run は green のまま `stop_reason` を持つ。** 0.6 では記録する場所が無かった状態である。
+- **validator の自己試験 27 検査、失敗 0。** 0.6 の artifact が 0.7 の `knobs` と `stop_reason` を拒み、0.7 の artifact が欠けた knobs・未定義の field・enum 外の値を拒む。**0.6 の fixture 一つから 0.7 の文書を組み立てている**ので、run header の定義は一箇所のままである。
+- `node tools/check-sweeps.mjs docs/AOI-spec-0.7.md` は exit 0（17 式が宣言どおり）。
+- `test-sweeps` 5 検査・`test-attribution` 24 検査、いずれも失敗 0。`check-freeze` は §9-4 の 35 member を数え、held 27・partial 2・absent 6 で exit 0。
+- **API 実行なし、支出なし**（台帳は $21.24/$25 のまま）。
+
+### 6. この節が残す一文
+
+> **登録された上限が三つあるのに一つしか掛けていなければ、上限は「登録されている」だけで「効いている」ことにはならない。** §183 の 143.2 分の run は、それを誰にも気づかれずに通り抜けていた。
+
+
+---

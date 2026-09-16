@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Validate AOI run traces against the frozen schema (schema/aoi-trace-0.6.schema.json).
+// Validate AOI run traces against the frozen schema of the version each one
+// names: schema/aoi-trace-0.6.schema.json for a trace stamped aoi-trace/0.6,
+// schema/aoi-trace-0.7.schema.json for one stamped aoi-trace/0.7.
 //
 // Stage 3 of the roadmap (AOI-spec-0.6.md §12) needs the harness to reject a
 // trace that is not a trace of the frozen schema, and §2.2 makes that decidable:
@@ -21,7 +23,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SCHEMA = join(HERE, '..', 'schema', 'aoi-trace-0.6.schema.json');
+// ONE ARTIFACT PER SCHEMA VERSION, AND THE TRACE SAYS WHICH. §12's Stage 1
+// row: a revision that advances the schema version cuts a successor artifact
+// rather than editing the old one, so both stand and a trace is validated
+// against the one it names. Reading the version out of the document rather
+// than defaulting to the newest is what keeps 0.6's published traces checkable
+// after 0.7 is adopted (§2.4's re-derivability guarantee).
+const SCHEMA_OF = {
+  'aoi-trace/0.6': join(HERE, '..', 'schema', 'aoi-trace-0.6.schema.json'),
+  'aoi-trace/0.7': join(HERE, '..', 'schema', 'aoi-trace-0.7.schema.json'),
+};
 
 const SUPPORTED = new Set([
   '$schema', '$id', '$defs', '$ref', 'title', 'description',
@@ -120,24 +131,24 @@ function validate(value, schema, path, root, errors) {
   }
 }
 
+const loaded = new Map();
+function schemaFor(path) {
+  if (loaded.has(path)) return loaded.get(path);
+  const schema = JSON.parse(readFileSync(path, 'utf8'));
+  assertSupported(schema, '#');
+  loaded.set(path, schema);
+  return schema;
+}
+
 function main(argv) {
-  let schemaPath = DEFAULT_SCHEMA;
+  let override = null;
   const inputs = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--schema') { schemaPath = argv[++i]; continue; }
+    if (argv[i] === '--schema') { override = argv[++i]; continue; }
     inputs.push(argv[i]);
   }
   if (!inputs.length) {
     console.error('usage: node tools/validate-trace.mjs [--schema <schema.json>] <trace.json> ...');
-    return 2;
-  }
-
-  let schema;
-  try {
-    schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
-    assertSupported(schema, '#');
-  } catch (e) {
-    console.error(`schema ${schemaPath}: ${e.message}`);
     return 2;
   }
 
@@ -150,6 +161,23 @@ function main(argv) {
       console.log(`INVALID ${file}\n  not JSON: ${e.message}`);
       bad++;
       continue;
+    }
+    // A document naming no schema this repository holds is not validated
+    // against some other version's: it is refused, which is the fail-closed
+    // rule this file already takes for an unsupported keyword.
+    const named = typeof doc?.schema === 'string' ? doc.schema : null;
+    const schemaPath = override ?? SCHEMA_OF[named];
+    if (!schemaPath) {
+      console.log(`INVALID ${file}\n  names schema ${JSON.stringify(named)}, and no artifact here is that version`);
+      bad++;
+      continue;
+    }
+    let schema;
+    try {
+      schema = schemaFor(schemaPath);
+    } catch (e) {
+      console.error(`schema ${schemaPath}: ${e.message}`);
+      return 2;
     }
     const errors = [];
     try {

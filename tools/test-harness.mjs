@@ -352,6 +352,81 @@ const end = (t) => eventsOf(t, 'run.end')[0];
 }
 
 // ---- the spend valve: four refusals, in the order the valve asks --------------------
+// ---- §2.1's knobs and §2.2's stop_reason, which 0.7 added ---------------------------
+// WHAT EACH RUN HERE IS. A trace says what a run executed under and why the
+// harness stopped it, or it says neither and §184 happens again: that section
+// could not apply §2.2's status rule to 77 traces because the rule reads each
+// run's run_limit and no trace carried one. The cases below are the four
+// states the two fields distinguish — nothing stopped it, the cap ended it, a
+// ceiling stopped it, the instrument failed — and the three ceilings apart.
+{
+  const r = run('t-tally-board', 'react', 'stub-green', ['--n-sub', '5', '--run-limit', '12', '--n-idle', '7', '--wall-clock-min', '30', '--token-limit', '900000']);
+  const k = r.trace?.run?.knobs;
+  check(r.trace?.schema === 'aoi-trace/0.7' && r.trace?.run?.index_version === '0.7',
+    'the trace names aoi-trace/0.7', `schema ${r.trace?.schema}, index_version ${r.trace?.run?.index_version}`);
+  check(k?.n_sub === 5 && k?.N_stall === 2 && k?.N_idle === 7,
+    'knobs record the values this run executed under, not the registered ones',
+    `knobs: ${JSON.stringify(k)}`);
+  check(k?.run_limit?.wall_clock === 30 && k?.run_limit?.tokens === 900000 && k?.run_limit?.tool_calls === 12,
+    'knobs carry each of run_limit\'s three ceilings as applied',
+    `run_limit: ${JSON.stringify(k?.run_limit)}`);
+  check(end(r.trace) && !('stop_reason' in end(r.trace)) && !('ceiling' in end(r.trace)),
+    'a run that ended on its own carries no stop_reason and no ceiling',
+    `run.end: ${JSON.stringify(end(r.trace))?.slice(0, 160)}`);
+}
+
+{
+  // The cap is not a stop in §2.2's sense: the run ended where the submission
+  // rule ends it, so it carries no reason at all.
+  const r = run('t-tally-board', 'react', 'stub-cap', ['--n-sub', '2']);
+  check(end(r.trace)?.status === 'not_green' && !('stop_reason' in (end(r.trace) ?? {})),
+    'the submission cap ends a run without a stop_reason',
+    `status ${end(r.trace)?.status}, stop_reason ${end(r.trace)?.stop_reason}`);
+}
+
+{
+  const r = run('t-tally-board', 'react', 'stub-cap', ['--run-limit', '6', '--n-sub', '99']);
+  check(end(r.trace)?.stop_reason === 'run_limit' && end(r.trace)?.ceiling === 'tool_calls',
+    'a run the call ceiling stopped says so, and says which ceiling bound',
+    `stop_reason ${end(r.trace)?.stop_reason}, ceiling ${end(r.trace)?.ceiling}`);
+}
+
+{
+  // The wall-clock and the token total are ceilings this harness did not apply
+  // at all before Stage 1 for 0.7 — a p4 run sat 143.2 minutes against a
+  // registered sixty. At zero each binds at the first check, which is what a
+  // control can exercise without spending an hour or a dollar.
+  const r = run('t-tally-board', 'react', 'stub-green', ['--wall-clock-min', '0']);
+  check(end(r.trace)?.stop_reason === 'run_limit' && end(r.trace)?.ceiling === 'wall_clock',
+    'the wall-clock ceiling stops a run and is named as the one that bound',
+    `stop_reason ${end(r.trace)?.stop_reason}, ceiling ${end(r.trace)?.ceiling}`);
+  check(eventsOf(r.trace, 'artifact.snapshot').length === 0,
+    'the run stopped before its first submission, so the ceiling really bound',
+    `${eventsOf(r.trace, 'artifact.snapshot').length} snapshot(s)`);
+
+  const t = run('t-tally-board', 'react', 'stub-green', ['--token-limit', '0']);
+  check(end(t.trace)?.stop_reason === 'run_limit' && end(t.trace)?.ceiling === 'tokens',
+    'the token ceiling stops a run and is named as the one that bound',
+    `stop_reason ${end(t.trace)?.stop_reason}, ceiling ${end(t.trace)?.ceiling}`);
+}
+
+{
+  const r = run('t-tally-board', 'react', 'stub-throw');
+  check(end(r.trace)?.stop_reason === 'harness_fault' && !('ceiling' in (end(r.trace) ?? {})),
+    'a driver throw is a harness fault, and a fault names no ceiling',
+    `stop_reason ${end(r.trace)?.stop_reason}, ceiling ${end(r.trace)?.ceiling}`);
+  check(end(r.trace)?.status === 'aborted', 'and the run is aborted', `status ${end(r.trace)?.status}`);
+}
+
+{
+  // §2.2 at 0.7: a run the harness stopped after a green verdict is green and
+  // carries its stop_reason all the same — the record 0.6 could not keep.
+  const r = run('t-tally-board', 'react', 'stub-green-then-submit', ['--n-sub', '9', '--run-limit', '5']);
+  check(end(r.trace)?.status === 'green' && end(r.trace)?.stop_reason === 'run_limit',
+    'a run stopped after going green stays green and still records why it stopped',
+    `status ${end(r.trace)?.status}, stop_reason ${end(r.trace)?.stop_reason}`);
+}
+
 {
   const paid = (env, extra = []) => spawnSync(process.execPath,
     [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic', ...extra],

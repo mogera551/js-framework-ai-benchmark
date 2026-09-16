@@ -2,7 +2,7 @@
 // Run §0.4's registered sweep expressions over the specification and compare
 // what they return against what the specification declares they return.
 //
-//   node tools/check-sweeps.mjs [docs/AOI-spec-0.6.md]
+//   node tools/check-sweeps.mjs [docs/AOI-spec-0.7.md]
 //
 // Exit status: 0 when every expression returns its declared figure, 1 when any
 // does not, 2 on usage error.
@@ -34,7 +34,7 @@
 
 import { readFileSync } from 'node:fs';
 
-const file = process.argv[2] || 'docs/AOI-spec-0.6.md';
+const file = process.argv[2] || 'docs/AOI-spec-0.7.md';
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 
 let text;

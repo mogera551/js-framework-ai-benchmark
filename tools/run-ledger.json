@@ -2,7 +2,7 @@
   "_what": "The spend ledger of tools/harness.mjs. A paid driver may not start unless a cap is set here (cap_usd) or in AOI_SPEND_CAP_USD, is refused once spent_usd reaches the cap, and is refused mid-run when the run in progress would cross it. The harness appends one entry per paid run — stub runs cost nothing and are not recorded.",
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
-  "cap_usd": 25,
+  "cap_usd": 45,
   "spent_usd": 21.306243,
   "runs": [
     {

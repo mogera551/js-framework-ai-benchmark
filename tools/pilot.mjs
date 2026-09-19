@@ -120,6 +120,37 @@ const PLANS = {
     }
     return runs;
   },
+  // p5 IS 0.7's SINGLE-FW PILOT, AND IT RUNS AT THE REGISTERED VALUES. §2.3
+  // at 0.7: the pilot runs N_stall, N_idle, n_sub and run_limit's ceilings at
+  // the values §6.4 registers, and a row run at a stand-in is not re-derivable
+  // from that pilot — the stand-in branch, which is what every one of p1 to p4
+  // fell under (audit §176, §183). So n_sub 10, N_stall 3, N_idle 30, 600
+  // tool calls, 60 minutes and 2,000,000 tokens, all of which the trace now
+  // records in run.knobs (§2.1). The population §2.3's criteria read is the
+  // ladder-live cells of the code-producing tasks, so the ten P1 tasks under
+  // C2 at the pilot framework; --seeds sets how many per task (audit §194's
+  // sizing: two seeds reach the k the share criterion needs). A run that spins
+  // to the call ceiling costs about $2.10 and runs about half an hour, so the
+  // per-run kill guard is raised above the registered wall-clock: a run the OS
+  // kills leaves no trace and no ledger entry (§183).
+  p5: () => {
+    const seeds = Number(flag('--seeds', '2'));
+    const runs = [];
+    for (const task of P1_TASKS) {
+      for (let seed = 1; seed <= seeds; seed += 1) {
+        runs.push({
+          task, framework: 'react', condition: 'c2', trial: seed,
+          out: join(ROOT, 'traces', 'runs', 'pilot-p5', `${task}.react.c2.s${seed}.json`),
+          timeoutMs: 90 * 60000,
+          argv: [task, 'react', '--driver', 'anthropic', '--model', model,
+            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+            '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+            '--wall-clock-min', '60', '--token-limit', '2000000'],
+        });
+      }
+    }
+    return runs;
+  },
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -186,7 +217,7 @@ for (const [i, r] of runs.entries()) {
   mkdirSync(dirname(r.out), { recursive: true });
   const started = Date.now();
   const p = spawnSync(process.execPath, [join(ROOT, 'tools', 'harness.mjs'), ...r.argv, '--out', r.out],
-    { encoding: 'utf8', timeout: 1800000 });
+    { encoding: 'utf8', timeout: r.timeoutMs ?? 1800000 });
   const mins = ((Date.now() - started) / 60000).toFixed(1);
   const summary = (p.stdout ?? '').split(LF).filter((l) => /run\.end|spend:|ABORTED/.test(l)).map((l) => l.trim()).join('  |  ');
   if (p.status === 3) {

@@ -102,6 +102,12 @@ for (const f of files) {
     opens: ev('doc.open').length,
     final_core: decisive ? `${decisive.core.filter((c) => c.passed).length}/${decisive.core.length}` : null,
     final_build_ok: ev('exec.build').at(-1)?.ok ?? null,
+    // §2.2 at 0.7: why the harness stopped the run, where it did, and which
+    // of run_limit's ceilings bound; §2.1 at 0.7: what the run executed under.
+    // A 0.6 trace carries none of these, and null here says so.
+    stop_reason: end.stop_reason ?? null,
+    ceiling: end.ceiling ?? null,
+    knobs: t.run.knobs ?? null,
   };
   rows.push(row);
 }
@@ -251,7 +257,34 @@ const out = {
   invocations: { green: dist(green.map((r) => r.invocations)), not_green: dist(notGreen.map((r) => r.invocations)) },
   submissions: { green: dist(green.map((r) => r.submissions)), not_green: dist(notGreen.map((r) => r.submissions)) },
   hints_fired: scored.flatMap((r) => r.hints).reduce((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 1 }), {}),
-  runs_ended_by_n_sub: scored.filter((r) => r.submissions >= 6).length,
+  // The cap is each run's own where the trace says what it executed under
+  // (0.7); a 0.6 trace says nothing, and 6 is the stand-in every 0.6 pilot ran.
+  runs_ended_by_n_sub: scored.filter((r) => r.submissions >= (r.knobs?.n_sub ?? 6)).length,
+  // §2.2 AT 0.7, AND THE ROWS OF §7.5 THAT READ IT. The submission and green
+  // rates row counts the runs carrying `harness_fault`, split by whether they
+  // ended aborted or green; the agent steps row breaks the runs aborted on
+  // run_limit down by which of the three ceilings bound. Both are read here
+  // from the trace fields and not inferred from the status, which is what
+  // 0.6 traces made impossible (hole 12): for them every field is null and
+  // the counts below are over the traces that carry the field.
+  stops: (() => {
+    const faults = rows.filter((r) => r.stop_reason === 'harness_fault');
+    const limits = rows.filter((r) => r.stop_reason === 'run_limit');
+    return {
+      _what: "§2.2 (0.7): runs the harness stopped, by reason; the fault count is §7.5's submission and green rates row's and the ceiling breakdown is its agent steps row's. Over the traces carrying stop_reason; a 0.6 trace carries none.",
+      traces_carrying_the_field: rows.filter((r) => r.knobs !== null).length,
+      harness_fault: { total: faults.length, ended_aborted: faults.filter((r) => r.status === 'aborted').length, ended_green: faults.filter((r) => r.status === 'green').length, files: faults.map((r) => r.file) },
+      run_limit: { total: limits.length, ended_aborted: limits.filter((r) => r.status === 'aborted').length, ended_green: limits.filter((r) => r.status === 'green').length, by_ceiling: limits.reduce((m, r) => ({ ...m, [r.ceiling ?? 'unnamed']: (m[r.ceiling ?? 'unnamed'] ?? 0) + 1 }), {}) },
+      ended_on_their_own_or_at_the_cap: rows.filter((r) => r.knobs !== null && r.stop_reason === null).length,
+    };
+  })(),
+  // §2.1 (0.7): the values the runs executed under, as distinct sets, so a
+  // reader sees at once whether one population ran under one set of values.
+  executed_under: (() => {
+    const sets = {};
+    for (const r of rows) { const k = r.knobs ? JSON.stringify(r.knobs) : 'not recorded (0.6 trace)'; sets[k] = (sets[k] ?? 0) + 1; }
+    return sets;
+  })(),
   // EVERY STATUS THE RUNS ENDED IN — over every trace READ, not over the
   // scored ones. This is the one place an excluded run has to remain visible,
   // and it is why the exclusion above is a reading of the data rather than a
@@ -292,6 +325,12 @@ console.log(`submissions  green ${Object.values(out.submissions.green).join('/')
 console.log(`hints fired: ${JSON.stringify(out.hints_fired)}`);
 console.log(`runs ended by the n_sub ceiling: ${out.runs_ended_by_n_sub}`);
 console.log(`statuses: ${Object.entries(out.statuses).map(([s, n]) => `${s} ${n}`).join(', ')}`);
+if (out.stops.traces_carrying_the_field) {
+  console.log(`stops (§2.2, 0.7): harness_fault ${out.stops.harness_fault.total} (${out.stops.harness_fault.ended_aborted} aborted, ${out.stops.harness_fault.ended_green} green), run_limit ${out.stops.run_limit.total} by ceiling ${JSON.stringify(out.stops.run_limit.by_ceiling)}, ${out.stops.ended_on_their_own_or_at_the_cap} ended on their own or at the cap`);
+  console.log(`executed under: ${Object.entries(out.executed_under).map(([k, n]) => `${n}x ${k}`).join(' | ')}`);
+} else {
+  console.log('stops: no trace carries stop_reason (0.6 traces) — why a run ended is not readable from them (hole 12)');
+}
 for (const e of out.excluded_as_harness_failure) {
   console.log(`  OUT OF EVERY RATE — ${e.file} ended "${e.status}" and is marked an instrument fault outside the trace; §5.2-A would otherwise count it (§184)`);
 }

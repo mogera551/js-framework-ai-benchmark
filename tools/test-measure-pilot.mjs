@@ -66,13 +66,16 @@ function writeTrace(dir, name, o) {
     ev.push({ type: 'exec.build', ok: last ? (o.buildOk ?? true) : true });
     ev.push({ type: 'exec.accept', green: passed, core: [{ id: 'a', passed }] });
   }
-  ev.push({ type: 'run.end', status: o.status, gates: { boot: true, core: o.status === 'green' } });
+  // §2.2 / §2.1 at 0.7: a fixture names its stop_reason, its ceiling and the
+  // knobs it executed under, and one that names none is a 0.6-shaped trace.
+  ev.push({ type: 'run.end', status: o.status, ...(o.stop_reason ? { stop_reason: o.stop_reason } : {}), ...(o.ceiling ? { ceiling: o.ceiling } : {}), gates: { boot: true, core: o.status === 'green' } });
   writeFileSync(join(dir, name), JSON.stringify({
     run: {
       task: { id: o.task },
       framework: { name: o.framework },
       condition: CONDITION[o.condition],
       trial: o.trial ?? 1,
+      ...(o.knobs ? { knobs: o.knobs } : {}),
     },
     events: ev,
   }));
@@ -280,6 +283,38 @@ function layScoredRuns(dir) {
   check(m.json.comprehension_read_at_index_1.comprehension_runs === 0,
     'and the type is read from the task catalogue rather than from a list in the tool',
     `${m.json.comprehension_read_at_index_1.comprehension_runs} run(s) were taken for Comprehension`);
+}
+
+// ---- §2.2's stop_reason and §2.1's knobs, read off 0.7 traces -----------------------
+// The fault count is §7.5's submission and green rates row's, split by how the
+// run ended; the ceiling breakdown is the agent steps row's; and the cap a run
+// ended at is its own knobs' and not a digit in this file. A tool reading none
+// of the fields fails every check here.
+{
+  const d = fixture('pilot-0.7');
+  const KN = { n_sub: 10, N_stall: 3, N_idle: 30, run_limit: { wall_clock: 60, tokens: 2000000, tool_calls: 600 } };
+  writeTrace(d, 'a.json', { task: 't-a', framework: 'react', condition: 'c2', trial: 1, status: 'green', submissions: 1, steps: 3, knobs: KN });
+  writeTrace(d, 'b.json', { task: 't-a', framework: 'react', condition: 'c2', trial: 2, status: 'aborted', submissions: 0, steps: 9, knobs: KN, stop_reason: 'run_limit', ceiling: 'tool_calls' });
+  writeTrace(d, 'c.json', { task: 't-a', framework: 'react', condition: 'c2', trial: 3, status: 'green', submissions: 2, steps: 4, knobs: KN, stop_reason: 'harness_fault' });
+  writeTrace(d, 'e.json', { task: 't-a', framework: 'react', condition: 'c2', trial: 4, status: 'not_green', submissions: 6, steps: 8, knobs: KN });
+  writeTrace(d, 'f.json', { task: 't-a', framework: 'react', condition: 'c2', trial: 5, status: 'aborted', submissions: 0, steps: 2, knobs: KN, stop_reason: 'run_limit', ceiling: 'wall_clock' });
+  const m = measure(d, '0.7');
+  check(m.status === 0, 'the 0.7 fixture reads', `exit ${m.status}\n${m.stderr}`);
+  const s = m.json.stops;
+  check(s.traces_carrying_the_field === 5 && s.harness_fault.total === 1 && s.harness_fault.ended_green === 1 && s.harness_fault.ended_aborted === 0,
+    'one fault, and it ended green — a run stopped after its verdict keeps its status and records why it stopped',
+    JSON.stringify(s.harness_fault));
+  check(s.run_limit.total === 2 && s.run_limit.by_ceiling.tool_calls === 1 && s.run_limit.by_ceiling.wall_clock === 1,
+    'two runs stopped on run_limit, one by the call ceiling and one by the wall-clock', JSON.stringify(s.run_limit));
+  check(s.ended_on_their_own_or_at_the_cap === 2, 'two ended on their own or at the cap', `${s.ended_on_their_own_or_at_the_cap}`);
+  check(m.json.runs_ended_by_n_sub === 0,
+    'a run with six submissions under n_sub = 10 did not end at the cap — the cap is read off the run\'s knobs, not assumed at 6',
+    `runs_ended_by_n_sub ${m.json.runs_ended_by_n_sub}`);
+  check(Object.keys(m.json.executed_under).length === 1 && m.json.executed_under[JSON.stringify(KN)] === 5,
+    'every run executed under one set of values, read off the header', JSON.stringify(m.json.executed_under));
+  check(m.json.runs_scored === 5 && m.json.statuses.aborted === 2,
+    'every run stays scored, the faulted one included (§2.2 at 0.7 keeps it in every denominator)', `scored ${m.json.runs_scored}`);
+  check(/stops \(§2\.2, 0\.7\): harness_fault 1 \(0 aborted, 1 green\)/.test(m.stdout), 'and the console says so', m.stdout.split('\n').find((l) => /stops/.test(l)) ?? '(no stops line)');
 }
 
 // ---- a read-out that cannot be taken refuses, rather than publishing zeros -----------

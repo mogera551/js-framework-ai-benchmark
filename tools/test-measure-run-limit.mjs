@@ -145,7 +145,11 @@ const entry = (o) => {
     'a not-green run moved the converging distribution');
 }
 
-// ---- the statistic §6.4 does not name ------------------------------------------------
+// ---- the statistic, named at 0.7 -----------------------------------------------------
+// 0.6's row named the quantity and no statistic, and this file asserted that
+// the read-out said so. 0.7's row names p90 for both ceilings (hole 11, closed
+// at audit §186), so the read-out now says which statistic the row reads and
+// still shows the others for the spread.
 {
   const m = measure(ledger('spread', [
     entry({ input_tokens: 1000, output_tokens: 0 }),
@@ -153,12 +157,12 @@ const entry = (o) => {
     entry({ input_tokens: 50000, output_tokens: 0 }),
   ]), 'spread');
   const c = m.json.token_ceiling.candidates_at_the_registered_call_ceiling;
-  check(c && c.from_p50 !== c.from_max && c.registered === 2000000,
-    'the candidates a row naming no statistic admits are published rather than one being chosen',
+  check(c && c.from_p50 !== c.from_max && c.from_p90 !== undefined && c.registered === 2000000,
+    'p50, p90 and the maximum are all published, so the spread an unnamed statistic left stays visible',
     JSON.stringify(c));
-  check(typeof m.json.token_ceiling._statistic_is_unnamed === 'string',
-    'and the read-out says the row names no statistic',
-    'nothing recorded that the statistic is unnamed');
+  check(typeof m.json.token_ceiling._statistic === 'string' && /p90/.test(m.json.token_ceiling._statistic),
+    'and the read-out says the row names p90 at 0.7',
+    `_statistic: ${m.json.token_ceiling._statistic}`);
 }
 
 // ---- the join, actually exercised ----------------------------------------------------
@@ -176,7 +180,10 @@ const entry = (o) => {
   const rel = `traces/runs/test-runlimit-${process.pid}`;
   // 10 invocations: 8 agent-emitted plus 2 submissions (§6.4's bound counts the
   // submissions in, "invocations of any kind ... plus the n_sub submissions").
-  const writeTrace = (name) => {
+  // The 0.7 fields ride on the fixture: `end` adds to run.end (stop_reason,
+  // ceiling) and `knobs` to the header, so the ceiling breakdown is read off
+  // a trace that carries it and a 0.6-shaped trace stays readable.
+  const writeTrace = (name, end = {}, knobs = null) => {
     const ev = [];
     for (let i = 0; i < 8; i += 1) ev.push({ type: 'agent.step', tool: 'read', args_digest: 'd' });
     for (let i = 0; i < 2; i += 1) {
@@ -184,9 +191,9 @@ const entry = (o) => {
       ev.push({ type: 'exec.build', ok: true });
       ev.push({ type: 'exec.accept', submission_index: i + 1, core: [{ test_id: 'a', passed: true }], new_regressions: [], green: true });
     }
-    ev.push({ type: 'run.end', status: 'green', gates: { boot: true, core: true } });
+    ev.push({ type: 'run.end', status: 'green', ...end, gates: { boot: true, core: true } });
     writeFileSync(join(traceDir, name), JSON.stringify({
-      run: { task: { id: 't-note-list' }, framework: { name: 'react' }, condition: { tau: 0, pull: 'clean' }, trial: 1 },
+      run: { task: { id: 't-note-list' }, framework: { name: 'react' }, condition: { tau: 0, pull: 'clean' }, trial: 1, ...(knobs ? { knobs } : {}) },
       events: ev,
     }));
     return `${rel}/${name}`;
@@ -209,6 +216,28 @@ const entry = (o) => {
   check(!!w && w.at_p50_latency === 1800,
     'what the fixed wall-clock buys is 3600 seconds of API time over that latency',
     `at p50 the tool says ${w?.at_p50_latency}, expected 1800`);
+
+  // §7.5's agent steps row: runs aborted on run_limit by the ceiling that
+  // bound. Three 0.7 traces at one set of ceilings — one stopped on the call
+  // ceiling (green after its verdict, so still green), one on a fault, one on
+  // nothing — beside the two 0.6-shaped ones above, which carry no field.
+  const RL = { wall_clock: 60, tokens: 2000000, tool_calls: 600 };
+  const KN = { n_sub: 10, N_stall: 3, N_idle: 30, run_limit: RL };
+  const seven = [
+    entry({ calls: 5, api_ms: 20000, harness_ms: 20000, trace: writeTrace('c.json', { stop_reason: 'run_limit', ceiling: 'tool_calls' }, KN) }),
+    entry({ calls: 5, api_ms: 20000, harness_ms: 20000, trace: writeTrace('d.json', { stop_reason: 'harness_fault' }, KN) }),
+    entry({ calls: 5, api_ms: 20000, harness_ms: 20000, trace: writeTrace('e.json', {}, KN) }),
+  ];
+  const m7 = measure(ledger('joined-0.7', [...runs, ...seven]), 'joined-0.7');
+  const cb = m7.json.ceilings_that_bound;
+  check(cb && cb.joined_traces_carrying_the_field === 3 && cb.stopped_on_run_limit === 1 && cb.by_ceiling.tool_calls === 1 && cb.stopped_on_harness_fault === 1,
+    'the ceiling breakdown counts the 0.7 traces alone: one stopped on tool_calls, one on a fault, one on nothing',
+    JSON.stringify(cb));
+  check(cb && Object.keys(cb.executed_under).length === 1 && cb.executed_under[JSON.stringify(RL)] === 3,
+    'and the ceilings those traces executed under are one set, read off the header',
+    JSON.stringify(cb?.executed_under));
+  check(m.json.ceilings_that_bound.joined_traces_carrying_the_field === 0,
+    'a join over 0.6-shaped traces carries no field and says so', JSON.stringify(m.json.ceilings_that_bound));
 
   const per = m.json.token_ceiling.newly_supplied_or_generated_per_INVOCATION;
   check(!!per && per.p50 === 150,

@@ -97,7 +97,10 @@ const joined = withTraceKey.map((e) => {
   const ev = t.events ?? [];
   const invocations = ev.filter((x) => AGENT_EMITTED.has(x.type)).length
     + ev.filter((x) => x.type === 'exec.accept').length;
-  return invocations > 0 ? { ...e, invocations } : null;
+  // §2.2 at 0.7: the reason the harness stopped the run and, on run_limit,
+  // the ceiling that bound; §2.1 at 0.7: the ceilings the run executed under.
+  const end = ev.find((x) => x.type === 'run.end') ?? {};
+  return invocations > 0 ? { ...e, invocations, stop_reason: end.stop_reason ?? null, ceiling: end.ceiling ?? null, executed_run_limit: t.run?.knobs?.run_limit ?? null } : null;
 }).filter(Boolean);
 const joinedConverging = joined.filter((e) => e.status === 'green');
 
@@ -191,7 +194,7 @@ const tokenCeiling = {
   // reads p50 and one that reads the maximum both satisfy the row while
   // differing by a factor of several. The candidates are published rather than
   // one of them being chosen here.
-  _statistic_is_unnamed: "§6.4's run_limit row names the quantity — newly supplied-or-generated tokens per call — and does not say which statistic of its distribution returns the ceiling. The candidates below all satisfy the row as written.",
+  _statistic: "§6.4's run_limit row at 0.7 names p90 for both ceilings: what the wall-clock buys at the p90 latency, and that ceiling times the p90 tokens per invocation, are the CANDIDATES its (iv) moves the registered ceilings to in the one direction it admits. p50 and the maximum are shown beside them for the spread an unnamed statistic left (hole 11, closed at 0.7).",
   candidates_at_the_registered_call_ceiling: (() => {
     const per = dist(converging.filter((e) => e.calls > 0).map((e) => newTokens(e) / e.calls));
     if (!per) return null;
@@ -214,10 +217,33 @@ const out = {
   ladder_paced_bound: ladderPaced,
   call_ceiling: callCeiling,
   token_ceiling: tokenCeiling,
+  // §7.5's agent steps and unhinted phase row: the runs aborted on run_limit
+  // broken down by which of the three ceilings bound — readable only from a
+  // 0.7 trace, which carries the ceiling (§2.2); and, beside it, the ceilings
+  // the joined runs executed under (§2.1), so a re-derivation reads the
+  // population's own values and not the registered ones by assumption.
+  ceilings_that_bound: (() => {
+    const carrying = joined.filter((e) => e.executed_run_limit !== null);
+    const limited = carrying.filter((e) => e.stop_reason === 'run_limit');
+    const sets = {};
+    for (const e of carrying) { const k = JSON.stringify(e.executed_run_limit); sets[k] = (sets[k] ?? 0) + 1; }
+    return {
+      _what: "§2.2 (0.7): of the joined runs whose trace carries the field, those the harness stopped on run_limit, by the ceiling that bound; and the run_limit values those traces executed under (§2.1).",
+      joined_traces_carrying_the_field: carrying.length,
+      stopped_on_run_limit: limited.length,
+      by_ceiling: limited.reduce((m, e) => ({ ...m, [e.ceiling ?? 'unnamed']: (m[e.ceiling ?? 'unnamed'] ?? 0) + 1 }), {}),
+      stopped_on_harness_fault: carrying.filter((e) => e.stop_reason === 'harness_fault').length,
+      executed_under: sets,
+    };
+  })(),
 };
 writeFileSync(outPath, JSON.stringify(out, null, 2) + LF);
 
 console.log(`${paid.length} paid ledger entr(ies), ${converging.length} converging`);
+if (out.ceilings_that_bound.joined_traces_carrying_the_field) {
+  const c = out.ceilings_that_bound;
+  console.log(`  ${c.joined_traces_carrying_the_field} joined 0.7 trace(s): ${c.stopped_on_run_limit} stopped on run_limit ${JSON.stringify(c.by_ceiling)}, ${c.stopped_on_harness_fault} on harness_fault; executed under ${Object.entries(c.executed_under).map(([k, n]) => `${n}x ${k}`).join(' | ')}`);
+}
 console.log(`${LF}ladder-paced bound  ${ladderPaced.expression} = ${ladderPaced.at_registered_values}`);
 console.log(`  against the registered call ceiling ${ladderPaced.call_ceiling}: ${ladderPaced.holds ? `holds, slack ${ladderPaced.slack}` : 'VIOLATED'}`);
 console.log(`${LF}call ceiling — re-derivable from this pilot: ${callCeiling.rederivable ? 'yes' : 'NO'}`);

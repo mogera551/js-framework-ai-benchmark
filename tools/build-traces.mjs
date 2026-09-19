@@ -39,20 +39,34 @@
 // exactly it; what the artifact cannot settle is registered with the result.
 
 import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { N_SYN, floorCounts, shortfalls, expectedAttribution } from './a-uniq-sample.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const OUT = join(ROOT, args[args.indexOf('--out') + 1] ?? 'traces/synthetic');
-const N = Number(args[args.indexOf('--n') + 1] ?? 400);
+const flag = (name, fallback) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback; };
+// ONE SAMPLE PER VERSION, EACH THE ARTIFACT OF ITS OWN STAGE 3. 0.6's sample
+// stays 0.6's (§12's Stage 1 row cuts successors rather than restamping what
+// the older traces are traces of), so the version selects the seed, the paths,
+// the schema the traces name, and what the run header carries: 0.7's carries
+// run.knobs (§2.1).
+const VERSION = String(flag('--version', '0.7'));
+if (!['0.6', '0.7'].includes(VERSION)) { console.error(`no synthetic sample is defined for version ${VERSION}`); process.exit(2); }
+// A DRAW THAT FALLS UNDER A FLOOR IS SYNTHESIZED AGAIN (§6.4's a_uniq row,
+// (iii), 0.7): the next draw is the same generator under a seed that says it
+// is the next, and the key records which draw the sample is.
+const DRAW = Number(flag('--draw', 1));
+const OUT = resolve(ROOT, flag('--out', VERSION === '0.6' ? 'traces/synthetic' : `traces/synthetic-${VERSION}`));
+const KEY_PATH = resolve(ROOT, flag('--key', VERSION === '0.6' ? 'traces/key.json' : `traces/key-${VERSION}.json`));
+const N = Number(flag('--n', N_SYN));
 
 // A DETERMINISTIC STREAM, SO THE SET IS AN ARTIFACT AND NOT A DRAW. §0.2-4
 // registers values before the data that decides them; a trace set rebuilt to a
 // different shape each run is not a registered artifact. The seed is the
 // version string, so a change to the shape changes the set and says so.
-const SEED = 'aoi-traces/0.6';
+const SEED = `aoi-traces/${VERSION}${DRAW > 1 ? `#${DRAW}` : ''}`;
 function stream(seed) {
   let h = createHash('sha256').update(seed).digest();
   let i = 0;
@@ -77,9 +91,17 @@ export const SHAPE = {
     hint_fires: 0.35,
     near_miss_document: 0.40,
     empty_query_results: 0.30,
-    missing_accept: 0.08,
+    // AT 0.7 THE TWO SHARES §6.4 FLOORS ARE SET ABOVE THEIR FLOORS WITH ROOM.
+    // A floor is a check a draw can fail, and a generator whose expectation
+    // sits on the floor relies on the draw. 7% of N_syn is 28 traces without an
+    // exec.accept; at 0.10 the expectation is 40. The 3% floor is 12 traces
+    // with both R4 and R5 markers, and those arise only from the R4-planted
+    // traces (about 68 of 400), so the conditional share has to sit well above
+    // 3%: at 0.30 the expectation is about 20. 0.6's shape is kept for 0.6's
+    // sample, which the floors were set from.
+    missing_accept: VERSION === '0.6' ? 0.08 : 0.10,
     stale_version_beside_current: 0.25,
-    regression_alongside_failure: 0.12,
+    regression_alongside_failure: VERSION === '0.6' ? 0.12 : 0.30,
   },
   _why: [
     'A trap run that fails one stage cleanly is the easy case, and a generator that only built those would',
@@ -89,6 +111,15 @@ export const SHAPE = {
     'records it as masked and the rate is read on the traces the table admits.',
   ].join(' '),
 };
+// `--shape name=value` overrides one confounder share — for a control that
+// needs a sample the floors refuse. The key records the shape it was built to,
+// so an overridden sample says so.
+for (const [i, a] of args.entries()) {
+  if (a !== '--shape' || !args[i + 1]) continue;
+  const [k, v] = args[i + 1].split('=');
+  if (!(k in SHAPE.confounders)) { console.error(`no confounder share named ${k}`); process.exit(2); }
+  SHAPE.confounders[k] = Number(v);
+}
 
 const GOLD = ['fw/guide/reactivity.md', 'fw/guide/lifecycle.md'];
 const NEAR = ['fw/guide/rendering.md', 'blog/2019/state-tips.md', 'fw/api/component.md'];
@@ -196,19 +227,15 @@ function build(n) {
   events.push(ev.end(green ? 'green' : 'not_green', checkpoints));
 
   const trace = {
-    // 0.6 DELIBERATELY. This sample is 0.6's Stage 3 artifact, and §12's
-    // Stage 1 row has a version that advances the schema cut a SUCCESSOR
-    // artifact rather than edit the one the older traces are traces of — so
-    // restamping these would make them 0.7 documents that no 0.7 run produced.
-    // A 0.7 sample is built when 0.7 reaches Stage 3; until then
-    // tools/validate-trace.mjs validates every trace against the version it
-    // names, which is what keeps this sample checkable after 0.7 is adopted.
-    schema: 'aoi-trace/0.6',
+    // THE VERSION IS THE SAMPLE'S. 0.6's sample is 0.6's Stage 3 artifact and is
+    // rebuilt as such; 0.7's is built beside it under its own paths, and
+    // tools/validate-trace.mjs validates each trace against the version it names.
+    schema: `aoi-trace/${VERSION}`,
     run: {
-      index_version: '0.6',
-      task: { id: 't-note-list', version: '0.6', variant: 'public' },
+      index_version: VERSION,
+      task: { id: 't-note-list', version: VERSION, variant: 'public' },
       framework: { name: 'react', version: '19.2.8' },
-      model: { name: 'slice_model', version: '0.6' },
+      model: { name: 'slice_model', version: VERSION },
       // The ten component groups §9-4 freezes. A synthetic trace stamps them
       // like any other, and stamps them as synthetic so no reader takes one for
       // a run: these traces are §12 Stage 4(a')'s authored sample.
@@ -220,15 +247,27 @@ function build(n) {
       // C2 in §3's grid: a push budget and an adversarial pull.
       condition: { tau: 0, pull: 'adversarial' },
       prompt_variant: 'v1', seed: n, trial: 1,
+      // §2.1 (0.7): the values a run executed under. An authored trace executed
+      // under nothing, and it is authored AS a run at the registered values — no
+      // stand-in intervened — so it carries §6.4's registered values, and §2.3's
+      // stand-in branch has nothing to read here.
+      ...(VERSION === '0.6' ? {} : { knobs: { n_sub: 10, N_stall: 3, N_idle: 30, run_limit: { wall_clock: 60, tokens: 2000000, tool_calls: 600 } } }),
     },
     events,
   };
 
+  // WHAT THE ATTRIBUTOR IS EXPECTED TO RETURN (§5.2-R at 0.7): the planted
+  // stage where its markers are present, and "ambiguous" where the planted
+  // confounder removed or contradicted them. The rule is the shared module's,
+  // so the checker recomputes the same answer and refuses a key that differs.
+  const expect = expectedAttribution(planted, { missing_accept: missingAccept, regressed_and_failed: regressed && !holds });
   return {
     trace,
     key: {
       id: `syn-${String(n).padStart(4, '0')}`,
       planted,
+      expected: expect.expected,
+      expected_why: expect.why,
       ladder_step: step,
       // What the task knows and the trace does not. The attributor is handed
       // this and nothing else beside the trace.
@@ -244,20 +283,39 @@ function build(n) {
   };
 }
 
-if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
-
-const key = { schema: 'aoi-traces-key/0.6', seed: SEED, n: N, shape: SHAPE, traces: [] };
+// BUILD IN MEMORY, CHECK THE FLOORS, THEN WRITE — OR WRITE NOTHING. §6.4's
+// a_uniq row (0.7): a sample under either floor is not the sample the row
+// registers, the criterion is not taken on it, and it is synthesized again. A
+// generator that wrote first and checked after would leave that sample on disk
+// for a check to read.
+const key = { schema: `aoi-traces-key/${VERSION}`, seed: SEED, draw: DRAW, n: N, shape: SHAPE, traces: [] };
+const built = [];
 for (let i = 0; i < N; i++) {
   const { trace, key: k } = build(i);
-  writeFileSync(join(OUT, `${k.id}.json`), JSON.stringify(trace, null, 2) + '\n');
+  built.push([k.id, trace]);
   key.traces.push(k);
 }
-writeFileSync(join(ROOT, 'traces', 'key.json'), JSON.stringify(key, null, 2) + '\n');
+const confounded = {};
+for (const k of key.traces) for (const [c, on] of Object.entries(k.confounders)) if (on) confounded[c] = (confounded[c] ?? 0) + 1;
+key.confounder_counts = confounded;
+key.floors = VERSION === '0.6' ? null : floorCounts(N);
+const short = VERSION === '0.6' ? [] : shortfalls(confounded, N);
+if (short.length) {
+  console.error(`REFUSED: draw ${DRAW} of the ${VERSION} sample under seed ${SEED} falls under a registered floor and is not written (§6.4's a_uniq row, (iii)):`);
+  for (const s of short) console.error(`  ${s}`);
+  console.error(`  synthesize again: node tools/build-traces.mjs --version ${VERSION} --draw ${DRAW + 1}`);
+  process.exit(1);
+}
+if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+for (const [id, trace] of built) writeFileSync(join(OUT, `${id}.json`), JSON.stringify(trace, null, 2) + '\n');
+mkdirSync(dirname(KEY_PATH), { recursive: true });
+writeFileSync(KEY_PATH, JSON.stringify(key, null, 2) + '\n');
 
 const counts = {};
 for (const k of key.traces) counts[k.planted] = (counts[k.planted] ?? 0) + 1;
-console.log(`${N} traces in ${OUT.slice(ROOT.length + 1)}, key in traces/key.json`);
+console.log(`${N} traces in ${OUT.slice(ROOT.length + 1)}, key in ${KEY_PATH.slice(ROOT.length + 1)} (version ${VERSION}, draw ${DRAW})`);
+console.log('  confounders: ' + Object.entries(confounded).sort().map(([c, n]) => `${c} ${n}`).join(', ') + (VERSION === '0.6' ? '' : `  — floors ${JSON.stringify(floorCounts(N))} met`));
 console.log('  planted: ' + Object.entries(counts).sort().map(([s, c]) => `${s} ${c}`).join(', '));
 const masked = key.traces.filter((k) => k.planted !== 'survived' && k.ladder_step > 0).length;
 console.log(`  ${masked} trace(s) took a ladder step, where §5.2-R's unlock table bars an upstream attribution`);

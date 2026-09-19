@@ -1,0 +1,108 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-note-list",
+      "version": "0.7",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "react",
+      "version": "19.2.8"
+    },
+    "model": {
+      "name": "slice_model",
+      "version": "0.7"
+    },
+    "components": {
+      "harness": "synthetic",
+      "corpus": "synthetic",
+      "retriever": "synthetic",
+      "catalog": "synthetic",
+      "tasks": "synthetic",
+      "weights": "synthetic",
+      "registry": "synthetic",
+      "judge": "synthetic",
+      "tokenizer": "synthetic",
+      "mode": "synthetic"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "adversarial"
+    },
+    "prompt_variant": "v1",
+    "seed": 339,
+    "trial": 1,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 30,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 2000000,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "retrieval.query",
+      "query": "how do I keep this in sync"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "fw/guide/rendering.md",
+        "blog/2019/state-tips.md",
+        "fw/api/component.md",
+        "fw/guide/rendering.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "fw/guide/lifecycle.md",
+      "version_tag": "v20.3",
+      "tokens": 580,
+      "scaffold": false
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "c-01",
+          "passed": true
+        },
+        {
+          "test_id": "c-02",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

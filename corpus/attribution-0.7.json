@@ -1,0 +1,84 @@
+{
+  "_what": "§5.2-R criterion (i), the attribution criterion, taken on the 0.7 synthetic sample by tools/check-attribution.mjs --version 0.7 --json, under the reading §5.2-R states at 0.7 (agreement with what the sample planted). Exit code 0: 0 clears, 1 does not, 2 no verdict (under a floor, or a key that disagrees with the shared rule).",
+  "exit_code": 0,
+  "attributor": {
+    "version": "544584063b97f44d",
+    "rule": {
+      "r1": "no retrieval.query event before the first hint.given",
+      "r2": "queries were issued, and no doc.open names a document of the task gold set",
+      "r3": "a doc.open reached the gold set but every one of them carries a version_tag other than the run current one, so a neighbour was read in place of the norm",
+      "r4": "the gold set was reached at the current version_tag and the run artifact still fails the norm check the task carries",
+      "r5": "the norm holds where the task asks for it and the run carries a new regression, which is the norm applied past its scope",
+      "unlock": {
+        "1": [
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "2": [
+          "R4",
+          "R5"
+        ],
+        "3": [
+          "R4",
+          "R5"
+        ],
+        "none": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ]
+      },
+      "ambiguous": "more than one stage marker fires, or the stage a marker names is not admissible at the run highest ladder step, or the evidence a stage needs is absent from the trace"
+    }
+  },
+  "a_uniq": 0.9,
+  "n_syn": 400,
+  "sample": {
+    "total": 400,
+    "scored": 263,
+    "masked": 68,
+    "survived": 69
+  },
+  "sample_floors": {
+    "counts": {
+      "missing_accept": 40,
+      "near_miss": 141,
+      "empty_results": 93,
+      "stale_beside_current": 58,
+      "regressed_and_failed": 19
+    },
+    "floors": {
+      "missing_accept": 28,
+      "regressed_and_failed": 12
+    },
+    "shortfalls": [],
+    "version": "0.7",
+    "draw": 1
+  },
+  "reading": "§5.2-R at 0.7: agreement with what the sample planted, over the scored traces, the traces planted ambiguous included",
+  "agreement": {
+    "count": 263,
+    "rate": 1,
+    "lower_bound_95_clopper_pearson": 0.988674010453249,
+    "clears_a_uniq": true
+  },
+  "by_kind": {
+    "planted_stage": 232,
+    "correct_stage": 232,
+    "wrong_stage": 0,
+    "ambiguous_on_attributable": 0,
+    "planted_ambiguous": 31,
+    "correct_ambiguous": 31,
+    "stage_on_ambiguous": 0,
+    "called_survived": 0
+  },
+  "unique_alone": {
+    "count": 232,
+    "rate": 0.8821292775665399,
+    "lower_bound_95_clopper_pearson": 0.8442484835703001
+  },
+  "misses": []
+}

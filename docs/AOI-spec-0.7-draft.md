@@ -595,7 +595,12 @@ explicit decision:
 - **A3.** The composition is registered as floors on the two confounders §5.2-R
   names for an ambiguous attribution: 7% of traces without `exec.accept`, and
   3% with markers of both R4 and R5. These are the shares on which the current
-  attributor's bound is 89.23%, under the threshold.
+  attributor's bound is 89.23%, under the threshold. **At Stage 3 (audit §194)
+  the floors turned out to cap that reading of the rate under the threshold by
+  themselves** — one trace in ten planted ambiguous leaves at most nine in ten
+  placed at a stage — so §5.2-R now states the reading as agreement with what
+  the sample planted, ambiguous included, and under it the attributor clears
+  the criterion on both samples (263/263 and 276/276).
 - **D1.** §7.3 states that its saturation exclusion is expected not to fire
   under §3.1's bundle.
 - **E1.** When the pair split is taken lives in §4.5-d, which owns the split,

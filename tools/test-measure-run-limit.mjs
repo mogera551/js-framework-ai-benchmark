@@ -45,6 +45,7 @@ function measure(ledgerPath, label, extra = []) {
   return {
     status: r.status,
     stdout: r.stdout ?? '',
+    stderr: r.stderr ?? '',
     json: r.status === 0 && existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null,
   };
 }
@@ -246,11 +247,15 @@ const entry = (o) => {
   // naming another keeps none.
   const dirName = rel.split('/').pop();
   const kept = measure(ledger('kept', [entry({}), ...runs, ...seven]), 'kept', ['--traces', dirName]);
-  check(kept.json.paid_entries === 5 && kept.json.population.includes(dirName),
+  check(kept.json !== null, 'the filtered read-out is taken', `exit ${kept.status}: ${kept.stderr.split(String.fromCharCode(10)).slice(0, 4).join(' | ')}`);
+  check(kept.json?.paid_entries === 5 && kept.json?.population.includes(dirName),
     'the filter keeps the entries whose trace lives under the named pilot, and drops one with no trace key',
-    `paid ${kept.json.paid_entries}; population ${kept.json.population}`);
+    `paid ${kept.json?.paid_entries}; population ${kept.json?.population}`);
   const none = measure(ledger('none', [entry({}), ...runs, ...seven]), 'none', ['--traces', 'pilot-does-not-exist']);
-  check(none.json.paid_entries === 0, 'a filter naming a pilot with no entries keeps none', `paid ${none.json.paid_entries}`);
+  // A filter that keeps nothing leaves no population to read, and the tool
+  // refuses to publish a read-out of zeros (§174's rule) rather than reporting
+  // an empty pilot as measured — so the check is for the refusal.
+  check(none.status === 2 && none.json === null, 'a filter naming a pilot with no entries is refused, not read as a pilot of zero runs', `exit ${none.status}: ${none.stderr.split(String.fromCharCode(10))[0]}`);
 
   const per = m.json.token_ceiling.newly_supplied_or_generated_per_INVOCATION;
   check(!!per && per.p50 === 150,

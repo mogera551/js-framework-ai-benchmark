@@ -68,12 +68,18 @@ function writeTrace(name, o) {
     }
   }
   ev.push({ type: 'run.end', status: 'not_green', gates: { boot: true, core: false } });
+  // A 0.7 trace carries the values it executed under (§2.1); `o.knobs` is
+  // merged over the registered values, so a fixture names only its stand-in.
+  const knobs = o.knobs === undefined ? null
+    : { n_sub: 10, N_stall: 3, N_idle: 30, ...o.knobs, run_limit: { wall_clock: 60, tokens: 2000000, tool_calls: 600, ...(o.knobs.run_limit ?? {}) } };
   writeFileSync(join(DIR, `${name}.json`), JSON.stringify({
+    ...(knobs ? { schema: 'aoi-trace/0.7' } : {}),
     run: {
       task: { id: o.task ?? 't-note-list' },
       framework: { name: o.framework ?? 'react' },
       condition: CONDITION[o.condition ?? 'c2'],
       trial: 1,
+      ...(knobs ? { knobs } : {}),
     },
     events: ev,
   }));
@@ -213,6 +219,46 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
     && m.json.post_green_firings.hints_before_first_green === 1,
     'hints are split at the first green, which is where §2.3 closes the domain',
     JSON.stringify(m.json.post_green_firings));
+}
+
+// ---- §2.3's stand-in branch, read off run.knobs (0.7) --------------------------------
+// A 0.7 trace says what it executed under, so the stand-in is READ rather than
+// detected. The three controls are the three things the branch says: at the
+// registered values nothing is touched; a run_limit stand-in touches every row;
+// an N_stall stand-in touches the two rows reading unaided greens and not the
+// one reading first submissions. Each fails on a tool that ignores knobs.
+{
+  reset();
+  for (let i = 0; i < 12; i += 1) writeTrace(`reg${i}`, { knobs: {}, script: ['step', 'step', 'step', 0] });
+  const m = measure();
+  check(m.status === 0 && m.json.executed_under.traces_carrying_knobs === 12 && m.json.executed_under.rows_the_stand_in_branch_reaches.length === 0,
+    'twelve runs at the registered values: every trace carries knobs and no row is touched',
+    `exit ${m.status}; executed_under ${JSON.stringify(m.json?.executed_under)}`);
+  check(m.json.N_idle.branch !== 'stand_in' && m.json.N_stall.branch !== 'stand_in' && m.json.n_sub.branch !== 'stand_in',
+    'and no criterion lands in the stand-in branch', `${m.json.N_idle.branch} / ${m.json.N_stall.branch} / ${m.json.n_sub.branch}`);
+}
+{
+  reset();
+  for (let i = 0; i < 12; i += 1) writeTrace(`reg${i}`, { knobs: {}, script: ['step', 'step', 'step', 0] });
+  writeTrace('cut', { knobs: { run_limit: { tool_calls: 40 } }, script: ['step', 'step', 0] });
+  const m = measure();
+  check(JSON.stringify(m.json.executed_under.rows_the_stand_in_branch_reaches) === JSON.stringify(['N_idle', 'N_stall', 'n_sub']),
+    'one run at a run_limit stand-in touches every row',
+    JSON.stringify(m.json?.executed_under));
+  check(m.json.N_idle.branch === 'stand_in' && m.json.N_idle.stands === 30 && /tool_calls = 40 \(registered 600\)/.test(m.json.N_idle.disposition),
+    'N_idle lands in the stand-in branch, the registered 30 stands, and the stand-in is named',
+    `${m.json.N_idle.branch}: ${m.json.N_idle.disposition}`);
+  check(typeof m.json.N_idle.returns === 'number', 'what the criterion would have returned is still shown', `returns ${m.json.N_idle.returns}`);
+}
+{
+  reset();
+  for (let i = 0; i < 12; i += 1) writeTrace(`reg${i}`, { knobs: {}, script: ['step', 'step', 'step', 0] });
+  writeTrace('stall', { knobs: { N_stall: 2 }, script: ['step', 3, 3, 0] });
+  const m = measure();
+  check(JSON.stringify(m.json.executed_under.rows_the_stand_in_branch_reaches) === JSON.stringify(['N_stall', 'n_sub']),
+    'an N_stall stand-in touches N_stall and n_sub and not N_idle', JSON.stringify(m.json?.executed_under));
+  check(m.json.N_idle.branch !== 'stand_in' && m.json.N_stall.branch === 'stand_in' && m.json.n_sub.branch === 'stand_in',
+    'and the branches follow', `${m.json.N_idle.branch} / ${m.json.N_stall.branch} / ${m.json.n_sub.branch}`);
 }
 
 // ---- a read-out over nothing refuses ------------------------------------------------

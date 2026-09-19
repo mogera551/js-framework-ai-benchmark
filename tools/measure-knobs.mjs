@@ -55,6 +55,11 @@ const REGISTERED = {
   N_stall: { value: 3, bound: 2, row: "§6.4's N_stall row" },
   N_idle: { value: 30, bound: 2, row: "§6.4's N_idle row" },
   n_sub: { value: 10, bound: 3, row: "§6.4's n_sub row (one above the N_stall row's bound)" },
+  // run_limit's three ceilings are not re-derived here (tools/measure-run-limit.mjs
+  // does that), but a pilot run at a stand-in on any of them touches every
+  // population above — a run the ceiling cut short leaves the unaided
+  // populations by the cut — so they are read for §2.3's stand-in rule.
+  run_limit: { value: { wall_clock: 60, tokens: 2000000, tool_calls: 600 }, row: "§6.4's run_limit row" },
 };
 const SHARE = REGISTERED.interruption_share.value;
 
@@ -114,8 +119,13 @@ for (const d of dirs) {
       stepsAtPreSubHint = { steps: n, kind: ev[firstHintAt].kind };
     }
 
+    // §2.1 at 0.7: the values this run executed under. A 0.6 trace carries
+    // none, and for it the wall detector below is the only evidence.
+    const knobs = t.run.knobs ?? null;
     runs.push({
       file: `${d}/${f}`,
+      schema: t.schema,
+      knobs,
       task,
       framework: t.run.framework.name,
       condition,
@@ -152,7 +162,22 @@ const dist = (xs) => {
 // which at most ⌊share · k⌋ of the population would have been interrupted,
 // then §2.3's branches applied to what it returns.
 function resolve(name, population, statistic, interrupts, candidates) {
-  const k = population.length;
+  // §2.3 (0.7): the stand-in branch takes precedence for every row it reaches;
+  // a lower value the criterion returns on a stand-in's population is not a
+  // lowering the ratchet admits. The criterion is still computed and shown, so
+  // a reader sees what the stand-in's population would have returned.
+  if (touched.has(name)) {
+    const inner = resolveOn(name, population, statistic, interrupts, candidates);
+    return {
+      ...inner,
+      branch: 'stand_in',
+      stands: REGISTERED[name].value,
+      disposition: `§2.3's stand-in branch (0.7): the pilot executed ${Object.keys(standInSummary).join('; ')}, which touches this row's population, so the registered value ${REGISTERED[name].value} stands and the version records that it was not re-derived, naming the stand-in. What the criterion returns on the stand-in's population — ${inner.returns === null ? 'nothing' : inner.returns} — is shown and not adopted.`,
+    };
+  }
+  return resolveOn(name, population, statistic, interrupts, candidates);
+}
+function resolveOn(name, population, statistic, interrupts, candidates) {  const k = population.length;
   const allowed = Math.floor(SHARE * k);
   const reg = REGISTERED[name];
   const out = {
@@ -192,6 +217,50 @@ function resolve(name, population, statistic, interrupts, candidates) {
 
 const live = runs.filter((r) => r.trigger_live);
 
+// ---- §2.3's STAND-IN BRANCH, READ OFF run.knobs (0.7) ------------------------------
+// §2.3 at 0.7: the pilot runs N_stall, N_idle, n_sub and run_limit's ceilings at
+// the registered values, and where it ran one at a stand-in — a value other
+// than the registered one, above or below — the registered value stands for
+// that row and for every row whose population a run the stand-in changed
+// would have entered or left. Which rows a stand-in touches follows from what
+// each trigger does to a run: a run_limit stand-in cuts runs short, so every
+// population; an n_sub stand-in ends runs at fewer submissions, so every
+// population reading a later submission (N_stall, n_sub) and, through the
+// runs it ends before green, N_idle's premise too — every row; an N_idle
+// stand-in interrupts runs before a first submission, which leaves the unaided
+// populations of all three rows; an N_stall stand-in fires after submissions,
+// which leaves the unaided-green populations N_stall and n_sub read and not the
+// first-submission population N_idle reads. The values are read per run, so a
+// population mixing runs at two values is a stand-in population as well.
+const TOUCHES = {
+  run_limit: ['N_stall', 'N_idle', 'n_sub'],
+  n_sub: ['N_stall', 'N_idle', 'n_sub'],
+  N_idle: ['N_stall', 'N_idle', 'n_sub'],
+  N_stall: ['N_stall', 'n_sub'],
+};
+const withKnobs = runs.filter((r) => r.knobs);
+const standIns = [];
+for (const r of withKnobs) {
+  for (const k of ['N_stall', 'N_idle', 'n_sub']) if (r.knobs[k] !== REGISTERED[k].value) standIns.push({ knob: k, executed: r.knobs[k], registered: REGISTERED[k].value, file: r.file });
+  for (const c of ['wall_clock', 'tokens', 'tool_calls']) if ((r.knobs.run_limit ?? {})[c] !== REGISTERED.run_limit.value[c]) standIns.push({ knob: `run_limit.${c}`, executed: (r.knobs.run_limit ?? {})[c], registered: REGISTERED.run_limit.value[c], file: r.file });
+}
+const standInSummary = {};
+for (const s of standIns) { const key = `${s.knob} = ${s.executed} (registered ${s.registered})`; standInSummary[key] = (standInSummary[key] ?? 0) + 1; }
+const touched = new Set();
+for (const s of standIns) for (const row of TOUCHES[s.knob.split('.')[0]]) touched.add(row);
+const executedUnder = {
+  _what: "What the traces say they executed under (§2.1's run.knobs, added at 0.7), against §6.4's registered values, and which rows §2.3's stand-in branch therefore reaches.",
+  traces_carrying_knobs: withKnobs.length,
+  traces_without: runs.length - withKnobs.length,
+  stand_ins: standInSummary,
+  rows_the_stand_in_branch_reaches: [...touched].sort(),
+  verdict: runs.length - withKnobs.length === runs.length
+    ? 'no trace carries run.knobs (0.6 traces), so what the pilot executed under is not readable from the traces; the wall detector below is the only evidence, and it can see an N_idle stand-in alone.'
+    : standIns.length === 0
+      ? `every trace carrying knobs executed at the registered values, so §2.3's premise holds for them${runs.length - withKnobs.length ? ` (${runs.length - withKnobs.length} 0.6 trace(s) say nothing)` : ''}.`
+      : `${Object.keys(standInSummary).length} stand-in value(s) executed; under §2.3's stand-in branch the registered value stands for ${[...touched].sort().join(', ')} and the version records that they were not re-derived, naming the stand-in.`,
+};
+
 // ---- THE CENSORING DETECTOR ------------------------------------------------------
 // §2.3's censoring argument runs on the premise that "the pilot runs under the
 // registered N_stall and N_idle". Where a pilot ran under a STAND-IN below the
@@ -227,6 +296,7 @@ const result = {
   read_from: dirs,
   traces_read: runs.length,
   registered: REGISTERED,
+  executed_under: executedUnder,
   N_idle: resolve('N_idle',
     live.filter((r) => r.unaided_first_submission),
     (r) => r.steps_to_first_submission,
@@ -258,6 +328,7 @@ writeFileSync(outPath, JSON.stringify(result, null, 2) + LF);
 
 // ---- what it says ----------------------------------------------------------------
 console.log(`${runs.length} trace(s) from ${dirs.join(', ')}; interruption share ${SHARE * 100}% (${REGISTERED.interruption_share.row})`);
+console.log(`  executed under: ${executedUnder.verdict}`);
 for (const name of ['n_sub', 'N_stall', 'N_idle']) {
   const r = result[name];
   console.log(`${LF}${name} — registered ${r.registered_value}, bound ${r.registered_bound}`);

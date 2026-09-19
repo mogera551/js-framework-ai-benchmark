@@ -63,7 +63,13 @@ const ledgerPath = flag('--ledger', join(ROOT, 'tools', 'run-ledger.json'));
 const outPath = flag('--out', join(ROOT, 'corpus', 'run-limit.json'));
 if (!existsSync(ledgerPath)) { console.error(`no ${ledgerPath}`); process.exit(2); }
 const ledger = JSON.parse(readFileSync(ledgerPath, 'utf8'));
-const entries = ledger.runs ?? [];
+// §2.3 (0.7): run_limit's ceilings are re-derived from the pilot that ran at
+// the registered values, and a ledger holds every paid run of every pilot.
+// `--traces pilot-p5` keeps the entries whose trace lives under that
+// directory — and only entries naming a trace can be kept, an entry with no
+// trace key having no pilot it can be shown to belong to.
+const only = flag('--traces', null);
+const entries = (ledger.runs ?? []).filter((e) => !only || (typeof e.trace === 'string' && e.trace.split(String.fromCharCode(92)).join('/').includes(`/${only}/`)));
 if (!entries.length) { console.error(`no runs in ${ledgerPath}`); process.exit(2); }
 
 const q = (xs, p) => (xs.length ? xs[Math.min(xs.length - 1, Math.floor(p * xs.length))] : null);
@@ -212,6 +218,7 @@ const out = {
   _what: "§2.3's fourth resolution step: what the pilot supplies for §6.4's run_limit row. This file registers nothing — §6.4 registers, and that is a spec-side act.",
   measured_by: 'tools/measure-run-limit.mjs',
   registered: REGISTERED,
+  population: only ? `ledger entries whose trace lives under traces/runs/${only}/` : 'every paid ledger entry',
   paid_entries: paid.length,
   converging_entries: converging.length,
   ladder_paced_bound: ladderPaced,
@@ -239,7 +246,7 @@ const out = {
 };
 writeFileSync(outPath, JSON.stringify(out, null, 2) + LF);
 
-console.log(`${paid.length} paid ledger entr(ies), ${converging.length} converging`);
+console.log(`${paid.length} paid ledger entr(ies), ${converging.length} converging — ${out.population}`);
 if (out.ceilings_that_bound.joined_traces_carrying_the_field) {
   const c = out.ceilings_that_bound;
   console.log(`  ${c.joined_traces_carrying_the_field} joined 0.7 trace(s): ${c.stopped_on_run_limit} stopped on run_limit ${JSON.stringify(c.by_ceiling)}, ${c.stopped_on_harness_fault} on harness_fault; executed under ${Object.entries(c.executed_under).map(([k, n]) => `${n}x ${k}`).join(' | ')}`);

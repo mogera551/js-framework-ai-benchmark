@@ -39,9 +39,9 @@ function ledger(name, runs) {
   writeFileSync(p, JSON.stringify({ cap_usd: 25, spent_usd: 1, runs }, null, 2));
   return p;
 }
-function measure(ledgerPath, label) {
+function measure(ledgerPath, label, extra = []) {
   const out = join(work, `${label}.out.json`);
-  const r = spawnSync(process.execPath, [TOOL, '--ledger', ledgerPath, '--out', out], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [TOOL, '--ledger', ledgerPath, '--out', out, ...extra], { encoding: 'utf8' });
   return {
     status: r.status,
     stdout: r.stdout ?? '',
@@ -238,6 +238,19 @@ const entry = (o) => {
     JSON.stringify(cb?.executed_under));
   check(m.json.ceilings_that_bound.joined_traces_carrying_the_field === 0,
     'a join over 0.6-shaped traces carries no field and says so', JSON.stringify(m.json.ceilings_that_bound));
+
+  // `--traces` keeps the entries whose trace lives under the named pilot and
+  // drops the rest — including entries with no trace key, which belong to no
+  // pilot a reader can show. The fixture's traces live under one directory
+  // name, so a filter naming it keeps the five joined entries, and a filter
+  // naming another keeps none.
+  const dirName = rel.split('/').pop();
+  const kept = measure(ledger('kept', [entry({}), ...runs, ...seven]), 'kept', ['--traces', dirName]);
+  check(kept.json.paid_entries === 5 && kept.json.population.includes(dirName),
+    'the filter keeps the entries whose trace lives under the named pilot, and drops one with no trace key',
+    `paid ${kept.json.paid_entries}; population ${kept.json.population}`);
+  const none = measure(ledger('none', [entry({}), ...runs, ...seven]), 'none', ['--traces', 'pilot-does-not-exist']);
+  check(none.json.paid_entries === 0, 'a filter naming a pilot with no entries keeps none', `paid ${none.json.paid_entries}`);
 
   const per = m.json.token_ceiling.newly_supplied_or_generated_per_INVOCATION;
   check(!!per && per.p50 === 150,

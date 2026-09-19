@@ -49944,3 +49944,34 @@ API 実行 1 本、$0.0679。器械は無変更（走らせただけ）。
 
 
 ---
+
+## §195 読み出し側を 0.7 の trace に備えた —— そして、赤い対照をパイプの陰でコミットした
+
+### 1. 何をしたか
+
+pilot p5（0.7 の単一枠組み pilot、登録値で走る）をユーザーの手元で回している間に、その trace を読む三つの測定器を 0.7 に対応させた。
+
+- **`measure-knobs`**（`d02e721`、23 検査）：0.7 の trace は `run.knobs` を持つので、stand-in は**推定ではなく読む**。各 run の値を §6.4 の登録値と比べ、stand-in が触れる行を §2.3 の規則で列挙し（run_limit・n_sub・N_idle の stand-in は三行すべて、N_stall の stand-in は N_stall と n_sub）、触れた行は `stand_in` 分岐——登録値が立ち、stand-in を名指して「再導出せず」——にする。criterion がその母集団で返す値は**表示するが採らない**。0.6 の trace（knobs 無し）は従来の壁検出だけで、p4 の読み出しは無変更で再現する。対照は三つ：登録値で 12 本→触れる行なし／600 call のところ 40 で走った 1 本→三行とも stand_in で N_idle は 30 が立つ／N_stall の stand-in→N_stall と n_sub だけ。
+- **`measure-pilot`**（`21c6b42`、36 検査）：`stops`（harness_fault を aborted／green で分け、run_limit は縛った上限別）、`executed_under`（実行値の集合）、`runs_ended_by_n_sub` は固定の 6 ではなく各 run の `knobs.n_sub` で読む。
+- **`measure-run-limit`**（同、27 検査）：join に `stop_reason`・`ceiling`・`knobs.run_limit` を足し、`ceilings_that_bound` を出す。「統計量は未指名」の注記は「0.7 では p90 を名指す」に改めた。さらに **`--traces <pilot>` で母集団をその pilot の entry に絞れる**ようにした（`81120ac`）。§2.3 は登録値で走った pilot からの再導出を求めるのに、台帳には p1 以来の全 run が並ぶからである。
+
+### 2. 失敗：赤い対照をコミットした
+
+`81120ac` のコミット鎖は `node tools/test-measure-run-limit.mjs | grep -v "^ok" | tail -4` と書いてあった。**対照は例外で落ちていたが、パイプの末尾の終了コードは 0 で、鎖は先へ進み、コミットが通った。** §177 で書いた「`&&` 鎖の中のパイプは失敗を飲む」を、そのまま踏んだ。
+
+落ちていた検査は私の誤りだった。空の母集団で `paid_entries === 0` を期待していたが、tool は §174 の規律どおり**ゼロの読み出しを公表せず拒む**（exit 2）。検査を「拒否であること」に直し、`measure()` が stderr も返すようにして、**パイプを挟まずファイルへ出力して**確かめ、`6e08be3` で直した（30 検査、失敗 0）。
+
+以後、検査の実行は `node … > file 2>&1; code=$?` の形にし、終了コードを変数で受けてから次へ進む。
+
+### 3. 検証
+
+- 測定器三つの読み出しは、0.6 の trace に対して委ねてあるもの（p4 の knob 較正、p4 の pilot 読み出し、run-limit 全 entry）と一致する。0.7 の field は「無し」と言う。
+- 対照：measure-knobs 23、measure-pilot 36、measure-run-limit 30、いずれも失敗 0（パイプなしで実行）。
+- API 実行なし（pilot はユーザーの手元）。
+
+### 4. この節が残す一文
+
+> **失敗を飲む書き方だと知っていた形を、急いでいるときにまた書いた。知っていることは、書き方を変えるまで役に立たない。**
+
+
+---

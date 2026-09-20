@@ -21,7 +21,7 @@
 // distributions of invocations, submissions, hints and cost that n_sub,
 // N_stall, N_idle and run_limit are stand-ins for.
 
-import { readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -146,6 +146,69 @@ const PLANS = {
             '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
             '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
             '--wall-clock-min', '60', '--token-limit', '2000000'],
+        });
+      }
+    }
+    return runs;
+  },
+  // P6 — THE TWO ARMS p5 HAS NO COMPARISON FOR. p5 ran one condition, so
+  // four of §12 Stage 4 (a)'s pre-registered checks had no second arm to
+  // compare against (corpus/stage-4-0.7.json names them). Two of those are
+  // reachable with a small number of runs at the SAME registered values p5
+  // ran, which is what makes the two pilots one population:
+  //
+  //   C1 at τ_max on the Generation L1 tasks, BOTH paraphrase variants —
+  //   §7.3's L1 saturation reads S_C1 under C1 at τ_max, and §7.5's row
+  //   publishes it 'per L1 generation task and framework, and both
+  //   paraphrase variants' rates beside it'. τ_max is the TOP of the
+  //   measured push band, 32k (§3.2's C1 column, §6.4's τ_max row) — not
+  //   the 8k base budget the older plans pass, which is the other member
+  //   of that pair and the one a reader reaches for by position.
+  //
+  //   C0 on the Generation tasks — §3.2 makes D primary on C0 AND C2, and
+  //   §6.4's n_D floors a condition pooled over D's Generation cells. p5
+  //   supplies the C2 half; this supplies the C0 half, at the same tasks,
+  //   the same variant and the same seeds, so the pair differs in the
+  //   condition alone.
+  //
+  // The tasks are read from p5's own traces rather than listed here: the
+  // arms have to be comparable to that pilot, and a list typed here would
+  // be a literal describing data p5 already carries.
+  p6: () => {
+    const seeds = Number(flag('--seeds', '2'));
+    const p5dir = join(ROOT, 'traces', 'runs', 'pilot-p5');
+    if (!existsSync(p5dir)) { console.error('p6 compares against pilot-p5 and it is not there'); process.exit(2); }
+    const tasksOf = (pred) => [...new Set(readdirSync(p5dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.split('.')[0])
+      .filter((id) => { const p = join(ROOT, 'tasks', id, 'task.json'); return existsSync(p) && pred(JSON.parse(readFileSync(p, 'utf8'))); }))].sort();
+    const generation = tasksOf((m) => m.type === 'Generation');
+    const generationL1 = tasksOf((m) => m.type === 'Generation' && m.level === 'L1');
+    const REGISTERED = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+      '--wall-clock-min', '60', '--token-limit', '2000000'];
+    const runs = [];
+    for (const task of generationL1) {
+      for (const variant of ['v1', 'v2']) {
+        for (let seed = 1; seed <= seeds; seed += 1) {
+          runs.push({
+            task, framework: 'react', condition: `c1.${variant}`, trial: seed,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p6', `${task}.react.c1.${variant}.s${seed}.json`),
+            timeoutMs: 90 * 60000,
+            argv: [task, 'react', '--driver', 'anthropic', '--model', model,
+              '--condition', 'c1', '--tau', '32000', '--variant', variant,
+              '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+          });
+        }
+      }
+    }
+    for (const task of generation) {
+      for (let seed = 1; seed <= seeds; seed += 1) {
+        runs.push({
+          task, framework: 'react', condition: 'c0', trial: seed,
+          out: join(ROOT, 'traces', 'runs', 'pilot-p6', `${task}.react.c0.s${seed}.json`),
+          timeoutMs: 90 * 60000,
+          argv: [task, 'react', '--driver', 'anthropic', '--model', model,
+            '--condition', 'c0', '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
         });
       }
     }

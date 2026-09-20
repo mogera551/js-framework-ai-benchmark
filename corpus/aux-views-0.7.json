@@ -1,0 +1,522 @@
+{
+  "_what": "§7.5's auxiliary view rows, as far as one pilot's traces fill them. §7.5 is read BESIDE the composite and not into it: nothing here is a score and no threshold is evaluated.",
+  "measured_by": "tools/measure-aux-views.mjs",
+  "read_from": "traces/runs/pilot-p5",
+  "traces_read": 20,
+  "frameworks": [
+    "react"
+  ],
+  "conditions": [
+    "c2"
+  ],
+  "cells": [
+    "Generation L1",
+    "Generation L2",
+    "Generation L3",
+    "Migration L2",
+    "Migration L3",
+    "Modification L3",
+    "Modification L4",
+    "Repair L2",
+    "Repair L3"
+  ],
+  "rows": {
+    "submission_and_green_rates": {
+      "_row": "§7.5's submission and green rates row: the share that submitted at least once and the share that ended green, at the (framework, cell, condition) grain, so that a 0 under the n_K / n_T / n_D floors can be seen to rest on an empty population rather than on measured dispersion.",
+      "at_the_stated_grain": {
+        "react | Generation L1 | c2": {
+          "runs": 4,
+          "submitted_at_least_once": {
+            "k": 4,
+            "n": 4,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 1,
+            "n": 4,
+            "share": 0.25
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 4,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Generation L2 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Generation L3 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Migration L2 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Migration L3 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Modification L3 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Modification L4 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Repair L2 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        },
+        "react | Repair L3 | c2": {
+          "runs": 2,
+          "submitted_at_least_once": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 2,
+            "n": 2,
+            "share": 1
+          },
+          "green_at_an_intermediate_index_but_not_the_highest": {
+            "k": 0,
+            "n": 2,
+            "share": 0
+          },
+          "unaided_runs_the_submission_cap_ended_without_a_green_verdict": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "_denominator": "the unaided runs of this grain that reached the submission cap — NOT every run, and not the denominator §6.4's registered interruption share is read against, which excludes exactly these runs"
+          },
+          "runs_a_harness_fault_stopped": 0
+        }
+      },
+      "generation_pooled_per_condition": {
+        "_why": "§5.2-D's n_D floors a condition POOLED over D's Generation cells, which is the only one of the three floor units that is not a restriction of the (cell × condition) grid, so the row publishes this share beside the per-cell ones.",
+        "react | Generation pooled | c2": {
+          "runs": 8,
+          "cells_pooled": [
+            "Generation L1",
+            "Generation L2",
+            "Generation L3"
+          ],
+          "submitted_at_least_once": {
+            "k": 8,
+            "n": 8,
+            "share": 1
+          },
+          "ended_green": {
+            "k": 1,
+            "n": 8,
+            "share": 0.125
+          }
+        }
+      },
+      "totals_over_this_pilot": {
+        "runs": 20,
+        "submitted_at_least_once": {
+          "k": 20,
+          "n": 20,
+          "share": 1
+        },
+        "ended_green": {
+          "k": 11,
+          "n": 20,
+          "share": 0.55
+        },
+        "green_at_an_intermediate_index_but_not_the_highest": {
+          "k": 0,
+          "n": 20,
+          "share": 0
+        },
+        "runs_a_harness_fault_stopped": 0,
+        "submissions_that_could_not_be_graded": 2
+      },
+      "not_filled_by_this_pilot": [
+        "the per-framework grain: this pilot ran one framework (react), so every figure above is one column of the table the row asks for",
+        "the per-condition grain: this pilot ran one condition (c2), and the row's own purpose — making the floors checkable — needs the conditions those floors are stated at",
+        "the cells this pilot did not run, which include every Comprehension cell"
+      ]
+    },
+    "agent_steps_and_unhinted_phase": {
+      "_row": "§7.5's agent steps and unhinted phase row: the step distribution and the achieved unhinted phase per framework, the post-boundary stretch the green boundary leaves uninterruptible, the run_limit abort breakdown by ceiling, and — at the version grain — the pilot framework and the tool latencies its re-derivation read.",
+      "per_framework": {
+        "react": {
+          "runs": 20,
+          "agent_steps_per_run": {
+            "n": 20,
+            "min": 6,
+            "p50": 21,
+            "p90": 95,
+            "max": 119
+          },
+          "_step_unit": "§2.3's step unit counts working-tree reads among the agent-emitted events, so a framework whose scaffold spreads code over more files consumes the interval faster and reaches the ladder sooner — the dependence this row publishes the distribution to make visible.",
+          "achieved_unhinted_phase_steps": {
+            "n": 20,
+            "min": 6,
+            "p50": 19,
+            "p90": 38,
+            "max": 44
+          },
+          "runs_that_never_reached_the_ladder": {
+            "k": 11,
+            "n": 20,
+            "share": 0.55
+          },
+          "crossed_the_green_boundary_and_ended_not_green": {
+            "k": 0,
+            "n": 20,
+            "share": 0,
+            "post_boundary_agent_steps": null,
+            "_why": "§2.3's green boundary closes the ladder's domain: past the first green neither trigger fires, so this stretch is uninterruptible and priced by no ladder charge. It is disclosed for that reason."
+          },
+          "post_green_stretch_of_every_run_that_crossed": {
+            "n": 11,
+            "min": 0,
+            "p50": 0,
+            "p90": 11,
+            "max": 16
+          }
+        }
+      },
+      "run_limit_aborts": {
+        "total": 0,
+        "by_ceiling": {},
+        "wall_clock_seconds_beside_it": {
+          "n": 20,
+          "min": 38.418,
+          "p50": 134.874,
+          "p90": 303.451,
+          "max": 310.852
+        },
+        "_note": "no run of this pilot was stopped by a ceiling, so the breakdown is empty by measurement and not by absence of the field — every trace carries stop_reason (§2.2 at 0.7)."
+      },
+      "at_the_version_grain": {
+        "_why": "One framework's tooling is what re-derives the call and token ceilings the whole panel runs under and, through §2.3's pair constraint, the pacing of every framework's ladder. No other row carries the identity behind that confound.",
+        "pilot_framework": "react",
+        "pilot_model": "claude-haiku-4-5",
+        "converging_runs_the_re_derivation_read": 11,
+        "tool_latency_api_seconds_per_invocation": {
+          "n": 11,
+          "min": 1.3917777777777778,
+          "p50": 1.9987777777777778,
+          "p90": 3.288272727272727,
+          "max": 3.725944444444444
+        },
+        "_latency_note": "§6.4 excludes the harness's own evaluation from every ceiling, so this is the agent-facing latency and not the run's wall-clock. tools/measure-run-limit.mjs reads the same quantity and derives the ceilings from it."
+      },
+      "not_filled_by_this_pilot": [
+        "the cross-framework comparison this row exists for: the step unit's dependence on a framework's scaffold is visible only against another framework"
+      ]
+    },
+    "gate_evidence": {
+      "_row": "§7.5's gate evidence row: the per-gate, per-cell failing shares behind gates.boot and gates.core, each over the whole C2 population of the cell, with the number of cells in each gate's population published beside them.",
+      "per_framework": {
+        "react": {
+          "cells_in_each_gate_population": 9,
+          "_population_note": "§6.1 gives each gate one share over the whole C2 population of the cell. The count above is what this pilot ran, not what §4.1's matrix admits — fifteen cells only at a full trap row, falling with n_lev and with §4.5-c's two removals.",
+          "c2_runs": 20,
+          "per_cell": {
+            "Generation L1": {
+              "runs": 4,
+              "boot_failing": {
+                "k": 0,
+                "n": 4,
+                "share": 0
+              },
+              "core_failing": {
+                "k": 3,
+                "n": 4,
+                "share": 0.75
+              }
+            },
+            "Generation L2": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 2,
+                "n": 2,
+                "share": 1
+              },
+              "core_failing": {
+                "k": 1,
+                "n": 2,
+                "share": 0.5
+              }
+            },
+            "Generation L3": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 1,
+                "n": 2,
+                "share": 0.5
+              },
+              "core_failing": {
+                "k": 2,
+                "n": 2,
+                "share": 1
+              }
+            },
+            "Migration L2": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              },
+              "core_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              }
+            },
+            "Migration L3": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              },
+              "core_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              }
+            },
+            "Modification L3": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 1,
+                "n": 2,
+                "share": 0.5
+              },
+              "core_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              }
+            },
+            "Modification L4": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              },
+              "core_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              }
+            },
+            "Repair L2": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              },
+              "core_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              }
+            },
+            "Repair L3": {
+              "runs": 2,
+              "boot_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              },
+              "core_failing": {
+                "k": 0,
+                "n": 2,
+                "share": 0
+              }
+            }
+          },
+          "pooled": {
+            "boot_failing": {
+              "k": 4,
+              "n": 20,
+              "share": 0.2
+            },
+            "core_failing": {
+              "k": 6,
+              "n": 20,
+              "share": 0.3
+            }
+          }
+        }
+      },
+      "not_filled_by_this_pilot": [
+        "the per-gate failing shares of every cell this pilot did not run, and of every framework but the one it ran",
+        "the checkpoint evidence the row also carries — the checkpoints at which a change hunk was left without a formatting-only verdict — which reads a field this pilot's traces do not record"
+      ]
+    }
+  },
+  "rows_this_pilot_cannot_fill_at_all": [
+    "every row that reads the Stage 4 multi-FW slice — non-degeneracy evidence, the inter-axis correlation over the n_panel points, d_min / d_near — because a single-framework pilot produces no cross-framework spread",
+    "L1 saturation rate, which reads S_C1 under C1 at τ_max, and Δ_mix / pull-suppression rate, which read §3.5's mixed condition: this pilot ran neither arm",
+    "D judge FN / FP rates and judged-instrument agreement, which are measured on authored pair sets rather than on runs (corpus/judge-conformance.json carries them)"
+  ]
+}

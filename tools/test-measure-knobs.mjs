@@ -61,9 +61,12 @@ function writeTrace(name, o) {
       // emitted only the acceptance put every run outside the N_idle
       // population, which is how this builder failed the first time it ran.
       subs += 1;
-      const core = Array.from({ length: 3 }, (_, i) => ({ test_id: `a${i}`, passed: i >= item }));
+      // 'unreadable' is a submission whose core report could not be read: the
+      // harness emitted an empty core[] (p5, t-saved-notes s1), which §2.2's
+      // constancy rule forbids and which a reader must not take for green.
+      const core = item === 'unreadable' ? [] : Array.from({ length: 3 }, (_, i) => ({ test_id: `a${i}`, passed: i >= item }));
       ev.push({ type: 'artifact.snapshot', submission_index: subs, tree_hash: `h${subs}`, files: ['src/App.tsx'] });
-      ev.push({ type: 'exec.build', ok: true });
+      ev.push({ type: 'exec.build', ok: item !== 'unreadable' });
       ev.push({ type: 'exec.accept', submission_index: subs, core, new_regressions: [], green: item === 0 });
     }
   }
@@ -259,6 +262,23 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
     'an N_stall stand-in touches N_stall and n_sub and not N_idle', JSON.stringify(m.json?.executed_under));
   check(m.json.N_idle.branch !== 'stand_in' && m.json.N_stall.branch === 'stand_in' && m.json.n_sub.branch === 'stand_in',
     'and the branches follow', `${m.json.N_idle.branch} / ${m.json.N_stall.branch} / ${m.json.n_sub.branch}`);
+}
+
+// ---- an unreadable core report is no verdict --------------------------------------
+// p5's t-saved-notes s1: two submissions whose core[] came back empty read as
+// a green distance of 0, and the stall hint after them as a post-green firing
+// that §2.3's domain does not have. Neither is true of the run.
+{
+  reset();
+  writeTrace('unreadable', { script: ['step', 3, 'unreadable', 'unreadable', 3, 3, 'hint', 3] });
+  const m = measure();
+  const r = m.json.runs[0];
+  check(r.reached_green === false && r.first_green_submission === null, 'an empty core[] is not green', `reached_green ${r.reached_green}, first green ${r.first_green_submission}`);
+  check(m.json.post_green_firings.hints_after_first_green === 0 && m.json.post_green_firings.runs_with_a_post_green_hint === 0,
+    'so the stall hint after it is not a post-green firing', JSON.stringify(m.json.post_green_firings));
+  check(r.longest_non_shrinking_streak === 5,
+    'and the unreadable submissions count as no progress, not as a shrink: the streak runs through them',
+    `streak ${r.longest_non_shrinking_streak} (expected 5: the five submissions after the first, none shrinking)`);
 }
 
 // ---- a read-out over nothing refuses ------------------------------------------------

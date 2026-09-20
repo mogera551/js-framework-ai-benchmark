@@ -94,8 +94,17 @@ for (const d of dirs) {
     }
 
     const accepts = ev.map((e, i) => ({ e, i })).filter((x) => x.e.type === 'exec.accept');
-    const distances = accepts.map((x) => x.e.core.filter((a) => !a.passed).length);
-    const greenPos = distances.findIndex((d) => d === 0);
+    // AN EMPTY core[] IS NO VERDICT, NOT A DISTANCE OF 0. §2.2 has core[] hold
+    // one entry per assertion at every submission; a harness whose core report
+    // was unreadable emitted [] instead (p5, t-saved-notes s1), and counting
+    // its failing entries gave 0 — a green distance the run never reached, and
+    // a stall hint after it read as a post-green firing. The distance of such
+    // an entry is the run's assertion count, every assertion failing, which is
+    // what the entry should have carried; green is read off the field §2.2
+    // defines for it and not off the count.
+    const nCore = Math.max(0, ...accepts.map((x) => x.e.core.length));
+    const distances = accepts.map((x) => (x.e.core.length ? x.e.core.filter((a) => !a.passed).length : (nCore || Infinity)));
+    const greenPos = accepts.findIndex((x) => x.e.green === true && x.e.core.length > 0);
     const firstGreenAt = greenPos < 0 ? -1 : accepts[greenPos].i;
 
     // The pre-green stretch, and the longest non-shrinking streak inside it.

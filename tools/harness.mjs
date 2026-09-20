@@ -278,6 +278,15 @@ const DRIVERS = {
   },
   // Submits junk until two hints have arrived, then writes the reference: the
   // run that exercises stall detection, the ladder order, and recovery.
+  // Submits a tree that does not build, then the reference: the run whose
+  // first core report cannot be read. §2.2 has core[] keep its length across
+  // the run's submissions, and p5 found this harness emitting [] there.
+  'stub-unbuildable': function* (view) {
+    yield { tool: 'write', files: { 'src/App.tsx': `export default function App() { return <div>{${LF}` } };
+    yield { tool: 'submit' };
+    yield { tool: 'write', files: view.reference() };
+    yield { tool: 'submit' };
+  },
   'stub-stall': function* (view) {
     let i = 0;
     let obs = null;
@@ -619,10 +628,25 @@ async function main() {
         const report = JSON.parse(readFileSync(reportPath, 'utf8'));
         assertions = (report.testResults ?? []).flatMap((file) =>
           (file.assertionResults ?? []).map((a) => ({ test_id: a.title ?? a.fullName, passed: a.status === 'passed' })));
-      } catch { /* an unreadable report is an empty core, which green() below reads as not green */ }
+      } catch { /* an unreadable report leaves assertions empty, and coreOf below fills it */ }
     }
-    return { status: r.status, assertions };
+    return { status: r.status, assertions: coreOf(assertions) };
   }
+  // §2.2: core[] holds one entry per independently failable core assertion,
+  // and "its length is that assertion count and is constant across the
+  // submissions of a run". A tree that does not build leaves vitest nothing
+  // to report, and until 0.7's Stage 4 this harness emitted an empty core[]
+  // for it — a length the run's other submissions did not have, which
+  // §2.3's green distance then read as 0 and the stall counter as a shrink
+  // (p5, t-saved-notes s1: two such submissions, and a hint one submission
+  // late). The assertion ids are the task's, registered in its manifest
+  // (§4.5-c's deliverable), so a submission the runner could not grade
+  // carries every one of them failing — which is what it is.
+  const coreOf = (assertions) => {
+    if (assertions.length) return assertions;
+    const ids = Array.isArray(manifest.core_assertions) ? manifest.core_assertions : [];
+    return ids.map((id) => ({ test_id: id, passed: false }));
+  };
   const runBuild = () => sh(spec.build, proj).status === 0;
 
   // new_regressions is measured against the tree the task hands over (§2.2),

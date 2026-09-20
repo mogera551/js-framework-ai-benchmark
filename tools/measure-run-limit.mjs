@@ -288,7 +288,7 @@ if (tokenCeiling.candidates_per_invocation) {
   const ipc = tokenCeiling.invocations_per_API_request;
   console.log(`  tokens per INVOCATION (the ceiling's unit; ${ipc.p50.toFixed(2)} invocations per API request at p50):`);
   console.log(`    ${REGISTERED.call_ceiling} x p50 = ${c.from_p50.toLocaleString()}, x p90 = ${c.from_p90.toLocaleString()}, x max = ${c.from_max.toLocaleString()}  against the registered ${REGISTERED.token_ceiling.toLocaleString()}`);
-  console.log('    the row names no statistic, so each of these satisfies it as written (hole 11)');
+  console.log('    the row names p90 at 0.7 (hole 11, closed): x p90 is the candidate its direction rule moves the ceiling to; p50 and the maximum are shown for the spread');
 } else if (tokenCeiling.candidates_at_the_registered_call_ceiling) {
   const c = tokenCeiling.candidates_at_the_registered_call_ceiling;
   console.log(`  and the statistic is unnamed: ${REGISTERED.call_ceiling} calls x p50 = ${c.from_p50.toLocaleString()}, x p90 = ${c.from_p90.toLocaleString()}, x max = ${c.from_max.toLocaleString()}`);

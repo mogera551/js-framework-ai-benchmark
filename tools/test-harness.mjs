@@ -427,6 +427,28 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     `status ${end(r.trace)?.status}, stop_reason ${end(r.trace)?.stop_reason}`);
 }
 
+// ---- §2.2's constancy of core[] on a submission the runner could not grade ---------
+// p5's t-saved-notes s1 carried two exec.accept entries with an empty core[]
+// where the others carried five: the tree did not build and the core report
+// could not be read. §2.2 makes the length constant across a run, and a
+// reader that counted failing entries took the empty list for green.
+{
+  const ids = JSON.parse(readFileSync(join(HERE, '..', 'tasks', 't-tally-board', 'task.json'), 'utf8')).core_assertions;
+  const r = run('t-tally-board', 'react', 'stub-unbuildable');
+  check(r.status === 0, 'the unbuildable-then-reference run exits 0 and validates', `stub-unbuildable exited ${r.status}\n${r.stdout}${r.stderr}`);
+  const builds = eventsOf(r.trace, 'exec.build');
+  const accepts = eventsOf(r.trace, 'exec.accept');
+  check(builds.length === 2 && builds[0].ok === false && builds[1].ok === true,
+    'the first submission does not build and the second does', `builds: ${builds.map((b) => b.ok).join(', ')}`);
+  check(accepts.length === 2 && accepts[0].core.length === ids.length && accepts[0].core.every((a) => a.passed === false) && accepts[0].green === false,
+    `the ungradeable submission carries every one of the task's ${ids.length} registered assertions, all failing, rather than an empty core[]`,
+    `first core: ${JSON.stringify(accepts[0]?.core)}`);
+  check(accepts.every((a) => a.core.length === ids.length),
+    'core[] keeps its length across the run, as §2.2 requires', `lengths ${accepts.map((a) => a.core.length).join(', ')}`);
+  check(accepts[1]?.green === true && end(r.trace)?.status === 'green',
+    'and the reference submitted after it goes green', `second green ${accepts[1]?.green}, status ${end(r.trace)?.status}`);
+}
+
 {
   const paid = (env, extra = []) => spawnSync(process.execPath,
     [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic', ...extra],
@@ -444,11 +466,19 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check(r2.status === 3 && /against a cap of/.test(r2.stderr),
     'a ledger at its cap refuses the next run',
     `expected the over-cap refusal, got status ${r2.status}\n${r2.stderr}`);
-  const r3 = paid({ ...process.env, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: '' });
+  // A LEDGER OF THEIR OWN, SO THE REAL ONE IS NOT READ. These two refusals sit
+  // behind the cap check in the valve's order, and with the cap set to 25 here
+  // they were reached only while the repository's ledger stood under 25 — p5
+  // took it past, and both began returning the over-cap refusal instead
+  // (audit §196). A control that reads the repository's spend is a control
+  // whose verdict moves with every paid run.
+  const fresh = join(work, 'fresh-ledger.json');
+  writeFileSync(fresh, JSON.stringify({ cap_usd: 25, spent_usd: 0, runs: [] }));
+  const r3 = paid({ ...process.env, AOI_LEDGER_PATH: fresh, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: '' });
   check(r3.status === 3 && /ANTHROPIC_API_KEY is not set/.test(r3.stderr),
     'a paid driver without an explicit key is refused — no fallback to ambient credentials',
     `expected the key refusal, got status ${r3.status}\n${r3.stderr}`);
-  const r4 = paid({ ...process.env, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: 'k' }, ['--model', 'no-such-model']);
+  const r4 = paid({ ...process.env, AOI_LEDGER_PATH: fresh, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: 'k' }, ['--model', 'no-such-model']);
   check(r4.status === 3 && /no price table/.test(r4.stderr),
     'a model the price table cannot account is refused',
     `expected the price-table refusal, got status ${r4.status}\n${r4.stderr}`);

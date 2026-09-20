@@ -1,0 +1,813 @@
+{
+  "_what": "The §2.3 calibration read-out of pilot-p5: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
+  "measured_by": "tools/measure-pilot.mjs",
+  "runs": 20,
+  "runs_scored": 20,
+  "excluded_as_harness_failure": [],
+  "completed_build_and_core": 11,
+  "green_by_trace_label": 11,
+  "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
+  "green_rate_by_condition": {
+    "c2": "11/20"
+  },
+  "invocations": {
+    "green": {
+      "min": 7,
+      "p50": 11,
+      "p90": 24,
+      "max": 25
+    },
+    "not_green": {
+      "min": 60,
+      "p50": 87,
+      "p90": 129,
+      "max": 129
+    }
+  },
+  "submissions": {
+    "green": {
+      "min": 1,
+      "p50": 1,
+      "p90": 6,
+      "max": 6
+    },
+    "not_green": {
+      "min": 10,
+      "p50": 10,
+      "p90": 10,
+      "max": 10
+    }
+  },
+  "hints_fired": {
+    "stall:1": 9,
+    "stall:2": 2,
+    "stall:3": 2
+  },
+  "runs_ended_by_n_sub": 9,
+  "stops": {
+    "_what": "§2.2 (0.7): runs the harness stopped, by reason; the fault count is §7.5's submission and green rates row's and the ceiling breakdown is its agent steps row's. Over the traces carrying stop_reason; a 0.6 trace carries none.",
+    "traces_carrying_the_field": 20,
+    "harness_fault": {
+      "total": 0,
+      "ended_aborted": 0,
+      "ended_green": 0,
+      "files": []
+    },
+    "run_limit": {
+      "total": 0,
+      "ended_aborted": 0,
+      "ended_green": 0,
+      "by_ceiling": {}
+    },
+    "ended_on_their_own_or_at_the_cap": 20
+  },
+  "executed_under": {
+    "{\"n_sub\":10,\"N_stall\":3,\"N_idle\":30,\"run_limit\":{\"wall_clock\":60,\"tokens\":2000000,\"tool_calls\":600}}": 20
+  },
+  "statuses": {
+    "not_green": 9,
+    "green": 11
+  },
+  "comprehension_read_at_index_1": {
+    "_rule": "§0.3's green row reads a Comprehension run's green at submission index 1 and caps that type at one submission; the harness ran one ceiling for every type until §179.",
+    "comprehension_runs": 0,
+    "submissions_beyond_the_cap": 0,
+    "hints_in_a_type_that_forbids_them": 0,
+    "readings_changed": 0,
+    "changed": []
+  },
+  "green_with_failed_build": [],
+  "pull_channel": {
+    "queries": {
+      "min": 0,
+      "p50": 3,
+      "p90": 46,
+      "max": 63
+    },
+    "opens_total": 55
+  },
+  "rows": [
+    {
+      "file": "t-basket.react.c2.s1.json",
+      "task": "t-basket",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": false
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 87,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 31,
+      "opens": 8,
+      "final_core": "0/5",
+      "final_build_ok": false,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-basket.react.c2.s2.json",
+      "task": "t-basket",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 83,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 27,
+      "opens": 4,
+      "final_core": "4/5",
+      "final_build_ok": false,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-due-dates.react.c2.s1.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 88,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 28,
+      "opens": 8,
+      "final_core": "4/5",
+      "final_build_ok": false,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-due-dates.react.c2.s2.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 60,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 30,
+      "opens": 4,
+      "final_core": "4/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-feed-page.react.c2.s1.json",
+      "task": "t-feed-page",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 7,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-feed-page.react.c2.s2.json",
+      "task": "t-feed-page",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 7,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-fix-sync.react.c2.s1.json",
+      "task": "t-fix-sync",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 12,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-fix-sync.react.c2.s2.json",
+      "task": "t-fix-sync",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 8,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-note-list.react.c2.s1.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 75,
+      "hints": [
+        "stall:1",
+        "stall:2",
+        "stall:3"
+      ],
+      "queries": 24,
+      "opens": 2,
+      "final_core": "0/4",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-note-list.react.c2.s2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 79,
+      "hints": [
+        "stall:1",
+        "stall:2",
+        "stall:3"
+      ],
+      "queries": 29,
+      "opens": 5,
+      "final_core": "0/4",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-repair-todo.react.c2.s1.json",
+      "task": "t-repair-todo",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 2,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 9,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-repair-todo.react.c2.s2.json",
+      "task": "t-repair-todo",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 9,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-saved-notes.react.c2.s1.json",
+      "task": "t-saved-notes",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": false
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 101,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 46,
+      "opens": 9,
+      "final_core": "0/5",
+      "final_build_ok": false,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-saved-notes.react.c2.s2.json",
+      "task": "t-saved-notes",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 105,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 36,
+      "opens": 7,
+      "final_core": "0/5",
+      "final_build_ok": false,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-stock-list.react.c2.s1.json",
+      "task": "t-stock-list",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 24,
+      "hints": [],
+      "queries": 1,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-stock-list.react.c2.s2.json",
+      "task": "t-stock-list",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 22,
+      "hints": [],
+      "queries": 3,
+      "opens": 1,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-take-back.react.c2.s1.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 25,
+      "hints": [],
+      "queries": 3,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-take-back.react.c2.s2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 2,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 18,
+      "hints": [],
+      "queries": 1,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-tally-board.react.c2.s1.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 10,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 129,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 63,
+      "opens": 7,
+      "final_core": "0/4",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    },
+    {
+      "file": "t-tally-board.react.c2.s2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 11,
+      "hints": [],
+      "queries": 1,
+      "opens": 0,
+      "final_core": "4/4",
+      "final_build_ok": true,
+      "stop_reason": null,
+      "ceiling": null,
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      }
+    }
+  ]
+}

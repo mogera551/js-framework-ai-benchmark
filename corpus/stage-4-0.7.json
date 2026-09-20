@@ -1,0 +1,191 @@
+{
+  "schema": "aoi-stage-4/0.7",
+  "what_this_is": "§12 Stage 4 is the pilot, in three parts, and this file records which of them this repository executed at 0.7, which it did not, and why — so that a reader is not left to infer from an absent artifact whether a check was run and failed or was never reachable. It supersedes corpus/stage-4.json for 0.7 and does not amend it: that file records 0.6, where part (a) was not reachable at all because no run loop existed. What changed at 0.7 is that one does, and that §2.1's run.knobs lets a reader tell a pilot that ran at the registered values from one that did not.",
+  "parts": {
+    "a_single_FW_pilot": {
+      "spec": "§12 Stage 4 (a) Single-FW: execute the pre-registered checks (§11) — catalog acceptance first, at entry and before any scored run (§5.2-I), then R attribution acceptance, C-mix, L1 saturation — and set the single-FW-decidable registry parameters, resolved in the order §2.3 registers for the ladder calibration: n_sub, then N_stall, then N_idle against the registered call ceiling, then run_limit re-derived on the fixed wall-clock and the observed latencies with the ladder-paced bound re-checked against the new ceiling, and, where either constraint's registration-time check is violated, the repairs that section registers.",
+      "state": "partly executed",
+      "executed": {
+        "what": "the ladder calibration, in §2.3's registered order, on the pilot named below",
+        "pilot": {
+          "traces": "traces/runs/pilot-p5/",
+          "composition": "20 runs: the ten code-producing tasks of §0.4's P1 sweep at react under C2, 2 seeds, at claude-haiku-4-5",
+          "task_types_present": {
+            "Generation": 8,
+            "Modification": 4,
+            "Migration": 4,
+            "Repair": 4
+          },
+          "green_build_and_core": 11,
+          "statuses": {
+            "not_green": 9,
+            "green": 11
+          },
+          "cost_usd": 4.4689,
+          "executed_under": {
+            "{\"n_sub\":10,\"N_stall\":3,\"N_idle\":30,\"run_limit\":{\"wall_clock\":60,\"tokens\":2000000,\"tool_calls\":600}}": 20
+          },
+          "stops": {
+            "_what": "§2.2 (0.7): runs the harness stopped, by reason; the fault count is §7.5's submission and green rates row's and the ceiling breakdown is its agent steps row's. Over the traces carrying stop_reason; a 0.6 trace carries none.",
+            "traces_carrying_the_field": 20,
+            "harness_fault": {
+              "total": 0,
+              "ended_aborted": 0,
+              "ended_green": 0,
+              "files": []
+            },
+            "run_limit": {
+              "total": 0,
+              "ended_aborted": 0,
+              "ended_green": 0,
+              "by_ceiling": {}
+            },
+            "ended_on_their_own_or_at_the_cap": 20
+          }
+        },
+        "why_this_pilot_settles_anything": "Every trace carries run.knobs at §6.4's registered values (§2.1 at 0.7), so §2.3's stand-in branch reaches no row — every trace carrying knobs executed at the registered values, so §2.3's premise holds for them. The four 0.6 pilots each ran at least one stand-in, and none of them could say this, because a 0.6 trace does not carry what it executed under.",
+        "ladder_calibration": [
+          {
+            "knob": "n_sub",
+            "registered": 10,
+            "population_k": 11,
+            "statistic": {
+              "min": 1,
+              "p50": 1,
+              "p90": 2,
+              "max": 4
+            },
+            "criterion_returns": 2,
+            "branch": "below_bound",
+            "disposition": "the criterion returns 2, under this row's registered bound of 3. §2.3's below-bound branch: the registered value 10 stands and the version records that it was not re-derived."
+          },
+          {
+            "knob": "N_stall",
+            "registered": 3,
+            "population_k": 11,
+            "statistic": {
+              "min": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 1
+            },
+            "criterion_returns": 1,
+            "branch": "below_bound",
+            "disposition": "the criterion returns 1, under this row's registered bound of 2. §2.3's below-bound branch: the registered value 3 stands and the version records that it was not re-derived."
+          },
+          {
+            "knob": "N_idle",
+            "registered": 30,
+            "population_k": 20,
+            "statistic": {
+              "min": 4,
+              "p50": 6,
+              "p90": 14,
+              "max": 14
+            },
+            "criterion_returns": 13,
+            "branch": "resolved",
+            "disposition": "the criterion returns 13, at or above the registered bound of 2."
+          }
+        ],
+        "censoring": "no run was cut off before its first submission; the N_idle population is not truncated by the ladder.",
+        "domain": {
+          "runs_reaching_green": 11,
+          "hints_before_first_green": 0,
+          "hints_after_first_green": 0,
+          "runs_with_a_post_green_hint": 0
+        },
+        "run_limit": {
+          "state": "the candidates are measured and the registered values are NOT moved in this file — §6.4 registers, and that is a spec-side act",
+          "read_out": "corpus/run-limit-0.7.json",
+          "converging_runs": 11,
+          "ladder_paced_bound": {
+            "expression": "(n_sub + n_ladder) * N_idle + n_sub",
+            "at_registered_values": 400,
+            "call_ceiling": 600,
+            "holds": true,
+            "slack": 200
+          },
+          "call_ceiling": {
+            "registered": 600,
+            "candidate_at_p90_latency": 1095,
+            "direction": "upward",
+            "disposition": "The candidate is 1095 against the registered 600. §6.4's (iv) admits the downward direction only — \"the ceiling being re-derivable downward\" — so this candidate does not move the registered value, and 600 stands. The upward occasion that row registers is not a rule that fires: it is the ceiling-stopped share §7.5's gate evidence row publishes, read at re-registration, and this pilot's share is 0 of 20."
+          },
+          "token_ceiling": {
+            "registered": 2000000,
+            "p90_tokens_per_invocation": 1865.11,
+            "candidate_if_the_multiplier_is_the_registered_call_ceiling": 1119067,
+            "candidate_if_the_multiplier_is_the_call_ceiling_candidate": 2042297,
+            "why_two": "§6.4's run_limit row derives the token candidate as \"that call ceiling times the p90 of the observed newly supplied-or-generated tokens per call\", and does not fix which call ceiling \"that\" names — the registered one, or the candidate defined one clause earlier. At the original registration the two coincided, so the row's own worked example does not discriminate. At this pilot they do not coincide, and they fall on opposite sides of the registered value: one is downward and moves it, the other is upward and does not. Recorded as a hole; §6.4 decides.",
+            "binding_note": "At the registered 600-call ceiling a run at this pilot's worst observed 2507 tokens per invocation reaches 1,119,067 at invocation 447 and the registered 2,000,000 at invocation 798, so the lower figure would bind before the call ceiling and the registered one would not. No run of this pilot came near either: the largest spent 123,939 newly supplied-or-generated tokens.",
+            "what_moving_it_inside_0_7_would_cost": "Measured, not argued: with the registered token ceiling set to the lower candidate and §2.3's calibration re-taken over the same traces, all 20 of this pilot's traces become stand-in traces — their knobs say 2,000,000 and the register would say otherwise — and all three ladder rows move from their own branches into §2.3's stand-in branch. The move would therefore withdraw the one property that makes this pilot a source for the rows above it. A version that takes the lower candidate registers it for the version whose runs will execute under it, which is §0.2-4's order."
+          }
+        }
+      },
+      "not_executed": [
+        {
+          "check": "catalog acceptance (§5.2-I), at entry and before any scored run",
+          "why": "It is the §11 entry check over the published catalog, and no read-out of it is taken here. This pilot ran scored runs without it, which is a departure from the order §12 states and is recorded rather than repaired: the catalog it ran against is the frozen one of Stage 2 and 3."
+        },
+        {
+          "check": "C-mix (§3.5)",
+          "why": "§3.5 runs C-mix on Generation and Trap tasks under a mixed condition. This pilot ran one condition, c2, and no Trap task — its task types are Generation 8, Modification 4, Migration 4, Repair 4 — so neither arm of the comparison exists. corpus/c-mix.json is the Stage 3 document set, not this check."
+        },
+        {
+          "check": "L1 saturation (θ_sat, §7.3)",
+          "why": "It reads S_C1 on the pass@1 scale over Generation L1, and the pilot ran no C1 arm."
+        },
+        {
+          "check": "R's observation-count criterion (§5.2-R), the half §12 keeps under (a)",
+          "why": "Its per-stage counts come from the pilot's own Trap runs, and this pilot ran none."
+        }
+      ],
+      "what_would_be_needed": "a pilot that runs the conditions the checks compare (C0, C1 and C-mix beside C2) and the task types they read (Trap, Comprehension), and a catalog-acceptance read-out taken before the scored runs rather than after"
+    },
+    "a_prime_panel_authored_checks": {
+      "spec": "§12 Stage 4 (a′): the panel-authored checks, run at the same point but on a sample no pilot produces — D judge conformance on the held-out pairs, the classifier and blinded double-judgment conformance tests, and R’s stage-attribution criterion on the N_syn synthetic traces.",
+      "state": "partly executed, and one verdict changed at 0.7",
+      "executed": [
+        {
+          "check": "R stage-attribution acceptance, §5.2-R's criterion (i)",
+          "instrument": "tools/build-traces.mjs, tools/check-attribution.mjs",
+          "sample": "400 synthetic traces, traces/synthetic-0.7/ with traces/key-0.7.json",
+          "reading": "§5.2-R at 0.7: agreement with what the sample planted, over the scored traces, the traces planted ambiguous included",
+          "result": "agreement on 263 scored traces, rate 1, one-sided 95% lower limit 98.87% against a_uniq 90%",
+          "verdict": "CLEARS",
+          "what_changed_from_0_6": "0.6 recorded a shortfall here. The shortfall was not the attributor's: §5.2-R had left unsaid what the criterion reads agreement AGAINST, and the reading taken at 0.6 scored a correct 'ambiguous' as a miss, which the registered confounder floors then made unreachable by construction. 0.7 states the reading in §5.2-R — agreement with what the sample planted, the traces planted ambiguous included — and names it from §6.4's row. That is a correction of a registration error, recorded at audit §194 with the §0.2-4 tension written out."
+        },
+        {
+          "check": "D judge conformance (§5.2-D)",
+          "instrument": "tools/judge.mjs, tools/check-judge.mjs",
+          "result": "inherited from 0.6 unchanged — corpus/judge-conformance.json and corpus/judge-residue.json carry it; no rule and no pair set moved at 0.7",
+          "verdict": "as recorded in corpus/stage-4.json"
+        }
+      ],
+      "not_executed": [
+        {
+          "check": "the classifier conformance test (§6.2)",
+          "why": "it grades a classifier this repository does not carry; §12 Stage 3 does not list one among the harness deliverables and no other stage builds it"
+        },
+        {
+          "check": "the blinded double-judgment agreement test (κ_R, §5.2-R, §5.2-T)",
+          "why": "the procedure needs two INDEPENDENT judges blinded to each other, and one author cannot supply two independent judgments — the same ground on which §4.5-d's out-of-class pair class is declared not measurable here"
+        }
+      ]
+    },
+    "b_multi_FW_slice": {
+      "spec": "§12 Stage 4 (b): every framework of the panel, at slice_model (§6.4), at the floor seed allocation, over Comprehension L2 / L3, Modification L3 / L4 and Generation L1 under C2, plus Generation L1 under C0 — 6 tasks × n_para × s_base plus the C0 arm's 2 × n_para × s_base, which is 80 runs per framework and 80 · n_FW across the panel.",
+      "state": "not executed — reachable for the first time, and out of budget",
+      "why": "0.6 recorded this part as not reachable because the repository held static artifacts and no run loop. That ground is gone: the harness runs, and part (a) above is 20 runs of evidence that it does. What blocks it now is money. §12 sizes the slice at 80 · n_FW = 400 runs at n_FW = 5; this pilot's observed cost was $0.2234 per run, which puts the slice near $89 against $19.22 left on the ledger. The figure is an estimate carried from a different task mix — the slice runs Comprehension, which §0.3 caps at one submission and which costs far less than the ten-submission runs that drove this pilot's average — so it is an upper reading and not a quote.",
+      "what_it_leaves_undecided": "excluded@v stays empty for this version, and §7.5's own fallback reads an undecided pair the same way it reads a cleared one: the pair keeps its weight. d_min is a standard deviation ACROSS frameworks and a single-FW pilot cannot produce one, so nothing in part (a) narrows this."
+    }
+  },
+  "summary": {
+    "what_0_7_executed_that_0_6_could_not": "part (a)'s ladder calibration, on a pilot that ran at the registered values and can be shown to have done so",
+    "parts_partly_executed": 2,
+    "parts_not_executed": 1,
+    "the_open_decision": "§6.4's run_limit row does not fix which call ceiling the token candidate multiplies, and at this pilot the two readings fall on opposite sides of the registered value. Until §6.4 decides, the registered value stands — a registry value is not moved by a read-out.",
+    "what_a_larger_budget_buys": "part (b) entire at about $89, and the conditions and task types part (a)'s unexecuted checks need"
+  }
+}

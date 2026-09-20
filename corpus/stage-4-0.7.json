@@ -96,7 +96,7 @@
           "runs_with_a_post_green_hint": 0
         },
         "run_limit": {
-          "state": "the candidates are measured and the registered values are NOT moved in this file — §6.4 registers, and that is a spec-side act",
+          "state": "the candidates are measured here and no registered value is moved — §6.4 registers, and that is a spec-side act. The decision taken on them is recorded below and in docs/AOI-spec-0.8-carry-forward.md.",
           "read_out": "corpus/run-limit-0.7.json",
           "converging_runs": 11,
           "ladder_paced_bound": {
@@ -185,7 +185,7 @@
     "what_0_7_executed_that_0_6_could_not": "part (a)'s ladder calibration, on a pilot that ran at the registered values and can be shown to have done so",
     "parts_partly_executed": 2,
     "parts_not_executed": 1,
-    "the_open_decision": "§6.4's run_limit row does not fix which call ceiling the token candidate multiplies, and at this pilot the two readings fall on opposite sides of the registered value. Until §6.4 decides, the registered value stands — a registry value is not moved by a read-out.",
+    "the_decision_taken": "Decided 2026-09-21. The call ceiling stands at 600 because its candidate is upward and §6.4's (iv) admits the downward direction only. The token ceiling stands at 2,000,000 FOR 0.7, and the downward candidate 1,119,067 is registered for 0.8 in docs/AOI-spec-0.8-carry-forward.md — the direction (iv) admits is taken, and the value takes effect on the version whose runs will execute under it, which is §0.2-4's order. Moving it inside 0.7 was measured and rejected: it turns this pilot's own traces into stand-in traces and collapses all three ladder rows into §2.3's stand-in branch.",
     "what_a_larger_budget_buys": "part (b) entire at about $89, and the conditions and task types part (a)'s unexecuted checks need"
   }
 }

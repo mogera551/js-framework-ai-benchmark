@@ -1,0 +1,94 @@
+# What 0.8 registers — the carry-forward record
+
+**Opened 2026-09-21, while 0.7 is the canonical edition.**
+
+This file exists so that 0.8's registrations are written down **before** the
+runs that will execute under them, which is what §0.2-4 requires and what a
+version drafted after its own pilot cannot claim retroactively. Each item below
+names the value or the rule 0.8 is to register, the evidence it rests on, and
+the date that evidence arrived. Nothing here amends 0.7: **0.7 is adopted, and
+an adopted edition is not edited on results its own pilot produced** — that is
+the same rule, applied to this repository's own conduct.
+
+An item leaves this file when 0.8's body carries it. An item that 0.8 declines
+is recorded here as declined, with the reason, rather than deleted.
+
+---
+
+## 1. run_limit's token ceiling — register **1,119,067**
+
+**Decided 2026-09-21.** 0.7's registered token ceiling is 2,000,000 and it
+**stays there for 0.7**. 0.8 registers 1,119,067.
+
+| | |
+|---|---|
+| Source | `corpus/run-limit-0.7.json`, taken on pilot p5 (`traces/runs/pilot-p5/`, 20 runs at §6.4's registered values, 11 converging) |
+| Derivation | §6.4's run_limit row: the registered call ceiling (600) × the p90 of the observed newly supplied-or-generated tokens per invocation (1,865.11) |
+| Direction | 1,119,067 < 2,000,000, which is the direction that row's (iv) admits |
+| Audit | §197 |
+
+**Why it does not take effect inside 0.7.** Moving it there was measured, not
+argued: with the lower value registered and §2.3's calibration re-taken over
+the same traces, all twenty of p5's traces become stand-in traces against 0.7's
+own register — their `run.knobs` say 2,000,000 — and all three ladder rows
+fall out of their own branches into §2.3's stand-in branch, which stands the
+registered value and records that the row was not re-derived. The move would
+withdraw the evidence that licensed it. Registering it for the version whose
+runs will execute under it is §0.2-4's order.
+
+**What 0.8 must also do:** re-derive it again from 0.8's own pilot if one runs,
+since this figure is a property of one model (`claude-haiku-4-5`), one
+framework, one condition and eleven converging runs, and §6.4 names none of
+those as part of the derivation.
+
+## 2. Hole #15 — say when a re-derived ceiling takes effect
+
+§6.4's run_limit row registers the re-derivation and its direction and not the
+point at which a re-derived value governs. Item 1 above is the answer this
+repository took; 0.8's row should **state** it, so that the next version does
+not re-derive it from §0.2-4 as this one did. Audit §197.
+
+## 3. Hole #16 — name the multiplier in the token candidate
+
+The row derives the token candidate as "**that** call ceiling times the p90
+…", which at p5 admits two readings falling on opposite sides of the
+registered value: the registered 600 returns 1,119,067 (downward, moves it) and
+the candidate 1,095 returns 2,042,297 (upward, does not). Item 1 takes the
+registered ceiling, which is the repository's established practice — hole
+#11's own figures are written "at the registered 600-call ceiling" and
+`tools/measure-run-limit.mjs` computes it that way — but practice is not the
+row. 0.8 names the multiplier, as 0.7 named the statistic. Audit §197.
+
+## 4. Hole #17 — say what `core[]` carries for a submission the runner could not grade
+
+§2.2 fixes `core[]`'s length and its constancy across a run and says nothing
+about a submission whose acceptance set could not be run. p5 found the harness
+emitting an empty list there, which breaks the constancy and which two readers
+took for a green distance of 0. The harness now writes every registered
+assertion failing; §2.2 should either say that, or say the state cannot arise.
+Audit §196.
+
+## 5. Hole #14 — a stand-in state for every row that reads pilot runs
+
+§2.3's stand-in branch reaches N_stall, N_idle, n_sub and run_limit's ceilings
+only, while ε_mix, σ_pull and the K knot rows read Stage 4 pilot runs too and
+register no stand-in state. Either register one in every such row, or require
+every Stage 4 pilot arm to run at registered values and say what a version does
+when one did not. Audit §189.
+
+## 6. §13-11 — whether a run a harness fault stopped should leave the denominators
+
+Carried in 0.7's own §13 with the reader list three reviews found. 0.7 keeps
+such a run in every denominator and records why it stopped; taking it out was
+drafted for 0.7 and withdrawn because every quantity with a denominator reads
+the disposal and the readers did not close. **p5 supplies no evidence either
+way: it recorded zero `harness_fault` stops in twenty runs.**
+
+---
+
+## Not here
+
+Values 0.7 registered and its pilot confirmed — the call ceiling at 600, and
+N_stall and n_sub standing at 3 and 10 through §2.3's below-bound branch — are
+not carry-forward items. They are 0.7's registrations, and 0.8 inherits them
+unless its own pilot moves them by the same rules.

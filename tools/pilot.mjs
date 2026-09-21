@@ -214,6 +214,52 @@ const PLANS = {
     }
     return runs;
   },
+  // P7 — THE TRAP ARM. §12 Stage 4 (a) keeps R's observation-count criterion
+  // under (a) because "the per-stage counts the pilot's own trap runs supply"
+  // — the one unexecuted check of the four that reads runs rather than an
+  // authored sample. p5 and p6 ran no Trap task, so it had no population at
+  // all (corpus/stage-4-0.7.json).
+  //
+  // The tasks are the catalogue's SELECTED trap row (§4.1's matrix, one per
+  // level), read from the manifests rather than listed here: which tasks the
+  // row holds is §4.5's selection and moves with it.
+  //
+  // WHAT THIS ARM CAN AND CANNOT SETTLE. §6.4's s_trap row registers 60 trap
+  // task-seeds per scored condition per paraphrase variant, so s_trap = 15 at
+  // n_trap = T_max; --seeds defaults to 2, an eighth of that. The criterion
+  // asks whether each stage reaches n_min = 20 observations and at this
+  // allocation no stage can, so the verdict is not in reach. What IS in reach
+  // is the sizing's own inputs: the unaided share u (registered assumption
+  // u₀ = 0.5), the share v of runs stopping at ladder step 1, and the
+  // per-stage pass rates (p₁ = 0.4, p₂–p₄ = 0.8). Those are what the
+  // sufficiency calculation rests on, and measuring them says whether the
+  // REGISTERED allocation would deliver n_min — which is a finding about
+  // the registry and not about this arm's size. It is also the first time
+  // the attributor meets a trace a model produced rather than one the
+  // generator planted.
+  p7: () => {
+    const seeds = Number(flag('--seeds', '2'));
+    const tasks = readdirSync(join(ROOT, 'tasks'))
+      .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
+      .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Trap' && m.selected === true; })
+      .sort();
+    if (!tasks.length) { console.error('no selected Trap task in the catalogue — p7 has no trap row to run'); process.exit(2); }
+    const runs = [];
+    for (const task of tasks) {
+      for (let seed = 1; seed <= seeds; seed += 1) {
+        runs.push({
+          task, framework: 'react', condition: 'c2', trial: seed,
+          out: join(ROOT, 'traces', 'runs', 'pilot-p7', `${task}.react.c2.s${seed}.json`),
+          timeoutMs: 90 * 60000,
+          argv: [task, 'react', '--driver', 'anthropic', '--model', model,
+            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+            '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+            '--wall-clock-min', '60', '--token-limit', '2000000'],
+        });
+      }
+    }
+    return runs;
+  },
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];

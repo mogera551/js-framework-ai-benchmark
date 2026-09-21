@@ -38,21 +38,37 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
+const BS = String.fromCharCode(92);
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 
-const dir = resolve(ROOT, flag('--dir', 'traces/runs/pilot-p5'));
+// SEVERAL DIRECTORIES, BECAUSE THE GRAIN SPANS CONDITIONS. §7.5 states the
+// grain at (framework, cell, condition) and one pilot runs one condition, so
+// a tool that reads one directory can never fill the row it is filling —
+// and §7.5's D condition set row, which asks which of C0 and C2 reached n_D,
+// is unanswerable from either alone. --dir stays for one.
+const dirNames = (flag('--dirs', null) ?? flag('--dir', 'traces/runs/pilot-p5'))
+  .split(',').map((d) => d.trim()).filter(Boolean);
+// A bare NAME means traces/runs/<name>; anything carrying a separator is a
+// path already. Windows absolute paths use backslashes, so testing for '/'
+// alone turned C:\...\dir into traces/runs/C:\...\dir — caught by the
+// self-test, which passes absolute directories.
+const isBare = (d) => !d.includes('/') && !d.includes(BS);
+const dirs = dirNames.map((d) => resolve(ROOT, isBare(d) ? join('traces', 'runs', d) : d));
 const ledgerPath = resolve(ROOT, flag('--ledger', 'tools/run-ledger.json'));
 const outPath = resolve(ROOT, flag('--out', 'corpus/aux-views-0.7.json'));
 
-if (!existsSync(dir)) { console.error(`no ${dir}`); process.exit(2); }
-const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+const files = [];
+for (const d of dirs) {
+  if (!existsSync(d)) { console.error(`no ${d}`); process.exit(2); }
+  for (const f of readdirSync(d).filter((x) => x.endsWith('.json')).sort()) files.push({ dir: d, f });
+}
 // A READ-OUT OVER NOTHING IS NOT A READ-OUT (§174): every share below is
 // defined on the empty set and would print a page of zeros.
-if (!files.length) { console.error(`no traces in ${dir}`); process.exit(2); }
+if (!files.length) { console.error(`no traces in ${dirNames.join(', ')}`); process.exit(2); }
 
 // THE TASK'S TYPE AND LEVEL COME FROM THE CATALOGUE. A list of task ids typed
 // into this file would be a literal describing data — the defect this
@@ -80,7 +96,7 @@ const dist = (xs) => {
 const share = (k, n) => ({ k, n, share: n ? Number((k / n).toFixed(4)) : null });
 
 // ---- read every trace once ----------------------------------------------------------
-const runs = files.map((f) => {
+const runs = files.map(({ dir, f }) => {
   const t = JSON.parse(readFileSync(join(dir, f), 'utf8'));
   const ev = t.events ?? [];
   const end = ev.find((e) => e.type === 'run.end') ?? {};
@@ -308,10 +324,50 @@ const gateEvidence = {
   ],
 };
 
+// ---- ROW: D condition set --------------------------------------------------------
+// §7.5: "per FW: which of C0 and C2 reached n_D and therefore which conditions D
+// was estimated on (§5.2-D), beside the green counts". §3.2 makes D primary on
+// C0 AND C2, and §6.4's n_D floors a condition POOLED over D's Generation cells
+// — the pooling the submission and green rates row publishes separately for the
+// same reason. A row that names two conditions cannot be answered from a pilot
+// that ran one, which is why this file reads several directories.
+const N_D = { value: 10, row: "§6.4's n_D row — the minimum green runs per condition for D" };
+const dConditionSet = {
+  _row: "§7.5's D condition set row: which of C0 and C2 reached n_D, and therefore which conditions D was estimated on, beside the green counts.",
+  n_D: N_D,
+  per_framework: Object.fromEntries(frameworks.map((fw) => {
+    const per = {};
+    for (const cond of ['c0', 'c2']) {
+      const mine = runs.filter((r) => r.framework === fw && r.type === 'Generation' && r.condition === cond);
+      per[cond] = {
+        runs: mine.length,
+        green: mine.filter((r) => r.ended_green).length,
+        cells_pooled: [...new Set(mine.map((r) => r.cell))].sort(),
+        reaches_n_D: mine.filter((r) => r.ended_green).length >= N_D.value,
+      };
+    }
+    const reached = Object.entries(per).filter(([, v]) => v.reaches_n_D).map(([c]) => c);
+    return [fw, {
+      ...per,
+      conditions_D_was_estimated_on: reached,
+      verdict: reached.length === 2
+        ? 'both conditions reached n_D, so D is estimated on both (§5.2-D)'
+        : reached.length === 1
+          ? `only ${reached[0]} reached n_D, so D rests on one condition and §5.2-D's branch for that state applies`
+          : `NEITHER condition reached n_D — ${per.c0.green} green at c0 and ${per.c2.green} at c2 against ${N_D.value} — so D is estimated on no condition here and §5.2-D takes its demotion branch. The count is over the Generation cells these pilots ran, pooled per condition, which is n_D's own unit.`,
+    }];
+  })),
+  not_filled_by_this_pilot: [
+    ...(conditions.includes('c0') && conditions.includes('c2') ? [] : ['one of C0 and C2 is missing from these traces, so the comparison the row exists for is not available']),
+    'the Generation cells these pilots did not run, which change the pooled count n_D is read against',
+  ],
+};
+
 const out = {
   _what: "§7.5's auxiliary view rows, as far as one pilot's traces fill them. §7.5 is read BESIDE the composite and not into it: nothing here is a score and no threshold is evaluated.",
   measured_by: 'tools/measure-aux-views.mjs',
-  read_from: dir.split(String.fromCharCode(92)).join('/').replace(/^.*\/(traces\/)/, '$1'),
+  read_from: dirNames,
+  _grain_note: dirNames.length > 1 ? 'Several pilots are read together because §7.5 states its grain at the condition and one pilot runs one condition. Each figure below still carries the grain it was read at.' : 'One pilot, so every per-condition figure is that pilot\'s condition.',
   traces_read: runs.length,
   frameworks,
   conditions,
@@ -320,6 +376,7 @@ const out = {
     submission_and_green_rates: submissionAndGreenRates,
     agent_steps_and_unhinted_phase: agentStepsAndUnhintedPhase,
     gate_evidence: gateEvidence,
+    d_condition_set: dConditionSet,
   },
   rows_this_pilot_cannot_fill_at_all: [
     "every row that reads the Stage 4 multi-FW slice — non-degeneracy evidence, the inter-axis correlation over the n_panel points, d_min / d_near — because a single-framework pilot produces no cross-framework spread",
@@ -331,7 +388,7 @@ const out = {
 writeFileSync(outPath, JSON.stringify(out, null, 2) + LF);
 
 const t = out.rows.submission_and_green_rates.totals_over_this_pilot;
-console.log(`${runs.length} trace(s) from ${out.read_from}: ${frameworks.join(', ')} at ${conditions.join(', ')}, ${cells.length} cell(s)`);
+console.log(`${runs.length} trace(s) from ${dirNames.join(', ')}: ${frameworks.join(', ')} at ${conditions.join(', ')}, ${cells.length} cell(s)`);
 console.log(`submitted at least once ${t.submitted_at_least_once.k}/${t.submitted_at_least_once.n}, ended green ${t.ended_green.k}/${t.ended_green.n}, green at an intermediate index only ${t.green_at_an_intermediate_index_but_not_the_highest.k}, stopped by a harness fault ${t.runs_a_harness_fault_stopped}`);
 for (const fw of frameworks) {
   const a = out.rows.agent_steps_and_unhinted_phase.per_framework[fw];
@@ -340,5 +397,6 @@ for (const fw of frameworks) {
   const g = out.rows.gate_evidence.per_framework[fw];
   console.log(`  gates over ${g.c2_runs} C2 run(s) in ${g.cells_in_each_gate_population} cell(s): boot failing ${g.pooled.boot_failing.k}, core failing ${g.pooled.core_failing.k}`);
 }
+for (const fw of frameworks) console.log(`D condition set (${fw}): ${out.rows.d_condition_set.per_framework[fw].verdict}`);
 console.log(`run_limit aborts ${out.rows.agent_steps_and_unhinted_phase.run_limit_aborts.total}; ${out.rows_this_pilot_cannot_fill_at_all.length} row group(s) this pilot cannot fill at all`);
 console.log(`${LF}wrote ${outPath.split(String.fromCharCode(92)).join('/').replace(/^.*\/(corpus\/)/, '$1')}`);

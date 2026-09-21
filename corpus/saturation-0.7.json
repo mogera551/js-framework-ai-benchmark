@@ -1,0 +1,160 @@
+{
+  "_what": "§7.3's L1 saturation test on the pilot arms that supply it. The test is §7.3's; this file computes it and registers nothing.",
+  "measured_by": "tools/measure-saturation.mjs",
+  "read_from": [
+    "pilot-p6",
+    "pilot-p5"
+  ],
+  "registered": {
+    "theta_sat": {
+      "value": 75,
+      "row": "§6.4's θ_sat row, on the pass@1 scale of §5.2-P"
+    },
+    "s_floor": {
+      "value": 20,
+      "row": "§6.4's s_floor row, the minimum S_C1 for a task to enter the P_L1* pool"
+    },
+    "tau_max": {
+      "value": 32000,
+      "row": "§6.4's τ_max row, registered equal to §3.2's top of the measured push band"
+    },
+    "per_variant_seeds": {
+      "value": 20,
+      "row": "§10-1's carve-out, the per-variant seed count §7.3's bound is taken over"
+    },
+    "n_para": {
+      "value": 2,
+      "row": "§10-1's paraphrase-variant count"
+    }
+  },
+  "pool": {
+    "tasks": [
+      "t-note-list",
+      "t-tally-board"
+    ],
+    "_from": "the task catalogue — the L1 Generation tasks among the traces read"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "traces_read": 36,
+  "allocation": {
+    "registered_per_variant_seeds": 20,
+    "registered_runs_per_task": 40,
+    "run_per_variant": 2,
+    "highest_bound_the_run_allocation_admits": 22.36,
+    "highest_bound_the_registered_allocation_admits": 86.09,
+    "verdict": "AT THIS ALLOCATION THE TEST CANNOT CLEAR θ_sat = 75 ON ANY OUTCOME. A one-sided 95% bound on 2 runs inside a variant reaches at most 22.36 even when every run passes; at §10-1's registered 20 it reaches 86.09. The arm run here fixes the SHAPE of the check — the two conditions, the two variants, the statistic — and not its verdict. This is the same state audit §194 found for a_uniq, where a registered floor made a threshold unreachable by construction and the finding was the floor and not the instrument."
+  },
+  "per_task": {
+    "react | t-note-list": {
+      "S_C1": {
+        "pass_at_1": 50,
+        "runs": 4,
+        "passes": 2,
+        "by_variant": {
+          "v1": {
+            "runs": 2,
+            "passes": 0,
+            "pass_at_1": 0
+          },
+          "v2": {
+            "runs": 2,
+            "passes": 2,
+            "pass_at_1": 100
+          }
+        }
+      },
+      "S_C1_with_the_build_required": {
+        "pass_at_1": 50,
+        "_why": "§5.2-P judges the first artifact by its exec.accept, whose green field is core-only per the schema, while §0.3 makes a run that failed to build not green. Where these two differ the difference is a submission that passed core on a tree that does not build, and it is published rather than resolved here."
+      },
+      "S_C0": {
+        "pass_at_1": 100,
+        "runs": 2,
+        "passes": 2
+      },
+      "S_C1_minus": {
+        "worse_variant": "v1",
+        "passes": 0,
+        "runs": 2,
+        "pass_at_1": 0,
+        "one_sided_95_clopper_pearson_lower_bound": 0
+      },
+      "saturation_verdict": {
+        "reads": "the one-sided 95% Clopper-Pearson lower bound on S_C1⁻ against θ_sat (§7.3)",
+        "bound": 0,
+        "theta_sat": 75,
+        "clears": false,
+        "highest_bound_this_allocation_admits": 22.36,
+        "decidable_at_this_allocation": false
+      },
+      "s_floor_check": {
+        "S_C1": 50,
+        "s_floor": 20,
+        "reaches_s_floor": true,
+        "_why": "§7.3: P_L1* divides by S_C1 and is triggered precisely when the pool's S_C1 values are low, so without s_floor the substitute would be least stable exactly in the branch that calls for it."
+      },
+      "P_L1_star": 100,
+      "_P_L1_star_note": "S_C0 exceeds S_C1 — the documentation did not help on this task, and the clamp §7.3 puts on P_L1* is what keeps the ratio on its scale. §5.2-L contemplates documents making things worse; this is that case.",
+      "runs_at_c1_off_tau_max": 0
+    },
+    "react | t-tally-board": {
+      "S_C1": {
+        "pass_at_1": 0,
+        "runs": 4,
+        "passes": 0,
+        "by_variant": {
+          "v1": {
+            "runs": 2,
+            "passes": 0,
+            "pass_at_1": 0
+          },
+          "v2": {
+            "runs": 2,
+            "passes": 0,
+            "pass_at_1": 0
+          }
+        }
+      },
+      "S_C1_with_the_build_required": {
+        "pass_at_1": 0,
+        "_why": "§5.2-P judges the first artifact by its exec.accept, whose green field is core-only per the schema, while §0.3 makes a run that failed to build not green. Where these two differ the difference is a submission that passed core on a tree that does not build, and it is published rather than resolved here."
+      },
+      "S_C0": {
+        "pass_at_1": 0,
+        "runs": 2,
+        "passes": 0
+      },
+      "S_C1_minus": {
+        "worse_variant": "v1",
+        "passes": 0,
+        "runs": 2,
+        "pass_at_1": 0,
+        "one_sided_95_clopper_pearson_lower_bound": 0
+      },
+      "saturation_verdict": {
+        "reads": "the one-sided 95% Clopper-Pearson lower bound on S_C1⁻ against θ_sat (§7.3)",
+        "bound": 0,
+        "theta_sat": 75,
+        "clears": false,
+        "highest_bound_this_allocation_admits": 22.36,
+        "decidable_at_this_allocation": false
+      },
+      "s_floor_check": {
+        "S_C1": 0,
+        "s_floor": 20,
+        "reaches_s_floor": false,
+        "_why": "§7.3: P_L1* divides by S_C1 and is triggered precisely when the pool's S_C1 values are low, so without s_floor the substitute would be least stable exactly in the branch that calls for it."
+      },
+      "P_L1_star": null,
+      "_P_L1_star_note": "S_C0 is at or below S_C1",
+      "runs_at_c1_off_tau_max": 0
+    }
+  },
+  "not_decided_here": [
+    "§7.3's task-level exclusion, which is taken on a CROSS-FW majority — a single-framework pilot has no majority to take",
+    "the P_L1* substitution, which fires when the exclusion leaves fewer than two tasks in the pool and therefore reads that majority",
+    "θ_sat's registration, which §6.4 holds and which stands whatever this returns"
+  ]
+}

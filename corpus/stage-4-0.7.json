@@ -95,6 +95,58 @@
           "hints_after_first_green": 0,
           "runs_with_a_post_green_hint": 0
         },
+        "r_observation_count": {
+          "check": "R's observation-count criterion (§5.2-R), the half §12 keeps under (a)",
+          "arm": "pilot p7 — 8 trap run(s), 4 task(s) at react under c2",
+          "read_out": "corpus/r-observations-0.7.json",
+          "verdict_not_in_reach": "AT THIS ARM SIZE NO STAGE CAN REACH n_min = 20: the arm is 8 trap run(s) and a stage's observations cannot exceed that. The per-stage counts below are reported so the shape is visible, and they are not a shortfall of the framework. What this arm measures is the shares and pass rates the sizing rests on, evaluated at the registered allocation further down.",
+          "what_it_did_settle": {
+            "shares": {
+              "u": 0.25,
+              "u0": 0.5,
+              "v": 0.25,
+              "v0": 0.6
+            },
+            "ladder_steps": {
+              "0": 2,
+              "3": 6
+            },
+            "sufficiency_at_the_registered_allocation": {
+              "R1_pooled": {
+                "expected": 60,
+                "clears": true
+              },
+              "R2_per_condition": {
+                "expected": 12,
+                "clears": false
+              },
+              "R3_per_condition": {
+                "expected": 9.6,
+                "clears": false
+              }
+            },
+            "required_total": {
+              "R1_pooled": 20,
+              "R2_per_condition": 100,
+              "R3_per_condition": 125,
+              "registered": 60
+            },
+            "verdict": "THE REGISTERED ALLOCATION WOULD NOT DELIVER n_min FOR R2_per_condition, R3_per_condition AT THE SHARES THIS ARM MEASURED. The row's sizing clears at its planning assumptions and does not at the observed ones, so the finding is the assumption and not the allocation. §6.4 is where a planning assumption is re-registered."
+          },
+          "attribution_on_model_produced_traces": {
+            "survived": 2,
+            "by_stage": {
+              "R1": 0,
+              "R2": 0,
+              "R3": 0,
+              "R4": 2,
+              "R5": 0
+            },
+            "ambiguous": 4,
+            "incomplete_norm_inputs": 0
+          },
+          "carried_to_0_8": "docs/AOI-spec-0.8-carry-forward.md item 5 — the two planning assumptions"
+        },
         "run_limit": {
           "state": "the candidates are measured here and no registered value is moved — §6.4 registers, and that is a spec-side act. The decision taken on them is recorded below and in docs/AOI-spec-0.8-carry-forward.md.",
           "read_out": "corpus/run-limit-0.7.json",
@@ -135,13 +187,9 @@
         {
           "check": "L1 saturation (θ_sat, §7.3)",
           "why": "It reads S_C1 on the pass@1 scale over Generation L1, and the pilot ran no C1 arm."
-        },
-        {
-          "check": "R's observation-count criterion (§5.2-R), the half §12 keeps under (a)",
-          "why": "Its per-stage counts come from the pilot's own Trap runs, and this pilot ran none."
         }
       ],
-      "what_would_be_needed": "a pilot that runs the conditions the checks compare (C0, C1 and C-mix beside C2) and the task types they read (Trap, Comprehension), and a catalog-acceptance read-out taken before the scored runs rather than after"
+      "what_would_be_needed": "a pilot that runs the conditions the checks compare (C0, C1 and C-mix beside C2) and the task types the remaining checks read (Comprehension), and a catalog-acceptance read-out taken before the scored runs rather than after"
     },
     "a_prime_panel_authored_checks": {
       "spec": "§12 Stage 4 (a′): the panel-authored checks, run at the same point but on a sample no pilot produces — D judge conformance on the held-out pairs, the classifier and blinded double-judgment conformance tests, and R’s stage-attribution criterion on the N_syn synthetic traces.",
@@ -177,7 +225,7 @@
     "b_multi_FW_slice": {
       "spec": "§12 Stage 4 (b): every framework of the panel, at slice_model (§6.4), at the floor seed allocation, over Comprehension L2 / L3, Modification L3 / L4 and Generation L1 under C2, plus Generation L1 under C0 — 6 tasks × n_para × s_base plus the C0 arm's 2 × n_para × s_base, which is 80 runs per framework and 80 · n_FW across the panel.",
       "state": "not executed — reachable for the first time, and out of budget",
-      "why": "0.6 recorded this part as not reachable because the repository held static artifacts and no run loop. That ground is gone: the harness runs, and part (a) above is 20 runs of evidence that it does. What blocks it now is money. §12 sizes the slice at 80 · n_FW = 400 runs at n_FW = 5; this pilot's observed cost was $0.2234 per run, which puts the slice near $89 against $19.22 left on the ledger. The figure is an estimate carried from a different task mix — the slice runs Comprehension, which §0.3 caps at one submission and which costs far less than the ten-submission runs that drove this pilot's average — so it is an upper reading and not a quote.",
+      "why": "0.6 recorded this part as not reachable because the repository held static artifacts and no run loop. That ground is gone: the harness runs, and part (a) above is 20 runs of evidence that it does. What blocks it now is money. §12 sizes the slice at 80 · n_FW = 400 runs at n_FW = 5; this pilot's observed cost was $0.2234 per run, which puts the slice near $89 against $12.85 left on the ledger. The figure is an estimate carried from a different task mix — the slice runs Comprehension, which §0.3 caps at one submission and which costs far less than the ten-submission runs that drove this pilot's average — so it is an upper reading and not a quote.",
       "what_it_leaves_undecided": "excluded@v stays empty for this version, and §7.5's own fallback reads an undecided pair the same way it reads a cleared one: the pair keeps its weight. d_min is a standard deviation ACROSS frameworks and a single-FW pilot cannot produce one, so nothing in part (a) narrows this."
     }
   },

@@ -24,7 +24,7 @@ is recorded here as declined, with the reason, rather than deleted.
 |---|---|
 | Source | `corpus/run-limit-0.7.json`, taken on pilot p5 (`traces/runs/pilot-p5/`, 20 runs at §6.4's registered values, 11 converging) |
 | Derivation | §6.4's run_limit row: the registered call ceiling (600) × the p90 of the observed newly supplied-or-generated tokens per invocation (1,865.11) |
-| Direction | 1,119,067 < 2,000,000, which is the direction that row's (iv) admits |
+| Direction | **Corrected at audit §206.** (iv) states two cases and not one: raise where the ceiling truncated a converging run, lower where the observed distributions show the fixed wall-clock buys less than the provisional figure. 1,119,067 is the lowering case. §197 read the phrase “the ceiling being re-derivable downward” — which belongs to a different sentence, about what a fall does to the ladder-paced check — as the whole rule, and §198 decided on that reading. **Both registered outcomes survive the correction**: the call ceiling still does not move, because no run of that pilot was truncated and what the wall-clock buys came out above 600 rather than below it, so neither case was reached. |
 | Audit | §197 |
 
 **Why it does not take effect inside 0.7.** Moving it there was measured, not

@@ -1,6 +1,6 @@
 {
   "schema": "aoi-stage-4/0.7",
-  "what_this_is": "§12 Stage 4 is the pilot, in three parts, and this file records which of them this repository executed at 0.7, which it did not, and why — so that a reader is not left to infer from an absent artifact whether a check was run and failed or was never reachable. It supersedes corpus/stage-4.json for 0.7 and does not amend it: that file records 0.6, where part (a) was not reachable at all because no run loop existed. What changed at 0.7 is that one does, and that §2.1's run.knobs lets a reader tell a pilot that ran at the registered values from one that did not.",
+  "what_this_is": "§12 Stage 4 is the pilot — “Pilot, in two parts” in that section's words, under three labels, (a), (a′) and (b), the second being the panel-authored half of the first — and this file records which of them this repository executed at 0.7, which it did not, and why — so that a reader is not left to infer from an absent artifact whether a check was run and failed or was never reachable. It supersedes corpus/stage-4.json for 0.7 and does not amend it: that file records 0.6, where part (a) was not reachable at all because no run loop existed. What changed at 0.7 is that one does, and that §2.1's run.knobs lets a reader tell a pilot that ran at the registered values from one that did not.",
   "parts": {
     "a_single_FW_pilot": {
       "spec": "§12 Stage 4 (a) Single-FW: execute the pre-registered checks (§11) — catalog acceptance first, at entry and before any scored run (§5.2-I), then R attribution acceptance, C-mix, L1 saturation — and set the single-FW-decidable registry parameters, resolved in the order §2.3 registers for the ladder calibration: n_sub, then N_stall, then N_idle against the registered call ceiling, then run_limit re-derived on the fixed wall-clock and the observed latencies with the ladder-paced bound re-checked against the new ceiling, and, where either constraint's registration-time check is violated, the repairs that section registers.",
@@ -27,7 +27,7 @@
           },
           "stops": {
             "_what": "§2.2 (0.7): runs the harness stopped, by reason; the fault count is §7.5's submission and green rates row's and the ceiling breakdown is its agent steps row's. Over the traces carrying stop_reason; a 0.6 trace carries none.",
-            "traces_carrying_the_field": 20,
+            "traces_that_could_carry_stop_reason": 20,
             "harness_fault": {
               "total": 0,
               "ended_aborted": 0,

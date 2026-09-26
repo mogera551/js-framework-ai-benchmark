@@ -46,7 +46,7 @@
   "runs_ended_by_n_sub": 9,
   "stops": {
     "_what": "§2.2 (0.7): runs the harness stopped, by reason; the fault count is §7.5's submission and green rates row's and the ceiling breakdown is its agent steps row's. Over the traces carrying stop_reason; a 0.6 trace carries none.",
-    "traces_carrying_the_field": 20,
+    "traces_that_could_carry_stop_reason": 20,
     "harness_fault": {
       "total": 0,
       "ended_aborted": 0,

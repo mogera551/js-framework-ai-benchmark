@@ -272,7 +272,12 @@ const out = {
     const limits = rows.filter((r) => r.stop_reason === 'run_limit');
     return {
       _what: "§2.2 (0.7): runs the harness stopped, by reason; the fault count is §7.5's submission and green rates row's and the ceiling breakdown is its agent steps row's. Over the traces carrying stop_reason; a 0.6 trace carries none.",
-      traces_carrying_the_field: rows.filter((r) => r.knobs !== null).length,
+      // NOT a count of traces carrying stop_reason: the field is absent exactly
+      // where the run ended on its own or at the cap (§2.2), so its absence is a
+      // verdict and not a gap. What this counts is the traces that COULD carry it
+      // — the 0.7 ones — and the name said otherwise until a review read it as
+      // written (audit §206).
+      traces_that_could_carry_stop_reason: rows.filter((r) => r.knobs !== null).length,
       harness_fault: { total: faults.length, ended_aborted: faults.filter((r) => r.status === 'aborted').length, ended_green: faults.filter((r) => r.status === 'green').length, files: faults.map((r) => r.file) },
       run_limit: { total: limits.length, ended_aborted: limits.filter((r) => r.status === 'aborted').length, ended_green: limits.filter((r) => r.status === 'green').length, by_ceiling: limits.reduce((m, r) => ({ ...m, [r.ceiling ?? 'unnamed']: (m[r.ceiling ?? 'unnamed'] ?? 0) + 1 }), {}) },
       ended_on_their_own_or_at_the_cap: rows.filter((r) => r.knobs !== null && r.stop_reason === null).length,
@@ -325,7 +330,7 @@ console.log(`submissions  green ${Object.values(out.submissions.green).join('/')
 console.log(`hints fired: ${JSON.stringify(out.hints_fired)}`);
 console.log(`runs ended by the n_sub ceiling: ${out.runs_ended_by_n_sub}`);
 console.log(`statuses: ${Object.entries(out.statuses).map(([s, n]) => `${s} ${n}`).join(', ')}`);
-if (out.stops.traces_carrying_the_field) {
+if (out.stops.traces_that_could_carry_stop_reason) {
   console.log(`stops (§2.2, 0.7): harness_fault ${out.stops.harness_fault.total} (${out.stops.harness_fault.ended_aborted} aborted, ${out.stops.harness_fault.ended_green} green), run_limit ${out.stops.run_limit.total} by ceiling ${JSON.stringify(out.stops.run_limit.by_ceiling)}, ${out.stops.ended_on_their_own_or_at_the_cap} ended on their own or at the cap`);
   console.log(`executed under: ${Object.entries(out.executed_under).map(([k, n]) => `${n}x ${k}`).join(' | ')}`);
 } else {

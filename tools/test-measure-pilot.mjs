@@ -301,7 +301,7 @@ function layScoredRuns(dir) {
   const m = measure(d, '0.7');
   check(m.status === 0, 'the 0.7 fixture reads', `exit ${m.status}\n${m.stderr}`);
   const s = m.json.stops;
-  check(s.traces_carrying_the_field === 5 && s.harness_fault.total === 1 && s.harness_fault.ended_green === 1 && s.harness_fault.ended_aborted === 0,
+  check(s.traces_that_could_carry_stop_reason === 5 && s.harness_fault.total === 1 && s.harness_fault.ended_green === 1 && s.harness_fault.ended_aborted === 0,
     'one fault, and it ended green — a run stopped after its verdict keeps its status and records why it stopped',
     JSON.stringify(s.harness_fault));
   check(s.run_limit.total === 2 && s.run_limit.by_ceiling.tool_calls === 1 && s.run_limit.by_ceiling.wall_clock === 1,

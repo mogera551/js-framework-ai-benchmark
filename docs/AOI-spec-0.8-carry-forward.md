@@ -68,7 +68,9 @@ took for a green distance of 0. The harness now writes every registered
 assertion failing; §2.2 should either say that, or say the state cannot arise.
 Audit §196.
 
-## 5. u₀ and v₀ — the trap sizing's planning assumptions
+## 5. u₀ and v₀ — the trap sizing's planning assumptions — **now for 0.9**
+
+**0.8 attempted this and withdrew it at audit §209**: §6.4's s_trap row says in its own words that it fixes all four planning values “fixed now because §0.2-4 refuses a sizing taken on data that does not exist yet”, and two of them cannot become provisional without rewriting that sentence. 0.9 takes the row with it in view, and with the §0.4 registry-value list, which carries these two values toward σ_pull's closing regions and not toward this row's own registered total.
 
 **Measured 2026-09-26 (audit §202).** §6.4's s_trap row sizes the trap block on
 u₀ = 0.5 and v₀ = 0.6. The 0.7 trap arm measured **u = 0.25 and v = 0.25** at
@@ -83,7 +85,9 @@ evidence enough to move either. The arm is small and its shares are run-level,
 so they are weak but honest; the per-stage pass rates it also measured are NOT
 carried here, because at this size they rest on two runs each.
 
-## 6. Hole #14 — a stand-in state for every row that reads pilot runs
+## 6. Hole #14 — a stand-in state for every row that reads pilot runs — **now for 0.9, with a map**
+
+**0.8 attempted this and withdrew it at audit §209.** What the attempt established, and what 0.9 starts from: the rows the branch reaches are ε_mix and σ_pull, whose check the pilot runs; the two K knot rows and d_min / d_near, read off the multi-FW slice; and θ_sat, whose check the single-FW pilot runs. Each of those (iii) cells states that a (iii) names a branch and does not describe it, and several record having been repaired for holding a branch's content, so the state has to be named there and registered once in §2.3. §12 Stage 4(b) declares the K knot record's destination and would have to widen with it, and §3.5 closes its list of states in which the C-mix verdict is not produced, which a stand-in arm would add to.
 
 §2.3's stand-in branch reaches N_stall, N_idle, n_sub and run_limit's ceilings
 only, while ε_mix, σ_pull and the K knot rows read Stage 4 pilot runs too and

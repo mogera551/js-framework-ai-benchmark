@@ -141,7 +141,11 @@ read separately?** The proposed form is the one the harness now writes.
 
 ---
 
-## Item 5 — §6.4's s_trap row: u₀ and v₀
+## Item 5 — WITHDRAWN FROM 0.8, CARRIED TO 0.9
+
+**Withdrawn at audit §209.** The row states in its own words that it fixes the planning shares — “a planning value is an assumed value … fixed now because §0.2-4 refuses a sizing taken on data that does not exist yet” — and that sentence governs all four of p₁, p₂–p₄, u₀ and v₀. Making two of them provisional cannot be written without rewriting it. The measurement stands in the carry-forward record and 0.9 takes the row with that sentence in view.
+
+## Item 5 as originally proposed — §6.4's s_trap row: u₀ and v₀
 
 **Site.** The two sentences that register them: "**u₀ = 0.5 is registered as the
 planning assumption**" and "**v₀ = 0.6 is therefore registered as the second
@@ -184,7 +188,11 @@ row need a ceiling on what the re-derivation may ask for?
 
 ---
 
-## Item 6 — hole #14: a stand-in state for every row that reads pilot runs
+## Item 6 — WITHDRAWN FROM 0.8, CARRIED TO 0.9
+
+**Withdrawn at audit §209.** The four rows the branch would reach carry a (iii) that says of itself that a (iii) names a branch and does not describe it, and each records having once held a branch's content in full and having been repaired. Writing the state into them reinstates the defect they record. The fifth round also found the widening reaches θ_sat and d_min / d_near, which the draft had not named, and leaves §3.5's closed list of C-mix no-verdict states short one. 0.9 takes hole #14 with that map.
+
+## Item 6 as originally proposed — hole #14: a stand-in state for every row that reads pilot runs
 
 **Site.** §2.3's stand-in branch, which reaches N_stall, N_idle, n_sub and
 run_limit's ceilings, and the §6.4 rows that read Stage 4 pilot runs and

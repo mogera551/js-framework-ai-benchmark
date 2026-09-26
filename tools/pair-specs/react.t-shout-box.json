@@ -1,0 +1,20 @@
+{
+ "framework": "react",
+ "project_dir": "app",
+ "version_from": "react",
+ "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+ "scaffold": "npm create vite@latest app -- --template react-ts",
+ "install": "npm install",
+ "build": "npm run build",
+ "task": {
+  "id": "t-shout-box",
+  "reference_dir": "tasks/t-shout-box/reference/react/files",
+  "core_dir": "tasks/t-shout-box/core/react",
+  "assertions": "tasks/t-shout-box/core/assertions.mjs",
+  "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+ },
+ "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+ "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+ "_derived_from": "tools/gate-specs/react.t-shout-box.json",
+ "_derived_why": "The harness resolves a task spec at tools/pair-specs/<fw>.<task>.json and nowhere else, so a task with no spec there cannot run at all — which is why pilot p7 refused every trap run (audit 201). This file is that directory s existing gate spec for the same task and framework with the trap block removed: every framework-level field and the whole task block are that file s, byte for byte, so the scaffold, install, build and core commands the trap measurement ran under are the ones a pilot run gets. The trap block is measure-trap.mjs s and names the negative control, which a scored run must not see."
+}

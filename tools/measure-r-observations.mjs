@@ -153,7 +153,31 @@ for (const { d, f } of files) {
   if (m?.type !== 'Trap') { skippedNonTrap += 1; continue; }
   const step = highestStep(trace);
   const built = normFor(trace.run.task.id, trace.run.framework.name, trace, m);
-  const a = attribute(trace, built.norm);
+
+  // SURVIVAL IS DECIDED HERE AND NOT BY THE ATTRIBUTOR. tools/attribute.mjs
+  // says so in its own header — "It does not decide whether the chain
+  // survived. That is the trap run's own green-without-a-hint question" — and
+  // a caller that hands it every run and reads back a stage gets a wrong
+  // answer on the runs that succeeded: a model carrying the norm from training
+  // applies it without issuing a query, so R1's marker ("no retrieval.query in
+  // the unhinted phase") fires on a run whose artifact proves the chain was
+  // never broken. The first real trap trace this repository produced was
+  // exactly that run, and this file attributed it to R1 until the ordering was
+  // fixed (audit §201). §5.2-P is the view that measures prior knowledge; R1
+  // is not, and reading a correct unqueried run as a failure to notice would
+  // put popularity into R.
+  //
+  // So: a trap run survived the chain when it reached green WITHOUT a hint —
+  // green at §0.3's reading, which is the highest submission index and which
+  // an empty core[] does not satisfy (§2.2 at 0.7, audit §196). Those runs are
+  // not attributed to a stage; the rest go to the attributor.
+  const accepts = (trace.events ?? []).filter((e) => e.type === 'exec.accept');
+  const decisive = accepts.at(-1);
+  const endedGreen = !!decisive && decisive.green === true && decisive.core.length > 0;
+  const chainSurvived = endedGreen && step === 0;
+  const a = chainSurvived
+    ? { stage: null, survived: true, step, admissible: admissible(step), why: ['reached green unaided — the chain was not broken'] }
+    : attribute(trace, built.norm);
   runs.push({
     file: f,
     task: trace.run.task.id,
@@ -174,6 +198,7 @@ for (const { d, f } of files) {
     admissible: admissible(step),
     stage: a.stage,             // 'R1'..'R5' | 'ambiguous' | null when it survived
     survived: a.survived,
+    ended_green: endedGreen,
     why: a.why,
   });
 }

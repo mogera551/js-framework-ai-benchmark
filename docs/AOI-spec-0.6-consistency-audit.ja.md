@@ -50269,3 +50269,60 @@ C-mix は入れていない。§3.5 の混合条件は harness が実装して�
 
 
 ---
+
+## §201 p7 は一本も走らなかった —— harness が trap 課題を走らせられず、pilot はそれを「8 executed」と報告した
+
+### 1. 起きたこと
+
+`node tools/pilot.mjs --plan p7` は 8 本すべてを 0.0 分・exit 2 で終え、支出はゼロだった。要約は **「8 executed, 0 skipped, 0 killed, 0.00h」** で、理由は一行も出なかった。
+
+原因は harness の一行である。
+
+```
+const specPath = join(ROOT, 'tools', 'pair-specs', `${framework}.${taskId}.json`);
+```
+
+**harness は課題の spec を `tools/pair-specs/` からしか解決しない。** そこにあるのは 12 課題 × 5 枠組み＝60 件で、その 12 は §4.5-d の pair プールの課題である。**Trap 課題は 39 件あり、pair spec は一つも無い。** つまり **harness は trap 課題を一本も走らせられない**。§12 の Stage 4 (a) が R の観測数基準を (a) に置いている理由は「per-stage counts the pilot's own trap runs supply」なので、器械がその母集団を作れないまま今日まで来ていたことになる。
+
+弁は正しく閉じた（fail-closed、支出ゼロ）。見えなかったのは理由だけである。
+
+### 2. pilot の二つの欠陥
+
+- **拒否された run を「実行された」と数えていた。** `executed = results.filter(r => !r.skipped && !r.killed)` で、exit 2 は素通りしていた。弁の exit 3 だけが特別扱いされていた。
+- **harness の stderr を捨てていた。** 理由の一行は出力されていたのに、pilot は握り潰した。
+
+直した。判定は終了コードではなく **trace が書かれたか**にした——非ゼロで終わっても trace があれば「実行して悪く終わった run」であり、trace が無ければ実行されていない。拒否は理由付きで各行に出し、末尾で種類別に集計し、**一本も実行されなかった場合はそう言う**。
+
+### 3. 四つの spec を導出した
+
+trap 課題は既に `tools/gate-specs/react.<task>.json` を持っている。`measure-trap.mjs` が負対照を実測した際の spec である。pair spec と比べたところ、**枠組み側の全項目（scaffold・install・build・core・core_install・project_dir・version_from）と task ブロックが完全に一致**し、差は `trap` ブロックの有無だけだった。
+
+そこで選定 trap 4 課題の react 版を、**gate spec から `trap` を落として機械的に導出**した（導出元を各ファイルに記録）。`trap` ブロックは負対照を指すので、採点される run が見てはならないものである。
+
+**無料で検証した。** stub driver で `t-shout-box` を走らせ、足場・install・build・core が通り、reference で green、trace も検証通過（27.1 秒、API 呼び出しゼロ）。
+
+### 4. 最初の実 trap trace が、私の器械の欠陥を一つ出した
+
+その stub trace を `measure-r-observations` に通したところ、**R1 に帰属された**。規範は成り立ち（`holds` true）、green で終わり、`norm_inputs` に欠落は無い run である。
+
+理由は R1 の指標が「unhinted phase に `retrieval.query` が無いこと」だからだ。**訓練で規範を知っているモデルは、調べずに適用する。** 指標はそれを「気づかなかった」と読む。
+
+これは帰属器の欠陥ではない。`tools/attribute.mjs` の冒頭にこう書いてある——「It does not decide whether the chain survived. That is the trap run's own green-without-a-hint question」。**生存判定は呼び出し側の責務で、私の器械がそれを怠っていた。** 合成標本では生成器が段階を植えるので、一度も露見しなかった。
+
+直した：**green かつ無援助なら鎖は切れていない**（green は §0.3 の読み、空の `core[]` は判定無し）。その run は帰属器に渡さない。対照を二つ足した（一度も query せず green の run は生存であり R1 ではない／hint を取った green の run は生存ではない）。順序を外す変異で 2 検査が落ちることを確認した。
+
+もしこれを放置していれば、**R は事前知識の指標になっていた**——§5.2-P が測る当のものを R に流し込む形で。
+
+### 5. 検証
+
+- `measure-r-observations` 25 検査、失敗 0。変異 4 件（`holds` を core 全体で読む／v を step 1 ちょうどで数える／unlock 表を無視する／生存を先に決めない）がそれぞれ 2・2・1・2 検査を落とすことを確認。
+- 導出 spec 4 件は gate spec から `trap` を除いたものと完全一致（比較して確認）。
+- stub 実行 1 本、trace 検証通過。**API 実行なし。台帳 $30.13/$45 のまま。**
+- `pilot --plan p7 --dry` は 8 本を計画し、spec の無い課題に対する harness の拒否は従来どおり exit 2 で理由を出す。
+
+### 6. この節が残す一文
+
+> **器械は正しく拒否し、要約は「8 件実行」と書いた。止まったことより、止まったと言わなかったことの方が高くつく。**
+
+
+---

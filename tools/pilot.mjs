@@ -344,20 +344,43 @@ for (const [i, r] of runs.entries()) {
   // minutes against the 30-minute timeout below, and the summary still
   // reported both as executed. They are named as killed now, and counted apart.
   const killed = p.status === null;
-  results.push({ ...r, status: p.status, minutes: Number(mins), killed, error: p.error?.message ?? null });
+  // A RUN THE HARNESS REFUSED IS NOT A RUN THAT EXECUTED, AND THE REASON IS
+  // NOT THIS FILE'S TO SWALLOW. The harness fails closed on anything it
+  // cannot run — a missing task spec, an unreadable catalogue — and exits
+  // non-zero having written nothing. p7 hit that on every one of eight runs
+  // and this summary said "8 executed, 0.00h wall clock" with no reason
+  // shown, because only the valve's own exit 3 was being read and the
+  // harness's stderr went nowhere. A run that exits non-zero having WRITTEN
+  // a trace is different: it executed and ended badly, which the trace
+  // records. The test is therefore the trace and not the exit code alone.
+  const wroteTrace = existsSync(r.out);
+  const refused = !killed && p.status !== 0 && !wroteTrace;
+  const why = (p.stderr ?? '').trim().split(LF).filter(Boolean)[0] ?? 'no reason on stderr';
+  results.push({ ...r, status: p.status, minutes: Number(mins), killed, refused, why: refused ? why : null, error: p.error?.message ?? null });
   console.log(`[${i + 1}/${runs.length}] ${label} — ${killed
     ? `KILLED after ${mins}m — no trace, no ledger entry; any spend before the kill is unrecorded${p.error ? ` (${p.error.message})` : ''}`
-    : `exit ${p.status} in ${mins}m`}  ${summary}`);
+    : refused
+      ? `REFUSED (exit ${p.status}, nothing written): ${why}`
+      : `exit ${p.status} in ${mins}m`}  ${summary}`);
 }
 
 // ---- what the plan measured -------------------------------------------------------
 const ledger = ledgerAt();
 const mine = ledger.runs.slice(startCount);
 const killedRuns = results.filter((r) => r.killed);
-const executed = results.filter((r) => !r.skipped && !r.killed);
+const refusedRuns = results.filter((r) => r.refused);
+const executed = results.filter((r) => !r.skipped && !r.killed && !r.refused);
 const skippedRuns = results.filter((r) => r.skipped);
 console.log(`${LF}pilot ${planName}: ${executed.length} executed, ${skippedRuns.length} skipped, ` +
-  `${killedRuns.length} killed, ${((Date.now() - t0) / 3600000).toFixed(2)}h wall clock`);
+  `${refusedRuns.length} refused, ${killedRuns.length} killed, ${((Date.now() - t0) / 3600000).toFixed(2)}h wall clock`);
+// EVERY RUN REFUSED IS A PLAN THAT CANNOT RUN, NOT A PILOT THAT RETURNED
+// NOTHING. Saying so once, with the distinct reasons, is what p7 needed.
+if (refusedRuns.length && !executed.length) {
+  console.log(`  NOTHING RAN. Every run of this plan was refused before it started, so there is no result and no spend.`);
+}
+for (const w of [...new Set(refusedRuns.map((r) => r.why))]) {
+  console.log(`  REFUSED (${refusedRuns.filter((r) => r.why === w).length} run(s)) — ${w}`);
+}
 for (const k of killedRuns) {
   console.log(`  KILLED — ${k.task} ${k.framework} ${k.condition} t${k.trial} after ${k.minutes}m: `
     + 'no trace was written and no ledger entry exists, so re-running retries it and any spend before the kill is unrecorded');

@@ -131,11 +131,18 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
 // ---- the chain, stage by stage --------------------------------------------------------
 {
   reset();
-  writeTrace('r1', { queries: 0, opens: [] });
-  writeTrace('r2', { queries: 2, opens: [{ doc_id: 'some/other/doc.md', version_tag: GOLD.version_tag }] });
-  writeTrace('r3', { queries: 1, opens: goldOpen('react@18.3.1') });
+  // A STAGE FIXTURE MUST BE A RUN THAT FAILED. The first versions of these
+  // left normOk at its default, which made them green and unaided — runs that
+  // solved the task — and a tool deciding survival first reads them as
+  // survivals, correctly. A run cannot both break the chain and produce a
+  // correct artifact, and a fixture that says it does is testing nothing.
+  writeTrace('r1', { queries: 0, opens: [], normOk: false });
+  writeTrace('r2', { queries: 2, opens: [{ doc_id: 'some/other/doc.md', version_tag: GOLD.version_tag }], normOk: false });
+  writeTrace('r3', { queries: 1, opens: goldOpen('react@18.3.1'), normOk: false });
   writeTrace('r4', { queries: 1, opens: goldOpen(), normOk: false });
-  writeTrace('r5', { queries: 1, opens: goldOpen(), normOk: true, regressed: true });
+  // R5 is the one stage reached with the norm HOLDING: it over-applied. The
+  // run is not green, because an unrelated assertion went red with it.
+  writeTrace('r5', { queries: 1, opens: goldOpen(), normOk: true, otherOk: false, regressed: true });
   writeTrace('survived', { queries: 1, opens: goldOpen(), normOk: true });
   const m = measure();
   const by = m.json.attribution.by_stage;
@@ -145,6 +152,36 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
   check(m.json.attribution.survived === 1 && m.json.attribution.ambiguous === 0,
     'the run that reached the norm without regressing survived, and nothing is ambiguous',
     `survived ${m.json.attribution.survived}, ambiguous ${m.json.attribution.ambiguous}`);
+}
+
+// ---- survival is decided before attribution --------------------------------------------
+// The first real trap trace this repository produced was a run that reached
+// green unaided without issuing a single query — a model applying a norm it
+// already knew. R1's marker is the ABSENCE of a query in the unhinted phase, so
+// handing that run to the attributor returns R1 for a run whose artifact proves
+// the chain held. tools/attribute.mjs says survival is the caller's question;
+// this is the caller answering it.
+{
+  reset();
+  writeTrace('knew-it', { queries: 0, opens: [], normOk: true, otherOk: true });
+  const m = measure();
+  const r = m.json.runs[0];
+  check(r.survived === true && r.stage === null,
+    'a run that reached green unaided survived the chain, even though it never queried',
+    `stage ${r.stage}, survived ${r.survived} — R1 would mean the marker was read before the verdict`);
+  check(m.json.attribution.by_stage.R1 === 0,
+    'and it is not counted against R1, which would put prior knowledge, the view §5.2-P owns, into R',
+    JSON.stringify(m.json.attribution.by_stage));
+}
+{
+  reset();
+  // The same run with a hint: green, but not unaided. It did not survive the
+  // chain, because the chain is about reaching the norm on its own.
+  writeTrace('helped', { queries: 0, opens: [], step: 1, normOk: true, otherOk: true });
+  const m = measure();
+  check(m.json.runs[0].survived === false,
+    'a green run that took a hint did not survive the chain — survival is green WITHOUT a hint',
+    `survived ${m.json.runs[0].survived}`);
 }
 
 // ---- the unlock table decides what a run is an observation OF -------------------------

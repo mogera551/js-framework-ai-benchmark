@@ -299,8 +299,16 @@ and the instrument's controls hold it to the subset.
 Checked against §0.4 s *registry-value list* and §6.4 s declared counts, because
 a proposal that moves a value moves whatever that list sends a reviser to.
 
-- **Item 1 (token ceiling).** The digit **2,000,000 appears once in 0.7**, on
-  the run_limit row itself — no other section restates it. But **§0.4 s
+- **Item 1 (token ceiling).** **CORRECTED while reviewing the body.** The digit **2,000,000 appears THREE
+  times in 0.7, all of them on the run_limit row** — the count above said once,
+  which came from a line-grep on a document whose rows are single lines tens of
+  thousands of characters long, so three hits on one line read as one. No other
+  SECTION restates it, which is what the grep actually established. Two of the
+  three were live restatements of the registered value: the rejected
+  cumulative-context argument divides by it, and the row’s worked example
+  multiplies 600 by about 3,300 to reach it. **Moving the registered value left
+  both standing at the value it replaced**, and the body now states each as a
+  relation rather than a digit (audit §205). But **§0.4 s
   registry-value list has no entry for run_limit s own registered values.** It
   names run_limit only under `n_sub` ( `n_sub` moves … run_limit s own (iv),
   §2.3 s ladder-paced pair constraint… ). So a reviser moving a ceiling is sent

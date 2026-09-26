@@ -41,11 +41,11 @@ since this figure is a property of one model (`claude-haiku-4-5`), one
 framework, one condition and eleven converging runs, and §6.4 names none of
 those as part of the derivation.
 
-## 2. Hole #15 — say when a re-derived ceiling takes effect
+## 2. Hole #15 — say when a re-derived ceiling takes effect — **now for 0.9**
 
 §6.4's run_limit row registers the re-derivation and its direction and not the
 point at which a re-derived value governs. Item 1 above is the answer this
-repository took; 0.8's row should **state** it, so that the next version does
+repository took; **0.8 attempted this and withdrew it at audit §208**: the rule made §2.3's ceiling-falling repair branch unreachable and contradicted §2.3's resolution order and §12 Stage 4(a), both of which re-check the ladder-paced bound against a ceiling the rule defers. 0.9 takes it with those three sites in view. The row should **state** it, so that the next version does
 not re-derive it from §0.2-4 as this one did. Audit §197.
 
 ## 3. Hole #16 — name the multiplier in the token candidate

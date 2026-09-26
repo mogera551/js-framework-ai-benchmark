@@ -54,7 +54,15 @@ version registers is that version's pilot's and not a constant.
 
 ---
 
-## Item 2 — §6.4's run_limit row (iv): when a re-derived ceiling takes effect
+## Item 2 — WITHDRAWN FROM 0.8, CARRIED TO 0.9
+
+**Withdrawn at audit §208, after the whole-document review.** Writing the take-effect rule into (iv) made §2.3's ceiling-falling repair branch unreachable — its first antecedent is the ceiling falling inside a version, which the rule forbids, and the branch itself says the other two are handled by the resolution order. It also put that order and §12 Stage 4(a), both of which re-check the ladder-paced bound against **the new ceiling** inside the version, at odds with a ceiling that does not take effect until the next one. Following those consequences means rewriting §2.3's repair machinery, which is the shape audit §190 recorded for 0.7: a rule written once, reaching everything.
+
+**What 0.8 keeps.** The token ceiling still moves to 1,119,067 (item 1). That move was decided at §198 as an instance — 0.7 keeps 2,000,000, 0.8 registers the candidate — and the instance does not need the general rule written into the row.
+
+**What 0.9 inherits.** Hole #15, with the consequence map this review produced: §2.3's ceiling-falling repair, §2.3's resolution order, §12 Stage 4(a), and the sentence in §12 claiming both sections mean the same thing by “at Stage 4”.
+
+## Item 2 as originally proposed — §6.4's run_limit row (iv): when a re-derived ceiling takes effect
 
 **Site.** The (iv) clause, at "…and \"passes\" is stated of the registered values
 and not of every version, **the ceiling being re-derivable downward**".

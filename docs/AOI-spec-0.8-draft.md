@@ -271,6 +271,69 @@ and the instrument's controls hold it to the subset.
 
 ---
 
+---
+
+## Decisions taken on this draft s four review questions (2026-09-26)
+
+1. **Item 2** — the take-effect clause goes **on the run_limit row**, not in
+   §0.2-4. Narrow placement keeps the review surface small; the cost is that
+   §2.3 s ladder knobs, which are also re-derived at Stage 4, gain no such
+   clause. That cost is recorded here rather than left to be discovered.
+2. **Item 4** — an ungradeable entry carries **every assertion with
+   `passed: false`**. The distinguishable third state is not taken: `passed` is
+   a boolean in the frozen 0.7 schema, so it would be a structural change
+   reaching every consumer in §2.3, §0.3 and §6.1.
+3. **Item 5** — the s_trap row takes the **two-part form and re-derives u₀ and
+   v₀ at Stage 4**. The measured 0.25 / 0.25 are not registered as fixed:
+   eight runs at one framework, one condition and one model is thin evidence
+   to triple the largest item in §10 s cost column.
+4. **Item 6** — the stand-in state is **registered once in §2.3** and the rows
+   that read pilot runs reference it. Forbidding stand-in arms outright was not
+   taken: the harness can still produce the state, and a spec that forbids what
+   an instrument can do leaves the instrument s output unclassified.
+
+---
+
+## What each item reaches beyond its own site
+
+Checked against §0.4 s *registry-value list* and §6.4 s declared counts, because
+a proposal that moves a value moves whatever that list sends a reviser to.
+
+- **Item 1 (token ceiling).** The digit **2,000,000 appears once in 0.7**, on
+  the run_limit row itself — no other section restates it. But **§0.4 s
+  registry-value list has no entry for run_limit s own registered values.** It
+  names run_limit only under `n_sub` ( `n_sub` moves … run_limit s own (iv),
+  §2.3 s ladder-paced pair constraint… ). So a reviser moving a ceiling is sent
+  nowhere, which is the state that list exists to prevent. Recorded as **hole
+  #19**. What the move actually reaches: §2.2 s `aborted` disposal (which runs
+  end that way), §7.5 s gate evidence row (the ceiling-stopped share), and the
+  run_limit row s own (iv). In 44 runs across 0.7 s three arms the token ceiling
+  never bound, so the reach is small in practice and unwritten all the same.
+- **Item 5 (u₀ and v₀).** These **are** on the registry-value list, which says a
+  change to them moves **the trap block s C2 arm — n_trap × s_trap — and
+  therefore every closing region σ_pull registers**. The two-part form must
+  therefore be drafted with σ_pull s closing regions in view; a re-derivation
+  that moves s_trap moves them too. This is the item with the longest reach.
+- **Items 2, 3.** Edits inside existing clauses of one row. No declared count
+  moves: the s_trap and run_limit rows already carry (ii), (iii) and (iv)
+  markers, so §6.4 s declared fifty-one data rows, forty-six (iv)-carrying rows
+  and forty-eight markers are untouched — to be re-checked once the body is
+  written, since a new bold (iv) anywhere would move two of those three.
+- **Item 4.** §2.2 s `exec.accept` row. The 0.7 schema already admits the
+  proposed content, so `schema/aoi-trace-0.7.schema.json` stays frozen and 0.8 s
+  schema inherits it unchanged on this point.
+- **Item 6.** §2.3 gains the registration; ε_mix, σ_pull and the K knot rows
+  gain a reference each. Whether a reference counts as a marker for §6.4 s
+  declared counts is settled when the body is written, by running
+  `tools/check-sweeps.mjs` and re-reading the preamble s own declaration.
+- **Item 8.** §4.5-c s deliverable list. §4.5 is referenced by letter elsewhere
+  ( §4.5 s deliverables reach a lettered member past `e` ), so adding content
+  to (c) rather than a new letter leaves those references intact.
+
+**Verification.** All twelve sentences this draft quotes were checked against
+`docs/AOI-spec-0.7.md` and every one is present verbatim once markdown markup
+is normalised.
+
 ## Departures of the body from this draft
 
 *(empty — written as the body is drafted, so that a reader can see every place

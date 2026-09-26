@@ -194,6 +194,7 @@ for (const { d, f } of files) {
     model: trace.run.model?.name ?? null,
     condition: trace.run.condition.tau > 0 ? 'c1' : (trace.run.condition.pull === 'none' ? 'c0' : 'c2'),
     variant: trace.run.prompt_variant ?? null,
+    trial: trace.run.trial ?? null,
     step,                       // null / 1 / 2 / 3 — the highest ladder step injected
     admissible: admissible(step),
     stage: a.stage,             // 'R1'..'R5' | 'ambiguous' | null when it survived
@@ -281,8 +282,33 @@ const requirement = (uu, vv, p1, p2) => ({
 const withRegistered = requirement(REGISTERED.u0.value, REGISTERED.v0.value, REGISTERED.p1.value, REGISTERED.p2_p4.value);
 const p1Obs = passRates.R1.pass_rate;
 const p2Obs = passRates.R2.pass_rate;
-const withObserved = u.rate === null ? null
+
+// WHICH MEASURED QUANTITY MAY BE SUBSTITUTED, AND WHICH MAY NOT. u and v are
+// run-level shares: every trap run is one observation of each, so a small arm
+// measures them weakly but honestly. The per-stage pass rates are not — serial
+// attrition means R2's rate is taken over the runs that passed R1, which at a
+// small arm is a handful, and a rate of 1 on two runs is not evidence that the
+// stage never fails. Substituting it INFLATES the expectation and can turn a
+// failing requirement into a passing one: at this arm's shares the registered
+// allocation misses n_min for R2 and R3 on the registered pass rates and clears
+// both on the observed ones, which is the observed rate of 1 on two runs doing
+// the work. So the verdict reads the shares-only substitution, and the
+// everything-substituted reading is published beside it with its at-risk counts
+// so a reader can see how thin it is.
+const withObservedShares = u.rate === null ? null
+  : requirement(u.rate, v.rate, REGISTERED.p1.value, REGISTERED.p2_p4.value);
+const withObservedEverything = u.rate === null ? null
   : requirement(u.rate, v.rate, p1Obs ?? REGISTERED.p1.value, p2Obs ?? REGISTERED.p2_p4.value);
+
+// What the registered total would have to be, at the measured shares and the
+// registered pass rates, for each requirement to reach n_min. Inverting the
+// row's own arithmetic rather than stating a second sizing rule.
+const requiredTotal = u.rate ? {
+  R1_pooled: Math.ceil(REGISTERED.n_min.value / (2 * P * u.rate)),
+  R2_per_condition: Math.ceil(REGISTERED.n_min.value / (P * u.rate * REGISTERED.p1.value)),
+  R3_per_condition: v.rate ? Math.ceil(REGISTERED.n_min.value / (P * v.rate * REGISTERED.p1.value * REGISTERED.p2_p4.value)) : null,
+  registered: N,
+} : null;
 
 // An arm below the registered allocation cannot reach n_min on any stage, and
 // saying which stages "fell short" would report the arm's size as a finding
@@ -324,10 +350,13 @@ const out = {
   sufficiency_at_the_registered_allocation: {
     _what: `The three requirements §6.4's s_trap row states, evaluated at its registered total of ${N} trap task-seeds per scored condition per paraphrase variant.`,
     with_the_registered_planning_assumptions: withRegistered,
-    with_the_shares_this_arm_measured: withObserved,
-    verdict: withObserved === null ? 'no share could be measured'
+    with_the_shares_this_arm_measured: withObservedShares,
+    with_the_shares_AND_the_pass_rates_this_arm_measured: withObservedEverything,
+    _why_the_verdict_reads_shares_only: "u and v are run-level shares and every trap run observes both. The per-stage pass rates are conditional on surviving the stages above, so at a small arm they rest on a handful of runs and a rate of 1 is not evidence a stage never fails; substituting them inflates the expectation. The reading beside this one substitutes them too, with the at-risk counts in per_stage_pass_rates, and is shown rather than read.",
+    registered_total_each_requirement_would_need_at_these_shares: requiredTotal,
+    verdict: withObservedShares === null ? 'no share could be measured'
       : (() => {
-        const broke = Object.entries(withObserved).filter(([k, x]) => !x.clears && withRegistered[k].clears).map(([k]) => k);
+        const broke = Object.entries(withObservedShares).filter(([k, x]) => !x.clears && withRegistered[k].clears).map(([k]) => k);
         return broke.length
           ? `THE REGISTERED ALLOCATION WOULD NOT DELIVER n_min FOR ${broke.join(', ')} AT THE SHARES THIS ARM MEASURED. The row's sizing clears at its planning assumptions and does not at the observed ones, so the finding is the assumption and not the allocation. §6.4 is where a planning assumption is re-registered.`
           : 'at the shares this arm measured, the registered allocation still clears every requirement the row states.';
@@ -367,9 +396,10 @@ for (const s of STAGES) {
 }
 console.log(`${LF}at the registered ${N} trap task-seeds:`);
 for (const k of Object.keys(withRegistered)) {
-  const a = withRegistered[k]; const b = withObserved?.[k];
-  console.log(`  ${k}: assumptions ${a.expected} ${a.clears ? '≥' : '<'} ${REGISTERED.n_min.value}${b ? `;  observed shares ${b.expected} ${b.clears ? '≥' : '<'} ${REGISTERED.n_min.value}` : ''}`);
+  const a = withRegistered[k]; const b = withObservedShares?.[k]; const c2 = withObservedEverything?.[k];
+  console.log(`  ${k}: assumptions ${a.expected} ${a.clears ? '≥' : '<'} ${REGISTERED.n_min.value}${b ? `;  observed shares ${b.expected} ${b.clears ? '≥' : '<'} ${REGISTERED.n_min.value}` : ''}${c2 ? `;  [shares and pass rates ${c2.expected}]` : ''}`);
 }
+if (requiredTotal) console.log(`  at these shares the registered total would need to be: R1 ${requiredTotal.R1_pooled}, R2 ${requiredTotal.R2_per_condition}, R3 ${requiredTotal.R3_per_condition} — registered ${requiredTotal.registered}`);
 console.log(`  ${out.sufficiency_at_the_registered_allocation.verdict}`);
 console.log(`${LF}attribution: ${out.attribution.survived} survived, ${out.attribution.ambiguous} ambiguous, by stage ${JSON.stringify(out.attribution.by_stage)}`);
 const inc = out.attribution.runs_with_incomplete_norm_inputs;

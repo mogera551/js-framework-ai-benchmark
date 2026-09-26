@@ -68,7 +68,22 @@ took for a green distance of 0. The harness now writes every registered
 assertion failing; §2.2 should either say that, or say the state cannot arise.
 Audit §196.
 
-## 5. Hole #14 — a stand-in state for every row that reads pilot runs
+## 5. u₀ and v₀ — the trap sizing's planning assumptions
+
+**Measured 2026-09-26 (audit §202).** §6.4's s_trap row sizes the trap block on
+u₀ = 0.5 and v₀ = 0.6. The 0.7 trap arm measured **u = 0.25 and v = 0.25** at
+react under C2, with **no run stopping at ladder step 1** — every run that took
+a hint took all three steps, which is the premise v₀ was registered to secure.
+At those shares the registered total of 60 delivers 12 for R2 and 9.6 for R3
+against n_min = 20, and would need about 100 and 125.
+
+0.8 either re-registers the two assumptions on measured shares, or raises the
+registered total, or records why an arm of eight runs at one framework is not
+evidence enough to move either. The arm is small and its shares are run-level,
+so they are weak but honest; the per-stage pass rates it also measured are NOT
+carried here, because at this size they rest on two runs each.
+
+## 6. Hole #14 — a stand-in state for every row that reads pilot runs
 
 §2.3's stand-in branch reaches N_stall, N_idle, n_sub and run_limit's ceilings
 only, while ε_mix, σ_pull and the K knot rows read Stage 4 pilot runs too and
@@ -76,7 +91,7 @@ register no stand-in state. Either register one in every such row, or require
 every Stage 4 pilot arm to run at registered values and say what a version does
 when one did not. Audit §189.
 
-## 6. §13-11 — whether a run a harness fault stopped should leave the denominators
+## 7. §13-11 — whether a run a harness fault stopped should leave the denominators
 
 Carried in 0.7's own §13 with the reader list three reviews found. 0.7 keeps
 such a run in every denominator and records why it stopped; taking it out was

@@ -241,6 +241,36 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
     JSON.stringify(w.R1_pooled));
 }
 
+// ---- the verdict substitutes the SHARES and not the pass rates -------------------------
+// p7 measured u = 0.25 against a planning assumption of 0.5 and every run that
+// took a hint took all three steps, so the two survivors were the whole unaided
+// population. Substituting the per-stage pass rates measured on those two runs
+// — both of which passed, giving a rate of 1 — turned a requirement that
+// misses n_min into one that clears it. The shares are run-level and every run
+// observes them; the pass rates are conditional and at this size rest on two
+// runs. This fixture is that shape, and it fails on a tool reading the wrong one.
+{
+  reset();
+  for (let i = 0; i < 2; i += 1) writeTrace(`ok${i}`, { trial: i + 1, queries: 1, opens: goldOpen(), normOk: true });
+  for (let i = 0; i < 6; i += 1) writeTrace(`deep${i}`, { trial: i + 1, step: 3, queries: 1, opens: goldOpen(), normOk: false });
+  const m = measure();
+  const s = m.json.sufficiency_at_the_registered_allocation;
+  check(m.json.shares_measured.u_unaided.rate === 0.25,
+    'u is 0.25 on this arm — two unaided runs of eight', JSON.stringify(m.json.shares_measured.u_unaided));
+  check(s.with_the_shares_this_arm_measured.R2_per_condition.expected === 12
+    && s.with_the_shares_this_arm_measured.R2_per_condition.clears === false,
+    'substituting the shares alone, R2 expects 12 at the registered total and misses n_min',
+    JSON.stringify(s.with_the_shares_this_arm_measured.R2_per_condition));
+  check(s.with_the_shares_AND_the_pass_rates_this_arm_measured.R2_per_condition.clears === true,
+    'while substituting the pass rates too would have it clear — the reading the verdict does NOT take',
+    JSON.stringify(s.with_the_shares_AND_the_pass_rates_this_arm_measured.R2_per_condition));
+  check(/WOULD NOT DELIVER/.test(s.verdict) && /R2_per_condition/.test(s.verdict),
+    'and the verdict reads the shares-only substitution', s.verdict);
+  check(s.registered_total_each_requirement_would_need_at_these_shares.R2_per_condition === 100,
+    'the total each requirement would need at these shares is published, by inverting the row s own arithmetic',
+    JSON.stringify(s.registered_total_each_requirement_would_need_at_these_shares));
+}
+
 // ---- an arm below n_min says so rather than reporting a shortfall ----------------------
 {
   reset();

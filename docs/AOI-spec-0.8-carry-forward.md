@@ -15,7 +15,11 @@ is recorded here as declined, with the reason, rather than deleted.
 
 ---
 
-## 1. run_limit's token ceiling — register **1,119,067**
+## 1. run_limit's token ceiling — **not 1,119,067; the question is prior to it (corrected at §211)**
+
+**§197 and §198 are corrected here.** The move was read as the lowering case of §6.4's (iv). That (iv) states the case as “lowering either where the observed distributions show the fixed wall-clock buys less than the provisional figures”, and 1,119,067 is the registered call ceiling times the p90 — not what the wall-clock buys. What the wall-clock buys is 1,095 invocations, and at the p90 tokens that is 2,042,297, **above** the provisional 2,000,000. Under one reading the condition does not reach the candidate; under the other the condition is not met. **0.8 registers no move and the token ceiling stays at 2,000,000.** 0.9 decides which quantity (iv) is about before naming a multiplier.
+
+## 1a. The measurement, which stands whatever (iv) turns out to mean
 
 **Decided 2026-09-21.** 0.7's registered token ceiling is 2,000,000 and it
 **stays there for 0.7**. 0.8 registers 1,119,067.

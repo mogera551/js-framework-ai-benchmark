@@ -26,7 +26,17 @@ to anyone who reads only the document.
 
 ---
 
-## Item 1 — §6.4's run_limit row: the token ceiling moves to 1,119,067
+## Items 1 and 3 — WITHDRAWN FROM 0.8, CARRIED TO 0.9
+
+**Withdrawn at audit §211.** §6.4's (iv) states the lowering case as **“lowering either where the observed distributions show the fixed wall-clock buys less than the provisional figures”** — a condition measured in what the wall-clock buys. Item 3 names the token candidate's multiplier as the registered call ceiling, and that candidate is not that quantity. Name the multiplier the other way, as the candidate call ceiling, and the condition and the destination agree again — but then 0.7's pilot returned 1,095 × 1,865.11 = 2,042,297, **above** the provisional 2,000,000, so the lowering case does not fire and there is no move to register.
+
+**Either way 0.8 cannot register the move**, and resolving it means rewriting (iv)'s condition, which is the kind of edit four items had already been withdrawn for.
+
+**This corrects audit §197 and the decision taken at §198.** That analysis read the candidate against the registered value and never put it against (iv)'s condition. The token ceiling stays at 2,000,000 for 0.8.
+
+**What 0.9 starts from.** Hole #16 is not “which call ceiling is the multiplier” but “(iv) states its condition in one quantity and its destination in another”, and a version taking it decides which of the two the row is about before naming anything.
+
+## Item 1 as originally proposed — §6.4's run_limit row: the token ceiling moves to 1,119,067
 
 **Site.** The registered-value column of the run_limit row: "**60 minutes
 wall-clock / 2,000,000 newly supplied-or-generated tokens / 600 tool calls per

@@ -8,7 +8,12 @@
       "executed": {
         "what": "the ladder calibration, in §2.3's registered order, on the pilot named below",
         "pilot": {
-          "traces": "traces/runs/pilot-p5/",
+          "traces": [
+            "traces/runs/pilot-p5/",
+            "traces/runs/pilot-p6/",
+            "traces/runs/pilot-p7/"
+          ],
+          "_which_arm_is_which": "p5 is the ladder-calibration arm this block reads; p6 supplied the C1 and C0 arms the L1 saturation and D condition-set checks read; p7 supplied the trap arm R’s observation-count criterion reads.",
           "composition": "20 runs: the ten code-producing tasks of §0.4's P1 sweep at react under C2, 2 seeds, at claude-haiku-4-5",
           "task_types_present": {
             "Generation": 8,
@@ -94,6 +99,43 @@
           "hints_before_first_green": 0,
           "hints_after_first_green": 0,
           "runs_with_a_post_green_hint": 0
+        },
+        "l1_saturation": {
+          "check": "§7.3’s L1 saturation test (θ_sat)",
+          "arm": "pilot p6 — C1 at τ_max across both paraphrase variants on the L1 Generation tasks, beside the C0 arm of the same plan",
+          "read_out": "corpus/saturation-0.7.json",
+          "allocation": {
+            "registered_per_variant_seeds": 20,
+            "registered_runs_per_task": 40,
+            "run_per_variant": 2,
+            "highest_bound_the_run_allocation_admits": 22.36,
+            "highest_bound_the_registered_allocation_admits": 86.09,
+            "verdict": "AT THIS ALLOCATION THE TEST CANNOT CLEAR θ_sat = 75 ON ANY OUTCOME. A one-sided 95% bound on 2 runs inside a variant reaches at most 22.36 even when every run passes; at §10-1's registered 20 it reaches 86.09. The arm run here fixes the SHAPE of the check — the two conditions, the two variants, the statistic — and not its verdict. This is the same state audit §194 found for a_uniq, where a registered floor made a threshold unreachable by construction and the finding was the floor and not the instrument."
+          },
+          "per_task": {
+            "react | t-note-list": {
+              "S_C1": 50,
+              "S_C0": 100,
+              "S_C1_minus": 0,
+              "bound": 0,
+              "clears": false,
+              "decidable": false,
+              "reaches_s_floor": true,
+              "P_L1_star": 100
+            },
+            "react | t-tally-board": {
+              "S_C1": 0,
+              "S_C0": 0,
+              "S_C1_minus": 0,
+              "bound": 0,
+              "clears": false,
+              "decidable": false,
+              "reaches_s_floor": false,
+              "P_L1_star": null
+            }
+          },
+          "verdict_not_in_reach": "AT THIS ALLOCATION THE TEST CANNOT CLEAR θ_sat = 75 ON ANY OUTCOME. A one-sided 95% bound on 2 runs inside a variant reaches at most 22.36 even when every run passes; at §10-1's registered 20 it reaches 86.09. The arm run here fixes the SHAPE of the check — the two conditions, the two variants, the statistic — and not its verdict. This is the same state audit §194 found for a_uniq, where a registered floor made a threshold unreachable by construction and the finding was the floor and not the instrument.",
+          "what_it_did_settle": "the shape of the check — the two conditions, the two paraphrase variants, and which of S_C1 and S_C1⁻ the verdict reads — and, on one task, that the documentation made the first artifact worse, which is the case §5.2-L contemplates and §7.3 clamps P_L1* for."
         },
         "r_observation_count": {
           "check": "R's observation-count criterion (§5.2-R), the half §12 keeps under (a)",
@@ -183,10 +225,6 @@
         {
           "check": "C-mix (§3.5)",
           "why": "§3.5 runs C-mix on Generation and Trap tasks under a mixed condition. This pilot ran one condition, c2, and no Trap task — its task types are Generation 8, Modification 4, Migration 4, Repair 4 — so neither arm of the comparison exists. corpus/c-mix.json is the Stage 3 document set, not this check."
-        },
-        {
-          "check": "L1 saturation (θ_sat, §7.3)",
-          "why": "It reads S_C1 on the pass@1 scale over Generation L1, and the pilot ran no C1 arm."
         }
       ],
       "what_would_be_needed": "a pilot that runs the conditions the checks compare (C0, C1 and C-mix beside C2) and the task types the remaining checks read (Comprehension), and a catalog-acceptance read-out taken before the scored runs rather than after"

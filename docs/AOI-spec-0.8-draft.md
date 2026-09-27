@@ -376,38 +376,30 @@ is normalised.
 
 ## Departures of the body from this draft
 
-The body is `docs/AOI-spec-0.8.md`. It differs from 0.7 at **nine lines**: the
-three header lines, and one line for each of §2.2’s `exec.accept` row, §2.3’s
-stand-in branch, §4.5-c’s deliverable, §6.4’s s_trap row, §6.4’s run_limit row
-(which carries items 1, 2 and 3) and §13’s item 11. No other line moved.
+The body is `docs/AOI-spec-0.8.md`. **It differs from 0.7 at eight lines**: the
+three header lines, §2.2’s `exec.accept` row and its `new_regressions`
+paragraph, §9-4’s and §12 Stage 1’s citation of the schema criterion, and
+§13’s eleventh item. **§6.4 is byte-identical to 0.7 and no registered value
+moves at this edition.**
 
-**1. Item 1’s note went into the registered-value column, not the calibration
-column.** The calibration column already holds the derivation; the row is
-written per registered value, and a note about which value moved and on whose
-pilot belongs beside that value.
+**1. Six of the eight items are withdrawn, and each has its own heading above.**
+Items 2, 5, 6 and 8 could not be written without altering a clause the document
+uses to keep its own accounts — §2.3’s repair branch, §6.4’s “fixed now” and
+its (iii) columns, and §9-4’s and §2.4’s account of what is withheld. Items 1
+and 3 went for a different reason: there was no move to register.
 
-**2. Five phrases had to be rewritten at the site, because the prose the draft
-proposed moved four of §0.4’s registered sweep figures.** Written out as
-ordinary prose the insertions added “two consumers”, “two stages”, “list
-above”, “four above” and a “report … carries” construction, which took C2 from
-519 to 521, P1 from 69 to 70, P5 from 5 to 6 and R1 from 34 to 35. **The fix is
-§0.4’s own: stop writing the countable form rather than restate the
-declaration.** The consumers are now named (§2.3’s distance and the harness’s
-stall counter), the stages are named (R4 and R5), the two positional references
-are replaced, and the “report” wording is dropped. **No declared figure was
-changed**, and `tools/check-sweeps.mjs` returns all seventeen checkable
-expressions as declared against the body.
+**2. Item 4 was written three ways before it stopped being wrong.** The cut that
+enumerated the consumers the empty list moved put A, D and V on the pass@1 side
+where each section says it reads `green`, and left out the quantities §5.2-P
+enumerates for itself. The row already says three grains read the list and
+§5.2-P already lists what pass@1 carries, so **the fix was to enumerate
+nothing**: the rule, and what the harness did, and no second list.
 
-**3. Item 2’s clause states the cost of its own narrow placement.** The draft
-recorded that putting the take-effect rule on the run_limit row leaves §2.3’s
-Stage 4 re-derivations without it. The body says so in the clause itself — “the
-rule is written on this row and not in §0.2-4, so §2.3’s own Stage 4
-re-derivations do not inherit it” — rather than leaving a reader to notice the
-asymmetry.
+**3. Two cross-reference corrections came with the items and are not among
+them.** The schema-advance criterion is stated in §2.1’s own words, and §9-4 and
+§12 Stage 1 — two clauses that point at each other — both cited §2.2 for it.
+Correcting one and not the other would have left them disagreeing.
 
-**4. The trace schema does not advance, and the header says why.** §2.1’s
-criterion is whether a consumer written against the old version would read the
-new traces incorrectly. Item 4 changes what `core[]` carries in one state, and
-a 0.7 consumer reads the filled entry correctly — more correctly than it read
-what 0.7’s harness produced. `schema/aoi-trace-0.7.schema.json` stays frozen
-and 0.8 names it.
+**4. Every insertion is a whole sentence added at a sentence boundary.** Seven
+rounds established that an edit altering a 0.7 sentence fails and an edit adding
+one passes, and the last two rounds found nothing blocking under that rule.

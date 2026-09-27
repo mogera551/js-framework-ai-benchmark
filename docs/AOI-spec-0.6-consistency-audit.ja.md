@@ -50932,3 +50932,64 @@ should fix が二件、note が数件。いずれも実ファイルで検証し�
 
 
 ---
+
+## §213 採択 —— 0.8 は canonical になり、その規則が標本側の食い違いを四件露見させた
+
+### 1. 採択したもの
+
+ユーザー承認により **0.8 を採択**。status 行を adopted に書き換え、0.8 が canonical、0.7 以前を supersede する版になった。
+
+- 0.7 との差は **八行**（3 Version、4 Date、5 Status、193 §2.2 `exec.accept`、208 §2.2 `new_regressions`、912 §9-4、951 §12 Stage 1、976 §13-11）。行数は不変。
+- **§6.4 は 0.7 とバイト単位で一致**。登録値は一つも動かない。`check-sweeps` exit 0。
+- 随伴二文書の頭も採択に合わせた。draft は「0.8 は 2026-09-27 に採択され canonical。この文書は、その版が何を載せ、何を 0.9 に撤回し、提案とどこで分かれたかを記録する」。carry-forward は「六項目は 0.8 に入らず 0.9 へ行った」。
+
+### 2. 採択後の Stage 1 —— 見る点は実質一つ
+
+0.8 は登録値を一つも動かさないので、§12 Stage 1（器械が版に合っているかの確認）は一点に絞られる：**grade 不能な提出の `core[]` が、task の登録 assertion を全失敗で載せられるか。**
+
+- harness はそれを task manifest の `core_assertions` から埋める（§196 で入れた `coreOf()`、`tools/harness.mjs:647`）。
+- **51 task すべてが非空の登録リストを持つ**。規則は充足可能で、空リストに戻る経路はない。
+
+ここで止めれば「合っている」で終わった。止めなかった。**埋める側（登録リスト）と、走らせる側（`core/assertions.mjs` が実際に grade する集合）が同じ集合かを突き合わせた。**
+
+### 3. 出たもの：五十一中四件で、二つの集合が一致しない
+
+| task | 種類 | 登録側にしかない | 実行側にしかない |
+|---|---|---|---|
+| t-note-list | 字種のみ | …other rows**'** notes alone | …other rows**’** notes alone |
+| t-remove-while-loading | 字種のみ | …another row**'**s detail… | …another row**’**s detail… |
+| t-repair-todo | **文言が違う** | marking an item done shows it done and takes one off the count | an item can be marked done and un-marked again |
+| t-retry-after-failure | **文言が違う** | …the functions the behaviour runs **through** | …the functions the behaviour runs |
+
+残る 47 task は完全一致。
+
+**実行側の読みは推測ではない。** pilot が走らせた 14 task については、trace の `exec.accept.core[].test_id`（p5・p6・p7 の非空 core report 299 件）が `core/assertions.mjs` から読んだ名前と完全に一致した。ファイルの読み方そのものを trace が裏書きしている。
+
+### 4. これが何に触るか、触らないか
+
+**0.7 までは登録リストは trace に一度も書き出されていなかった。** harness は実行結果をそのまま載せる。0.8 の規則で初めて、**登録リストが trace の中身になる**。
+
+したがって当該四 task では、ビルドしない木の run が載せる `core[]` の `test_id` が、**同じ task の成功 run が載せる `test_id` と結合しない**。同じ id で突き合わせる読み出し側——とくに §2.2 の `new_regressions[]`（baseline 通過 assertion を id で並べる）——は、そのずれをそのまま継ぐ。長さは正しく、成員が正しくない。
+
+**現時点で誤った数字は出ていない。** `check-tasks` は exit 0 であり、当該四 task はいずれも `start_already_held` を持たないので、`tools/check-tasks.mjs:937`/`:947` の登録リスト照合はそこまで届いていない。壊れているのは**規則が新しく作った経路**だけである。
+
+### 5. 直し方は三つあり、決定は保留
+
+1. **登録を実行集合に合わせる**（`task.json` と README を直す）。grade するのは実行集合なので、間違っているのは登録側という読み。四 task の deliverable に触る。
+2. **実行集合を登録に合わせる**（`core/assertions.mjs` を直す）。既存 trace が載せている `test_id` が変わる——過去の測定と結合しなくなる。
+3. **埋める元を実行集合に変える**（harness が `core/assertions.mjs` から名前を取る）。二つの集合が乖離しても fill 経路は壊れない。ただし 0.8 の条文は「the task's *registered* assertions」と言っており、条文の語と実装がずれる。また登録側の乖離は誰にも見えないまま残る。
+
+いずれも標本（凍結対象を含む）か採択直後の条文に触るので、**決定はユーザーに出す**。どれを採っても、再発を検出する照合（登録リスト＝実行集合）を `check-tasks` に足すことは共通に要る。穴 #20 として登録した。
+
+### 6. 検証
+
+- 0.7 との差 八行、`check-sweeps` exit 0、§6.4 バイト一致、登録値移動ゼロ、曲がった引用符の増加ゼロ。
+- Stage 1 の照合は二通りの読み（ファイル／trace）が一致することを条件にした。14 task で一致、不一致ゼロ。
+- `check-tasks` exit 0（現状）。0.7 本体・凍結スキーマ・0.7 の trace は無編集。**API 実行なし。台帳 $32.15/$45。**
+
+### 7. この節が残す一文
+
+> **規則を一つ足したら、文書ではなく標本の側に四件の食い違いが出た。その規則が新しい経路を作るまで、登録リストと実行集合は一度も突き合わされていなかった。**
+
+
+---

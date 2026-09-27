@@ -1,6 +1,6 @@
 # AOI 0.8 — draft
 
-**Opened 2026-09-26. Base: `docs/AOI-spec-0.7.md`, adopted and canonical.**
+**Opened 2026-09-26. Base: `docs/AOI-spec-0.7.md`. 0.8 was adopted on 2026-09-27 and is canonical; this document records what that edition carries, what it withdrew to 0.9, and where the body departed from what was proposed here.**
 
 0.8's scope is the carry-forward record (`docs/AOI-spec-0.8-carry-forward.md`,
 seven items) plus hole #18. Nothing else is opened: ten holes stay open and

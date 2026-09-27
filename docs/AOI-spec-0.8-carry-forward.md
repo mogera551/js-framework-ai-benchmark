@@ -1,6 +1,6 @@
 # What 0.8 registers — the carry-forward record
 
-**Opened 2026-09-21, while 0.7 is the canonical edition.**
+**Opened 2026-09-21. 0.8 is adopted and canonical as of 2026-09-27, and six of this record's items went to 0.9 rather than into it; each says why and where.**
 
 This file exists so that 0.8's registrations are written down **before** the
 runs that will execute under them, which is what §0.2-4 requires and what a

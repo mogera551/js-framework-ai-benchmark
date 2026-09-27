@@ -5,7 +5,7 @@
   "selected": true,
   "_selected_why": "§4.1 authors the selection itself — \"the first published measurement selects the following fifteen cells and sixteen tasks\" — and the cells are what it selects. A selection over candidates is the trap row's, which §4.1 gives a procedure for; no such procedure exists for the other five rows and none is needed: a cell is filled by the task authored into it. Generation x L1 takes two tasks and this is the first of them, so the cell is half filled and the shortfall check still reports it.",
   "turns_on_norm": "n-list-row-state-follows-wrong-row",
-  "_turns_on_why": "The prompt turns on list identity in so many words — variants/v1.md: 'A note belongs to the item it was written against: reversing the list must carry each note with its own item, and removing one row must leave the other rows' notes exactly as they were.' That is n-list-row-state-follows-wrong-row, 'a row given its position for an identity shows another row the note typed against it', stated as the task's own requirement; the core assertions 'a note follows its item across a reorder' and 'removing a row leaves the other rows' notes alone' are its two halves. §4.3 reserves targets_norm for trap tasks, so a task that is not one says what it TURNS ON in this field, and §4.5-f's gold set is read against it.",
+  "_turns_on_why": "The prompt turns on list identity in so many words — variants/v1.md: 'A note belongs to the item it was written against: reversing the list must carry each note with its own item, and removing one row must leave the other rows' notes exactly as they were.' That is n-list-row-state-follows-wrong-row, 'a row given its position for an identity shows another row the note typed against it', stated as the task's own requirement; the core assertions 'a note follows its item across a reorder' and 'removing a row leaves the other rows’ notes alone' are its two halves. §4.3 reserves targets_norm for trap tasks, so a task that is not one says what it TURNS ON in this field, and §4.5-f's gold set is read against it.",
   "authored_for": "§3.6's gate 3, which verifies at freeze time that removing the documentation leaves a tree that still builds AND still passes a task's core acceptance set. Until this existed there was nothing to run the second half against.",
   "ships": {
     "a": {
@@ -151,7 +151,7 @@
     "rows render in order, with the labels the list gives",
     "a note typed into a row reads back from that row",
     "a note follows its item across a reorder",
-    "removing a row leaves the other rows' notes alone"
+    "removing a row leaves the other rows’ notes alone"
   ],
   "transformation_classes": {
     "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",

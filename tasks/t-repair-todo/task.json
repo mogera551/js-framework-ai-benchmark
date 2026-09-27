@@ -135,7 +135,7 @@
   },
   "core_assertions": [
     "an added item is shown with the text that was typed",
-    "marking an item done shows it done and takes one off the count",
+    "an item can be marked done and un-marked again",
     "turning the order round and back shows the list as it was",
     "the share link of an item encodes what needs encoding",
     "taking an item off the list leaves the others"

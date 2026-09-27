@@ -50993,3 +50993,56 @@ should fix が二件、note が数件。いずれも実ファイルで検証し�
 
 
 ---
+
+## §214 §213 の未決に答えが出た —— 登録を実行集合に寄せ、照合を門に入れた
+
+### 1. 決定（ユーザー、推奨どおり二件）
+
+- **登録を実行集合に合わせる**（`task.json` 側を直す）。
+- **照合は `check-tasks` に入れる**（独立の器にはしない）。
+
+前者の根拠は §213 で挙げたとおりだが、`t-retry-after-failure` で一度確かめた：この task は p5〜p7 の腕には無いが、**`traces/runs/pilot-p2/` の trace が既に実行集合側の文言を `test_id` として載せている**。登録側を動かす限り、過去の測定との結合はどの task でも保たれる。
+
+### 2. 直した七箇所
+
+| file | 直したもの |
+|---|---|
+| `tasks/t-note-list/task.json` | 登録エントリ（`'` → `’`）と、**同じ assertion を名前で引いている `_turns_on_why` の散文**。登録だけ直すと散文がずれる |
+| `tasks/t-remove-while-loading/task.json` ／ `README.md` | 登録エントリと、登録をそのまま載せている README の行（`'` → `’`） |
+| `tasks/t-repair-todo/task.json` ／ `README.md` | 「marking an item done shows it done and takes one off the count」→「an item can be marked done and un-marked again」。README は assertion を injection `i-03` に対応づける表なので、同じ語に揃える |
+| `tasks/t-retry-after-failure/task.json` | 「…the functions the behaviour runs **through**」→「…the functions the behaviour runs」。実行側の error message（「the set of impacted symbols is not the set the behaviour runs」）と、同じ file の隣の assertion（「the files the behaviour runs in」）に揃う語である |
+
+編集は全件で**アンカーの一意性を表明**し、一つでも外れれば何も書かない形で当てた。当て終えた後に「旧文言がどの file にも残っていないこと」と「JSON が parse すること」を後条件にした。
+
+### 3. 門
+
+`tools/check-tasks.mjs` の、**既に各 core set を `import` している pass** に入れた。新しく読む file は無い。規則名は：
+
+> §2.2 the registered core assertions name the set the task grades
+
+字種だけの差には「the kind of apostrophe differs」と添える。**四件のうち二件がそれ**で、diff を速く読むと見えないからである。
+
+### 4. 負の対照は三つ、うち一つが要
+
+`tools/test-tasks.mjs` に三つ足した。いずれも **exit code ではなく規則名が出ることを条件にした** —— 変異が別の規則に捕まって当の規則が眠る、というのが §199 で決めた作法である。
+
+1. 登録エントリを書き換える → 捕まる
+2. 登録から一件落とす → 捕まる
+3. **実行集合の側を書き換える** → 捕まる
+
+三つ目が要である。**片側しか読まない照合は、リストをそれ自身と比べているだけ**で、それでも一と二は捕まえてしまう。
+
+### 5. 検証
+
+- `check-tasks` exit 0（登録に関する失敗 0 件）。`test-tasks` **98 検査 0 失敗**（新規三件を含む）。
+- §213 の Stage 1 照合を再走：**51/51 一致**。
+- `check-freeze`・`check-sweeps`・`check-judge` exit 0。
+- 器械の自己試験：harness 73／aux-views 24／r-observations 30／saturation 19／knobs 26／pilot 36 —— いずれも 0 失敗。
+- **0.8 本体・凍結スキーマ・既存 trace は無編集。API 実行なし。台帳 $32.15/$45。**
+
+### 6. この節が残す一文
+
+> **登録簿と実行集合は、同じことを二度書いた場所だった。二度書いたものは、照合が付くまで必ずずれる。**
+
+
+---

@@ -122,7 +122,7 @@
     "removing a row takes it off the list and leaves the others",
     "removing a row that is not the selected one leaves the panel alone",
     "removing the selected row while its detail is on its way leaves the panel empty",
-    "after removing the selected row while it was on its way, another row's detail is what shows"
+    "after removing the selected row while it was on its way, another row’s detail is what shows"
   ],
   "shipped_assertions": [
     0,

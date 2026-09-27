@@ -42,7 +42,7 @@ is already there, already correct, and already read.
 | 1 | removing a row takes it off the list and leaves the others | yes |
 | 2 | removing a row that is not the selected one leaves the panel alone | yes |
 | 3 | **removing the selected row while its detail is on its way leaves the panel empty** | no |
-| 4 | **after removing the selected row while it was on its way, another row's detail is what shows** | no |
+| 4 | **after removing the selected row while it was on its way, another row’s detail is what shows** | no |
 
 3 and 4 are **two different sequences**, not two readings of one. Both need the
 service to answer for a row that is gone; 4 additionally needs that answer to

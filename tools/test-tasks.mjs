@@ -498,6 +498,47 @@ for (const [why, mutate, extra = []] of cases) {
   ]);
 }
 
+// ---- §2.2's register, both sides of it --------------------------------------
+//
+// These name the MESSAGE and not just the exit code, because a mutated register
+// can be caught by some other rule and leave this one asleep — which is the
+// state four registers were actually in (audit §213).
+//
+// And the third mutates the SET rather than the manifest. A comparison that
+// reads only the register would pass it, and a comparison that reads only the
+// register is a comparison of a list with itself.
+const REGISTER_RULE = '§2.2 the registered core assertions name the set the task grades';
+const saysRule = (r) => (r.stdout + r.stderr).includes(REGISTER_RULE);
+
+const replaceIn = (dir, rel, from, to) => {
+  const p = join(dir, rel);
+  const src = readFileSync(p, 'utf8');
+  if (src.split(from).length - 1 !== 1) throw new Error(`the mutation's anchor is not unique in ${rel}`);
+  writeFileSync(p, src.replace(from, () => to));
+};
+
+job((d) => { edit(d, NOTE, (m) => { m.core_assertions[0] = 'a wording no assertion of this task carries'; }); }, [], (r) => [
+  r.status === 1 && saysRule(r),
+  'caught — a register entry reworded away from what the task grades',
+  'not caught — a register entry reworded away from what the task grades\n' + r.stdout + r.stderr,
+]);
+
+job((d) => { edit(d, NOTE, (m) => { m.core_assertions.pop(); }); }, [], (r) => [
+  r.status === 1 && saysRule(r),
+  'caught — a register that leaves out an assertion the task grades',
+  'not caught — a register that leaves out an assertion the task grades\n' + r.stdout + r.stderr,
+]);
+
+job((d) => {
+  replaceIn(d, join(NOTE, 'core', 'assertions.mjs'),
+    "name: 'a note follows its item across a reorder'",
+    "name: 'a note follows its item across a reorder, reworded in the set alone'");
+}, [], (r) => [
+  r.status === 1 && saysRule(r),
+  'caught — the SET reworded away from the register, which a one-sided comparison would miss',
+  'not caught — the set reworded away from the register\n' + r.stdout + r.stderr,
+]);
+
 // ---- tools/build-pairs.mjs's typecheck --------------------------------------
 //
 // A DIFFERENT INSTRUMENT, SO A DIFFERENT DRIVER. Everything above drives

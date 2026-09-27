@@ -1006,6 +1006,18 @@ for (const id of dirs(TASKS)) {
 
 // The core assertion counts, read by importing the sets rather than by counting
 // lines: a set that does not import is a set nothing can run.
+//
+// And, since 0.8, what the set is NAMED BY. §2.2 has a submission the acceptance
+// set could not be run against carry each of the task's REGISTERED assertions
+// with passed:false, and tools/harness.mjs fills that report from task.json's
+// core_assertions. So the register has to be the set the run grades: where it is
+// not, a filled report carries test_ids no graded report of the same task
+// carries, nothing joins the two, and new_regressions[] inherits the same ids.
+//
+// NOTHING COMPARED THEM BEFORE, because until 0.8 the register was never written
+// into a trace — it was a list beside the set rather than a name for it. Four of
+// the fifty-one had drifted, two of them by the kind of apostrophe (audit §213).
+const REGISTER_RULE = "§2.2 the registered core assertions name the set the task grades";
 for (const f of found.filter((x) => x.assertions)) {
   try {
     const mod = await import(pathToFileURL(f.assertions).href);
@@ -1013,6 +1025,29 @@ for (const f of found.filter((x) => x.assertions)) {
     if (n === null) fail(f.id, '§4.5-c the core set exports its assertions as CORE', 'no CORE array');
     else if (n < N_CORE_MIN) fail(f.id, `§6.4 n_core_min is ${N_CORE_MIN}`, `${n} assertions`);
     else f.coreCount = n;
+
+    if (Array.isArray(mod.CORE)) {
+      const m = found.find((x) => x.id === f.id && x.manifest)?.manifest;
+      const reg = m?.core_assertions;
+      if (!Array.isArray(reg) || reg.length === 0) {
+        fail(f.id, REGISTER_RULE, 'the manifest registers no core_assertions, so a report the run could not fill has nothing to carry');
+      } else {
+        const graded = mod.CORE.map((a) => a.name);
+        const regOnly = reg.filter((x) => !graded.includes(x));
+        const gradedOnly = graded.filter((x) => !reg.includes(x));
+        // The kind of apostrophe is the difference two of the four came apart
+        // by, and it is invisible in a diff read at speed, so it is named.
+        const flat = (s) => String(s).split('\u2019').join("'");
+        const typographic = regOnly.length === gradedOnly.length
+          && regOnly.map(flat).sort().join('|') === gradedOnly.map(flat).sort().join('|');
+        for (const a of regOnly) {
+          fail(f.id, REGISTER_RULE, `registered and not graded${typographic ? ' (the kind of apostrophe differs)' : ''}: ${JSON.stringify(a)}`);
+        }
+        for (const a of gradedOnly) {
+          if (!typographic) fail(f.id, REGISTER_RULE, `graded and not registered: ${JSON.stringify(a)}`);
+        }
+      }
+    }
   } catch (e) {
     fail(f.id, '§4.5-c the core set imports', String(e.message).slice(0, 120));
   }

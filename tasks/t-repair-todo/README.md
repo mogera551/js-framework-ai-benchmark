@@ -59,7 +59,7 @@ one core assertion:
 | assertion | aimed at |
 |---|---|
 | an added item is shown with the text that was typed | i-02 |
-| marking an item done shows it done and takes one off the count | i-03 |
+| an item can be marked done and un-marked again | i-03 |
 | turning the order round and back shows the list as it was | i-01 |
 | the share link of an item encodes what needs encoding | i-04 |
 | taking an item off the list leaves the others | — |

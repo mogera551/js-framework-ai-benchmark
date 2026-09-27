@@ -81,7 +81,7 @@
   "core_assertions": [
     "the classification is the one the behaviour has",
     "the impacted files are the files the behaviour runs in",
-    "the impacted symbols are the functions the behaviour runs through"
+    "the impacted symbols are the functions the behaviour runs"
   ],
   "answer": {
     "schema": "answer/schema.json",

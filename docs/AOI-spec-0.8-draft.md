@@ -238,7 +238,13 @@ the next version does not rediscover either.
 
 ---
 
-## Item 8 — hole #18: which core assertions carry a trap task's targeted norm
+## Item 8 — WITHDRAWN FROM 0.8, CARRIED TO 0.9
+
+**Withdrawn at audit §210.** Marking which core assertions carry the norm means shipping the implementation the marking is made against, and that implementation is a §4.5 deliverable that has to be withheld — publishing an implementation that fails the norm publishes the norm. Withholding it contradicts three clauses at once: §9-4 ends its withheld list with **“and no other member is withheld”**, §2.4 says of §4.5's deliverables that **“the harness-held core acceptance set is withheld and the rest are not”**, and §2.4 owes **what is published in place of each** withheld member, which no section supplies for this one. That last is a design decision — what stands in public for an implementation built to fail a norm — and no clause of this document has it.
+
+**What 0.9 starts from.** The subset is real and measured: every selected trap task carries the per-assertion result, and §4.5's enumeration, §9-4's list, §2.4's published-in-place clause and a framework-version pin are the four sites a version taking it must reach.
+
+## Item 8 as originally proposed — hole #18: which core assertions carry a trap task's targeted norm
 
 **Site.** §4.5-c's deliverable: "the **core** tests are held by the harness,
 never present in the working tree, and are what `exec.accept` runs (§2.2)".

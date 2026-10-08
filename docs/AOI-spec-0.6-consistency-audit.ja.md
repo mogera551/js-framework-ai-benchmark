@@ -51046,3 +51046,125 @@ should fix が二件、note が数件。いずれも実ファイルで検証し�
 
 
 ---
+
+## §215 pilot は版のモデル集合の外で走っていた —— slice_model に移し、request 設定を固定し、最初の Opus 5 run を走らせた
+
+### 1. 発端と決定
+
+2026-10-09、ユーザーが API key を更新し、今月の予算を $200 とした。key は Claude 側の環境で有効になり（無料の `GET /v1/models` で 200、`claude-opus-5`・`claude-sonnet-5` ともに利用可）、**有償 run をこちらで実行できるようになった**。台帳の cap は $45 のまま（使用済み $32.15）。
+
+現状評価のために §12 Stage 4 の記録（`corpus/stage-4-0.7.json`）と panel を読み直したところ、下の二件が出た。ユーザーの決定（推奨どおり三件）：
+
+- **D1 —— Stage 4 は (a) も slice_model で走らせる。** (b) は §12 が slice_model と書いている。(a) は書いていないが、(a) が決める量はモデルの性質なので揃える。
+- **D2 —— Opus の effort は `high` を明示する。** Opus 5 の既定と同じ値を、既定に頼らず書く。
+- **D3 —— 手順 1（harness、費用ゼロ）と手順 2（Opus smoke、cap の残りで足りる）をすぐ行い、cap の額は smoke の実測単価を見てから決める。**
+
+### 2. 所見一 —— pilot は版のモデル集合の外で走っていた（穴 #21）
+
+panel（`catalog/panel.proposed.json`）は Stage 4 の前にモデル集合を凍結している：`claude-opus-5`（slice_model）と `claude-sonnet-5`（§120.3）。**一方、台帳の有償 run 305 本はすべて `claude-haiku-4-5`** で、これは集合の外である。§165 は「pilot の model は smoke の実測単価が出てから別途選択肢を出す」と書き、P1 は haiku に決まった（§168、2026-09-09、cap $25 の下で）。p2〜p7 はそれを引き継いだ。**その時点でモデル集合は既に凍結されていたが、pilot のモデルが集合の外にあることは、どの節でも問われなかった。**
+
+- §12 は (b) を「at slice_model (§6.4)」と書く。**haiku の (b) は登録どおりの実行にならない。**
+- (a) はモデルを名指さない。だが (a) が解く行はモデルの性質を読む：run_limit の call あたり token と latency（carry-forward 項目 1 自身が「一つのモデルの性質」と書いている）、N_idle が読む初回提出までの step、s_trap の sizing が依る unaided share u。
+- **0.7 の処分はどれも「登録値が立つ」側だったので、この証拠で動いた登録値はない。** 欠けているのは、次の処分が依って立つものである。
+
+### 3. 所見二 —— request 設定がどこにも登録されず、どこにも刻まれていない（穴 #22）
+
+harness の anthropic driver は `thinking` も `effort` も送らず、`max_tokens: 8192`・非 streaming・call timeout 120 s だった。コメントは「各モデルの既定に任せるのが最も中立」と書いていた。
+
+- haiku 4.5 では無害だった：thinking は頼まれない限り走らない。
+- Opus 5 では無害でない：既定は **adaptive thinking・effort high** で、その思考トークンはファイル書き込みと同じ `max_tokens` から払われる。driver は `tool_use` 以外の stop_reason で run を終えるので、書き込みの途中で切れれば run がそこで終わる。
+- そして既定値はサーバー側にあり、harness の digest（§9-4 の harness 群）に入らない。§2.1 の model stamp は name と version だけで、凍結 schema がそこで閉じている。**既定に寄りかかる run は、自分が何の下で走ったかを言えない。**
+
+120 s の call timeout は haiku の最悪観測 7.03 s から決めた値で、Opus の思考付き応答には足りない。
+
+### 4. harness の変更（費用ゼロ）
+
+`tools/harness.mjs`：
+
+- **`REQUESTS` 表を新設**：モデルごとに thinking・effort・`max_tokens`・call timeout。
+  - `claude-haiku-4-5`：thinking `disabled`（既定を書き出しただけ）、effort なし、8192、120 s —— これまでと同じ挙動。
+  - `claude-opus-5`・`claude-sonnet-5`：thinking `adaptive`、effort `high`、32,000、900 s。
+  - `claude-fable-5` は価格だけあって**わざと設定しない**：どの版のモデル集合にも無く、self-test が拒否を確かめる対象。
+- **弁が設定の無いモデルを拒否する**（「no request configuration」）。価格表の無いモデルを拒否するのと同じ理屈である。
+- **弁の検査順を cap → 台帳 → 価格 → 設定 → key に入れ替えた。** key を最後にしたので、key 無しで止まった run は両表を通過している —— self-test が key も call も無しに、凍結集合の各モデルが設定済みであることを示せる。
+- 非 streaming のまま `max_tokens` を 32,000 にできるのは、per-request の `timeout` を渡しているからである。SDK（0.124.0）は timeout が無いときだけ「10 分を超えそうな非 streaming」を拒む。
+- **各 ledger entry に `request` を記録する。** trace の model stamp は凍結 schema が閉じているので、run ごとの記録はここ、設定を覆う harness digest の隣に置く。
+- 履歴は追記のみで、assistant turn は thinking block ごと積み戻す（tool loop が thinking 下で要求するもの）。これは元からそうだった。
+
+`tools/pilot.mjs` に **p8** を足した：§12 のスライス 8 セル（C2 の 6 task と C0 の 2 task）× react × 1 seed、登録値で。**モデルはフラグではなく panel の slice_model を読み**、`--model` が違えば拒む。kill guard は 120 分（call が最大 15 分になり、wall-clock は call の間でしか見ないので、60 分を一 call 分超えうる）。
+
+### 5. 負の対照
+
+`tools/test-harness.mjs` に四件（73 → 77）：
+
+1. 価格はあるが設定の無いモデル（`claude-fable-5`）は「no request configuration」で拒まれる
+2. panel がモデル集合を名指し、slice_model がその中にある（**空集合は失敗**：何も回らないループは「全部設定済み」と報告するから）
+3. `claude-opus-5` は両表を通り key でだけ止まる
+4. `claude-sonnet-5` も同じ
+
+変異：harness から `claude-opus-5` の設定行を消して走らせると **77 中 1 失敗、落ちたのは 3 だけ**（「expected claude-opus-5 to reach the key refusal」）。元に戻して 77/77。
+
+### 6. p8 —— 最初の Opus 5 run、八本中五本
+
+計画どおり八本を走らせ、**五本目の途中で API が 401（invalid x-api-key）を返した**（§7）。結果：
+
+| セル | 結果 | call | 出力 token | Opus $ | haiku の同セル $（本数） | 比 |
+|---|---|---:|---:|---:|---:|---:|
+| t-clear-while-filtered C2（Comprehension L2） | green | 4 | 930 | 0.049 | 0.039（11） | 1.3 |
+| t-retry-after-failure C2（Comprehension L3） | not_green | 5 | 1,836 | 0.083 | 0.045（11） | 1.9 |
+| t-due-dates C2（Modification L3） | **green**、提出 9 回・hint 1 | 78 | 158,692 | **9.821** | 0.380（2、どちらも not_green） | **25.9** |
+| t-take-back C2（Modification L4） | green | 6 | 3,493 | 0.143 | 0.084（2） | 1.7 |
+| t-note-list C2（Generation L1） | aborted（401、`harness_fault`）、提出 1 回 | 9 | 8,303 | 0.298 | 0.320（2） | — |
+| t-tally-board C2 | aborted（401、0 call、台帳記録なし） | 0 | — | — | — | — |
+| t-note-list C0・t-tally-board C0 | 未実行（pilot を止めた） | | | | | |
+
+p8 の支出は **$10.39**、台帳は **$42.55 / $45**。trace は六本とも validate する。
+
+**harness は slice_model で動く。** 思考付きの tool loop は四本とも最後まで回り、`max_tokens` で切れた run は無い。driver は `tool_use` 以外の stop_reason で run を終えるので、切れた応答は必ずそこで run を終わらせる。四本は三本が green、一本（Comprehension L3）が一回の提出上限で終わっており、どれもその形をしていない。request 設定は各 ledger entry に `adaptive`・`high`・32,000・900,000 ms として載っている。
+
+**費用は二峰である。** すぐ解ける task は haiku の 1.3〜1.9 倍で済む（価格は 5 倍だが call が少ない）。粘る task は桁が違う：t-due-dates は haiku の 26 倍。内訳は cache 読み $4.28・出力 $3.97・cache 書き $1.57。call 数は haiku と同程度（78 対 84・58）なのに：
+
+| | 文脈 token / call | 出力 token / call | 秒 / call |
+|---|---:|---:|---:|
+| Opus 5（p8） | 113,066 | 2,035 | 28.1 |
+| haiku（p5 の二本） | 32,948 / 21,322 | 315 / 241 | 2.9 / 2.4 |
+
+思考が出力を 7 倍にし、積み戻した履歴が文脈を 3〜5 倍にし、それに価格の 5 倍が掛かる。**そして Opus はこの task を解いた**（haiku は二本とも解けなかった）—— 高い run は、粘って解いた run である。
+
+### 7. key が実行中に失効した
+
+process が起動時に引き継いだ `ANTHROPIC_API_KEY`（108 字）が、五本目の 10 call 目で 401 を返し始めた。User スコープの環境変数にある key（106 字）は有効のまま。セッション冒頭では両方とも 200 を返していたので、**更新に伴って旧 key が無効化されたと読むのが自然である**（ユーザー側の操作で、こちらからは確かめていない）。
+
+- 五本目は 9 call・$0.298 を記録したうえで aborted（`stop_reason: harness_fault`）。六本目は 1 call 目で aborted、0 call なので台帳記録は無い。
+- **残り三本は同じ 401 になるだけなので pilot を止めた。** 七本目の harness は scaffold 中で、API には届いていない。key が無効なので、止めた時点で支出は起こり得なかった。
+- harness は API の失敗を abort にし、台帳と trace を書いて終わった —— §166 の穴（落ちた run の支出が消える）は今回も開かなかった。
+- 二本の faulted trace（note-list C2・tally-board C2）は記録として残す。pilot は既存の trace を skip するので、**再実行の前に脇へ移す**。
+
+### 8. 見積りが外挿から実測に変わった —— そして (b) は月 $200 には入らない
+
+§12 Stage 4 (b) は 8 セル × n_para 2 × s_base 5 = 80 run／FW、5 FW で 400 run。react の実測で埋まったセルの合計は 1 seed あたり $10.10（Comprehension 二つ、Modification 二つ）。Generation L1 の四セルは未測定で、haiku での同セルは約 $0.3 ずつ。Opus での比が易しい側（1.3〜1.9 倍）なら四セルで約 $1.6、粘る側（26 倍）なら約 $30。
+
+- **(b) の見積り：1 FW あたり $120〜420、panel で $600〜2,100。** 最初の外挿（haiku の平均 × 5 倍 ≈ $460）は、構造の上で楽観だった。費用は call 数だけでなく、思考と文脈の伸びで決まる。
+- ただし t-due-dates の $9.82 は一本の標本で、他の seed・他の FW でどうなるかは分からない。
+
+**副次の所見（一本ゆえ示唆にとどまる）：** 1 call 28.1 秒なら、60 分の wall-clock が買う call は約 128 である。haiku の p5 では、p90 latency で 1,095 call を買い、600 は「上げ方向で動かさない」だった。**Opus では下げ方向に反転しうる**。§6.4 の run_limit 行の (iv) が読むのはまさにこの量で、穴 #21 が抽象論でない実例である。
+
+### 9. 未決（ユーザーへ）
+
+- **cap**：残り $2.45。次の一歩には引き上げが要る。
+- **方向**：(i) Opus/high のまま (b) を数か月かけて、(ii) 費用の梃子（effort を下げる、harness 側で古い思考・tool 結果を文脈から外す、slice_model を sonnet-5 にする）を先に測る、(iii) Stage 4 を haiku の stand-in に戻し、穴 #21 の処分を書いて進む。どの梃子も、測っている対象の設定か凍結値を動かす。
+- **key**：新しい key を子プロセスに明示して渡すか、VS Code を再起動して環境を読み直すか。
+
+### 10. 検証
+
+- `test-harness` **77 検査 0 失敗**（新規 4）。変異（opus-5 の設定行を削る）は当の一件だけで落ち、戻して 77/77。
+- `check-freeze`・`check-sweeps`・`check-tasks`・`test-freeze`・`test-measure-pilot`・`test-measure-run-limit`・`test-measure-knobs`・`test-measure-aux-views`・`test-measure-r-observations`・`test-measure-saturation` exit 0。
+- p8 の dry run で 8 計画・model `claude-opus-5`、`--model claude-haiku-4-5` を付けると exit 2 で拒否。
+- 穴の台帳は 1〜22 の順で並ぶことを数えた。
+- **0.8 本体・凍結 schema・既存 trace は無編集。API 実行あり：p8 で $10.39、台帳 $42.55/$45。**
+
+### 11. この節が残す一文
+
+> **「既定に任せる」は中立ではなかった。誰が既定を持っているかを問わなかっただけである。そしてモデルを集合の中に戻したら、費用は外挿の形をしていなかった。**
+
+---

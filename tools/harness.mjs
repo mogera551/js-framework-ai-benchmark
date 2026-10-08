@@ -175,6 +175,29 @@ const PRICES = {
   'claude-fable-5': { in: 10, out: 50 },
 };
 
+// What a request asks of the model, per model — thinking, effort, the output
+// ceiling and the bound on one call. A model this table does not configure is
+// refused, as one the price table cannot account is: until audit §215 the
+// driver sent no thinking and no effort and let each model run its server-side
+// default, which was harmless on claude-haiku-4-5 (no thinking unless asked)
+// and is not on claude-opus-5, whose default is adaptive thinking at effort
+// high. A default the server holds is not in this file's digest, so a run
+// leaning on it cannot say what it ran under; the two models of the frozen
+// model set are therefore pinned here to that same default, written out.
+// The output ceiling rises with thinking, because thinking tokens are spent
+// out of max_tokens and a file write cut off mid-call ends the run (the loop
+// below stops on any stop_reason but tool_use); the call bound rises with the
+// output, since 120 s was sized on haiku's worst observed 7.03 s per call. A
+// per-call timeout is also what lets a non-streaming request ask for 32,000
+// tokens: the SDK refuses one it expects past ten minutes only when no
+// timeout is given. claude-fable-5 is priced and deliberately not configured:
+// it is in no version's model set, and it is the case test-harness refuses.
+const REQUESTS = {
+  'claude-haiku-4-5': { max_tokens: 8192, thinking: { type: 'disabled' }, effort: null, call_timeout_ms: 120000 },
+  'claude-sonnet-5': { max_tokens: 32000, thinking: { type: 'adaptive' }, effort: 'high', call_timeout_ms: 900000 },
+  'claude-opus-5': { max_tokens: 32000, thinking: { type: 'adaptive' }, effort: 'high', call_timeout_ms: 900000 },
+};
+
 function spendValve(driver, model) {
   if (driver.startsWith('stub-')) return null;
   const ledgerPath = process.env.AOI_LEDGER_PATH || join(ROOT, 'tools', 'run-ledger.json');
@@ -189,15 +212,22 @@ function spendValve(driver, model) {
     console.error(`REFUSED: the ledger records $${spent} spent against a cap of $${cap}.`);
     process.exit(3);
   }
+  if (!PRICES[model]) {
+    console.error(`REFUSED: no price table for model "${model}" — a run whose cost cannot be accounted cannot be charged against the cap.`);
+    process.exit(3);
+  }
+  if (!REQUESTS[model]) {
+    console.error(`REFUSED: no request configuration for model "${model}" — a run whose thinking and effort are left to the server's defaults cannot say what it ran under.`);
+    process.exit(3);
+  }
   // THE KEY IS EXPLICIT OR THE RUN DOES NOT START. The SDK would fall back to
   // a login profile when the env var is unset, and a run that spends from a
   // wallet nobody named is the thing this valve exists to make impossible.
+  // It is checked LAST so that a run refused for want of a key has passed
+  // both tables: test-harness shows each model of the frozen set configured
+  // that way, without a key and without a call.
   if (!process.env.ANTHROPIC_API_KEY) {
     console.error('REFUSED: ANTHROPIC_API_KEY is not set. The driver takes the explicit key only and never falls back to a login profile or any other ambient credential.');
-    process.exit(3);
-  }
-  if (!PRICES[model]) {
-    console.error(`REFUSED: no price table for model "${model}" — a run whose cost cannot be accounted cannot be charged against the cap.`);
     process.exit(3);
   }
   return { ledgerPath, ledger, cap, spent };
@@ -345,11 +375,14 @@ const DRIVERS = {
     }
   },
   // The model driver — phase 2. The valve has already checked the cap, the
-  // ledger, the explicit key and the price table before this runs. Each API
-  // call is charged through view.charge, and the driver aborts the run the
-  // moment the ledger would cross the cap — before the next call, not after
-  // the overrun. Thinking configuration is omitted: each model runs its own
-  // default, which is the least opinionated thing a harness can send.
+  // ledger, the price table, the request table and the explicit key before
+  // this runs. Each API call is charged through view.charge, and the driver
+  // aborts the run the moment the ledger would cross the cap — before the next
+  // call, not after the overrun. Thinking and effort come from REQUESTS and are
+  // always sent: omitting them was meant as the least opinionated request, and
+  // it left the run's configuration with the server (audit §215). The
+  // assistant turn goes back into the history whole, thinking blocks included,
+  // which a tool loop under thinking requires; the history is only appended to.
   anthropic: async function* (view) {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 2 });
@@ -394,8 +427,13 @@ const DRIVERS = {
         // typings declare `create(params, options?: RequestOptions)` and put
         // `timeout` (milliseconds) in the options, so a timeout written into
         // the body would be sent to the API instead of bounding the wait.
+        const req = view.request;
         resp = await client.messages.create(
-          { model: view.model, max_tokens: 8192, cache_control: { type: 'ephemeral' }, system, messages, tools },
+          {
+            model: view.model, max_tokens: req.max_tokens, thinking: req.thinking,
+            ...(req.effort ? { output_config: { effort: req.effort } } : {}),
+            cache_control: { type: 'ephemeral' }, system, messages, tools,
+          },
           { timeout: view.rule.call_timeout_ms },
         );
       } catch (e) {
@@ -499,8 +537,9 @@ async function main() {
   const positional = args.filter((a, i) => !a.startsWith('--') && (i === 0 || !args[i - 1].startsWith('--')));
   const [taskId, framework] = positional;
   const driverName = flag('--driver', 'stub-green');
-  // The smoke model, decided with the cap: claude-haiku-4-5. The pilot's model
-  // is a separate decision the smoke's measured cost will inform.
+  // The smoke model, decided with the cap: claude-haiku-4-5, and the default
+  // the stub drivers still run under. Paid Stage 4 runs are at the panel's
+  // slice_model from audit §215 on, which the pilot plan passes explicitly.
   const model = flag('--model', 'claude-haiku-4-5');
   if (!taskId || !framework) {
     console.error('usage: node tools/harness.mjs <task-id> <framework> [--driver stub-green|stub-stall|stub-idle] [--condition pull|c1] ...');
@@ -517,7 +556,7 @@ async function main() {
     token_limit: Number(flag('--token-limit', RULE.token_limit)),
     n_stall: Number(flag('--n-stall', RULE.n_stall)),
     n_idle: Number(flag('--n-idle', RULE.n_idle)),
-    call_timeout_ms: Number(flag('--call-timeout-ms', RULE.call_timeout_ms)),
+    call_timeout_ms: Number(flag('--call-timeout-ms', REQUESTS[model]?.call_timeout_ms ?? RULE.call_timeout_ms)),
   };
   // §3's condition grid, by its own names. C0 is "τ = 0 with ρ = none" — bare
   // correctness with no documents (§5.2-P's premise). C1 opens the push
@@ -783,6 +822,7 @@ async function main() {
     bundle,
     rule,
     model,
+    request: REQUESTS[model] ?? null,
     comprehension: isComprehension,
     answerKey,
     // The task's own fixed vocabulary (§4.5-e), handed to the driver so the
@@ -1065,6 +1105,13 @@ async function main() {
     valve.ledger.runs = [...(valve.ledger.runs ?? []), {
       at: new Date().toISOString(),
       task: taskId, framework, model, driver: driverName,
+      // What the request asked for (audit §215). The trace's model stamp is
+      // closed at name and version by the frozen schema, so the per-run record
+      // of the configuration is here, beside the harness digest that covers it.
+      request: {
+        thinking: REQUESTS[model].thinking.type, effort: REQUESTS[model].effort,
+        max_tokens: REQUESTS[model].max_tokens, call_timeout_ms: rule.call_timeout_ms,
+      },
       calls: spendState.calls,
       input_tokens: spendState.input, output_tokens: spendState.output,
       cache_read_input_tokens: spendState.cache_read, cache_creation_input_tokens: spendState.cache_creation,

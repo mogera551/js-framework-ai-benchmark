@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 45,
-  "spent_usd": 32.154934,
+  "spent_usd": 42.549407,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -4514,6 +4514,121 @@
       "api_ms": 14722,
       "harness_ms": 17260,
       "trace": "traces/runs/pilot-p7/t-two-field-form.react.c2.s2.json"
+    },
+    {
+      "at": "2026-10-08T20:58:29.352Z",
+      "task": "t-clear-while-filtered",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 8,
+      "output_tokens": 930,
+      "cache_read_input_tokens": 7588,
+      "cache_creation_input_tokens": 3578,
+      "cost_usd": 0.049446,
+      "status": "green",
+      "api_ms": 18420,
+      "harness_ms": 14481,
+      "trace": "traces/runs/pilot-p8/t-clear-while-filtered.react.c2.s1.json"
+    },
+    {
+      "at": "2026-10-08T20:59:14.473Z",
+      "task": "t-retry-after-failure",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 10,
+      "output_tokens": 1836,
+      "cache_read_input_tokens": 12804,
+      "cache_creation_input_tokens": 4928,
+      "cost_usd": 0.083152,
+      "status": "not_green",
+      "api_ms": 27904,
+      "harness_ms": 15201,
+      "trace": "traces/runs/pilot-p8/t-retry-after-failure.react.c2.s1.json"
+    },
+    {
+      "at": "2026-10-08T21:37:18.216Z",
+      "task": "t-due-dates",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 78,
+      "input_tokens": 156,
+      "output_tokens": 158692,
+      "cache_read_input_tokens": 8567984,
+      "cache_creation_input_tokens": 250972,
+      "cost_usd": 9.820647,
+      "status": "green",
+      "api_ms": 2190350,
+      "harness_ms": 68912,
+      "trace": "traces/runs/pilot-p8/t-due-dates.react.c2.s1.json"
+    },
+    {
+      "at": "2026-10-08T21:38:46.179Z",
+      "task": "t-take-back",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 6,
+      "input_tokens": 12,
+      "output_tokens": 3493,
+      "cache_read_input_tokens": 21173,
+      "cache_creation_input_tokens": 7256,
+      "cost_usd": 0.143321,
+      "status": "green",
+      "api_ms": 53860,
+      "harness_ms": 31405,
+      "trace": "traces/runs/pilot-p8/t-take-back.react.c2.s1.json"
+    },
+    {
+      "at": "2026-10-08T21:41:02.337Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 9,
+      "input_tokens": 18,
+      "output_tokens": 8303,
+      "cache_read_input_tokens": 40959,
+      "cache_creation_input_tokens": 11162,
+      "cost_usd": 0.297907,
+      "status": "aborted",
+      "api_ms": 116201,
+      "harness_ms": 17133,
+      "trace": "traces/runs/pilot-p8/t-note-list.react.c2.s1.json"
     }
   ]
 }

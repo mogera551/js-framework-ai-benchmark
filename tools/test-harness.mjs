@@ -482,6 +482,29 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check(r4.status === 3 && /no price table/.test(r4.stderr),
     'a model the price table cannot account is refused',
     `expected the price-table refusal, got status ${r4.status}\n${r4.stderr}`);
+  // PRICED IS NOT CONFIGURED (audit §215). claude-fable-5 carries a price and
+  // no request configuration on purpose, so this refusal is the request
+  // table's own and not the price table's.
+  const r5 = paid({ ...process.env, AOI_LEDGER_PATH: fresh, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: 'k' }, ['--model', 'claude-fable-5']);
+  check(r5.status === 3 && /no request configuration/.test(r5.stderr),
+    'a priced model with no request configuration is refused rather than left to the server\'s defaults',
+    `expected the request-table refusal, got status ${r5.status}\n${r5.stderr}`);
+  // EVERY MODEL OF THE FROZEN SET PASSES BOTH TABLES. The key is checked last,
+  // so a run refused for want of a key has passed the price and request
+  // tables — shown here without a key and without a call. The set is read
+  // from the panel rather than written here, and an empty set is a failure:
+  // a loop over nothing would report the set configured.
+  const panel = JSON.parse(readFileSync(join(HERE, '..', 'catalog', 'panel.proposed.json'), 'utf8'));
+  const chosen = panel.models?.chosen ?? [];
+  check(chosen.length > 0 && chosen.includes(panel.models?.slice_model),
+    `the panel names a model set (${chosen.join(', ')}) with slice_model ${panel.models?.slice_model} among it`,
+    `the panel's model set is empty or does not contain slice_model: ${JSON.stringify(panel.models)}`);
+  for (const m of chosen) {
+    const r6 = paid({ ...process.env, AOI_LEDGER_PATH: fresh, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: '' }, ['--model', m]);
+    check(r6.status === 3 && /ANTHROPIC_API_KEY is not set/.test(r6.stderr),
+      `${m}, of the frozen model set, passes the price and request tables and stops only at the key`,
+      `expected ${m} to reach the key refusal, got status ${r6.status}\n${r6.stderr}`);
+  }
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }

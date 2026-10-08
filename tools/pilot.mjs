@@ -260,6 +260,49 @@ const PLANS = {
     }
     return runs;
   },
+  // P8 — THE FIRST RUNS AT slice_model (audit §215). Every paid run before
+  // this one ran claude-haiku-4-5, which is not in the frozen model set, and
+  // the user decided that Stage 4 runs at slice_model from here on — part (a)
+  // as well as part (b). Nothing had run at it, so this plan is a smoke and not
+  // a pilot arm: §12's eight slice cells (the six C2 tasks and the two C0
+  // ones) at the pilot framework, one seed, at the registered values. What it
+  // is for is two things only: that the harness runs at slice_model under the
+  // request configuration REQUESTS pins, and what a run there actually costs,
+  // which turns the extrapolated quote for part (b) into a measured one.
+  //
+  // The model is the panel's and not a flag: a smoke of slice_model run at a
+  // model someone typed would be a smoke of something else, so a --model that
+  // differs is refused. The kill guard is raised above p5's because a call
+  // may now take up to fifteen minutes, and the wall-clock is checked between
+  // calls, so a run can pass its sixty agent minutes by one call before it
+  // stops; a run the OS kills writes no ledger entry (§183).
+  p8: () => {
+    const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+    const slice = panel.models?.slice_model;
+    if (!slice) { console.error('the panel names no slice_model — p8 runs at it and has nothing to run at'); process.exit(2); }
+    if (args.includes('--model') && model !== slice) {
+      console.error(`p8 runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
+      process.exit(2);
+    }
+    const seeds = Number(flag('--seeds', '1'));
+    const runs = [];
+    for (const [tasks, cond] of [[SLICE_C2, 'c2'], [SLICE_C0, 'c0']]) {
+      for (const task of tasks) {
+        for (let seed = 1; seed <= seeds; seed += 1) {
+          runs.push({
+            task, framework: 'react', condition: cond, trial: seed, model: slice,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p8', `${task}.react.${cond}.s${seed}.json`),
+            timeoutMs: 120 * 60000,
+            argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+              '--condition', cond, '--trial', String(seed), '--seed', String(seed),
+              '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+              '--wall-clock-min', '60', '--token-limit', '2000000'],
+          });
+        }
+      }
+    }
+    return runs;
+  },
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -304,7 +347,10 @@ if (!PLANS[planName]) {
 }
 const runs = PLANS[planName]();
 
-console.log(`pilot ${planName}: ${runs.length} run(s), model ${model}${dry ? ' (dry — nothing executes)' : ''}`);
+// A plan that fixes its own model says so on every run; the banner reports
+// that model and not the flag's default, which the plan never used.
+const planModels = [...new Set(runs.map((r) => r.model ?? model))];
+console.log(`pilot ${planName}: ${runs.length} run(s), model ${planModels.join(', ')}${dry ? ' (dry — nothing executes)' : ''}`);
 if (dry) {
   for (const r of runs) console.log(`  ${r.task} ${r.framework} ${r.condition} trial ${r.trial}${existsSync(r.out) ? '  [already done — would skip]' : ''}`);
   process.exit(0);

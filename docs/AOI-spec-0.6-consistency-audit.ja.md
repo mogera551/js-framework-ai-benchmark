@@ -51257,3 +51257,84 @@ harness は開始時に読んだ ledger に entry を足して、終了時に**�
 > **安くする梃子は、測っている対象を動かす梃子でもあった。一本ずつの組は、その動きの向きしか見せない。**
 
 ---
+
+## §217 catalog acceptance を初めて走らせた —— 通過、ただし三つの器械が「走らせられる」状態になかった
+
+### 1. 決定
+
+ユーザー決定（推奨どおり三件）：**D2 は high のまま**、**Stage 4 (a) を slice_model でやり直す順序は catalog acceptance（費用ゼロ）→ ladder 較正の腕 → θ_sat の登録割当**、**cap は $160**（`_the_cap_is_a_decision` に追記）。
+
+### 2. catalog acceptance とは何か、なぜ一度も走っていなかったか
+
+§5.2-I：「catalog acceptance runs at Stage 4 entry, once the Stage 3 harness exists (§12). It is two automated checks, not one.」
+
+- **example validity**：違反例がそれぞれ主張する失敗を起こし、参照実装が同じ behavior test を通ること。
+- **classification validity**：記録された FW × norm の surfaced / silent が、route table の二つの適合試験を sens_min で走らせて再現すること。
+- 「The acceptance record — both checks, per norm and per FW — is published with the traces (§2.4).」
+
+0.7 の Stage 4 記録（`corpus/stage-4-0.7.json`）は、これを「not executed」としている。走らせようとして分かったのは、**走らせる器械が揃っていなかった**ことである。
+
+### 3. 三つの器械の状態
+
+**(a) example validity —— あった。** `catalog/examples` の `npm test` がそれである。behavior test は例を一つずつ確かめる作りで、違反が失敗を起こすこと、参照が起こさないことを例ごとに表明する。
+
+**(b) 静的経路 —— 器械が無かった。** Stage 2 は lint と型検査を手で走らせ、件数を `catalog/classification.json` に書いた。`tools/measure-static.mjs` と、その純粋部分 `tools/lib/static-route.mjs` を新設した。
+
+- 経路は FW ごとに Stage 2 の記録どおり：react は hooks-only の lint（記録の発火規則が react-hooks だけで、§123 が TypeScript 規則を入れていないと書く）と tsc、vue は `flat/essential` と vue-tsc、svelte は `flat/recommended` と svelte-check（warning も数える）、solid は eslint-plugin-solid と tsc、angular は angular-eslint の recommended と tsc。
+- 判定は標本（先頭 N_ex、byte-wise の公表順）の上で取り、lint と型検査は一つの経路の二つの半分として和集合で読む。
+- **拒むもの二つ**：見ていたことを示せない checker の沈黙（標本の全ファイルが lint の結果に現れること、型検査の program に載ること、svelte-check が標本数以上のファイルを終えたこと、angular の lint がカナリアを聞いたこと）と、parse できなかったファイルを flag と数えること。
+
+**(c) 実行時経路 —— 器械はあったが、どの組も通過させられなかった。** `tools/measure-runtime.mjs` は駆動した全例で数え、その数が N_ex に等しいことを通過の条件にしていた。**8 月 27 日（`a3d8a8c`）に各組へ余剰の例が二つずつ書き足されてから、どの組も 16 例を持ち、16 = 14 は成り立たない。** 標本の 14 件すべてが診断を出しても、その組は silent と読まれ続けていた。`tools/check-examples.mjs` は同じ誤り（「exactly N_ex は標本の性質であって、組が持てる数の性質ではない」）を既に直していた。実行時経路の器械だけが取り残されていた。判定を `runtimeVerdict()` として lib に移し、標本の上で取るようにした。余剰は脇に数え、例ごとの読みを JSON に出す。
+
+### 4. 道具立ての二つの漂流
+
+**angular の lint は共有の作業場では走らない。** angular-eslint 20 は eslint 8・9 を支え、共有の作業場は eslint 10 で、template processor が eslint-scope の中で落ちる（`__addVariables` of null）。§126.8 が既にこれを記録し、`catalog/examples/_nglint`（eslint 9.39.5）を置いていた。器械はそこから走らせる。
+
+**vue の lint は凍結した作業場ではもう走らない。** eslint-plugin-vue 10 は vue-eslint-parser を **peer** dependency に取る。
+
+- lockfile には `7b82635`（vue の半分を作った commit）で 10.4.1 が入り、vue の分類を終えた `e80d368` にもあった。
+- **`116ea30`（Angular の道具立てを入れた commit）で lockfile から消えた。** 以後、lockfile は Stage 2 の締め（`72f7a1b`）から一度も変わっておらず、版はすべて一致する —— ただ peer が一つ欠けたまま凍結されていた。
+- 今回の読みは、**10.4.1 を npm pack で取り、`e80d368` の lockfile の integrity（sha512）と照合した上で**、scratchpad に置いて NODE_PATH の先頭に足した。依存（debug 4.4.3・eslint-scope 9.1.2・eslint-visitor-keys 5.0.1・espree 11.2.0・esquery 1.7.0）は当時も共有の木から解決されており、今も同じ版がある。入れ子の semver 7.8.5 も同じ照合をした。
+- 器械は `--vue-parser <dir>` を取り、無ければ理由を書いて vue の lint を拒む。**凍結した作業場をどう直すかはユーザーの判断に出す**（§9 を見よ）。
+
+### 5. 器械が自分を疑った三度
+
+- **svelte**：最初の掃引は svelte-check が flag した 60 ファイルのどれも例に帰属させず、「型検査の件数が 11 → 0 に動いた」と報告した。svelte-check は引用符の中でパスの区切りをエスケープして書くので、Windows ではバックスラッシュが二重になる。正規化が一重しか想定していなかった。**件数が動いたと読む前に、器械の読み違いを疑った**のが正しかった。
+- **runtime**：修正前の acceptance は「3 組で件数が動いた」と出し、そのうち vue の一組は 16 例中 14 例が診断を出していた。標本 14/14 なら再分類（silent → surfaced）になる。標本の上で取り直すと 12/14 ＋ 余剰 2/2 で、**記録どおり**だった。
+- **sed の変異**：パス正規化の修正に対する変異を sed で入れたつもりが、パターンが当たらず、無変異のまま緑を返していた。完全一致で一度だけ置換し、当たらなければ拒む小さなスクリプトに替えてやり直した（変異で二件が落ち、戻して緑）。
+
+### 6. 結果 —— `corpus/catalog-acceptance-0.8.json`
+
+`node tools/catalog-acceptance.mjs --vue-parser <dir>` が三つの器械を走らせ、記録を書く。
+
+| | 結果 |
+|---|---|
+| example validity | **合格** —— vitest 四回の実行で 1,272・427・426・14 件、すべて通過 |
+| classification validity | **60 / 60 組が再現**、再分類 0 件 |
+| 件数 | 静的経路・実行時経路とも、**Stage 2 の記録と一件も違わない** |
+| 実行時のカナリア | 三経路すべて聞こえた |
+| held-out の norm | n-old-version-code-changes-meaning は vue・svelte・solid・angular で N_ex に届かないまま —— 据え置き |
+
+§7.5 の catalog reproduction failures 行に載る数は **各 FW とも 0** である。分類は silent のまま 60 組。§5.2-I の再分類の枝はどちらの向きにも発火せず、trap の選択を再実行する理由は無い。
+
+**§12 の順序について。** §12 は catalog acceptance を「at entry and before any scored run」に置く。p1〜p9 の pilot は全部これより前に走っている（0.7 の記録が既にその逸脱を書いている）。今回の結果は再分類ゼロなので、それらの run が読んだ catalog は acceptance を経たものと同じである。逸脱は事後に無害と確かめられたのであって、順序が守られたのではない。
+
+### 7. 検証
+
+- `test-measure-static` **28 検査 0 失敗**（純粋部分 26、掃引レベル二件：react の記録の判定を一つ反転させたコピーを読ませると exit 1 でその組を名指し、無変異なら 12/12 再現）。
+- 変異：パス正規化の修正を外すと二件が落ちる。
+- 余剰の扱い：「標本 14/14・余剰沈黙なら通過」「16 例中 14 が話し、二つが余剰なら標本 12/14 で不通過」を含む四件が、旧規則（全例数 = N_ex）では通らない形で入っている。
+- `check-freeze`・`check-sweeps`・`check-tasks`・`check-examples` exit 0。self-test：`test-freeze` 28・`test-examples` 10・`test-catalog` 15・`test-harness` 80・`test-tasks` 98・`test-measure-pilot` 36・`test-measure-run-limit` 30・`test-measure-knobs` 26・`test-measure-aux-views` 24・`test-measure-r-observations` 30・`test-measure-saturation` 19 —— いずれも 0 失敗。
+- **API 実行なし。台帳 $47.61/$160。**
+
+### 8. この節が残す一文
+
+> **「凍結した」は「走らせられる」を含まなかった。走らせてみるまで、凍結物の一つは peer を欠き、一つの器械は余剰の到来に気付いていなかった。**
+
+### 9. 未決（ユーザーへ）
+
+**vue の lint を凍結した作業場で再び走らせられるようにするか、どうやって。**
+
+- (i) `catalog/examples` の package.json と lockfile に vue-eslint-parser 10.4.1 を戻す —— Stage 2 の状態に復元する。ただし Angular を入れたときに消えた理由（peer の衝突を避けた install だった可能性）を確かめずに戻すと、他の木が動くかもしれない。
+- (ii) `_nglint` と同じく、vue の lint 専用の作業場（`_vuelint`）を置き、10.4.1 を固定する —— 共有の木に触らない。前例があり、器械はそれを指せばよい。
+- (iii) 今のまま —— acceptance を走らせるたびに、integrity を照合した parser を外から渡す。

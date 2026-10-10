@@ -1,8 +1,8 @@
 {
   "_what": "The spend ledger of tools/harness.mjs. A paid driver may not start unless a cap is set here (cap_usd) or in AOI_SPEND_CAP_USD, is refused once spent_usd reaches the cap, and is refused mid-run when the run in progress would cross it. The harness appends one entry per paid run — stub runs cost nothing and are not recorded.",
-  "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside.",
+  "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside. Raised to 160 by the user on 2026-10-10 (audit §217), for Stage 4 (a) at slice_model: the ladder-calibration arm and the L1 saturation check at the registered allocation.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
-  "cap_usd": 80,
+  "cap_usd": 160,
   "spent_usd": 47.61433,
   "runs": [
     {

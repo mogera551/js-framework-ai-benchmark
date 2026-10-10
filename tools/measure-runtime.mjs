@@ -31,6 +31,7 @@ import { readFileSync, readdirSync, existsSync, rmSync, writeFileSync } from 'no
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { runtimeVerdict } from './lib/static-route.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -136,21 +137,23 @@ for (const e of entries) {
   for (const d of e.diagnostics) p.diagnostics.add(d.slice(0, 120));
 }
 
+// THE VERDICT IS TAKEN OVER THE SAMPLE (audit §217). This loop judged every
+// example driven and required that count to equal N_EX, so from a3d8a8c, when
+// each pair gained its two surplus examples, no pair could pass whatever it
+// said — the error tools/check-examples.mjs had already been corrected for.
+// The counts below are the sample's, which is what the classification record
+// counted when sample and pair were the same fourteen; the surplus is reported
+// beside them, and the per-example readings go into the JSON.
 const rows = [];
 let passing = 0;
 for (const [, p] of [...pairs].sort()) {
-  const vSpoke = [...p.v.values()].filter(Boolean).length;
-  const rSpoke = [...p.r.values()].filter(Boolean).length;
-  const passes = p.v.size === N_EX && vSpoke === N_EX && rSpoke === 0;
-  if (passes) passing++;
+  const v = runtimeVerdict({ v: p.v, r: p.r, nEx: N_EX });
+  if (v.passes) passing++;
   rows.push({
     norm: p.norm,
     framework: p.framework,
-    violations_driven: p.v.size,
-    violations_with_a_diagnostic: vSpoke,
-    references_driven: p.r.size,
-    references_with_a_diagnostic: rSpoke,
-    passes,
+    ...v,
+    per_example: Object.fromEntries([...p.v.keys()].sort().map((id) => [id, { violation: p.v.get(id) === true, reference: p.r.get(id) === true }])),
     diagnostics_seen: [...p.diagnostics],
   });
 }

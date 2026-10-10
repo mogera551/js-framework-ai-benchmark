@@ -640,6 +640,8 @@ async function main() {
   const workRoot = flag('--work', tmpdir());
   mkdirSync(workRoot, { recursive: true });
   const work = mkdtempSync(join(workRoot, `aoi-run-${framework}-`));
+  // --keep-submissions implies --keep: a copy nobody can read is no copy.
+  const keepSubmissions = args.includes('--keep-submissions');
   const proj = join(work, spec.project_dir || 'app');
   let step = sh(spec.scaffold, work);
   if (step.status !== 0 || !existsSync(proj)) fail(`scaffold failed: ${step.tail.split(LF)[0]}`);
@@ -1004,6 +1006,19 @@ async function main() {
         break;
       }
       events.push({ type: 'artifact.snapshot', submission_index: submissions, tree_hash, files, ...(answer ? { answer } : {}) });
+      // --keep-submissions (audit §220): a diagnostic copy of the tree each
+      // submission graded, outside the trace and off unless asked for. The
+      // trace carries a file list and a hash and §2.4 leaves the tree itself
+      // to a residue; --keep keeps only the LAST tree, which the subject may
+      // have edited after its last submission — so a first submission that
+      // failed could not be looked at, which is what this exists for.
+      if (keepSubmissions) {
+        const dest = join(work, 'submissions', String(submissions));
+        for (const f of files) {
+          mkdirSync(dirname(join(dest, f)), { recursive: true });
+          writeFileSync(join(dest, f), readFileSync(join(proj, f)));
+        }
+      }
       const buildOk = runBuild();
       events.push({ type: 'exec.build', ok: buildOk, diagnostics: [] });
       // The acceptance set of a Comprehension task is its three assertions run
@@ -1162,7 +1177,7 @@ async function main() {
     process.exit(1);
   }
 
-  if (!args.includes('--keep')) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
+  if (!args.includes('--keep') && !keepSubmissions) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
   console.log(`harness@${HARNESS}  ${taskId}/${framework}  driver ${driverName}  condition tau=${tau} pull=${trace.run.condition.pull}`);
   console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceilingKind ? `, ended: run_limit on ${ceilingKind}` : ceiling ? `, ended: ${ceiling}` : ''}`);
   console.log(`  run.end ${status}; gates boot=${trace.events.at(-1).gates.boot} core=${trace.events.at(-1).gates.core}; ${events.length} event(s); trace validates`);

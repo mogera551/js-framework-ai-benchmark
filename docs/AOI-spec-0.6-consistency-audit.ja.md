@@ -51486,3 +51486,87 @@ p11（§218 で計画）は、L1 Generation の 2 task × C1 at τ_max（32k）�
 > **二つ目の弁は、一つ目より先に効いた。そして評決は数え終わる前に決まり、その評決が何について言っているのか——知識か、task の言い落としか——はまだ分からない。**
 
 ---
+
+## §220 一回目が落ちる原因は、プロンプトが言わない export の形だった —— 147 件すべてがそうで、vue と svelte にはその当て推量が無い
+
+### 1. 再開の前に確かめた
+
+ユーザーが Console の上限を $200 に上げ、API が戻った。p11 の残り 44 本（約 $45）を走らせる前に、§219 が仮説のまま残した「C1 の一回目の系統的失敗」を確かめた。評決がもう決まっている以上、残りの run が何を測るのかを知らずに払う理由が無い。
+
+### 2. 一度目の診断 —— `--keep` では一回目の木が見えなかった
+
+`--n-sub 1 --keep` で C1 の v1・v2 と C2 の v1 を一本ずつ走らせた（seed 101、`traces/runs/diag-export/`、$1.80）。
+
+- 三本とも一回目は 0/4。**C2 でも落ちた。**
+- 残った木の `NoteList.tsx` は、三本とも `export function NoteList()`（名前付き）と `export default NoteList` を両方持ち、core を手で走らせると 4/4 通った。
+- しかし trace を順に読むと、**三本とも提出が落ちた後で `NoteList.tsx` を書き直していた。** run 終了時のチェックポイントが通っているのはその木で、残った木は一回目のものではなかった。`--keep` が残すのは最後の木だけである。
+
+### 3. harness に `--keep-submissions` を足した
+
+提出のたびに、採点した木の写しを作業ディレクトリの `submissions/<n>/` に置く。既定ではオフで、trace には何も足さない（§2.4 が木そのものを residue としているのは変えない）。指定すると `--keep` を含む。
+
+`tools/test-harness.mjs` に二件（80 → 82）：stub-cap で提出を二回させると、一回目の写しには二回目の前に書いたファイルが無く、二回目の写しにはある。指定しなければ作業ディレクトリは従来どおり消える。
+
+### 4. 二度目の診断 —— 原因が確定した
+
+`--n-sub 1 --keep-submissions` で C1 v1 と C2 v1 を一本ずつ（seed 102、$0.95）。
+
+- **一回目の `NoteList.tsx` は、二本とも `export default NoteList` だけで、名前付き export が無い。**
+- core の mount は `import { NoteList } from '../src/NoteList'` である。一回目の木で core を走らせると、4 項目すべてが React の同じエラーで落ちる：「Element type is invalid: expected a string … but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.」
+- §2.2 の規則で、レポートが読めない提出は登録 assertion を全失敗で埋める。今回はレポートは読めて、4 件とも失敗だった。どちらにしても「全か無か」の形になる。
+
+**§219 の仮説の半分は正しく、半分は誤りだった。** default export が原因である点は正しい。**「C1 だけで起きる」は誤り**で、C2 と C0 をそれぞれ一本ずつしか見ずに書いていた。Opus のこれまでの run を条件別に数え直すと：
+
+| | run | 一回目で green | 一回目で全滅 |
+|---|---:|---:|---:|
+| t-note-list C1 | 30 | 1 | 29 |
+| t-note-list C2 | 4 | 1 | 3 |
+| t-note-list C0 | 1 | 1 | 0 |
+| t-tally-board C1 | 27 | 11 | 16 |
+| t-tally-board C2 | 3 | 2 | 1 |
+| t-tally-board C0 | 1 | 0 | 1 |
+
+C1 で多いのは、押し込まれた react の文書が `export default function` の形で書かれていることと整合する。ただし、それが C1 で率を押し上げているのかは、この本数では言えない。
+
+**p10・p5 の P1 の 10 task で「ビルドは通るのに一回目が全滅」を数えると、出ているのは被験者がモジュールを一から書く Generation task（note-list・tally-board・saved-notes）だけである。** 既存の木を渡される Modification・Migration・Repair には出ない。既存の木は、すでに名前付き export を持っているからである。
+
+### 5. task 全体で数えた —— 147 / 147
+
+全 task の `core/<fw>/mount.ts` が作業ツリー（`../src/…`）から import する束縛を数え、プロンプト（v1・v2）がその export を述べているかを照合した。
+
+- import は 245 件。そのうち名前付きが 147 件（react・solid・angular × 49 task）、default が 98 件（vue と svelte。単一ファイル部品は default である）。
+- **名前付き 147 件のうち、プロンプトが export の形を述べているものは 0 件。**
+- 種類別：Trap 117、Generation 12、Modification 6、Migration 6、Repair 6。
+
+**これは FW によって有る無しが分かれる偏りである。** react・solid・angular の被験者は、一回目に export の形を当てなければならない。vue・svelte の被験者にはその当て推量が無い。一回目の artifact を読むものはすべてこの偏りを受ける：§5.2-P の pass@1、§7.3 の飽和検査（θ_sat、S_C1、s_floor、P_L1\*）、Trap run の最初の artifact。
+
+### 6. これが何に触るか
+
+- **p11 の θ_sat の評決（§219）は、L1 の飽和について何も言っていない可能性が高い。** 測ったのは、react の被験者が export の形を一回目に当てるかどうかである。t-note-list の S_C1⁻ が 0/14 なのは、知識の欠如ではなく、この当て推量の失敗率である。
+- **残る 44 本も同じものを測る。** 推奨は、p11 をここで止めることである（§7 の未決を見よ）。
+- **これまでの pilot の pass@1 はすべて同じ汚れを持つ**（p1〜p11、haiku と opus の両方）。最終的に green かどうか（§0.3 の完了）は、提出を重ねて直せるので影響が小さい。
+- ladder 較正（§218）が読む量（提出数、初回提出までの step、提出間の停滞）にも、一回目の取り違えが一提出ぶん乗っている。n_sub と N_stall は下限割れで登録値が立つので動かない。N_idle は初回提出までの step を読むので触らない。
+
+### 7. 未決（ユーザーへ）
+
+**直し方：**
+- (i) **mount を寛容にする**——名前付きと default のどちらでも読む（`mod.NoteList ?? mod.default`）。被験者に見せるものは変えず、acceptance set が言われていない約束に依存するのをやめる。task の core 一式は凍結物（§9-4）なので、版の境界での変更になる。
+- (ii) **プロンプトに interface を書く**——「`src/NoteList.tsx` から名前付きで `NoteList` を export する」。被験者の入力が変わり、言い換えの対も作り直しになる。
+- (iii) 両方。
+
+どれを採っても、`check-tasks` に「mount が import する束縛はすべて、プロンプトが述べるか、mount が寛容に読むか」の照合を足し、負の対照を付ける。
+
+**p11：** ここで止めて直した版で θ_sat を取り直すか、このまま登録割当を走り切って「この版の task」の記録として残すか。
+
+### 8. 検証
+
+- 一回目の木での core の手動実行：4 項目すべてが「Element type is invalid … got: undefined」。
+- `test-harness` 82 検査 0 失敗。
+- 一覧は `catalog`・`tasks` を読む使い捨てのスクリプトで取った（`core/<fw>/mount.ts` の import を正規表現で抜き、`promptFor` の v1・v2 と照合）。器械にはしていない——器械にするのは §7 の決定の後である。
+- **API 実行：診断 5 本で $2.75。台帳 $135.34/$180。**
+
+### 9. この節が残す一文
+
+> **一回目に落ちていたのは、知識でも文書でもなく、誰も書かなかった一語——`export` の形——だった。そしてそれを当てなければならないのは、五つの枠組みのうち三つだけだった。**
+
+---

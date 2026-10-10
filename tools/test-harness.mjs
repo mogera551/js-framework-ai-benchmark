@@ -18,7 +18,7 @@
 // the ladder fired in order, the checkpoint kinds are §2.2's, an aborted run
 // says so, a C1 run opened nothing.
 
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -46,6 +46,26 @@ function run(taskId, framework, driver, extra = []) {
 }
 const eventsOf = (t, type) => (t?.events ?? []).filter((e) => e.type === type);
 const end = (t) => eventsOf(t, 'run.end')[0];
+
+// ---- --keep-submissions keeps the tree each submission graded (audit §220) ----------
+{
+  // stub-cap writes src/never-<i>.ts and submits, so the first submission's
+  // tree holds never-0 alone and the second holds never-1 as well: a copy of
+  // the LAST tree, which is all --keep gave, could not tell them apart.
+  const kept = mkdtempSync(join(tmpdir(), 'aoi-keep-subs-'));
+  const r = run('t-tally-board', 'react', 'stub-cap', ['--n-sub', '2', '--keep-submissions', '--work', kept]);
+  const runDir = readdirSync(kept).find((d) => d.startsWith('aoi-run-react-'));
+  const subs = runDir ? join(kept, runDir, 'submissions') : null;
+  const has = (n, f) => !!subs && existsSync(join(subs, String(n), f));
+  check(r.status === 0 && has(1, 'src/never-0.ts') && !has(1, 'src/never-1.ts') && has(2, 'src/never-1.ts'),
+    'each submission\'s tree is kept as it was graded: the first without what was written after it',
+    `status ${r.status}, run dir ${runDir}, sub1 never-0 ${has(1, 'src/never-0.ts')}, sub1 never-1 ${has(1, 'src/never-1.ts')}, sub2 never-1 ${has(2, 'src/never-1.ts')}`);
+  const plain = mkdtempSync(join(tmpdir(), 'aoi-keep-none-'));
+  const r2 = run('t-tally-board', 'react', 'stub-cap', ['--n-sub', '2', '--work', plain]);
+  check(r2.status === 0 && readdirSync(plain).length === 0, 'without the flag nothing is kept — the work tree is removed as before',
+    `status ${r2.status}, left behind: ${readdirSync(plain).join(', ')}`);
+  for (const d of [kept, plain]) { try { rmSync(d, { recursive: true, force: true }); } catch { /* leave it */ } }
+}
 
 // ---- a run that goes green, under C1 ------------------------------------------------
 {

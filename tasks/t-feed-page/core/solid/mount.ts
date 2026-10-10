@@ -5,7 +5,12 @@
 // a failure a test can arrange — so src/lib/transport.ts is the seam, and an
 // assertion says what the next answer is before it makes the page ask.
 import { render } from 'solid-js/web';
-import { Feed } from '../src/Feed';
+// The component is read in either export form (audit §221). The prompt names
+// the file and not the form of its export, so a mount that took the named form
+// alone asked the subject to guess it — a guess vue and svelte, whose
+// single-file components are default exports, never make (hole #24).
+import * as subject from '../src/Feed';
+const Feed = ((subject as any).Feed ?? (subject as any).default) as any;
 import * as transport from '../src/lib/transport';
 
 export function mount() {

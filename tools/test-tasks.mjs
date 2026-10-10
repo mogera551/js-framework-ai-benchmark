@@ -539,6 +539,32 @@ job((d) => {
   'not caught — the set reworded away from the register\n' + r.stdout + r.stderr,
 ]);
 
+// A CORE MOUNT READS THE SUBJECT'S COMPONENT IN EITHER EXPORT FORM (audit §221).
+// Two ways back to the guess hole #24 records, and the rule is held to both: the
+// strict named import restored, and the namespace read kept with its fallback to
+// the default export dropped — which the first half of the rule alone would pass.
+const MOUNT_RULE = "§4.5-c a core mount reads the subject's component in either export form";
+const saysMount = (r) => (r.stdout + r.stderr).includes(MOUNT_RULE);
+// One anchor per line: the mounts carry CRLF, and an anchor spanning the break
+// would match nothing — which replaceIn refuses rather than mutating nothing.
+job((d) => {
+  const mount = join(NOTE, 'core', 'react', 'mount.ts');
+  replaceIn(d, mount, "import * as subject from '../src/NoteList';", "import { NoteList } from '../src/NoteList';");
+  replaceIn(d, mount, 'const NoteList = ((subject as any).NoteList ?? (subject as any).default) as any;', '');
+}, [], (r) => [
+  r.status === 1 && saysMount(r),
+  'caught — a mount that imports the component by name alone again',
+  'not caught — a mount that imports the component by name alone\n' + r.stdout + r.stderr,
+]);
+
+job((d) => {
+  replaceIn(d, join(NOTE, 'core', 'solid', 'mount.ts'), ' ?? (subject as any).default', '');
+}, [], (r) => [
+  r.status === 1 && saysMount(r),
+  'caught — a namespace read that kept its form and dropped the fallback to the default export',
+  'not caught — a namespace read with no fallback to the default export\n' + r.stdout + r.stderr,
+]);
+
 // ---- tools/build-pairs.mjs's typecheck --------------------------------------
 //
 // A DIFFERENT INSTRUMENT, SO A DIFFERENT DRIVER. Everything above drives

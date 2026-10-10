@@ -5,7 +5,12 @@
 // brings it to life over the top with hydrate(), which adopts the nodes it
 // finds instead of building them again.
 import { hydrate } from 'solid-js/web';
-import { Stamp } from '../src/Stamp';
+// The component is read in either export form (audit §221). The prompt names
+// the file and not the form of its export, so a mount that took the named form
+// alone asked the subject to guess it — a guess vue and svelte, whose
+// single-file components are default exports, never make (hole #24).
+import * as subject from '../src/Stamp';
+const Stamp = ((subject as any).Stamp ?? (subject as any).default) as any;
 import ahead from './ssr-output.json';
 
 export function mount() {

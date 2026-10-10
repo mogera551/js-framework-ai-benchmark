@@ -51570,3 +51570,68 @@ C1 で多いのは、押し込まれた react の文書が `export default funct
 > **一回目に落ちていたのは、知識でも文書でもなく、誰も書かなかった一語——`export` の形——だった。そしてそれを当てなければならないのは、五つの枠組みのうち三つだけだった。**
 
 ---
+
+## §221 穴 #24 を直した —— 147 の mount が export の形を問わなくなり、門がそれを守る
+
+### 1. 決定（ユーザー、推奨どおり二件）
+
+- **mount を寛容にする。** core の mount が、作業ツリーの部品を名前付き export でも default export でも読む。被験者に見せるプロンプトは変えず、言い換えの対も作り直さない。直すのは「acceptance set が、書かれていない約束に依存していた」ことである。
+- **p11 は止め、直した task 集合で θ_sat を取り直す。** 55 本は欠陥の記録として残す（§219・§220）。
+
+task の core 一式は §9-4 の凍結物なので、これは 0.8 の task 集合を動かす変更である。以後の trace は `components.tasks` で別の集合を名乗る。θ_sat の取り直しは、**0.9 に入る task 集合**の上での Stage 4 になる。
+
+### 2. 書き換え
+
+react・solid・angular の `tasks/*/core/<fw>/mount.ts`、147 ファイル。各ファイルの一行
+
+    import { NoteList } from '../src/NoteList';
+
+を
+
+    import * as subject from '../src/NoteList';
+    const NoteList = ((subject as any).NoteList ?? (subject as any).default) as any;
+
+に置き換え、理由を四行の注記で添えた。名前付きがあればそれを読み、無ければ default を読む。
+
+書き換えは使い捨てのスクリプトで行い、条件を付けた：各ファイルに対象の行がちょうど一つあること、`subject` という名前がまだ使われていないこと。一つでも外れれば何も書かない。dry run で 147 件・問題 0 件を確かめてから適用し、事後条件として「厳格な名前付き import が一件も残っていない」を確かめた。task が渡すライブラリを namespace で読む 9 件（`import * as transport from '../src/lib/transport'`、3 task × 3 FW）は被験者の部品ではないので触っていない。vue と svelte の mount は default import で、もともと当て推量が無い。
+
+### 3. 効くことと、効く理由を確かめた
+
+| FW | 参照実装（名前付き）を stub-green で | default export だけの木・新しい mount | 同じ木・古い mount（HEAD） |
+|---|---|---|---|
+| react | green | **4/4 通過** | 4/4 失敗 |
+| solid | green | **4/4 通過** | 4/4 失敗 |
+| angular | green | **4/4 通過** | 4/4 失敗 |
+
+- default だけの木は、stub-green の残した木の部品を `export function|class NoteList` → `function|class NoteList` ＋ `export default NoteList` に書き換えて作った。react はそのほかに、§220 の診断 run（C2 v1 s102）の一回目の木そのものでも通ることを確かめた。
+- **古い mount で落ち、新しい mount で通る。** 違いは export の形だけなので、効いている理由がそこにあることが言える。
+
+### 4. 門 —— `tools/check-tasks.mjs`
+
+規則名「§4.5-c a core mount reads the subject's component in either export form」。
+
+- mount が作業ツリーから厳格な名前付き import をしていれば拒む。
+- `import * as subject` で読んでいるのに default への fallback が無ければ拒む。fallback が修正の全体なので、形だけ残して fallback を落とした読みは、前半の検査を通ったまま当て推量を戻してしまう。
+
+`tools/test-tasks.mjs` に負の対照を二つ（98 → 100）。どちらも exit code ではなく規則名が出ることを条件にした：
+
+1. react の mount を厳格な名前付き import に戻す → 捕まる
+2. solid の mount から `?? (subject as any).default` だけを落とす → 捕まる
+
+mount は CRLF なので、二行にまたがる錨は一致しない。錨は一行ずつに分けた（`replaceIn` は一致しない錨を拒むので、黙って何も変異させないことは起きない）。
+
+### 5. 穴 #24 の状態
+
+task 集合の側は直り、門が付いた。**仕様の側はまだである。** §4.5 には「acceptance set が被験者のツリーから読むものを、プロンプトが述べるか、acceptance set が寛容に読むか」の要件が無く、0.9 がそれを書く。台帳の行は「APPLIED in the task set」として残す。
+
+### 6. 検証
+
+- `check-tasks` exit 0、`test-tasks` **100 検査 0 失敗**、`test-harness` 82、`test-measure-static` 28、`test-measure-run-limit` 32、`check-freeze`・`check-sweeps` exit 0。
+- 上の表の 9 回の core 実行。
+- **API 実行なし**（stub-green は支出しない）。台帳 $135.34/$180。
+
+### 7. この節が残す一文
+
+> **直したのは被験者に見せる文ではなく、採点する側が黙って置いていた前提だった。前提を一つ外すと、五つの枠組みが同じ問いに答えることになる。**
+
+---

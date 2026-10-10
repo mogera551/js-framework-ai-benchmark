@@ -6,7 +6,12 @@
 import '@angular/compiler';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { RebuildList } from '../src/app/rebuild-list';
+// The component is read in either export form (audit §221). The prompt names
+// the file and not the form of its export, so a mount that took the named form
+// alone asked the subject to guess it — a guess vue and svelte, whose
+// single-file components are default exports, never make (hole #24).
+import * as subject from '../src/app/rebuild-list';
+const RebuildList = ((subject as any).RebuildList ?? (subject as any).default) as any;
 
 export function mount() {
   TestBed.resetTestingModule();

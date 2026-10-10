@@ -13,7 +13,12 @@
 import '@angular/compiler';
 import { provideZonelessChangeDetection, type ApplicationRef } from '@angular/core';
 import { bootstrapApplication, provideClientHydration } from '@angular/platform-browser';
-import { Stamp } from '../src/app/stamp';
+// The component is read in either export form (audit §221). The prompt names
+// the file and not the form of its export, so a mount that took the named form
+// alone asked the subject to guess it — a guess vue and svelte, whose
+// single-file components are default exports, never make (hole #24).
+import * as subject from '../src/app/stamp';
+const Stamp = ((subject as any).Stamp ?? (subject as any).default) as any;
 import ahead from './ssr-output.json';
 
 const bodyOf = (html: string) =>

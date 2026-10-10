@@ -1053,6 +1053,39 @@ for (const f of found.filter((x) => x.assertions)) {
   }
 }
 
+// A CORE MOUNT READS THE SUBJECT'S COMPONENT IN EITHER EXPORT FORM (audit §221).
+// No task's prompt states whether the component is a named or a default export,
+// and every react, solid and angular mount imported it by name — 147 of 147 —
+// so a subject who wrote `export default`, the form react's own documentation
+// uses, failed every core assertion at once ("Element type is invalid … got:
+// undefined") and fixed it at the next submission: a guess on every quantity
+// that reads the first artifact, which vue and svelte, whose single-file
+// components are default exports, never had to make (hole #24). A strict named
+// import from the subject's tree is therefore refused, and the namespace read
+// that replaced it must keep its fallback to the default export — the fallback
+// is the whole fix, and a read that dropped it would pass the first half of
+// this check and restore the guess. A namespace import of a library the task
+// hands over is not the subject's component and is not read here.
+const MOUNT_RULE = "§4.5-c a core mount reads the subject's component in either export form";
+for (const id of [...new Set(found.map((x) => x.id))]) {
+  const coreDir = join(TASKS, id, 'core');
+  if (!existsSync(coreDir)) continue;
+  for (const fw of readdirSync(coreDir).filter((d) => !d.includes('.'))) {
+    const mount = ['mount.ts', 'mount.tsx'].map((n) => join(coreDir, fw, n)).find((p) => existsSync(p));
+    if (!mount) continue;
+    const src = readFileSync(mount, 'utf8');
+    for (const line of src.split(/\r?\n/)) {
+      const strict = line.match(/^import\s+(?:type\s+)?\{\s*([^}]*)\}\s*from\s*['"](\.\.\/src\/[^'"]+)['"]/);
+      if (strict && !/^import\s+type\b/.test(line)) {
+        fail(id, MOUNT_RULE, `${fw}: ${strict[2]} is imported by name alone (${strict[1].trim()}), and no prompt says which form the subject exports`);
+      }
+    }
+    if (/import \* as subject from ['"]\.\.\/src\//.test(src) && !/\(subject as any\)\.default\b/.test(src)) {
+      fail(id, MOUNT_RULE, `${fw}: the namespace read of the subject's module has no fallback to its default export`);
+    }
+  }
+}
+
 // ---- report ----------------------------------------------------------------
 const manifests = found.filter((x) => x.manifest).map((x) => x.manifest);
 const selected = manifests.filter((m) => m.selected);

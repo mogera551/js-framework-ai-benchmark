@@ -1,9 +1,9 @@
 {
   "_what": "The spend ledger of tools/harness.mjs. A paid driver may not start unless a cap is set here (cap_usd) or in AOI_SPEND_CAP_USD, is refused once spent_usd reaches the cap, and is refused mid-run when the run in progress would cross it. The harness appends one entry per paid run — stub runs cost nothing and are not recorded.",
-  "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes.",
+  "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
-  "cap_usd": 45,
-  "spent_usd": 42.549407,
+  "cap_usd": 80,
+  "spent_usd": 47.61433,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -4628,7 +4628,123 @@
       "status": "aborted",
       "api_ms": 116201,
       "harness_ms": 17133,
+      "trace": "traces/runs/pilot-p8/faulted-401/t-note-list.react.c2.s1.json",
+      "_note": "Aborted by a 401 when the process key was revoked mid-run (audit §215). Its trace was moved to faulted-401/ so the cell could be re-run, and this path follows it, keeping the ledger-trace join one-to-one (audit §216)."
+    },
+    {
+      "at": "2026-10-10T00:14:23.758Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 12,
+      "input_tokens": 24,
+      "output_tokens": 10251,
+      "cache_read_input_tokens": 70107,
+      "cache_creation_input_tokens": 16055,
+      "cost_usd": 0.391792,
+      "status": "green",
+      "api_ms": 154775,
+      "harness_ms": 27833,
       "trace": "traces/runs/pilot-p8/t-note-list.react.c2.s1.json"
+    },
+    {
+      "at": "2026-10-10T00:15:20.456Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 7,
+      "input_tokens": 14,
+      "output_tokens": 2519,
+      "cache_read_input_tokens": 26960,
+      "cache_creation_input_tokens": 7532,
+      "cost_usd": 0.1236,
+      "status": "green",
+      "api_ms": 33268,
+      "harness_ms": 20602,
+      "trace": "traces/runs/pilot-p8/t-tally-board.react.c2.s1.json"
+    },
+    {
+      "at": "2026-10-10T00:16:05.805Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 10,
+      "output_tokens": 1892,
+      "cache_read_input_tokens": 12451,
+      "cache_creation_input_tokens": 4916,
+      "cost_usd": 0.084301,
+      "status": "green",
+      "api_ms": 26900,
+      "harness_ms": 16846,
+      "trace": "traces/runs/pilot-p8/t-note-list.react.c0.s1.json"
+    },
+    {
+      "at": "2026-10-10T00:19:10.125Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 13,
+      "input_tokens": 26,
+      "output_tokens": 11665,
+      "cache_read_input_tokens": 125593,
+      "cache_creation_input_tokens": 29859,
+      "cost_usd": 0.54117,
+      "status": "green",
+      "api_ms": 155145,
+      "harness_ms": 26586,
+      "trace": "traces/runs/pilot-p8/t-tally-board.react.c0.s1.json"
+    },
+    {
+      "at": "2026-10-10T00:54:39.612Z",
+      "task": "t-due-dates",
+      "framework": "react",
+      "model": "claude-opus-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "medium",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 63,
+      "input_tokens": 126,
+      "output_tokens": 65778,
+      "cache_read_input_tokens": 3071137,
+      "cache_creation_input_tokens": 118946,
+      "cost_usd": 3.924061,
+      "status": "not_green",
+      "api_ms": 972297,
+      "harness_ms": 69556,
+      "trace": "traces/runs/pilot-p9/t-due-dates.react.c2.s1.medium.json"
     }
   ]
 }

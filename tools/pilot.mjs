@@ -303,6 +303,34 @@ const PLANS = {
     }
     return runs;
   },
+  // P9 — THE EFFORT LEVER (audit §216). p8 put 87% of its eight-cell cost on
+  // one run: t-due-dates at effort high, green on its ninth submission for
+  // $9.82, with 2,035 output tokens and 113,066 context tokens per call. Effort
+  // is the first lever on both, since it sets how much the model thinks and
+  // thinking blocks go back into the history. This is that cell again — same
+  // task, framework, condition, seed and slice_model — with the effort alone
+  // moved, so the pair differs in one setting. One run measures the lever on
+  // the cell that dominates the cost; it says nothing yet about what the
+  // setting does to pass rates, which is what deciding D2 again would need.
+  p9: () => {
+    const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+    const slice = panel.models?.slice_model;
+    if (!slice) { console.error('the panel names no slice_model — p9 runs at it and has nothing to run at'); process.exit(2); }
+    if (args.includes('--model') && model !== slice) {
+      console.error(`p9 runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
+      process.exit(2);
+    }
+    const effort = flag('--effort', 'medium');
+    return [{
+      task: 't-due-dates', framework: 'react', condition: `c2.${effort}`, trial: 1, model: slice,
+      out: join(ROOT, 'traces', 'runs', 'pilot-p9', `t-due-dates.react.c2.s1.${effort}.json`),
+      timeoutMs: 120 * 60000,
+      argv: ['t-due-dates', 'react', '--driver', 'anthropic', '--model', slice, '--effort', effort,
+        '--condition', 'c2', '--trial', '1', '--seed', '1',
+        '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+        '--wall-clock-min', '60', '--token-limit', '2000000'],
+    }];
+  },
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];

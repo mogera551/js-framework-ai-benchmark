@@ -51168,3 +51168,92 @@ process が起動時に引き継いだ `ANTHROPIC_API_KEY`（108 字）が、五
 > **「既定に任せる」は中立ではなかった。誰が既定を持っているかを問わなかっただけである。そしてモデルを集合の中に戻したら、費用は外挿の形をしていなかった。**
 
 ---
+
+## §216 p8 を八セルまで埋め、effort の梃子を一本で測った
+
+### 1. 決定と前提
+
+VS Code の再起動で、process の key が新しいもの（106 字）に入れ替わった（HTTP 200 を確認）。§215 の未決二件に対するユーザー決定（いずれも推奨どおり）：
+
+- **方向：費用の梃子を先に測る。** p8 の残り四セル（Generation L1）を high で埋めて見積りを完成させ、t-due-dates を effort medium で一本走らせて effort の効きを測る。
+- **cap：$80**（+$35）。`tools/run-ledger.json` の `_the_cap_is_a_decision` に、$45 への引き上げ（p5 の計画、commit `a74684f`）—— これまで注記に書かれていなかった —— と今回の引き上げを書き足した。Console の workspace limit はユーザーが合わせて上げる。
+
+### 2. p8 の残り四セル —— 同じ器械の上で
+
+401 で中断した二本の trace（note-list C2・tally-board C2）は `traces/runs/pilot-p8/faulted-401/` に移した。pilot は既存の trace を skip するので、移さなければ再実行されない。読み出し器は `.json` だけを読むので、下位ディレクトリは拾わない。
+
+**harness を一字も変えずに走らせた**（`git diff --quiet HEAD -- tools/harness.mjs` を起動条件にした）。effort の上書きを足すのは四本の後にした。p8 の八セルを一つの digest の上に揃えるためである。
+
+| セル | 結果 | call | Opus $ | haiku の同セル $（本数） | 比 |
+|---|---|---:|---:|---:|---:|
+| t-note-list C2 | green | 12 | 0.392 | 0.320（2） | 1.2 |
+| t-tally-board C2 | green | 7 | 0.124 | 0.333（2） | 0.4 |
+| t-note-list C0 | green | 5 | 0.084 | 0.021（2、p6、ともに green） | 4.0 |
+| t-tally-board C0 | green | 13 | 0.541 | 0.198（2、p6、ともに not_green） | 2.7 |
+
+四本とも green、合計 $1.14。
+
+**八セルが揃った**（Opus 5・high・react・1 seed）：合計 **$11.24、うち t-due-dates が $9.82（87%）**。七セルは green、一つ（Comprehension L3）は一回の提出上限で not_green。t-due-dates を除く七セルは合計 $1.42 で、haiku の同セルとほぼ同じ水準である。
+
+**(b) の見積りは八セルの実測で $560**（$11.24 × n_para 2 × s_base 5 × 5 FW）。§215 の幅 $600〜2,100 の下端を割った。Generation L1 が易しい側に落ちたためである。ただし $560 は「t-due-dates 型の run が 8 セルに 1 本」という一標本の比率に乗っていて、他の FW・seed で粘る run がどれだけ出るかで大きく動く。
+
+### 3. effort の上書き —— 四本の後に足した
+
+`tools/harness.mjs` に `--effort <level>` を足した。その run に限り、`REQUESTS` が固定した effort を置き換える。
+
+- API が定義しない段（`low`・`medium`・`high`・`xhigh`・`max` 以外）は拒否する。
+- effort を持たない設定のモデル（haiku）への上書きも拒否する。
+- どちらも**弁より前**で拒むので、打ち間違いが有償 call に届くことはなく、拒まれた上書きは何も払わない。
+- ledger entry の `request.effort` は、実際に送った値を書く。
+
+`tools/test-harness.mjs` に三件（77 → 80）：未定義の段は exit 2、haiku への上書きは exit 2、opus-5 への `medium` は両表を通って key でだけ止まる（exit 3）。**変異**：haiku 用のガードを `if (false)` にすると 80 中 1 失敗、落ちたのはその一件だけ。戻して 80/80。上書きが実際に送られる経路は、有償 call 無しでは観測できない。p9 の ledger entry に `effort: "medium"` が載っていることを、その経路の確認とした。
+
+`tools/pilot.mjs` に **p9**：t-due-dates × react × C2 × seed 1 × slice_model を、effort だけ medium に変えて一本。p8 のセルと、effort の一設定だけが異なる組になる。
+
+### 4. p9 —— effort medium は一 call の費用をほぼ半分にし、そして解けなかった
+
+| | effort high（p8） | effort medium（p9） |
+|---|---:|---:|
+| 結果 | **green**（9 回目の提出） | **not_green**（提出 10 回を使い切る） |
+| 提出ごとの core 通過 | 4,4,4,4,4,4,4,4,**5** / 5 | 4 × 10 / 5 |
+| call | 78 | 63 |
+| 費用 | $9.82 | **$3.92** |
+| 出力 token / call | 2,035 | 1,044 |
+| 文脈 token / call | 113,066 | 50,638 |
+| 秒 / call | 28.1 | 15.4 |
+| 費用の内訳（出力・cache 読み・cache 書き） | 3.97・4.28・1.57 | 1.64・1.54・0.74 |
+| hint・検索・文書を開いた回数 | 1・56・4 | 1・44・6 |
+
+- **梃子は効く。** effort を一段下げると思考が半分になり、思考 block が積み戻される履歴も半分になる。一 call の費用はほぼ半分（$0.126 → $0.062）。
+- **ただし、その組で解けたのは high の側だけだった。** 両者とも同じ一つの assertion に詰まり、high は九回目で越え、medium は十回とも越えられなかった。一本ずつなので、effort が解けるかどうかを決めたとは言えない。言えるのは、**medium を採れば測っている対象が変わり、その変わり方はこの組では「解けない側」に出た**ということだけである。
+- 60 分の wall-clock が買う call は、high で約 128、medium で約 234。
+
+### 5. 見積り
+
+| 設定 | (b) panel 全体 | 根拠 |
+|---|---:|---|
+| Opus 5・high | 約 $560 | p8 の八セル実測 × 10 × 5 FW |
+| Opus 5・medium | 約 $280（推定） | 上を p9 の一 call 費用比（0.49）で縮めたもの。medium で八セルは測っていない |
+
+どちらも t-due-dates 型の run の出る頻度に強く左右される。**月 $200 の下では high で約 3 か月、medium で約 2 か月。**
+
+### 6. 器械の性質を一つ記録する —— ledger は run の開始時の写しで上書きされる
+
+harness は開始時に読んだ ledger に entry を足して、終了時に**ファイル全体を書き戻す**。実行中に ledger を手で書き換えると、その編集は消える。二本を並行に走らせると、片方の entry が消える。pilot は一本ずつ走らせるので、これまで実害は無かった。今回は p9 の実行中に、この節の 7. の修正をしかけて気付き、終了まで待った。**修正はせず、「run の実行中は ledger に触らない」を作業規律にする。** 修正するなら、書く直前に読み直して追記する形になるが、有償 run でしか通らない経路なので、検査を付けられない変更を支出経路に入れることになる。
+
+### 7. ledger と trace の結合を一対一に戻した
+
+§215 で 401 により aborted になった t-note-list C2 の ledger entry は、trace を `faulted-401/` へ移した後も旧パスを指していた。そのパスには今、再実行した green の trace がある。**二つの entry が一本の trace を指していた**（ledger と trace をパスで結ぶ読み出しは、これを取り違える）。aborted 側の `trace` を移動先に直し、`_note` に経緯を書いた。台帳全体で重複パスは 0、p8・p9 のパスはすべて実在する。
+
+### 8. 検証
+
+- `test-harness` **80 検査 0 失敗**。変異は当の一件だけで落ち、戻して 80/80。
+- `check-freeze`・`check-sweeps`・`check-tasks`・`test-freeze`・`test-measure-pilot`・`test-measure-run-limit`・`test-measure-knobs`・`test-measure-aux-views`・`test-measure-r-observations`・`test-measure-saturation` exit 0。
+- p9 の dry run は一計画・`claude-opus-5`。`--model claude-haiku-4-5` を付けると exit 2 で拒否。
+- 0.8 本体・凍結 schema は無編集。**API 実行あり：p8 の残り四本 $1.14、p9 $3.92。台帳 $47.61/$80**（10 月分は $15.46）。
+
+### 9. この節が残す一文
+
+> **安くする梃子は、測っている対象を動かす梃子でもあった。一本ずつの組は、その動きの向きしか見せない。**
+
+---

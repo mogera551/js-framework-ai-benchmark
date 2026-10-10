@@ -545,6 +545,22 @@ async function main() {
     console.error('usage: node tools/harness.mjs <task-id> <framework> [--driver stub-green|stub-stall|stub-idle] [--condition pull|c1] ...');
     process.exit(2);
   }
+  // AN EFFORT OVERRIDE MEASURES THE LEVER; IT IS NOT A SECOND DEFAULT (audit
+  // §216). --effort replaces the effort REQUESTS pins, for this run only, on a
+  // model whose configuration carries an effort at all, and the ledger entry
+  // records the effort the run was sent. Both refusals come before the valve,
+  // so a typo cannot reach a paid call and a refused override spends nothing.
+  const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
+  const effortFlag = flag('--effort', null);
+  if (effortFlag !== null && !EFFORTS.includes(effortFlag)) {
+    console.error(`REFUSED: no effort level "${effortFlag}" — the levels are ${EFFORTS.join(', ')}.`);
+    process.exit(2);
+  }
+  if (effortFlag !== null && !REQUESTS[model]?.effort) {
+    console.error(`REFUSED: --effort on "${model}", which is configured without an effort — there is no pinned effort to override.`);
+    process.exit(2);
+  }
+  const request = REQUESTS[model] ? { ...REQUESTS[model], ...(effortFlag ? { effort: effortFlag } : {}) } : null;
   const valve = spendValve(driverName, model);
   const driver = DRIVERS[driverName];
   if (!driver) { console.error(`no driver "${driverName}"`); process.exit(2); }
@@ -822,7 +838,7 @@ async function main() {
     bundle,
     rule,
     model,
-    request: REQUESTS[model] ?? null,
+    request,
     comprehension: isComprehension,
     answerKey,
     // The task's own fixed vocabulary (§4.5-e), handed to the driver so the
@@ -1109,8 +1125,8 @@ async function main() {
       // closed at name and version by the frozen schema, so the per-run record
       // of the configuration is here, beside the harness digest that covers it.
       request: {
-        thinking: REQUESTS[model].thinking.type, effort: REQUESTS[model].effort,
-        max_tokens: REQUESTS[model].max_tokens, call_timeout_ms: rule.call_timeout_ms,
+        thinking: request.thinking.type, effort: request.effort,
+        max_tokens: request.max_tokens, call_timeout_ms: rule.call_timeout_ms,
       },
       calls: spendState.calls,
       input_tokens: spendState.input, output_tokens: spendState.output,

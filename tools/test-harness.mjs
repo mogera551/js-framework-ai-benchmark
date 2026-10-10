@@ -505,6 +505,22 @@ const end = (t) => eventsOf(t, 'run.end')[0];
       `${m}, of the frozen model set, passes the price and request tables and stops only at the key`,
       `expected ${m} to reach the key refusal, got status ${r6.status}\n${r6.stderr}`);
   }
+  // THE EFFORT OVERRIDE (audit §216): a level the API does not define, and an
+  // override on a model pinned without an effort, are refused before the
+  // valve; a defined level on a model that has one passes and stops at the key.
+  const keyless = { ...process.env, AOI_LEDGER_PATH: fresh, AOI_SPEND_CAP_USD: '25', ANTHROPIC_API_KEY: '' };
+  const r7 = paid(keyless, ['--model', 'claude-opus-5', '--effort', 'highest']);
+  check(r7.status === 2 && /no effort level "highest"/.test(r7.stderr),
+    'an effort level the API does not define is refused before the valve',
+    `expected the effort-level refusal, got status ${r7.status}\n${r7.stderr}`);
+  const r8 = paid(keyless, ['--model', 'claude-haiku-4-5', '--effort', 'medium']);
+  check(r8.status === 2 && /configured without an effort/.test(r8.stderr),
+    'an effort override on a model pinned without an effort is refused',
+    `expected the no-effort refusal, got status ${r8.status}\n${r8.stderr}`);
+  const r9 = paid(keyless, ['--model', 'claude-opus-5', '--effort', 'medium']);
+  check(r9.status === 3 && /ANTHROPIC_API_KEY is not set/.test(r9.stderr),
+    'a defined effort on a model that pins one passes and stops only at the key',
+    `expected the override to reach the key refusal, got status ${r9.status}\n${r9.stderr}`);
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }

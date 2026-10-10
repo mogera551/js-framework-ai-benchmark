@@ -277,7 +277,11 @@ if (callCeiling.api_seconds_per_invocation) {
     `${w.at_p90_latency.toLocaleString()} at p90, ${w.at_worst_latency.toLocaleString()} at the worst observed`);
   console.log(`  against the registered call ceiling of ${REGISTERED.call_ceiling} — ${w.at_p90_latency >= REGISTERED.call_ceiling ? 'the wall-clock buys more than the ceiling admits, so the ceiling binds first and is conservative' : 'the wall-clock buys LESS than the ceiling admits, which is the state §2.3 branches on'}`);
   console.log(`  the ladder-paced bound is ${ladderPaced.at_registered_values}, so what the wall-clock buys ${w.at_p90_latency >= ladderPaced.at_registered_values ? 'still covers the pacing' : 'does NOT cover the pacing — §2.3\'s repair applies'}`);
-  if (a.n < 20) console.log(`  read on ${a.n} converging run(s): at this count p90 and max are the same observation, so the conservative figure rests on one run`);
+  // p90 is the observation at index min(n - 1, floor(0.9 n)), so it IS the
+  // maximum only up to n = 10. This said so for every n under 20, and at 0.8's
+  // p10, nineteen runs with p90 14.36 and max 20.94, it printed a sentence its
+  // own figures refuted (audit §218).
+  if (Math.min(a.n - 1, Math.floor(0.9 * a.n)) === a.n - 1) console.log(`  read on ${a.n} converging run(s): at this count p90 and max are the same observation, so the conservative figure rests on one run`);
 }
 
 console.log(`${LF}token ceiling — re-derivable from this pilot: ${tokenCeiling.rederivable ? 'yes' : 'NO'}`);

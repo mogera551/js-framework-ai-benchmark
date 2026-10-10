@@ -218,6 +218,19 @@ const entry = (o) => {
     'what the fixed wall-clock buys is 3600 seconds of API time over that latency',
     `at p50 the tool says ${w?.at_p50_latency}, expected 1800`);
 
+  // "p90 and max are the same observation" is true up to n = 10 and false
+  // after, and the tool printed it for every n under 20 (audit §218). Two runs
+  // must draw it; eleven at distinct latencies must not, and there the two
+  // figures differ.
+  const SAME = /p90 and max are the same observation/;
+  check(SAME.test(m.stdout), 'at two converging runs the console says p90 is the maximum, which it is', m.stdout.slice(-300));
+  const eleven = Array.from({ length: 11 }, (_, i) => entry({ calls: 5, api_ms: 10000 + 1000 * i, harness_ms: 20000, trace: writeTrace(`n11-${i}.json`) }));
+  const m11 = measure(ledger('eleven', eleven), 'eleven');
+  const a11 = m11.json?.call_ceiling.api_seconds_per_invocation;
+  check(!!a11 && a11.n === 11 && a11.p90 !== a11.max && !SAME.test(m11.stdout),
+    'at eleven, p90 and max are different observations and the console does not say otherwise',
+    `n ${a11?.n}, p90 ${a11?.p90}, max ${a11?.max}, sentence printed: ${SAME.test(m11.stdout)}`);
+
   // §7.5's agent steps row: runs aborted on run_limit by the ceiling that
   // bound. Three 0.7 traces at one set of ceilings — one stopped on the call
   // ceiling (green after its verdict, so still green), one on a fault, one on

@@ -1,0 +1,132 @@
+{
+  "_what": "§2.3's fourth resolution step: what the pilot supplies for §6.4's run_limit row. This file registers nothing — §6.4 registers, and that is a spec-side act.",
+  "measured_by": "tools/measure-run-limit.mjs",
+  "registered": {
+    "wall_clock_minutes": 60,
+    "call_ceiling": 600,
+    "token_ceiling": 2000000,
+    "n_sub": 10,
+    "N_idle": 30,
+    "n_ladder": 3,
+    "_rows": "§6.4's run_limit, n_sub and N_idle rows; n_ladder is the step count §2.3 declares"
+  },
+  "population": "ledger entries whose trace lives under traces/runs/pilot-p10/",
+  "paid_entries": 20,
+  "converging_entries": 19,
+  "ladder_paced_bound": {
+    "expression": "(n_sub + n_ladder) * N_idle + n_sub",
+    "at_registered_values": 400,
+    "call_ceiling": 600,
+    "holds": true,
+    "slack": 200
+  },
+  "call_ceiling": {
+    "rederivable": true,
+    "entries_carrying_the_split": 20,
+    "of_paid_entries": 20,
+    "why_not": null,
+    "api_seconds_per_call": {
+      "n": 20,
+      "min": 4.185833333333333,
+      "p50": 7.582,
+      "p90": 31.003145161290323,
+      "max": 36.23597435897436
+    },
+    "api_seconds_per_invocation": {
+      "n": 19,
+      "min": 2.2703636363636366,
+      "p50": 5.054666666666667,
+      "p90": 14.363999999999999,
+      "max": 20.93634074074074
+    },
+    "harness_share_of_measured_time": 0.081,
+    "wall_clock_buys_invocations": {
+      "_what": "60 minutes of API time at the observed seconds-per-invocation of the converging runs.",
+      "at_p50_latency": 712,
+      "at_p90_latency": 251,
+      "at_worst_latency": 172,
+      "registered_call_ceiling": 600
+    },
+    "run_wall_clock_seconds_estimate": {
+      "n": 19,
+      "min": 50.083,
+      "p50": 70.669,
+      "p90": 2018.567,
+      "max": 2924.668
+    },
+    "seconds_per_call_INCLUDING_HARNESS": {
+      "n": 19,
+      "min": 8.347166666666666,
+      "p50": 11.778166666666666,
+      "p90": 32.55753225806452,
+      "max": 37.49574358974359
+    },
+    "api_requests_per_run": {
+      "n": 20,
+      "min": 5,
+      "p50": 6,
+      "p90": 62,
+      "max": 78
+    },
+    "_unit_note": "api_requests_per_run counts API requests. §6.4's ceiling counts agent invocations, and one request can carry several tool_use blocks, so these are different units and the second is not derivable from the ledger alone."
+  },
+  "token_ceiling": {
+    "rederivable": true,
+    "entries_naming_their_trace": 20,
+    "of_paid_entries": 20,
+    "why_not": null,
+    "newly_supplied_or_generated_per_run": {
+      "n": 19,
+      "min": 5783,
+      "p50": 10098,
+      "p90": 134272,
+      "max": 476154
+    },
+    "newly_supplied_or_generated_per_API_REQUEST": {
+      "n": 19,
+      "min": 963.8333333333334,
+      "p50": 1566.5,
+      "p90": 4630.068965517241,
+      "max": 6104.538461538462
+    },
+    "newly_supplied_or_generated_per_INVOCATION": {
+      "n": 19,
+      "min": 533.5454545454545,
+      "p50": 996,
+      "p90": 2486.5185185185187,
+      "max": 3527.0666666666666
+    },
+    "invocations_per_API_request": {
+      "n": 19,
+      "min": 1.1666666666666667,
+      "p50": 1.7777777777777777,
+      "p90": 2,
+      "max": 2.2
+    },
+    "candidates_per_invocation": {
+      "_what": "the registered 600-invocation call ceiling times the observed newly supplied-or-generated tokens per INVOCATION — the unit §6.4's ceiling counts.",
+      "from_p50": 597600,
+      "from_p90": 1491911,
+      "from_max": 2116240,
+      "registered": 2000000
+    },
+    "_statistic": "§6.4's run_limit row at 0.7 names p90 for both ceilings: what the wall-clock buys at the p90 latency, and that ceiling times the p90 tokens per invocation, are the CANDIDATES its (iv) moves the registered ceilings to in the one direction it admits. p50 and the maximum are shown beside them for the spread an unnamed statistic left (hole 11, closed at 0.7).",
+    "candidates_at_the_registered_call_ceiling": {
+      "_unit_caveat": "computed per API request, which is NOT the ceiling's unit — shown to size the spread between statistics, not as a derivation.",
+      "from_p50": 939900,
+      "from_p90": 2778041,
+      "from_max": 3662723,
+      "registered": 2000000
+    }
+  },
+  "ceilings_that_bound": {
+    "_what": "§2.2 (0.7): of the joined runs whose trace carries the field, those the harness stopped on run_limit, by the ceiling that bound; and the run_limit values those traces executed under (§2.1).",
+    "joined_traces_carrying_the_field": 20,
+    "stopped_on_run_limit": 0,
+    "by_ceiling": {},
+    "stopped_on_harness_fault": 0,
+    "executed_under": {
+      "{\"wall_clock\":60,\"tokens\":2000000,\"tool_calls\":600}": 20
+    }
+  }
+}

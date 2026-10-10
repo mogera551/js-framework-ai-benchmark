@@ -303,6 +303,99 @@ const PLANS = {
     }
     return runs;
   },
+  // P10 — p5 AGAIN, AT slice_model (audit §218). Stage 4 (a) runs at the
+  // panel's slice_model from §215 on, so the ladder calibration p5 took at
+  // claude-haiku-4-5 is taken again where the scored runs will be: the ten P1
+  // tasks at the pilot framework under C2, two seeds, at §6.4's registered
+  // values, one plan and one directory, so the population §2.3 reads is one
+  // plan's and not stitched from p8's smoke. What it re-derives is what p5 did
+  // — n_sub, N_stall, N_idle and run_limit — and the run_limit row is where
+  // the model shows: at p8's 28 seconds a call, sixty minutes buys about 128
+  // invocations where p5's latencies bought 1,095.
+  p10: () => {
+    const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+    const slice = panel.models?.slice_model;
+    if (!slice) { console.error('the panel names no slice_model — p10 runs at it and has nothing to run at'); process.exit(2); }
+    if (args.includes('--model') && model !== slice) {
+      console.error(`p10 runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
+      process.exit(2);
+    }
+    const seeds = Number(flag('--seeds', '2'));
+    const runs = [];
+    for (const task of P1_TASKS) {
+      for (let seed = 1; seed <= seeds; seed += 1) {
+        runs.push({
+          task, framework: 'react', condition: 'c2', trial: seed, model: slice,
+          out: join(ROOT, 'traces', 'runs', 'pilot-p10', `${task}.react.c2.s${seed}.json`),
+          timeoutMs: 120 * 60000,
+          argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+            '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+            '--wall-clock-min', '60', '--token-limit', '2000000'],
+        });
+      }
+    }
+    return runs;
+  },
+  // P11 — THE L1 SATURATION TEST AT ITS REGISTERED ALLOCATION, AT slice_model
+  // (audit §218). p6 ran §7.3's arm at two seeds a variant, where no outcome
+  // can clear θ_sat (corpus/saturation-0.7.json). §10-1's carve-out gives each
+  // L1 Generation task twenty seeds in each paraphrase variant under C1 at
+  // τ_max — the top of the measured push band, 32k — and the verdict reads the
+  // one-sided bound on the worse variant. Beside it, C0 at the floor (s_base
+  // in each variant) supplies S_C0, which P_L1* divides when §7.3's branch (2)
+  // is the one that fires. The L1 Generation tasks are read from the
+  // manifests, as p6 read them, rather than listed here.
+  p11: () => {
+    const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+    const slice = panel.models?.slice_model;
+    if (!slice) { console.error('the panel names no slice_model — p11 runs at it and has nothing to run at'); process.exit(2); }
+    if (args.includes('--model') && model !== slice) {
+      console.error(`p11 runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
+      process.exit(2);
+    }
+    const tasks = readdirSync(join(ROOT, 'tasks'))
+      .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
+      .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Generation' && m.level === 'L1'; })
+      .sort();
+    if (tasks.length === 0) { console.error('no L1 Generation task in the catalogue — p11 has no pool to test'); process.exit(2); }
+    const carve = Number(flag('--seeds', '20'));
+    const floor = Number(flag('--c0-seeds', '5'));
+    const REGISTERED = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+      '--wall-clock-min', '60', '--token-limit', '2000000'];
+    const runs = [];
+    // Seed-major, so a run the cap stops leaves both tasks and both variants
+    // equally short rather than one task complete and the other untouched.
+    for (let seed = 1; seed <= carve; seed += 1) {
+      for (const task of tasks) {
+        for (const variant of ['v1', 'v2']) {
+          runs.push({
+            task, framework: 'react', condition: `c1.${variant}`, trial: seed, model: slice,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p11', `${task}.react.c1.${variant}.s${seed}.json`),
+            timeoutMs: 120 * 60000,
+            argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+              '--condition', 'c1', '--tau', '32000', '--variant', variant,
+              '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+          });
+        }
+      }
+    }
+    for (let seed = 1; seed <= floor; seed += 1) {
+      for (const task of tasks) {
+        for (const variant of ['v1', 'v2']) {
+          runs.push({
+            task, framework: 'react', condition: `c0.${variant}`, trial: seed, model: slice,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p11', `${task}.react.c0.${variant}.s${seed}.json`),
+            timeoutMs: 120 * 60000,
+            argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+              '--condition', 'c0', '--variant', variant,
+              '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+          });
+        }
+      }
+    }
+    return runs;
+  },
   // P9 — THE EFFORT LEVER (audit §216). p8 put 87% of its eight-cell cost on
   // one run: t-due-dates at effort high, green on its ninth submission for
   // $9.82, with 2,035 output tokens and 113,066 context tokens per call. Effort

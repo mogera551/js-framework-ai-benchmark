@@ -115,3 +115,42 @@ Values 0.7 registered and its pilot confirmed — the call ceiling at 600, and
 N_stall and n_sub standing at 3 and 10 through §2.3's below-bound branch — are
 not carry-forward items. They are 0.7's registrations, and 0.8 inherits them
 unless its own pilot moves them by the same rules.
+
+**This paragraph left one out (found at audit §218).** 0.7's pilot resolved a
+fourth row: N_idle's criterion returned 13 in its own branch, and the row
+registers the value as "the smallest value that rule admits". The paragraph
+names the two rows that stood and the ceiling that was confirmed, and says
+nothing of the one that resolved; no version registered 13, carried it, or
+declined it. It is hole #23.
+
+---
+
+## After adoption — 0.8's own pilot, at slice_model (for 0.9)
+
+**Added 2026-10-10 (audit §218).** Item 1 asks that the token ceiling be
+re-derived "from 0.8's own pilot if one runs", since 1,119,067 was a property
+of one model, `claude-haiku-4-5`, which is not in the version's model set
+(hole #21). That pilot ran: p10, the ten P1 tasks at react under C2, two
+seeds, at §6.4's registered values and at slice_model, `claude-opus-5`, 20
+runs and 19 converging (`corpus/knob-calibration-0.8.json`,
+`corpus/run-limit-0.8.json`). Nothing here is registered — §6.4 registers,
+and 0.8 is adopted — so this is the evidence 0.9 starts from.
+
+| Row | Registered | p5 (haiku, 0.7) | p10 (slice_model, 0.8) |
+|---|---|---|---|
+| n_sub | 10 | 2, below bound — stands | 2, below bound — stands |
+| N_stall | 3 | 1, below bound — stands | 1, below bound — stands |
+| N_idle | 30 | **13**, resolved | **14**, resolved |
+| call ceiling: API s / invocation at p90 | — | 3.29 | **14.36** |
+| call ceiling: what 60 minutes buys at p90 | 600 | 1,095 — upward, (iv) admits no move | **251 — downward, (iv)'s lowering case** |
+| ladder-paced bound at registered values | 400 ≤ 600 | covered | **not covered by 251** — §2.3's repair |
+| token ceiling: 600 × p90 tokens / invocation | 2,000,000 | 1,119,067 | 1,491,911 |
+| token ceiling: candidate call ceiling × p90 | — | 1,095 × 1,865 = 2,042,297 (upward) | 251 × 2,487 = 624,116 (downward) |
+
+What changes at slice_model, row by row:
+
+- **The call ceiling's direction reverses.** At haiku's latencies the wall-clock bought more than the registered ceiling and (iv) admitted nothing; at slice_model's it buys less, which is the lowering case in (iv)'s own words.
+- **§211's objection to item 1 no longer reaches.** It found (iv)'s condition clause — "the fixed wall-clock buys less than the provisional figures" — unmet at 0.7, so the token candidate had no case to move under. At slice_model the clause is met.
+- **Hole #16 stops deciding the direction.** At 0.7 the two multipliers fell on opposite sides of 2,000,000; at slice_model both are below it, so the multiplier decides the size of the move and not whether there is one.
+- **§2.3's repair would reach N_idle and not bind.** A call ceiling of 251 under the registered N_idle of 30 breaks the ladder-paced bound (13 × 30 + 10 = 400), and the repair lowers N_idle to the largest integer with 13 × N_idle + 10 ≤ 251, which is 18. N_idle's own criterion returns 14, and at 14 the bound is 192 ≤ 251, so the criterion's value already satisfies the inequality the repair enforces.
+- **Hole #15 still governs when any of this takes effect.**

@@ -51417,3 +51417,72 @@ p10 の読み出しは「19 本では p90 と最大値が同じ観測なので�
 > **採点するモデルに替えたら、ladder の三行は動かず、run_limit だけが向きを変えた。そして一度 resolve した N_idle は、誰も持っていかないまま二版を素通りしていた。**
 
 ---
+
+## §219 θ_sat を登録割当で走らせ始め、二つ目の弁で止まった —— 評決は 55 本で決まり、そして C1 の一回目は系統的に落ちていた
+
+### 1. p11 と、止まった場所
+
+p11（§218 で計画）は、L1 Generation の 2 task × C1 at τ_max（32k）× 2 variant × 20 seed ＝ 80 本と、C0 × 2 variant × 5 seed ＝ 20 本の、計 100 本を slice_model で走らせる。seed を外側のループに置いた。
+
+- C1 は 1 本あたり約 $1.03 で（p10 の C2 より高い。32k の文書束が毎 call の文脈に乗る）、全体の見積りは約 $87 になった。cap の残りは $79 だった。**ユーザー判断で cap を $180 に上げることになった**（`_the_cap_is_a_decision` に追記）。
+- run の実行中に ledger を書くと harness の書き戻しで消える（§216）ので、pilot の親を止めて引き上げる手順を考えた。しかし **Windows の Node は子プロセスを job object に入れるので、親を止めると実行中の harness も落ち、その run の支出が ledger に残らない**（§183 の形）。そこで、$160 の弁で自然に止まらせてから引き上げる手順に切り替えた。
+- **先に止めたのは二つ目の弁だった。** 56 本目の 8 call 目で、API が「指定した利用上限に達した、2026-11-01 00:00 UTC まで利用不可」（400）を返した。Console の workspace limit である。10 月の支出は **$100.44** で、Console の上限は $100 に設定されていたことになる。ユーザーが言う 10 月の予算は $200 だが、Console 側は $100 のままだった。
+- 以後の run はすべて 1 call 目で拒否されるので、pilot を止めた。止めたとき 57 本目は scaffold 中で、trace も ledger 記録も無い。56 本目（t-tally-board c1.v2 s14、7 call・$0.63、aborted）は `traces/runs/pilot-p11/faulted-limit/` に移し、ledger の記録を移動先に向け直して `_note` を書いた（重複パス 0）。
+
+**到達：** C1 の各 variant で 13〜14 seed（note-list v1・v2 と tally-board v1 が 14、tally-board v2 が 13）、C0 は 0 本。p11 の支出は $60.06、台帳は $132.60 / $180。**残る 44 本は 11 月 1 日以降に再開する**（pilot は済んだ run を skip する）。
+
+### 2. θ_sat の中間読み出し —— `corpus/saturation-0.8.json`（55 本）
+
+| task | S_C1（pass@1） | v1 | v2 | 悪い方の variant（S_C1⁻） | 下限 | θ_sat 75 |
+|---|---|---|---|---|---:|---|
+| t-note-list | **1/28 = 3.57** | 1/14 | 0/14 | v2：0/14 | 0 | 届かない |
+| t-tally-board | **11/27 = 40.74** | 5/14 | 6/13 | v1：5/14 | 15.27 | 届かない |
+
+**評決は、残る seed に関係なく決まっている。** 残りは各 variant 最大 6〜7 本である。note-list の v2 はすべて通っても 6/20、tally-board の v1 は 11/20 が上限で、どちらの片側 95% 下限も 75 には遠く届かない。react・slice_model で、**L1 の二つの task はどちらも飽和検査を通らない。** §7.3 の task 単位の除外は FW をまたぐ多数決で取るので、一 FW の pilot は除外を決めない（`measure-saturation.mjs` が書くとおり）。決まるのは react の票である。
+
+- s_floor（20）：note-list は 3.57 で届かない。tally-board は 40.74 で届く。§7.3 の分岐 (2) が P_L1\* の母集団に入れうるのは tally-board だけで、その S_C0 は C0 の腕（未実行）が供給する。
+
+### 3. C1 の一回目は、系統的に落ちていた
+
+**55 本中 55 本が最後には green になっている**のに、pass@1 がこれだけ低い。一回目の提出を数え直した。
+
+| task | run | 一回目のビルド失敗 | 一回目で green | 一回目で落ちた core |
+|---|---:|---:|---:|---|
+| t-note-list | 28 | 0 | 1 | **4 項目すべて、27 本で** |
+| t-tally-board | 27 | 1 | 11 | 4 項目すべて、16 本で |
+
+部分的な誤りではない。**通る run は全部通り、落ちる run は全部落ちている。**
+
+- **C2 では起きない。** p10 の t-note-list C2 s1 は、一回目に同じファイル（`src/NoteList.tsx`・`src/App.tsx`・`TASK.md`）を書いて green。p8 の C0 も一回目で green。p11 の C1 は、同じファイルを書いて 4/4 が落ち、二回目に `vitest.config.ts` を足し、`package.json` と `src/NoteList.tsx` を書き直して green になる。
+- **haiku でも起きていた。** p6（haiku、C1）の t-note-list v1 s1 も、一回目で 4/4 が落ちている。
+- **harness が C1 で木に加える変更は、scaffold の文書（.md・.mdx・.txt）の削除だけ**である（`tools/harness.mjs` の §3.1 の行）。テスト環境には触れない。core の vitest 設定は task 側（`core/react/vitest.config.ts`、happy-dom）が持つ。
+- **core の mount は `import { NoteList } from '../src/NoteList'`、つまり名前付き export を読む。** 参照実装は `export function NoteList()`。そして**プロンプトはファイル名（`src/NoteList.tsx`）と DOM の形を示すが、export の形をどこにも書いていない。** tally-board も同じ構造である（`import { TallyBoard }`）。
+
+**仮説：** C1 の文書束（react の文書は `export default function` の形で書かれる）が、一回目の部品を default export に寄せる。mount は undefined を描こうとして、4 項目がすべて落ちる。モデルは「テスト環境が無い」と読んで `vitest.config.ts` を足し、ついでに部品の export を直して通る。
+
+**これは確かめていない。** trace はファイルの中身を持たず、harness は `--keep` を付けない限り作業ツリーを消す。API は 11 月 1 日まで使えない。検証は、C1 の t-note-list を `--keep` で一本走らせて一回目の木を見る。$1 程度である。
+
+**もし仮説が正しければ、θ_sat は設計どおりに働いている。** §7.3 は「C1 でなお落ちる task は、知識の欠如ではなく設計の難しさか task の曖昧さを漏らしている」と言う。export の形をプロンプトが言わないことは、まさに task の曖昧さである。ただしその場合、**直すべきは task のほうで、L1 の pool を除外することではない**。プロンプトが「acceptance set が読み込む interface」を言うべきだ、という §4.5 の要件が無い、という穴の候補になる。確かめてから登録する。
+
+### 4. 今月の到達点
+
+| 手順 | 状態 |
+|---|---|
+| 1. catalog acceptance | **完了・通過**（§217） |
+| 2. ladder 較正 @slice_model | **完了**（§218）：三行は据え置き、run_limit は下げ方向、穴 #23 |
+| 3. θ_sat @登録割当 | **55/100**：react の評決は「届かない」で確定。C1 の一回目の系統的失敗は仮説段階 |
+
+10 月の支出は **$100.44**（予算 $200 のうち。Console の上限が $100 だった）。
+
+### 5. 検証
+
+- `measure-saturation` の読み出しは 55 本の trace から取った（`faulted-limit/` の一本は読まない。読み出し器は `.json` だけを読む）。
+- 一回目の失敗の集計は、p11 の 55 本の trace から `exec.build`・`exec.accept` の最初の一件を数えた。
+- ledger：重複パス 0、p11 の記録のパスはすべて実在する。cap は 180。
+- **API 実行：p11 で $60.06。台帳 $132.60/$180。**
+
+### 6. この節が残す一文
+
+> **二つ目の弁は、一つ目より先に効いた。そして評決は数え終わる前に決まり、その評決が何について言っているのか——知識か、task の言い落としか——はまだ分からない。**
+
+---

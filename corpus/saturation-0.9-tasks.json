@@ -1,0 +1,159 @@
+{
+  "_what": "§7.3's L1 saturation test on the pilot arms that supply it. The test is §7.3's; this file computes it and registers nothing.",
+  "measured_by": "tools/measure-saturation.mjs",
+  "read_from": [
+    "pilot-p12"
+  ],
+  "registered": {
+    "theta_sat": {
+      "value": 75,
+      "row": "§6.4's θ_sat row, on the pass@1 scale of §5.2-P"
+    },
+    "s_floor": {
+      "value": 20,
+      "row": "§6.4's s_floor row, the minimum S_C1 for a task to enter the P_L1* pool"
+    },
+    "tau_max": {
+      "value": 32000,
+      "row": "§6.4's τ_max row, registered equal to §3.2's top of the measured push band"
+    },
+    "per_variant_seeds": {
+      "value": 20,
+      "row": "§10-1's carve-out, the per-variant seed count §7.3's bound is taken over"
+    },
+    "n_para": {
+      "value": 2,
+      "row": "§10-1's paraphrase-variant count"
+    }
+  },
+  "pool": {
+    "tasks": [
+      "t-note-list",
+      "t-tally-board"
+    ],
+    "_from": "the task catalogue — the L1 Generation tasks among the traces read"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "traces_read": 100,
+  "allocation": {
+    "registered_per_variant_seeds": 20,
+    "registered_runs_per_task": 40,
+    "run_per_variant": 20,
+    "highest_bound_the_run_allocation_admits": 86.09,
+    "highest_bound_the_registered_allocation_admits": 86.09,
+    "verdict": "the run allocation can reach θ_sat = 75, so the verdict below is the row's."
+  },
+  "per_task": {
+    "react | t-note-list": {
+      "S_C1": {
+        "pass_at_1": 100,
+        "runs": 40,
+        "passes": 40,
+        "by_variant": {
+          "v1": {
+            "runs": 20,
+            "passes": 20,
+            "pass_at_1": 100
+          },
+          "v2": {
+            "runs": 20,
+            "passes": 20,
+            "pass_at_1": 100
+          }
+        }
+      },
+      "S_C1_with_the_build_required": {
+        "pass_at_1": 100,
+        "_why": "§5.2-P judges the first artifact by its exec.accept, whose green field is core-only per the schema, while §0.3 makes a run that failed to build not green. Where these two differ the difference is a submission that passed core on a tree that does not build, and it is published rather than resolved here."
+      },
+      "S_C0": {
+        "pass_at_1": 100,
+        "runs": 10,
+        "passes": 10
+      },
+      "S_C1_minus": {
+        "worse_variant": "v1",
+        "passes": 20,
+        "runs": 20,
+        "pass_at_1": 100,
+        "one_sided_95_clopper_pearson_lower_bound": 86.09
+      },
+      "saturation_verdict": {
+        "reads": "the one-sided 95% Clopper-Pearson lower bound on S_C1⁻ against θ_sat (§7.3)",
+        "bound": 86.09,
+        "theta_sat": 75,
+        "clears": true,
+        "highest_bound_this_allocation_admits": 86.09,
+        "decidable_at_this_allocation": true
+      },
+      "s_floor_check": {
+        "S_C1": 100,
+        "s_floor": 20,
+        "reaches_s_floor": true,
+        "_why": "§7.3: P_L1* divides by S_C1 and is triggered precisely when the pool's S_C1 values are low, so without s_floor the substitute would be least stable exactly in the branch that calls for it."
+      },
+      "P_L1_star": 100,
+      "_P_L1_star_note": "S_C0 is at or below S_C1",
+      "runs_at_c1_off_tau_max": 0
+    },
+    "react | t-tally-board": {
+      "S_C1": {
+        "pass_at_1": 100,
+        "runs": 40,
+        "passes": 40,
+        "by_variant": {
+          "v1": {
+            "runs": 20,
+            "passes": 20,
+            "pass_at_1": 100
+          },
+          "v2": {
+            "runs": 20,
+            "passes": 20,
+            "pass_at_1": 100
+          }
+        }
+      },
+      "S_C1_with_the_build_required": {
+        "pass_at_1": 95,
+        "_why": "§5.2-P judges the first artifact by its exec.accept, whose green field is core-only per the schema, while §0.3 makes a run that failed to build not green. Where these two differ the difference is a submission that passed core on a tree that does not build, and it is published rather than resolved here."
+      },
+      "S_C0": {
+        "pass_at_1": 100,
+        "runs": 10,
+        "passes": 10
+      },
+      "S_C1_minus": {
+        "worse_variant": "v1",
+        "passes": 20,
+        "runs": 20,
+        "pass_at_1": 100,
+        "one_sided_95_clopper_pearson_lower_bound": 86.09
+      },
+      "saturation_verdict": {
+        "reads": "the one-sided 95% Clopper-Pearson lower bound on S_C1⁻ against θ_sat (§7.3)",
+        "bound": 86.09,
+        "theta_sat": 75,
+        "clears": true,
+        "highest_bound_this_allocation_admits": 86.09,
+        "decidable_at_this_allocation": true
+      },
+      "s_floor_check": {
+        "S_C1": 100,
+        "s_floor": 20,
+        "reaches_s_floor": true,
+        "_why": "§7.3: P_L1* divides by S_C1 and is triggered precisely when the pool's S_C1 values are low, so without s_floor the substitute would be least stable exactly in the branch that calls for it."
+      },
+      "P_L1_star": 100,
+      "_P_L1_star_note": "S_C0 is at or below S_C1",
+      "runs_at_c1_off_tau_max": 0
+    }
+  },
+  "not_decided_here": [
+    "§7.3's task-level exclusion, which is taken on a CROSS-FW majority — a single-framework pilot has no majority to take",
+    "the P_L1* substitution, which fires when the exclusion leaves fewer than two tasks in the pool and therefore reads that majority",
+    "θ_sat's registration, which §6.4 holds and which stands whatever this returns"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "aoi-stage-4/0.8",
+  "what_this_is": "§12 Stage 4 — the pilot, in parts (a), (a′) and (b) — as this repository executed it under 0.8, from audit §215 to §222. It supersedes corpus/stage-4-0.7.json for what it records and leaves that file as 0.7's. Two things set it apart from 0.7's record: every paid run here is at the panel's slice_model, claude-opus-5 (hole #21, decided at §215), with the request configuration pinned (hole #22); and the task set moved inside it — §221 made every react, solid and angular core mount read the subject's component in either export form (hole #24) — so each arm names the task set it ran on.",
+  "model": {
+    "slice_model": "claude-opus-5",
+    "request": { "thinking": "adaptive", "effort": "high", "max_tokens": 32000, "call_timeout_ms": 900000 },
+    "why": "Every Stage 4 pilot before §215 ran claude-haiku-4-5, outside the version's frozen model set. The rows part (a) resolves read model properties, and §218 shows one of them changing direction at slice_model."
+  },
+  "task_sets": {
+    "0.8_frozen": "the tasks as adopted at 0.8: mounts import the component by name alone. p8, p9, p10 and p11 ran on it.",
+    "0.9_corrected": "commit 5c56460 (audit §221): the 147 react, solid and angular mounts read either export form, guarded by check-tasks. p12 ran on it.",
+    "which_quantities_the_change_touches": "only those read off the FIRST artifact of a task whose module the subject writes from nothing (Generation and the trap row): pass@1, the saturation test, a trap run's first artifact. A run's final verdict, and the Modification / Migration / Repair tasks that hand over a tree already exporting, are not touched (§220)."
+  },
+  "parts": {
+    "a_single_FW_pilot": {
+      "state": "partly executed — three of its checks executed, two not",
+      "catalog_acceptance": {
+        "state": "executed, passes",
+        "audit": "§217",
+        "read_out": "corpus/catalog-acceptance-0.8.json",
+        "result": "example validity passes (four vitest runs, every test green); 60 of 60 recorded classifications reproduce with every count as recorded; nothing reclassified; the held-out norm stays held out",
+        "instrument_findings": [
+          "the static route had no instrument — tools/measure-static.mjs and tools/lib/static-route.mjs are new",
+          "tools/measure-runtime.mjs could pass no pair once each pair held its surplus (a3d8a8c) — it now judges over the sample",
+          "vue-eslint-parser, a peer of eslint-plugin-vue 10, left the frozen lockfile at 116ea30; the acceptance takes the 10.4.1 the vue pairs were classified with through --vue-parser, integrity-checked; how to repair the workspace is undecided"
+        ],
+        "order": "§12 places it at entry and before any scored run; p1 to p9 ran before it. It reclassified nothing, so they read the catalog it accepts — a departure shown harmless after the fact, not an order kept."
+      },
+      "ladder_calibration": {
+        "state": "executed at slice_model",
+        "audit": "§218",
+        "pilot": "pilot-p10 — the ten P1 tasks at react under C2, two seeds, at §6.4's registered values, on the 0.8 frozen task set; 20 runs, 19 green, $24.93",
+        "read_outs": ["corpus/knob-calibration-0.8.json", "corpus/run-limit-0.8.json"],
+        "rows": {
+          "n_sub": "criterion 2, under its bound of 3 — the registered 10 stands",
+          "N_stall": "criterion 1, under its bound of 2 — the registered 3 stands",
+          "N_idle": "criterion resolves at 14 (13 at haiku, 0.7). The row makes that the value; hole #23 records that 0.7's 13 was never registered, carried or declined",
+          "run_limit_call": "API seconds per invocation 14.36 at p90; sixty minutes buys 251 invocations, under the registered 600 and under the ladder-paced bound of 400 — (iv)'s lowering case, reversed from haiku's 1,095",
+          "run_limit_token": "600 x p90 tokens per invocation = 1,491,911; 251 x p90 = 624,116 — both under 2,000,000, so hole #16's multiplier no longer decides the direction"
+        },
+        "disposition": "nothing registered; 0.8 is adopted. docs/AOI-spec-0.8-carry-forward.md's 'After adoption' section carries this as 0.9's starting evidence. The run_limit rows read latencies the task-set change of §221 does not touch, and N_idle reads steps to a first submission, which it does not either."
+      },
+      "l1_saturation": {
+        "state": "executed at the registered allocation, on the corrected task set; clears",
+        "audits": ["§219", "§220", "§222"],
+        "on_the_0.8_frozen_task_set": {
+          "pilot": "pilot-p11, 55 of 100 runs before the Console workspace limit stopped October at $100.44; stopped by decision once the cause was found",
+          "read_out": "corpus/saturation-0.8.json",
+          "result": "pass@1 1/28 (t-note-list) and 11/27 (t-tally-board), while all 55 runs ended green — the first submission failed every core assertion on `export default`, which the mount's named import read as undefined",
+          "status": "kept as the record of hole #24, not as a saturation verdict"
+        },
+        "on_the_corrected_task_set": {
+          "pilot": "pilot-p12 — the two L1 Generation tasks at react, C1 at tau_max (32k), both paraphrase variants, 20 seeds each (§10-1's carve-out), plus C0 at the floor; 100 runs, 100 green, $20.62",
+          "read_out": "corpus/saturation-0.9-tasks.json",
+          "t-note-list": { "S_C1": 100, "S_C1_by_variant": { "v1": 100, "v2": 100 }, "S_C1_minus": "100 (20/20)", "bound": 86.09, "clears_theta_sat_75": true, "S_C0": 100, "reaches_s_floor": true, "P_L1_star": 100 },
+          "t-tally-board": { "S_C1": 100, "S_C1_by_variant": { "v1": 100, "v2": 100 }, "S_C1_minus": "100 (20/20)", "bound": 86.09, "clears_theta_sat_75": true, "S_C0": 100, "reaches_s_floor": true, "P_L1_star": 100 },
+          "what_it_settles": "react's vote: both L1 tasks clear at slice_model. §7.3's exclusion is taken on a cross-framework majority, which a single-framework pilot does not take.",
+          "what_it_shows_beside": "S_C0 is 100 as well, so P_L1 at react and slice_model sits at the ceiling: the popularity instrument has no room to separate react from anything above it. Whether it separates the panel is a part (b) question."
+        }
+      },
+      "not_executed": [
+        { "check": "R's observation-count criterion at slice_model", "why": "the trap arm p7 ran at haiku (0.7); no trap arm has run at slice_model. Its first artifacts were also subject to hole #24 until §221." },
+        { "check": "C-mix (§3.5)", "why": "the harness carries no C-mix condition (c0, c1, c2 only)" }
+      ]
+    },
+    "a_prime_panel_authored_checks": {
+      "state": "as 0.7 recorded: R stage attribution clears on the synthetic sample, D judge conformance inherited; the classifier and blinded double-judgment tests cannot be run by one author"
+    },
+    "b_multi_FW_slice": {
+      "state": "not executed",
+      "quote": "about $560 at slice_model and effort high, from p8's eight measured react cells (audit §216); about $280 at effort medium, estimated from one paired run (p9). Both are dominated by one Modification cell, t-due-dates, which hole #24 does not touch.",
+      "why_not": "budget: October's was $200 and the quote is several months of it"
+    }
+  },
+  "spend": {
+    "october_2026": "about $123.8 by the end of p12 (ledger $155.96 against $32.15 at September's end)",
+    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62 }
+  }
+}

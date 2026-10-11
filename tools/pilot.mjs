@@ -346,56 +346,14 @@ const PLANS = {
   // in each variant) supplies S_C0, which P_L1* divides when §7.3's branch (2)
   // is the one that fires. The L1 Generation tasks are read from the
   // manifests, as p6 read them, rather than listed here.
-  p11: () => {
-    const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
-    const slice = panel.models?.slice_model;
-    if (!slice) { console.error('the panel names no slice_model — p11 runs at it and has nothing to run at'); process.exit(2); }
-    if (args.includes('--model') && model !== slice) {
-      console.error(`p11 runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
-      process.exit(2);
-    }
-    const tasks = readdirSync(join(ROOT, 'tasks'))
-      .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
-      .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Generation' && m.level === 'L1'; })
-      .sort();
-    if (tasks.length === 0) { console.error('no L1 Generation task in the catalogue — p11 has no pool to test'); process.exit(2); }
-    const carve = Number(flag('--seeds', '20'));
-    const floor = Number(flag('--c0-seeds', '5'));
-    const REGISTERED = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
-      '--wall-clock-min', '60', '--token-limit', '2000000'];
-    const runs = [];
-    // Seed-major, so a run the cap stops leaves both tasks and both variants
-    // equally short rather than one task complete and the other untouched.
-    for (let seed = 1; seed <= carve; seed += 1) {
-      for (const task of tasks) {
-        for (const variant of ['v1', 'v2']) {
-          runs.push({
-            task, framework: 'react', condition: `c1.${variant}`, trial: seed, model: slice,
-            out: join(ROOT, 'traces', 'runs', 'pilot-p11', `${task}.react.c1.${variant}.s${seed}.json`),
-            timeoutMs: 120 * 60000,
-            argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-              '--condition', 'c1', '--tau', '32000', '--variant', variant,
-              '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
-          });
-        }
-      }
-    }
-    for (let seed = 1; seed <= floor; seed += 1) {
-      for (const task of tasks) {
-        for (const variant of ['v1', 'v2']) {
-          runs.push({
-            task, framework: 'react', condition: `c0.${variant}`, trial: seed, model: slice,
-            out: join(ROOT, 'traces', 'runs', 'pilot-p11', `${task}.react.c0.${variant}.s${seed}.json`),
-            timeoutMs: 120 * 60000,
-            argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-              '--condition', 'c0', '--variant', variant,
-              '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
-          });
-        }
-      }
-    }
-    return runs;
-  },
+  p11: () => saturationPlan('p11'),
+  // P12 — p11 AGAIN, ON THE CORRECTED TASK SET (audit §221). p11 measured, at
+  // C1, whether a react subject guessed that the core mount imports the
+  // component by name: its first submissions failed whole on `export default`
+  // (audit §220). The mounts now read either form, so this is the arm p11 was
+  // meant to be, in a directory of its own because the task set it runs on is
+  // not p11's — 0.8's frozen set moved at §221, and this is the set 0.9 takes.
+  p12: () => saturationPlan('p12'),
   // P9 — THE EFFORT LEVER (audit §216). p8 put 87% of its eight-cell cost on
   // one run: t-due-dates at effort high, green on its ninth submission for
   // $9.82, with 2,035 output tokens and 113,066 context tokens per call. Effort
@@ -444,6 +402,59 @@ const PLANS = {
     return runs;
   },
 };
+
+// §7.3's saturation arm at §10-1's carve-out, at slice_model: p11 and p12 are
+// the same plan on two task sets, so the plan is written once (audit §221).
+function saturationPlan(name) {
+  const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+  const slice = panel.models?.slice_model;
+  if (!slice) { console.error(`the panel names no slice_model — ${name} runs at it and has nothing to run at`); process.exit(2); }
+  if (args.includes('--model') && model !== slice) {
+    console.error(`${name} runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
+    process.exit(2);
+  }
+  const tasks = readdirSync(join(ROOT, 'tasks'))
+    .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
+    .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Generation' && m.level === 'L1'; })
+    .sort();
+  if (tasks.length === 0) { console.error(`no L1 Generation task in the catalogue — ${name} has no pool to test`); process.exit(2); }
+  const carve = Number(flag('--seeds', '20'));
+  const floor = Number(flag('--c0-seeds', '5'));
+  const REGISTERED = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+    '--wall-clock-min', '60', '--token-limit', '2000000'];
+  const runs = [];
+  // Seed-major, so a run the cap stops leaves both tasks and both variants
+  // equally short rather than one task complete and the other untouched.
+  for (let seed = 1; seed <= carve; seed += 1) {
+    for (const task of tasks) {
+      for (const variant of ['v1', 'v2']) {
+        runs.push({
+          task, framework: 'react', condition: `c1.${variant}`, trial: seed, model: slice,
+          out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c1.${variant}.s${seed}.json`),
+          timeoutMs: 120 * 60000,
+          argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+            '--condition', 'c1', '--tau', '32000', '--variant', variant,
+            '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+        });
+      }
+    }
+  }
+  for (let seed = 1; seed <= floor; seed += 1) {
+    for (const task of tasks) {
+      for (const variant of ['v1', 'v2']) {
+        runs.push({
+          task, framework: 'react', condition: `c0.${variant}`, trial: seed, model: slice,
+          out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c0.${variant}.s${seed}.json`),
+          timeoutMs: 120 * 60000,
+          argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+            '--condition', 'c0', '--variant', variant,
+            '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+        });
+      }
+    }
+  }
+  return runs;
+}
 
 function plan(name, tasks) {
   const runs = [];

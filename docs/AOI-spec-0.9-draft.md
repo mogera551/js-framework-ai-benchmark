@@ -19,6 +19,16 @@ body text is not written here: each item carries the design question the user
 decides first, with options and a recommendation (the repository's rule for
 semantics, frozen artifacts and spec text).
 
+**Decided 2026-10-18, every question as recommended:** 1-A slice_model only;
+2-A the request configuration is part of §9-4's harness member, no schema
+change; 2-B effort high; 3-A re-take the ladder calibration on the frozen
+scaffolds (p10 again, about $25, in November) and register what it returns;
+4-A the tolerance form; 5-A a re-derived ceiling takes effect at the next
+version; 5-B the token multiplier is the call ceiling the same derivation
+returns; 5-C the figures come from the re-take. The proposed texts at the end
+of this document follow those decisions. They carry no figures: items 3 and 5
+register numbers the re-take returns.
+
 **What §223 changed under this draft.** The frozen scaffolds of
 `tools/scaffolds/` mean a run now meets the panel's framework version; before
 them every react Stage 4 arm, p10 included, ran at react 19.3.0 (audit §223).
@@ -184,6 +194,87 @@ slice_model on the frozen scaffolds, with §3.1's removal applied (audit §223) 
 measures u and v at the model the scored runs use. Whether 0.9 re-registers
 them, raises s_trap, or records why eight runs are not evidence enough is
 decided on that arm.
+
+## Proposed texts
+
+Each is written against the 0.8 sentence quoted as its site. Bold marks the
+inserted words as the body marks a revision's own; "(0.9)" dates the clause as
+0.8 dated its own.
+
+**Item 1 — §12, Stage 4 row.** Replace "**(a) Single-FW**: execute the
+pre-registered checks (§11)" with:
+
+> **(a) Single-FW, at slice_model (§6.4) as part (b) is** — **named at 0.9:
+> the part named no model while the rows it resolves read properties of one —
+> run_limit's latencies and tokens, the steps N_idle reads, the unaided share
+> s_trap rests on — and a pilot run at a model outside the version's set is
+> evidence no row of §6.4 reads, recorded as run and read by none** —: execute
+> the pre-registered checks (§11)
+
+**Item 2 — §9-4.** Replace "The harness, the sealed corpus," with:
+
+> The harness — **together with the request it sends each model of the
+> version's set: whether the model thinks, at what effort and under what output
+> ceiling, sent on every call rather than left to a server default, which a
+> server change would move under an unchanged stamp; a lever overriding it
+> measures the lever and no scored run uses it (0.9)** —, the sealed corpus,
+
+**Item 3 and question 5-A — §12, Stage 4 row, after the clause "…**the order
+being normative there and this stage being where it is executed**, which is
+what §2.3 and §6.4's run_limit row both mean by "at Stage 4" and which this
+clause named a stage for without naming a step inside it."** Insert:
+
+> **What the order returns governs the next version and not the one whose
+> pilot ran it (0.9)**: every value it resolves, every ceiling it re-derives
+> and every value a repair of §2.3 places is a candidate of that version; the
+> version's registered values stand for its own runs; and the next version
+> registers each candidate or declines it with its reason, the record of this
+> part carrying a line for every row the order read — those that stood as well
+> as those that moved. **§2.3's repairs therefore act on candidates, which is
+> what keeps them reachable**: the ceiling that falls is the candidate ceiling,
+> the ladder-paced bound is re-checked against it, and the N_idle a repair
+> lowers is the candidate N_idle — 0.8 drafted the take-effect rule without
+> this and withdrew it, because a ceiling that could not fall inside the
+> version left the ceiling-falling repair with no antecedent (audit §208).
+
+with two consequential edits, which the ripple map §208 left names: §2.3's
+repair record, "where either constraint's repair fires and lowers a registered
+value" → "**where either constraint's repair fires and lowers the value the
+order carries for a row**"; and §6.4's run_limit (iv), "the ceiling being
+re-derivable downward" → "the ceiling being re-derivable downward **for the
+next version (§12)**". §12's sentence that §2.3 and the run_limit row mean the
+same by "at Stage 4" stays true and is not edited: the order is still executed
+there.
+
+**Question 5-B — §6.4's run_limit row, calibration column.** Replace "for the
+token ceiling that call ceiling times the p90" with:
+
+> for the token ceiling **the call ceiling the same derivation returns** times
+> the p90
+
+(iv)'s "the token ceiling to that ceiling times the p90", which follows "the
+call ceiling moving to what the wall-clock buys", already reads this way and
+is left as it is.
+
+**Item 4 — §4.5-c, Derivability.** After "…so that "repair it to green" is a
+solvable instruction rather than a search against a hidden oracle." — the
+§4.5-c occurrence; §2.2 restates the constraint in nearly the same words by
+naming §4.5-c, and stays true without an edit — insert:
+
+> **The interface the core set reads from the subject's tree is part of what
+> must follow — the module it imports and the form of its export — and where
+> the visible specification leaves a form open, the core set accepts every
+> form it leaves open rather than one of them (0.9)**: 0.8's task set read every
+> react, solid and angular component by its named export while no prompt or
+> shipped test said so, so a subject that wrote the default export failed every
+> core assertion at once and repaired nothing but the guess at its next
+> submission — a guess vue's and svelte's single-file components never face,
+> which made it a framework-dependent charge on every quantity that reads a
+> first artifact.
+
+**Figures, after the re-take.** §6.4's run_limit registered column (call and
+token ceilings) and N_idle's registered value, each with the re-take named as
+its source.
 
 ## Not opened
 

@@ -35,6 +35,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { conditionOf } from './lib/condition.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -144,7 +145,7 @@ const runs = files.map(({ dir, f }) => {
     level: m?.level ?? null,
     cell: type && m?.level ? `${type} ${m.level}` : null,
     framework: t.run.framework.name,
-    condition: t.run.condition.tau > 0 ? 'c1' : (t.run.condition.pull === 'none' ? 'c0' : 'c2'),
+    condition: conditionOf(t.run.condition),
     trial: t.run.trial,
     knobs,
     submissions: accepts.length,

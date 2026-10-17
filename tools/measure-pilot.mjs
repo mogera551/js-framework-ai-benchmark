@@ -23,6 +23,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { conditionOf } from './lib/condition.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -86,7 +87,7 @@ for (const f of files) {
     framework: t.run.framework.name,
     // §3's grid from the stamp itself: a push budget is C1, no budget with the
     // pull channel open is C2, and neither is C0.
-    condition: t.run.condition.tau > 0 ? 'c1' : (t.run.condition.pull === 'none' ? 'c0' : 'c2'),
+    condition: conditionOf(t.run.condition),
     trial: t.run.trial,
     status: corrected,
     // NOT HIDDEN. What the harness wrote stays beside what §0.3 reads, and the

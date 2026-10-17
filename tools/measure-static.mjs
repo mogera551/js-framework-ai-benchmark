@@ -72,10 +72,16 @@ const TSC = join(NM, 'typescript', 'bin', 'tsc');
 //   was in the lockfile when the vue pairs were classified (7b82635, 10.4.1)
 //   and left it at 116ea30, when the Angular toolchain was installed, so the
 //   frozen workspace can no longer run the lint those pairs were classified
-//   with. --vue-parser names a node_modules directory holding it, which is put
-//   ahead of the shared one on NODE_PATH; without it the vue lint is refused.
+//   with. catalog/examples/_vuelint holds that parser and nothing else, its
+//   lockfile matching e80d368's entries for the parser and the shared
+//   workspace's for every dependency, and its node_modules is put ahead of the
+//   shared one on NODE_PATH; the lint still runs on the shared eslint and
+//   eslint-plugin-vue (user's decision, 2026-10-18). Until then the parser was
+//   passed in from outside the repository on every run. --vue-parser still
+//   names another directory; without either the vue lint is refused.
 const NGLINT = join(EX, '_nglint');
-const VUE_PARSER = flag('--vue-parser', null);
+const VUELINT = join(EX, '_vuelint', 'node_modules');
+const VUE_PARSER = flag('--vue-parser', existsSync(join(VUELINT, 'vue-eslint-parser', 'package.json')) ? VUELINT : null);
 const ROUTES = {
   react: { lint: 'eslint.hooks-only.config.mjs', glob: 'n-*/react/**/*.tsx', type: { bin: TSC, args: ['--noEmit', '--pretty', 'false', '--listFiles', '-p', 'tsconfig.json'], read: 'tsc' } },
   vue: { lint: 'eslint.vue-only.config.mjs', glob: 'n-*/vue/**/*.vue', needsVueParser: true, type: { bin: join(NM, 'vue-tsc', 'bin', 'vue-tsc.js'), args: ['--noEmit', '--pretty', 'false', '--listFiles', '-p', 'tsconfig.vue.json'], read: 'tsc' } },
@@ -111,7 +117,7 @@ for (const fw of Object.keys(ROUTES).filter((f) => !ONLY || f === ONLY)) {
 
   // ---- the lint half
   if (route.needsVueParser && !VUE_PARSER) {
-    problems.push(`${fw} lint: refused — the frozen workspace lacks vue-eslint-parser, which eslint-plugin-vue 10 takes as a peer and which left the lockfile at 116ea30; pass --vue-parser <node_modules dir> holding the 10.4.1 the pairs were classified with`);
+    problems.push(`${fw} lint: refused — the frozen workspace lacks vue-eslint-parser, which eslint-plugin-vue 10 takes as a peer and which left the lockfile at 116ea30; run npm ci in catalog/examples/_vuelint, or pass --vue-parser <node_modules dir> holding the 10.4.1 the pairs were classified with`);
     continue;
   }
   const env = route.needsVueParser
@@ -120,7 +126,7 @@ for (const fw of Object.keys(ROUTES).filter((f) => !ONLY || f === ONLY)) {
   const lint = run(route.eslint ?? ESLINT, ['-c', route.lint, '--format', 'json', '--no-warn-ignored', route.glob, ...(route.extraGlobs ?? [])], env);
   if (route.needsVueParser) {
     const used = spawnSync(process.execPath, ['-e', 'process.stdout.write(require(require.resolve("vue-eslint-parser/package.json", { paths: [process.argv[1]] })).version)', join(NM, 'eslint-plugin-vue')], { encoding: 'utf8', env });
-    console.log(`${fw}: vue-eslint-parser ${used.stdout || 'unresolved'} from --vue-parser`);
+    console.log(`${fw}: vue-eslint-parser ${used.stdout || 'unresolved'} from ${resolve(VUE_PARSER) === resolve(VUELINT) ? 'catalog/examples/_vuelint' : '--vue-parser'}`);
   }
   let lintRead;
   try { lintRead = readEslint(JSON.parse(lint.stdout)); } catch {

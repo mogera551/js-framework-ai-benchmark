@@ -154,3 +154,14 @@ What changes at slice_model, row by row:
 - **Hole #16 stops deciding the direction.** At 0.7 the two multipliers fell on opposite sides of 2,000,000; at slice_model both are below it, so the multiplier decides the size of the move and not whether there is one.
 - **§2.3's repair would reach N_idle and not bind.** A call ceiling of 251 under the registered N_idle of 30 breaks the ladder-paced bound (13 × 30 + 10 = 400), and the repair lowers N_idle to the largest integer with 13 × N_idle + 10 ≤ 251, which is 18. N_idle's own criterion returns 14, and at 14 the bound is 192 ≤ 251, so the criterion's value already satisfies the inequality the repair enforces.
 - **Hole #15 still governs when any of this takes effect.**
+
+**Which framework this evidence was taken at (added 2026-10-18, audit §223).**
+The harness scaffolded every run afresh until §223, so p10 — like p5 before it
+and every react arm since 2026-09-09 — ran at react **19.3.0**, the newest
+release in the scaffold's `^19.2.8` range on its date, and not at the panel's
+19.2.8, which its traces stamp. The table above is evidence at 19.3.0. The
+rows it reads are latencies and step counts, which a minor release of the
+framework is not expected to move much, but that is an expectation and not a
+measurement; the user decided (§223, option (i)) that the arms stand as what
+they measured, and that whether to re-take them at the frozen scaffolds is
+decided with part (b)'s plan. 0.9 reads this table with that beside it.

@@ -51698,3 +51698,160 @@ task 集合の側は直り、門が付いた。**仕様の側はまだである�
 > **同じモデル、同じ文書、同じプロンプトで、1/28 が 40/40 になった。変えたのは、採点する側の一行だけだった。**
 
 ---
+
+## §223 有償 run の前に費用ゼロの掃引を流したら、器械の欠陥が三つ見つかった —— FW の版は凍結されておらず、文書の除去と ladder は条件を取り違えていた
+
+### 1. 何をしようとしていたか
+
+2026-10-18、現状の評価をユーザーと共有し、順序 A に決まった。10 月中に (a) の残りと多 FW smoke を済ませ、並行して 0.9 を (b) に要る範囲に絞って起草し、(b) は 11 月以降に回す。決まったことは三つある：vue の lint 作業場は `_vuelint` にする、多 FW smoke を追加する、10 月の支出は台帳の cap $225 の内側で最大約 $35 とする。
+
+多 FW smoke は有償である。走らせる前に、stub の driver で同じ task を費用ゼロで流した。この節の発見は、すべてその掃引から出た。
+
+### 2. vue の lint 作業場 —— `catalog/examples/_vuelint`（§217 の未決を閉じる）
+
+- **持つのは vue-eslint-parser 10.4.1 だけ**である。eslint と eslint-plugin-vue は、分類したときと同じく共有の木のものを使う。`_nglint` と違って eslint を持たないのは、共有の eslint と噛み合わないものが何も無いからである。欠けたのは peer 一つなので、その peer だけを戻した。
+- `.npmrc` に `legacy-peer-deps=true` を置き、parser の peer である eslint を入れさせない。`overrides` で依存を共有の木と同じ版に固定した。acorn は一度 8.19.0 に解決されたので、8.18.0 を足した。
+- **lockfile の 14 entry すべてで、版と integrity が一致した**。比較の相手は、parser と semver については e80d368（vue の分類を終えた commit）、それ以外は共有の lockfile である。
+- `measure-static` と `catalog-acceptance` は、既定でここを読むようにした。`--vue-parser` は上書き用に残す。vue の静的経路は 12/12 が再現し、件数の変化は 0。`test-measure-static` は 28 検査 0 失敗。
+- **誤操作。** `catalog-acceptance.mjs --help` で使い方を確かめるつもりだった。器械は知らない flag を無視し、既定の `_vuelint` で acceptance 全体を走らせて、`corpus/catalog-acceptance-0.8.json` を上書きした。差分は `run_on` と注記の二行だけで、件数はすべて 10-10 の記録と一致した。`_vuelint` で acceptance 全体が再現したことはここに記録し、ファイルは commit 済みの内容に戻した。§217 の記録は §217 の日付のままにする。
+
+### 3. 費用ゼロの掃引
+
+stub-green（参照実装を書いて提出する）と stub-answer（key を提出する）で、slice の 6 task × react 以外の 4 FW と、react の trap 4 task を流した。
+
+| | 結果 |
+|---|---|
+| vue | 6/6 green |
+| **svelte** | **0/6 —— 6 本とも build で落ちた** |
+| solid | 6/6 green |
+| angular | 6/6 green |
+| react の trap 4 task | 4/4 green |
+
+### 4. 欠陥 1 —— FW の版が凍結されていなかった
+
+svelte の build は次のように落ちた：`` `$lib` has been removed. Use `#lib` instead `` —— SvelteKit 3.0.0 が 2026-10-01 に出ていた。木の中身は svelte 5.57.2・Kit 3.1.0 で、panel の版は 5.56.10。
+
+**原因。** pair spec の scaffold は `npm create vite@latest`・`npm create vue@latest`・`sv@latest`・`@angular/cli@20` で作り、install は `npm install`（caret 範囲をその日に解決する）だった。版を固定するものはどこにも無い。trace の `framework.version` は panel の値を書くだけで、木を読まない。
+
+**panel の版は「その日の最新」だった。** gate を計測した時刻（2026-08-23T19:35〜19:38Z）の時点の最大版は、panel と完全に一致する：react 19.2.8・vue 3.5.41・svelte 5.56.10・solid 1.9.15・angular 20.3.29。
+
+**その後の漂流。**
+
+| | 凍結（08-23） | 09-09 | 10-08〜10-11 | 10-18 |
+|---|---|---|---|---|
+| react | 19.2.8 | 19.2.8 → 19.3.0（17:21Z） | **19.3.0** | 19.3.1 |
+| vue | 3.5.41 | 3.5.42 | 3.5.43 | 3.5.44 |
+| svelte | 5.56.10 | 5.57.0 | 5.57.2（Kit 3 は 10-01） | 5.57.2 |
+| solid | 1.9.15 | 1.9.15 | 1.9.17 | 1.9.17 |
+| angular | 20.3.29 | 20.3.30 | 20.3.33 | 20.3.34 |
+
+- react のテンプレートは `^19.2.8` を書く。**台帳と突き合わせると、19.3.0 の公開時刻より後の react の run は、p1〜p3 の一部と p4 以降のすべてにあたる**（0.7 の Stage 4 の腕 p5〜p7、0.8 の p8〜p12）。範囲から読めば、これらは 19.3.0 で走った。trace には版の証拠が残っていないので、これは範囲と公開日時からの推定である。
+- vue の今日のテンプレートは `^3.5.42` を要求するので、scaffold を作り直すだけでは凍結版 3.5.41 に戻れない。
+- §3.6 と §9-4 は FW の版を凍結すると書いている。spec の穴ではなく、器械の欠陥である。
+
+### 5. 欠陥 2 —— scaffold の文書を C1 でしか除いていなかった
+
+§3.1 は「Under C0 and C1 the harness therefore removes the scaffold's documentation files」と書き、さらに「The same removal applies to the trap tasks under every condition」と書く。harness の条件は `if (tau > 0)` だった。p12 の C0 の trace には README.md が載っている。
+
+- 0.8 で届いた範囲：p8 の C0（2 本）と p12 の C0（20 本）。S_C0 と P_L1\* はこの 20 本で読んでいる。θ_sat は C1 で読んでおり、C1 では除去が効いていた。
+- 0.7 で届いた範囲：p6 の C0 と、trap 腕 p7 の全 8 本。
+
+なお、TASK.md は task が持ち込む「既存アプリの振る舞いの記述」で、§3.1 が除く「FW の scaffold が置く文書」ではない。除去の対象は今までどおり scaffold 由来のものに限った。
+
+### 6. 欠陥 3 —— ladder が C0 と C1 でも発火していた
+
+§2.3 は「**Under C0 and C1 the ladder does not fire at all.**」と書き、C-mix も外に置く。harness の `inject()` が止めていたのは Comprehension だけだった。C-mix を実装する途中、C-mix で ladder を止める場所を探していて見つけた。trace を数えた：
+
+| pilot | 条件 | hint が入った run | 一回目の提出より前 |
+|---|---|---|---|
+| p1（haiku） | C1 | 14/20 | 4 |
+| p3（haiku） | C0 | 20/30 | 11 |
+| p6（haiku、0.7） | C0 / C1 | 6/8 ・ 6/8 | 0 |
+| p11 | C1 | 2/56 | 0 |
+| p8 | C0 | 0/2 | 0 |
+| p12 | C0 / C1 | 0/100 | 0 |
+
+pass@1 は index 1 で読むので、一回目の後の hint は pass@1 を動かさない。一回目の前に入ったのは haiku の p1 と p3 だけで、どの評決もこれらを読まない。
+
+### 7. ユーザーの判断（推奨どおり）
+
+- **版の固定：A。** 凍結時点の木を再構成して commit する。
+- **過去データ：(i)。** 逸脱として記録し、取り直すかどうかは (b) の計画のときに決める。
+- **文書の除去：§3.1 どおりに直す。**
+
+ladder の修正は判断を仰いでいない。除去と同じく spec の一文に器械を合わせるもので、C-mix の実装にもそのまま必要だったので、同じ変更に入れた。そのことをここに書いておく。
+
+### 8. 修正
+
+**(a) 凍結 scaffold —— `tools/build-scaffolds.mjs` と `tools/scaffolds/<fw>/`**
+
+- CLI は、gate の計測時刻より前に公開された最大版に固定した。install と core install は npm の `before` を同じ時刻にして解決した。
+- **検査を二つ置いた**：FW 本体が panel の版で入ること、scaffold に t-note-list の参照を重ねたときのファイル一覧が gate 記録（`tools/gate-results/<fw>.t-note-list.json`）と一致すること。5 FW とも両方通った。
+
+| FW | CLI | FW 本体 | vite | typescript | files | digest |
+|---|---|---|---|---|---:|---|
+| react | create-vite 9.1.2 | 19.2.8 | 8.2.2 | 6.0.3 | 19 | 5963e6e37f416951 |
+| vue | create-vue 3.23.0 | 3.5.41 | 8.2.2 | 6.0.3 | 29 | bb48adbce5cc6839 |
+| svelte | sv 0.17.0 | 5.56.10（Kit 2.70.3） | 8.2.2 | 6.0.3 | 15 | 17bdc4cf34a729bd |
+| solid | create-vite 9.1.2 | 1.9.15 | 8.2.2 | 6.0.3 | 18 | 7bc133838d2bcfb9 |
+| angular | @angular/cli 20.3.34（08-12 公開） | 20.3.29 | 7.3.6 | 5.9.3 | 22 | c6a107d9396a7b3b |
+
+（vitest 3.2.4・happy-dom 19.0.2 は 5 FW 共通。）
+
+- **二回作り直して、5 FW とも lockfile を含めて全ファイルがバイト単位で同一だった。** 再構成は再現する。
+- scaffold の `.gitignore` は `_gitignore` という名前で保存した。vue の `.gitignore` は `.vscode/*` を無視するので、そのままだと凍結物のうち何を追跡するかを scaffold 自身が決めてしまう。harness が敷くときに名前を戻す。
+- `.gitattributes` に `tools/scaffolds/** -text` を足した。この repo は `core.autocrlf=true` で、CLI は CRLF と LF の両方でファイルを書く。改行の変換が起きると、誰も変えていない scaffold の digest が動く。
+
+**(b) harness**
+
+- scaffold を毎回作るのをやめ、凍結した木を敷くようにした。敷く前に三つ確かめる：全ファイルの sha256 が記録と一致すること、一覧から計算し直した digest が記録と一致すること（記録の欄を信用しない）、凍結版が panel の版と一致すること。どれかが違えば RUN NOT STARTED。
+- 入れるのは `npm ci` 一回で、core install の分も lockfile に入っている。入った FW の版を node_modules から読み、panel と違えば拒否する。trace の `framework.version` は入った版を書く。`components.mode` には `scaffold <fw>@<digest>` を足した。§3.1 は除去集合を「the run header's `mode` and `framework.version` fields alone」から導けると書いているので、名指す場所はここになる。
+- 除去は C0・C1・trap task で行う。
+- ladder は C2 だけで発火する（`pull` は C2 の旧名）。
+- **C-mix**：`--condition cmix`。
+  - τ_mix は 8000 に固定した。§6.4 は τ_mix を基本 push 予算と等しく登録しているので、flag にはしない（`--tau` を付けると拒否する）。pull は clean。
+  - push は `corpus/c-mix.json` を宣言順に、文書単位で τ_mix まで入れる。集合は 324 token なので切り詰めは起きない。
+  - Generation と Trap 以外の task では拒否する。
+  - 除去は task の型に従う（Generation では残り、Trap では除かれる。§3.5 の作業木の規則どおり）。
+  - trace の条件は `{tau: 8000, pull: 'clean'}` で、両方の経路が開いている条件はこれしかない。
+- 未知の condition を拒否する行が、`fail` の定義より前でそれを呼んでいた。型を打ち間違えると、拒否の文ではなく ReferenceError が出る。定義を前に移した。
+
+**(c) 条件の読み手**
+
+六つの読み手（measure-allocation・aux-views・knobs・pilot・r-observations・saturation）が「τ > 0 なら C1」と書いていた。このままだと、C-mix の trace（trap 腕も含む）を C1 と数える。判定を `tools/lib/condition.mjs` の `conditionOf()` 一か所に寄せた。**既存の trace の読みは変わらない**：saturation（p12）、r-observations（p7）、knob calibration（p10）を作り直したところ、commit 済みのものと完全に一致した。
+
+**(d) C-mix 文書集合の検証を Stage 4 入口の後で再実行した。** `check-c-mix` の汚染は 0、`test-c-mix` は 10/0。
+
+**(e) 次の二つの腕の計画。** `tools/pilot.mjs` に p13（slice_model の trap 腕：選択済みの trap 4 task × react × C2 × 2 seed、登録値）と p14（多 FW smoke：slice のセルから t-due-dates を除いた 7 セル × vue・svelte・solid・angular × 1 seed、登録値）を足した。p14 は器械の欠陥を探す smoke であり、FW の比較としては読まない（§0.2-4）。走らせる前に、この節と一緒に commit する。
+
+**(f) 記録。** `corpus/stage-4-0.8.json` に `departures_found_at_223` を足した（三つの欠陥それぞれについて、0.8 の腕への届き、0.7 以前への届き、修正）。C-mix の未実行の理由も書き直した。`docs/AOI-spec-0.8-carry-forward.md` の After adoption に、p10 の証拠が react 19.3.0 で取られたことを書き足した。
+
+### 9. 検証
+
+- `test-harness` は **98 検査 0 失敗**（82 → 98）。新しい 16 件：
+  - 版と mode の刻印
+  - C2 の Generation では README が残る
+  - C0 と trap task では README が除かれる
+  - C0 では stall が hint を出さない
+  - C1 では idle が hint を出さない
+  - C-mix の三件（green・刻印、README が残る、ladder が発火しない）
+  - C-mix を Comprehension で拒否する、`--tau` を拒否する
+  - 未知の condition を名前で拒否する
+  - 変異させた scaffold 三種（1 byte、版、digest）を拒否する
+- **変異で確かめた**：除去を C1 だけに戻すと C0 の README が残り、ladder を全条件で生かすと C0 の stall が hint を 2 回出す。どちらも、検査が読む振る舞いが反転する。戻した後は元のファイルとバイト一致。
+- 六つの読み手のテスト：17・24・26・36・30・19 検査、すべて 0 失敗。
+- `check-tasks`・`check-freeze`・`check-panel`・`check-sweeps`：すべて通過。
+- **凍結 scaffold での掃引：53 本すべて green**（5 FW × slice の 6 task・C0 の 2 task・C-mix 1 本、react の trap 4 task × C2 と C-mix）。どの trace も panel の版（19.2.8・3.5.41・5.56.10・1.9.15・20.3.29）と上の表の digest を刻み、hint は 0。§3 で 0/6 だった svelte も、凍結 scaffold では 6/6 になった。
+- **API 実行：0。台帳は $155.96/$225 のまま。**
+
+### 10. 残すもの
+
+- `measure-gates`・`measure-injections`・`measure-pairs`・`measure-trap` も live scaffold を作るので、版が漂う。Stage 2・3 の器械で Stage 4 では走らせないが、走らせ直すときは凍結 scaffold に寄せる必要がある。まだ手を付けていない。
+- 0.7 と 0.8 の Stage 4 の腕は react 19.3.0 で取られた（判断 (i)）。取り直すかどうかは (b) の計画で決める。
+- C-mix の腕そのものはまだ走らせていない。
+
+### 11. この節が残す一文
+
+> **凍結したのは版の名前で、版そのものは毎朝更新されていた。**
+
+---

@@ -37,6 +37,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { conditionOf } from './lib/condition.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -80,7 +81,7 @@ for (const d of dirs) {
     const t = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const ev = t.events;
     const c = t.run.condition;
-    const condition = c.tau > 0 ? 'c1' : (c.pull === 'none' ? 'c0' : 'c2');
+    const condition = conditionOf(c);
     const task = t.run.task.id;
 
     const firstHintAt = ev.findIndex((e) => e.type === 'hint.given');

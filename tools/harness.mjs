@@ -29,7 +29,11 @@
 //     no event: §2.2 ranges doc.open over documents the agent opens, and the
 //     agent opened nothing; run.condition.tau names the condition. The
 //     framework's scaffold documentation is removed from the working tree
-//     under C1, which is §3.1's own sentence.
+//     under C0 and C1, and on the trap tasks under every condition, which is
+//     §3.1's own sentence (until audit §223 this harness removed it under C1
+//     alone).
+//   - The scaffold is the frozen one in tools/scaffolds/<fw>, at the panel's
+//     framework version, installed from its lockfile (audit §223).
 //   - Checkpoints are emitted at every submission, at every hint, and at run
 //     end (§2.2), each carrying a fresh build + core run; all are marked
 //     evidential, the narrowing being §6.1 calibration this stage cannot do.
@@ -53,6 +57,7 @@ import { load, rank, VERSION as RETRIEVER } from './retrieve.mjs';
 import { take, promptFor } from './push-bundle.mjs';
 import { countTokens, VERSION as TOKENIZER } from './tokenizer.mjs';
 import { VERSION as JUDGE, parser } from './judge.mjs';
+import { scaffoldDigest } from './lib/scaffold.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -89,8 +94,10 @@ export const RULE = {
   _stand_ins: '§6.4 registers these four and §2.3 re-derives them on the Stage 4 pilot. These are conservative stand-ins so the plumbing can run; a trace records the harness version, and the version moves with them.',
   stall: 'N_stall consecutive submissions whose passed set adds nothing over the best so far',
   idle: 'N_idle consecutive agent invocations without a submission',
-  ladder: 'steps 1..3 in order, nothing after exhaustion (§2.3); a task with no norm can only receive step 1',
-  c1: 'the bundle enters the context and emits no event; scaffold documentation is removed from the tree (§3.1)',
+  ladder: 'steps 1..3 in order, nothing after exhaustion (§2.3); a task with no norm can only receive step 1; fires under C2 alone — never under C0, C1 or C-mix, and never in a Comprehension run',
+  c1: 'the bundle enters the context and emits no event (§3.1)',
+  scaffold_docs: 'removed from the tree under C0 and C1, and on the trap tasks under every condition (§3.1)',
+  scaffold: 'the frozen tools/scaffolds/<fw> tree at the panel version, checked byte for byte and installed with npm ci (§3.6, §9-4)',
 };
 
 /** The version: this file's token stream plus the rule, comments and layout out. */
@@ -582,15 +589,27 @@ async function main() {
   // kept as the name C2 was reached by before the grid's names were used here,
   // so the traces already on disk stay re-runnable under the name that made
   // them.
+  //
+  // C-MIX (§3.5) is the unscored condition beside the grid: a generic standing
+  // push — corpus/c-mix.json, the set Stage 3 froze and tools/check-c-mix.mjs
+  // verifies to carry no trap-target norm — truncated to τ_mix, with clean
+  // pull. τ_mix equals §3.2's base push budget by registration (§6.4), so it is
+  // not a flag. The harness had no such condition until audit §223.
   const CONDITIONS = {
     c0: { tau: 0, pull: 'none' },
     c1: { tau: null, pull: 'none' },
     c2: { tau: 0, pull: 'clean' },
     pull: { tau: 0, pull: 'clean' },
+    cmix: { tau: 8000, pull: 'clean' },
   };
+  // `fail` is defined before the condition is read: the refusal of an unknown
+  // condition called it from above its own declaration, so a typo threw a
+  // ReferenceError instead of saying what was wrong (found at audit §223).
+  const fail = (why) => { console.error(`RUN NOT STARTED: ${why}`); process.exit(1); };
   const condition = flag('--condition', 'c2');
-  if (!CONDITIONS[condition]) fail(`no condition "${condition}" — §3's grid is c0, c1, c2`);
-  const tau = condition === 'c1' ? Number(flag('--tau', 8000)) : 0;
+  if (!CONDITIONS[condition]) fail(`no condition "${condition}" — §3's grid is c0, c1, c2, and §3.5 adds cmix`);
+  if (condition === 'cmix' && args.includes('--tau')) fail('τ_mix is registered (§6.4: the base push budget) and is not a flag');
+  const tau = condition === 'c1' ? Number(flag('--tau', 8000)) : condition === 'cmix' ? CONDITIONS.cmix.tau : 0;
   const pullChannel = CONDITIONS[condition].pull;
   const variant = flag('--variant', 'v1');
   const trial = Number(flag('--trial', 1));
@@ -603,7 +622,8 @@ async function main() {
   }
   const spec = JSON.parse(readFileSync(specPath, 'utf8'));
   const manifest = JSON.parse(readFileSync(join(ROOT, 'tasks', taskId, 'task.json'), 'utf8'));
-  const fail = (why) => { console.error(`RUN NOT STARTED: ${why}`); process.exit(1); };
+  // §3.5: "Stage 4 pilot only, on Generation and Trap tasks".
+  if (condition === 'cmix' && !['Generation', 'Trap'].includes(manifest.type)) fail(`C-mix runs on Generation and Trap tasks (§3.5), and ${taskId} is ${manifest.type}`);
 
   // A COMPREHENSION TASK IS ACCEPTED ON ITS ANSWER, AND THE ACCEPTANCE SET IS
   // READ DIRECTLY. §4.5-e makes the three parts of the answer three
@@ -636,6 +656,28 @@ async function main() {
   const fwVersion = (panel.proposed ?? []).find((f) => f.framework === framework)?.version ?? '?';
   const HARNESS = await versionOfSelf();
 
+  // THE FRAMEWORK A RUN MEETS IS THE ONE THE PANEL FROZE (§3.6, §9-4; audit
+  // §223). Until §223 every run scaffolded afresh — `npm create vite@latest`,
+  // `sv@latest`, a caret range resolved on the day — so the framework was
+  // whatever was newest that day while the trace stamped the panel's version:
+  // every react run from 2026-09-09 met 19.3, and SvelteKit 3 had stopped the
+  // svelte references building at all. tools/build-scaffolds.mjs rebuilt each
+  // scaffold as the gate run resolved it and froze it, lockfile and all; it is
+  // laid in here, refused if a byte moved, and installed with npm ci.
+  // AOI_SCAFFOLDS_PATH points the self-test at a mutated copy, as
+  // AOI_LEDGER_PATH points it at a fresh ledger; every check below still
+  // applies, and the digest the trace stamps is recomputed from the files.
+  const scaffoldDir = join(process.env.AOI_SCAFFOLDS_PATH || join(ROOT, 'tools', 'scaffolds'), framework);
+  if (!existsSync(join(scaffoldDir, 'scaffold.json'))) fail(`no frozen scaffold for ${framework} — tools/build-scaffolds.mjs makes it`);
+  const scaffold = JSON.parse(readFileSync(join(scaffoldDir, 'scaffold.json'), 'utf8'));
+  for (const f of scaffold.files) {
+    const p = join(scaffoldDir, 'files', ...f.path.split('/'));
+    if (!existsSync(p) || sha(readFileSync(p)) !== f.sha256) fail(`the frozen ${framework} scaffold does not match its record at ${f.path}`);
+  }
+  const scaffoldId = scaffoldDigest(scaffold.files);
+  if (scaffoldId !== scaffold.digest) fail(`the frozen ${framework} scaffold's digest is ${scaffoldId} and its record says ${scaffold.digest}`);
+  if (scaffold.frozen_version !== fwVersion) fail(`the frozen ${framework} scaffold carries ${scaffold.frozen_version} and the panel freezes ${fwVersion}`);
+
   // ---- scaffold -------------------------------------------------------------------
   const workRoot = flag('--work', tmpdir());
   mkdirSync(workRoot, { recursive: true });
@@ -643,13 +685,20 @@ async function main() {
   // --keep-submissions implies --keep: a copy nobody can read is no copy.
   const keepSubmissions = args.includes('--keep-submissions');
   const proj = join(work, spec.project_dir || 'app');
-  let step = sh(spec.scaffold, work);
-  if (step.status !== 0 || !existsSync(proj)) fail(`scaffold failed: ${step.tail.split(LF)[0]}`);
+  for (const f of scaffold.files) {
+    const to = join(proj, ...f.path.split('/').map((p) => (p === '_gitignore' ? '.gitignore' : p)));
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(join(scaffoldDir, 'files', ...f.path.split('/')), to);
+  }
 
-  // §3.1: under C1 the framework's scaffold documentation is removed from the
-  // working tree. What the scaffold placed is what is there before the task is.
+  // §3.1: the framework's scaffold documentation is removed from the working
+  // tree under C0 and C1, and on the trap tasks under every condition. What the
+  // scaffold placed is what is there before the task is. Until §223 this read
+  // `tau > 0` and removed it under C1 alone, so every C0 arm and the trap arm
+  // ran with the framework's README in the tree.
   const scaffoldDocs = walkTree(proj).filter((f) => /\.(md|mdx|txt)$/i.test(f));
-  if (tau > 0) for (const f of scaffoldDocs) rmSync(join(proj, f), { force: true });
+  const removesDocs = condition === 'c0' || condition === 'c1' || manifest.type === 'Trap';
+  if (removesDocs) for (const f of scaffoldDocs) rmSync(join(proj, f), { force: true });
 
   // THE STARTING TREE IS WHAT §9-4 SAYS THE TASK IS HANDED OVER IN. A
   // Modification or Migration task hands over start/; a Generation task hands
@@ -662,12 +711,14 @@ async function main() {
   if (spec.task.start_dir) copyDir(join(ROOT, spec.task.start_dir), proj);
   else if (isComprehension) copyDir(join(ROOT, spec.task.reference_dir), proj);
 
-  step = sh(spec.install, proj);
+  // The frozen lockfile already holds the core set's own packages (the pair
+  // spec's core_install, resolved at the same instant), so one npm ci installs
+  // everything, and the framework installed is checked rather than assumed.
+  let step = sh('npm ci --no-audit --no-fund', proj);
   if (step.status !== 0) fail(`install failed: ${step.tail.split(LF)[0]}`);
-  if (spec.core_install) {
-    step = sh(spec.core_install, proj);
-    if (step.status !== 0) fail(`core install failed: ${step.tail.split(LF)[0]}`);
-  }
+  let installedVersion = null;
+  try { installedVersion = JSON.parse(readFileSync(join(proj, 'node_modules', ...spec.version_from.split('/'), 'package.json'), 'utf8')).version; } catch { /* refused below */ }
+  if (installedVersion !== fwVersion) fail(`${spec.version_from} installed as ${installedVersion ?? 'nothing'}, and the panel freezes ${fwVersion}`);
   copyDir(join(ROOT, spec.task.core_dir), join(proj, '__core__'));
   copyFileSync(join(ROOT, spec.task.assertions), join(proj, '__core__', 'assertions.mjs'));
   if (spec.task.answer_dir) {
@@ -723,7 +774,7 @@ async function main() {
     run: {
       index_version: '0.7',
       task: { id: taskId, version: '0.6', variant: 'public' },
-      framework: { name: framework, version: fwVersion },
+      framework: { name: framework, version: installedVersion },
       model: driverName.startsWith('stub-') ? { name: 'stub', version: driverName } : { name: model, version: model },
       components: {
         harness: `harness@${HARNESS}`,
@@ -735,7 +786,9 @@ async function main() {
         registry: 'none — the calibration registry is not carried here',
         judge: JUDGE,
         tokenizer: TOKENIZER,
-        mode: 'documented default development configuration (§3.6)',
+        // §3.1 derives the removed set from `mode` and `framework.version`, so
+        // the frozen scaffold the run was laid on is named here (audit §223).
+        mode: `documented default development configuration (§3.6); scaffold ${framework}@${scaffoldId}`,
       },
       condition: { tau, pull: pullChannel },
       prompt_variant: variant,
@@ -757,10 +810,28 @@ async function main() {
   };
 
   const prompt = promptFor(taskId, framework, variant);
-  const bundle = tau > 0
-    ? take(rank(prompt, corpus), corpus, tau, (d) => countTokens(d._text ?? '')).taken
-        .map((t) => ({ doc_id: t.doc_id, text: corpus.documents.find((d) => d.doc_id === t.doc_id)?._text ?? '' }))
-    : null;
+  // Under C-mix the push is the frozen set in its declared order rather than a
+  // retrieval, taken whole document by whole document up to τ_mix tokens, the
+  // same procedure take() applies to the C1 bundle. At 324 tokens the set as
+  // frozen fits whole, so nothing is truncated; the rule is applied anyway.
+  const cmixBundle = () => {
+    const set = JSON.parse(readFileSync(join(ROOT, 'corpus', 'c-mix.json'), 'utf8')).documents;
+    const taken = [];
+    let used = 0;
+    for (const d of set) {
+      const n = countTokens(d.text);
+      if (used + n > tau) break;
+      taken.push({ doc_id: d.id, text: d.text });
+      used += n;
+    }
+    return taken;
+  };
+  const bundle = condition === 'cmix'
+    ? cmixBundle()
+    : tau > 0
+      ? take(rank(prompt, corpus), corpus, tau, (d) => countTokens(d._text ?? '')).taken
+          .map((t) => ({ doc_id: t.doc_id, text: corpus.documents.find((d) => d.doc_id === t.doc_id)?._text ?? '' }))
+      : null;
 
   const byId = new Map(corpus.documents.map((d) => [d.doc_id, d]));
   const norm = manifest.targets_norm ?? manifest.turns_on_norm ?? null;
@@ -777,6 +848,7 @@ async function main() {
 
   const hints = [];
   let ladderStep = 0;
+  const ladderLive = condition === 'c2' || condition === 'pull';
   function inject(kind) {
     // NOTHING FIRES IN A COMPREHENSION RUN, UNDER ANY CONDITION (§0.3, §2.3).
     // §0.3's green row decides that type at submission index 1 and caps it
@@ -787,6 +859,14 @@ async function main() {
     // had no guard at all until §179, and `isComprehension` appeared nowhere
     // near either trigger.
     if (isComprehension) return null;
+    // THE LADDER FIRES UNDER C2 AND C3 ALONE (§2.3, audit §223). "Under C0 and
+    // C1 the ladder does not fire at all": a hint is documentation-derived, a
+    // third channel that would break P's τ = 0 premise under C0 and put the
+    // curve at an unrecorded budget under C1, and §5.2-P's one-shot window
+    // forbids one before index 1 there and under C-mix. This harness guarded
+    // Comprehension alone until §223, and haiku pilots p1, p3 and p6 and
+    // slice_model's p11 carry hints under C0 or C1 because of it.
+    if (!ladderLive) return null;
     if (ladderStep >= 3) return null; // exhausted (§2.3): further detections inject nothing
     const next = ladderStep + 1;
     if (next > 1 && !normWords) return null; // steps 2 and 3 state the norm, and this task has none

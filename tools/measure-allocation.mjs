@@ -30,6 +30,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { conditionOf } from './lib/condition.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -145,7 +146,7 @@ for (const d of readdirSync(tracesRoot)) {
       pilot: d,
       task: t.run.task.id,
       framework: t.run.framework?.name ?? null,
-      condition: c.tau > 0 ? 'c1' : (c.pull === 'none' ? 'c0' : 'c2'),
+      condition: conditionOf(c),
       seed: t.run.seed ?? t.run.trial ?? null,
       variant: t.run.prompt_variant ?? null,
     });

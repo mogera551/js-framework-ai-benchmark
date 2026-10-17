@@ -347,6 +347,71 @@ const PLANS = {
   // is the one that fires. The L1 Generation tasks are read from the
   // manifests, as p6 read them, rather than listed here.
   p11: () => saturationPlan('p11'),
+  // P13 — THE TRAP ARM AT slice_model (audit §223). p7 ran §5.2-R's
+  // observation-count arm at claude-haiku-4-5, outside the model set (hole
+  // #21), on first artifacts hole #24 still reached, with the scaffold's README
+  // in the tree where §3.1 removes it on every trap task, and at whatever react
+  // was newest that day. This is p7's arm again with all four corrected: the
+  // selected trap row at react under C2, two seeds, at §6.4's registered
+  // values, at slice_model, on the frozen scaffold. Like p7 it cannot reach the
+  // verdict — n_min = 20 is out of reach of eight runs — and what it measures
+  // is the shares the s_trap sizing rests on, u and v, at the model the scored
+  // runs will use (0.9's u₀ / v₀ item).
+  p13: () => {
+    const slice = sliceModel('p13');
+    const seeds = Number(flag('--seeds', '2'));
+    const tasks = readdirSync(join(ROOT, 'tasks'))
+      .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
+      .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Trap' && m.selected === true; })
+      .sort();
+    if (!tasks.length) { console.error('no selected Trap task in the catalogue — p13 has no trap row to run'); process.exit(2); }
+    const runs = [];
+    for (let seed = 1; seed <= seeds; seed += 1) {
+      for (const task of tasks) {
+        runs.push({
+          task, framework: 'react', condition: 'c2', trial: seed, model: slice,
+          out: join(ROOT, 'traces', 'runs', 'pilot-p13', `${task}.react.c2.s${seed}.json`),
+          timeoutMs: 120 * 60000,
+          argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...REGISTERED_KNOBS],
+        });
+      }
+    }
+    return runs;
+  },
+  // P14 — THE MULTI-FW SMOKE (audit §223). Every slice_model run so far was
+  // at react; the four other frameworks have never met slice_model, the
+  // corrected task set or the frozen scaffolds. Hole #24 was a framework-
+  // dependent defect a react pilot found by luck, and §223's scaffold drift
+  // stopped every svelte reference building — so before part (b) spends about
+  // $560 across the panel, this asks the cheap question first: does each
+  // framework's run reach a verdict the instrument can stand behind. §12's
+  // slice cells less t-due-dates (87% of p8's cost, and a Modification task
+  // whose starting trees the zero-cost stub sweep already exercises), at vue,
+  // svelte, solid and angular, one seed, registered values.
+  //
+  // WHAT IT IS NOT. One seed per cell is no allocation, and the results are
+  // not read as a comparison of frameworks: §0.2-4 has the slice decide that,
+  // at the allocation §12 registers. A defect found here is fixed as hole #24
+  // was; anything this shows about saturation is the slice's to measure.
+  p14: () => {
+    const slice = sliceModel('p14');
+    const runs = [];
+    for (const framework of FRAMEWORKS.filter((f) => f !== 'react')) {
+      for (const [tasks, cond] of [[SLICE_C2.filter((t) => t !== 't-due-dates'), 'c2'], [SLICE_C0, 'c0']]) {
+        for (const task of tasks) {
+          runs.push({
+            task, framework, condition: cond, trial: 1, model: slice,
+            out: join(ROOT, 'traces', 'runs', 'pilot-p14', `${task}.${framework}.${cond}.s1.json`),
+            timeoutMs: 120 * 60000,
+            argv: [task, framework, '--driver', 'anthropic', '--model', slice,
+              '--condition', cond, '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+          });
+        }
+      }
+    }
+    return runs;
+  },
   // P12 — p11 AGAIN, ON THE CORRECTED TASK SET (audit §221). p11 measured, at
   // C1, whether a react subject guessed that the core mount imports the
   // component by name: its first submissions failed whole on `export default`
@@ -402,6 +467,23 @@ const PLANS = {
     return runs;
   },
 };
+
+// §6.4's registered values, as p5 onward pass them.
+const REGISTERED_KNOBS = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+  '--wall-clock-min', '60', '--token-limit', '2000000'];
+
+// The panel's slice_model, which a plan that runs at it reads rather than takes
+// from --model; a --model that differs is refused (p8's rule).
+function sliceModel(name) {
+  const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+  const slice = panel.models?.slice_model;
+  if (!slice) { console.error(`the panel names no slice_model — ${name} runs at it and has nothing to run at`); process.exit(2); }
+  if (args.includes('--model') && model !== slice) {
+    console.error(`${name} runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
+    process.exit(2);
+  }
+  return slice;
+}
 
 // §7.3's saturation arm at §10-1's carve-out, at slice_model: p11 and p12 are
 // the same plan on two task sets, so the plan is written once (audit §221).

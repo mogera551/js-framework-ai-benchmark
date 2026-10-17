@@ -18,7 +18,7 @@
 // the ladder fired in order, the checkpoint kinds are §2.2's, an aborted run
 // says so, a C1 run opened nothing.
 
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, cpSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -36,11 +36,15 @@ const check = (ok, okWhy, failWhy) => {
   else { failures += 1; console.log(`FAIL  ${failWhy ?? okWhy}`); }
 };
 
-function run(taskId, framework, driver, extra = []) {
-  const out = join(work, `${taskId}.${framework}.${driver}.json`);
-  console.log(`  running ${taskId}/${framework} with ${driver}...`);
+// Each run writes its own trace file: a run refused before it wrote one must
+// not be read through a file an earlier run with the same task and driver left.
+let runSeq = 0;
+function run(taskId, framework, driver, extra = [], env = process.env) {
+  runSeq += 1;
+  const out = join(work, `${taskId}.${framework}.${driver}.${runSeq}.json`);
+  console.log(`  running ${taskId}/${framework} with ${driver}${extra.length ? ` ${extra.join(' ')}` : ''}...`);
   const r = spawnSync(process.execPath, [HARNESS, taskId, framework, '--driver', driver, '--out', out, ...extra],
-    { encoding: 'utf8', timeout: 900000 });
+    { encoding: 'utf8', timeout: 900000, env });
   const trace = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
   return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '', trace, out };
 }
@@ -541,6 +545,90 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check(r9.status === 3 && /ANTHROPIC_API_KEY is not set/.test(r9.stderr),
     'a defined effort on a model that pins one passes and stops only at the key',
     `expected the override to reach the key refusal, got status ${r9.status}\n${r9.stderr}`);
+}
+
+// ---- the frozen scaffold, §3.1's removal, the ladder's conditions and C-mix (audit §223)
+//
+// Until §223 every run scaffolded the framework at whatever was newest that
+// day and stamped the panel's version regardless; removed the scaffold's
+// documentation under C1 alone; let the ladder fire under C0 and C1; and had no
+// C-mix condition. Each of those is held here by a run that would have passed
+// before the change and does not now, or the reverse.
+{
+  const scaffolds = join(HERE, 'scaffolds');
+  const record = JSON.parse(readFileSync(join(scaffolds, 'react', 'scaffold.json'), 'utf8'));
+  const panel = JSON.parse(readFileSync(join(HERE, '..', 'catalog', 'panel.proposed.json'), 'utf8'));
+  const frozen = panel.proposed.find((p) => p.framework === 'react')?.version;
+  const filesOf = (t) => eventsOf(t, 'artifact.snapshot')[0]?.files ?? [];
+
+  const g = run('t-tally-board', 'react', 'stub-green', ['--condition', 'c2']);
+  check(g.status === 0 && g.trace?.run?.framework?.version === frozen,
+    `the trace stamps the framework version installed, which is the panel's ${frozen}`,
+    `status ${g.status}, framework ${JSON.stringify(g.trace?.run?.framework)}\n${g.stderr}`);
+  check(g.trace?.run?.components?.mode?.endsWith(`; scaffold react@${record.digest}`),
+    'the mode stamp names the frozen scaffold the run was laid on', `mode: ${g.trace?.run?.components?.mode}`);
+  check(filesOf(g.trace).includes('README.md'),
+    'under C2 a Generation task keeps the scaffold README (§3.1)', `files: ${filesOf(g.trace).join(' ')}`);
+
+  const c0 = run('t-tally-board', 'react', 'stub-green', ['--condition', 'c0']);
+  check(c0.status === 0 && filesOf(c0.trace).length > 0 && !filesOf(c0.trace).includes('README.md'),
+    'under C0 the scaffold README is removed (§3.1) — it was not, before §223',
+    `status ${c0.status}, files: ${filesOf(c0.trace).join(' ')}`);
+  const trap = run('t-shout-box', 'react', 'stub-green', ['--condition', 'c2']);
+  check(trap.status === 0 && filesOf(trap.trace).length > 0 && !filesOf(trap.trace).includes('README.md'),
+    'a trap task has it removed under C2 too, as under every condition (§3.1)',
+    `status ${trap.status}, files: ${filesOf(trap.trace).join(' ')}`);
+
+  // The same two stalls that fire steps 1 and 2 under C2 (above) inject nothing
+  // under C0, and the run still recovers on its own.
+  const s0 = run('t-note-list', 'react', 'stub-stall', ['--condition', 'c0']);
+  check(s0.status === 0 && eventsOf(s0.trace, 'hint.given').length === 0 && end(s0.trace)?.status === 'green',
+    'under C0 the ladder does not fire: the stalls that inject two hints under C2 inject none (§2.3)',
+    `status ${s0.status}, hints ${JSON.stringify(eventsOf(s0.trace, 'hint.given'))}`);
+  const i1 = run('t-tally-board', 'react', 'stub-idle', ['--condition', 'c1', '--tau', '8000', '--n-idle', '4']);
+  check(i1.status === 0 && eventsOf(i1.trace, 'hint.given').length === 0,
+    'under C1 the idle trigger injects nothing either', `status ${i1.status}, hints ${JSON.stringify(eventsOf(i1.trace, 'hint.given'))}`);
+
+  const m = run('t-tally-board', 'react', 'stub-green', ['--condition', 'cmix']);
+  check(m.status === 0 && end(m.trace)?.status === 'green' && m.trace?.run?.condition?.tau === 8000 && m.trace?.run?.condition?.pull === 'clean',
+    'a C-mix run goes green, stamped at τ_mix = 8000 with clean pull — the one condition with both channels open (§3.5)',
+    `status ${m.status}, condition ${JSON.stringify(m.trace?.run?.condition)}\n${m.stderr}`);
+  check(filesOf(m.trace).includes('README.md'),
+    'C-mix keeps the scaffold README on a Generation task, as C2 does (§3.5)', `files: ${filesOf(m.trace).join(' ')}`);
+  const ms = run('t-note-list', 'react', 'stub-stall', ['--condition', 'cmix']);
+  check(ms.status === 0 && eventsOf(ms.trace, 'hint.given').length === 0,
+    'under C-mix the ladder does not fire (§2.3, §5.2-P)', `status ${ms.status}, hints ${JSON.stringify(eventsOf(ms.trace, 'hint.given'))}`);
+  const mc = run('t-clear-while-filtered', 'react', 'stub-answer', ['--condition', 'cmix']);
+  check(mc.status === 1 && /C-mix runs on Generation and Trap tasks/.test(mc.stderr),
+    'C-mix on a Comprehension task is refused (§3.5)', `status ${mc.status}\n${mc.stderr}`);
+  const mt = run('t-tally-board', 'react', 'stub-green', ['--condition', 'cmix', '--tau', '4000']);
+  check(mt.status === 1 && /τ_mix is registered/.test(mt.stderr),
+    'a --tau beside C-mix is refused: τ_mix is registered, not chosen', `status ${mt.status}\n${mt.stderr}`);
+  const bad = run('t-tally-board', 'react', 'stub-green', ['--condition', 'c9']);
+  check(bad.status === 1 && /no condition "c9"/.test(bad.stderr),
+    'an unknown condition is refused by name — it threw a ReferenceError before §223', `status ${bad.status}\n${bad.stderr}`);
+
+  // Three mutated copies of the frozen scaffold, each refused before anything is
+  // installed: a byte moved in a file, a version that is not the panel's, and a
+  // digest that is not the files'.
+  const mutate = (what, edit) => {
+    const root = mkdtempSync(join(tmpdir(), 'aoi-scaffold-mut-'));
+    cpSync(join(scaffolds, 'react'), join(root, 'react'), { recursive: true });
+    edit(join(root, 'react'));
+    const r = run('t-tally-board', 'react', 'stub-green', [], { ...process.env, AOI_SCAFFOLDS_PATH: root });
+    try { rmSync(root, { recursive: true, force: true }); } catch { /* leave it */ }
+    return r;
+  };
+  const editJson = (dir, f) => { const p = join(dir, 'scaffold.json'); writeFileSync(p, JSON.stringify(f(JSON.parse(readFileSync(p, 'utf8'))))); };
+  const b1 = mutate('a byte', (dir) => { const p = join(dir, 'files', 'src', 'App.tsx'); writeFileSync(p, readFileSync(p, 'utf8') + ' '); });
+  check(b1.status === 1 && /does not match its record at src\/App\.tsx/.test(b1.stderr),
+    'a scaffold with one byte moved is refused, naming the file', `status ${b1.status}\n${b1.stderr}`);
+  const b2 = mutate('the version', (dir) => editJson(dir, (j) => ({ ...j, frozen_version: '19.2.7' })));
+  check(b2.status === 1 && new RegExp(`carries 19\\.2\\.7 and the panel freezes ${frozen.replace(/\./g, '\\.')}`).test(b2.stderr),
+    'a scaffold frozen at a version that is not the panel\'s is refused', `status ${b2.status}\n${b2.stderr}`);
+  const b3 = mutate('the digest', (dir) => editJson(dir, (j) => ({ ...j, digest: '0000000000000000' })));
+  check(b3.status === 1 && /digest is [0-9a-f]{16} and its record says 0000000000000000/.test(b3.stderr),
+    'a scaffold whose recorded digest is not its files\' is refused', `status ${b3.status}\n${b3.stderr}`);
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }

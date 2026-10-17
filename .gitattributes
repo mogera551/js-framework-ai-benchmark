@@ -11,3 +11,12 @@
 # from a published package and took a digest of, so they are handed through
 # unchanged.
 corpus/documents/** -text
+
+# THE FROZEN SCAFFOLDS ARE FROZEN BY DIGEST TOO, ON THE SAME GROUND.
+#
+# tools/scaffolds/<fw>/scaffold.json carries a sha256 per file and a digest of
+# the set, which tools/harness.mjs stamps into every trace and checks before it
+# lays the scaffold in. The CLIs wrote some of these files with CRLF and some
+# with LF; a conversion either way would move the digest of a scaffold nobody
+# changed (audit §223).
+tools/scaffolds/** -text

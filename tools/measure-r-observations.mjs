@@ -35,6 +35,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { attribute, admissible, highestStep, RULE, VERSION } from './attribute.mjs';
+import { conditionOf } from './lib/condition.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -192,7 +193,7 @@ for (const { d, f } of files) {
     },
     framework: trace.run.framework.name,
     model: trace.run.model?.name ?? null,
-    condition: trace.run.condition.tau > 0 ? 'c1' : (trace.run.condition.pull === 'none' ? 'c0' : 'c2'),
+    condition: conditionOf(trace.run.condition),
     variant: trace.run.prompt_variant ?? null,
     trial: trace.run.trial ?? null,
     step,                       // null / 1 / 2 / 3 — the highest ladder step injected

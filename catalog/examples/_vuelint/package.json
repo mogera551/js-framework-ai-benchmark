@@ -1,0 +1,17 @@
+{
+  "name": "aoi-catalog-examples-vue-lint-parser",
+  "private": true,
+  "description": "The one package §5.2-I's static route needs for vue that the shared workspace no longer carries. eslint-plugin-vue 10 takes vue-eslint-parser as a PEER dependency; 10.4.1 was in catalog/examples' lockfile when the vue pairs were classified (7b82635..e80d368) and left it at 116ea30, when the Angular toolchain was installed, so the frozen workspace can no longer run the lint those pairs were classified with (audit §217). This workspace holds that parser and nothing else: the lint still runs on the shared workspace's eslint and eslint-plugin-vue, and tools/measure-static.mjs puts this node_modules ahead of the shared one on NODE_PATH. Unlike _nglint it carries no eslint of its own, because nothing here is incompatible with the shared eslint — a peer went missing, and only the peer is restored. The overrides pin the parser's dependencies to the versions the shared workspace holds, which are the versions it resolved them to at classification; .npmrc keeps npm from installing eslint as the parser's peer. Install with `npm ci` in this directory.",
+  "dependencies": {
+    "vue-eslint-parser": "10.4.1"
+  },
+  "overrides": {
+    "acorn": "8.18.0",
+    "debug": "4.4.3",
+    "eslint-scope": "9.1.2",
+    "eslint-visitor-keys": "5.0.1",
+    "espree": "11.2.0",
+    "esquery": "1.7.0",
+    "semver": "7.8.5"
+  }
+}

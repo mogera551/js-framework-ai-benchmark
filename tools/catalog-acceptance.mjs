@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // §5.2-I's catalog acceptance, run at Stage 4 entry, and its acceptance record.
 //
-//   node tools/catalog-acceptance.mjs --vue-parser <node_modules dir> [--out corpus/catalog-acceptance-0.8.json]
+//   node tools/catalog-acceptance.mjs [--vue-parser <node_modules dir>] [--out corpus/catalog-acceptance-0.8.json]
 //
 // "Catalog acceptance runs at Stage 4 entry, once the Stage 3 harness exists
 // (§12). It is two automated checks, not one." Example validity: every
@@ -20,8 +20,10 @@
 //   static route       tools/measure-static.mjs
 //   runtime route      tools/measure-runtime.mjs
 //
-// --vue-parser is passed through to the static route; see that file for why the
-// frozen workspace cannot run the vue lint without it. The held-out norm is
+// The vue lint's parser comes from catalog/examples/_vuelint, or from
+// --vue-parser where one is passed, and is handed through to the static route;
+// see that file for why the frozen workspace cannot run the vue lint without
+// it. The held-out norm is
 // counted on disk rather than taken from the record, since "restored in the
 // next version once its examples pass" is a question about what is on disk now.
 //
@@ -31,7 +33,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runtimeReproduces, classify } from './lib/static-route.mjs';
 
@@ -43,12 +45,13 @@ const flag = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const VUE_PARSER = flag('--vue-parser', null);
+const VUELINT = join(EX, '_vuelint', 'node_modules');
+const VUE_PARSER = flag('--vue-parser', existsSync(join(VUELINT, 'vue-eslint-parser', 'package.json')) ? VUELINT : null);
 const OUT = flag('--out', join(ROOT, 'corpus', 'catalog-acceptance-0.8.json'));
 const CLASSIFICATION = flag('--classification', join(ROOT, 'catalog', 'classification.json'));
 if (!VUE_PARSER) {
-  console.error('usage: node tools/catalog-acceptance.mjs --vue-parser <node_modules dir> [--out <file>]');
-  console.error('the vue lint cannot run from the frozen workspace (audit §217), and an acceptance record missing a fifth of the static route is not one');
+  console.error('usage: node tools/catalog-acceptance.mjs [--vue-parser <node_modules dir>] [--out <file>]');
+  console.error('the vue lint cannot run from the frozen workspace (audit §217), and an acceptance record missing a fifth of the static route is not one: run npm ci in catalog/examples/_vuelint');
   process.exit(2);
 }
 const classification = JSON.parse(readFileSync(CLASSIFICATION, 'utf8'));
@@ -135,7 +138,9 @@ const record = {
     eslint_shared: versionOf(EX, 'eslint'),
     eslint_angular_workspace: versionOf(join(EX, '_nglint'), 'eslint'),
     vue_eslint_parser: versionOf(dirname(VUE_PARSER), 'vue-eslint-parser') ?? JSON.parse(readFileSync(join(VUE_PARSER, 'vue-eslint-parser', 'package.json'), 'utf8')).version,
-    vue_eslint_parser_note: 'supplied with --vue-parser: the frozen workspace no longer carries it (left the lockfile at 116ea30); the version is the one the vue pairs were classified with (lockfile at 7b82635..e80d368), its integrity checked against that lockfile (audit §217)',
+    vue_eslint_parser_note: resolve(VUE_PARSER) === resolve(VUELINT)
+      ? 'from catalog/examples/_vuelint: the frozen workspace no longer carries it (left the lockfile at 116ea30); that workspace pins the version the vue pairs were classified with, its lockfile matching e80d368 for the parser and the shared workspace for every dependency (audit §217, workspace decided 2026-10-18)'
+      : 'supplied with --vue-parser: the frozen workspace no longer carries it (left the lockfile at 116ea30); the version is the one the vue pairs were classified with (lockfile at 7b82635..e80d368), its integrity checked against that lockfile (audit §217)',
     typescript: versionOf(EX, 'typescript'),
     vue_tsc: versionOf(EX, 'vue-tsc'),
     svelte_check: versionOf(EX, 'svelte-check'),

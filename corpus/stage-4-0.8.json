@@ -60,7 +60,7 @@
       },
       "not_executed": [
         { "check": "R's observation-count criterion at slice_model", "why": "the trap arm p7 ran at haiku (0.7); no trap arm has run at slice_model. Its first artifacts were also subject to hole #24 until §221." },
-        { "check": "C-mix (§3.5)", "why": "the harness carries no C-mix condition (c0, c1, c2 only)" }
+        { "check": "C-mix (§3.5)", "why": "the harness carried no C-mix condition until §223, which added it (τ_mix = 8000 with clean pull, the frozen corpus/c-mix.json set, Generation and Trap tasks only, no ladder) and re-ran tools/check-c-mix.mjs after Stage 4 entry: 0 contaminations. The arm itself — the Generation and Trap tasks at s_base's recommendation, against C1 and C2 comparison arms — has not run." }
       ]
     },
     "a_prime_panel_authored_checks": {
@@ -70,6 +70,27 @@
       "state": "not executed",
       "quote": "about $560 at slice_model and effort high, from p8's eight measured react cells (audit §216); about $280 at effort medium, estimated from one paired run (p9). Both are dominated by one Modification cell, t-due-dates, which hole #24 does not touch.",
       "why_not": "budget: October's was $200 and the quote is several months of it"
+    }
+  },
+  "departures_found_at_223": {
+    "what": "Three ways the harness did not run what §3.1, §2.3, §3.6 and §9-4 say, found by a zero-cost stub sweep before any paid run of 2026-10-18 and fixed there. They are recorded here rather than corrected in the arms above because no arm is re-taken: the user decided (option (i)) that the arms stand as what they measured, and that a re-take is decided when part (b) is planned.",
+    "framework_version": {
+      "defect": "every run scaffolded afresh (`npm create vite@latest`, a caret range resolved by `npm install` on the day), so it met the newest framework of that day, and the trace stamped the panel's version without reading the tree",
+      "reach_here": "react's scaffold range ^19.2.8 resolved to 19.3.0 from 2026-09-09T17:21Z, when 19.3.0 was published, until 19.3.1 on 2026-10-14. Every arm of this record — p8, p9, p10, p11, p12 and the export diagnostics — therefore ran at react 19.3.0 and not the frozen 19.2.8, which their traces stamp. This is read off the range and the publication times; the traces hold no evidence of the installed version either way.",
+      "reach_beyond": "0.7's arms p5, p6 and p7 ran after the same instant, so at 19.3.0 as well. The haiku multi-FW pilots of 2026-09-11 and 09-12 ran vue, svelte, solid and angular at what was newest then. From 2026-10-01 SvelteKit 3 had removed `$lib`, so no svelte reference built at all — no paid svelte run fell in that window.",
+      "fix": "tools/build-scaffolds.mjs rebuilt each framework's scaffold with its CLI and every dependency resolved as of its gate run (npm `before`), checked that the framework installs at the panel's version and that the files match the gate record, and froze them in tools/scaffolds/<fw>; the harness lays them in, refuses one that does not match its record, installs with npm ci, refuses a framework version that is not the panel's, and stamps the installed version and the scaffold digest (in `mode`)."
+    },
+    "scaffold_docs_under_c0": {
+      "defect": "§3.1 removes the scaffold's documentation under C0 and C1 and on the trap tasks under every condition; the harness removed it under C1 alone",
+      "reach_here": "the C0 runs of p8 (2) and p12 (20) had the scaffold README in the tree. S_C0 and P_L1* are read on p12's; θ_sat reads C1, where the removal held.",
+      "reach_beyond": "0.7's p6 C0 arm, and every run of 0.7's trap arm p7 (§3.1 removes it on trap tasks under C2 too).",
+      "fix": "the harness removes it under C0, C1 and on every trap task"
+    },
+    "ladder_under_c0_c1": {
+      "defect": "§2.3: under C0 and C1 the ladder does not fire at all; the harness guarded Comprehension alone",
+      "reach_here": "2 of p11's C1 runs received one hint each, after their first submission; p8's and p12's C0 and C1 runs received none. pass@1 reads index 1, before any of them.",
+      "reach_beyond": "0.7's p6: 6 of 8 C0 and 6 of 8 C1 runs, every hint after the first submission. The haiku pilots p1 (C1) and p3 (C0): 4 and 11 runs with a hint before their first submission, which no verdict reads.",
+      "fix": "the ladder fires under C2 alone (C3 has no harness condition), and not under C-mix"
     }
   },
   "spend": {

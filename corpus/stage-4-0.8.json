@@ -79,7 +79,11 @@
       "pilot": "pilot-p14 — §12's slice cells less t-due-dates, at vue, svelte, solid and angular, one seed, registered values, slice_model, frozen scaffolds; 28 runs, 24 green, $5.93",
       "what_it_settled": "the instrument runs at every framework of the panel: each run stamped the panel's version and its frozen scaffold, and no hint fired",
       "what_it_found": "two cells reading the task rather than the framework — t-retry-after-failure failed at every framework on a key that left out start(), which the behaviour runs, and t-tally-board's C2 first submissions failed whole at vue and svelte under a prompt naming src/lib/tally.ts as already in the tree, which no run was given. Both repaired at §224, with t-basket, t-saved-notes, t-reload-key and t-remove-while-loading found by the same scan and rule.",
-      "zero_cost_before_it": "a stub sweep on the frozen scaffolds, 53 of 53 green (§223)"
+      "zero_cost_before_it": "a stub sweep on the frozen scaffolds, 53 of 53 green (§223)",
+      "confirmations": {
+        "p15": "the two repaired cells at all five frameworks, one seed ($2.48): t-retry-after-failure green at the first submission at react, vue, solid and angular; svelte and vue/svelte t-tally-board C2 still wrong, which §225 traced to the svelte edition and the core runners",
+        "p16": "the three runs p15 left, after §225 ($0.20): all three green at the first submission — svelte answered t-retry-after-failure exactly as the key does, and vue and svelte took t-tally-board C2 at 4/4 where p14 and p15 had each failed whole (one run each, consistent with the repair rather than a proof of it)"
+      }
     },
     "b_multi_FW_slice": {
       "state": "not executed",
@@ -114,8 +118,12 @@
     "given_files": "t-tally-board, t-basket and t-saved-notes (Generation L1, L2, L3) and t-reload-key (Trap L3) name a src/lib/ file as already in the tree, and their core sets read it; the run was handed the bare scaffold. Touches p12's saturation arm (t-tally-board), 6 of p10's 20 runs, p13's t-reload-key runs, and p14's t-tally-board cells.",
     "l4_start_tree": "t-remove-while-loading's pair spec had lost the start_dir its gate spec carried (§201), so the L4 trap ran on the bare scaffold under a prompt describing its starting tree. Touches p13's and 0.7's p7 runs of it."
   },
+  "departures_found_at_225": {
+    "svelte_comprehension_edition": "t-retry-after-failure's svelte edition asked in an $effect that reads and writes the paging, so it re-asked until svelte stopped it and never left loading: it alone of five asked a different question, and it alone kept its component under src/lib/, where the impact-scope rule reads it. Touches every svelte run of the Comprehension L3 cell (p14, p15, and the haiku pilots).",
+    "core_runner_aliases": "every vue and svelte core runner lacked the alias its frozen scaffold defines (@ for src/, $lib for src/lib/), so a submission importing through it built clean and failed every core assertion. Touches the first submissions of every vue and svelte run whose subject imported through the alias — p14's and p15's t-tally-board C2 at least, and the haiku multi-FW pilots — which no trace can identify, since none kept its tree."
+  },
   "spend": {
-    "october_2026": "about $148.0 by the end of p14 (ledger $180.19 against $32.15 at September's end)",
-    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62, "p13": 18.30, "p14": 5.93 }
+    "october_2026": "about $150.7 by the end of p16 (ledger $182.87 against $32.15 at September's end)",
+    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62, "p13": 18.30, "p14": 5.93, "p15": 2.48, "p16": 0.20 }
   }
 }

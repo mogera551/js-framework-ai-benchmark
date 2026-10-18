@@ -52042,3 +52042,24 @@ p14・p15 の型とも合う。vue と svelte の C2 で一回目が全滅した
 > **svelte の subject は「止まらない」と答え、それは正しかった。間違っていたのは、五つの版が同じ問いだと書いた著作メモの一文だった。**
 
 ---
+
+## §226 p16 —— 三本とも一回目で green。今日の修正はここで閉じる
+
+§225 の commit の後で、p16 を走らせた（ユーザー承認の確認の run、slice_model、登録値）。**3 本、3 本 green、$0.20。**
+
+| run | 結果 | 1 回目 |
+|---|---|---|
+| t-retry-after-failure svelte | green | **3/3** —— `{"classification":"the_second_batch_of_items","files":["src/lib/paging.ts","src/lib/feed.ts"],"symbols":["start","asked","fetchPage"]}`、key と完全に一致 |
+| t-tally-board vue C2 | green | **4/4**（p14・p15 では 0/4） |
+| t-tally-board svelte C2 | green | **4/4**（p14・p15 では 0/4） |
+
+- **欠陥 E の修正（§225）は効いた。** 版が同じ問いに戻ると、svelte の subject もほかの四つと同じ答えを出した。p14・p15 で svelte が「止まらない」と答えていたのは、svelte 版について正しかったからであり、モデルの理解の差ではなかった。
+- **欠陥 F の修正とも合っている。** ただし一本ずつである。今回の一回目の提出が別名を使ったかどうかは、木が残っていないので分からない。§225 の再現（古い設定では boot=true・core=false）と、修正後の stub の掃引（21/21）が、修正そのものの証拠である。
+
+**今日一日で見つかったもの（§223〜§226）**：器械の欠陥 3（FW の版の漂流、§3.1 の除去、§2.3 の ladder）、task 側の欠陥 6（Comprehension の key、渡さない lib 4 task、L4 の start tree、svelte の Comprehension 版、vue・svelte の core 実行器の別名）。どれも slice_model の有償 run 計 $26.91（p13〜p16）と、その前後の費用ゼロの掃引で見つかった。いずれも (b) の $560 が FW 間の差として読んでしまう種類のものだった。
+
+台帳は $182.87/$225、10 月分は $150.71（Console の上限 $200 まで約 $49）。10 月にユーザーが承認した枠 $35 のうち $26.91 を使った。
+
+> **最後の三本は、最初の三本が落ちた場所で、どれも一回で通った。**
+
+---

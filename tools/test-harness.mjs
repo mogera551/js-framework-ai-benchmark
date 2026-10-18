@@ -658,6 +658,24 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     `status ${l4.r.status}, src/RowDetail.tsx absent from the first submission's tree`);
 }
 
+// ---- a submission importing through the scaffold's alias is graded (audit §225) ------
+//
+// stub-green-alias is the reference with its imports of src/lib/ written the
+// way create-vue and SvelteKit teach. The kept tree shows the alias is really
+// there — a rewrite that matched nothing would be stub-green, and green for the
+// wrong reason.
+for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"], ['svelte', 'src/lib/TallyBoard.svelte', "'$lib/tally'"]]) {
+  const kept = mkdtempSync(join(tmpdir(), 'aoi-alias-'));
+  const r = run('t-tally-board', fw, 'stub-green-alias', ['--keep-submissions', '--work', kept]);
+  const runDir = readdirSync(kept).find((d) => d.startsWith(`aoi-run-${fw}-`));
+  const p = runDir ? join(kept, runDir, 'submissions', '1', ...file.split('/')) : null;
+  const text = p && existsSync(p) ? readFileSync(p, 'utf8') : '';
+  try { rmSync(kept, { recursive: true, force: true }); } catch { /* leave it */ }
+  check(r.status === 0 && end(r.trace)?.status === 'green' && text.includes(spelled),
+    `${fw}: a submission importing its module through ${spelled.split('/')[0]}' is graded green — it failed every core assertion before §225`,
+    `status ${r.status}, run.end ${end(r.trace)?.status}, ${file} ${text.includes(spelled) ? 'imports through the alias' : 'does not import through the alias'}`);
+}
+
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

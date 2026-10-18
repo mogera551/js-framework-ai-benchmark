@@ -34,8 +34,9 @@
           "builds": true,
           "core_green": true,
           "core_failed": [],
-          "read_from": "reference-only run",
-          "measured_at_utc": "2026-08-28T21:32:57.253Z"
+          "read_from": "tools/harness.mjs stub-answer on the frozen svelte scaffold (tools/scaffolds/svelte), after the svelte edition was repaired at audit §225 — tools/measure-pairs.mjs --reference-only still scaffolds live and would meet SvelteKit 3 (audit §223)",
+          "measured_at_utc": "2026-10-18T07:53:55.457Z",
+          "_was": "builds true, core_green true, from a reference-only run at 2026-08-28T21:32:57.253Z — of the edition whose $effect re-asked until svelte stopped it"
         },
         "solid": {
           "builds": true,

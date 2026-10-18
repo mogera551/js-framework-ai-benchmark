@@ -51969,3 +51969,76 @@ pair spec の欠けを全体で走査し、欠けていたのはこの 1 件だ�
 > **四本は hint なしで通り、四本は hint を三つ受けて落ちた。分けていたのはモデルではなく、prompt が「ある」と言ったファイルが木にあるかどうかだった。**
 
 ---
+
+## §225 p15 で二つの修正を確かめた —— key の修正は四つの FW で効いた。残る三本は、svelte の参照実装と、vue・svelte の core 実行器の欠陥だった
+
+### 1. p15
+
+§224 の commit の後で、ユーザーが承認した確認の run を走らせた。直した二つのセル × 5 FW × 1 seed、登録値、slice_model。**10 本、9 本 green、$2.48。**
+
+| セル | react | vue | svelte | solid | angular |
+|---|---|---|---|---|---|
+| t-retry-after-failure | G（1 回目 3/3） | G（3/3） | **×（0/3）** | G（3/3） | G（3/3） |
+| t-tally-board C2 | G（1 回目 4/4） | G（**1 回目 0/4**、2 回目） | G（**1 回目 0/4**、3 回目） | G（4/4） | G（4/4） |
+
+- **key の修正（§224 の A1）は効いた。** 四つの FW が一回目で 3/3 を取り、symbols はどれも `["start","asked","fetchPage"]`。
+- **`given` の修正（B1）は、vue と svelte の全滅を消さなかった。** lib を渡しても、一回目はまた 0/4 だった。§224 の「関係している可能性」は外れていた。
+
+台帳は $182.66/$225、10 月分は $150.51。
+
+### 2. 欠陥 E —— svelte 版の参照実装が、ほかの四つと違う振る舞いをしていた
+
+svelte の答えは `{"classification":"the_page_never_stops_loading","files":["src/lib/Feed.svelte","src/lib/paging.ts","src/lib/feed.ts"],"symbols":["ask","start","asked","fetchPage"]}` だった（p14 でも同じ分類）。参照実装を読むと、最初の要求は `$effect(() => { void ask(); })` で出していた。`ask` は await の前に `paging.page` を読み、`paging = asked(paging)` と書く。
+
+**費用ゼロで実際に動かした**（凍結 scaffold の木に probe の test を足し、fetchPage を数えた）：
+
+- 要求は page 1, 2, 3, … と **1001 回**出て、Svelte が `effect_update_depth_exceeded`（「effect が同じ状態を読み書きしている」）で止めた。
+- 状態は `loading` のまま、items は空。
+
+**svelte の subject の分類は、svelte 版については正しかった。** task の著作メモは「The behaviour is the same in all five, because a question with five answers is five questions」と書くが、svelte 版だけが五つ目の問いになっていた。加えて、svelte 版だけが component を `src/lib/` に置いていたので、規則（「src/lib/ 下で振る舞いを実行する関数」）が svelte でだけ `Feed.svelte` と `ask` を含んでいた。兄弟の t-clear-while-filtered の svelte 版は、component を `src/routes/+page.svelte` に置いている。
+
+### 3. 欠陥 F —— vue と svelte の core 実行器が、scaffold 自身の import の別名を解決できなかった
+
+vue の凍結 scaffold は、自分の `vite.config.ts` で `@` → `src` の別名を定義している。SvelteKit は `$lib` → `src/lib` を定義する。どちらの FW も、component が自分の module をこの別名で import するよう教えている。core を走らせる `__core__/vitest.config.ts` は、FW の plugin だけを読む独立の設定で、プロジェクトの別名を持っていなかった。
+
+**費用ゼロで再現した。** 参照実装の import を `@/lib/tally`（vue）、`$lib/tally`（svelte）に書き換えた木では、`npm run build` は exit 0、core は `Failed to resolve import "@/lib/tally"` で test が一本も動かず、harness はそれを全 assertion の失敗として記録する（§2.2 の採点できない提出）。react・solid・angular の scaffold には別名が無い。**穴 #24 と同じ形の、FW に依存する当て推量である。**
+
+p14・p15 の型とも合う。vue と svelte の C2 で一回目が全滅したのは、module を `src/lib/` から import する t-tally-board だけで、lib を import しない t-note-list は一回目で 4/4 だった。文書が無い C0 では、t-tally-board も 4/4 だった。その時点の木は残っていないので、run ごとの原因としては証明していない。修正後の確認は §8 の p16 で取る。
+
+### 4. ユーザーの判断（推奨どおり）
+
+- **E1**：svelte 版を直す。最初の要求は `onMount` で出し、component を `src/lib/` の外へ移す。
+- **F1**：vue・svelte のすべての core 設定に、scaffold 自身の別名を足す。check-tasks で守り、別名で書いた参照実装の stub で確かめる。
+- **確認の run**：svelte の t-retry と、vue・svelte の t-tally-board C2 を 1 本ずつ（p16）。
+
+### 5. 修正
+
+- **svelte 版（E1）**：`src/lib/Feed.svelte` を削除し、中身を `src/routes/+page.svelte` に移した（t-clear-while-filtered と同じ配置）。`$effect` を `onMount` に替え、理由を書いた。probe をやり直すと、**開いた時点で 1 回だけ要求して `failed`、Retry で 2 回目の要求をして `ready`、items は The third item・The fourth item** —— key の「the_second_batch_of_items」どおりで、ほかの四つと同じ問いに戻った。task.json の svelte の測定記録は、凍結 scaffold での harness の stub-answer（build、core green）に替え、出どころを書いた。`measure-pairs --reference-only` は live scaffold を作るので、今日走らせると SvelteKit 3 に当たる（§223 の残り）。
+- **core 設定（F1）**：mount を持つ vue の core 設定 49 件と svelte の 49 件（どれも一字一句同じ形）を、既知の形と完全に一致する場合だけ書き換えるスクリプトで直した。vue は `resolve.alias['@']` を `../src` に、svelte は `resolve.alias.$lib` を `../src/lib` に向けた。mount を持たない Comprehension の 4 件はそのまま。
+- **harness**：`stub-green-alias` を足した。参照実装の src/lib/ への相対 import を、scaffold の別名に書き換えて提出する stub である。view に `framework` を足した。
+- **check-tasks の規則**「§4.5-c a core runner resolves the alias the framework's frozen scaffold defines」。test-tasks の変異 2 件（vue の `@` を落とす、svelte の `$lib` を落とす）。
+- **test-harness** に 2 件：vue と svelte の t-tally-board で、`stub-green-alias` が green になり、一回目の木が本当に別名で import していること（書き換えが何にも当たらなければ stub-green と同じで、別の理由で green になる）。
+- **p16** を pilot.mjs に足した。
+
+### 6. 検証
+
+- `stub-green-alias` で t-tally-board：新しい設定では vue・svelte とも green。**vue の設定を一件だけ古い形に戻すと、boot=true・core=false の not_green**（p14・p15 で見た形そのもの）。戻した後は新しい形。
+- `check-tasks`：通過。`test-tasks`：**106 検査 0 失敗**（104 → 106、変異 2 件はどちらも捕まった）。
+- `test-harness`：**102 検査 0 失敗**（100 → 102）。
+- **別名の掃引：21 本すべて green**。選択済みの code task 10 件 × vue・svelte を `stub-green-alias` で流した（10 件のうち 9 件は、参照実装の import が実際に別名に書き換わる。書き換わらないのは lib を import しない t-note-list だけ）。直した svelte 版の t-retry-after-failure（stub-answer）も通った。
+- API 実行：p15 $2.48。台帳 $182.66/$225。
+
+### 7. 残すもの
+
+- 費用ゼロの点検の提案のうち、今回行ったのは、別名で書いた参照実装の stub（選択済みの code task × vue・svelte）と、直した svelte 版の probe である。ほかの FW 版の Comprehension の振る舞いは probe していない。p14・p15 では、四つの FW の答えが key と一致している。
+- `measure-pairs`・`measure-gates`・`measure-injections`・`measure-trap` は、まだ live scaffold を作る（§223 の残り）。今回、svelte の参照実装を本来の器械で測り直せなかったのはこのためである。
+
+### 8. p16
+
+この節の commit の後で走らせ、結果は次の節に書く。
+
+### 9. この節が残す一文
+
+> **svelte の subject は「止まらない」と答え、それは正しかった。間違っていたのは、五つの版が同じ問いだと書いた著作メモの一文だった。**
+
+---

@@ -1135,6 +1135,31 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   }
 }
 
+// A CORE RUNNER RESOLVES THE ALIAS THE FRAMEWORK'S SCAFFOLD DEFINES (audit
+// §225). The frozen vue scaffold maps '@' to src/ in its own vite.config.ts and
+// SvelteKit maps '$lib' to src/lib/, and both frameworks teach a component to
+// import its module through them. A submission that does builds clean, and
+// until §225 every vue and svelte core runner — a standalone vitest config that
+// loads the framework's plugin and nothing of the project's — failed to
+// resolve the import and so failed every core assertion: at slice_model, the
+// whole-first-submission failures p14 and p15 saw at vue and svelte alone. A
+// config that mounts nothing (a Comprehension task's) resolves nothing and is
+// not read here.
+const ALIAS_RULE = "§4.5-c a core runner resolves the alias the framework's frozen scaffold defines";
+const ALIASES = {
+  vue: "'@': fileURLToPath(new URL('../src', import.meta.url))",
+  svelte: "$lib: fileURLToPath(new URL('../src/lib', import.meta.url))",
+};
+for (const id of [...new Set(found.map((x) => x.id))]) {
+  for (const [fw, alias] of Object.entries(ALIASES)) {
+    const dir = join(TASKS, id, 'core', fw);
+    if (!existsSync(join(dir, 'mount.ts')) || !existsSync(join(dir, 'vitest.config.ts'))) continue;
+    if (!readFileSync(join(dir, 'vitest.config.ts'), 'utf8').includes(alias)) {
+      fail(id, ALIAS_RULE, `${fw}: core/${fw}/vitest.config.ts does not resolve ${alias.split(':')[0]}, which the frozen ${fw} scaffold defines`);
+    }
+  }
+}
+
 // ---- report ----------------------------------------------------------------
 const manifests = found.filter((x) => x.manifest).map((x) => x.manifest);
 const selected = manifests.filter((m) => m.selected);

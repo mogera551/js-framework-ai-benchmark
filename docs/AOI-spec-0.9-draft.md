@@ -189,11 +189,22 @@ re-take of Question 3-A (ii). *Recommended: the re-take*, for the same reason.
 
 ## Waiting on p13
 
-**u₀ and v₀** (carry-forward item 5) are not opened yet. p13 — the trap arm at
-slice_model on the frozen scaffolds, with §3.1's removal applied (audit §223) —
-measures u and v at the model the scored runs use. Whether 0.9 re-registers
-them, raises s_trap, or records why eight runs are not evidence enough is
-decided on that arm.
+**u₀ and v₀** (carry-forward item 5) are not opened yet. p13 ran — the trap arm
+at slice_model on the frozen scaffolds, with §3.1's removal applied — and
+returned u = 0.5 and v = 0.625, both at the registered planning values. **They
+are not evidence** (audit §224): the four unaided runs are exactly the two sound
+tasks' and the four hinted runs exactly the two tasks that were not handed the
+tree their prompts promise (t-reload-key's service, t-remove-while-loading's L4
+starting tree). The arm is re-taken on the repaired tasks — proposed beside
+November's p10 re-take — and this item is decided on that.
+
+**What §224 adds to item 4.** The same Derivability gap had a second shape: a
+prompt naming a file under `src/lib/` as already in the tree, whose content the
+core set reads, while the run was handed the bare scaffold (three Generation
+tasks and a selected trap), and an L4 trap whose pair spec had lost its
+starting tree. Both are repaired in the task set, and `check-tasks` holds both;
+whether item 4's sentence should name the handed-over tree as well as the
+export form is a question for the body review.
 
 ## Proposed texts
 

@@ -601,6 +601,27 @@ job((d) => {
   'not caught — a starting tree the run never gets\n' + r.stdout + r.stderr,
 ]);
 
+// A CORE RUNNER RESOLVES THE SCAFFOLD'S ALIAS (audit §225): the vue alias and
+// the svelte one, each dropped from one runner. One anchor per line, the
+// configs carrying CRLF.
+const ALIAS_RULE = "§4.5-c a core runner resolves the alias the framework's frozen scaffold defines";
+job((d) => {
+  replaceIn(d, join(NOTE, 'core', 'vue', 'vitest.config.ts'),
+    "  resolve: { alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) } },", '');
+}, [], (r) => [
+  r.status === 1 && says(ALIAS_RULE)(r),
+  "caught — a vue core runner that cannot resolve '@' again",
+  "not caught — a vue core runner without '@'\n" + r.stdout + r.stderr,
+]);
+job((d) => {
+  replaceIn(d, join(TALLY, 'core', 'svelte', 'vitest.config.ts'),
+    ", alias: { $lib: fileURLToPath(new URL('../src/lib', import.meta.url)) } },", ' },');
+}, [], (r) => [
+  r.status === 1 && says(ALIAS_RULE)(r),
+  "caught — a svelte core runner that cannot resolve '$lib' again",
+  "not caught — a svelte core runner without '$lib'\n" + r.stdout + r.stderr,
+]);
+
 // ---- tools/build-pairs.mjs's typecheck --------------------------------------
 //
 // A DIFFERENT INSTRUMENT, SO A DIFFERENT DRIVER. Everything above drives

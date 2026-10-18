@@ -302,6 +302,16 @@ const DRIVERS = {
     yield { tool: 'write', files: view.reference() };
     yield { tool: 'submit' };
   },
+  // The reference with its relative imports of src/lib/ written through the
+  // alias the framework's scaffold defines — '@/lib/…' for vue, '$lib/…' for
+  // svelte — which is how create-vue and SvelteKit teach a component to import
+  // its module (audit §225). It builds; until §225 the core runner could not
+  // resolve it, and every core assertion failed on a tree that was the
+  // reference in all but its import specifiers. Elsewhere it is stub-green.
+  'stub-green-alias': function* (view) {
+    yield { tool: 'write', files: throughAlias(view.reference(), view.framework) };
+    yield { tool: 'submit' };
+  },
   // Goes green at its first submission and then keeps submitting to the cap.
   // §2.3'S LADDER DOMAIN ENDS AT THE FIRST GREEN DISTANCE OF 0, and this is the
   // run that walks past it: a submission at distance 0 cannot shrink the
@@ -932,6 +942,7 @@ async function main() {
   // the run stops at rather than a line it reports having crossed.
   const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null, api_ms: 0 };
   const view = {
+    framework,
     prompt,
     condition: trace.run.condition,
     bundle,
@@ -1288,3 +1299,18 @@ async function main() {
 }
 
 await main();
+
+/** The reference's relative imports of src/lib/, written through the framework's scaffold alias (audit §225). */
+export function throughAlias(files, framework) {
+  const out = {};
+  for (const [path, text] of Object.entries(files)) {
+    let t = text;
+    if (framework === 'vue' && /^src\/[^/]+\.(vue|ts)$/.test(path)) {
+      t = t.replace(/from (['"])\.\/lib\//g, 'from $1@/lib/');
+    } else if (framework === 'svelte' && /^src\/lib\/[^/]+\.(svelte|ts)$/.test(path)) {
+      t = t.replace(/from (['"])\.\//g, 'from $1$$lib/');
+    }
+    out[path] = t;
+  }
+  return out;
+}

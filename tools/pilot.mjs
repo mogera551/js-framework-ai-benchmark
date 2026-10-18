@@ -372,6 +372,23 @@ const PLANS = {
     }
     return runs;
   },
+  // P16 — THE THREE RUNS p15 LEFT WRONG, AFTER THEIR REPAIR (audit §225). p15
+  // confirmed the key repair at four frameworks and left three runs reading
+  // the instrument: svelte's t-retry-after-failure, whose reference edition
+  // re-asked until svelte stopped it, and vue's and svelte's t-tally-board,
+  // whose first submissions failed whole on a core runner that could not
+  // resolve the scaffold's own import alias. The edition and the runners are
+  // repaired; this is the confirmation the user approved, one seed each.
+  p16: () => {
+    const slice = sliceModel('p16');
+    return [['t-retry-after-failure', 'svelte'], ['t-tally-board', 'vue'], ['t-tally-board', 'svelte']].map(([task, framework]) => ({
+      task, framework, condition: 'c2', trial: 1, model: slice,
+      out: join(ROOT, 'traces', 'runs', 'pilot-p16', `${task}.${framework}.c2.s1.json`),
+      timeoutMs: 120 * 60000,
+      argv: [task, framework, '--driver', 'anthropic', '--model', slice,
+        '--condition', 'c2', '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+    }));
+  },
   // P13 — THE TRAP ARM AT slice_model (audit §223). p7 ran §5.2-R's
   // observation-count arm at claude-haiku-4-5, outside the model set (hole
   // #21), on first artifacts hole #24 still reached, with the scaffold's README

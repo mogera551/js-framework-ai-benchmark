@@ -5,6 +5,7 @@
   "side": "held_out",
   "question_id": "what-retry-brings-back-after-a-failed-ask",
   "_why_this_is_the_answer": "asked() advances the paging when a batch is ASKED FOR and not when one comes back — its own comment says so, and says why: two requests in flight must not ask for the same batch twice. The page therefore advances before it awaits. So the first ask takes batch 1 and leaves the paging at 2; that ask fails; Retry reads the paging, which is now 2, and fetchPage gives back the batch it is asked for and no other. Batch 1 is never seen. Reading feed.ts alone gives the near-miss: fetchPage does hand back what it is asked for, and the question is what it is asked for.",
+  "_start_is_in_the_scope": "Added at audit §224. The impact-scope rule is every function under src/lib/ that runs as part of the behaviour, and start() runs in it: the page calls it when it opens, in all five editions, and the batch the first ask takes — batch 1, which this key reasons from — is the paging start() returns. The key named asked and fetchPage alone until §224, while every slice_model answer on five frameworks, and nineteen of twenty-four answers in all, named start as well: the symbols assertion was failing the answer the rule asks for.",
   "answer": {
     "classification": "what_comes_back_is_the_one_after_the_batch_that_failed",
     "files": [
@@ -12,6 +13,7 @@
       "src/lib/feed.ts"
     ],
     "symbols": [
+      "start",
       "asked",
       "fetchPage"
     ]

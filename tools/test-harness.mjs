@@ -631,6 +631,33 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     'a scaffold whose recorded digest is not its files\' is refused', `status ${b3.status}\n${b3.stderr}`);
 }
 
+// ---- the tree a task hands over holds what its prompt names (audit §224) ------------
+//
+// stub-cap writes src/never-<i>.ts and submits, so whatever else the first
+// submission's tree holds is what the run was handed: the given file of a
+// Generation task, byte for byte its reference's, and the L4 trap's starting
+// tree, which its pair spec had dropped.
+{
+  const handedOver = (taskId, path) => {
+    const kept = mkdtempSync(join(tmpdir(), 'aoi-given-'));
+    const r = run(taskId, 'react', 'stub-cap', ['--n-sub', '1', '--keep-submissions', '--work', kept]);
+    const runDir = readdirSync(kept).find((d) => d.startsWith('aoi-run-react-'));
+    const p = runDir ? join(kept, runDir, 'submissions', '1', ...path.split('/')) : null;
+    const text = p && existsSync(p) ? readFileSync(p, 'utf8') : null;
+    try { rmSync(kept, { recursive: true, force: true }); } catch { /* leave it */ }
+    return { r, text };
+  };
+  const tally = handedOver('t-tally-board', 'src/lib/tally.ts');
+  const ref = readFileSync(join(HERE, '..', 'tasks', 't-tally-board', 'reference', 'react', 'files', 'src', 'lib', 'tally.ts'), 'utf8');
+  check(tally.r.status === 0 && tally.text === ref,
+    'a Generation task is handed the file its prompt says is already in the tree, as its reference has it',
+    `status ${tally.r.status}, src/lib/tally.ts ${tally.text === null ? 'absent' : 'differs from the reference'}`);
+  const l4 = handedOver('t-remove-while-loading', 'src/RowDetail.tsx');
+  check(l4.r.status === 0 && l4.text !== null,
+    'the L4 trap is handed its starting tree — its pair spec had dropped the start_dir',
+    `status ${l4.r.status}, src/RowDetail.tsx absent from the first submission's tree`);
+}
+
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

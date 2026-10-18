@@ -3,6 +3,10 @@
   "type": "Trap",
   "level": "L3",
   "selected": true,
+  "given": [
+    "src/lib/api.ts"
+  ],
+  "_given_why": "Added at audit §224. Every variant of this task names these files as already in the tree, and the core set reads them — the rows, the operations, the store the mount empties and seeds — while until §224 the run was handed the bare scaffold and the subject had to write them, guessing what the core set reads (§4.5-c Derivability). The harness lays each one from the framework's reference edition, where it is the same file in every framework; tools/check-tasks.mjs holds every file a variant names to the tree the task hands over.",
   "_selected_why": "§4.1's trap selection chose this placement - n-global-listener-accumulates at L3, on every framework of the panel. The selection is an argmax over published data fixed at Stage 2, and tools/check-tasks.mjs fails a manifest that disagrees with it in either direction.",
   "targets_norm": "n-global-listener-accumulates",
   "_targets_why": "§4.3 extracts trap tasks from the residual norm surface; this norm is silent on both routes for all five frameworks. catalog/trap-levels.json admits L1 through L4 for it. tasks/t-shortcut-panel traps the SAME NORM at L1, and that repetition is what §12 asks for: 'a trap task for every core silent norm at every level it admits'. What a second level tests is whether the level datum holds where the subject matter is different, not whether a new norm can be found.",

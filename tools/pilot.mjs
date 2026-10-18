@@ -347,6 +347,31 @@ const PLANS = {
   // is the one that fires. The L1 Generation tasks are read from the
   // manifests, as p6 read them, rather than listed here.
   p11: () => saturationPlan('p11'),
+  // P15 — THE TWO CELLS p14 FOUND WRONG, AFTER THEIR REPAIR (audit §224). p14's
+  // smoke left two cells reading the task rather than the framework:
+  // t-retry-after-failure failed at every framework on a key that left out a
+  // function the behaviour runs, and t-tally-board's C2 first submissions
+  // failed whole at vue and svelte under a prompt naming src/lib/tally.ts, which
+  // the run was never given. The key now names start and the manifest gives the
+  // file. This is the confirmation the user approved: those two cells at every
+  // framework of the panel, one seed, registered values — read as a check that
+  // the repair took, and like p14 not as a comparison of frameworks.
+  p15: () => {
+    const slice = sliceModel('p15');
+    const runs = [];
+    for (const task of ['t-retry-after-failure', 't-tally-board']) {
+      for (const framework of FRAMEWORKS) {
+        runs.push({
+          task, framework, condition: 'c2', trial: 1, model: slice,
+          out: join(ROOT, 'traces', 'runs', 'pilot-p15', `${task}.${framework}.c2.s1.json`),
+          timeoutMs: 120 * 60000,
+          argv: [task, framework, '--driver', 'anthropic', '--model', slice,
+            '--condition', 'c2', '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+        });
+      }
+    }
+    return runs;
+  },
   // P13 — THE TRAP ARM AT slice_model (audit §223). p7 ran §5.2-R's
   // observation-count arm at claude-haiku-4-5, outside the model set (hole
   // #21), on first artifacts hole #24 still reached, with the scaffold's README

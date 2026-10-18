@@ -14,7 +14,7 @@
 // enough to hold. Those are the failures that would otherwise read as a
 // finished task layer.
 
-import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { digestOfPairs } from './pair-digest.mjs';
 import { cp } from 'node:fs/promises';
 import { availableParallelism, tmpdir } from 'node:os';
@@ -563,6 +563,42 @@ job((d) => {
   r.status === 1 && saysMount(r),
   'caught — a namespace read that kept its form and dropped the fallback to the default export',
   'not caught — a namespace read with no fallback to the default export\n' + r.stdout + r.stderr,
+]);
+
+// A FILE A PROMPT NAMES IS IN THE TREE THE TASK HANDS OVER, AND A STARTING
+// TREE A TASK SHIPS IS THE ONE ITS RUN GETS (audit §224). Three ways back to
+// what p14 and p13 found — the given list dropped, a given path the reference
+// does not carry, a variant naming a file nothing hands over — and one for the
+// start tree the pair spec does not name, which is how the L4 trap lost its own.
+const GIVEN_RULE = '§4.5-c a file the prompt names is in the tree the task hands over';
+const START_RULE = '§9-4 the starting tree a task ships is the tree its run is handed';
+const says = (rule) => (r) => (r.stdout + r.stderr).includes(rule);
+const TALLY = 't-tally-board';
+job((d) => edit(d, TALLY, (m) => { delete m.given; }), [], (r) => [
+  r.status === 1 && says(GIVEN_RULE)(r),
+  'caught — a Generation task whose variants name src/lib/tally.ts, handed the bare scaffold again',
+  'not caught — the given list dropped\n' + r.stdout + r.stderr,
+]);
+job((d) => edit(d, TALLY, (m) => { m.given = [...m.given, 'src/lib/nowhere.ts']; }), [], (r) => [
+  r.status === 1 && says(GIVEN_RULE)(r),
+  'caught — a given path the reference edition does not carry',
+  'not caught — a given path with nothing to lay\n' + r.stdout + r.stderr,
+]);
+job((d) => {
+  const v = join(d, NOTE, 'variants', 'v1.md');
+  writeFileSync(v, readFileSync(v, 'utf8') + '\n`src/lib/nowhere.ts` is already in the tree.\n');
+}, [], (r) => [
+  r.status === 1 && says(GIVEN_RULE)(r),
+  'caught — a variant naming a file the tree the task hands over does not hold',
+  'not caught — a variant naming a file nothing hands over\n' + r.stdout + r.stderr,
+]);
+job((d) => {
+  mkdirSync(join(d, NOTE, 'start', 'react', 'files'), { recursive: true });
+  writeFileSync(join(d, NOTE, 'start', 'react', 'files', 'TASK.md'), 'a starting tree no pair spec names\n');
+}, [], (r) => [
+  r.status === 1 && says(START_RULE)(r),
+  'caught — a starting tree the task ships and the pair spec does not hand over',
+  'not caught — a starting tree the run never gets\n' + r.stdout + r.stderr,
 ]);
 
 // ---- tools/build-pairs.mjs's typecheck --------------------------------------

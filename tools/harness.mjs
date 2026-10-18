@@ -708,6 +708,23 @@ async function main() {
   // read the code in this repository, and §3.6's gate 3 already runs against
   // the reference laid in. Pilot P2 ran before this line existed and measured
   // eight runs answering about code that was not in the tree (§170).
+  //
+  // THE FILES A PROMPT SAYS ARE ALREADY IN THE TREE ARE IN IT (audit §224).
+  // Three Generation tasks and a selected trap name a file under src/lib/ as
+  // already in the tree — the tallies, the basket, the store, the service the
+  // rows come from — and their core sets read what those files hold, while the
+  // run was handed the bare scaffold: the subject wrote them, guessing, and
+  // t-reload-key's core set wants the rows Alpha, Bravo and Charlie that only
+  // the service it was never given answers with. The manifest's `given` lists
+  // them, and each is laid from the framework's own reference edition.
+  const given = Array.isArray(manifest.given) ? manifest.given : [];
+  for (const p of given) {
+    const from = join(ROOT, spec.task.reference_dir, ...p.split('/'));
+    if (!existsSync(from)) fail(`${taskId} gives ${p}, and the ${framework} reference does not carry it`);
+    const to = join(proj, ...p.split('/'));
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(from, to);
+  }
   if (spec.task.start_dir) copyDir(join(ROOT, spec.task.start_dir), proj);
   else if (isComprehension) copyDir(join(ROOT, spec.task.reference_dir), proj);
 
@@ -761,7 +778,7 @@ async function main() {
   // so the baseline is that tree's passed set — and only a task that hands one
   // over has a baseline at all.
   let baseline = new Set();
-  if (spec.task.start_dir) {
+  if (spec.task.start_dir || given.length) {
     runBuild();
     for (const a of runCore().assertions) if (a.passed) baseline.add(a.test_id);
   }

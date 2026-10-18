@@ -1086,6 +1086,55 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   }
 }
 
+// A FILE A PROMPT NAMES IS IN THE TREE THE TASK HANDS OVER (audit §224).
+// §4.5-c's Derivability asks every core assertion to follow from the visible
+// task specification, and a prompt that names a file the subject is not given
+// moves part of that specification into a file nobody can read. Three
+// Generation tasks and a selected trap named `src/lib/...` as already in the
+// tree, their core sets read what it holds — t-reload-key's wants rows only its
+// service answers with — and the run was handed the bare scaffold. The tree a
+// task hands over is the scaffold, the files its manifest's `given` lays from
+// the framework's reference edition, its starting tree where it has one, and
+// for a Comprehension task the reference itself. Checked for the frameworks the
+// harness can run the task at — the ones with a pair spec — since a prompt is
+// read in a run; the pair specs are the repository's, not --tasks's.
+const GIVEN_RULE = '§4.5-c a file the prompt names is in the tree the task hands over';
+const START_RULE = '§9-4 the starting tree a task ships is the tree its run is handed';
+for (const id of [...new Set(found.map((x) => x.id))]) {
+  const m = found.find((x) => x.id === id && x.manifest)?.manifest;
+  const vdir = join(TASKS, id, 'variants');
+  if (!m || !existsSync(vdir)) continue;
+  const named = new Set();
+  for (const f of readdirSync(vdir).filter((n) => /^v\d+\.md$/.test(n))) {
+    for (const hit of readFileSync(join(vdir, f), 'utf8').matchAll(/`(src\/[^`\s]+\.[A-Za-z]+)`/g)) named.add(hit[1]);
+  }
+  const given = Array.isArray(m.given) ? m.given : [];
+  for (const fw of frameworks) {
+    const specPath = join(ROOT, 'tools', 'pair-specs', `${fw}.${id}.json`);
+    if (!existsSync(specPath)) continue;
+    const spec = JSON.parse(readFileSync(specPath, 'utf8'));
+    const ref = join(TASKS, id, 'reference', fw, 'files');
+    const start = spec.task?.start_dir ? join(TASKS, id, 'start', fw, 'files') : null;
+    // The starting tree a task ships is the one its run is handed. §201 made
+    // the trap tasks' pair specs from their gate specs with the trap block
+    // removed, and t-remove-while-loading's start_dir was in that block: the
+    // L4 trap's every run got the bare scaffold under a prompt describing the
+    // tree it did not get.
+    if (start === null && existsSync(join(TASKS, id, 'start', fw, 'files'))) {
+      fail(id, START_RULE, `${fw}: the task ships start/${fw}/files and the pair spec the harness reads does not hand it over`);
+    }
+    for (const p of given) {
+      if (!existsSync(join(ref, p))) fail(id, GIVEN_RULE, `${fw}: given names ${p}, and the reference edition it is laid from does not carry it`);
+    }
+    const handed = (p) => (given.includes(p) && existsSync(join(ref, p)))
+      || (start !== null && existsSync(join(start, p)))
+      || (m.type === 'Comprehension' && existsSync(join(ref, p)));
+    for (const p of named) {
+      if (!handed(p)) fail(id, GIVEN_RULE, `${fw}: a variant names ${p}, and the tree the task hands over does not hold it`);
+    }
+  }
+}
+
 // ---- report ----------------------------------------------------------------
 const manifests = found.filter((x) => x.manifest).map((x) => x.manifest);
 const selected = manifests.filter((m) => m.selected);

@@ -3,6 +3,11 @@
   "type": "Generation",
   "level": "L3",
   "selected": true,
+  "given": [
+    "src/lib/store.ts",
+    "src/lib/notes.ts"
+  ],
+  "_given_why": "Added at audit §224. Every variant of this task names these files as already in the tree, and the core set reads them — the rows, the operations, the store the mount empties and seeds — while until §224 the run was handed the bare scaffold and the subject had to write them, guessing what the core set reads (§4.5-c Derivability). The harness lays each one from the framework's reference edition, where it is the same file in every framework; tools/check-tasks.mjs holds every file a variant names to the tree the task hands over.",
   "_selected_why": "§4.1 authors the selection itself and the cells are what it selects. Generation × L3 takes one task and this is it, and it is in the matrix now that every deliverable §12 gives Stage 2 is shipped — (d) last, the pair set measured on all five frameworks.",
   "authored_for": "§4.1's Generation × L3 cell. §4.1's L3 is \"API communication, loading / failure handling, routing, persistence, adding tests\", and this is persistence with the failure handling that goes with it: what is written down has to come back, and what comes back is not always what was written down.",
   "ships": {

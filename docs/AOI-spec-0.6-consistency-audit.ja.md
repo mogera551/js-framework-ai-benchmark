@@ -51855,3 +51855,117 @@ ladder の修正は判断を仰いでいない。除去と同じく spec の一�
 > **凍結したのは版の名前で、版そのものは毎朝更新されていた。**
 
 ---
+
+## §224 p13 と p14 を走らせた —— 器械は全 FW で動いた。そして四つの task が、prompt の約束した木を渡していなかった
+
+### 1. 二つの腕
+
+§223 の commit の後で、p13 と p14 を順に走らせた。どちらも slice_model（effort high）、登録値、凍結 scaffold、§3.1 の除去と §2.3 の ladder を直した harness で走っている。
+
+| | p13（trap 腕） | p14（多 FW smoke） |
+|---|---|---|
+| run | 8（選択済み trap 4 task × react × C2 × 2 seed） | 28（slice の 7 セル × vue・svelte・solid・angular × 1 seed） |
+| green | 5 | 24 |
+| 費用 | $18.30 | $5.93 |
+| 所要 | 1.49 時間 | 0.71 時間 |
+
+台帳は $180.19/$225、10 月分は $148.03（Console の上限 $200 まで約 $52）。
+
+### 2. p14 —— 器械は全 FW で動いた。落ちたセルは二つで、どちらも task の側だった
+
+4 FW すべてが panel の版（3.5.41・5.56.10・1.9.15・20.3.29）と凍結 scaffold の digest を刻み、hint は 0。
+
+| セル | vue | svelte | solid | angular |
+|---|---|---|---|---|
+| t-clear-while-filtered C2 | G（1 回目 3/3） | G | G | G |
+| t-retry-after-failure C2 | **×**（2/3） | **×**（1/3） | **×**（2/3） | **×**（2/3） |
+| t-take-back C2 | G（2 回目） | G | G | G |
+| t-note-list C2 / C0 | G / G | G / G | G / G | G / G |
+| t-tally-board C2 | G（**1 回目 0/4**、3 回目） | G（**1 回目 0/4**、3 回目） | G | G |
+| t-tally-board C0 | G | G | G | G |
+
+### 3. 欠陥 A —— t-retry-after-failure の key が、自分の規則に反していた
+
+落ちた run は、すべて symbols の assertion で落ちていた（svelte だけは classification も外していた）。**答えは五つとも `["start","asked","fetchPage"]` で、key は `["asked","fetchPage"]` だった。** p8 の react も同じ。haiku の run も含めると、24 本中 19 本が `start` を含めていた。
+
+- schema の規則は「振る舞いの一部として実行される関数を定義する src/lib/ 下のすべてのファイルと、その関数名」である。
+- v1 の問いは「**The page is opened** and the first ask fails…」で始まる。5 FW すべての参照実装で、`start()` はページを開いたときの初期状態として呼ばれる（`useState(start)`・`ref(start())`・`$state(start())`・`createSignal(start())`・`signal(start())`）。
+- key 自身の根拠文は「the first ask takes batch 1」と書く。その 1 は `start()` が返す paging である。
+
+規則どおりに答えた解答を、symbols の assertion が落としていたことになる。直さずに (b) を走らせると、Comprehension L3 のセルは全 FW で 0 になり、§7.1 の非退化検査はそのセルを FW の性質として読んでしまう。
+
+### 4. 欠陥 B —— prompt が「すでに木にある」と書くファイルが、渡されていなかった
+
+t-tally-board の C2 では、vue と svelte の一回目が 0/4 で全滅していた（ファイル名は mount の import どおりで、build も通っている）。追いかけると、**prompt の最後の一文が「`src/lib/tally.ts` is already in the tree」で、pair spec には start tree が無く、harness は素の scaffold を渡していた。** prompt は参照実装の TASK.md と木の形（`src/lib/tally.ts` を含む）を見せるので、subject は「ある」と言われ、「ある」と見せられたファイルを自分で書いていた。
+
+全 task を走査した（variant が名指す `src/…` のパスごとに、渡す木にあるかを見た）：
+
+| task | 型 | 名指すファイル | core がそれを読むか |
+|---|---|---|---|
+| t-tally-board（選択済み） | Generation L1 | `src/lib/tally.ts` | 初期の tally（Apples・Pears）——prompt にも書いてある |
+| t-basket（選択済み） | Generation L2 | `src/lib/basket.ts` | 操作 |
+| t-saved-notes（選択済み） | Generation L3 | `src/lib/store.ts`・`src/lib/notes.ts` | **mount が `../src/lib/store` を import し、`store.clear()`・`store.write(…)` を呼ぶ**——関数名まで当て推量だった |
+| t-reload-key（選択済み） | Trap L3 | `src/lib/api.ts` | **core は rows が `['Alpha', 'Bravo', 'Charlie']` であることを期待する**——渡されないサービスの中のデータ |
+
+§9-4 が凍結するのは「the starting repository each task is handed over in」で、Generation に素の scaffold を渡すとは spec のどこにも書かれていない。task の成果物が、prompt の約束を満たしていなかった（§4.5-c の Derivability：「every core assertion must follow from the visible task specification」）。
+
+t-saved-notes の notes.ts は、v1 では「is where a list of notes is turned into that string and back」、v2 では「turns a list into that string and back」と、存在するものとして書かれている。task の著作メモも「saving and loading go through src/lib/notes.ts … and src/lib/store」と書くので、渡すものに含めた。（ユーザーに示した一覧には store.ts だけを書いていた。原則「prompt が約束するファイル」に従って一つ増やしたことを、ここに記録する。）
+
+### 5. 欠陥 C —— L4 の trap が start tree を渡されていなかった（新しい規則が見つけた）
+
+次の §6 で足した規則は、最初の実行で t-remove-while-loading（選択済み、Trap L4）を捕まえた。
+
+- L4 は「既存のコードベースに要件を足す」水準で、この task は start tree（App.tsx・RowDetail.tsx・lib/api.ts）を持っている。
+- measure-trap の gate spec はそれを `trap.start_dir` として名指していた。しかし harness が読む pair spec は、§201 で gate spec から trap ブロックごと除いて作られており、`start_dir` はそのブロックの中にあった。
+- **p7 と p13 のこの task の run は、すべて素の scaffold で走った。** prompt は start tree の TASK.md と木の形を見せている（`promptFor` は start が disk にあればそちらを読む）。
+
+pair spec の欠けを全体で走査し、欠けていたのはこの 1 件だけだった。
+
+### 6. p13 の u と v は、欠陥の割合を測っていた
+
+| run | 結果 | 提出 | 1 回目 | hint |
+|---|---|---|---|---|
+| t-shout-box ×2 | green | 1 | 5/5 | 0 |
+| t-two-field-form ×2 | green | 1 | 5/5 | 0 |
+| t-reload-key s1 / s2 | green / not_green | 7 / 10 | 3/5 | 1 / 3 |
+| t-remove-while-loading ×2 | not_green | 10 | 2/5 | 3 |
+
+**hint なしの 4 本は、欠陥の無い 2 task のちょうど 4 本で、hint を受けた 4 本は、欠陥 B と C の 2 task のちょうど 4 本だった。** u = 0.5、v = 0.625 は登録した計画値と一致したが、測っていたのは task の欠陥の割合で、モデルの性質ではない。0.9 の u₀ / v₀ の証拠にはしない。p13 の $18.30 のうち $17.91 が、欠陥のある 2 task に使われた。
+
+### 7. ユーザーの判断（推奨どおり）
+
+- **欠陥 A：A1** —— v1・v2 の両方の key の symbols に `start` を足す。prompt は変えない。
+- **欠陥 B：B1** —— prompt が約束するファイルを渡し、check-tasks で守る。
+- **確認の run**：直したセル（t-retry ×5 FW、t-tally-board C2 ×5 FW）を 1 本ずつ走らせる（見積り $2〜5）。
+
+欠陥 C は B1 と同じ原則（「task が約束する木を渡す」）の一例として直した。
+
+### 8. 修正
+
+- **key**：`tasks/t-retry-after-failure/answer/v{1,2}/key.json` の symbols に `start` を足し、`_start_is_in_the_scope` に理由を書いた。差分は各 2 行。
+- **`given`**：四つの manifest に `given`（渡すファイルの一覧）と `_given_why` を足した。harness はそれを、その FW の参照実装から敷く。5 FW で同一のファイルだと確かめてある。別のディレクトリに写しを作らなかったのは、`promptFor` が start／reference しか見ないからである。**prompt はバイト単位で変わらず、prompt から決まる C1 の束も動かない。** baseline（`new_regressions[]` の基準）は、`given` がある task でも渡した木の上で取る。
+- **pair spec**：`react.t-remove-while-loading.json` に `start_dir` と `_start_dir_why` を足した。
+- **check-tasks の規則を二つ**足した。範囲は harness が走らせられる版（pair spec のある FW）で、pair spec は tasks の外にあるので repository のものを読む。
+  - 「§4.5-c a file the prompt names is in the tree the task hands over」：variant が名指す `src/…` は、渡す木（`given`、start tree、Comprehension なら参照実装）にあること。`given` のパスは参照実装にあること。
+  - 「§9-4 the starting tree a task ships is the tree its run is handed」：task が `start/<fw>/files` を持つなら、pair spec がそれを渡すこと。
+- **test-tasks** に変異を 4 件足した：`given` を消す、参照実装に無いパスを `given` に書く、渡されないパスを variant に書く、pair spec が渡さない start tree を置く。
+- **test-harness** に 2 件足した：stub-cap の一回目の木に、`src/lib/tally.ts` が参照実装と同じバイトで入っていること、L4 の trap の木に `src/RowDetail.tsx` があること。
+- **p15** を pilot.mjs に足した（直したセル × 5 FW × 1 seed、登録値）。
+
+### 9. 検証
+
+- `check-tasks`：通過（新しい規則で 0 件）。`test-tasks`：**104 検査 0 失敗**（100 → 104、新しい変異 4 件はすべて捕まった）。
+- `test-harness`：**100 検査 0 失敗**（98 → 100）。**変異で確かめた**：harness の `given` を空にすると、一回目の木から `src/lib/tally.ts` が消える。戻した後は元のファイルとバイト一致。
+- 影響する task の stub 掃引：**22 本すべて green**（t-tally-board・t-basket・t-saved-notes・t-retry-after-failure × 5 FW、react の t-reload-key・t-remove-while-loading）。
+- API 実行：p13 $18.30、p14 $5.93。台帳 $180.19/$225。
+
+### 10. 残すもの
+
+- **unselected の trap 4 件**（t-live-count・t-open-tab・t-row-feed・t-watch-rows）と t-unwatch-all：angular 版だけ lib を `src/app/lib/` に置いていて、prompt の `src/lib/…` と食い違う。pair spec が無く harness では走らないので、新しい規則の範囲の外にある。再選択で選ばれたときに直す。
+- **欠陥の上で取った読み**：p12 の θ_sat（t-tally-board、react で 40/40）、p10 の 20 本のうち 6 本（t-basket・t-saved-notes・t-tally-board）、p13（§6）、p7（0.7 の trap 腕）。0.9 の task 集合の変更として記録し、11 月の p10 の取り直しに p13 の取り直しを加える案を出す。
+
+### 11. この節が残す一文
+
+> **四本は hint なしで通り、四本は hint を三つ受けて落ちた。分けていたのはモデルではなく、prompt が「ある」と言ったファイルが木にあるかどうかだった。**
+
+---

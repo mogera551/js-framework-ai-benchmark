@@ -58,13 +58,28 @@
           "what_it_shows_beside": "S_C0 is 100 as well, so P_L1 at react and slice_model sits at the ceiling: the popularity instrument has no room to separate react from anything above it. Whether it separates the panel is a part (b) question."
         }
       },
+      "r_observation_count": {
+        "state": "run at slice_model, and its shares are not evidence",
+        "audits": ["§223", "§224"],
+        "pilot": "pilot-p13 — the four selected trap tasks at react under C2, two seeds, registered values, slice_model, frozen scaffolds, §3.1's removal applied; 8 runs, 5 green, $18.30",
+        "read_out": "corpus/r-observations-0.9-tasks.json",
+        "result": "u = 0.5 (4/8) against u₀ = 0.5, v = 0.625 (5/8) against v₀ = 0.6; at the registered 60 every requirement clears",
+        "why_it_is_not_evidence": "the four unaided runs are exactly the two sound tasks' four, and the four hinted runs are exactly the two defective tasks' four — t-reload-key was not handed the service its prompt names and its core set reads (Alpha, Bravo, Charlie), and t-remove-while-loading, an L4 trap, was not handed its starting tree (§224). The shares measured the defect split, not the model. 0.9's u₀ / v₀ item does not read them; a re-take on the repaired tasks is proposed with November's p10 re-take."
+      },
       "not_executed": [
-        { "check": "R's observation-count criterion at slice_model", "why": "the trap arm p7 ran at haiku (0.7); no trap arm has run at slice_model. Its first artifacts were also subject to hole #24 until §221." },
         { "check": "C-mix (§3.5)", "why": "the harness carried no C-mix condition until §223, which added it (τ_mix = 8000 with clean pull, the frozen corpus/c-mix.json set, Generation and Trap tasks only, no ladder) and re-ran tools/check-c-mix.mjs after Stage 4 entry: 0 contaminations. The arm itself — the Generation and Trap tasks at s_base's recommendation, against C1 and C2 comparison arms — has not run." }
       ]
     },
     "a_prime_panel_authored_checks": {
       "state": "as 0.7 recorded: R stage attribution clears on the synthetic sample, D judge conformance inherited; the classifier and blinded double-judgment tests cannot be run by one author"
+    },
+    "multi_FW_smoke": {
+      "state": "run before part (b), as an instrument check and not a comparison (§0.2-4)",
+      "audits": ["§223", "§224"],
+      "pilot": "pilot-p14 — §12's slice cells less t-due-dates, at vue, svelte, solid and angular, one seed, registered values, slice_model, frozen scaffolds; 28 runs, 24 green, $5.93",
+      "what_it_settled": "the instrument runs at every framework of the panel: each run stamped the panel's version and its frozen scaffold, and no hint fired",
+      "what_it_found": "two cells reading the task rather than the framework — t-retry-after-failure failed at every framework on a key that left out start(), which the behaviour runs, and t-tally-board's C2 first submissions failed whole at vue and svelte under a prompt naming src/lib/tally.ts as already in the tree, which no run was given. Both repaired at §224, with t-basket, t-saved-notes, t-reload-key and t-remove-while-loading found by the same scan and rule.",
+      "zero_cost_before_it": "a stub sweep on the frozen scaffolds, 53 of 53 green (§223)"
     },
     "b_multi_FW_slice": {
       "state": "not executed",
@@ -93,8 +108,14 @@
       "fix": "the ladder fires under C2 alone (C3 has no harness condition), and not under C-mix"
     }
   },
+  "departures_found_at_224": {
+    "what": "Four tasks did not hand over the tree their prompts promise, and one key failed the answer its own rule asks for. Found from p14 and p13 and repaired at §224; the arms above stand as what they measured (the user's decision of §223 covers them), and the readings they touch are named here.",
+    "comprehension_key": "t-retry-after-failure's key left start() out of the impact scope while the page runs it when it opens, in every edition; every slice_model answer named it. Touches p8's and p14's Comprehension L3 cell.",
+    "given_files": "t-tally-board, t-basket and t-saved-notes (Generation L1, L2, L3) and t-reload-key (Trap L3) name a src/lib/ file as already in the tree, and their core sets read it; the run was handed the bare scaffold. Touches p12's saturation arm (t-tally-board), 6 of p10's 20 runs, p13's t-reload-key runs, and p14's t-tally-board cells.",
+    "l4_start_tree": "t-remove-while-loading's pair spec had lost the start_dir its gate spec carried (§201), so the L4 trap ran on the bare scaffold under a prompt describing its starting tree. Touches p13's and 0.7's p7 runs of it."
+  },
   "spend": {
-    "october_2026": "about $123.8 by the end of p12 (ledger $155.96 against $32.15 at September's end)",
-    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62 }
+    "october_2026": "about $148.0 by the end of p14 (ledger $180.19 against $32.15 at September's end)",
+    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62, "p13": 18.30, "p14": 5.93 }
   }
 }

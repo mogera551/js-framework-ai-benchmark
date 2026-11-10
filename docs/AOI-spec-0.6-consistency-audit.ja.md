@@ -52172,3 +52172,58 @@ TODAY の修正は無駄ではなかった。prompt が約束したものを渡�
 > **(b) の費用の大半を占めていたセルは、二つの見えないものを当てさせていた。日付と、印の位置である。**
 
 ---
+
+## §228 印は row の上でも読む。各 call の終わり方を台帳に残す。p19 は一回目で green —— (b) の見積りは約 $560 から約 $60 へ
+
+§227 の commit（`2345dc3`）の後で、ユーザーが三つを決めた（2026-11-11）。1 は A（core を寛容にする）、2 はもう一度走らせる、3 は記録を足す。
+
+### 1. 印は row の上でも、その下でも読む
+
+`tasks/t-due-dates/core/assertions.mjs` の `stateOf` を、`r.querySelector('[data-overdue]') !== null` から `r.matches('[data-overdue]') || r.querySelector('[data-overdue]') !== null` に変えた。prompt は row の上に置く書き方と中に置く書き方のどちらも閉じていないので、両方を受け入れる。0.9 の項目 4 で決めた寛容形である。「no other row does」は、どちらの置き方でも保たれる（過ぎていない row は、どこにも印を持たない）。
+
+- **再現を取り直した（費用ゼロ）。** §227 で残した react の木（参照実装の印を row 自身に移したもの）に新しい core を入れると、5/5 になった（直す前は 4/5）。
+- **check-tasks に規則を一本足した**：§4.5-c「a mark the prompt puts on an element is read on that element as well as below it」。variant が「carries `[data-…]`」または「`[data-…]` appears on」と書く印について、core が `x.querySelector('[data-…]') !== null` で読むなら、`x.matches('[data-…]')` も読まなければならない。prompt が要素の中に置く書き方（「its line of detail at」や、row が持つものの列挙）は対象にしない。**全 task の prompt で、この書き方をしているのは t-due-dates だけだった。**
+- **test-tasks は 109 → 111。** t-due-dates の core を子孫だけの読みに戻すと落ちる。逆向きの対照として、t-show-detail の variant に「A row that is open carries `[data-detail]`」を足すと、子孫だけを読む core が落ちる。
+- **stub の掃引（費用ゼロ、5 FW）。** どの FW でも start のままなら 2/5、参照実装なら 5/5 で green だった。
+
+### 3. 各 call の終わり方を台帳に残す
+
+harness の anthropic driver は、SDK の client に、HTTP の試行を数える `fetch` の wrapper を渡すようになった。call ごとに、時間、API の `stop_reason`、試行ごとの HTTP status（応答が無いときは `timeout` か `network`）を記録する。trace の schema は閉じているので、記録先は台帳にした（request の構成を台帳に置いた §215 と同じ理由）。台帳の entry には二つの欄を足した。
+
+- `api`：最後の call の stop_reason、stop_reason ごとの数、試行の総数、二回以上試行した call の数、失敗した call の数、2xx 以外の status の内訳、call 時間の p50・p90（nearest-rank）と最大。
+- `per_call`：各 call を `ms/stop_reason/statuses` として一行に詰めた文字列（例：`45012/tool_use/529+200`）。
+
+**検査（費用ゼロ）。** test-harness に、Messages API の代役を別 process で立てる検査を足した。代役は一回目に 529（overloaded）を返し、二回目に end_turn を返す。そこへ `ANTHROPIC_BASE_URL` を向けて、anthropic driver を専用の台帳で一本走らせる。台帳には、試行 2・retry 1・529×1・最後の stop_reason が end_turn・`<ms>/end_turn/529+200` が残る。同じ形を手元で refusal にも当てて、`final_stop_reason: refusal` が残ることを確かめた。test-harness は 107 → 110。
+
+### 2. p19：二つの修正を入れた task で取り直した
+
+| run | 結果 | 提出 | call 数 | 費用 | 1 call あたりの API 秒数 |
+|---|---|---|---|---|---|
+| p17（0.8 のまま） | not_green | D×8 | 65 | $2.23 | 6.4 |
+| p18（TODAY を渡した） | aborted | D×4 | 44 | $1.43 | 149.7 |
+| **p19（印も直した）** | **green** | **G（1 回目）** | **3** | **$0.07** | **8.1** |
+
+台帳の新しい記録：`api` は `final_stop_reason: end_turn`、`stop_reasons: {tool_use: 2, end_turn: 1}`、試行 3、retry 0、call 時間の p50 7,161 ms・最大 14,816 ms。`per_call` は `2452/tool_use/200 14816/tool_use/200 7161/end_turn/200`。
+
+**t-due-dates は、二つの見えないもの（日付と、印の位置）を取り除くと、1 回目の提出で解ける task だった。** これまでの全 run が 8〜10 回の提出を費やしていたのは、task の欠陥のせいだった。
+
+### (b) の見積り
+
+これまでの見積り（opus-5・high で約 $560、§216）は、p8 の 8 セルの平均（1 本 $1.40）を 400 本に掛けたもので、その 87% が t-due-dates だった。p8 の他の 7 セル（401 で落ちた 1 本は除く）を Opus 5.5 の価格に直し、t-due-dates を p19 の $0.07 に置き換えると、**1 セルあたり約 $0.15、(b) の 400 本で約 $60** になる。多 FW smoke（p14、t-due-dates を除く 7 セル × 4 FW、opus-5 で 1 本 $0.21）を 5.5 の価格に直した値（約 $0.16）とも合う。ただし、どのセルも react で一本ずつしか測っていない。not_green の run（提出上限まで粘る）は高くつくし、FW によっても違う。(b) の計画を立てる段階で、取り直しの結果を使って見積りを出し直す。
+
+### 取り直しの plan と、見積りの訂正
+
+pilot の p10・p13・p14 を、出力先のディレクトリを引数に取る関数（`ladderPlan`・`trapPlan`・`smokePlan`）にまとめた。三つとも、まとめる前と同じ trace のパスを指すことを dry run で確かめた（20/20、8/8、28/28）。取り直しは **p20（p10 の ladder 較正）、p21（p13 の trap 腕）、p22（p12 の θ_sat）、p23（p14 の多 FW smoke）** として、panel の slice_model で走らせる。
+
+見積りの訂正：§228 の前に、取り直しを約 $45 とユーザーに伝えていた。これは、台帳にある opus-5 の各 arm の token を 5.5 の価格に直しただけの数字だった。p10 の $24.93 のうち $18.88 は、欠陥のあった t-due-dates の 2 本である。p19 の値で置き換えると p10 は約 $4 になり、**取り直し全体は約 $33** になる。台帳の残り（$38.40）に収まる。ユーザーは「設定上はまだ大丈夫」と確認し、取り直しを指示した。
+
+### 残っていること
+
+- p18 の 149.7 秒/call の原因は分からないままである（記録は §228 から）。p19 の call は 2.5〜14.8 秒で、retry も無かった。
+- panel の slice_model の変更（決定 B）は、この commit の直後、取り直しの前に行う。
+
+台帳は $186.60/$225。11 月分は $3.73（p17 $2.23、p18 $1.43、p19 $0.07）。
+
+> **0.7 からずっと最も高かったセルは、二つの欠陥を直すと $0.07 で、1 回目の提出で解けた。**
+
+---

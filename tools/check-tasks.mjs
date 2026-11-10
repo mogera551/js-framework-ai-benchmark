@@ -1197,6 +1197,39 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   }
 }
 
+// A MARK THE PROMPT PUTS ON AN ELEMENT IS READ ON THAT ELEMENT (audit §228).
+// t-due-dates's variants say a past row "carries `[data-overdue]`" and that it
+// "appears on a row"; its core set read the mark with `r.querySelector`, which
+// searches below the row and never the row itself, so a subject that did what
+// the sentence most plainly says failed the assertion — every t-due-dates run of
+// every model, at every submission (audit §227). Where a variant says an
+// element carries a mark or that the mark appears on it, every presence read of
+// that mark below an element (`x.querySelector('[data-…]') !== null`) also reads
+// it on the element (`x.matches('[data-…]')`). A mark the prompt places inside
+// the element — "its line of detail at", or listed among what a row holds — is
+// not read here: there the descendant is what the sentence says.
+const MARK_RULE = '§4.5-c a mark the prompt puts on an element is read on that element as well as below it';
+for (const id of [...new Set(found.map((x) => x.id))]) {
+  const vdir = join(TASKS, id, 'variants');
+  const corePath = join(TASKS, id, 'core', 'assertions.mjs');
+  if (!existsSync(vdir) || !existsSync(corePath)) continue;
+  const marks = new Set();
+  for (const f of readdirSync(vdir).filter((n) => /^v\d+\.md$/.test(n))) {
+    const text = readFileSync(join(vdir, f), 'utf8');
+    for (const h of text.matchAll(/carr(?:y|ies) `\[(data-[a-z0-9-]+)\]`/g)) marks.add(h[1]);
+    for (const h of text.matchAll(/`\[(data-[a-z0-9-]+)\]` appears on\b/g)) marks.add(h[1]);
+  }
+  if (!marks.size) continue;
+  const core = readFileSync(corePath, 'utf8');
+  for (const mark of marks) {
+    for (const h of core.matchAll(new RegExp(`([A-Za-z_$][\\w$]*)\\.querySelector\\('\\[${mark}\\]'\\) !== null`, 'g'))) {
+      if (!core.includes(`${h[1]}.matches('[${mark}]')`)) {
+        fail(id, MARK_RULE, `a variant puts [${mark}] on the element, and core/assertions.mjs reads it only below ${h[1]} (${h[0]})`);
+      }
+    }
+  }
+}
+
 // A CORE RUNNER RESOLVES THE ALIAS THE FRAMEWORK'S SCAFFOLD DEFINES (audit
 // §225). The frozen vue scaffold maps '@' to src/ in its own vite.config.ts and
 // SvelteKit maps '$lib' to src/lib/, and both frameworks teach a component to

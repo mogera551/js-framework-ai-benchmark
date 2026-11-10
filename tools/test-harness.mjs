@@ -19,7 +19,7 @@
 // says so, a C1 run opened nothing.
 
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, cpSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -591,6 +591,55 @@ const end = (t) => eventsOf(t, 'run.end')[0];
       'the 5.5 rows read their cache at 0.05x input and write it at 1.25x, as the pricing page gives',
       `a 5.5 row is priced off the page: ${JSON.stringify(fiveFive.map((id) => prices[id]))}`);
   }
+}
+
+// ---- what each API call did reaches the ledger (audit §228)
+//
+// p17 stopped short of its submission cap and p18 spent 149.7 API seconds per
+// call, and nothing recorded could say why: the API's stop_reason was never
+// kept, and the SDK's retries happen inside one create(). The paid driver is run
+// here against a stand-in for the Messages API, in a process of its own, that
+// answers the first attempt 529 (overloaded) and the second with an end_turn —
+// so the SDK retries once, the run ends on the model's own stop, and the ledger
+// entry (a ledger of its own) has to say all three. Nothing is spent: the base
+// URL is the stand-in's, and the key is a placeholder it never checks.
+{
+  const MOCK = [
+    "const http = require('http'); let n = 0;",
+    "const s = http.createServer((req, res) => { req.resume(); req.on('end', () => { n += 1;",
+    "  if (n === 1) { res.writeHead(529, { 'content-type': 'application/json', 'retry-after-ms': '10' });",
+    "    res.end(JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } })); return; }",
+    "  res.writeHead(200, { 'content-type': 'application/json' });",
+    "  res.end(JSON.stringify({ id: 'msg_stand_in', type: 'message', role: 'assistant', model: 'claude-opus-5-5',",
+    "    content: [{ type: 'text', text: 'done' }], stop_reason: 'end_turn', stop_sequence: null,",
+    "    usage: { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } })); }); });",
+    "s.listen(0, '127.0.0.1', () => console.log(s.address().port));",
+  ].join('\n');
+  const server = spawn(process.execPath, ['-e', MOCK], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const port = await new Promise((resolve, reject) => {
+    server.stdout.once('data', (d) => resolve(Number(String(d).trim())));
+    server.once('error', reject);
+  });
+  const mockLedger = join(work, 'mock-api-ledger.json');
+  writeFileSync(mockLedger, JSON.stringify({ cap_usd: 25, spent_usd: 0, runs: [] }));
+  console.log('  running t-tally-board/react with the anthropic driver against a stand-in API...');
+  const r = spawnSync(process.execPath,
+    [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic', '--model', 'claude-opus-5-5', '--condition', 'c2',
+      '--out', join(work, 'mock-api.json')],
+    { encoding: 'utf8', timeout: 600000,
+      env: { ...process.env, ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`, ANTHROPIC_API_KEY: 'k',
+        AOI_LEDGER_PATH: mockLedger, AOI_SPEND_CAP_USD: '25' } });
+  server.kill();
+  const entry = JSON.parse(readFileSync(mockLedger, 'utf8')).runs?.[0];
+  check(entry?.api?.final_stop_reason === 'end_turn' && entry?.api?.stop_reasons?.end_turn === 1,
+    'the ledger keeps the API\'s stop_reason for the run\'s last call',
+    `expected final_stop_reason end_turn, got ${JSON.stringify(entry?.api)}\n${r.stdout}\n${r.stderr}`);
+  check(entry?.api?.attempts === 2 && entry?.api?.retried_calls === 1 && entry?.api?.non_2xx?.['529'] === 1,
+    'a call the SDK retried shows as two attempts, one retried call and the 529 that caused it',
+    `expected 2 attempts, 1 retried call, 529x1, got ${JSON.stringify(entry?.api)}`);
+  check(/^\d+\/end_turn\/529\+200$/.test(entry?.per_call ?? ''),
+    'per_call keeps the call as ms/stop_reason/statuses on one line',
+    `expected <ms>/end_turn/529+200, got ${JSON.stringify(entry?.per_call)}`);
 }
 
 // ---- the frozen scaffold, §3.1's removal, the ladder's conditions and C-mix (audit §223)

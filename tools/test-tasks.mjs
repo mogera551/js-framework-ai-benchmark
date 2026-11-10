@@ -648,6 +648,26 @@ job((d) => {
   'refused — a day every variant states was counted as not reaching the subject\n' + r.stdout + r.stderr,
 ]);
 
+// A MARK THE PROMPT PUTS ON AN ELEMENT IS READ ON THAT ELEMENT (audit §228):
+// t-due-dates's core read taken back to the descendant alone, and the other
+// direction — a variant that puts a mark on the row of a task whose core reads
+// it below the row only, which is t-show-detail's read with its variant's
+// sentence rewritten to "carries".
+const MARK_RULE = '§4.5-c a mark the prompt puts on an element is read on that element as well as below it';
+job((d) => replaceIn(d, join(DUE, 'core', 'assertions.mjs'),
+  "r.matches('[data-overdue]') || r.querySelector('[data-overdue]') !== null",
+  "r.querySelector('[data-overdue]') !== null"), [], (r) => [
+  r.status === 1 && says(MARK_RULE)(r),
+  "caught — t-due-dates's core set reading the row's mark below the row alone again",
+  'not caught — a mark the prompt puts on the row, read only below it\n' + r.stdout + r.stderr,
+]);
+job((d) => append(d, join('t-show-detail', 'variants', 'v1.md'),
+  '\nA row that is open carries `[data-detail]`.\n'), [], (r) => [
+  r.status === 1 && says(MARK_RULE)(r),
+  'caught — a variant that puts a mark on the row, over a core set that reads it below the row only',
+  'not caught — a prompt placing the mark on the row with a descendant-only read\n' + r.stdout + r.stderr,
+]);
+
 // ---- tools/build-pairs.mjs's typecheck --------------------------------------
 //
 // A DIFFERENT INSTRUMENT, SO A DIFFERENT DRIVER. Everything above drives

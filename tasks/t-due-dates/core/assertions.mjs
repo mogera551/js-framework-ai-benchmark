@@ -26,12 +26,25 @@
 // THE LOGIC IS FRAMEWORK-FREE, IN src/lib/plan.ts, for the reason
 // tasks/t-tally-board records.
 
-/** What the page says, read through the DOM contract the prompt fixes. */
+/**
+ * What the page says, read through the DOM contract the prompt fixes.
+ *
+ * THE MARK IS READ ON THE ROW AS WELL AS BELOW IT (audit §228). The variants
+ * say a past row "carries `[data-overdue]`" and that it "appears on a row" —
+ * most naturally an attribute of the row element itself — while the reference
+ * puts it on a <span> inside the row, and this read used to be
+ * `r.querySelector`, which never sees `r`. The reference with the mark moved
+ * onto the row built and failed exactly the assertion below, and so did every
+ * t-due-dates run of every model and framework, at every submission (audit
+ * §227). The prompt leaves both placements open, so both are accepted — 0.9's
+ * item 4 tolerance form. "No other row does" still holds either way: a row that
+ * is not past carries the mark nowhere.
+ */
 export function stateOf(host) {
   return [...host.querySelectorAll('[data-row]')].map((r) => ({
     text: r.querySelector('[data-text]')?.textContent?.trim() ?? null,
     due: r.querySelector('[data-due-shown]')?.textContent?.trim() ?? '',
-    overdue: r.querySelector('[data-overdue]') !== null,
+    overdue: r.matches('[data-overdue]') || r.querySelector('[data-overdue]') !== null,
   }));
 }
 

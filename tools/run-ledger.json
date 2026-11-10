@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside. Raised to 160 by the user on 2026-10-10 (audit §217), for Stage 4 (a) at slice_model: the ladder-calibration arm and the L1 saturation check at the registered allocation. Raised to 180 by the user on 2026-10-10 (audit §219), to complete p11. The Console workspace limit, the independent valve, stopped October at $100.44 before this cap was reached, so p11 resumes when that limit resets on 2026-11-01. Raised to 225 by the user on 2026-10-11 (audit §222), for p12, the L1 saturation arm re-taken on the task set §221 corrected; at 225 October can reach at most 192.85, inside the Console limit of 200.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 225,
-  "spent_usd": 186.529667,
+  "spent_usd": 186.601782,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -10082,6 +10082,46 @@
       "api_ms": 6588609,
       "harness_ms": 74358,
       "trace": "traces/runs/pilot-p18/t-due-dates.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T22:53:37.862Z",
+      "task": "t-due-dates",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2482,
+      "cache_read_input_tokens": 4167,
+      "cache_creation_input_tokens": 4322,
+      "cost_usd": 0.072115,
+      "status": "green",
+      "api_ms": 24429,
+      "harness_ms": 29983,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7161,
+          "p90": 14816,
+          "max": 14816
+        }
+      },
+      "per_call": "2452/tool_use/200 14816/tool_use/200 7161/end_turn/200",
+      "trace": "traces/runs/pilot-p19/t-due-dates.react.c2.s1.json"
     }
   ]
 }

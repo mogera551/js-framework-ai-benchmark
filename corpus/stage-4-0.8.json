@@ -88,7 +88,8 @@
     "b_multi_FW_slice": {
       "state": "not executed",
       "quote": "about $560 at slice_model and effort high, from p8's eight measured react cells (audit §216); about $280 at effort medium, estimated from one paired run (p9). Both are dominated by one Modification cell, t-due-dates, which hole #24 does not touch.",
-      "why_not": "budget: October's was $200 and the quote is several months of it"
+      "why_not": "budget: October's was $200 and the quote is several months of it",
+      "requote_228": "about $60 at claude-opus-5-5 (the 0.9 candidate): p8's seven other cells repriced at the 5.5 list prices, and t-due-dates at p19's $0.07 once its two defects were repaired (audit §228) — the earlier quote was 87% one defective cell. One react run per cell; re-derived from the re-takes when part (b) is planned."
     }
   },
   "departures_found_at_223": {
@@ -125,7 +126,7 @@
   "departures_found_at_227": {
     "what": "t-due-dates, the Modification L3 cell that carried 87% of p8's cost and most of part (b)'s quote, asked every subject to find two things nothing visible stated. Found from p17 and p18, the first repaired at §227 and the second decided there for the next section. Every t-due-dates run of every model and framework — 0.7's p4 and p5 at haiku, p8, p9 and p10 at claude-opus-5, p17 and p18 at claude-opus-5-5 — failed the one assertion 'a date already past is marked, and one still to come is not' at every submission; the two green runs (p8 s1, p10 s1) passed it on their ninth and tenth.",
     "today_not_handed_over": "both variants say the day the page treats as today is fixed in src/lib/plan.ts, and no edition's starting plan.ts held it; only the reference defined TODAY = '2026-03-15', and the core set passes only for a today between 2026-01-10 and 2026-05-19. Repaired at §227 by the user's decision A: the five starting trees hand it over, and check-tasks holds a value the core set fixes and the reference defines to reach the subject.",
-    "overdue_marker_placement": "the variants say a past row carries [data-overdue] (v1) and that it appears on a row (v2); every reference edition puts it on a <span> inside the row, and the core set reads r.querySelector('[data-overdue]'), which never sees the row itself. The reference with the mark moved onto the row builds and fails exactly that assertion (reproduced at zero cost). Decided at §227 (2026-11-11, option A): the core set accepts both forms.",
+    "overdue_marker_placement": "the variants say a past row carries [data-overdue] (v1) and that it appears on a row (v2); every reference edition puts it on a <span> inside the row, and the core set reads r.querySelector('[data-overdue]'), which never sees the row itself. The reference with the mark moved onto the row builds and fails exactly that assertion (reproduced at zero cost). Decided at §227 (2026-11-11, option A) and applied at §228: the core set reads the mark on the row as well as below it, and check-tasks holds a mark the prompt puts on an element to be read on that element.",
     "touches": "every t-due-dates reading: p8's eight-cell cost and the quote for part (b) built on it, p9's effort pair, p10's ladder calibration (t-due-dates is one of its ten tasks), and 0.7's p4 and p5."
   },
   "model_set_candidate": {
@@ -133,11 +134,12 @@
     "instrument": "tools/harness.mjs prices each model's cache read and write (the 5.5 models read at 0.05x input, every earlier row at the 0.1x it was charged), and pins both 5.5 models at their predecessors' request configuration; test-harness 107.",
     "p17": "t-due-dates react C2 s1 at claude-opus-5-5, on the task as 0.8 froze it: not green, 65 calls, $2.23, every submission 4/5. Per call: 525 output tokens (2,035-2,618 at claude-opus-5), 65k context (76k-135k), 6.4 API seconds (28-36).",
     "p18": "the same run on the task with TODAY handed over: aborted on run_limit's wall-clock after 44 calls, $1.43, every submission 4/5 on the same assertion; 149.7 API seconds per call, which neither the trace nor the ledger can attribute to latency or retries.",
+    "p19": "the same run with both repairs (audit §228): green at the first submission, 3 calls, $0.07, one minute. The ledger now carries each call's stop_reason and HTTP attempts: end_turn last, no retry, calls of 2.5 to 14.8 seconds.",
     "read_by": "no row of §6.4: both runs are at a model outside 0.8's set, recorded as run (0.9 draft, item 1)."
   },
   "spend": {
     "october_2026": "about $150.7 by the end of p16 (ledger $182.87 against $32.15 at September's end)",
-    "november_2026": "$3.66 by the end of p18 (ledger $186.53)",
-    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62, "p13": 18.30, "p14": 5.93, "p15": 2.48, "p16": 0.20, "p17": 2.23, "p18": 1.43 }
+    "november_2026": "$3.73 by the end of p19 (ledger $186.60)",
+    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62, "p13": 18.30, "p14": 5.93, "p15": 2.48, "p16": 0.20, "p17": 2.23, "p18": 1.43, "p19": 0.07 }
   }
 }

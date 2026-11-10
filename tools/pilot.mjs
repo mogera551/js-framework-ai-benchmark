@@ -312,31 +312,7 @@ const PLANS = {
   // — n_sub, N_stall, N_idle and run_limit — and the run_limit row is where
   // the model shows: at p8's 28 seconds a call, sixty minutes buys about 128
   // invocations where p5's latencies bought 1,095.
-  p10: () => {
-    const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
-    const slice = panel.models?.slice_model;
-    if (!slice) { console.error('the panel names no slice_model — p10 runs at it and has nothing to run at'); process.exit(2); }
-    if (args.includes('--model') && model !== slice) {
-      console.error(`p10 runs at the panel's slice_model, ${slice}, and --model asked for ${model}`);
-      process.exit(2);
-    }
-    const seeds = Number(flag('--seeds', '2'));
-    const runs = [];
-    for (const task of P1_TASKS) {
-      for (let seed = 1; seed <= seeds; seed += 1) {
-        runs.push({
-          task, framework: 'react', condition: 'c2', trial: seed, model: slice,
-          out: join(ROOT, 'traces', 'runs', 'pilot-p10', `${task}.react.c2.s${seed}.json`),
-          timeoutMs: 120 * 60000,
-          argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
-            '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
-            '--wall-clock-min', '60', '--token-limit', '2000000'],
-        });
-      }
-    }
-    return runs;
-  },
+  p10: () => ladderPlan('p10'),
   // P11 — THE L1 SATURATION TEST AT ITS REGISTERED ALLOCATION, AT slice_model
   // (audit §218). p6 ran §7.3's arm at two seeds a variant, where no outcome
   // can clear θ_sat (corpus/saturation-0.7.json). §10-1's carve-out gives each
@@ -399,28 +375,7 @@ const PLANS = {
   // verdict — n_min = 20 is out of reach of eight runs — and what it measures
   // is the shares the s_trap sizing rests on, u and v, at the model the scored
   // runs will use (0.9's u₀ / v₀ item).
-  p13: () => {
-    const slice = sliceModel('p13');
-    const seeds = Number(flag('--seeds', '2'));
-    const tasks = readdirSync(join(ROOT, 'tasks'))
-      .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
-      .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Trap' && m.selected === true; })
-      .sort();
-    if (!tasks.length) { console.error('no selected Trap task in the catalogue — p13 has no trap row to run'); process.exit(2); }
-    const runs = [];
-    for (let seed = 1; seed <= seeds; seed += 1) {
-      for (const task of tasks) {
-        runs.push({
-          task, framework: 'react', condition: 'c2', trial: seed, model: slice,
-          out: join(ROOT, 'traces', 'runs', 'pilot-p13', `${task}.react.c2.s${seed}.json`),
-          timeoutMs: 120 * 60000,
-          argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...REGISTERED_KNOBS],
-        });
-      }
-    }
-    return runs;
-  },
+  p13: () => trapPlan('p13'),
   // P14 — THE MULTI-FW SMOKE (audit §223). Every slice_model run so far was
   // at react; the four other frameworks have never met slice_model, the
   // corrected task set or the frozen scaffolds. Hole #24 was a framework-
@@ -436,24 +391,7 @@ const PLANS = {
   // not read as a comparison of frameworks: §0.2-4 has the slice decide that,
   // at the allocation §12 registers. A defect found here is fixed as hole #24
   // was; anything this shows about saturation is the slice's to measure.
-  p14: () => {
-    const slice = sliceModel('p14');
-    const runs = [];
-    for (const framework of FRAMEWORKS.filter((f) => f !== 'react')) {
-      for (const [tasks, cond] of [[SLICE_C2.filter((t) => t !== 't-due-dates'), 'c2'], [SLICE_C0, 'c0']]) {
-        for (const task of tasks) {
-          runs.push({
-            task, framework, condition: cond, trial: 1, model: slice,
-            out: join(ROOT, 'traces', 'runs', 'pilot-p14', `${task}.${framework}.${cond}.s1.json`),
-            timeoutMs: 120 * 60000,
-            argv: [task, framework, '--driver', 'anthropic', '--model', slice,
-              '--condition', cond, '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
-          });
-        }
-      }
-    }
-    return runs;
-  },
+  p14: () => smokePlan('p14'),
   // P12 — p11 AGAIN, ON THE CORRECTED TASK SET (audit §221). p11 measured, at
   // C1, whether a react subject guessed that the core mount imports the
   // component by name: its first submissions failed whole on `export default`
@@ -523,6 +461,25 @@ const PLANS = {
   // Same cell, model and request as p17, in a directory of its own because the
   // task it runs on is not p17's.
   p18: () => dueDatesAtCandidate('p18'),
+  // P19 — AND AGAIN, WITH BOTH REPAIRS (audit §228). p18 still failed the same
+  // assertion at every submission: the variants put [data-overdue] on the row
+  // and the core set read it only below the row. It reads both now (the
+  // tolerance form), and the ledger now keeps each call's stop_reason and HTTP
+  // attempts, which p17's early stop and p18's 149.7 s per call lacked.
+  p19: () => dueDatesAtCandidate('p19'),
+  // P20-P23 — THE RE-TAKES AT 0.9's slice_model (user's decisions B and 3-A,
+  // audit §228). Each is an arm 0.8 ran at claude-opus-5, run again at the
+  // panel's slice_model, which is claude-opus-5-5 from §228, on the frozen
+  // scaffolds and the task set as repaired through §228: p20 is p10's ladder
+  // calibration (whose two t-due-dates runs measured the defect, audit §227),
+  // p21 p13's trap arm (whose shares measured two other defects, audit §224),
+  // p22 p12's L1 saturation arm (slice_model's verdict), and p23 p14's
+  // multi-FW smoke. Their read-outs are 0.9's figures: N_idle and run_limit
+  // from p20, u₀ and v₀ from p21, θ_sat from p22.
+  p20: () => ladderPlan('p20'),
+  p21: () => trapPlan('p21'),
+  p22: () => saturationPlan('p22'),
+  p23: () => smokePlan('p23'),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -578,6 +535,71 @@ function dueDatesAtCandidate(name) {
     argv: ['t-due-dates', 'react', '--driver', 'anthropic', '--model', candidate,
       '--condition', 'c2', '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
   }];
+}
+
+// §218's ladder calibration (p10), §223's trap arm (p13) and §223's multi-FW
+// smoke (p14), as functions of the directory a run of them writes to, so that a
+// re-take is the same plan under a name of its own (audit §228).
+function ladderPlan(name) {
+  const slice = sliceModel(name);
+  const seeds = Number(flag('--seeds', '2'));
+  const runs = [];
+  for (const task of P1_TASKS) {
+    for (let seed = 1; seed <= seeds; seed += 1) {
+      runs.push({
+        task, framework: 'react', condition: 'c2', trial: seed, model: slice,
+        out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c2.s${seed}.json`),
+        timeoutMs: 120 * 60000,
+        argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+          '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+          '--wall-clock-min', '60', '--token-limit', '2000000'],
+      });
+    }
+  }
+  return runs;
+}
+
+function trapPlan(name) {
+  const slice = sliceModel(name);
+  const seeds = Number(flag('--seeds', '2'));
+  const tasks = readdirSync(join(ROOT, 'tasks'))
+    .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
+    .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Trap' && m.selected === true; })
+    .sort();
+  if (!tasks.length) { console.error(`no selected Trap task in the catalogue — ${name} has no trap row to run`); process.exit(2); }
+  const runs = [];
+  for (let seed = 1; seed <= seeds; seed += 1) {
+    for (const task of tasks) {
+      runs.push({
+        task, framework: 'react', condition: 'c2', trial: seed, model: slice,
+        out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c2.s${seed}.json`),
+        timeoutMs: 120 * 60000,
+        argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
+          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...REGISTERED_KNOBS],
+      });
+    }
+  }
+  return runs;
+}
+
+function smokePlan(name) {
+  const slice = sliceModel(name);
+  const runs = [];
+  for (const framework of FRAMEWORKS.filter((f) => f !== 'react')) {
+    for (const [tasks, cond] of [[SLICE_C2.filter((t) => t !== 't-due-dates'), 'c2'], [SLICE_C0, 'c0']]) {
+      for (const task of tasks) {
+        runs.push({
+          task, framework, condition: cond, trial: 1, model: slice,
+          out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.${framework}.${cond}.s1.json`),
+          timeoutMs: 120 * 60000,
+          argv: [task, framework, '--driver', 'anthropic', '--model', slice,
+            '--condition', cond, '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+        });
+      }
+    }
+  }
+  return runs;
 }
 
 // §7.3's saturation arm at §10-1's carve-out, at slice_model: p11 and p12 are

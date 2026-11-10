@@ -267,6 +267,34 @@ function spendValve(driver, model) {
   return { ledgerPath, ledger, cap, spent };
 }
 
+// The ledger's summary of a run's API calls (audit §228): why the last one
+// ended and how often each ending came back, how many HTTP attempts the SDK
+// made and how many calls needed more than one, the non-2xx statuses and
+// transport failures among them, and the call times at nearest-rank p50 and
+// p90 and their maximum. A call that threw counts as failed and has no
+// stop_reason.
+function apiSummary(perCall) {
+  const stops = {};
+  const non2xx = {};
+  let attemptsTotal = 0;
+  for (const c of perCall) {
+    if (c.stop_reason) stops[c.stop_reason] = (stops[c.stop_reason] ?? 0) + 1;
+    attemptsTotal += c.http.length;
+    for (const s of c.http) if (!(typeof s === 'number' && s >= 200 && s < 300)) non2xx[s] = (non2xx[s] ?? 0) + 1;
+  }
+  const ms = perCall.map((c) => c.ms).sort((x, y) => x - y);
+  const rank = (q) => (ms.length ? ms[Math.max(0, Math.ceil(q * ms.length) - 1)] : null);
+  return {
+    final_stop_reason: [...perCall].reverse().find((c) => c.stop_reason)?.stop_reason ?? null,
+    stop_reasons: stops,
+    attempts: attemptsTotal,
+    retried_calls: perCall.filter((c) => c.http.length > 1).length,
+    failed_calls: perCall.filter((c) => !c.stop_reason).length,
+    non_2xx: non2xx,
+    call_ms: { p50: rank(0.5), p90: rank(0.9), max: ms.length ? ms[ms.length - 1] : null },
+  };
+}
+
 // A MODEL'S TOOL INPUT IS A CLAIM, NOT A SHAPE. The first live smoke sent
 // write_files with `files` as an object map instead of the declared array,
 // and the driver crashed on it. The schema declares the shape; nothing
@@ -429,7 +457,24 @@ const DRIVERS = {
   // which a tool loop under thinking requires; the history is only appended to.
   anthropic: async function* (view) {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
-    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 2 });
+    // EVERY HTTP ATTEMPT IS COUNTED (audit §228). The SDK retries a 408, 409,
+    // 429, 5xx or dropped connection up to maxRetries times inside one create(),
+    // and until §228 the driver saw only the call's total time: p18's 149.7 API
+    // seconds per call could not be told apart as latency, retries or timeouts.
+    // The wrapper records each attempt's HTTP status — or 'timeout' / 'network'
+    // where none came back — and the driver files them with the call.
+    const attempts = [];
+    const countingFetch = async (url, init) => {
+      try {
+        const res = await fetch(url, init);
+        attempts.push(res.status);
+        return res;
+      } catch (e) {
+        attempts.push(e?.name === 'AbortError' || e?.name === 'TimeoutError' ? 'timeout' : 'network');
+        throw e;
+      }
+    };
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 2, fetch: countingFetch });
     const pull = view.condition.pull !== 'none';
     // A COMPREHENSION TASK'S ARTIFACT IS AN ANSWER, NOT CODE (§4.5-e). Its
     // deliverable is the structured object of §2.2's artifact.snapshot.answer,
@@ -461,6 +506,7 @@ const DRIVERS = {
       // agent's half of the run's wall-clock, against the harness's half in
       // HARNESS_MS. §6.4's call ceiling is re-derived from the first alone.
       const t0 = Date.now();
+      attempts.length = 0;
       try {
         // Top-level cache_control caches the request's prefix at the last
         // cacheable block, so every later call reads the shared history at the
@@ -482,9 +528,17 @@ const DRIVERS = {
           { timeout: view.rule.call_timeout_ms },
         );
       } catch (e) {
+        view.record({ ms: Date.now() - t0, stop_reason: null, http: [...attempts], error: String(e?.status ?? e?.name ?? 'error') });
         yield { tool: 'abort', why: `the API call failed: ${e?.status ?? ''} ${e?.message ?? e}`.trim() };
         return;
       }
+      // WHY EACH CALL ENDED, AS THE API SAID (audit §228). The loop below ends a
+      // run on any stop_reason but tool_use, and until §228 nothing kept which:
+      // a refusal, a max_tokens cut and a model that chose to stop all ended
+      // not_green alike, and p17's stop short of its submission cap could not be
+      // read. The trace schema is closed, so this is the ledger's, beside the
+      // request configuration it already carries.
+      view.record({ ms: Date.now() - t0, stop_reason: resp.stop_reason ?? null, http: [...attempts] });
       const charged = view.charge(resp.usage, resp.model, Date.now() - t0);
       if (charged.over) {
         yield { tool: 'abort', why: `the next call would take the ledger past the cap (this run so far: $${charged.run_cost_usd.toFixed(4)})` };
@@ -968,7 +1022,7 @@ async function main() {
   // call, adds it, and answers whether the NEXT call would cross the cap —
   // the driver aborts on 'over' before calling again, so the cap is a wall
   // the run stops at rather than a line it reports having crossed.
-  const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null, api_ms: 0 };
+  const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null, api_ms: 0, per_call: [] };
   const view = {
     framework,
     prompt,
@@ -992,6 +1046,9 @@ async function main() {
     // `ms` is the wall-clock the API call itself took. It is the agent's half
     // of the run's time, against the harness's half in HARNESS_MS, and §6.4's
     // call ceiling is re-derived from the first alone.
+    // One entry per API call, failed ones included: its time, the API's
+    // stop_reason, and the HTTP status of every attempt the SDK made (audit §228).
+    record: (entry) => { spendState.per_call.push(entry); },
     charge: (usage, resolvedModel, ms) => {
       spendState.calls += 1;
       spendState.api_ms += Number.isFinite(ms) ? ms : 0;
@@ -1293,10 +1350,23 @@ async function main() {
       // seconds-per-call with the build and the test suite inside it.
       api_ms: Math.round(spendState.api_ms),
       harness_ms: harnessMs(),
+      // WHAT EACH CALL DID (audit §228): the API's stop_reason for the run's
+      // last call and for all of them, the HTTP attempts the SDK made — so a
+      // retried or timed-out call is visible — and the spread of call times.
+      // `per_call` keeps every call on one line as `ms/stop_reason/statuses`,
+      // the statuses joined by '+' (e.g. `45012/tool_use/529+200`); a call that
+      // threw carries `error` where its stop_reason would be.
+      api: apiSummary(spendState.per_call),
+      per_call: spendState.per_call
+        .map((c) => `${c.ms}/${c.stop_reason ?? `error:${c.error}`}/${c.http.join('+') || '-'}`).join(' '),
       trace: traceRel,
     }];
     writeFileSync(valve.ledgerPath, JSON.stringify(valve.ledger, null, 2) + LF);
     console.log(`  spend: ${spendState.calls} call(s), $${spendState.cost.toFixed(4)} this run, $${valve.ledger.spent_usd} of $${valve.cap} on the ledger`);
+    const a = apiSummary(spendState.per_call);
+    console.log(`  api: last stop_reason ${a.final_stop_reason ?? 'none'}; ${a.retried_calls} call(s) retried, ${a.failed_calls} failed`
+      + `${Object.keys(a.non_2xx).length ? ` (${Object.entries(a.non_2xx).map(([s, n]) => `${s}x${n}`).join(', ')})` : ''}`
+      + `; call ms p50 ${a.call_ms.p50}, p90 ${a.call_ms.p90}, max ${a.call_ms.max}`);
   }
 
   mkdirSync(dirname(outPath), { recursive: true });

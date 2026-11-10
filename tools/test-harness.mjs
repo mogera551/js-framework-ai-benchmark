@@ -545,6 +545,52 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check(r9.status === 3 && /ANTHROPIC_API_KEY is not set/.test(r9.stderr),
     'a defined effort on a model that pins one passes and stops only at the key',
     `expected the override to reach the key refusal, got status ${r9.status}\n${r9.stderr}`);
+  // THE 5.5 CANDIDATES (user's decision B, 2026-11-10) pass both tables before
+  // any panel names them, as the frozen set's members do above.
+  for (const m of ['claude-opus-5-5', 'claude-sonnet-5-5']) {
+    const r10 = paid(keyless, ['--model', m]);
+    check(r10.status === 3 && /ANTHROPIC_API_KEY is not set/.test(r10.stderr),
+      `${m}, a candidate for 0.9's model set, passes the price and request tables and stops only at the key`,
+      `expected ${m} to reach the key refusal, got status ${r10.status}\n${r10.stderr}`);
+  }
+}
+
+// ---- cache prices are each model's own, and no past entry reprices
+//
+// The driver priced every cache read at 0.1x input and every write at 1.25x
+// until the 5.5 rows, whose reads cost 0.05x. The table now carries both
+// prices per model. Two things are held here: every ledger entry with its
+// token counts reprices to the cost it recorded, so the four older rows are
+// the old multiples exactly; and each 5.5 row reads its cache at 0.05x input,
+// the pricing page's footnote, so a row typed at the old multiple fails. The
+// table is read out of the harness's own text, since the harness is a script
+// and not a module.
+{
+  const src = readFileSync(HARNESS, 'utf8');
+  const m = src.match(/const PRICES = (\{[\s\S]*?\n\});/);
+  const prices = m ? Function(`return ${m[1]}`)() : null;
+  check(prices !== null && Object.values(prices).every((p) => [p.in, p.out, p.cache_read, p.cache_write].every(Number.isFinite)),
+    'the price table gives every model an input, output, cache-read and cache-write price',
+    `the table could not be read, or a row lacks a price: ${JSON.stringify(prices)}`);
+  if (prices) {
+    const ledger = JSON.parse(readFileSync(join(HERE, 'run-ledger.json'), 'utf8'));
+    const metered = (ledger.runs ?? []).filter((r) => prices[r.model]
+      && [r.input_tokens, r.output_tokens, r.cache_read_input_tokens, r.cache_creation_input_tokens].every(Number.isFinite));
+    const off = metered.filter((r) => {
+      const p = prices[r.model];
+      const cost = (r.input_tokens * p.in + r.output_tokens * p.out
+        + r.cache_read_input_tokens * p.cache_read + r.cache_creation_input_tokens * p.cache_write) / 1e6;
+      return Math.abs(cost - r.cost_usd) > 1e-6;
+    });
+    check(metered.length > 0 && off.length === 0,
+      `all ${metered.length} metered ledger entries reprice to the cost they recorded under the per-model cache prices`,
+      `${off.length} of ${metered.length} entries reprice differently, e.g. ${JSON.stringify(off[0])}`);
+    const fiveFive = ['claude-opus-5-5', 'claude-sonnet-5-5'];
+    check(fiveFive.every((id) => prices[id] && Math.abs(prices[id].cache_read - prices[id].in * 0.05) < 1e-9
+      && Math.abs(prices[id].cache_write - prices[id].in * 1.25) < 1e-9),
+      'the 5.5 rows read their cache at 0.05x input and write it at 1.25x, as the pricing page gives',
+      `a 5.5 row is priced off the page: ${JSON.stringify(fiveFive.map((id) => prices[id]))}`);
+  }
 }
 
 // ---- the frozen scaffold, §3.1's removal, the ladder's conditions and C-mix (audit §223)

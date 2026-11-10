@@ -187,6 +187,28 @@ re-take of Question 3-A (ii). *Recommended: the re-take*, for the same reason.
 
 ---
 
+## Item 6 — the model set moves to the 5.5 generation (decided 2026-11-10)
+
+**Site.** The panel's model set and §6.4's n_FW / n_model row, whose slice_model
+is "a named member of the version's model set, registered in this row as an
+identifier", set with the panel and "frozen before any Stage 4 run".
+
+**Decision (user's B, audit §227).** 0.9's model set is `claude-opus-5-5`
+(slice_model) and `claude-sonnet-5-5`, in the places `claude-opus-5` and
+`claude-sonnet-5` hold in 0.8's — the panel's own ground, one frontier model and
+one a tier below in one lineage, carries over unchanged. At unchanged tokens a
+slice_model call costs 0.666 of what it did (the 5.5 models read their cache at
+0.05x input), and the re-takes items 3 and 5 already wait on are where the
+change lands: p10 and p13 run once, at the new slice_model. What moves with it:
+p12's θ_sat verdict is slice_model's and is re-taken; every figure items 3 and 5
+register comes from the 5.5 re-takes; item 2's request configuration is
+written for the 5.5 models (pinned at their predecessors' — adaptive, high,
+32,000 — in `tools/harness.mjs`, where `claude-opus-5-5`'s server default
+effort is medium). The panel file is moved before the re-takes run, so that
+each is at the version's slice_model when it runs.
+
+---
+
 ## Waiting on p13
 
 **u₀ and v₀** (carry-forward item 5) are not opened yet. p13 ran — the trap arm
@@ -205,6 +227,19 @@ tasks and a selected trap), and an L4 trap whose pair spec had lost its
 starting tree. Both are repaired in the task set, and `check-tasks` holds both;
 whether item 4's sentence should name the handed-over tree as well as the
 export form is a question for the body review.
+
+**What §227 adds to item 4.** Two more shapes, both in t-due-dates, the cell
+that carried most of part (b)'s quote. A value the core set fixes — the day the
+page treats as today — which the prompt says is "fixed in `src/lib/plan.ts`"
+and no starting tree held: repaired by handing it over, and held by a
+`check-tasks` rule (a value the core set fixes and the reference defines
+reaches the subject). And a marker the prompt puts on the row while the core set
+reads it only below the row: decided as the tolerance form this item proposes —
+the core set accepts both placements the prompt leaves open. Every t-due-dates
+run before them, of every model, failed that one assertion at every
+submission. The body sentence names the interface a core assertion reads; these
+are two more members of it: the values it fixes, and where in the page it
+looks.
 
 ## Proposed texts
 

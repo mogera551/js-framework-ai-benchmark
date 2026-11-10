@@ -175,11 +175,24 @@ function readTreeTexts(dir) {
 // What a token costs, per model, in USD per million — the table the cap is
 // enforced against. A model this table does not price is refused: a run whose
 // cost cannot be accounted cannot be charged against a cap.
+//
+// CACHE PRICES ARE THE MODEL'S OWN, NOT A MULTIPLE OF ITS INPUT PRICE. Until
+// the 5.5 rows every model here read its cache at 0.1x input and wrote it at
+// 1.25x, and the driver priced both that way. The 5.5 models read at 0.05x
+// (the pricing page, 2026-11-10: "Cache hits and refreshes on Claude Opus 5.5
+// and Claude Sonnet 5.5 are priced at 0.05x the base input price"), so a fixed
+// multiple would book an opus-5-5 run about a fifth above what it cost. The
+// four older rows are written out at exactly the multiples they were charged
+// at, so no ledger entry before this change prices differently under it.
+// `cache_write` is the five-minute write, the only one the driver asks for
+// (top-level cache_control with no ttl).
 const PRICES = {
-  'claude-haiku-4-5': { in: 1, out: 5 },
-  'claude-sonnet-5': { in: 2, out: 10 },
-  'claude-opus-5': { in: 5, out: 25 },
-  'claude-fable-5': { in: 10, out: 50 },
+  'claude-haiku-4-5': { in: 1, out: 5, cache_read: 0.1, cache_write: 1.25 },
+  'claude-sonnet-5': { in: 2, out: 10, cache_read: 0.2, cache_write: 2.5 },
+  'claude-opus-5': { in: 5, out: 25, cache_read: 0.5, cache_write: 6.25 },
+  'claude-fable-5': { in: 10, out: 50, cache_read: 1, cache_write: 12.5 },
+  'claude-sonnet-5-5': { in: 2, out: 10, cache_read: 0.1, cache_write: 2.5 },
+  'claude-opus-5-5': { in: 4, out: 20, cache_read: 0.2, cache_write: 5 },
 };
 
 // What a request asks of the model, per model — thinking, effort, the output
@@ -199,10 +212,24 @@ const PRICES = {
 // tokens: the SDK refuses one it expects past ten minutes only when no
 // timeout is given. claude-fable-5 is priced and deliberately not configured:
 // it is in no version's model set, and it is the case test-harness refuses.
+//
+// THE 5.5 ROWS (user's decision B, 2026-11-10): claude-opus-5-5 and
+// claude-sonnet-5-5 are the candidates for 0.9's model set, in the places
+// claude-opus-5 and claude-sonnet-5 hold in 0.8's. Each is pinned at its
+// predecessor's configuration, so that a run pairing the two differs in the
+// model alone. The pin matters more here than it did: claude-opus-5-5's server
+// default effort is medium where claude-opus-5's is high, so an unpinned run
+// would have moved two settings under one changed name. Both models refuse
+// disabled thinking, which neither row asks for; the driver forces no tool
+// choice, and its history is append-only (every response goes back whole,
+// thinking blocks included, and no earlier message is edited), which is what
+// these models' thinking-block binding requires.
 const REQUESTS = {
   'claude-haiku-4-5': { max_tokens: 8192, thinking: { type: 'disabled' }, effort: null, call_timeout_ms: 120000 },
   'claude-sonnet-5': { max_tokens: 32000, thinking: { type: 'adaptive' }, effort: 'high', call_timeout_ms: 900000 },
   'claude-opus-5': { max_tokens: 32000, thinking: { type: 'adaptive' }, effort: 'high', call_timeout_ms: 900000 },
+  'claude-sonnet-5-5': { max_tokens: 32000, thinking: { type: 'adaptive' }, effort: 'high', call_timeout_ms: 900000 },
+  'claude-opus-5-5': { max_tokens: 32000, thinking: { type: 'adaptive' }, effort: 'high', call_timeout_ms: 900000 },
 };
 
 function spendValve(driver, model) {
@@ -436,8 +463,9 @@ const DRIVERS = {
       const t0 = Date.now();
       try {
         // Top-level cache_control caches the request's prefix at the last
-        // cacheable block, so every later call reads the shared history at a
-        // tenth of the input price. The first live run re-sent 173k input
+        // cacheable block, so every later call reads the shared history at the
+        // model's cache-read price (a tenth of the input price, a twentieth on
+        // the 5.5 models — PRICES). The first live run re-sent 173k input
         // tokens over 13 calls with zero cache reads — the model sees the
         // same tokens either way; only the bill changes.
         // The timeout is a REQUEST OPTION and not a body field: the SDK's
@@ -974,7 +1002,7 @@ async function main() {
       spendState.cache_creation += u.cache_creation_input_tokens ?? 0;
       const price = PRICES[model];
       spendState.cost = (spendState.input * price.in + spendState.output * price.out
-        + spendState.cache_read * price.in * 0.1 + spendState.cache_creation * price.in * 1.25) / 1e6;
+        + spendState.cache_read * price.cache_read + spendState.cache_creation * price.cache_write) / 1e6;
       if (resolvedModel) spendState.resolved = resolvedModel;
       return { over: valve ? valve.spent + spendState.cost >= valve.cap : false, run_cost_usd: spendState.cost };
     },

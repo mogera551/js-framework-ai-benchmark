@@ -622,6 +622,32 @@ job((d) => {
   "not caught — a svelte core runner without '$lib'\n" + r.stdout + r.stderr,
 ]);
 
+// A VALUE THE CORE SET FIXES REACHES THE SUBJECT (audit §227): t-due-dates's
+// TODAY taken out of one edition's starting tree again, handed over at a day
+// the core set does not fix, and — the other direction — taken out while every
+// variant states the day, which the rule accepts as reaching the subject.
+const FIXED_RULE = '§4.5-c a value the core set fixes, which the reference defines, reaches the subject';
+const DUE = 't-due-dates';
+const DUE_PLAN = (fw) => join(DUE, 'start', fw, 'files', 'src', 'lib', 'plan.ts');
+job((d) => replaceIn(d, DUE_PLAN('react'), "export const TODAY = '2026-03-15';", ''), [], (r) => [
+  r.status === 1 && says(FIXED_RULE)(r),
+  "caught — t-due-dates's react starting tree without the day its core set fixes",
+  'not caught — a starting tree without TODAY\n' + r.stdout + r.stderr,
+]);
+job((d) => replaceIn(d, DUE_PLAN('vue'), "export const TODAY = '2026-03-15';", "export const TODAY = '2026-06-01';"), [], (r) => [
+  r.status === 1 && says(FIXED_RULE)(r),
+  'caught — a starting tree that hands over a different day from the one the core set fixes',
+  'not caught — TODAY handed over at the wrong day\n' + r.stdout + r.stderr,
+]);
+job((d) => {
+  replaceIn(d, DUE_PLAN('solid'), "export const TODAY = '2026-03-15';", '');
+  for (const v of ['v1.md', 'v2.md']) append(d, join(DUE, 'variants', v), '\nThe page treats 2026-03-15 as today.\n');
+}, [], (r) => [
+  !says(FIXED_RULE)(r),
+  'accepted — the day left out of the tree but stated by every variant reaches the subject',
+  'refused — a day every variant states was counted as not reaching the subject\n' + r.stdout + r.stderr,
+]);
+
 // ---- tools/build-pairs.mjs's typecheck --------------------------------------
 //
 // A DIFFERENT INSTRUMENT, SO A DIFFERENT DRIVER. Everything above drives

@@ -1135,6 +1135,68 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   }
 }
 
+// A VALUE THE CORE SET FIXES IS IN THE TREE THE TASK HANDS OVER, OR IN THE
+// PROMPT (audit §227). t-due-dates's prompt says "the day the page treats as
+// today is fixed in `src/lib/plan.ts`", its core set holds `const TODAY =
+// '2026-03-15'` and passes only for a today between two of its dates, and every
+// edition's starting `plan.ts` carried no such day: only the reference defined
+// it. The file the prompt names was handed over — §224's rule saw nothing — and
+// what it promised to hold was not. A subject told only green or not searched a
+// hidden date range on its submissions: every t-due-dates run of every model and
+// framework, 0.7's and 0.8's pilots and p17, failed that one assertion at every
+// submission, and the two green runs found the range on their ninth and tenth.
+//
+// What is read: a module-level `const NAME = <literal>` in the core set whose
+// name the framework's reference edition exports with the same literal. That is
+// a value the subject's tree has to agree with the oracle on, so it must reach
+// the subject: laid by `given`, carried by the starting tree at the file where
+// the reference defines it, handed over whole to a Comprehension task, or stated
+// by every variant. A constant the reference does not export — a core set's own
+// settle and step timings — is the harness's and is not read.
+const FIXED_RULE = '§4.5-c a value the core set fixes, which the reference defines, reaches the subject';
+const filesBelow = (root, sub = '') => {
+  const here = sub ? join(root, sub) : root;
+  if (!existsSync(here)) return [];
+  return readdirSync(here, { withFileTypes: true }).flatMap((e) => {
+    const rel = sub ? `${sub}/${e.name}` : e.name;
+    if (e.isDirectory()) return e.name === 'node_modules' ? [] : filesBelow(root, rel);
+    return e.isFile() ? [rel] : [];
+  });
+};
+for (const id of [...new Set(found.map((x) => x.id))]) {
+  const m = found.find((x) => x.id === id && x.manifest)?.manifest;
+  const corePath = join(TASKS, id, 'core', 'assertions.mjs');
+  if (!m || !existsSync(corePath)) continue;
+  const fixed = [...readFileSync(corePath, 'utf8').matchAll(/^const ([A-Z][A-Z0-9_]*) = ('[^'\r\n]*'|"[^"\r\n]*"|-?\d[\d_.]*);/gm)]
+    .map((h) => ({ name: h[1], lit: h[2] }));
+  if (!fixed.length) continue;
+  const vdir = join(TASKS, id, 'variants');
+  const variants = existsSync(vdir)
+    ? readdirSync(vdir).filter((n) => /^v\d+\.md$/.test(n)).map((n) => readFileSync(join(vdir, n), 'utf8'))
+    : [];
+  const given = Array.isArray(m.given) ? m.given : [];
+  for (const fw of frameworks) {
+    const specPath = join(ROOT, 'tools', 'pair-specs', `${fw}.${id}.json`);
+    if (!existsSync(specPath)) continue;
+    const spec = JSON.parse(readFileSync(specPath, 'utf8'));
+    const ref = join(TASKS, id, 'reference', fw, 'files');
+    const start = spec.task?.start_dir ? join(TASKS, id, 'start', fw, 'files') : null;
+    for (const { name, lit } of fixed) {
+      const decl = new RegExp(`^export const ${name} = ${lit.replace(/[.*+?^${}()|[\]\\]/g, (c) => '\\' + c)};`, 'm');
+      const where = filesBelow(ref).filter((p) => decl.test(readFileSync(join(ref, p), 'utf8')));
+      if (!where.length) continue;
+      const bare = lit.replace(/^['"]|['"]$/g, '');
+      if (variants.length && variants.every((v) => hasWord(v, bare))) continue;
+      const reaches = m.type === 'Comprehension'
+        || where.some((p) => given.includes(p)
+          || (start !== null && existsSync(join(start, p)) && decl.test(readFileSync(join(start, p), 'utf8'))));
+      if (!reaches) {
+        fail(id, FIXED_RULE, `${fw}: core/assertions.mjs fixes ${name} = ${lit}, the reference defines it in ${where.join(', ')}, and neither the tree the task hands over nor every variant carries it`);
+      }
+    }
+  }
+}
+
 // A CORE RUNNER RESOLVES THE ALIAS THE FRAMEWORK'S SCAFFOLD DEFINES (audit
 // §225). The frozen vue scaffold maps '@' to src/ in its own vite.config.ts and
 // SvelteKit maps '$lib' to src/lib/, and both frameworks teach a component to

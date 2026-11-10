@@ -52063,3 +52063,112 @@ p14・p15 の型とも合う。vue と svelte の C2 で一回目が全滅した
 > **最後の三本は、最初の三本が落ちた場所で、どれも一回で通った。**
 
 ---
+
+## §227 モデル集合を 5.5 世代へ（決定 B）。そして p17 が見つけたもの —— t-due-dates のどの run も、見えないものを当てようとしていた
+
+2026-11-10 に再開した。§226 以降、commit も有償 run も無かった。現状を把握したあと、ユーザーから問いがあった：**Haiku 5.5 や Sonnet 5.5 が出たことで、トークン予算は変わるか。**
+
+### 何が動き、何が動かないか
+
+この文書の「トークン予算」は二種類あり、モデルの交代への反応が違う。
+
+| 予算 | 数え方 | モデルの交代で |
+|---|---|---|
+| C1 の τ（8k・32k）、τ_mix、採点の B の knot | 固定の tokenizer `cl100k_base`（`tools/tokenizer.mjs`） | 動かない。§6.3 は「モデル集合が動いてもカウントが動かない」ように tokenizer を選んでいる |
+| run_limit の token 上限（登録 2,000,000、候補 1,491,911 / 624,116）と N_idle | API が返す token と、slice_model での p90 | 動く。1 call あたりの token と秒数はモデルの性質で、新しいモデルでは導き直しになる |
+
+金額は大きく動く。pricing page（2026-11-10 取得）の値：
+
+| モデル | 入力 / 出力 | cache 読み / 書き（5 分） |
+|---|---|---|
+| `claude-opus-5`（0.8 の slice_model） | 5 / 25 | 0.50 / 6.25 |
+| `claude-opus-5-5` | 4 / 20 | **0.20** / 5 |
+| `claude-sonnet-5` | 2 / 10 | 0.20 / 2.5 |
+| `claude-sonnet-5-5` | 2 / 10 | **0.10** / 2.5 |
+
+5.5 世代の cache 読みは入力の 0.05 倍で、それまでの 0.1 倍の半分である。台帳にある opus-5 の 240 本（$150.71）の内訳は、出力 39%、cache 読み 33%、cache 書き 28%。**同じ token 量を Opus 5.5 の価格で計算し直すと 0.666 倍になる。**
+
+### ユーザーの決定：B
+
+**0.9 でモデル集合を `claude-opus-5-5`（slice_model）と `claude-sonnet-5-5` に移す。** p10 と p13 はどのみち凍結 scaffold で取り直すので、取り直しの時期とモデル交代の時期が重なる。追加で取り直すのは p12（θ_sat）と多 FW smoke で、あわせて約 $17 の見積り。panel（`catalog/panel.proposed.json`）はまだ動かしていない。取り直しの前に動かす。
+
+### 器械：5.5 世代を走らせられるようにした
+
+- **key の確認。** Models API（費用ゼロ）で、`claude-opus-5-5` と `claude-sonnet-5-5` がどちらも使えることを確かめた。
+- **PRICES に cache の価格をモデルごとに持たせた。** それまでの driver は、どのモデルでも cache 読みを入力の 0.1 倍、書きを 1.25 倍で計上していた。5.5 世代でもこの固定倍率のままだと、opus-5-5 の run が約 2 割高く記帳される。旧 4 行は、それまで課金してきた倍率と数値が完全に一致するように書いた。
+- **REQUESTS に 5.5 の二行を足した。** 前任モデルと同じ構成（adaptive・high・32,000・900 秒）にしたので、二つのモデルを比べる run の違いはモデルだけになる。opus-5-5 はサーバー側の既定 effort が medium（opus-5 は high）なので、明示して固定することが Opus 5 のとき以上に効く。
+- **API の破壊的変更の照合。** Opus 5.5 と Sonnet 5.5 は、thinking を切れない、forced tool_choice を拒む、thinking block を会話の prefix に縛る（preserved thinking）。driver は adaptive を送り、tool_choice は強制せず、履歴は append-only（応答を thinking block ごとそのまま返し、過去の message を書き換えない）なので、どれにも当たらない。
+- **test-harness は 102 → 107。** 5.5 の二行が二つの表を通って key の所で止まること（2）、全モデルが四つの価格を持つこと（1）、**台帳の metered 542 entry が新しい表で記録どおりの費用になること**（1）、5.5 の二行が 0.05 倍で読むこと（1）。変異は二件当てた：opus-5 の読みを 0.4 にすると 240 entry がずれる。opus-5-5 を旧倍率の 0.4 にすると 0.05 倍の検査が落ちる。
+
+### p17：一本で費用を測るはずだった
+
+t-due-dates（react・C2・seed 1・登録値）を `claude-opus-5-5` で走らせた。(b) の見積り約 $560 の 87% を占めていたセルである。比べる相手は、同じセルを opus-5・high で走らせた 3 本。0.8 のモデル集合の外にあるモデルなので、§6.4 のどの行も読まない証拠になる（0.9 draft の項目 1 の文言どおり）。
+
+| | opus-5・high（p8、p10 s1、p10 s2） | opus-5-5・high（p17） |
+|---|---|---|
+| 結果 | green、green、not_green | not_green |
+| call 数 | 78、78、62 | 65 |
+| 1 call あたりの出力 token | 2,035〜2,618 | **525** |
+| 1 call あたりの文脈 token | 76k〜135k | **65k** |
+| 1 call あたりの API 秒数 | 28〜36 | **6.4** |
+| 費用 | $9.82、$11.92、$6.96 | **$2.23** |
+
+1 call あたりの数字はどれも大きく下がった。ただ、**8 回の提出がすべて 4/5 で、毎回同じ一項目「a date already past is marked, and one still to come is not」だけが落ちていた。**
+
+### 一つ目の欠陥：prompt が「固定されている」と書く日付を、木が持っていなかった
+
+- 二つの variant はどちらも、今日にあたる日は `src/lib/plan.ts` に固定されていると書く（v1「The day the page treats as today is fixed in `src/lib/plan.ts`」）。
+- **5 FW のどの start の `plan.ts` にも、その日付が無かった。** `export const TODAY = '2026-03-15'` を持つのは参照実装だけで、task を作った commit（`9dbc6dd`）からずっとこの状態だった。
+- core はこの値を固定していて、TODAY が 2026-01-10〜05-19 の間にないと通らない。submit の結果として subject に返るのは `{green, submissions_used}` だけなので、**合否だけを手がかりに、見えない日付の範囲を探す**ことになる。§4.5-c の Derivability が禁じている「hidden oracle の探索」そのものである。
+
+t-due-dates の過去の run を、提出ごとに並べた（D＝その一項目だけが落ちた、G＝green）：
+
+| run | モデル | 提出ごとの結果 |
+|---|---|---|
+| p8 | opus-5 | D D D D D D D D G |
+| p10 s1 | opus-5 | D D D D D D D D D G |
+| p10 s2 | opus-5 | D D D D D D D D D D |
+| p9（medium） | opus-5 | D D D D D D D D D D |
+| p17 | opus-5-5 | D D D D D D D D |
+| p5 s1・s2 | haiku-4-5 | すべて D |
+| p4（5 FW） | haiku-4-5 | すべて D（solid の 1 回目だけ D と別の 1 項目） |
+
+**t-due-dates のどの run も、モデルや FW を問わず、毎回この一項目で落ちていた。** opus-5 の green 2 本は、9・10 回目で範囲に当たっただけだった。(b) の費用の 87% は、この探索の費用だった。
+
+**ユーザーの決定：A（start tree に渡す）。** 5 FW の start の `src/lib/plan.ts` に、参照実装と同じ文言で TODAY を渡した。prompt と variant は変えていない。§224 の「prompt が約束した lib を渡していなかった」と同じ形の直し方である。
+
+- **check-tasks に規則を一本足した**：§4.5-c「a value the core set fixes, which the reference defines, reaches the subject」。core の `const NAME = <literal>` を、その FW の参照実装が同じ値で export していれば、その値は次のどれかで subject に届かなければならない：`given`、参照実装がそれを定義する場所にある start tree のファイル、Comprehension での参照実装まるごと、すべての variant。参照実装が export しない定数（core 側の待ち時間など）は読まない。**全 task を洗った結果、該当は t-due-dates の TODAY だけだった**（他に見つかった定数は t-open-tab・t-reload-key・t-remove-while-loading の SETTLES と STEP で、どれも harness 側の値）。直す前の木では 5 FW すべてで落ちることを確かめた。
+- **test-tasks は 106 → 109。** react の start から TODAY を消すと落ちる。vue の start に別の日付を渡すと落ちる。逆向きの対照として、solid の start から消しても、すべての variant が日付を書いていれば通る。
+- **stub の掃引（費用ゼロ、5 FW）。** `stub-stall` は start tree のまま 9 回提出して、どの FW でも 2/5 だった（回帰の基準になる二項目は変わらない）。最後に参照実装を提出すると 5/5 で green。
+
+### p18：直した task で取り直したら、同じ項目がまだ落ちた
+
+p18 は p17 と同じ run を、直した task で走らせたもの（pilot は p17・p18 を `dueDatesAtCandidate()` にまとめた）。**aborted（run_limit の wall-clock 60 分）、44 call、$1.43。4 回の提出がすべて 4/5 で、落ちたのは同じ項目だった。** それに加えて、1 call あたりの API 時間が **149.7 秒**だった（p17 は 6.4 秒、出力は 386 token/call）。生成の時間ではなく、API 側の遅延か SDK の自動 retry と見られる。ただ、harness は 1 call ごとの時間も retry も記録しないので、どちらかは分からない。
+
+### 二つ目の欠陥：印をどこに付けるかで、prompt と core が食い違っていた
+
+- prompt：v1「A row whose date has gone by carries `[data-overdue]`」、v2「`[data-overdue]` appears on a row that is past」。row 要素そのものに属性を付けると読むのが自然である。
+- 参照実装：5 FW とも、row の**中に** `<span data-overdue>past</span>` を置く。
+- core：`stateOf` は `r.querySelector('[data-overdue]') !== null` で探す。`querySelector` は子孫しか探さず、row 自身は見ない。
+- **再現（費用ゼロ）。** `stub-green` を `--keep` で残した react の木で、参照実装の印だけを row 自身に移した（`<li data-row data-overdue=…>`）。build は通り、core は 4/5 で、ちょうどこの一項目だけが落ちた。過去の全 run と同じ形である。
+
+row を起点に子孫を探す形の印は、他に 4 task で使われている。t-fix-sync（`[data-done]`）・t-stock-list（`[data-in-stock]`）・t-take-back（`[data-over]`）は、start tree が row の中の `<span>` として手本を渡している。t-show-detail（`[data-detail]`）は、prompt が「its line of detail at」と子要素として書いている。**prompt が「row が持つ」と書き、手本も無いのは t-due-dates だけだった。**
+
+TODAY の修正は無駄ではなかった。prompt が約束したものを渡していなかったのは事実で、二つの欠陥が同じ一項目の上に重なっていた。
+
+### ついでに確かめたこと
+
+- **Console の支出。** Cost 画面の「過去 30 日間」は $108.75（ユーザーが確認）。台帳の同じ期間は $47.53 または $26.91（窓の始まりが 10-11 か 10-12 か）。差は、10 月下旬の wcstack の入れ子 run（約 $53〜65）でおおむね説明がつく。11 月の Console の支出は多くても約 $30 と推定している。cost_report を API で取るには Admin key が要り、今の key は workspace の key なので取れない。
+- **記録されないもの。** API の `stop_reason`（refusal・end_turn・max_tokens）は trace にも台帳にも残らない。refusal で終わった run は not_green として agent の失敗に数えられる。p17 が上限を使い切らずに止まった理由も、p18 の API 時間が延びた理由も、これが無いために分からなかった。
+
+### ユーザーの決定（2026-11-11）
+
+1. 二つ目の欠陥は **A（core を寛容にする）**：row 自身の属性も、子孫の印も認める。0.9 の項目 4 で決めた寛容形を当てはめる。
+2. 直したら**もう一度走らせる**（p19）。
+3. **1 call ごとの API 時間と retry、API の stop_reason を記録する。**
+
+この三つは次の節で行う。この節の commit は、ここまでの状態（TODAY の修正、規則、5.5 世代の器械、p17・p18）を固定するもの。台帳は $186.53/$225。11 月分は $3.66（p17 $2.23、p18 $1.43）。
+
+> **(b) の費用の大半を占めていたセルは、二つの見えないものを当てさせていた。日付と、印の位置である。**
+
+---

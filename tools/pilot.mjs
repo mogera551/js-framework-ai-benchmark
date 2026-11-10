@@ -489,6 +489,40 @@ const PLANS = {
         '--wall-clock-min', '60', '--token-limit', '2000000'],
     }];
   },
+  // P17 — THE 5.5 CANDIDATE ON THE COSTLIEST CELL (user's decision B,
+  // 2026-11-10). 0.9 is to take claude-opus-5-5 as slice_model where 0.8 has
+  // claude-opus-5, and part (b)'s quote rests on one cell: t-due-dates at
+  // react under C2, 87% of p8's cost. At claude-opus-5 and effort high that
+  // cell has three runs — p8 s1 green for $9.82 and p10 s1 green for $11.92,
+  // 78 calls each, and p10 s2 not green for $6.96. Repriced at the 5.5 list
+  // prices with the tokens unchanged they would cost about 0.64x; this run asks
+  // whether the tokens stay unchanged, since the 5.5 model at a given effort is
+  // documented to think more per turn and to finish in fewer. Same task,
+  // framework, condition, seed 1 and registered values, the request pinned at
+  // claude-opus-5's configuration (tools/harness.mjs REQUESTS). One thing
+  // besides the model differs and is named: p8 and p10 met react 19.3.0 on a
+  // live scaffold, and this run meets the frozen scaffold at the panel's
+  // 19.2.8 (audit §223).
+  //
+  // WHAT IT IS. A model outside 0.8's set, so evidence no row of §6.4 reads —
+  // the plan names its model rather than reading the panel's slice_model,
+  // which the panel will name only when 0.9 freezes it. What it is read for is
+  // the quote: cost, calls, tokens per call and API seconds per call on the
+  // cell that sets the price of part (b) and of the re-takes.
+  //
+  // WHAT IT FOUND (audit §227): not green, $2.23, every submission 4/5 on the
+  // one assertion that needs the page's fixed today — which no starting tree
+  // held. The cell's price had been the price of searching for it; see p18.
+  p17: () => dueDatesAtCandidate('p17'),
+  // P18 — p17 AGAIN, ON THE REPAIRED TASK (audit §227). p17 found what every
+  // t-due-dates run had been measuring: the prompt says the day the page treats
+  // as today is fixed in src/lib/plan.ts, and no edition's starting plan.ts held
+  // it, so each subject searched a hidden date range on its submissions — every
+  // run of every model failed that one assertion at every submission. The day
+  // is handed over now, in all five starting trees, and check-tasks holds it.
+  // Same cell, model and request as p17, in a directory of its own because the
+  // task it runs on is not p17's.
+  p18: () => dueDatesAtCandidate('p18'),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -525,6 +559,25 @@ function sliceModel(name) {
     process.exit(2);
   }
   return slice;
+}
+
+// t-due-dates at react under C2, seed 1, registered values, at the 5.5
+// candidate for slice_model: p17 on the task as 0.8 froze it, p18 on the
+// repaired one (audit §227). The plan names its model rather than reading the
+// panel's, which names 0.9's only when 0.9 freezes it.
+function dueDatesAtCandidate(name) {
+  const candidate = 'claude-opus-5-5';
+  if (args.includes('--model') && model !== candidate) {
+    console.error(`${name} runs at the 5.5 candidate, ${candidate}, and --model asked for ${model}`);
+    process.exit(2);
+  }
+  return [{
+    task: 't-due-dates', framework: 'react', condition: 'c2', trial: 1, model: candidate,
+    out: join(ROOT, 'traces', 'runs', `pilot-${name}`, 't-due-dates.react.c2.s1.json'),
+    timeoutMs: 120 * 60000,
+    argv: ['t-due-dates', 'react', '--driver', 'anthropic', '--model', candidate,
+      '--condition', 'c2', '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+  }];
 }
 
 // §7.3's saturation arm at §10-1's carve-out, at slice_model: p11 and p12 are

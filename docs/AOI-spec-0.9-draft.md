@@ -38,6 +38,53 @@ writes into that repository", so §223 was the instrument catching up with the
 document and needs no item here. It does bear on items 3 and 5, whose evidence
 p10 is.
 
+**In the body (2026-11-12, audit §230).** `docs/AOI-spec-0.9.md` is the 0.8
+text with the proposed texts below at their sites and the re-take's figures in
+§6.4: nine lines differ from 0.8 (the three header lines, §2.3's repair record,
+§4.5-c, the N_idle row, the run_limit row, §9-4 and §12's Stage 4 row), the line
+count is unchanged, every site occurred exactly once before its change, and
+`check-sweeps` returns every declared count as declared. Decided with it: u₀
+and v₀ keep their planning values (user, 2026-11-12). Item 6 has no body text —
+the specification names no model (§6.4's n_FW / n_model row); the panel file
+carries it. **Departures from the proposed texts**, each for the review:
+
+1. **Item 3 drops its audit citation.** The proposed text ended "(audit §208)";
+   the body cites no audit section anywhere, and this would have been the first.
+   The reason stays in the sentence; the citation stays here.
+2. **Question 5-B says "registers", not "returns".** 0.9's pilot is the first
+   upward case: the derivation returns 680, a candidate (iv) does not register,
+   and the call ceiling stands at 600. 5-B's ground is the run the version
+   allows, so the multiplier is the call ceiling the derivation *registers* —
+   its candidate where (iv) moves it, the registered value where (iv) leaves it
+   — which gives 600 × p90 = 920,100. Under "returns" it would be 680 × p90 =
+   1,042,780, a token ceiling sized for calls the version does not allow.
+3. **Two sentences of the run_limit row are rewritten for the figures.** "On a
+   cumulative-context reading … reaches the token ceiling in 2,000,000/τ_max
+   calls" now says 920,100/τ_max (the argument is unchanged and stronger), and
+   "600 tool calls is what the fixed wall-clock buys at currently observed tool
+   latencies, and 2,000,000 tokens is that call ceiling at an average of about
+   3,300 … per call with the C1 bundle counted once" now says what each figure
+   is at 0.9: 600 is what the wall-clock bought at the latencies first observed
+   and stands where 0.9's pilot buys more, and 920,100 is that call ceiling
+   times the pilot's p90 per invocation. No proposed text covered them; the
+   figures made them false.
+4. **The pilot behind the figures ran under C2 alone** (the ladder calibration's
+   P1 tasks), and the token ceiling binds every condition. 0.9's C1 runs at
+   τ_max (p22) supplied at most 53,112 per run, so the ceiling does not bind
+   them first; whether the row should say whose runs its p90 is read over is a
+   question for the review, not a change made here. The same arm shows a
+   counting quirk the review should see: the prompt cache outlives a run by
+   five minutes, so a C1 run that follows another reads the 32k bundle from
+   cache and does not count it as newly supplied (p22's C1 runs range from
+   1,703 to 53,112) — the token ceiling's count depends on run order.
+
+**Open for the review.** Item 4's breadth (see "What §224 adds" and "What §227
+adds" below): the body carries the decided text — the module and the form of
+its export — and §224 and §227 found three more members of the same interface:
+the tree the prompt promises, the values the core set fixes, and where in the
+page it reads. And §2.3's repair record still ends "the value this section's
+re-check left registered", which item 3's candidate reading may also reach.
+
 ---
 
 ## Item 1 — Hole #21: name the model part (a) runs at

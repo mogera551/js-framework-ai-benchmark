@@ -1,6 +1,12 @@
 # AOI 0.9 — draft
 
-**Opened 2026-10-18. Base: `docs/AOI-spec-0.8.md`, adopted and canonical.**
+**Opened 2026-10-18. Base: `docs/AOI-spec-0.8.md`. Adopted 2026-11-12 (audit
+§236): `docs/AOI-spec-0.9.md` is canonical and supersedes 0.8.** It carries
+items 1, 2 and 4 and two provisional figures after five review rounds (blocking
+findings 1/1, 1/1, 0/0, 0/0, 0); item 3 with question 5-A, and question 5-B,
+are carried to the next version (see "Carried to the next version"). What
+follows is the record as drafted; the "In the body" section is its current
+account.
 
 0.9's scope is **what part (b) of Stage 4 needs in order to run at a registered
 configuration**, and nothing else (user's decision, audit §223). Part (b) is

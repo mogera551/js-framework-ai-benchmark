@@ -52482,3 +52482,37 @@ should-fix は二人分で 12 件（重なりあり）。すべて本文で確�
 0.8 との差は **12 行**（header の 3 行、§0.4、§2.1、§4.5-c、§6.4 の n_FW / n_model の行、N_idle の行、run_limit の行、§9-4、§12 の Stage 2 の行と Stage 4 の行）。行数は 988 のまま。check-sweeps は宣言どおり。
 
 ---
+
+## §236 第五周（確認）とその後の採択 —— 0.9 は canonical になった
+
+### 1. 第五周
+
+ユーザーの決定（B）に従い、四周目で変えた箇所だけを、一人のレビューに両方の観点（収まりと整合）で確かめてもらった。**blocking 0、should-fix 2、note 5。**
+
+| 周 | blocking |
+|---|---|
+| 一 | 1 ／ 1 |
+| 二 | 1 ／ 1 |
+| 三 | 0 ／ 0 |
+| 四 | 0 ／ 0 |
+| **五（確認）** | **0** |
+
+should-fix は二つとも、挿入が指示語の先を奪う形だった。
+- 641 行目「a member picked before **it** is a registered choice」：0.8 では「it」が slice を指していた。間に part (a) の句が入ったため、「part (a) の後で、(b) の前に選んだ member は registered choice である」とも読めてしまう。挿入した句や「before any Stage 4 run」と矛盾する読みである。→「a member picked **before any Stage 4 run (0.9)** is a registered choice」
+- 179 行目「the request configuration §9-4 freezes with **it**」：直前の名詞句は「the submission protocol」。→「with the harness itself」
+
+note のうち 4 件も同じ行の中で直した（§0.4「those of that part's checks that read pilot runs」、§4.5-c「For those types, the module …」、§12「at 0.8, part (a) …」、641 行目 (iv) の太字の範囲）。採らなかった note は §5.2（453 行目）の言い直しへの但し書き。「counting here」で例外の範囲を限っているので、偽にはなっていない。
+
+0.8 との差は **12 行**のまま。check-sweeps は宣言どおり。
+
+### 2. 採択
+
+status 行を「**0.9, adopted; this edition is canonical and supersedes 0.8 and every earlier design document.**」にした。draft の冒頭に採択を記録した。0.9 が持つのは、項目 1（part (a) を slice_model で走らせる）、項目 2（request configuration の凍結）、項目 4（Derivability が interface 全体と、start の repository が持つべきものに届く）、そして暫定値 2 つ（N_idle 10、token 上限 920,100）である。項目 3 と 5-A（効く時期の規則、穴 #15）と 5-B（token の掛け方、穴 #16）は次の版に送った。地図は draft の「Carried to the next version」にある。
+
+0.8 の本文化は 8 周、0.9 は 5 周で収束した。0.9 も 0.8 と同じく二度 narrowing している（項目 3、5-B）。
+
+### 3. 次
+
+0.9 の Stage 1（器械の登録値を N_idle 10、token 920,100 に合わせる）→ 0.9 の Stage 4(a)（0.9 の値で ladder 較正を取り直し、§2.3 の順序で解く）→ (b)。
+
+---

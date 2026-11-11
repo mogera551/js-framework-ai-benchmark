@@ -40,10 +40,19 @@ p10 is.
 
 **In the body (2026-11-12, audit §230).** `docs/AOI-spec-0.9.md` is the 0.8
 text with the proposed texts below at their sites and the re-take's figures in
-§6.4: nine lines differ from 0.8 (the three header lines, §2.3's repair record,
-§4.5-c, the N_idle row, the run_limit row, §9-4 and §12's Stage 4 row), the line
-count is unchanged, every site occurred exactly once before its change, and
-`check-sweeps` returns every declared count as declared. Decided with it: u₀
+§6.4: ten lines differ from 0.8 (the three header lines, §2.3's repair record,
+§4.5-c, the N_idle row, the run_limit row, §7.5's item (6), §9-4 and §12's
+Stage 4 row), the line count is unchanged, every site occurred exactly once
+before its change, and `check-sweeps` returns every declared count as declared.
+**Own pass (audit §231)**, printing what follows each insertion as §207 taught:
+four insertions had added a third dash to sentences already holding a pair
+(items 1 and 2, 5-B and the run_limit rationale), now parenthesised; item 3's
+insertion had taken (a′)'s "the same point" from (a), now "the same point as
+(a)"; and the candidate reading reached past the ripple map §208 left — §2.3's
+record ended "the value this section's re-check left registered", and §7.5's
+item (6) restates that record as "fired and lowered a registered value" and
+"the value the criterion left registered", all three now saying the value the
+order carries and the value left standing. Decided with it: u₀
 and v₀ keep their planning values (user, 2026-11-12). Item 6 has no body text —
 the specification names no model (§6.4's n_FW / n_model row); the panel file
 carries it. **Departures from the proposed texts**, each for the review:
@@ -82,8 +91,9 @@ carries it. **Departures from the proposed texts**, each for the review:
 adds" below): the body carries the decided text — the module and the form of
 its export — and §224 and §227 found three more members of the same interface:
 the tree the prompt promises, the values the core set fixes, and where in the
-page it reads. And §2.3's repair record still ends "the value this section's
-re-check left registered", which item 3's candidate reading may also reach.
+page it reads. (The second question this paragraph held — whether item 3's
+candidate reading reaches §2.3's "left registered" — was closed by the own
+pass, which found it reaching §7.5's item (6) as well.)
 
 ---
 

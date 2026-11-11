@@ -52322,3 +52322,19 @@ p23 で 1 回目の提出が通らなかったのは、t-take-back（Modificatio
 > **0.8 の本文化は 8 行で、レビューに 8 周かかった。0.9 は 9 行で、レビューはこれからである。**
 
 ---
+
+## §231 0.9 の自分の pass —— ダッシュの重なりが四つ、奪われた指示語が一つ、候補の読みが波及の地図の外に二か所
+
+§207 の教訓（壊れるのは挿入の直後ではなく、2〜4 文あと）に従い、各挿入の後ろ 700 字を印字して読んだ。
+
+| 見つけたもの | 直し方 |
+|---|---|
+| 項目 1・項目 2・5-B・run_limit の根拠の文：もともとダッシュの対を持つ文に「— … —」を入れ、対が三つ重なっていた（「X — A —: execute … — B — and set」） | 挿入を括弧に入れた。5-B は「its candidate or the registered value as (iv) decides」と短くした |
+| 項目 3 の挿入が、(a′) の「run at the same point」と、それが指していた (a) との間に入った | 「the same point as (a)」 |
+| §2.3 の repair の記録の末尾「the value this section's re-check left registered」は、候補の読みでは偽になる | 「left standing」 |
+| §7.5 の item (6) が同じ記録を「fired and lowered a registered value」「the value the criterion left registered」と言い直していた。§208 の波及の地図に入っていなかった | 「the value the order carries for a row」「left standing」 |
+| N_idle の行が、本文から draft の決定番号（3-A）を引いていた | 外した |
+
+0.8 との差は 10 行になった（§7.5 の 830 行目が増えた）。行数は 988 のまま。check-sweeps は 0.9 でも宣言どおり。レビューに残す論点は、項目 4 の広さの一つになった。
+
+---

@@ -38,62 +38,61 @@ writes into that repository", so §223 was the instrument catching up with the
 document and needs no item here. It does bear on items 3 and 5, whose evidence
 p10 is.
 
-**In the body (2026-11-12, audit §230).** `docs/AOI-spec-0.9.md` is the 0.8
-text with the proposed texts below at their sites and the re-take's figures in
-§6.4: ten lines differ from 0.8 (the three header lines, §2.3's repair record,
-§4.5-c, the N_idle row, the run_limit row, §7.5's item (6), §9-4 and §12's
-Stage 4 row), the line count is unchanged, every site occurred exactly once
-before its change, and `check-sweeps` returns every declared count as declared.
-**Own pass (audit §231)**, printing what follows each insertion as §207 taught:
-four insertions had added a third dash to sentences already holding a pair
-(items 1 and 2, 5-B and the run_limit rationale), now parenthesised; item 3's
-insertion had taken (a′)'s "the same point" from (a), now "the same point as
-(a)"; and the candidate reading reached past the ripple map §208 left — §2.3's
-record ended "the value this section's re-check left registered", and §7.5's
-item (6) restates that record as "fired and lowered a registered value" and
-"the value the criterion left registered", all three now saying the value the
-order carries and the value left standing. Decided with it: u₀
-and v₀ keep their planning values (user, 2026-11-12). Item 6 has no body text —
-the specification names no model (§6.4's n_FW / n_model row); the panel file
-carries it. **Departures from the proposed texts**, each for the review:
+**In the body (2026-11-12; audit §230, own pass §231, first review round
+§232).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by
+`build-0.9.mjs`-style exact replacement, every site asserted to occur once.
+After the first review round **nine lines differ from 0.8**: the three header
+lines, §0.4's slice_model entry, §4.5-c, the N_idle row, the run_limit row,
+§9-4 and §12's Stage 4 row. The line count is unchanged, and `check-sweeps`
+returns every declared count as declared. u₀ and v₀ keep their planning values
+(user, 2026-11-12). Item 6 has no body text — the specification names no model
+(§6.4's n_FW / n_model row); the panel file carries it.
 
-1. **Item 3 drops its audit citation.** The proposed text ended "(audit §208)";
-   the body cites no audit section anywhere, and this would have been the first.
-   The reason stays in the sentence; the citation stays here.
-2. **Question 5-B says "registers", not "returns".** 0.9's pilot is the first
-   upward case: the derivation returns 680, a candidate (iv) does not register,
-   and the call ceiling stands at 600. 5-B's ground is the run the version
-   allows, so the multiplier is the call ceiling the derivation *registers* —
-   its candidate where (iv) moves it, the registered value where (iv) leaves it
-   — which gives 600 × p90 = 920,100. Under "returns" it would be 680 × p90 =
-   1,042,780, a token ceiling sized for calls the version does not allow.
-3. **Two sentences of the run_limit row are rewritten for the figures.** "On a
-   cumulative-context reading … reaches the token ceiling in 2,000,000/τ_max
-   calls" now says 920,100/τ_max (the argument is unchanged and stronger), and
-   "600 tool calls is what the fixed wall-clock buys at currently observed tool
-   latencies, and 2,000,000 tokens is that call ceiling at an average of about
-   3,300 … per call with the C1 bundle counted once" now says what each figure
-   is at 0.9: 600 is what the wall-clock bought at the latencies first observed
-   and stands where 0.9's pilot buys more, and 920,100 is that call ceiling
-   times the pilot's p90 per invocation. No proposed text covered them; the
-   figures made them false.
-4. **The pilot behind the figures ran under C2 alone** (the ladder calibration's
-   P1 tasks), and the token ceiling binds every condition. 0.9's C1 runs at
-   τ_max (p22) supplied at most 53,112 per run, so the ceiling does not bind
-   them first; whether the row should say whose runs its p90 is read over is a
-   question for the review, not a change made here. The same arm shows a
-   counting quirk the review should see: the prompt cache outlives a run by
-   five minutes, so a C1 run that follows another reads the 32k bundle from
-   cache and does not count it as newly supplied (p22's C1 runs range from
-   1,703 to 53,112) — the token ceiling's count depends on run order.
+**The first review round (two independent reviews) and the user's decisions
+D1 and D2 (2026-11-12).** Both reviews found, independently, the same blocking
+fault: 0.9 registered figures from a pilot that its own item 3 assigned to the
+next version, and the second showed item 3's reach was again wider than its
+lines — six sentences still put a pilot's outputs in its own version, three
+failure branches still said a registered value stands, paired candidates could
+be registered one by one with the ladder-paced bound left outside the ceiling,
+and the record item 3 required had no destination. That is the shape that sent
+this item to 0.9 from 0.8 (audit §208). **D1-B: item 3 and question 5-A are
+withdrawn again, to the next version, and hole #15 stays open** (see "Carried
+to the next version" below). 0.9's figures are registered by the path the text
+already has: §2.3 forbids carrying a value across a version boundary from a
+pilot that did not run at the registered values, and the pilot behind them —
+p20 — ran at 0.8's registered values, at 0.9's slice_model; item 1 now says the
+pilot whose values a version registers runs at that version's slice_model. The
+ripples of item 3 the own pass had made in §2.3, §7.5 and (a′) are reverted
+with it. **D2-A: item 4 names the whole interface and the handed-over tree** —
+the module, its export form and where in the page the core set looks, the
+tolerance remedy reaching all three, and a separate sentence requiring what the
+prompt says is handed to be in the starting repository; the reviews read the
+values the core set fixes as already covered by Derivability's first sentence.
 
-**Open for the review.** Item 4's breadth (see "What §224 adds" and "What §227
-adds" below): the body carries the decided text — the module and the form of
-its export — and §224 and §227 found three more members of the same interface:
-the tree the prompt promises, the values the core set fixes, and where in the
-page it reads. (The second question this paragraph held — whether item 3's
-candidate reading reaches §2.3's "left registered" — was closed by the own
-pass, which found it reaching §7.5's item (6) as well.)
+**Departures from the proposed texts**, each recorded for the next round:
+
+1. **5-B is worded at both of the row's sites, as what the derivation leaves,
+   moved or standing.** The proposed "returns" would multiply by what the
+   wall-clock buys (680, upward, not adopted), giving 1,042,780 — a token
+   ceiling sized for calls the version does not allow; "registers" names an act
+   item 3 would have given the next version. (iv)'s "the token ceiling to that
+   ceiling" read the same way and carries the same words now.
+2. **(iv) is not a downward-only rule, and the body says so.** It raises a
+   ceiling that truncated converging runs; 600 stands because the pilot's
+   wall-clock bought more and truncated none. The row's two statements that the
+   ceilings "are what the wall-clock buys" now add "or less where no converging
+   run was truncated".
+3. **Two run_limit sentences are rewritten for the figures** (the cumulative-
+   context reading, now 920,100/τ_max; and the rationale sentence, now what 600
+   and 920,100 each are at 0.9). No proposed text covered them.
+4. **The pilot behind the figures ran under C2 alone**, and the token ceiling
+   binds every condition; 0.9's C1 runs at τ_max supplied at most 53,112 per
+   run. The prompt cache outlives a run by five minutes, so the token count
+   depends on run order (p22's C1 runs: 1,703 to 53,112). Recorded, not changed.
+5. **Item 1 drops the unaided share** from the properties part (a) reads — s_trap
+   is fixed now and u₀ is a planning value — and adds a pilot under a request
+   other than §9-4's to what no row reads.
 
 ---
 
@@ -405,6 +404,35 @@ The call ceiling's direction reversed twice across one generation of
 slice_model (1,095 up at haiku, 251 down at opus-5, 680 up at opus-5-5): the
 ceiling is a property of the model the version runs at, which is what 5-A's
 next-version rule exists for.
+
+## Carried to the next version
+
+**Item 3 and question 5-A — hole #15, when what a pilot returns takes effect**
+(withdrawn at the first review round, user's D1-B, audit §232). The proposed
+text made every value a version's pilot resolves a candidate of the next
+version and had §2.3's repairs act on candidates. The round showed what a
+version adopting it must also carry, which is the map for the next attempt:
+
+- the sentences that still put a pilot's outputs in its own version — §12's
+  "set the single-FW-decidable registry parameters", (iv)'s "the ceilings they
+  move are the version's … can lower the call ceiling for the panel" and "as
+  the published registry carries them (§2.4)", §7.5's "the call and token
+  ceilings the whole panel runs under", the n_sub row's within-version fallback,
+  §6.4's preamble source (3), and §2.3's "the upward path … is the only one";
+- §2.3's failure branches that say a registered value stands with the
+  ladder-paced bound outside the call ceiling (twice), and §7.5's item (5);
+- a registration-time check for the ladder-paced bound, or a rule that paired
+  candidates are registered or declined together — without one, a version can
+  register a lowered ceiling and decline the N_idle candidate paired with it;
+- a destination for the per-row record and the reasons for declining, at the
+  version grain (§7.5's agent steps and unhinted phase row is the candidate);
+- who a pilot belongs to: by the registered values it runs under, at the
+  slice_model of the version its returns govern (item 1 now states the model
+  half for 0.9's figures).
+
+0.9 registers its figures without it, by §2.3's existing path (a pilot that ran
+at the registered values may carry its values across a version boundary), so
+part (b) does not wait on it.
 
 ## Not opened
 

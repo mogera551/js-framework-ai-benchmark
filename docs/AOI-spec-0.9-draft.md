@@ -38,61 +38,65 @@ writes into that repository", so §223 was the instrument catching up with the
 document and needs no item here. It does bear on items 3 and 5, whose evidence
 p10 is.
 
-**In the body (2026-11-12; audit §230, own pass §231, first review round
-§232).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by
-`build-0.9.mjs`-style exact replacement, every site asserted to occur once.
-After the first review round **nine lines differ from 0.8**: the three header
-lines, §0.4's slice_model entry, §4.5-c, the N_idle row, the run_limit row,
-§9-4 and §12's Stage 4 row. The line count is unchanged, and `check-sweeps`
-returns every declared count as declared. u₀ and v₀ keep their planning values
-(user, 2026-11-12). Item 6 has no body text — the specification names no model
-(§6.4's n_FW / n_model row); the panel file carries it.
+**In the body (2026-11-12; audit §230, own pass §231, review rounds §232 and
+§233).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by exact
+replacement, every site asserted to occur once. After the second review round
+**nine lines differ from 0.8**: the three header lines, §0.4's slice_model
+entry, §4.5-c, the N_idle row, the run_limit row, §9-4 and §12's Stage 4 row.
+The line count is unchanged, and `check-sweeps` returns every declared count as
+declared. u₀ and v₀ keep their planning values (user, 2026-11-12). Item 6 has
+no body text — the specification names no model (§6.4's n_FW / n_model row);
+the panel file carries it. **What 0.9 carries: items 1, 2 and 4, and two
+provisional figures.**
 
-**The first review round (two independent reviews) and the user's decisions
-D1 and D2 (2026-11-12).** Both reviews found, independently, the same blocking
-fault: 0.9 registered figures from a pilot that its own item 3 assigned to the
-next version, and the second showed item 3's reach was again wider than its
-lines — six sentences still put a pilot's outputs in its own version, three
-failure branches still said a registered value stands, paired candidates could
-be registered one by one with the ladder-paced bound left outside the ceiling,
-and the record item 3 required had no destination. That is the shape that sent
-this item to 0.9 from 0.8 (audit §208). **D1-B: item 3 and question 5-A are
-withdrawn again, to the next version, and hole #15 stays open** (see "Carried
-to the next version" below). 0.9's figures are registered by the path the text
-already has: §2.3 forbids carrying a value across a version boundary from a
-pilot that did not run at the registered values, and the pilot behind them —
-p20 — ran at 0.8's registered values, at 0.9's slice_model; item 1 now says the
-pilot whose values a version registers runs at that version's slice_model. The
-ripples of item 3 the own pass had made in §2.3, §7.5 and (a′) are reverted
-with it. **D2-A: item 4 names the whole interface and the handed-over tree** —
-the module, its export form and where in the page the core set looks, the
-tolerance remedy reaching all three, and a separate sentence requiring what the
-prompt says is handed to be in the starting repository; the reviews read the
-values the core set fixes as already covered by Derivability's first sentence.
+**The first round (§232).** Both reviews found, independently, that 0.9
+registered figures from a pilot its own item 3 assigned to the next version,
+and that item 3's reach was again wider than its lines. **D1-B: item 3 and
+question 5-A are withdrawn to the next version, and hole #15 stays open.**
+**D2-A: Derivability reaches the whole interface the core set reads — module,
+export form, and where in the page it looks — with the tolerance remedy
+reaching all three, and requires what the prompt says is handed over to be in
+the starting repository.**
 
-**Departures from the proposed texts**, each recorded for the next round:
+**The second round (§233).** One review found the pilot named as run "at the
+values 0.8 registers and at 0.9's slice_model", which read literally runs at two
+models — 0.8 registers a slice_model too. The other found the figures' status
+undecided, and the license cited for them a prohibition: §2.3 forbids carrying
+a value across a version boundary from a pilot that did not run at the
+registered values, and grants nothing. Read as resolved, the figures met three
+sentences: §2.3's stand-in branch (a pilot run at 30 and 2,000,000 leaves 10 and
+920,100 standing, not re-derived), §2.3's "a between-version revision to either
+row arrives before the version's Stage 4" (0.9's own part (a) resolves them),
+and §0.2-4 (the token figure came from a multiplier written after the pilot
+ran). Read as provisional — §6.4's registered column is the provisional one —
+every sentence holds. **D3-A: both figures are provisional, chosen at the
+version boundary from the pilot run at 0.9's slice_model with the three ladder
+rows and run_limit's ceilings at 0.8's values, and 0.9's own Stage 4 resolves
+them in §2.3's order before its part (b) runs.** **D4-A: question 5-B, the token
+multiplier, is withdrawn to the next version with item 3** — at 0.9's
+slice_model the call ceiling does not fall, so hole #16 does not bear on part
+(b), and the new multiplier's ripples (the lowering trigger, and three
+sentences that say the ceilings are what the wall-clock buys) go with it.
 
-1. **5-B is worded at both of the row's sites, as what the derivation leaves,
-   moved or standing.** The proposed "returns" would multiply by what the
-   wall-clock buys (680, upward, not adopted), giving 1,042,780 — a token
-   ceiling sized for calls the version does not allow; "registers" names an act
-   item 3 would have given the next version. (iv)'s "the token ceiling to that
-   ceiling" read the same way and carries the same words now.
-2. **(iv) is not a downward-only rule, and the body says so.** It raises a
-   ceiling that truncated converging runs; 600 stands because the pilot's
-   wall-clock bought more and truncated none. The row's two statements that the
-   ceilings "are what the wall-clock buys" now add "or less where no converging
-   run was truncated".
-3. **Two run_limit sentences are rewritten for the figures** (the cumulative-
-   context reading, now 920,100/τ_max; and the rationale sentence, now what 600
-   and 920,100 each are at 0.9). No proposed text covered them.
-4. **The pilot behind the figures ran under C2 alone**, and the token ceiling
+**What 0.9's provisional figures require before part (b).** 0.9's Stage 4 part
+(a) runs the ladder calibration at 0.9's registered values (n_sub 10, N_stall 3,
+N_idle 10, run_limit 60 minutes / 920,100 / 600) at slice_model, on the frozen
+scaffolds and the repaired task set, and resolves the rows in §2.3's order; the
+pre-registered checks of part (a) run at the same values.
+
+**Departures from the proposed texts**, each recorded:
+
+1. **Item 1** drops the unaided share from what part (a) reads (s_trap is fixed
+   now and u₀ a planning value), and drops "recorded as run and read by none",
+   which named no destination for the record.
+2. **Two run_limit sentences are rewritten for the figures**: the cumulative-
+   context reading no longer restates a digit ("as many calls as τ_max divides
+   into it"), and the rationale sentence says what 600 and 920,100 each are.
+3. **The pilot behind the figures ran under C2 alone**, and the token ceiling
    binds every condition; 0.9's C1 runs at τ_max supplied at most 53,112 per
    run. The prompt cache outlives a run by five minutes, so the token count
    depends on run order (p22's C1 runs: 1,703 to 53,112). Recorded, not changed.
-5. **Item 1 drops the unaided share** from the properties part (a) reads — s_trap
-   is fixed now and u₀ is a planning value — and adds a pilot under a request
-   other than §9-4's to what no row reads.
+4. **Item 4's evidence names no framework**, as the body names none elsewhere.
 
 ---
 
@@ -430,9 +434,9 @@ version adopting it must also carry, which is the map for the next attempt:
   slice_model of the version its returns govern (item 1 now states the model
   half for 0.9's figures).
 
-0.9 registers its figures without it, by §2.3's existing path (a pilot that ran
-at the registered values may carry its values across a version boundary), so
-part (b) does not wait on it.
+**Question 5-B — hole #16, the token multiplier** (withdrawn at the second review round, user's D4-A, audit §233). The proposed multiplier — the call ceiling the derivation leaves, moved or standing — met (iv)'s lowering trigger, still written as "the fixed wall-clock buys less", and three sentences that say the call and token ceilings are what the wall-clock buys (the calibration column, (ii), and §7.5's agent steps row); a version adopting it states the token trigger as its candidate falling below the registered figure and amends those three.
+
+0.9 needs neither: its figures are provisional, chosen at the version boundary, and its own Stage 4 resolves them under the rules as they stand, so part (b) does not wait on either.
 
 ## Not opened
 

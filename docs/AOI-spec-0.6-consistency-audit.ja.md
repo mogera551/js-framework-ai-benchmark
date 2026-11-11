@@ -52378,3 +52378,47 @@ p23 で 1 回目の提出が通らなかったのは、t-take-back（Modificatio
 項目 3 に属する指摘（pilot の出力を版自身に置く文、失敗の分岐、対の登録、記録の置き場所、§6.4 の前書きの source (3)）は、D1-B で項目 3 ごと次の版に送ったので、0.9 では直さない。draft の地図に入れた。slice_model の定義（§6.4 の行、§12 の Stage 2 の行）は「(b) が走るモデル」のままで偽ではないので、変えていない。
 
 ---
+
+## §233 0.9 の第二周レビュー —— 数値は確定値ではなく暫定値。5-B も次の版へ
+
+### 1. 結果
+
+| | 収まりと先行詞 | 相互参照と整合 |
+|---|---|---|
+| blocking | 1 | 1 |
+| should-fix | 8 | 4 |
+| note | 数件 | 4 |
+| 古い数値の残り | — | なし |
+
+- **一つ目の blocking**：pilot を「0.8 の登録値で、0.9 の slice_model で走った」と名指していた。0.8 も slice_model を登録値として持つので、文字どおりには二つのモデルで走ったことになる。§2.3 が求めるのは「三つの knob と run_limit の上限を登録値で」走らせることなので、その行を名指した。
+- **二つ目の blocking**：数値が確定値なのか暫定値なのかが決まっていなかった。そのうえ、根拠に引いた §2.3 の文は「許す」文ではなく「禁じる」文だった。確定値として読むと三か所と食い違う。§2.3 の stand-in の分岐（30 と 2,000,000 で走った pilot からは、10 と 920,100 を導き直さずに立てたままにする）、218 行目（版と版の間の改訂はその版の Stage 4 より前に届き、その版の (a) が解く）、§0.2-4（token の数値は、pilot の後に書いた掛け方から出ている）の三つである。暫定値として読めば、どの文とも食い違わない（§6.4 の登録値の欄は、見出しからして「Provisional」）。
+
+指摘を一件ずつ本文で確かめ、すべて実在した。
+
+### 2. ユーザーの決定（2026-11-12）
+
+- **D3-A：二つの数値は暫定値にする。** 版の境界で、0.9 の slice_model で三つの knob と run_limit の上限を 0.8 の値にして走った pilot（p20）から選んだ。0.9 自身の Stage 4 が、§2.3 の順序でそれを解いてから part (b) に進む。
+- **D4-A：5-B（token の掛け方）も、項目 3 と一緒に次の版に送る。** 0.9 の slice_model では call 上限が下がらないので、穴 #16 は (b) に関係しない。新しい掛け方の波及（下げる引き金と、上限は wall-clock が買うものと書く三つの文）も一緒に送る。
+
+### 3. 直したもの
+
+- header：draft の六つのうち四つを載せ、二つを次の版に送ったこと、数値が暫定値であることを書いた。pilot は行で名指した。「per-call record」の一文は落とした（本文に先行詞が無い）。「The two figures」は check-sweeps の C2 に数えられたので「Both figures」と書き直した。
+- 項目 1：「recorded as run and read by none」を落とした（記録の置き場所を名指していなかった）。「latencies」も落とした。run_limit の行は、latency を pilot の framework のものとしている。
+- 項目 2：「sent with every API request」と書いた（この行は call を tool invocation と定義している）。「lever」を「a setting outside the harness that overrides that request」に、「output ceiling」を「per-response output limit」にした。
+- 項目 4：文の形を直した。Derivability の延長として書き、constraint の名前のような太字＋コロンの書き出しをやめた。三つの対象に「any of the three」「every reading」と書いた。§3.1 の除去が取らないことも書いた。framework の名前は外した（本文は framework を名指さない）。
+- 数値：二つとも暫定値として書いた。call 上限の据え置きの理由は「どの収束 run も 600 に届かなかった」とした（打ち切るのは call 上限であって、wall-clock ではない）。cumulative-context の文は桁を書かない形にした（「as many calls as τ_max divides into it」）。
+- §0.4：part (a) の pilot が解く行を名指した。
+- 5-B の二か所と、「or less where no converging run was truncated」の二か所は、0.8 の文に戻した。
+
+0.8 との差は **9 行**（header の 3 行、§0.4、§4.5-c、N_idle の行、run_limit の行、§9-4、§12 の Stage 4 の行）。check-sweeps は宣言どおり。
+
+### 4. 採らなかった指摘と理由
+
+- slice_model の言い換え（§6.4 の行の見出しと根拠、§12 の Stage 2 の行）を「(a) と (b) が走るモデル」にする提案。較正の欄の「frozen before any Stage 4 run」がすでに縛っており、今の言い換えは member を正しく特定している。差の行を増やさないために変えない。
+- n_sub の行の「revision candidate for the next version」と §2.3 の禁止の調停（0.8 以前からの文で、0.9 の変更は触れない）。次の版の地図に入れる候補として記録する。
+
+### 5. (b) の前に要るもの
+
+数値を暫定値にしたので、**0.9 を採択したら、0.9 の登録値（N_idle 10、token 920,100）で part (a) の ladder 較正を取り直し、§2.3 の順序で解いてから (b) に進む。** p20 と同じ形なら、20 本で約 $1.2。
+
+---

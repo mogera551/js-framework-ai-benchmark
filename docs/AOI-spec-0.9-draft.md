@@ -42,7 +42,7 @@ p10 is.
 §235).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by exact
 replacement, every site asserted to occur once. After the fourth review round
 **twelve lines differ from 0.8**: the three header lines, §0.4's slice_model
-entry, §2.1's map of what  covers, §4.5-c, §6.4's n_FW / n_model row,
+entry, §2.1's map of what `harness` covers, §4.5-c, §6.4's n_FW / n_model row,
 the N_idle row, the run_limit row, §9-4, §12's Stage 2 row and §12's Stage 4
 row.
 The line count is unchanged, and `check-sweeps` returns every declared count as
@@ -101,12 +101,12 @@ values).
 fixes: slice_model's row said "frozen before the slice runs" in three places,
 which part (a) running first at slice_model made too late — all now "before any
 Stage 4 run", the calibration column's own words, with the post-hoc sentence
-extended to part (a)'s values; §0.4's insertion had taken 's "it",
+extended to part (a)'s values; §0.4's insertion had taken `excluded@v`'s "it",
 and moves after it; the interface sentence excludes Comprehension (whose
 interface is §4.5-e's answer object) and is written as an obligation; the
 module may be named by the starting repository, which the sentence now says
-counts beside the visible specification;  covers the request
-configuration in §2.1's map, which the header's claim about  needed;
+counts beside the visible specification; `harness` covers the request
+configuration in §2.1's map, which the header's claim about `harness@v` needed;
 the token figure is called a boundary choice and not the calibration column's
 derivation; and the header, part (a)'s gloss, §9-4's clause and the rationale
 sentence are reworded. Declined: §6.1's and §7.5's "whose feature the scaffold

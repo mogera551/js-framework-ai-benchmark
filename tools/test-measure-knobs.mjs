@@ -88,9 +88,12 @@ function writeTrace(name, o) {
   }));
 }
 
-function measure() {
+// The fixtures below are written at 0.8's registered values (N_idle 30, a
+// 2,000,000-token ceiling), so they are read for 0.8 unless a case says
+// otherwise; 0.9's values are held by the cases after §237's heading.
+function measure(extra = ['--version', '0.8']) {
   const out = join(DIR, 'out.json');
-  const r = spawnSync(process.execPath, [TOOL, '--dirs', NAME, '--out', out], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [TOOL, '--dirs', NAME, '--out', out, ...extra], { encoding: 'utf8' });
   return {
     status: r.status,
     stdout: r.stdout ?? '',
@@ -262,6 +265,37 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
     'an N_stall stand-in touches N_stall and n_sub and not N_idle', JSON.stringify(m.json?.executed_under));
   check(m.json.N_idle.branch !== 'stand_in' && m.json.N_stall.branch === 'stand_in' && m.json.n_sub.branch === 'stand_in',
     'and the branches follow', `${m.json.N_idle.branch} / ${m.json.N_stall.branch} / ${m.json.n_sub.branch}`);
+}
+
+// ---- the version a pilot is read for (0.9's Stage 1, audit §237)
+//
+// 0.9 registers N_idle 10 and a token ceiling of 920,100. A pilot run at 0.8's
+// values, read for 0.9, ran at stand-ins on both — the state that makes 0.9 take
+// its own Stage 4 pilot — and one run at 0.9's values touches nothing.
+{
+  reset();
+  for (let i = 0; i < 12; i += 1) writeTrace(`reg${i}`, { knobs: {}, script: ['step', 'step', 'step', 0] });
+  const m = measure(['--version', '0.9']);
+  check(m.status === 0 && m.json.registered?.version === '0.9' && m.json.registered?.N_idle?.value === 10
+    && m.json.registered?.run_limit?.value?.tokens === 920100,
+    'read for 0.9, the registered values are N_idle 10 and a 920,100-token ceiling',
+    `exit ${m.status}; registered ${JSON.stringify(m.json?.registered)}`);
+  check(m.json.N_idle.branch === 'stand_in' && m.json.N_idle.stands === 10
+    && /N_idle = 30 \(registered 10\)/.test(m.json.N_idle.disposition) && /tokens = 2000000 \(registered 920100\)/.test(m.json.N_idle.disposition),
+    'a pilot at 0.8\'s values, read for 0.9, is a stand-in on N_idle and the token ceiling, and 0.9\'s 10 stands',
+    `${m.json.N_idle.branch}: ${m.json.N_idle.disposition}`);
+}
+{
+  reset();
+  for (let i = 0; i < 12; i += 1) writeTrace(`reg${i}`, { knobs: { N_idle: 10, run_limit: { tokens: 920100 } }, script: ['step', 'step', 'step', 0] });
+  const m = measure(['--version', '0.9']);
+  check(m.status === 0 && m.json.executed_under.rows_the_stand_in_branch_reaches.length === 0 && m.json.N_idle.branch !== 'stand_in',
+    'twelve runs at 0.9\'s values, read for 0.9, touch no row',
+    `exit ${m.status}; executed_under ${JSON.stringify(m.json?.executed_under)}`);
+  const bad = measure(['--version', '0.7']);
+  check(bad.status === 2 && /no registered values for version 0.7/.test(bad.stderr),
+    'a version with no registered table is refused rather than read against another',
+    `exit ${bad.status}\n${bad.stderr}`);
 }
 
 // ---- an unreadable core report is no verdict --------------------------------------

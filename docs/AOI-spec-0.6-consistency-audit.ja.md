@@ -52516,3 +52516,29 @@ status 行を「**0.9, adopted; this edition is canonical and supersedes 0.8 and
 0.9 の Stage 1（器械の登録値を N_idle 10、token 920,100 に合わせる）→ 0.9 の Stage 4(a)（0.9 の値で ladder 較正を取り直し、§2.3 の順序で解く）→ (b)。
 
 ---
+
+## §237 0.9 の Stage 1 —— 器械の登録値を 0.9 に合わせ、0.8 の読み出しが再現できるようにした
+
+0.9 が動かした登録値は、N_idle（30 → 10）と token 上限（2,000,000 → 920,100）の二つで、どちらも暫定値である。器械の中でこれらを持っていたのは四か所だった。
+
+| 器械 | 何を変えたか |
+|---|---|
+| `tools/measure-knobs.mjs` | 登録値の表を版ごとに持たせた（`--version 0.8|0.9`、既定は canonical の 0.9）。出力の `registered` に `version` を足した |
+| `tools/measure-run-limit.mjs` | 同じ（ladder で決まる上限は、0.9 では (10 + 3) × 10 + 10 ＝ 140） |
+| `tools/pilot.mjs` | knob の組を版ごとに分けた。p5〜p23 が走った 0.8 の値は `KNOBS_0_8` として名前を付けて残した（argv がそれを名指すので、再実行しても同じ run になる）。0.9 の値は `KNOBS_0_9`。`ladderPlan` が knob を引数に取るようにし、**p24**（0.9 の値での ladder 較正＝0.9 自身の Stage 4 part (a)）を足した |
+| `tools/harness.mjs` | 既定値のうち「登録値そのもの」とされていた token 上限を 920,100 にした（call 上限 40 は stand-in のまま） |
+
+**0.8 の読み出しの再現。** p20 を `--version 0.8` で読み直すと、`corpus/knob-calibration-0.9.json` と `corpus/run-limit-0.9.json` に、今回足した `version` の欄以外が一致した。**p20 を 0.9 として読むと**、N_idle と token 上限が stand-in になり、§2.3 の stand-in の分岐により、0.9 の値は導き直されないまま立つ。0.9 自身の pilot（p24）が要る理由を、器械が出力として示している。
+
+**検査。** test-measure-knobs は 26 → 30。0.9 として読むと登録値が 10 と 920,100 になる。0.8 の値の pilot を 0.9 として読むと stand-in になり、10 が立つ。0.9 の値の run は何にも触れない。表の無い版は拒む。test-measure-run-limit は 32 → 35。0.9 では上限が 140・余裕 460 になる。token の候補は 920,100 に対して並ぶ。表の無い版は拒む。既存の fixture は 0.8 の値で組まれているので、既定で `--version 0.8` を渡すようにした。test-harness は 110/0 で変わらず（harness の token の既定値は、どの検査も読んでいなかった）。
+
+`tools/build-traces.mjs` の合成 trace の knobs（30、2,000,000）は 0.7 の標本の一部なので変えていない。
+
+### (b) の前に残っているもの
+
+- **p24**：0.9 の値（N_idle 10、token 920,100）で ladder 較正を取り直し、§2.3 の順序で解く（`measure-knobs --version 0.9`、`measure-run-limit --version 0.9`）。20 本、p20 と同じ形なら約 $1.2。
+- **C-mix の腕**（§3.5、ε_mix と σ_pull）：0.8 から一度も走っていない。harness は §223 で C-mix の条件を持った。Generation と Trap の task を s_base で、C1 と C2 の比較の腕と一緒に走らせる。
+- p21（trap）と p22（L1 飽和）は 0.8 の knob で走った。p22 は C1 と C0 なので ladder が発火せず、N_idle は効かない。p21 の run はどれも 2〜3 step で 1 回目の提出で green だったので、N_idle 10 でも hint は出なかったはずである。0.9 の読みとして使えるかどうかは、(b) の計画のときに改めて確かめる。
+- **(b)**：約 $60。台帳の残りは $25.31 なので、cap の判断が要る。
+
+---

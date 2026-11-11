@@ -342,7 +342,7 @@ const PLANS = {
           out: join(ROOT, 'traces', 'runs', 'pilot-p15', `${task}.${framework}.c2.s1.json`),
           timeoutMs: 120 * 60000,
           argv: [task, framework, '--driver', 'anthropic', '--model', slice,
-            '--condition', 'c2', '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+            '--condition', 'c2', '--trial', '1', '--seed', '1', ...KNOBS_0_8],
         });
       }
     }
@@ -362,7 +362,7 @@ const PLANS = {
       out: join(ROOT, 'traces', 'runs', 'pilot-p16', `${task}.${framework}.c2.s1.json`),
       timeoutMs: 120 * 60000,
       argv: [task, framework, '--driver', 'anthropic', '--model', slice,
-        '--condition', 'c2', '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+        '--condition', 'c2', '--trial', '1', '--seed', '1', ...KNOBS_0_8],
     }));
   },
   // P13 — THE TRAP ARM AT slice_model (audit §223). p7 ran §5.2-R's
@@ -480,6 +480,14 @@ const PLANS = {
   p21: () => trapPlan('p21'),
   p22: () => saturationPlan('p22'),
   p23: () => smokePlan('p23'),
+  // P24 — 0.9's OWN STAGE 4 PART (a): THE LADDER CALIBRATION AT 0.9's VALUES
+  // (audit §237). 0.9 registers N_idle 10 and a 920,100-token ceiling as
+  // provisional figures chosen at the version boundary from p20, which ran at
+  // 0.8's; read for 0.9, p20 ran at stand-ins on both, so §2.3's stand-in branch
+  // leaves 0.9's values standing un-derived until a pilot runs at them. This is
+  // that pilot: p10's and p20's arm at slice_model and 0.9's registered values,
+  // resolved in §2.3's order (measure-knobs and measure-run-limit, --version 0.9).
+  p24: () => ladderPlan('p24', KNOBS_0_9),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -501,9 +509,14 @@ const PLANS = {
   },
 };
 
-// §6.4's registered values, as p5 onward pass them.
-const REGISTERED_KNOBS = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
+// §6.4's registered values, per version. p5 to p23 ran at 0.8's (their argv
+// names them, so a re-run of one of those plans is still the run it was);
+// 0.9 registers N_idle 10 and a 920,100-token ceiling, provisional, and its own
+// Stage 4 runs at them (0.9's Stage 1, audit §237).
+const KNOBS_0_8 = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
   '--wall-clock-min', '60', '--token-limit', '2000000'];
+const KNOBS_0_9 = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '10', '--run-limit', '600',
+  '--wall-clock-min', '60', '--token-limit', '920100'];
 
 // The panel's slice_model, which a plan that runs at it reads rather than takes
 // from --model; a --model that differs is refused (p8's rule).
@@ -533,14 +546,14 @@ function dueDatesAtCandidate(name) {
     out: join(ROOT, 'traces', 'runs', `pilot-${name}`, 't-due-dates.react.c2.s1.json'),
     timeoutMs: 120 * 60000,
     argv: ['t-due-dates', 'react', '--driver', 'anthropic', '--model', candidate,
-      '--condition', 'c2', '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+      '--condition', 'c2', '--trial', '1', '--seed', '1', ...KNOBS_0_8],
   }];
 }
 
 // §218's ladder calibration (p10), §223's trap arm (p13) and §223's multi-FW
 // smoke (p14), as functions of the directory a run of them writes to, so that a
 // re-take is the same plan under a name of its own (audit §228).
-function ladderPlan(name) {
+function ladderPlan(name, knobs = KNOBS_0_8) {
   const slice = sliceModel(name);
   const seeds = Number(flag('--seeds', '2'));
   const runs = [];
@@ -551,9 +564,7 @@ function ladderPlan(name) {
         out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c2.s${seed}.json`),
         timeoutMs: 120 * 60000,
         argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
-          '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
-          '--wall-clock-min', '60', '--token-limit', '2000000'],
+          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...knobs],
       });
     }
   }
@@ -576,7 +587,7 @@ function trapPlan(name) {
         out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c2.s${seed}.json`),
         timeoutMs: 120 * 60000,
         argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...REGISTERED_KNOBS],
+          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_8],
       });
     }
   }
@@ -594,7 +605,7 @@ function smokePlan(name) {
           out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.${framework}.${cond}.s1.json`),
           timeoutMs: 120 * 60000,
           argv: [task, framework, '--driver', 'anthropic', '--model', slice,
-            '--condition', cond, '--trial', '1', '--seed', '1', ...REGISTERED_KNOBS],
+            '--condition', cond, '--trial', '1', '--seed', '1', ...KNOBS_0_8],
         });
       }
     }

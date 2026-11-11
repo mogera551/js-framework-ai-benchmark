@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // What the pilot can and cannot say about §6.4's run_limit row.
 //
-//   node tools/measure-run-limit.mjs [--ledger tools/run-ledger.json] [--out corpus/run-limit.json]
+//   node tools/measure-run-limit.mjs [--ledger tools/run-ledger.json] [--out corpus/run-limit.json] [--version 0.8|0.9]
 //
 // §2.3 fixes the order the calibration resolves in — n_sub, then N_stall, then
 // N_idle against run_limit's registered CALL ceiling, then run_limit itself
@@ -10,7 +10,7 @@
 // reports is what the pilot does NOT supply.
 //
 // WHAT §6.4's run_limit ROW REGISTERS. Three ceilings, whichever binds first:
-// 60 minutes wall-clock, 2,000,000 newly supplied-or-generated tokens, 600 tool
+// 60 minutes wall-clock, 920,100 newly supplied-or-generated tokens (0.9; 2,000,000 through 0.8), 600 tool
 // calls. The wall-clock is fixed now — a scheduling decision. The other two are
 // "set at Stage 4 from the single-FW pilot ... the pilot observing the
 // tool-latency and call-volume distributions of converging runs and returning
@@ -48,13 +48,27 @@ const flag = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 
-// §6.4's registered figures, and §2.3's declared ladder step count.
+// §6.4's registered figures, and §2.3's declared ladder step count — per
+// version (0.9's Stage 1, audit §237): 0.9 registers N_idle 10 and a token
+// ceiling of 920,100 where 0.8 registered 30 and 2,000,000. --version names the
+// version a pilot is read for (default: the canonical one), so 0.8's read-outs
+// stay reproducible.
+const VALUES_BY_VERSION = {
+  '0.8': { N_idle: 30, token_ceiling: 2000000 },
+  '0.9': { N_idle: 10, token_ceiling: 920100 },
+};
+const VERSION = flag('--version', '0.9');
+if (!VALUES_BY_VERSION[VERSION]) {
+  console.error(`no registered values for version ${VERSION} — known: ${Object.keys(VALUES_BY_VERSION).join(', ')}`);
+  process.exit(2);
+}
 const REGISTERED = {
+  version: VERSION,
   wall_clock_minutes: 60,
   call_ceiling: 600,
-  token_ceiling: 2000000,
+  token_ceiling: VALUES_BY_VERSION[VERSION].token_ceiling,
   n_sub: 10,
-  N_idle: 30,
+  N_idle: VALUES_BY_VERSION[VERSION].N_idle,
   n_ladder: 3,
   _rows: "§6.4's run_limit, n_sub and N_idle rows; n_ladder is the step count §2.3 declares",
 };

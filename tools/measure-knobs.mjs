@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Resolve §2.3's three calibration criteria on the pilot's observed traces.
 //
-//   node tools/measure-knobs.mjs [--dirs pilot-p1,pilot-p2,pilot-p3] [--out corpus/knob-calibration.json]
+//   node tools/measure-knobs.mjs [--dirs pilot-p1,pilot-p2,pilot-p3] [--out corpus/knob-calibration.json] [--version 0.8|0.9]
 //
 // §2.3 re-derives N_stall, N_idle and n_sub "on the pilot's observed
 // distribution", each against the share §6.4's interruption-share row
@@ -51,16 +51,34 @@ const flag = (name, fallback) => {
 // bound; the bounds are what §2.3's below-bound branch is read against. They
 // are written here as data with their sources, because a criterion resolved
 // without the bound beside it is a number with nowhere to land.
+//
+// PER VERSION (0.9's Stage 1, audit §237). 0.9 registers N_idle 10 and a token
+// ceiling of 920,100 where 0.8 registered 30 and 2,000,000, both provisional
+// and resolved on 0.9's own Stage 4 pilot. A trace is read against the version
+// named by --version (default: the canonical one), so 0.8's read-outs stay
+// reproducible — and a pilot run at 0.8's values, read for 0.9, is what §2.3
+// calls a stand-in, which is exactly why 0.9 re-takes its own.
+const VALUES_BY_VERSION = {
+  '0.8': { N_idle: 30, tokens: 2000000 },
+  '0.9': { N_idle: 10, tokens: 920100 },
+};
+const VERSION = flag('--version', '0.9');
+if (!VALUES_BY_VERSION[VERSION]) {
+  console.error(`no registered values for version ${VERSION} — known: ${Object.keys(VALUES_BY_VERSION).join(', ')}`);
+  process.exit(2);
+}
+const V = VALUES_BY_VERSION[VERSION];
 const REGISTERED = {
+  version: VERSION,
   interruption_share: { value: 0.10, row: "§6.4's interruption-share row", note: 'fixed now; no pilot statistic decides it' },
   N_stall: { value: 3, bound: 2, row: "§6.4's N_stall row" },
-  N_idle: { value: 30, bound: 2, row: "§6.4's N_idle row" },
+  N_idle: { value: V.N_idle, bound: 2, row: "§6.4's N_idle row" },
   n_sub: { value: 10, bound: 3, row: "§6.4's n_sub row (one above the N_stall row's bound)" },
   // run_limit's three ceilings are not re-derived here (tools/measure-run-limit.mjs
   // does that), but a pilot run at a stand-in on any of them touches every
   // population above — a run the ceiling cut short leaves the unaided
   // populations by the cut — so they are read for §2.3's stand-in rule.
-  run_limit: { value: { wall_clock: 60, tokens: 2000000, tool_calls: 600 }, row: "§6.4's run_limit row" },
+  run_limit: { value: { wall_clock: 60, tokens: V.tokens, tool_calls: 600 }, row: "§6.4's run_limit row" },
 };
 const SHARE = REGISTERED.interruption_share.value;
 

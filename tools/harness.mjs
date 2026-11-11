@@ -70,15 +70,16 @@ const flag = (name, fallback) => {
 export const RULE = {
   n_sub: 6,
   // run_limit IS THREE CEILINGS AND NOT ONE (§6.4): sixty minutes wall-clock,
-  // 2,000,000 newly supplied-or-generated tokens and 600 tool calls per run,
-  // whichever binds first. This harness applied the call count alone until
-  // Stage 1 for 0.7, which is how a p4 run sat for 143.2 minutes against a
-  // registered sixty with nothing to stop it. The call ceiling here is still a
-  // stand-in and run.knobs records it as executed (§2.1, §2.3); the other two
-  // are the registered values themselves.
+  // 920,100 newly supplied-or-generated tokens (0.9; 2,000,000 through 0.8) and
+  // 600 tool calls per run, whichever binds first. This harness applied the
+  // call count alone until Stage 1 for 0.7, which is how a p4 run sat for 143.2
+  // minutes against a registered sixty with nothing to stop it. The call
+  // ceiling here is still a stand-in and run.knobs records it as executed
+  // (§2.1, §2.3); the other two are the registered values themselves, moved to
+  // 0.9's at its Stage 1 (audit §237).
   run_limit: 40,
   wall_clock_min: 60,
-  token_limit: 2000000,
+  token_limit: 920100,
   n_stall: 2,
   n_idle: 10,
   // A CALL THAT NEVER RETURNS IS A RUN THAT NEVER ENDS. The SDK has no default

@@ -39,9 +39,13 @@ function ledger(name, runs) {
   writeFileSync(p, JSON.stringify({ cap_usd: 25, spent_usd: 1, runs }, null, 2));
   return p;
 }
+// The fixtures are written against 0.8's registered figures (N_idle 30, a
+// 2,000,000-token ceiling), so a case reads for 0.8 unless it names a version;
+// 0.9's figures are held by the case after §237's heading.
 function measure(ledgerPath, label, extra = []) {
   const out = join(work, `${label}.out.json`);
-  const r = spawnSync(process.execPath, [TOOL, '--ledger', ledgerPath, '--out', out, ...extra], { encoding: 'utf8' });
+  const version = extra.includes('--version') ? [] : ['--version', '0.8'];
+  const r = spawnSync(process.execPath, [TOOL, '--ledger', ledgerPath, '--out', out, ...version, ...extra], { encoding: 'utf8' });
   return {
     status: r.status,
     stdout: r.stdout ?? '',
@@ -71,6 +75,25 @@ const entry = (o) => {
   check(b.at_registered_values === 400 && b.call_ceiling === 600 && b.holds === true && b.slack === 200,
     '(n_sub + n_ladder) * N_idle + n_sub = 400 holds inside the 600-call ceiling, slack 200',
     JSON.stringify(b));
+}
+
+// ---- the version a pilot is read for (0.9's Stage 1, audit §237) ----------------------
+// 0.9 registers N_idle 10 and a 920,100-token ceiling, so the bound falls to
+// (10 + 3) * 10 + 10 = 140 and the token candidates are set against 920,100.
+{
+  const m = measure(ledger('plain09', [
+    entry({ input_tokens: 1000, output_tokens: 0 }),
+    entry({ input_tokens: 5000, output_tokens: 0 }),
+  ]), 'plain09', ['--version', '0.9']);
+  const b = m.json?.ladder_paced_bound;
+  check(m.status === 0 && m.json.registered?.version === '0.9' && b?.at_registered_values === 140 && b?.holds === true && b?.slack === 460,
+    'read for 0.9, the ladder-paced bound is (10 + 3) * 10 + 10 = 140, slack 460 inside 600',
+    `exit ${m.status}; ${JSON.stringify(b)}`);
+  const c = m.json?.token_ceiling?.candidates_at_the_registered_call_ceiling;
+  check(c?.registered === 920100, 'and the token candidates are set against the 920,100 0.9 registers', JSON.stringify(c));
+  const bad = measure(ledger('bad09', [entry({})]), 'bad09', ['--version', '0.7']);
+  check(bad.status === 2 && /no registered values for version 0.7/.test(bad.stderr),
+    'a version with no registered table is refused', `exit ${bad.status}\n${bad.stderr}`);
 }
 
 // ---- the two absences, and the same ledger with the records present ------------------

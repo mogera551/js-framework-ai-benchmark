@@ -220,6 +220,15 @@ tree their prompts promise (t-reload-key's service, t-remove-while-loading's L4
 starting tree). The arm is re-taken on the repaired tasks — proposed beside
 November's p10 re-take — and this item is decided on that.
 
+**Re-taken (p21, audit §229)** at `claude-opus-5-5` on the repaired tasks: u = 1
+and v = 1, eight of eight unaided and green at the first submission. At the
+registered 60 every stage clears (R1 240, R2 48, R3 38.4 against n_min 20), so
+the planning values u₀ = 0.5 and v₀ = 0.6 are conservative and not binding.
+**Open question (u₀, v₀):** whether 0.9 keeps the planning values or registers
+what the arm measured. Eight runs at the ceiling measure the arm's floor, not the
+share a weaker model of a later version would show, and a share of 1 would
+size the trap arm at its minimum.
+
 **What §224 adds to item 4.** The same Derivability gap had a second shape: a
 prompt naming a file under `src/lib/` as already in the tree, whose content the
 core set reads, while the run was handed the bare scaffold (three Generation
@@ -321,6 +330,24 @@ naming §4.5-c, and stays true without an edit — insert:
 **Figures, after the re-take.** §6.4's run_limit registered column (call and
 token ceilings) and N_idle's registered value, each with the re-take named as
 its source.
+
+**The re-take returned them (p20, audit §229)** — p10's arm again at 0.9's
+slice_model `claude-opus-5-5`, on the frozen scaffolds and the repaired task
+set, twenty runs, every one green at its first submission:
+
+| Row | 0.8 registered | p10 (claude-opus-5, 0.8's pilot) | **p20 (claude-opus-5-5) → 0.9** |
+|---|---|---|---|
+| N_idle | 30 | resolved 14 | **resolved 10 → registered 10** (3-A (ii)) |
+| call ceiling | 600 | 251, downward | **680, upward → 600 stands** ((iv) moves it downward only) |
+| token ceiling | 2,000,000 | 624,116 at 251 | **600 × p90 = 920,100, downward → 920,100** (5-B (ii): the call ceiling the derivation registers is 600) |
+| wall-clock | 60 minutes | — | 60 minutes |
+| n_sub, N_stall | 10, 3 | below bound | below bound (1, 1) → 10, 3 stand |
+
+The ladder-paced bound at N_idle 10 is (10 + 3) × 10 + 10 = 140, inside 600.
+The call ceiling's direction reversed twice across one generation of
+slice_model (1,095 up at haiku, 251 down at opus-5, 680 up at opus-5-5): the
+ceiling is a property of the model the version runs at, which is what 5-A's
+next-version rule exists for.
 
 ## Not opened
 

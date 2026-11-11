@@ -121,10 +121,11 @@
   "models": {
     "n_model_required": 2,
     "chosen": [
-      "claude-opus-5",
-      "claude-sonnet-5"
+      "claude-opus-5-5",
+      "claude-sonnet-5-5"
     ],
-    "slice_model": "claude-opus-5",
+    "slice_model": "claude-opus-5-5",
+    "_moved_at_0_9": "User's decision B (2026-11-10, audit §227): 0.9's model set is claude-opus-5-5 (slice_model) and claude-sonnet-5-5, where 0.8's was claude-opus-5 and claude-sonnet-5; moved here before 0.9's re-takes (p20-p23, audit §229) so that each runs at the version's slice_model. The ground below carries over unchanged: one frontier model and one a tier below, in one lineage. Every 0.8 Stage 4 arm (p8-p16) ran at claude-opus-5 and is recorded as that in corpus/stage-4-0.8.json.",
     "_note": "§6.4's n_FW / n_model row also registers slice_model as a named member of the version's model set, carried by registry@v. Choosing the models is a separate decision from choosing the panel and is not made here.",
     "_ground": "§120.3: one frontier model and one a clear tier below, same tool-calling convention so the model axis is not confounded with a harness axis. slice_model is the stronger of the two because §13-2 says the model-sensitive quantities compress upward, so knots calibrated at the ceiling age in a predictable direction. Cost recorded: one lineage understates the between-model variance §7.4 reports; crossing lineages would report a wider spread but confound the model with its tool-calling convention."
   },

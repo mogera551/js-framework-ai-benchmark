@@ -137,9 +137,17 @@
     "p19": "the same run with both repairs (audit §228): green at the first submission, 3 calls, $0.07, one minute. The ledger now carries each call's stop_reason and HTTP attempts: end_turn last, no retry, calls of 2.5 to 14.8 seconds.",
     "read_by": "no row of §6.4: both runs are at a model outside 0.8's set, recorded as run (0.9 draft, item 1)."
   },
+  "retakes_at_0_9_slice_model": {
+    "what": "0.8's arms run again at claude-opus-5-5 after the panel moved to it (user's decision B, audit §229), on the frozen scaffolds and the task set as repaired through §228. 156 runs, 3.09, every one green; 154 at the first submission. Read by no row of 0.8; they are 0.9's evidence.",
+    "p20_ladder": "p10 again: 20 of 20 green at the first submission, .19. n_sub 1 and N_stall 1, both below their bounds (registered values stand); N_idle resolves at 10; API seconds per invocation p90 5.29, so sixty minutes buy 680 (upward: the registered 600 call ceiling stands); token candidate 600 x p90 = 920,100 (downward from 2,000,000). corpus/knob-calibration-0.9.json, corpus/run-limit-0.9.json",
+    "p21_trap": "p13 again: 8 of 8 green, unaided, at the first submission, /usr/bin/bash.34. u = 1 and v = 1; at the registered 60 every stage clears (R1 240, R2 48, R3 38.4 against n_min 20). corpus/r-observations-0.9.json",
+    "p22_saturation": "p12 again: 100 of 100 green, .86; both tasks 40/40 under C1 and 10/10 under C0, worse variant bound 86.09 against theta_sat 75: clears at the registered allocation. Two runs failed overnight (an npm install that took 14 minutes, and a run killed after 670 minutes whose spend is unrecorded) and were re-run. corpus/saturation-0.9.json",
+    "p23_smoke": "p14 again: 28 of 28 green, .70; 26 at the first submission. The two that were not are t-take-back at vue and svelte, each 2/5 on its undo and redo assertions first and 5/5 second, where claude-opus-5 took both at the first submission (p14): one run each, recorded as a candidate framework difference and not repaired.",
+    "ceiling": "with the defects out of the task set, slice_model sits at the ceiling of P1, the trap row and L1: every 0.8 run that needed a second submission belonged to a task later found defective. §13-2 expects P and R2-R5 to compress upward with model progress; part (b)'s framework differences fall to tau_50, K, D_conv, I_coverage and the gates."
+  },
   "spend": {
     "october_2026": "about $150.7 by the end of p16 (ledger $182.87 against $32.15 at September's end)",
-    "november_2026": "$3.73 by the end of p19 (ledger $186.60)",
-    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62, "p13": 18.30, "p14": 5.93, "p15": 2.48, "p16": 0.20, "p17": 2.23, "p18": 1.43, "p19": 0.07 }
+    "november_2026": "$16.82 by the end of p23 (ledger $199.69), plus one killed p22 run whose spend is unrecorded",
+    "by_arm_usd": { "p8": 11.54, "p9": 3.92, "p10": 24.93, "p11": 60.06, "diagnostics": 2.75, "p12": 20.62, "p13": 18.30, "p14": 5.93, "p15": 2.48, "p16": 0.20, "p17": 2.23, "p18": 1.43, "p19": 0.07, "p20": 1.19, "p21": 0.34, "p22": 9.86, "p23": 1.70 }
   }
 }

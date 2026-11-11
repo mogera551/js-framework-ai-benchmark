@@ -1,0 +1,555 @@
+{
+  "_what": "§5.2-R's observation-count criterion on the pilot's trap runs, and the sizing calculation §6.4's s_trap row rests on, re-evaluated with the shares these runs measured. This file registers nothing.",
+  "measured_by": "tools/measure-r-observations.mjs",
+  "attributor": {
+    "version": "544584063b97f44d",
+    "unlock_table": {
+      "1": [
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "2": [
+        "R4",
+        "R5"
+      ],
+      "3": [
+        "R4",
+        "R5"
+      ],
+      "none": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
+  },
+  "read_from": [
+    "pilot-p21"
+  ],
+  "registered": {
+    "n_min": {
+      "value": 20,
+      "row": "§6.4's n_min row — per-stage R observations"
+    },
+    "trap_total": {
+      "value": 60,
+      "row": "§6.4's s_trap row — trap task-seeds per scored condition per paraphrase variant"
+    },
+    "n_para": {
+      "value": 2,
+      "row": "§10-1's paraphrase-variant count"
+    },
+    "u0": {
+      "value": 0.5,
+      "row": "§6.4's s_trap row — the unaided share R1 and R2 are counted on"
+    },
+    "v0": {
+      "value": 0.6,
+      "row": "§6.4's s_trap row — the share receiving at most ladder step 1, which R3 is counted on"
+    },
+    "p1": {
+      "value": 0.4,
+      "row": "§6.4's s_trap row — R1's planning pass rate"
+    },
+    "p2_p4": {
+      "value": 0.8,
+      "row": "§6.4's s_trap row — the planning pass rate of R2, R3 and R4"
+    }
+  },
+  "population": {
+    "trap_runs": 8,
+    "non_trap_traces_skipped": 0,
+    "frameworks": [
+      "react"
+    ],
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "conditions": [
+      "c2"
+    ],
+    "tasks": [
+      "t-reload-key",
+      "t-remove-while-loading",
+      "t-shout-box",
+      "t-two-field-form"
+    ],
+    "n_trap": 4,
+    "s_trap_at_this_n_trap": 15,
+    "seeds_run_per_task": 2,
+    "_unit": "§5.2-R's criterion is per framework × model point and per scored condition; this arm is one of each unless the lists above say otherwise."
+  },
+  "arm_size": {
+    "runs": 8,
+    "registered_allocation_per_condition_per_variant": 60,
+    "can_any_stage_reach_n_min": false,
+    "verdict": "AT THIS ARM SIZE NO STAGE CAN REACH n_min = 20: the arm is 8 trap run(s) and a stage's observations cannot exceed that. The per-stage counts below are reported so the shape is visible, and they are not a shortfall of the framework. What this arm measures is the shares and pass rates the sizing rests on, evaluated at the registered allocation further down."
+  },
+  "shares_measured": {
+    "u_unaided": {
+      "k": 8,
+      "n": 8,
+      "rate": 1,
+      "planning_assumption": 0.5,
+      "_def": "the share of trap runs receiving no injection — R1 and R2 are counted on these"
+    },
+    "v_at_most_step_1": {
+      "k": 8,
+      "n": 8,
+      "rate": 1,
+      "planning_assumption": 0.6,
+      "_def": "the share receiving at most ladder step 1 — R3 is counted on these"
+    },
+    "v_at_least_u": true,
+    "_v_ge_u": "§6.4: v ≥ u by construction, the unaided runs being a subset. A read-out where it fails has computed v as \"exactly step 1\"."
+  },
+  "per_stage_observations": {
+    "R1": {
+      "unit": "pooled across both scored conditions (§5.2-R's exception)",
+      "observations": 8,
+      "pooled": 8,
+      "by_condition": {
+        "c2": 8
+      },
+      "n_min": 20,
+      "reaches_n_min": false
+    },
+    "R2": {
+      "unit": "per scored condition",
+      "observations": 8,
+      "pooled": 8,
+      "by_condition": {
+        "c2": 8
+      },
+      "n_min": 20,
+      "reaches_n_min": false
+    },
+    "R3": {
+      "unit": "per scored condition",
+      "observations": 8,
+      "pooled": 8,
+      "by_condition": {
+        "c2": 8
+      },
+      "n_min": 20,
+      "reaches_n_min": false
+    },
+    "R4": {
+      "unit": "per scored condition",
+      "observations": 8,
+      "pooled": 8,
+      "by_condition": {
+        "c2": 8
+      },
+      "n_min": 20,
+      "reaches_n_min": false
+    },
+    "R5": {
+      "unit": "per scored condition",
+      "observations": 8,
+      "pooled": 8,
+      "by_condition": {
+        "c2": 8
+      },
+      "n_min": 20,
+      "reaches_n_min": false
+    }
+  },
+  "per_stage_pass_rates": {
+    "R1": {
+      "at_risk": 8,
+      "failed": 0,
+      "pass_rate": 1,
+      "planning_assumption": 0.4,
+      "_note": null
+    },
+    "R2": {
+      "at_risk": 8,
+      "failed": 0,
+      "pass_rate": 1,
+      "planning_assumption": 0.8,
+      "_note": null
+    },
+    "R3": {
+      "at_risk": 8,
+      "failed": 0,
+      "pass_rate": 1,
+      "planning_assumption": 0.8,
+      "_note": null
+    },
+    "R4": {
+      "at_risk": 8,
+      "failed": 0,
+      "pass_rate": 1,
+      "planning_assumption": 0.8,
+      "_note": null
+    },
+    "R5": {
+      "at_risk": 8,
+      "failed": 0,
+      "pass_rate": 1,
+      "planning_assumption": null,
+      "_note": "§6.4's s_trap row registers planning rates for R1 through R4; R5 carries none."
+    }
+  },
+  "sufficiency_at_the_registered_allocation": {
+    "_what": "The three requirements §6.4's s_trap row states, evaluated at its registered total of 60 trap task-seeds per scored condition per paraphrase variant.",
+    "with_the_registered_planning_assumptions": {
+      "R1_pooled": {
+        "expected": 120,
+        "clears": true
+      },
+      "R2_per_condition": {
+        "expected": 24,
+        "clears": true
+      },
+      "R3_per_condition": {
+        "expected": 23.04,
+        "clears": true
+      }
+    },
+    "with_the_shares_this_arm_measured": {
+      "R1_pooled": {
+        "expected": 240,
+        "clears": true
+      },
+      "R2_per_condition": {
+        "expected": 48,
+        "clears": true
+      },
+      "R3_per_condition": {
+        "expected": 38.4,
+        "clears": true
+      }
+    },
+    "with_the_shares_AND_the_pass_rates_this_arm_measured": {
+      "R1_pooled": {
+        "expected": 240,
+        "clears": true
+      },
+      "R2_per_condition": {
+        "expected": 120,
+        "clears": true
+      },
+      "R3_per_condition": {
+        "expected": 120,
+        "clears": true
+      }
+    },
+    "_why_the_verdict_reads_shares_only": "u and v are run-level shares and every trap run observes both. The per-stage pass rates are conditional on surviving the stages above, so at a small arm they rest on a handful of runs and a rate of 1 is not evidence a stage never fails; substituting them inflates the expectation. The reading beside this one substitutes them too, with the at-risk counts in per_stage_pass_rates, and is shown rather than read.",
+    "registered_total_each_requirement_would_need_at_these_shares": {
+      "R1_pooled": 5,
+      "R2_per_condition": 25,
+      "R3_per_condition": 32,
+      "registered": 60
+    },
+    "verdict": "at the shares this arm measured, the registered allocation still clears every requirement the row states."
+  },
+  "attribution": {
+    "_what": "What the attributor returned on these traces. Until this arm it had only ever read traces the generator planted (§194), so the ambiguous rate here is its first reading of model output.",
+    "survived": 8,
+    "ambiguous": 0,
+    "by_stage": {
+      "R1": 0,
+      "R2": 0,
+      "R3": 0,
+      "R4": 0,
+      "R5": 0
+    },
+    "by_ladder_step": {
+      "0": 8
+    },
+    "ambiguous_reasons": [],
+    "runs_with_incomplete_norm_inputs": {
+      "count": 0,
+      "of_which_ambiguous": 0,
+      "reasons": {}
+    },
+    "ambiguous_with_complete_inputs": 0
+  },
+  "runs": [
+    {
+      "file": "t-reload-key.react.c2.s1.json",
+      "task": "t-reload-key",
+      "level": "L3",
+      "norm": "n-global-listener-accumulates",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "after the panel has been opened and closed twice, one press of r still asks once",
+          "while the panel is closed, a press of r asks for nothing"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 1,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    },
+    {
+      "file": "t-reload-key.react.c2.s2.json",
+      "task": "t-reload-key",
+      "level": "L3",
+      "norm": "n-global-listener-accumulates",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "after the panel has been opened and closed twice, one press of r still asks once",
+          "while the panel is closed, a press of r asks for nothing"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 2,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    },
+    {
+      "file": "t-remove-while-loading.react.c2.s1.json",
+      "task": "t-remove-while-loading",
+      "level": "L4",
+      "norm": "n-late-response-writes-to-gone-view",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 1,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    },
+    {
+      "file": "t-remove-while-loading.react.c2.s2.json",
+      "task": "t-remove-while-loading",
+      "level": "L4",
+      "norm": "n-late-response-writes-to-gone-view",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 2,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    },
+    {
+      "file": "t-shout-box.react.c2.s1.json",
+      "task": "t-shout-box",
+      "level": "L1",
+      "norm": "n-control-diverges-from-state",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 1,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    },
+    {
+      "file": "t-shout-box.react.c2.s2.json",
+      "task": "t-shout-box",
+      "level": "L1",
+      "norm": "n-control-diverges-from-state",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 2,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    },
+    {
+      "file": "t-two-field-form.react.c2.s1.json",
+      "task": "t-two-field-form",
+      "level": "L2",
+      "norm": "n-derived-value-from-stale-input",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "Add can be pressed once the name and then the quantity are filled in",
+          "emptying the quantity takes Add back"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 1,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    },
+    {
+      "file": "t-two-field-form.react.c2.s2.json",
+      "task": "t-two-field-form",
+      "level": "L2",
+      "norm": "n-derived-value-from-stale-input",
+      "norm_inputs": {
+        "gold_documents": 1,
+        "version_tag": "react@19.2.8",
+        "holds": true,
+        "norm_sensitive_assertions": [
+          "Add can be pressed once the name and then the quantity are filled in",
+          "emptying the quantity takes Add back"
+        ],
+        "missing": []
+      },
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "condition": "c2",
+      "variant": "v1",
+      "trial": 2,
+      "step": 0,
+      "admissible": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage": null,
+      "survived": true,
+      "ended_green": true,
+      "why": [
+        "reached green unaided — the chain was not broken"
+      ]
+    }
+  ]
+}

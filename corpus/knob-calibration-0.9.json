@@ -1,0 +1,1053 @@
+{
+  "_what": "§2.3's three calibration criteria, resolved on the pilot's observed distributions. This file registers nothing — §6.4 registers, and that is a spec-side act.",
+  "measured_by": "tools/measure-knobs.mjs",
+  "read_from": [
+    "pilot-p20"
+  ],
+  "traces_read": 20,
+  "registered": {
+    "interruption_share": {
+      "value": 0.1,
+      "row": "§6.4's interruption-share row",
+      "note": "fixed now; no pilot statistic decides it"
+    },
+    "N_stall": {
+      "value": 3,
+      "bound": 2,
+      "row": "§6.4's N_stall row"
+    },
+    "N_idle": {
+      "value": 30,
+      "bound": 2,
+      "row": "§6.4's N_idle row"
+    },
+    "n_sub": {
+      "value": 10,
+      "bound": 3,
+      "row": "§6.4's n_sub row (one above the N_stall row's bound)"
+    },
+    "run_limit": {
+      "value": {
+        "wall_clock": 60,
+        "tokens": 2000000,
+        "tool_calls": 600
+      },
+      "row": "§6.4's run_limit row"
+    }
+  },
+  "executed_under": {
+    "_what": "What the traces say they executed under (§2.1's run.knobs, added at 0.7), against §6.4's registered values, and which rows §2.3's stand-in branch therefore reaches.",
+    "traces_carrying_knobs": 20,
+    "traces_without": 0,
+    "stand_ins": {},
+    "rows_the_stand_in_branch_reaches": [],
+    "verdict": "every trace carrying knobs executed at the registered values, so §2.3's premise holds for them."
+  },
+  "N_idle": {
+    "registered_value": 30,
+    "registered_bound": 2,
+    "k": 20,
+    "allowed_interruptions": 2,
+    "point_test": false,
+    "statistic": {
+      "min": 3,
+      "p50": 4,
+      "p90": 9,
+      "max": 9
+    },
+    "scan": [
+      {
+        "candidate": 1,
+        "would_interrupt": 20
+      },
+      {
+        "candidate": 2,
+        "would_interrupt": 20
+      },
+      {
+        "candidate": 3,
+        "would_interrupt": 20
+      },
+      {
+        "candidate": 4,
+        "would_interrupt": 18
+      },
+      {
+        "candidate": 5,
+        "would_interrupt": 8
+      },
+      {
+        "candidate": 6,
+        "would_interrupt": 4
+      },
+      {
+        "candidate": 7,
+        "would_interrupt": 4
+      },
+      {
+        "candidate": 8,
+        "would_interrupt": 4
+      },
+      {
+        "candidate": 9,
+        "would_interrupt": 4
+      },
+      {
+        "candidate": 10,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 11,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 12,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 13,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 14,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 15,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 16,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 17,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 18,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 19,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 20,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 21,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 22,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 23,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 24,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 25,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 26,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 27,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 28,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 29,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 30,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 31,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 32,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 33,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 34,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 35,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 36,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 37,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 38,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 39,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 40,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 41,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 42,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 43,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 44,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 45,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 46,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 47,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 48,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 49,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 50,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 51,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 52,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 53,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 54,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 55,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 56,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 57,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 58,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 59,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 60,
+        "would_interrupt": 0
+      }
+    ],
+    "returns": 10,
+    "branch": "resolved",
+    "disposition": "the criterion returns 10, at or above the registered bound of 2."
+  },
+  "N_stall": {
+    "registered_value": 3,
+    "registered_bound": 2,
+    "k": 20,
+    "allowed_interruptions": 2,
+    "point_test": false,
+    "statistic": {
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "scan": [
+      {
+        "candidate": 1,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 2,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 3,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 4,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 5,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 6,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 7,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 8,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 9,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 10,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 11,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 12,
+        "would_interrupt": 0
+      }
+    ],
+    "returns": 1,
+    "branch": "below_bound",
+    "disposition": "the criterion returns 1, under this row's registered bound of 2. §2.3's below-bound branch: the registered value 3 stands and the version records that it was not re-derived."
+  },
+  "n_sub": {
+    "registered_value": 10,
+    "registered_bound": 3,
+    "k": 20,
+    "allowed_interruptions": 2,
+    "point_test": false,
+    "statistic": {
+      "min": 1,
+      "p50": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "scan": [
+      {
+        "candidate": 1,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 2,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 3,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 4,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 5,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 6,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 7,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 8,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 9,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 10,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 11,
+        "would_interrupt": 0
+      },
+      {
+        "candidate": 12,
+        "would_interrupt": 0
+      }
+    ],
+    "returns": 1,
+    "branch": "below_bound",
+    "disposition": "the criterion returns 1, under this row's registered bound of 3. §2.3's below-bound branch: the registered value 10 stands and the version records that it was not re-derived."
+  },
+  "censoring": {
+    "_what": "Whether the N_idle population is the subjects' or the stand-in's.",
+    "trigger_live_runs": 20,
+    "cut_off_before_a_first_submission": 0,
+    "of_those_by_the_idle_trigger": 0,
+    "distinct_step_counts_at_those_firings": [],
+    "detected_wall": null,
+    "verdict": "no run was cut off before its first submission; the N_idle population is not truncated by the ladder."
+  },
+  "post_green_firings": {
+    "runs_reaching_green": 20,
+    "hints_before_first_green": 0,
+    "hints_after_first_green": 0,
+    "runs_with_a_post_green_hint": 0
+  },
+  "runs": [
+    {
+      "file": "pilot-p20/t-basket.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-basket",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-basket.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-basket",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-due-dates.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-due-dates",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-due-dates.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-due-dates",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-feed-page.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-feed-page",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-feed-page.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-feed-page",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-fix-sync.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-fix-sync",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 9,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-fix-sync.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-fix-sync",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 9,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-note-list.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 3,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-note-list.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 3,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-repair-todo.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-repair-todo",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 9,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-repair-todo.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-repair-todo",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 9,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-saved-notes.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-saved-notes",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-saved-notes.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-saved-notes",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 5,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-stock-list.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-stock-list",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-stock-list.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-stock-list",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-take-back.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-take-back",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-take-back.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-take-back",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-tally-board.react.c2.s1.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    },
+    {
+      "file": "pilot-p20/t-tally-board.react.c2.s2.json",
+      "schema": "aoi-trace/0.7",
+      "knobs": {
+        "n_sub": 10,
+        "N_stall": 3,
+        "N_idle": 30,
+        "run_limit": {
+          "wall_clock": 60,
+          "tokens": 2000000,
+          "tool_calls": 600
+        }
+      },
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "comprehension": false,
+      "trigger_live": true,
+      "submitted": true,
+      "unaided_first_submission": true,
+      "steps_to_first_submission": 4,
+      "reached_green": true,
+      "unaided_green": true,
+      "first_green_submission": 1,
+      "pre_green_submissions": 0,
+      "longest_non_shrinking_streak": 0,
+      "steps_at_pre_submission_hint": null,
+      "hints_before_green": 0,
+      "hints_after_green": 0
+    }
+  ]
+}

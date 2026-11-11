@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside. Raised to 160 by the user on 2026-10-10 (audit §217), for Stage 4 (a) at slice_model: the ladder-calibration arm and the L1 saturation check at the registered allocation. Raised to 180 by the user on 2026-10-10 (audit §219), to complete p11. The Console workspace limit, the independent valve, stopped October at $100.44 before this cap was reached, so p11 resumes when that limit resets on 2026-11-01. Raised to 225 by the user on 2026-10-11 (audit §222), for p12, the L1 saturation arm re-taken on the task set §221 corrected; at 225 October can reach at most 192.85, inside the Console limit of 200.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 225,
-  "spent_usd": 186.601782,
+  "spent_usd": 199.690205,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -10122,6 +10122,6248 @@
       },
       "per_call": "2452/tool_use/200 14816/tool_use/200 7161/end_turn/200",
       "trace": "traces/runs/pilot-p19/t-due-dates.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:10:21.245Z",
+      "task": "t-basket",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2252,
+      "cache_read_input_tokens": 5606,
+      "cache_creation_input_tokens": 5460,
+      "cost_usd": 0.073493,
+      "status": "green",
+      "api_ms": 20129,
+      "harness_ms": 20991,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5670,
+          "p90": 12584,
+          "max": 12584
+        }
+      },
+      "per_call": "1875/tool_use/200 12584/tool_use/200 5670/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-basket.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:11:07.340Z",
+      "task": "t-basket",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2224,
+      "cache_read_input_tokens": 9328,
+      "cache_creation_input_tokens": 1772,
+      "cost_usd": 0.055238,
+      "status": "green",
+      "api_ms": 19968,
+      "harness_ms": 23709,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4943,
+          "p90": 13078,
+          "max": 13078
+        }
+      },
+      "per_call": "1947/tool_use/200 13078/tool_use/200 4943/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-basket.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:11:56.249Z",
+      "task": "t-due-dates",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2640,
+      "cache_read_input_tokens": 4167,
+      "cache_creation_input_tokens": 4472,
+      "cost_usd": 0.076025,
+      "status": "green",
+      "api_ms": 26464,
+      "harness_ms": 20326,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7638,
+          "p90": 16322,
+          "max": 16322
+        }
+      },
+      "per_call": "2504/tool_use/200 16322/tool_use/200 7638/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-due-dates.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:12:47.583Z",
+      "task": "t-due-dates",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2942,
+      "cache_read_input_tokens": 6662,
+      "cache_creation_input_tokens": 2267,
+      "cost_usd": 0.071539,
+      "status": "green",
+      "api_ms": 29161,
+      "harness_ms": 19922,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 8450,
+          "p90": 18256,
+          "max": 18256
+        }
+      },
+      "per_call": "2454/tool_use/200 18256/tool_use/200 8450/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-due-dates.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:13:28.135Z",
+      "task": "t-feed-page",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1537,
+      "cache_read_input_tokens": 6505,
+      "cache_creation_input_tokens": 5574,
+      "cost_usd": 0.059943,
+      "status": "green",
+      "api_ms": 17053,
+      "harness_ms": 21795,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5809,
+          "p90": 8534,
+          "max": 8534
+        }
+      },
+      "per_call": "2710/tool_use/200 8534/tool_use/200 5809/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-feed-page.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:14:09.410Z",
+      "task": "t-feed-page",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1320,
+      "cache_read_input_tokens": 11082,
+      "cache_creation_input_tokens": 894,
+      "cost_usd": 0.033118,
+      "status": "green",
+      "api_ms": 15047,
+      "harness_ms": 23274,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4420,
+          "p90": 7872,
+          "max": 7872
+        }
+      },
+      "per_call": "2755/tool_use/200 7872/tool_use/200 4420/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-feed-page.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:14:53.386Z",
+      "task": "t-fix-sync",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2072,
+      "cache_read_input_tokens": 8403,
+      "cache_creation_input_tokens": 7553,
+      "cost_usd": 0.080918,
+      "status": "green",
+      "api_ms": 16662,
+      "harness_ms": 24118,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4605,
+          "p90": 8290,
+          "max": 8290
+        }
+      },
+      "per_call": "3767/tool_use/200 8290/tool_use/200 4605/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-fix-sync.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:15:36.913Z",
+      "task": "t-fix-sync",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2167,
+      "cache_read_input_tokens": 14379,
+      "cache_creation_input_tokens": 5515,
+      "cost_usd": 0.073831,
+      "status": "green",
+      "api_ms": 18488,
+      "harness_ms": 23027,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2730,
+          "p90": 8804,
+          "max": 8804
+        }
+      },
+      "per_call": "2730/tool_use/200 2341/tool_use/200 8804/tool_use/200 4613/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-fix-sync.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:16:08.453Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1344,
+      "cache_read_input_tokens": 4448,
+      "cache_creation_input_tokens": 3869,
+      "cost_usd": 0.047147,
+      "status": "green",
+      "api_ms": 15067,
+      "harness_ms": 13672,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4207,
+          "p90": 7771,
+          "max": 7771
+        }
+      },
+      "per_call": "3089/tool_use/200 7771/tool_use/200 4207/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-note-list.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:16:37.778Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1273,
+      "cache_read_input_tokens": 7357,
+      "cache_creation_input_tokens": 926,
+      "cost_usd": 0.031593,
+      "status": "green",
+      "api_ms": 15384,
+      "harness_ms": 12283,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4372,
+          "p90": 7157,
+          "max": 7157
+        }
+      },
+      "per_call": "3855/tool_use/200 7157/tool_use/200 4372/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-note-list.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:17:14.387Z",
+      "task": "t-repair-todo",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1721,
+      "cache_read_input_tokens": 9055,
+      "cache_creation_input_tokens": 5045,
+      "cost_usd": 0.061496,
+      "status": "green",
+      "api_ms": 16909,
+      "harness_ms": 17777,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3089,
+          "p90": 5672,
+          "max": 5672
+        }
+      },
+      "per_call": "3089/tool_use/200 2504/tool_use/200 5672/tool_use/200 5644/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-repair-todo.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:17:54.570Z",
+      "task": "t-repair-todo",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1725,
+      "cache_read_input_tokens": 10447,
+      "cache_creation_input_tokens": 3622,
+      "cost_usd": 0.054739,
+      "status": "green",
+      "api_ms": 19095,
+      "harness_ms": 19081,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3366,
+          "p90": 6857,
+          "max": 6857
+        }
+      },
+      "per_call": "3284/tool_use/200 3366/tool_use/200 6857/tool_use/200 5588/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-repair-todo.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:18:41.376Z",
+      "task": "t-saved-notes",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2859,
+      "cache_read_input_tokens": 6188,
+      "cache_creation_input_tokens": 6334,
+      "cost_usd": 0.09012,
+      "status": "green",
+      "api_ms": 26769,
+      "harness_ms": 18387,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7259,
+          "p90": 16760,
+          "max": 16760
+        }
+      },
+      "per_call": "2750/tool_use/200 16760/tool_use/200 7259/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-saved-notes.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:19:32.014Z",
+      "task": "t-saved-notes",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 3083,
+      "cache_read_input_tokens": 10376,
+      "cache_creation_input_tokens": 2350,
+      "cost_usd": 0.075517,
+      "status": "green",
+      "api_ms": 28963,
+      "harness_ms": 19713,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7357,
+          "p90": 18694,
+          "max": 18694
+        }
+      },
+      "per_call": "2912/tool_use/200 18694/tool_use/200 7357/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-saved-notes.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:20:13.521Z",
+      "task": "t-stock-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1798,
+      "cache_read_input_tokens": 6259,
+      "cache_creation_input_tokens": 5324,
+      "cost_usd": 0.063864,
+      "status": "green",
+      "api_ms": 18792,
+      "harness_ms": 20772,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 6837,
+          "p90": 9642,
+          "max": 9642
+        }
+      },
+      "per_call": "2313/tool_use/200 9642/tool_use/200 6837/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-stock-list.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:21:02.325Z",
+      "task": "t-stock-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1780,
+      "cache_read_input_tokens": 10371,
+      "cache_creation_input_tokens": 1101,
+      "cost_usd": 0.043211,
+      "status": "green",
+      "api_ms": 17789,
+      "harness_ms": 29343,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7280,
+          "p90": 8226,
+          "max": 8226
+        }
+      },
+      "per_call": "2283/tool_use/200 8226/tool_use/200 7280/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-stock-list.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:22:24.089Z",
+      "task": "t-take-back",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2451,
+      "cache_read_input_tokens": 4701,
+      "cache_creation_input_tokens": 4821,
+      "cost_usd": 0.074097,
+      "status": "green",
+      "api_ms": 24403,
+      "harness_ms": 51321,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 6062,
+          "p90": 15139,
+          "max": 15139
+        }
+      },
+      "per_call": "3202/tool_use/200 15139/tool_use/200 6062/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-take-back.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:23:43.114Z",
+      "task": "t-take-back",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2188,
+      "cache_read_input_tokens": 7627,
+      "cache_creation_input_tokens": 1691,
+      "cost_usd": 0.053772,
+      "status": "green",
+      "api_ms": 23807,
+      "harness_ms": 49836,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 8389,
+          "p90": 12785,
+          "max": 12785
+        }
+      },
+      "per_call": "2633/tool_use/200 12785/tool_use/200 8389/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-take-back.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:24:34.370Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1039,
+      "cache_read_input_tokens": 4993,
+      "cache_creation_input_tokens": 4030,
+      "cost_usd": 0.041961,
+      "status": "green",
+      "api_ms": 12513,
+      "harness_ms": 33838,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4923,
+          "p90": 5208,
+          "max": 5208
+        }
+      },
+      "per_call": "2382/tool_use/200 5208/tool_use/200 4923/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-tally-board.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:25:27.843Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 942,
+      "cache_read_input_tokens": 8385,
+      "cache_creation_input_tokens": 643,
+      "cost_usd": 0.023764,
+      "status": "green",
+      "api_ms": 11640,
+      "harness_ms": 36822,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3569,
+          "p90": 5411,
+          "max": 5411
+        }
+      },
+      "per_call": "2660/tool_use/200 5411/tool_use/200 3569/end_turn/200",
+      "trace": "traces/runs/pilot-p20/t-tally-board.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:27:20.491Z",
+      "task": "t-reload-key",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2121,
+      "cache_read_input_tokens": 4915,
+      "cache_creation_input_tokens": 4830,
+      "cost_usd": 0.067585,
+      "status": "green",
+      "api_ms": 22306,
+      "harness_ms": 40017,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 6631,
+          "p90": 13094,
+          "max": 13094
+        }
+      },
+      "per_call": "2581/tool_use/200 13094/tool_use/200 6631/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-reload-key.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:28:22.579Z",
+      "task": "t-remove-while-loading",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1320,
+      "cache_read_input_tokens": 4006,
+      "cache_creation_input_tokens": 3387,
+      "cost_usd": 0.044168,
+      "status": "green",
+      "api_ms": 12130,
+      "harness_ms": 44631,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4219,
+          "p90": 6063,
+          "max": 6063
+        }
+      },
+      "per_call": "1848/tool_use/200 6063/tool_use/200 4219/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-remove-while-loading.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:29:08.997Z",
+      "task": "t-shout-box",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 975,
+      "cache_read_input_tokens": 3996,
+      "cache_creation_input_tokens": 3300,
+      "cost_usd": 0.036831,
+      "status": "green",
+      "api_ms": 12447,
+      "harness_ms": 28765,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4699,
+          "p90": 5362,
+          "max": 5362
+        }
+      },
+      "per_call": "2386/tool_use/200 5362/tool_use/200 4699/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-shout-box.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:29:57.777Z",
+      "task": "t-two-field-form",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1523,
+      "cache_read_input_tokens": 4228,
+      "cache_creation_input_tokens": 3909,
+      "cost_usd": 0.050883,
+      "status": "green",
+      "api_ms": 13389,
+      "harness_ms": 30401,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4071,
+          "p90": 7496,
+          "max": 7496
+        }
+      },
+      "per_call": "1822/tool_use/200 7496/tool_use/200 4071/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-two-field-form.react.c2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:31:00.475Z",
+      "task": "t-reload-key",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1949,
+      "cache_read_input_tokens": 8208,
+      "cache_creation_input_tokens": 1366,
+      "cost_usd": 0.047484,
+      "status": "green",
+      "api_ms": 19403,
+      "harness_ms": 38445,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 6242,
+          "p90": 10433,
+          "max": 10433
+        }
+      },
+      "per_call": "2727/tool_use/200 10433/tool_use/200 6242/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-reload-key.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:32:01.876Z",
+      "task": "t-remove-while-loading",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1299,
+      "cache_read_input_tokens": 6524,
+      "cache_creation_input_tokens": 841,
+      "cost_usd": 0.031522,
+      "status": "green",
+      "api_ms": 12235,
+      "harness_ms": 44149,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4543,
+          "p90": 5617,
+          "max": 5617
+        }
+      },
+      "per_call": "2075/tool_use/200 5617/tool_use/200 4543/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-remove-while-loading.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:32:49.495Z",
+      "task": "t-shout-box",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 966,
+      "cache_read_input_tokens": 6675,
+      "cache_creation_input_tokens": 617,
+      "cost_usd": 0.023772,
+      "status": "green",
+      "api_ms": 13754,
+      "harness_ms": 28844,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5611,
+          "p90": 5703,
+          "max": 5703
+        }
+      },
+      "per_call": "2440/tool_use/200 5611/tool_use/200 5703/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-shout-box.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:33:37.679Z",
+      "task": "t-two-field-form",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1567,
+      "cache_read_input_tokens": 10847,
+      "cache_creation_input_tokens": 1132,
+      "cost_usd": 0.039209,
+      "status": "green",
+      "api_ms": 14924,
+      "harness_ms": 28370,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1877,
+          "p90": 7355,
+          "max": 7355
+        }
+      },
+      "per_call": "1877/tool_use/200 7355/tool_use/200 1313/tool_use/200 4379/end_turn/200",
+      "trace": "traces/runs/pilot-p21/t-two-field-form.react.c2.s2.json"
+    },
+    {
+      "at": "2026-11-10T23:35:15.110Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1207,
+      "cache_read_input_tokens": 99931,
+      "cache_creation_input_tokens": 51575,
+      "cost_usd": 0.302033,
+      "status": "green",
+      "api_ms": 17745,
+      "harness_ms": 28279,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 6743,
+          "p90": 7353,
+          "max": 7353
+        }
+      },
+      "per_call": "3649/tool_use/200 7353/tool_use/200 6743/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:36:21.492Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1488,
+      "cache_read_input_tokens": 149832,
+      "cache_creation_input_tokens": 51510,
+      "cost_usd": 0.317316,
+      "status": "green",
+      "api_ms": 19131,
+      "harness_ms": 28179,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3394,
+          "p90": 7209,
+          "max": 7209
+        }
+      },
+      "per_call": "3394/tool_use/200 3311/tool_use/200 7209/tool_use/200 5216/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:37:28.045Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1122,
+      "cache_read_input_tokens": 98919,
+      "cache_creation_input_tokens": 51054,
+      "cost_usd": 0.297526,
+      "status": "green",
+      "api_ms": 11122,
+      "harness_ms": 36116,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4101,
+          "p90": 4940,
+          "max": 4940
+        }
+      },
+      "per_call": "2081/tool_use/200 4940/tool_use/200 4101/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:38:34.820Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1089,
+      "cache_read_input_tokens": 96967,
+      "cache_creation_input_tokens": 50086,
+      "cost_usd": 0.291635,
+      "status": "green",
+      "api_ms": 10912,
+      "harness_ms": 36103,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3546,
+          "p90": 5205,
+          "max": 5205
+        }
+      },
+      "per_call": "2161/tool_use/200 5205/tool_use/200 3546/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s1.json"
+    },
+    {
+      "at": "2026-11-10T23:39:38.614Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1225,
+      "cache_read_input_tokens": 149211,
+      "cache_creation_input_tokens": 2309,
+      "cost_usd": 0.065919,
+      "status": "green",
+      "api_ms": 15800,
+      "harness_ms": 28185,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3915,
+          "p90": 8501,
+          "max": 8501
+        }
+      },
+      "per_call": "3384/tool_use/200 8501/tool_use/200 3915/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s2.json"
+    },
+    {
+      "at": "2026-11-11T00:55:11.636Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1481,
+      "cache_read_input_tokens": 149804,
+      "cache_creation_input_tokens": 51503,
+      "cost_usd": 0.317136,
+      "status": "green",
+      "api_ms": 2684143,
+      "harness_ms": 20726,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 1,
+        "failed_calls": 0,
+        "non_2xx": {
+          "timeout": 1
+        },
+        "call_ms": {
+          "p50": 7155,
+          "p90": 2666472,
+          "max": 2666472
+        }
+      },
+      "per_call": "2666472/tool_use/timeout+200 2897/tool_use/200 7155/tool_use/200 7619/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s2.json"
+    },
+    {
+      "at": "2026-11-11T00:55:48.855Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1129,
+      "cache_read_input_tokens": 98919,
+      "cache_creation_input_tokens": 51050,
+      "cost_usd": 0.297646,
+      "status": "green",
+      "api_ms": 10948,
+      "harness_ms": 18354,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4236,
+          "p90": 4825,
+          "max": 4825
+        }
+      },
+      "per_call": "1886/tool_use/200 4825/tool_use/200 4236/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s2.json"
+    },
+    {
+      "at": "2026-11-11T00:56:28.042Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1168,
+      "cache_read_input_tokens": 96967,
+      "cache_creation_input_tokens": 50088,
+      "cost_usd": 0.293225,
+      "status": "green",
+      "api_ms": 12394,
+      "harness_ms": 19815,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4953,
+          "p90": 5391,
+          "max": 5391
+        }
+      },
+      "per_call": "2050/tool_use/200 5391/tool_use/200 4953/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s2.json"
+    },
+    {
+      "at": "2026-11-11T00:57:23.681Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1370,
+      "cache_read_input_tokens": 99931,
+      "cache_creation_input_tokens": 51626,
+      "cost_usd": 0.305548,
+      "status": "green",
+      "api_ms": 16500,
+      "harness_ms": 27201,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4984,
+          "p90": 7867,
+          "max": 7867
+        }
+      },
+      "per_call": "3649/tool_use/200 7867/tool_use/200 4984/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s3.json"
+    },
+    {
+      "at": "2026-11-11T00:58:31.039Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1452,
+      "cache_read_input_tokens": 148206,
+      "cache_creation_input_tokens": 2393,
+      "cost_usd": 0.070678,
+      "status": "green",
+      "api_ms": 18207,
+      "harness_ms": 28757,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 6203,
+          "p90": 8495,
+          "max": 8495
+        }
+      },
+      "per_call": "3509/tool_use/200 8495/tool_use/200 6203/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s3.json"
+    },
+    {
+      "at": "2026-11-11T00:59:32.141Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1026,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 674,
+      "cost_usd": 0.053777,
+      "status": "green",
+      "api_ms": 10667,
+      "harness_ms": 37512,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3574,
+          "p90": 4943,
+          "max": 4943
+        }
+      },
+      "per_call": "2150/tool_use/200 4943/tool_use/200 3574/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s3.json"
+    },
+    {
+      "at": "2026-11-11T01:00:36.292Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1092,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2512,
+      "cost_usd": 0.063343,
+      "status": "green",
+      "api_ms": 10923,
+      "harness_ms": 33266,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3551,
+          "p90": 5154,
+          "max": 5154
+        }
+      },
+      "per_call": "2218/tool_use/200 5154/tool_use/200 3551/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s3.json"
+    },
+    {
+      "at": "2026-11-11T01:01:37.000Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1253,
+      "cache_read_input_tokens": 149212,
+      "cache_creation_input_tokens": 2280,
+      "cost_usd": 0.066334,
+      "status": "green",
+      "api_ms": 15969,
+      "harness_ms": 28262,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4872,
+          "p90": 7293,
+          "max": 7293
+        }
+      },
+      "per_call": "3804/tool_use/200 7293/tool_use/200 4872/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s4.json"
+    },
+    {
+      "at": "2026-11-11T01:02:46.567Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1251,
+      "cache_read_input_tokens": 148195,
+      "cache_creation_input_tokens": 2256,
+      "cost_usd": 0.065971,
+      "status": "green",
+      "api_ms": 21442,
+      "harness_ms": 27985,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7179,
+          "p90": 8668,
+          "max": 8668
+        }
+      },
+      "per_call": "7179/tool_use/200 8668/tool_use/200 5595/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s4.json"
+    },
+    {
+      "at": "2026-11-11T01:03:48.290Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1099,
+      "cache_read_input_tokens": 198042,
+      "cache_creation_input_tokens": 2598,
+      "cost_usd": 0.074618,
+      "status": "green",
+      "api_ms": 11401,
+      "harness_ms": 35805,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2008,
+          "p90": 4031,
+          "max": 4031
+        }
+      },
+      "per_call": "2008/tool_use/200 1541/tool_use/200 4031/tool_use/200 3821/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s4.json"
+    },
+    {
+      "at": "2026-11-11T01:04:54.120Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1043,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2465,
+      "cost_usd": 0.062128,
+      "status": "green",
+      "api_ms": 10184,
+      "harness_ms": 36143,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3304,
+          "p90": 4752,
+          "max": 4752
+        }
+      },
+      "per_call": "2128/tool_use/200 4752/tool_use/200 3304/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s4.json"
+    },
+    {
+      "at": "2026-11-11T01:06:02.238Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1393,
+      "cache_read_input_tokens": 200189,
+      "cache_creation_input_tokens": 2597,
+      "cost_usd": 0.080923,
+      "status": "green",
+      "api_ms": 20343,
+      "harness_ms": 28244,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3675,
+          "p90": 7675,
+          "max": 7675
+        }
+      },
+      "per_call": "3664/tool_use/200 3675/tool_use/200 7675/tool_use/200 5329/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s5.json"
+    },
+    {
+      "at": "2026-11-11T01:07:04.651Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1306,
+      "cache_read_input_tokens": 149555,
+      "cache_creation_input_tokens": 903,
+      "cost_usd": 0.060578,
+      "status": "green",
+      "api_ms": 15865,
+      "harness_ms": 27210,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5277,
+          "p90": 7282,
+          "max": 7282
+        }
+      },
+      "per_call": "3306/tool_use/200 7282/tool_use/200 5277/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s5.json"
+    },
+    {
+      "at": "2026-11-11T01:51:52.530Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1053,
+      "cache_read_input_tokens": 96967,
+      "cache_creation_input_tokens": 50073,
+      "cost_usd": 0.29085,
+      "status": "green",
+      "api_ms": 10651,
+      "harness_ms": 16711,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3284,
+          "p90": 5007,
+          "max": 5007
+        }
+      },
+      "per_call": "2360/tool_use/200 5007/tool_use/200 3284/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s5.json"
+    },
+    {
+      "at": "2026-11-11T01:52:26.946Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1341,
+      "cache_read_input_tokens": 99931,
+      "cache_creation_input_tokens": 51636,
+      "cost_usd": 0.305018,
+      "status": "green",
+      "api_ms": 16153,
+      "harness_ms": 11128,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4756,
+          "p90": 7982,
+          "max": 7982
+        }
+      },
+      "per_call": "3415/tool_use/200 7982/tool_use/200 4756/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s6.json"
+    },
+    {
+      "at": "2026-11-11T01:53:11.421Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1363,
+      "cache_read_input_tokens": 99250,
+      "cache_creation_input_tokens": 51275,
+      "cost_usd": 0.303517,
+      "status": "green",
+      "api_ms": 17000,
+      "harness_ms": 20276,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5215,
+          "p90": 8450,
+          "max": 8450
+        }
+      },
+      "per_call": "3335/tool_use/200 8450/tool_use/200 5215/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s6.json"
+    },
+    {
+      "at": "2026-11-11T01:54:11.827Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1056,
+      "cache_read_input_tokens": 98919,
+      "cache_creation_input_tokens": 51033,
+      "cost_usd": 0.296101,
+      "status": "green",
+      "api_ms": 10615,
+      "harness_ms": 32449,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3599,
+          "p90": 4907,
+          "max": 4907
+        }
+      },
+      "per_call": "2109/tool_use/200 4907/tool_use/200 3599/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s6.json"
+    },
+    {
+      "at": "2026-11-11T01:55:14.654Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1110,
+      "cache_read_input_tokens": 146346,
+      "cache_creation_input_tokens": 691,
+      "cost_usd": 0.054956,
+      "status": "green",
+      "api_ms": 12481,
+      "harness_ms": 37641,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4600,
+          "p90": 5357,
+          "max": 5357
+        }
+      },
+      "per_call": "2524/tool_use/200 5357/tool_use/200 4600/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s6.json"
+    },
+    {
+      "at": "2026-11-11T01:56:18.829Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1305,
+      "cache_read_input_tokens": 150584,
+      "cache_creation_input_tokens": 995,
+      "cost_usd": 0.061224,
+      "status": "green",
+      "api_ms": 16114,
+      "harness_ms": 27925,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4529,
+          "p90": 7667,
+          "max": 7667
+        }
+      },
+      "per_call": "3918/tool_use/200 7667/tool_use/200 4529/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s7.json"
+    },
+    {
+      "at": "2026-11-11T01:57:09.422Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1254,
+      "cache_read_input_tokens": 200067,
+      "cache_creation_input_tokens": 996,
+      "cost_usd": 0.070113,
+      "status": "green",
+      "api_ms": 17232,
+      "harness_ms": 23604,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3261,
+          "p90": 6548,
+          "max": 6548
+        }
+      },
+      "per_call": "3261/tool_use/200 2453/tool_use/200 6548/tool_use/200 4970/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s7.json"
+    },
+    {
+      "at": "2026-11-11T01:58:10.952Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1088,
+      "cache_read_input_tokens": 147483,
+      "cache_creation_input_tokens": 2509,
+      "cost_usd": 0.063834,
+      "status": "green",
+      "api_ms": 10806,
+      "harness_ms": 32007,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3629,
+          "p90": 5127,
+          "max": 5127
+        }
+      },
+      "per_call": "2049/tool_use/200 5127/tool_use/200 3629/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s7.json"
+    },
+    {
+      "at": "2026-11-11T01:59:10.232Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1107,
+      "cache_read_input_tokens": 146346,
+      "cache_creation_input_tokens": 740,
+      "cost_usd": 0.055141,
+      "status": "green",
+      "api_ms": 11649,
+      "harness_ms": 35476,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3713,
+          "p90": 5695,
+          "max": 5695
+        }
+      },
+      "per_call": "2241/tool_use/200 5695/tool_use/200 3713/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s7.json"
+    },
+    {
+      "at": "2026-11-11T02:00:14.202Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1352,
+      "cache_read_input_tokens": 149211,
+      "cache_creation_input_tokens": 2343,
+      "cost_usd": 0.068629,
+      "status": "green",
+      "api_ms": 16223,
+      "harness_ms": 28196,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4684,
+          "p90": 7869,
+          "max": 7869
+        }
+      },
+      "per_call": "3670/tool_use/200 7869/tool_use/200 4684/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s8.json"
+    },
+    {
+      "at": "2026-11-11T02:01:18.831Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1399,
+      "cache_read_input_tokens": 149555,
+      "cache_creation_input_tokens": 1087,
+      "cost_usd": 0.063358,
+      "status": "green",
+      "api_ms": 17003,
+      "harness_ms": 28117,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4730,
+          "p90": 8754,
+          "max": 8754
+        }
+      },
+      "per_call": "3519/tool_use/200 8754/tool_use/200 4730/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s8.json"
+    },
+    {
+      "at": "2026-11-11T13:12:11.401Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1097,
+      "cache_read_input_tokens": 96967,
+      "cache_creation_input_tokens": 50120,
+      "cost_usd": 0.291965,
+      "status": "green",
+      "api_ms": 11196,
+      "harness_ms": 16185,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3268,
+          "p90": 5464,
+          "max": 5464
+        }
+      },
+      "per_call": "2464/tool_use/200 5464/tool_use/200 3268/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s8.json"
+    },
+    {
+      "at": "2026-11-11T13:12:45.397Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1428,
+      "cache_read_input_tokens": 99931,
+      "cache_creation_input_tokens": 51676,
+      "cost_usd": 0.306958,
+      "status": "green",
+      "api_ms": 16881,
+      "harness_ms": 9982,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4976,
+          "p90": 8319,
+          "max": 8319
+        }
+      },
+      "per_call": "3586/tool_use/200 8319/tool_use/200 4976/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s9.json"
+    },
+    {
+      "at": "2026-11-11T13:13:18.325Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1503,
+      "cache_read_input_tokens": 149970,
+      "cache_creation_input_tokens": 51555,
+      "cost_usd": 0.317869,
+      "status": "green",
+      "api_ms": 15225,
+      "harness_ms": 11949,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2241,
+          "p90": 6396,
+          "max": 6396
+        }
+      },
+      "per_call": "2241/tool_use/200 2103/tool_use/200 6396/tool_use/200 4485/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s9.json"
+    },
+    {
+      "at": "2026-11-11T13:14:01.296Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1068,
+      "cache_read_input_tokens": 98919,
+      "cache_creation_input_tokens": 51034,
+      "cost_usd": 0.296346,
+      "status": "green",
+      "api_ms": 11392,
+      "harness_ms": 18508,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3935,
+          "p90": 4925,
+          "max": 4925
+        }
+      },
+      "per_call": "2532/tool_use/200 4925/tool_use/200 3935/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s9.json"
+    },
+    {
+      "at": "2026-11-11T13:14:45.562Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1107,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2538,
+      "cost_usd": 0.063773,
+      "status": "green",
+      "api_ms": 11440,
+      "harness_ms": 18952,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3419,
+          "p90": 5647,
+          "max": 5647
+        }
+      },
+      "per_call": "2374/tool_use/200 5647/tool_use/200 3419/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s9.json"
+    },
+    {
+      "at": "2026-11-11T13:15:29.658Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1257,
+      "cache_read_input_tokens": 150584,
+      "cache_creation_input_tokens": 976,
+      "cost_usd": 0.060169,
+      "status": "green",
+      "api_ms": 16007,
+      "harness_ms": 14797,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3916,
+          "p90": 8176,
+          "max": 8176
+        }
+      },
+      "per_call": "3916/tool_use/200 8176/tool_use/200 3915/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s10.json"
+    },
+    {
+      "at": "2026-11-11T13:16:11.781Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1481,
+      "cache_read_input_tokens": 200319,
+      "cache_creation_input_tokens": 1190,
+      "cost_usd": 0.075674,
+      "status": "green",
+      "api_ms": 14364,
+      "harness_ms": 13969,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2231,
+          "p90": 6639,
+          "max": 6639
+        }
+      },
+      "per_call": "2231/tool_use/200 1740/tool_use/200 6639/tool_use/200 3753/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s10.json"
+    },
+    {
+      "at": "2026-11-11T13:16:55.844Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1051,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 684,
+      "cost_usd": 0.054327,
+      "status": "green",
+      "api_ms": 11956,
+      "harness_ms": 18823,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3970,
+          "p90": 5525,
+          "max": 5525
+        }
+      },
+      "per_call": "2461/tool_use/200 5525/tool_use/200 3970/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s10.json"
+    },
+    {
+      "at": "2026-11-11T13:17:38.187Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1132,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2450,
+      "cost_usd": 0.063833,
+      "status": "green",
+      "api_ms": 11552,
+      "harness_ms": 17746,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4202,
+          "p90": 4929,
+          "max": 4929
+        }
+      },
+      "per_call": "2421/tool_use/200 4929/tool_use/200 4202/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s10.json"
+    },
+    {
+      "at": "2026-11-11T13:18:25.518Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1448,
+      "cache_read_input_tokens": 149211,
+      "cache_creation_input_tokens": 2466,
+      "cost_usd": 0.071164,
+      "status": "green",
+      "api_ms": 18998,
+      "harness_ms": 14251,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4836,
+          "p90": 9741,
+          "max": 9741
+        }
+      },
+      "per_call": "4836/tool_use/200 9741/tool_use/200 4421/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s11.json"
+    },
+    {
+      "at": "2026-11-11T13:19:06.526Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1452,
+      "cache_read_input_tokens": 198800,
+      "cache_creation_input_tokens": 2660,
+      "cost_usd": 0.08214,
+      "status": "green",
+      "api_ms": 14131,
+      "harness_ms": 13069,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2020,
+          "p90": 7190,
+          "max": 7190
+        }
+      },
+      "per_call": "2020/tool_use/200 1701/tool_use/200 7190/tool_use/200 3220/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s11.json"
+    },
+    {
+      "at": "2026-11-11T13:19:49.628Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1027,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 689,
+      "cost_usd": 0.053872,
+      "status": "green",
+      "api_ms": 10625,
+      "harness_ms": 18637,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3091,
+          "p90": 5177,
+          "max": 5177
+        }
+      },
+      "per_call": "2357/tool_use/200 5177/tool_use/200 3091/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s11.json"
+    },
+    {
+      "at": "2026-11-11T13:20:31.862Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1083,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2467,
+      "cost_usd": 0.062938,
+      "status": "green",
+      "api_ms": 11248,
+      "harness_ms": 19071,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4000,
+          "p90": 5010,
+          "max": 5010
+        }
+      },
+      "per_call": "2238/tool_use/200 5010/tool_use/200 4000/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s11.json"
+    },
+    {
+      "at": "2026-11-11T13:21:19.702Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1338,
+      "cache_read_input_tokens": 149211,
+      "cache_creation_input_tokens": 2392,
+      "cost_usd": 0.068594,
+      "status": "green",
+      "api_ms": 19640,
+      "harness_ms": 14781,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5292,
+          "p90": 9280,
+          "max": 9280
+        }
+      },
+      "per_call": "5067/tool_use/200 9280/tool_use/200 5292/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s12.json"
+    },
+    {
+      "at": "2026-11-11T13:22:00.635Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1322,
+      "cache_read_input_tokens": 149555,
+      "cache_creation_input_tokens": 985,
+      "cost_usd": 0.061308,
+      "status": "green",
+      "api_ms": 12954,
+      "harness_ms": 14894,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3620,
+          "p90": 7297,
+          "max": 7297
+        }
+      },
+      "per_call": "2037/tool_use/200 7297/tool_use/200 3620/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s12.json"
+    },
+    {
+      "at": "2026-11-11T13:22:42.604Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1033,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 664,
+      "cost_usd": 0.053867,
+      "status": "green",
+      "api_ms": 10950,
+      "harness_ms": 17722,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3681,
+          "p90": 4900,
+          "max": 4900
+        }
+      },
+      "per_call": "2369/tool_use/200 4900/tool_use/200 3681/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s12.json"
+    },
+    {
+      "at": "2026-11-11T13:23:25.060Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1113,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2482,
+      "cost_usd": 0.063613,
+      "status": "green",
+      "api_ms": 12225,
+      "harness_ms": 17529,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4357,
+          "p90": 5189,
+          "max": 5189
+        }
+      },
+      "per_call": "2679/tool_use/200 5189/tool_use/200 4357/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s12.json"
+    },
+    {
+      "at": "2026-11-11T13:24:07.679Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1401,
+      "cache_read_input_tokens": 149209,
+      "cache_creation_input_tokens": 2362,
+      "cost_usd": 0.069704,
+      "status": "green",
+      "api_ms": 16770,
+      "harness_ms": 12330,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5439,
+          "p90": 7768,
+          "max": 7768
+        }
+      },
+      "per_call": "3563/tool_use/200 7768/tool_use/200 5439/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s13.json"
+    },
+    {
+      "at": "2026-11-11T13:24:46.288Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1463,
+      "cache_read_input_tokens": 148280,
+      "cache_creation_input_tokens": 2533,
+      "cost_usd": 0.071613,
+      "status": "green",
+      "api_ms": 13577,
+      "harness_ms": 14030,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3728,
+          "p90": 7611,
+          "max": 7611
+        }
+      },
+      "per_call": "2238/tool_use/200 7611/tool_use/200 3728/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s13.json"
+    },
+    {
+      "at": "2026-11-11T13:25:24.868Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1100,
+      "cache_read_input_tokens": 147483,
+      "cache_creation_input_tokens": 2482,
+      "cost_usd": 0.063939,
+      "status": "green",
+      "api_ms": 11319,
+      "harness_ms": 17359,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3915,
+          "p90": 5224,
+          "max": 5224
+        }
+      },
+      "per_call": "2180/tool_use/200 5224/tool_use/200 3915/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s13.json"
+    },
+    {
+      "at": "2026-11-11T13:26:05.686Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1120,
+      "cache_read_input_tokens": 146346,
+      "cache_creation_input_tokens": 699,
+      "cost_usd": 0.055196,
+      "status": "green",
+      "api_ms": 12608,
+      "harness_ms": 17949,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4761,
+          "p90": 5178,
+          "max": 5178
+        }
+      },
+      "per_call": "2669/tool_use/200 5178/tool_use/200 4761/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s13.json"
+    },
+    {
+      "at": "2026-11-11T13:26:46.509Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1310,
+      "cache_read_input_tokens": 149211,
+      "cache_creation_input_tokens": 2381,
+      "cost_usd": 0.067979,
+      "status": "green",
+      "api_ms": 16282,
+      "harness_ms": 12485,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4092,
+          "p90": 8230,
+          "max": 8230
+        }
+      },
+      "per_call": "4092/tool_use/200 8230/tool_use/200 3960/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s14.json"
+    },
+    {
+      "at": "2026-11-11T13:27:24.812Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1496,
+      "cache_read_input_tokens": 198621,
+      "cache_creation_input_tokens": 2466,
+      "cost_usd": 0.082014,
+      "status": "green",
+      "api_ms": 14817,
+      "harness_ms": 13972,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1953,
+          "p90": 6973,
+          "max": 6973
+        }
+      },
+      "per_call": "1953/tool_use/200 1635/tool_use/200 6973/tool_use/200 4256/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s14.json"
+    },
+    {
+      "at": "2026-11-11T13:27:59.379Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1010,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 685,
+      "cost_usd": 0.053512,
+      "status": "green",
+      "api_ms": 10606,
+      "harness_ms": 16442,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3362,
+          "p90": 4967,
+          "max": 4967
+        }
+      },
+      "per_call": "2277/tool_use/200 4967/tool_use/200 3362/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s14.json"
+    },
+    {
+      "at": "2026-11-11T13:28:37.918Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1042,
+      "cache_read_input_tokens": 146346,
+      "cache_creation_input_tokens": 680,
+      "cost_usd": 0.053541,
+      "status": "green",
+      "api_ms": 10629,
+      "harness_ms": 17320,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3681,
+          "p90": 4645,
+          "max": 4645
+        }
+      },
+      "per_call": "2303/tool_use/200 4645/tool_use/200 3681/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s14.json"
+    },
+    {
+      "at": "2026-11-11T13:29:17.733Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1334,
+      "cache_read_input_tokens": 150588,
+      "cache_creation_input_tokens": 1007,
+      "cost_usd": 0.061865,
+      "status": "green",
+      "api_ms": 17579,
+      "harness_ms": 12496,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4913,
+          "p90": 8103,
+          "max": 8103
+        }
+      },
+      "per_call": "4563/tool_use/200 8103/tool_use/200 4913/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s15.json"
+    },
+    {
+      "at": "2026-11-11T13:29:55.927Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1524,
+      "cache_read_input_tokens": 198985,
+      "cache_creation_input_tokens": 2687,
+      "cost_usd": 0.083752,
+      "status": "green",
+      "api_ms": 15385,
+      "harness_ms": 12300,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2537,
+          "p90": 6319,
+          "max": 6319
+        }
+      },
+      "per_call": "2537/tool_use/200 2512/tool_use/200 6319/tool_use/200 4017/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s15.json"
+    },
+    {
+      "at": "2026-11-11T13:30:32.851Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1082,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 683,
+      "cost_usd": 0.054942,
+      "status": "green",
+      "api_ms": 10958,
+      "harness_ms": 16547,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3524,
+          "p90": 5034,
+          "max": 5034
+        }
+      },
+      "per_call": "2400/tool_use/200 5034/tool_use/200 3524/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s15.json"
+    },
+    {
+      "at": "2026-11-11T13:31:09.776Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1085,
+      "cache_read_input_tokens": 146346,
+      "cache_creation_input_tokens": 682,
+      "cost_usd": 0.054411,
+      "status": "green",
+      "api_ms": 11457,
+      "harness_ms": 15766,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4115,
+          "p90": 4955,
+          "max": 4955
+        }
+      },
+      "per_call": "2387/tool_use/200 4955/tool_use/200 4115/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s15.json"
+    },
+    {
+      "at": "2026-11-11T13:31:47.334Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1347,
+      "cache_read_input_tokens": 149209,
+      "cache_creation_input_tokens": 2362,
+      "cost_usd": 0.068624,
+      "status": "green",
+      "api_ms": 16897,
+      "harness_ms": 12281,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4775,
+          "p90": 7931,
+          "max": 7931
+        }
+      },
+      "per_call": "4191/tool_use/200 7931/tool_use/200 4775/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s16.json"
+    },
+    {
+      "at": "2026-11-11T13:32:21.636Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1523,
+      "cache_read_input_tokens": 200315,
+      "cache_creation_input_tokens": 1202,
+      "cost_usd": 0.076573,
+      "status": "green",
+      "api_ms": 14185,
+      "harness_ms": 12354,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2317,
+          "p90": 6790,
+          "max": 6790
+        }
+      },
+      "per_call": "2317/tool_use/200 1461/tool_use/200 6790/tool_use/200 3617/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s16.json"
+    },
+    {
+      "at": "2026-11-11T13:32:54.995Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1092,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 665,
+      "cost_usd": 0.055052,
+      "status": "green",
+      "api_ms": 11160,
+      "harness_ms": 14782,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4192,
+          "p90": 4791,
+          "max": 4791
+        }
+      },
+      "per_call": "2177/tool_use/200 4791/tool_use/200 4192/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s16.json"
+    },
+    {
+      "at": "2026-11-11T13:33:29.874Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1072,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2497,
+      "cost_usd": 0.062868,
+      "status": "green",
+      "api_ms": 11244,
+      "harness_ms": 16059,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3565,
+          "p90": 5194,
+          "max": 5194
+        }
+      },
+      "per_call": "2485/tool_use/200 5194/tool_use/200 3565/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s16.json"
+    },
+    {
+      "at": "2026-11-11T13:34:13.470Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1385,
+      "cache_read_input_tokens": 149206,
+      "cache_creation_input_tokens": 2371,
+      "cost_usd": 0.069428,
+      "status": "green",
+      "api_ms": 22400,
+      "harness_ms": 13397,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7282,
+          "p90": 8214,
+          "max": 8214
+        }
+      },
+      "per_call": "6903/tool_use/200 8214/tool_use/200 7282/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s17.json"
+    },
+    {
+      "at": "2026-11-11T13:34:45.692Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1242,
+      "cache_read_input_tokens": 149723,
+      "cache_creation_input_tokens": 883,
+      "cost_usd": 0.059232,
+      "status": "green",
+      "api_ms": 12143,
+      "harness_ms": 12701,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3745,
+          "p90": 6011,
+          "max": 6011
+        }
+      },
+      "per_call": "2387/tool_use/200 6011/tool_use/200 3745/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s17.json"
+    },
+    {
+      "at": "2026-11-11T13:35:23.309Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1150,
+      "cache_read_input_tokens": 199862,
+      "cache_creation_input_tokens": 839,
+      "cost_usd": 0.067207,
+      "status": "green",
+      "api_ms": 12243,
+      "harness_ms": 17575,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2279,
+          "p90": 4151,
+          "max": 4151
+        }
+      },
+      "per_call": "2279/tool_use/200 1793/tool_use/200 4151/tool_use/200 4020/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s17.json"
+    },
+    {
+      "at": "2026-11-11T13:36:01.718Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1199,
+      "cache_read_input_tokens": 146346,
+      "cache_creation_input_tokens": 686,
+      "cost_usd": 0.056711,
+      "status": "green",
+      "api_ms": 12031,
+      "harness_ms": 18165,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4791,
+          "p90": 4981,
+          "max": 4981
+        }
+      },
+      "per_call": "2259/tool_use/200 4981/tool_use/200 4791/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s17.json"
+    },
+    {
+      "at": "2026-11-11T13:36:39.712Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1472,
+      "cache_read_input_tokens": 149209,
+      "cache_creation_input_tokens": 2467,
+      "cost_usd": 0.071649,
+      "status": "green",
+      "api_ms": 17778,
+      "harness_ms": 12602,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4911,
+          "p90": 8924,
+          "max": 8924
+        }
+      },
+      "per_call": "3943/tool_use/200 8924/tool_use/200 4911/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s18.json"
+    },
+    {
+      "at": "2026-11-11T13:37:13.660Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1390,
+      "cache_read_input_tokens": 149723,
+      "cache_creation_input_tokens": 1025,
+      "cost_usd": 0.062902,
+      "status": "green",
+      "api_ms": 14226,
+      "harness_ms": 12220,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3866,
+          "p90": 8178,
+          "max": 8178
+        }
+      },
+      "per_call": "2182/tool_use/200 8178/tool_use/200 3866/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s18.json"
+    },
+    {
+      "at": "2026-11-11T13:37:48.870Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1086,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 690,
+      "cost_usd": 0.055057,
+      "status": "green",
+      "api_ms": 11169,
+      "harness_ms": 16529,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4125,
+          "p90": 4893,
+          "max": 4893
+        }
+      },
+      "per_call": "2151/tool_use/200 4893/tool_use/200 4125/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s18.json"
+    },
+    {
+      "at": "2026-11-11T13:38:27.252Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1155,
+      "cache_read_input_tokens": 146346,
+      "cache_creation_input_tokens": 691,
+      "cost_usd": 0.055856,
+      "status": "green",
+      "api_ms": 12456,
+      "harness_ms": 17744,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4887,
+          "p90": 5115,
+          "max": 5115
+        }
+      },
+      "per_call": "2454/tool_use/200 5115/tool_use/200 4887/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s18.json"
+    },
+    {
+      "at": "2026-11-11T13:39:05.613Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1396,
+      "cache_read_input_tokens": 149210,
+      "cache_creation_input_tokens": 2381,
+      "cost_usd": 0.069699,
+      "status": "green",
+      "api_ms": 17621,
+      "harness_ms": 13201,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5405,
+          "p90": 8292,
+          "max": 8292
+        }
+      },
+      "per_call": "3924/tool_use/200 8292/tool_use/200 5405/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s19.json"
+    },
+    {
+      "at": "2026-11-11T13:39:41.012Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1519,
+      "cache_read_input_tokens": 198943,
+      "cache_creation_input_tokens": 2661,
+      "cost_usd": 0.083514,
+      "status": "green",
+      "api_ms": 14441,
+      "harness_ms": 13114,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2294,
+          "p90": 6278,
+          "max": 6278
+        }
+      },
+      "per_call": "2194/tool_use/200 2294/tool_use/200 6278/tool_use/200 3675/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s19.json"
+    },
+    {
+      "at": "2026-11-11T13:40:15.572Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1031,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 705,
+      "cost_usd": 0.054032,
+      "status": "green",
+      "api_ms": 10662,
+      "harness_ms": 16426,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3575,
+          "p90": 5053,
+          "max": 5053
+        }
+      },
+      "per_call": "2034/tool_use/200 5053/tool_use/200 3575/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s19.json"
+    },
+    {
+      "at": "2026-11-11T13:40:50.878Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1064,
+      "cache_read_input_tokens": 195834,
+      "cache_creation_input_tokens": 729,
+      "cost_usd": 0.064132,
+      "status": "green",
+      "api_ms": 11837,
+      "harness_ms": 15452,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2346,
+          "p90": 4646,
+          "max": 4646
+        }
+      },
+      "per_call": "2346/tool_use/200 1606/tool_use/200 4646/tool_use/200 3239/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s19.json"
+    },
+    {
+      "at": "2026-11-11T13:41:28.335Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1284,
+      "cache_read_input_tokens": 149211,
+      "cache_creation_input_tokens": 2319,
+      "cost_usd": 0.067149,
+      "status": "green",
+      "api_ms": 16479,
+      "harness_ms": 13041,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4410,
+          "p90": 7773,
+          "max": 7773
+        }
+      },
+      "per_call": "4296/tool_use/200 7773/tool_use/200 4410/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v1.s20.json"
+    },
+    {
+      "at": "2026-11-11T13:42:02.716Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1343,
+      "cache_read_input_tokens": 148195,
+      "cache_creation_input_tokens": 2415,
+      "cost_usd": 0.068606,
+      "status": "green",
+      "api_ms": 12916,
+      "harness_ms": 13936,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3312,
+          "p90": 7702,
+          "max": 7702
+        }
+      },
+      "per_call": "1901/tool_use/200 7702/tool_use/200 3312/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c1.v2.s20.json"
+    },
+    {
+      "at": "2026-11-11T13:42:40.020Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1195,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 728,
+      "cost_usd": 0.057427,
+      "status": "green",
+      "api_ms": 12813,
+      "harness_ms": 16922,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4519,
+          "p90": 5715,
+          "max": 5715
+        }
+      },
+      "per_call": "2579/tool_use/200 5715/tool_use/200 4519/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s20.json"
+    },
+    {
+      "at": "2026-11-11T13:43:15.562Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1098,
+      "cache_read_input_tokens": 144555,
+      "cache_creation_input_tokens": 2495,
+      "cost_usd": 0.063378,
+      "status": "green",
+      "api_ms": 10822,
+      "harness_ms": 16479,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3594,
+          "p90": 5037,
+          "max": 5037
+        }
+      },
+      "per_call": "2191/tool_use/200 5037/tool_use/200 3594/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v2.s20.json"
+    },
+    {
+      "at": "2026-11-11T13:43:44.926Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1330,
+      "cache_read_input_tokens": 4060,
+      "cache_creation_input_tokens": 3723,
+      "cost_usd": 0.046059,
+      "status": "green",
+      "api_ms": 14917,
+      "harness_ms": 12221,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3999,
+          "p90": 7874,
+          "max": 7874
+        }
+      },
+      "per_call": "3044/tool_use/200 7874/tool_use/200 3999/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v1.s1.json"
+    },
+    {
+      "at": "2026-11-11T13:44:13.022Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1201,
+      "cache_read_input_tokens": 4076,
+      "cache_creation_input_tokens": 3584,
+      "cost_usd": 0.042787,
+      "status": "green",
+      "api_ms": 13335,
+      "harness_ms": 12983,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4508,
+          "p90": 6439,
+          "max": 6439
+        }
+      },
+      "per_call": "2388/tool_use/200 6439/tool_use/200 4508/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v2.s1.json"
+    },
+    {
+      "at": "2026-11-11T13:44:44.249Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 999,
+      "cache_read_input_tokens": 4605,
+      "cache_creation_input_tokens": 3856,
+      "cost_usd": 0.040213,
+      "status": "green",
+      "api_ms": 13185,
+      "harness_ms": 16487,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4496,
+          "p90": 6042,
+          "max": 6042
+        }
+      },
+      "per_call": "2647/tool_use/200 6042/tool_use/200 4496/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v1.s1.json"
+    },
+    {
+      "at": "2026-11-11T13:45:30.209Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1013,
+      "cache_read_input_tokens": 4579,
+      "cache_creation_input_tokens": 3808,
+      "cost_usd": 0.040248,
+      "status": "green",
+      "api_ms": 27754,
+      "harness_ms": 16496,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7464,
+          "p90": 14681,
+          "max": 14681
+        }
+      },
+      "per_call": "5609/tool_use/200 7464/tool_use/200 14681/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v2.s1.json"
+    },
+    {
+      "at": "2026-11-11T13:45:59.928Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1306,
+      "cache_read_input_tokens": 5395,
+      "cache_creation_input_tokens": 2309,
+      "cost_usd": 0.038776,
+      "status": "green",
+      "api_ms": 14566,
+      "harness_ms": 13404,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4408,
+          "p90": 7346,
+          "max": 7346
+        }
+      },
+      "per_call": "2812/tool_use/200 7346/tool_use/200 4408/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v1.s2.json"
+    },
+    {
+      "at": "2026-11-11T13:46:30.057Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1332,
+      "cache_read_input_tokens": 5419,
+      "cache_creation_input_tokens": 2285,
+      "cost_usd": 0.039181,
+      "status": "green",
+      "api_ms": 15923,
+      "harness_ms": 12672,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5377,
+          "p90": 7471,
+          "max": 7471
+        }
+      },
+      "per_call": "3075/tool_use/200 7471/tool_use/200 5377/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v2.s2.json"
+    },
+    {
+      "at": "2026-11-11T13:47:02.967Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1094,
+      "cache_read_input_tokens": 7803,
+      "cache_creation_input_tokens": 682,
+      "cost_usd": 0.026883,
+      "status": "green",
+      "api_ms": 13047,
+      "harness_ms": 17660,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4734,
+          "p90": 5580,
+          "max": 5580
+        }
+      },
+      "per_call": "2733/tool_use/200 5580/tool_use/200 4734/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v1.s2.json"
+    },
+    {
+      "at": "2026-11-11T13:47:32.449Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1055,
+      "cache_read_input_tokens": 11166,
+      "cache_creation_input_tokens": 808,
+      "cost_usd": 0.027413,
+      "status": "green",
+      "api_ms": 11048,
+      "harness_ms": 16858,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2255,
+          "p90": 4093,
+          "max": 4093
+        }
+      },
+      "per_call": "2255/tool_use/200 1522/tool_use/200 4093/tool_use/200 3178/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v2.s2.json"
+    },
+    {
+      "at": "2026-11-11T13:48:06.882Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1487,
+      "cache_read_input_tokens": 9715,
+      "cache_creation_input_tokens": 1217,
+      "cost_usd": 0.037808,
+      "status": "green",
+      "api_ms": 20125,
+      "harness_ms": 12726,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2747,
+          "p90": 7374,
+          "max": 7374
+        }
+      },
+      "per_call": "2747/tool_use/200 2698/tool_use/200 7374/tool_use/200 7306/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v1.s3.json"
+    },
+    {
+      "at": "2026-11-11T13:48:35.001Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1223,
+      "cache_read_input_tokens": 6779,
+      "cache_creation_input_tokens": 927,
+      "cost_usd": 0.030483,
+      "status": "green",
+      "api_ms": 14125,
+      "harness_ms": 12445,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4244,
+          "p90": 7461,
+          "max": 7461
+        }
+      },
+      "per_call": "2420/tool_use/200 7461/tool_use/200 4244/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v2.s3.json"
+    },
+    {
+      "at": "2026-11-11T13:49:05.912Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1070,
+      "cache_read_input_tokens": 7803,
+      "cache_creation_input_tokens": 682,
+      "cost_usd": 0.026403,
+      "status": "green",
+      "api_ms": 13042,
+      "harness_ms": 16399,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4418,
+          "p90": 5723,
+          "max": 5723
+        }
+      },
+      "per_call": "2901/tool_use/200 5723/tool_use/200 4418/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v1.s3.json"
+    },
+    {
+      "at": "2026-11-11T13:49:35.293Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1074,
+      "cache_read_input_tokens": 5973,
+      "cache_creation_input_tokens": 2461,
+      "cost_usd": 0.035012,
+      "status": "green",
+      "api_ms": 10949,
+      "harness_ms": 16296,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4076,
+          "p90": 4797,
+          "max": 4797
+        }
+      },
+      "per_call": "2076/tool_use/200 4797/tool_use/200 4076/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v2.s3.json"
+    },
+    {
+      "at": "2026-11-11T13:50:04.380Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1311,
+      "cache_read_input_tokens": 8346,
+      "cache_creation_input_tokens": 2454,
+      "cost_usd": 0.040199,
+      "status": "green",
+      "api_ms": 14983,
+      "harness_ms": 12504,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2415,
+          "p90": 6378,
+          "max": 6378
+        }
+      },
+      "per_call": "2273/tool_use/200 2415/tool_use/200 6378/tool_use/200 3917/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v1.s4.json"
+    },
+    {
+      "at": "2026-11-11T13:50:36.650Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1318,
+      "cache_read_input_tokens": 6779,
+      "cache_creation_input_tokens": 919,
+      "cost_usd": 0.032343,
+      "status": "green",
+      "api_ms": 17877,
+      "harness_ms": 12843,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 7051,
+          "p90": 7969,
+          "max": 7969
+        }
+      },
+      "per_call": "2857/tool_use/200 7051/tool_use/200 7969/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v2.s4.json"
+    },
+    {
+      "at": "2026-11-11T13:51:09.095Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1043,
+      "cache_read_input_tokens": 6012,
+      "cache_creation_input_tokens": 2450,
+      "cost_usd": 0.034344,
+      "status": "green",
+      "api_ms": 13633,
+      "harness_ms": 17179,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4616,
+          "p90": 5751,
+          "max": 5751
+        }
+      },
+      "per_call": "3266/tool_use/200 5751/tool_use/200 4616/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v1.s4.json"
+    },
+    {
+      "at": "2026-11-11T13:51:39.867Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1072,
+      "cache_read_input_tokens": 11141,
+      "cache_creation_input_tokens": 795,
+      "cost_usd": 0.027683,
+      "status": "green",
+      "api_ms": 11798,
+      "harness_ms": 17407,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1897,
+          "p90": 4592,
+          "max": 4592
+        }
+      },
+      "per_call": "1897/tool_use/200 1318/tool_use/200 3991/tool_use/200 4592/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v2.s4.json"
+    },
+    {
+      "at": "2026-11-11T13:52:09.947Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1319,
+      "cache_read_input_tokens": 6755,
+      "cache_creation_input_tokens": 997,
+      "cost_usd": 0.032748,
+      "status": "green",
+      "api_ms": 14426,
+      "harness_ms": 13905,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3919,
+          "p90": 7821,
+          "max": 7821
+        }
+      },
+      "per_call": "2686/tool_use/200 7821/tool_use/200 3919/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v1.s5.json"
+    },
+    {
+      "at": "2026-11-11T13:52:38.137Z",
+      "task": "t-note-list",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1154,
+      "cache_read_input_tokens": 6779,
+      "cache_creation_input_tokens": 832,
+      "cost_usd": 0.028628,
+      "status": "green",
+      "api_ms": 13166,
+      "harness_ms": 13375,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4169,
+          "p90": 6641,
+          "max": 6641
+        }
+      },
+      "per_call": "2356/tool_use/200 6641/tool_use/200 4169/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-note-list.react.c0.v2.s5.json"
+    },
+    {
+      "at": "2026-11-11T13:53:13.080Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1092,
+      "cache_read_input_tokens": 7803,
+      "cache_creation_input_tokens": 726,
+      "cost_usd": 0.027063,
+      "status": "green",
+      "api_ms": 15017,
+      "harness_ms": 17736,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4714,
+          "p90": 6949,
+          "max": 6949
+        }
+      },
+      "per_call": "3353/tool_use/200 6949/tool_use/200 4714/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v1.s5.json"
+    },
+    {
+      "at": "2026-11-11T13:54:07.486Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1053,
+      "cache_read_input_tokens": 7764,
+      "cache_creation_input_tokens": 701,
+      "cost_usd": 0.02615,
+      "status": "green",
+      "api_ms": 36584,
+      "harness_ms": 16265,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5817,
+          "p90": 27439,
+          "max": 27439
+        }
+      },
+      "per_call": "5817/tool_use/200 27439/tool_use/200 3328/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c0.v2.s5.json"
+    },
+    {
+      "at": "2026-11-11T13:55:59.296Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1077,
+      "cache_read_input_tokens": 98919,
+      "cache_creation_input_tokens": 51040,
+      "cost_usd": 0.296556,
+      "status": "green",
+      "api_ms": 11433,
+      "harness_ms": 17164,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3970,
+          "p90": 5162,
+          "max": 5162
+        }
+      },
+      "per_call": "2301/tool_use/200 5162/tool_use/200 3970/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s5.json"
+    },
+    {
+      "at": "2026-11-11T13:56:42.171Z",
+      "task": "t-tally-board",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1118,
+      "cache_read_input_tokens": 149274,
+      "cache_creation_input_tokens": 672,
+      "cost_usd": 0.055607,
+      "status": "green",
+      "api_ms": 11464,
+      "harness_ms": 18938,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4319,
+          "p90": 5055,
+          "max": 5055
+        }
+      },
+      "per_call": "2090/tool_use/200 5055/tool_use/200 4319/end_turn/200",
+      "trace": "traces/runs/pilot-p22/t-tally-board.react.c1.v1.s8.json"
+    },
+    {
+      "at": "2026-11-11T13:57:27.042Z",
+      "task": "t-clear-while-filtered",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 738,
+      "cache_read_input_tokens": 3959,
+      "cache_creation_input_tokens": 2806,
+      "cost_usd": 0.029614,
+      "status": "green",
+      "api_ms": 9672,
+      "harness_ms": 12377,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3077,
+          "p90": 4282,
+          "max": 4282
+        }
+      },
+      "per_call": "2313/tool_use/200 3077/tool_use/200 4282/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-clear-while-filtered.vue.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T13:57:50.603Z",
+      "task": "t-retry-after-failure",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 857,
+      "cache_read_input_tokens": 4295,
+      "cache_creation_input_tokens": 3035,
+      "cost_usd": 0.033206,
+      "status": "green",
+      "api_ms": 10920,
+      "harness_ms": 10676,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2854,
+          "p90": 5289,
+          "max": 5289
+        }
+      },
+      "per_call": "2776/tool_use/200 2854/tool_use/200 5289/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-retry-after-failure.vue.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T13:59:14.778Z",
+      "task": "t-take-back",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 8,
+      "input_tokens": 18,
+      "output_tokens": 5031,
+      "cache_read_input_tokens": 36239,
+      "cache_creation_input_tokens": 8266,
+      "cost_usd": 0.14927,
+      "status": "green",
+      "api_ms": 44731,
+      "harness_ms": 37462,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 7,
+          "end_turn": 1
+        },
+        "attempts": 8,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5262,
+          "p90": 12893,
+          "max": 12893
+        }
+      },
+      "per_call": "2133/tool_use/200 12893/tool_use/200 10023/tool_use/200 1321/tool_use/200 5584/tool_use/200 1209/tool_use/200 5262/tool_use/200 6306/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-take-back.vue.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T13:59:49.763Z",
+      "task": "t-note-list",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1429,
+      "cache_read_input_tokens": 7345,
+      "cache_creation_input_tokens": 4306,
+      "cost_usd": 0.051619,
+      "status": "green",
+      "api_ms": 18840,
+      "harness_ms": 14100,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3379,
+          "p90": 7772,
+          "max": 7772
+        }
+      },
+      "per_call": "2439/tool_use/200 3379/tool_use/200 7772/tool_use/200 5250/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.vue.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:00:27.803Z",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1213,
+      "cache_read_input_tokens": 7991,
+      "cache_creation_input_tokens": 4266,
+      "cost_usd": 0.047228,
+      "status": "green",
+      "api_ms": 15406,
+      "harness_ms": 20661,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2913,
+          "p90": 5630,
+          "max": 5630
+        }
+      },
+      "per_call": "2913/tool_use/200 2857/tool_use/200 5630/tool_use/200 4006/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.vue.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:01:02.269Z",
+      "task": "t-note-list",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1343,
+      "cache_read_input_tokens": 6356,
+      "cache_creation_input_tokens": 3646,
+      "cost_usd": 0.046401,
+      "status": "green",
+      "api_ms": 18148,
+      "harness_ms": 14122,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3072,
+          "p90": 7211,
+          "max": 7211
+        }
+      },
+      "per_call": "3072/tool_use/200 2950/tool_use/200 7211/tool_use/200 4915/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.vue.c0.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:01:40.886Z",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1398,
+      "cache_read_input_tokens": 7832,
+      "cache_creation_input_tokens": 4528,
+      "cost_usd": 0.052206,
+      "status": "green",
+      "api_ms": 17897,
+      "harness_ms": 18183,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3672,
+          "p90": 6347,
+          "max": 6347
+        }
+      },
+      "per_call": "2698/tool_use/200 3672/tool_use/200 6347/tool_use/200 5180/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.vue.c0.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:02:08.496Z",
+      "task": "t-clear-while-filtered",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 697,
+      "cache_read_input_tokens": 3972,
+      "cache_creation_input_tokens": 2783,
+      "cost_usd": 0.028681,
+      "status": "green",
+      "api_ms": 9605,
+      "harness_ms": 15997,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2750,
+          "p90": 4289,
+          "max": 4289
+        }
+      },
+      "per_call": "2566/tool_use/200 2750/tool_use/200 4289/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-clear-while-filtered.svelte.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:02:40.432Z",
+      "task": "t-retry-after-failure",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 936,
+      "cache_read_input_tokens": 4395,
+      "cache_creation_input_tokens": 3154,
+      "cost_usd": 0.035401,
+      "status": "green",
+      "api_ms": 13167,
+      "harness_ms": 16532,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4075,
+          "p90": 5775,
+          "max": 5775
+        }
+      },
+      "per_call": "3317/tool_use/200 4075/tool_use/200 5775/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-retry-after-failure.svelte.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:04:06.634Z",
+      "task": "t-take-back",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 3685,
+      "cache_read_input_tokens": 15434,
+      "cache_creation_input_tokens": 6120,
+      "cost_usd": 0.107435,
+      "status": "green",
+      "api_ms": 31654,
+      "harness_ms": 51999,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5435,
+          "p90": 13097,
+          "max": 13097
+        }
+      },
+      "per_call": "2166/tool_use/200 13097/tool_use/200 9988/tool_use/200 968/tool_use/200 5435/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-take-back.svelte.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:04:42.455Z",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1193,
+      "cache_read_input_tokens": 5578,
+      "cache_creation_input_tokens": 3065,
+      "cost_usd": 0.040341,
+      "status": "green",
+      "api_ms": 13997,
+      "harness_ms": 20074,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2005,
+          "p90": 6226,
+          "max": 6226
+        }
+      },
+      "per_call": "2005/tool_use/200 1831/tool_use/200 6226/tool_use/200 3935/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.svelte.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:05:26.645Z",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1050,
+      "cache_read_input_tokens": 6606,
+      "cache_creation_input_tokens": 3277,
+      "cost_usd": 0.038746,
+      "status": "green",
+      "api_ms": 13117,
+      "harness_ms": 29181,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2768,
+          "p90": 4453,
+          "max": 4453
+        }
+      },
+      "per_call": "2768/tool_use/200 1781/tool_use/200 4453/tool_use/200 4115/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.svelte.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:06:05.417Z",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1204,
+      "cache_read_input_tokens": 4996,
+      "cache_creation_input_tokens": 2867,
+      "cost_usd": 0.039454,
+      "status": "green",
+      "api_ms": 15744,
+      "harness_ms": 21098,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3706,
+          "p90": 6349,
+          "max": 6349
+        }
+      },
+      "per_call": "3706/tool_use/200 1832/tool_use/200 6349/tool_use/200 3857/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.svelte.c0.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:06:49.694Z",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1070,
+      "cache_read_input_tokens": 6109,
+      "cache_creation_input_tokens": 3168,
+      "cost_usd": 0.038502,
+      "status": "green",
+      "api_ms": 14742,
+      "harness_ms": 27740,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3099,
+          "p90": 5015,
+          "max": 5015
+        }
+      },
+      "per_call": "2638/tool_use/200 3099/tool_use/200 5015/tool_use/200 3990/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.svelte.c0.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:07:13.483Z",
+      "task": "t-clear-while-filtered",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 739,
+      "cache_read_input_tokens": 4020,
+      "cache_creation_input_tokens": 2860,
+      "cost_usd": 0.029916,
+      "status": "green",
+      "api_ms": 9737,
+      "harness_ms": 12035,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3072,
+          "p90": 4223,
+          "max": 4223
+        }
+      },
+      "per_call": "2442/tool_use/200 3072/tool_use/200 4223/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-clear-while-filtered.solid.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:07:37.557Z",
+      "task": "t-retry-after-failure",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 871,
+      "cache_read_input_tokens": 4342,
+      "cache_creation_input_tokens": 3065,
+      "cost_usd": 0.033645,
+      "status": "green",
+      "api_ms": 11058,
+      "harness_ms": 11196,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2767,
+          "p90": 5574,
+          "max": 5574
+        }
+      },
+      "per_call": "2717/tool_use/200 2767/tool_use/200 5574/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-retry-after-failure.solid.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:08:28.387Z",
+      "task": "t-take-back",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2251,
+      "cache_read_input_tokens": 4751,
+      "cache_creation_input_tokens": 4757,
+      "cost_usd": 0.069787,
+      "status": "green",
+      "api_ms": 22067,
+      "harness_ms": 26986,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4904,
+          "p90": 13900,
+          "max": 13900
+        }
+      },
+      "per_call": "3263/tool_use/200 13900/tool_use/200 4904/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-take-back.solid.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:09:01.559Z",
+      "task": "t-note-list",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1416,
+      "cache_read_input_tokens": 4403,
+      "cache_creation_input_tokens": 3858,
+      "cost_usd": 0.048523,
+      "status": "green",
+      "api_ms": 15744,
+      "harness_ms": 15183,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5584,
+          "p90": 7833,
+          "max": 7833
+        }
+      },
+      "per_call": "2327/tool_use/200 7833/tool_use/200 5584/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.solid.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:09:35.873Z",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1046,
+      "cache_read_input_tokens": 4958,
+      "cache_creation_input_tokens": 3992,
+      "cost_usd": 0.041904,
+      "status": "green",
+      "api_ms": 12700,
+      "harness_ms": 19714,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4526,
+          "p90": 5611,
+          "max": 5611
+        }
+      },
+      "per_call": "2563/tool_use/200 5611/tool_use/200 4526/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.solid.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:10:09.835Z",
+      "task": "t-note-list",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1454,
+      "cache_read_input_tokens": 4015,
+      "cache_creation_input_tokens": 3712,
+      "cost_usd": 0.048475,
+      "status": "green",
+      "api_ms": 16379,
+      "harness_ms": 15443,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5334,
+          "p90": 8490,
+          "max": 8490
+        }
+      },
+      "per_call": "2555/tool_use/200 8490/tool_use/200 5334/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.solid.c0.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:10:45.480Z",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1192,
+      "cache_read_input_tokens": 4570,
+      "cache_creation_input_tokens": 3954,
+      "cost_usd": 0.044556,
+      "status": "green",
+      "api_ms": 14349,
+      "harness_ms": 19411,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4825,
+          "p90": 6850,
+          "max": 6850
+        }
+      },
+      "per_call": "2674/tool_use/200 6850/tool_use/200 4825/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.solid.c0.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:11:17.174Z",
+      "task": "t-clear-while-filtered",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 780,
+      "cache_read_input_tokens": 4150,
+      "cache_creation_input_tokens": 3019,
+      "cost_usd": 0.031557,
+      "status": "green",
+      "api_ms": 11453,
+      "harness_ms": 18288,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3877,
+          "p90": 4873,
+          "max": 4873
+        }
+      },
+      "per_call": "2703/tool_use/200 3877/tool_use/200 4873/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-clear-while-filtered.angular.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:11:52.771Z",
+      "task": "t-retry-after-failure",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 912,
+      "cache_read_input_tokens": 4378,
+      "cache_creation_input_tokens": 3090,
+      "cost_usd": 0.034598,
+      "status": "green",
+      "api_ms": 11703,
+      "harness_ms": 18795,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2771,
+          "p90": 6169,
+          "max": 6169
+        }
+      },
+      "per_call": "2763/tool_use/200 2771/tool_use/200 6169/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-retry-after-failure.angular.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:12:53.739Z",
+      "task": "t-take-back",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2506,
+      "cache_read_input_tokens": 4917,
+      "cache_creation_input_tokens": 5050,
+      "cost_usd": 0.076385,
+      "status": "green",
+      "api_ms": 21697,
+      "harness_ms": 34277,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5957,
+          "p90": 13546,
+          "max": 13546
+        }
+      },
+      "per_call": "2193/tool_use/200 13546/tool_use/200 5957/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-take-back.angular.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:13:54.100Z",
+      "task": "t-note-list",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 3235,
+      "cache_read_input_tokens": 33208,
+      "cache_creation_input_tokens": 15937,
+      "cost_usd": 0.151075,
+      "status": "green",
+      "api_ms": 31812,
+      "harness_ms": 22774,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2855,
+          "p90": 18044,
+          "max": 18044
+        }
+      },
+      "per_call": "2513/tool_use/200 2855/tool_use/200 18044/tool_use/200 1707/tool_use/200 6693/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.angular.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:14:40.960Z",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1287,
+      "cache_read_input_tokens": 17344,
+      "cache_creation_input_tokens": 14256,
+      "cost_usd": 0.100529,
+      "status": "green",
+      "api_ms": 14241,
+      "harness_ms": 27158,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2045,
+          "p90": 6622,
+          "max": 6622
+        }
+      },
+      "per_call": "2045/tool_use/200 1862/tool_use/200 6622/tool_use/200 3712/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.angular.c2.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:15:36.503Z",
+      "task": "t-note-list",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 3092,
+      "cache_read_input_tokens": 17467,
+      "cache_creation_input_tokens": 16386,
+      "cost_usd": 0.147303,
+      "status": "green",
+      "api_ms": 29697,
+      "harness_ms": 20993,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3570,
+          "p90": 17199,
+          "max": 17199
+        }
+      },
+      "per_call": "2833/tool_use/200 3570/tool_use/200 17199/tool_use/200 6095/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-note-list.angular.c0.s1.json"
+    },
+    {
+      "at": "2026-11-11T14:16:23.852Z",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1440,
+      "cache_read_input_tokens": 16998,
+      "cache_creation_input_tokens": 14270,
+      "cost_usd": 0.10359,
+      "status": "green",
+      "api_ms": 16037,
+      "harness_ms": 26842,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2157,
+          "p90": 5939,
+          "max": 5939
+        }
+      },
+      "per_call": "2157/tool_use/200 2138/tool_use/200 5939/tool_use/200 5803/end_turn/200",
+      "trace": "traces/runs/pilot-p23/t-tally-board.angular.c0.s1.json"
     }
   ]
 }

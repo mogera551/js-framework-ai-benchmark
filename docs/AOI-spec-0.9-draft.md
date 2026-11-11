@@ -39,11 +39,12 @@ document and needs no item here. It does bear on items 3 and 5, whose evidence
 p10 is.
 
 **In the body (2026-11-12; audit §230, own pass §231, review rounds §232 to
-§234).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by exact
-replacement, every site asserted to occur once. After the third review round
-**eleven lines differ from 0.8**: the three header lines, §0.4's slice_model
-entry, §4.5-c, §6.4's n_FW / n_model row, the N_idle row, the run_limit row,
-§9-4, §12's Stage 2 row and §12's Stage 4 row.
+§235).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by exact
+replacement, every site asserted to occur once. After the fourth review round
+**twelve lines differ from 0.8**: the three header lines, §0.4's slice_model
+entry, §2.1's map of what  covers, §4.5-c, §6.4's n_FW / n_model row,
+the N_idle row, the run_limit row, §9-4, §12's Stage 2 row and §12's Stage 4
+row.
 The line count is unchanged, and `check-sweeps` returns every declared count as
 declared. u₀ and v₀ keep their planning values (user, 2026-11-12). Item 6 has
 no body text — the specification names no model (§6.4's n_FW / n_model row);
@@ -95,6 +96,22 @@ label alone; and slice_model's glosses in §6.4 and §12's Stage 2 row name part
 sentences (still true, and 0.9's own Stage 4 re-derives 10), and the
 "Provisional (v0.6)" column header (carried through 0.7 and 0.8 with later
 values).
+
+**The fourth round (§235): no blocking finding again, from either review.** The
+fixes: slice_model's row said "frozen before the slice runs" in three places,
+which part (a) running first at slice_model made too late — all now "before any
+Stage 4 run", the calibration column's own words, with the post-hoc sentence
+extended to part (a)'s values; §0.4's insertion had taken 's "it",
+and moves after it; the interface sentence excludes Comprehension (whose
+interface is §4.5-e's answer object) and is written as an obligation; the
+module may be named by the starting repository, which the sentence now says
+counts beside the visible specification;  covers the request
+configuration in §2.1's map, which the header's claim about  needed;
+the token figure is called a boundary choice and not the calibration column's
+derivation; and the header, part (a)'s gloss, §9-4's clause and the rationale
+sentence are reworded. Declined: §6.1's and §7.5's "whose feature the scaffold
+lacks" for Generation (still true: the files a prompt names are libraries, not
+the feature).
 
 **What 0.9's provisional figures require before part (b).** 0.9's Stage 4 part
 (a) runs the ladder calibration at 0.9's registered values (n_sub 10, N_stall 3,

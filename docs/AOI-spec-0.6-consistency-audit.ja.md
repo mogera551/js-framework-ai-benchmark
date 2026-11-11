@@ -52458,3 +52458,27 @@ p23 で 1 回目の提出が通らなかったのは、t-take-back（Modificatio
 0.8 との差は **11 行**（header の 3 行、§0.4、§4.5-c、§6.4 の n_FW / n_model の行、N_idle の行、run_limit の行、§9-4、§12 の Stage 2 の行と Stage 4 の行）。行数は 988 のまま。check-sweeps は宣言どおり。0.8 は 8 周目で初めて blocking ゼロに達した。0.9 は 3 周目で達した。次の周で新しい blocking が出なければ、採択に進める状態である。
 
 ---
+
+## §235 0.9 の第四周レビュー —— 二周続けて blocking ゼロ
+
+| 周 | blocking（収まり／整合） |
+|---|---|
+| 一 | 1 ／ 1 |
+| 二 | 1 ／ 1 |
+| 三 | 0 ／ 0 |
+| **四** | **0 ／ 0** |
+
+should-fix は二人分で 12 件（重なりあり）。すべて本文で確かめて直した。
+
+- **slice_model の行に「frozen before the slice runs」が三か所残っていた。** part (a) が slice より前に slice_model で走るので、これでは遅すぎる。三か所とも「before any Stage 4 run」（較正の欄と同じ言葉）にし、post-hoc の文を part (a) の値にも広げた。「between the choice and the first Stage 4 run, which the freeze … forbids」は、「which」の指す先がずれていたので「Stage 4, a move the freeze … forbids」にした。
+- **§0.4 の挿入が、二つ後ろの「`excluded@v` through it」の「it」を奪っていた。** exclusion を決めるのは part (b) なのに、part (a) の pilot を指して読める。挿入を `excluded@v` の後ろに移した。part (a) の check には、slice_model の影響を受けない catalog acceptance も含まれるので、「checks on pilot runs」に絞った。
+- **§4.5-c の interface の文は、Comprehension を除外していなかった**（Comprehension には module もページもなく、interface は §4.5-e の answer object）。§2.2 にならって「For every task type but Comprehension」で始め、規範の文（must）にした。module を名指す資格がある出所は「prompt, a shipped test or the starting repository」とし、start の repository が visible な仕様と並んで数えられることを明記した（そのまま書くと、こっそり広げることになる）。根拠の文には (0.9) を付け、コロンでつないだ。
+- **header の「request configuration は `harness@v` が識別する」には裏付けがなかった。** §2.1 の `harness` の対応表に request configuration が載っていなかった。§2.1 に一句足した（1 行増えた）。
+- **token の数値**は「境界での選択で、較正の欄の導出ではない（導出は 0.9 自身の Stage 4 が行う）」と書いた。0.8 の「that call ceiling」を候補と読むと、較正の欄が出す token の候補は 920,100 を上回る。この読み方の違いは穴 #16 で、次の版に送ってある。
+- N_idle のセルから「provisional,」を外した（run_limit と同じ理由）。header の「Its」「them」の指す先、part (a) の注釈の「the part」、§9-4 の関係節、根拠の文の同格句（「one direction」と衝突していた）も直した。
+
+**採らなかった指摘**：§6.1（581 行目）と §7.5（850 行目）の「whose feature the scaffold lacks」（Generation の start の木は、scaffold に prompt が名指すファイルを足したもの、という指摘）。prompt が名指すファイルは library であって機能ではないので、文は偽になっていない。
+
+0.8 との差は **12 行**（header の 3 行、§0.4、§2.1、§4.5-c、§6.4 の n_FW / n_model の行、N_idle の行、run_limit の行、§9-4、§12 の Stage 2 の行と Stage 4 の行）。行数は 988 のまま。check-sweeps は宣言どおり。
+
+---

@@ -52422,3 +52422,39 @@ p23 で 1 回目の提出が通らなかったのは、t-take-back（Modificatio
 数値を暫定値にしたので、**0.9 を採択したら、0.9 の登録値（N_idle 10、token 920,100）で part (a) の ladder 較正を取り直し、§2.3 の順序で解いてから (b) に進む。** p20 と同じ形なら、20 本で約 $1.2。
 
 ---
+
+## §234 0.9 の第三周レビュー —— 初めて二人とも blocking ゼロ。語の選び方と届く範囲を直した
+
+### 1. 結果
+
+| 周 | blocking（収まり／整合） |
+|---|---|
+| 一 | 1 ／ 1（同じ指摘） |
+| 二 | 1 ／ 1 |
+| **三** | **0 ／ 0** |
+
+二つ目のレビューは、暫定値として登録すること自体が本文の文で裏付けられると確かめた（§6.4 の「Every calibration parameter is pre-registered here with a provisional value」、§2.3 の 218 行目、216 行目の要件、§0.2-4）。N_idle 30 と 2,000,000 に依存する計算や言い直しも、どこにも残っていない（ladder で決まる上限は 13 × 10 ＋ 10 ＝ 140 で 600 に収まる）。
+
+### 2. 直したもの（should-fix）
+
+- **「subject」は、この本文では framework を指す**（§0.3「The subject under test is the framework, not the model」）。§4.5-c の「the subject's tree」「a subject that wrote」を「the working tree」「an agent」にした。
+- **寛容にする範囲を絞った。** 「visible な仕様」は prompt と shipped test だけで、start の木を含まない。そのままだと、Modification で start の木が決めている module まで「開いている」ことになり、module の読み方が無制限になる。module は prompt か start の repository が名指すものとし、すべての読み方を受け入れるのは export の形とページ上の場所だけにした。
+- **「渡されるもの」の一文を「A starting baseline」に移した。** 分け方（split）への constraint ではなく、start の repository についての文だからである。202 行目と同じ「as the condition hands it over, §3.1's removal included」で書いた。最初は「It ships with one further declaration」の直前に置いたが、その「It」が挿入の末尾の名詞を指しかねないので、段落の末尾に移し、主語を「The starting repository」と明示した。
+- **N_idle の行**：0.9 自身の Stage 4 は 10 を確かめるか下げるだけで、上げられない、と書いた（§2.3「nothing inside a version raises N_stall, N_idle or n_sub」。上げる道は次の版の境界での再登録）。
+- **pilot の名指し**に「under the request configuration §9-4 freezes」を足した（項目 1 は、それ以外の request で走った pilot を読まないとしている）。token の数値は「converging runs」の p90 と書いた。
+- **run_limit のセルから「provisional」を外した。** 600 は暫定値ではない、と読めてしまうため（§6.4 の値はすべて暫定値）。「Stage 4 re-derives … from the pilot's observed distributions」は「its own pilot's」にした。挿入が別の pilot を名指したので、「the pilot」がそちらを指しかねなかった。
+- **項目 1** は 0.8 の太字の見出し「**(a) Single-FW**」の外に出した（中に入れると、見出しと区別がつかない）。
+- **slice_model の定義**（§6.4 の行の見出しと「out of reach」の文、§12 の Stage 2 の行）に part (a) の pilot を足した。二周続けて指摘されたので採った。
+- **項目 2**：「request configuration」と書いた（同じ括弧の中で「request」が二つの意味で使われていた）。「a run under a setting … measures the setting」にした。
+- header：「when」の garden path を直した。「0.6 to 0.8」は、0.8 にあったとおり「0.6 and 0.7」に戻した。
+
+### 3. 採らなかった指摘と理由
+
+- §2.3（214 行目）と N_idle の行の「unit が変わったので値を導き直す」という文。0.8 から持ち越した経緯の記述で、0.9 の 10 も 0.9 自身の Stage 4 が導き直すので、偽になっていない。
+- §6.4 の表の見出し「Provisional (v0.6)」。0.7 と 0.8 も、後の版の値を載せたままこの見出しを引き継いできた。
+
+### 4. 状態
+
+0.8 との差は **11 行**（header の 3 行、§0.4、§4.5-c、§6.4 の n_FW / n_model の行、N_idle の行、run_limit の行、§9-4、§12 の Stage 2 の行と Stage 4 の行）。行数は 988 のまま。check-sweeps は宣言どおり。0.8 は 8 周目で初めて blocking ゼロに達した。0.9 は 3 周目で達した。次の周で新しい blocking が出なければ、採択に進める状態である。
+
+---

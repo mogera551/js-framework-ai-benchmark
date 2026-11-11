@@ -38,11 +38,12 @@ writes into that repository", so §223 was the instrument catching up with the
 document and needs no item here. It does bear on items 3 and 5, whose evidence
 p10 is.
 
-**In the body (2026-11-12; audit §230, own pass §231, review rounds §232 and
-§233).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by exact
-replacement, every site asserted to occur once. After the second review round
-**nine lines differ from 0.8**: the three header lines, §0.4's slice_model
-entry, §4.5-c, the N_idle row, the run_limit row, §9-4 and §12's Stage 4 row.
+**In the body (2026-11-12; audit §230, own pass §231, review rounds §232 to
+§234).** `docs/AOI-spec-0.9.md` is built from the 0.8 text by exact
+replacement, every site asserted to occur once. After the third review round
+**eleven lines differ from 0.8**: the three header lines, §0.4's slice_model
+entry, §4.5-c, §6.4's n_FW / n_model row, the N_idle row, the run_limit row,
+§9-4, §12's Stage 2 row and §12's Stage 4 row.
 The line count is unchanged, and `check-sweeps` returns every declared count as
 declared. u₀ and v₀ keep their planning values (user, 2026-11-12). Item 6 has
 no body text — the specification names no model (§6.4's n_FW / n_model row);
@@ -77,6 +78,23 @@ multiplier, is withdrawn to the next version with item 3** — at 0.9's
 slice_model the call ceiling does not fall, so hole #16 does not bear on part
 (b), and the new multiplier's ripples (the lowering trigger, and three
 sentences that say the ceilings are what the wall-clock buys) go with it.
+
+**The third round (§234): no blocking finding from either review.** The fixes:
+in this document the subject under test is the framework, so §4.5-c says "the
+working tree" and "an agent"; the tolerance is bounded — the module is one the
+prompt or the starting repository names, and only the export's form and the
+place in the page take every reading left open; the handed-over requirement
+joins "A starting baseline" as a sentence about the starting repository, not a
+constraint on the split; N_idle's cell says 0.9's own Stage 4 confirms or
+lowers 10 and cannot raise it (§2.3's upward path is a re-registration at the
+next boundary); the figures' pilot is named with the request configuration §9-4
+freezes and the token figure with its converging runs; "provisional" leaves the
+run_limit cells (it implied 600 was not); part (a)'s insertion leaves 0.8's bold
+label alone; and slice_model's glosses in §6.4 and §12's Stage 2 row name part
+(a)'s pilot, raised in two rounds. Declined: the historical "the unit changed"
+sentences (still true, and 0.9's own Stage 4 re-derives 10), and the
+"Provisional (v0.6)" column header (carried through 0.7 and 0.8 with later
+values).
 
 **What 0.9's provisional figures require before part (b).** 0.9's Stage 4 part
 (a) runs the ladder calibration at 0.9's registered values (n_sub 10, N_stall 3,

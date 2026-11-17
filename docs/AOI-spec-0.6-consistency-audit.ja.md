@@ -52542,3 +52542,34 @@ status 行を「**0.9, adopted; this edition is canonical and supersedes 0.8 and
 - **(b)**：約 $60。台帳の残りは $25.31 なので、cap の判断が要る。
 
 ---
+
+## §238 p24：0.9 自身の Stage 4 part (a) の ladder 較正 —— N_idle は 10 で確かめられた。token 上限は穴 #16 の読み方で分かれる
+
+ユーザーの承認（2026-11-18）を受けて、p24 を走らせた。p10・p20 と同じ arm（P1 の 10 task × react × C2 × 2 seed）を、slice_model（`claude-opus-5-5`）・0.9 の登録値（n_sub 10、N_stall 3、**N_idle 10**、run_limit 60 分 / **920,100** / 600）・凍結 scaffold・直した task 集合で走らせたものである。**20 本すべて green（すべて 1 回目の提出）、$1.16。** 全 trace が 0.9 の登録値で走っている（stand-in なし）。
+
+### 読み出し（`--version 0.9`）
+
+| 行 | 結果 | §2.3 の分岐 |
+|---|---|---|
+| n_sub | 1 | 下限 3 を割る → 登録値 10 が立つ |
+| N_stall | 1 | 下限 2 を割る → 登録値 3 が立つ |
+| **N_idle** | **10**（p90 は 9） | **確定。暫定値 10 と一致** |
+| call 上限 | 60 分で 761 を買える（p90 で 4.73 秒/invocation） | 上げる側。収束 run の打ち切りは 0 本なので **600 のまま** |
+| token 上限 | 下記 | 読み方で分かれる |
+
+読み出しは `corpus/knob-calibration-0.9-stage4.json` と `corpus/run-limit-0.9-stage4.json`。ladder で決まる上限は (10 + 3) × 10 + 10 ＝ 140 で、600 に収まる。
+
+### token 上限：穴 #16 が効いた
+
+較正の欄（0.8 の文のまま）は「for the call ceiling what the fixed wall-clock buys at the p90 …, for the token ceiling that call ceiling times the p90 …」と書いている。
+
+- **器械（measure-run-limit）の読み方**：登録の call 上限 600 × p90（1,499.8 token/invocation）＝ **899,880**。920,100 より下なので、下げる側になる。
+- **較正の欄を自然に読む読み方**（三周目と四周目のレビューもこう読んだ）：「that call ceiling」は call 上限の候補（wall-clock が買う 761）。761 × 1,499.8 ≒ **1,141,000** で上げる側になり、打ち切りがないので **920,100 のまま**。
+
+下げる側の読み方を取ると、0.9 の中で登録値を下げることになる。すると、p24 自身が新しい登録値（899,880）に対して stand-in の run になり、§2.3 の stand-in の分岐が値を立てたままにする。これは穴 #15 の逆説（下げると、下げる根拠が消える）である。穴 #15 と穴 #16 はどちらも、0.9 で次の版に送ってある。
+
+**この読み方の選択はユーザーの判断を待つ。**
+
+台帳は $200.85/$225。11 月分は $17.98。
+
+---

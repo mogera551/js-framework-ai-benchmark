@@ -208,6 +208,26 @@ const tokenCeiling = {
       from_p90: Math.round(REGISTERED.call_ceiling * d.p90),
       from_max: Math.round(REGISTERED.call_ceiling * d.max),
       registered: REGISTERED.token_ceiling,
+      // HOLE 16's OTHER READING, PUBLISHED BESIDE THE FIRST (audit §239). The
+      // row's calibration column says "for the token ceiling that call ceiling
+      // times the p90", and "that call ceiling" reads two ways: the registered
+      // one (the from_* figures above) or the candidate the same sentence has
+      // just derived, what the wall-clock buys at the p90 latency. On p24 the two
+      // land on opposite sides of 0.9's 920,100 (899,880 against about 1.14
+      // million), so which one a record applies decides the direction (iv) is
+      // asked about. This tool does not choose: it prints both, and the record
+      // that applies one names it. 0.9's Stage 4 record applies this one (the
+      // user's decision, audit §239); the spec fixes the reading at the next
+      // version, where hole 16 is carried.
+      at_the_candidate_call_ceiling: (() => {
+        const w = callCeiling.wall_clock_buys_invocations;
+        if (!w) return null;
+        return {
+          _what: 'reading (A) of "that call ceiling": the call-ceiling CANDIDATE, what the wall-clock buys at the p90 latency, times the p90 tokens per invocation. The from_* figures above are reading (B), the registered call ceiling.',
+          call_ceiling: w.at_p90_latency,
+          from_p90: Math.round(w.at_p90_latency * d.p90),
+        };
+      })(),
     };
   })(),
   // §6.4 names the quantity and not the order statistic, so a derivation that
@@ -307,6 +327,11 @@ if (tokenCeiling.candidates_per_invocation) {
   console.log(`  tokens per INVOCATION (the ceiling's unit; ${ipc.p50.toFixed(2)} invocations per API request at p50):`);
   console.log(`    ${REGISTERED.call_ceiling} x p50 = ${c.from_p50.toLocaleString()}, x p90 = ${c.from_p90.toLocaleString()}, x max = ${c.from_max.toLocaleString()}  against the registered ${REGISTERED.token_ceiling.toLocaleString()}`);
   console.log('    the row names p90 at 0.7 (hole 11, closed): x p90 is the candidate its direction rule moves the ceiling to; p50 and the maximum are shown for the spread');
+  const a = c.at_the_candidate_call_ceiling;
+  if (a) {
+    console.log(`    hole 16's other reading — "that call ceiling" as the candidate the wall-clock buys at p90 latency (${a.call_ceiling.toLocaleString()}):`);
+    console.log(`    ${a.call_ceiling.toLocaleString()} x p90 = ${a.from_p90.toLocaleString()}  against the registered ${REGISTERED.token_ceiling.toLocaleString()} — ${a.from_p90 > REGISTERED.token_ceiling ? 'above it' : 'at or below it'}, where the registered-ceiling reading is ${c.from_p90 > REGISTERED.token_ceiling ? 'above it' : 'at or below it'}`);
+  }
 } else if (tokenCeiling.candidates_at_the_registered_call_ceiling) {
   const c = tokenCeiling.candidates_at_the_registered_call_ceiling;
   console.log(`  and the statistic is unnamed: ${REGISTERED.call_ceiling} calls x p50 = ${c.from_p50.toLocaleString()}, x p90 = ${c.from_p90.toLocaleString()}, x max = ${c.from_max.toLocaleString()}`);

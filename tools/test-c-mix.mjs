@@ -69,6 +69,10 @@ const cases = [
   // §6.4 registers τ_mix and the tokenizer that would measure it. A set carrying
   // its own τ_mix would be publishing a token budget measured in words.
   ['§6.4 τ_mix is the registry s and the truncation is the harness s', (s) => { s.tau_mix = 8000; }],
+  // §3.5 freezes the variant with the set (audit §239): a set naming none, and
+  // a set naming one that is not every C-mix task's smallest published ID.
+  ['§3.5 the C-mix variant is frozen with the set', (s) => { delete s.variant; }],
+  ['§3.5 the C-mix variant is the smallest published variant ID of every task C-mix runs', (s) => { s.variant = 'v2'; }],
 ];
 
 for (const [why, mutate] of cases) {
@@ -139,6 +143,39 @@ for (const [why, mutate] of cases) {
       `caught — a norm only ONE framework targets (${lone.id}), which is what the union is for`,
       `not caught (status ${r.status}) — a checker reading one framework s targets would pass this${LF}${r.stdout}`);
   }
+}
+
+// ---- the variant is the smallest by number, over the tasks C-mix runs -------------
+//
+// A stand-in task tree (AOI_TASKS_DIR): a Generation task publishing v2 and
+// v10, a selected Trap task publishing the same, and an unselected Trap task
+// publishing only v1 — which C-mix does not run, so it must not count. Read as
+// strings "v10" sorts before "v2"; read as numbers v2 is the smallest. A set
+// freezing v2 passes, one freezing v10 is refused, and the unselected task's v1
+// moves neither.
+{
+  const tdir = join(work, 'tasks-stand-in');
+  const task = (id, manifest, variants) => {
+    mkdirSync(join(tdir, id, 'variants'), { recursive: true });
+    writeFileSync(join(tdir, id, 'task.json'), JSON.stringify({ id, ...manifest }));
+    for (const v of variants) writeFileSync(join(tdir, id, 'variants', `${v}.md`), `# ${id} ${v}`);
+  };
+  task('t-gen', { type: 'Generation', level: 'L1', selected: true }, ['v2', 'v10']);
+  task('t-trap', { type: 'Trap', level: 'L2', selected: true }, ['v10', 'v2']);
+  task('t-trap-unselected', { type: 'Trap', level: 'L2', selected: false }, ['v1']);
+  const at = (variant) => {
+    const p = join(work, `c-mix-variant-${variant}.json`);
+    writeFileSync(p, JSON.stringify({ ...pristine, variant }, null, 2));
+    return spawnSync(process.execPath, [CHECK, p], { encoding: 'utf8', env: { ...process.env, AOI_TASKS_DIR: tdir } });
+  };
+  const v2 = at('v2');
+  check(v2.status === 0 && /checked as the smallest published ID of 2 task/.test(v2.stdout),
+    'variant IDs are ordered by number (v2 before v10), and an unselected Trap task is not a task C-mix runs',
+    `status ${v2.status}${LF}${v2.stdout}`);
+  const v10 = at('v10');
+  check(v10.status !== 0 && /t-gen publishes .*its smallest is v2, and the set freezes v10/.test(v10.stdout),
+    'a set freezing v10 is refused where v2 is published — a string sort would have accepted it',
+    `status ${v10.status}${LF}${v10.stdout}`);
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }

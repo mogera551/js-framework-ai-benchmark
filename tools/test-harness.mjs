@@ -699,6 +699,19 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   const mt = run('t-tally-board', 'react', 'stub-green', ['--condition', 'cmix', '--tau', '4000']);
   check(mt.status === 1 && /τ_mix is registered/.test(mt.stderr),
     'a --tau beside C-mix is refused: τ_mix is registered, not chosen', `status ${mt.status}\n${mt.stderr}`);
+  // §3.5 freezes C-mix's variant with its set (audit §239): the frozen one runs
+  // without a flag and is stamped on the trace, naming it again is accepted,
+  // and naming another is refused.
+  const frozenVariant = JSON.parse(readFileSync(join(HERE, '..', 'corpus', 'c-mix.json'), 'utf8')).variant;
+  check(typeof frozenVariant === 'string' && m.trace?.run?.prompt_variant === frozenVariant,
+    `a C-mix run is stamped with the variant frozen in corpus/c-mix.json (${frozenVariant})`,
+    `frozen ${frozenVariant}, stamped ${m.trace?.run?.prompt_variant}`);
+  const mvOk = run('t-tally-board', 'react', 'stub-green', ['--condition', 'cmix', '--variant', String(frozenVariant)]);
+  check(mvOk.status === 0 && mvOk.trace?.run?.prompt_variant === frozenVariant,
+    'a --variant naming the frozen one is accepted', `status ${mvOk.status}\n${mvOk.stderr}`);
+  const mvBad = run('t-tally-board', 'react', 'stub-green', ['--condition', 'cmix', '--variant', 'v2']);
+  check(mvBad.status === 1 && /C-mix runs the variant frozen with its document set/.test(mvBad.stderr),
+    'a --variant naming another is refused: the variant is frozen with the set, not chosen', `status ${mvBad.status}\n${mvBad.stderr}`);
   const bad = run('t-tally-board', 'react', 'stub-green', ['--condition', 'c9']);
   check(bad.status === 1 && /no condition "c9"/.test(bad.stderr),
     'an unknown condition is refused by name — it threw a ReferenceError before §223', `status ${bad.status}\n${bad.stderr}`);

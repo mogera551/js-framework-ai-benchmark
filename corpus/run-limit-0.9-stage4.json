@@ -109,7 +109,12 @@
       "from_p50": 609240,
       "from_p90": 899880,
       "from_max": 901080,
-      "registered": 920100
+      "registered": 920100,
+      "at_the_candidate_call_ceiling": {
+        "_what": "reading (A) of \"that call ceiling\": the call-ceiling CANDIDATE, what the wall-clock buys at the p90 latency, times the p90 tokens per invocation. The from_* figures above are reading (B), the registered call ceiling.",
+        "call_ceiling": 761,
+        "from_p90": 1141348
+      }
     },
     "_statistic": "§6.4's run_limit row at 0.7 names p90 for both ceilings: what the wall-clock buys at the p90 latency, and that ceiling times the p90 tokens per invocation, are the CANDIDATES its (iv) moves the registered ceilings to in the one direction it admits. p50 and the maximum are shown beside them for the spread an unnamed statistic left (hole 11, closed at 0.7).",
     "candidates_at_the_registered_call_ceiling": {

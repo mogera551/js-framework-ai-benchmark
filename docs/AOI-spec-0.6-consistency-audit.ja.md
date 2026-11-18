@@ -52573,3 +52573,86 @@ status 行を「**0.9, adopted; this edition is canonical and supersedes 0.8 and
 台帳は $200.85/$225。11 月分は $17.98。
 
 ---
+
+## §239 四つの判断（すべて推奨どおり）と、C-mix の検査（p25）の準備
+
+2026-11-19、§238 の末尾で待っていた判断と、C-mix の組み方について、ユーザーがすべて推奨を選んだ。
+
+| # | 判断 | 選んだもの |
+|---|---|---|
+| 1 | token 上限の読み方（穴 #16） | **A**：「that call ceiling」を call 上限の候補（wall-clock が買う分）と読む |
+| 2 | C-mix の比較の腕の大きさ | **推奨の seed（10）**：計 300 本 |
+| 3 | `corpus/c-mix.json` に variant を書き足すか | 書き足す（§3.5 が求めている） |
+| 4 | cap | **$290** に上げる |
+
+### 1. token 上限：読み A で 920,100 が立つ
+
+`tools/measure-run-limit.mjs` は、二つの読み方を**両方とも出す**ようにした。器械は選ばず、読み方を当てはめた記録の側がどちらを使ったかを書く。
+
+- 読み B（登録の call 上限）：これまでの `from_p90`。p24 では 600 × 1,499.8 ＝ 899,880。
+- 読み A（call 上限の候補）：新しい欄 `at_the_candidate_call_ceiling`。p24 では、wall-clock が p90 のレイテンシで買う 761 × 1,499.8 ＝ **1,141,348**。
+
+p24 を読み直した `corpus/run-limit-0.9-stage4.json` には、この欄だけが加わった。
+
+読み A では、候補が 920,100 より上にある。§6.4 (iv) が上限を上げるのは、収束する run を打ち切っている場合に限られる。p24 の 20 本で run_limit で止まったものは 0 本なので、上げない。**920,100 は立つ。** call 上限も同じで、候補 761 は 600 より上だが、打ち切りが無いので **600 は立つ**。wall-clock が買う量は登録値より多いので、下げる側の条件にも当たらない。
+
+**0.9 の Stage 4 part (a) の ladder 較正の結論**は次のとおり：N_idle は 10、call 上限は 600、token 上限は 920,100。三つとも登録値のまま立つ。読み B を取っていれば、token 上限は下げる側の候補になり、穴 #15 の逆説に入るところだった。穴 #16 そのもの（文言をどちらに確定するか）は、0.9 で次の版に送ったまま残る。
+
+検査：test-measure-run-limit は 35 → 37。fixture は登録 600 × 150 ＝ 90,000 と、候補 1,800 × 150 ＝ 270,000 を区別する。登録の上限を二度掛ける器械なら、両方の欄に 90,000 が出るので落ちる。console にも両方が出る。
+
+### 2. C-mix の variant を凍結物に入れた
+
+§3.5 の Execution 節は「one paraphrase variant per task — the variant carrying the smallest published variant ID, frozen and published with the C-mix document set」と書いている。しかし `corpus/c-mix.json` は、Stage 3 から文書しか凍結しておらず、variant が無かった。
+
+- `corpus/c-mix.json` に `"variant": "v1"` と理由を加えた。Generation の 4 task と選ばれた Trap の 4 task は、どれも v1 と v2 を公開しているので、最小は v1 である。このファイルは digest で封印されていない（`check-freeze` は文書の有無を見るだけ）ので、封印の検査は動かない。
+- `tools/check-c-mix.mjs` は、C-mix が走らせるすべての task（Generation の全 task と、選ばれた Trap task）について、`tasks/<id>/variants/` の最小の ID が凍結した variant と一致するかを確かめる。ID は番号の順に並べる（v2 は v10 より前）。task ごとに最小が違えば、一つの欄では書けないので落ちる。
+- `tools/harness.mjs` は、C-mix のときに variant をこのファイルから読む。別の variant を名指す `--variant` は拒む（`--tau` を拒むのと同じ形）。
+
+検査：test-c-mix は 10 → 14。variant が無い／v2 を凍結した、の二つを落とす。代わりの task 木（AOI_TASKS_DIR）でも二つ確かめる：v2 と v10 を公開する task では v2 が通って v10 が落ちる（文字列で並べると v10 が通ってしまう）、選ばれていない Trap task の v1 は数えない。test-harness は 110 → 113。凍結した variant が trace に刻まれる、同じ variant の `--variant` は通る、v2 は拒まれる、の三つ。test-freeze は 28/0 のまま。
+
+### 3. p25 の組み方
+
+`tools/pilot.mjs` に `cmixPlan` と p25 を足した。slice_model（claude-opus-5-5）、0.9 の登録値（`KNOBS_0_9`）、react。task の一覧は catalogue から、variant は `corpus/c-mix.json` から読むので、選び直しや再凍結があっても plan は手で直さずに追随する。
+
+| 腕 | 条件 | task | variant | seed | 本数 |
+|---|---|---|---|---|---|
+| C-mix | cmix（τ_mix 8000、pull clean） | Generation 4 ＋ Trap 4 | 凍結した v1 | s_base の推奨 10（trap も同じ） | 80 |
+| Δ_mix の比較 | c1、τ 8000 | Generation 4 | v1・v2 | 10（版の割当、推奨） | 80 |
+| Δ_mix の比較 | c2 | Generation 4 | v1・v2 | 10 | 80 |
+| pull 抑制の比較 | c2 | Trap 4 | v1 | s_trap ＝ ⌈60 / 4⌉ ＝ 15 | 60 |
+| **計** | | | | | **300** |
+
+run の順番は seed を外側に回す。cap や Console の上限で止まっても、どの腕も同じだけ欠ける。
+
+stub ドライバで、各腕から一本ずつ流した（費用ゼロ、台帳には書かない）。四本とも受理され、green になった。trace の刻印は次のとおりで、どれも plan どおりだった。
+
+- C-mix の trap：τ 8000、pull clean、v1
+- C1：τ 8000、pull none、v2
+- C2 の Generation：τ 0、pull clean、v2
+- C2 の trap：v1
+- run_limit はすべて 60 分 / 920,100 / 600、N_idle は 10
+
+### 4. 走らせる前に分かっていること：C2 の retrieval がゼロの見込み
+
+0.9 の slice_model で走った clean pull の run を数えた（p20・p21・p23・p24、計 68 本）。**retrieval.query は一度も出ていない。** invocation の中央値は 4 で、どの run も読んで、書いて、提出して終わっている。claude-opus-5 では、同じ数え方で p10 が 15/20、p13 が 8/8、p14 が 15/20 だった。
+
+p25 の C2 trap の腕もゼロなら、pull 抑制率の分母が無い。§3.5 の順序では、腕の終わりの時点で分母の問いが領域の問いより先に来るので、記録は **not-decidable** になる。版の検査は Δ_mix だけで閉じ、どの状態でそうなったかを記録に書く。
+
+それでもこの腕は走らせる。分母は測ってはじめて分かるもので、60 本で約 $3 しかかからない。
+
+Δ_mix の側も天井に近い見込みである。p20〜p23 の Generation はすべて 1 回目の提出で green だった。
+
+### 5. cap
+
+台帳の cap を 225 → **290** にした（`_the_cap_is_a_decision` に理由を追記した）。
+
+- spent は $200.85、11 月分は $17.99。
+- p25（約 $20）と (b)（約 $60）を終えると、11 月は台帳で約 $98 になる。
+- Console の workspace limit は独立した弁で、引き続きユーザーが管理する。
+
+### 次
+
+- p25 を走らせる。スリープは、そのプロセスの間だけ SetThreadExecutionState で止める。電源設定は変えない。
+- run の間に、読み出しの道具（Δ_mix、その区間、pull 抑制率と状態の順序）と、その自己検査を書く。
+
+---

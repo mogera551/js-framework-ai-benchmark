@@ -301,6 +301,17 @@ const entry = (o) => {
   check(!!c && c.from_p50 === 90000,
     'the candidates are the registered call ceiling times that, in the ceiling\'s own unit',
     `from_p50 read ${c?.from_p50}, expected 600 x 150`);
+  // Hole 16's two readings of "that call ceiling" (audit §239): the
+  // registered 600 gives 90,000; the candidate the wall-clock buys at p90
+  // latency, 1800 here, gives 270,000. A tool that multiplied the registered
+  // ceiling twice would print 90,000 in both places, so the figures must differ.
+  const alt = c?.at_the_candidate_call_ceiling;
+  check(!!alt && alt.call_ceiling === 1800 && alt.from_p90 === 270000 && c.from_p90 === 90000,
+    'hole 16\'s other reading is published beside the first: the candidate call ceiling (1800) times p90, against the registered 600 times p90',
+    `candidate reading ${JSON.stringify(alt)}, registered reading ${c?.from_p90}`);
+  check(/hole 16's other reading/.test(m.stdout) && /1,800 x p90 = 270,000/.test(m.stdout),
+    'and the console prints both readings',
+    m.stdout.slice(-600));
   check(/tokens per INVOCATION/.test(m.stdout) && /API seconds per INVOCATION/.test(m.stdout),
     'and the console prints the derivation rather than only declaring it available',
     m.stdout);

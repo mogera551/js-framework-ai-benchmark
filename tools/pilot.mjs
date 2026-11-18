@@ -488,6 +488,22 @@ const PLANS = {
   // that pilot: p10's and p20's arm at slice_model and 0.9's registered values,
   // resolved in §2.3's order (measure-knobs and measure-run-limit, --version 0.9).
   p24: () => ladderPlan('p24', KNOBS_0_9),
+  // P25 — §3.5's C-MIX CHECK, 0.9's (audit §239; the user chose the
+  // recommended seeds for the comparison arms). The check has never run: 0.8
+  // carried the condition into the harness at §223 and stopped there. Four arms,
+  // all at slice_model and 0.9's registered values:
+  //   C-mix          — the Generation tasks and the selected Trap tasks, at the
+  //                    variant frozen in corpus/c-mix.json, s_base's
+  //                    recommendation (10) for every task, trap tasks included
+  //                    ("s_trap does not apply here");
+  //   C1 at 8k, C2   — Δ_mix's comparison arms: the Generation tasks at both
+  //                    variants and the version's allocation (10 at the
+  //                    recommendation), so each is twice the C-mix arm's
+  //                    Generation half and Δ_mix lies on a 1.25-point grid;
+  //   C2 on Trap     — the pull-suppression comparison: the selected Trap tasks
+  //                    at the C-mix variant alone, s_trap = ⌈60 / n_trap⌉.
+  // 300 runs at four Generation and four Trap tasks.
+  p25: () => cmixPlan('p25'),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -660,6 +676,50 @@ function saturationPlan(name) {
             '--condition', 'c0', '--variant', variant,
             '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
         });
+      }
+    }
+  }
+  return runs;
+}
+
+// §3.5's C-mix check at the pilot framework. The task lists are read from the
+// catalogue (every Generation task; every selected Trap task) and the C-mix
+// variant from corpus/c-mix.json, so a re-selection or a re-frozen variant
+// moves the plan without an edit here. Seed-major across the four arms, so a
+// run the cap or the Console limit stops leaves every arm equally short rather
+// than one complete and another untouched.
+function cmixPlan(name) {
+  const slice = sliceModel(name);
+  const manifestOf = (id) => JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8'));
+  const ids = readdirSync(join(ROOT, 'tasks')).filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json'))).sort();
+  const gen = ids.filter((id) => manifestOf(id).type === 'Generation');
+  const trap = ids.filter((id) => { const m = manifestOf(id); return m.type === 'Trap' && m.selected === true; });
+  if (!gen.length) { console.error(`no Generation task in the catalogue — ${name} has no Δ_mix arm to run`); process.exit(2); }
+  const frozen = JSON.parse(readFileSync(join(ROOT, 'corpus', 'c-mix.json'), 'utf8')).variant;
+  if (!frozen) { console.error(`corpus/c-mix.json freezes no variant — ${name} runs C-mix at the one §3.5 freezes with the set`); process.exit(2); }
+  const sBase = Number(flag('--seeds', '10'));
+  const sTrap = trap.length ? Math.ceil(60 / trap.length) : 0;
+  const arms = [
+    { cond: 'cmix', tasks: [...gen, ...trap], variants: [frozen], seeds: sBase, extra: () => ['--condition', 'cmix'] },
+    { cond: 'c1', tasks: gen, variants: ['v1', 'v2'], seeds: sBase, extra: (v) => ['--condition', 'c1', '--tau', '8000', '--variant', v] },
+    { cond: 'c2', tasks: gen, variants: ['v1', 'v2'], seeds: sBase, extra: (v) => ['--condition', 'c2', '--variant', v] },
+    { cond: 'c2', tasks: trap, variants: [frozen], seeds: sTrap, extra: (v) => ['--condition', 'c2', '--variant', v] },
+  ];
+  const runs = [];
+  const top = Math.max(...arms.map((a) => a.seeds));
+  for (let seed = 1; seed <= top; seed += 1) {
+    for (const a of arms) {
+      if (seed > a.seeds) continue;
+      for (const task of a.tasks) {
+        for (const v of a.variants) {
+          runs.push({
+            task, framework: 'react', condition: `${a.cond}.${v}`, trial: seed, model: slice,
+            out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.${a.cond}.${v}.s${seed}.json`),
+            timeoutMs: 120 * 60000,
+            argv: [task, 'react', '--driver', 'anthropic', '--model', slice, ...a.extra(v),
+              '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9],
+          });
+        }
       }
     }
   }

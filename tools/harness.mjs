@@ -704,7 +704,21 @@ async function main() {
   if (condition === 'cmix' && args.includes('--tau')) fail('τ_mix is registered (§6.4: the base push budget) and is not a flag');
   const tau = condition === 'c1' ? Number(flag('--tau', 8000)) : condition === 'cmix' ? CONDITIONS.cmix.tau : 0;
   const pullChannel = CONDITIONS[condition].pull;
-  const variant = flag('--variant', 'v1');
+  // C-MIX RUNS THE VARIANT FROZEN WITH ITS SET, NOT ONE A FLAG NAMES (§3.5,
+  // audit §239): "one paraphrase variant per task — the variant carrying the
+  // smallest published variant ID, frozen and published with the C-mix
+  // document set". corpus/c-mix.json carries it and tools/check-c-mix.mjs
+  // checks it is that variant for every task C-mix runs; a --variant that names
+  // another is refused, as a --tau is, rather than silently run.
+  const cmixVariant = () => {
+    const v = JSON.parse(readFileSync(join(ROOT, 'corpus', 'c-mix.json'), 'utf8')).variant;
+    if (typeof v !== 'string' || !v) fail('corpus/c-mix.json freezes no variant, and §3.5 runs C-mix at the one frozen with its set');
+    return v;
+  };
+  const variant = condition === 'cmix' ? cmixVariant() : flag('--variant', 'v1');
+  if (condition === 'cmix' && args.includes('--variant') && flag('--variant', '') !== variant) {
+    fail(`C-mix runs the variant frozen with its document set (§3.5), ${variant}, and --variant asked for ${flag('--variant', '')}`);
+  }
   const trial = Number(flag('--trial', 1));
   const seed = Number(flag('--seed', 0));
 

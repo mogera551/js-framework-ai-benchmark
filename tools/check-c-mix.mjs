@@ -35,7 +35,7 @@
 // arithmetic in the other direction and says why single words could not carry
 // it.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -88,6 +88,36 @@ if (!set.concatenation_order) {
   fail('§3.1 the order documents are concatenated in is declared', 'no concatenation_order');
 }
 
+// THE VARIANT IS FROZEN WITH THE SET (§3.5's Execution clause, audit §239):
+// "one paraphrase variant per task — the variant carrying the smallest
+// published variant ID, frozen and published with the C-mix document set".
+// The file names one variant, so it has to be the smallest published ID of
+// EVERY task C-mix runs — the Generation tasks and the selected Trap tasks —
+// and a task whose smallest differed would need a per-task map this file does
+// not carry. IDs are ordered by their number (v2 before v10), not as strings.
+const TASKS_DIR = process.env.AOI_TASKS_DIR || join(ROOT, 'tasks');
+const variantNumber = (id) => Number((/^v(\d+)$/.exec(id) ?? [])[1] ?? NaN);
+const cmixTasks = existsSync(TASKS_DIR) ? readdirSync(TASKS_DIR)
+  .filter((id) => existsSync(join(TASKS_DIR, id, 'task.json')))
+  .filter((id) => {
+    const m = JSON.parse(readFileSync(join(TASKS_DIR, id, 'task.json'), 'utf8'));
+    return m.type === 'Generation' || (m.type === 'Trap' && m.selected === true);
+  })
+  .sort() : [];
+if (typeof set.variant !== 'string' || !set.variant) {
+  fail('§3.5 the C-mix variant is frozen with the set', 'no variant');
+} else {
+  for (const id of cmixTasks) {
+    const dir = join(TASKS_DIR, id, 'variants');
+    const ids = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)).filter((v) => Number.isFinite(variantNumber(v))) : [];
+    const smallest = ids.sort((a, b) => variantNumber(a) - variantNumber(b))[0];
+    if (smallest !== set.variant) {
+      fail('§3.5 the C-mix variant is the smallest published variant ID of every task C-mix runs',
+        `${id} publishes ${ids.join(', ') || 'no variant'}, so its smallest is ${smallest ?? 'none'}, and the set freezes ${set.variant}`);
+    }
+  }
+}
+
 // τ_mix is a token budget and §6.4's tokenizer is not carried here. A file that
 // pre-truncated with a word count would be publishing a token budget it had
 // measured in the wrong unit — the same error tools/build-corpus.mjs refuses by
@@ -122,6 +152,7 @@ for (const h of hits) {
 const frameworks = Object.keys(perFramework);
 const union = [...targets].sort();
 console.log(`${docs.length} document(s), ${docs.reduce((n, d) => n + terms(d.text).length, 0)} word(s)`);
+console.log(`variant ${set.variant ?? "(none)"}, frozen with the set — checked as the smallest published ID of ${cmixTasks.length} task(s) C-mix runs`);
 console.log(`verified against the UNION over ${frameworks.length} framework(s): ${union.length} trap-target norm(s)`);
 for (const fw of frameworks) {
   const mine = perFramework[fw];

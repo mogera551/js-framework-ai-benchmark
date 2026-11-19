@@ -504,6 +504,17 @@ const PLANS = {
   //                    at the C-mix variant alone, s_trap = ⌈60 / n_trap⌉.
   // 300 runs at four Generation and four Trap tasks.
   p25: () => cmixPlan('p25'),
+  // P26 — 0.9's STAGE 4 PART (b), THE MULTI-FW SLICE (audit §240). §12's
+  // definition site: "every framework of the panel, at slice_model (§6.4), at
+  // the floor seed allocation, over Comprehension L2 / L3, Modification L3 / L4
+  // and Generation L1 under C2, plus Generation L1 under C0 — 6 tasks × n_para
+  // × s_base plus the C0 arm's 2 × n_para × s_base, which is 80 runs per
+  // framework and 80 · n_FW across the panel". n_para is 2 and the floor s_base
+  // 5 (§6.4), so 400 runs at five frameworks. The allocation is the clause's
+  // and not a flag: a slice at other seeds is not the slice, so --seeds is
+  // refused. p3's reduced allocation (one paraphrase, a handful of seeds) was
+  // what fitted the cap then; this is the allocation itself.
+  p26: () => slicePlan('p26'),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -718,6 +729,46 @@ function cmixPlan(name) {
             timeoutMs: 120 * 60000,
             argv: [task, 'react', '--driver', 'anthropic', '--model', slice, ...a.extra(v),
               '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9],
+          });
+        }
+      }
+    }
+  }
+  return runs;
+}
+
+// §12's part (b) at its own allocation. Seed-major, then framework, then cell
+// and variant: a run the cap or the Console limit stops leaves every framework
+// and every cell short by the same seeds, so whatever completed is still a
+// balanced slice at fewer seeds rather than four frameworks and a fragment.
+function slicePlan(name) {
+  const slice = sliceModel(name);
+  if (args.includes('--seeds')) {
+    console.error(`${name} is §12's part (b), which runs at the floor seed allocation (s_base 5); --seeds is not a choice the clause leaves`);
+    process.exit(2);
+  }
+  const S_BASE_FLOOR = 5;
+  const PARA = ['v1', 'v2']; // n_para 2 (§6.4)
+  for (const task of [...SLICE_C2, ...SLICE_C0]) {
+    for (const v of PARA) {
+      if (!existsSync(join(ROOT, 'tasks', task, 'variants', `${v}.md`))) {
+        console.error(`${task} publishes no ${v}, and the slice runs every cell at n_para = ${PARA.length}`);
+        process.exit(2);
+      }
+    }
+  }
+  const cells = [...SLICE_C2.map((t) => [t, 'c2']), ...SLICE_C0.map((t) => [t, 'c0'])];
+  const runs = [];
+  for (let seed = 1; seed <= S_BASE_FLOOR; seed += 1) {
+    for (const framework of FRAMEWORKS) {
+      for (const [task, cond] of cells) {
+        for (const v of PARA) {
+          runs.push({
+            task, framework, condition: `${cond}.${v}`, trial: seed, model: slice,
+            out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.${framework}.${cond}.${v}.s${seed}.json`),
+            timeoutMs: 120 * 60000,
+            argv: [task, framework, '--driver', 'anthropic', '--model', slice,
+              '--condition', cond, '--variant', v, '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9],
           });
         }
       }

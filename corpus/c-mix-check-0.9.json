@@ -1,0 +1,428 @@
+{
+  "_what": "§3.5's C-mix check on one pilot framework's arms: Δ_mix, the pull-suppression rate, the states in §3.5's order and the version's verdict. This file registers nothing.",
+  "measured_by": "tools/measure-c-mix.mjs",
+  "registered": {
+    "version": "0.9",
+    "N_idle": 10,
+    "epsilon_mix_points": 25,
+    "sigma_pull": 0.6,
+    "tau_mix": 8000,
+    "base_push_budget": 8000,
+    "_rows": "§6.4's ε_mix, σ_pull, τ_mix (equal to §3.2's base push budget) and N_idle rows; the window is the opening N_idle agent steps (§3.5)"
+  },
+  "population": {
+    "traces": "traces/runs/pilot-p25",
+    "framework": "react",
+    "frozen_variant": "v1",
+    "runs_read": 300,
+    "ignored": {
+      "c0": 0,
+      "c3": 0,
+      "other_type": 0
+    }
+  },
+  "delta_mix": {
+    "formed": true,
+    "arms": {
+      "cmix": {
+        "n": 40,
+        "k": 40,
+        "rate": 1,
+        "rate_points": 100
+      },
+      "c1": {
+        "n": 80,
+        "k": 80,
+        "rate": 1,
+        "rate_points": 100
+      },
+      "c2": {
+        "n": 80,
+        "k": 79,
+        "rate": 0.9875,
+        "rate_points": 98.75
+      }
+    },
+    "comparator": "c1",
+    "comparator_tie": false,
+    "_comparator": "the comparison arm realizing the larger pooled pass@1; the selection bias of taking the larger of two arms is bounded by the arms' own half-widths and disclosed, not corrected (§3.5).",
+    "delta_points": 0,
+    "grid_points": 1.25,
+    "_grid": "1 / lcm(N_Cmix, N_comparison) (§3.5)",
+    "interval_wald": [
+      0,
+      0
+    ],
+    "abs_interval_wald": [
+      0,
+      0
+    ],
+    "closes_wald": true,
+    "interval_newcombe": [
+      -8.76,
+      4.58
+    ],
+    "abs_interval_newcombe": [
+      0,
+      8.76
+    ],
+    "closes_newcombe": true,
+    "estimators_agree": true,
+    "c2_runs_with_hint_before_index_1": 0,
+    "c2_runs_with_exec_before_index_1": 0
+  },
+  "pull_suppression": {
+    "window_invocations": 10,
+    "cmix": {
+      "n": 40,
+      "k": 0,
+      "rate": 0,
+      "fired_anywhere": 0
+    },
+    "c2": {
+      "n": 60,
+      "k": 1,
+      "rate": 0.016666666666666666,
+      "fired_anywhere": 1
+    },
+    "c2_trap_runs_at_other_variants_left_out": 0,
+    "c2_unhinted_phase_invocations": {
+      "n": 60,
+      "min": 4,
+      "p50": 5,
+      "max": 5,
+      "ended_by_a_hint_inside_the_window": 0
+    },
+    "state": "not-closable",
+    "rho_hat": 0,
+    "suppression_raw": 1,
+    "suppression": 1,
+    "upper_bound_raw": 1,
+    "upper_bound": 1,
+    "closes": false,
+    "ratio_grid_step": 1.5,
+    "closing_region": null
+  },
+  "verdict": {
+    "under_wald": {
+      "closes": true,
+      "on": "Δ_mix alone",
+      "record": "closes on Δ_mix alone: the pull-suppression side is not-closable and produces no verdict (§3.5)."
+    },
+    "under_newcombe": {
+      "closes": true,
+      "on": "Δ_mix alone",
+      "record": "closes on Δ_mix alone: the pull-suppression side is not-closable and produces no verdict (§3.5)."
+    }
+  },
+  "one_shot_window_faults": [],
+  "cost_by_arm": {
+    "c1_generation": {
+      "runs": 80,
+      "metered": 80,
+      "usd": 10.5976
+    },
+    "c2_generation": {
+      "runs": 80,
+      "metered": 80,
+      "usd": 5.1695
+    },
+    "cmix_generation": {
+      "runs": 40,
+      "metered": 40,
+      "usd": 2.6838
+    },
+    "c2_trap": {
+      "runs": 60,
+      "metered": 60,
+      "usd": 2.7541
+    },
+    "cmix_trap": {
+      "runs": 40,
+      "metered": 40,
+      "usd": 2.1695
+    }
+  },
+  "per_task": [
+    {
+      "task": "t-basket",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-basket",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-basket",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-basket",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-basket",
+      "type": "Generation",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-note-list",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-note-list",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-note-list",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-note-list",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-note-list",
+      "type": "Generation",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-reload-key",
+      "type": "Trap",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 15,
+      "pass1": 15,
+      "green": 15,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-reload-key",
+      "type": "Trap",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-remove-while-loading",
+      "type": "Trap",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 15,
+      "pass1": 15,
+      "green": 15,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-remove-while-loading",
+      "type": "Trap",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-saved-notes",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-saved-notes",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-saved-notes",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-saved-notes",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 9,
+      "green": 10,
+      "fired_in_window": 5
+    },
+    {
+      "task": "t-saved-notes",
+      "type": "Generation",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-shout-box",
+      "type": "Trap",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 15,
+      "pass1": 15,
+      "green": 15,
+      "fired_in_window": 1
+    },
+    {
+      "task": "t-shout-box",
+      "type": "Trap",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-tally-board",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-tally-board",
+      "type": "Generation",
+      "condition": "c1",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-tally-board",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-tally-board",
+      "type": "Generation",
+      "condition": "c2",
+      "variant": "v2",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-tally-board",
+      "type": "Generation",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-two-field-form",
+      "type": "Trap",
+      "condition": "c2",
+      "variant": "v1",
+      "n": 15,
+      "pass1": 15,
+      "green": 15,
+      "fired_in_window": 0
+    },
+    {
+      "task": "t-two-field-form",
+      "type": "Trap",
+      "condition": "cmix",
+      "variant": "v1",
+      "n": 10,
+      "pass1": 10,
+      "green": 10,
+      "fired_in_window": 0
+    }
+  ]
+}

@@ -52656,3 +52656,139 @@ p25 の C2 trap の腕もゼロなら、pull 抑制率の分母が無い。§3.5
 - run の間に、読み出しの道具（Δ_mix、その区間、pull 抑制率と状態の順序）と、その自己検査を書く。
 
 ---
+
+## §240 p25：C-mix の検査は Δ_mix だけで閉じた（pull 抑制は not-closable）。push は 324 token しか無かった。(b) の plan（p26）を組んだ
+
+2026-11-19、§239 の plan どおり p25 を走らせた。**300 本すべて green、$23.37、3.13 時間。** skip・拒否・kill はいずれも 0。API call は 1 本あたり 3〜5（中央値 3）。
+
+### 1. 読み出し
+
+読み出しの道具 `tools/measure-c-mix.mjs` と自己検査 `tools/test-measure-c-mix.mjs`（24/0）は、run の間に書いた（§239 の「次」）。出力は `corpus/c-mix-check-0.9.json`。
+
+**Δ_mix（Generation 4 task、pass@1 をまとめたもの）**
+
+| 腕 | variant | pass@1 |
+|---|---|---|
+| C-mix | 凍結した v1 | 40/40 ＝ 100 |
+| C1、τ 8000 | v1・v2 | 80/80 ＝ 100 |
+| C2 | v1・v2 | 79/80 ＝ 98.75 |
+
+比較相手は max(C1@8000, C2) ＝ C1 で、**Δ_mix ＝ 0 点**（格子は 1/lcm(40, 80) ＝ 1.25 点）。
+
+| 区間の推定量 | Δ_mix の区間 | \|Δ_mix\| の区間 | ε_mix ＝ 25 に対して |
+|---|---|---|---|
+| Wald | [0, 0] | [0, 0] | 閉じる |
+| Newcombe（Wilson の hybrid） | [−8.76, +4.58] | [0, 8.76] | 閉じる |
+
+§3.5 は区間の推定量を名指していない。ε_mix の (iv) は中ほどの率で Wald を使って計算している。しかし率が 0 か 1 のとき Wald の幅はゼロになり、今回はちょうどその天井にいた。そこで道具は Newcombe も並べ、二つの結論が分かれたら報告することにしていた。**分かれなかった。**
+
+C2 で 1 回目の提出が通らなかった 1 本は、t-saved-notes の v2・seed 7 である。1 回目は component のファイルを書かないまま提出していて、core 5 項目がすべて落ちた。2 回目で green になった。C2 の run で、index 1 の前に hint が出たものは 0 本だった（§3.5 が開示を求める「C2 は verified-first-shot」の点）。
+
+**pull 抑制（選ばれた Trap 4 task、v1）**
+
+| 腕 | 最初の 10 invocation で retrieval.query | run 全体で |
+|---|---|---|
+| C-mix | 0/40 | 0 |
+| C2（s_trap 15） | 1/60 | 1 |
+
+C2 で発火した 1 本は t-shout-box の seed 14 で、3 番目の invocation だった。
+
+状態の順序は次のとおり（§3.5、腕の終わりの時点）。
+
+1. trap の行はあるので、not-applicable ではない。
+2. 腕の終わりでは、分母の問いを領域の問いより先に置く。C2 の発火率は 1/60 で 0 ではないので、**not-decidable ではない**。
+3. 実現した p₁ ＝ 1/60 での閉じる領域は**空**である。k ＝ 0 の上界は定義上 1 になる。k ≥ 1 では ρ̂ ＝ 1.5k ≥ 1.5 で、SE_rel は C2 の項だけで √((1 − p₁)/(60 p₁)) ≈ 0.99 になるので、1 − 1.645·SE_rel が負になり、上界は 1 を超える。→ **not-closable**（版の状態）。
+
+点推定は ρ̂ 0、抑制率 1、片側の上界 1 で、σ_pull 0.6 に届かない。
+
+**判定**：Wald でも Newcombe でも同じで、「Δ_mix だけで閉じる。pull 抑制の側は not-closable なので判定を出さない（§3.5）」。§3.5 は、pull 抑制の側が判定を出さない三つの状態（not-applicable、not-closable、not-decidable）では Δ_mix だけで閉じると書いている。
+
+### 2. §239 の見込みを訂正する
+
+§239 は、opus-5-5 の clean pull の 68 本（p20・p21・p23・p24）で retrieval.query がゼロだったことから、「p25 の C2 trap の腕もゼロなら not-decidable」という見込みを書いた。実際には分母があり、記録は not-closable になった。
+
+**opus-5-5 で retrieval が出るかどうかは、モデルではなくセルで決まっていた。**
+
+- t-saved-notes の C2・v2：10 本中 5 本が、5 番目か 6 番目の invocation で検索した（v1 は 0/10）。
+- t-shout-box の C2・v1：15 本中 1 本。
+- p20〜p24 の 68 本でゼロだったのは、それらのセルの性質だった。
+
+### 3. 見つけたこと：C-mix の push は 324 token で、τ_mix の 4%
+
+C1 の 1 本あたりの費用は、C-mix の約 2 倍（$0.132 と $0.067）だった。両方とも 8000 token まで push するはずなので、台帳の token を腕ごとに見た。1 call あたりの prompt の大きさ（input ＋ cache_read ＋ cache_write を call 数で割ったもの、API の tokenizer）は次のとおり。
+
+| 腕（Generation） | call/run | prompt/call |
+|---|---|---|
+| C2 | 3.29 | 約 3,520 |
+| C-mix | 3.33 | 約 4,100 |
+| C1、τ 8000 | 3.40 | 約 15,370 |
+
+C-mix の prompt は C2 より約 600 token 大きいだけである。C1 は約 11,900 大きい。
+
+原因は器械ではなく、凍結物の大きさだった。`corpus/c-mix.json` の 5 文書は、harness の tokenizer で**計 324 token**である。harness はそれを宣言順に、文書単位で τ_mix まで入れるので、全部が入って切り詰めは起きない。§223 の実装の記録はこの数字を書いていたが、大きさを問題として扱った記録は無い。
+
+- **§3.5 の規範の文**（"a generic entry-point document set truncated to τ_mix"）は上限を書くだけで、集合の大きさの下限は書いていない。だから器械は spec どおりで、0.9 の判定もそのまま立つ。
+- **§3.5 の動機の文**（"Real agent setups typically combine a few thousand tokens of standing push (entry-point files, project instructions) with pull. C-mix quantifies the distance between C2 and that regime"）が言う regime とは、一桁違う。
+- 今回の Δ_mix が測ったのは、「C2 と、C2 に 324 token の standing push を足したものの距離」である。
+
+この扱い（観察として記録するだけにするか、次の版の穴にするか）は**ユーザーの判断を待つ**。集合を Stage 4 で作り直して C-mix を取り直す道もある。しかし集合は「frozen and published per version」で、Stage 3 のものである。0.9 の中で入れ替えると、版の凍結物を Stage 4 で動かすことになる。
+
+### 4. p21・p22 を 0.9 の読みとして使えるか（§237 からの持ち越し）
+
+p21（trap の観察数、8 本、$0.34）と p22（L1 飽和、100 本、$9.86）は、0.8 の knob（N_idle 30、token 2,000,000）で走った。0.9 と違うのはこの二つだけで、モデル（opus-5-5）、request の設定、call 上限 600、wall-clock 60 分、n_sub、N_stall は同じである。
+
+| | p21 | p22 |
+|---|---|---|
+| 条件 | C2（trap） | C0・C1 |
+| invocation の最大 | 5 | 6 |
+| hint | 0 | 0（C0・C1 では ladder が発火しない） |
+| 1 本の token の最大 | 13,556 | 204,189 |
+
+どの run も、N_idle 10 にも 920,100 にも届いていない。0.9 の knob で走っていても、同じ run になっていたはずである（N_idle は hint の引き金で、p22 の条件では効かない。p21 の run は 5 invocation 以内に提出している）。ただし trace に刻まれている knob は 0.8 の値で、§2.3 の stand-in の分岐が読むのは「どの値で走ったか」である。θ_sat の行と R の観察数の行には stand-in の状態が無い（穴 #14 は次の版に送ったまま）。
+
+使うか取り直すかは**ユーザーの判断を待つ**。
+
+### 5. (b) の plan：p26
+
+§12 の Stage 4 の行が (b) の定義の場所で、そこは「every framework of the panel, at slice_model (§6.4), at the floor seed allocation, over Comprehension L2 / L3, Modification L3 / L4 and Generation L1 under C2, plus Generation L1 under C0 … 80 runs per framework and 80 · n_FW across the panel」と書いている。
+
+`tools/pilot.mjs` に `slicePlan` と p26 を足した。
+
+| 腕 | task | variant | seed | 1 FW あたり |
+|---|---|---|---|---|
+| C2 | t-clear-while-filtered（Comprehension L2）、t-retry-after-failure（L3）、t-due-dates（Modification L3）、t-take-back（L4）、t-note-list・t-tally-board（Generation L1） | v1・v2（n_para 2） | 5（s_base の下限） | 60 |
+| C0 | t-note-list・t-tally-board | v1・v2 | 5 | 20 |
+| **計** | 5 FW（react・vue・svelte・solid・angular） | | | **80 × 5 ＝ 400** |
+
+- seed は定義の文が決めている（下限）。`--seeds` を渡すと拒む。
+- run の順番は seed、FW、セル、variant の順に回す。途中で止まっても、どの FW のどのセルも同じ seed だけ欠ける。
+- slice_model（claude-opus-5-5）と 0.9 の登録値（`KNOBS_0_9`）で走る。
+
+**stub で確かめたこと**（費用ゼロ、台帳には書かない）：
+
+- t-note-list の C2・v2 と C0・v2 を 5 FW で流した。10 本とも green で、trace の FW 版（19.2.8・3.5.41・5.56.10・1.9.15・20.3.29）、条件、variant、knob（N_idle 10、920,100、600）は plan どおりだった。
+- Comprehension と Modification の 4 task の v2 は、これまでの pilot で一度も走っていない（`--variant` を渡してきた plan は、飽和の腕〔C0・C1 の Generation〕と p25〔Generation と Trap〕だけである）。そこで 5 FW で v2 を stub で流した（Comprehension は stub-answer、Modification は stub-green）。**20 本とも green** で、variant は v2 と刻まれた。
+  - 途中で 2 本が異常に終わった（vue の t-take-back は npm ci の失敗で RUN NOT STARTED、svelte の t-clear-while-filtered は trace なし）。原因は PC のスリープで、10:18 にアイドルでスリープし、10:49〜12:49 は休止状態だった。この検査の script はスリープを止めていなかった。起きてから 2 本だけ流し直すと、両方 green（36 秒・22 秒）だった。task と器械の欠陥ではない。
+  - p26 本体は p25 と同じく、SetThreadExecutionState でスリープを止めて走らせる。ただし、蓋を閉じたときのスリープは止まらない。
+
+**見積り**：p20〜p24 の実費（react のセルごとの平均）では 1 FW あたり約 $4.1、400 本で**約 $20**。p23 の多 FW smoke の平均（1 本 $0.061）で数えると約 $24。時間は 1 本 0.5〜0.8 分で、5〜6 時間。台帳の残りは $65.77。
+
+### 6. 費用と台帳
+
+| 腕 | 本数 | 費用 |
+|---|---|---|
+| C-mix・Generation | 40 | $2.68 |
+| C-mix・Trap | 40 | $2.17 |
+| C1@8000・Generation | 80 | $10.60 |
+| C2・Generation | 80 | $5.17 |
+| C2・Trap | 60 | $2.75 |
+| **計** | 300 | **$23.37** |
+
+台帳は $224.23/$290。11 月分は $41.36。
+
+### 次
+
+- 二つの判断を待つ：C-mix の push の大きさの扱い（§3）と、p21・p22 の扱い（§4）。
+- 承認を得てから p26 を走らせる。
+
+---

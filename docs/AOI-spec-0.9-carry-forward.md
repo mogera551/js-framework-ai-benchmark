@@ -1,0 +1,165 @@
+# What 0.9's own Stage 4 found — the carry-forward record
+
+**Opened 2026-11-23 (audit §241). 0.9 is adopted and canonical (audit §236).**
+
+This file records what 0.9's own Stage 4 found after adoption, as evidence the
+next version starts from. Nothing here amends 0.9: **an adopted edition is not
+edited on results its own pilot produced**, which is the rule
+`docs/AOI-spec-0.8-carry-forward.md` states for 0.8 and applies here unchanged.
+Every verdict 0.9's Stage 4 reached stands under 0.9's text as it is.
+
+What 0.9 carried at drafting time is not restated: holes #15 and #16 are in
+`docs/AOI-spec-0.9-draft.md` under "Carried to the next version", with the map
+for the next attempt, and the holes and items 0.9 did not open are under "Not
+opened" in the same file. Item 4 below adds 0.9's Stage 4 evidence to hole #16
+without restating it.
+
+An item leaves this file when a version's body carries it. An item a version
+declines is recorded here as declined, with the reason, rather than deleted.
+
+---
+
+## 1. Hole #25 — C-mix's document set has a ceiling and no floor
+
+**Found 2026-11-19 at p25 (audit §240); registered as a hole by the user on
+2026-11-23 (audit §241).**
+
+§3.5's normative sentence asks for "a generic entry-point document set
+truncated to τ_mix (registry §6.4), machine-verified to contain none of the
+trap-target norms, frozen and published per version". It bounds the set from
+above and says nothing about how much of τ_mix the set fills. §3.5's
+motivating sentence describes the regime C-mix is for: "Real agent setups
+typically combine a few thousand tokens of standing push (entry-point files,
+project instructions) with pull. C-mix quantifies the distance between C2 and
+that regime".
+
+The set Stage 3 froze (`corpus/c-mix.json`, five documents) is **324 tokens**
+on the harness's tokenizer, 4% of τ_mix = 8,000. The harness takes it whole
+document by whole document up to τ_mix, so nothing is truncated and the
+truncation clause never acts. The ledger shows what reached the model, as
+prompt tokens per API call (input + cache read + cache write, over calls, on
+the API's tokenizer), on p25's Generation arms:
+
+| Arm | calls / run | prompt / call |
+|---|---|---|
+| C2 | 3.29 | about 3,520 |
+| C-mix | 3.33 | about 4,100 |
+| C1 at τ 8,000 | 3.40 | about 15,370 |
+
+C-mix sat about 600 tokens above C2, where C1 sat about 11,900 above it. **What
+0.9's Δ_mix measured is the distance between C2 and C2 plus 324 tokens of
+standing push**, not the distance to the regime the motivating sentence names.
+The verdict stands — Δ_mix = 0 points, inside ε_mix under Wald and Newcombe
+alike (`corpus/c-mix-check-0.9.json`) — and the instrument is as §3.5 writes
+it; the hole is in what the text asks of the set.
+
+What a version taking it up decides — a map, not a proposed text:
+
+- **A floor, or a construction rule, for the set.** Either a minimum share of
+  τ_mix the frozen set must reach, or a Stage 3 procedure that produces a set of
+  the size the motivating sentence describes. Either one makes the truncation
+  clause operative, and then the harness's whole-document rule (the procedure
+  §3.1 applies to the C1 bundle) decides where the set is cut, so the
+  concatenation order the file declares starts to matter.
+- **Or narrow the motivating sentence** to the regime the set does reach.
+- **The contamination check scales with the text.** "None of the trap-target
+  norms of any framework" is checked against the union of the panel's targets
+  and re-run after Stage 4 entry's re-selection (`tools/check-c-mix.mjs`); a
+  set about twenty times larger is that much more text in which a norm can
+  occur.
+- **Who writes it.** The set is meant to be "the kind of standing context a team
+  writes for its own repository" (`corpus/c-mix.json`'s own reason for not
+  drawing on the corpus); this repository has one author, which is the
+  constraint 0.8's Stage 4 record (`corpus/stage-4-0.8.json`) names for the
+  classifier and blinded double-judgment tests.
+- **What a re-run costs.** Only the C-mix arm reads the set. p25's comparison
+  arms (C1 at 8,000 and C2 on the Generation tasks, C2 on the Trap tasks) do not,
+  so a re-taken check needs a new C-mix arm (80 runs at four Generation and four
+  Trap tasks) and the comparison arms only where the version, the model or the
+  harness's request configuration moved.
+
+---
+
+## 2. The C2 firing rate at slice_model is far under the planning assumption the pull-suppression check is sized at
+
+**Found 2026-11-19 at p25 (audit §240).**
+
+The σ_pull row sizes the pull-suppression bound at the s_trap row's first
+planning assumption, p₁ = 0.4, and states that at p₁ = 0.2 the closing region at
+a full row is empty, "so a pilot whose trap rows fire well under the first
+planning assumption … cannot close this check whatever it observes".
+
+At slice_model (`claude-opus-5-5`), retrieval.query inside the opening N_idle =
+10 invocations on the selected Trap tasks under C2:
+
+| Pilot | Runs | Fired |
+|---|---|---|
+| p21 (0.8's knobs) | 8 | 0 |
+| p25 (0.9's values, s_trap 15) | 60 | 1 (t-shout-box, seed 14) |
+
+The realized p₁ is 1/60 at p25. The arm had a denominator, so at the end of the
+arm §3.5's order recorded **not-closable**, the closing region at p₁ = 1/60
+being empty, and the version closed on Δ_mix alone. At this model, firing
+depends on the cell: on the Generation tasks under C2, t-saved-notes at v2
+searched in 5 of 10 runs and at v1 in none, and the 68 clean-pull runs of p20,
+p21, p23 and p24 searched in none.
+
+This is the same kind of evidence as 0.8's carry-forward item 5 (u₀ and v₀):
+a planning assumption set before any run at the version's model, which the
+model's own runs sit far from. A version that takes up item 5 should take this
+one with it, since p₁ sizes both the s_trap row and the σ_pull bound.
+
+---
+
+## 3. Hole #14 bore on 0.9's Stage 4 once — p21 and p22 read for 0.9 by argument
+
+**Decided by the user on 2026-11-23 (audit §241).**
+
+Hole #14 (a stand-in state for every row that reads pilot runs) was not opened
+at 0.9. §2.3's stand-in branch covers the knob rows; θ_sat's row and §5.2-R's
+observation-count criterion have no stand-in state. p21 (the trap arm, 8 runs)
+and p22 (L1 saturation, 100 runs) ran at slice_model under 0.8's knobs (N_idle
+30, token ceiling 2,000,000), and their read-outs are `corpus/r-observations-0.9.json`
+and `corpus/saturation-0.9.json` (audit §229). The two values that differ
+from 0.9's acted on no run:
+
+| | p21 | p22 |
+|---|---|---|
+| Conditions | C2 (Trap) | C0, C1 |
+| Most invocations in a run | 5 | 6 |
+| Hints | 0 | 0 (the ladder does not fire under C0 or C1) |
+| Most tokens in a run | 13,556 | 204,189 |
+
+No run reached N_idle = 10 invocations without a submission, and none came
+within a factor of four of 920,100 tokens. The user decided to read both as
+0.9's on that ground, rather than re-run 108 runs (about $10) whose outcome the
+argument already fixes. The traces still stamp 0.8's knobs.
+
+For hole #14's next attempt, this is a candidate for what the stand-in state
+says: **a run at other values is admissible to a row where none of the
+differing values could have acted on it**, and which values can act is a
+property of the row and the run — N_idle acts only where the ladder is live
+and a run went that many invocations unsubmitted; a ceiling acts only where a
+run reached it.
+
+---
+
+## 4. Hole #16 at 0.9's own Stage 4 (evidence for the draft's carried item)
+
+**p24, 2026-11-18 (audit §238); the reading was decided by the user on
+2026-11-19 (audit §239).**
+
+At 0.9's registered values, p24's p90 is 1,499.8 tokens per invocation and the
+wall-clock buys 761 invocations at the p90 latency (4.73 s).
+
+- Reading A, "that call ceiling" as the call-ceiling candidate: 761 × 1,499.8
+  = **1,141,348**, above 920,100. No converging run was truncated, so (iv)
+  raises nothing and **920,100 stands**. This is the reading the user chose.
+- Reading B, the registered call ceiling: 600 × 1,499.8 = **899,880**, below
+  920,100 — a lowering inside 0.9 that would turn p24 itself into a stand-in run
+  against the new value, which is hole #15's paradox.
+
+`tools/measure-run-limit.mjs` publishes both (`from_p90` is reading B,
+`at_the_candidate_call_ceiling` is reading A, `corpus/run-limit-0.9-stage4.json`);
+the instrument does not choose, and the record that applies it says which
+reading it used.

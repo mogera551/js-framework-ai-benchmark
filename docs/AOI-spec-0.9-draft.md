@@ -479,6 +479,8 @@ version adopting it must also carry, which is the map for the next attempt:
 
 0.9 needs neither: its figures are provisional, chosen at the version boundary, and its own Stage 4 resolves them under the rules as they stand, so part (b) does not wait on either.
 
+**After adoption (added 2026-11-23, audit §241).** What 0.9's own Stage 4 found is recorded in `docs/AOI-spec-0.9-carry-forward.md`: hole #25 (C-mix's document set has a ceiling and no floor), the C2 firing rate at slice_model against the pull-suppression check's planning assumption, hole #14's one bearing on the stage, and p24's evidence for hole #16 above.
+
 ## Not opened
 
 Holes #1–#5, #8, #9, #12, #14, #18, #19 and §13-11; carry-forward items 2's

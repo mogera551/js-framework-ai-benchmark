@@ -53143,3 +53143,96 @@ p26 の Generation L1 の実費は、C2 が 1 本 $0.062、C0 が $0.060 だっ�
 - 有効重みの norm の検査、それから `excluded@v` の凍結。
 
 ---
+
+## §245 p27（D の腕、200 本）：D_conv は全 FW・両条件で 0 で、D × Generation L1 は shared-failure として残った。読む途中で judge の偽陰性を二つ見つけた（D の判定は左右されない）
+
+2026-11-23、§244 で組んだ p27 を走らせ、D を読んだ。
+
+### 1. 実行
+
+- **200/200 green**、0 skipped・0 refused・0 killed、実時間 2.43 時間。API 呼び出しは 1 本あたり最小 3・中央値 4・最大 6。
+- 費用は **$12.03**（C2 100 本 $6.06、C0 100 本 $5.97）。§244 の見積り $12.2 とほぼ同じ。台帳は **$264.59/$290**（11 月分 $81.73）。
+- 残した成果物は 200 本で 46 MB（submissions だけ。§244 の見積り約 50 MB）。
+
+### 2. D の読み（`node tools/measure-d.mjs --traces pilot-p27`、`corpus/d-slice-0.9.json`）
+
+- 200 本すべてが green で、200 本すべてについて、残した木がハッシュの照合を通り、judge にかかった。母集団から外した run は 0 本。
+- **同値類に入った run は 0 本**。D_conv は 5 FW × C0・C2 のすべてで 0/20。
+- §7.1 の検査は両条件とも ŝ 0、U 0、中央値 0 で **not-near-top**。D の組の除外には両条件での除外が要るので、**D × Generation L1 は残る**。test らしいパスを外した読みでも同じである。
+- これは §7.1 が名指しで残す場合である：「a pair whose dispersion falls below d_min but whose cross-FW median does *not* sit within d_near of the top of the scale is not excluded — the shared-failure case the second condition exists to keep」。どの FW も同値類に届かないという共有の失敗であり、組は重みを保つ。
+- `node tools/measure-slice.mjs --traces pilot-p26 --d corpus/d-slice-0.9.json` で slice の読み出しに入れた。`corpus/slice-0.9.json` の差分は D の組だけである（not-computed → kept、条件ごとの値と検査、読み出しの出所）。**版の読みの除外集合は §243 の 9 組のまま変わらない。**
+
+### 3. 同値類から外れた中身
+
+judge にかかったパスの差は 383 件で、**すべて not-equivalent** だった。片側にしかないパス（missing-in-candidate・extra-in-candidate）は 0 件である。つまり、モデルは参照と同じファイル名の集合を書き、外れているのは中身である。
+
+| task × FW | 同値でなかったパス（20 本中） |
+|---|---|
+| t-note-list react・solid | `src/App.tsx` 20、`src/NoteList.tsx` 20 |
+| t-note-list vue | `src/App.vue` 20、`src/NoteList.vue` 20 |
+| t-note-list svelte | `src/lib/NoteList.svelte` 20 |
+| t-note-list angular | `src/app/app.ts` 20、`src/app/note-list.ts` 20、`src/app/app.spec.ts` 20 |
+| t-tally-board react・solid | `src/App.tsx` 20、`src/TallyBoard.tsx` 20 |
+| t-tally-board vue | `src/App.vue` 20、`src/TallyBoard.vue` 20 |
+| t-tally-board svelte | `src/lib/TallyBoard.svelte` 20 |
+| t-tally-board angular | `src/app/app.ts` 20、`src/app/tally-board.ts` 20、`src/app/app.spec.ts` 3 |
+
+svelte では `App.svelte` も judge にかかり、同値と判定された（judge にかかったのは 2 パスで、差は 1 パス）。
+
+### 4. 読む途中で見つけた judge の偽陰性二つ
+
+一本（t-tally-board react c2 v1 s1）の `TallyBoard.tsx` を参照と並べた。候補と参照の違いは次の五つだった。
+
+1. default export か、名前付き export か。
+2. `type="button"` の追加。
+3. JSX の属性の順序。
+4. 局所の名前（`[list, setList]` と `[tallies, setTallies]`、arrow の引数）。
+5. セミコロンの有無。
+
+judge の正規化した形を突き合わせると、最初の差は 1〜2 行目の import に出ていた。原因は 5 で、**候補はセミコロンを書かない書き方（ASI）、参照は書く書き方であり、正規化した形が `SemicolonToken` を印字していた**。3 行目では 4 が残っていて、**`useState` の分割代入の名前が改名されていなかった**。
+
+参照の一箇所だけを変えたファイルで確かめた（`tasks/t-tally-board/reference/react/files/src/TallyBoard.tsx`、judge@9a406a330d9d17f1）。
+
+| 変形 | 宣言された類 | judge |
+|---|---|---|
+| `tallies`・`setTallies` を `list`・`setList` に変えるだけ | alpha-renaming | **NOT EQUIVALENT** |
+| 文末のセミコロン 4 個を外すだけ | formatting-and-comment-differences | **NOT EQUIVALENT** |
+| 対照：arrow の引数 `was` を `prev` に変えるだけ | alpha-renaming | EQUIVALENT |
+
+どちらも、task が宣言した類に入る純粋な変形に対する偽陰性である。
+
+- **セミコロン**：judge の冒頭の注釈は、formatting の類は「parsing at all」で吸収されると書く（AST は空白・改行・引用符・末尾のカンマ・コメントを持たない）。しかし文末のセミコロンは、TypeScript の構文木では文の子のトークンとして残り、正規化した形に印字される。
+- **分割代入の名前**：`RULE.syntax` は、呼び出しを source とする binding pattern を展開しない（「a source that is a call is left alone」。展開すると呼び出しが二度評価されるためで、これ自体は正しい）。しかしその pattern の要素の名前には、`RULE.alpha` の改名（局所は初期化子の digest に改名される）も届いていない。`const [x, setX] = useState(...)` は react の状態の書き方そのもので、solid の `createSignal` も同じ形である。
+
+**適合検査の pair 集合には、どちらの形も入っていない。**
+
+- `tasks/*/pairs/variants` の .ts・.tsx 3,112 ファイルのうち、文末のセミコロンを省いた文（変数宣言・式文・import・return）を持つファイルは **0 件**。
+- 状態の分割代入（`const [a, b] = useState|createSignal(...)`）を持つ 362 ファイルのうち、名前が同じパスの参照と違うのは 2 件だけだった（t-note-list の p-03 の react・solid）。その 2 件は二つの宣言の順序を入れ替えた pair（independent-statement-reordering）で、名前の集合は同じである。**分割代入の名前を変えた pair は 0 件**。
+
+なので適合検査の 0/402 は、この二つの類を測っていない。`corpus/judge-conformance.json` の `_what_follows` は「The next thing that would move the rate is model output」と書いており、その予告どおり、モデルの出力が初めて judge にかかったところで見つかった。
+
+### 5. D の判定は二つの欠陥に左右されない
+
+- **セミコロンを吸収した場合**（scratchpad の probe。judge の出力した正規化形から `SemicolonToken:;` を除いて比べ直した）：vue の `App.vue` 40 件（2 task × 20）が同値に変わる。しかし、その 40 本はどれも同じ run の別のファイル（`NoteList.vue`・`TallyBoard.vue`）が外れたままなので、**同値類に入る run は 0 本のまま**である。
+- **分割代入の名前を改名した場合**：これが効くのは react と solid の状態の名前だけである。react・solid の 80 本は、**すべて default export と `type="button"` を持っている**（solid の t-tally-board のうち 8 本は `For` でなく `Index`）。default export はモジュールの interface（importer が書く名前）を、`type="button"` は DOM の属性を変える。どちらも宣言された四つの類の外なので、改名を直しても 80 本は同値類の外に残る。
+- **他の FW の残りの差**（各 FW 一本を目で見た）も、宣言された類の外にある：vue は `START.map((t) => ({ ...t }))` で配列を複製し、markup の属性の順序が違う。svelte は名前付きの関数を作らずハンドラを inline に書く。angular は `standalone: true` と `protected readonly` を書かない。solid は `Index` を使い、`{' '}` を足す。
+
+つまり **D_conv = 0 は、judge が完全でも 0 である**。一から書いたコンポーネントは、参照と同じファイル構成・同じ振る舞いでも、宣言された四つの変形の外の書き方の差（export の形、冗長な属性・既定値、ハンドラの置き方、list を描く component の選び方）を必ずどこかに持つ。slice_model での D は、FW を分ける量ではなく、全 FW に共通の床である。
+
+### 6. 判断待ち：judge の二つの欠陥の扱い
+
+| | 中身 |
+|---|---|
+| **A（推奨）** | judge を直す。文末のセミコロンを印字しない。呼び出しを source とする binding pattern の要素を、局所の改名と同じ規則（初期化子の digest と位置）で改名する。適合検査の pair 集合に二つの形の in-class pair を足し、`tools/check-judge.mjs` を回し直す（偽陽性の側 505 件も含め、API は使わない）。p27 の残した成果物で D を読み直す（無料）。judge の版は変わる。D の判定は変わらない見込み（上の 5）。 |
+| B | judge は 0.9 の器械として judge@9a406a330d9d17f1 のまま使い、二つの欠陥を 0.9 の carry-forward に登録して 0.10 で直す。D の判定が二つに左右されないことを、証拠として添える。 |
+
+### 7. 費用
+
+p27 の $12.03 だけ。judge の probe は API を使っていない。台帳 **$264.59/$290**。
+
+### 次
+
+- 判断（A か B）を受けて、judge を扱う。
+- 有効重みの norm の検査（§7.5、e_cap 2）、それから `excluded@v` の凍結。D の判定はどちらの判断でも変わらないので、この二つは判断を待たずに進められる。
+
+---

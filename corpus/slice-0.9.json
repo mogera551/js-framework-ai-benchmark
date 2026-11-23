@@ -1480,24 +1480,80 @@
         "c0",
         "c2"
       ],
-      "state": "not-computed",
-      "reason": "D_conv judges each green run's final artifact against the reference equivalence class (§5.2-D); the trace carries the artifact's file list and hash only, and the slice's work trees were not kept",
-      "greens_per_condition": {
+      "state": "kept",
+      "reason": "not excluded under c0 and c2, which the conjunction needs (§12 Stage 4(b))",
+      "from": {
+        "read_out": "corpus/d-slice-0.9.json",
+        "traces": "traces/runs/pilot-p27",
+        "judge": "judge@9a406a330d9d17f1"
+      },
+      "per_condition": {
         "c0": {
-          "react": 20,
-          "vue": 20,
-          "svelte": 20,
-          "solid": 20,
-          "angular": 20
+          "values": [
+            {
+              "framework": "react",
+              "points": 0
+            },
+            {
+              "framework": "vue",
+              "points": 0
+            },
+            {
+              "framework": "svelte",
+              "points": 0
+            },
+            {
+              "framework": "solid",
+              "points": 0
+            },
+            {
+              "framework": "angular",
+              "points": 0
+            }
+          ],
+          "test": {
+            "state": "not-near-top",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 0,
+            "distance_from_top": 100
+          }
         },
         "c2": {
-          "react": 20,
-          "vue": 20,
-          "svelte": 20,
-          "solid": 20,
-          "angular": 20
+          "values": [
+            {
+              "framework": "react",
+              "points": 0
+            },
+            {
+              "framework": "vue",
+              "points": 0
+            },
+            {
+              "framework": "svelte",
+              "points": 0
+            },
+            {
+              "framework": "solid",
+              "points": 0
+            },
+            {
+              "framework": "angular",
+              "points": 0
+            }
+          ],
+          "test": {
+            "state": "not-near-top",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 0,
+            "distance_from_top": 100
+          }
         }
-      }
+      },
+      "reading_outside_tests": "kept"
     }
   ],
   "settled_knots": {
@@ -1600,7 +1656,6 @@
     }
   },
   "not_computed": {
-    "D": "needs the equivalence judge on each green run's final artifact; the slice's trees were not kept",
     "effective_weight_norm": "reads the §4.1 matrix and the registered weights over every cell; checked at the settled exclusion set by a separate step",
     "touch_test_predicate": "the touch side subtracts the task's test files (§2.2's E \\ R), whose inputs the trace does not carry; edited files that look like tests are counted in run_facts.test_like_edits, and where there are none the subtraction changes no value"
   },

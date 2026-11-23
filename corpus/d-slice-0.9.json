@@ -1,0 +1,5030 @@
+{
+  "_what": "§12 Stage 4 part (b)'s D pair — D_conv per framework and condition on the Generation L1 cell, and §7.1's non-degeneracy test per condition — read from the slice arm that keeps its artifacts. It registers nothing.",
+  "measured_by": "tools/measure-d.mjs",
+  "version": "0.9",
+  "registered": {
+    "n_D": 10,
+    "d_min": 5,
+    "d_near": 10
+  },
+  "judge": "judge@9a406a330d9d17f1",
+  "traces": {
+    "dir": "traces/runs/pilot-p27",
+    "artifacts": "traces/runs/pilot-p27-artifacts",
+    "read": 200,
+    "slice_model": "claude-opus-5-5"
+  },
+  "run_facts": {
+    "green": 200,
+    "judged": 200,
+    "in_class": 0,
+    "not_green": 0,
+    "left_out": []
+  },
+  "units": {
+    "c0": [
+      {
+        "framework": "react",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "vue",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "svelte",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "solid",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "angular",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      }
+    ],
+    "c2": [
+      {
+        "framework": "react",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "vue",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "svelte",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "solid",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      },
+      {
+        "framework": "angular",
+        "runs": 20,
+        "green": 20,
+        "judged": 20,
+        "below_floor": false,
+        "in_class": 0,
+        "d_conv": 0,
+        "in_class_outside_tests": 0,
+        "d_conv_outside_tests": 0
+      }
+    ]
+  },
+  "pairs": {
+    "c0": {
+      "values": [
+        {
+          "framework": "react",
+          "points": 0
+        },
+        {
+          "framework": "vue",
+          "points": 0
+        },
+        {
+          "framework": "svelte",
+          "points": 0
+        },
+        {
+          "framework": "solid",
+          "points": 0
+        },
+        {
+          "framework": "angular",
+          "points": 0
+        }
+      ],
+      "test": {
+        "state": "not-near-top",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 0,
+        "distance_from_top": 100
+      },
+      "outside_tests": {
+        "values": [
+          {
+            "framework": "react",
+            "points": 0
+          },
+          {
+            "framework": "vue",
+            "points": 0
+          },
+          {
+            "framework": "svelte",
+            "points": 0
+          },
+          {
+            "framework": "solid",
+            "points": 0
+          },
+          {
+            "framework": "angular",
+            "points": 0
+          }
+        ],
+        "test": {
+          "state": "not-near-top",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 0,
+          "distance_from_top": 100
+        }
+      }
+    },
+    "c2": {
+      "values": [
+        {
+          "framework": "react",
+          "points": 0
+        },
+        {
+          "framework": "vue",
+          "points": 0
+        },
+        {
+          "framework": "svelte",
+          "points": 0
+        },
+        {
+          "framework": "solid",
+          "points": 0
+        },
+        {
+          "framework": "angular",
+          "points": 0
+        }
+      ],
+      "test": {
+        "state": "not-near-top",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 0,
+        "distance_from_top": 100
+      },
+      "outside_tests": {
+        "values": [
+          {
+            "framework": "react",
+            "points": 0
+          },
+          {
+            "framework": "vue",
+            "points": 0
+          },
+          {
+            "framework": "svelte",
+            "points": 0
+          },
+          {
+            "framework": "solid",
+            "points": 0
+          },
+          {
+            "framework": "angular",
+            "points": 0
+          }
+        ],
+        "test": {
+          "state": "not-near-top",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 0,
+          "distance_from_top": 100
+        }
+      }
+    }
+  },
+  "verdict": {
+    "state": "kept",
+    "per_condition": {
+      "c0": "not-near-top",
+      "c2": "not-near-top"
+    },
+    "why": "not excluded under c0 and c2, which the conjunction needs (§12 Stage 4(b))"
+  },
+  "verdict_outside_tests": {
+    "state": "kept",
+    "per_condition": {
+      "c0": "not-near-top",
+      "c2": "not-near-top"
+    },
+    "why": "not excluded under c0 and c2, which the conjunction needs (§12 Stage 4(b))"
+  },
+  "runs": [
+    {
+      "file": "t-note-list.angular.c0.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c0.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.angular.c2.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/note-list.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c0.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.react.c2.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c0.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.solid.c2.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c0.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.svelte.c2.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/NoteList.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c0.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v1.s1.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v1.s2.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v1.s3.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v1.s4.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v1.s5.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v2.s1.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v2.s2.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v2.s3.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v2.s4.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-note-list.vue.c2.v2.s5.json",
+      "task": "t-note-list",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/NoteList.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c0.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 3,
+      "differences": [
+        {
+          "path": "src/app/app.spec.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.angular.c2.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "angular",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/app/app.ts",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/app/tally-board.ts",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c0.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.react.c2.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "react",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c0.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.solid.c2.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "solid",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.tsx",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.tsx",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c0.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.svelte.c2.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "svelte",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/lib/TallyBoard.svelte",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c0.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c0",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v1.s1.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v1.s2.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v1.s3.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v1.s4.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v1.s5.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v1",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v2.s1.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 1,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v2.s2.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 2,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v2.s3.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 3,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v2.s4.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 4,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    },
+    {
+      "file": "t-tally-board.vue.c2.v2.s5.json",
+      "task": "t-tally-board",
+      "framework": "vue",
+      "condition": "c2",
+      "variant": "v2",
+      "seed": 5,
+      "state": "judged",
+      "index": 1,
+      "in_class": false,
+      "in_class_outside_tests": false,
+      "judged_paths": 2,
+      "differences": [
+        {
+          "path": "src/App.vue",
+          "verdict": "not-equivalent"
+        },
+        {
+          "path": "src/TallyBoard.vue",
+          "verdict": "not-equivalent"
+        }
+      ],
+      "why": null
+    }
+  ],
+  "not_computed": {
+    "equivalence_class_entropy": "§7.5's unscored diagnostic; this read-out reports class membership only"
+  },
+  "conventions": [
+    "the artifact is the whole tree: the reference tree is the frozen scaffold with the reference edition over it, compared path by path with the last green submission's tree",
+    "compared: source files under src/ with the extensions the judge is measured on (.ts, .tsx, .vue, .svelte); other files are not compared",
+    "a path on one side only is a difference; byte-identical files are the same file; every other pair goes to the judge",
+    "the pair test reads the whole-tree reading; the reading with test-like paths left out on both sides is published beside it",
+    "a run whose kept artifact is missing, incomplete or does not hash to its snapshot is left out of the population and listed"
+  ]
+}

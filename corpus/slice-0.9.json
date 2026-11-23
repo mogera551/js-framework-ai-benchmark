@@ -1,0 +1,1616 @@
+{
+  "_what": "§12 Stage 4 part (b), the multi-FW slice: the two K knots, the non-degeneracy exclusion set of §7.1 and the knot medians recomputed over the family that set leaves, read from the slice's traces. It registers nothing; D and the effective-weight norm are not computed here (see `not_computed`).",
+  "measured_by": "tools/measure-slice.mjs",
+  "version": "0.9",
+  "registered": {
+    "n_K": 5,
+    "n_T": 5,
+    "n_D": 10,
+    "d_min": 5,
+    "d_near": 10,
+    "n_para": 2,
+    "s_base_floor": 5,
+    "knots": {
+      "k_ctx": {
+        "x_floor": 0,
+        "x_cap": 20000
+      },
+      "k_touch": {
+        "x_floor": 1,
+        "x_cap": 10
+      }
+    }
+  },
+  "traces": {
+    "dir": "traces/runs/pilot-p26",
+    "read": 400,
+    "frameworks": [
+      "angular",
+      "react",
+      "solid",
+      "svelte",
+      "vue"
+    ],
+    "slice_model": "claude-opus-5-5"
+  },
+  "composition": {
+    "expected_per_framework_task_condition": 10,
+    "units": 40,
+    "shortfall": []
+  },
+  "run_facts": {
+    "green": 400,
+    "not_green": 0,
+    "hinted": 1,
+    "one_shot_window_faults": [],
+    "doc_opens": 2,
+    "retrieval_queries": 25,
+    "runs_with_a_retrieval_query": 16,
+    "test_like_edits": [
+      {
+        "file": "t-note-list.angular.c0.v1.s1.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v1.s2.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v1.s4.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v1.s5.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v2.s1.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v2.s2.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v2.s3.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v2.s4.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c0.v2.s5.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v1.s1.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v1.s3.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v1.s4.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v1.s5.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v2.s1.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v2.s2.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v2.s3.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v2.s4.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-note-list.angular.c2.v2.s5.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-tally-board.angular.c0.v1.s1.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-tally-board.angular.c0.v2.s1.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-tally-board.angular.c0.v2.s4.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-tally-board.angular.c2.v1.s1.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-tally-board.angular.c2.v1.s5.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      },
+      {
+        "file": "t-tally-board.angular.c2.v2.s5.json",
+        "edits": [
+          "src/app/app.spec.ts"
+        ]
+      }
+    ]
+  },
+  "knots": {
+    "k_ctx": {
+      "view": "K_ctx",
+      "provisional": {
+        "x_floor": 0,
+        "x_cap": 20000
+      },
+      "formation": {
+        "state": "formed",
+        "units": 20,
+        "removed_by_n_K": 0,
+        "pooled_median_over_units": 0,
+        "pooled_median_over_framework_medians": 0,
+        "readings_agree": true,
+        "per_unit": [
+          {
+            "framework": "react",
+            "cell": "Comprehension L2",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "vue",
+            "cell": "Comprehension L2",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "svelte",
+            "cell": "Comprehension L2",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "solid",
+            "cell": "Comprehension L2",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "angular",
+            "cell": "Comprehension L2",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "react",
+            "cell": "Comprehension L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "vue",
+            "cell": "Comprehension L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "svelte",
+            "cell": "Comprehension L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "solid",
+            "cell": "Comprehension L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "angular",
+            "cell": "Comprehension L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "react",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "vue",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "svelte",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "solid",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "angular",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "react",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "vue",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "svelte",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "solid",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          },
+          {
+            "framework": "angular",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 0,
+            "below_n_K": false
+          }
+        ]
+      },
+      "rederived": {
+        "state": "degenerate",
+        "x_floor": 0,
+        "x_cap": 0,
+        "reason": "twice the pooled median (0) is not above x_floor (0), so the bounded-linear map has no scale; the (iii) branch covers no median, not this one, and no text covers it"
+      },
+      "settled": {
+        "x_floor": 0,
+        "x_cap": 20000,
+        "reading": "provisional",
+        "why": "twice the pooled median forms no scale; read under the (iii) branch, the provisional value standing and the knot recorded as not re-derived (audit §243 — no text covers a median that forms no scale)"
+      }
+    },
+    "k_touch": {
+      "view": "K_touch",
+      "provisional": {
+        "x_floor": 1,
+        "x_cap": 10
+      },
+      "formation": {
+        "state": "formed",
+        "units": 10,
+        "removed_by_n_K": 0,
+        "pooled_median_over_units": 2,
+        "pooled_median_over_framework_medians": 2,
+        "readings_agree": true,
+        "per_unit": [
+          {
+            "framework": "react",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "vue",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "svelte",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "solid",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "angular",
+            "cell": "Modification L3",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "react",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "vue",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "svelte",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "solid",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          },
+          {
+            "framework": "angular",
+            "cell": "Modification L4",
+            "greens": 10,
+            "raw_median": 2,
+            "below_n_K": false
+          }
+        ]
+      },
+      "rederived": {
+        "state": "formed",
+        "x_floor": 1,
+        "x_cap": 4
+      },
+      "settled": {
+        "x_floor": 1,
+        "x_cap": 4,
+        "reading": "rederived",
+        "why": "the slice re-derived the knot (§12 Stage 4(b); audit §243)"
+      }
+    }
+  },
+  "pairs": [
+    {
+      "view": "K_ctx",
+      "cell": "Comprehension L2",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        }
+      ],
+      "at_provisional_knots": {
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ],
+        "test": {
+          "state": "excluded",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 100,
+          "distance_from_top": 0
+        }
+      },
+      "at_rederived_knots": {
+        "state": "degenerate",
+        "test": null
+      },
+      "knot_readings_agree": null,
+      "settled_reading": "provisional"
+    },
+    {
+      "view": "K_ctx",
+      "cell": "Comprehension L3",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        }
+      ],
+      "at_provisional_knots": {
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ],
+        "test": {
+          "state": "excluded",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 100,
+          "distance_from_top": 0
+        }
+      },
+      "at_rederived_knots": {
+        "state": "degenerate",
+        "test": null
+      },
+      "knot_readings_agree": null,
+      "settled_reading": "provisional"
+    },
+    {
+      "view": "K_ctx",
+      "cell": "Modification L3",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        }
+      ],
+      "at_provisional_knots": {
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ],
+        "test": {
+          "state": "excluded",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 100,
+          "distance_from_top": 0
+        }
+      },
+      "at_rederived_knots": {
+        "state": "degenerate",
+        "test": null
+      },
+      "knot_readings_agree": null,
+      "settled_reading": "provisional"
+    },
+    {
+      "view": "K_ctx",
+      "cell": "Modification L4",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 0
+        }
+      ],
+      "at_provisional_knots": {
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ],
+        "test": {
+          "state": "excluded",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 100,
+          "distance_from_top": 0
+        }
+      },
+      "at_rederived_knots": {
+        "state": "degenerate",
+        "test": null
+      },
+      "knot_readings_agree": null,
+      "settled_reading": "provisional"
+    },
+    {
+      "view": "K_touch",
+      "cell": "Modification L3",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        }
+      ],
+      "at_provisional_knots": {
+        "knots": {
+          "x_floor": 1,
+          "x_cap": 10
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 88.8889
+          },
+          {
+            "framework": "vue",
+            "points": 88.8889
+          },
+          {
+            "framework": "svelte",
+            "points": 88.8889
+          },
+          {
+            "framework": "solid",
+            "points": 88.8889
+          },
+          {
+            "framework": "angular",
+            "points": 88.8889
+          }
+        ],
+        "test": {
+          "state": "not-near-top",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 88.8889,
+          "distance_from_top": 11.1111
+        }
+      },
+      "at_rederived_knots": {
+        "knots": {
+          "x_floor": 1,
+          "x_cap": 4
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 66.6667
+          },
+          {
+            "framework": "vue",
+            "points": 66.6667
+          },
+          {
+            "framework": "svelte",
+            "points": 66.6667
+          },
+          {
+            "framework": "solid",
+            "points": 66.6667
+          },
+          {
+            "framework": "angular",
+            "points": 66.6667
+          }
+        ],
+        "test": {
+          "state": "not-near-top",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 66.6667,
+          "distance_from_top": 33.3333
+        }
+      },
+      "knot_readings_agree": true,
+      "settled_reading": "rederived"
+    },
+    {
+      "view": "K_touch",
+      "cell": "Modification L4",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "greens": 10,
+          "below_floor": false,
+          "raw_median": 2
+        }
+      ],
+      "at_provisional_knots": {
+        "knots": {
+          "x_floor": 1,
+          "x_cap": 10
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 88.8889
+          },
+          {
+            "framework": "vue",
+            "points": 88.8889
+          },
+          {
+            "framework": "svelte",
+            "points": 88.8889
+          },
+          {
+            "framework": "solid",
+            "points": 88.8889
+          },
+          {
+            "framework": "angular",
+            "points": 88.8889
+          }
+        ],
+        "test": {
+          "state": "not-near-top",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 88.8889,
+          "distance_from_top": 11.1111
+        }
+      },
+      "at_rederived_knots": {
+        "knots": {
+          "x_floor": 1,
+          "x_cap": 4
+        },
+        "values": [
+          {
+            "framework": "react",
+            "points": 66.6667
+          },
+          {
+            "framework": "vue",
+            "points": 66.6667
+          },
+          {
+            "framework": "svelte",
+            "points": 66.6667
+          },
+          {
+            "framework": "solid",
+            "points": 66.6667
+          },
+          {
+            "framework": "angular",
+            "points": 66.6667
+          }
+        ],
+        "test": {
+          "state": "not-near-top",
+          "n_eff": 5,
+          "s_hat": 0,
+          "U": 0,
+          "median": 66.6667,
+          "distance_from_top": 33.3333
+        }
+      },
+      "knot_readings_agree": true,
+      "settled_reading": "rederived"
+    },
+    {
+      "view": "V_reg",
+      "cell": "Modification L3",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        }
+      ],
+      "values": [
+        {
+          "framework": "react",
+          "points": 100
+        },
+        {
+          "framework": "vue",
+          "points": 100
+        },
+        {
+          "framework": "svelte",
+          "points": 100
+        },
+        {
+          "framework": "solid",
+          "points": 100
+        },
+        {
+          "framework": "angular",
+          "points": 100
+        }
+      ],
+      "test": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0
+      }
+    },
+    {
+      "view": "V_reg",
+      "cell": "Modification L4",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "submitted": 10,
+          "below_floor": false,
+          "k": 0,
+          "rate": 0
+        }
+      ],
+      "values": [
+        {
+          "framework": "react",
+          "points": 100
+        },
+        {
+          "framework": "vue",
+          "points": 100
+        },
+        {
+          "framework": "svelte",
+          "points": 100
+        },
+        {
+          "framework": "solid",
+          "points": 100
+        },
+        {
+          "framework": "angular",
+          "points": 100
+        }
+      ],
+      "test": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0
+      }
+    },
+    {
+      "view": "A",
+      "cell": "Modification L3",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        }
+      ],
+      "values": [
+        {
+          "framework": "react",
+          "points": 100
+        },
+        {
+          "framework": "vue",
+          "points": 100
+        },
+        {
+          "framework": "svelte",
+          "points": 100
+        },
+        {
+          "framework": "solid",
+          "points": 100
+        },
+        {
+          "framework": "angular",
+          "points": 100
+        }
+      ],
+      "test": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0
+      }
+    },
+    {
+      "view": "A",
+      "cell": "Modification L4",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "vue",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "svelte",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "solid",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "angular",
+          "runs": 10,
+          "k": 10,
+          "below_floor": false,
+          "rate": 1
+        }
+      ],
+      "values": [
+        {
+          "framework": "react",
+          "points": 100
+        },
+        {
+          "framework": "vue",
+          "points": 100
+        },
+        {
+          "framework": "svelte",
+          "points": 100
+        },
+        {
+          "framework": "solid",
+          "points": 100
+        },
+        {
+          "framework": "angular",
+          "points": 100
+        }
+      ],
+      "test": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0
+      }
+    },
+    {
+      "view": "A",
+      "cell": "Generation L1",
+      "condition": "c2",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "vue",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "svelte",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "solid",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "angular",
+          "runs": 20,
+          "k": 19,
+          "below_floor": false,
+          "rate": 0.95
+        }
+      ],
+      "values": [
+        {
+          "framework": "react",
+          "points": 100
+        },
+        {
+          "framework": "vue",
+          "points": 100
+        },
+        {
+          "framework": "svelte",
+          "points": 100
+        },
+        {
+          "framework": "solid",
+          "points": 100
+        },
+        {
+          "framework": "angular",
+          "points": 95
+        }
+      ],
+      "test": {
+        "state": "interval-straddles-d_min",
+        "n_eff": 5,
+        "s_hat": 2.2361,
+        "U": 5.3047,
+        "median": 100,
+        "distance_from_top": 0
+      }
+    },
+    {
+      "view": "P",
+      "cell": "Generation L1",
+      "condition": "c0",
+      "units": [
+        {
+          "framework": "react",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "vue",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "svelte",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "solid",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        },
+        {
+          "framework": "angular",
+          "runs": 20,
+          "k": 20,
+          "below_floor": false,
+          "rate": 1
+        }
+      ],
+      "values": [
+        {
+          "framework": "react",
+          "points": 100
+        },
+        {
+          "framework": "vue",
+          "points": 100
+        },
+        {
+          "framework": "svelte",
+          "points": 100
+        },
+        {
+          "framework": "solid",
+          "points": 100
+        },
+        {
+          "framework": "angular",
+          "points": 100
+        }
+      ],
+      "test": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0
+      }
+    },
+    {
+      "view": "D",
+      "cell": "Generation L1",
+      "conditions": [
+        "c0",
+        "c2"
+      ],
+      "state": "not-computed",
+      "reason": "D_conv judges each green run's final artifact against the reference equivalence class (§5.2-D); the trace carries the artifact's file list and hash only, and the slice's work trees were not kept",
+      "greens_per_condition": {
+        "c0": {
+          "react": 20,
+          "vue": 20,
+          "svelte": 20,
+          "solid": 20,
+          "angular": 20
+        },
+        "c2": {
+          "react": 20,
+          "vue": 20,
+          "svelte": 20,
+          "solid": 20,
+          "angular": 20
+        }
+      }
+    }
+  ],
+  "settled_knots": {
+    "k_ctx": {
+      "x_floor": 0,
+      "x_cap": 20000,
+      "reading": "provisional",
+      "why": "twice the pooled median forms no scale; read under the (iii) branch, the provisional value standing and the knot recorded as not re-derived (audit §243 — no text covers a median that forms no scale)"
+    },
+    "k_touch": {
+      "x_floor": 1,
+      "x_cap": 4,
+      "reading": "rederived",
+      "why": "the slice re-derived the knot (§12 Stage 4(b); audit §243)"
+    }
+  },
+  "exclusion_set": {
+    "settled": [
+      "K_ctx × Comprehension L2 (c2)",
+      "K_ctx × Comprehension L3 (c2)",
+      "K_ctx × Modification L3 (c2)",
+      "K_ctx × Modification L4 (c2)",
+      "V_reg × Modification L3 (c2)",
+      "V_reg × Modification L4 (c2)",
+      "A × Modification L3 (c2)",
+      "A × Modification L4 (c2)",
+      "P × Generation L1 (c0)"
+    ],
+    "at_provisional_knots": [
+      "K_ctx × Comprehension L2 (c2)",
+      "K_ctx × Comprehension L3 (c2)",
+      "K_ctx × Modification L3 (c2)",
+      "K_ctx × Modification L4 (c2)",
+      "V_reg × Modification L3 (c2)",
+      "V_reg × Modification L4 (c2)",
+      "A × Modification L3 (c2)",
+      "A × Modification L4 (c2)",
+      "P × Generation L1 (c0)"
+    ],
+    "at_rederived_knots": [
+      "V_reg × Modification L3 (c2)",
+      "V_reg × Modification L4 (c2)",
+      "A × Modification L3 (c2)",
+      "A × Modification L4 (c2)",
+      "P × Generation L1 (c0)"
+    ]
+  },
+  "recomputed_knot_medians": {
+    "settled": {
+      "k_ctx": {
+        "excluded_cells": [
+          "Comprehension L2",
+          "Comprehension L3",
+          "Modification L3",
+          "Modification L4"
+        ],
+        "state": "not-measurable",
+        "median_after_exclusion": null,
+        "median_the_knot_was_set_from": 0
+      },
+      "k_touch": {
+        "excluded_cells": [],
+        "state": "formed",
+        "median_after_exclusion": 2,
+        "median_the_knot_was_set_from": 2
+      }
+    },
+    "provisional": {
+      "k_ctx": {
+        "excluded_cells": [
+          "Comprehension L2",
+          "Comprehension L3",
+          "Modification L3",
+          "Modification L4"
+        ],
+        "state": "not-measurable",
+        "median_after_exclusion": null,
+        "median_the_knot_was_set_from": 0
+      },
+      "k_touch": {
+        "excluded_cells": [],
+        "state": "formed",
+        "median_after_exclusion": 2,
+        "median_the_knot_was_set_from": 2
+      }
+    },
+    "rederived": {
+      "k_ctx": {
+        "excluded_cells": [],
+        "state": "formed",
+        "median_after_exclusion": 0,
+        "median_the_knot_was_set_from": 0
+      },
+      "k_touch": {
+        "excluded_cells": [],
+        "state": "formed",
+        "median_after_exclusion": 2,
+        "median_the_knot_was_set_from": 2
+      }
+    }
+  },
+  "not_computed": {
+    "D": "needs the equivalence judge on each green run's final artifact; the slice's trees were not kept",
+    "effective_weight_norm": "reads the §4.1 matrix and the registered weights over every cell; checked at the settled exclusion set by a separate step",
+    "touch_test_predicate": "the touch side subtracts the task's test files (§2.2's E \\ R), whose inputs the trace does not carry; edited files that look like tests are counted in run_facts.test_like_edits, and where there are none the subtraction changes no value"
+  },
+  "conventions": [
+    "the median of an even count is the mean of the two central values",
+    "d_min's \"below\" is strict (U < 5); d_near's \"within\" is inclusive (median >= 90)",
+    "a knot is formed on raw unit medians, unclamped; points are clamp-then-median-then-map (§7.1)",
+    "the pooled knot median is taken over the framework x cell unit medians that clear n_K; the median over per-framework medians is printed beside it",
+    "non-firing states are decided dispersion first: s_hat >= d_min -> found-dispersion; s_hat < d_min <= U -> interval-straddles-d_min; U < d_min with the median below the band -> not-near-top",
+    "repeated opens of one document all count toward the doc.open token total",
+    "green is run.end.status, which the harness reads at the highest submission index (index 1 for Comprehension)"
+  ]
+}

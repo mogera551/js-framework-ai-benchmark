@@ -14,7 +14,7 @@
   "side": "held_out",
   "_publication": "§9-4: the held-out variant's schema and key are withheld. §9-3 reads this side as the one a memorised answer cannot hit.",
   "question_id": "what-retry-brings-back-after-a-failed-ask",
-  "question": "An ask fails and the reader retries it. What arrives?",
+  "question": "The ask the page makes when it opens fails, and the reader retries it. What arrives?",
   "classification_vocabulary": [
     "what_comes_back_is_the_one_after_the_batch_that_failed",
     "what_comes_back_is_the_batch_that_failed",

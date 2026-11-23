@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside. Raised to 160 by the user on 2026-10-10 (audit §217), for Stage 4 (a) at slice_model: the ladder-calibration arm and the L1 saturation check at the registered allocation. Raised to 180 by the user on 2026-10-10 (audit §219), to complete p11. The Console workspace limit, the independent valve, stopped October at $100.44 before this cap was reached, so p11 resumes when that limit resets on 2026-11-01. Raised to 225 by the user on 2026-10-11 (audit §222), for p12, the L1 saturation arm re-taken on the task set §221 corrected; at 225 October can reach at most 192.85, inside the Console limit of 200. Raised to 290 by the user on 2026-11-19 (audit §239), for 0.9's C-mix check (p25, §3.5, 300 runs, about $20) and part (b) of 0.9's Stage 4 (about $60); November 2026 reaches about $98 on this ledger at both, and the Console workspace limit, the independent valve, is the user's to keep above that plus whatever else the key spends.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 290,
-  "spent_usd": 251.788702,
+  "spent_usd": 252.566718,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -47135,6 +47135,1006 @@
         }
       },
       "per_call": "2831/tool_use/200 5445/tool_use/200 5700/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.angular.c2.v2.s5.json"
+    },
+    {
+      "at": "2026-11-23T04:17:00.302Z",
+      "task": "t-retry-after-failure",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 1813,
+      "cache_read_input_tokens": 11347,
+      "cache_creation_input_tokens": 4227,
+      "cost_usd": 0.059712,
+      "status": "green",
+      "api_ms": 20357,
+      "harness_ms": 13668,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3279,
+          "p90": 6353,
+          "max": 6353
+        }
+      },
+      "per_call": "2416/tool_use/200 2774/tool_use/200 5535/tool_use/200 3279/tool_use/200 6353/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.react.c2.v2.s1.json"
+    },
+    {
+      "at": "2026-11-23T04:17:30.243Z",
+      "task": "t-retry-after-failure",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1007,
+      "cache_read_input_tokens": 4287,
+      "cache_creation_input_tokens": 3061,
+      "cost_usd": 0.036334,
+      "status": "green",
+      "api_ms": 10753,
+      "harness_ms": 16010,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2639,
+          "p90": 5794,
+          "max": 5794
+        }
+      },
+      "per_call": "2320/tool_use/200 2639/tool_use/200 5794/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.vue.c2.v2.s1.json"
+    },
+    {
+      "at": "2026-11-23T04:18:11.399Z",
+      "task": "t-retry-after-failure",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1083,
+      "cache_read_input_tokens": 4387,
+      "cache_creation_input_tokens": 3243,
+      "cost_usd": 0.038784,
+      "status": "green",
+      "api_ms": 11227,
+      "harness_ms": 23941,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3412,
+          "p90": 5493,
+          "max": 5493
+        }
+      },
+      "per_call": "2322/tool_use/200 3412/tool_use/200 5493/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.svelte.c2.v2.s1.json"
+    },
+    {
+      "at": "2026-11-23T04:18:42.795Z",
+      "task": "t-retry-after-failure",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1050,
+      "cache_read_input_tokens": 5836,
+      "cache_creation_input_tokens": 1608,
+      "cost_usd": 0.030239,
+      "status": "green",
+      "api_ms": 11407,
+      "harness_ms": 15721,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2857,
+          "p90": 6028,
+          "max": 6028
+        }
+      },
+      "per_call": "2522/tool_use/200 2857/tool_use/200 6028/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.solid.c2.v2.s1.json"
+    },
+    {
+      "at": "2026-11-23T04:19:28.239Z",
+      "task": "t-retry-after-failure",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 909,
+      "cache_read_input_tokens": 4370,
+      "cache_creation_input_tokens": 3155,
+      "cost_usd": 0.034861,
+      "status": "green",
+      "api_ms": 9570,
+      "harness_ms": 30551,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2889,
+          "p90": 4300,
+          "max": 4300
+        }
+      },
+      "per_call": "2381/tool_use/200 2889/tool_use/200 4300/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.angular.c2.v2.s1.json"
+    },
+    {
+      "at": "2026-11-23T04:20:11.149Z",
+      "task": "t-retry-after-failure",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1701,
+      "cache_read_input_tokens": 10250,
+      "cache_creation_input_tokens": 1053,
+      "cost_usd": 0.041375,
+      "status": "green",
+      "api_ms": 18247,
+      "harness_ms": 12968,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2733,
+          "p90": 7575,
+          "max": 7575
+        }
+      },
+      "per_call": "2332/tool_use/200 2733/tool_use/200 7575/tool_use/200 5607/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.react.c2.v2.s2.json"
+    },
+    {
+      "at": "2026-11-23T04:20:42.753Z",
+      "task": "t-retry-after-failure",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 970,
+      "cache_read_input_tokens": 5788,
+      "cache_creation_input_tokens": 1592,
+      "cost_usd": 0.02855,
+      "status": "green",
+      "api_ms": 10068,
+      "harness_ms": 17282,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2971,
+          "p90": 4695,
+          "max": 4695
+        }
+      },
+      "per_call": "2402/tool_use/200 2971/tool_use/200 4695/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.vue.c2.v2.s2.json"
+    },
+    {
+      "at": "2026-11-23T04:21:26.584Z",
+      "task": "t-retry-after-failure",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 923,
+      "cache_read_input_tokens": 7268,
+      "cache_creation_input_tokens": 242,
+      "cost_usd": 0.021156,
+      "status": "green",
+      "api_ms": 10256,
+      "harness_ms": 27441,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2459,
+          "p90": 5387,
+          "max": 5387
+        }
+      },
+      "per_call": "2409/tool_use/200 2459/tool_use/200 5387/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.svelte.c2.v2.s2.json"
+    },
+    {
+      "at": "2026-11-23T04:21:59.049Z",
+      "task": "t-retry-after-failure",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 932,
+      "cache_read_input_tokens": 7166,
+      "cache_creation_input_tokens": 632,
+      "cost_usd": 0.023265,
+      "status": "green",
+      "api_ms": 10150,
+      "harness_ms": 17015,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2602,
+          "p90": 5807,
+          "max": 5807
+        }
+      },
+      "per_call": "2602/tool_use/200 5807/tool_use/200 1741/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.solid.c2.v2.s2.json"
+    },
+    {
+      "at": "2026-11-23T04:22:41.153Z",
+      "task": "t-retry-after-failure",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1088,
+      "cache_read_input_tokens": 5873,
+      "cache_creation_input_tokens": 1627,
+      "cost_usd": 0.031102,
+      "status": "green",
+      "api_ms": 11919,
+      "harness_ms": 25991,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2710,
+          "p90": 6804,
+          "max": 6804
+        }
+      },
+      "per_call": "2405/tool_use/200 2710/tool_use/200 6804/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.angular.c2.v2.s2.json"
+    },
+    {
+      "at": "2026-11-23T04:23:15.357Z",
+      "task": "t-retry-after-failure",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1234,
+      "cache_read_input_tokens": 5810,
+      "cache_creation_input_tokens": 1787,
+      "cost_usd": 0.034809,
+      "status": "green",
+      "api_ms": 12779,
+      "harness_ms": 12923,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4793,
+          "p90": 5571,
+          "max": 5571
+        }
+      },
+      "per_call": "2415/tool_use/200 4793/tool_use/200 5571/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.react.c2.v2.s3.json"
+    },
+    {
+      "at": "2026-11-23T04:23:47.398Z",
+      "task": "t-retry-after-failure",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1047,
+      "cache_read_input_tokens": 5788,
+      "cache_creation_input_tokens": 1596,
+      "cost_usd": 0.03011,
+      "status": "green",
+      "api_ms": 11470,
+      "harness_ms": 17369,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3130,
+          "p90": 5904,
+          "max": 5904
+        }
+      },
+      "per_call": "2436/tool_use/200 3130/tool_use/200 5904/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.vue.c2.v2.s3.json"
+    },
+    {
+      "at": "2026-11-23T04:24:27.562Z",
+      "task": "t-retry-after-failure",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1046,
+      "cache_read_input_tokens": 7268,
+      "cache_creation_input_tokens": 314,
+      "cost_usd": 0.023976,
+      "status": "green",
+      "api_ms": 11149,
+      "harness_ms": 24445,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3200,
+          "p90": 5642,
+          "max": 5642
+        }
+      },
+      "per_call": "2307/tool_use/200 3200/tool_use/200 5642/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.svelte.c2.v2.s3.json"
+    },
+    {
+      "at": "2026-11-23T04:25:00.343Z",
+      "task": "t-retry-after-failure",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1148,
+      "cache_read_input_tokens": 9102,
+      "cache_creation_input_tokens": 1995,
+      "cost_usd": 0.034795,
+      "status": "green",
+      "api_ms": 12189,
+      "harness_ms": 15875,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2378,
+          "p90": 4716,
+          "max": 4716
+        }
+      },
+      "per_call": "2378/tool_use/200 2752/tool_use/200 2343/tool_use/200 4716/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.solid.c2.v2.s3.json"
+    },
+    {
+      "at": "2026-11-23T04:25:40.845Z",
+      "task": "t-retry-after-failure",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 921,
+      "cache_read_input_tokens": 5873,
+      "cache_creation_input_tokens": 1638,
+      "cost_usd": 0.027817,
+      "status": "green",
+      "api_ms": 9659,
+      "harness_ms": 26599,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2629,
+          "p90": 4551,
+          "max": 4551
+        }
+      },
+      "per_call": "2479/tool_use/200 2629/tool_use/200 4551/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.angular.c2.v2.s3.json"
+    },
+    {
+      "at": "2026-11-23T04:26:15.897Z",
+      "task": "t-retry-after-failure",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1067,
+      "cache_read_input_tokens": 5810,
+      "cache_creation_input_tokens": 1697,
+      "cost_usd": 0.031019,
+      "status": "green",
+      "api_ms": 11986,
+      "harness_ms": 14472,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3970,
+          "p90": 5628,
+          "max": 5628
+        }
+      },
+      "per_call": "2388/tool_use/200 3970/tool_use/200 5628/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.react.c2.v2.s4.json"
+    },
+    {
+      "at": "2026-11-23T04:26:44.910Z",
+      "task": "t-retry-after-failure",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 985,
+      "cache_read_input_tokens": 5788,
+      "cache_creation_input_tokens": 1604,
+      "cost_usd": 0.02891,
+      "status": "green",
+      "api_ms": 10253,
+      "harness_ms": 15634,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3163,
+          "p90": 4657,
+          "max": 4657
+        }
+      },
+      "per_call": "2433/tool_use/200 3163/tool_use/200 4657/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.vue.c2.v2.s4.json"
+    },
+    {
+      "at": "2026-11-23T04:27:21.725Z",
+      "task": "t-retry-after-failure",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 949,
+      "cache_read_input_tokens": 7268,
+      "cache_creation_input_tokens": 331,
+      "cost_usd": 0.022121,
+      "status": "green",
+      "api_ms": 10281,
+      "harness_ms": 21380,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3158,
+          "p90": 4811,
+          "max": 4811
+        }
+      },
+      "per_call": "2312/tool_use/200 3158/tool_use/200 4811/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.svelte.c2.v2.s4.json"
+    },
+    {
+      "at": "2026-11-23T04:27:52.689Z",
+      "task": "t-retry-after-failure",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 985,
+      "cache_read_input_tokens": 5846,
+      "cache_creation_input_tokens": 1587,
+      "cost_usd": 0.028836,
+      "status": "green",
+      "api_ms": 10577,
+      "harness_ms": 16369,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2528,
+          "p90": 5593,
+          "max": 5593
+        }
+      },
+      "per_call": "2528/tool_use/200 2456/tool_use/200 5593/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.solid.c2.v2.s4.json"
+    },
+    {
+      "at": "2026-11-23T04:28:33.495Z",
+      "task": "t-retry-after-failure",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 955,
+      "cache_read_input_tokens": 7237,
+      "cache_creation_input_tokens": 276,
+      "cost_usd": 0.021959,
+      "status": "green",
+      "api_ms": 10485,
+      "harness_ms": 25729,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2687,
+          "p90": 5452,
+          "max": 5452
+        }
+      },
+      "per_call": "2346/tool_use/200 2687/tool_use/200 5452/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.angular.c2.v2.s4.json"
+    },
+    {
+      "at": "2026-11-23T04:29:14.441Z",
+      "task": "t-retry-after-failure",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1390,
+      "cache_read_input_tokens": 8909,
+      "cache_creation_input_tokens": 2078,
+      "cost_usd": 0.040012,
+      "status": "green",
+      "api_ms": 15813,
+      "harness_ms": 14436,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2633,
+          "p90": 5598,
+          "max": 5598
+        }
+      },
+      "per_call": "2633/tool_use/200 2595/tool_use/200 4987/tool_use/200 5598/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.react.c2.v2.s5.json"
+    },
+    {
+      "at": "2026-11-23T04:29:46.629Z",
+      "task": "t-retry-after-failure",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1094,
+      "cache_read_input_tokens": 5788,
+      "cache_creation_input_tokens": 1623,
+      "cost_usd": 0.031185,
+      "status": "green",
+      "api_ms": 12072,
+      "harness_ms": 16539,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3724,
+          "p90": 6002,
+          "max": 6002
+        }
+      },
+      "per_call": "2346/tool_use/200 3724/tool_use/200 6002/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.vue.c2.v2.s5.json"
+    },
+    {
+      "at": "2026-11-23T04:30:26.061Z",
+      "task": "t-retry-after-failure",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1085,
+      "cache_read_input_tokens": 7268,
+      "cache_creation_input_tokens": 371,
+      "cost_usd": 0.025041,
+      "status": "green",
+      "api_ms": 11580,
+      "harness_ms": 23349,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3650,
+          "p90": 5551,
+          "max": 5551
+        }
+      },
+      "per_call": "2379/tool_use/200 3650/tool_use/200 5551/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.svelte.c2.v2.s5.json"
+    },
+    {
+      "at": "2026-11-23T04:30:54.635Z",
+      "task": "t-retry-after-failure",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1037,
+      "cache_read_input_tokens": 5836,
+      "cache_creation_input_tokens": 1683,
+      "cost_usd": 0.030354,
+      "status": "green",
+      "api_ms": 11641,
+      "harness_ms": 13255,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3647,
+          "p90": 5434,
+          "max": 5434
+        }
+      },
+      "per_call": "2560/tool_use/200 3647/tool_use/200 5434/end_turn/200",
+      "trace": "traces/runs/pilot-p26/t-retry-after-failure.solid.c2.v2.s5.json"
+    },
+    {
+      "at": "2026-11-23T04:31:38.958Z",
+      "task": "t-retry-after-failure",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 947,
+      "cache_read_input_tokens": 7237,
+      "cache_creation_input_tokens": 255,
+      "cost_usd": 0.021694,
+      "status": "green",
+      "api_ms": 10271,
+      "harness_ms": 29014,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2446,
+          "p90": 5414,
+          "max": 5414
+        }
+      },
+      "per_call": "2411/tool_use/200 2446/tool_use/200 5414/end_turn/200",
       "trace": "traces/runs/pilot-p26/t-retry-after-failure.angular.c2.v2.s5.json"
     }
   ]

@@ -289,11 +289,17 @@ if (!args.includes('--no-typecheck')) {
 
     // tsc reports paths relative to its cwd, so both ends are resolved before
     // they are compared. Matching on the raw string left every error unblamed.
-    const byPath = new Map(files.map((f) => [resolve(f.path), f]));
+    // AND ON WINDOWS THE COMPARISON IGNORES CASE (audit §243): ROOT carries the
+    // drive letter of the cwd the process was started in, which can be `c:`,
+    // while a path under os.tmpdir() carries `C:`, so the two resolutions of
+    // one file differed and every error went unblamed again — test-tasks'
+    // three build refusals failed on a lower-case cwd and on nothing else.
+    const keyOf = (p) => (process.platform === 'win32' ? p.toLowerCase() : p);
+    const byPath = new Map(files.map((f) => [keyOf(resolve(f.path)), f]));
     const blamed = new Set();
     for (const line of lines) {
       const where = /^(.*?)\((\d+),(\d+)\): error TS/.exec(line);
-      const hit = where ? byPath.get(resolve(ROOT, where[1])) : undefined;
+      const hit = where ? byPath.get(keyOf(resolve(ROOT, where[1]))) : undefined;
       for (const id of hit?.pairs ?? []) blamed.add(id);
       console.error('  ' + line.trim());
     }

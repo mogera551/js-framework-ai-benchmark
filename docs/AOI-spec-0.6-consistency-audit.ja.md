@@ -52947,3 +52947,117 @@ p26 の読み出しへの影響は無い。Comprehension L3 のセルを読む v
 - 判断を待つ：t-retry-after-failure の v2（上の 6）、K_ctx の中央値が 0 のときの扱い、K の点をどの knot で取るか。
 
 ---
+
+## §243 三つの判断（すべて推奨どおり）—— t-retry-after-failure の v2 の問いを直して 25 本を取り直し、(b) の読み出しを版の読みで確定させた
+
+2026-11-23、§242 の後に出した三つの判断について、ユーザーがすべて推奨を選んだ。
+
+| # | 判断 | 選んだもの |
+|---|---|---|
+| 1 | t-retry-after-failure の v2 は `start` を範囲に入れるか（§242 の 6） | **B**：v2 の問いを直し、v2 の 25 本を取り直す |
+| 2 | K_ctx の slice の中央値が 0 で、re-derive すると尺度が作れないときの扱い | **a**：(iii) の分岐として読む。暫定の 0/20,000 が残り、re-derive しなかったと記録する。穴は carry-forward に送る |
+| 3 | Stage 4 の K の点をどちらの knot で取るか | **re-derived**：knot の行は、値を決める段階を「Stage 4, on the multi-FW slice」と名指し、x_cap を「twice the pilot slice's cross-FW median」と書いている。「the registered knots stand」は、その後は動かさないという意味に読む |
+
+ほかの選択肢として出したのは次のものである。1 は A（0.9 では task を動かさず carry-forward に登録）と C（v2 の鍵から `start` を外す）。2 は b（文に無い「測れない」状態を作る）。3 は provisional（K_touch は 1/10）。
+
+### 1. t-retry-after-failure の v2 の問いを直した
+
+欠陥は鍵ではなく問いの側にある。v2 の鍵は作者の意図（"the first ask takes batch 1"、`start` を含む symbols）を書いているが、v2 の問いがそれを言っていなかった。直すのは問いで、ラベル・ファイル・symbols は変えない。
+
+| | 問い |
+|---|---|
+| 前 | "An ask fails and the reader retries it. What arrives?" |
+| 後 | "The ask the page makes when it opens fails, and the reader retries it. What arrives?" |
+
+- v2 自身の説明文は「one ask when it opens」と書いているので、問いをそこにつないだ。v1 の言い回し（"The page is opened and the first ask fails"）は写していない。言い換えの距離を保つためである。
+- `variants/v2.md` と `answer/v2/schema.json` の `question` を同じ文に揃えた。
+- `answer/v2/key.json` に `_the_question_names_the_first_ask` を足し、§224 が v1 の問いだけを根拠に両方の鍵へ `start` を足したこと、p26 で 12/13 に割れたこと、欠陥が問いの側にあることを書いた。
+- variant の文の hash を持つ凍結の記録は無い（gold-sets・gate-specs・pair-specs はどれも問いの文を持たない）。
+- 前例：§224（鍵の修正）と §227（t-due-dates）も、採択後の Stage 4 で見つかった task の欠陥をその場で直して取り直した。spec の本文は改めていない。
+
+**取り直し**：v2 の 25 本（§242 の取り直しのもの）を `traces/runs/pilot-p26-v2-an-ask/` に移し、`--plan p26` を走らせ直した（スリープを止める script、`run-p26c.ps1`）。**25 本すべて green、$0.78、0.26 時間。** 25 本すべてが、分類・ファイル・symbols（`start`・`asked`・`fetchPage`）とも鍵と一致した。harness は §242 と同じ `16ce367d85533d22` である。
+
+**p26 は 400 本すべてが green になった。**
+
+### 2. test-tasks が build-pairs の潜在的な欠陥を見つけた
+
+問いを直した後、`check-tasks` は通過し、`test-tasks` は 111 件中 3 件が落ちた。落ちたのは build-pairs の変異 3 件（t-saved-notes の pair を型検査で拒むもの）で、t-retry-after-failure とは関係が無い。
+
+原因は Windows のドライブ文字の大文字小文字である。build-pairs は tsc が出す相対パスを `resolve(ROOT, …)` で絶対パスに直し、検査したファイルの絶対パス（`resolve(f.path)`）と文字列で照合する。ROOT は process を起動した cwd のドライブ文字を引き継ぎ、この session の cwd は `c:\…`（小文字）だった。一方、test-tasks の一時ディレクトリは `os.tmpdir()` の `C:\…`（大文字）である。同じファイルの二つの解決が一致せず、tsc のエラーがどの pair にも帰属しなかった。build-pairs は「帰属できないエラー」として exit 1 で止まり、検査が期待する「do not typecheck」の拒否にならなかった。
+
+§229 までの「111 件 0 失敗」は、大文字の cwd で走っていたと読める。照合のキーを、Windows では小文字にそろえた（`tools/build-pairs.mjs`）。**test-tasks は 111 件、0 失敗**に戻った。
+
+### 3. 読み出しの道具に版の読みを入れた
+
+`tools/measure-slice.mjs` は、二つの knot の読み（`at_provisional_knots`・`at_rederived_knots`）を並べたまま、版の読みを足した。
+
+- `settled_knots`：knot ごとに、re-derive できればその値を使う。slice が中央値を出さないか、中央値の 2 倍が x_floor を超えないときは、(iii) の分岐として暫定の値を使い、理由を書く。
+- `exclusion_set.settled` と `recomputed_knot_medians.settled`：その knot で読んだ除外集合と、除外後の中央値。
+
+自己検査（`tools/test-measure-slice.mjs`）は 31 件から 39 件になり、0 失敗。足した 8 件は次のとおり。
+
+- ceiling の場合（3 件）：context は (iii) で 0/20,000、touch は 1/4。除外集合は 10 組（context の 4 セルを含み、touch は含まない）。除外後、context の family は空になる。
+- 二つの読みが分かれる場合（4 件）：Modification L3 は全 FW が 2 ファイル、L4 は 9 ファイル。プール中央値は 5.5 で、x_cap は 11 になる。L3 の点は 1/10 では 88.89（帯の外）、1/11 では 90（帯の内、含む）で除外される。版の読みは re-derived 側に従う。除外後の touch の中央値は L4 だけの 9 である。
+- (iii) の場合（1 件）：touch の単位がどれも n_K を満たさなければ、暫定の 1/10 で読む。理由は「中央値が無い」の側である。
+
+### 4. (b) の読み出し（`corpus/slice-0.9.json`）
+
+400 本、5 FW、slice_model（claude-opus-5-5）。40 の FW × task × 条件の単位に 10 本ずつで、欠けは無い。
+
+**knot**
+
+| knot | 暫定 | slice | 版の値 |
+|---|---|---|---|
+| `doc.open` token | 0 / 20,000 | プール中央値 0（全単位が 0）→ 2 倍は 0 ＝ x_floor で尺度が作れない | **0 / 20,000**（(iii)、re-derive しなかった） |
+| touched file | 1 / 10 | プール中央値 2（全単位が 2） | **1 / 4**（re-derived） |
+
+400 本で doc.open は 2 回だけで、どちらも 1 本の run（t-tally-board、angular、C2、v2、seed 5、hint 1 回、13 call）の中だった。Generation L1 の run なので、K context のセルの外である。
+
+**組ごとの検査**（d_min 5、d_near 10、U ＝ 2.37 ŝ）
+
+| view × セル | 各 FW の点 | 判定 |
+|---|---|---|
+| K_ctx × Comprehension L2・L3、Modification L3・L4（C2） | すべて 100 | **除外**（4 組） |
+| K_touch × Modification L3・L4（C2） | すべて 66.67（1/4 で） | 帯の外（not-near-top）、残る |
+| V_reg × Modification L3・L4（C2） | すべて 100 | **除外**（2 組） |
+| A × Modification L3・L4（C2） | すべて 100 | **除外**（2 組） |
+| A × Generation L1（C2） | react・vue・svelte・solid 100、angular 95 | ŝ 2.236、U 5.30 ≥ 5 で、区間が d_min をまたぐ。残る |
+| P × Generation L1（C0） | すべて 100 | **除外**（1 組） |
+| D × Generation L1（C0・C2） | — | 計算していない（下の 5） |
+
+**版の除外集合は 9 組。** 二つの読みでは、暫定の knot で 9 組、re-derived の knot で 5 組だった（re-derived では K_ctx の尺度が無く、検査そのものが無い）。版の読みは、context の側が暫定の knot と、touch の側が re-derived の knot と同じになる。
+
+**除外後の中央値**（§7.5 の K knot inputs の行）：context の family は 4 セルとも除外されて空になる（not-measurable）。touch は除外が無く、中央値は 2 のまま（knot を決めた値と同じ）。
+
+**A × Generation L1 が 1 本で残ること**：angular の 20 本のうち 1 本だけが hint 付きで、95 点になった。それで ŝ が 2.236 になり、U が d_min を超えた。これは d_min / d_near の行が自分で書いている挙動である。その行は「slice の割当で最も細かい version-uniform な grid は 5 点で、grid の幅 h での最小のゼロでない ŝ は h/√n_FW」と計算し、"on every view carrying a version-uniform grid at the slice's allocation the test excludes only where all n_FW values coincide" と書いている。1 本の差で残るのは設計どおりである。
+
+**テストらしいファイルの編集**は 24 本にあった。すべて angular の Generation L1 で、scaffold の `src/app/app.spec.ts` である。Generation L1 は K touch のセルではないので、touch の値には効かない。
+
+### 5. 計算していないもの
+
+- **D**：D_conv は、各 green run の最終成果物を参照の同値類に照らして judge で判定する（§5.2-D）。trace が持つのは成果物のファイル一覧と hash だけで、p26 の作業ツリーは残していない。どうするかは次に選択肢を出す。
+- **有効重みの norm**（e_cap 2）：§4.1 の matrix と登録された重みを、すべてのセルについて読む。確定した除外集合の上で、別の段で検査する。
+- **touch の test ファイルの述語**（§2.2 の E \ R）：trace が入力を持たない。上のとおり、K touch のセルには該当する編集が無い。
+
+### 6. carry-forward 記録に項目 5 を足した
+
+`docs/AOI-spec-0.9-carry-forward.md` の項目 5「A K knot whose slice median is zero forms no scale, and the (iii) branch covers no median, not a zero one」。0.9 での読み（上の 2 の判断）と、次の版が決めること（中央値が尺度を作らないときの分岐、そもそもこのモデルで K context が何かを測っているか）を書いた。後者は項目 2（C2 の発火率）と同じ種類の証拠なので、一緒に扱うよう書いた。
+
+### 7. 費用と台帳
+
+| | 本数 | 費用 |
+|---|---|---|
+| p26 の初回 | 400 | $25.71 |
+| §242 の取り直し（Comprehension の v2） | 50 | $1.85 |
+| 問いを直した取り直し（t-retry-after-failure の v2） | 25 | $0.78 |
+| **p26 の計** | 475 | **$28.34** |
+
+台帳は $252.57/$290。11 月分は $69.70。
+
+### 次
+
+- D について選択肢を出す（補助の腕で作業ツリーを残して judge にかけるか、0.9 では not-computed とするか。費用・ディスク・judge の費用の見積り付き）。
+- 有効重みの norm の検査。
+- それから、除外集合を `excluded@v` として凍結する。
+
+---

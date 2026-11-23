@@ -163,3 +163,42 @@ wall-clock buys 761 invocations at the p90 latency (4.73 s).
 `at_the_candidate_call_ceiling` is reading A, `corpus/run-limit-0.9-stage4.json`);
 the instrument does not choose, and the record that applies it says which
 reading it used.
+
+---
+
+## 5. A K knot whose slice median is zero forms no scale, and the (iii) branch covers no median, not a zero one
+
+**Found 2026-11-23 at p26, part (b) (audit §242); read for 0.9 by the user's
+decision the same day (audit §243).**
+
+The `doc.open` token knots row sets x_floor at 0 and x_cap at "twice the pilot
+slice's cross-FW median over the K context cells". Its (iii) names §12 Stage
+4(b)'s branch for the state "where the slice supplies no median". At
+slice_model, p26's 400 runs opened a document twice, both in one run
+(t-tally-board, angular, C2, v2, seed 5), which is a Generation L1 run and
+outside the K context cells. Every framework × cell unit of the four K context
+cells therefore has a median of 0 tokens, the pooled median is 0, and twice it
+is 0 = x_floor: §7.1's bounded-linear map has no scale. A median was supplied,
+so the branch the row names does not fire on its words, and no text covers the
+state.
+
+How 0.9 read it (audit §243): under the (iii) branch, the provisional 0 / 20,000
+standing and the knot recorded as not re-derived. On that scale every framework
+scores 100 on all four K context cells, the non-degeneracy test excludes all
+four pairs, and the family the exclusion set leaves for §7.5's K knot inputs
+row is empty (`corpus/slice-0.9.json`). The touch knot re-derived normally
+(pooled median 2 touched files, 1 / 4).
+
+What a version taking it up decides — a map, not a proposed text:
+
+- **The branch for a median that forms no scale** (x_cap ≤ x_floor): the (iii)
+  disposal 0.9 read into it, a floor on x_cap, or a state of its own. The
+  touched-file knots row has the same exposure in principle — a pooled median
+  of one file gives x_cap 2 against x_floor 1, a scale of one step — though not
+  the degenerate case, since x_floor is 1 there.
+- **Whether the view measures anything at the version's model.** The search
+  tool returns document IDs, and a document reaches the context only when the
+  agent opens it; at slice_model it almost never did. A K context view at zero
+  for every framework is the scale's own best and discriminates nothing, which
+  is the same evidence as item 2's firing rate, read from the context side.
+  The two should be taken up together.

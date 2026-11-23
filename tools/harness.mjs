@@ -436,6 +436,17 @@ const DRIVERS = {
   'stub-answer-wrong': function* (view) {
     yield { tool: 'answer', answer: { ...view.answerKey, symbols: [...view.answerKey.symbols].slice(1) } };
   },
+  // Submits the answer of the key file AOI_STUB_ANSWER names, NOT the key the
+  // harness loaded, and only if the run's vocabulary admits it — the anthropic
+  // driver's rule, which turns a label outside the enum back without spending a
+  // submission. The control for audit §242: stub-answer submits whatever key
+  // the harness loaded, so it went green on v2 while the harness was loading
+  // v1's key, and could never have found that the two did not match.
+  'stub-answer-file': function* (view) {
+    const answer = JSON.parse(readFileSync(process.env.AOI_STUB_ANSWER, 'utf8')).answer;
+    if (!view.wellFormed(answer)) return;
+    yield { tool: 'answer', answer };
+  },
   // Submits broken work forever: the run that spends its n_sub submissions
   // without going green. It must end not_green (a non-completion in A's
   // denominator, §0.3) — NOT aborted, which the first pilot wrongly gave it.
@@ -747,14 +758,33 @@ async function main() {
   let answerSchema = null;
   let CORE = null;
   let isWellFormed = null;
+  // THE KEY AND THE VOCABULARY ARE THE VARIANT'S (audit §242). Each paraphrase
+  // variant of a Comprehension task asks its own question and carries its own
+  // answer under tasks/<task>/answer/<variant>/ — v2's prompt says "Answer
+  // against the schema in answer/v2/schema.json". The pair spec's answer_dir
+  // names one directory, answer/v1, which the gate and pair measurements read
+  // (the public variant); until §242 the harness read it for every run, so a
+  // v2 run was handed v1's labels as the submit_answer enum and graded against
+  // v1's key. p26 found it: t-clear-while-filtered at v2 went 0/25, the right
+  // v2 answer having no label to be written in. A variant with no answer of its
+  // own is refused rather than graded against another's.
+  let answerDir = null;
   if (isComprehension) {
     if (!spec.task.answer_dir) fail(`${taskId} is a Comprehension task and its pair spec names no answer_dir`);
-    answerKey = JSON.parse(readFileSync(join(ROOT, spec.task.answer_dir, 'key.json'), 'utf8')).answer;
-    answerSchema = JSON.parse(readFileSync(join(ROOT, spec.task.answer_dir, 'schema.json'), 'utf8'));
+    answerDir = join('tasks', taskId, 'answer', variant);
+    for (const name of ['key.json', 'schema.json']) {
+      if (!existsSync(join(ROOT, answerDir, name))) fail(`${taskId} is a Comprehension task and variant ${variant} has no ${name} under ${answerDir} — a variant is graded against its own answer, not another's`);
+    }
+    answerKey = JSON.parse(readFileSync(join(ROOT, answerDir, 'key.json'), 'utf8')).answer;
+    answerSchema = JSON.parse(readFileSync(join(ROOT, answerDir, 'schema.json'), 'utf8'));
     ({ CORE, isWellFormed } = await import(pathToFileURL(join(ROOT, spec.task.assertions)).href));
     if (!Array.isArray(CORE) || CORE.length === 0) fail(`${spec.task.assertions} exports no CORE assertions`);
     if (typeof isWellFormed !== 'function') fail(`${spec.task.assertions} exports no isWellFormed`);
   }
+  // A VARIANT THE TASK DOES NOT CARRY IS REFUSED (audit §242). promptFor skips
+  // a variant file it cannot find, so a misspelt --variant ran the task with no
+  // question in its prompt and stamped the misspelling as the variant it ran.
+  if (!existsSync(join(ROOT, 'tasks', taskId, 'variants', `${variant}.md`))) fail(`${taskId} carries no paraphrase variant ${variant} (no tasks/${taskId}/variants/${variant}.md)`);
 
   const corpus = load();
   const catalog = JSON.parse(readFileSync(join(ROOT, 'catalog', 'core-norms.json'), 'utf8'));
@@ -845,8 +875,9 @@ async function main() {
   if (installedVersion !== fwVersion) fail(`${spec.version_from} installed as ${installedVersion ?? 'nothing'}, and the panel freezes ${fwVersion}`);
   copyDir(join(ROOT, spec.task.core_dir), join(proj, '__core__'));
   copyFileSync(join(ROOT, spec.task.assertions), join(proj, '__core__', 'assertions.mjs'));
-  if (spec.task.answer_dir) {
-    for (const name of ['key.json', 'schema.json']) copyFileSync(join(ROOT, spec.task.answer_dir, name), join(proj, '__core__', name));
+  // The variant's own key and schema, the ones the run is graded against.
+  if (answerDir) {
+    for (const name of ['key.json', 'schema.json']) copyFileSync(join(ROOT, answerDir, name), join(proj, '__core__', name));
   }
 
   const REPORT = '__core__/report.json';

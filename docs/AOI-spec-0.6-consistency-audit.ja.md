@@ -52835,3 +52835,115 @@ p21（trap の観察数、8 本、$0.34）と p22（L1 飽和、100 本、$9.86�
 2026-11-23 07:06 に走らせはじめた。p25 と同じ形の script（scratchpad の run-p26.ps1）で、SetThreadExecutionState によってプロセスの間だけスリープを止めている。結果は次の節に書く。
 
 ---
+
+## §242 p26（(b) の 400 本）：harness が Comprehension の v2 を v1 の鍵で採点していた。直して 50 本を取り直した
+
+2026-11-23 07:06〜11:56 に p26 を走らせた（§241 の 3）。**400 本すべてが実行され、363 本が green、$25.71、4.84 時間。** skip・拒否・kill はいずれも 0。API call は 1 本あたり 2〜13（中央値 3）。
+
+### 1. green でない 37 本は、すべて Comprehension の v2 だった
+
+| セル | v1 | v2 |
+|---|---|---|
+| t-clear-while-filtered（Comprehension L2、C2） | 25/25 | **0/25** |
+| t-retry-after-failure（Comprehension L3、C2） | 25/25 | **13/25** |
+| ほかの 12 セル（Modification L3・L4、Generation L1 の C2・C0） | 150/150 | 150/150 |
+
+### 2. 原因：harness は variant に関係なく `answer/v1` を読んでいた
+
+Comprehension の 2 task の pair spec（5 FW × 2）は、`answer_dir` に `tasks/<task>/answer/v1` を書いている。harness はこれを鍵（`key.json`）と語彙（`schema.json`）の場所としてそのまま読み、`--variant` を見ていなかった。語彙は submit_answer の enum として model に渡るので、**v2 の run は v2 の問いを読み、v1 のラベルでしか答えられず、v1 の鍵で採点されていた。**
+
+v1 と v2 の語彙は、両 task とも一語も重ならない（それぞれ 5 語）。だから v2 の正しいラベルは enum に無く、提出すらできなかった。
+
+- t-clear-while-filtered：v2 の答え（`the_new_item_is_stored_but_not_shown`、symbols `addTodo`・`visibleTodos`）は、v1 の鍵（`nothing_visible_changes`、`clearCompleted`・`visibleTodos`）と別の挙動を指す。25 本すべて落ちた。
+- t-retry-after-failure：model は v1 の語彙から意味の合うラベル（`the_second_batch_of_items`）を選び、分類は v1 の鍵で通った。落ちた 12 本は symbols の項目で、`start` を挙げていなかった。
+- p26 の retrieval.query 37 回のうち 13 回は、この v2 の run の中で model が「answer v2 schema」などを検索したものだった。
+
+**v2 の Comprehension が有償で走ったのは p26 が初めて**で、ほかの pilot には及んでいない。trace の全体を数えると、Comprehension の有償 run は p2（8）・p3（30）・p8（2）・p14（8）・p15（5）・p16（1）・p23（8）で、すべて v1 だった。
+
+**stub の検査が見逃した理由**：§240 の 5 の stub 検査は、Comprehension の v2 を stub-answer で流して 10 本とも green だった。stub-answer は harness が読み込んだ鍵（`view.answerKey`）をそのまま出すので、harness が v1 の鍵を読めば v1 の鍵を出して green になる。harness が読む鍵が正しいかどうかを、構造上確かめられなかった。
+
+### 3. 修正（`tools/harness.mjs`）
+
+- Comprehension の鍵と語彙は `tasks/<task>/answer/<variant>/` から読む。その variant に `key.json` か `schema.json` が無ければ、run を始めずに拒む。`__core__` に写す鍵と schema も同じ場所のものにした。
+- pair spec の `answer_dir` はそのまま残す（gate と pair の測定〔`measure-gates`・`measure-pairs`〕が読む公開側の v1 である）。
+- **同じ種類の穴をもう一つ塞いだ**：`promptFor` は `variants/<v>.md` が見つからないと黙って飛ばすので、綴りを誤った `--variant` は問いの無い prompt で走り、その綴りを variant として刻んでいた。task が持たない variant は拒む。51 task すべてが v1・v2 を持つので、これまでの run には効かない。
+- stub `stub-answer-file` を足した。harness が読んだ鍵ではなく、環境変数 `AOI_STUB_ANSWER` が名指す鍵ファイルの答えを出す。run の語彙が受けつけないラベルなら提出しない（anthropic の driver と同じ扱い）。
+
+`tools/test-harness.mjs` に 8 件を足した。
+
+| 検査 | 結果 |
+|---|---|
+| 2 task とも、v2 の run に v2 の鍵 | green、3 項目すべて通る |
+| 2 task とも、v2 の run が variant を v2 と刻む | 通る |
+| 2 task とも、v2 の run に v1 の鍵 | 語彙に無いので提出されず、not green |
+| 答えを持たない variant（v9）の Comprehension | 何も走らせずに拒む |
+| task が持たない variant（v9）の Generation | 何も走らせずに拒む |
+
+修正前の harness では、上の 1 行目と 3 行目が必ず落ちる（語彙が重ならないので、v2 の鍵は v1 の語彙に入らず、v1 の鍵は v1 の語彙に入る）。**test-harness は 121 件、0 失敗。** harness の版は `504f476c366e99dc` から `16ce367d85533d22` になった。
+
+### 4. 取り直し（ユーザーの判断：A）
+
+選択肢は三つ出した。A（無効な 50 本だけ取り直す、約 $1.6）、B（取り直さず、Comprehension のセルを v1 の 5 本で読む）、C（Comprehension の 100 本をすべて取り直す、約 $3.2）。ユーザーは推奨の **A** を選んだ。
+
+- v1 の run は、新しい harness でも同じ `answer/v1` を読む。だから v1 を取り直しても中身は変わらず、C が足すのは harness の版が揃うことだけである。
+- 無効な 50 本の trace は `traces/runs/pilot-p26-v1-key/` に移して残した（trace はすべて gitignore の対象）。
+- `--plan p26` を走らせ直した。plan は既にある trace を飛ばすので、穴の 50 本だけが走る。**p26 の中には harness の版が二つある**：350 本が `504f476c366e99dc`、50 本が `16ce367d85533d22`。二つの差は、Comprehension の答えをどこから読むかと、存在しない variant を拒むことだけで、v1 の run と Comprehension 以外の run には効かない。
+
+**取り直しの起動で誤りをした。** pilot の plan を表示するだけの flag は `--dry` で、私は `--dry-run` と書いた。pilot は知らない flag を無視するので、表示ではなく取り直しそのものが 12:28 ごろに始まった（最初の trace は 12:29:15）。command と plan は承認どおりだが、次の二つが欠けた。
+
+- スリープを止めていなかった。気づいて、12:31:20 から別の process（pilot の PID を待つ間だけ SetThreadExecutionState を保つ）でスリープを止めた。
+- pilot の画面の出力は、行数を数える grep に流れて残っていない。一本ごとの記録は台帳と trace にあるので、下の数字はそこから組み立てた。
+
+pilot の親は kill しない決まりなので、止めずに走らせた。
+
+### 5. 取り直しの結果
+
+50 本すべてが実行され（12:28〜12:57）、$1.85、API call は 1 本あたり 3〜7（中央値 3）。
+
+| セル | v2（取り直し前） | v2（取り直し後） |
+|---|---|---|
+| t-clear-while-filtered | 0/25 | **25/25** |
+| t-retry-after-failure | 13/25 | **12/25** |
+
+- t-clear-while-filtered の v2 は、25 本すべてが同じ答え（`the_new_item_is_stored_but_not_shown`、`src/lib/store.ts`・`src/lib/filter.ts`、`addTodo`・`visibleTodos`）で、v2 の鍵と一致した。
+- t-retry-after-failure の v2 は、25 本すべてが分類（`what_comes_back_is_the_one_after_the_batch_that_failed`）とファイルを正しく答えた。分かれたのは symbols だけで、**`start` を挙げた 12 本が green、挙げなかった 13 本が not green**だった。v1 では 25 本すべてが `start` を挙げている。下の 6 に書く。
+- retrieval.query は 37 回（28 本）から 26 回（17 本）になった。語彙の食い違いに戸惑った検索が消えた。
+
+**p26 は 400 本、387 本が green になった。**
+
+台帳には、50 本の trace の場所ごとに二つの記録がある。一つ目（初回）が名指す場所には、今は取り直しの trace がある。初回の trace は `traces/runs/pilot-p26-v1-key/` にある。台帳は編集していない。
+
+### 6. 見つけたこと：t-retry-after-failure の v2 の問いは、`start` を範囲に入れていない（判断待ち）
+
+二つの問いを並べる。
+
+| | 問い |
+|---|---|
+| v1 | "The page is opened and the first ask fails. The reader presses **Retry**. Which items do they see?" |
+| v2 | "An ask fails and the reader retries it. What arrives?" |
+
+- 5 FW の参照実装で、`start()` はページを開いたときの初期化で一度だけ呼ばれる。ask と Retry のたびに走るのは `asked`・`fetchPage` である。
+- v1 の分類（`the_second_batch_of_items`）は、`start()` が返す 1 から数えないと出せない。v1 の問いは開くところから始まるので、`start` は「behaviour の中で走る関数」に入る。
+- v2 の分類（「失敗した batch の次のものが来る」）は相対的な言い方で、`start` の値によらない。v2 の問いは「an ask」で、それが開いたときの ask だとは言っていない。v2 の範囲の規則（"the files under `src/lib/` holding a function that runs in the behaviour"）を文字どおりに読むと、`start` は入らないとも読める。
+- **§224 は `start` を v1 と v2 の両方の鍵に足した（A1）。根拠は v1 の問い（"The page is opened…"）と鍵の根拠文（"the first ask takes batch 1"）だけで、v2 の問いは確かめていない。** v2 の鍵の根拠文も v1 と同じ文で、"the first ask takes batch 1" と書いている。v2 が有償で走ったのは今回が初めてである。
+
+§4.5-c の Derivability（"every core assertion must follow from the visible task specification"）と、§4.5-a の「意味的に同値な言い換え」に関わる。task は版の凍結物なので、扱いは**ユーザーの判断を待つ**。
+
+p26 の読み出しへの影響は無い。Comprehension L3 のセルを読む view は K_ctx だけで、K_ctx は green の run を数える。v1 が 25/25 green なので、各 FW の n_K（5）は v2 によらず満たされる。そして K_ctx は 400 本のどこでも 0 である（次の節）。
+
+### 7. 費用と台帳
+
+| | 本数 | 費用 |
+|---|---|---|
+| p26 の初回 | 400 | $25.71（うち無効になった Comprehension の v2 の 50 本が $2.44） |
+| 取り直し | 50 | $1.85 |
+| **計** | 450 | **$27.56** |
+
+台帳は $251.79/$290。11 月分は $68.92。
+
+### 次
+
+- 読み出しの道具 `tools/measure-slice.mjs`（自己検査 31/0）と、その結果は次の節に書く。結果は、取り直しの前と後で判定が変わらなかった。
+- 判断を待つ：t-retry-after-failure の v2（上の 6）、K_ctx の中央値が 0 のときの扱い、K の点をどの knot で取るか。
+
+---

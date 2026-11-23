@@ -374,6 +374,39 @@ const end = (t) => eventsOf(t, 'run.end')[0];
     'an answer wrong in one part fails exactly one assertion, and the run is not green',
     `status ${end(r.trace)?.status}, core ${JSON.stringify(core.map((c) => c.passed))}`);
 }
+// A variant is graded against ITS OWN key and vocabulary (audit §242). Until
+// §242 the harness read the pair spec's answer_dir, answer/v1, for every
+// variant: p26's v2 runs were handed v1's labels and graded against v1's key.
+// stub-answer could not see it — it submits whatever key the harness loaded —
+// so these submit a key FILE named from outside the harness, and only when the
+// run's vocabulary admits it, as the anthropic driver does. Under the old
+// harness the first case fails (v2's label is not in v1's vocabulary) and the
+// second goes green; both tasks are checked, because their v1 and v2 differ in
+// different parts (t-retry-after-failure in the label alone).
+for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
+  const keyOf = (v) => join(HERE, '..', 'tasks', task, 'answer', v, 'key.json');
+  const own = run(task, 'react', 'stub-answer-file', ['--variant', 'v2'], { ...process.env, AOI_STUB_ANSWER: keyOf('v2') });
+  const ownCore = eventsOf(own.trace, 'exec.accept')[0]?.core ?? [];
+  check(own.status === 0 && end(own.trace)?.status === 'green' && ownCore.length === 3 && ownCore.every((c) => c.passed),
+    `${task} at v2: v2's own answer is in the vocabulary and passes all three assertions`,
+    `status ${own.status}, run.end ${end(own.trace)?.status}, core ${JSON.stringify(ownCore)}\n${own.stderr}`);
+  check(own.trace?.run?.prompt_variant === 'v2', `${task} at v2: the trace stamps the variant it ran`,
+    `prompt_variant is ${own.trace?.run?.prompt_variant}`);
+  const other = run(task, 'react', 'stub-answer-file', ['--variant', 'v2'], { ...process.env, AOI_STUB_ANSWER: keyOf('v1') });
+  check(other.status === 0 && end(other.trace)?.status === 'not_green' && eventsOf(other.trace, 'exec.accept').length === 0,
+    `${task} at v2: v1's answer is outside v2's vocabulary, so nothing is submitted and the run is not green`,
+    `status ${other.status}, run.end ${end(other.trace)?.status}, ${eventsOf(other.trace, 'exec.accept').length} accept(s)\n${other.stderr}`);
+}
+{
+  const r = run('t-clear-while-filtered', 'react', 'stub-answer', ['--variant', 'v9']);
+  check(r.status === 1 && /variant v9 has no key\.json/.test(r.stderr) && !r.trace,
+    'a Comprehension variant with no answer of its own is refused before anything runs',
+    `status ${r.status}, trace ${!!r.trace}\n${r.stderr}`);
+  const g = run('t-tally-board', 'react', 'stub-green', ['--variant', 'v9']);
+  check(g.status === 1 && /carries no paraphrase variant v9/.test(g.stderr) && !g.trace,
+    'a variant the task does not carry is refused, rather than run with no question in its prompt',
+    `status ${g.status}, trace ${!!g.trace}\n${g.stderr}`);
+}
 
 // ---- the spend valve: four refusals, in the order the valve asks --------------------
 // ---- §2.1's knobs and §2.2's stop_reason, which 0.7 added ---------------------------

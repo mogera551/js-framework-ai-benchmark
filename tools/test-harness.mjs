@@ -64,6 +64,12 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   check(r.status === 0 && has(1, 'src/never-0.ts') && !has(1, 'src/never-1.ts') && has(2, 'src/never-1.ts'),
     'each submission\'s tree is kept as it was graded: the first without what was written after it',
     `status ${r.status}, run dir ${runDir}, sub1 never-0 ${has(1, 'src/never-0.ts')}, sub1 never-1 ${has(1, 'src/never-1.ts')}, sub2 never-1 ${has(2, 'src/never-1.ts')}`);
+  // And only them (audit §244): the project, with its node_modules, goes when
+  // the run ends, and a submission holds the tree's files and nothing installed.
+  const left = runDir ? readdirSync(join(kept, runDir)) : [];
+  check(r.status === 0 && left.length === 1 && left[0] === 'submissions' && !has(1, 'node_modules'),
+    'only the submissions are kept: the project and its node_modules are removed',
+    `the run dir holds ${JSON.stringify(left)}, submission 1 ${has(1, 'node_modules') ? 'holds' : 'does not hold'} node_modules`);
   const plain = mkdtempSync(join(tmpdir(), 'aoi-keep-none-'));
   const r2 = run('t-tally-board', 'react', 'stub-cap', ['--n-sub', '2', '--work', plain]);
   check(r2.status === 0 && readdirSync(plain).length === 0, 'without the flag nothing is kept — the work tree is removed as before',

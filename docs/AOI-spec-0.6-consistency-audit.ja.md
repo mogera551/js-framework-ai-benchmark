@@ -53061,3 +53061,85 @@ p26 の読み出しへの影響は無い。Comprehension L3 のセルを読む v
 - それから、除外集合を `excluded@v` として凍結する。
 
 ---
+
+## §244 D の判断（A）—— 成果物を残す補助の腕 p27 を組んだ。読み出しの道具は stub で端から端まで確かめ、tree_hash の区切り文字の誤りを走らせる前に見つけた
+
+2026-11-23、§243 の後に D × Generation L1 の扱いについて二つの選択肢を出した。
+
+| | 中身 |
+|---|---|
+| **A（推奨）** | 成果物を残す補助の腕で D を測る。Generation L1 を C0・C2 × 5 FW × 下限の割当で走らせ（200 本、約 $12）、各 green run の最終成果物に judge をかける |
+| B | 0.9 では not-computed とする。§12 の「a pair the slice does not run having no ŝ at this stage at all, and those pairs keep their weight」に沿って D は残り、carry-forward に登録する |
+
+ユーザーは **A** を選んだ。
+
+判断の材料は次のとおりである。
+
+- judge（`tools/judge.mjs`）は API を使わない決定的な道具で、AST の正規化と参照との照合をする。適合検査は通っている（`corpus/judge-conformance.json` の branch は `scored`）。Generation L1 の 2 task は、その標本の 10 task に入っている。
+- D_conv を実際の run で測ったことは、これまで一度も無い。
+- 一から書くコンポーネントが四つの変形の範囲で参照と一致することは稀だと見込んだ。D_conv は全 FW で 0 近くになり、帯の外で除外されない可能性が高い。その場合、除外の結論は B と同じだが、「このモデルでは D が何も測っていない」という証拠が残る（K_ctx と同じ種類の発見）。
+
+### 1. 成果物とは何か：木の全体
+
+§0.3 の参照の同値類は、「参照実装に task が宣言した変形をかけて得られる成果物」の集合である。なので成果物は一つのファイルではなく、木の全体である。
+
+- **参照の木**：harness が参照のために敷く木、つまり凍結した scaffold（`tools/scaffolds/<fw>/files`）の上に、task の参照実装（`tasks/<task>/reference/<fw>/files`）を重ねたもの。参照実装のディレクトリは task のファイルだけを持ち、scaffold の残りは持たない。
+- **候補の木**：run の最後の green 提出が採点された木。
+- 二つを、`src/` の下で judge が測られている拡張子（.ts・.tsx・.vue・.svelte。`tools/check-judge.mjs` と同じ）のソースファイルについて、パスごとに比べる。片側にしかないパスは差、バイト単位で同じファイルは同じ、それ以外は judge にかける。すべてのパスが同じか同値なら、成果物は同値類に入る。
+
+**一ファイルにしない理由**：t-tally-board の pair は `src/lib/tally.ts` の上にある。このファイルは §224 以来 task が渡すもの（given）なので、そのファイルだけで照合すると、run が何を書いても成果物は同値類に入り、D_conv は構造的に 1 になる。
+
+**もう一つの読みも並べる**：test らしいパスを両側から外した比較である。angular の scaffold は `src/app/app.spec.ts` を持つ。t-note-list の参照実装はそれを書き換えるが、t-tally-board の参照実装は書き換えない。そして run はどちらの task でも書き換えることがある（p26 では Generation L1 の angular の 24 本）。spec ファイルが同値類の対象の成果物に入るかどうかは文が決めていないので、両方を計算し、それぞれに除外の検査をかける。版の読みは木の全体のほうである。
+
+### 2. 道具
+
+**harness（`tools/harness.mjs`）**：`--keep-submissions` は、各提出の木（提出時の木のファイルだけで、インストールしたものは含まない）を `<work>/submissions/<n>` に残す。これまでは `--keep` も含意していたので、作業ディレクトリ全体（node_modules を含む）が残っていた。200 本ではディスクが何十 GB にもなるので、run の終わりに project を消し、submissions だけを残すようにした。`--keep` を併せて渡せば、これまでどおりすべて残る。test-harness に「残るのは submissions だけで、project と node_modules は消える」を足した。
+
+**pilot（`tools/pilot.mjs`）**：p27。`slicePlan` にセルと成果物の保持を渡せるようにした（p26 の plan は変わらない）。Generation L1 の 2 task × C2・C0 × v1・v2 × seed 5 × 5 FW で 200 本。slice_model と 0.9 の登録値で走り、各 run の提出は `traces/runs/pilot-p27-artifacts/<trace の名前>/` に残る（trace と同じく gitignore の対象）。`--dry` で 200 本の構成を確かめた。
+
+**D の読み出し（`tools/measure-d.mjs`、新規）**：
+
+- 各 green run について、最後の green 提出の snapshot を trace から読む。
+- 残した木がその trace のものかを照合する。snapshot のファイル一覧がすべて残っていて、harness と同じ式で tree_hash に一致すること。欠け・不完全・不一致・run ディレクトリが二つ、はいずれも母集団から外して名指す。
+- 上の 1 のとおり参照の木と比べ、同値類に入るかを決める。
+- FW × 条件ごとに D_conv（judge にかけた green run のうち同値類に入った割合）を出し、n_D 10 を床にする。
+- 条件ごとに、§7.1 の非退化の検査をかける（s_D ＝ 100 · D_conv）。D の組が除外されるのは、C0 と C2 の両方で除外されるときだけである（§12 の "exclusion then needs the conjunction in both, and a C0 arm that comes back under-powered blocks it outright"）。
+- 出力は `corpus/d-slice-0.9.json`。
+
+**非退化の検査を共有にした**：検査の式を `tools/lib/non-degeneracy.mjs` に移し、measure-slice と measure-d の両方がそれを使う。移した後も measure-slice の自己検査は通り、`corpus/slice-0.9.json` もバイト単位で同じ結果になった。
+
+**measure-slice に `--d` を足した**：measure-d の読み出しを渡すと、D の組の判定はその判定になり、除外集合に入る。渡さなければ、これまでどおり not-computed である。
+
+### 3. 自己検査
+
+- `tools/test-measure-d.mjs`（新規）：**24 件、0 失敗**。本物の task・panel・scaffold・参照実装・judge を使う。
+  - すべてが参照の木の場合：D_conv は 1 で、両条件で除外され、組は除外される。
+  - すべてに参照に無いファイルがある場合：D_conv は 0 で帯の外になり、組は残る。差は `src/extra.ts`（extra-in-candidate）と名指される。
+  - C2 で react だけが 10/20 の場合：50 点で ŝ 22.361 になり、found-dispersion。C0 は除外。両方ではないので、組は残る。
+  - C0 で react 以外が 8 本しか judge されない場合：n_D 未満で n_eff 1、検出力不足。C2 の除外を止めて、組は残る。
+  - given の `tally.ts` の先頭にコメントを足した場合：judge にかかり、同値と判定されて同値類に入る。`+ 1` を `+ 2` にした場合：同値でないと判定され、同値類から出る。given のファイルも成果物の一部として読まれている。
+  - angular で spec を書き換えた場合：木の全体では 10/20、test を外すと 20/20 になり、二つの読みの判定が分かれる。
+  - 成果物の欠け・改ざん・run ディレクトリが二つ：外されて名指され、judge されない。
+  - 拒否：Generation L1 以外のセルの trace、slice_model 以外のモデル、成果物のディレクトリが無い、`--traces` が無い。
+- `tools/test-measure-slice.mjs`：42 件、0 失敗（`--d` の 3 件を足した）。
+- `tools/test-harness.mjs`：**122 件、0 失敗**（121 件に submissions だけが残る検査を足した）。
+
+### 4. stub で端から端まで流して、走らせる前に見つけた誤り
+
+harness を stub-green（参照の木を書いて提出する）で 10 本、`--keep-submissions` 付きで走らせた（5 FW × 2 task、C2・v1）。残った成果物は 10 本で 2.4 MB（submissions だけ）で、200 本なら約 50 MB になる。
+
+**measure-d にかけると、10 本すべてが `artifact-mismatch` で外された。** 残したファイルから計算し直したハッシュが、trace の tree_hash に一致しなかった。調べると、harness の式はパスと内容の間を **NUL 文字**で区切っていた（`${f}\0${内容}`。パスと内容の境目が曖昧にならないようにするためである）。私の道具はそこを空白にしていた。自己検査の stand-in も同じ誤りで書いていたので、自己検査の中では一致して通り、本物の trace にだけ食い違った。**直さずに p27 を走らせていれば、200 本すべてが外れていた。**
+
+道具と自己検査の両方を NUL 区切りに直した。stub の 10 本は、すべてハッシュの照合を通り、同値類に入った（judge にかかったパスは 0、すべてバイト単位で同じ）。harness が敷く木と、道具が組む参照の木（scaffold に参照実装を重ねたもの）が、5 FW × 2 task でパスまで一致することも、これで確かめられた。
+
+### 5. 費用の見積り
+
+p26 の Generation L1 の実費は、C2 が 1 本 $0.062、C0 が $0.060 だった。200 本で**約 $12.2**、時間は約 2.5 時間。台帳は $252.57/$290 なので、走らせた後は約 $265 になる。
+
+### 次
+
+- p27 を走らせる（スリープを止める script で）。
+- `node tools/measure-d.mjs --traces pilot-p27` で D を読み、`measure-slice --d` で slice の除外集合に入れる。
+- 有効重みの norm の検査、それから `excluded@v` の凍結。
+
+---

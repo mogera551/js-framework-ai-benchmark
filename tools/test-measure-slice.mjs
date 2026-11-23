@@ -85,9 +85,9 @@ function slice(over = () => ({})) {
   }
   return dir;
 }
-function measure(dir) {
+function measure(dir, extra = []) {
   const out = join(work, `out-${dirSeq++}.json`);
-  const r = spawnSync(process.execPath, [TOOL, '--traces', dir, '--out', out], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [TOOL, '--traces', dir, '--out', out, ...extra], { encoding: 'utf8' });
   return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '', json: r.status === 0 && existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null };
 }
 const pair = (j, view, cell, cond) => j.pairs.find((p) => p.view === view && p.cell === cell && (p.condition ?? null) === cond);
@@ -262,6 +262,36 @@ const pair = (j, view, cell, cond) => j.pairs.find((p) => p.view === view && p.c
   const u = j && pair(j, 'K_touch', 'Modification L4', 'c2').units.find((x) => x.framework === 'react');
   check(u && u.raw_median === 2, 'and subtracted: react\'s L4 median stays 2 touched files', JSON.stringify(u));
   check(j && j.run_facts.one_shot_window_faults.length === 2, 'a C0 run hinted before index 1 is a one-shot window fault (one per C0 task here)', JSON.stringify(j?.run_facts.one_shot_window_faults));
+}
+
+// ---- the D pair read from tools/measure-d.mjs (--d, audit §244) --------------------
+// A stand-in read-out excluding under both conditions puts D in the version's
+// set (10 + 1 = 11 on the ceiling slice); one keeping it leaves the set at 10.
+// A file that is not a measure-d read-out is refused.
+{
+  const dOut = (state) => {
+    const p = join(work, `d-${dirSeq++}.json`);
+    const t = { state: state === 'excluded' ? 'excluded' : 'found-dispersion', n_eff: 5 };
+    writeFileSync(p, JSON.stringify({
+      measured_by: 'tools/measure-d.mjs', version: '0.9', judge: 'judge@x', traces: { dir: 'traces/runs/stand-in' },
+      pairs: { c0: { values: [], test: { state: 'excluded', n_eff: 5 } }, c2: { values: [], test: t } },
+      verdict: { state: state === 'excluded' ? 'excluded' : 'kept', per_condition: { c0: 'excluded', c2: t.state }, why: 'stand-in' },
+      verdict_outside_tests: { state: 'kept' },
+    }));
+    return p;
+  };
+  const dir = slice();
+  const ex = measure(dir, ['--d', dOut('excluded')]).json;
+  check(ex && ex.exclusion_set.settled.length === 11 && ex.exclusion_set.settled.includes('D × Generation L1 (c0+c2)') && !ex.not_computed.D,
+    'a D read-out excluding under both conditions puts D in the version\'s set (11)', JSON.stringify(ex?.exclusion_set.settled));
+  const kept = measure(dir, ['--d', dOut('kept')]).json;
+  const d = kept && kept.pairs.find((p) => p.view === 'D');
+  check(kept && kept.exclusion_set.settled.length === 10 && d.state === 'kept' && d.per_condition.c2.test.state === 'found-dispersion',
+    'one keeping it leaves the set at 10, with the per-condition states carried', JSON.stringify(d));
+  const bogus = join(work, 'not-d.json');
+  writeFileSync(bogus, JSON.stringify({ measured_by: 'something else', version: '0.9' }));
+  const m = measure(dir, ['--d', bogus]);
+  check(m.status === 2 && /measure-d/.test(m.stderr), 'a --d file that is not a measure-d read-out is refused', m.stderr);
 }
 
 // ---- composition and refusals ------------------------------------------------------

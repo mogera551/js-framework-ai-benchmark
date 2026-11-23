@@ -515,6 +515,20 @@ const PLANS = {
   // refused. p3's reduced allocation (one paraphrase, a handful of seeds) was
   // what fitted the cap then; this is the allocation itself.
   p26: () => slicePlan('p26'),
+  // P27 — PART (b)'s D ARM, WITH THE ARTIFACTS KEPT (audit §244). D_conv judges
+  // each green run's final artifact against the reference equivalence class
+  // (§5.2-D), and p26's traces carry a file list and a hash: the trees were
+  // gone. This re-runs the slice's Generation L1 cells — the D pair's cell,
+  // under C2 and under C0, the two conditions §12 gives it — at the same floor
+  // allocation, every framework, slice_model and 0.9's values, and keeps each
+  // submitted tree (--keep-submissions, its own files and nothing installed)
+  // under traces/runs/pilot-p27-artifacts/<the trace's name>/. 2 tasks × 2
+  // conditions × n_para 2 × s_base 5 = 40 runs per framework, 200 in all.
+  // p26's runs stay the slice for every other view; this arm reads D alone.
+  p27: () => slicePlan('p27', {
+    cells: [...SLICE_C0.map((t) => [t, 'c2']), ...SLICE_C0.map((t) => [t, 'c0'])],
+    keepArtifacts: true,
+  }),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -741,7 +755,7 @@ function cmixPlan(name) {
 // and variant: a run the cap or the Console limit stops leaves every framework
 // and every cell short by the same seeds, so whatever completed is still a
 // balanced slice at fewer seeds rather than four frameworks and a fragment.
-function slicePlan(name) {
+function slicePlan(name, { cells: only = null, keepArtifacts = false } = {}) {
   const slice = sliceModel(name);
   if (args.includes('--seeds')) {
     console.error(`${name} is §12's part (b), which runs at the floor seed allocation (s_base 5); --seeds is not a choice the clause leaves`);
@@ -757,18 +771,25 @@ function slicePlan(name) {
       }
     }
   }
-  const cells = [...SLICE_C2.map((t) => [t, 'c2']), ...SLICE_C0.map((t) => [t, 'c0'])];
+  const cells = only ?? [...SLICE_C2.map((t) => [t, 'c2']), ...SLICE_C0.map((t) => [t, 'c0'])];
   const runs = [];
   for (let seed = 1; seed <= S_BASE_FLOOR; seed += 1) {
     for (const framework of FRAMEWORKS) {
       for (const [task, cond] of cells) {
         for (const v of PARA) {
+          const base = `${task}.${framework}.${cond}.${v}.s${seed}`;
+          // Each run's submitted trees land under a directory named for its
+          // trace, so the D read-out finds a run's artifact from the trace
+          // alone (tools/measure-d.mjs).
+          const keep = keepArtifacts
+            ? ['--keep-submissions', '--work', join(ROOT, 'traces', 'runs', `pilot-${name}-artifacts`, base)]
+            : [];
           runs.push({
             task, framework, condition: `${cond}.${v}`, trial: seed, model: slice,
-            out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.${framework}.${cond}.${v}.s${seed}.json`),
+            out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${base}.json`),
             timeoutMs: 120 * 60000,
             argv: [task, framework, '--driver', 'anthropic', '--model', slice,
-              '--condition', cond, '--variant', v, '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9],
+              '--condition', cond, '--variant', v, '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9, ...keep],
           });
         }
       }

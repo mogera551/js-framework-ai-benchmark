@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // §12 Stage 4 part (b), the multi-FW slice, read off its traces.
 //
-//   node tools/measure-slice.mjs --traces pilot-p26 [--version 0.9] [--out corpus/slice-0.9.json]
+//   node tools/measure-slice.mjs --traces pilot-p26 [--d corpus/d-slice-0.9.json]
+//                                [--version 0.9] [--out corpus/slice-0.9.json]
 //
 // WHAT THE SLICE SETTLES, IN §12's ORDER. "the two K knots, then the
 // non-degeneracy exclusion set of §7.1, then the recomputation of each knot's
@@ -15,7 +16,9 @@
 //     (§2.4 leaves the tree to a residue). A slice run without the trees kept
 //     has no D statistic; the pair is reported in a state of its own,
 //     `not-computed`, and what that state means for the exclusion set is a
-//     decision this tool does not take.
+//     decision this tool does not take. With --d, the pair is read from
+//     tools/measure-d.mjs's read-out of an arm that kept its trees (audit
+//     §244), and that read-out's verdict is the pair's.
 //   the effective-weight norm (§7.5) — it reads the §4.1 matrix and the
 //     registered weights over every cell, not the slice; it is checked at the
 //     exclusion set this tool settles, by a separate step.
@@ -80,6 +83,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { conditionOf } from './lib/condition.mjs';
+import { round, median, pairTest as pairTestWith } from './lib/non-degeneracy.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BS = String.fromCharCode(92);
@@ -96,10 +100,6 @@ const REGISTERED = {
   n_K: 5, n_T: 5, n_D: 10, d_min: 5, d_near: 10, n_para: 2, s_base_floor: 5,
   knots: { k_ctx: { x_floor: 0, x_cap: 20000 }, k_touch: { x_floor: 1, x_cap: 10 } },
 };
-// One-sided 95% lower-tail χ² quantiles, df 1..4 — the panel has five
-// frameworks, so an effective n of at most five.
-const CHI2_LO_05 = { 1: 0.00393214, 2: 0.102587, 3: 0.351846, 4: 0.710723 };
-
 const tracesArg = flag('--traces', null);
 if (!tracesArg) refuse('--traces names the slice pilot (a directory under traces/runs, or a path)');
 const isBare = !tracesArg.includes('/') && !tracesArg.includes(BS);
@@ -194,18 +194,6 @@ for (const fw of PANEL_FW) {
 const shortfall = composition.filter((c) => c.short > 0);
 
 // ---- helpers ----------------------------------------------------------------
-const round = (x, d = 4) => (x === null || x === undefined || !Number.isFinite(x) ? x ?? null : Number(x.toFixed(d)));
-const median = (xs) => {
-  if (!xs.length) return null;
-  const s = [...xs].sort((a, b) => a - b);
-  const h = Math.floor(s.length / 2);
-  return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
-};
-const sd = (xs) => {
-  if (xs.length < 2) return null;
-  const m = xs.reduce((a, b) => a + b, 0) / xs.length;
-  return Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / (xs.length - 1));
-};
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const toPoints = (x, k) => 100 * (k.x_cap - clamp(x, k.x_floor, k.x_cap)) / (k.x_cap - k.x_floor);
 const perRun = { K_ctx: (r) => r.ctx_tokens, K_touch: (r) => r.touched };
@@ -287,20 +275,8 @@ for (const kn of Object.values(knots)) {
 }
 
 // ---- 2. the exclusion set -----------------------------------------------------
-function pairTest(values) {
-  const n = values.length;
-  if (n < 2) return { state: 'under-powered', n_eff: n };
-  const s = sd(values);
-  const U = s * Math.sqrt((n - 1) / CHI2_LO_05[n - 1]);
-  const med = median(values);
-  const nearTop = med >= 100 - REGISTERED.d_near;
-  let state;
-  if (U < REGISTERED.d_min && nearTop) state = 'excluded';
-  else if (s >= REGISTERED.d_min) state = 'found-dispersion';
-  else if (U >= REGISTERED.d_min) state = 'interval-straddles-d_min';
-  else state = 'not-near-top';
-  return { state, n_eff: n, s_hat: round(s), U: round(U), median: round(med), distance_from_top: round(100 - med) };
-}
+// The test itself is tools/lib/non-degeneracy.mjs, shared with measure-d.
+const pairTest = (values) => pairTestWith(values, REGISTERED);
 // Count views: clamp-then-median-then-map on the knots given (§7.1). Rate
 // views: 100p, or 100(1 − p) where smaller is better. A unit under its floor
 // contributes nothing to the pair's spread (§7.1).
@@ -340,11 +316,36 @@ for (const v of VIEWS) {
     pairs.push(entry);
   }
 }
+// THE D PAIR IS READ FROM THE ARM THAT KEEPS ITS ARTIFACTS (audit §244). The
+// slice's traces carry a file list and a hash, so D_conv is not computable
+// from them; --d names tools/measure-d.mjs's read-out of that arm, and its
+// verdict — excluded only where both conditions exclude — is the pair's.
+const dPath = flag('--d', null);
+let dRead = null;
+if (dPath) {
+  const p = resolve(ROOT, dPath);
+  if (!existsSync(p)) refuse(`--d names ${p}, which does not exist`);
+  dRead = JSON.parse(readFileSync(p, 'utf8'));
+  if (dRead.measured_by !== 'tools/measure-d.mjs') refuse(`--d names ${p}, which is not a tools/measure-d.mjs read-out`);
+  if (dRead.version !== VERSION) refuse(`--d names a read-out for version ${dRead.version}, and this is read for ${VERSION}`);
+  dRead.path = p.startsWith(ROOT) ? p.slice(ROOT.length + 1).split(BS).join('/') : p;
+}
 for (const d of D_PAIRS) {
+  const greens = Object.fromEntries(d.conds.map((c) => [c, Object.fromEntries(PANEL_FW.map((fw) => [fw, runs.filter((r) => r.framework === fw && r.cell === d.cell && r.condition === c && r.green).length]))]));
+  if (dRead) {
+    pairs.push({
+      view: d.view, cell: d.cell, conditions: d.conds, state: dRead.verdict.state,
+      reason: dRead.verdict.why,
+      from: { read_out: dRead.path, traces: dRead.traces.dir, judge: dRead.judge },
+      per_condition: Object.fromEntries(d.conds.map((c) => [c, { values: dRead.pairs[c].values, test: dRead.pairs[c].test }])),
+      reading_outside_tests: dRead.verdict_outside_tests.state,
+    });
+    continue;
+  }
   pairs.push({
     view: d.view, cell: d.cell, conditions: d.conds, state: 'not-computed',
     reason: 'D_conv judges each green run\'s final artifact against the reference equivalence class (§5.2-D); the trace carries the artifact\'s file list and hash only, and the slice\'s work trees were not kept',
-    greens_per_condition: Object.fromEntries(d.conds.map((c) => [c, Object.fromEntries(PANEL_FW.map((fw) => [fw, runs.filter((r) => r.framework === fw && r.cell === d.cell && r.condition === c && r.green).length]))])),
+    greens_per_condition: greens,
   });
 }
 
@@ -400,7 +401,7 @@ const out = {
   exclusion_set: { settled: exclusionSet('settled'), at_provisional_knots: exclusionSet('provisional'), at_rederived_knots: exclusionSet('rederived') },
   recomputed_knot_medians: recomputed,
   not_computed: {
-    D: 'needs the equivalence judge on each green run\'s final artifact; the slice\'s trees were not kept',
+    ...(dRead ? {} : { D: 'needs the equivalence judge on each green run\'s final artifact; the slice\'s trees were not kept — read from the arm that keeps them with --d (tools/measure-d.mjs)' }),
     effective_weight_norm: 'reads the §4.1 matrix and the registered weights over every cell; checked at the settled exclusion set by a separate step',
     touch_test_predicate: 'the touch side subtracts the task\'s test files (§2.2\'s E \\ R), whose inputs the trace does not carry; edited files that look like tests are counted in run_facts.test_like_edits, and where there are none the subtraction changes no value',
   },
@@ -430,7 +431,7 @@ for (const [k, kn] of Object.entries(knots)) {
 }
 for (const p of pairs) {
   const label = `${p.view} × ${p.cell} (${p.condition ?? p.conditions.join('+')})`.padEnd(40);
-  if (p.state) { console.log(`  ${label} ${p.state}`); continue; }
+  if (p.state) { console.log(`  ${label} ${p.state}${p.per_condition ? `  [${Object.entries(p.per_condition).map(([c, x]) => `${c}: ${x.test.state}`).join(', ')}; from ${p.from.read_out}]` : ''}`); continue; }
   if (p.test) { const t = p.test; console.log(`  ${label} ${t.state}  n_eff ${t.n_eff}${t.s_hat !== undefined ? `, ŝ ${t.s_hat}, U ${t.U}, median ${t.median}` : ''}  [${p.values.map((x) => `${x.framework} ${x.points}`).join(', ')}]`); continue; }
   const a = p.at_provisional_knots.test;
   const b = p.at_rederived_knots.test;

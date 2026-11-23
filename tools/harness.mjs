@@ -819,7 +819,12 @@ async function main() {
   const workRoot = flag('--work', tmpdir());
   mkdirSync(workRoot, { recursive: true });
   const work = mkdtempSync(join(workRoot, `aoi-run-${framework}-`));
-  // --keep-submissions implies --keep: a copy nobody can read is no copy.
+  // --keep-submissions keeps <work>/submissions/<n> — each submitted tree as it
+  // was graded, its own files and nothing installed — and removes the project
+  // when the run ends, unless --keep asks for that too. Until audit §244 it
+  // implied --keep, so a pilot that kept submissions kept every run's
+  // node_modules as well: part (b)'s D arm needs 200 runs' artifacts, which
+  // are kilobytes, and would have kept tens of gigabytes to get them.
   const keepSubmissions = args.includes('--keep-submissions');
   const proj = join(work, spec.project_dir || 'app');
   for (const f of scaffold.files) {
@@ -1429,7 +1434,10 @@ async function main() {
     process.exit(1);
   }
 
-  if (!args.includes('--keep') && !keepSubmissions) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
+  if (!args.includes('--keep')) {
+    const gone = keepSubmissions ? proj : work;
+    try { rmSync(gone, { recursive: true, force: true }); } catch { /* leave it */ }
+  }
   console.log(`harness@${HARNESS}  ${taskId}/${framework}  driver ${driverName}  condition tau=${tau} pull=${trace.run.condition.pull}`);
   console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceilingKind ? `, ended: run_limit on ${ceilingKind}` : ceiling ? `, ended: ${ceiling}` : ''}`);
   console.log(`  run.end ${status}; gates boot=${trace.events.at(-1).gates.boot} core=${trace.events.at(-1).gates.core}; ${events.length} event(s); trace validates`);

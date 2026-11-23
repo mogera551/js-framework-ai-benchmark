@@ -53371,3 +53371,80 @@ p27 の $12.03 だけ。judge の probe は API を使っていない。台帳 *
 `excluded@v` と重みの凍結。check-freeze には「weights and intra-axis view weights」（§7.1）と「the (view, cell) pairs excluded by §7.1's non-degeneracy test」の二つの member が absent のまま残っている。凍結物の形は判断に回す。
 
 ---
+
+## §248 凍結の判断（A）—— 除外集合と重みを二つの凍結物にした（excluded@893bb9c4cee2f9dd、weights@820e3c287b76b388）。§12 Stage 4(b) はこれで閉じる
+
+2026-11-23、§247 の後に凍結物の形を三つの選択肢で示した。
+
+| | 中身 |
+|---|---|
+| **A（推奨）** | 二つの凍結物を catalog に作る（除外集合と重み）。check-freeze の二行がそれを読み、test-freeze に対照を足す |
+| B | 一つにまとめる |
+| C | corpus の読み出しを凍結物として指す |
+
+ユーザーは **A** を選んだ。
+
+判断の材料は次のとおりである。
+
+- §7.2 の version stamp は `excluded@v` と `weights@v` を別々の field に持つ。二つの物にすれば一対一で対応する。
+- corpus の読み出しは道具を回すたびに上書きされるので、凍結物には向かない。
+
+### 1. identity と出所
+
+`tools/lib/frozen-digest.mjs`（新規）が、二つの物の **identity**（採点の値が依存する部分）と、その digest（key を並べ替えた正規の JSON の sha256、先頭 16 桁）を定める。
+
+- `excluded@v` の identity：版、外れた組（view・cell・条件）、この集合を決めた knot（x_floor・x_cap・読み）。
+- `weights@v` の identity：版、§7.1 の axis の重み、§6.4 の view の重み。
+
+各組の統計、残った組、読み出しの digest、凍結の時刻は **出所** で、物と一緒に公表するが、物の名前にはならない。同じ組と値を再現する読み直しは、同じ物を名指す。
+
+### 2. 二つの凍結物（`tools/freeze-4b.mjs`、新規が書く）
+
+**`catalog/excluded-0.9.json` ＝ excluded@893bb9c4cee2f9dd**
+
+- **外れた組 9 つ**：K_ctx × Comprehension L2・L3、Modification L3・L4（C2、provisional の knot での読み）、V_reg × Modification L3・L4、A × Modification L3・L4（C2）、P × Generation L1（C0）。各組に統計（n_eff・ŝ・U・中央値・FW ごとの値）を添える。
+- **slice が走らせて残った組 4 つ**と、残した状態：K_touch × Modification L3・L4（not-near-top）、A × Generation L1（interval-straddles-d_min）、D × Generation L1（kept。条件ごとの検査と、木の全体の読みも）。slice が走らせない組は §12 により重みを保つ、と `_what` に書いた。
+- **knot**：k_ctx 0/20,000（provisional、(iii) で読んだ）、k_touch 1/4（re-derived）。
+- 出所：`corpus/slice-0.9.json` と `corpus/d-slice-0.9.json` の sha256、judge@2b6794a45f33a0d6、決めた audit の節（§243・§245〜§246・§247）。
+
+**`catalog/weights-0.9.json` ＝ weights@820e3c287b76b388**
+
+- axis の重み（§7.1）：V 20・K 15・I 13・R 12・L 10・D 8・T 7・A 5・P 10。制約 w_I > w_R。
+- view の重み（§6.4）：**登録値のまま re-register した**（state: unchanged。§7.5 の norm が満たされているので直していない）。
+- `checked_at`：excluded@893bb9c4cee2f9dd、e_cap 2、版の読み X ＝ {D}、最大は Repair L2 の 1.857 倍。
+- `after_exclusions`：除外を適用した後に view が実際に持つ重み（K は touch 1、V は StG ⅔・EOR ⅓ ほか）。§7.1 の規則から出る読みであって、登録値ではない。
+- 出所：`corpus/weights-0.9.json` の sha256。
+
+**freeze-4b は、決まったものだけを凍結する。** 次の場合は拒否する。
+
+- slice の D の組が読まれていない。
+- 重みの読み出しが slice の除外集合と違う集合で取られている。
+- norm が重みだけの類で満たされていない（§7.5 では凍結の前に view の重みを直す。直すのは判断なので、道具は取らない）。
+
+**凍結物は書き直さない。** ファイルがあれば読み出しから identity を計算し直し、同じなら触らず、違えば拒否する。二度目の実行で触らないことと、凍結物の外れた組を一つ消してから実行すると「frozen at d4b06e8b8f0f2175 and the read-outs now give 893bb9c4cee2f9dd」で拒否することを確かめた（戻した物はバイト単位で同じ）。
+
+### 3. check-freeze と test-freeze
+
+- `tools/check-freeze.mjs`：「the (view, cell) pairs excluded by §7.1's non-degeneracy test」と「weights and intra-axis view weights」の二行が、catalog の最新の版の物を読み、identity の digest を計算し直す。一致しなければ partial（「edited since it was frozen」）。重みの行は、重みが検査された集合（`checked_at.excluded`）が凍結された除外集合と同じことも求める（§7.5 の norm は一つの集合での norm なので）。**二行とも absent から held になった。**
+- `tools/test-freeze.mjs`：**36 件、0 失敗**（28 件に 8 件を足した）。
+  - 二つの物をそれぞれ消すと、行が absent に動く（2 member × 2 件）。
+  - 外れた組を一つ別の cell に動かすと、除外の行が partial になり、重みの行も partial になる（検査した集合が動いたので）。
+  - view の重みを一つ変えると、重みの行が partial になる。
+  - 統計と出所だけを変えても、二行とも held のまま（出所は identity ではない）。
+
+### 4. 残っているもの
+
+- check-freeze で absent のまま残る member は、submission protocol、§10-1 の run allocation、transfer functions、calibration registry の四つ。どれも Stage 4(b) が決めるものではない。
+- **公表の時の義務**（§247）：Comprehension L2・L3 はどの view にも入らずに走った task として、報告で名指す。
+- `catalog/trap-selection.json` は自ら「not final」と書いている。選択が変わっても除外集合と重みの identity は動かないが、FW ごとの有効重みは動きうる（公表する側の類）。
+- K の knot（k_touch の re-derived 1/4 は、spec の registry の行の provisional 値 1/10 と違う）は、この集合を決めた knot として `excluded-0.9.json` に入っている。calibration registry の member は「spec の中にある」ままで、ここに別の凍結物は無い。
+
+### 5. 費用
+
+なし（API を使っていない）。台帳は **$264.59/$290** のまま。
+
+### 次
+
+**§12 Stage 4(b) はこれで閉じた**。knot、除外集合、D の組、有効重みの norm、凍結が揃った。次に何をするか（Stage 4 全体のまとめの記録、0.9 の carry-forward の見直し、Stage 5 の準備など）は、選択肢を出して決める。
+
+---

@@ -1,0 +1,157 @@
+{
+  "_what": "§9-4's member \"weights and intra-axis view weights\", frozen for 0.9 with excluded@v (§6.4's intra-axis view weights row). weights@v is the digest of its identity (version, §7.1's axis weights, §6.4's view weights; tools/lib/frozen-digest.mjs). The view weights are the registered fractions, re-registered unchanged at the slice: §7.5's effective-weight norm holds at the settled exclusion set on them, so no revision was made. The weights a view carries once the exclusions are applied follow from §7.1's rules and are recorded under after_exclusions as a reading, not as registered values.",
+  "version": "0.9",
+  "axis": {
+    "V": 20,
+    "K": 15,
+    "I": 13,
+    "R": 12,
+    "L": 10,
+    "D": 8,
+    "T": 7,
+    "A": 5,
+    "P": 10
+  },
+  "views": {
+    "V": {
+      "StG": 0.5,
+      "EOR": 0.25,
+      "reg": 0.25
+    },
+    "K": {
+      "ctx": 0.5,
+      "touch": 0.5
+    },
+    "L": {
+      "H": 0.5,
+      "Ttau": 0.5
+    },
+    "T": {
+      "mig": 0.5,
+      "mix": 0.5
+    },
+    "P": {
+      "main": 1
+    },
+    "A": {
+      "main": 1
+    }
+  },
+  "constraint": "w_I > w_R (§7.1)",
+  "re_registration": {
+    "state": "unchanged",
+    "why": "no cell breaches on the weights alone at the registered view weights; the highest is Repair L2 at 1.857 of its uniform share against e_cap 2"
+  },
+  "checked_at": {
+    "excluded": "893bb9c4cee2f9dd",
+    "e_cap": 2,
+    "reading": {
+      "X": [
+        "D"
+      ],
+      "highest": {
+        "cell": "Repair L2",
+        "total": 11.3636,
+        "bound": 12.2387,
+        "ratio": 1.857,
+        "margin": 0.8751
+      }
+    }
+  },
+  "after_exclusions": {
+    "V": {
+      "StG": {
+        "weight": 0.6667,
+        "cells": [
+          "Repair L2",
+          "Repair L3"
+        ]
+      },
+      "EOR": {
+        "weight": 0.3333,
+        "cells": [
+          "Repair L2",
+          "Repair L3"
+        ]
+      }
+    },
+    "K": {
+      "touch": {
+        "weight": 1,
+        "cells": [
+          "Modification L3",
+          "Modification L4"
+        ]
+      }
+    },
+    "L": {
+      "H": {
+        "weight": 0.5,
+        "cells": [
+          "Generation L1",
+          "Generation L2",
+          "Generation L3"
+        ]
+      },
+      "Ttau": {
+        "weight": 0.5,
+        "cells": [
+          "Generation L1",
+          "Generation L2",
+          "Generation L3"
+        ]
+      }
+    },
+    "T": {
+      "mig": {
+        "weight": 0.5,
+        "cells": [
+          "Migration L2",
+          "Migration L3"
+        ]
+      },
+      "mix": {
+        "weight": 0.5,
+        "cells": [
+          "Migration L2",
+          "Migration L3"
+        ]
+      }
+    },
+    "P": {
+      "main": {
+        "weight": 1,
+        "cells": [
+          "Generation L2",
+          "Generation L3"
+        ]
+      }
+    },
+    "A": {
+      "main": {
+        "weight": 1,
+        "cells": [
+          "Generation L1",
+          "Generation L2",
+          "Generation L3",
+          "Repair L2",
+          "Repair L3",
+          "Migration L2",
+          "Migration L3",
+          "Trap L1",
+          "Trap L2",
+          "Trap L3",
+          "Trap L4"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "weights": {
+      "path": "corpus/weights-0.9.json",
+      "sha256": "0068a0ebaeb01279fda9ac819af227a854509945348afd610cb72284928385c8"
+    }
+  },
+  "digest": "820e3c287b76b388",
+  "frozen_at_utc": "2026-11-23T14:32:08.062Z"
+}

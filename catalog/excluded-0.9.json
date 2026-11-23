@@ -1,0 +1,568 @@
+{
+  "_what": "§9-4's member \"the (view, cell) pairs excluded by §7.1's non-degeneracy test\", frozen for 0.9 at §12 Stage 4(b)'s settlement. excluded@v is the digest of its identity (version, the excluded pairs, the knots the set was settled at; tools/lib/frozen-digest.mjs). Every (view, cell) pair not listed under excluded keeps its weight: those the slice ran and kept are listed under kept, with the state that kept them, and those the slice does not run keep theirs by §12 (\"a pair the slice does not run having no ŝ at this stage at all, and those pairs keep their weight\").",
+  "version": "0.9",
+  "excluded": [
+    {
+      "view": "K_ctx",
+      "cell": "Comprehension L2",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "reading": "provisional",
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "K_ctx",
+      "cell": "Comprehension L3",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "reading": "provisional",
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "K_ctx",
+      "cell": "Modification L3",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "reading": "provisional",
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "K_ctx",
+      "cell": "Modification L4",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "reading": "provisional",
+        "knots": {
+          "x_floor": 0,
+          "x_cap": 20000
+        },
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "V_reg",
+      "cell": "Modification L3",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "V_reg",
+      "cell": "Modification L4",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "A",
+      "cell": "Modification L3",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "A",
+      "cell": "Modification L4",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    },
+    {
+      "view": "P",
+      "cell": "Generation L1",
+      "conditions": [
+        "c0"
+      ],
+      "statistic": {
+        "state": "excluded",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 100
+          }
+        ]
+      }
+    }
+  ],
+  "kept": [
+    {
+      "view": "K_touch",
+      "cell": "Modification L3",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "reading": "rederived",
+        "knots": {
+          "x_floor": 1,
+          "x_cap": 4
+        },
+        "state": "not-near-top",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 66.6667,
+        "distance_from_top": 33.3333,
+        "values": [
+          {
+            "framework": "react",
+            "points": 66.6667
+          },
+          {
+            "framework": "vue",
+            "points": 66.6667
+          },
+          {
+            "framework": "svelte",
+            "points": 66.6667
+          },
+          {
+            "framework": "solid",
+            "points": 66.6667
+          },
+          {
+            "framework": "angular",
+            "points": 66.6667
+          }
+        ]
+      }
+    },
+    {
+      "view": "K_touch",
+      "cell": "Modification L4",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "reading": "rederived",
+        "knots": {
+          "x_floor": 1,
+          "x_cap": 4
+        },
+        "state": "not-near-top",
+        "n_eff": 5,
+        "s_hat": 0,
+        "U": 0,
+        "median": 66.6667,
+        "distance_from_top": 33.3333,
+        "values": [
+          {
+            "framework": "react",
+            "points": 66.6667
+          },
+          {
+            "framework": "vue",
+            "points": 66.6667
+          },
+          {
+            "framework": "svelte",
+            "points": 66.6667
+          },
+          {
+            "framework": "solid",
+            "points": 66.6667
+          },
+          {
+            "framework": "angular",
+            "points": 66.6667
+          }
+        ]
+      }
+    },
+    {
+      "view": "A",
+      "cell": "Generation L1",
+      "conditions": [
+        "c2"
+      ],
+      "statistic": {
+        "state": "interval-straddles-d_min",
+        "n_eff": 5,
+        "s_hat": 2.2361,
+        "U": 5.3047,
+        "median": 100,
+        "distance_from_top": 0,
+        "values": [
+          {
+            "framework": "react",
+            "points": 100
+          },
+          {
+            "framework": "vue",
+            "points": 100
+          },
+          {
+            "framework": "svelte",
+            "points": 100
+          },
+          {
+            "framework": "solid",
+            "points": 100
+          },
+          {
+            "framework": "angular",
+            "points": 95
+          }
+        ]
+      }
+    },
+    {
+      "view": "D",
+      "cell": "Generation L1",
+      "conditions": [
+        "c0",
+        "c2"
+      ],
+      "statistic": {
+        "state": "kept",
+        "per_condition": {
+          "c0": {
+            "state": "not-near-top",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 0,
+            "distance_from_top": 100
+          },
+          "c2": {
+            "state": "not-near-top",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 0,
+            "distance_from_top": 100
+          }
+        },
+        "reading_whole_tree": "kept",
+        "from": {
+          "read_out": "corpus/d-slice-0.9.json",
+          "traces": "traces/runs/pilot-p27",
+          "judge": "judge@2b6794a45f33a0d6"
+        }
+      }
+    }
+  ],
+  "knots": {
+    "k_ctx": {
+      "x_floor": 0,
+      "x_cap": 20000,
+      "reading": "provisional",
+      "why": "twice the pooled median forms no scale; read under the (iii) branch, the provisional value standing and the knot recorded as not re-derived (audit §243 — no text covers a median that forms no scale)"
+    },
+    "k_touch": {
+      "x_floor": 1,
+      "x_cap": 4,
+      "reading": "rederived",
+      "why": "the slice re-derived the knot (§12 Stage 4(b); audit §243)"
+    }
+  },
+  "registered": {
+    "n_K": 5,
+    "n_T": 5,
+    "n_D": 10,
+    "d_min": 5,
+    "d_near": 10,
+    "n_para": 2,
+    "s_base_floor": 5,
+    "knots": {
+      "k_ctx": {
+        "x_floor": 0,
+        "x_cap": 20000
+      },
+      "k_touch": {
+        "x_floor": 1,
+        "x_cap": 10
+      }
+    }
+  },
+  "settled_by": [
+    "audit §243 (the set at the version's reading of the knots)",
+    "audit §245–§246 (D's pair, from the arm that keeps artifacts, read with the judge in force)",
+    "audit §247 (§7.5's norm at this set)"
+  ],
+  "sources": {
+    "slice": {
+      "path": "corpus/slice-0.9.json",
+      "sha256": "41bd3dcf54f440d9e8dcf3df96a2794f9ccc6d5c4882477ba45718d5ddbe611e"
+    },
+    "d": {
+      "path": "corpus/d-slice-0.9.json",
+      "sha256": "5a436d8bbba04828b7aa0e8e52533046b92c158f8331b0e8ee2fb5aaead3d915"
+    },
+    "judge": "judge@2b6794a45f33a0d6"
+  },
+  "digest": "893bb9c4cee2f9dd",
+  "frozen_at_utc": "2026-11-23T14:32:08.060Z"
+}

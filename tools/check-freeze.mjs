@@ -27,6 +27,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { frozenDigest, excludedIdentity, weightsIdentity } from './lib/frozen-digest.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -141,6 +142,54 @@ function retriever() {
   return ['held', `tools/retrieve.mjs — BM25${at}, versioned by the digest of its rule, with a total order on ties`];
 }
 
+// ---- what §12 Stage 4(b) settles ------------------------------------------------
+//
+// The exclusion set and the weights are frozen together (§6.4's intra-axis view
+// weights row) by tools/freeze-4b.mjs, as catalog/excluded-<v>.json and
+// catalog/weights-<v>.json. Each carries the digest of its identity, and these
+// rows recompute it: a file whose identity no longer hashes to its digest was
+// edited after the freeze, and is partial rather than held. The weights row
+// also asks that the weights were checked at the exclusion set that is frozen,
+// since the norm they cleared is a norm at one set (§7.5).
+const latestFrozen = (stem) => {
+  const p = join(ROOT, 'catalog');
+  if (!existsSync(p)) return null;
+  const re = new RegExp(`^${stem}-(\\d+)\\.(\\d+)\\.json$`);
+  const found = readdirSync(p).map((f) => [f, re.exec(f)]).filter(([, m]) => m)
+    .sort((a, b) => (Number(a[1][1]) - Number(b[1][1])) || (Number(a[1][2]) - Number(b[1][2])));
+  return found.length ? `catalog/${found[found.length - 1][0]}` : null;
+};
+
+/** §7.1's excluded (view, cell) pairs, frozen as excluded@v. */
+function excludedPairs() {
+  const rel = latestFrozen('excluded');
+  if (!rel) return ['absent', 'settled at Stage 4 (§12); no catalog/excluded-<v>.json — tools/freeze-4b.mjs writes it'];
+  const f = readJson(rel);
+  if (!f) return ['partial', `${rel} does not parse`];
+  const got = frozenDigest(excludedIdentity(f));
+  if (got !== f.digest) return ['partial', `${rel} says excluded@${f.digest} and its identity hashes to ${got} — edited since it was frozen`];
+  const knots = Object.entries(f.knots ?? {}).map(([k, v]) => `${k} ${v.x_floor}/${v.x_cap} (${v.reading})`).join(', ');
+  return ['held', `${rel} — excluded@${f.digest}, ${(f.excluded ?? []).length} pair(s) excluded and ${(f.kept ?? []).length} kept of those the slice ran; knots ${knots}`];
+}
+
+/** §7.1's axis weights and §6.4's intra-axis view weights, frozen as weights@v. */
+function frozenWeights() {
+  const rel = latestFrozen('weights');
+  if (!rel) return ['absent', 'no catalog/weights-<v>.json; §6.4 registers the values and nothing here carries them as a frozen object'];
+  const f = readJson(rel);
+  if (!f) return ['partial', `${rel} does not parse`];
+  const got = frozenDigest(weightsIdentity(f));
+  if (got !== f.digest) return ['partial', `${rel} says weights@${f.digest} and its identity hashes to ${got} — edited since it was frozen`];
+  const exRel = latestFrozen('excluded');
+  const ex = exRel ? readJson(exRel) : null;
+  const exDigest = ex ? frozenDigest(excludedIdentity(ex)) : null;
+  if (f.checked_at?.excluded !== exDigest) {
+    return ['partial', `${rel} — weights@${f.digest}, checked at excluded@${f.checked_at?.excluded ?? '?'} while the frozen set is ${exDigest ? `excluded@${exDigest}` : 'absent'}; §7.5's norm is a norm at one set`];
+  }
+  const top = f.checked_at?.reading?.highest;
+  return ['held', `${rel} — weights@${f.digest}, view weights ${f.re_registration?.state ?? '?'} at the slice; §7.5's norm held at excluded@${exDigest}${top ? ` (highest ${top.cell} at ${top.ratio} of its share, e_cap ${f.checked_at.e_cap})` : ''}`];
+}
+
 /** The C-mix document set of §3.5. */
 function cMix() {
   const c = readJson('corpus/c-mix.json');
@@ -243,7 +292,7 @@ const MEMBERS = [
   { name: 'the harness', section: '§2.2', state: harnessRow },
   { name: 'the sealed corpus', section: '§12 Stage 3', state: sealedCorpus },
   { name: 'the adversarial corpus', section: '§3.4', state: adversarialCorpus },
-  { name: 'weights and intra-axis view weights', section: '§7.1', state: () => ['absent', 'no weights artifact; §6.4 registers the values and nothing here carries them as a frozen object'] },
+  { name: 'weights and intra-axis view weights', section: '§7.1', state: frozenWeights },
   { name: 'task specifications', section: '§4.5', state: () => [tasks.length ? 'held' : 'absent', `${tasks.length} task(s) with a manifest`] },
   { name: 'reference implementations', section: '§4.5-b', state: () => [every((t) => t.m.ships?.b?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.b?.state === 'shipped')} of ${tasks.length} ship one`] },
   { name: 'paraphrase variants', section: '§4.5-a', state: () => [every((t) => t.m.ships?.a?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.a?.state === 'shipped')} of ${tasks.length} ship them`] },
@@ -350,7 +399,7 @@ const MEMBERS = [
   { name: 'the norm-intrinsic trap level data', section: '§4.1', state: () => [has('catalog/trap-levels.json') ? 'held' : 'absent', 'catalog/trap-levels.json'] },
   { name: 'the placements §4.5-c’s floor removed from each framework’s selectable set', section: '§4.1, §4.5-c', state: () => { const d = readJson('catalog/trap-levels.json'); return [d?.removed_placements ? 'held' : 'absent', d?.removed_placements ? 'catalog/trap-levels.json, empty for every framework' : 'not recorded']; } },
   { name: 'the trap selection', section: '§4.1', state: () => [has('catalog/trap-selection.json') ? 'held' : 'absent', 'catalog/trap-selection.json'] },
-  { name: 'the (view, cell) pairs excluded by §7.1’s non-degeneracy test', section: '§7.1', state: () => ['absent', 'settled at Stage 4 (§12); nothing here reaches it'] },
+  { name: 'the (view, cell) pairs excluded by §7.1’s non-degeneracy test', section: '§7.1', state: excludedPairs },
   { name: 'the retriever', section: '§7.2', state: retriever },
   { name: 'the C-mix document set', section: '§3.5', state: cMix },
   { name: 'the execution mode, its scaffold classification, and the FW version it was made against', section: '§3.6', state: () => { const p = readJson('catalog/panel.proposed.json'); const frozen = p?.frozen === true; const versions = (p?.proposed ?? []).every((e) => e.version); return [frozen && versions ? 'held' : 'partial', frozen ? 'catalog/panel.proposed.json, frozen, versions pinned, gate rows carry the classification' : 'the panel is not frozen']; } },

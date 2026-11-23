@@ -170,6 +170,8 @@ const CASES = [
   { member: 'the harness', artifact: 'tools/harness.mjs', from: '~', to: '-' },
   { member: 'the norm-intrinsic trap level data', artifact: 'catalog/trap-levels.json', from: '+', to: '-' },
   { member: 'the trap selection', artifact: 'catalog/trap-selection.json', from: '+', to: '-' },
+  { member: 'the (view, cell) pairs excluded by §7.1’s non-degeneracy test', artifact: 'catalog/excluded-0.9.json', from: '+', to: '-' },
+  { member: 'weights and intra-axis view weights', artifact: 'catalog/weights-0.9.json', from: '+', to: '-' },
 ];
 
 for (const c of CASES) {
@@ -251,6 +253,57 @@ for (const c of CASES) {
   check(/theta_D/.test(got?.detail ?? '') && /(CLEARS|does not clear)/.test(got?.detail ?? ''),
     'the judge row states its verdict against theta_D',
     `the judge row does not carry the theta_D verdict: ${got?.detail ?? '(no row)'}`);
+}
+
+// ---- the Stage 4(b) objects are sealed by their digests -----------------------------
+//
+// A frozen exclusion set edited after the freeze — one pair moved to another
+// cell — no longer hashes to excluded@v, and the row says so rather than
+// reporting the edited file held. The weights were checked at the set that was
+// frozen, so the same edit takes the weights row to partial too: §7.5's norm
+// is a norm at one set. Provenance is not identity: a changed statistic beside
+// an unchanged pair leaves both rows held.
+{
+  const d = fixture();
+  const p = join(d, 'catalog/excluded-0.9.json');
+  const f = JSON.parse(readFileSync(p, 'utf8'));
+  f.excluded[0].cell = 'Comprehension L4';
+  writeFileSync(p, JSON.stringify(f));
+  const rows = run(d).rows;
+  const ex = rows.get('the (view, cell) pairs excluded by §7.1’s non-degeneracy test');
+  const wt = rows.get('weights and intra-axis view weights');
+  check(ex?.mark === '~' && /edited since it was frozen/.test(ex?.detail ?? ''),
+    'an excluded pair moved after the freeze: the excluded row goes partial and says it was edited',
+    `an edited exclusion set stayed at ${ex?.mark}: ${ex?.detail}`);
+  check(wt?.mark === '~' && /norm at one set/.test(wt?.detail ?? ''),
+    '... and the weights row goes partial — they were checked at the set that was frozen, not this one',
+    `the weights row stayed at ${wt?.mark} although the set it was checked at moved: ${wt?.detail}`);
+  rmSync(d, { recursive: true, force: true });
+}
+{
+  const d = fixture();
+  const p = join(d, 'catalog/weights-0.9.json');
+  const f = JSON.parse(readFileSync(p, 'utf8'));
+  f.views.V.StG = 0.6;
+  writeFileSync(p, JSON.stringify(f));
+  const wt = run(d).rows.get('weights and intra-axis view weights');
+  check(wt?.mark === '~' && /edited since it was frozen/.test(wt?.detail ?? ''),
+    'a view weight changed after the freeze: the weights row goes partial',
+    `an edited view weight stayed at ${wt?.mark}: ${wt?.detail}`);
+  rmSync(d, { recursive: true, force: true });
+}
+{
+  const d = fixture();
+  const p = join(d, 'catalog/excluded-0.9.json');
+  const f = JSON.parse(readFileSync(p, 'utf8'));
+  f.excluded[0].statistic.s_hat = 9.99;
+  f.sources = { elsewhere: true };
+  writeFileSync(p, JSON.stringify(f));
+  const rows = run(d).rows;
+  check(rows.get('the (view, cell) pairs excluded by §7.1’s non-degeneracy test')?.mark === '+' && rows.get('weights and intra-axis view weights')?.mark === '+',
+    'provenance is not identity: a changed statistic and source beside the same pairs leave both rows held',
+    'a provenance edit moved a row, so the digest names the evidence rather than the object');
+  rmSync(d, { recursive: true, force: true });
 }
 
 rmSync(base, { recursive: true, force: true });

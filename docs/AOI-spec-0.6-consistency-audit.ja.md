@@ -53305,3 +53305,69 @@ p27 の $12.03 だけ。judge の probe は API を使っていない。台帳 *
 - それから `excluded@v` の凍結。
 
 ---
+
+## §247 有効重みの norm（§7.5、e_cap 2）を版の除外集合で検査した —— 登録された view の重みのままで満たす（最大は Repair の 1.857 倍）。Comprehension の 2 cell にはどの view も載らない
+
+2026-11-23、§246 の後に、§12 Stage 4(b) の最後の検査として §7.5 の有効重みの norm を計算した。
+
+### 1. 何を計算したか
+
+§7.5 の有効重みの表の行の定義をそのまま使った。
+
+- E(c,i) ＝ wᵢ × s(i,c)：axis i のうち cell c から出る部分が全幅動いたときに、合成が動く量。
+- 重みは §7.1 の axis の重み（V 20・K 15・I 13・R 12・L 10・D 8・T 7・A 5・P 10）である。I と R_effective は rescale 後の marginal の値（I は 25 でどの cell にも載らない、R は 23.08 で trap 行に載る）。
+- view の重みは §6.4 の intra-axis view weights の行の値：V は StG ½・EOR ¼・reg ¼、K は ctx ½・touch ½、L は H ½・Tτ ½、T は mig ½・mix ½、R はどの平均も一様。
+- cell の uniform share は k·u（k は cell の task 数、u は「I を除く配分可能な合計」を全 matrix の task 数 16 で割ったもの）。上限は e_cap·k·u。
+- 除外の効き方は §7.1 のとおりにした。pair が外れると、その cell は view の集約を離れ、重みは残る cell に renormalize される。view の cell がすべて外れると、view は axis を離れ、残りの view の重みが renormalize される。axis の view がすべて外れた場合は、「その axis のままでは出版できない」と報告するだけで、解決はしない。D は pool なので、外れた pair はその cell の run を pool から除く。
+- **二つの読み**：§7.2 の合成は、降格された集合 X について π ＝ 100/(100 − W_dem) を掛ける。§246 で記録したとおり、この版では D が全 FW で降格されている。道具は、pair 集合を持つ pool task 10 件の manifest がすべて §4.5-d の「検証された out-of-class の類が無い」branch を「this one applies」と登録していることを読み、**版の読みを X ＝ {D}** とする。D も採点する **nominal の読み（X ＝ ∅）** を並べ、そこでは D の Generation cell への配分を §7.5 が使う幅（等しい green 率での task 数による分け方と、すべての green が一つの cell にある場合）で示す。
+- 違反の類：R か D の項が載る cell は「FW ごとの類」（公表して次の版の改訂候補、trigger にしない）、それ以外は「重みだけの類」（`excluded@v` の凍結の前に view の重みを直して解消する）。
+
+道具は `tools/measure-weights.mjs`（新規）、読み出しは `corpus/weights-0.9.json` である。
+
+### 2. 自己検査（`tools/test-measure-weights.mjs`、新規）：24 件、0 失敗
+
+§7.5 が手で計算した数字を、その行が名指す構成から再現する。
+
+- u ＝ 98.08/16 ＝ 6.13、一 task の上限 12.26、二 task の上限 24.52（e_cap²·u ではない）。
+- Modification L3：K の context side を外さない場合 8.51、Comprehension で外した場合 10.39。
+- Generation L1 を D の pool から外し、D を均等に分けた場合、Generation L2 は 11.05（share の 1.80 倍）。すべての green がそこにある場合は 15.05（2.46 倍）で違反になり、FW ごとの類と分類される。
+- 一つの norm だけで一つの trap cell を埋める場合は 23.58 で、12.26 に対して FW ごとの違反。同じ level に norm が二つあれば二 task の cell で、上限 24.52、違反なし。trap cell が二つなら 11.99。
+- R の cell への配分は Σ (1/m)(1/L_j)：三つの level を anchor する norm は各 level に 1/6、一つの level の norm は 1/2。
+
+§7.1 の規則も検査した：view が cell をすべて失うと axis を離れる（V の regression view が消え、StG と EOR が ⅔ と ⅓ になり、V の 20 が Repair の 2 cell に載る）、K の context side がすべて外れると touch side が K の全体になる、axis の view がすべて外れると axis-lost と報告される、A と P の除外。§7.2 の π ＝ 100/92 と、版の X を manifest から読むこと（10/10）。**重みだけで違反する構成（V を Repair の 1 cell に集める）で、判定が breach-by-weights になり、その cell を名指す**こと。拒否が 2 件。
+
+### 3. 結果（版の除外集合 9 組、`corpus/slice-0.9.json`）
+
+**版の読み（X ＝ {D}、π ＝ 1.087、u ＝ 6.119、5 FW で同じ）**
+
+| cell | k | 合計 | 上限 | share に対する比 | 内訳 |
+|---|---|---|---|---|---|
+| Generation L1 | 2 | 4.12 | 24.48 | 0.34 | L 3.62、A 0.49 |
+| Generation L2・L3 | 1 | 9.55 | 12.24 | 1.56 | L 3.62、P 5.43、A 0.49 |
+| **Repair L2・L3** | 1 | **11.36** | 12.24 | **1.857** | V 10.87、A 0.49 |
+| Migration L2・L3 | 1 | 4.30 | 12.24 | 0.70 | T 3.80、A 0.49 |
+| Comprehension L2・L3 | 1 | 0 | 12.24 | 0 | — |
+| Modification L3・L4 | 1 | 8.15 | 12.24 | 1.33 | K 8.15 |
+| Trap L1〜L4 | 1 | 6.77 | 12.24 | 1.11 | R 6.27、A 0.49（FW ごとの類） |
+
+**判定：満たす。** 重みだけの類で上限を超える cell は無い。最大は Repair L2・L3 の 1.857 倍で、余裕は 0.88 point である。**なので view の重みは直さず、§6.4 の登録値（½/¼/¼ ほか）のまま `excluded@v` と一緒に凍結できる。**
+
+**nominal の読み（X ＝ ∅、u ＝ 6.130）**：重みだけの類の最大は Repair の 1.706 倍（余裕 1.81）。FW ごとの類では、すべての green が Generation L2 か L3 に集まると 16.79 で上限 12.26 を超える（5 FW とも同じ構成）。これは §7.5 がすでに記録している Generation の場合で、公表して改訂候補にする側の類である。0.9 では D が X に入っているので起きない。
+
+### 4. 除外が残したもの
+
+- **K は touch side だけになった**（15 が Modification L3・L4 に 7.5 ずつ）。slice での K_touch の値は 5 FW とも 66.67（§243、not-near-top）。
+- **V は StG ⅔・EOR ⅓ になった**（20 が Repair L2・L3 に 10 ずつ）。norm の最大がここにあるのは、regression view の重みが Repair に移ったためである。
+- A は 13 cell から 11 cell に、P は Generation L2・L3 の二つに載る。
+- **Comprehension L2・L3 にはどの view も載らない**（K の context side が両方で外れ、A は structural に外れている）。§7.1 によれば、その cell の C2 run は core gate の母集団に残り、cell は floor の割当を保って超過分だけを落とす。そして **報告は「どの view にも入らずに走った task」を名指す**。公表の時の義務として、ここに記録する。
+- trap 行は 5 FW とも L1〜L4 に 1 norm ずつで、level が一様なので FW ごとの違反は起きない。ただし `catalog/trap-selection.json` は自ら「not final」と書いている（作成で除かれる配置が決まっていない）。選択が変わって ある FW の n_lev が減れば、その FW の trap cell で FW ごとの違反が起こりうる。
+
+### 5. 費用
+
+なし（API を使っていない）。台帳は **$264.59/$290** のまま。
+
+### 次
+
+`excluded@v` と重みの凍結。check-freeze には「weights and intra-axis view weights」（§7.1）と「the (view, cell) pairs excluded by §7.1's non-degeneracy test」の二つの member が absent のまま残っている。凍結物の形は判断に回す。
+
+---

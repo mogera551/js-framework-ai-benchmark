@@ -1,0 +1,3220 @@
+{
+  "_what": "§7.5's effective-weight norm at the exclusion set §12 Stage 4(b) settles: E(c,i) per cell, per framework, under the version's demoted set and the nominal one. It registers nothing.",
+  "measured_by": "tools/measure-weights.mjs",
+  "version": "0.9",
+  "registered": {
+    "axis": {
+      "V": 20,
+      "K": 15,
+      "I": 13,
+      "R": 12,
+      "L": 10,
+      "D": 8,
+      "T": 7,
+      "A": 5,
+      "P": 10
+    },
+    "views": {
+      "V": {
+        "StG": 0.5,
+        "EOR": 0.25,
+        "reg": 0.25
+      },
+      "K": {
+        "ctx": 0.5,
+        "touch": 0.5
+      },
+      "L": {
+        "H": 0.5,
+        "Ttau": 0.5
+      },
+      "T": {
+        "mig": 0.5,
+        "mix": 0.5
+      },
+      "P": {
+        "main": 1
+      },
+      "A": {
+        "main": 1
+      }
+    },
+    "e_cap": 2,
+    "t_max": 4
+  },
+  "marginal": {
+    "V": 20,
+    "K": 15,
+    "I": 25,
+    "R": 23.0769,
+    "L": 10,
+    "D": 8,
+    "T": 7,
+    "A": 5,
+    "P": 10
+  },
+  "matrix_tasks": 16,
+  "exclusion_set": {
+    "from": "corpus/slice-0.9.json",
+    "pairs": [
+      "K_ctx × Comprehension L2 (c2)",
+      "K_ctx × Comprehension L3 (c2)",
+      "K_ctx × Modification L3 (c2)",
+      "K_ctx × Modification L4 (c2)",
+      "V_reg × Modification L3 (c2)",
+      "V_reg × Modification L4 (c2)",
+      "A × Modification L3 (c2)",
+      "A × Modification L4 (c2)",
+      "P × Generation L1 (c0)"
+    ]
+  },
+  "trap_selection": {
+    "from": "catalog/trap-selection.json",
+    "selected_at_utc": "2026-08-26T22:42:53.099Z",
+    "not_final": true
+  },
+  "d_demoted": {
+    "demoted": true,
+    "manifests": [
+      {
+        "task": "t-basket",
+        "demotes_D": true
+      },
+      {
+        "task": "t-due-dates",
+        "demotes_D": true
+      },
+      {
+        "task": "t-feed-page",
+        "demotes_D": true
+      },
+      {
+        "task": "t-fix-sync",
+        "demotes_D": true
+      },
+      {
+        "task": "t-note-list",
+        "demotes_D": true
+      },
+      {
+        "task": "t-repair-todo",
+        "demotes_D": true
+      },
+      {
+        "task": "t-saved-notes",
+        "demotes_D": true
+      },
+      {
+        "task": "t-stock-list",
+        "demotes_D": true
+      },
+      {
+        "task": "t-take-back",
+        "demotes_D": true
+      },
+      {
+        "task": "t-tally-board",
+        "demotes_D": true
+      }
+    ]
+  },
+  "verdict": {
+    "state": "holds",
+    "why": "no cell breaches on the weights alone at the registered view weights; the highest is Repair L2 at 1.857 of its uniform share against e_cap 2"
+  },
+  "readings": {
+    "version": {
+      "X": [
+        "D"
+      ],
+      "ground": "every pool task with a pair set (10) registers §4.5-d's no-validated-out-of-class branch, so D is demoted for every framework by §5.2-D's instrument branch",
+      "per_framework": [
+        {
+          "framework": "react",
+          "X": [
+            "D"
+          ],
+          "pi": 1.086957,
+          "distributable": 97.9097,
+          "u": 6.1194,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.6232,
+                "A": 0.4941
+              },
+              "total": 4.1173,
+              "ratio": 0.3364,
+              "bound": 24.4774,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "vue",
+          "X": [
+            "D"
+          ],
+          "pi": 1.086957,
+          "distributable": 97.9097,
+          "u": 6.1194,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.6232,
+                "A": 0.4941
+              },
+              "total": 4.1173,
+              "ratio": 0.3364,
+              "bound": 24.4774,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "svelte",
+          "X": [
+            "D"
+          ],
+          "pi": 1.086957,
+          "distributable": 97.9097,
+          "u": 6.1194,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.6232,
+                "A": 0.4941
+              },
+              "total": 4.1173,
+              "ratio": 0.3364,
+              "bound": 24.4774,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "solid",
+          "X": [
+            "D"
+          ],
+          "pi": 1.086957,
+          "distributable": 97.9097,
+          "u": 6.1194,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.6232,
+                "A": 0.4941
+              },
+              "total": 4.1173,
+              "ratio": 0.3364,
+              "bound": 24.4774,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "angular",
+          "X": [
+            "D"
+          ],
+          "pi": 1.086957,
+          "distributable": 97.9097,
+          "u": 6.1194,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.6232,
+                "A": 0.4941
+              },
+              "total": 4.1173,
+              "ratio": 0.3364,
+              "bound": 24.4774,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.6232,
+                "P": 5.4348,
+                "A": 0.4941
+              },
+              "total": 9.552,
+              "ratio": 1.561,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10.8696,
+                "A": 0.4941
+              },
+              "total": 11.3636,
+              "ratio": 1.857,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.8043,
+                "A": 0.4941
+              },
+              "total": 4.2984,
+              "ratio": 0.7024,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 8.1522
+              },
+              "total": 8.1522,
+              "ratio": 1.3322,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4941,
+                "R": 6.2709
+              },
+              "total": 6.765,
+              "ratio": 1.1055,
+              "bound": 12.2387,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        }
+      ],
+      "identical_across_the_panel": true,
+      "weights_alone": {
+        "breaches": [],
+        "highest": {
+          "cell": "Repair L2",
+          "total": 11.3636,
+          "bound": 12.2387,
+          "ratio": 1.857,
+          "margin": 0.8751
+        }
+      },
+      "per_framework_breaches": [],
+      "problems": []
+    },
+    "nominal": {
+      "X": [],
+      "ground": "X = ∅: every axis scored, D's share of a Generation cell given as an envelope",
+      "per_framework": [
+        {
+          "framework": "react",
+          "X": [],
+          "pi": 1,
+          "distributable": 98.0769,
+          "u": 6.1298,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.3333,
+                "A": 0.4545
+              },
+              "total": 7.7879,
+              "ratio": 0.6352,
+              "bound": 24.5192,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 4,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 11.7879,
+              "ratio_all_greens_here": 0.9615,
+              "breach_all_greens_here": false
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "vue",
+          "X": [],
+          "pi": 1,
+          "distributable": 98.0769,
+          "u": 6.1298,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.3333,
+                "A": 0.4545
+              },
+              "total": 7.7879,
+              "ratio": 0.6352,
+              "bound": 24.5192,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 4,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 11.7879,
+              "ratio_all_greens_here": 0.9615,
+              "breach_all_greens_here": false
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "svelte",
+          "X": [],
+          "pi": 1,
+          "distributable": 98.0769,
+          "u": 6.1298,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.3333,
+                "A": 0.4545
+              },
+              "total": 7.7879,
+              "ratio": 0.6352,
+              "bound": 24.5192,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 4,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 11.7879,
+              "ratio_all_greens_here": 0.9615,
+              "breach_all_greens_here": false
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "solid",
+          "X": [],
+          "pi": 1,
+          "distributable": 98.0769,
+          "u": 6.1298,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.3333,
+                "A": 0.4545
+              },
+              "total": 7.7879,
+              "ratio": 0.6352,
+              "bound": 24.5192,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 4,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 11.7879,
+              "ratio_all_greens_here": 0.9615,
+              "breach_all_greens_here": false
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        },
+        {
+          "framework": "angular",
+          "X": [],
+          "pi": 1,
+          "distributable": 98.0769,
+          "u": 6.1298,
+          "views": {
+            "V": {
+              "StG": {
+                "weight": 0.6667,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              },
+              "EOR": {
+                "weight": 0.3333,
+                "cells": [
+                  "Repair L2",
+                  "Repair L3"
+                ]
+              }
+            },
+            "K": {
+              "touch": {
+                "weight": 1,
+                "cells": [
+                  "Modification L3",
+                  "Modification L4"
+                ]
+              }
+            },
+            "L": {
+              "H": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              },
+              "Ttau": {
+                "weight": 0.5,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "T": {
+              "mig": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              },
+              "mix": {
+                "weight": 0.5,
+                "cells": [
+                  "Migration L2",
+                  "Migration L3"
+                ]
+              }
+            },
+            "P": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L2",
+                  "Generation L3"
+                ]
+              }
+            },
+            "A": {
+              "main": {
+                "weight": 1,
+                "cells": [
+                  "Generation L1",
+                  "Generation L2",
+                  "Generation L3",
+                  "Repair L2",
+                  "Repair L3",
+                  "Migration L2",
+                  "Migration L3",
+                  "Trap L1",
+                  "Trap L2",
+                  "Trap L3",
+                  "Trap L4"
+                ]
+              }
+            }
+          },
+          "rows": [
+            {
+              "cell": "Generation L1",
+              "tasks": 2,
+              "parts": {
+                "L": 3.3333,
+                "A": 0.4545
+              },
+              "total": 7.7879,
+              "ratio": 0.6352,
+              "bound": 24.5192,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 4,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 11.7879,
+              "ratio_all_greens_here": 0.9615,
+              "breach_all_greens_here": false
+            },
+            {
+              "cell": "Generation L2",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Generation L3",
+              "tasks": 1,
+              "parts": {
+                "L": 3.3333,
+                "P": 5,
+                "A": 0.4545
+              },
+              "total": 10.7879,
+              "ratio": 1.7599,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework",
+              "D_even": 2,
+              "D_all_greens_here": 8,
+              "total_all_greens_here": 16.7879,
+              "ratio_all_greens_here": 2.7387,
+              "breach_all_greens_here": true
+            },
+            {
+              "cell": "Repair L2",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Repair L3",
+              "tasks": 1,
+              "parts": {
+                "V": 10,
+                "A": 0.4545
+              },
+              "total": 10.4545,
+              "ratio": 1.7055,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L2",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Migration L3",
+              "tasks": 1,
+              "parts": {
+                "T": 3.5,
+                "A": 0.4545
+              },
+              "total": 3.9545,
+              "ratio": 0.6451,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L2",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Comprehension L3",
+              "tasks": 1,
+              "parts": {},
+              "total": 0,
+              "ratio": 0,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L3",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Modification L4",
+              "tasks": 1,
+              "parts": {
+                "K": 7.5
+              },
+              "total": 7.5,
+              "ratio": 1.2235,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "weights-alone"
+            },
+            {
+              "cell": "Trap L1",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L2",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L3",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            },
+            {
+              "cell": "Trap L4",
+              "tasks": 1,
+              "parts": {
+                "A": 0.4545,
+                "R": 5.7692
+              },
+              "total": 6.2238,
+              "ratio": 1.0153,
+              "bound": 12.2596,
+              "breach": false,
+              "class": "per-framework"
+            }
+          ],
+          "problems": []
+        }
+      ],
+      "identical_across_the_panel": true,
+      "weights_alone": {
+        "breaches": [],
+        "highest": {
+          "cell": "Repair L2",
+          "total": 10.4545,
+          "bound": 12.2596,
+          "ratio": 1.7055,
+          "margin": 1.8051
+        }
+      },
+      "per_framework_breaches": [
+        {
+          "framework": "react",
+          "cell": "Generation L2",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "react",
+          "cell": "Generation L3",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "vue",
+          "cell": "Generation L2",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "vue",
+          "cell": "Generation L3",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "svelte",
+          "cell": "Generation L2",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "svelte",
+          "cell": "Generation L3",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "solid",
+          "cell": "Generation L2",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "solid",
+          "cell": "Generation L3",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "angular",
+          "cell": "Generation L2",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        },
+        {
+          "framework": "angular",
+          "cell": "Generation L3",
+          "total": 10.7879,
+          "bound": 12.2596,
+          "breach": false,
+          "total_all_greens_here": 16.7879,
+          "breach_all_greens_here": true
+        }
+      ],
+      "problems": []
+    }
+  },
+  "conventions": [
+    "weights: §7.1 axis weights, I and R_effective at their rescaled marginal values; every axis outside X carries π = 100/(100 − W_dem) times its weight (§7.2), an axis in X none",
+    "u = the distributable total (every axis but I) over the full-matrix task count; a cell holding k tasks has a uniform share k·u and a bound e_cap·k·u",
+    "a view spreads its weight uniformly over the cells it keeps (cell-uniform, §7.1); a view with no cell left leaves its axis and the axis's other view weights are renormalized over the survivors",
+    "R lands on the trap cells at Σ over the norms anchoring a level of (1/m)(1/L_j); A on every non-Comprehension cell the framework runs; D on the Generation cells its pool keeps, by green count, given as the even split by task count and as every green in the one cell",
+    "a cell carrying an R or D term is classed per-framework (published, a revision candidate); any other cell is weights-alone (a breach is cleared before excluded@v freezes)"
+  ]
+}

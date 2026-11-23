@@ -276,7 +276,7 @@ const pair = (j, view, cell, cond) => j.pairs.find((p) => p.view === view && p.c
       measured_by: 'tools/measure-d.mjs', version: '0.9', judge: 'judge@x', traces: { dir: 'traces/runs/stand-in' },
       pairs: { c0: { values: [], test: { state: 'excluded', n_eff: 5 } }, c2: { values: [], test: t } },
       verdict: { state: state === 'excluded' ? 'excluded' : 'kept', per_condition: { c0: 'excluded', c2: t.state }, why: 'stand-in' },
-      verdict_outside_tests: { state: 'kept' },
+      verdict_whole_tree: { state: 'kept' },
     }));
     return p;
   };

@@ -8,7 +8,7 @@
   },
   "_the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. THEY WERE NOT, because the pairs were authored before a normalizer existed and nothing constrained them to one. The conformance test is the instrument that says so. At this revision six of them have been re-authored to the normalizer's transformations — §4.5-d's own words — and the rest already were; corpus/judge-residue.json (pair_debt_settled) holds what each one replaced. At this revision the last of them, t-take-back/p-06, is absorbed by the normalizer rather than re-authored: the pattern it moves is a syntax form, and the assertion it moves with it is erased under a position RULE.types now states.",
   "judge": {
-    "version": "9a406a330d9d17f1",
+    "version": "2b6794a45f33a0d6",
     "rule": {
       "absorbs": [
         "formatting-and-comment-differences",
@@ -17,7 +17,8 @@
         "equivalent-syntax-forms"
       ],
       "_absorbs_why": "§4.5-d names these four as the ones the normalizer claims to absorb, and §0.3 puts the equivalence class on the task's DECLARED classes. Every pool task in this repository declares exactly these four.",
-      "alpha": "a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone, and an optional chain `?.` is printed as itself rather than as a dot, because whether an access short-circuits is behaviour",
+      "alpha": "a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone, and an optional chain `?.` is printed as itself rather than as a dot, because whether an access short-circuits is behaviour. A BINDING PATTERN THE SYNTAX RULE LEAVES STANDING — one over a call, `const [x, setX] = useState(…)` — binds names as well, and each takes the name of the declaration it stands in followed by its path in the pattern (an index in an array pattern, the property key in an object one), so the parameter, the local and the top-level rule reach it alike; an element of an object pattern is printed as its key and its binding, which is what makes `{ a }` and `{ a: b }` one shorthand away from each other rather than two shapes",
+      "formatting": "parsing removes whitespace, line breaks, quote style and comments; a statement s closing semicolon is a token the tree keeps, and it is dropped, because whether a statement ends in `;` or in a line break the parser reads as one is the style a formatter decides. The two semicolons inside a `for (;;)` header are not closing anything and stay, since which slot of the header an expression sits in is the program",
       "reordering": "top-level declarations sorted by normalized body, and the top level s other statements put through the same run rule the inside of a function uses; a class body is a list too, so its properties and its methods sort by the same rule, with a property that names another member barred from crossing it",
       "_reordering_why": "Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted them blind would absorb a transformation that is not always meaning-preserving. Sorting only the top-level DECLARATIONS was the other half of the mistake: it left `const items = ref(...)` beside `const notes = ref(...)` in source order, which is what a <script setup> is made of, and left an Angular component s state — held in class properties — unreachable altogether.",
       "components": "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
@@ -68,9 +69,7 @@
     "fn_exceeds_theta_D": false,
     "fp_exceeds_theta_prime_D": false,
     "branch": "scored",
-    "why": "neither limit clears its threshold on this sample",
-    "_read_on": "the harsher of the two lower limits, since §6.4 names no estimator for this row",
-    "_computed_by": "tools/judge.mjs branch(), which tools/test-judge.mjs holds a control against; one revision of tools/check-judge.mjs printed this verdict as a sentence and the sentence outlived its truth by one commit"
+    "why": "neither limit clears its threshold on this sample"
   },
   "thresholds": {
     "theta_D": 0.05,
@@ -144,12 +143,24 @@
       "of": 402,
       "rate": 0,
       "_the_version_scheme_changed": "No rule changed between this round and the one above. VERSION had been a digest of the RULE texts alone, and §158 records a fix to what the judge answers that moved nothing in it until a sentence was added for it. VERSION is now a digest of the RULE texts AND of the code as a token stream — comments, JSDoc and layout taken out — so it moves when the code moves and stands still when a comment does; tools/test-judge.mjs holds the three controls. The tokens are the parser s and not a printer s, so two versions of the compiler agree on them."
+    },
+    {
+      "judge": "2b6794a45f33a0d6",
+      "false_negatives": 0,
+      "of": 402,
+      "rate": 0,
+      "false_positives": 0,
+      "of_inequivalent": 505,
+      "added": "RULE.alpha reaches the names a binding pattern binds where the syntax rule leaves the pattern standing — a pattern over a call, `const [x, setX] = useState(…)` — each named after its declaration and its path in the pattern, in a parameter, a local and a non-exported top-level declaration alike; an element of an object pattern is printed as its key and its binding. RULE.formatting (new, and digested into VERSION): a statement s closing semicolon is dropped; the two inside a `for (;;)` header stay.",
+      "_found_on_model_output": "Not by this pair set. The D arm of 0.9 s Stage 4 (p27, 200 Generation runs at slice_model, audit §245) was the first model output the judge read, and two of its transformations inside the declared classes came back NOT EQUIVALENT: state in a useState / createSignal pattern renamed, and statements ended by the line break. The pair set had made neither — 0 of 3,112 variant files omit a semicolon, and 0 of the 362 that destructure state rename it — which is the limit `remaining` named: the judge on model output is what this sample does not measure.",
+      "_why_no_pair_was_added": "§4.5-d forbids it at this stage: replenishment is authored at Stage 2 or Stage 3 and never at Stage 4, which §12 forbids; and M_eq = 8 in-class pairs per task is exact. The coverage is held instead by tools/test-judge.mjs, whose seven new positive controls fail on 9a406a330d9d17f1 and pass here, beside seven negative controls that pass on both (audit §246).",
+      "_what_moved_on_p27": "Forty path judgments, all of them vue s src/App.vue (20 per task), went from not equivalent to equivalent; none went the other way. No run entered the class: each of the forty has its component file still outside it, and every React and Solid run carries a default export and type=\"button\", which no declared class covers. D_conv stays 0 at every framework in both conditions."
     }
   ],
   "false_positives": [],
   "remaining": {
     "_count": "0 pairs, 0 framework judgments",
-    "_what_would_show_next": "Nothing in the pair set. The pairs are constructed from the normalizer s transformations — §4.5-d s words, true of every pair at this revision — so a false negative here would be a pair that moved something the normalizer does not claim, which corpus/judge-residue.json would have to name. What this sample does NOT measure is the judge on model output, which is what §5.2-D reads it on, and the held-out half §6.4 names and this repository cannot split.",
+    "_what_would_show_next": "Nothing in the pair set. The pairs are constructed from the normalizer s transformations — §4.5-d s words, true of every pair at this revision — so a false negative here would be a pair that moved something the normalizer does not claim, which corpus/judge-residue.json would have to name. What this sample does NOT measure is the judge on model output, which is what §5.2-D reads it on, and the held-out half §6.4 names and this repository cannot split. The first model output it was read on (p27, audit §245) found two such transformations, fixed at 2b6794a45f33a0d6 (audit §246); a third would show the same way.",
     "_limits_stated_rather_than_hidden": [
       "a binding pattern is expanded as if its source were an array; over a Set or a Map the two forms are different programs, and the normalizer has no types to tell",
       "a value import of a name used only as a type is elided by the compiler and is NOT elided here, since that needs usage analysis; `import type` and an import whose every specifier is type-only are",

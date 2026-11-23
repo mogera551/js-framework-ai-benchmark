@@ -93,7 +93,8 @@ export const RULE = {
     'equivalent-syntax-forms',
   ],
   _absorbs_why: "§4.5-d names these four as the ones the normalizer claims to absorb, and §0.3 puts the equivalence class on the task's DECLARED classes. Every pool task in this repository declares exactly these four.",
-  alpha: 'a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone, and an optional chain `?.` is printed as itself rather than as a dot, because whether an access short-circuits is behaviour',
+  alpha: 'a parameter is renamed to its position; a local is renamed to the digest of its own initializer, iterated to a fixpoint so that a local naming another local settles too; a top-level binding the module does NOT export is renamed by the same rule and the same fixpoint, and an EXPORTED one keeps its name because it is the module interface an importer writes rather than a binding this file may rename; properties and imports left alone, and an optional chain `?.` is printed as itself rather than as a dot, because whether an access short-circuits is behaviour. A BINDING PATTERN THE SYNTAX RULE LEAVES STANDING — one over a call, `const [x, setX] = useState(…)` — binds names as well, and each takes the name of the declaration it stands in followed by its path in the pattern (an index in an array pattern, the property key in an object one), so the parameter, the local and the top-level rule reach it alike; an element of an object pattern is printed as its key and its binding, which is what makes `{ a }` and `{ a: b }` one shorthand away from each other rather than two shapes',
+  formatting: 'parsing removes whitespace, line breaks, quote style and comments; a statement s closing semicolon is a token the tree keeps, and it is dropped, because whether a statement ends in `;` or in a line break the parser reads as one is the style a formatter decides. The two semicolons inside a `for (;;)` header are not closing anything and stay, since which slot of the header an expression sits in is the program',
   reordering: 'top-level declarations sorted by normalized body, and the top level s other statements put through the same run rule the inside of a function uses; a class body is a list too, so its properties and its methods sort by the same rule, with a property that names another member barred from crossing it',
   _reordering_why: 'Two statements are independent only if neither reads what the other writes, and a type guard is data flow. A normalizer that sorted them blind would absorb a transformation that is not always meaning-preserving. Sorting only the top-level DECLARATIONS was the other half of the mistake: it left `const items = ref(...)` beside `const notes = ref(...)` in source order, which is what a <script setup> is made of, and left an Angular component s state — held in class properties — unreachable altogether.',
   components: "a .vue or .svelte file is split at its <script> block: the script is normalized as a program and the markup as markup. In the markup, whitespace containing a NEWLINE against a tag boundary is the pretty-printer s and goes; whitespace without one stays, because the space between two inline elements is content. An Angular component holds the same markup inside @Component({ template: `...` }), so a property named template holding a literal with no substitution goes through the markup rule as well — one transformation, absorbed in five frameworks rather than four.",
@@ -138,7 +139,7 @@ export function versionOf(rule, source) {
   };
   walk(sf);
   return createHash('sha256')
-    .update(JSON.stringify([rule.absorbs, rule.alpha, rule.reordering, rule.reordering_inside, rule.syntax, rule.components, rule.types, tokens.join(' ')]))
+    .update(JSON.stringify([rule.absorbs, rule.alpha, rule.reordering, rule.reordering_inside, rule.syntax, rule.components, rule.types, rule.formatting, tokens.join(' ')]))
     .digest('hex').slice(0, 16);
 }
 
@@ -319,6 +320,44 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
     || (T.isFunctionDeclaration(s) && !s.body)
     || (s.modifiers ?? []).some((m) => m.kind === T.SyntaxKind.DeclareKeyword)
   );
+
+  // --- the names a binding pattern binds, and the path to each ---------------
+  //
+  // THE RENAMING RULES REACHED A NAME ONLY WHERE THE DECLARATION WAS ONE. A
+  // pattern over a plain reference is expanded before this (expandDestructuring)
+  // and arrives as plain locals, but a pattern over a CALL is left standing —
+  // expanding it would run the call once per element — and the names it bound
+  // were renamed by nothing. `const [x, setX] = useState(…)` is how a React
+  // component holds state and `createSignal` is the same shape in Solid, so a run
+  // that called its state `list` where the reference says `tallies` came back
+  // NOT EQUIVALENT on a pure alpha-renaming. The pair set never renamed one (0 of
+  // 362 variant files that destructure state), and the D arm's model output was
+  // the first sample to: audit §245.
+  //
+  // So a pattern yields each name it binds with its PATH — `@0` for an array
+  // slot, `@...1` for a rest from slot 1, `@.key` for an object property, nested
+  // paths joined — and the caller prefixes the name its own rule gives the whole
+  // declaration. An identifier is the empty path, which leaves every name the
+  // rules gave before exactly as it was.
+  const patternKey = (el) => {
+    if (el.dotDotDotToken) return '...';
+    const pn = el.propertyName;
+    if (!pn) return T.isIdentifier(el.name) ? el.name.text : '?';
+    if (T.isIdentifier(pn) || T.isStringLiteral(pn) || T.isNumericLiteral(pn)) return pn.text;
+    return `[${pn.getText(file)}]`;
+  };
+  const patternBindings = (name, path = '', out = []) => {
+    if (T.isIdentifier(name)) { out.push([name.text, path]); return out; }
+    if (T.isArrayBindingPattern(name)) {
+      name.elements.forEach((el, i) => {
+        if (T.isOmittedExpression(el)) return;
+        patternBindings(el.name, `${path}@${el.dotDotDotToken ? '...' : ''}${i}`, out);
+      });
+    } else if (T.isObjectBindingPattern(name)) {
+      for (const el of name.elements) patternBindings(el.name, `${path}@.${patternKey(el)}`, out);
+    }
+    return out;
+  };
 
   // --- what a statement reads and what it writes ----------------------------
   //
@@ -501,6 +540,16 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
     if (T.isShorthandPropertyAssignment(node)) {
       return `pair(${node.name.text}=${render(node.name, scope)})`;
     }
+    // AN ELEMENT OF AN OBJECT PATTERN IS A KEY AND A BINDING, the same split the
+    // two lines above make for an object literal. Printed child by child, `{ a }`
+    // was one identifier and `{ a: b }` a property name, a colon and an
+    // identifier, so the renaming that gives b the name a had still left two
+    // shapes — and the property name went through the scope as if it were a
+    // reference, which it is not.
+    if (T.isBindingElement(node) && T.isObjectBindingPattern(node.parent)) {
+      const init = node.initializer ? `=${render(node.initializer, scope)}` : '';
+      return `bindprop(${patternKey(node)}=${render(node.name, scope)}${init})`;
+    }
 
     // --- equivalent-syntax-forms ---------------------------------------------
 
@@ -625,7 +674,7 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
     if (T.isFunctionDeclaration(node) || T.isFunctionExpression(node) || T.isArrowFunction(node) || T.isMethodDeclaration(node)) {
       const inner = new Map(scope);
       node.parameters.forEach((p, i) => {
-        if (T.isIdentifier(p.name)) inner.set(p.name.text, `p${i}`);
+        for (const [n, path] of patternBindings(p.name)) inner.set(n, `p${i}${path}`);
       });
       // A LOCAL IS NAMED AFTER WHAT IT IS, NOT AFTER WHERE IT STANDS.
       //
@@ -645,9 +694,9 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
         const locals = [];
         for (const stmt of node.body.statements) {
           if (!T.isVariableStatement(stmt) || typeOnly(stmt)) continue;
-          for (const d of stmt.declarationList.declarations) {
-            if (T.isIdentifier(d.name)) locals.push(d);
-          }
+          // A pattern is a local too: each name it binds is named below after
+          // the declaration's digest and its own path in the pattern.
+          for (const d of stmt.declarationList.declarations) locals.push(d);
         }
         // TO A FIXPOINT, because a local's initializer can name another local.
         // Seeding once against the outer scope leaves `const b = [...a]` reading
@@ -666,7 +715,8 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
             const key = createHash('sha256').update(seed).digest('hex').slice(0, 8);
             const nth = taken.get(key) ?? 0;
             taken.set(key, nth + 1);
-            next.set(d.name.text, `v:${key}${nth ? '#' + nth : ''}`);
+            const base = `v:${key}${nth ? '#' + nth : ''}`;
+            for (const [n, path] of patternBindings(d.name)) next.set(n, base + path);
           }
           const stamp = [...next].map(([k, v]) => `${k}=${v}`).sort().join(',');
           for (const [k, v] of next) inner.set(k, v);
@@ -810,6 +860,15 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
       // On a constructor PARAMETER the same word is a parameter property and
       // emits an assignment, so there it stays.
       if (memberModifier(c) && node.kind === K.SyntaxList && node.parent && !T.isParameter(node.parent)) { drop[i] = true; continue; }
+      // RULE.formatting: a statement's closing `;`. Written or left to the line
+      // break, it is the same statement — the tree keeps the token when it is
+      // there and has nothing when it is not, so `import { x } from 'y';` and
+      // the same line without it printed differently. The pair set never wrote
+      // a statement without one (0 of 3,112 variant files), and the D arm's
+      // model output, written in the no-semicolon style half the time, was the
+      // first sample to: audit §245. A `for (;;)` header's two are separators of
+      // its slots and stay.
+      if (c.kind === K.SemicolonToken && !T.isForStatement(node)) { drop[i] = true; continue; }
     }
     const parts = [];
     for (let i = 0; i < kids0.length; i++) {
@@ -958,13 +1017,16 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
     const collectOnce = (scope) => {
       const round = new Map();
       const taken = new Map();
+      // `name` is the declaration's name node, so a pattern at the top level is
+      // reached by the same rule a pattern inside a function is.
       const bind = (st, name, init) => {
         if (exported(st)) return;
         const seed = init ? render(init, new Map(scope)) : 'uninitialised';
         const key = createHash('sha256').update(seed).digest('hex').slice(0, 8);
         const nth = taken.get(key) ?? 0;
         taken.set(key, nth + 1);
-        round.set(name, `t${key}${nth ? '_' + nth : ''}`);
+        const base = `t${key}${nth ? '_' + nth : ''}`;
+        for (const [n, path] of patternBindings(name)) round.set(n, base + path);
       };
       for (const st of file.statements) {
         // RULE.types: a `declare function f` or an overload signature binds
@@ -972,11 +1034,9 @@ export async function normalize(source, filename = 'x.ts', collect = null) {
         // named it, so `f` was a renamed binding on one side and a free name on
         // the other.
         if (typeOnly(st)) continue;
-        if (T.isFunctionDeclaration(st) && st.name) bind(st, st.name.text, st);
+        if (T.isFunctionDeclaration(st) && st.name) bind(st, st.name, st);
         if (T.isVariableStatement(st)) {
-          for (const d of st.declarationList.declarations) {
-            if (T.isIdentifier(d.name)) bind(st, d.name.text, d.initializer);
-          }
+          for (const d of st.declarationList.declarations) bind(st, d.name, d.initializer);
         }
       }
       return round;

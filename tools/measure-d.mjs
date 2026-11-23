@@ -39,12 +39,21 @@
 // harness's own formula. A run whose artifact is missing, incomplete or does
 // not hash to its trace is left out of the population and counted, not judged.
 //
-// ONE OTHER READING IS PUBLISHED BESIDE THE VERSION'S: the same comparison
-// with test-like paths left out on both sides. The angular scaffold ships
-// src/app/app.spec.ts, one reference edition rewrites it and the other does
-// not, and runs edit it either way; whether a spec file is part of the
-// artifact the class is about is not a question the text settles, so both
-// readings are computed and the pair test is run on each.
+// THE VERSION'S READING LEAVES THE TEST FILES OUT, ON BOTH SIDES. §5.2-D: "The
+// judge reads each artifact less its shipped test files (§2.2), so two
+// artifacts differing only in the tests they were handed fall in the same
+// equivalence class"; and §2.2 takes the subtraction in the scored readings
+// "over the paths and the runner manifest the task ships ... together with the
+// test files the run itself writes". So a test-like path is out of the
+// comparison whichever side holds it — the predicate measure-slice reads test
+// edits with. The angular scaffold ships src/app/app.spec.ts, one reference
+// edition rewrites it and the other does not, and runs edit it either way.
+//
+// THE WHOLE TREE IS PUBLISHED BESIDE IT, and the pair test is run on both.
+// Audit §244 had the two the other way round, on the ground that the text did
+// not settle whether a spec file is part of the artifact; it does, in the two
+// sentences above, and audit §246 records the correction. On p27 the two
+// readings agree (0 in the class on both), so nothing read before moved.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -184,9 +193,9 @@ for (const r of runs) {
   const same = (v) => v.verdict === 'identical' || v.verdict === 'equivalent';
   r.judged_paths = verdicts.filter((v) => v.verdict === 'equivalent' || v.verdict === 'not-equivalent').length;
   r.state = 'judged';
-  r.in_class = verdicts.every(same);
-  r.in_class_outside_tests = verdicts.filter((v) => !LOOKS_LIKE_TEST.test(v.path)).every(same);
-  r.differences = verdicts.filter((v) => !same(v));
+  r.in_class = verdicts.filter((v) => !LOOKS_LIKE_TEST.test(v.path)).every(same);
+  r.in_class_whole_tree = verdicts.every(same);
+  r.differences = verdicts.filter((v) => !same(v)).map((v) => (LOOKS_LIKE_TEST.test(v.path) ? { ...v, test_file: true } : v));
 }
 
 // ---- per framework and condition, and the pair per condition ------------------
@@ -197,7 +206,7 @@ for (const c of CONDS) {
     const xs = runs.filter((r) => r.framework === fw && r.condition === c);
     const judged = xs.filter((r) => r.state === 'judged');
     const k = judged.filter((r) => r.in_class).length;
-    const kOut = judged.filter((r) => r.in_class_outside_tests).length;
+    const kWhole = judged.filter((r) => r.in_class_whole_tree).length;
     return {
       framework: fw,
       runs: xs.length,
@@ -206,17 +215,17 @@ for (const c of CONDS) {
       below_floor: judged.length < REGISTERED.n_D,
       in_class: k,
       d_conv: judged.length ? round(k / judged.length) : null,
-      in_class_outside_tests: kOut,
-      d_conv_outside_tests: judged.length ? round(kOut / judged.length) : null,
+      in_class_whole_tree: kWhole,
+      d_conv_whole_tree: judged.length ? round(kWhole / judged.length) : null,
     };
   });
   const clearing = units[c].filter((u) => !u.below_floor);
   const points = clearing.map((u) => ({ framework: u.framework, points: round(100 * u.in_class / u.judged) }));
-  const pointsOut = clearing.map((u) => ({ framework: u.framework, points: round(100 * u.in_class_outside_tests / u.judged) }));
+  const pointsWhole = clearing.map((u) => ({ framework: u.framework, points: round(100 * u.in_class_whole_tree / u.judged) }));
   pairs[c] = {
     values: points,
     test: pairTestWith(points.map((x) => x.points), REGISTERED),
-    outside_tests: { values: pointsOut, test: pairTestWith(pointsOut.map((x) => x.points), REGISTERED) },
+    whole_tree: { values: pointsWhole, test: pairTestWith(pointsWhole.map((x) => x.points), REGISTERED) },
   };
 }
 const verdictBy = (pick) => {
@@ -251,10 +260,10 @@ const out = {
   units,
   pairs,
   verdict: verdictBy((p) => p.test),
-  verdict_outside_tests: verdictBy((p) => p.outside_tests.test),
+  verdict_whole_tree: verdictBy((p) => p.whole_tree.test),
   runs: runs.map((r) => ({
     file: r.file, task: r.task, framework: r.framework, condition: r.condition, variant: r.variant, seed: r.seed,
-    state: r.state, index: r.index ?? null, in_class: r.in_class ?? null, in_class_outside_tests: r.in_class_outside_tests ?? null,
+    state: r.state, index: r.index ?? null, in_class: r.in_class ?? null, in_class_whole_tree: r.in_class_whole_tree ?? null,
     judged_paths: r.judged_paths ?? null,
     differences: r.differences ?? r.verdicts ?? null, why: r.why ?? null,
   })),
@@ -262,10 +271,10 @@ const out = {
     equivalence_class_entropy: '§7.5\'s unscored diagnostic; this read-out reports class membership only',
   },
   conventions: [
-    'the artifact is the whole tree: the reference tree is the frozen scaffold with the reference edition over it, compared path by path with the last green submission\'s tree',
+    'the artifact is the tree, not one file: the reference tree is the frozen scaffold with the reference edition over it, compared path by path with the last green submission\'s tree',
     'compared: source files under src/ with the extensions the judge is measured on (.ts, .tsx, .vue, .svelte); other files are not compared',
     'a path on one side only is a difference; byte-identical files are the same file; every other pair goes to the judge',
-    'the pair test reads the whole-tree reading; the reading with test-like paths left out on both sides is published beside it',
+    'the version\'s reading leaves test-like paths out on both sides (§5.2-D: the judge reads each artifact less its shipped test files; §2.2: together with the test files the run writes); the whole-tree reading is published beside it, and the pair test is run on both',
     'a run whose kept artifact is missing, incomplete or does not hash to its snapshot is left out of the population and listed',
   ],
 };
@@ -278,8 +287,8 @@ console.log(`  ${out.run_facts.green} green, ${out.run_facts.judged} judged, ${o
 for (const r of faults.slice(0, 5)) console.log(`    left out: ${r.file} — ${r.state}${r.why ? ` (${r.why})` : ''}`);
 for (const c of CONDS) {
   const t = pairs[c].test;
-  console.log(`  ${c}: [${units[c].map((u) => `${u.framework} ${u.in_class}/${u.judged}${u.below_floor ? ' <n_D' : ''}`).join(', ')}] -> ${t.state}${t.s_hat !== undefined ? ` (ŝ ${t.s_hat}, U ${t.U}, median ${t.median})` : ''}; outside tests: ${pairs[c].outside_tests.test.state}`);
+  console.log(`  ${c}: [${units[c].map((u) => `${u.framework} ${u.in_class}/${u.judged}${u.below_floor ? ' <n_D' : ''}`).join(', ')}] -> ${t.state}${t.s_hat !== undefined ? ` (ŝ ${t.s_hat}, U ${t.U}, median ${t.median})` : ''}; whole tree: ${pairs[c].whole_tree.test.state}`);
 }
 console.log(`  D x ${D_CELL}: ${out.verdict.state} — ${out.verdict.why}`);
-console.log(`  with test-like paths left out: ${out.verdict_outside_tests.state}`);
+console.log(`  on the whole tree, test files included: ${out.verdict_whole_tree.state}`);
 console.log(`wrote ${shown(outPath)}`);

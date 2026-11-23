@@ -53236,3 +53236,72 @@ p27 の $12.03 だけ。judge の probe は API を使っていない。台帳 *
 - 有効重みの norm の検査（§7.5、e_cap 2）、それから `excluded@v` の凍結。D の判定はどちらの判断でも変わらないので、この二つは判断を待たずに進められる。
 
 ---
+
+## §246 judge の判断（A）—— 二つの偽陰性を直した（judge@2b6794a45f33a0d6）。pair は足さず自己検査の対照で被う。p27 を読み直して D の判定は変わらない。measure-d の版の読みを §2.2 どおりに訂正し、D が 0.9 では降格されていることを記録する
+
+2026-11-23、§245 の判断にユーザーは **A**（judge を直す）を選んだ。
+
+### 1. A の中身を spec に合わせて変えた：pair は足さない
+
+§245 の A は「適合検査の pair 集合に二つの形の in-class pair を足す」を含んでいた。これは spec が許さない。
+
+- §4.5-d：「Replenishment is authored at Stage 2 or Stage 3 and never at Stage 4, since authoring at Stage 4 is what §12 forbids」。
+- §6.4 の M_eq＝8 は exact で、in-class pair は「keep their count unconditionally」。check-tasks も task ごとに 8 件であることを検査している。
+
+なので pair は足さない。二つの形の被覆は `tools/test-judge.mjs` の対照で持つ。自己検査は pair 集合ではなく、§4.5-d の作成の制約の外にある。
+
+### 2. judge の修正（`tools/judge.mjs`、9a406a330d9d17f1 → **2b6794a45f33a0d6**）
+
+- **binding pattern が束縛する名前**：構文の規則が展開しない pattern（呼び出しを source とするもの、`const [x, setX] = useState(…)`）の要素に、局所・引数・export しない top level の改名を届かせた。各名前は、その宣言に規則が与える名前の後に、pattern の中の path を付けたものになる（配列は `@0`、rest は `@...1`、object は `@.key`、入れ子は連結）。識別子の宣言は空の path なので、これまでの名前は一つも変わらない。object pattern の要素は「key と束縛」として印字する（`{ a }` と `{ a: b }` が同じ形になる。object literal の shorthand の規則と同じ分け方）。これまでは property 名が scope を通って参照のように改名されうる状態でもあった。
+- **文末のセミコロン**：文を閉じるセミコロンのトークンを印字しない。`for (;;)` の見出しの二つは、どの slot に式があるかを分けるので残す。`RULE.formatting` を新設して、版の digest に入れた。
+- `RULE.alpha` にも、pattern の規則を書き足した。
+
+### 3. 検査
+
+- **自己検査（`tools/test-judge.mjs`）：82 件、0 失敗**（68 件に 14 件を足した）。
+  - **正の対照 7 件**：useState の状態の改名（.tsx）、同じ呼び出しに二つの pattern（createSignal。digest の後の counter が二つを分ける）、object pattern の shorthand と改名、引数の pattern の改名、export しない top level の pattern の改名、セミコロンを改行に任せた文、セミコロンの無い class property。
+  - **負の対照 7 件**：同じ pattern で slot の使い方を逆にしたもの、同じ名前を別の slot に束縛したもの、同じ名前を別の key から束縛したもの、export した pattern の改名（module の interface なので名前が残る）、`for (;;)` の同じ式が test の slot と update の slot にあるもの、改行がセミコロンにならない場所（`g\n(a)` は呼び出し）、`type="button"` を足したもの（p27 の react・solid 80 本すべてが持つ差）。
+  - **直す前の judge で同じ自己検査を回すと、正の対照 7 件だけが落ち、負の対照 7 件は通る。** 対照は修正の有無を区別しており、修正は負の側に何も漏らしていない。
+- **適合検査（`tools/check-judge.mjs`）：FN 0/402、FP 0/505 で変わらない**、branch は scored。`corpus/judge-conformance.json` の judge・規則・結果を新しい版にし、rounds に一段を足した（何を足したか、モデル出力で見つかったこと、pair を足さなかった理由、p27 で何が動いたか）。`corpus/judge-residue.json` の版も新しいものにした（残差は空のまま）。
+- `tools/check-freeze.mjs` の judge の行は 2b6794a45f33a0d6 を読む。test-freeze 28/0、test-tasks 111/0、check-tasks 緑、test-harness 122/0（harness は judge の版を trace の `run.start` に書く。p27 の trace は 9a406a330d9d17f1 を載せたままで、読み直しは今の judge でする）。
+
+### 4. p27 を新しい judge で読み直した（API は使わない）
+
+- 判定が動いたパスは **40 件**で、すべて vue の `src/App.vue`（2 task × 20）の not-equivalent → equivalent。逆向きは 0 件。not-equivalent は 383 件から 343 件になった。
+- **同値類に入った run は 0 本のまま**で、D_conv は 5 FW × C0・C2 のすべてで 0。§7.1 は両条件とも not-near-top、**D × Generation L1 は残る**。版の読みの除外集合は 9 組のまま。
+- test でないパスを一つだけ残して外れている run は 80 本で、すべて vue と svelte のコンポーネントファイル（`NoteList.vue`・`TallyBoard.vue`・`NoteList.svelte`・`TallyBoard.svelte`）である。react・solid は二つ以上のファイルが外れている。
+- 実物で確かめた：§245 の react の一本で、default export を名前付きに戻し、`type="button"` を外し、JSX の属性の順序を参照に揃えた版は、**新しい judge で同値**になる（古い judge では同値でない）。残っている差が宣言された四つの類の外にあることを、実物で裏づけた。
+
+### 5. measure-d の版の読みを訂正した（§244 の誤り）
+
+§244 は「spec ファイルが成果物に入るかどうかは文が決めていない」として、木の全体を版の読みにした。**文は決めていた。**
+
+- §5.2-D：「The judge reads each artifact **less its shipped test files** (§2.2), so two artifacts differing only in the tests they were handed fall in the same equivalence class」。
+- §2.2：scored な読みでの subtraction は、task が ship する test のパスと runner manifest に、「together with the test files the run itself writes」を加えたもの。
+
+なので版の読みは「test らしいパスを両側から外した比較」で、述語は measure-slice が test の編集を数えるものと同じである。木の全体は並べて公表し、組の検査は両方にかける。`tools/measure-d.mjs` の二つの読みを入れ替えた（`in_class` は test を外した側、`in_class_whole_tree`・`verdict_whole_tree` が木の全体）。差の一覧には test のパスも残し、`test_file` の印を付ける。measure-slice の `--d` が載せる field は `reading_whole_tree` になった。
+
+- `tools/test-measure-d.mjs`：**25 件、0 失敗**。angular の spec を書き換えたケースの期待を入れ替え（test を外すと 20/20 で除外、木の全体では 10/20 で残る）、spec の差が印付きで列挙されることを 1 件足した。
+- `tools/test-measure-slice.mjs`：42 件、0 失敗。
+- **p27 では二つの読みが一致する**（どちらも 0 本）ので、§245 までに読んだものは何も動かない。
+
+### 6. D は 0.9 では降格されている（§244 の選択肢に書かなかった事実）
+
+§4.5-d：κ_R を下回る版には検証された out-of-class の類が無く、「the out-of-class class is declared not measurable for the version, θ_D is judged on the in-class class alone, and … D is demoted for every framework of that version by the instrument branch of §5.2-D」。この版では、全 task の manifest が「this one applies, and applies to every task here」と登録し、check-judge も「whatever the verdict above says about theta_D」と印字している。§5.2-D により、降格された D は §7.2 の集合 X に入り、合成は renormalize される。
+
+したがって：
+
+- **D の組の判定も、judge の修正も、0.9 の採点値を一つも動かさない。**
+- §12 Stage 4(b) は、降格された view を slice の検査から外していない（D の C0 の腕を求める文がある）。なので p27 は §12 が求めるものだった。その結果は、§7.5 の非退化の証拠の行と D judge の FN/FP の行に公表される証拠になる。また judge がモデル出力で検査された初めての機会になり、偽陰性を二つ見つけた。
+- **§244 で D の扱いを A・B で示したとき、この事実を判断の材料に書いていなかった。** B の説明（「D は重みを保つ」）は、降格を考えに入れていない点で不正確だった。
+
+### 7. 費用
+
+なし（API を使っていない）。台帳は **$264.59/$290** のまま。
+
+### 次
+
+- 有効重みの norm の検査（§7.5、e_cap 2）。D が X に入っていることを、norm がどう扱うかを確かめてから計算する。
+- それから `excluded@v` の凍結。
+
+---

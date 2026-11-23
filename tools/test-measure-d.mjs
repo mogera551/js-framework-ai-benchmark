@@ -206,22 +206,27 @@ const withExtra = (tree) => { tree.set('src/extra.ts', 'export const extra = 1;'
   check(j && unit(j, 'c2', 'svelte').in_class === 15, 'svelte under C2: 15 of 20', JSON.stringify(j && unit(j, 'c2', 'svelte')));
 }
 
-// ---- the reading with test-like paths left out -------------------------------------
+// ---- the version's reading leaves the test files out; the whole tree beside it ------
 // angular's t-tally-board reference leaves the scaffold's src/app/app.spec.ts
-// alone; every angular run here rewrites its expected title. Whole tree: the
-// spec differs -> 10 of 20 per condition (t-note-list only); outside tests: 20
-// of 20. Points under C2: angular 50, others 100 -> found-dispersion on the
-// version's reading, excluded on the other; the two verdicts differ.
+// alone; every angular run here rewrites its expected title. Tests left out (the
+// version's reading, §5.2-D / §2.2): 20 of 20. Whole tree: the spec differs ->
+// 10 of 20 per condition (t-note-list only). Points under C2: all 100 ->
+// excluded on the version's reading; angular 50 -> found-dispersion on the
+// whole tree; the two verdicts differ. Audit §244 had the readings the other
+// way round, and §246 corrects it.
 {
   const spec = 'src/app/app.spec.ts';
   const m = measure(arm((task, fw) => (task === 't-tally-board' && fw === 'angular'
     ? { edit: (tree) => { tree.set(spec, tree.get(spec).replace("'Hello, app'", "'Tallies'")); return tree; } } : {})));
   const j = m.json;
   const u = j && unit(j, 'c2', 'angular');
-  check(u && u.in_class === 10 && u.in_class_outside_tests === 20,
-    'angular: an edited spec takes the artifact out of the class on the whole tree (10/20), not with tests left out (20/20)', JSON.stringify(u));
-  check(j && j.verdict.state === 'kept' && j.verdict_outside_tests.state === 'excluded',
-    'the version\'s reading keeps the pair, the reading without tests excludes it — both are published', JSON.stringify([j?.verdict, j?.verdict_outside_tests]));
+  check(u && u.in_class === 20 && u.in_class_whole_tree === 10,
+    'angular: an edited spec leaves the artifact in the class with tests left out (20/20) and takes it out on the whole tree (10/20)', JSON.stringify(u));
+  check(j && j.verdict.state === 'excluded' && j.verdict_whole_tree.state === 'kept',
+    'the version\'s reading (tests left out) excludes the pair, the whole tree keeps it — both are published', JSON.stringify([j?.verdict, j?.verdict_whole_tree]));
+  const d = j && j.runs.find((r) => r.framework === 'angular' && r.task === 't-tally-board');
+  check(d && d.differences.length === 1 && d.differences[0].path === spec && d.differences[0].test_file === true,
+    'the spec\'s difference is still listed, marked as a test file', JSON.stringify(d?.differences));
 }
 
 // ---- an artifact that is not its trace's is not judged -----------------------------

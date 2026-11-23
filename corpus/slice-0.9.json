@@ -1485,7 +1485,7 @@
       "from": {
         "read_out": "corpus/d-slice-0.9.json",
         "traces": "traces/runs/pilot-p27",
-        "judge": "judge@9a406a330d9d17f1"
+        "judge": "judge@2b6794a45f33a0d6"
       },
       "per_condition": {
         "c0": {
@@ -1553,7 +1553,7 @@
           }
         }
       },
-      "reading_outside_tests": "kept"
+      "reading_whole_tree": "kept"
     }
   ],
   "settled_knots": {

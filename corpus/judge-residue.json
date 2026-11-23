@@ -1,6 +1,6 @@
 {
   "schema": "aoi-judge-residue/0.6",
-  "judge_version": "9a406a330d9d17f1",
+  "judge_version": "2b6794a45f33a0d6",
   "what_this_is": "The known-equivalent pairs the judge still calls different, with the reason each one is beyond it. §5.2-D makes the judge an INSTRUMENT for the equivalence class of §0.3, not its definition, so a false negative is not automatically a defect in the judge: it is either a rule the normalizer could have and does not, or a pair whose transformation is not in the class the task DECLARES. The two are different debts, they are settled by different work, and separating them is what made the first of them settleable at all. At this revision both are settled and the file is the record of how.",
   "measured": {
     "in_class_pairs_judged": 402,

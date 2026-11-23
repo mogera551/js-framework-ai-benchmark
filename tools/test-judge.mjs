@@ -23,12 +23,15 @@ const check = (ok, okWhy, failWhy) => {
   else { failures++; console.log(`FAIL  ${failWhy ?? okWhy}`); }
 };
 
-const same = async (a, b, why) => {
-  const v = await judge(a, b);
+// `ext` is the extension both sides are judged under: a .tsx file is parsed as
+// TSX, and markup handed to the judge as .ts is a type assertion, not a tag.
+const names = (ext) => (ext ? { candidate: `candidate.${ext}`, reference: `reference.${ext}` } : {});
+const same = async (a, b, why, ext) => {
+  const v = await judge(a, b, names(ext));
   check(v.equivalent, `absorbed — ${why}`, `NOT absorbed — ${why}`);
 };
-const different = async (a, b, why) => {
-  const v = await judge(a, b);
+const different = async (a, b, why, ext) => {
+  const v = await judge(a, b, names(ext));
   check(!v.equivalent, `told apart — ${why}`, `WRONGLY absorbed — ${why}`);
 };
 
@@ -71,6 +74,86 @@ await different(
   `export function f(a: { x: number }) { return a.x; }`,
   `export function f(a: { y: number }) { return a.y; }`,
   'a property access to a different name',
+);
+
+// ---- what the D arm's model output found (audit §245) ----------------------------
+//
+// The first model output the judge read — p27, 200 Generation runs — carried two
+// transformations inside the declared classes that no pair had ever made: state
+// held in a pattern over a call, renamed, and statements left to the line break.
+// Each came back NOT EQUIVALENT. These are the controls for both, and beside each
+// the difference the fix must still see.
+await same(
+  `import { useState } from 'react';\nexport function Board() {\n  const [tallies, setTallies] = useState<number[]>([]);\n  return <button onClick={() => setTallies((was) => [...was, 1])}>{tallies.length}</button>;\n}`,
+  `import { useState } from 'react';\nexport function Board() {\n  const [list, setList] = useState<number[]>([]);\n  return <button onClick={() => setList((l) => [...l, 1])}>{list.length}</button>;\n}`,
+  'state held in a pattern over a call, renamed (React useState)',
+  'tsx',
+);
+await different(
+  `import { useState } from 'react';\nexport function Board() {\n  const [tallies, setTallies] = useState<number[]>([]);\n  return <button onClick={() => setTallies((was) => [...was, 1])}>{tallies.length}</button>;\n}`,
+  `import { useState } from 'react';\nexport function Board() {\n  const [tallies, setTallies] = useState<number[]>([]);\n  return <button type="button" onClick={() => setTallies((was) => [...was, 1])}>{tallies.length}</button>;\n}`,
+  'the same component with `type="button"` added — an attribute is DOM, not a name (the difference all 80 React and Solid p27 runs still carry)',
+  'tsx',
+);
+await same(
+  `import { createSignal } from 'solid-js';\nexport function C() {\n  const [a, setA] = createSignal(0);\n  const [b, setB] = createSignal(0);\n  return () => setA(a() + b()) && setB(0);\n}`,
+  `import { createSignal } from 'solid-js';\nexport function C() {\n  const [x, setX] = createSignal(0);\n  const [y, setY] = createSignal(0);\n  return () => setX(x() + y()) && setY(0);\n}`,
+  'two patterns over the same call, both renamed (Solid createSignal) — the counter after the digest keeps them apart',
+);
+await same(
+  `export function f(g: () => { a: number }) { const { a } = g(); return a + 1; }`,
+  `export function f(g: () => { a: number }) { const { a: n } = g(); return n + 1; }`,
+  'an object pattern over a call: the shorthand and the renamed key',
+);
+await same(
+  `export function f(m: Map<string, number>) { return [...m].map(([k, v]) => k + v); }`,
+  `export function f(m: Map<string, number>) { return [...m].map(([key, value]) => key + value); }`,
+  'a pattern in a parameter, renamed',
+);
+await same(
+  `const [first, rest] = split();\nexport function f() { return first + rest; }`,
+  `const [head, tail] = split();\nexport function f() { return head + tail; }`,
+  'a pattern at the top level, not exported, renamed',
+);
+await different(
+  `export function f(g: () => number[]) { const [a, b] = g(); return a - b; }`,
+  `export function f(g: () => number[]) { const [a, b] = g(); return b - a; }`,
+  'the same pattern, the slots used the other way round',
+);
+await different(
+  `export function f(g: () => number[]) { const [a, b] = g(); return a; }`,
+  `export function f(g: () => number[]) { const [b, a] = g(); return a; }`,
+  'the same names bound to the other slots — a name is its slot, not its spelling',
+);
+await different(
+  `export function f(g: () => { x: number; y: number }) { const { x: a } = g(); return a; }`,
+  `export function f(g: () => { x: number; y: number }) { const { y: a } = g(); return a; }`,
+  'an object pattern binding the same name from a different key',
+);
+await different(
+  `export const [a, b] = split();`,
+  `export const [x, y] = split();`,
+  'an EXPORTED pattern keeps its names, as an exported binding does',
+);
+await same(
+  `import { a } from './a';\nconst b = a + 1;\nexport function f() { return b; }\n`,
+  `import { a } from './a'\nconst b = a + 1\nexport function f() { return b }\n`,
+  'statements ended by the line break rather than by `;`',
+);
+await same(
+  `export class K {\n  n = 0;\n  m() { this.n += 1; }\n}`,
+  `export class K {\n  n = 0\n  m() { this.n += 1 }\n}`,
+  'a class property ended by the line break',
+);
+await different(
+  `export function f(n: number) { for (let i = 0; i < n;) { return i; } }`,
+  `export function f(n: number) { for (let i = 0; ; i < n) { return i; } }`,
+  "a `for (;;)` header's semicolons are slots, not endings — the same expression in the test slot and the update slot",
+);
+await different(
+  `const a = 1;\nconst b = g\n(a)\nexport function f() { return b; }`,
+  `const a = 1;\nconst b = g;\n(a)\nexport function f() { return b; }`,
+  'the line break the parser does NOT read as an ending — `g\\n(a)` is a call — stays a different program',
 );
 
 // ---- equivalent-syntax-forms -----------------------------------------------------

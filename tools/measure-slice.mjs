@@ -338,7 +338,7 @@ for (const d of D_PAIRS) {
       reason: dRead.verdict.why,
       from: { read_out: dRead.path, traces: dRead.traces.dir, judge: dRead.judge },
       per_condition: Object.fromEntries(d.conds.map((c) => [c, { values: dRead.pairs[c].values, test: dRead.pairs[c].test }])),
-      reading_outside_tests: dRead.verdict_outside_tests.state,
+      reading_whole_tree: dRead.verdict_whole_tree.state,
     });
     continue;
   }

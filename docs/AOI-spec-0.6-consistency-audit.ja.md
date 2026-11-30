@@ -53560,3 +53560,93 @@ p27 の $12.03 だけ。judge の probe は API を使っていない。台帳 *
 判断を受けて、記録の `verdict` を更新する。
 
 ---
+
+## §250 二つの判断（どちらも推奨どおり）—— gate 3 を凍結 scaffold で取り直して 85/85 verified、κ_R を測っていない状態は「κ_R 以上ではない」と読んだ。0.9 の Stage 4 はこれで閉じる
+
+2026-12-01、§249 で待っていた二つの判断について、ユーザーがどちらも推奨を選んだ。
+
+| # | 判断 | 選んだもの |
+|---|---|---|
+| 1 | gate 3（文書の除去の検証）が今の task の木より古いこと | **A**：凍結 scaffold で組む形を道具に足し、今の task 集合で取り直す。Stage 2 の記録は上書きしない |
+| 2 | κ_R を測っていない状態 | **A**：「測っていない一致は κ_R 以上ではない」と読み、四つの consumer の branch を取る。この空白を carry-forward の項目 6 に登録する |
+
+### 1. gate 3 の取り直し
+
+**道具。** `tools/measure-gates.mjs` に `--frozen` を足した。spec の scaffold の command（`npm create … @latest` など、その日の最新を解決する）を走らせる代わりに、`tools/scaffolds/<fw>` を harness と同じ形で敷く。
+
+- 各ファイルを `scaffold.json` と sha256 で照合する。
+- digest を `tools/lib/scaffold.mjs` で計算し直す。
+- 凍結した版が panel の版と同じことを確かめる。
+- `_gitignore` を `.gitignore` に戻す。
+- 凍結 lockfile から `npm ci` を一回だけ走らせる（core 用のパッケージも lockfile に入っているので、spec の caret 範囲の core install は走らせない）。
+- g4 は、解決された版が panel の版と一致するときだけ verified にする（§12 は mode を catalog の版に pin する）。
+
+それより後の手順（参照実装を置く、ファイルを列挙する、一つずつ除く、まとめて除く）は変えていない。記録には `mode: frozen-scaffold` と、敷いた scaffold の digest と版を残す。
+
+`tools/test-measure-gates.mjs`（新規）：**5 件、0 失敗**。凍結 scaffold の複製（`--scaffolds`）を壊して、次の四つが拒否されることを確かめた。
+
+- ファイルが 1 byte 動いた（名指される）
+- digest が計算し直したものと合わない
+- 凍結した版が panel の版と違う（19.3.0 と 19.2.8）
+- scaffold が無い
+
+どれも npm を走らせる前に止まる。記録が mode と拒否した段を名指すことも確かめた。拒否の後の全体の経路は、下の 85 件の実行そのものが通している。
+
+`tools/measure-gate3.mjs`（新規）は、panel の 5 FW × panel の gate-3 task 集合（17 task）の 85 の pair について `measure-gates --frozen` を順に走らせる。t-note-list だけは task 別の spec が無く、FW 別の spec がその task を持っているので、そちらを使う。
+
+- 記録は `corpus/gate3-0.9/<fw>.<task>.json` に置く（Stage 2 の `tools/gate-results` には触らない。panel が凍結された根拠の記録だからである）。
+- 要約は `corpus/gate3-0.9.json` で、pair ごとに Stage 2 の記録と比べる（g3 の判定、文書の集合、build-consumed の集合、ファイルごとの一つずつの除去）。
+- `record-gate3.mjs` は凍結された panel のファイルに書き込むので、使っていない。
+
+**結果。** 2026-11-30 18:22〜19:11 UTC（49 分）、スリープを止める script の中で走らせた。
+
+- **85/85 の pair が verified**、17/17 の task がすべての FW で verified。
+- どの記録も、凍結 scaffold（react 19.2.8 at 5963e6e37f416951、vue 3.5.41 at bb48adbce5cc6839、svelte 5.56.10 at 17bdc4cf34a729bd、solid 1.9.15 at 7bc133838d2bcfb9、angular 20.3.29 at c6a107d9396a7b3b）の上で測っていて、g4 はすべて verified。
+- 文書の集合は Stage 2 と同じ（README.md・TASK.md、svelte では static/robots.txt も）。build-consumed は 0。
+- **一つずつの除去 187 回はすべて通り、まとめての除去 85 回もすべて通った。** Stage 2 と分類が違う pair は 0。
+
+§12 が入口に置く検証が、0.9 が走らせる木の上で、spec の手順のまま立った。ただし順序の上では、入口の検証が (a) と (b) の後に来た。これは外れとして記録に残し、結果から無害だったと示されたものとして扱う（0.8 の catalog acceptance と同じ扱い）。
+
+**check-freeze。** mode の行（§3.6）が、版の取り直しの要約（`corpus/gate3-<v>.json`）も読むようにした。取り直しが verified でなければ、行は partial になる。§3.6 は「joint removal が壊れる FW の mode は凍結できない」と書いているので、行は gate の記録だけに立たない。今は「85 of 85 pairs verified」と出て held。test-freeze に対照を足した（要約を「一つ verified でない」に変えると、held から partial に動く）。**38 件、0 失敗**。
+
+### 2. κ_R の読み
+
+`docs/AOI-spec-0.9-carry-forward.md` に **項目 6**「κ_R's state is a measured agreement below the threshold, and no agreement was measured」を登録した。中身は次のとおり。
+
+- κ_R の行の (iii) と、それを使う五つの手続き。
+- 0.9 ではどれも測っていないこと（一人の著者。§6.2 と §5.2-T の classifier はそもそも持っていない）。0.7 と 0.8 の記録は「走らせられない」で止まり、branch を書いたのは §249 が初めてであること。
+- 測っていない場合を覆う文は §4.5-d にしか無いこと。
+- 0.9 の読みと、四つの consumer の帰結の表。
+  - R は {R1, R2–5}。
+  - runtime route は unsettled でも分類は動かない（0/120）。
+  - F の deduction は 0。
+  - T は migration success rate だけ。
+- (1) が重いこと。slice_model では trap の行が hint なしで 1 回目に green になり（p21：u ＝ v ＝ 1）、数の上では全段を立てられたのに、一人では測れない基準を理由に R2〜R5 の区別を手放すことになる。
+
+次の版が決めることの地図も書いた。
+
+- 測っていない状態を「下回った」状態の定義に入れるか（κ_R の行の (iii) に一文足せば、五つすべてに届く）。
+- 一人の著者で一致を測れるか（二人目の判定者に器械を認めるなら、「blinded double judgment」の意味が変わり、その判定者にも適合検査が要る）。
+- agreement 基準が R 全体を floor に落とすべきか（基準が関わるのは R4・R5 の二段で、R2・R3 ではない）。
+- どの記録が branch を持つか（§7.5 の judged-instrument agreement の行と、version stamp）。
+
+### 3. 記録
+
+`corpus/stage-4-0.9.json` を更新した。
+
+- **verdict は closed**：行のどの項目も、実行済みか、届かない場合はそれが選ぶ branch を名指して記録してある。
+- `entry.mode_freeze` に `reverified_for_0_9` を足した（道具、記録、要約、時間、結果、scaffold、判定）。§249 の発見はその経緯として残した。
+- κ_R の読みを「DECIDED」にし、carry-forward の項目 6 を指した。
+- `decisions_at_250` を足した。
+- 順序から外れたところの一つ目を、取り直しの結果に合わせて書き直した。
+- 証拠は 19 件になった（`corpus/gate3-0.9.json` と、`corpus/gate3-0.9` の 85 件の digest を足した）。すべて照合した。
+
+### 4. 費用
+
+なし（API を使っていない）。台帳は **$264.59/$290** のまま。
+
+### 次
+
+0.9 の §12 Stage 4 は閉じた。次は Stage 5（全 FW を採点する本走：B の knot と F の slope を panel から決めて凍結する）の計画になる。予算の残りは約 $25 で、cap の判断が先に要る。
+
+---

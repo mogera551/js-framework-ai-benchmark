@@ -1,0 +1,4774 @@
+{
+  "_what": "§3.6's gate 3 over the panel's gate-3 task set, re-run for 0.9 on the frozen scaffolds (tools/measure-gates.mjs --frozen) and read against the Stage 2 records in tools/gate-results. It registers nothing and does not touch the panel's frozen gate-3 record.",
+  "measured_by": "tools/measure-gate3.mjs",
+  "version": "0.9",
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular"
+  ],
+  "tasks": [
+    "t-basket",
+    "t-clear-while-filtered",
+    "t-due-dates",
+    "t-feed-page",
+    "t-fix-sync",
+    "t-note-list",
+    "t-reload-key",
+    "t-remove-while-loading",
+    "t-repair-todo",
+    "t-retry-after-failure",
+    "t-saved-notes",
+    "t-shortcut-panel",
+    "t-shout-box",
+    "t-stock-list",
+    "t-take-back",
+    "t-tally-board",
+    "t-two-field-form"
+  ],
+  "pairs": 85,
+  "measured": 85,
+  "window_utc": [
+    "2026-11-30T18:22:15.099Z",
+    "2026-11-30T19:11:22.871Z"
+  ],
+  "verified": 85,
+  "tasks_verified_on_every_framework": [
+    "t-basket",
+    "t-clear-while-filtered",
+    "t-due-dates",
+    "t-feed-page",
+    "t-fix-sync",
+    "t-note-list",
+    "t-reload-key",
+    "t-remove-while-loading",
+    "t-repair-todo",
+    "t-retry-after-failure",
+    "t-saved-notes",
+    "t-shortcut-panel",
+    "t-shout-box",
+    "t-stock-list",
+    "t-take-back",
+    "t-tally-board",
+    "t-two-field-form"
+  ],
+  "not_verified": [],
+  "classification_moved": [],
+  "verdict": {
+    "state": "verified",
+    "why": "every pair verified on the frozen scaffold, with the classification and each removal as Stage 2 recorded them"
+  },
+  "rows": [
+    {
+      "framework": "react",
+      "task": "t-basket",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:22:15.099Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:47:30.772Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-basket",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:22:40.997Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:48:04.224Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-basket",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:23:09.496Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:48:38.780Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-basket",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:23:57.247Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:49:31.216Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-basket",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:24:27.158Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:50:07.665Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-clear-while-filtered",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:25:10.024Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T22:59:16.347Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-clear-while-filtered",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:25:27.827Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T22:59:40.875Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-clear-while-filtered",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:25:51.861Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T23:00:08.011Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-clear-while-filtered",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:26:26.655Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T23:00:44.412Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-clear-while-filtered",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:26:47.439Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T23:01:10.253Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-due-dates",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:27:24.694Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:51:06.163Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-due-dates",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:27:52.310Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:51:37.206Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-due-dates",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:28:19.264Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:52:11.063Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-due-dates",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:29:28.759Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:53:00.283Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-due-dates",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:29:58.145Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:53:38.099Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-feed-page",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:30:35.576Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:54:25.243Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-feed-page",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:31:01.524Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:55:00.157Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-feed-page",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:31:31.902Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:55:44.990Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-feed-page",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:32:20.200Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:56:47.897Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-feed-page",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:32:50.893Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:57:28.214Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-fix-sync",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:33:32.424Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:54:39.488Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-fix-sync",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:34:20.171Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:55:20.877Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-fix-sync",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:35:24.992Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:56:10.989Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-fix-sync",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:36:39.734Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:57:18.156Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-fix-sync",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:37:18.257Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T13:58:04.814Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-note-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:38:05.772Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T19:35:06.385Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-note-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:38:25.703Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T19:35:46.351Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-note-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:38:51.074Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T19:36:37.840Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-note-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:39:30.932Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T19:37:53.621Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-note-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:39:55.348Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T19:38:38.378Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-reload-key",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:40:36.437Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-25T22:30:28.324Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-reload-key",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:41:12.241Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-25T22:31:31.700Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-reload-key",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:41:44.332Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-25T22:32:48.713Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-reload-key",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:42:33.811Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-25T22:34:45.673Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-reload-key",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:43:01.202Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-25T22:35:59.353Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-remove-while-loading",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:43:38.259Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T19:33:04.056Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-remove-while-loading",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:44:09.411Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T19:33:42.296Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-remove-while-loading",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:44:43.467Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T19:34:19.535Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-remove-while-loading",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:45:46.793Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T19:35:20.124Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-remove-while-loading",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:46:37.212Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T19:36:02.314Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-repair-todo",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:47:28.828Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T20:25:48.798Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-repair-todo",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:47:57.565Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T20:26:20.737Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-repair-todo",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:48:22.007Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T20:26:59.159Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-repair-todo",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:48:59.840Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T20:27:46.096Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-repair-todo",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:49:25.007Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-26T20:28:16.135Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-retry-after-failure",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:50:03.077Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:06:28.124Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-retry-after-failure",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:50:19.216Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:06:53.433Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-retry-after-failure",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:50:39.245Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:07:27.734Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-retry-after-failure",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:51:11.189Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:08:08.532Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-retry-after-failure",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:51:29.252Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:08:41.485Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-saved-notes",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:52:01.513Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:00:46.359Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-saved-notes",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:52:25.346Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:01:18.738Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-saved-notes",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:52:51.257Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:01:55.287Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-saved-notes",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:53:35.322Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:02:49.397Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-saved-notes",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:54:04.046Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:03:23.764Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-shortcut-panel",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:54:40.714Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T21:57:22.936Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-shortcut-panel",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:54:59.162Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T21:57:54.754Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-shortcut-panel",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:55:22.462Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T21:58:34.319Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-shortcut-panel",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:56:06.411Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T21:59:26.432Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-shortcut-panel",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:56:28.732Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T21:59:58.419Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-shout-box",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:57:10.128Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T22:49:43.953Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-shout-box",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:57:28.125Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T22:50:08.365Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-shout-box",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:57:49.988Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T22:50:38.304Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-shout-box",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:58:26.959Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T22:51:19.682Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-shout-box",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:58:51.749Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-23T22:51:47.529Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-stock-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:59:27.131Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:06:36.793Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-stock-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T18:59:54.187Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:07:11.770Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-stock-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:00:20.554Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:07:48.949Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-stock-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:01:11.631Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:08:47.890Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-stock-list",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:01:45.776Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:09:32.730Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-take-back",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:02:35.505Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:10:25.598Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-take-back",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:03:11.052Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:11:08.063Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-take-back",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:03:51.609Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:11:47.849Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-take-back",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:05:11.850Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:12:56.038Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-take-back",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:06:13.055Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:13:47.106Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-tally-board",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:07:06.140Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:14:56.987Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-tally-board",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:07:38.419Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:15:27.915Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-tally-board",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:08:02.856Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:16:05.004Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-tally-board",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:08:40.757Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:16:55.099Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-tally-board",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:09:04.176Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-29T14:17:29.389Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "react",
+      "task": "t-two-field-form",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:09:40.916Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/react",
+        "digest": "5963e6e37f416951",
+        "frozen_version": "19.2.8",
+        "panel_version": "19.2.8"
+      },
+      "version": {
+        "package": "react",
+        "resolved": "19.2.8",
+        "panel": "19.2.8"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-24T22:42:38.774Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "vue",
+      "task": "t-two-field-form",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:09:59.988Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/vue",
+        "digest": "bb48adbce5cc6839",
+        "frozen_version": "3.5.41",
+        "panel_version": "3.5.41"
+      },
+      "version": {
+        "package": "vue",
+        "resolved": "3.5.41",
+        "panel": "3.5.41"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-24T22:43:03.406Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "svelte",
+      "task": "t-two-field-form",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:10:22.456Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/svelte",
+        "digest": "17bdc4cf34a729bd",
+        "frozen_version": "5.56.10",
+        "panel_version": "5.56.10"
+      },
+      "version": {
+        "package": "svelte",
+        "resolved": "5.56.10",
+        "panel": "5.56.10"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md",
+        "static/robots.txt"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "static/robots.txt",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-24T22:43:32.585Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "solid",
+      "task": "t-two-field-form",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:11:00.211Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/solid",
+        "digest": "7bc133838d2bcfb9",
+        "frozen_version": "1.9.15",
+        "panel_version": "1.9.15"
+      },
+      "version": {
+        "package": "solid-js",
+        "resolved": "1.9.15",
+        "panel": "1.9.15"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-24T22:44:16.658Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    },
+    {
+      "framework": "angular",
+      "task": "t-two-field-form",
+      "state": "verified",
+      "verdict": {
+        "g1": "verified",
+        "g2": "verified",
+        "g3": "verified",
+        "g4": "verified"
+      },
+      "measured_at_utc": "2026-11-30T19:11:22.871Z",
+      "scaffold": {
+        "frozen": true,
+        "dir": "tools/scaffolds/angular",
+        "digest": "c6a107d9396a7b3b",
+        "frozen_version": "20.3.29",
+        "panel_version": "20.3.29"
+      },
+      "version": {
+        "package": "@angular/core",
+        "resolved": "20.3.29",
+        "panel": "20.3.29"
+      },
+      "documentation": [
+        "README.md",
+        "TASK.md"
+      ],
+      "build_consumed_documentation": [],
+      "individual_removal": [
+        {
+          "file": "README.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        },
+        {
+          "file": "TASK.md",
+          "build": 0,
+          "core": 0,
+          "survives": true
+        }
+      ],
+      "joint": {
+        "build": 0,
+        "core": 0,
+        "status": 0
+      },
+      "stage_2": {
+        "measured_at_utc": "2026-08-24T22:44:44.806Z",
+        "g3": "verified"
+      },
+      "differences": [],
+      "note": null
+    }
+  ]
+}

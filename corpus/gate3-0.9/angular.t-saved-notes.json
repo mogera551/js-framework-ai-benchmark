@@ -1,0 +1,175 @@
+{
+  "framework": "angular",
+  "measured_at_utc": "2026-11-30T18:54:04.046Z",
+  "mode": "frozen-scaffold",
+  "spec": {
+    "framework": "angular",
+    "project_dir": "app",
+    "version_from": "@angular/core",
+    "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+    "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-saved-notes",
+      "reference_dir": "tasks/t-saved-notes/reference/angular/files",
+      "core_dir": "tasks/t-saved-notes/core/angular",
+      "assertions": "tasks/t-saved-notes/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "gate3_grain": "build and the core acceptance set of t-saved-notes — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "lay the frozen scaffold tools/scaffolds/angular at c6a107d9396a7b3b (angular 20.3.29)",
+      "status": 0,
+      "ms": 21,
+      "tail": ""
+    },
+    "install": {
+      "command": "npm ci --no-audit --no-fund",
+      "status": 0,
+      "ms": 8710,
+      "tail": "added 580 packages in 8s\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 4763,
+        "tail": "> app@0.0.0 build\n> ng build\n\n> Building...\r\n√ Building...\r\nInitial chunk files   | Names         |  Raw size | Estimated transfer size\nmain-24HE2QLT.js      | main          | 196.50 kB |                53.69 kB\npolyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB\nstyles-5INURTSO.css   | styles        |   0 bytes |                 0 bytes\n\n                      | Initial total | 231.08 kB |                65.03 kB\n\nApplication bundle generation complete. [2.544 seconds] - 2026-11-30T18:54:16.473Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-7qXPT6\\app\\dist\\app"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2885,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-7qXPT6/app\n\n ✓ __core__/core.test.ts (5 tests) 649ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:54:18\n   Duration  1.67s (transform 45ms, setup 299ms, collect 43ms, tests 649ms, environment 361ms, prepare 93ms)"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 2712,
+        "tail": "> app@0.0.0 build\n> ng build\n\n> Building...\r\n√ Building...\r\nInitial chunk files   | Names         |  Raw size | Estimated transfer size\nmain-24HE2QLT.js      | main          | 196.50 kB |                53.69 kB\npolyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB\nstyles-5INURTSO.css   | styles        |   0 bytes |                 0 bytes\n\n                      | Initial total | 231.08 kB |                65.03 kB\n\nApplication bundle generation complete. [1.599 seconds] - 2026-11-30T18:54:34.393Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-7qXPT6\\app\\dist\\app"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2778,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-7qXPT6/app\n\n ✓ __core__/core.test.ts (5 tests) 650ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:54:35\n   Duration  1.60s (transform 46ms, setup 276ms, collect 44ms, tests 650ms, environment 330ms, prepare 103ms)"
+      }
+    }
+  },
+  "scaffold": {
+    "frozen": true,
+    "dir": "tools/scaffolds/angular",
+    "digest": "c6a107d9396a7b3b",
+    "frozen_version": "20.3.29",
+    "panel_version": "20.3.29"
+  },
+  "task": {
+    "id": "t-saved-notes",
+    "reference_dir": "tasks/t-saved-notes/reference/angular/files",
+    "core_dir": "tasks/t-saved-notes/core/angular"
+  },
+  "files": [
+    ".editorconfig",
+    ".gitignore",
+    ".vscode/extensions.json",
+    ".vscode/launch.json",
+    ".vscode/tasks.json",
+    "README.md",
+    "TASK.md",
+    "angular.json",
+    "package-lock.json",
+    "package.json",
+    "public/favicon.ico",
+    "src/app/app.config.ts",
+    "src/app/app.css",
+    "src/app/app.html",
+    "src/app/app.routes.ts",
+    "src/app/app.spec.ts",
+    "src/app/app.ts",
+    "src/app/saved-notes.ts",
+    "src/index.html",
+    "src/lib/notes.ts",
+    "src/lib/store.ts",
+    "src/main.ts",
+    "src/styles.css",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.spec.json"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".editorconfig",
+      ".gitignore",
+      ".vscode/extensions.json",
+      ".vscode/launch.json",
+      ".vscode/tasks.json",
+      "angular.json",
+      "package-lock.json",
+      "package.json",
+      "public/favicon.ico",
+      "src/app/app.config.ts",
+      "src/app/app.css",
+      "src/app/app.html",
+      "src/app/app.routes.ts",
+      "src/app/app.spec.ts",
+      "src/app/app.ts",
+      "src/app/saved-notes.ts",
+      "src/index.html",
+      "src/lib/notes.ts",
+      "src/lib/store.ts",
+      "src/main.ts",
+      "src/styles.css",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.spec.json"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "@angular/core",
+    "resolved": "20.3.29",
+    "panel": "20.3.29"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

@@ -1,15 +1,12 @@
 {
   "schema": "aoi-stage-4/0.9",
-  "what_this_is": "§12 Stage 4 of 0.9, item by item as that row lists them: entry (catalog acceptance; the mode freeze with its per-file-then-joint build verification), part (a) at slice_model, part (a′) on authored and synthesized samples, part (b) the multi-FW slice — each with its state, the audit sections and read-outs behind it, and the departures from the row's normative order. Written at audit §249 (2026-12-01) to answer one question: is 0.9's Stage 4 closed. It supersedes corpus/stage-4-0.8.json for 0.9; that file stays as the record of 0.8's Stage 4 and of the re-takes at 0.9's slice_model (audit §229).",
+  "what_this_is": "§12 Stage 4 of 0.9, item by item as that row lists them: entry (catalog acceptance; the mode freeze with its per-file-then-joint build verification), part (a) at slice_model, part (a′) on authored and synthesized samples, part (b) the multi-FW slice — each with its state, the audit sections and read-outs behind it, and the departures from the row's normative order. Written at audit §249 (2026-12-01) to answer one question, is 0.9's Stage 4 closed, and brought up to date at audit §250 when the two items §249 left open were decided. It supersedes corpus/stage-4-0.8.json for 0.9; that file stays as the record of 0.8's Stage 4 and of the re-takes at 0.9's slice_model (audit §229).",
   "version": "0.9",
   "spec_site": "docs/AOI-spec-0.9.md, §12, the Stage 4 row",
   "verdict": {
-    "closed": false,
-    "open": [
-      "entry, gate 3: the per-file-then-joint removal verification was measured in August 2026 on the task trees as they stood; the core mounts, the svelte reference edition and core runners, and t-due-dates changed after it, so it has not been run on the trees 0.9 runs (entry.mode_freeze)",
-      "(a′), κ_R: no blinded double-judgment agreement was measured for any of the five procedures κ_R's row names. §4.5-d registers the branch for one of them; the other four are read on the reading that an unmeasured agreement is not one at or above κ_R, which this record states and which is put to a decision (a_prime.blinded_double_judgment)"
-    ],
-    "everything_else": "executed, or not reachable with the branch it selects named and recorded"
+    "closed": true,
+    "why": "every item of the row is executed, or not reachable with the branch it selects named and recorded. The two items audit §249 left open were decided at audit §250: gate 3 re-measured on the frozen scaffolds over the version's task set (85 of 85 verified, classification and every removal as Stage 2 recorded them), and κ_R's unmeasured state read as no agreement at or above κ_R, its branches taken and the gap carried forward (item 6)",
+    "open": []
   },
   "model": {
     "slice_model": "claude-opus-5-5",
@@ -39,7 +36,31 @@
       "order": "before every 0.9 Stage 4 run (the first, p21, on 2026-11-10). The 0.8 pilots p1 to p9 ran before it, which the 0.8 record keeps as a departure shown harmless after the fact; none of them is 0.9 evidence"
     },
     "mode_freeze": {
-      "state": "measured at Stage 2 and frozen; the removal verification is OPEN for the task trees 0.9 runs",
+      "state": "measured at Stage 2 and frozen; re-measured for 0.9 on the frozen scaffolds over the version's task set at audit §250 — verified",
+      "reverified_for_0_9": {
+        "audit": "§250",
+        "instrument": "tools/measure-gates.mjs --frozen (the frozen scaffold laid and checked as the harness lays it, one npm ci from the frozen lockfile), driven over the panel × the gate-3 task set by tools/measure-gate3.mjs",
+        "records": "corpus/gate3-0.9/ (85 records), beside Stage 2's tools/gate-results, which are not touched",
+        "summary": "corpus/gate3-0.9.json",
+        "window_utc": [
+          "2026-11-30T18:22:15.099Z",
+          "2026-11-30T19:11:22.871Z"
+        ],
+        "result": "85 of 85 pairs verified; 17 of 17 tasks verified on every framework; 0 pair(s) classified differently from Stage 2",
+        "scaffolds": [
+          "angular 20.3.29 at c6a107d9396a7b3b",
+          "react 19.2.8 at 5963e6e37f416951",
+          "solid 1.9.15 at 7bc133838d2bcfb9",
+          "svelte 5.56.10 at 17bdc4cf34a729bd",
+          "vue 3.5.41 at bb48adbce5cc6839"
+        ],
+        "verdict": {
+          "state": "verified",
+          "why": "every pair verified on the frozen scaffold, with the classification and each removal as Stage 2 recorded them"
+        },
+        "not_verified": [],
+        "classification_moved": []
+      },
       "classification_and_gates": "tools/measure-gates.mjs, 2026-08-23 (per framework) and 2026-08-29 (over the task set, 433c0818): 85 task records and 5 framework records in tools/gate-results, g1 to g4 verified on every one; the documentation set is README.md and TASK.md at every framework and static/robots.txt besides at svelte, with no build-consumed documentation; catalog/panel.proposed.json records the gates and the gate-3 task set (17 tasks)",
       "scaffolds": "frozen at audit §223 to the resolution the gate run made (tools/scaffolds, tools/build-scaffolds.mjs --check compares the rebuilt tree with the gate record)",
       "pins": {
@@ -59,7 +80,8 @@
           "joint removal with the reference laid in: the zero-cost stub sweep of audit §223 on the frozen scaffolds (Generation L1 under C0 at five frameworks, the trap row at react) — after §221, before §225 and §228"
         ],
         "what_it_is_not": "none of these is the per-file pass, and none is the procedure §3.6 states; the evidence makes a break unlikely and does not measure its absence",
-        "tool_state": "tools/measure-gates.mjs scaffolds with the gate spec's own command (npm create … @latest), which is the behaviour audit §223 removed from the harness; re-running it as it stands would measure whatever is newest today rather than the frozen version"
+        "tool_state": "tools/measure-gates.mjs scaffolded with the gate spec's own command (npm create … @latest), the behaviour audit §223 removed from the harness; re-run as it stood it would have measured whatever was newest that day. --frozen was added at audit §250 (tools/test-measure-gates.mjs holds its refusals)",
+        "disposition": "the user chose to re-measure (audit §250): see reverified_for_0_9"
       }
     },
     "scanner_file_types": {
@@ -152,7 +174,8 @@
     "blinded_double_judgment": {
       "state": "not reachable: one author cannot supply two independent judges",
       "what": "κ_R (§6.4, 0.7 on the point estimate) is consumed by five procedures, each with its own branch for an agreement below it: (1) §5.2-R's R4/R5 judgments, (2) §5.2-I's runtime-diagnosis route, (3) §4.5-d's out-of-class pairs, (4) §6.2's classifier, (5) §5.2-T's version-mixing classifier",
-      "reading": "PENDING A DECISION (audit §249). κ_R's row writes the state as \"a measured agreement below this threshold\"; no agreement was measured. §4.5-d registers the unmeasured case for (3) — no validated class — and every manifest applies it. Read the same way for the other four, the version takes:",
+      "reading": "DECIDED by the user at audit §250. κ_R's row writes the state as \"a measured agreement below this threshold\"; no agreement was measured. §4.5-d registers the unmeasured case for (3) — no validated class — and every manifest applies it. 0.9 reads the other four the same way, an unmeasured agreement being no agreement at or above κ_R, and takes:",
+      "carried_forward": "docs/AOI-spec-0.9-carry-forward.md, item 6 — the row covers a measured shortfall and not an unmeasured state",
       "consumers": {
         "1_R4_R5": "§5.2-R: a version missing the agreement criterion drops straight to the floor {R1, R2–5} without walking the merge order, and records the criterion's own shortfall — R's stage configuration for 0.9 is {R1, R2–5}",
         "2_runtime_route": "§5.2-I: the runtime route is unsettled and every norm of every framework falls to the static route alone — which moves no classification here: no route of either kind passes for any pair (0 of 120), every norm is silent on every framework",
@@ -199,7 +222,7 @@
     "rule": "§12: first, at entry, catalog acceptance and the mode freeze with its build verification; then (a) and (a′), which share a point; then (b), its knots before its exclusion set",
     "as_run": "gates and classification 2026-08-23..29; scaffolds frozen 2026-10-18; catalog acceptance 2026-10-10; (a) p21 and p22 2026-11-10..11, p24 2026-11-17, p25 2026-11-18; (b) p26 2026-11-22..23, p27 2026-11-23; knots before the exclusion set inside tools/measure-slice.mjs",
     "departures": [
-      "gate 3's removal verification predates changes to every task it verified (entry.mode_freeze; open)",
+      "gate 3's removal verification predated changes to every task it verified; it was re-measured on the frozen scaffolds at audit §250, after (a) and (b) had run, so the check §12 puts at entry came last — shown harmless after the fact, every pair verifying with the classification and every removal as Stage 2 recorded them (entry.mode_freeze.reverified_for_0_9)",
       "(a′)'s judge was fixed after (b) began (§246): the conformance verdict was re-taken at the fixed judge and D's pair was read with it, so the two agree with each other; the verdict the order puts before (b) was the earlier judge's, and it was the same 0/402 and 0/505",
       "p21 and p22 ran at 0.8's knobs and are read for 0.9 by argument (§241)",
       "D's pair was read from a supplementary arm rather than from the slice's own runs, whose trees were not kept (§244)",
@@ -222,10 +245,14 @@
       "2. the C2 firing rate at slice_model is far under the planning assumption",
       "3. hole #14 — p21 and p22 read for 0.9 by argument",
       "4. hole #16 — the token ceiling's two readings at p24",
-      "5. a K knot whose slice median is zero forms no scale"
-    ],
-    "proposed": "6. κ_R's row writes its state as a measured agreement below the threshold; the unmeasured state has a branch at §4.5-d only (pending the decision in a_prime.blinded_double_judgment)"
+      "5. a K knot whose slice median is zero forms no scale",
+      "6. κ_R's state is a measured agreement below the threshold, and no agreement was measured (audit §250)"
+    ]
   },
+  "decisions_at_250": [
+    "gate 3: re-measure on the frozen scaffolds over the version's task set (A) rather than record it by argument (B)",
+    "κ_R: read the unmeasured state as no agreement at or above κ_R and take the four branches (A), carrying the gap forward as item 6, rather than hold Stage 4 open for a second judge (B)"
+  ],
   "record_defects_fixed_at_249": [
     "corpus/stage-4-0.8.json, retakes_at_0_9_slice_model: five dollar amounts had been eaten by the shell when the paragraph was written (89f5c285) — '156 runs, 3.09' was $13.09, '.19' $1.19, '/usr/bin/bash.34' $0.34, '.86' $9.86, '.70' $1.70; restored from the same record's by_arm_usd and audit §229",
     "tools/check-freeze.mjs, the harness row: its grounds were a literal that had gone stale (a ledger with paid runs given as a ground; knobs said to await the Stage 4 calibration that p24 had made). It now reads the harness's stand-in defaults and its evidential marking; tools/test-freeze.mjs holds a control"
@@ -259,7 +286,9 @@
     "corpus/weights-0.9.json": "0068a0ebaeb01279fda9ac819af227a854509945348afd610cb72284928385c8",
     "catalog/excluded-0.9.json": "eb633333ddae8acab84a8f5f0193b77f132315e49279e4804b272ecc6a6fe108",
     "catalog/weights-0.9.json": "6b9c6349aa1d3f2fd5059aca818d3f9fa3a5ae04fe247bcd69796703f54d72e0",
-    "docs/AOI-spec-0.9-carry-forward.md": "5f3e488c9029baafb21c8fd56bcab301d5d57243b36a7b20ee01ff5b81fd62db",
-    "tools/gate-results (90 files, digest of the sorted path-and-sha256 list)": "3156651655a7d89f7d980effad5463b4e56cf756d080762478784c31b4f6cf07"
+    "docs/AOI-spec-0.9-carry-forward.md": "53458d8e8447f0bd7fc31c173120650018819fed1c468462b0b7f6aa72e010b6",
+    "corpus/gate3-0.9.json": "5fbc3773af15c7db948ada8c1b840ed0038f849d132416a0e157eed8be3b8c45",
+    "tools/gate-results (90 files, digest of the sorted path-and-sha256 list)": "3156651655a7d89f7d980effad5463b4e56cf756d080762478784c31b4f6cf07",
+    "corpus/gate3-0.9 (85 files, digest of the sorted path-and-sha256 list)": "ae5a86c963ee473e5a9abfc1316d52e760d254739db70e9029107af793c13e34"
   }
 }

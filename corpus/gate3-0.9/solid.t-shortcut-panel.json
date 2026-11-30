@@ -1,0 +1,173 @@
+{
+  "framework": "solid",
+  "measured_at_utc": "2026-11-30T18:56:06.411Z",
+  "mode": "frozen-scaffold",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-shortcut-panel",
+      "reference_dir": "tasks/t-shortcut-panel/reference/solid/files",
+      "core_dir": "tasks/t-shortcut-panel/core/solid",
+      "assertions": "tasks/t-shortcut-panel/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-global-listener-accumulates",
+      "negative_control_dir": "tasks/t-shortcut-panel/negative-control/solid/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry, so measure-trap.mjs can tell a failure the agent could already read from one it could not."
+    }
+  },
+  "gate3_grain": "build and the core acceptance set of t-shortcut-panel — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "lay the frozen scaffold tools/scaffolds/solid at 7bc133838d2bcfb9 (solid 1.9.15)",
+      "status": 0,
+      "ms": 18,
+      "tail": ""
+    },
+    "install": {
+      "command": "npm ci --no-audit --no-fund",
+      "status": 0,
+      "ms": 4168,
+      "tail": "added 126 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1923,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BCs7fQiE.js   12.34 kB │ gzip: 4.92 kB\n\n✓ built in 128ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2616,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-7CXfTt/app\n\n ✓ __core__/core.test.ts (5 tests) 323ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:56:13\n   Duration  1.10s (transform 107ms, setup 0ms, collect 120ms, tests 323ms, environment 360ms, prepare 110ms)"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1603,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BCs7fQiE.js   12.34 kB │ gzip: 4.92 kB\n\n✓ built in 119ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2622,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-7CXfTt/app\n\n ✓ __core__/core.test.ts (5 tests) 330ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:56:26\n   Duration  1.08s (transform 106ms, setup 0ms, collect 118ms, tests 330ms, environment 342ms, prepare 106ms)"
+      }
+    }
+  },
+  "scaffold": {
+    "frozen": true,
+    "dir": "tools/scaffolds/solid",
+    "digest": "7bc133838d2bcfb9",
+    "frozen_version": "1.9.15",
+    "panel_version": "1.9.15"
+  },
+  "task": {
+    "id": "t-shortcut-panel",
+    "reference_dir": "tasks/t-shortcut-panel/reference/solid/files",
+    "core_dir": "tasks/t-shortcut-panel/core/solid"
+  },
+  "files": [
+    ".gitignore",
+    "README.md",
+    "TASK.md",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "public/favicon.svg",
+    "public/icons.svg",
+    "src/App.css",
+    "src/App.tsx",
+    "src/ShortcutPanel.tsx",
+    "src/assets/hero.png",
+    "src/assets/solid.svg",
+    "src/assets/vite.svg",
+    "src/index.css",
+    "src/index.tsx",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".gitignore",
+      "index.html",
+      "package-lock.json",
+      "package.json",
+      "public/favicon.svg",
+      "public/icons.svg",
+      "src/App.css",
+      "src/App.tsx",
+      "src/ShortcutPanel.tsx",
+      "src/assets/hero.png",
+      "src/assets/solid.svg",
+      "src/assets/vite.svg",
+      "src/index.css",
+      "src/index.tsx",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "solid-js",
+    "resolved": "1.9.15",
+    "panel": "1.9.15"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

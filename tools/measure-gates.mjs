@@ -33,30 +33,51 @@
 // this tool classifies.
 //
 //   node tools/measure-gates.mjs <spec.json> [--out <file.json>] [--keep]
+//                                [--frozen [--scaffolds <dir>]]
 //
 // The spec names the framework, the scaffold command, the install command and
 // the build command. Nothing about a framework is assumed by this file.
+//
+// --frozen LAYS THE FROZEN SCAFFOLD INSTEAD OF RUNNING THE SPEC'S COMMAND
+// (audit §250). The spec's scaffold command is the getting-started path as it
+// was on the day — `npm create vite@latest`, `sv@latest`, a caret core install
+// — and it resolves whatever is newest when it runs. That was right on
+// 2026-08-23, when this tool's run WAS the resolution the panel froze; it is
+// wrong for any later run, which audit §223 found the harness making and
+// stopped. Under --frozen the tree is tools/scaffolds/<fw> exactly as the
+// harness lays it: every file checked against scaffold.json, the digest
+// recomputed, the frozen version held against the panel's, `_gitignore` read
+// as `.gitignore`, and one `npm ci` from the frozen lockfile, which already
+// holds the core set's packages. Everything after the scaffold — the reference
+// laid in, the file walk, the per-file pass, the joint pass — is unchanged, so
+// a frozen run is §3.6's gate 3 over the tree a run of this version meets.
 
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, statSync, renameSync, writeFileSync, rmSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
-import { join, relative, sep, dirname } from 'node:path';
+import { join, relative, sep, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { scaffoldDigest } from './lib/scaffold.mjs';
 
 const args = process.argv.slice(2);
-const specPath = args.find((a) => !a.startsWith('--'));
+const valueFlags = new Set(['--out', '--scaffolds']);
+const specPath = args.find((a, i) => !a.startsWith('--') && !valueFlags.has(args[i - 1]));
 const outIdx = args.indexOf('--out');
 const outPath = outIdx === -1 ? null : args[outIdx + 1];
 const keep = args.includes('--keep');
+const frozen = args.includes('--frozen');
 if (!specPath) {
-  console.error('usage: node tools/measure-gates.mjs <spec.json> [--out <file.json>] [--keep]');
+  console.error('usage: node tools/measure-gates.mjs <spec.json> [--out <file.json>] [--keep] [--frozen [--scaffolds <dir>]]');
   process.exit(2);
 }
 const spec = JSON.parse(readFileSync(specPath, 'utf8'));
 // A spec gives its task paths relative to the repository root, so the tool can
 // be run from anywhere.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const scaffoldsIdx = args.indexOf('--scaffolds');
+const SCAFFOLDS = scaffoldsIdx === -1 ? join(ROOT, 'tools', 'scaffolds') : resolve(args[scaffoldsIdx + 1]);
 
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.svelte-kit', '.angular', '.next', '.output', '.vite']);
 // Candidate prose files. §3.6 classifies by content, not by extension; this
@@ -114,6 +135,7 @@ const proj = join(work, spec.project_dir || 'app');
 const result = {
   framework: spec.framework,
   measured_at_utc: new Date().toISOString(),
+  mode: frozen ? 'frozen-scaffold' : 'spec-scaffold',
   spec,
   gate3_grain: spec.task
     ? 'build and the core acceptance set of ' + spec.task.id + ' — gate 3 in the form §3.6 states'
@@ -122,8 +144,48 @@ const result = {
 };
 
 // g1: the documented default development configuration - the scaffold the
-// framework's own getting-started path produces.
-result.steps.scaffold = sh(spec.scaffold, work);
+// framework's own getting-started path produces. Under --frozen it is that
+// path as the panel froze it, checked the way the harness checks it.
+let pinnedVersion = null;
+if (frozen) {
+  const started = Date.now();
+  const dir = join(SCAFFOLDS, spec.framework);
+  const problems = [];
+  let rec = null;
+  if (!existsSync(join(dir, 'scaffold.json'))) problems.push(`no frozen scaffold at ${dir} — tools/build-scaffolds.mjs makes it`);
+  else rec = JSON.parse(readFileSync(join(dir, 'scaffold.json'), 'utf8'));
+  try {
+    const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+    pinnedVersion = (panel.proposed ?? []).find((p) => p.framework === spec.framework)?.version ?? null;
+  } catch { /* named below */ }
+  if (!pinnedVersion) problems.push(`the panel pins no version for ${spec.framework}`);
+  if (rec) {
+    const sha = (b) => createHash('sha256').update(b).digest('hex');
+    const moved = rec.files.filter((f) => {
+      const p = join(dir, 'files', ...f.path.split('/'));
+      return !existsSync(p) || sha(readFileSync(p)) !== f.sha256;
+    }).map((f) => f.path);
+    if (moved.length) problems.push(`the frozen ${spec.framework} scaffold does not match its record at ${moved.slice(0, 3).join(', ')}`);
+    const digest = scaffoldDigest(rec.files);
+    if (digest !== rec.digest) problems.push(`the frozen ${spec.framework} scaffold's digest is ${digest} and its record says ${rec.digest}`);
+    if (pinnedVersion && rec.frozen_version !== pinnedVersion) problems.push(`the frozen ${spec.framework} scaffold carries ${rec.frozen_version} and the panel freezes ${pinnedVersion}`);
+    result.scaffold = { frozen: true, dir: relative(ROOT, dir).split(sep).join('/'), digest: rec.digest, frozen_version: rec.frozen_version, panel_version: pinnedVersion };
+  }
+  if (problems.length) {
+    result.steps.scaffold = { command: `lay the frozen scaffold from ${dir}`, status: 'refused', ms: Date.now() - started, tail: problems.join('; ') };
+    result.verdict = { g1: 'failed', g2: 'unverified', g3: 'unverified', g4: 'unverified' };
+    result.note = 'the frozen scaffold could not be laid: ' + problems.join('; ');
+    emit();
+  }
+  for (const f of rec.files) {
+    const to = join(proj, ...f.path.split('/').map((p) => (p === '_gitignore' ? '.gitignore' : p)));
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(join(dir, 'files', ...f.path.split('/')), to);
+  }
+  result.steps.scaffold = { command: `lay the frozen scaffold ${result.scaffold.dir} at ${rec.digest} (${spec.framework} ${rec.frozen_version})`, status: 0, ms: Date.now() - started, tail: '' };
+} else {
+  result.steps.scaffold = sh(spec.scaffold, work);
+}
 if (result.steps.scaffold.status !== 0 || !existsSync(proj)) {
   result.verdict = { g1: 'failed', g2: 'unverified', g3: 'unverified', g4: 'unverified' };
   result.note = 'the scaffold command did not produce the project directory';
@@ -146,8 +208,12 @@ if (spec.task) {
 }
 
 result.files = walk(proj, proj).sort();
-result.steps.install = sh(spec.install, proj);
-if (result.steps.install.status === 0 && spec.core_install) {
+// Under --frozen the lockfile already holds the core set's packages (the spec's
+// core_install, resolved at the same instant when the scaffold was frozen), so
+// one npm ci installs everything — the harness's own install, and no caret range
+// is resolved on the day.
+result.steps.install = sh(frozen ? 'npm ci --no-audit --no-fund' : spec.install, proj);
+if (!frozen && result.steps.install.status === 0 && spec.core_install) {
   result.steps.core_install = sh(spec.core_install, proj);
 }
 
@@ -265,7 +331,7 @@ try {
     if (existsSync(installed)) version = JSON.parse(readFileSync(installed, 'utf8')).version || version;
   }
 } catch { /* recorded as null below */ }
-result.version = { package: spec.version_from, resolved: version };
+result.version = { package: spec.version_from, resolved: version, ...(frozen ? { panel: pinnedVersion } : {}) };
 
 result.verdict = {
   g1: 'verified',
@@ -273,7 +339,9 @@ result.verdict = {
   // Without a task the core run of §3.6 was never exercised, so the most this
   // could say is that the build survives — which is not the gate.
   g3: !spec.task ? 'unverified' : jointOk ? 'verified' : 'failed',
-  g4: version ? 'verified' : 'unverified',
+  // Under --frozen the version is not only resolved but held to the panel's:
+  // §12 pins the mode to the version the catalog was classified against.
+  g4: version && (!frozen || version === pinnedVersion) ? 'verified' : 'unverified',
 };
 if (!jointOk) {
   result.note = '§3.6: the joint removal broke the build, so the mode cannot be frozen and the framework is listed outside the ranking as not measurable';

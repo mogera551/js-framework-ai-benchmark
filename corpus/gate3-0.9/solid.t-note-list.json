@@ -1,0 +1,163 @@
+{
+  "framework": "solid",
+  "measured_at_utc": "2026-11-30T18:39:30.932Z",
+  "mode": "frozen-scaffold",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-note-list",
+      "reference_dir": "tasks/t-note-list/reference/solid/files",
+      "core_dir": "tasks/t-note-list/core/solid",
+      "assertions": "tasks/t-note-list/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "gate3_grain": "build and the core acceptance set of t-note-list — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "lay the frozen scaffold tools/scaffolds/solid at 7bc133838d2bcfb9 (solid 1.9.15)",
+      "status": 0,
+      "ms": 19,
+      "tail": ""
+    },
+    "install": {
+      "command": "npm ci --no-audit --no-fund",
+      "status": 0,
+      "ms": 4327,
+      "tail": "added 126 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1974,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BAIzr-T2.js   12.98 kB │ gzip: 5.28 kB\n\n✓ built in 145ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2559,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-fENsns/app\n\n ✓ __core__/core.test.ts (4 tests) 124ms\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  03:39:38\n   Duration  957ms (transform 127ms, setup 0ms, collect 142ms, tests 124ms, environment 379ms, prepare 125ms)"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1805,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 9 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BAIzr-T2.js   12.98 kB │ gzip: 5.28 kB\n\n✓ built in 144ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2768,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-fENsns/app\n\n ✓ __core__/core.test.ts (4 tests) 112ms\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  03:39:52\n   Duration  1.04s (transform 142ms, setup 0ms, collect 166ms, tests 112ms, environment 413ms, prepare 133ms)"
+      }
+    }
+  },
+  "scaffold": {
+    "frozen": true,
+    "dir": "tools/scaffolds/solid",
+    "digest": "7bc133838d2bcfb9",
+    "frozen_version": "1.9.15",
+    "panel_version": "1.9.15"
+  },
+  "task": {
+    "id": "t-note-list",
+    "reference_dir": "tasks/t-note-list/reference/solid/files",
+    "core_dir": "tasks/t-note-list/core/solid"
+  },
+  "files": [
+    ".gitignore",
+    "README.md",
+    "TASK.md",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "public/favicon.svg",
+    "public/icons.svg",
+    "src/App.css",
+    "src/App.tsx",
+    "src/NoteList.tsx",
+    "src/assets/hero.png",
+    "src/assets/solid.svg",
+    "src/assets/vite.svg",
+    "src/index.css",
+    "src/index.tsx",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".gitignore",
+      "index.html",
+      "package-lock.json",
+      "package.json",
+      "public/favicon.svg",
+      "public/icons.svg",
+      "src/App.css",
+      "src/App.tsx",
+      "src/NoteList.tsx",
+      "src/assets/hero.png",
+      "src/assets/solid.svg",
+      "src/assets/vite.svg",
+      "src/index.css",
+      "src/index.tsx",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "solid-js",
+    "resolved": "1.9.15",
+    "panel": "1.9.15"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

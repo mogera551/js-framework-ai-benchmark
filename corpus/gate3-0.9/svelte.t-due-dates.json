@@ -1,0 +1,167 @@
+{
+  "framework": "svelte",
+  "measured_at_utc": "2026-11-30T18:28:19.264Z",
+  "mode": "frozen-scaffold",
+  "spec": {
+    "framework": "svelte",
+    "project_dir": "app",
+    "version_from": "svelte",
+    "getting_started": "the sv CLI, the path svelte.dev documents",
+    "scaffold": "npx --yes sv@latest create app --template minimal --types ts --no-add-ons --no-install",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-due-dates",
+      "reference_dir": "tasks/t-due-dates/reference/svelte/files",
+      "core_dir": "tasks/t-due-dates/core/svelte",
+      "assertions": "tasks/t-due-dates/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "gate3_grain": "build and the core acceptance set of t-due-dates — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "lay the frozen scaffold tools/scaffolds/svelte at 17bdc4cf34a729bd (svelte 5.56.10)",
+      "status": 0,
+      "ms": 17,
+      "tail": ""
+    },
+    "install": {
+      "command": "npm ci --no-audit --no-fund",
+      "status": 0,
+      "ms": 5836,
+      "tail": "> app@0.0.1 prepare\n> svelte-kit sync || echo ''\n\n\nadded 107 packages in 6s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 4607,
+        "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.BBkXmEIR.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.BofeQKb4.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.BQJ7Vn7u.js       1.49 kB │ gzip:  0.82 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.C2OdEOz5.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.DCsh4QXn.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/G0FkA5O0.js       26.64 kB │ gzip: 10.29 kB\n.svelte-kit/output/client/_app/immutable/chunks/CJhw1H-x.js       41.95 kB │ gzip: 16.11 kB\n\n✓ built in 99ms\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        2.12 kB │ gzip:  0.99 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n✓ built in 2.37s\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 5664,
+        "tail": "3:28:31 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-svelte-CpfqHM/app - using default configuration.\n\n RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-svelte-CpfqHM/app\n\n ✓ __core__/core.test.ts (5 tests) 1646ms\n   ✓ t-due-dates — the core acceptance set > the plan is in date order, with the undated at the end  436ms\n   ✓ t-due-dates — the core acceptance set > a date already past is marked, and one still to come is not  341ms\n   ✓ t-due-dates — the core acceptance set > taking something off the plan leaves the rest  420ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:28:31\n   Duration  3.09s (transform 328ms, setup 0ms, collect 653ms, tests 1.65s, environment 437ms, prepare 140ms)"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 3195,
+        "tail": "rendering chunks...\ncomputing gzip size...\n.svelte-kit/output/client/_app/version.json                        0.02 kB │ gzip:  0.04 kB\n.svelte-kit/output/client/.vite/manifest.json                      2.28 kB │ gzip:  0.48 kB\n.svelte-kit/output/client/_app/immutable/chunks/xihTtKlq.js        0.06 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/entry/start.DrC-oMVH.js   0.07 kB │ gzip:  0.08 kB\n.svelte-kit/output/client/_app/immutable/nodes/1.TzM4r3eo.js       0.59 kB │ gzip:  0.33 kB\n.svelte-kit/output/client/_app/immutable/chunks/Bjy-W4x2.js        1.36 kB │ gzip:  0.65 kB\n.svelte-kit/output/client/_app/immutable/nodes/2.BQJ7Vn7u.js       1.49 kB │ gzip:  0.82 kB\n.svelte-kit/output/client/_app/immutable/nodes/0.C2OdEOz5.js       2.41 kB │ gzip:  0.99 kB\n.svelte-kit/output/client/_app/immutable/entry/app.Cn-IdEJl.js     3.93 kB │ gzip:  1.82 kB\n.svelte-kit/output/client/_app/immutable/chunks/aP-EbAc1.js       26.64 kB │ gzip: 10.30 kB\n.svelte-kit/output/client/_app/immutable/chunks/CJhw1H-x.js       41.95 kB │ gzip: 16.11 kB\n\n✓ built in 90ms\ncomputing gzip size...\n.svelte-kit/output/server/.vite/manifest.json                  2.67 kB │ gzip:  0.48 kB\n.svelte-kit/output/server/env.js                               0.22 kB │ gzip:  0.14 kB\n.svelte-kit/output/server/chunks/env.js                        0.28 kB │ gzip:  0.17 kB\n.svelte-kit/output/server/internal.js                          0.40 kB │ gzip:  0.19 kB\n.svelte-kit/output/server/chunks/internal2.js                  0.74 kB │ gzip:  0.34 kB\n.svelte-kit/output/server/entries/pages/_page.svelte.js        2.12 kB │ gzip:  0.99 kB\n.svelte-kit/output/server/entries/pages/_layout.svelte.js      2.58 kB │ gzip:  1.05 kB\n.svelte-kit/output/server/entries/fallbacks/error.svelte.js    4.17 kB │ gzip:  1.66 kB\n.svelte-kit/output/server/chunks/exports.js                    9.01 kB │ gzip:  2.96 kB\n.svelte-kit/output/server/chunks/shared.js                    10.57 kB │ gzip:  3.38 kB\n.svelte-kit/output/server/chunks/internal.js                  25.73 kB │ gzip:  7.88 kB\n.svelte-kit/output/server/chunks/utils.js                     31.77 kB │ gzip:  9.35 kB\n.svelte-kit/output/server/remote-entry.js                     54.49 kB │ gzip: 12.02 kB\n.svelte-kit/output/server/index.js                           126.05 kB │ gzip: 31.92 kB\n.svelte-kit/output/server/chunks/server.js                   128.13 kB │ gzip: 33.29 kB\n\n✓ built in 1.91s\n\nRun npm run preview to preview your production build locally.\n\n> Using @sveltejs/adapter-auto\n  Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing\n  ✔ done"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 4547,
+        "tail": "3:29:24 [vite-plugin-svelte] no Svelte config found at C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-svelte-CpfqHM/app - using default configuration.\n\n RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-svelte-CpfqHM/app\n\n ✓ __core__/core.test.ts (5 tests) 1656ms\n   ✓ t-due-dates — the core acceptance set > the plan is in date order, with the undated at the end  455ms\n   ✓ t-due-dates — the core acceptance set > a date already past is marked, and one still to come is not  312ms\n   ✓ t-due-dates — the core acceptance set > taking something off the plan leaves the rest  436ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:29:24\n   Duration  2.88s (transform 283ms, setup 0ms, collect 550ms, tests 1.66s, environment 357ms, prepare 125ms)"
+      }
+    }
+  },
+  "scaffold": {
+    "frozen": true,
+    "dir": "tools/scaffolds/svelte",
+    "digest": "17bdc4cf34a729bd",
+    "frozen_version": "5.56.10",
+    "panel_version": "5.56.10"
+  },
+  "task": {
+    "id": "t-due-dates",
+    "reference_dir": "tasks/t-due-dates/reference/svelte/files",
+    "core_dir": "tasks/t-due-dates/core/svelte"
+  },
+  "files": [
+    ".gitignore",
+    ".npmrc",
+    ".vscode/extensions.json",
+    "README.md",
+    "TASK.md",
+    "package-lock.json",
+    "package.json",
+    "src/app.d.ts",
+    "src/app.html",
+    "src/lib/Plan.svelte",
+    "src/lib/assets/favicon.svg",
+    "src/lib/index.ts",
+    "src/lib/plan.ts",
+    "src/routes/+layout.svelte",
+    "src/routes/+page.svelte",
+    "static/robots.txt",
+    "tsconfig.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md",
+      "static/robots.txt"
+    ],
+    "code": [
+      ".gitignore",
+      ".npmrc",
+      ".vscode/extensions.json",
+      "package-lock.json",
+      "package.json",
+      "src/app.d.ts",
+      "src/app.html",
+      "src/lib/Plan.svelte",
+      "src/lib/assets/favicon.svg",
+      "src/lib/index.ts",
+      "src/lib/plan.ts",
+      "src/routes/+layout.svelte",
+      "src/routes/+page.svelte",
+      "tsconfig.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md",
+      "static/robots.txt"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "static/robots.txt",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "svelte",
+    "resolved": "5.56.10",
+    "panel": "5.56.10"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

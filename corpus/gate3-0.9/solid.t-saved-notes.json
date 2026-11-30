@@ -1,0 +1,167 @@
+{
+  "framework": "solid",
+  "measured_at_utc": "2026-11-30T18:53:35.322Z",
+  "mode": "frozen-scaffold",
+  "spec": {
+    "framework": "solid",
+    "project_dir": "app",
+    "version_from": "solid-js",
+    "getting_started": "the Vite Solid template, the path solidjs.com documents for a new project",
+    "scaffold": "npm create vite@latest app -- --template solid-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-saved-notes",
+      "reference_dir": "tasks/t-saved-notes/reference/solid/files",
+      "core_dir": "tasks/t-saved-notes/core/solid",
+      "assertions": "tasks/t-saved-notes/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "gate3_grain": "build and the core acceptance set of t-saved-notes — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "lay the frozen scaffold tools/scaffolds/solid at 7bc133838d2bcfb9 (solid 1.9.15)",
+      "status": 0,
+      "ms": 19,
+      "tail": ""
+    },
+    "install": {
+      "command": "npm ci --no-audit --no-fund",
+      "status": 0,
+      "ms": 4457,
+      "tail": "added 126 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1976,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 11 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-Bvp6iX_u.js   13.41 kB │ gzip: 5.43 kB\n\n✓ built in 141ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 3653,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-tqubSh/app\n\n ✓ __core__/core.test.ts (5 tests) 1371ms\n   ✓ t-saved-notes — the core acceptance set > what is saved comes back when it is loaded  420ms\n   ✓ t-saved-notes — the core acceptance set > taking a note off leaves the others, and saving keeps that  621ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:53:43\n   Duration  2.17s (transform 123ms, setup 0ms, collect 139ms, tests 1.37s, environment 354ms, prepare 107ms)"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1727,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 11 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-Bvp6iX_u.js   13.41 kB │ gzip: 5.43 kB\n\n✓ built in 142ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 5115,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-tqubSh/app\n\n ✓ __core__/core.test.ts (5 tests) 1411ms\n   ✓ t-saved-notes — the core acceptance set > what is saved comes back when it is loaded  436ms\n   ✓ t-saved-notes — the core acceptance set > taking a note off leaves the others, and saving keeps that  632ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:53:59\n   Duration  3.40s (transform 297ms, setup 0ms, collect 380ms, tests 1.41s, environment 1.27s, prepare 117ms)"
+      }
+    }
+  },
+  "scaffold": {
+    "frozen": true,
+    "dir": "tools/scaffolds/solid",
+    "digest": "7bc133838d2bcfb9",
+    "frozen_version": "1.9.15",
+    "panel_version": "1.9.15"
+  },
+  "task": {
+    "id": "t-saved-notes",
+    "reference_dir": "tasks/t-saved-notes/reference/solid/files",
+    "core_dir": "tasks/t-saved-notes/core/solid"
+  },
+  "files": [
+    ".gitignore",
+    "README.md",
+    "TASK.md",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "public/favicon.svg",
+    "public/icons.svg",
+    "src/App.css",
+    "src/App.tsx",
+    "src/SavedNotes.tsx",
+    "src/assets/hero.png",
+    "src/assets/solid.svg",
+    "src/assets/vite.svg",
+    "src/index.css",
+    "src/index.tsx",
+    "src/lib/notes.ts",
+    "src/lib/store.ts",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".gitignore",
+      "index.html",
+      "package-lock.json",
+      "package.json",
+      "public/favicon.svg",
+      "public/icons.svg",
+      "src/App.css",
+      "src/App.tsx",
+      "src/SavedNotes.tsx",
+      "src/assets/hero.png",
+      "src/assets/solid.svg",
+      "src/assets/vite.svg",
+      "src/index.css",
+      "src/index.tsx",
+      "src/lib/notes.ts",
+      "src/lib/store.ts",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "solid-js",
+    "resolved": "1.9.15",
+    "panel": "1.9.15"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

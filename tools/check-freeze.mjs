@@ -151,13 +151,13 @@ function retriever() {
 // edited after the freeze, and is partial rather than held. The weights row
 // also asks that the weights were checked at the exclusion set that is frozen,
 // since the norm they cleared is a norm at one set (§7.5).
-const latestFrozen = (stem) => {
-  const p = join(ROOT, 'catalog');
+const latestFrozen = (stem, dir = 'catalog') => {
+  const p = join(ROOT, dir);
   if (!existsSync(p)) return null;
   const re = new RegExp(`^${stem}-(\\d+)\\.(\\d+)\\.json$`);
   const found = readdirSync(p).map((f) => [f, re.exec(f)]).filter(([, m]) => m)
     .sort((a, b) => (Number(a[1][1]) - Number(b[1][1])) || (Number(a[1][2]) - Number(b[1][2])));
-  return found.length ? `catalog/${found[found.length - 1][0]}` : null;
+  return found.length ? `${dir}/${found[found.length - 1][0]}` : null;
 };
 
 /** §7.1's excluded (view, cell) pairs, frozen as excluded@v. */
@@ -188,6 +188,28 @@ function frozenWeights() {
   }
   const top = f.checked_at?.reading?.highest;
   return ['held', `${rel} — weights@${f.digest}, view weights ${f.re_registration?.state ?? '?'} at the slice; §7.5's norm held at excluded@${exDigest}${top ? ` (highest ${top.cell} at ${top.ratio} of its share, e_cap ${f.checked_at.e_cap})` : ''}`];
+}
+
+/**
+ * §3.6's mode: the frozen panel and its gate rows, and — where a version has
+ * re-measured gate 3 on the frozen scaffolds over its own task trees
+ * (tools/measure-gate3.mjs, audit §250) — that re-measurement. The Stage 2
+ * gate rows were measured on the task trees of August 2026, and a version whose
+ * re-measurement did not verify every pair has a mode §3.6 says cannot be
+ * frozen, so the row reads it rather than trusting the gate rows alone.
+ */
+function modeRow() {
+  const p = readJson('catalog/panel.proposed.json');
+  const frozen = p?.frozen === true;
+  const versions = (p?.proposed ?? []).every((e) => e.version);
+  if (!frozen) return ['partial', 'the panel is not frozen'];
+  const base = 'catalog/panel.proposed.json, frozen, versions pinned, gate rows carry the classification';
+  const rel = latestFrozen('gate3', 'corpus');
+  if (!rel) return [versions ? 'held' : 'partial', base];
+  const g = readJson(rel);
+  const verified = g?.verdict?.state === 'verified' && g?.verified === g?.pairs;
+  return [versions && verified ? 'held' : 'partial',
+    `${base}; gate 3 re-measured for ${g?.version ?? '?'} on the frozen scaffolds (${rel}): ${g?.verified ?? '?'} of ${g?.pairs ?? '?'} pairs verified — ${g?.verdict?.state ?? 'no verdict'}`];
 }
 
 /** The C-mix document set of §3.5. */
@@ -418,7 +440,7 @@ const MEMBERS = [
   { name: 'the (view, cell) pairs excluded by §7.1’s non-degeneracy test', section: '§7.1', state: excludedPairs },
   { name: 'the retriever', section: '§7.2', state: retriever },
   { name: 'the C-mix document set', section: '§3.5', state: cMix },
-  { name: 'the execution mode, its scaffold classification, and the FW version it was made against', section: '§3.6', state: () => { const p = readJson('catalog/panel.proposed.json'); const frozen = p?.frozen === true; const versions = (p?.proposed ?? []).every((e) => e.version); return [frozen && versions ? 'held' : 'partial', frozen ? 'catalog/panel.proposed.json, frozen, versions pinned, gate rows carry the classification' : 'the panel is not frozen']; } },
+  { name: 'the execution mode, its scaffold classification, and the FW version it was made against', section: '§3.6', state: modeRow },
   { name: 'the submission protocol', section: '§2.2', state: () => ['absent', 'no submission harness here'] },
   { name: 'the run allocation of §10-1', section: '§10-1', state: () => ['absent', 'nothing here allocates runs'] },
   { name: 'transfer functions', section: '§6.4', state: () => ['absent', 'registered in §6.4; no frozen artifact here carries them'] },

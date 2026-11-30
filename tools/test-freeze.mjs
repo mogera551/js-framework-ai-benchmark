@@ -273,6 +273,27 @@ for (const c of CASES) {
   rmSync(d, { recursive: true, force: true });
 }
 
+// ---- the mode row reads the version's gate-3 re-measurement --------------------------
+//
+// Stage 2's gate rows were measured on the task trees of August 2026; a version
+// re-measures gate 3 on the frozen scaffolds over its own trees (audit §250).
+// A re-measurement that did not verify every pair is a mode §3.6 says cannot be
+// frozen, and the row must say so rather than stand on the gate rows.
+{
+  const d = fixture();
+  const p = join(d, 'corpus/gate3-0.9.json');
+  const before = run(d).rows.get('the execution mode, its scaffold classification, and the FW version it was made against');
+  const g = JSON.parse(readFileSync(p, 'utf8'));
+  g.verified = g.pairs - 1;
+  g.verdict = { state: 'not-verified', why: 'stand-in: one pair broke on the joint removal' };
+  writeFileSync(p, JSON.stringify(g));
+  const after = run(d).rows.get('the execution mode, its scaffold classification, and the FW version it was made against');
+  check(before?.mark === '+' && /re-measured for 0\.9/.test(before?.detail ?? '') && after?.mark === '~' && /not-verified/.test(after?.detail ?? ''),
+    'the mode row reads the gate-3 re-measurement: held at 85 of 85, partial when a pair did not verify',
+    `the mode row did not follow the re-measurement: ${before?.mark} -> ${after?.mark}: ${after?.detail ?? ''}`);
+  rmSync(d, { recursive: true, force: true });
+}
+
 // ---- the Stage 4(b) objects are sealed by their digests -----------------------------
 //
 // A frozen exclusion set edited after the freeze — one pair moved to another

@@ -1,0 +1,175 @@
+{
+  "framework": "react",
+  "measured_at_utc": "2026-11-30T19:09:40.916Z",
+  "mode": "frozen-scaffold",
+  "spec": {
+    "framework": "react",
+    "project_dir": "app",
+    "version_from": "react",
+    "getting_started": "React docs point at a framework or a build tool; the React-only documented path is the Vite React template",
+    "scaffold": "npm create vite@latest app -- --template react-ts",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-two-field-form",
+      "reference_dir": "tasks/t-two-field-form/reference/react/files",
+      "core_dir": "tasks/t-two-field-form/core/react",
+      "assertions": "tasks/t-two-field-form/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+    "trap": {
+      "targets_norm": "n-derived-value-from-stale-input",
+      "negative_control_dir": "tasks/t-two-field-form/negative-control/react/files",
+      "shipped_assertions": [
+        0,
+        1,
+        2
+      ],
+      "_note": "shipped_assertions are the indices into CORE that the shipped tests also carry."
+    }
+  },
+  "gate3_grain": "build and the core acceptance set of t-two-field-form — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "lay the frozen scaffold tools/scaffolds/react at 5963e6e37f416951 (react 19.2.8)",
+      "status": 0,
+      "ms": 20,
+      "tail": ""
+    },
+    "install": {
+      "command": "npm ci --no-audit --no-fund",
+      "status": 0,
+      "ms": 4072,
+      "tail": "added 79 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1478,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-BKBhM45b.js   190.97 kB │ gzip: 60.17 kB\n\n✓ built in 100ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2354,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-Fj1Uqb/app\n\n ✓ __core__/core.test.ts (5 tests) 179ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:09:47\n   Duration  1.03s (transform 39ms, setup 0ms, collect 89ms, tests 179ms, environment 435ms, prepare 113ms)"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1283,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-BKBhM45b.js   190.97 kB │ gzip: 60.17 kB\n\n✓ built in 82ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 2182,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-Fj1Uqb/app\n\n ✓ __core__/core.test.ts (5 tests) 158ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:09:58\n   Duration  908ms (transform 44ms, setup 0ms, collect 80ms, tests 158ms, environment 362ms, prepare 111ms)"
+      }
+    }
+  },
+  "scaffold": {
+    "frozen": true,
+    "dir": "tools/scaffolds/react",
+    "digest": "5963e6e37f416951",
+    "frozen_version": "19.2.8",
+    "panel_version": "19.2.8"
+  },
+  "task": {
+    "id": "t-two-field-form",
+    "reference_dir": "tasks/t-two-field-form/reference/react/files",
+    "core_dir": "tasks/t-two-field-form/core/react"
+  },
+  "files": [
+    ".gitignore",
+    ".oxlintrc.json",
+    "README.md",
+    "TASK.md",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "public/favicon.svg",
+    "public/icons.svg",
+    "src/App.css",
+    "src/App.tsx",
+    "src/TwoFieldForm.tsx",
+    "src/assets/hero.png",
+    "src/assets/react.svg",
+    "src/assets/vite.svg",
+    "src/index.css",
+    "src/main.tsx",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".gitignore",
+      ".oxlintrc.json",
+      "index.html",
+      "package-lock.json",
+      "package.json",
+      "public/favicon.svg",
+      "public/icons.svg",
+      "src/App.css",
+      "src/App.tsx",
+      "src/TwoFieldForm.tsx",
+      "src/assets/hero.png",
+      "src/assets/react.svg",
+      "src/assets/vite.svg",
+      "src/index.css",
+      "src/main.tsx",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "react",
+    "resolved": "19.2.8",
+    "panel": "19.2.8"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

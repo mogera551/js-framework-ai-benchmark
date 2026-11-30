@@ -202,3 +202,67 @@ What a version taking it up decides — a map, not a proposed text:
   for every framework is the scale's own best and discriminates nothing, which
   is the same evidence as item 2's firing rate, read from the context side.
   The two should be taken up together.
+
+---
+
+## 6. κ_R's state is a measured agreement below the threshold, and no agreement was measured
+
+**Found 2026-12-01, when 0.9's Stage 4 was checked item by item (audit §249);
+read for 0.9 by the user's decision the same day (audit §250).**
+
+The κ_R row writes its (iii) as "The state is a measured agreement below this
+threshold", and names five procedures that consume it, each owning its branch
+for that state: (1) §5.2-R's R4/R5 judgments, (2) §5.2-I's runtime-diagnosis
+route, (3) §4.5-d's out-of-class pairs, (4) §6.2's borrowed / invented
+classifier, (5) §5.2-T's version-mixing classifier.
+
+At 0.9 no agreement was measured for any of them. The procedure needs two
+independent judges blinded to each other, and one author cannot supply them —
+the ground 0.7's Stage 4 record gave, and 0.8's kept. §6.2's classifier and
+§5.2-T's are not carried at all. Those records said the tests could not run and
+stopped there; which branch each consumer then takes was first written at
+audit §249.
+
+The text covers the unmeasured case for one consumer only. §4.5-d: "Below κ_R
+the version has no validated out-of-class class", and every pool task with a
+pair set registers that branch as the one that applies, so D is demoted for
+every framework. For the other four the text has the branch for a measured
+shortfall and nothing for no measurement.
+
+How 0.9 read it (audit §250): an agreement that was not measured is not an
+agreement at or above κ_R, the reading §4.5-d registers for (3). Each consumer
+takes its below-threshold branch:
+
+| Consumer | Branch | What it does at 0.9 |
+|---|---|---|
+| (1) R4/R5 | §5.2-R: a version missing the agreement criterion drops straight to the floor without walking the merge order, and records that criterion's own shortfall | **R's stage configuration is {R1, R2–5}** |
+| (2) runtime route | §5.2-I: unsettled, every norm falls to the static route alone | nothing moves: no route of either kind passes for any pair (0 of 120), every norm is silent on every framework |
+| (3) out-of-class | §4.5-d | D demoted for every framework (registered in the manifests) |
+| (4) F's classifier | §6.2: a class below κ_R is a diagnostic only and contributes 0 to the deduction | F's deduction is 0 |
+| (5) T's classifier | §5.2-T: unsettled, T scored from the migration success rate alone, annotated in §7.5's judged-instrument agreement row | **T is the migration success rate** |
+
+(1) and (5) change what is scored. (1) is the heavier: at slice_model the trap
+row ran unaided and green at the first submission (p21: u = v = 1, every stage
+clearing the observation-count criterion at the registered s_trap), so the
+counts would have supported every stage, and the floor gives up the R2–R5
+distinction on the ground of a criterion one author cannot measure.
+
+What a version taking it up decides — a map, not a proposed text:
+
+- **Whether the unmeasured state is the below-threshold state by definition**,
+  or a state of its own. One sentence in the κ_R row's (iii) would settle it
+  and reach all five consumers at once, where 0.9 reached four of them by
+  analogy with the fifth.
+- **Whether one author can field the agreement at all.** Each procedure needs a
+  second judgment independent of the first. If a version admits an instrument
+  as the second judge (a second classifier, a model judging blind), that is a
+  change to what "blinded double judgment" means, and the judge would carry a
+  conformance test of its own.
+- **Whether the agreement criterion should send R to the floor.** The floor
+  exists for stages too thin to rate; the agreement criterion is about whether
+  R4 and R5 are judged reliably, which bears on those two stages and not on R2
+  and R3. A version could scope the drop to the stages the criterion is about.
+- **Which records carry the branches.** §7.5's judged-instrument agreement row
+  is where the measured κ and the state go; with no κ measured, the row carries
+  the five states and the branch each took, and the version stamp carries D's
+  demotion (§7.2).

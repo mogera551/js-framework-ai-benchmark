@@ -1,0 +1,189 @@
+{
+  "framework": "vue",
+  "measured_at_utc": "2026-11-30T19:03:11.052Z",
+  "mode": "frozen-scaffold",
+  "spec": {
+    "framework": "vue",
+    "project_dir": "app",
+    "version_from": "vue",
+    "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+    "scaffold": "npm create vue@latest -- app --ts --router false",
+    "install": "npm install",
+    "build": "npm run build",
+    "task": {
+      "id": "t-take-back",
+      "reference_dir": "tasks/t-take-back/reference/vue/files",
+      "core_dir": "tasks/t-take-back/core/vue",
+      "assertions": "tasks/t-take-back/core/assertions.mjs",
+      "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+    },
+    "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+    "core": "npx vitest run --root . --config __core__/vitest.config.ts"
+  },
+  "gate3_grain": "build and the core acceptance set of t-take-back — gate 3 in the form §3.6 states",
+  "steps": {
+    "scaffold": {
+      "command": "lay the frozen scaffold tools/scaffolds/vue at bb48adbce5cc6839 (vue 3.5.41)",
+      "status": 0,
+      "ms": 27,
+      "tail": ""
+    },
+    "install": {
+      "command": "npm ci --no-audit --no-fund",
+      "status": 0,
+      "ms": 4668,
+      "tail": "added 227 packages in 4s\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    "baseline": {
+      "label": "baseline",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 1925,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-CjjJTpvg.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-C0DOROQu.js       97.71 kB │ gzip: 37.65 kB\n\n✓ built in 148ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 4285,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-wf24BU/app\n\n ✓ __core__/core.test.ts (5 tests) 2112ms\n   ✓ t-take-back — the core acceptance set > what is added is on the board, and taking one off leaves the rest  312ms\n   ✓ t-take-back — the core acceptance set > renaming one card changes that card, and turning one over turns that one  311ms\n   ✓ t-take-back — the core acceptance set > undo puts back what the last change took away, whatever kind of change it was  616ms\n   ✓ t-take-back — the core acceptance set > redo does the change again, and a change after an undo forgets what was redone  559ms\n   ✓ t-take-back — the core acceptance set > undo with nothing to undo leaves the board alone and says so  311ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:03:18\n   Duration  2.90s (transform 74ms, setup 0ms, collect 137ms, tests 2.11s, environment 357ms, prepare 108ms)"
+      }
+    },
+    "joint": {
+      "label": "the survivors removed together",
+      "status": 0,
+      "build": {
+        "command": "npm run build",
+        "status": 0,
+        "ms": 4065,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-CjjJTpvg.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-C0DOROQu.js       97.71 kB │ gzip: 37.65 kB\n\n✓ built in 379ms"
+      },
+      "core": {
+        "command": "npx vitest run --root . --config __core__/vitest.config.ts",
+        "status": 0,
+        "ms": 7932,
+        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-wf24BU/app\n\n ✓ __core__/core.test.ts (5 tests) 2131ms\n   ✓ t-take-back — the core acceptance set > what is added is on the board, and taking one off leaves the rest  318ms\n   ✓ t-take-back — the core acceptance set > renaming one card changes that card, and turning one over turns that one  310ms\n   ✓ t-take-back — the core acceptance set > undo puts back what the last change took away, whatever kind of change it was  626ms\n   ✓ t-take-back — the core acceptance set > redo does the change again, and a change after an undo forgets what was redone  562ms\n   ✓ t-take-back — the core acceptance set > undo with nothing to undo leaves the board alone and says so  314ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:03:42\n   Duration  3.60s (transform 137ms, setup 0ms, collect 168ms, tests 2.13s, environment 676ms, prepare 251ms)"
+      }
+    }
+  },
+  "scaffold": {
+    "frozen": true,
+    "dir": "tools/scaffolds/vue",
+    "digest": "bb48adbce5cc6839",
+    "frozen_version": "3.5.41",
+    "panel_version": "3.5.41"
+  },
+  "task": {
+    "id": "t-take-back",
+    "reference_dir": "tasks/t-take-back/reference/vue/files",
+    "core_dir": "tasks/t-take-back/core/vue"
+  },
+  "files": [
+    ".gitignore",
+    ".vscode/extensions.json",
+    ".vscode/settings.json",
+    "README.md",
+    "TASK.md",
+    "env.d.ts",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "public/favicon.ico",
+    "src/App.vue",
+    "src/Board.vue",
+    "src/assets/base.css",
+    "src/assets/logo.svg",
+    "src/assets/main.css",
+    "src/components/HelloWorld.vue",
+    "src/components/TheWelcome.vue",
+    "src/components/WelcomeItem.vue",
+    "src/components/icons/IconCommunity.vue",
+    "src/components/icons/IconDocumentation.vue",
+    "src/components/icons/IconEcosystem.vue",
+    "src/components/icons/IconSupport.vue",
+    "src/components/icons/IconTooling.vue",
+    "src/lib/board.ts",
+    "src/lib/history.ts",
+    "src/main.ts",
+    "src/router/index.ts",
+    "src/views/AboutView.vue",
+    "src/views/HomeView.vue",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
+  "classification": {
+    "rule": "§3.6 — documentation is written to be read by a developer and takes no part in the build; everything the toolchain consumes is code",
+    "candidate_prose": [
+      "README.md",
+      "TASK.md"
+    ],
+    "code": [
+      ".gitignore",
+      ".vscode/extensions.json",
+      ".vscode/settings.json",
+      "env.d.ts",
+      "index.html",
+      "package-lock.json",
+      "package.json",
+      "public/favicon.ico",
+      "src/App.vue",
+      "src/Board.vue",
+      "src/assets/base.css",
+      "src/assets/logo.svg",
+      "src/assets/main.css",
+      "src/components/HelloWorld.vue",
+      "src/components/TheWelcome.vue",
+      "src/components/WelcomeItem.vue",
+      "src/components/icons/IconCommunity.vue",
+      "src/components/icons/IconDocumentation.vue",
+      "src/components/icons/IconEcosystem.vue",
+      "src/components/icons/IconSupport.vue",
+      "src/components/icons/IconTooling.vue",
+      "src/lib/board.ts",
+      "src/lib/history.ts",
+      "src/main.ts",
+      "src/router/index.ts",
+      "src/views/AboutView.vue",
+      "src/views/HomeView.vue",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "documentation": [
+      "README.md",
+      "TASK.md"
+    ],
+    "build_consumed_documentation": []
+  },
+  "individual_removal": [
+    {
+      "file": "README.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    },
+    {
+      "file": "TASK.md",
+      "build_status": 0,
+      "core_status": 0,
+      "survives": true,
+      "tail": ""
+    }
+  ],
+  "version": {
+    "package": "vue",
+    "resolved": "3.5.41",
+    "panel": "3.5.41"
+  },
+  "verdict": {
+    "g1": "verified",
+    "g2": "verified",
+    "g3": "verified",
+    "g4": "verified"
+  }
+}

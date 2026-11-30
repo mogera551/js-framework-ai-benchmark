@@ -294,6 +294,49 @@ for (const c of CASES) {
   rmSync(d, { recursive: true, force: true });
 }
 
+// ---- tasks@v and registry@v are checked against the tree (audit §252) ------------------
+//
+// The ordinary fixture copies a few files of each task, so its task row is
+// partial by construction; these controls lay the whole task tree and the
+// specification §6.4 is read from.
+{
+  const full = () => {
+    const d = fixture();
+    cpSync(join(ROOT, 'tasks'), join(d, 'tasks'), { recursive: true });
+    mkdirSync(join(d, 'docs'), { recursive: true });
+    cpSync(join(ROOT, 'docs', 'AOI-spec-0.9.md'), join(d, 'docs', 'AOI-spec-0.9.md'));
+    return d;
+  };
+  const TASKS = 'task specifications';
+  const REG = 'the calibration registry';
+  const d = full();
+  const base = run(d).rows;
+  check(base.get(TASKS)?.mark === '+' && /tasks@[0-9a-f]{16}, 51 task director/.test(base.get(TASKS)?.detail ?? ''),
+    'over the whole task tree the task row holds tasks@v, every digest verified', `${base.get(TASKS)?.mark}: ${base.get(TASKS)?.detail}`);
+  check(base.get(REG)?.mark === '+' && /registry@[0-9a-f]{16}: §6\.4 of docs\/AOI-spec-0\.9\.md verified/.test(base.get(REG)?.detail ?? ''),
+    'the registry row holds registry@v, §6.4\'s text verified', `${base.get(REG)?.mark}: ${base.get(REG)?.detail}`);
+
+  const v = join(d, 'tasks', 't-note-list', 'variants', 'v1.md');
+  writeFileSync(v, readFileSync(v, 'utf8') + '\none line more\n');
+  const spec = join(d, 'docs', 'AOI-spec-0.9.md');
+  writeFileSync(spec, readFileSync(spec, 'utf8').replace('### 6.4 Calibration Registry', '### 6.4 Calibration Registry '));
+  const moved = run(d).rows;
+  check(moved.get(TASKS)?.mark === '~' && /1 task\(s\) moved \(t-note-list\)/.test(moved.get(TASKS)?.detail ?? ''),
+    'a task file changed after the freeze: the row goes partial and names the task', `${moved.get(TASKS)?.mark}: ${moved.get(TASKS)?.detail}`);
+  check(moved.get(REG)?.mark === '~' && /no longer hashes/.test(moved.get(REG)?.detail ?? ''),
+    'one character changed in §6.4 after the freeze: the registry row goes partial', `${moved.get(REG)?.mark}: ${moved.get(REG)?.detail}`);
+  rmSync(d, { recursive: true, force: true });
+
+  const g = full();
+  rmSync(join(g, 'catalog', 'tasks-0.9.json'));
+  rmSync(join(g, 'catalog', 'registry-0.9.json'));
+  const gone = run(g).rows;
+  check(gone.get(TASKS)?.mark === '+' && /no catalog\/tasks-<v>\.json freezes them/.test(gone.get(TASKS)?.detail ?? '') && gone.get(REG)?.mark === '-',
+    'without the two objects the task row says nothing freezes them and the registry row is absent — the rows read',
+    `${gone.get(TASKS)?.mark}: ${gone.get(TASKS)?.detail} | ${gone.get(REG)?.mark}`);
+  rmSync(g, { recursive: true, force: true });
+}
+
 // ---- the Stage 4(b) objects are sealed by their digests -----------------------------
 //
 // A frozen exclusion set edited after the freeze — one pair moved to another

@@ -881,6 +881,54 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
     `status ${empty.status}\n${empty.stderr}`);
 }
 
+// ---- the stamp's content-side fields name the frozen objects (audit §252) -----------
+//
+// tasks was '0.6', weights and registry 'none', and corpus named the sealed
+// corpus alone. A run now stamps the frozen objects it ran under, checked on the
+// way in: a run whose task moved since tasks@v stamps "unfrozen", as does a
+// frozen file edited after its freeze, and a catalogue without the objects
+// stamps "none". The run itself is not refused for any of these.
+{
+  const { frozenDigest, tasksIdentity } = await import(new URL('./lib/frozen-digest.mjs', import.meta.url).href);
+  const catalogJson = (name) => JSON.parse(readFileSync(join(HERE, '..', 'catalog', name), 'utf8'));
+  const tasksF = catalogJson('tasks-0.9.json');
+  const weightsF = catalogJson('weights-0.9.json');
+  const excludedF = catalogJson('excluded-0.9.json');
+  const registryF = catalogJson('registry-0.9.json');
+  const r = run('t-tally-board', 'react', 'stub-green');
+  const c = r.trace?.run?.components ?? {};
+  check(r.status === 0 && c.tasks === `tasks@${tasksF.digest}` && c.weights === `weights@${weightsF.digest} excluded@${excludedF.digest}` && c.registry === `registry@${registryF.digest}`,
+    'a run stamps tasks@v, weights@v with excluded@v, and registry@v — the frozen objects, not literals',
+    `components ${JSON.stringify(c)}`);
+  check(/^sealed@[0-9a-f]{16} adversarial@[0-9a-f]{16} c-mix@[0-9a-f]{16}$/.test(c.corpus ?? ''),
+    'the corpus field names all three sets §2.1 puts in it: the sealed corpus, the adversarial corpus, the C-mix set',
+    `corpus ${c.corpus}`);
+
+  const catalogWith = (files) => {
+    const d = mkdtempSync(join(work, 'catalog-'));
+    for (const [name, body] of Object.entries(files)) writeFileSync(join(d, name), JSON.stringify(body));
+    return d;
+  };
+  const moved = structuredClone(tasksF);
+  moved.tasks['t-tally-board'].digest = '0'.repeat(64);
+  moved.digest = frozenDigest(tasksIdentity(moved));
+  const tampered = { ...registryF, settled: { ...registryF.settled, n_sub: { value: 11 } } };
+  const d1 = catalogWith({ 'tasks-0.9.json': moved, 'weights-0.9.json': weightsF, 'excluded-0.9.json': excludedF, 'registry-0.9.json': tampered });
+  const r1 = run('t-tally-board', 'react', 'stub-green', [], { ...process.env, AOI_CATALOG_PATH: d1 });
+  const c1 = r1.trace?.run?.components ?? {};
+  check(r1.status === 0 && c1.tasks === `unfrozen — t-tally-board differs from tasks@${moved.digest}`,
+    'a run whose task directory is not the one tasks@v froze stamps "unfrozen", naming the task — and still runs',
+    `status ${r1.status}, tasks ${c1.tasks}`);
+  check(/^unfrozen — catalog\/registry-0\.9\.json does not hash to its digest$/.test(c1.registry ?? ''),
+    'a registry object edited after its freeze stamps "unfrozen"', `registry ${c1.registry}`);
+  const d2 = catalogWith({});
+  const r2 = run('t-tally-board', 'react', 'stub-green', [], { ...process.env, AOI_CATALOG_PATH: d2 });
+  const c2 = r2.trace?.run?.components ?? {};
+  check(r2.status === 0 && /^none — no catalog\/tasks-<v>\.json$/.test(c2.tasks ?? '') && /^none — /.test(c2.weights ?? '') && /^none — /.test(c2.registry ?? ''),
+    'with no frozen objects the three fields say "none" rather than a name',
+    `components ${JSON.stringify(c2)}`);
+}
+
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

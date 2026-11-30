@@ -53742,3 +53742,74 @@ pilot は、途中で止まっても偏らないように seed を外側に回�
 p28 $2.56、p29 $0.45、計 $3.01（承認の枠 $3〜5 の内）。台帳は **$267.60/$300**。
 
 ---
+
+## §252 version stamp の field を凍結物に向けた（A）—— tasks@0c78198734bbe449 と registry@67cd7e2bfa7ad011 を凍結し、harness は run ごとに凍結物を照合して刻む
+
+2026-12-01、§251 の後に、version stamp の field を何で識別するかを三つの選択肢で示した。ユーザーは **A**（§248 と同じく凍結物を作る）を選んだ。
+
+### 1. 何が足りなかったか
+
+§7.2 の version stamp は、各 run の `components` の field から読まれる（§2.1）。harness は次のものを固定の文字列で刻んでいた。
+
+- `tasks`：'0.6'
+- `weights`：'none — §6.4 registers them and no artifact here carries them'（§248 で weights@v と excluded@v が凍結済み）
+- `registry`：'none — the calibration registry is not carried here'
+- `corpus`：sealed corpus の版だけ。§2.1 は「corpus covers the sealed corpus, the adversarial corpus, and the C-mix document set」と書く。p25 の C-mix の run も、C-mix の集合を識別していなかった。
+
+### 2. 共有の digest（`tools/lib/frozen-digest.mjs`）
+
+- `fileSha`：ファイルを UTF-8 で読み、CRLF を LF として sha256 を取る（git がこの repo で改行を変換するため）。NUL バイトを含むファイルは binary として bytes のまま取る（git 自身の判定と同じ）。
+- `treeDigest`：directory の全ファイルについて「相対パス sha256」を一行ずつ並べて sorted にし、その sha256 を取る。
+- `tasksIdentity`：版、task ごとの digest、group のファイルの sha256。
+- `registryIdentity`：版、§6.4 の本文の digest、Stage 4 が決めた値、決めた読み。
+- `registrySection`：spec から §6.4 を、見出しから次の節の見出しの手前まで切り出す。
+
+### 3. 二つの凍結物（`tools/freeze-components.mjs`、新規が書く）
+
+**`catalog/tasks-0.9.json` ＝ tasks@0c78198734bbe449**
+
+- §2.1：「tasks covers every §4.5 deliverable — including the harness-held core acceptance set … — together with the norm-intrinsic trap level data and the trap selection it feeds」。
+- task ごとの directory の digest（51 task、8,723 ファイル）。§4.5 の成果物（参照実装、core と shipped の acceptance set、変種、pair 集合、答えの鍵、注入の記録、starting tree）は、どれも task の directory の中にある。
+- group のファイル：`catalog/trap-levels.json`・`catalog/trap-selection.json`・`corpus/gold-sets.json`（§4.5-f も §4.5 の成果物）。
+- 版が走らせる §4.1 の matrix の 16 task を `matrix_tasks` に並べた（非 trap の 12 と、選択が置く trap 4）。他の trap task も一緒に凍結する。選択は pool の関数で、`catalog/trap-selection.json` は自ら「not final」と書いているためである。
+
+**`catalog/registry-0.9.json` ＝ registry@67cd7e2bfa7ad011**
+
+- §2.1：「registry covers §6.4 in full」。§6.4 は spec の中にあるので、spec の §6.4 の本文（469,796 字）の digest を持つ。
+- Stage 4 が決めた値 8 つ：n_sub 10、N_stall 3、N_idle 10、run_limit（60 分・920,100・600）、`doc.open` の token の knot（0/20,000、provisional のまま re-derive せず）、touched-file の knot（1/4、slice で re-derived）、view の重み（weights@820e3c287b76b388、登録値のまま）、θ_sat 75（react の一票で通過）。
+- 決めた読み 3 つ：hole #16 は読み A（§239）。中央値 0 の knot は (iii) で読む（§243、carry-forward の項目 5）。κ_R を測っていない状態は「κ_R 以上ではない」と読む（§250、項目 6）。
+- Stage 5 で決まるもの 4 つを pending として名指した：B の knot、F の slope（κ_R の読みでは F の class は 0 を寄与するので、0.9 では slope が読むものは無い）、cross-FW の saturation の多数決、S₅₀ を読む AOI(τ) の水準。**B と F を持つ registry は新しい物になり、run の stamp はその run が走ったときの registry を名指す。**
+- 出所：Stage 4 の記録と、knob・run_limit・slice・saturation の読み出しの sha256。
+
+freeze-components は §248 の freeze-4b と同じ規律で動く。版の Stage 4 の記録が closed でなければ registry を書かず、凍結物は書き直さない（identity を計算し直し、同じなら触らず、違えば拒否する）。二度目の実行で触らないことを確かめた。
+
+### 4. harness が run ごとに刻むもの
+
+| field | 刻むもの |
+|---|---|
+| corpus | `sealed@<manifest の版> adversarial@<sha16> c-mix@<sha16>` |
+| tasks | `tasks@<digest>`。その run の task の directory を計算し直して、凍結した digest と一致し、group のファイルも一致するときだけ |
+| weights | `weights@<digest> excluded@<digest>`。weights が検査された集合と、凍結した除外集合が一致するときだけ |
+| registry | `registry@<digest>`。spec の §6.4 の本文が、凍結した digest と一致するときだけ |
+
+照合に通らなければ、そのことを刻む。凍結物が改ざんされていれば「unfrozen — … does not hash to its digest」、run の task が凍結の後に変わっていれば「unfrozen — <task> differs from tasks@…」、凍結物が無ければ「none — no catalog/<stem>-<v>.json」である。**run は止めない**。§228 の p19 のように、task を直した後に修理を確かめる run があり、止めるとそれができなくなる。採点する run の読み出しの道具の側で、その刻印を拒めばよい。`AOI_CATALOG_PATH` で凍結物の置き場所を差し替えられる（自己検査のため）。
+
+stub の run での刻印（今の木）：`tasks@0c78198734bbe449`、`weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd`、`registry@67cd7e2bfa7ad011`、`sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956`。
+
+### 5. check-freeze と自己検査
+
+- **「task specifications」の行**：task の数に加えて、`catalog/tasks-<v>.json` を照合する。task ごとの digest を木から計算し直し、変わった task・凍結されていない task・消えた task・group のファイルを名指す。今は「51 task director(ies) and 3 catalogue file(s), every digest verified」で held。
+- **「the calibration registry」の行**：absent から held になった。凍結物の identity と、spec の §6.4 の本文の digest を照合する。
+- check-freeze で absent に残るのは、submission protocol、§10-1 の run allocation、transfer functions の三つ（transfer functions は Stage 5 で決まる）。
+- `tools/test-freeze.mjs`：**43 件、0 失敗**（5 件足した）。全 task の木と spec を写した fixture で、tasks@v と registry@v が held になる。task のファイルを 1 つ変えるとその task を名指して partial。§6.4 の見出しに空白を 1 つ足すと registry が partial。二つの凍結物を消すと、tasks の行は「freezes them でない」と言い、registry の行は absent になる。
+- `tools/test-harness.mjs`：**135 件、0 失敗**（5 件足した）。stub の run が凍結物の三つの刻印と、三つの集合を名指す corpus を刻む。task の digest を変えた凍結物では「unfrozen — t-tally-board differs」と刻み、run は走りきる。改ざんした registry では「unfrozen」、凍結物の無い置き場所では三つとも「none」。
+
+### 6. 費用
+
+なし（API を使っていない）。台帳は **$267.60/$300** のまま。
+
+### 次
+
+Stage 5 の run の計画（§10-1 の割当、cell の内側で seed を回す順序、成果物を残す）と、割当の全体を stub で通すこと。それから採点の道具。
+
+---

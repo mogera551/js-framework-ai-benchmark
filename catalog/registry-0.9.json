@@ -1,0 +1,92 @@
+{
+  "_what": "The calibration registry of 0.9 (§6.4), frozen as one object for the stamp's registry field (§2.1, §7.2). §6.4 lives in the specification, so the object is the digest of §6.4's text there, with what Stage 4 settled the rows it left to that stage to and the readings the user decided where the text left a state open. registry@v is the digest of its identity (tools/lib/frozen-digest.mjs). What Stage 5 sets is named under pending: a registry carrying it is a new object, and a run's stamp names the one it ran under.",
+  "version": "0.9",
+  "spec": {
+    "path": "docs/AOI-spec-0.9.md",
+    "section": "§6.4",
+    "digest": "9a2dc1ade79947a6abfbbf064d9a97a691634b5a58806c50f7d8a71bff5bdb92",
+    "characters": 469796
+  },
+  "settled": {
+    "n_sub": {
+      "value": 10,
+      "state": "the registered value stands: the statistic is under its bound (§2.3)",
+      "stage": "4 (a)"
+    },
+    "N_stall": {
+      "value": 3,
+      "state": "the registered value stands: the statistic is under its bound (§2.3)",
+      "stage": "4 (a)"
+    },
+    "N_idle": {
+      "value": 10,
+      "state": "the criterion resolves at the provisional value (§2.3)",
+      "stage": "4 (a)"
+    },
+    "run_limit": {
+      "wall_clock_minutes": 60,
+      "tokens": 920100,
+      "tool_calls": 600,
+      "state": "all three stand: no converging run was cut, and the candidates sit above the registered ceilings (§6.4 (iv))",
+      "stage": "4 (a)"
+    },
+    "doc_open_token_knots": {
+      "x_floor": 0,
+      "x_cap": 20000,
+      "state": "provisional, not re-derived",
+      "stage": "4 (b)"
+    },
+    "touched_file_knots": {
+      "x_floor": 1,
+      "x_cap": 4,
+      "state": "re-derived at the slice",
+      "stage": "4 (b)"
+    },
+    "intra_axis_view_weights": {
+      "object": "catalog/weights-0.9.json",
+      "weights": "weights@820e3c287b76b388",
+      "state": "re-registered unchanged: §7.5's effective-weight norm holds at the settled exclusion set",
+      "stage": "4 (b)"
+    },
+    "theta_sat": {
+      "value": 75,
+      "state": "cleared at the registered allocation on the single-FW pilot (react's vote; §7.3 takes the majority on the scored panel)",
+      "stage": "4 (a)"
+    }
+  },
+  "readings": {
+    "hole_16_token_ceiling": "reading A: 'that call ceiling' in the run_limit row's calibration cell is the call-ceiling candidate the fixed wall-clock buys (audit §239)",
+    "k_ctx_zero_median": "a slice median of zero forms no scale and is read under the (iii) branch: the provisional knot stands and is recorded as not re-derived (audit §243; carry-forward item 5)",
+    "kappa_R_unmeasured": "an unmeasured agreement is not one at or above κ_R: R's stage configuration is the floor {R1, R2–5}, T is scored from the migration success rate alone, F's classes contribute 0, the runtime route is unsettled (audit §250; carry-forward item 6)"
+  },
+  "pending_stage_5": [
+    "B's absolute knots, or the record that the panel supplied no calibration (§6.3, §12 Stage 5)",
+    "F's slope (§6.2, §12 Stage 5) — under the κ_R reading F's classes contribute 0, so the slope reads nothing at 0.9",
+    "the cross-FW saturation majority (§7.3)",
+    "the cross-FW AOI(τ) levels S₅₀ is read against, an input to the next version (§12 Stage 5)"
+  ],
+  "sources": {
+    "stage_4_record": {
+      "path": "corpus/stage-4-0.9.json",
+      "sha256": "9867f8f15c1ba8b2b2540e22c91d11be37c907a6e53706a0968b0b007d8cf197"
+    },
+    "knob_calibration": {
+      "path": "corpus/knob-calibration-0.9-stage4.json",
+      "sha256": "d7e5fbefcbd0446611665d362611a3b1f93e3248ba06e86cab991d51422eeb42"
+    },
+    "run_limit": {
+      "path": "corpus/run-limit-0.9-stage4.json",
+      "sha256": "2e9bc8694579ca3853e37d491671d65633da155484fc5854284d18cb6b2cf22f"
+    },
+    "slice": {
+      "path": "corpus/slice-0.9.json",
+      "sha256": "41bd3dcf54f440d9e8dcf3df96a2794f9ccc6d5c4882477ba45718d5ddbe611e"
+    },
+    "saturation": {
+      "path": "corpus/saturation-0.9.json",
+      "sha256": "120b4210c92aa45476d68cddc58589c48097dfa099f24c6849b63c63e0b4e861"
+    }
+  },
+  "digest": "67cd7e2bfa7ad011",
+  "frozen_at_utc": "2026-11-30T22:01:27.180Z"
+}

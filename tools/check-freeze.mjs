@@ -27,7 +27,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { frozenDigest, excludedIdentity, weightsIdentity } from './lib/frozen-digest.mjs';
+import { frozenDigest, excludedIdentity, weightsIdentity, tasksIdentity, registryIdentity, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -191,6 +191,56 @@ function frozenWeights() {
 }
 
 /**
+ * The tasks, as the stamp's tasks field names them (audit §252):
+ * catalog/tasks-<v>.json holds each task directory's digest and the catalogue
+ * files §2.1 puts in the group, and this row recomputes them from the tree. A
+ * task whose directory moved since the object was frozen is named, and the row
+ * is partial — a run of it stamps "unfrozen" too (tools/harness.mjs).
+ */
+function tasksRow() {
+  const base = `${tasks.length} task(s) with a manifest`;
+  if (!tasks.length) return ['absent', base];
+  const rel = latestFrozen('tasks');
+  if (!rel) return ['held', `${base}; no catalog/tasks-<v>.json freezes them for the stamp (tools/freeze-components.mjs writes it)`];
+  const f = readJson(rel);
+  if (!f) return ['partial', `${base}; ${rel} does not parse`];
+  if (frozenDigest(tasksIdentity(f)) !== f.digest) return ['partial', `${base}; ${rel} does not hash to tasks@${f.digest} — edited since it was frozen`];
+  const frozenIds = Object.keys(f.tasks ?? {});
+  const added = tasks.map((t) => t.id).filter((id) => !frozenIds.includes(id));
+  const removed = frozenIds.filter((id) => !tasks.some((t) => t.id === id));
+  const moved = frozenIds.filter((id) => !removed.includes(id) && treeDigest(join(ROOT, 'tasks', id)).digest !== f.tasks[id].digest);
+  const files = Object.entries(f.files ?? {}).filter(([p, x]) => !has(p) || fileSha(join(ROOT, p)) !== x.sha256).map(([p]) => p);
+  const off = [
+    ...(moved.length ? [`${moved.length} task(s) moved (${moved.slice(0, 3).join(', ')}${moved.length > 3 ? ', …' : ''})`] : []),
+    ...(added.length ? [`${added.length} not frozen (${added.slice(0, 3).join(', ')})`] : []),
+    ...(removed.length ? [`${removed.length} frozen and gone (${removed.slice(0, 3).join(', ')})`] : []),
+    ...(files.length ? [`${files.join(', ')} moved`] : []),
+  ];
+  if (off.length) return ['partial', `${base}; against ${rel} (tasks@${f.digest}): ${off.join('; ')}`];
+  return ['held', `${base}; ${rel} — tasks@${f.digest}, ${frozenIds.length} task director(ies) and ${Object.keys(f.files ?? {}).length} catalogue file(s), every digest verified`];
+}
+
+/**
+ * §6.4, as the stamp's registry field names it (audit §252): the registry
+ * lives in the specification, so catalog/registry-<v>.json holds the digest of
+ * §6.4's text there with what Stage 4 settled and the readings decided. This
+ * row recomputes the text's digest: an edit to §6.4 after the freeze moves it.
+ */
+function registryRow() {
+  const rel = latestFrozen('registry');
+  if (!rel) return ['absent', 'the registry lives in the specification; no catalog/registry-<v>.json freezes it for the stamp (tools/freeze-components.mjs writes it)'];
+  const f = readJson(rel);
+  if (!f) return ['partial', `${rel} does not parse`];
+  if (frozenDigest(registryIdentity(f)) !== f.digest) return ['partial', `${rel} does not hash to registry@${f.digest} — edited since it was frozen`];
+  const specPath = join(ROOT, f.spec?.path ?? '');
+  if (!existsSync(specPath)) return ['partial', `${rel} — registry@${f.digest} names ${f.spec?.path}, which is not here`];
+  const section = registrySection(readFileSync(specPath, 'utf8'));
+  const digest = section ? createHash('sha256').update(section).digest('hex') : null;
+  if (digest !== f.spec?.digest) return ['partial', `${rel} — registry@${f.digest}: §6.4 of ${f.spec?.path} no longer hashes to the text it froze`];
+  return ['held', `${rel} — registry@${f.digest}: §6.4 of ${f.spec.path} verified, ${Object.keys(f.settled ?? {}).length} value(s) settled at Stage 4, ${Object.keys(f.readings ?? {}).length} reading(s); pending at Stage 5: ${(f.pending_stage_5 ?? []).length}`];
+}
+
+/**
  * §3.6's mode: the frozen panel and its gate rows, and — where a version has
  * re-measured gate 3 on the frozen scaffolds over its own task trees
  * (tools/measure-gate3.mjs, audit §250) — that re-measurement. The Stage 2
@@ -331,7 +381,7 @@ const MEMBERS = [
   { name: 'the sealed corpus', section: '§12 Stage 3', state: sealedCorpus },
   { name: 'the adversarial corpus', section: '§3.4', state: adversarialCorpus },
   { name: 'weights and intra-axis view weights', section: '§7.1', state: frozenWeights },
-  { name: 'task specifications', section: '§4.5', state: () => [tasks.length ? 'held' : 'absent', `${tasks.length} task(s) with a manifest`] },
+  { name: 'task specifications', section: '§4.5', state: tasksRow },
   { name: 'reference implementations', section: '§4.5-b', state: () => [every((t) => t.m.ships?.b?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.b?.state === 'shipped')} of ${tasks.length} ship one`] },
   { name: 'paraphrase variants', section: '§4.5-a', state: () => [every((t) => t.m.ships?.a?.state === 'shipped') ? 'held' : 'partial', `${countWhere((t) => t.m.ships?.a?.state === 'shipped')} of ${tasks.length} ship them`] },
   {
@@ -446,7 +496,7 @@ const MEMBERS = [
   { name: 'transfer functions', section: '§6.4', state: () => ['absent', 'registered in §6.4; no frozen artifact here carries them'] },
   { name: 'the tokenizer', section: '§6.4', state: tokenizerRow },
   { name: 'hint-ladder parameters', section: '§2.3', state: ladder },
-  { name: 'the calibration registry', section: '§6.4', state: () => ['absent', 'the registry lives in the specification; no separate frozen artifact here'] },
+  { name: 'the calibration registry', section: '§6.4', state: registryRow },
   { name: 'the common core norm catalog and the FW × norm status matrix', section: '§5.2-I', state: () => [has('catalog/admission.json') && has('catalog/classification.json') ? 'held' : 'absent', 'catalog/admission.json + catalog/classification.json'] },
   // This row asserted its own state as a literal string for as long as it has
   // existed, so it went on reporting an empty surplus after sixty pairs had one.

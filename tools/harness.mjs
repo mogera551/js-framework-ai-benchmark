@@ -58,6 +58,7 @@ import { take, promptFor } from './push-bundle.mjs';
 import { countTokens, VERSION as TOKENIZER } from './tokenizer.mjs';
 import { VERSION as JUDGE, parser } from './judge.mjs';
 import { scaffoldDigest } from './lib/scaffold.mjs';
+import { frozenDigest, tasksIdentity, registryIdentity, weightsIdentity, excludedIdentity, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -978,6 +979,61 @@ async function main() {
 
   // ---- the trace -------------------------------------------------------------------
   const events = [];
+  // ---- the stamp's content-side fields name what the run ran under (audit §252)
+  //
+  // §7.2's version stamp is read out of these fields (§2.1), and three of them
+  // were literals — tasks '0.6', weights and registry 'none' — while corpus
+  // named the sealed corpus alone where §2.1 has it cover the adversarial
+  // corpus and the C-mix document set too. Each now names its frozen object,
+  // checked on the way in: a frozen file that no longer hashes to its digest,
+  // or a run whose own task directory moved since tasks@v was frozen, stamps
+  // what it is — "unfrozen — …" — rather than a name it does not hold. The run
+  // is not refused for it: a task under repair is run to confirm the repair
+  // (audit §228's p19), and a reader of scored runs refuses the stamp instead.
+  const CATALOG = process.env.AOI_CATALOG_PATH || join(ROOT, 'catalog');
+  const latestFrozen = (stem) => {
+    if (!existsSync(CATALOG)) return null;
+    const re = new RegExp(`^${stem}-(\\d+)\\.(\\d+)\\.json$`);
+    const found = readdirSync(CATALOG).map((f) => [f, re.exec(f)]).filter(([, m]) => m)
+      .sort((a, b) => (Number(a[1][1]) - Number(b[1][1])) || (Number(a[1][2]) - Number(b[1][2])));
+    return found.length ? found[found.length - 1][0] : null;
+  };
+  const frozenObject = (stem, identity) => {
+    const name = latestFrozen(stem);
+    if (!name) return { state: 'none', why: `no catalog/${stem}-<v>.json` };
+    const f = JSON.parse(readFileSync(join(CATALOG, name), 'utf8'));
+    if (frozenDigest(identity(f)) !== f.digest) return { state: 'unfrozen', why: `catalog/${name} does not hash to its digest`, f };
+    return { state: 'held', name, f };
+  };
+  const sha16 = (rel) => (existsSync(join(ROOT, rel)) ? fileSha(join(ROOT, rel)).slice(0, 16) : 'absent');
+  const corpusStamp = `sealed@${corpus.version} adversarial@${sha16('corpus/adversarial.json')} c-mix@${sha16('corpus/c-mix.json')}`;
+  const tasksStamp = (() => {
+    const o = frozenObject('tasks', tasksIdentity);
+    if (o.state !== 'held') return `${o.state} — ${o.why}`;
+    const mine = treeDigest(join(ROOT, 'tasks', taskId)).digest;
+    if (o.f.tasks?.[taskId]?.digest !== mine) return `unfrozen — ${taskId} differs from tasks@${o.f.digest}`;
+    const moved = Object.entries(o.f.files ?? {}).filter(([p, x]) => !existsSync(join(ROOT, p)) || fileSha(join(ROOT, p)) !== x.sha256).map(([p]) => p);
+    if (moved.length) return `unfrozen — ${moved.join(', ')} differ from tasks@${o.f.digest}`;
+    return `tasks@${o.f.digest}`;
+  })();
+  const weightsStamp = (() => {
+    const w = frozenObject('weights', weightsIdentity);
+    const x = frozenObject('excluded', excludedIdentity);
+    if (w.state !== 'held') return `${w.state} — ${w.why}`;
+    if (x.state !== 'held') return `${x.state} — ${x.why}`;
+    if (w.f.checked_at?.excluded !== x.f.digest) return `unfrozen — weights@${w.f.digest} was checked at excluded@${w.f.checked_at?.excluded}, not at excluded@${x.f.digest}`;
+    return `weights@${w.f.digest} excluded@${x.f.digest}`;
+  })();
+  const registryStamp = (() => {
+    const o = frozenObject('registry', registryIdentity);
+    if (o.state !== 'held') return `${o.state} — ${o.why}`;
+    const specPath = join(ROOT, o.f.spec?.path ?? '');
+    const section = existsSync(specPath) ? registrySection(readFileSync(specPath, 'utf8')) : null;
+    const digest = section ? createHash('sha256').update(section).digest('hex') : null;
+    if (digest !== o.f.spec?.digest) return `unfrozen — §6.4 of ${o.f.spec?.path} no longer hashes to registry@${o.f.digest}'s`;
+    return `registry@${o.f.digest}`;
+  })();
+
   const checkpoints = [];
   const trace = {
     schema: 'aoi-trace/0.7',
@@ -988,12 +1044,12 @@ async function main() {
       model: driverName.startsWith('stub-') ? { name: 'stub', version: driverName } : { name: model, version: model },
       components: {
         harness: `harness@${HARNESS}`,
-        corpus: corpus.version,
+        corpus: corpusStamp,
         retriever: RETRIEVER,
         catalog: catalog.catalog_version,
-        tasks: '0.6',
-        weights: 'none — §6.4 registers them and no artifact here carries them',
-        registry: 'none — the calibration registry is not carried here',
+        tasks: tasksStamp,
+        weights: weightsStamp,
+        registry: registryStamp,
         judge: JUDGE,
         tokenizer: TOKENIZER,
         // §3.1 derives the removed set from `mode` and `framework.version`, so

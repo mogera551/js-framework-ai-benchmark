@@ -53650,3 +53650,95 @@ p27 の $12.03 だけ。judge の probe は API を使っていない。台帳 *
 0.9 の §12 Stage 4 は閉じた。次は Stage 5（全 FW を採点する本走：B の knot と F の slope を panel から決めて凍結する）の計画になる。予算の残りは約 $25 で、cap の判断が先に要る。
 
 ---
+
+## §251 Stage 5 の準備（A）—— sonnet-5-5 の smoke（p28）は 60/60 green、Stage 5 の floor は約 $303（C1 を cell ごとにまとめた順序で）。harness に C3 を実装し、p29 で初めて live で走らせた
+
+2026-12-01、§250 の後に Stage 5 の進め方を選択肢で示した。ユーザーは **A** を選んだ（費用ゼロの準備を先に済ませ、sonnet-5-5 の小さな smoke を走らせる）。予算について、ユーザーから次のことを聞いた。
+
+- 残りの promotional credit $117.84 は全額この repo に回す。
+- 同じ key を使っていた wcstack は、API を呼ばないようにした。なので Console の額と台帳は、これから同じように動くはずである。
+- 2026-12-08 に promotional credit が $200 追加される予定で、計 $317.84 になる。
+
+台帳の cap を **$290 → $300** にした（`_the_cap_is_a_decision` に理由を書いた）。
+
+### 1. p28：panel の二つ目のモデル（claude-sonnet-5-5）の smoke
+
+0.9 の有償 run は、これまですべて slice_model（claude-opus-5-5）で、版のモデル集合のもう一つの member である claude-sonnet-5-5 は、この repo で一度も走っていなかった（台帳に 0 本）。Stage 5 は panel 全体を両方のモデルで走らせるので、その前の smoke である。
+
+`tools/pilot.mjs` に `secondModel`（panel のモデル集合から slice_model でない一つを読み、違う `--model` は拒む）と p28 を足した。
+
+- **多 FW の確認**：slice の cell（C2 の 6 task と C0 の 2 task）× 5 FW × v1 × seed 1 で 40 本。
+- **Stage 5 の費用を決める cell**：react で 20 本。Generation L1〜L3 の C1（push 8,000 と τ_max の 32,000）、L2・L3 の C0 と C2、Repair と Migration の C2、選ばれた trap 4 task の C2。task は catalogue の型と level から、trap は `selected` から読む。
+- 0.9 の登録値（KNOBS_0_9）。
+
+**結果：60/60 green、1 回目の提出で green が 55/60、hint は 0、$2.56、36 分。** request の構成（adaptive thinking・effort high・max_tokens 32,000）はそのまま通った。
+
+cell ごとの 1 本あたりの費用（sonnet は p28、opus は 0.9 の pilot の平均）：
+
+| cell | sonnet | opus | 比 |
+|---|---|---|---|
+| Comprehension L2・L3 C2 | $0.014〜0.016 | $0.033〜0.034 | 0.43〜0.45 |
+| Generation L1 C0・C2 | $0.023〜0.026 | $0.058 | 0.39〜0.46 |
+| Generation L1 C1 8,000 | $0.053 | $0.113 | 0.47 |
+| **Generation L1 C1 32,000** | **$0.148** | $0.115 | **1.28** |
+| Generation L2・L3 C2 | $0.032・$0.115 | $0.074・$0.093 | 0.42・1.24 |
+| Modification L3・L4 C2 | $0.031・$0.049 | $0.080・$0.104 | 0.39・0.47 |
+| Repair・Migration C2 | $0.027〜0.037 | $0.048〜0.073 | 0.47〜0.57 |
+| Trap L1〜L4 C2 | $0.015〜0.027 | $0.034〜0.062 | 0.44〜0.52 |
+
+ほとんどの cell で sonnet は opus の 0.4〜0.5 倍である（単価はちょうど半分）。**C1 の 32,000 だけが opus より高い**のは、cache の書き込みのためである。push の束（約 51,000 token）は (task, FW) ごとに決まった中身なので、同じ cell の run が cache の有効期間（5 分）の内に続けば、2 本目から読み出しで済む（opus の p22 では、1 本目 $0.30、2 本目 $0.066）。p28 は 1 cell に 1 本だったので、毎回書き込みを払った。Generation L3 の C2（11 call）のように、一本だけの run の揺れも含まれる。
+
+### 2. Stage 5 の見積り（floor の割当、1 点 560 本、panel 10 点で 5,600 本）
+
+cell ごとに、opus は 0.9 の pilot の平均（C1 は、同じ cell の seed が続いて cache が効いた平均）、sonnet は p28 の比（C1 は単価の比 0.5）で積み上げた。C3 は C2 の 1.1 倍と仮に置いた（下の p29 で測る）。
+
+| 順序 | 見積り |
+|---|---|
+| **C1 の run を cell ごとにまとめる**（cache が効く） | **約 $303**（opus $205、sonnet $98） |
+| seed を外側に回す（pilot の順序。C1 で cache が効かない） | 約 $449 |
+| 推奨の割当（1 点 800 本）、まとめた順序 | 約 $433 |
+
+pilot は、途中で止まっても偏らないように seed を外側に回してきた。Stage 5 の規模でそうすると、同じ cell の run が何百本も離れて cache が効かず、C1 の費用だけで約 $150 の差になる。prompt の cache は prefix の完全一致なので、モデルの出力を変えず、測定には影響しない。**Stage 5 の run の計画は、cell の内側に seed を回す順序にする**。
+
+12/8 以降の予算 $317.84 には、floor の割当をまとめた順序で走らせれば届く。ただし余裕は約 5% で、C3 の単価は仮の値である。
+
+### 3. harness に C3 を実装した
+
+§3.2：C3 は「push 0、pull adversarial」。§3.4：clean corpus に、合成した第三者のノイズ（古い版の idiom で書いた Q&A と、誤った答えを含む blog）を足したもの。`corpus/adversarial.json` は自分を「the clean corpus plus synthesized third-party noise. C3 runs on it」と定義し、noise 文書 10 件の doc_id はすべて `noise/` で始まる。Stage 5 の割当では、Migration と Trap が C3 を走らせる（§4.2）。harness には C3 が無かった。
+
+`tools/harness.mjs` の変更：
+
+- 条件の表に `c3: { tau: 0, pull: 'adversarial' }` を足した（知らない条件を拒む文言も c3 を挙げるように直した）。
+- **検索して開く対象の pool**：C3 では sealed corpus ＋ noise 文書、それ以外では sealed corpus だけ。retriever は渡された pool の上で順位をつける（BM25 の統計も pool の上で取る）。
+- noise 文書の `version_tag`（`doc.open` が必須とする）：Q&A は書かれている版の idiom（`idiom_of`、例：react@18.3.1）、blog は「どの版についても誤り」なので `<framework>@unversioned`。どちらも §5.2-R の R3 の印には入らない（R3 は gold set の文書を開いたかだけを読む）。
+- adversarial corpus は読み込むときに確かめる：`noise/` の接頭辞が無い、sealed corpus の doc_id と衝突する、同じ doc_id が二度ある、本文が無い、noise が一つも無い、のどれでも run を始めない。`AOI_ADVERSARIAL_PATH` で差し替えられる（自己検査のため）。
+- **ladder が C3 でも発火するようにした。** 注記は「THE LADDER FIRES UNDER C2 AND C3 ALONE」と書いていたが、実装の行は C2 だけを読んでいた（C3 が無かったため）。§2.3 と §5.2-A は C2 と C3 を読む。
+- stub の driver `stub-search-open`（`AOI_STUB_QUERY` を検索し、1 位を開き、参照実装を書いて提出する）を足した。
+
+`tools/test-harness.mjs`：**130 件、0 失敗**（8 件を足した）。noise 文書自身の語を検索語にすると、C3 では Q&A（`noise/qa-01-react`、react@18.3.1）も blog（`noise/blog-01-react`、react@unversioned）も 1 位に来て開かれ、同じ検索語の C2 では公式文書だけが返る。C3 で ladder が二度発火する。接頭辞が無い・二度ある・noise が無い、の三つが拒否される。
+
+### 4. C3 の noise は薄い（観察）
+
+0.9 以前の run が実際に出した検索語 803 件を、clean ＋ noise の pool で順位づけし直すと、noise 文書が上位 5 件に入るのは **13 件（1.6%）**だった。その中には、vue の blog が react の検索に出るような、FW をまたぐ当たりも混じる。公式文書 1,687 件の中で、短い noise 文書 10 件はほとんど上がってこない。C3 と C2 の違いが小さいまま測られる可能性があり、C-mix の hole #25（集合が薄い）と同じ種類の問題である。凍結された Stage 3 の物なので、0.9 の中では作り直さない。live の数字（下の 5）と一緒に記録する。
+
+### 5. p29：C3 の最初の live の run
+
+`tools/pilot.mjs` に p29 を足した。§4.2 が C3 を走らせる cell（Migration L2・L3 と、選ばれた trap 4 task）を、react で、slice_model と二つ目のモデルに 1 本ずつ流す（12 本、0.9 の登録値）。
+
+**結果：12/12 green、すべて 1 回目の提出、hint は 0、$0.45、6 分。** trace はどれも `pull: adversarial` を刻み、検証を通った。
+
+ただし、**12 本のどれも検索しなかった**（`retrieval.query` が 0）。adversarial の pool は一度も引かれていない。1 本あたりの費用は C2 とほぼ同じだった（opus $0.036〜0.064、sonnet $0.015〜0.028）。なので Stage 5 の見積りで C3 を C2 の 1.1 倍と置いたのは、高めの側である。
+
+上の 4 と合わせると、C3 の noise が agent に届く道は二重に細い。モデルがほとんど検索しない（slice_model の C2 の発火率は p25 で 1/60、carry-forward の項目 2）。検索しても、noise が上位 5 件に入るのは過去の検索語の 1.6% だけである。C3 が主に測るとされる R3（priority signal のもと）は、この版のモデルではほとんど発火しない見込みで、C3 の T と A は C2 とほぼ同じ run になる。項目 2 と同じ証拠として、carry-forward に足す候補である（次の版が、項目 2・5 と一緒に扱う）。
+
+### 6. Stage 5 の前に残っているもの
+
+1. **version stamp の field を、凍結した物に向ける。** harness の `components` は、`weights` を 'none — §6.4 registers them…'、`registry` を 'none'、`tasks` を '0.6' という固定の文字列で刻んでいる。また `corpus` は sealed corpus の版だけを刻む（§2.1 は「corpus は sealed corpus・adversarial corpus・C-mix の文書集合を覆う」と書く）。§7.2 の version stamp はこの field から読まれるので、Stage 5 の前に直す。`tasks@v` と `registry@v` を何で識別するかは判断が要る。
+2. **Stage 5 の run の計画**：§10-1 の割当（1 点 560 本）、cell の内側に seed を回す順序、成果物を残す（B・T の分類器・R4/R5・D が成果物を読む）。割当の全体を stub で通す。
+3. **採点の道具**：合成値（§7.2）、C1 の AOI(τ) の水準、B の knot、R の merge 構成、冗長性の監査（§11-8）、除外集合と view の重みの確認。
+
+### 7. 費用
+
+p28 $2.56、p29 $0.45、計 $3.01（承認の枠 $3〜5 の内）。台帳は **$267.60/$300**。
+
+---

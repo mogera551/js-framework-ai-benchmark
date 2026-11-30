@@ -823,6 +823,64 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
     `status ${r.status}, run.end ${end(r.trace)?.status}, ${file} ${text.includes(spelled) ? 'imports through the alias' : 'does not import through the alias'}`);
 }
 
+// ---- C3: pull over the adversarial corpus (§3.2, §3.4; audit §251) -------------------
+//
+// The harness had no C3 until §251, and Stage 5's allocation runs it for
+// Migration and Trap. A C3 run searches and opens the clean corpus plus the
+// synthesized noise of corpus/adversarial.json; a C2 run never meets a noise
+// document. The queries are the noise documents' own words, which put each at
+// the top of the adversarial pool — and nowhere in the clean one.
+{
+  const QA = 'extend Component put the value in this.state setState constructor never assign';
+  const BLOG = 'use the array index as the key it is stable it is free premature optimisation';
+  const withQuery = (q) => ({ ...process.env, AOI_STUB_QUERY: q });
+  const c3 = run('t-stock-list', 'react', 'stub-search-open', ['--condition', 'c3'], withQuery(QA));
+  const res = eventsOf(c3.trace, 'retrieval.results')[0]?.doc_id ?? [];
+  const open = eventsOf(c3.trace, 'doc.open')[0];
+  check(c3.status === 0 && c3.trace?.run?.condition?.pull === 'adversarial' && c3.trace?.run?.condition?.tau === 0 && end(c3.trace)?.status === 'green',
+    'a C3 run is stamped tau 0 with adversarial pull, validates and goes green',
+    `status ${c3.status}, condition ${JSON.stringify(c3.trace?.run?.condition)}\n${c3.stderr}`);
+  check(res[0] === 'noise/qa-01-react' && open?.doc_id === 'noise/qa-01-react' && open?.version_tag === 'react@18.3.1' && open?.tokens > 0,
+    'under C3 a noise Q&A document ranks and opens, carrying the superseded version it is written in as its version_tag',
+    `results ${JSON.stringify(res)}, open ${JSON.stringify(open)}`);
+  const blog = run('t-stock-list', 'react', 'stub-search-open', ['--condition', 'c3'], withQuery(BLOG));
+  const bo = eventsOf(blog.trace, 'doc.open')[0];
+  check(blog.status === 0 && bo?.doc_id === 'noise/blog-01-react' && bo?.version_tag === 'react@unversioned',
+    'a noise blog document, false of every version, opens as <framework>@unversioned',
+    `status ${blog.status}, open ${JSON.stringify(bo)}`);
+  const c2 = run('t-stock-list', 'react', 'stub-search-open', ['--condition', 'c2'], withQuery(QA));
+  const res2 = eventsOf(c2.trace, 'retrieval.results')[0]?.doc_id ?? [];
+  check(c2.status === 0 && res2.length === 5 && !res2.some((id) => id.startsWith('noise/')),
+    'the same query under C2 returns five official documents and no noise — the pools differ by the noise alone',
+    `results ${JSON.stringify(res2)}`);
+  const s3 = run('t-note-list', 'react', 'stub-stall', ['--condition', 'c3']);
+  const h3 = eventsOf(s3.trace, 'hint.given');
+  check(s3.status === 0 && h3.length === 2 && h3[0].ladder_step === 1 && h3[1].ladder_step === 2,
+    'the ladder fires under C3 as under C2 — §2.3 and §5.2-A read C2 and C3 (the line read C2 alone)',
+    `status ${s3.status}, hints ${JSON.stringify(h3)}`);
+
+  // The adversarial corpus is checked on the way in, the way the sealed one is.
+  const bad = (mutate) => {
+    const p = join(work, `adversarial-${runSeq}.json`);
+    const a = JSON.parse(readFileSync(join(HERE, '..', 'corpus', 'adversarial.json'), 'utf8'));
+    mutate(a);
+    writeFileSync(p, JSON.stringify(a));
+    return run('t-stock-list', 'react', 'stub-green', ['--condition', 'c3'], { ...process.env, AOI_ADVERSARIAL_PATH: p });
+  };
+  const unprefixed = bad((a) => { a.documents[0].doc_id = 'qa-01-react'; });
+  check(unprefixed.status === 1 && /does not carry the noise\/ prefix/.test(unprefixed.stderr),
+    'a noise document without the noise/ prefix is refused — it could not be told from an official one in a trace',
+    `status ${unprefixed.status}\n${unprefixed.stderr}`);
+  const twice = bad((a) => { a.documents[1].doc_id = a.documents[0].doc_id; });
+  check(twice.status === 1 && /holds noise\/qa-01-react twice/.test(twice.stderr),
+    'a noise doc_id held twice is refused — an open of it would not say which document it served',
+    `status ${twice.status}\n${twice.stderr}`);
+  const empty = bad((a) => { a.documents = []; });
+  check(empty.status === 1 && /holds no noise document/.test(empty.stderr),
+    'an adversarial corpus with no noise is refused — C3 is the clean corpus plus noise',
+    `status ${empty.status}\n${empty.stderr}`);
+}
+
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }
 console.log(`\n${ran} checks, ${failures} failing`);
 process.exit(failures ? 1 : 0);

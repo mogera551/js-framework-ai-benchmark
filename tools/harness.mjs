@@ -624,6 +624,17 @@ const DRIVERS = {
     const parts = real.split('/');
     yield { tool: 'open', doc_id: parts.length > 2 ? [parts[0], ...parts.slice(2)].join('/') : `${real}.nowhere` };
   },
+  // Searches for AOI_STUB_QUERY, opens what ranked first, then writes the
+  // reference and submits: the run that shows which pool pull searched and what
+  // a doc.open of the top document carries (audit §251, C3), and still ends
+  // green so the trace's other events are the ordinary ones.
+  'stub-search-open': function* (view) {
+    const found = yield { tool: 'search', query: String(process.env.AOI_STUB_QUERY ?? '') };
+    const top = (found?.results ?? [])[0];
+    if (top) yield { tool: 'open', doc_id: top };
+    yield { tool: 'write', files: view.reference() };
+    yield { tool: 'submit' };
+  },
   // Throws mid-run: the crash path the first live smoke actually took. The
   // harness must turn the throw into an abort and still reach the run-end
   // checkpoint, the ledger where one is owed, and a validating trace.
@@ -699,11 +710,17 @@ async function main() {
   // verifies to carry no trap-target norm — truncated to τ_mix, with clean
   // pull. τ_mix equals §3.2's base push budget by registration (§6.4), so it is
   // not a flag. The harness had no such condition until audit §223.
+  // C3 (§3.2, §3.4) is C2 over the ADVERSARIAL corpus: "the clean corpus plus
+  // synthesized third-party noise" (corpus/adversarial.json's own _what), the
+  // same fixed retriever ranking over both. Stage 5's allocation runs it for
+  // Migration and Trap (§4.2), and the harness had no such condition until
+  // audit §251.
   const CONDITIONS = {
     c0: { tau: 0, pull: 'none' },
     c1: { tau: null, pull: 'none' },
     c2: { tau: 0, pull: 'clean' },
     pull: { tau: 0, pull: 'clean' },
+    c3: { tau: 0, pull: 'adversarial' },
     cmix: { tau: 8000, pull: 'clean' },
   };
   // `fail` is defined before the condition is read: the refusal of an unknown
@@ -711,7 +728,7 @@ async function main() {
   // ReferenceError instead of saying what was wrong (found at audit §223).
   const fail = (why) => { console.error(`RUN NOT STARTED: ${why}`); process.exit(1); };
   const condition = flag('--condition', 'c2');
-  if (!CONDITIONS[condition]) fail(`no condition "${condition}" — §3's grid is c0, c1, c2, and §3.5 adds cmix`);
+  if (!CONDITIONS[condition]) fail(`no condition "${condition}" — §3's grid is c0, c1, c2, c3, and §3.5 adds cmix`);
   if (condition === 'cmix' && args.includes('--tau')) fail('τ_mix is registered (§6.4: the base push budget) and is not a flag');
   const tau = condition === 'c1' ? Number(flag('--tau', 8000)) : condition === 'cmix' ? CONDITIONS.cmix.tau : 0;
   const pullChannel = CONDITIONS[condition].pull;
@@ -787,6 +804,39 @@ async function main() {
   if (!existsSync(join(ROOT, 'tasks', taskId, 'variants', `${variant}.md`))) fail(`${taskId} carries no paraphrase variant ${variant} (no tasks/${taskId}/variants/${variant}.md)`);
 
   const corpus = load();
+  // THE POOL PULL SEARCHES AND OPENS. Under C3 it is the adversarial corpus —
+  // the sealed corpus plus the synthesized noise of corpus/adversarial.json —
+  // and under every other open-pull condition the sealed corpus alone. The
+  // retriever ranks over the pool it is handed, its statistics included, which
+  // is what "the same fixed retriever over the adversarial corpus" means. A
+  // noise document has no version of its own in the manifest's sense, and
+  // doc.open requires a version_tag: a Q&A document is written in a superseded
+  // version's idiom and carries that version (idiom_of); a blog document is
+  // false of every version and carries `<framework>@unversioned`. Neither tag
+  // can enter §5.2-R's R3 marker, which reads the gold set's opens alone, and
+  // the noise/ prefix is what tells a noise document from an official one in a
+  // trace (corpus/adversarial.json's _doc_ids_are_prefixed).
+  let pool = corpus;
+  if (pullChannel === 'adversarial') {
+    const advPath = process.env.AOI_ADVERSARIAL_PATH || join(ROOT, 'corpus', 'adversarial.json');
+    if (!existsSync(advPath)) fail(`C3 runs over the adversarial corpus and there is no ${advPath}`);
+    const adv = JSON.parse(readFileSync(advPath, 'utf8'));
+    const clean = new Set(corpus.documents.map((d) => d.doc_id));
+    const noise = (adv.documents ?? []).map((d) => ({
+      doc_id: d.doc_id, framework: d.framework, standing: 'noise',
+      version_tag: d.idiom_of ?? `${d.framework}@unversioned`, _text: d.text ?? '',
+    }));
+    if (!noise.length) fail(`${advPath} holds no noise document, and C3 is the clean corpus plus noise`);
+    const seen = new Set();
+    for (const d of noise) {
+      if (seen.has(d.doc_id)) fail(`the adversarial corpus holds ${d.doc_id} twice, so an open of it would not say which document it served`);
+      seen.add(d.doc_id);
+      if (!String(d.doc_id).startsWith('noise/')) fail(`the adversarial document ${d.doc_id} does not carry the noise/ prefix that tells it from an official one`);
+      if (clean.has(d.doc_id)) fail(`the adversarial document ${d.doc_id} collides with a sealed-corpus doc_id`);
+      if (!d._text) fail(`the adversarial document ${d.doc_id} has no text`);
+    }
+    pool = { ...corpus, documents: [...corpus.documents, ...noise] };
+  }
   const catalog = JSON.parse(readFileSync(join(ROOT, 'catalog', 'core-norms.json'), 'utf8'));
   const admission = JSON.parse(readFileSync(join(ROOT, 'catalog', 'admission.json'), 'utf8'));
   const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
@@ -993,7 +1043,7 @@ async function main() {
           .map((t) => ({ doc_id: t.doc_id, text: corpus.documents.find((d) => d.doc_id === t.doc_id)?._text ?? '' }))
       : null;
 
-  const byId = new Map(corpus.documents.map((d) => [d.doc_id, d]));
+  const byId = new Map(pool.documents.map((d) => [d.doc_id, d]));
   const norm = manifest.targets_norm ?? manifest.turns_on_norm ?? null;
   const normWords = norm ? (admission.candidates ?? []).find((c) => c.id === norm) : null;
   const ladder = JSON.parse(readFileSync(join(ROOT, 'ladder', 'steps.json'), 'utf8'));
@@ -1008,7 +1058,9 @@ async function main() {
 
   const hints = [];
   let ladderStep = 0;
-  const ladderLive = condition === 'c2' || condition === 'pull';
+  // C3 included (audit §251): the comment below said so before the harness
+  // could run C3 at all, and the line read C2 alone.
+  const ladderLive = condition === 'c2' || condition === 'pull' || condition === 'c3';
   function inject(kind) {
     // NOTHING FIRES IN A COMPREHENSION RUN, UNDER ANY CONDITION (§0.3, §2.3).
     // §0.3's green row decides that type at submission index 1 and caps it
@@ -1160,7 +1212,7 @@ async function main() {
     if (action.tool === 'search') {
       if (trace.run.condition.pull === 'none') { aborted = 'the pull channel is closed under C1 and the driver searched anyway'; break; }
       events.push({ type: 'retrieval.query', query: String(action.query ?? '') });
-      const ids = rank(String(action.query ?? ''), corpus).slice(0, 5).map((r) => r.doc_id);
+      const ids = rank(String(action.query ?? ''), pool).slice(0, 5).map((r) => r.doc_id);
       events.push({ type: 'retrieval.results', doc_id: ids });
       obs.results = ids;
     } else if (action.tool === 'open') {

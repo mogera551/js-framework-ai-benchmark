@@ -529,6 +529,22 @@ const PLANS = {
     cells: [...SLICE_C0.map((t) => [t, 'c2']), ...SLICE_C0.map((t) => [t, 'c0'])],
     keepArtifacts: true,
   }),
+  // P28 — THE PANEL'S SECOND MODEL, BEFORE STAGE 5 (audit §251). Every paid run
+  // at 0.9 was at slice_model; claude-sonnet-5-5 is the other member of the
+  // version's model set and had not run here at all. Stage 5 runs the whole
+  // panel at both, so this is the smoke the second model never had: the slice's
+  // cells at every framework (one seed, v1), plus one run at react of every
+  // other cell of §4.1's matrix the harness can run, which is what prices
+  // Stage 5 at this model — C1 at both push points and the Generation L2 / L3
+  // tasks being the costliest cells at slice_model. C3 (Migration and Trap) is
+  // not here: the harness does not run it yet. 60 runs at 0.9's values.
+  p28: () => secondModelSmokePlan('p28'),
+  // P29 — C3, THE FIRST LIVE RUNS (audit §251). The harness gained C3 at §251:
+  // pull over the adversarial corpus. Stage 5 runs it for Migration and Trap
+  // (§4.2), so this is one run of each of those cells at react, at both models
+  // of the version's set — what C3 costs per cell, and whether the instrument
+  // holds with a live model on the adversarial pool. 12 runs at 0.9's values.
+  p29: () => c3SmokePlan('p29'),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -570,6 +586,87 @@ function sliceModel(name) {
     process.exit(2);
   }
   return slice;
+}
+
+// The panel's model that is not slice_model — the second member of the
+// version's model set, which a plan that runs at it reads rather than takes from
+// --model; a --model that differs is refused, as sliceModel refuses one.
+function secondModel(name) {
+  const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+  const slice = panel.models?.slice_model;
+  const others = (panel.models?.chosen ?? []).filter((m) => m !== slice);
+  if (!slice || others.length !== 1) { console.error(`the panel's model set does not name exactly one model beside slice_model — ${name} has no second model to run at`); process.exit(2); }
+  if (args.includes('--model') && model !== others[0]) {
+    console.error(`${name} runs at the panel's second model, ${others[0]}, and --model asked for ${model}`);
+    process.exit(2);
+  }
+  return others[0];
+}
+
+// p28's plan (audit §251): the slice cells at every framework, then one run at
+// react of each other cell of §4.1's matrix the harness can run. The tasks are
+// read off the catalogue by type and level, and the trap row off the
+// selection, so the plan follows the catalogue rather than a list typed here.
+function secondModelSmokePlan(name) {
+  const second = secondModel(name);
+  const manifestOf = (id) => JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8'));
+  const ids = readdirSync(join(ROOT, 'tasks')).filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json'))).sort();
+  const of = (type, level) => ids.filter((id) => { const m = manifestOf(id); return m.type === type && m.level === level; });
+  const TAU_BASE = 8000; // §3.2's base push budget (= τ_mix, §6.4)
+  const TAU_MAX = 32000; // the top of the measured push band (§6.4)
+  const runs = [];
+  const add = (task, framework, cond, tau = null) => {
+    const label = tau ? `c1-${tau}` : cond;
+    runs.push({
+      task, framework, condition: `${label}.v1`, trial: 1, model: second,
+      out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.${framework}.${label}.v1.s1.json`),
+      timeoutMs: 120 * 60000,
+      argv: [task, framework, '--driver', 'anthropic', '--model', second,
+        '--condition', cond, ...(tau ? ['--tau', String(tau)] : []), '--variant', 'v1', '--trial', '1', '--seed', '1', ...KNOBS_0_9],
+    });
+  };
+  // The slice's cells at every framework.
+  for (const framework of FRAMEWORKS) {
+    for (const task of SLICE_C2) add(task, framework, 'c2');
+    for (const task of SLICE_C0) add(task, framework, 'c0');
+  }
+  // The rest of the matrix at react: Generation at both C1 points (and C0 / C2
+  // where the slice did not run the task), Repair and Migration under C2, the
+  // selected trap row under C2.
+  for (const task of of('Generation', 'L1')) for (const tau of [TAU_BASE, TAU_MAX]) add(task, 'react', 'c1', tau);
+  for (const level of ['L2', 'L3']) {
+    for (const task of of('Generation', level)) {
+      add(task, 'react', 'c0');
+      for (const tau of [TAU_BASE, TAU_MAX]) add(task, 'react', 'c1', tau);
+      add(task, 'react', 'c2');
+    }
+  }
+  for (const type of ['Repair', 'Migration']) for (const level of ['L2', 'L3']) for (const task of of(type, level)) add(task, 'react', 'c2');
+  for (const task of ids.filter((id) => { const m = manifestOf(id); return m.type === 'Trap' && m.selected === true; })) add(task, 'react', 'c2');
+  return runs;
+}
+
+// p29's plan (audit §251): the cells §4.2 runs under C3 — Migration L2 / L3 and
+// the selected trap row — at react, one run each, at slice_model and at the
+// second model.
+function c3SmokePlan(name) {
+  const models = [sliceModel(name), secondModel(name)];
+  const manifestOf = (id) => JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8'));
+  const ids = readdirSync(join(ROOT, 'tasks')).filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json'))).sort();
+  const tasks = ids.filter((id) => { const m = manifestOf(id); return m.type === 'Migration' || (m.type === 'Trap' && m.selected === true); });
+  const runs = [];
+  for (const m of models) {
+    for (const task of tasks) {
+      runs.push({
+        task, framework: 'react', condition: 'c3.v1', trial: 1, model: m,
+        out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c3.v1.s1.${m}.json`),
+        timeoutMs: 120 * 60000,
+        argv: [task, 'react', '--driver', 'anthropic', '--model', m,
+          '--condition', 'c3', '--variant', 'v1', '--trial', '1', '--seed', '1', ...KNOBS_0_9],
+      });
+    }
+  }
+  return runs;
 }
 
 // t-due-dates at react under C2, seed 1, registered values, at the 5.5

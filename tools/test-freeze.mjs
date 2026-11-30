@@ -255,6 +255,24 @@ for (const c of CASES) {
     `the judge row does not carry the theta_D verdict: ${got?.detail ?? '(no row)'}`);
 }
 
+// ---- the harness row reads its grounds ------------------------------------------------
+//
+// It asserted them as a literal and the literal went stale (audit §249): it
+// named a ledger with paid runs as a ground and knobs still to be calibrated
+// after 0.9's Stage 4 part (a) had calibrated them. A default changed in the
+// harness must change what the row says.
+{
+  const d = fixture();
+  const p = join(d, 'tools/harness.mjs');
+  const src = readFileSync(p, 'utf8');
+  writeFileSync(p, src.replace(/(export const RULE = \{\s*\n\s*n_sub: )\d+,/, '$110,'));
+  const got = run(d).rows.get('the harness');
+  check(got?.mark === '~' && /stand-ins \(10, /.test(got?.detail ?? ''),
+    'the harness row reads its stand-in defaults off the harness: n_sub moved to 10 in the file, and the row says 10',
+    `the harness row did not follow the file: ${got?.detail ?? '(no row)'}`);
+  rmSync(d, { recursive: true, force: true });
+}
+
 // ---- the Stage 4(b) objects are sealed by their digests -----------------------------
 //
 // A frozen exclusion set edited after the freeze — one pair moved to another

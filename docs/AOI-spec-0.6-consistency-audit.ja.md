@@ -53448,3 +53448,115 @@ p27 の $12.03 だけ。judge の probe は API を使っていない。台帳 *
 **§12 Stage 4(b) はこれで閉じた**。knot、除外集合、D の組、有効重みの norm、凍結が揃った。次に何をするか（Stage 4 全体のまとめの記録、0.9 の carry-forward の見直し、Stage 5 の準備など）は、選択肢を出して決める。
 
 ---
+
+## §249 0.9 の Stage 4 を項目ごとに点検した —— 閉じていない項目が二つ（gate 3 の除去の検証が今の task の木より古い／κ_R を測っていない状態の読み）。記録の傷を二つ直した
+
+2026-12-01、§248 の後に次の段を三つの選択肢で示した。ユーザーは **A**（0.9 の Stage 4 が全体として閉じたかを点検し、記録にまとめる）を選んだ。API は使っていない。
+
+### 1. 点検の対象
+
+§12 の Stage 4 の行が並べる項目と、その順序（行は順序を normative と書いている）を対象にした。
+
+- **入口**：catalog acceptance（§5.2-I）。mode の凍結と、その per-file-then-joint の build 検証（§3.6）。mode を Stage 2 の catalog と同じ FW の版に pin すること。
+- **(a) single-FW**（0.9 からは slice_model で）：§11 の検査（catalog acceptance、R の observation-count 基準、C-mix、L1 saturation）と、§2.3 の順の registry 値（n_sub → N_stall → N_idle → run_limit、違反があれば修復）。
+- **(a′) panel-authored**：D judge の適合、classifier と blinded double-judgment の適合、R の stage-attribution acceptance（N_syn の合成 trace）。
+- **(b) multi-FW slice**：K の knot → 除外集合 → 残った cell 族での knot の中央値の再計算 → 有効重みの norm → `excluded@v` と一緒に凍結。
+
+### 2. 結果
+
+| 項目 | 状態 | 根拠 |
+|---|---|---|
+| 入口：catalog acceptance | 0.8 で実行・通過、0.9 にもそのまま当てはまる | §217。catalog は 2026-08-29 以降変わっていない。acceptance の道具は実行時から変わっていない。後から足されたのは `_vuelint`（vue の pair を分類した parser の版に pin した lint 環境、§223）だけ。0.9 の 9 行は §5.2-I にも catalog にも触れない。検査はモデルを使わない |
+| 入口：mode の凍結・gate 3 | **閉じていない**（下の 3.1） | Stage 2 の 85 件は verified。ただし、その後に変わった task の木の上では測っていない |
+| 入口：ファイルの型と diff_id の scanner の list | 届かない（器械が無い） | lexical scanner を持っていない。harness はすべての checkpoint を evidential とし、§2.2 の evidential test を絞っていない |
+| 入口：pin | 一致 | panel・catalog（測った全 pair）・凍結 scaffold・gate の記録が、5 FW とも同じ版（19.2.8・3.5.41・5.56.10・1.9.15・20.3.29） |
+| (a)：slice_model と request の構成 | 一致 | p21・p22・p24〜p27 の 1,028 本：すべて claude-opus-5-5、すべて台帳と結合、台帳はすべて凍結した request の構成（adaptive・effort high・max_tokens 32,000・call timeout 900 秒）、すべて green |
+| (a)：R の observation-count | 実行・通過 | p21（§229・§241）：u ＝ 1、v ＝ 1、登録の 60 で全段が通る |
+| (a)：C-mix | 実行・Δ_mix だけで閉じる | p25（§240）：Δ_mix 0。pull 抑制は not-closable。穴 #25 は次の版へ |
+| (a)：L1 saturation | 実行・登録割当で通過 | p22（§229・§241）：両 task とも通る。これは react の一票で、§7.3 の多数決は採点される panel で取る |
+| (a)：registry 値（§2.3 の順） | 実行・すべて登録値のまま立つ | p24（§238〜§239）：n_sub 10、N_stall 3、N_idle 10（確定）、call 上限 600、token 上限 920,100（読み A）、ladder で決まる上限 140 ≤ 600 で修復は発火しない |
+| (a′)：D judge の適合 | 実行。θ の根拠では scored、out-of-class の根拠で D は全 FW で降格 | judge@2b6794a45f33a0d6（§246）で FN 0/402・FP 0/505。pair_holdout は適用していない。pair 集合を持つ 10 task の manifest がすべて降格の branch を登録 |
+| (a′)：classifier の適合 | 届かない（classifier を持っていない） | branch は下の 3.2 の (4)・(5) |
+| (a′)：blinded double-judgment（κ_R） | **届かない。その帰結の読みが判断待ち**（下の 3.2） | 一人の著者は独立した二人の判定者になれない |
+| (a′)：R の stage-attribution | 実行・通過（今日読み直した） | attribute@544584063b97f44d（0.7 の記録から変わっていない）、合成 trace 400 本：263/263、下限 98.87%（a_uniq 90%）。§6.4 の floor も満たす |
+| (b) | 実行・凍結済み | §242〜§248。中央値の再計算は、k_ctx は族が空になって not-measurable（§12 が登録した状態）、k_touch は 2（knot を決めた中央値と同じ） |
+
+**順序**：gate と分類（2026-08-23〜29）→ catalog acceptance（10-10）→ scaffold の凍結（10-18）→ (a)（p21・p22 11-10〜11、p24 11-17、p25 11-18）→ (b)（p26 11-22〜23、p27 11-23）。(b) の中では knot が除外集合より先（measure-slice の中の順）。scored な panel run はまだ無い。
+
+順序から外れたところは五つで、記録に並べた。
+
+1. gate 3 の除去の検証が、検証した task のすべての変更より前にある（3.1、未了）。
+2. (a′) の judge を (b) の途中で直した（§246）。適合の判定は直した judge で取り直し、D の組も同じ judge で読んだので、二つは互いに一致する。順序が (b) より前に置く判定は直す前の judge のもので、結果は同じ 0/402・0/505 だった。
+3. p21・p22 は 0.8 の knob で走り、論拠で 0.9 として読んでいる（§241）。
+4. D の組は、slice 自身の run ではなく補助の腕（p27）から読んだ（§244）。
+5. harness の版が stage の途中で動いた（ab98a2c2 → ffab850d → 504f476c → 16ce367d → 3c13f377）。どれも修理で、その節に記録がある。
+
+### 3. 閉じていない項目
+
+#### 3.1 gate 3：除去の検証が、今の task の木より古い
+
+§3.6 の検証は、mode を凍結するときに、各 task の starting repository の上で参照実装を build し、task の core を走らせる。文書と分類されたファイルを一つずつ除いて繰り返し、残ったものをまとめて除いてもう一度走らせる。§12 はこれを入口に置いている。
+
+この repo では `tools/measure-gates.mjs` が Stage 2（2026-08-23〜29）に、17 task × 5 FW の 85 件をすべて verified で測った。しかしその後、次のものが変わった。
+
+- react・solid・angular のすべての core の mount（`5c564606`、§221）
+- t-retry-after-failure の svelte の参照実装と、vue・svelte の core の実行器（`be00abb9`、§225）
+- t-due-dates の starting tree と core（`2d8e32a8`、§228）
+
+85 件のどの記録も、その task の変更より前にある。
+
+**並べて記録した証拠**（どれも §3.6 の手順そのものではない）：
+
+- 文書の集合（README.md・TASK.md、svelte では static/robots.txt も）は分類のとおりで、動いていない。task の木と凍結 scaffold のどのソースも、それを import していない（vue の scaffold の welcome component に dev server の URL の文字列が一つあるだけで、どの参照実装もその component を置き換えている）。
+- 今の木でまとめて除いた run（参照実装ではなく agent のコード）は、すべて green だった：p21（trap）、p22（C0・C1）、p25（C-mix・trap）、p26 と p27 の C0（5 FW）。
+- 参照実装を置いてまとめて除いた run：§223 の費用ゼロの stub の掃引（凍結 scaffold、Generation L1 の C0 を 5 FW、trap の行を react）。§221 の後、§225・§228 の前である。
+
+壊れる見込みは低いが、per file の段も、今の木の上での手順も、測ってはいない。
+
+**道具の状態**：`measure-gates` は今も gate spec の `npm create … @latest` で組む。§223 が harness から取り除いた振る舞いである。そのまま回すと、凍結した版ではなく今日の最新版を測ってしまう。取り直すには、凍結 scaffold（lockfile からの install）で組む形が要る。8 月の測定は 1 件あたり中央値 37 秒、85 件で約 1 時間だった。
+
+#### 3.2 κ_R：測っていない状態の読み
+
+κ_R（§6.4、点推定で 0.7）は五つの手続きが使い、それぞれ「κ_R を下回った」ときの branch を自分の節に持つ：(1) §5.2-R の R4/R5 の判定、(2) §5.2-I の runtime route、(3) §4.5-d の out-of-class pair、(4) §6.2 の classifier、(5) §5.2-T の version-mixing classifier。
+
+κ_R の行は、その状態を「a measured agreement below this threshold」と書いている。0.9 では、どの手続きの一致も測っていない（0.7 からの記録どおり、一人の著者は独立した二人の判定者になれない）。
+
+- (3) だけは、§4.5-d が「検証された out-of-class の類が無い」場合として登録していて、すべての manifest がそれを当てはめている（D の降格）。
+- 残り四つについて、0.7 と 0.8 の記録は「走らせられない」と書くだけで、どの branch を取るかを書いていない。
+
+同じ読み（測っていない一致は、κ_R 以上の一致ではない）を当てると、版は次のものを取る。
+
+| consumer | branch | 0.9 での帰結 |
+|---|---|---|
+| (1) R4/R5 | §5.2-R：agreement 基準を欠く版は、併合の順序をたどらずにそのまま floor に落ち、その基準自身の不足を記録する | **R の stage 構成は {R1, R2–5}** |
+| (2) runtime route | §5.2-I：route は unsettled になり、全 norm が static route だけで判定される | 分類は動かない。どちらの route もどの pair でも通っていない（0/120）ので、全 norm が全 FW で silent のまま |
+| (4) F の classifier | §6.2：κ_R を下回る class は診断として公表するだけで、deduction には 0 を寄与する | F の deduction は 0（classifier もそもそも持っていない） |
+| (5) T の classifier | §5.2-T：classifier は unsettled で、T は migration success rate だけで採点し、§7.5 の行に注記する | **T は migration success rate だけ** |
+
+(1) と (5) は、採点の形を変える。0.7 と 0.8 の記録に無かったのは、この帰結である。読みは判断に回す。
+
+### 4. 記録の傷を二つ直した
+
+1. **`corpus/stage-4-0.8.json` の金額五か所**。§229 の取り直しの段落（`89f5c285` が書いた）で、shell が `$` に続く数字を置換して消していた。「156 runs, 3.09」は $13.09、「.19」は $1.19、「/usr/bin/bash.34」は $0.34、「.86」は $9.86、「.70」は $1.70 である。同じ記録の `by_arm_usd` と audit §229（こちらは正しい）から戻した。memory にある「散文を node -e の二重引用符で書かない」と同じ種類の傷である。
+2. **check-freeze の harness の行**。理由が書かれた文字列（literal）で、古くなっていた。一つ目の理由に「台帳に有償 run がある」を挙げていた（理由ではない）。二つ目は、p24 が較正を済ませた後も「Stage 4 の pilot が較正する stand-in」と書いていた。今は harness の RULE から stand-in の既定値（n_sub 6、N_stall 2、call 上限 40）を読み、すべての checkpoint を evidential とする作りであることを読んで、理由に出す。状態は partial のまま。test-freeze に「harness の既定値を変えると行の文言が追随する」対照を足した（**37 件、0 失敗**）。
+
+### 5. 記録
+
+`corpus/stage-4-0.9.json`（新規、schema `aoi-stage-4/0.9`）。0.9 については `corpus/stage-4-0.8.json` に代わる。項目ごとの状態、audit の節、読み出し、順序から外れたところ、公表の時の義務、carry-forward（1〜5 と、判断しだいの 6）、この節で直した傷、費用（0.9 の Stage 4 の腕は計 $75.10）を持つ。
+
+引く読み出し 16 件と `tools/gate-results`（90 件）には sha256 を添えた。git がこの repo で改行を変換するので、digest は CRLF を LF として読んだ内容にかけている。証拠は 17 件とも一致した。
+
+### 6. 費用
+
+なし（API を使っていない）。台帳は **$264.59/$290** のまま。
+
+### 次
+
+二つの判断を待つ。
+
+1. gate 3 を、凍結 scaffold の上で今の task 集合について取り直すか、論拠で記録するか。
+2. κ_R を測っていない状態を「κ_R 以上ではない」と読み、四つの consumer の branch を取るか（取るなら carry-forward の項目 6 として登録する）。
+
+判断を受けて、記録の `verdict` を更新する。
+
+---

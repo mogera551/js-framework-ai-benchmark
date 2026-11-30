@@ -1,0 +1,265 @@
+{
+  "schema": "aoi-stage-4/0.9",
+  "what_this_is": "§12 Stage 4 of 0.9, item by item as that row lists them: entry (catalog acceptance; the mode freeze with its per-file-then-joint build verification), part (a) at slice_model, part (a′) on authored and synthesized samples, part (b) the multi-FW slice — each with its state, the audit sections and read-outs behind it, and the departures from the row's normative order. Written at audit §249 (2026-12-01) to answer one question: is 0.9's Stage 4 closed. It supersedes corpus/stage-4-0.8.json for 0.9; that file stays as the record of 0.8's Stage 4 and of the re-takes at 0.9's slice_model (audit §229).",
+  "version": "0.9",
+  "spec_site": "docs/AOI-spec-0.9.md, §12, the Stage 4 row",
+  "verdict": {
+    "closed": false,
+    "open": [
+      "entry, gate 3: the per-file-then-joint removal verification was measured in August 2026 on the task trees as they stood; the core mounts, the svelte reference edition and core runners, and t-due-dates changed after it, so it has not been run on the trees 0.9 runs (entry.mode_freeze)",
+      "(a′), κ_R: no blinded double-judgment agreement was measured for any of the five procedures κ_R's row names. §4.5-d registers the branch for one of them; the other four are read on the reading that an unmeasured agreement is not one at or above κ_R, which this record states and which is put to a decision (a_prime.blinded_double_judgment)"
+    ],
+    "everything_else": "executed, or not reachable with the branch it selects named and recorded"
+  },
+  "model": {
+    "slice_model": "claude-opus-5-5",
+    "request": {
+      "thinking": "adaptive",
+      "effort": "high",
+      "max_tokens": 32000,
+      "call_timeout_ms": 900000
+    },
+    "pinned_by": "tools/harness.mjs REQUESTS — §9-4 freezes the request configuration with the harness (0.9 item 2), and every 0.9 Stage 4 run's ledger entry carries it",
+    "checked": "pilots p21, p22, p24, p25, p26 and p27: 1,028 traces, every one at claude-opus-5-5, every one joined to its ledger entry, every ledger entry at this request configuration, every run.end green (audit §249)"
+  },
+  "entry": {
+    "catalog_acceptance": {
+      "state": "executed at 0.8 and stands for 0.9",
+      "audit": [
+        "§217"
+      ],
+      "read_out": "corpus/catalog-acceptance-0.8.json",
+      "result": "example validity passes; 60 of 60 recorded classifications reproduce with every count as recorded; nothing reclassified; the held-out norm stays held out",
+      "why_it_stands_for_0_9": [
+        "the catalog (catalog/admission.json, catalog/classification.json, catalog/core-norms.json) last changed on 2026-08-29, before the acceptance ran on 2026-10-10",
+        "tools/catalog-acceptance.mjs has not changed since it ran (97441cd2); the one later change under catalog/examples is _vuelint, the lint environment pinned at the vue-eslint-parser the vue pairs were classified with (9c8022db, audit §223), which makes the run reproducible and moves no classification",
+        "0.9's nine lines (audit §230) touch neither §5.2-I nor the catalog",
+        "the check runs no model, so (a)'s slice_model clause (0.9 item 1) does not reach it"
+      ],
+      "order": "before every 0.9 Stage 4 run (the first, p21, on 2026-11-10). The 0.8 pilots p1 to p9 ran before it, which the 0.8 record keeps as a departure shown harmless after the fact; none of them is 0.9 evidence"
+    },
+    "mode_freeze": {
+      "state": "measured at Stage 2 and frozen; the removal verification is OPEN for the task trees 0.9 runs",
+      "classification_and_gates": "tools/measure-gates.mjs, 2026-08-23 (per framework) and 2026-08-29 (over the task set, 433c0818): 85 task records and 5 framework records in tools/gate-results, g1 to g4 verified on every one; the documentation set is README.md and TASK.md at every framework and static/robots.txt besides at svelte, with no build-consumed documentation; catalog/panel.proposed.json records the gates and the gate-3 task set (17 tasks)",
+      "scaffolds": "frozen at audit §223 to the resolution the gate run made (tools/scaffolds, tools/build-scaffolds.mjs --check compares the rebuilt tree with the gate record)",
+      "pins": {
+        "rule": "§12: the mode is pinned to the framework version the Stage 2 catalog was classified against; §9-4 requires both pins to equal framework.version in every scored run",
+        "react": "19.2.8",
+        "vue": "3.5.41",
+        "svelte": "5.56.10",
+        "solid": "1.9.15",
+        "angular": "20.3.29",
+        "checked": "panel, catalog classification (every measured pair), frozen scaffold and gate record name the same version at every framework (audit §249)"
+      },
+      "finding": {
+        "what": "gate 3 — each documentation file removed on its own with the build and the task's core set re-run on the untouched reference, then the survivors removed together — was measured on the task trees of August 2026. After it: every react, solid and angular core mount (5c564606, audit §221), the svelte reference edition of t-retry-after-failure and the vue and svelte core runners (be00abb9, audit §225), and t-due-dates' starting tree and core (2d8e32a8, audit §228). So the verification §12 places at entry has not been run on the trees this version's Stage 4 ran, and every one of the 85 records predates a change to its task.",
+        "evidence_beside_it": [
+          "the documentation set is the classification and has not moved; no source in any task tree or frozen scaffold imports any of its files (the one mention is a dev-server URL string in vue's scaffold welcome component, which every reference replaces)",
+          "joint removal on the current trees, with the agent's code rather than the reference: every run of the arms that remove documentation went green — p21 (trap), p22 (C0 and C1), p25 (C-mix and the trap row), the C0 arms of p26 and p27 at five frameworks",
+          "joint removal with the reference laid in: the zero-cost stub sweep of audit §223 on the frozen scaffolds (Generation L1 under C0 at five frameworks, the trap row at react) — after §221, before §225 and §228"
+        ],
+        "what_it_is_not": "none of these is the per-file pass, and none is the procedure §3.6 states; the evidence makes a break unlikely and does not measure its absence",
+        "tool_state": "tools/measure-gates.mjs scaffolds with the gate spec's own command (npm create … @latest), which is the behaviour audit §223 removed from the harness; re-running it as it stands would measure whatever is newest today rather than the frozen version"
+      }
+    },
+    "scanner_file_types": {
+      "state": "not reachable: the instrument is not carried",
+      "what": "§3.6: the same freeze-time pass checks the file types the version's tasks ship against the registered lexical scanner's list (diff_id, §6.4)",
+      "why": "no lexical scanner is carried here: the harness marks every checkpoint evidential and does not narrow §2.2's evidential test, which is the consumer the scanner's list keeps defined (check-freeze's harness row now says so — audit §249)"
+    }
+  },
+  "a_single_FW": {
+    "at_slice_model": "every 0.9 Stage 4 run of part (a) ran at claude-opus-5-5 under the frozen request configuration (model.checked). p24 and p25 ran at 0.9's registered values (n_sub 10, N_stall 3, N_idle 10, run_limit 60 minutes / 920,100 tokens / 600 calls); p21 and p22 ran at 0.8's (N_idle 30, 2,000,000 tokens) and are read for 0.9 by argument — the two values that differ reached no run (audit §240 §4, §241; carry-forward item 3)",
+    "pre_registered_checks": {
+      "catalog_acceptance": "see entry.catalog_acceptance",
+      "r_observation_count": {
+        "state": "executed; clears",
+        "audit": [
+          "§229",
+          "§241"
+        ],
+        "pilot": "p21 — the four selected trap tasks at react under C2, two seeds; 8 of 8 green, unaided, at the first submission; $0.34",
+        "read_out": "corpus/r-observations-0.9.json",
+        "result": "u = 1 and v = 1; at the registered s_trap of 60 every stage clears (R1 240, R2 48, R3 38.4 against n_min 20)",
+        "note": "§12 moves R's stage-attribution acceptance to (a′); what stays here is the observation-count criterion"
+      },
+      "c_mix": {
+        "state": "executed; closes on Δ_mix alone, pull suppression not-closable",
+        "audit": [
+          "§239",
+          "§240",
+          "§241"
+        ],
+        "pilot": "p25 — C-mix (Generation 4 and Trap 4, frozen variant v1, 10 seeds), C1 at τ 8000 and C2 comparison arms; 300 of 300 green; $23.37",
+        "read_out": "corpus/c-mix-check-0.9.json",
+        "result": "Δ_mix 0 points (C-mix 40/40 against C1 at 8000 80/80; C2 79/80), closing against ε_mix 25 on the Wald and the Newcombe interval alike; the C2 trap arm fired retrieval once in 60, so the pull-suppression region is empty at the realized rate: not-closable, and §3.5 closes the check on Δ_mix alone",
+        "finding": "the C-mix document set is 324 tokens, about 4% of τ_mix, so Δ_mix measured C2 against C2 plus 324 tokens of standing push — hole #25, carried (carry-forward item 1); the C2 firing rate at slice_model sits far under the planning assumption the pull-suppression check is sized at (item 2)"
+      },
+      "l1_saturation": {
+        "state": "executed; clears at the registered allocation",
+        "audit": [
+          "§229",
+          "§241"
+        ],
+        "pilot": "p22 — the two Generation L1 tasks at react, C1 at τ_max over both variants and 20 seeds each, plus C0; 100 of 100 green; $9.86",
+        "read_out": "corpus/saturation-0.9.json",
+        "result": "both tasks 40/40 under C1 and 10/10 under C0; worse-variant bound 86.09 against θ_sat 75",
+        "scope": "this is react's vote; §7.3 takes the saturation majority on the scored panel, not at Stage 4"
+      }
+    },
+    "registry_parameters": {
+      "state": "executed in §2.3's order; every row stands as registered",
+      "audit": [
+        "§237",
+        "§238",
+        "§239"
+      ],
+      "pilot": "p24 — the ten P1 tasks at react under C2, two seeds, at 0.9's registered values on the frozen scaffolds and the repaired task set; 20 of 20 green, all at the first submission; $1.16",
+      "read_outs": [
+        "corpus/knob-calibration-0.9-stage4.json",
+        "corpus/run-limit-0.9-stage4.json"
+      ],
+      "order": [
+        "n_sub: statistic 1, under its bound of 3 — the registered 10 stands",
+        "N_stall: statistic 1, under its bound of 2 — the registered 3 stands",
+        "N_idle: resolves at 10 (p90 9) against the registered call ceiling — the provisional 10 is confirmed",
+        "run_limit: the fixed sixty minutes buy 761 invocations at the p90 of 4.73 API seconds; no converging run was cut, so the call ceiling stays 600; the token ceiling on reading A of hole #16 (the user's decision, audit §239) is 761 × 1,499.8 = 1,141,348, upward, no run cut, so 920,100 stands — reading B (899,880) is recorded beside it",
+        "the ladder-paced bound (10 + 3) × 10 + 10 = 140 holds against 600, slack 460, so no repair of §2.3 fires"
+      ]
+    }
+  },
+  "a_prime_panel_authored": {
+    "d_judge_conformance": {
+      "state": "executed; the θ ground scores, the out-of-class ground demotes D for every framework",
+      "audit": [
+        "§245",
+        "§246"
+      ],
+      "read_outs": [
+        "corpus/judge-conformance.json",
+        "corpus/judge-residue.json"
+      ],
+      "judge": "judge@2b6794a45f33a0d6 — fixed during part (b) for two false negatives the D arm's model output found (a call-sourced binding pattern's names, a statement's closing semicolon); no pair was added, §4.5-d forbidding authoring at Stage 4, and tools/test-judge.mjs holds the controls",
+      "result": "false negatives 0/402, false positives 0/505, one-sided lower limits 0 on both estimators: the scored branch on that ground. pair_holdout is not applied — every pair was used to write the judge — so the claim is the weaker whole-set one",
+      "demotion": "§4.5-d: with no validated out-of-class class the class is declared not measurable, θ_D is judged on the in-class class alone, and D is demoted for every framework by §5.2-D's instrument branch; every pool task with a pair set (10 of 10) registers that branch as the one that applies. D is in X for 0.9 (§7.2: π = 100/92)"
+    },
+    "classifier_conformance": {
+      "state": "not reachable: the classifier is not carried",
+      "what": "§6.2's borrowed / invented classifier and §5.2-T's version-mixing classifier, each graded on synthesized artifacts",
+      "why": "this repository carries neither classifier; §12 Stage 3 lists none among the harness deliverables",
+      "branch": "see blinded_double_judgment, consumers 4 and 5"
+    },
+    "blinded_double_judgment": {
+      "state": "not reachable: one author cannot supply two independent judges",
+      "what": "κ_R (§6.4, 0.7 on the point estimate) is consumed by five procedures, each with its own branch for an agreement below it: (1) §5.2-R's R4/R5 judgments, (2) §5.2-I's runtime-diagnosis route, (3) §4.5-d's out-of-class pairs, (4) §6.2's classifier, (5) §5.2-T's version-mixing classifier",
+      "reading": "PENDING A DECISION (audit §249). κ_R's row writes the state as \"a measured agreement below this threshold\"; no agreement was measured. §4.5-d registers the unmeasured case for (3) — no validated class — and every manifest applies it. Read the same way for the other four, the version takes:",
+      "consumers": {
+        "1_R4_R5": "§5.2-R: a version missing the agreement criterion drops straight to the floor {R1, R2–5} without walking the merge order, and records the criterion's own shortfall — R's stage configuration for 0.9 is {R1, R2–5}",
+        "2_runtime_route": "§5.2-I: the runtime route is unsettled and every norm of every framework falls to the static route alone — which moves no classification here: no route of either kind passes for any pair (0 of 120), every norm is silent on every framework",
+        "3_out_of_class": "D demoted for every framework (above); registered in the manifests",
+        "4_F_classifier": "§6.2: a class below κ_R is reported as a diagnostic only and contributes 0 to the deduction; failure demotes nothing",
+        "5_T_classifier": "§5.2-T: the classifier is unsettled and T is scored from the migration success rate alone, annotated in §7.5's judged-instrument agreement row"
+      }
+    },
+    "r_stage_attribution": {
+      "state": "executed; clears — re-run at 0.9",
+      "audit": [
+        "§249 (re-run)",
+        "0.7 record"
+      ],
+      "instrument": "tools/check-attribution.mjs at attribute@544584063b97f44d, unchanged since the 0.7 record",
+      "sample": "traces/synthetic-0.7 (400 synthetic traces) with traces/key-0.7.json — authored on §4.4's injection infrastructure, the source §6.4 names for this row",
+      "result": "agreement with what the sample planted on 263 scored traces: 263/263 (232 at the planted stage, 31 ambiguous where the sample planted ambiguity); one-sided 95% Clopper-Pearson lower bound 98.87% against a_uniq 90% — CLEARS. The sample meets §6.4's floors (missing_accept 40 against 28, regressed_and_failed 19 against 12). The literal reading, unique alone, is 232/263 = 88.21% and is published beside it"
+    }
+  },
+  "b_multi_FW_slice": {
+    "state": "executed and frozen",
+    "audit": [
+      "§240",
+      "§242",
+      "§243",
+      "§244",
+      "§245",
+      "§246",
+      "§247",
+      "§248"
+    ],
+    "composition": "§12's own: every framework of the panel at slice_model and the floor seed allocation over Comprehension L2 / L3, Modification L3 / L4 and Generation L1 under C2, plus Generation L1 under C0 — 80 runs per framework, 400 (p26)",
+    "runs": "p26: 400 of 400 green at the version's reading, after the harness's Comprehension grading defect was fixed and 50 runs re-taken (§242) and t-retry-after-failure's v2 question was repaired and its 25 runs re-taken (§243); $28.34 with the re-takes and the 50 invalid runs",
+    "read_out": "corpus/slice-0.9.json",
+    "knots": "k_ctx stands at the provisional 0 / 20,000: the pooled median is 0, twice it forms no scale, and the version reads it under the (iii) branch (§243; carry-forward item 5). k_touch is re-derived at 1 / 4",
+    "exclusion_set": "nine pairs: K_ctx at Comprehension L2 / L3 and Modification L3 / L4 (C2), V_reg at Modification L3 / L4, A at Modification L3 / L4, P at Generation L1 (C0). Kept of those the slice ran: K_touch at Modification L3 / L4 (not-near-top), A at Generation L1 (interval-straddles-d_min), D at Generation L1",
+    "d_pair": "read from p27, a supplementary arm of the same Generation L1 cells, conditions and allocation that keeps each run's artifact (200 runs, 200 green, $12.03; §244–§246): D_conv 0 at every framework under C0 and C2, on the version's reading (test files left out, §5.2-D and §2.2) and on the whole tree; §7.1's not-near-top, the shared-failure case the second condition keeps; read with judge@2b6794a45f33a0d6. corpus/d-slice-0.9.json",
+    "recomputed_medians": "k_ctx's family is emptied by the exclusion set, so the recomputation is not-measurable and no comparison is taken (§12's registered state); k_touch's family is unchanged and its recomputed median is 2, the median the knot was set from",
+    "effective_weight_norm": "holds on the registered view weights (§247): on the version's reading, X = {D}, the highest cell is Repair L2 / L3 at 1.857 of its uniform share against e_cap 2; the view weights are re-registered unchanged. corpus/weights-0.9.json",
+    "frozen": "catalog/excluded-0.9.json = excluded@893bb9c4cee2f9dd and catalog/weights-0.9.json = weights@820e3c287b76b388, written by tools/freeze-4b.mjs and held by check-freeze (§248)",
+    "not_entered": "no slice run enters a scored population (§10-1); no scored panel run exists"
+  },
+  "order": {
+    "rule": "§12: first, at entry, catalog acceptance and the mode freeze with its build verification; then (a) and (a′), which share a point; then (b), its knots before its exclusion set",
+    "as_run": "gates and classification 2026-08-23..29; scaffolds frozen 2026-10-18; catalog acceptance 2026-10-10; (a) p21 and p22 2026-11-10..11, p24 2026-11-17, p25 2026-11-18; (b) p26 2026-11-22..23, p27 2026-11-23; knots before the exclusion set inside tools/measure-slice.mjs",
+    "departures": [
+      "gate 3's removal verification predates changes to every task it verified (entry.mode_freeze; open)",
+      "(a′)'s judge was fixed after (b) began (§246): the conformance verdict was re-taken at the fixed judge and D's pair was read with it, so the two agree with each other; the verdict the order puts before (b) was the earlier judge's, and it was the same 0/402 and 0/505",
+      "p21 and p22 ran at 0.8's knobs and are read for 0.9 by argument (§241)",
+      "D's pair was read from a supplementary arm rather than from the slice's own runs, whose trees were not kept (§244)",
+      "the harness moved during the stage, each move a repair recorded in its audit section: ab98a2c2 (p21, p22), ffab850d (p24), 504f476c (p25, and 350 of p26), 16ce367d (p26's 50 re-takes and the 25), 3c13f377 (p27)"
+    ]
+  },
+  "publication_duties": [
+    "§7.1: Comprehension L2 and L3 enter no view (K's context side is excluded at both, A is off them structurally); the report names them as tasks run without entering any view, their C2 runs staying in the core gate's population",
+    "§7.5's K knot inputs row: k_ctx not re-derived (a median of 0 forms no scale, read under (iii)) and its recomputation not-measurable; k_touch re-derived at 1 / 4, recomputed at 2; units removed by n_K: 0 for both",
+    "§7.5's non-degeneracy evidence row: every framework's value behind each decision, D's per condition",
+    "§7.5's judged-instrument agreement row: κ not measured for any of the five procedures, and the branch each takes",
+    "§7.2: D in the demoted set for every framework (π = 100/92)",
+    "§7.5's effective-weight table: E per cell and framework (corpus/weights-0.9.json), the attainable R figure beside it",
+    "§13-10: the pairs the slice does not run keep their weight, and the difference is recorded"
+  ],
+  "carried_forward": {
+    "record": "docs/AOI-spec-0.9-carry-forward.md",
+    "items": [
+      "1. hole #25 — the C-mix set has a ceiling and no floor",
+      "2. the C2 firing rate at slice_model is far under the planning assumption",
+      "3. hole #14 — p21 and p22 read for 0.9 by argument",
+      "4. hole #16 — the token ceiling's two readings at p24",
+      "5. a K knot whose slice median is zero forms no scale"
+    ],
+    "proposed": "6. κ_R's row writes its state as a measured agreement below the threshold; the unmeasured state has a branch at §4.5-d only (pending the decision in a_prime.blinded_double_judgment)"
+  },
+  "record_defects_fixed_at_249": [
+    "corpus/stage-4-0.8.json, retakes_at_0_9_slice_model: five dollar amounts had been eaten by the shell when the paragraph was written (89f5c285) — '156 runs, 3.09' was $13.09, '.19' $1.19, '/usr/bin/bash.34' $0.34, '.86' $9.86, '.70' $1.70; restored from the same record's by_arm_usd and audit §229",
+    "tools/check-freeze.mjs, the harness row: its grounds were a literal that had gone stale (a ledger with paid runs given as a ground; knobs said to await the Stage 4 calibration that p24 had made). It now reads the harness's stand-in defaults and its evidential marking; tools/test-freeze.mjs holds a control"
+  ],
+  "spend": {
+    "arms_usd": {
+      "p21": 0.34,
+      "p22": 9.86,
+      "p24": 1.16,
+      "p25": 23.37,
+      "p26": 28.34,
+      "p27": 12.03
+    },
+    "total_usd": 75.1,
+    "ledger": "$264.59 of $290 after p27; nothing since"
+  },
+  "_evidence_digest": "sha256 of each file read as UTF-8 with CRLF taken as LF, so a checkout that converts line endings names the same file",
+  "evidence": {
+    "corpus/catalog-acceptance-0.8.json": "0d3359ad02e6a3118511977aa34b546d6e31d1be78ff3f149346c02b0307f49d",
+    "catalog/panel.proposed.json": "4264d371e65d6078891e4e5c9440706c9436c3e299a7c2def296b9c017e2a57b",
+    "corpus/knob-calibration-0.9-stage4.json": "d7e5fbefcbd0446611665d362611a3b1f93e3248ba06e86cab991d51422eeb42",
+    "corpus/run-limit-0.9-stage4.json": "2e9bc8694579ca3853e37d491671d65633da155484fc5854284d18cb6b2cf22f",
+    "corpus/r-observations-0.9.json": "a06c3b883fe887b4106f4be45910fded6652d9b01b0f946ea1774e65063ea4b8",
+    "corpus/c-mix-check-0.9.json": "9f5321f1bde4d6bc8702243a838c8ec4c853b72cf079b01245010db5aed8fb86",
+    "corpus/saturation-0.9.json": "120b4210c92aa45476d68cddc58589c48097dfa099f24c6849b63c63e0b4e861",
+    "corpus/judge-conformance.json": "51c37c7ef43f9959900941cd825a16952306fd5c2d84a7e56c93c70df2bbe81b",
+    "corpus/judge-residue.json": "304fc360071fa742cdc1a2df614c171d6a0f07d0a2af560cd1ba6c392c4483bd",
+    "traces/key-0.7.json": "0a2983ef6f26d7bd8bc8a47e8f86eef2a71bbc3aab9cb680ea644728b6d5cc9d",
+    "corpus/slice-0.9.json": "41bd3dcf54f440d9e8dcf3df96a2794f9ccc6d5c4882477ba45718d5ddbe611e",
+    "corpus/d-slice-0.9.json": "5a436d8bbba04828b7aa0e8e52533046b92c158f8331b0e8ee2fb5aaead3d915",
+    "corpus/weights-0.9.json": "0068a0ebaeb01279fda9ac819af227a854509945348afd610cb72284928385c8",
+    "catalog/excluded-0.9.json": "eb633333ddae8acab84a8f5f0193b77f132315e49279e4804b272ecc6a6fe108",
+    "catalog/weights-0.9.json": "6b9c6349aa1d3f2fd5059aca818d3f9fa3a5ae04fe247bcd69796703f54d72e0",
+    "docs/AOI-spec-0.9-carry-forward.md": "5f3e488c9029baafb21c8fd56bcab301d5d57243b36a7b20ee01ff5b81fd62db",
+    "tools/gate-results (90 files, digest of the sorted path-and-sha256 list)": "3156651655a7d89f7d980effad5463b4e56cf756d080762478784c31b4f6cf07"
+  }
+}

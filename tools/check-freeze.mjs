@@ -240,9 +240,25 @@ function harnessRow() {
   if (!has('tools/harness.mjs')) return ['absent', 'no submission harness in this repository; §12 Stage 3 lists what a run loop would call and no stage builds the loop'];
   const ledger = readJson('tools/run-ledger.json');
   const paidRuns = (ledger?.runs ?? []).length;
+  // THE GROUNDS ARE READ, NOT WRITTEN. This row said "partial on two grounds"
+  // and named, as the first, a ledger with paid runs on it — which is not a
+  // ground — and, as the second, knobs "§2.3 calibrates on the Stage 4 pilot",
+  // after 0.9's Stage 4 part (a) had calibrated them (audit §238–§239: every
+  // row stands). What keeps the member partial is read off the harness: the
+  // defaults its RULE carries for n_sub, N_stall and the call ceiling, which are
+  // stand-ins a run at the registered values overrides on its command line, and
+  // the checkpoints it marks evidential without §2.2's narrowing (audit §249).
+  const src = readFileSync(join(ROOT, 'tools', 'harness.mjs'), 'utf8');
+  const rule = /export const RULE = \{([\s\S]*?)\n\};/.exec(src)?.[1] ?? '';
+  const num = (key) => new RegExp(`\\n\\s*${key}: (\\d+),`).exec(rule)?.[1] ?? '?';
+  const allEvidential = /evidential: true/.test(src) && !/evidential: (false|isEvidential|evidentialOf)/.test(src);
+  const grounds = [
+    `its own defaults for n_sub, N_stall and the call ceiling are stand-ins (${num('n_sub')}, ${num('n_stall')}, ${num('run_limit')}), which a run at the registered values overrides on its command line — 0.9's values were settled at Stage 4 part (a) and every 0.9 pilot passes them`,
+    ...(allEvidential ? ['every checkpoint is marked evidential: §2.2\'s evidential test, which reads diff_id\'s formatting-only property, is not narrowed and the scanner it needs is not carried'] : []),
+  ];
   return ['partial',
-    'tools/harness.mjs — the §2.2 loop: scaffolds the task, emits aoi-trace/0.7 and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates. The model driver runs behind a spend valve that refuses without a deliberate cap, without an explicit key, past the ledger, and on any model the price table cannot account. '
-    + `Partial on two grounds: ${paidRuns === 0 ? 'no paid run is on the ledger yet — the driver has never met a live endpoint' : `${paidRuns} paid run(s) on the ledger, $${ledger?.spent_usd ?? 0} of $${ledger?.cap_usd ?? '?'} spent`}, and n_sub / N_stall / N_idle / run_limit are stand-ins §2.3 calibrates on the Stage 4 pilot`];
+    'tools/harness.mjs — the §2.2 loop: scaffolds the task, emits aoi-trace/0.7 and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates. The model driver runs behind a spend valve that refuses without a deliberate cap, without an explicit key, past the ledger, and on any model the price table cannot account, and pins each model\'s request configuration. '
+    + `Partial: ${grounds.join('; and ')}. ${paidRuns === 0 ? 'No paid run is on the ledger yet.' : `${paidRuns} paid run(s) on the ledger, $${ledger?.spent_usd ?? 0} of $${ledger?.cap_usd ?? '?'} spent.`}`];
 }
 
 /** §6.4's tokenizer, carried as a design target and pinned by digest. */

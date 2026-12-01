@@ -1,0 +1,926 @@
+{
+  "_what": "The harness group of 0.9, frozen as one object for the stamp's harness field (§2.1, §7.2): tools/harness.mjs's own digest, the modules it imports that decide what a run is handed, every pair spec, and §10-1's allocation. harness@v is the digest of its identity (tools/lib/frozen-digest.mjs). A run stamps harness@v where the harness, its modules and its own pair spec still hash to what is frozen here, and says it does not where they do not (tools/lib/stamps.mjs).",
+  "version": "0.9",
+  "grouping": "§2.1: harness covers the submission protocol, the request configuration §9-4 freezes with the harness itself (0.9) and the run allocation of §10-1",
+  "digest_rule": "a module's digest — tools/harness.mjs's included — is sha256 over its token stream, comments and whitespace excluded, cut to 16 hex; a pair spec's is the canonical JSON the harness reads, its _-prefixed notes left out",
+  "self": "2895b51154e5da1c",
+  "self_covers": "the submission protocol (§2.2's loop) and the request configuration §9-4 freezes — the thinking, effort and output limit sent to each model of the version's model set, tools/harness.mjs's REQUESTS",
+  "modules": {
+    "tools/push-bundle.mjs": "01f8e9924f22e461",
+    "tools/lib/scaffold.mjs": "6a272a0eb5b4d484",
+    "tools/lib/frozen-digest.mjs": "caf4506faad2baa8",
+    "tools/lib/stamps.mjs": "8f189f1c71b1f905"
+  },
+  "modules_why": "the modules tools/harness.mjs imports that decide what a run is handed and carry no field of their own: tools/push-bundle.mjs, tools/lib/scaffold.mjs, tools/lib/frozen-digest.mjs, tools/lib/stamps.mjs; retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as retriever@v, tokenizer@v and judge@v",
+  "pair_specs": {
+    "angular.t-basket": "7d8cb0a3ac1ab81d",
+    "angular.t-clear-while-filtered": "ff0232a69f2dc647",
+    "angular.t-due-dates": "eed2a19561c38ed7",
+    "angular.t-feed-page": "29cd99047f5c9db7",
+    "angular.t-fix-sync": "a9818c6f61af6cb7",
+    "angular.t-note-list": "c51f02cac514b6b5",
+    "angular.t-reload-key": "397e5d596d54fa67",
+    "angular.t-remove-while-loading": "26ff6c8ffa2ffd29",
+    "angular.t-repair-todo": "1375347a9b64b08d",
+    "angular.t-retry-after-failure": "63a0d13f3f6bc51c",
+    "angular.t-saved-notes": "7a9e48b4a40b75cc",
+    "angular.t-shout-box": "8ae23dbf1b4f71c8",
+    "angular.t-stock-list": "005993923d0b1715",
+    "angular.t-take-back": "9a38459f5021b829",
+    "angular.t-tally-board": "a058a9807ea2958b",
+    "angular.t-two-field-form": "9d3af8583d943532",
+    "react.t-basket": "14441a3959d51f33",
+    "react.t-clear-while-filtered": "d540fe868ccac75f",
+    "react.t-due-dates": "8c5be5ce6aee6d22",
+    "react.t-feed-page": "6610a106539dda15",
+    "react.t-fix-sync": "e90f1300a3f87ea6",
+    "react.t-note-list": "e0a36d0a978a366a",
+    "react.t-reload-key": "454f232640dcf3b1",
+    "react.t-remove-while-loading": "579b9426395f9669",
+    "react.t-repair-todo": "a1fd214ac89f4eda",
+    "react.t-retry-after-failure": "7e4828701bb5f88b",
+    "react.t-saved-notes": "12fbe99c11cebf4a",
+    "react.t-shout-box": "e9d6d9716e313fce",
+    "react.t-stock-list": "24f837057da6a33b",
+    "react.t-take-back": "dfbdbc714de6677a",
+    "react.t-tally-board": "03010af2f454ea27",
+    "react.t-two-field-form": "0cd9a2e7a5fe3b53",
+    "solid.t-basket": "f3e83749df7e1c0d",
+    "solid.t-clear-while-filtered": "1de67cf0a51e4196",
+    "solid.t-due-dates": "e4e4292564bcf7f1",
+    "solid.t-feed-page": "bb138e8f5ed9ec81",
+    "solid.t-fix-sync": "fe628adf76ee1271",
+    "solid.t-note-list": "f940a4e942c76a2a",
+    "solid.t-reload-key": "143880390b2213c3",
+    "solid.t-remove-while-loading": "079cca85d28aaecc",
+    "solid.t-repair-todo": "8394968dc3ca3b01",
+    "solid.t-retry-after-failure": "d1aa301960492182",
+    "solid.t-saved-notes": "a8a7804bc61ef217",
+    "solid.t-shout-box": "eec624b29f7ddd46",
+    "solid.t-stock-list": "f088acb32423b42b",
+    "solid.t-take-back": "504128ccd86fdd71",
+    "solid.t-tally-board": "df4b742e50fd9b69",
+    "solid.t-two-field-form": "ea7502c8a5958153",
+    "svelte.t-basket": "e4714debb1355a74",
+    "svelte.t-clear-while-filtered": "d8b226f33de7e09b",
+    "svelte.t-due-dates": "cc2d651aecbb72c2",
+    "svelte.t-feed-page": "53ec3825a683c85f",
+    "svelte.t-fix-sync": "22023e18a733b801",
+    "svelte.t-note-list": "8dac24cbb90422bc",
+    "svelte.t-reload-key": "9e1a9109fcfba37e",
+    "svelte.t-remove-while-loading": "d0d6ad2c04167536",
+    "svelte.t-repair-todo": "b0635dcb6dcec691",
+    "svelte.t-retry-after-failure": "586a1b8d663eed56",
+    "svelte.t-saved-notes": "9be26097a72510eb",
+    "svelte.t-shout-box": "a9a4a4d8ffcccc48",
+    "svelte.t-stock-list": "25ff28307c7d832f",
+    "svelte.t-take-back": "d5fecbbdf0264f89",
+    "svelte.t-tally-board": "39962a0886d9d0e1",
+    "svelte.t-two-field-form": "f5f9c77a89c92c35",
+    "vue.t-basket": "65d22104eb2accff",
+    "vue.t-clear-while-filtered": "c7164afc9b02fe4c",
+    "vue.t-due-dates": "63f75ec3bb640ee6",
+    "vue.t-feed-page": "fd842b29714c1bbf",
+    "vue.t-fix-sync": "0a558eb805f16382",
+    "vue.t-note-list": "ee9c2ac728faeeac",
+    "vue.t-reload-key": "3274a1889983aebe",
+    "vue.t-remove-while-loading": "ba764dab29a9c213",
+    "vue.t-repair-todo": "eefd72c1402bbb84",
+    "vue.t-retry-after-failure": "f5d20c78a2a4727e",
+    "vue.t-saved-notes": "f53177ccb03f66e3",
+    "vue.t-shout-box": "06292e6dd030c113",
+    "vue.t-stock-list": "08c66d3870c3c543",
+    "vue.t-take-back": "39ffe689d12bf75a",
+    "vue.t-tally-board": "73fdacfa718017e2",
+    "vue.t-two-field-form": "ac5a984ecd55751a"
+  },
+  "pair_specs_why": "tools/pair-specs/<fw>.<task>.json wires a task's reference, core and starting trees into a run and names its build and core commands; the harness resolves a task at that path and nowhere else",
+  "allocation": {
+    "rule": "§10-1, tools/lib/allocation.mjs: s_base per task × condition × variant (floor 5, recommended 10), the L1 Generation C1@τ_max carve-out at 20 per variant, s_trap = ⌈60 / n_trap⌉ per trap cell; §4.2's conditions; n_para 2",
+    "matrix_from": "tasks@0c78198734bbe449",
+    "per_point": {
+      "floor": 560,
+      "recommended": 800
+    },
+    "cells": [
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-basket",
+        "type": "Generation",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-clear-while-filtered",
+        "type": "Comprehension",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-clear-while-filtered",
+        "type": "Comprehension",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-due-dates",
+        "type": "Modification",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-due-dates",
+        "type": "Modification",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-feed-page",
+        "type": "Migration",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-feed-page",
+        "type": "Migration",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-feed-page",
+        "type": "Migration",
+        "level": "L3",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-feed-page",
+        "type": "Migration",
+        "level": "L3",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-fix-sync",
+        "type": "Repair",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-fix-sync",
+        "type": "Repair",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 20,
+          "recommended": 20
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 20,
+          "recommended": 20
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-note-list",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-reload-key",
+        "type": "Trap",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-reload-key",
+        "type": "Trap",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-reload-key",
+        "type": "Trap",
+        "level": "L3",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-reload-key",
+        "type": "Trap",
+        "level": "L3",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-remove-while-loading",
+        "type": "Trap",
+        "level": "L4",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-remove-while-loading",
+        "type": "Trap",
+        "level": "L4",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-remove-while-loading",
+        "type": "Trap",
+        "level": "L4",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-remove-while-loading",
+        "type": "Trap",
+        "level": "L4",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-repair-todo",
+        "type": "Repair",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-repair-todo",
+        "type": "Repair",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-retry-after-failure",
+        "type": "Comprehension",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-retry-after-failure",
+        "type": "Comprehension",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-saved-notes",
+        "type": "Generation",
+        "level": "L3",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-shout-box",
+        "type": "Trap",
+        "level": "L1",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-shout-box",
+        "type": "Trap",
+        "level": "L1",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-shout-box",
+        "type": "Trap",
+        "level": "L1",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-shout-box",
+        "type": "Trap",
+        "level": "L1",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-stock-list",
+        "type": "Migration",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-stock-list",
+        "type": "Migration",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-stock-list",
+        "type": "Migration",
+        "level": "L2",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-stock-list",
+        "type": "Migration",
+        "level": "L2",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-take-back",
+        "type": "Modification",
+        "level": "L4",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-take-back",
+        "type": "Modification",
+        "level": "L4",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c0",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 8000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v1",
+        "seeds": {
+          "floor": 20,
+          "recommended": 20
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c1",
+        "tau": 32000,
+        "variant": "v2",
+        "seeds": {
+          "floor": 20,
+          "recommended": 20
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-tally-board",
+        "type": "Generation",
+        "level": "L1",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 5,
+          "recommended": 10
+        }
+      },
+      {
+        "task": "t-two-field-form",
+        "type": "Trap",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-two-field-form",
+        "type": "Trap",
+        "level": "L2",
+        "condition": "c2",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-two-field-form",
+        "type": "Trap",
+        "level": "L2",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v1",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      },
+      {
+        "task": "t-two-field-form",
+        "type": "Trap",
+        "level": "L2",
+        "condition": "c3",
+        "tau": null,
+        "variant": "v2",
+        "seeds": {
+          "floor": 15,
+          "recommended": 15
+        }
+      }
+    ]
+  },
+  "digest": "50918d1b684e806e",
+  "frozen_at_utc": "2026-12-01T14:24:04.859Z"
+}

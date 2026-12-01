@@ -60,6 +60,9 @@ const check = (ok, okWhy, failWhy) => {
 const NEEDED = [
   'corpus', 'ladder', 'schema',
   'tools/retrieve.mjs', 'tools/judge.mjs', 'tools/tokenizer.mjs', 'tools/harness.mjs', 'tools/check-freeze.mjs',
+  // The harness group's members (audit §254): the modules the harness imports
+  // that decide what a run is handed, and the pair specs.
+  'tools/push-bundle.mjs', 'tools/lib', 'tools/pair-specs',
 ];
 const TASK_FILES = ['task.json', 'injections.json'];
 const TASK_SUBFILES = [['pairs', 'in-class.json'], ['pairs', 'inequivalent.json']];
@@ -163,7 +166,9 @@ const CASES = [
   { member: 'the adversarial corpus', artifact: 'corpus/adversarial.json', from: '+', to: '-' },
   { member: 'the retriever', artifact: 'tools/retrieve.mjs', from: '+', to: '-' },
   { member: 'the C-mix document set', artifact: 'corpus/c-mix.json', from: '+', to: '-' },
-  { member: 'hint-ladder parameters', artifact: 'ladder/steps.json', from: '~', to: '-' },
+  // Held since audit §254: the registry object carries the steps and settles
+  // N_stall and N_idle, where the row had said partial with both "not here".
+  { member: 'hint-ladder parameters', artifact: 'ladder/steps.json', from: '+', to: '-' },
   { member: 'gold document sets', artifact: 'corpus/gold-sets.json', from: '+', to: '-' },
   { member: 'the equivalence judge', artifact: 'tools/judge.mjs', from: '+', to: '-' },
   { member: 'the tokenizer', artifact: 'tools/tokenizer.mjs', from: '+', to: '-' },
@@ -313,8 +318,8 @@ for (const c of CASES) {
   const base = run(d).rows;
   check(base.get(TASKS)?.mark === '+' && /tasks@[0-9a-f]{16}, 51 task director/.test(base.get(TASKS)?.detail ?? ''),
     'over the whole task tree the task row holds tasks@v, every digest verified', `${base.get(TASKS)?.mark}: ${base.get(TASKS)?.detail}`);
-  check(base.get(REG)?.mark === '+' && /registry@[0-9a-f]{16}: §6\.4 of docs\/AOI-spec-0\.9\.md verified/.test(base.get(REG)?.detail ?? ''),
-    'the registry row holds registry@v, §6.4\'s text verified', `${base.get(REG)?.mark}: ${base.get(REG)?.detail}`);
+  check(base.get(REG)?.mark === '+' && /registry@[0-9a-f]{16}: §6\.4 of docs\/AOI-spec-0\.9\.md and ladder\/steps\.json verified/.test(base.get(REG)?.detail ?? ''),
+    'the registry row holds registry@v, §6.4\'s text and the ladder\'s steps verified', `${base.get(REG)?.mark}: ${base.get(REG)?.detail}`);
 
   const v = join(d, 'tasks', 't-note-list', 'variants', 'v1.md');
   writeFileSync(v, readFileSync(v, 'utf8') + '\none line more\n');
@@ -386,6 +391,104 @@ for (const c of CASES) {
     'provenance is not identity: a changed statistic and source beside the same pairs leave both rows held',
     'a provenance edit moved a row, so the digest names the evidence rather than the object');
   rmSync(d, { recursive: true, force: true });
+}
+
+// ---- the harness group, its allocation, and the ladder (audit §254) ------------------
+//
+// Three rows were literals written before what they inventory existed — the
+// submission protocol and the run allocation 'absent', the ladder 'partial'
+// with "N_stall and N_idle are Stage 4's and are not here" after Stage 4 had
+// settled both. Each now reads catalog/harness-<v>.json or the registry object,
+// and each is moved here to see it move. A comment in a module and a note in a
+// pair spec are not identity, and moving one leaves the row held.
+{
+  const { frozenDigest: fd, harnessIdentity } = await import(new URL('./lib/frozen-digest.mjs', import.meta.url).href);
+  const SUB = 'the submission protocol';
+  const ALLOC = 'the run allocation of §10-1';
+  const LADDER = 'hint-ladder parameters';
+  const REG = 'the calibration registry';
+  const CAT = 'the common core norm catalog and the FW × norm status matrix';
+  const rows0 = run(base).rows;
+  check(rows0.get(SUB)?.mark === '+' && /harness@[0-9a-f]{16}: tools\/harness\.mjs self@[0-9a-f]{16} .*80 pair spec\(s\), every digest verified/.test(rows0.get(SUB)?.detail ?? ''),
+    'the submission protocol row holds harness@v, the harness, its modules and 80 pair specs verified', `${rows0.get(SUB)?.mark}: ${rows0.get(SUB)?.detail}`);
+  check(rows0.get(ALLOC)?.mark === '+' && /68 cell\(s\) per framework × model .*560 runs at the floor and 800 at the recommendation/.test(rows0.get(ALLOC)?.detail ?? ''),
+    'the allocation row holds the frozen cells: 560 and 800 per point, and the rule reproduces them', `${rows0.get(ALLOC)?.mark}: ${rows0.get(ALLOC)?.detail}`);
+  check(rows0.get(LADDER)?.mark === '+' && /carried by registry@[0-9a-f]{16} with N_stall 3 and N_idle 10/.test(rows0.get(LADDER)?.detail ?? ''),
+    'the ladder row holds: the registry object carries the steps and settles N_stall and N_idle', `${rows0.get(LADDER)?.mark}: ${rows0.get(LADDER)?.detail}`);
+  check(/catalog@[0-9a-f]{16}/.test(rows0.get(CAT)?.detail ?? ''),
+    'the catalog row names the digest a run stamps over the catalog\'s content', `${rows0.get(CAT)?.detail}`);
+
+  // A pair spec's command, a module's code, the harness's code: each named.
+  const d = fixture();
+  const spec = join(d, 'tools', 'pair-specs', 'vue.t-shout-box.json');
+  writeFileSync(spec, readFileSync(spec, 'utf8').replace('"build": "npm run build"', '"build": "npm run build -- --mode x"'));
+  const pb = join(d, 'tools', 'push-bundle.mjs');
+  writeFileSync(pb, readFileSync(pb, 'utf8') + '\nexport const PROBE = 1;\n');
+  const hm = join(d, 'tools', 'harness.mjs');
+  writeFileSync(hm, readFileSync(hm, 'utf8') + '\nconst PROBE = 1;\n');
+  const moved = run(d).rows.get(SUB);
+  check(moved?.mark === '~' && /tools\/harness\.mjs moved; tools\/push-bundle\.mjs moved; 1 pair spec\(s\) moved or gone \(vue\.t-shout-box\)/.test(moved?.detail ?? ''),
+    'a pair spec\'s build command, a module\'s code and the harness\'s code changed after the freeze: the row goes partial and names each',
+    `${moved?.mark}: ${moved?.detail}`);
+  rmSync(d, { recursive: true, force: true });
+
+  const n = fixture();
+  const spec2 = join(n, 'tools', 'pair-specs', 'vue.t-shout-box.json');
+  writeFileSync(spec2, readFileSync(spec2, 'utf8').replace('"_derived_why": "', '"_derived_why": "A NOTE EDITED. '));
+  const hm2 = join(n, 'tools', 'harness.mjs');
+  writeFileSync(hm2, readFileSync(hm2, 'utf8') + '\n// a comment added after the freeze\n');
+  const noted = run(n).rows.get(SUB);
+  check(noted?.mark === '+',
+    'a note in a pair spec and a comment in the harness are not identity: the row stays held',
+    `a note or a comment moved the row to ${noted?.mark}: ${noted?.detail}`);
+  rmSync(n, { recursive: true, force: true });
+
+  // The allocation: an edit the digest was not recomputed over, then one it
+  // was — the second is caught by the rule, not by the digest.
+  const a = fixture();
+  const hp = join(a, 'catalog', 'harness-0.9.json');
+  const h = JSON.parse(readFileSync(hp, 'utf8'));
+  const swapped = structuredClone(h);
+  swapped.allocation.cells[0].variant = 'v3';
+  writeFileSync(hp, JSON.stringify(swapped));
+  const unsealed = run(a).rows;
+  check(unsealed.get(ALLOC)?.mark === '~' && /edited since it was frozen/.test(unsealed.get(ALLOC)?.detail ?? '') && unsealed.get(SUB)?.mark === '~',
+    'an allocation edited after the freeze no longer hashes: the allocation and submission rows go partial',
+    `${unsealed.get(ALLOC)?.mark}: ${unsealed.get(ALLOC)?.detail} | ${unsealed.get(SUB)?.mark}`);
+  swapped.digest = fd(harnessIdentity(swapped));
+  writeFileSync(hp, JSON.stringify(swapped));
+  const resealed = run(a).rows.get(ALLOC);
+  check(resealed?.mark === '~' && /no longer yields the frozen cells/.test(resealed?.detail ?? ''),
+    '... and resealed over the edit, the totals still match and the rule applied to the matrix does not yield the cells',
+    `${resealed?.mark}: ${resealed?.detail}`);
+  rmSync(a, { recursive: true, force: true });
+
+  // The ladder: steps that moved since the registry froze them. The registry
+  // row reads §6.4 before the steps, so this fixture carries the specification.
+  const l = fixture();
+  mkdirSync(join(l, 'docs'), { recursive: true });
+  cpSync(join(ROOT, 'docs', 'AOI-spec-0.9.md'), join(l, 'docs', 'AOI-spec-0.9.md'));
+  const lbase = run(l).rows;
+  check(lbase.get(REG)?.mark === '+' && lbase.get(LADDER)?.mark === '+',
+    'with the specification laid, the registry and ladder rows both start held', `${lbase.get(REG)?.mark}: ${lbase.get(REG)?.detail} | ${lbase.get(LADDER)?.mark}`);
+  const lp = join(l, 'ladder', 'steps.json');
+  const steps = JSON.parse(readFileSync(lp, 'utf8'));
+  steps.steps[0].probe = 'moved';
+  writeFileSync(lp, JSON.stringify(steps, null, 2));
+  const lrows = run(l).rows;
+  check(lrows.get(LADDER)?.mark === '~' && /no longer hashes to the steps registry@/.test(lrows.get(LADDER)?.detail ?? '')
+    && lrows.get(REG)?.mark === '~' && /ladder\/steps\.json no longer hashes/.test(lrows.get(REG)?.detail ?? ''),
+    'steps that moved after the registry froze them: the ladder row and the registry row go partial',
+    `${lrows.get(LADDER)?.mark}: ${lrows.get(LADDER)?.detail} | ${lrows.get(REG)?.mark}: ${lrows.get(REG)?.detail}`);
+  rmSync(l, { recursive: true, force: true });
+
+  const g = fixture();
+  rmSync(join(g, 'catalog', 'harness-0.9.json'));
+  const gone = run(g).rows;
+  check(gone.get(SUB)?.mark === '-' && gone.get(ALLOC)?.mark === '-',
+    'without the harness object the submission and allocation rows are absent — the rows read',
+    `${gone.get(SUB)?.mark}: ${gone.get(SUB)?.detail} | ${gone.get(ALLOC)?.mark}: ${gone.get(ALLOC)?.detail}`);
+  rmSync(g, { recursive: true, force: true });
 }
 
 rmSync(base, { recursive: true, force: true });

@@ -27,7 +27,10 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { frozenDigest, excludedIdentity, weightsIdentity, tasksIdentity, registryIdentity, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
+import { frozenDigest, canonical, excludedIdentity, weightsIdentity, tasksIdentity, registryIdentity, harnessIdentity, catalogIdentity, CATALOG_FILES, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
+import { harnessSelf, moduleDigests, pairSpecDigests } from './lib/stamps.mjs';
+import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
+import { parser } from './judge.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -42,6 +45,9 @@ const rootArg = process.argv.indexOf('--root');
 const ROOT = rootArg >= 0 && process.argv[rootArg + 1]
   ? resolve(process.argv[rootArg + 1])
   : join(HERE, '..');
+// The parser the harness's own digest and its modules' are token streams of
+// (tools/lib/frozen-digest.mjs's tokenDigest), loaded once.
+const TS = await parser();
 
 const has = (rel) => existsSync(join(ROOT, rel));
 const dirs = (rel) => {
@@ -237,7 +243,66 @@ function registryRow() {
   const section = registrySection(readFileSync(specPath, 'utf8'));
   const digest = section ? createHash('sha256').update(section).digest('hex') : null;
   if (digest !== f.spec?.digest) return ['partial', `${rel} — registry@${f.digest}: §6.4 of ${f.spec?.path} no longer hashes to the text it froze`];
-  return ['held', `${rel} — registry@${f.digest}: §6.4 of ${f.spec.path} verified, ${Object.keys(f.settled ?? {}).length} value(s) settled at Stage 4, ${Object.keys(f.readings ?? {}).length} reading(s); pending at Stage 5: ${(f.pending_stage_5 ?? []).length}`];
+  // The hint ladder's steps, which §2.1 puts in this group (audit §254).
+  if (f.ladder && (!has(f.ladder.path ?? '') || fileSha(join(ROOT, f.ladder.path)) !== f.ladder.sha256)) {
+    return ['partial', `${rel} — registry@${f.digest}: ${f.ladder.path} no longer hashes to the steps it froze`];
+  }
+  const ladderPart = f.ladder ? ` and ${f.ladder.path}` : '';
+  return ['held', `${rel} — registry@${f.digest}: §6.4 of ${f.spec.path}${ladderPart} verified, ${Object.keys(f.settled ?? {}).length} value(s) settled at Stage 4, ${Object.keys(f.readings ?? {}).length} reading(s); pending at Stage 5: ${(f.pending_stage_5 ?? []).length}`];
+}
+
+/**
+ * §2.2's submission protocol and the request configuration §9-4 freezes with
+ * the harness, as the stamp's harness field names them (audit §254):
+ * catalog/harness-<v>.json holds tools/harness.mjs's own digest, the digests of
+ * the modules it imports that decide what a run is handed, and every pair
+ * spec's, and this row recomputes them from the tree. Until §254 the row was a
+ * literal 'absent', written before the harness existed and never read again.
+ */
+function submissionRow() {
+  if (!has('tools/harness.mjs')) return ['absent', 'no tools/harness.mjs'];
+  const rel = latestFrozen('harness');
+  if (!rel) return ['absent', 'tools/harness.mjs carries the loop and the request configuration; no catalog/harness-<v>.json freezes them for the stamp (tools/freeze-components.mjs writes it)'];
+  const f = readJson(rel);
+  if (!f) return ['partial', `${rel} does not parse`];
+  if (frozenDigest(harnessIdentity(f)) !== f.digest) return ['partial', `${rel} does not hash to harness@${f.digest} — edited since it was frozen`];
+  const off = [];
+  if (harnessSelf(TS, ROOT) !== f.self) off.push('tools/harness.mjs moved');
+  const mods = moduleDigests(TS, ROOT);
+  for (const p of [...new Set([...Object.keys(f.modules ?? {}), ...Object.keys(mods)])].sort()) {
+    if ((f.modules ?? {})[p] !== mods[p]) off.push(`${p} moved`);
+  }
+  const specs = pairSpecDigests(ROOT);
+  const moved = Object.keys(f.pair_specs ?? {}).filter((k) => specs[k] !== f.pair_specs[k]);
+  const added = Object.keys(specs).filter((k) => !(k in (f.pair_specs ?? {})));
+  if (moved.length) off.push(`${moved.length} pair spec(s) moved or gone (${moved.slice(0, 3).join(', ')}${moved.length > 3 ? ', …' : ''})`);
+  if (added.length) off.push(`${added.length} pair spec(s) not frozen (${added.slice(0, 3).join(', ')}${added.length > 3 ? ', …' : ''})`);
+  if (off.length) return ['partial', `against ${rel} (harness@${f.digest}): ${off.join('; ')}`];
+  return ['held', `${rel} — harness@${f.digest}: tools/harness.mjs self@${f.self} (the loop and its REQUESTS), ${Object.keys(f.modules ?? {}).length} module(s) and ${Object.keys(f.pair_specs ?? {}).length} pair spec(s), every digest verified`];
+}
+
+/**
+ * §10-1's run allocation, frozen in the harness object (audit §254): its totals
+ * are §10's, it was taken over the frozen tasks object's matrix, and §10-1's
+ * rule applied to that matrix still yields it. Until §254 a literal 'absent'.
+ */
+function allocationRow() {
+  const rel = latestFrozen('harness');
+  if (!rel) return ['absent', "tools/lib/allocation.mjs states §10-1's rule; no catalog/harness-<v>.json freezes the cells it yields"];
+  const f = readJson(rel);
+  if (!f) return ['partial', `${rel} does not parse`];
+  if (frozenDigest(harnessIdentity(f)) !== f.digest) return ['partial', `${rel} does not hash to harness@${f.digest} — edited since it was frozen`];
+  const cells = f.allocation?.cells ?? [];
+  if (!cells.length) return ['partial', `${rel} carries no allocation`];
+  const bad = Object.keys(PER_POINT).filter((a) => runsPerPoint(cells, a) !== PER_POINT[a]);
+  if (bad.length) return ['partial', `${rel}: ${bad.map((a) => `${runsPerPoint(cells, a)} runs per framework × model at the ${a} allocation where §10 states ${PER_POINT[a]}`).join('; ')}`];
+  const tRel = latestFrozen('tasks');
+  const t = tRel ? readJson(tRel) : null;
+  if (!t || f.allocation?.matrix_from !== `tasks@${t.digest}`) return ['partial', `${rel}: the allocation was taken over ${f.allocation?.matrix_from ?? '?'}, and the frozen tasks object is ${t ? `tasks@${t.digest}` : 'absent'}`];
+  let rule;
+  try { rule = allocationCells(t.matrix_tasks ?? [], (id) => readJson(`tasks/${id}/task.json`) ?? {}); } catch (e) { return ['partial', `${rel}: §10-1's rule cannot be applied to the matrix — ${e.message}`]; }
+  if (canonical(rule) !== canonical(cells)) return ['partial', `${rel}: §10-1's rule (tools/lib/allocation.mjs) applied to tasks@${t.digest}'s matrix no longer yields the frozen cells`];
+  return ['held', `${rel} — harness@${f.digest}: ${cells.length} cell(s) per framework × model over tasks@${t.digest}'s ${(t.matrix_tasks ?? []).length}-task matrix, ${PER_POINT.floor} runs at the floor and ${PER_POINT.recommended} at the recommendation as §10 states, and the rule reproduces them`];
 }
 
 /**
@@ -272,20 +337,39 @@ function cMix() {
 }
 
 /**
- * §2.3's ladder: the steps are here and the PARAMETERS are not.
+ * §2.3's ladder: the steps and the PARAMETERS.
  *
  * §9-4 names "hint-ladder parameters", and §2.3 has two things under that name:
  * the three steps, which are authored, and N_stall / N_idle, which §12 sets at
- * Stage 4 against observed no-progress. This version holds the first and cannot
- * hold the second, so the row is partial rather than either extreme — and
- * ladder/steps.json says so itself, in the field this reads.
+ * Stage 4 against observed no-progress. The row said partial with "N_stall and
+ * N_idle are Stage 4's and are not here" after Stage 4 had settled both into the
+ * registry object (audit §252). §2.1 puts the parameters in the registry group,
+ * so the row reads them there: held where the registry object carries the steps'
+ * digest, the steps still hash to it, and N_stall and N_idle are settled in it
+ * (audit §254).
  */
 function ladder() {
   const l = readJson('ladder/steps.json');
   if (!l) return ['absent', 'no ladder/steps.json'];
   const steps = l.steps ?? [];
   if (steps.length === 0) return ['partial', 'ladder/steps.json holds no steps'];
-  return ['partial', `ladder/steps.json — ${steps.length} step(s) with the unlock table of §5.2-R; N_stall and N_idle are Stage 4's and are not here`];
+  const base = `ladder/steps.json — ${steps.length} step(s) with the unlock table of §5.2-R`;
+  const rel = latestFrozen('registry');
+  const f = rel ? readJson(rel) : null;
+  if (!f) return ['partial', `${base}; no catalog/registry-<v>.json carries the steps or N_stall and N_idle`];
+  if (frozenDigest(registryIdentity(f)) !== f.digest) return ['partial', `${base}; ${rel} does not hash to its digest`];
+  if (!f.ladder) return ['partial', `${base}; registry@${f.digest} does not carry the steps, which §2.1 puts in the registry group`];
+  if (fileSha(join(ROOT, 'ladder', 'steps.json')) !== f.ladder.sha256) return ['partial', `${base}; it no longer hashes to the steps registry@${f.digest} froze`];
+  const nStall = f.settled?.N_stall?.value;
+  const nIdle = f.settled?.N_idle?.value;
+  if (nStall == null || nIdle == null) return ['partial', `${base}, carried by registry@${f.digest}; N_stall and N_idle are not settled in it`];
+  return ['held', `${base}, carried by registry@${f.digest} with N_stall ${nStall} and N_idle ${nIdle}, settled at Stage 4`];
+}
+
+/** §2.1's catalog group: the norm catalog, the FW × norm status matrix, and the admission record the hints word the norms from. */
+function catalogRow() {
+  if (!has('catalog/admission.json') || !has('catalog/classification.json')) return ['absent', 'catalog/admission.json + catalog/classification.json'];
+  return ['held', `${CATALOG_FILES.join(' + ')} — catalog@${frozenDigest(catalogIdentity(ROOT))}, the digest a run stamps over their content (audit §254)`];
 }
 
 /**
@@ -491,13 +575,13 @@ const MEMBERS = [
   { name: 'the retriever', section: '§7.2', state: retriever },
   { name: 'the C-mix document set', section: '§3.5', state: cMix },
   { name: 'the execution mode, its scaffold classification, and the FW version it was made against', section: '§3.6', state: modeRow },
-  { name: 'the submission protocol', section: '§2.2', state: () => ['absent', 'no submission harness here'] },
-  { name: 'the run allocation of §10-1', section: '§10-1', state: () => ['absent', 'nothing here allocates runs'] },
+  { name: 'the submission protocol', section: '§2.2', state: submissionRow },
+  { name: 'the run allocation of §10-1', section: '§10-1', state: allocationRow },
   { name: 'transfer functions', section: '§6.4', state: () => ['absent', 'registered in §6.4; no frozen artifact here carries them'] },
   { name: 'the tokenizer', section: '§6.4', state: tokenizerRow },
   { name: 'hint-ladder parameters', section: '§2.3', state: ladder },
   { name: 'the calibration registry', section: '§6.4', state: registryRow },
-  { name: 'the common core norm catalog and the FW × norm status matrix', section: '§5.2-I', state: () => [has('catalog/admission.json') && has('catalog/classification.json') ? 'held' : 'absent', 'catalog/admission.json + catalog/classification.json'] },
+  { name: 'the common core norm catalog and the FW × norm status matrix', section: '§5.2-I', state: catalogRow },
   // This row asserted its own state as a literal string for as long as it has
   // existed, so it went on reporting an empty surplus after sixty pairs had one.
   // §145 found the same shape in the Comprehension row and this is the worse

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Freeze the tasks and the calibration registry of a version, the two
-// content-side components §2.1 stamps per run and nothing here held as an object.
+// Freeze the tasks, the calibration registry and the harness group of a
+// version: components §2.1 stamps per run and nothing here held as an object.
 //
-//   node tools/freeze-components.mjs [--version 0.9]
+//   node tools/freeze-components.mjs [--version 0.9] [--supersede <stem>@<digest>]
 //
 // WHY (audit §252). §7.2's version stamp is read out of each run's `components`
 // fields (§2.1), and the harness wrote three of them as literals — `tasks` as
@@ -29,15 +29,36 @@
 //                              that carries them is a new object, and a run's
 //                              stamp names the one it ran under.
 //
-// The identities are tools/lib/frozen-digest.mjs's tasksIdentity and
-// registryIdentity. A FROZEN OBJECT IS NOT REWRITTEN: where the file exists the
-// identity is recomputed, the same one leaves it, a different one is refused.
+//   catalog/harness-<v>.json   §2.1: "harness covers the submission protocol,
+//                              the request configuration §9-4 freezes with the
+//                              harness itself (0.9) and the run allocation of
+//                              §10-1" (audit §254). The harness's own digest —
+//                              the request configuration is its REQUESTS table —
+//                              the digests of the modules it imports that decide
+//                              what a run is handed, every pair spec's, and the
+//                              cells §10-1's rule yields over the tasks object's
+//                              matrix with their seeds at both allocations.
+//
+// The registry also carries ladder/steps.json since §254: §2.1 has the group
+// cover "§6.4 in full and therefore the transfer functions and the hint-ladder
+// parameters", and the steps are not in §6.4's text.
+//
+// The identities are tools/lib/frozen-digest.mjs's tasksIdentity,
+// registryIdentity and harnessIdentity. A FROZEN OBJECT IS NOT REWRITTEN: where
+// the file exists the identity is recomputed, the same one leaves it, a
+// different one is refused — unless --supersede names the object at the digest
+// it holds AND no paid run on the ledger since its freeze stamped it, the one
+// case where replacing it splits nothing. The new object records what it
+// supersedes and why.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { frozenDigest, tasksIdentity, registryIdentity, weightsIdentity, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
+import { frozenDigest, tasksIdentity, registryIdentity, weightsIdentity, harnessIdentity, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
+import { harnessSelf, moduleDigests, pairSpecDigests, HARNESS_MODULES } from './lib/stamps.mjs';
+import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
+import { parser } from './judge.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -48,6 +69,7 @@ const flag = (name, fallback) => {
 };
 const refuse = (why) => { console.error(`NOT FROZEN: ${why}`); process.exit(2); };
 const VERSION = flag('--version', '0.9');
+const SUPERSEDE = args.filter((a, i) => i > 0 && args[i - 1] === '--supersede');
 const readJson = (rel) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8'));
 const need = (rel) => { if (!existsSync(join(ROOT, rel))) refuse(`${rel} does not exist`); return rel; };
 
@@ -96,6 +118,7 @@ const registryFile = {
   _what: `The calibration registry of ${VERSION} (§6.4), frozen as one object for the stamp's registry field (§2.1, §7.2). §6.4 lives in the specification, so the object is the digest of §6.4's text there, with what Stage 4 settled the rows it left to that stage to and the readings the user decided where the text left a state open. registry@v is the digest of its identity (tools/lib/frozen-digest.mjs). What Stage 5 sets is named under pending: a registry carrying it is a new object, and a run's stamp names the one it ran under.`,
   version: VERSION,
   spec: { path: specRel, section: '§6.4', digest: createHash('sha256').update(section).digest('hex'), characters: section.length },
+  ladder: { path: need('ladder/steps.json'), sha256: fileSha(join(ROOT, 'ladder', 'steps.json')), why: "§2.1: registry covers §6.4 in full and therefore the transfer functions and the hint-ladder parameters — the steps are authored in this file, not in §6.4's text, and N_stall and N_idle are settled below (audit §254)" },
   settled: {
     n_sub: { value: knobs.n_sub?.registered_value ?? 10, state: 'the registered value stands: the statistic is under its bound (§2.3)', stage: '4 (a)' },
     N_stall: { value: knobs.N_stall?.registered_value ?? 3, state: 'the registered value stands: the statistic is under its bound (§2.3)', stage: '4 (a)' },
@@ -127,25 +150,90 @@ const registryFile = {
 };
 registryFile.digest = frozenDigest(registryIdentity(registryFile));
 
+// ---- the harness group -----------------------------------------------------------------
+const TS = await parser();
+const pairSpecs = pairSpecDigests(ROOT);
+const fws = [...new Set(Object.keys(pairSpecs).map((k) => k.split('.')[0]))].sort();
+const unwired = fws.flatMap((fw) => matrix.filter((id) => !pairSpecs[`${fw}.${id}`]).map((id) => `${fw}.${id}`));
+if (unwired.length) refuse(`no pair spec for ${unwired.join(', ')} — every framework × matrix task is a cell of the allocation, and the harness refuses a run without its pair spec (audit §253)`);
+const manifestOf = (id) => JSON.parse(readFileSync(join(tasksDir, id, 'task.json'), 'utf8'));
+const cells = allocationCells(matrix, manifestOf);
+const perPoint = { floor: runsPerPoint(cells, 'floor'), recommended: runsPerPoint(cells, 'recommended') };
+for (const a of Object.keys(PER_POINT)) {
+  if (perPoint[a] !== PER_POINT[a]) refuse(`§10-1's rule yields ${perPoint[a]} runs per framework × model at the ${a} allocation over this matrix, and §10 states ${PER_POINT[a]}`);
+}
+const harnessFile = {
+  _what: `The harness group of ${VERSION}, frozen as one object for the stamp's harness field (§2.1, §7.2): tools/harness.mjs's own digest, the modules it imports that decide what a run is handed, every pair spec, and §10-1's allocation. harness@v is the digest of its identity (tools/lib/frozen-digest.mjs). A run stamps harness@v where the harness, its modules and its own pair spec still hash to what is frozen here, and says it does not where they do not (tools/lib/stamps.mjs).`,
+  version: VERSION,
+  grouping: '§2.1: harness covers the submission protocol, the request configuration §9-4 freezes with the harness itself (0.9) and the run allocation of §10-1',
+  digest_rule: "a module's digest — tools/harness.mjs's included — is sha256 over its token stream, comments and whitespace excluded, cut to 16 hex; a pair spec's is the canonical JSON the harness reads, its _-prefixed notes left out",
+  self: harnessSelf(TS, ROOT),
+  self_covers: "the submission protocol (§2.2's loop) and the request configuration §9-4 freezes — the thinking, effort and output limit sent to each model of the version's model set, tools/harness.mjs's REQUESTS",
+  modules: moduleDigests(TS, ROOT),
+  modules_why: `the modules tools/harness.mjs imports that decide what a run is handed and carry no field of their own: ${HARNESS_MODULES.join(', ')}; retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as retriever@v, tokenizer@v and judge@v`,
+  pair_specs: pairSpecs,
+  pair_specs_why: 'tools/pair-specs/<fw>.<task>.json wires a task\'s reference, core and starting trees into a run and names its build and core commands; the harness resolves a task at that path and nowhere else',
+  allocation: {
+    rule: "§10-1, tools/lib/allocation.mjs: s_base per task × condition × variant (floor 5, recommended 10), the L1 Generation C1@τ_max carve-out at 20 per variant, s_trap = ⌈60 / n_trap⌉ per trap cell; §4.2's conditions; n_para 2",
+    matrix_from: `tasks@${tasksFile.digest}`,
+    per_point: perPoint,
+    cells,
+  },
+};
+harnessFile.digest = frozenDigest(harnessIdentity(harnessFile));
+
 // ---- write, or leave, or refuse -------------------------------------------------------
+// A paid run on the ledger since an object's freeze that stamped it: the case in
+// which replacing the object would split a measurement across two of them. A
+// ledger entry whose trace is not here to read counts, since it cannot be shown
+// not to.
+const stampedBy = (stem, digest, since) => {
+  const ledger = existsSync(join(ROOT, 'tools', 'run-ledger.json')) ? JSON.parse(readFileSync(join(ROOT, 'tools', 'run-ledger.json'), 'utf8')) : { runs: [] };
+  const out = [];
+  for (const r of ledger.runs ?? []) {
+    if (!since || !r.at || r.at < since) continue;
+    const p = r.trace ? (isAbsolute(r.trace) ? r.trace : join(ROOT, r.trace)) : null;
+    if (!p || !existsSync(p)) { out.push(`${r.at} (no trace to read)`); continue; }
+    const value = JSON.parse(readFileSync(p, 'utf8')).run?.components?.[stem] ?? '';
+    if (value.split(' ').includes(`${stem}@${digest}`)) out.push(r.trace);
+  }
+  return out;
+};
+const SUPERSEDE_WHY = {
+  registry: "the registry's identity left out ladder/steps.json, the hint ladder's steps, which §2.1 puts in the registry group (audit §253, §254)",
+};
+// Every object is judged before any is written, so a refusal leaves the
+// catalogue as it was rather than half-frozen.
 const outcomes = [];
-for (const [rel, file, identity] of [
-  [`catalog/tasks-${VERSION}.json`, tasksFile, tasksIdentity],
-  [`catalog/registry-${VERSION}.json`, registryFile, registryIdentity],
+const writes = [];
+for (const [stem, file, identity] of [
+  ['tasks', tasksFile, tasksIdentity],
+  ['registry', registryFile, registryIdentity],
+  ['harness', harnessFile, harnessIdentity],
 ]) {
+  const rel = `catalog/${stem}-${VERSION}.json`;
   const abs = join(ROOT, rel);
   if (existsSync(abs)) {
     const held = JSON.parse(readFileSync(abs, 'utf8'));
     const heldDigest = frozenDigest(identity(held));
-    if (heldDigest !== file.digest) refuse(`${rel} is frozen at ${heldDigest} and the tree now gives ${file.digest} — a frozen object is not rewritten`);
-    outcomes.push(`${rel} already frozen at ${heldDigest}; left as it is`);
-    continue;
+    if (heldDigest === file.digest) { outcomes.push(`${rel} already frozen at ${heldDigest}; left as it is`); continue; }
+    if (!SUPERSEDE.includes(`${stem}@${heldDigest}`)) refuse(`${rel} is frozen at ${heldDigest} and the tree now gives ${file.digest} — a frozen object is not rewritten (--supersede ${stem}@${heldDigest} replaces it where no paid run stamped it)`);
+    if (heldDigest !== held.digest) refuse(`${rel} does not hash to the digest it records, and an edited object is not superseded — restore it first`);
+    const stamped = stampedBy(stem, heldDigest, held.frozen_at_utc);
+    if (stamped.length) refuse(`${stem}@${heldDigest} is named by ${stamped.length} paid run(s) since its freeze (${stamped.slice(0, 3).join(', ')}) — an object a paid run stamped is not replaced`);
+    file.supersedes = { digest: heldDigest, frozen_at_utc: held.frozen_at_utc ?? null, why: SUPERSEDE_WHY[stem] ?? 'named by --supersede', paid_runs_since: 0 };
   }
+  writes.push([rel, abs, stem, file]);
+}
+const unused = SUPERSEDE.filter((s) => !writes.some(([, , stem, file]) => file.supersedes && `${stem}@${file.supersedes.digest}` === s));
+if (unused.length) refuse(`--supersede ${unused.join(', ')} names no object this run replaces`);
+for (const [rel, abs, stem, file] of writes) {
   file.frozen_at_utc = new Date().toISOString();
   writeFileSync(abs, JSON.stringify(file, null, 2) + LF);
-  outcomes.push(`${rel} frozen at ${file.digest}`);
+  outcomes.push(file.supersedes ? `${rel} frozen at ${file.digest}, superseding ${stem}@${file.supersedes.digest} (no paid run stamped it)` : `${rel} frozen at ${file.digest}`);
 }
 console.log(`components of ${VERSION}`);
 console.log(`  tasks@${tasksFile.digest}: ${ids.length} task(s), ${tasksFile.counts.files} file(s), ${matrix.length} in the matrix; ${GROUP_FILES.join(', ')}`);
-console.log(`  registry@${registryFile.digest}: §6.4 of ${specRel} (${section.length} characters) with Stage 4's settled values and ${Object.keys(registryFile.readings).length} reading(s)`);
+console.log(`  registry@${registryFile.digest}: §6.4 of ${specRel} (${section.length} characters) and ladder/steps.json, with Stage 4's settled values and ${Object.keys(registryFile.readings).length} reading(s)`);
+console.log(`  harness@${harnessFile.digest}: tools/harness.mjs self@${harnessFile.self}, ${Object.keys(harnessFile.modules).length} module(s), ${Object.keys(pairSpecs).length} pair spec(s), ${cells.length} cell(s) per framework × model (${perPoint.floor} runs at the floor, ${perPoint.recommended} at the recommendation)`);
 for (const o of outcomes) console.log(`  ${o}`);

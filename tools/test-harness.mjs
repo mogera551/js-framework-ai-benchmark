@@ -852,7 +852,7 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   const res2 = eventsOf(c2.trace, 'retrieval.results')[0]?.doc_id ?? [];
   check(c2.status === 0 && res2.length === 5 && !res2.some((id) => id.startsWith('noise/')),
     'the same query under C2 returns five official documents and no noise — the pools differ by the noise alone',
-    `results ${JSON.stringify(res2)}`);
+    `status ${c2.status}, trace ${c2.trace ? 'written' : 'not written'}, results ${JSON.stringify(res2)}\n${(c2.stderr ?? '').slice(-800)}`);
   const s3 = run('t-note-list', 'react', 'stub-stall', ['--condition', 'c3']);
   const h3 = eventsOf(s3.trace, 'hint.given');
   check(s3.status === 0 && h3.length === 2 && h3[0].ladder_step === 1 && h3[1].ladder_step === 2,
@@ -927,6 +927,44 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   check(r2.status === 0 && /^none — no catalog\/tasks-<v>\.json$/.test(c2.tasks ?? '') && /^none — /.test(c2.weights ?? '') && /^none — /.test(c2.registry ?? ''),
     'with no frozen objects the three fields say "none" rather than a name',
     `components ${JSON.stringify(c2)}`);
+
+  // ---- the harness group, the ladder and the catalog's content (audit §254) ----------
+  //
+  // harness had been this file's own digest, so the pair spec a run reads, the
+  // modules that pick its C1 bundle and lay its scaffold, and §10-1's
+  // allocation moved under an unchanged stamp; the registry object did not
+  // carry the hint ladder's steps; catalog named the FW versions and not the
+  // content. Each field is now checked the way tasks@v is: held, it names the
+  // frozen object; not held, it names what moved, and the harness field keeps
+  // the harness's own digest so the run stays identified.
+  const { harnessIdentity, registryIdentity } = await import(new URL('./lib/frozen-digest.mjs', import.meta.url).href);
+  const harnessF = catalogJson('harness-0.9.json');
+  check(c.harness === `harness@${harnessF.digest}` && registryF.ladder?.path === 'ladder/steps.json',
+    'a run stamps harness@v — the frozen harness group — and registry@v is the object that carries the ladder\'s steps',
+    `harness ${c.harness}, registry ladder ${JSON.stringify(registryF.ladder)}`);
+  check(/^catalog@[0-9a-f]{16} angular@[^ ]+$/.test(c.catalog ?? ''),
+    'the catalog field leads with a digest of the catalog\'s content, then the FW versions it was classified against',
+    `catalog ${c.catalog}`);
+  check(/^none — no catalog\/harness-<v>\.json; self@[0-9a-f]{16}$/.test(c2.harness ?? ''),
+    'with no harness object the field says "none" and still carries the harness\'s own digest',
+    `harness ${c2.harness}`);
+  const drifted = structuredClone(harnessF);
+  drifted.self = '0'.repeat(16);
+  drifted.modules['tools/lib/scaffold.mjs'] = '0'.repeat(16);
+  drifted.pair_specs['react.t-tally-board'] = '0'.repeat(16);
+  drifted.digest = frozenDigest(harnessIdentity(drifted));
+  const ladderMoved = structuredClone(registryF);
+  ladderMoved.ladder.sha256 = '0'.repeat(64);
+  ladderMoved.digest = frozenDigest(registryIdentity(ladderMoved));
+  const d3 = catalogWith({ 'tasks-0.9.json': tasksF, 'weights-0.9.json': weightsF, 'excluded-0.9.json': excludedF, 'registry-0.9.json': ladderMoved, 'harness-0.9.json': drifted });
+  const r3 = run('t-tally-board', 'react', 'stub-green', [], { ...process.env, AOI_CATALOG_PATH: d3 });
+  const c3 = r3.trace?.run?.components ?? {};
+  check(r3.status === 0 && new RegExp(`^unfrozen — tools/harness\\.mjs, tools/lib/scaffold\\.mjs, tools/pair-specs/react\\.t-tally-board\\.json differ from harness@${drifted.digest}; self@${harnessF.self}$`).test(c3.harness ?? ''),
+    'a harness object the harness, a module and the run\'s pair spec no longer hash to stamps "unfrozen", naming each — and the run still runs',
+    `status ${r3.status}, harness ${c3.harness}`);
+  check(c3.registry === `unfrozen — ladder/steps.json no longer hashes to registry@${ladderMoved.digest}'s` && c3.tasks === `tasks@${tasksF.digest}`,
+    'a ladder that moved since the registry froze it stamps the registry "unfrozen"; the other fields stay named',
+    `registry ${c3.registry}, tasks ${c3.tasks}`);
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }

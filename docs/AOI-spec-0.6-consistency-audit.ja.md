@@ -53900,3 +53900,120 @@ Stage 5 の最初の有償 run の前に、二つを選択肢で示す。
 2. **Stage 5 の順序と予算**。floor の見積りは約 $303（opus $205、sonnet $98、§251）。使える額は、今が約 $114.83（$117.84 から p28・p29 の $3.01 を引いた額）、12/8 以降が約 $314.83 で、余裕は約 4%。推奨の割当（約 $433）には届かない。台帳の cap は valve で、各 run の開始時に spent ≥ cap なら止めるので、超えても run 1 本分までで止まる。採点の道具を有償の run より先に作るか（trace に足りないものを、払う前に見つける）、有償の run をモデルで二つに分けるか（sonnet の分は今のクレジットで走らせ、その実費で opus の見積りを直せる）。
 
 ---
+
+## §254 stamp に入っていなかった六つの入力を、§2.1 の group で識別した —— harness@50918d1b684e806e を凍結し（harness.mjs・4 module・80 pair spec・§10-1 の割当）、registry を ladder ごと凍結し直し（registry@944ab5961d127e11、67cd… を置き換え）、catalog の field を中身の digest にした。Stage 5 の計画は凍結した割当を走らせ、払う前にすべての cell の stamp を確かめる
+
+2026-12-01、§253 の後に二つの判断を示し、ユーザーは両方とも推奨（A）を選んだ。
+
+1. stamp に入っていない六つの入力を、§2.1 が割り当てる group で識別する。
+2. 採点の道具を有償の run より先に作り、有償の run をモデルで二つに分ける。sonnet の分は今のクレジットで、opus の分は 12/8 以降に走らせる。
+
+この節は 1 と、2 のうち計画の側（`--part`）である。
+
+### 1. 何が足りなかったか
+
+§253 の 5 で挙げた六つである。harness@ は harness.mjs の token と RULE だけを digest していた。pair spec、push-bundle.mjs、lib/scaffold.mjs、§10-1 の割当（§2.1 では harness の group）、ladder/steps.json（§2.1 では registry の group）、catalog/admission.json（hint が norm の言葉を取る記録。catalog の field は FW の版の文字列だった）は、どの field も識別していなかった。
+
+### 2. 識別の仕方
+
+**stamp の計算を一か所にした（`tools/lib/stamps.mjs`、新規）。** field を計算する code を harness から lib に移した。harness は run ごとに、pilot は払う前に、check-freeze は行ごとに、同じ code で計算する。§252 の field の文字列は変えていない。harness.mjs は import すると main が走るので、pilot や check-freeze からは自己 digest を計算できなかった。その計算も lib に移した。
+
+**module の digest** は、harness.mjs の自己 digest と同じ規則で取る。comment と空白を除いた token の列である。comment を直しても動かず、code や literal を変えると動く。自己 digest はこれまで token の列に加えて RULE を別に hash していたが、RULE は token の列の中の literal なので、覆う範囲は変わらない。値は変わった（harness@9cd128c4452a6843 → self@2895b51154e5da1c）。
+
+**pair spec の digest** は、harness が読む JSON から `_` で始まる説明の項目を除いた canonical JSON で取る。harness はそれらの項目を一つも読まない。説明の項目は、module にとっての comment にあたる。
+
+**harness の凍結物：`catalog/harness-0.9.json` ＝ harness@50918d1b684e806e**
+
+| 項目 | 中身 |
+|---|---|
+| self | harness.mjs の自己 digest。§2.2 の loop と、§9-4 の request configuration（model ごとの thinking・effort・出力上限＝REQUESTS）を覆う |
+| modules | push-bundle.mjs（C1 の束の選び方）、lib/scaffold.mjs（scaffold の digest）、lib/frozen-digest.mjs と lib/stamps.mjs（field を計算する二つ） |
+| pair_specs | 80 個（16 task × 5 FW） |
+| allocation | §10-1 の規則が tasks@0c78198734bbe449 の matrix に与える 68 cell（1 点あたり）と、両方の割当の seed。1 点あたり floor 560、推奨 800 |
+
+§10-1 の規則は `tools/lib/allocation.mjs`（新規）に移した。§253 では pilot の中にあった。外したものは三つある。
+
+- retrieve.mjs・tokenizer.mjs・judge.mjs は、自分の field（retriever・tokenizer・judge）を持つ。
+- trace の検証器（tools/validate-trace.mjs）は、trace を受けるかどうかを決めるだけで、run に何を渡すかも、どう採点するかも決めない。検証の相手の schema（aoi-trace/0.7）は Stage 1 から凍結され、trace の `schema` が名指している。
+- Anthropic の SDK の版は、§9-4 の request configuration の定義（thinking・effort・出力上限）に入っていない。
+
+**run の stamp：**
+
+- harness.mjs・4 module・その run の pair spec が凍結物と一致すれば、`harness@50918d1b684e806e` と刻む。
+- 一致しなければ、`unfrozen — <動いたもの> differ(s) from harness@…; self@<自己 digest>` と刻む。
+- 凍結物が無ければ、`none — no catalog/harness-<v>.json; self@…` と刻む。
+
+clean でない field も自己 digest を持つ。なので、開発中の harness の run も識別が残る（§254 までの harness の field は、この自己 digest だけだった）。
+
+**registry を ladder ごと凍結し直した：registry@944ab5961d127e11。**
+
+- §2.1 は「registry covers §6.4 in full and therefore the transfer functions and the hint-ladder parameters」と書く。hint の段は §6.4 の本文ではなく ladder/steps.json にあるので、その sha256 を registry の identity に入れた。N_stall と N_idle は、すでに settled にある。
+- §7.2 の stamp の形は `registry@v` 一つである。なので、weights の field の `excluded@v` のように二つ目の識別子を足すのではなく、registry の identity の中に入れた。
+- ladder を持たない旧 object（67cd…）も、凍結したときの identity のまま検証できる。identity の関数は、ladder があるときだけ足す。
+
+**置き換えの規律。** freeze-components は凍結物を書き直さない。今回は次の手順で置き換えた。
+
+- 旧 object を `--supersede registry@67cd7e2bfa7ad011` で明示した。
+- 台帳を読み、旧 object の凍結（2026-11-30T22:01Z）以後の有償 run が、それを刻んでいないことを確かめた。以後の有償 run は 0 本で、p28・p29 はそれより前（tasks '0.6' を刻んでいる）である。
+- 新しい object は、`supersedes` に旧 digest と理由を持つ。
+
+三つの物は、先に三つとも判定してから書く。どれかで拒めば、何も書かない。負の対照：`--supersede` が無くても、違う digest を名指しても、何も書かずに拒んだ。二度目の実行では、三つとも「already frozen; left as it is」だった。
+
+**catalog の field** は `catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41` になった。catalog/core-norms.json・classification.json・admission.json の中身の digest を先頭に置き、分類した FW の版をその後に残した。
+
+### 3. check-freeze
+
+| 行 | 前 | 今 |
+|---|---|---|
+| the submission protocol | absent（固定の文字列） | held：harness@50918d1b684e806e、self・4 module・80 pair spec を照合 |
+| the run allocation of §10-1 | absent（固定の文字列） | held：68 cell、560／800、規則が再現する |
+| hint-ladder parameters | partial（「N_stall and N_idle are Stage 4's and are not here」） | held：registry@944ab5961d127e11 が段を持ち、N_stall 3・N_idle 10 |
+| the calibration registry | held | held：§6.4 と ladder/steps.json を照合 |
+| the common core norm catalog … | held | held：catalog@ae7844876bccf164 |
+
+合計は held 30・partial 2・absent 3 から、**held 33・partial 1・absent 1** になった。残る partial は harness の行（RULE の既定値が stand-in で、checkpoint をすべて evidential と印す）、absent は transfer functions（Stage 5 で決まる）である。
+
+### 4. Stage 5 の計画（pilot の `s5`）
+
+- **cell は凍結した割当から読む。** 次のどれかなら拒む：凍結物が無い、改ざんされている、別の tasks object の上で取られている、規則を今の matrix に当てるとその cell が出ない、1 点あたりの本数が §10 と違う。
+- **払う前に（stub 以外）**：すべての cell の harness と tasks の field、weights と registry の field を lib で計算する。どれか一つでも凍結物を名指さなければ、何も走らせずに拒む。「unfrozen」を刻んだ run は採点の読み出しが拒むので、最初の trace で気づくのは払った後になる。
+  - 負の対照：pair spec の build の命令に空白を 1 つ足すと、「vue.t-shout-box harness — unfrozen — tools/pair-specs/vue.t-shout-box.json differs from harness@50918d1b684e806e」と言って exit 2 で止まった。
+  - `_derived_why` だけを変えたときは通った。
+  - stub の計画は対象外である（stamp を見せるのが目的のため）。
+- **`--part <model>`**：モデル集合の一方だけを走らせる。集合は選ぶものではないが、いつ走らせるかは選べ、二つの半分は二つのクレジットに対して見積もられている。Stage 5 は両方がそろって完結する。集合の外のモデルと、stub との併用は拒む。
+- dry run：floor 5,600、推奨 8,000、stub 340、`--part claude-sonnet-5-5` 2,800。
+- **順序は変わっていない**：新しい stub の計画を流すと、§253 の 340 本がすべて「済み」で飛ばされた（出力先が完全に一致した）。
+
+### 5. 自己検査
+
+**`tools/test-freeze.mjs`：54 件、0 失敗（11 件足した）。** 三つの行は held から始まり、それぞれ動かすと動く。
+
+- pair spec の build の命令、push-bundle.mjs の code、harness.mjs の code を変えると、submission protocol の行が partial になり、三つを名指す。
+- pair spec の説明の項目と、harness の comment を変えても held のままだった（identity ではない）。
+- 割当を digest を直さずに変えると、「edited since it was frozen」で allocation と submission の行が partial になる。digest を直して封じ直すと、本数は合ったまま「規則が cell を出さない」で partial になる。
+- ladder を変えると、ladder と registry の行が partial になる。
+- harness の凍結物を消すと、二つの行が absent になる。
+- 既存の二つの検査は、期待を更新した。ladder の行は held から始まり、registry の行は ladder も照合する。
+
+**`tools/test-harness.mjs`：140 件、0 失敗（5 件足した）。**
+
+- stub の run は、harness@v と、ladder を持つ registry@v を刻む。catalog の field は中身の digest で始まる。
+- harness の凍結物が無ければ「none」と自己 digest を刻む。
+- harness・module・run の pair spec の digest を変えた凍結物では、三つを名指す「unfrozen」を刻み、run は走りきる。
+- ladder の digest を変えた registry では、registry だけが「unfrozen」になる。
+
+1 回目は 140 件中 1 件が失敗した。C3 の節の「同じ query を C2 で投げると公式の文書が 5 件返る」で、結果が空だった。同じ run を手で流すと通り、流し直しでは 140/0 で再現しなかった。失敗の文面が結果しか出していなかったので、status、trace が書かれたか、stderr を出すようにした。
+
+**stub の標本 5 本**：vue の L4 trap の C3、svelte の Comprehension、solid の C1@32,000、angular の Migration の C3、react の C0。すべて green で、五つの field はすべて凍結物を名指した（harness@50918d1b684e806e、registry@944ab5961d127e11、tasks@0c78198734bbe449、weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd、catalog@ae7844876bccf164）。
+
+§254 は task も pair spec も変えていない（負の対照で変えた pair spec は、バイト単位で戻した）ので、check-tasks と test-tasks は流していない。
+
+### 6. 費用
+
+なし（API を使っていない）。台帳は **$267.60/$300** のまま。
+
+### 次
+
+採点の道具（承認された 2 の A）。まず割当の全体の stub 掃引を新しい stamp で取り直し、それを入力に採点の道具を作る。trace や成果物に足りないものがあれば、有償の run の前に見つける。
+
+---

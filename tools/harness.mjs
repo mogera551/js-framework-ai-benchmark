@@ -58,7 +58,7 @@ import { take, promptFor } from './push-bundle.mjs';
 import { countTokens, VERSION as TOKENIZER } from './tokenizer.mjs';
 import { VERSION as JUDGE, parser } from './judge.mjs';
 import { scaffoldDigest } from './lib/scaffold.mjs';
-import { frozenDigest, tasksIdentity, registryIdentity, weightsIdentity, excludedIdentity, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
+import { harnessSelf, harnessStamp, corpusStamp, tasksStamp, weightsStamp, registryStamp, catalogStamp } from './lib/stamps.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -102,21 +102,11 @@ export const RULE = {
   scaffold: 'the frozen tools/scaffolds/<fw> tree at the panel version, checked byte for byte and installed with npm ci (§3.6, §9-4)',
 };
 
-/** The version: this file's token stream plus the rule, comments and layout out. */
-async function versionOfSelf() {
-  const T = await parser();
-  const src = readFileSync(fileURLToPath(import.meta.url), 'utf8');
-  const sf = T.createSourceFile('harness.mjs', src, T.ScriptTarget.ES2022, false, T.ScriptKind.JS);
-  const tokens = [];
-  const walk = (n) => {
-    if (n.kind === T.SyntaxKind.JSDoc) return;
-    const kids = n.getChildren(sf);
-    if (kids.length === 0) { const t = n.getText(sf); if (t) tokens.push(t); return; }
-    for (const k of kids) walk(k);
-  };
-  walk(sf);
-  return createHash('sha256').update(JSON.stringify([RULE, tokens.join(' ')])).digest('hex').slice(0, 16);
-}
+// The harness's own digest is this file's token stream, comments and layout
+// out — tools/lib/stamps.mjs's harnessSelf, so that the pilot and check-freeze
+// compute the same digest without running this file (audit §254). RULE is a
+// literal in that stream; the digest also hashed it separately until §254,
+// which covered nothing more.
 
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 
@@ -842,7 +832,8 @@ async function main() {
   const admission = JSON.parse(readFileSync(join(ROOT, 'catalog', 'admission.json'), 'utf8'));
   const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
   const fwVersion = (panel.proposed ?? []).find((f) => f.framework === framework)?.version ?? '?';
-  const HARNESS = await versionOfSelf();
+  const TS = await parser();
+  const HARNESS = harnessSelf(TS, ROOT);
 
   // THE FRAMEWORK A RUN MEETS IS THE ONE THE PANEL FROZE (§3.6, §9-4; audit
   // §223). Until §223 every run scaffolded afresh — `npm create vite@latest`,
@@ -990,49 +981,26 @@ async function main() {
   // what it is — "unfrozen — …" — rather than a name it does not hold. The run
   // is not refused for it: a task under repair is run to confirm the repair
   // (audit §228's p19), and a reader of scored runs refuses the stamp instead.
+  //
+  // §254 brought the other three content-bearing fields under the same rule.
+  // harness had been this file's own digest, so the pair spec a run reads, the
+  // modules that pick its C1 bundle and lay its scaffold, and §10-1's allocation
+  // moved under an unchanged stamp (§224 gave react's L4 trap its starting tree
+  // and no field changed): it is now harness@v of catalog/harness-<v>.json. The
+  // registry object carries the hint ladder's steps, which §2.1 puts in that
+  // group. catalog had been the FW versions the catalog was classified against:
+  // it now leads with a digest of the catalog's content, the admission record
+  // the hints word each norm from among it. The fields are computed in
+  // tools/lib/stamps.mjs, which the pilot asks before Stage 5 spends.
   const CATALOG = process.env.AOI_CATALOG_PATH || join(ROOT, 'catalog');
-  const latestFrozen = (stem) => {
-    if (!existsSync(CATALOG)) return null;
-    const re = new RegExp(`^${stem}-(\\d+)\\.(\\d+)\\.json$`);
-    const found = readdirSync(CATALOG).map((f) => [f, re.exec(f)]).filter(([, m]) => m)
-      .sort((a, b) => (Number(a[1][1]) - Number(b[1][1])) || (Number(a[1][2]) - Number(b[1][2])));
-    return found.length ? found[found.length - 1][0] : null;
+  const stamps = {
+    harness: harnessStamp({ T: TS, root: ROOT, catalogDir: CATALOG, framework, taskId, self: HARNESS }),
+    corpus: corpusStamp({ root: ROOT, sealedVersion: corpus.version }),
+    catalog: catalogStamp({ root: ROOT, classifiedAgainst: catalog.catalog_version }),
+    tasks: tasksStamp({ root: ROOT, catalogDir: CATALOG, taskId }),
+    weights: weightsStamp({ catalogDir: CATALOG }),
+    registry: registryStamp({ root: ROOT, catalogDir: CATALOG }),
   };
-  const frozenObject = (stem, identity) => {
-    const name = latestFrozen(stem);
-    if (!name) return { state: 'none', why: `no catalog/${stem}-<v>.json` };
-    const f = JSON.parse(readFileSync(join(CATALOG, name), 'utf8'));
-    if (frozenDigest(identity(f)) !== f.digest) return { state: 'unfrozen', why: `catalog/${name} does not hash to its digest`, f };
-    return { state: 'held', name, f };
-  };
-  const sha16 = (rel) => (existsSync(join(ROOT, rel)) ? fileSha(join(ROOT, rel)).slice(0, 16) : 'absent');
-  const corpusStamp = `sealed@${corpus.version} adversarial@${sha16('corpus/adversarial.json')} c-mix@${sha16('corpus/c-mix.json')}`;
-  const tasksStamp = (() => {
-    const o = frozenObject('tasks', tasksIdentity);
-    if (o.state !== 'held') return `${o.state} — ${o.why}`;
-    const mine = treeDigest(join(ROOT, 'tasks', taskId)).digest;
-    if (o.f.tasks?.[taskId]?.digest !== mine) return `unfrozen — ${taskId} differs from tasks@${o.f.digest}`;
-    const moved = Object.entries(o.f.files ?? {}).filter(([p, x]) => !existsSync(join(ROOT, p)) || fileSha(join(ROOT, p)) !== x.sha256).map(([p]) => p);
-    if (moved.length) return `unfrozen — ${moved.join(', ')} differ from tasks@${o.f.digest}`;
-    return `tasks@${o.f.digest}`;
-  })();
-  const weightsStamp = (() => {
-    const w = frozenObject('weights', weightsIdentity);
-    const x = frozenObject('excluded', excludedIdentity);
-    if (w.state !== 'held') return `${w.state} — ${w.why}`;
-    if (x.state !== 'held') return `${x.state} — ${x.why}`;
-    if (w.f.checked_at?.excluded !== x.f.digest) return `unfrozen — weights@${w.f.digest} was checked at excluded@${w.f.checked_at?.excluded}, not at excluded@${x.f.digest}`;
-    return `weights@${w.f.digest} excluded@${x.f.digest}`;
-  })();
-  const registryStamp = (() => {
-    const o = frozenObject('registry', registryIdentity);
-    if (o.state !== 'held') return `${o.state} — ${o.why}`;
-    const specPath = join(ROOT, o.f.spec?.path ?? '');
-    const section = existsSync(specPath) ? registrySection(readFileSync(specPath, 'utf8')) : null;
-    const digest = section ? createHash('sha256').update(section).digest('hex') : null;
-    if (digest !== o.f.spec?.digest) return `unfrozen — §6.4 of ${o.f.spec?.path} no longer hashes to registry@${o.f.digest}'s`;
-    return `registry@${o.f.digest}`;
-  })();
 
   const checkpoints = [];
   const trace = {
@@ -1043,13 +1011,13 @@ async function main() {
       framework: { name: framework, version: installedVersion },
       model: driverName.startsWith('stub-') ? { name: 'stub', version: driverName } : { name: model, version: model },
       components: {
-        harness: `harness@${HARNESS}`,
-        corpus: corpusStamp,
+        harness: stamps.harness,
+        corpus: stamps.corpus,
         retriever: RETRIEVER,
-        catalog: catalog.catalog_version,
-        tasks: tasksStamp,
-        weights: weightsStamp,
-        registry: registryStamp,
+        catalog: stamps.catalog,
+        tasks: stamps.tasks,
+        weights: stamps.weights,
+        registry: stamps.registry,
         judge: JUDGE,
         tokenizer: TOKENIZER,
         // §3.1 derives the removed set from `mode` and `framework.version`, so
@@ -1546,7 +1514,7 @@ async function main() {
     const gone = keepSubmissions ? proj : work;
     try { rmSync(gone, { recursive: true, force: true }); } catch { /* leave it */ }
   }
-  console.log(`harness@${HARNESS}  ${taskId}/${framework}  driver ${driverName}  condition tau=${tau} pull=${trace.run.condition.pull}`);
+  console.log(`${stamps.harness}  ${taskId}/${framework}  driver ${driverName}  condition tau=${tau} pull=${trace.run.condition.pull}`);
   console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceilingKind ? `, ended: run_limit on ${ceilingKind}` : ceiling ? `, ended: ${ceiling}` : ''}`);
   console.log(`  run.end ${status}; gates boot=${trace.events.at(-1).gates.boot} core=${trace.events.at(-1).gates.core}; ${events.length} event(s); trace validates`);
   // PRINTED ON EVERY RUN, PAID OR NOT. The ledger entry carries the same split,

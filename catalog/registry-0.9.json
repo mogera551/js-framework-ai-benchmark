@@ -7,6 +7,11 @@
     "digest": "9a2dc1ade79947a6abfbbf064d9a97a691634b5a58806c50f7d8a71bff5bdb92",
     "characters": 469796
   },
+  "ladder": {
+    "path": "ladder/steps.json",
+    "sha256": "04b57b6df1c86cdf2aa4f136ae03e81467a0a9db1f390d62992a085cd8f94714",
+    "why": "§2.1: registry covers §6.4 in full and therefore the transfer functions and the hint-ladder parameters — the steps are authored in this file, not in §6.4's text, and N_stall and N_idle are settled below (audit §254)"
+  },
   "settled": {
     "n_sub": {
       "value": 10,
@@ -87,6 +92,12 @@
       "sha256": "120b4210c92aa45476d68cddc58589c48097dfa099f24c6849b63c63e0b4e861"
     }
   },
-  "digest": "67cd7e2bfa7ad011",
-  "frozen_at_utc": "2026-11-30T22:01:27.180Z"
+  "digest": "944ab5961d127e11",
+  "supersedes": {
+    "digest": "67cd7e2bfa7ad011",
+    "frozen_at_utc": "2026-11-30T22:01:27.180Z",
+    "why": "the registry's identity left out ladder/steps.json, the hint ladder's steps, which §2.1 puts in the registry group (audit §253, §254)",
+    "paid_runs_since": 0
+  },
+  "frozen_at_utc": "2026-12-01T14:24:04.857Z"
 }

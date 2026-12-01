@@ -545,6 +545,12 @@ const PLANS = {
   // of the version's set — what C3 costs per cell, and whether the instrument
   // holds with a live model on the adversarial pool. 12 runs at 0.9's values.
   p29: () => c3SmokePlan('p29'),
+  // STAGE 5 — the first published measurement over the registered panel (§12
+  // Stage 5) at §10-1's allocation (audit §253). Not a pilot: the runs are the
+  // version's scored runs. --allocation floor (default) or recommended;
+  // --stub runs each distinct cell once with the stub drivers, at no cost, to
+  // show the whole allocation runs before any of it is paid for.
+  s5: () => stage5Plan(),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -643,6 +649,117 @@ function secondModelSmokePlan(name) {
   }
   for (const type of ['Repair', 'Migration']) for (const level of ['L2', 'L3']) for (const task of of(type, level)) add(task, 'react', 'c2');
   for (const task of ids.filter((id) => { const m = manifestOf(id); return m.type === 'Trap' && m.selected === true; })) add(task, 'react', 'c2');
+  return runs;
+}
+
+// §12 Stage 5's runs at §10-1's allocation (audit §253).
+//
+// THE CELLS. The tasks are the frozen tasks@v's matrix (catalog/tasks-<v>.json,
+// §4.1: the non-trap tasks and the trap tasks the selection places), so the
+// plan runs exactly what the stamp names. Each type runs the conditions §4.2
+// assigns it — Generation C0, C1 at both of §3.2's push points and C2; Repair,
+// Comprehension and Modification C2; Migration and Trap C2 and C3 — over both
+// paraphrase variants (n_para 2).
+//
+// THE SEEDS (§10-1, §10's cost paragraph). s_base per task × condition ×
+// variant: 5 at the floor, 10 at the recommendation. Two cells run more: the
+// L1 Generation tasks under C1 at τ_max run 20 per variant (§10-1's θ_sat
+// carve-out, at either allocation), and the trap cells run s_trap = ⌈60 /
+// n_trap⌉ per variant and condition (the s_trap row's registered total held at
+// 60). At the floor that is 560 runs per framework × model, at the
+// recommendation 800 — §10's figures, which this plan reproduces or refuses.
+//
+// THE ORDER. Model, framework, task, condition, variant, then seed innermost:
+// a cell's seeds run back to back. The C1 push bundle is a function of (task,
+// framework) and the prompt, so consecutive seeds read it from the provider's
+// prompt cache instead of writing it again — the difference between about
+// $303 and about $449 for the floor at 0.9's prices (audit §251). The cache is
+// an exact-prefix cache and changes no output. A plan stopped part-way leaves
+// whole cells missing rather than every cell thin; the pilot skips the traces
+// already written, so a stopped run resumes where it stopped.
+//
+// THE ARTIFACTS are kept (--keep-submissions): B, T's classifier, R4 / R5 and
+// D read the submitted tree, and a trace carries its file list and hash only.
+function stage5Plan() {
+  const stub = args.includes('--stub');
+  const allocation = flag('--allocation', 'floor');
+  if (!['floor', 'recommended'].includes(allocation)) { console.error(`--allocation is floor or recommended (§10-1), not ${allocation}`); process.exit(2); }
+  if (args.includes('--model')) { console.error('Stage 5 runs the version\'s whole model set (§12 Stage 5); --model is not a choice it leaves'); process.exit(2); }
+  if (args.includes('--seeds')) { console.error('Stage 5\'s seeds are §10-1\'s allocation; --seeds is not a choice it leaves'); process.exit(2); }
+  const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+  const slice = panel.models?.slice_model;
+  const models = [slice, ...(panel.models?.chosen ?? []).filter((m) => m !== slice)];
+  if (!slice || models.length !== 2) { console.error('the panel does not name a two-model set with a slice_model'); process.exit(2); }
+  const frozen = readdirSync(join(ROOT, 'catalog')).filter((f) => /^tasks-\d+\.\d+\.json$/.test(f)).sort();
+  if (!frozen.length) { console.error('no catalog/tasks-<v>.json — Stage 5 runs the frozen tasks@v (tools/freeze-components.mjs)'); process.exit(2); }
+  const tasksObj = JSON.parse(readFileSync(join(ROOT, 'catalog', frozen[frozen.length - 1]), 'utf8'));
+  const version = tasksObj.version;
+  const matrix = tasksObj.matrix_tasks ?? [];
+  // EVERY CELL CAN BE SCAFFOLDED. The harness resolves a task's spec at
+  // tools/pair-specs/<fw>.<task>.json and refuses a run without one, so a
+  // missing file leaves the allocation short by whole cells, found only when
+  // the plan reaches them. The stub sweep found sixteen missing — the trap tasks
+  // at every framework but react, §201 having derived react's alone — so the
+  // plan refuses before it runs anything (audit §253).
+  const unscaffoldable = FRAMEWORKS.flatMap((fw) => matrix
+    .filter((id) => !existsSync(join(ROOT, 'tools', 'pair-specs', `${fw}.${id}.json`)))
+    .map((id) => `${fw}.${id}`));
+  if (unscaffoldable.length) {
+    console.error(`no tools/pair-specs file for ${unscaffoldable.length} framework × task cell(s), each of which the harness would refuse — ${unscaffoldable.join(', ')}`);
+    process.exit(2);
+  }
+  const typeOf = (id) => JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8'));
+  const TAU_BASE = 8000; // §3.2's base push budget
+  const TAU_MAX = 32000; // §3.2's top of the measured push band
+  const CONDS = {
+    Generation: [['c0'], ['c1', TAU_BASE], ['c1', TAU_MAX], ['c2']],
+    Repair: [['c2']], Comprehension: [['c2']], Modification: [['c2']],
+    Migration: [['c2'], ['c3']], Trap: [['c2'], ['c3']],
+  };
+  const trapTasks = matrix.filter((id) => typeOf(id).type === 'Trap');
+  const S_BASE = allocation === 'floor' ? 5 : 10;
+  const S_TRAP = trapTasks.length ? Math.ceil(60 / trapTasks.length) : 0;
+  const CARVE = 20;
+  const seedsFor = (m, cond, tau) => {
+    if (m.type === 'Trap') return S_TRAP;
+    if (m.type === 'Generation' && m.level === 'L1' && cond === 'c1' && tau === TAU_MAX) return Math.max(S_BASE, CARVE);
+    return S_BASE;
+  };
+  const PARA = ['v1', 'v2'];
+  const runs = [];
+  for (const model of (stub ? [models[0]] : models)) {
+    for (const framework of FRAMEWORKS) {
+      for (const task of matrix) {
+        const m = typeOf(task);
+        const conds = CONDS[m.type];
+        if (!conds) { console.error(`${task} is of type ${m.type}, which §4.2 assigns no condition here`); process.exit(2); }
+        for (const [cond, tau] of conds) {
+          const label = tau ? `c1-${tau}` : cond;
+          for (const v of PARA) {
+            const n = stub ? 1 : seedsFor(m, cond, tau);
+            for (let seed = 1; seed <= n; seed += 1) {
+              const base = `${task}.${framework}.${label}.${v}.s${seed}`;
+              const dir = stub ? `stage5-${version}-stub` : `stage5-${version}-${model}`;
+              const driver = stub ? ['--driver', m.type === 'Comprehension' ? 'stub-answer' : 'stub-green'] : ['--driver', 'anthropic', '--model', model];
+              const keep = stub ? [] : ['--keep-submissions', '--work', join(ROOT, 'traces', 'runs', `stage5-${version}-artifacts`, model, base)];
+              runs.push({
+                task, framework, condition: `${label}.${v}`, trial: seed, model: stub ? 'stub' : model,
+                out: join(ROOT, 'traces', 'runs', dir, `${base}.json`),
+                timeoutMs: 120 * 60000,
+                argv: [task, framework, ...driver, '--condition', cond, ...(tau ? ['--tau', String(tau)] : []),
+                  '--variant', v, '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9, ...keep],
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+  if (!stub) {
+    const perPoint = runs.length / (models.length * FRAMEWORKS.length);
+    const expected = allocation === 'floor' ? 560 : 800;
+    if (perPoint !== expected) { console.error(`the plan holds ${perPoint} runs per framework × model and §10 states ${expected} at the ${allocation} allocation — refused`); process.exit(2); }
+  }
   return runs;
 }
 

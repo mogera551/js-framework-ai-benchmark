@@ -1,0 +1,20 @@
+{
+  "framework": "vue",
+  "project_dir": "app",
+  "version_from": "vue",
+  "getting_started": "create-vue, the path vuejs.org/guide/quick-start documents",
+  "scaffold": "npm create vue@latest -- app --ts --router false",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-shout-box",
+    "reference_dir": "tasks/t-shout-box/reference/vue/files",
+    "core_dir": "tasks/t-shout-box/core/vue",
+    "assertions": "tasks/t-shout-box/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+  "_derived_from": "tools/gate-specs/vue.t-shout-box.json",
+  "_derived_why": "Derived at audit §253 by §201's rule: this framework's gate spec for the same task with the trap block removed, so every framework-level field and the whole task block are that file's, byte for byte, and the scaffold, install, build and core commands the trap measurement ran under are the ones a run gets. §201 derived the react specs alone, p7 being a react pilot; the stub sweep of Stage 5's whole allocation found every other framework's trap cells refused for want of these files. The trap block is measure-trap.mjs's and names the negative control, which a scored run must not see."
+}

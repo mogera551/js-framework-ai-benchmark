@@ -53813,3 +53813,90 @@ stub の run での刻印（今の木）：`tasks@0c78198734bbe449`、`weights@8
 Stage 5 の run の計画（§10-1 の割当、cell の内側で seed を回す順序、成果物を残す）と、割当の全体を stub で通すこと。それから採点の道具。
 
 ---
+
+## §253 Stage 5 の run の計画（s5）—— §10 の割当（floor 5,600 本・推奨 8,000 本）を再現し、cell の内側で seed を回す。割当の全体を stub で通すと、trap の 4 task が react 以外の 4 FW で一本も走れなかった（pair spec が 16 個欠けていた）。§201 の規則で導出し、340/340 green
+
+2026-12-01、§252 の後に、承認された A の残り（Stage 5 の run の計画と、割当の全体を stub で通すこと）に進んだ。
+
+### 1. 計画（`tools/pilot.mjs` の `s5`）
+
+Stage 5 は pilot ではなく、版の採点される run である（§12 Stage 5：「first published measurement over the registered panel — n_FW frameworks × n_model models — with the §10 run allocation」）。
+
+- **task**：凍結した tasks@v の matrix（`catalog/tasks-0.9.json` の `matrix_tasks`、16 task）から読む。stamp が名指すものと、走らせるものが一致する。
+- **条件**（§4.2）：Generation は C0・C1（§3.2 の push 8,000 と 32,000）・C2。Repair・Comprehension・Modification は C2。Migration と Trap は C2 と C3。変種は v1・v2（n_para 2）。
+- **seed**（§10-1）：task × 条件 × 変種ごとに s_base（floor 5、推奨 10）。Generation L1 の C1@τ_max は θ_sat の carve-out で、どちらの割当でも変種ごとに 20。trap の cell は s_trap ＝ ⌈60 / n_trap⌉ ＝ 15。
+- **本数**：floor で 1 点（FW × モデル）あたり 560、panel で 5,600。推奨で 800、8,000。§10 の数字で、plan はこれを再現しなければ拒む。
+- **順序**：モデル、FW、task、条件、変種の順に回し、seed を一番内側に置く。一つの cell の seed が続くので、C1 の push の束が provider の prompt cache に残る（§251：floor で約 $303 と約 $449 の差）。prompt cache は prefix の完全一致で、出力を変えない。途中で止まると、cell がまるごと欠ける形になる。pilot は書き終えた trace を飛ばすので、止まったところから再開できる。
+- **成果物を残す**（`--keep-submissions`）：B、T の分類器、R4/R5、D は提出の木を読み、trace はファイルの一覧とハッシュしか持たないため。
+- trace は `traces/runs/stage5-0.9-<model>/`、成果物は `traces/runs/stage5-0.9-artifacts/<model>/` に置く。
+- `--model` と `--seeds` は拒む（モデル集合と割当は選ぶものではない）。`--allocation floor|recommended`（既定は floor）。
+- **すべての cell が scaffold できることを、走らせる前に確かめる**（下の 3 で足した）。
+
+### 2. stub 掃引の 1 回目：340 本のうち 276 本が green、64 本を harness が拒否した
+
+割当の中の別個の cell（task × 条件 × 変種 × FW）を、それぞれ 1 本、stub の driver で流した。Comprehension は `stub-answer`、それ以外は `stub-green`（参照実装を書いて提出する）。1 FW あたり 34 の task × 条件 × 2 変種 ＝ 68、5 FW で 340 本。費用はゼロである。確かめるのは、すべての cell で、凍結 scaffold が敷かれ、条件ごとの木（C0・C1 と trap の文書の除去、C1 の push の束、C3 の pool）が組まれ、参照実装（または鍵）が build と core を通って green になり、trace が検証を通ることである。
+
+**結果：276 本は green で、build と core を通り、trace は検証を通った。64 本は harness が拒否した**（何も書かずに exit 2、2.23 時間）。拒否されたのは trap の 4 task（t-shout-box L1・t-two-field-form L2・t-reload-key L3・t-remove-while-loading L4）の、vue・svelte・solid・angular での C2・C3 × v1・v2 である。
+
+harness は task の spec を `tools/pair-specs/<fw>.<task>.json` からしか解決せず、無ければ「no … — the harness runs the tasks the pair specs can scaffold」で拒む。**trap task の pair spec は react の 4 個しかなかった。** §201 は、p7（react の pilot）が trap の run を一本も走らせられなかったのを受けて、gate spec から `trap` の block を落とす規則で、react の分だけを導出していた。他の FW を外す判断ではなく、p7 が react だけだったためである。その後の trap の run（p7・p13・p21・p25・p28・p29）もすべて react だったので、欠落は表に出なかった。trace を探すと、**react 以外の FW の trap の run は、この stub 掃引の外には一本も無い**。Stage 5 の floor では、trap の cell は 1 点あたり 4 task × 2 条件 × 2 変種 × 15 ＝ 240 本で、560 本のうちの 43% を占める。この欠落のまま走れば、react 以外の 8 点で 240 本ずつ、計 1,920 本が拒否されていた。
+
+### 3. 修正
+
+**pair spec を 16 個導出した**（4 task × 4 FW）。規則は §201 と同じで、その FW の同じ task の gate spec から `trap` の block を落とす。枠組み側の項目（scaffold・install・build・core・core_install・project_dir・version_from）と task の block は、gate spec のものがバイト単位でそのまま残る。trap の block は measure-trap.mjs のもので、負の対照を名指しているため、採点される run が見てはならない。
+
+t-remove-while-loading（L4）では、gate spec が `start_dir` を trap の block に持っている。§224 の規則でそれを task の block に移した。harness は starting tree を task の block からしか読まないので、移さなければ、run は prompt が既存のコードベースを描いているのに素の scaffold を渡される（react で p7 と p13 に起きたこと）。
+
+- **規則の照合**：同じ規則で react の 4 個を導出し直して、既存のファイルと比べた。説明の文（`_derived_why`・`_start_dir_why`）を除いて完全一致した。§224 で react の L4 に足した start_dir も、この規則が再現する。各ファイルには導出元（`_derived_from`）と理由を書いた。
+- **check-tasks**：pair spec のある FW にだけ効く三つの規則（prompt が名指すファイルは渡す木にある、task が持つ starting tree は run に渡す、core が固定する値は木か prompt で被験者に届く）が、新しい 16 個にも効くようになった。通った（「every manifest agrees with the tree」）。
+- **計画の事前検査**：`stage5Plan` は、matrix のすべての (FW, task) に pair spec があることを確かめ、無ければ何も走らせずに拒み、欠けている cell を名指す。欠落は、計画がその cell に着くまで分からなかった（今回は 2.23 時間後）。拒否された run は API を呼ばないので費用は無いが、割当が cell ごと欠ける。**負の対照**：`svelte.t-shout-box.json` を一時的に外すと、計画は「no tools/pair-specs file for 1 framework × task cell(s) … — svelte.t-shout-box」と言って exit 2 で止まった。戻すと、floor 5,600、推奨 8,000、stub 340 の計画に戻った。
+
+### 4. 流し直し：64 本すべて green、計 340/340
+
+pilot は書き終えた 276 本の trace を飛ばし、拒否された 64 本だけを走らせた。**結果：64 本すべて green**（26 分、拒否 0）。1 回目と合わせて **340/340 green** で、どの trace も検証を通った。FW ごとに 68 本、条件は C0・C1@8,000・C1@32,000 が 40 本ずつ、C2 が 160 本、C3 が 60 本である。
+
+成果物を残す経路（`--keep-submissions`）は、stub 掃引では使わない（stub の木は参照実装そのものである）。同じ経路は p27 の 200 本（§244）が同じ置き方（`traces/runs/<…>-artifacts/`）で通っていて、その後このコードは変わっていない。§244 以降、残すのは提出したファイルだけで、node_modules を含む project は run の終わりに消す。
+
+stamp は、340 本のすべてで凍結物を名指した。
+
+| field | 340 本が刻んだもの |
+|---|---|
+| tasks | `tasks@0c78198734bbe449` |
+| registry | `registry@67cd7e2bfa7ad011` |
+| weights | `weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd` |
+| corpus | `sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956` |
+| mode | FW ごとの凍結 scaffold（`react@5963e6e37f416951` など 5 つ） |
+| harness・judge・retriever・tokenizer・catalog | どの run も同じ値 |
+
+knobs は、どの run も登録値（n_sub 10、N_stall 3、N_idle 10、run_limit 60 分・920,100・600）だった。pair spec は tools/ にあって tasks/ の外なので、16 個を足しても tasks@ は変わらない。
+
+### 5. 見つかったもう一つの穴（記録だけ。判断は次に回す）
+
+**pair spec はどの stamp にも入っていない。** harness@ は harness.mjs の token と RULE だけを digest する。pair spec は、run に渡す木（参照・core・starting tree）の配線と、build と core の命令を決めるが、tasks@（tasks/ の木）にも harness@ にも入らない。§224 で react の L4 の pair spec に start_dir を足したとき、run が受け取る木は変わったのに、stamp は一文字も変わらなかった。
+
+harness が run の中で読むものを洗うと、同じ形のものが六つある（retriever・tokenizer・judge は自分の stamp を持つので外す）。
+
+| 入力 | run の何を決めるか | §2.1 の group | 今の stamp |
+|---|---|---|---|
+| `tools/pair-specs/<fw>.<task>.json`（80 個） | run に渡す木の配線と、build・core の命令 | tasks の成果物を run に配線する。命令は harness の側 | なし |
+| `tools/push-bundle.mjs` | C1 の push の束の選び方 | harness | なし（harness@ は harness.mjs だけ） |
+| `tools/lib/scaffold.mjs` | 凍結 scaffold の敷き方（中身は mode の digest が照合する） | harness | なし |
+| `ladder/steps.json` | hint の段の中身 | registry（「the transfer functions and the hint-ladder parameters」） | なし（registry@ は §6.4 の本文と決めた値） |
+| `catalog/admission.json` | hint に入る norm の言葉 | catalog | なし（catalog の field は、catalog が分類された FW の版の文字列） |
+| §10-1 の割当（pilot の `s5`） | どの cell を何本走らせるか | harness（「and the run allocation of §10-1」） | なし |
+
+§2.1 は harness の group が「the submission protocol, the request configuration … and the run allocation of §10-1」を覆うと書く。request configuration は harness.mjs の中にあるので harness@ に入っているが、割当は入っていない。check-freeze の「the submission protocol」と「the run allocation of §10-1」の二行は、harness が無かった頃に書かれた固定の absent のままで、今の木を見ていない。「hint-ladder parameters」の行も、「N_stall and N_idle are Stage 4's and are not here」と言って partial のままである（二つは registry@67cd7e2bfa7ad011 に入った）。
+
+これは Stage 5 の最初の有償 run より前に決める必要がある。走り始めた後で stamp の識別を変えると、一つの測定が二つの版にまたがる。今の stamp を刻んだ run は、この stub 掃引と自己検査だけで、有償の run は一本も無い（p28・p29 は §252 より前）。
+
+### 6. 費用
+
+なし（API を使っていない）。台帳は **$267.60/$300** のまま。
+
+### 次
+
+Stage 5 の最初の有償 run の前に、二つを選択肢で示す。
+
+1. **stamp に入っていない六つの入力**（上の 5）。§2.1 が割り当てる group で識別するか、harness の group だけにするか、carry-forward に回すか。
+2. **Stage 5 の順序と予算**。floor の見積りは約 $303（opus $205、sonnet $98、§251）。使える額は、今が約 $114.83（$117.84 から p28・p29 の $3.01 を引いた額）、12/8 以降が約 $314.83 で、余裕は約 4%。推奨の割当（約 $433）には届かない。台帳の cap は valve で、各 run の開始時に spent ≥ cap なら止めるので、超えても run 1 本分までで止まる。採点の道具を有償の run より先に作るか（trace に足りないものを、払う前に見つける）、有償の run をモデルで二つに分けるか（sonnet の分は今のクレジットで走らせ、その実費で opus の見積りを直せる）。
+
+---

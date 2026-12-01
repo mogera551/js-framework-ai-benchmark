@@ -1,0 +1,22 @@
+{
+  "framework": "angular",
+  "project_dir": "app",
+  "version_from": "@angular/core",
+  "getting_started": "ng new, the path angular.dev documents. Pinned to CLI 20: CLI 22 requires node ^22.22.3 and this environment runs 22.19.0, which is a property of the environment and not of Angular",
+  "scaffold": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+  "install": "npm install",
+  "build": "npm run build",
+  "task": {
+    "id": "t-remove-while-loading",
+    "reference_dir": "tasks/t-remove-while-loading/reference/angular/files",
+    "core_dir": "tasks/t-remove-while-loading/core/angular",
+    "assertions": "tasks/t-remove-while-loading/core/assertions.mjs",
+    "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run.",
+    "start_dir": "tasks/t-remove-while-loading/start/angular/files",
+    "_start_dir_why": "Moved from the gate spec's trap block by §224's rule. The task is an L4 trap, an existing codebase handed over, and the harness reads the starting tree from this block only: without it every run is handed the bare scaffold while its prompt describes the starting tree (p7 and p13 at react, audit §224)."
+  },
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core": "npx vitest run --root . --config __core__/vitest.config.ts",
+  "_derived_from": "tools/gate-specs/angular.t-remove-while-loading.json",
+  "_derived_why": "Derived at audit §253 by §201's rule: this framework's gate spec for the same task with the trap block removed, so every framework-level field and the whole task block are that file's, byte for byte, and the scaffold, install, build and core commands the trap measurement ran under are the ones a run gets. §201 derived the react specs alone, p7 being a react pilot; the stub sweep of Stage 5's whole allocation found every other framework's trap cells refused for want of these files. The trap block is measure-trap.mjs's and names the negative control, which a scored run must not see."
+}

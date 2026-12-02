@@ -59,6 +59,7 @@ import { frozenDigest, tasksIdentity, registryIdentity, weightsIdentity, harness
 import { harnessSelf, moduleDigests, pairSpecDigests, HARNESS_MODULES } from './lib/stamps.mjs';
 import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
 import { parser } from './judge.mjs';
+import { SCORING_READINGS } from './score/lib/readings.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -132,6 +133,9 @@ const registryFile = {
   readings: {
     hole_16_token_ceiling: "reading A: 'that call ceiling' in the run_limit row's calibration cell is the call-ceiling candidate the fixed wall-clock buys (audit §239)",
     k_ctx_zero_median: 'a slice median of zero forms no scale and is read under the (iii) branch: the provisional knot stands and is recorded as not re-derived (audit §243; carry-forward item 5)',
+    // The scoring readings the user decided before any Stage 5 result (audit §256),
+    // and the scanner and resolver identities §6.4's rows carry.
+    ...SCORING_READINGS,
     kappa_R_unmeasured: "an unmeasured agreement is not one at or above κ_R: R's stage configuration is the floor {R1, R2–5}, T is scored from the migration success rate alone, F's classes contribute 0, the runtime route is unsettled (audit §250; carry-forward item 6)",
   },
   pending_stage_5: [
@@ -200,7 +204,7 @@ const stampedBy = (stem, digest, since) => {
   return out;
 };
 const SUPERSEDE_WHY = {
-  registry: "the registry's identity left out ladder/steps.json, the hint ladder's steps, which §2.1 puts in the registry group (audit §253, §254)",
+  registry: "the registry object did not carry the scoring readings the user decided before any Stage 5 result, nor the identities of the formatting-only scanner and of the static resolver, which §6.4's diff_id and resolver_id rows put on registry@v (audit §256)",
   harness: "the harness emitted no inject.seed and no inject.localized, so V's error observation rate — a scored view — had no input in any trace; it now emits both, deciding §4.4's localization predicate with tools/lib/localize.mjs. It graded a tree that does not build by running vitest on it, where §2.2 (0.8) has such a tree carry every registered assertion failed; and it wrote index_version '0.7', the trace schema's version, where §2.1's form is AOI@YYYY-MM (audit §255)",
 };
 // Every object is judged before any is written, so a refusal leaves the

@@ -62,6 +62,17 @@
   "readings": {
     "hole_16_token_ceiling": "reading A: 'that call ceiling' in the run_limit row's calibration cell is the call-ceiling candidate the fixed wall-clock buys (audit §239)",
     "k_ctx_zero_median": "a slice median of zero forms no scale and is read under the (iii) branch: the provisional knot stands and is recorded as not re-derived (audit §243; carry-forward item 5)",
+    "model_axis": "every view, axis, guard, gate, cap and composite is computed per framework × model point, and a framework's published value is the uniform mean over its points with the between-model variance beside it; B's knots are taken over the frameworks' counts, each the mean of its points' (audit §256, 2-1)",
+    "r_chain": "a trap run survives where it is green with no hint.given and R1 to R5 hold; R4 reads the assertions the negative control fails, R5 no new regression in the decisive submission (audit §256, 2-2)",
+    "empty_gold_set": "a norm whose gold set is empty for a framework is untrapped there (cause: no gold document), and leaves the trapped set and its sum (audit §256, 2-3)",
+    "b_count": "B counts the tokens, in the frozen tokenizer, of the files a run created or changed relative to its starting tree, under src/ and in the extensions ts, tsx, js, jsx, vue, svelte and html, less the excluded test files (the set E less the reinstated R of §2.2) and the given modules, at their final content; a test file the run writes itself is outside E and is counted (audit §256, 2-4)",
+    "shipped_tests": "a test file the frozen scaffold ships is a shipped test of the starting repository and is left out wherever shipped tests are: at 0.9 Angular's src/app/app.spec.ts, the only one (audit §256, 2-5)",
+    "r3_neighbour": "R3 fails where a superseded neighbour of the gold set was opened in the unhinted phase (audit §256, 2-6)",
+    "aoi_zero": "AOI(0) is pass@1 under C0 over the generation pool, Generation L1 to L3, and is not P (audit §256, 2-7)",
+    "ci": "confidence intervals are percentile bootstraps, 2,000 resamples at a fixed seed and the 2.5 and 97.5 percentiles, over the runs of each unit (variants pooled); R's are t-intervals over the trapped norms with m − 1 degrees of freedom; a value a floor imposed as 0 and a demoted axis carry none (audit §256, 2-8)",
+    "f_zero": "F is published as 0: each class is below κ_R and contributes 0 to the deduction (audit §256, 2-9)",
+    "formatting_scanner": "the formatting-only property of diff_id (§6.4) is decided by tools/score/lib/formatting.mjs: the whitespace class is Unicode White_Space with U+200B, U+FEFF and U+00AD; the read encoding is UTF-8; the quoted regions are string literals, template literals and JSX text nodes, read by the TypeScript parser in .ts, .tsx, .js, .jsx, .mjs, .cjs, .mts and .cts files and in the script blocks of .vue and .svelte, and string literals in .json; the other text types a task ships (.md, .txt, .css, .html, .svg, extensionless files) have none; a file type outside that list has no verdict and a binary difference is never formatting-only (audit §256)",
+    "resolver": "the static resolver of resolver_id (§2.2's reinstatement) reads the literal specifiers of imports, re-exports, requires and dynamic imports, resolved against the importing file and the scaffold aliases @/ (src/) and $lib/ (src/lib/); a bare specifier names a package and is no edge; an import or require whose specifier is computed, inside a change hunk of a module the run wrote, is an unresolved edge and reinstates the excluded tests the run touched; R is the least fixed point (tools/score/lib/resolve.mjs; audit §256)",
     "kappa_R_unmeasured": "an unmeasured agreement is not one at or above κ_R: R's stage configuration is the floor {R1, R2–5}, T is scored from the migration success rate alone, F's classes contribute 0, the runtime route is unsettled (audit §250; carry-forward item 6)"
   },
   "pending_stage_5": [
@@ -92,12 +103,12 @@
       "sha256": "120b4210c92aa45476d68cddc58589c48097dfa099f24c6849b63c63e0b4e861"
     }
   },
-  "digest": "944ab5961d127e11",
+  "digest": "ef3852f8a1966801",
   "supersedes": {
-    "digest": "67cd7e2bfa7ad011",
-    "frozen_at_utc": "2026-11-30T22:01:27.180Z",
-    "why": "the registry's identity left out ladder/steps.json, the hint ladder's steps, which §2.1 puts in the registry group (audit §253, §254)",
+    "digest": "944ab5961d127e11",
+    "frozen_at_utc": "2026-12-01T14:24:04.857Z",
+    "why": "the registry object did not carry the scoring readings the user decided before any Stage 5 result, nor the identities of the formatting-only scanner and of the static resolver, which §6.4's diff_id and resolver_id rows put on registry@v (audit §256)",
     "paid_runs_since": 0
   },
-  "frozen_at_utc": "2026-12-01T14:24:04.857Z"
+  "frozen_at_utc": "2026-12-02T23:45:17.395Z"
 }

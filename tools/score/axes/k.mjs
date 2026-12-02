@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { treesOf, lastSubmission } from '../lib/trees.mjs';
 import { reinstated } from '../lib/resolve.mjs';
 import { isBinary } from '../lib/formatting.mjs';
+import { alignBoth, splitLines } from '../lib/differ.mjs';
 import { median, mean, boundedLinearInverse } from '../lib/stats.mjs';
 
 const CELLS = [['Modification', 'L3'], ['Modification', 'L4']];
@@ -52,19 +53,25 @@ export function excludedTests(run, ctx) {
  *  reinstatement, evaluated once at run end over the modules the run wrote: the
  *  resolver of tools/score/lib/resolve.mjs). */
 export function effectiveTests(run, ctx) {
+  if (run._effectiveTests) return run._effectiveTests;
   const E = excludedTests(run, ctx);
-  if (!E.size) return E;
-  const trees = treesOf(run);
+  const trees = E.size ? treesOf(run) : null;
   const end = trees?.manifest.checkpoints.at(-1) ?? null;
   if (!end) return E;
+  const startSha = trees.manifest.start ?? {};
   const modules = [];
   for (const [path, sha] of Object.entries(end.changed)) {
     const buf = trees.blob(sha);
     if (isBinary(buf)) continue;
-    modules.push({ path, text: buf.toString('utf8') });
+    const text = buf.toString('utf8');
+    const before = path in startSha ? trees.blob(startSha[path]).toString('utf8') : '';
+    const b = splitLines(text);
+    const hunkLines = alignBoth(splitLines(before), b).hunks.flatMap((h) => b.slice(h.bFrom - 1, h.bTo));
+    modules.push({ path, text, hunkLines });
   }
   const back = reinstated(modules, E);
-  return back.size ? new Set([...E].filter((p) => !back.has(p))) : E;
+  run._effectiveTests = back.size ? new Set([...E].filter((p) => !back.has(p))) : E;
+  return run._effectiveTests;
 }
 
 export function touchedFiles(run, ctx) {

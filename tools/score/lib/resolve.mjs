@@ -2,15 +2,25 @@
 // non-test module of the artifact imports is implementation wearing a test path, so
 // it is not excluded from the scored readings. This is the static resolver of
 // §6.4's resolver_id, at the size 0.9 needs: literal specifiers of import and
-// export … from declarations, dynamic imports and require calls, resolved
-// relative to the importing file, and through the aliases the scaffolds declare
-// ("@/" to src/ and "$lib/" to src/lib/, the ones the frozen frameworks teach).
-// A specifier that is not a literal resolves nothing, and an unresolved edge to a
-// module the run wrote reinstates the excluded tests the run edited or created
-// (§2.2's unresolved-edge rule): the caller passes those.
+// export … from declarations, dynamic imports and require calls, resolved relative
+// to the importing file, and through the aliases the scaffolds declare ("@/" to
+// src/ and "$lib/" to src/lib/, the ones the frozen frameworks teach). A bare
+// specifier names a package and not a file of the artifact, and is no edge.
+//
+// Two rules decide R, the reinstated set (§2.2):
+//   - every member of E that some module outside E \ R imports on an edge the
+//     resolver follows, taken to the least fixed point — a reinstated test is itself
+//     such a module;
+//   - where a module outside E \ R the run edited or created carries an edge the
+//     resolver leaves unresolved, inside a change hunk the registered differ
+//     reports for it, every member of E the run edited or created.
+// The modules are the ones the run wrote: a scaffold's own modules do not import
+// the tests it ships.
 import { dirname } from 'node:path';
 
 const SPECIFIER = /(?:import\s+(?:[\s\S]*?\s+from\s+)?|export\s+[\s\S]*?\s+from\s+|import\s*\(\s*|require\s*\(\s*)(['"])([^'"]+)\1/g;
+// A dynamic import or a require whose argument is not a quoted string.
+const COMPUTED = /\b(?:import|require)\s*\(\s*(?!['"])/;
 
 /** The literal specifiers of a module's text. */
 export function specifiersOf(text) {
@@ -20,6 +30,9 @@ export function specifiersOf(text) {
   while ((m = SPECIFIER.exec(text))) out.push(m[2]);
   return [...new Set(out)];
 }
+
+/** Whether any of these lines carries an edge whose specifier is computed. */
+export const hasComputedEdge = (lines) => lines.some((l) => COMPUTED.test(l));
 
 const norm = (p) => {
   const parts = [];
@@ -51,15 +64,24 @@ export function importedTests(fromPath, text, excluded) {
 }
 
 /**
- * The excluded test files a run's own modules reinstate. `modules` are the texts the
- * run wrote: { path, text }; a test module is not a reason for reinstatement, so
- * modules that are themselves excluded tests are skipped.
+ * The reinstated set R. `modules` are the files the run edited or created, each
+ * { path, text, hunkLines } — hunkLines the new-side lines of its change hunks;
+ * `excluded` the set E. A module that is an excluded test is not a reason for
+ * reinstatement until it has been reinstated itself.
  */
 export function reinstated(modules, excluded) {
-  const back = new Set();
-  for (const m of modules) {
-    if (excluded.has(m.path)) continue;
-    for (const t of importedTests(m.path, m.text, excluded)) back.add(t);
+  const R = new Set();
+  const byPath = new Map(modules.map((m) => [m.path, m]));
+  const live = () => modules.filter((m) => !excluded.has(m.path) || R.has(m.path));
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const m of live()) {
+      for (const t of importedTests(m.path, m.text, excluded)) if (!R.has(t)) { R.add(t); grew = true; }
+    }
+    // The unresolved-edge rule, over the modules outside E \ R.
+    if (live().some((m) => hasComputedEdge(m.hunkLines ?? []))) {
+      for (const t of excluded) if (byPath.has(t) && !R.has(t)) { R.add(t); grew = true; }
+    }
   }
-  return back;
+  return R;
 }

@@ -1,9 +1,10 @@
 // B — boilerplate (§6.3), the deduction's count. The reading decided at audit §256
 // (2-4): the token count of the final artifact's files the run created or changed
 // relative to the starting tree it was handed (scaffold and given modules), less
-// the test files and the given modules — the sources under src/ in the code
-// extensions (no styles, no configuration) — at their final content, in the
-// frozen tokenizer. Generation tasks under C2 (§6.3), over submitted runs; per
+// the excluded test files (§2.2's E  R) and the given modules — the sources under
+// src/ in the extensions ts, tsx, js, jsx, vue, svelte and html (no styles, no
+// configuration) — at their final content, in the frozen tokenizer. A test file a
+// run writes itself is not in E, and is counted (§2.2). Generation tasks under C2 (§6.3), over submitted runs; per
 // (cell × C2) a median, then the mean over the cells, which is one count per
 // framework × model point. The deduction's knots are taken over the panel at
 // Stage 5 (§6.3, §6.4), so this module returns counts and lib/panel.mjs maps them.
@@ -14,7 +15,7 @@ import { countTokens } from '../../tokenizer.mjs';
 import { isBinary } from '../lib/formatting.mjs';
 
 export const CELLS = [['Generation', 'L1'], ['Generation', 'L2'], ['Generation', 'L3']];
-const CODE = /\.(ts|tsx|js|jsx|mjs|cjs|mts|cts|vue|svelte|html)$/;
+const CODE = /\.(ts|tsx|js|jsx|vue|svelte|html)$/;
 
 /** The paths of a run's final artifact that B counts, with their tokens. */
 export function boilerplateFiles(run) {

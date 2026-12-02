@@ -54124,3 +54124,78 @@ harness@e1c207775371fdf6 で、割当の全体（5 FW × 68 cell、340 本、`--
 3. その後、sonnet の半分（cap の承認が要る）。
 
 ---
+
+## §256 採点の読みを九つ決め、二つの器械の識別とともに registry に入れて凍結し直した（registry@ef3852f8a1966801、944ab5961d127e11 を置き換え）。採点の道具を作り、spec の本文と照らして直した。判断のときに示した事実の誤りも記録する
+
+2026-12-03、§255 の後。承認された 2 の A（採点の道具を有償の run より先に作る）の続き。spec の文が一つに定めていない状態を、Stage 5 の結果を見る前に決めた（§0.2-4）。選択肢・長所・短所・推奨を示し、ユーザーが選んだ。
+
+### 1. 決めたこと
+
+| # | 開いていた状態 | 選んだ読み |
+|---|---|---|
+| 2-1 | 二つのモデルの run の合わせ方 | FW × モデルの点ごとに、view から composite・gate・cap・guard まで計算する。FW の公開値は点の一様平均で、点の間の分散を併記する。B の knot は、FW ごとの数（点の平均）5 つから取る |
+| 2-2 | R の chain survival と、R4/R5 の判定の手段 | 五つの段すべて ∧ green ∧ hint なし。R4 は「negative control が落とす assertion が通る」、R5 は「決め手の提出に新しい後退がない」で読む |
+| 2-3 | gold set が空の norm（t-shout-box@solid、t-remove-while-loading@svelte・@solid） | その FW では未設置（原因「gold 文書なし」）とし、trapped の集合から外す（m は solid 2・svelte 3・ほか 4） |
+| 2-4 | B が数える「FW 固有のコード」 | run が starting tree から作った・変えた、src/ の下の ts・tsx・js・jsx・vue・svelte・html の最終の中身。除くテスト（E \ R）と given を除く |
+| 2-5 | 除くテスト E に、scaffold のテストを含めるか | 含める（0.9 では Angular の src/app/app.spec.ts だけ） |
+| 2-6 | R3 の「版の違う文書を採った」 | hint の前に、gold の旧版の隣を一度でも開いたら失敗 |
+| 2-7 | AOI(0) | C0 での生成 pool（Gen L1〜L3）の pass@1。P とは別の値 |
+| 2-8 | 信頼区間 | 組（type × level、condition）ごとの run の percentile bootstrap、2,000 回、種を固定。R は trapped の norm の t 区間（m − 1 自由度）。床が 0 にした値と、降格した軸には付けない |
+| 2-9 | F の表示 | 0 と公開する（どの class も κ_R 未満で、引く分は 0） |
+
+加えて、§6.4 の diff_id と resolver_id の行が「registry@v が運ぶ」と定める二つの器械の識別（書式だけの hunk を読むスキャナと、import の静的な resolver）を、readings に入れることを確かめて承認を得た。どれも `tools/score/lib/readings.mjs` の一つの一覧にあり、凍結の道具と採点の道具が同じものを読む。
+
+### 2. 判断のときに示した事実の誤り
+
+次の誤りは、registry を凍結する前に私が見つけ、ユーザーに示した。原因はいずれも、subagent の要約か自分の推測を、数える・本文を読むという確かめの前に示したことである。
+
+- **2-2（R の見込み）**：「0.9 の pilot の trap の run 76 本のうち検索は 1 本」と示した。正しくは、R が読む C2・C3 で **80 本のうち 1 本**（C-mix を含めると 120 本のうち 1 本）で、**すべて react** である。「trap 以外の C2」の数として挙げたものは trap の run を含んでおり、正しくは **576 本のうち 23 本**（react 7/212、vue 13/91、solid 2/91、angular 1/91、svelte 0/91）である。
+- **2-2（順位）**：「どちらの読みでも順位は変わらない」と示したが、読み B（green かつ hint なし）では誤りである。gold 文書のない norm が抜けるので、R の分の点は react・vue・angular で最大 7.7、svelte で 5.8、solid で 3.8 と違う（D の降格の補正で 100/92 倍）。読み A では全 FW が 0 なので、順位に効かない。A の判断は、正しい事実でも支持される。
+- **2-2（R5 の理由）**：「trap の task は starting tree に基準がないので、R5 は常に空」と示したが、t-remove-while-loading は starting tree を持ち（core の一部が通る）、t-reload-key は given を持つ。正しい理由は、「green なら core がすべて通るので、後退は起きない」である。R4 の assertion はどの task・FW でも登録した core の一部で、掃引の trap の run 80 本（5 FW）で R4・R5 はすべて成り立った。
+- **2-5**：「Angular の run が app.spec.ts を編集すると K の touch が動き、view が 33 点動く」と示した。0.9 の pilot の Angular の Modification の run 23 本で、編集したのは 0 本である。編集しているのは Generation で、88 本のうち 46 本である。効くのは B で、p27 の Generation L1・C2 の Angular の中央値が 371 → 470 token になる。正しい事実で聞き直し、ユーザーは同じ選択をした。
+- **2-6**：「C2 の文書には旧版が無い」と示した。sealed corpus には gold の旧版の隣が 179 件すべて入っている。最初に勧めた読み（旧版だけを開いたとき失敗）は、R2 が成り立つ run では必ず成り立つ空の条件だった。聞き直して、一度でも開いたら失敗とした。
+- **実装が承認の文と違っていたもの**：B の拡張子に mjs・cjs・mts・cts を足していた。信頼区間の 2,000 回と、床の 0・降格に付けない規則を実装していなかった。いずれも直した。
+
+### 3. R の見込み
+
+R は、run が検索をしなければ R1 で切れる。0.9 の pilot では、検索した run は trap で 80 本のうち 1 本、ほかの C2 で 576 本のうち 23 本だった。読み A では、R は全 FW でほぼ 0 になる見込みである（react 以外の FW の trap の run は、stub 以外に一本もないので、見込みである）。s_I も 0.9 では 0 なので、N もほぼ 0 になる。**「モデルは文書を見に行かない」という事実の測定であり、器械の故障ではない**。公開の注記に書く。
+
+### 4. 採点の道具（`tools/score/`、`tools/test-score.mjs` 102 件・0 失敗）
+
+- **読む層**：`lib/runs.mjs`（trace の event の順序を一か所で解釈する）、`lib/context.mjs`（重み・除外・registry・tasks・harness の凍結物を digest まで確かめ、合わなければ読まない）、`lib/trap.mjs`、`lib/allocation.mjs`（点の run を §10-1 の割当と照らし、足りない cell を名指す）、`lib/trees.mjs`（checkpoint の木）。
+- **軸**：P、L（AOI(τ)・H・τ₅₀）、V（Steps to Green・EOR）、K（touch）、I、T、A、R。**B・gate・composite・demotion・cap**。**信頼区間**。
+- **差分器**：`lib/differ.mjs` は `tools/lib/localize.mjs` の両側版で、400 組の乱数で starting 側の hunk と一致した。
+- **§2.2 の evidential**：`lib/formatting.mjs`（書式だけの hunk）と `lib/evidential.mjs`。スキャナは、凍結した task と scaffold のテキスト 8,827 個すべてで、落ちずに範囲が整っていた。
+- **§2.2 の復帰**：`lib/resolve.mjs`。run のモジュールが import する除外テストを戻す不動点と、計算で決まる import が変更箇所にあるときの規則。
+- **starting tree の core の値**：`corpus/start-core-0.9.json`（14 task × 5 FW の 70 組。stub-idle を凍結した harness で走らせた。build はすべて通る）。evidential な checkpoint を持たない run の gates.core が読む。core の assertion が一つでも通るのは t-due-dates・t-feed-page・t-remove-while-loading・t-repair-todo・t-stock-list・t-take-back で、どの task も 5 FW で同じだった。
+
+subagent の要約をもとに書いたので、§7.1（写像と集計）、§5.2 の P・L・V・K・T・A・R、§6.1（gate）、§2.2（evidential と除くテスト）、§7.2 の式は、**本文を読んで一つずつ照らした**。見つかった違いは、復帰の規則の二つ（不動点と、解決できない辺）だけで、実装した。一度「run が自分で書いたテストを数えるのは誤り」と疑ったが、§2.2 の段落の全文では、凍結した manifest の発見の規則が届かないテストは六つの読みのすべてで数える。0.9 の 16 task のうち 14 は `discovers: null` で、何にも届かない。
+
+### 5. 通しの確かめ
+
+§255 の掃引（340 本）を採点に通した。5 FW とも、欠けた軸は無く、gate の失敗の率は 0、L は降格（stub はすべて 1 回目で green なので AOI(0) = 100）、K は 0（stub は cell ごとに 2 本で、n_K = 5 に足りない）。AOI-total は react・vue・svelte 51.22、solid 51.11、angular 49.90 で、差は B の減点だけである。react の値は手計算と一致した。
+
+§255 の 9 の補足：掃引の 340 本のどの checkpoint にも、agent が書いていない変更と削除は 0 件だった。starting tree は baseline の build より前に取るので、どの FW の build も（baseline を含めて）木に書いていないことになる。
+
+### 6. 凍結のし直し：registry@ef3852f8a1966801
+
+readings 14 件（Stage 4 の 3 件、採点の 9 件、器械の識別 2 件）。`--supersede registry@944ab5961d127e11` で明示し、凍結の後に 944a… を刻んだ有償の run が 0 本であることを台帳で確かめた。置き換えの理由の文は、最初は §254 のもののままだったので、直してから凍結し直した。test-freeze 54/0、check-freeze は held 33・partial 1・absent 1（前と同じ）。掃引の trace は registry@944a… を刻んでいるが、readings は run の進み方に効かないので、掃引の結論は変わらない。
+
+### 7. 採点の道具がまだしないこと
+
+- §7.5 の公開の表（診断の行）の大半、R の段ごとの率（{R1, R2–5} に統合した構成）、D の診断、S₅₀ の次の版への入力、飽和の多数決、有効重みの表、run が作ったテストの数と token の行。
+- 公開の stamp の文字列の組み立てと、`unfrozen`・`none` の stamp を持つ run を拒むこと。
+- checkpoint の木がない run の拒否（いまは `trees_present` で示すだけ）。
+
+どれも Stage 5 の点には入らないか、結果を読む前に足せるもので、有償の run より後に作ってよい。
+
+### 8. 費用
+
+なし（API を使っていない）。台帳は **$267.60/$300** のまま。
+
+### 次
+
+1. 残りの公開の項目のうち、有償の run の前に要るもの（stamp を持たない run の拒否）を足す。
+2. Stage 5 の sonnet の半分（約 $98）を走らせる。cap を約 $380 に上げる承認が要る。
+
+---

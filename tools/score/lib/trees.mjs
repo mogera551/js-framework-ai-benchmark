@@ -4,6 +4,12 @@ import { join } from 'node:path';
 
 /** A run's kept checkpoint trees, or null where the run kept none. */
 export function treesOf(run) {
+  // Read once per run: a bootstrap scores the same runs thousands of times.
+  if (run._trees === undefined) run._trees = readTrees(run);
+  return run._trees;
+}
+
+function readTrees(run) {
   if (!run.path) return null;
   const dir = run.path.replace(/\.json$/, '.checkpoints');
   const mp = join(dir, 'manifest.json');

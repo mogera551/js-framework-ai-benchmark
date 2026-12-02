@@ -33,7 +33,7 @@ import { pointsOf, pointComposites, scoreRuns } from './score/score.mjs';
 import { checkAllocation, expectedUnits } from './score/lib/allocation.mjs';
 import { specifiersOf, candidates, importedTests, reinstated } from './score/lib/resolve.mjs';
 import { effectiveTests, excludedTests } from './score/axes/k.mjs';
-import { resample, rng, percentile, rInterval, normMeans, bootstrapPoint } from './score/lib/ci.mjs';
+import { resample, rng, percentile, rInterval, normMeans, bootstrapPoint, noInterval, RESAMPLES } from './score/lib/ci.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -335,6 +335,13 @@ const runWith = (subs, o = {}) => mk({ submissions: subs, first: subs[0] ?? null
   check(pts.length === 2 && pts.every((p) => p.framework === 'react') && pts[0].runs.length === 6, 'a point is a framework at a model name');
   check(typeof scoreRuns === 'function' && typeof pointComposites === 'function', 'the orchestrator exports its steps');
 }
+// ---- the readings are the registry's (audit §256) -----------------------------------------
+{
+  const { SCORING_READINGS } = await import('./score/lib/readings.mjs');
+  const reg = JSON.parse(readFileSync(join(ROOT, 'catalog', 'registry-0.9.json'), 'utf8'));
+  const drift = Object.entries(SCORING_READINGS).filter(([k, v]) => reg.readings[k] !== v).map(([k]) => k);
+  check(drift.length === 0, 'the registry object carries every scoring reading in the words the scorer applies', drift.join());
+}
 // ---- the starting tree's core verdicts (gates.core's fallback) --------------------------------
 {
   const { loadStartCore } = await import('./score/score.mjs');
@@ -359,6 +366,14 @@ const runWith = (subs, o = {}) => mk({ submissions: subs, first: subs[0] ?? null
   check(importedTests('src/app/a.ts', 'import "./app.spec";', excluded).join() === 'src/app/app.spec.ts' && importedTests('src/lib/x.ts', 'import { t } from "./lib.test";', excluded).join() === 'src/lib/lib.test.ts', 'the tests a module imports are found');
   const back = reinstated([{ path: 'src/app/a.ts', text: 'import "./app.spec";' }, { path: 'src/app/app.spec.ts', text: 'import "./a";' }], excluded);
   check([...back].join() === 'src/app/app.spec.ts', 'a non-test module of the run reinstates what it imports, and a test module is no reason', JSON.stringify([...back]));
+  const chainE = new Set(['src/a.spec.ts', 'src/b.spec.ts']);
+  const fixed = reinstated([{ path: 'src/x.ts', text: 'import "./a.spec";' }, { path: 'src/a.spec.ts', text: 'import "./b.spec";' }, { path: 'src/b.spec.ts', text: '' }], chainE);
+  check([...fixed].sort().join() === 'src/a.spec.ts,src/b.spec.ts', 'a reinstated test is itself outside E less R, so what it imports is reinstated too (the least fixed point)', JSON.stringify([...fixed]));
+  const only = reinstated([{ path: 'src/a.spec.ts', text: 'import "./b.spec";' }, { path: 'src/b.spec.ts', text: '' }], chainE);
+  check(only.size === 0, 'two excluded tests that import each other reinstate nothing on their own', JSON.stringify([...only]));
+  const computed = (hunkLines) => [...reinstated([{ path: 'src/x.ts', text: 'x', hunkLines }, { path: 'src/a.spec.ts', text: '', hunkLines: [] }], chainE)].join();
+  check(computed(['const m = await import(name);']) === 'src/a.spec.ts' && computed(['const m = await import("./x");']) === '' && computed([]) === '',
+    'a computed import inside a change hunk reinstates the excluded tests the run touched, and those alone; a literal one, or one outside a hunk, does not', computed(['const m = await import(name);']));
   // A run whose own module imports the scaffold's test file.
   const work = mkdtempSync(join(tmpdir(), 'aoi-reinst-'));
   const dir = join(work, 'r.checkpoints');
@@ -415,6 +430,10 @@ const runWith = (subs, o = {}) => mk({ submissions: subs, first: subs[0] ?? null
   const half3 = 4.303 * 0.2 * Math.sqrt(3);
   check(close(three.lo, (100 * (2.1 - half3)) / 12, 1e-3) && close(three.hi, (100 * (2.1 + half3)) / 12, 1e-3) && three.df === 2, 'the R interval by hand for three norms', JSON.stringify(three));
   check(rInterval({ ...R, per_task: R.per_task.slice(0, 2) }, {}) === null, 'one norm has no interval');
+  const scored = (X, floors) => ({ axes: { L: { X }, K: { cells: floors.map((below_n_K) => ({ below_n_K })) } } });
+  check(noInterval(scored(true, [false, false])).join() === 'L' && noInterval(scored(false, [true, true])).join() === 'K'
+    && noInterval(scored(false, [true, false])).length === 0 && RESAMPLES === 2000,
+    'a demoted L and a K whose every cell a floor set to 0 carry no interval; a K with one measured cell does; 2,000 resamples are registered');
 }
 
 console.log(`\n${ran} checks, ${failures} failing`);

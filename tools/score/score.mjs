@@ -4,7 +4,7 @@
 // the uniform mean of its points with the between-model variance beside it.
 //
 //   node tools/score/score.mjs --dir <run dir> [--dir <run dir> …] [--out file.json]
-//                              [--resamples <n>]
+//                              [--resamples <n>]   (the registered 2,000 by default)
 //
 // A run directory is a model point's traces (tools/pilot.mjs's Stage 5 layout:
 // traces/runs/stage5-<version>-<model>). The readings the scorer applies where
@@ -31,7 +31,7 @@ import { composites } from './lib/composite.mjs';
 import { bKnots, bDeduction, frameworkCounts } from './lib/panel.mjs';
 import { mean, sampleSd } from './lib/stats.mjs';
 import { ROWS } from './lib/constants.mjs';
-import { bootstrapPoint, bootstrapFramework, rInterval } from './lib/ci.mjs';
+import { bootstrapPoint, bootstrapFramework, rInterval, noInterval, RESAMPLES } from './lib/ci.mjs';
 import { checkAllocation } from './lib/allocation.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -191,7 +191,10 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
       },
       points: points.map((x, i) => ({
         framework: x.point.framework, model: x.point.model,
-        ci: bootstrapPoint({ point: x.point, score: (rs) => scoreOf(x, rs), resamples, seed: seed + i }),
+        ci: {
+          ...bootstrapPoint({ point: x.point, score: (rs) => scoreOf(x, rs), resamples, seed: seed + i }),
+          ...Object.fromEntries(noInterval(x.scored).map((k) => [k, null])),
+        },
         R: rInterval(composed[i].axes.R, ctx),
       })),
       frameworks: frameworks.map((f, k) => {
@@ -211,7 +214,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const args = process.argv.slice(2);
   const dirs = [];
   let out = null;
-  let resamples = 0;
+  let resamples = RESAMPLES;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--dir') { dirs.push(args[i + 1]); i += 1; }
     else if (args[i] === '--out') { out = args[i + 1]; i += 1; }

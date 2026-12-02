@@ -6,9 +6,12 @@
 // as many runs as the unit holds, with replacement, and the whole point is scored
 // again from the drawn runs. A framework's resample draws each of its points'
 // independently and averages the composites. A value that a floor imposed as 0,
-// and a demoted axis, get no interval: the caller passes null and the interval
-// stays null (§7.4, §7.5).
+// and a demoted axis, get no interval (§7.4): noInterval names those axes and the
+// caller publishes null for them.
 import { mean } from './stats.mjs';
+
+/** The registered number of resamples (decision 2-8). */
+export const RESAMPLES = 2000;
 
 /** A small seeded generator (mulberry32), so a run of the scorer is repeatable. */
 export function rng(seed) {
@@ -78,6 +81,19 @@ export function bootstrapFramework({ points, score, resamples, seed, keys, lo = 
     }
   }
   return Object.fromEntries(keys.map((k) => [k, draws[k].length ? { lo: percentile(draws[k], lo), hi: percentile(draws[k], hi), n: draws[k].length } : null]));
+}
+
+/**
+ * The axes of a scored point whose value no interval may carry (§7.4): a demoted L,
+ * and a K every one of whose cells the n_K floor set to 0 — "the value is an outcome
+ * of a population size rather than an estimate from a sample".
+ */
+export function noInterval(scored) {
+  const out = [];
+  if (scored.axes.L.X) out.push('L');
+  const cells = scored.axes.K.cells;
+  if (cells.length && cells.every((c) => c.below_n_K)) out.push('K');
+  return out;
 }
 
 /** The critical values t(0.975, df) that the trap row's few norms need. */

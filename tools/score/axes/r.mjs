@@ -12,8 +12,10 @@
 //       decisive submission (its last): the stand-in for "application
 //       correctness" the repository holds (decision 2-2).
 //   R5  the decisive submission carries no new regression: the stand-in for
-//       "over-application". The trap tasks hand over no starting tree, so no
-//       regression can be recorded and R5 is vacuous; R4 is implied by green.
+//       "over-application".
+// Both follow from green at 0.9: the assertions the negative control fails are core
+// assertions, and new_regressions lists core entries that failed, of which a green
+// submission has none. They decide nothing a run that is not green had not lost.
 //
 // A run that received any hint is a chain failure, and a run that is not green
 // fails on its own account. Norms whose gold set is empty for a framework

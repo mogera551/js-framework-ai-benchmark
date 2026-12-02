@@ -266,3 +266,93 @@ What a version taking it up decides — a map, not a proposed text:
   is where the measured κ and the state go; with no κ measured, the row carries
   the five states and the branch each took, and the version stamp carries D's
   demotion (§7.2).
+
+---
+
+## 7. §4.4's removal at a file boundary has no encoding in the injection record format
+
+**Found 2026-12-02, when V's error observation rate was given its input (audit
+§255).**
+
+§4.4 registers an injection that removed code as "the pair of surviving lines
+it was removed from between", localized by a hunk inserting between them. A
+removal at a file boundary is registered differently: the span is "the
+surviving line on the side that does [exist] together with the file boundary
+itself", and "a hunk inserting at the head of the file localizes a removal from
+the head, and one inserting at the foot localizes a removal from the foot".
+
+`schema/aoi-injections-0.6.schema.json` records a span as `line_start` and
+`line_end`, both at least 1, and nothing else. A removal inside a file fits
+that format. Its span is the two surviving lines, and an insertion between them
+falls inside a two-line span, so the general intersection rule decides it
+(`tools/lib/localize.mjs`).
+
+A removal at a file boundary does not fit. A record spanning line 1 alone
+cannot say which of two kinds it is:
+
+- a removal from the head, which an insertion at the head localizes;
+- a line planted at line 1, which an insertion at the head does not localize,
+  because it is upstream ("an insertion upstream of the span is its own hunk
+  whose starting-repository side is the insertion point, and it intersects no
+  span below it").
+
+Whichever reading is applied to every record, the predicate is wrong for the
+other kind. The second kind exists at 0.9. t-repair-todo's i-02 is an import
+planted at line 1 of `src/lib/todo.ts`. Under the boundary reading, an agent
+that adds an import at the top of that file would localize it. No 0.9 record
+is a removal: all eight are single-line edits. So the predicate applies the
+general rule, and the boundary clause decides nothing at 0.9.
+
+What a version taking it up decides — a map, not a proposed text:
+
+- **A marker in the record format**, such as a field naming the side of a
+  removal (head, foot or between). The predicate could then apply §4.4's clause
+  exactly where a record says the injection removed code. The records are
+  frozen with the tasks (§4.5, §9-4), so the marker moves the format's version.
+- **Or a rule that needs no marker.** A boundary removal could be registered by
+  a span that reaches a sentinel line: line 0 for the head, or the file's line
+  count plus one for the foot. The current schema forbids both, since its lines
+  start at 1.
+
+---
+
+## 8. Two trace deviations that scoring corrects: Comprehension's boot gate, and the harness's own build named as an agent event
+
+**Found 2026-12-03, by the check of scoring's inputs that followed audit §255.
+Both are the harness's deviations from the text, and neither loses anything: the
+text's rule decides both, and scoring applies it. They are recorded here because
+a version that moves the harness should move them, and because a reader of the
+traces needs to know the fields are not what §6.1 says they are.**
+
+**Comprehension carries no boot gate, and the harness records one.** §6.1 says:
+"Comprehension runs carry no boot gate … `gates.boot` is recorded as
+not-applicable and those runs leave the boot gate's population … Their
+checkpoints carry `build_ok` as not-applicable for the same reason … Of those two
+only the submission is evidential." `schema/aoi-trace-0.7.schema.json` allows
+`not_applicable` in both fields. The harness writes booleans everywhere, and it
+builds and grades the tree at run end whatever the type, so a Comprehension run's
+recorded `gates.core` reads the core suite's verdict on the reference tree it was
+handed. All 100 Comprehension runs of p26 record `build_ok` true and
+`core_passed_any` true at run end; a run that never submitted would too, where
+the text has it take the starting tree's constant, which for this type is a core
+set with nothing to grade, and fail. Scoring leaves the Comprehension cells out
+of the boot population, and reads their `gates.core` from the submission's
+`exec.accept.core` alone.
+
+**The harness's build is emitted as `exec.build`, the agent's event type.** §2.2's
+event table gives the agent as emitter of `exec.build` and `exec.test`, and its
+prose says the harness's build is its own and "the agent's `exec.build` events are
+diagnostics beside it and decide nothing". The harness pushes an `exec.build`
+after every snapshot for its own build. The agent's tools are `read_file`,
+`write_files`, `submit`, `submit_answer`, `search_docs` and `open_doc`, so it can
+emit neither type, and every `exec.build` in a 0.9 trace is the harness's. Scoring
+must not count them as the agent's: §7.5's pre-submission agent-emitted `exec.*`
+share is zero by construction at 0.9, and not a measurement.
+
+What a version taking it up decides:
+
+- the harness writes `not_applicable` for a Comprehension run's `build_ok` and
+  `gates.boot` and marks only its submission evidential, which §6.1 already
+  states;
+- its own build gets an event type of its own, or none, since the checkpoint
+  entries already carry the build verdict. Either is a schema change.

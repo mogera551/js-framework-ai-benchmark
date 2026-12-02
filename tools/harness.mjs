@@ -50,7 +50,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { load, rank, VERSION as RETRIEVER } from './retrieve.mjs';
@@ -59,6 +59,7 @@ import { countTokens, VERSION as TOKENIZER } from './tokenizer.mjs';
 import { VERSION as JUDGE, parser } from './judge.mjs';
 import { scaffoldDigest } from './lib/scaffold.mjs';
 import { harnessSelf, harnessStamp, corpusStamp, tasksStamp, weightsStamp, registryStamp, catalogStamp } from './lib/stamps.mjs';
+import { localize, splitLines } from './lib/localize.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -107,6 +108,16 @@ export const RULE = {
 // compute the same digest without running this file (audit §254). RULE is a
 // literal in that stream; the digest also hashed it separately until §254,
 // which covered nothing more.
+
+// THE RUN HEADER'S index_version NAMES THE RELEASE, NOT THE TRACE SCHEMA (audit
+// §255). §2.1 gives it the form AOI@YYYY-MM, and §7.2's publication stamp opens
+// with it — "the date", the one stamp field that is neither a component nor the
+// model set — read off the run header. This harness wrote '0.7' there from 0.7
+// on, which is the trace schema's version, so no run carried the value the
+// stamp reads. The value is fixed here, inside harness@v, so every run of the
+// release carries the same one; a release in another month moves it, and the
+// harness is frozen again with it.
+const INDEX_VERSION = 'AOI@2026-12';
 
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 
@@ -379,6 +390,20 @@ const DRIVERS = {
     yield { tool: 'write', files: { 'src/App.tsx': `export default function App() { return <div>{${LF}` } };
     yield { tool: 'submit' };
     yield { tool: 'write', files: view.reference() };
+    yield { tool: 'submit' };
+  },
+  // Writes the reference and one more module that the build's type check
+  // rejects and no core test loads, and submits. Then it writes that module
+  // well-typed and submits again. The first tree is one vitest passes, because
+  // it transpiles file by file, and one §2.2 has carry every registered
+  // assertion failed (0.8), because it does not build. This harness graded it
+  // green until §255. The react template builds with `tsc -b && vite build`
+  // over every file under src/; another framework's build may not type-check a
+  // module nothing imports.
+  'stub-type-error': function* (view) {
+    yield { tool: 'write', files: { ...view.reference(), 'src/not-typed.ts': `export const notANumber: number = 'not a number';${LF}` } };
+    yield { tool: 'submit' };
+    yield { tool: 'write', files: { 'src/not-typed.ts': `export const notANumber: number = 0;${LF}` } };
     yield { tool: 'submit' };
   },
   'stub-stall': function* (view) {
@@ -944,7 +969,7 @@ async function main() {
   }
   // §2.2: core[] holds one entry per independently failable core assertion,
   // and "its length is that assertion count and is constant across the
-  // submissions of a run". A tree that does not build leaves vitest nothing
+  // submissions of a run". A tree vitest cannot load leaves it nothing
   // to report, and until 0.7's Stage 4 this harness emitted an empty core[]
   // for it — a length the run's other submissions did not have, which
   // §2.3's green distance then read as 0 and the stall counter as a shrink
@@ -958,14 +983,70 @@ async function main() {
     return ids.map((id) => ({ test_id: id, passed: false }));
   };
   const runBuild = () => sh(spec.build, proj).status === 0;
+  // A TREE THAT DOES NOT BUILD IS ONE THE ACCEPTANCE SET COULD NOT BE RUN
+  // AGAINST (§2.2, 0.8; audit §255): "Where the acceptance set could not be run
+  // at all, core[] carries each of the task's registered assertions with
+  // passed: false. A tree that does not build produces that state, the length
+  // holds through it, and green is false because an entry failed." The core
+  // suite is run in the built tree (§4.5-c), and this harness ran vitest on
+  // the tree whatever its build did. vitest transpiles file by file and the
+  // build type-checks the whole tree, so a tree with a type error that no core
+  // test loads passed every assertion. exec.accept then said green, §2.3's
+  // green distance read 0 and closed the ladder's domain, and the checkpoint
+  // said a core assertion passed. That happened to 145 submissions over the
+  // pilots, 22 of them at 0.9 (three of p26's first submissions and one of
+  // p28's). Every grading of a code tree goes through treeCore: the baseline,
+  // each submission, each checkpoint.
+  const treeCore = (buildOk) => (buildOk ? runCore().assertions : coreOf([]));
+  const gradeTree = () => {
+    const buildOk = runBuild();
+    return { buildOk, core: treeCore(buildOk) };
+  };
+
+  // ---- the starting tree and the checkpoint trees (§2.2's evidential test; audit §255)
+  //
+  // §2.2: a checkpoint is evidential "where the working tree differs from the
+  // tree the run started from", in a hunk that is not formatting-only, with
+  // the task's shipped tests subtracted, "taken on the tree as it stands at
+  // the checkpoint before the harness's own build runs"; and gates are the
+  // disjunction over the evidential checkpoints. This harness marks every
+  // checkpoint evidential, and the subtraction waits on a rule 0.9 has not yet
+  // fixed: which test files a run's readings leave out. What cannot wait is
+  // the evidence. The trees at the hint and run-end checkpoints were never
+  // kept, so the test could not have been computed after the run. Each
+  // checkpoint now keeps the files of its tree that differ from the starting
+  // tree, taken before the harness builds, and the starting side of each such
+  // file, beside the trace in <trace>.checkpoints/. Scoring computes
+  // evidential and the gates from them. The trace's evidential stays true
+  // until scoring does that.
+  //
+  // The starting tree is read here, before any build of the harness's own,
+  // and this one reading is also what §4.4's predicate diffs against.
+  const startTree = new Map(walkTree(proj).map((p) => [p, readFileSync(join(proj, p))]));
+  const startSha = new Map([...startTree].map(([p, bytes]) => [p, sha(bytes)]));
+  const treeBlobs = new Map();
+  const treeCheckpoints = [];
+  const keepTree = (kind) => {
+    const changed = {};
+    const now = walkTree(proj);
+    for (const p of now) {
+      const bytes = readFileSync(join(proj, p));
+      const s = sha(bytes);
+      if (startSha.get(p) === s) continue;
+      changed[p] = s;
+      treeBlobs.set(s, bytes);
+    }
+    const present = new Set(now);
+    const deleted = [...startSha.keys()].filter((p) => !present.has(p));
+    treeCheckpoints.push({ index: treeCheckpoints.length + 1, kind, changed, deleted });
+  };
 
   // new_regressions is measured against the tree the task hands over (§2.2),
   // so the baseline is that tree's passed set — and only a task that hands one
   // over has a baseline at all.
   let baseline = new Set();
   if (spec.task.start_dir || given.length) {
-    runBuild();
-    for (const a of runCore().assertions) if (a.passed) baseline.add(a.test_id);
+    for (const a of gradeTree().core) if (a.passed) baseline.add(a.test_id);
   }
 
   // ---- the trace -------------------------------------------------------------------
@@ -1006,7 +1087,7 @@ async function main() {
   const trace = {
     schema: 'aoi-trace/0.7',
     run: {
-      index_version: '0.7',
+      index_version: INDEX_VERSION,
       task: { id: taskId, version: '0.6', variant: 'public' },
       framework: { name: framework, version: installedVersion },
       model: driverName.startsWith('stub-') ? { name: 'stub', version: driverName } : { name: model, version: model },
@@ -1043,6 +1124,43 @@ async function main() {
     events,
   };
 
+  // ---- §4.4's injection events (audit §255) ----------------------------------------
+  //
+  // A Repair task is handed over with deliberately injected errors, and "the
+  // harness emits exactly one inject.localized per injected error, with correct
+  // = false when the agent never localizes it" (§4.4). V's error observation
+  // rate reads those events over a denominator "fixed by the harness before the
+  // run starts and never conditioned on submission" (§5.2-V). So the run opens
+  // with one inject.seed per record, before the agent acts, and closes with one
+  // inject.localized per record, decided by tools/lib/localize.mjs over the
+  // highest-indexed submission. The harness emitted neither event until §255:
+  // the view had no input in any trace, and Stage 4's slice never computed it,
+  // so nothing showed the gap. The records are tasks/<id>/injections.json,
+  // frozen with the task under tasks@v. A Repair task without them, or a record
+  // whose span is not in the tree this run is handed, stops the run before it
+  // starts, because the denominator would be wrong for every run of the task.
+  const injectionsPath = join(ROOT, 'tasks', taskId, 'injections.json');
+  const isRepair = manifest.type === 'Repair';
+  if (isRepair !== existsSync(injectionsPath)) {
+    fail(isRepair
+      ? `${taskId} is a Repair task and carries no injections.json (§4.4)`
+      : `${taskId} carries injections.json and is not a Repair task`);
+  }
+  const injections = isRepair ? JSON.parse(readFileSync(injectionsPath, 'utf8')).injections : [];
+  const startPaths = new Set(startTree.keys());
+  const startTexts = new Map();
+  for (const x of injections) {
+    if (!startPaths.has(x.file)) fail(`${taskId} ${x.inject_id}: ${x.file} is not in the ${framework} starting tree`);
+    if (!startTexts.has(x.file)) startTexts.set(x.file, startTree.get(x.file).toString('utf8'));
+    const lineCount = splitLines(startTexts.get(x.file)).length;
+    if (!(x.line_start >= 1 && x.line_start <= x.line_end && x.line_end <= lineCount)) {
+      fail(`${taskId} ${x.inject_id}: span ${x.line_start}-${x.line_end} is not within the ${lineCount} lines of ${x.file} at ${framework}`);
+    }
+    events.push({ type: 'inject.seed', inject_id: x.inject_id, kind: x.kind });
+  }
+  // The predicate over the latest submission; null while the run has made none.
+  let localization = null;
+
   const prompt = promptFor(taskId, framework, variant);
   // Under C-mix the push is the frozen set in its declared order rather than a
   // retrieval, taken whole document by whole document up to τ_mix tokens, the
@@ -1073,8 +1191,12 @@ async function main() {
   const ladder = JSON.parse(readFileSync(join(ROOT, 'ladder', 'steps.json'), 'utf8'));
 
   function checkpoint(kind) {
-    const buildOk = runBuild();
-    const core = runCore().assertions;
+    // The tree as it stands before the harness's own build (§2.2), then
+    // build and core, the way every tree is graded: core_passed_any is
+    // "whether any core[] entry passed", and a tree that does not build has
+    // none that passed.
+    keepTree(kind);
+    const { buildOk, core } = gradeTree();
     const cp = { kind, build_ok: buildOk, core_passed_any: core.some((a) => a.passed), evidential: true };
     checkpoints.push(cp);
     return { buildOk, core };
@@ -1326,6 +1448,18 @@ async function main() {
         break;
       }
       events.push({ type: 'artifact.snapshot', submission_index: submissions, tree_hash, files, ...(answer ? { answer } : {}) });
+      // §4.4 reads the highest-indexed snapshot, so each submission replaces the
+      // last reading. The tree is read here, as it was submitted: the agent may
+      // edit it again before the run ends, and those edits were never submitted.
+      if (injections.length) {
+        localization = localize({
+          injections,
+          startText: (p) => startTexts.get(p) ?? null,
+          startPaths,
+          submittedPaths: files,
+          readSubmitted: (p) => readFileSync(join(proj, p), 'utf8'),
+        });
+      }
       // --keep-submissions (audit §220): a diagnostic copy of the tree each
       // submission graded, outside the trace and off unless asked for. The
       // trace carries a file list and a hash and §2.4 leaves the tree itself
@@ -1339,29 +1473,37 @@ async function main() {
           writeFileSync(join(dest, f), readFileSync(join(proj, f)));
         }
       }
+      // The submission's checkpoint tree, before the harness builds it (§2.2).
+      keepTree('submission');
       const buildOk = runBuild();
       events.push({ type: 'exec.build', ok: buildOk, diagnostics: [] });
       // The acceptance set of a Comprehension task is its three assertions run
       // against the SUBMITTED answer and the frozen key (§4.5-e); of a code
-      // task, the core test suite run in the built tree (§4.5-c). Both give one
-      // core[] entry per independently failable assertion.
+      // task, the core test suite run in the built tree (§4.5-c), which a tree
+      // that does not build gives every registered assertion failed (§2.2,
+      // 0.8; treeCore above). Both give one core[] entry per independently
+      // failable assertion.
       const core = answer
         ? CORE.map((a) => {
           try { a.run({ answer, key: answerKey }); return { test_id: a.name, passed: true }; }
           catch { return { test_id: a.name, passed: false }; }
         })
-        : runCore().assertions;
+        : treeCore(buildOk);
       // exec.accept.green is the SCHEMA field: "True exactly when every core[]
-      // entry passed" — core alone, whatever the build did.
+      // entry passed". Since §255 the entries carry the build: a code tree that
+      // does not build has every entry failed, so green is false through them
+      // (§2.2, 0.8). Until then this read "core alone, whatever the build did",
+      // and a tree the build rejected and vitest passed was green here.
       const coreGreen = core.length > 0 && core.every((a) => a.passed);
       // THE RUN'S GREEN REQUIRES THE BUILD TOO. §0.3: a run that "edited the
       // tree and failed to build" is not green, and §3.6's gate 3 is build
       // THEN core. vitest is more lenient than the production build (it
       // transpiles per-file; the build type-checks the whole tree), so core
-      // can pass on a tree that does not build — the first pilot called four
-      // such runs green. What drives run.end status, the driver's done signal
-      // and stall detection is build AND core; the exec.accept field stays
-      // core-only per the schema.
+      // could pass on a tree that does not build — the first pilot called four
+      // such runs green, and this conjunction is what stopped that. For a code
+      // task the entries now say the same thing. A Comprehension task's
+      // acceptance set reads the answer and not the tree, so for that type the
+      // conjunction is what keeps a broken tree from ending the run green.
       const green = buildOk && coreGreen;
       const newRegressions = [...baseline].filter((id) => core.some((a) => a.test_id === id && !a.passed));
       events.push({ type: 'exec.accept', submission_index: submissions, core, new_regressions: newRegressions, green: coreGreen });
@@ -1371,7 +1513,9 @@ async function main() {
       obs.submissions = submissions;
       // §2.3: the green distance is "the number of failing entries in core[]
       // of the latest exec.accept" — a core[] quantity, so the boundary is
-      // read on coreGreen and not on the run's build-AND-core green.
+      // read on coreGreen and not on the run's build-AND-core green. A tree
+      // that does not build reads at the full count (§2.2, 0.8). Until §255 it
+      // read 0 whenever vitest passed it, and the ladder's domain closed there.
       const distance = core.filter((a) => !a.passed).length;
       // The first submission has no predecessor, and §2.3's predicate counts
       // events "each reporting a green distance no smaller than its
@@ -1421,6 +1565,12 @@ async function main() {
   // `ceiling` marks that path, which keeps its own ending (§0.3, §2.2).
   if (!aborted && !ceiling && !ceilingKind) ceilingKind = ceilingBound();
   checkpoint('run_end');
+  // One inject.localized per record, after the last submission (§4.4). A run
+  // that never submitted reads false for every record, and the count stays the same.
+  for (const x of injections) {
+    const r = localization?.find((y) => y.inject_id === x.inject_id);
+    events.push({ type: 'inject.localized', inject_id: x.inject_id, correct: r?.localized === true });
+  }
   const stopReason = aborted ? 'harness_fault' : ceilingKind ? 'run_limit' : null;
   const status = lastGreen ? 'green' : stopReason ? 'aborted' : 'not_green';
   events.push({
@@ -1510,6 +1660,30 @@ async function main() {
     process.exit(1);
   }
 
+  // The checkpoint trees, beside the trace (§2.2's evidential test; see
+  // keepTree). Entry i is run.end.checkpoints[i - 1]. A file's bytes are kept
+  // once, under their sha256, however many checkpoints hold them; the starting
+  // side is kept for every path some checkpoint changed or deleted, so a
+  // hunk can be computed without rebuilding the starting tree.
+  const treeDir = outPath.replace(/\.json$/, '.checkpoints');
+  rmSync(treeDir, { recursive: true, force: true });
+  mkdirSync(join(treeDir, 'blobs'), { recursive: true });
+  const touched = new Set(treeCheckpoints.flatMap((c) => [...Object.keys(c.changed), ...c.deleted]));
+  const startSide = Object.fromEntries([...touched].filter((p) => startSha.has(p)).sort().map((p) => [p, startSha.get(p)]));
+  for (const p of Object.keys(startSide)) treeBlobs.set(startSha.get(p), startTree.get(p));
+  for (const [s, bytes] of treeBlobs) writeFileSync(join(treeDir, 'blobs', s), bytes);
+  writeFileSync(join(treeDir, 'manifest.json'), JSON.stringify({
+    schema: 'aoi-checkpoint-trees/0.1',
+    _what: "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+    trace: basename(outPath),
+    start_files: startSha.size,
+    start: startSide,
+    checkpoints: treeCheckpoints,
+  }, null, 2) + LF);
+  if (treeCheckpoints.length !== checkpoints.length) {
+    console.error(`  WARNING: ${treeCheckpoints.length} checkpoint tree(s) kept for ${checkpoints.length} checkpoint(s); the entries do not line up`);
+  }
+
   if (!args.includes('--keep')) {
     const gone = keepSubmissions ? proj : work;
     try { rmSync(gone, { recursive: true, force: true }); } catch { /* leave it */ }
@@ -1517,6 +1691,13 @@ async function main() {
   console.log(`${stamps.harness}  ${taskId}/${framework}  driver ${driverName}  condition tau=${tau} pull=${trace.run.condition.pull}`);
   console.log(`  ${invocations} invocation(s), ${submissions} submission(s), ${hints.length} hint(s)${aborted ? `, ABORTED: ${aborted}` : ceilingKind ? `, ended: run_limit on ${ceilingKind}` : ceiling ? `, ended: ${ceiling}` : ''}`);
   console.log(`  run.end ${status}; gates boot=${trace.events.at(-1).gates.boot} core=${trace.events.at(-1).gates.core}; ${events.length} event(s); trace validates`);
+  // Which case decided each injection. This is a diagnostic: inject.localized carries `correct` alone.
+  if (injections.length) {
+    const read = localization ?? injections.map((x) => ({ inject_id: x.inject_id, localized: false, how: 'the run never submitted' }));
+    console.log(`  injections: ${read.filter((r) => r.localized).length} of ${read.length} localized`);
+    for (const r of read) console.log(`    ${r.inject_id} ${r.localized ? 'localized' : 'not localized'}: ${r.how}`);
+  }
+  console.log(`  checkpoint trees: ${treeCheckpoints.length} kept (${treeCheckpoints.map((c) => `${c.kind} ${Object.keys(c.changed).length}+${c.deleted.length}-`).join(', ')}), ${treeBlobs.size} blob(s)`);
   // PRINTED ON EVERY RUN, PAID OR NOT. The ledger entry carries the same split,
   // but only a paid run writes one — so a stub run would exercise neither
   // accumulator and the first thing to test them would have been a run that

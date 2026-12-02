@@ -3,15 +3,16 @@
   "version": "0.9",
   "grouping": "§2.1: harness covers the submission protocol, the request configuration §9-4 freezes with the harness itself (0.9) and the run allocation of §10-1",
   "digest_rule": "a module's digest — tools/harness.mjs's included — is sha256 over its token stream, comments and whitespace excluded, cut to 16 hex; a pair spec's is the canonical JSON the harness reads, its _-prefixed notes left out",
-  "self": "2895b51154e5da1c",
+  "self": "aca3a6f69ba8e0d9",
   "self_covers": "the submission protocol (§2.2's loop) and the request configuration §9-4 freezes — the thinking, effort and output limit sent to each model of the version's model set, tools/harness.mjs's REQUESTS",
   "modules": {
     "tools/push-bundle.mjs": "01f8e9924f22e461",
     "tools/lib/scaffold.mjs": "6a272a0eb5b4d484",
     "tools/lib/frozen-digest.mjs": "caf4506faad2baa8",
-    "tools/lib/stamps.mjs": "8f189f1c71b1f905"
+    "tools/lib/stamps.mjs": "df79b1f2da0f6c02",
+    "tools/lib/localize.mjs": "a52f6cba29975eef"
   },
-  "modules_why": "the modules tools/harness.mjs imports that decide what a run is handed and carry no field of their own: tools/push-bundle.mjs, tools/lib/scaffold.mjs, tools/lib/frozen-digest.mjs, tools/lib/stamps.mjs; retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as retriever@v, tokenizer@v and judge@v",
+  "modules_why": "the modules tools/harness.mjs imports that decide what a run is handed or what its trace records, and carry no field of their own: tools/push-bundle.mjs, tools/lib/scaffold.mjs, tools/lib/frozen-digest.mjs, tools/lib/stamps.mjs, tools/lib/localize.mjs; retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as retriever@v, tokenizer@v and judge@v",
   "pair_specs": {
     "angular.t-basket": "7d8cb0a3ac1ab81d",
     "angular.t-clear-while-filtered": "ff0232a69f2dc647",
@@ -921,6 +922,12 @@
       }
     ]
   },
-  "digest": "50918d1b684e806e",
-  "frozen_at_utc": "2026-12-01T14:24:04.859Z"
+  "digest": "e1c207775371fdf6",
+  "supersedes": {
+    "digest": "50918d1b684e806e",
+    "frozen_at_utc": "2026-12-01T14:24:04.859Z",
+    "why": "the harness emitted no inject.seed and no inject.localized, so V's error observation rate — a scored view — had no input in any trace; it now emits both, deciding §4.4's localization predicate with tools/lib/localize.mjs. It graded a tree that does not build by running vitest on it, where §2.2 (0.8) has such a tree carry every registered assertion failed; and it wrote index_version '0.7', the trace schema's version, where §2.1's form is AOI@YYYY-MM (audit §255)",
+    "paid_runs_since": 0
+  },
+  "frozen_at_utc": "2026-12-02T19:28:55.922Z"
 }

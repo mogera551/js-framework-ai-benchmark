@@ -170,7 +170,7 @@ const harnessFile = {
   self: harnessSelf(TS, ROOT),
   self_covers: "the submission protocol (§2.2's loop) and the request configuration §9-4 freezes — the thinking, effort and output limit sent to each model of the version's model set, tools/harness.mjs's REQUESTS",
   modules: moduleDigests(TS, ROOT),
-  modules_why: `the modules tools/harness.mjs imports that decide what a run is handed and carry no field of their own: ${HARNESS_MODULES.join(', ')}; retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as retriever@v, tokenizer@v and judge@v`,
+  modules_why: `the modules tools/harness.mjs imports that decide what a run is handed or what its trace records, and carry no field of their own: ${HARNESS_MODULES.join(', ')}; retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as retriever@v, tokenizer@v and judge@v`,
   pair_specs: pairSpecs,
   pair_specs_why: 'tools/pair-specs/<fw>.<task>.json wires a task\'s reference, core and starting trees into a run and names its build and core commands; the harness resolves a task at that path and nowhere else',
   allocation: {
@@ -201,6 +201,7 @@ const stampedBy = (stem, digest, since) => {
 };
 const SUPERSEDE_WHY = {
   registry: "the registry's identity left out ladder/steps.json, the hint ladder's steps, which §2.1 puts in the registry group (audit §253, §254)",
+  harness: "the harness emitted no inject.seed and no inject.localized, so V's error observation rate — a scored view — had no input in any trace; it now emits both, deciding §4.4's localization predicate with tools/lib/localize.mjs. It graded a tree that does not build by running vitest on it, where §2.2 (0.8) has such a tree carry every registered assertion failed; and it wrote index_version '0.7', the trace schema's version, where §2.1's form is AOI@YYYY-MM (audit §255)",
 };
 // Every object is judged before any is written, so a refusal leaves the
 // catalogue as it was rather than half-frozen.

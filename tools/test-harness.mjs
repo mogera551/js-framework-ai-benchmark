@@ -23,6 +23,7 @@ import { spawnSync, spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const HARNESS = join(HERE, 'harness.mjs');
@@ -425,8 +426,10 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
 {
   const r = run('t-tally-board', 'react', 'stub-green', ['--n-sub', '5', '--run-limit', '12', '--n-idle', '7', '--wall-clock-min', '30', '--token-limit', '900000']);
   const k = r.trace?.run?.knobs;
-  check(r.trace?.schema === 'aoi-trace/0.7' && r.trace?.run?.index_version === '0.7',
-    'the trace names aoi-trace/0.7', `schema ${r.trace?.schema}, index_version ${r.trace?.run?.index_version}`);
+  // index_version is the release, AOI@YYYY-MM (§2.1, §7.2), not the schema's
+  // version: the harness wrote '0.7' there until §255.
+  check(r.trace?.schema === 'aoi-trace/0.7' && /^AOI@\d{4}-(0[1-9]|1[0-2])$/.test(r.trace?.run?.index_version ?? ''),
+    'the trace names aoi-trace/0.7, and its index_version is the release in §2.1\'s form AOI@YYYY-MM', `schema ${r.trace?.schema}, index_version ${r.trace?.run?.index_version}`);
   check(k?.n_sub === 5 && k?.N_stall === 2 && k?.N_idle === 7,
     'knobs record the values this run executed under, not the registered ones',
     `knobs: ${JSON.stringify(k)}`);
@@ -965,6 +968,123 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   check(c3.registry === `unfrozen — ladder/steps.json no longer hashes to registry@${ladderMoved.digest}'s` && c3.tasks === `tasks@${tasksF.digest}`,
     'a ladder that moved since the registry froze it stamps the registry "unfrozen"; the other fields stay named',
     `registry ${c3.registry}, tasks ${c3.tasks}`);
+  check(eventsOf(r.trace, 'inject.seed').length === 0 && eventsOf(r.trace, 'inject.localized').length === 0,
+    'a task with no injection records carries no inject event',
+    `seed ${eventsOf(r.trace, 'inject.seed').length}, localized ${eventsOf(r.trace, 'inject.localized').length}`);
+}
+
+// ---- §4.4's injection events: what V's error observation rate reads (audit §255) -----
+//
+// §4.4: "the harness emits exactly one inject.localized per injected error, with
+// correct = false when the agent never localizes it", and §5.2-V's denominator
+// is "fixed by the harness before the run starts and never conditioned on
+// submission". The harness emitted neither event until §255, so the view had no
+// input in any trace. A Repair run now opens with one inject.seed per record and
+// closes with one inject.localized per record, decided by tools/lib/localize.mjs
+// over the highest-indexed submission.
+{
+  const records = JSON.parse(readFileSync(join(HERE, '..', 'tasks', 't-repair-todo', 'injections.json'), 'utf8')).injections;
+  const ids = records.map((x) => x.inject_id);
+  const types = (t) => (t?.events ?? []).map((e) => e.type);
+  const green = run('t-repair-todo', 'react', 'stub-green');
+  const seeds = eventsOf(green.trace, 'inject.seed');
+  const loc = eventsOf(green.trace, 'inject.localized');
+  const ty = types(green.trace);
+  const firstAgent = ty.findIndex((x) => ['agent.step', 'gen.edit', 'doc.open', 'retrieval.query', 'exec.build', 'exec.test'].includes(x));
+  check(green.status === 0 && JSON.stringify(seeds.map((e) => e.inject_id)) === JSON.stringify(ids)
+    && JSON.stringify(seeds.map((e) => e.kind)) === JSON.stringify(records.map((x) => x.kind))
+    && ty.lastIndexOf('inject.seed') < firstAgent,
+    'a Repair run opens with one inject.seed per record, in record order with its class, before the agent acts',
+    `status ${green.status}, seeds ${JSON.stringify(seeds)}, event order ${ty.join(' ')}`);
+  check(JSON.stringify(loc.map((e) => e.inject_id)) === JSON.stringify(ids) && loc.every((e) => e.correct === true)
+    && ty.indexOf('inject.localized') > ty.lastIndexOf('artifact.snapshot') && ty.at(-1) === 'run.end',
+    'the reference submitted: one inject.localized per record, every one localized, after the last snapshot and before run.end',
+    `localized ${JSON.stringify(loc)}, event order ${ty.join(' ')}`);
+  const cap = run('t-repair-todo', 'react', 'stub-cap', ['--n-sub', '2']);
+  const capLoc = eventsOf(cap.trace, 'inject.localized');
+  check(cap.status === 0 && capLoc.length === ids.length && capLoc.every((e) => e.correct === false) && eventsOf(cap.trace, 'artifact.snapshot').length === 2,
+    'two submissions that only add files localize nothing: every inject.localized is false',
+    `status ${cap.status}, localized ${JSON.stringify(capLoc)}`);
+  const idle = run('t-repair-todo', 'react', 'stub-idle');
+  const idleLoc = eventsOf(idle.trace, 'inject.localized');
+  check(idle.status === 0 && eventsOf(idle.trace, 'artifact.snapshot').length === 0 && idleLoc.length === ids.length && idleLoc.every((e) => e.correct === false),
+    'a run that never submits still closes with every inject.localized, each false — the denominator does not depend on submitting',
+    `status ${idle.status}, snapshots ${eventsOf(idle.trace, 'artifact.snapshot').length}, localized ${JSON.stringify(idleLoc)}`);
+  // A run that never edits holds the starting tree at every checkpoint: nothing
+  // changed, nothing deleted — and the harness's own builds at its hint and
+  // run-end checkpoints wrote nothing inside the tree for this framework.
+  const idleTrees = existsSync(idle.out.replace(/\.json$/, '.checkpoints/manifest.json'))
+    ? JSON.parse(readFileSync(idle.out.replace(/\.json$/, '.checkpoints/manifest.json'), 'utf8')) : null;
+  check(idleTrees?.checkpoints?.length === (end(idle.trace)?.checkpoints?.length ?? -1) && idleTrees.checkpoints.length >= 2
+    && idleTrees.checkpoints.every((c) => Object.keys(c.changed).length === 0 && c.deleted.length === 0) && Object.keys(idleTrees.start).length === 0,
+    'a run that never edits keeps an empty checkpoint tree at each checkpoint, its hint\'s and its end\'s',
+    `checkpoint trees ${JSON.stringify(idleTrees?.checkpoints)}`);
+}
+
+// ---- a tree that does not build is graded as one the acceptance set could not be run against (§2.2, 0.8; audit §255)
+//
+// "Where the acceptance set could not be run at all, core[] carries each of the
+// task's registered assertions with passed: false. A tree that does not build
+// produces that state." This harness ran vitest whatever the build did, and
+// vitest transpiles file by file, so a tree with a type error no core test loads
+// passed every assertion: exec.accept said green, §2.3's distance read 0, and
+// the checkpoint said a core assertion passed — 145 submissions over the pilots.
+// stub-type-error submits the reference plus one module the build's type check
+// rejects, then the same tree with that module well-typed. The two trees differ
+// in a module no core test imports, and the second passes every assertion, so
+// the first one's all-failed core[] is the rule's and not vitest's.
+{
+  const manifest = JSON.parse(readFileSync(join(HERE, '..', 'tasks', 't-repair-todo', 'task.json'), 'utf8'));
+  const registered = manifest.core_assertions;
+  const r = run('t-repair-todo', 'react', 'stub-type-error');
+  const builds = eventsOf(r.trace, 'exec.build');
+  const accepts = eventsOf(r.trace, 'exec.accept');
+  const e = end(r.trace);
+  const [a1, a2] = accepts;
+  check(r.status === 0 && builds.map((b) => b.ok).join() === 'false,true' && accepts.length === 2,
+    'the type error fails the first build and the well-typed module builds',
+    `status ${r.status}, builds ${JSON.stringify(builds.map((b) => b.ok))}, accepts ${accepts.length}`);
+  check(a1?.green === false && a1.core.length === registered.length && a1.core.every((x) => x.passed === false)
+    && JSON.stringify(a1.core.map((x) => x.test_id)) === JSON.stringify(registered),
+    'the tree that does not build carries every registered assertion failed, in registered order, and is not green',
+    `first accept ${JSON.stringify(a1)}`);
+  check(a2?.green === true && a2.core.length === registered.length && a2.core.every((x) => x.passed === true),
+    'the same tree with the module well-typed passes every assertion — the first verdict was the rule, not vitest',
+    `second accept ${JSON.stringify(a2)}`);
+  check(a1?.new_regressions.length > 0 && a1.new_regressions.every((id) => registered.includes(id)) && a2?.new_regressions.length === 0,
+    'its new_regressions lists the assertions the starting tree passed (§2.2, 0.8), and the building tree lists none',
+    `first ${JSON.stringify(a1?.new_regressions)}, second ${JSON.stringify(a2?.new_regressions)}`);
+  check(JSON.stringify(e?.checkpoints?.map((c) => [c.kind, c.build_ok, c.core_passed_any])) === JSON.stringify([['submission', false, false], ['submission', true, true], ['run_end', true, true]])
+    && e?.status === 'green',
+    'its checkpoint records no core assertion passed, and the run still ends green on the building tree',
+    `run.end ${JSON.stringify(e)}`);
+
+  // ---- the checkpoint trees (§2.2's evidential test; audit §255) -----------------------
+  //
+  // The harness marks every checkpoint evidential, and the test needs the tree at
+  // each checkpoint, which it never kept for a hint or the run's end. Each
+  // checkpoint now keeps the files that differ from the starting tree, taken
+  // before the harness builds, beside the trace.
+  const treeDir = r.out.replace(/\.json$/, '.checkpoints');
+  const m = existsSync(join(treeDir, 'manifest.json')) ? JSON.parse(readFileSync(join(treeDir, 'manifest.json'), 'utf8')) : null;
+  const cps = m?.checkpoints ?? [];
+  check(m?.trace === r.out.split(/[\\/]/).at(-1) && JSON.stringify(cps.map((c) => [c.index, c.kind])) === JSON.stringify((e?.checkpoints ?? []).map((c, i) => [i + 1, c.kind])),
+    'a run keeps one checkpoint tree per run.end checkpoint, in the same order and of the same kind, beside its trace',
+    `manifest ${JSON.stringify(m && { trace: m.trace, checkpoints: cps.map((c) => [c.index, c.kind]) })}`);
+  const typed = cps.map((c) => c.changed?.['src/not-typed.ts']);
+  check(typed[0] && typed[1] && typed[0] !== typed[1] && typed[2] === typed[1] && cps.every((c) => c.deleted.length === 0),
+    'the tree is taken as submitted: the ill-typed and the well-typed module differ, and the run-end tree is the last submission\'s',
+    `not-typed.ts by checkpoint ${JSON.stringify(typed)}`);
+  const changedStart = [...new Set(cps.flatMap((c) => Object.keys(c.changed)))].filter((p) => p !== 'src/not-typed.ts').sort();
+  check(changedStart.length > 0 && JSON.stringify(Object.keys(m?.start ?? {}).sort()) === JSON.stringify(changedStart),
+    'the starting side is kept for exactly the starting files some checkpoint changed or deleted, and not for a file the run created',
+    `start ${JSON.stringify(Object.keys(m?.start ?? {}))}, changed starting files ${JSON.stringify(changedStart)}`);
+  const shas = new Set([...Object.values(m?.start ?? {}), ...cps.flatMap((c) => Object.values(c.changed))]);
+  const blobOk = [...shas].every((s) => existsSync(join(treeDir, 'blobs', s))
+    && createHash('sha256').update(readFileSync(join(treeDir, 'blobs', s))).digest('hex') === s);
+  check(shas.size > 0 && blobOk && readdirSync(join(treeDir, 'blobs')).length === shas.size,
+    'every sha the manifest names is a blob whose bytes hash to it, each kept once',
+    `${shas.size} sha(s), ${existsSync(join(treeDir, 'blobs')) ? readdirSync(join(treeDir, 'blobs')).length : 0} blob(s)`);
 }
 
 if (existsSync(work)) { try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ } }

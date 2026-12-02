@@ -408,9 +408,12 @@ function harnessRow() {
   const rule = /export const RULE = \{([\s\S]*?)\n\};/.exec(src)?.[1] ?? '';
   const num = (key) => new RegExp(`\\n\\s*${key}: (\\d+),`).exec(rule)?.[1] ?? '?';
   const allEvidential = /evidential: true/.test(src) && !/evidential: (false|isEvidential|evidentialOf)/.test(src);
+  // Since §255 the harness keeps each checkpoint's tree beside the trace, so
+  // scoring can compute the test that the trace's flag leaves unnarrowed.
+  const keepsTrees = /keepTree\(/.test(src) && /aoi-checkpoint-trees\//.test(src);
   const grounds = [
     `its own defaults for n_sub, N_stall and the call ceiling are stand-ins (${num('n_sub')}, ${num('n_stall')}, ${num('run_limit')}), which a run at the registered values overrides on its command line — 0.9's values were settled at Stage 4 part (a) and every 0.9 pilot passes them`,
-    ...(allEvidential ? ['every checkpoint is marked evidential: §2.2\'s evidential test, which reads diff_id\'s formatting-only property, is not narrowed and the scanner it needs is not carried'] : []),
+    ...(allEvidential ? [`every checkpoint is marked evidential: §2.2's evidential test, which reads diff_id's formatting-only property, is not narrowed and the scanner it needs is not carried${keepsTrees ? ' — each checkpoint\'s tree is kept beside the trace (<trace>.checkpoints/, audit §255), so scoring can compute the test once 0.9 fixes which test files a reading leaves out' : ''}`] : []),
   ];
   return ['partial',
     'tools/harness.mjs — the §2.2 loop: scaffolds the task, emits aoi-trace/0.7 and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates. The model driver runs behind a spend valve that refuses without a deliberate cap, without an explicit key, past the ledger, and on any model the price table cannot account, and pins each model\'s request configuration. '

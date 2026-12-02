@@ -54017,3 +54017,110 @@ clean でない field も自己 digest を持つ。なので、開発中の harn
 採点の道具（承認された 2 の A）。まず割当の全体の stub 掃引を新しい stamp で取り直し、それを入力に採点の道具を作る。trace や成果物に足りないものがあれば、有償の run の前に見つける。
 
 ---
+
+## §255 採点の入力を先に点検した —— V の error observation rate に入力が無く（§4.4 の inject.seed・inject.localized を harness が出していなかった）、build しない木を harness が vitest の結果で採点していた（§2.2、0.8 に反する）。index_version の形、evidential の証拠もあわせて直し、harness を凍結し直した（harness@e1c207775371fdf6、50918… を置き換え）。Stage 4 の読みは一つも動かない
+
+2026-12-02〜03、§254 の後、承認された 2 の A（採点の道具を有償の run より先に作る）に進んだ。最初に、採点の量が読む入力が trace にそろっているかを点検した。点検は二段で行った。
+
+1. 自分で、§2.2 の event の表の consumer の列を、harness が実際に出す event と照らした（§255 の 1 の a）。
+2. 読むだけの subagent に、§2.2・§5.2・§6・§7 の全量を §4〜§7 の定義に照らして、trace と凍結物だけから計算できるかを調べさせた。その報告を、自分で元の文と code に照らして確かめた。確かめて成り立ったもののうち、harness の側で直せるものをこの節で扱い、採点の側で決めるものは後の節に回す。
+
+ユーザーは次の三つを、どれも推奨（A）で選んだ。
+
+- harness を凍結し直すとき、§4.4 の二つの event を実装する。
+- build しない木の採点（G2）と、index_version の形（G7）も一緒に直す。
+- evidential（G1）は、判定を実装せず、判定に要る木を残す。判定は、採点の規則（どのテストのファイルを除くか）が決まってから採点で行う。
+
+### 1. 見つかったこと
+
+**a. 四つの event が一度も出ていなかった。**
+
+| event | 読む量 | 0.9 の Stage 5 への影響 |
+|---|---|---|
+| `exec.test` | 採点の量は読まない（§7.5 の診断だけ） | なし |
+| `exec.diagnostic` | §5.2-I の runtime route と surfaced coverage | なし。catalog の違反例を FW の開発モードで走らせたときの診断で、Stage 5 の run の event ではない。0.9 では runtime route も未確定である（§250） |
+| `inject.seed` | §4.4 の注入の手順。V の error observation rate の分母 | **あり** |
+| `inject.localized` | V の error observation rate | **あり** |
+
+V の error observation rate（EOR）は、V の三つの view の一つで、重みは 0.25（V は 20 点なので、合成で 5 点）。§5.2-V は「injected errors localized / total injected」と定義し、分母は「fixed by the harness before the run starts and never conditioned on submission」。§4.4 は「the harness emits exactly one `inject.localized` per injected error, with `correct` = false when the agent never localizes it」と書き、trace の schema も二つの event を定義している。**harness にはそれを出すコードが無く、Stage 5 をこのまま走らせれば、Repair の 2 task（t-repair-todo L2、t-fix-sync L3）の run から EOR を出せなかった。** Stage 4 の slice は K・V_reg・A・P・D だけを試し、EOR を計算していなかったので、表に出なかった。
+
+**b. build に失敗した木を、harness が vitest の結果で採点していた（G2）。** §2.2 は 0.8 から「Where the acceptance set could not be run at all, `core[]` carries each of the task's registered assertions with `passed: false`. A tree that does not build produces that state, the length holds through it, and `green` is false because an entry failed」と定める。「A submission the acceptance set could not be run against lists every baseline-passing assertion here」も加わる（new_regressions[]）。checkpoint は木を build し、その木の上で core を走らせる（§2.2 の checkpoint の定義）。ところが harness は、build の成否を見ずに vitest を走らせていた。vitest はファイルごとに transpile するだけで、型の検査をしない。build（react なら `tsc -b && vite build`）は木の全体を型検査する。なので、型エラーのある木が core を全部通し、`exec.accept.green` が true になり、§2.3 の green distance が 0 になって ladder の領域が閉じ、checkpoint は core_passed_any を true と書いていた。run の green は build との conjunction なので、終わった run の status は正しい。
+
+- 0.9 の pilot で **22 件（15 本）**、うち最初の提出 4 件：p23 1 件（最初ではない）、p26 19 件（最初 3 件）、p28 2 件（最初 1 件）。全 pilot では 145 件（最初 34 件）。
+- 検査：`stub-type-error`（参照実装に、型検査だけが拒みどの core テストも読み込まないファイルを一つ足して提出し、次にそのファイルを直して提出する）。1 回目は build が false、core が 0/5、new_regressions は starting tree が通していた 1 件、green は false。2 回目は 5/5 で green。二つの木の違いはどの core テストも読み込まないファイル一つだけなので、1 回目の全失敗は規則の結果で、vitest の結果ではない。
+
+**c. `index_version` に、schema の版（'0.7'）を書いていた（G7）。** §2.1 の例は `AOI@2026-07`、§7.2 の stamp の先頭の `AOI@YYYY-MM`（「the date」）は run header から読む。どの run もその値を持っていなかった。harness.mjs の定数 `AOI@2026-12` にした。文字列の中身も token の列に入るので、harness@ と一緒に凍結される。
+
+**d. `evidential` を、すべての checkpoint で true と書いている（G1）。** gates は evidential な checkpoint だけの選言である。evidential は「checkpoint の木が、starting tree と、書式だけではない hunk で異なる。task が持ち込むテストの path と runner manifest を除く。harness 自身の build の前の木で取る」。harness は hint と run end の checkpoint の木を残していなかったので、後から計算し直せなかった。今回、判定は実装せず、木を残す（§255 の 4）。
+
+### 2. inject.seed と inject.localized（`tools/lib/localize.mjs`、新規）
+
+§6.4 の diff_id の行：「a fixed line differ with rename and move detection, whitespace-sensitive, at a rename-detection similarity threshold of 50% of the file's lines」。
+
+- **行の比較**：行は文字単位で比べ、空白も区別する。行の終端は中身に入れない（CRLF と LF は同じに分ける）。
+- **整列**：共通の先頭と末尾を外した残りの、最長共通部分列。末尾から辿り、長さが同じなら削除を選ぶ（「fixed」が求める一つの決まった選び方）。行の組が 1,600 万を超える中間は、一つの hunk として読む。
+- **hunk**：一致した二行のあいだの、一致しない行の極大の連なり。その starting 側は、取り除く行の範囲か、取り除かなければ挿入する点である。
+- **rename と move**：starting の path を持たない starting file は、新しい path のうち、その行を最も多く（半分以上）残すものへ動いたと読む。無ければ削除と読む。
+
+§4.4 の判定：取り除く hunk は、その行が範囲と交わる注入を局在化する。挿入だけの hunk は、挿入点が範囲の内側（範囲の二つの行のあいだ）にあるときだけ局在化する。rename・move は範囲が付いていく。削除された file は、その中の注入をすべて局在化する。一度も提出しなかった run は、何も局在化しない（分母はそのまま、すべて false）。
+
+**一つの規則は表せず、適用しない。** §4.4 は、file の端での削除を「the surviving line … together with the file boundary itself」と記録し、先頭・末尾への挿入で局在化させる。aoi-injections/0.6 の記録は範囲を二つの行番号でしか持たないので、1 行目から始まる範囲が「先頭からの削除」か「1 行目に植えた行」かを言えない。後者は実在する：t-repair-todo の i-02 は 1 行目に植えた import で、前者の読みでは、その先頭に import を一行足しただけで局在化されてしまう。0.9 の記録に削除は無い（8 件とも 1 行の書き換え）ので、一般の規則だけを当て、欠けた印を carry-forward の項目 7 に記録した。
+
+**harness の組み込み。** Repair の run は、`tasks/<id>/injections.json` を読み、run の始めに記録の順で inject.seed を出す（starting の木に file があり、範囲が行数に収まることを確かめ、でなければ走らせない）。提出ごとに、提出した木で判定をし直し（最も大きい submission_index の読みが残る）、run.end の前に、記録ごとに inject.localized を一つ出す。一度も提出しなければすべて false。Repair ではないのに injections.json がある task、またはその逆は、run を始めない。localize.mjs を HARNESS_MODULES に加えた。
+
+### 3. G2 と G7 の直し（harness.mjs）
+
+`treeCore(buildOk)`：build が通らなければ core は登録した id の全失敗（`coreOf([])`）。baseline・提出・checkpoint のどれも `gradeTree` を通る。hint の段の「green までの距離」と checkpoint の core_passed_any も同じになる。Comprehension の core は答えの三つの assertion で、木の build に依らないので、run の green を build との conjunction で保つ（これまでの規則のまま）。coreOf は、vitest が読めない木（0.7 の p5 の例）と、build しない木の両方で使う。
+
+`index_version`：harness.mjs の `const INDEX_VERSION = 'AOI@2026-12'`。0.9 の release は 12 月の run で組むので、12 月の値にした。月が変わる release は、harness を凍結し直して動かす。
+
+### 4. checkpoint の木を残す（G1）
+
+checkpoint ごとに（提出・hint・run end のどれも、harness が build する前に）、starting tree と違うファイルの sha256 と中身、starting にあって無くなった path を残す。starting 側の中身も、差のあった path について残す。置き場は `<trace>.checkpoints/`（manifest.json と、sha256 ごとに一度だけ置く blobs/）。traces/runs/ は git の対象外なので、凍結物ではなく residue である。trace の evidential は、採点で計算するまで true のままである。
+
+残したのは、判定に要る最小の証拠である。「どのテストの path を除くか」は、採点の定義（G5）で決める。決めた後に、この残した木から evidential と gates を計算し直せる。
+
+### 5. 自己検査
+
+- `tools/test-localize.mjs`（新規）：33/0。2 つの Repair task × 5 FW で、starting の木は何も局在化せず、参照実装を重ねると全部を局在化する。i-02（1 行目の import）は、上に import を足しただけでは局在化されない。
+- `tools/test-harness.mjs`：155 件、0 失敗。§255 の検査（inject の event の順と中身、stub-cap・stub-idle で全 false、型エラーの木の採点、checkpoint の木、index_version の形）を足した。
+- `tools/test-freeze.mjs`：54/0。`tools/check-freeze.mjs`：held 33、partial 1、absent 1（前と同じ。partial は harness の既定値の仮の値と、evidential が絞られていないこと。後者は、木を残すようにしたことを行に書いた）。
+- `tools/validate-trace.mjs`：新しい event も含め、trace は schema に合う。
+
+### 6. 凍結のし直し：harness@e1c207775371fdf6（50918d1b684e806e を置き換え）
+
+self@aca3a6f69ba8e0d9、module 5 つ（localize.mjs を加えた）、pair spec 80、割当 68 cell（floor 560、推奨 800）。`--supersede` で明示し、台帳を確かめた（50918… の凍結以後、有償の run は 0 本）。tasks@0c78198734bbe449 と registry@944ab5961d127e11 はそのままである。`supersedes` に、置き換えた理由（§4.4 の event、build しない木、index_version）を書いた。
+
+### 7. G2 が Stage 4 の読みを変えたか（費用ゼロ）
+
+0.9 の pilot のうち、G2 の提出があるのは p23・p26・p28 だけである。Stage 4 のほかの記録（saturation・run-limit・knob・R・C-mix・gate3）は、p21・p22・p24・p25 を読み、G2 の提出を一件も持たない。
+
+- **p26（除外の集合を決めた slice）**：G2 の提出がある 13 本は、すべて Modification L3・L4 の C2（t-due-dates の solid・vue、t-take-back の vue）で、どれも green で終わった。run の green は build との conjunction なので、最後の提出は build が通った木である。V_reg は最後の提出の new_regressions を読むので、動かない。P は Generation L1 の C0 を読むので、G2 の提出は無い。A は「hint なしで green」を読む。G2 の提出の後に hint が出ていたかを、記録された event の列で模擬した（下）。**0.8 の規則で直した写しを measure-slice に通すと、出力の違いは読んだディレクトリの path だけで、除外の集合と knot は一つも動かなかった。**
+- **hint の模擬**：記録された event の列で、stall・idle の契機を古い規則と新しい規則で再生した。古い規則の再生は、0.9 の pilot の 1148 本すべてで、実際の hint.given と一致した。ただし hint が出た run は 1 本だけなので、この対照は弱い。stall・idle・hint なしの stub の trace 5 本で模擬器を確かめ、どれも一致した。新しい規則でも、実際に出なかった hint は一つも出なかった。なので、run の進み方も変わっていない。
+- **p28 と p23 の記録**：p28 は sonnet-5-5 の smoke で、登録した値の根拠ではない。§251 の「1 回目の提出で green が 55/60」は、直した規則では **54/60**（t-take-back の vue の 1 回目の提出は、core 5/5 で build に失敗していた）。p23 の §229 の「2 回目で 5/5 になった」（vue の 1 本）は、正しくは「2 回目で core は 5/5、木は build しなかった。green は 3 回目」である。「28 本中 26 本が 1 回目」は、p23 の G2 が最初の提出ではないので変わらない。
+
+### 8. 採点の側で決めること、直さずに残すこと
+
+採点の規則で補うもの（carry-forward の項目 8 に記録した）：Comprehension の gates.boot と build_ok は not-applicable と読む（harness は真偽値で書いている）。`gates.core` は提出の exec.accept.core だけから読む。harness の `exec.build` は agent の event として数えない（§7.5 の「提出前の agent の exec.* の割合」は 0.9 では構成上 0 である）。
+
+判断 2 として後の節で決めるもの：2 つのモデルの run を合わせる順序（OQ1）、B が数える「FW 固有のコードの token」の範囲、R の chain survival と R4/R5 の判定の手段、テストのファイルを除く規則（evidential もこの規則に依る）、空の gold set での R2。
+
+### 9. stub の掃引
+
+harness@e1c207775371fdf6 で、割当の全体（5 FW × 68 cell、340 本、`--stub`）を走らせた。**340 本すべて green**、trace はすべて schema に合い、stamp はすべて凍結物を名指していた（harness@e1c2…、tasks@0c78…、registry@944a…、catalog@ae78…、weights@820e…、excluded@893b… など）。3.57 時間。
+
+- **checkpoint の木は 340 本すべてに残り**、run.end の checkpoint と一対一で、同じ順序・同じ kind だった。
+- **run の終わりの木は、最後の提出の木と 340 本すべてで同じ**だった。どの FW の build も、提出の木に書いていない。evidential の比較に build の出力が混ざらないことを、全 FW で確かめたことになる。
+- 前回の掃引（harness@50918d1b684e806e、§254）の trace は `traces/runs/stage5-0.9-stub-254/` に残した。
+
+### 10. 費用
+
+なし（API を使っていない）。台帳は **$267.60/$300** のまま。
+
+### 次
+
+1. 判断 2 の採点の定義を、一つずつ選択肢で出す。
+2. 採点の道具を作る。
+3. その後、sonnet の半分（cap の承認が要る）。
+
+---

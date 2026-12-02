@@ -20,12 +20,14 @@ import {
 } from './frozen-digest.mjs';
 
 /**
- * The modules tools/harness.mjs imports that decide what a run is handed and
- * have no field of their own: the C1 bundle's selection, the scaffold's digest,
- * and the two files these fields are computed with. retrieve.mjs, tokenizer.mjs
- * and judge.mjs are stamped as retriever@v, tokenizer@v and judge@v.
+ * The modules tools/harness.mjs imports that decide what a run is handed or
+ * what its trace records, and have no field of their own: the C1 bundle's
+ * selection, the scaffold's digest, the two files these fields are computed
+ * with, and §4.4's localization predicate, which decides every inject.localized
+ * (audit §255). retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as
+ * retriever@v, tokenizer@v and judge@v.
  */
-export const HARNESS_MODULES = ['tools/push-bundle.mjs', 'tools/lib/scaffold.mjs', 'tools/lib/frozen-digest.mjs', 'tools/lib/stamps.mjs'];
+export const HARNESS_MODULES = ['tools/push-bundle.mjs', 'tools/lib/scaffold.mjs', 'tools/lib/frozen-digest.mjs', 'tools/lib/stamps.mjs', 'tools/lib/localize.mjs'];
 
 /** The latest catalog/<stem>-<v>.json in a directory, by version, or null. */
 export function latestFrozen(catalogDir, stem) {

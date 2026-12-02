@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+// Score Stage 5's runs (audit §256–§257): the axes, the gates, the deductions and the
+// composites, per framework × model point, and the published value per framework as
+// the uniform mean of its points with the between-model variance beside it.
+//
+//   node tools/score/score.mjs --dir <run dir> [--dir <run dir> …] [--out file.json]
+//                              [--resamples <n>]
+//
+// A run directory is a model point's traces (tools/pilot.mjs's Stage 5 layout:
+// traces/runs/stage5-<version>-<model>). The readings the scorer applies where
+// §0.2-4's pre-registration needs them decided are registry@'s `readings`, and every
+// one it implements is named beside the code that applies it. Nothing here moves a
+// trace: it reads, and writes the report it is asked for.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadRuns, taskManifest } from './lib/runs.mjs';
+import { loadContext } from './lib/context.mjs';
+import { loadTrap, placementsFor, trapMatrix } from './lib/trap.mjs';
+import { scoreP } from './axes/p.mjs';
+import { scoreL } from './axes/l.mjs';
+import { scoreV } from './axes/v.mjs';
+import { scoreK } from './axes/k.mjs';
+import { scoreI, classificationOf } from './axes/i.mjs';
+import { scoreT } from './axes/t.mjs';
+import { scoreA } from './axes/a.mjs';
+import { scoreR, trappedNorms } from './axes/r.mjs';
+import { scoreGates, treesOf } from './axes/gates.mjs';
+import { scoreBCount } from './axes/b.mjs';
+import { composites } from './lib/composite.mjs';
+import { bKnots, bDeduction, frameworkCounts } from './lib/panel.mjs';
+import { mean, sampleSd } from './lib/stats.mjs';
+import { ROWS } from './lib/constants.mjs';
+import { bootstrapPoint, bootstrapFramework, rInterval } from './lib/ci.mjs';
+import { checkAllocation } from './lib/allocation.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+/** The readings registry@v must carry for this scorer, by name (tools/score/lib/readings.mjs). */
+export { SCORING_READINGS as READINGS } from './lib/readings.mjs';
+import { SCORING_READINGS } from './lib/readings.mjs';
+
+/** A point's runs, split out of a record list by framework and model name. */
+export function pointsOf(runs) {
+  const by = new Map();
+  for (const r of runs) {
+    const key = `${r.framework}|${r.model?.name}`;
+    if (!by.has(key)) by.set(key, { framework: r.framework, model: r.model?.name, runs: [] });
+    by.get(key).runs.push(r);
+  }
+  return [...by.values()];
+}
+
+/** The units a point is missing against the allocation, and the count each holds. */
+export function unitCounts(runs) {
+  const by = new Map();
+  for (const r of runs) {
+    const k = `${r.type} ${r.level}|${r.cond}`;
+    by.set(k, (by.get(k) ?? 0) + 1);
+  }
+  return by;
+}
+
+/** The frozen data a framework's points all read: loaded once. */
+export function frameworkData(framework, env) {
+  const { ctx, trap, matrix } = env;
+  const placements = placementsFor(framework, trap, matrix);
+  const manifests = new Map(placements.map((p) => [p.task, taskManifest(ctx.root, p.task)]));
+  return {
+    I: scoreI(ctx.root, framework),
+    applicable: classificationOf(ctx.root, framework).applicable,
+    norms: trappedNorms({ framework, placements, goldSets: trap.goldSets, manifests }),
+  };
+}
+
+/** Score a point over a list of its runs (the point's own, or a resample of them). */
+export function scoreRuns(point, runs, env, fw) {
+  const { ctx, toolingWrites, startCore } = env;
+  const P = scoreP(runs, ctx);
+  const L = scoreL(runs, ctx);
+  const V = scoreV(runs, ctx);
+  const K = scoreK(runs, ctx);
+  const T = scoreT(runs, ctx);
+  const A = scoreA(runs, ctx);
+  const R = scoreR(runs, { norms: fw.norms, applicable: fw.applicable });
+  const gates = scoreGates(runs, { writesFor: (r) => toolingWrites(r), startCore, gFire: ctx.rows.g_fire });
+  const b = scoreBCount(runs);
+  const demoted = ['D'];
+  if (L.X === true) demoted.push('L');
+  return {
+    framework: point.framework,
+    model: point.model,
+    runs: runs.length,
+    unit_counts: Object.fromEntries(unitCounts(runs)),
+    allocation: checkAllocation(runs, ctx.allocationCells),
+    axes: { I: fw.I, P, L, V, K, T, A, R },
+    gates,
+    bCount: b.count,
+    b_cells: b.cells,
+    demoted,
+    caps: {
+      boot: gates.boot_fires ? ctx.rows.cap_boot : null,
+      core: gates.core_fires ? ctx.rows.cap_core : null,
+    },
+    trees_present: runs.every((r) => r.type === 'Comprehension' || treesOf(r) !== null),
+  };
+}
+
+/** The composites of one scored point, from its axes, the demotions, the deductions. */
+export function pointComposites(p, bKnotSet, weights) {
+  // A point whose population is not complete has no composite: a hole in the
+  // allocation is not a zero, and the missing axes are named instead.
+  const missing = ['I', 'P', 'V', 'K', 'T', 'A'].filter((a) => p.axes[a].value === null || p.axes[a].value === undefined);
+  if (p.axes.R.s_R === null) missing.push('R');
+  if (!p.axes.L.X && (p.axes.L.value === null || p.axes.L.value === undefined)) missing.push('L');
+  if (missing.length) return { total: null, core: null, missing };
+  const scores = {
+    I: p.axes.I.value, R: p.axes.R.s_R, P: p.axes.P.value, V: p.axes.V.value, K: p.axes.K.value,
+    T: p.axes.T.value, A: p.axes.A.value, L: p.axes.L.X ? null : p.axes.L.value, D: null,
+  };
+  const B = bDeduction(p.bCount, bKnotSet);
+  const { total, core, ...parts } = composites({ scores, weights, demoted: new Set(p.demoted), F: 0, B, caps: p.caps });
+  return { total, core, B, F: 0, ...parts, scores };
+}
+
+/** The scalars a confidence interval is wanted for, off one scored point. */
+function scalarsOf(point, knots, weights) {
+  const c = pointComposites(point, knots, weights);
+  return {
+    total: c.total, core: c.core,
+    P: point.axes.P.value, L: point.axes.L.X ? null : point.axes.L.value, V: point.axes.V.value,
+    K: point.axes.K.value, T: point.axes.T.value, A: point.axes.A.value, R: point.axes.R.s_R,
+    boot_share: point.gates.boot_share, core_share: point.gates.core_share,
+  };
+}
+
+/** Everything the Stage 5 scorer publishes, from the runs of the given directories. */
+/** The starting tree's core verdict per (task, framework), measured once on the
+ *  frozen harness (tools/score/measure-start-core.mjs); null where it was not. */
+export function loadStartCore(root, version = '0.9') {
+  const p = join(root, 'corpus', `start-core-${version}.json`);
+  if (!existsSync(p)) return () => null;
+  const f = JSON.parse(readFileSync(p, 'utf8'));
+  return (run) => f.values?.[run.task]?.[run.framework]?.core_passed_any ?? null;
+}
+
+export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203 }) {
+  startCore ??= loadStartCore(root, version);
+  const ctx = loadContext({ root, version });
+  const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${version}.json`), 'utf8'));
+  const trap = loadTrap({ root, tasksFile });
+  const matrix = trapMatrix(root, ctx.matrix);
+  const toolingWrites = (r) => taskManifest(root, r.task).handed_over_in?.tooling_writes?.[r.framework] ?? [];
+  const env = { ctx, trap, matrix, toolingWrites, startCore };
+  const runs = dirs.flatMap((d) => loadRuns({ root, dir: d }));
+  const points = pointsOf(runs).map((p) => {
+    const fw = frameworkData(p.framework, env);
+    return { point: p, fw, scored: scoreRuns(p, p.runs, env, fw) };
+  });
+  const knots = bKnots(frameworkCounts(points.map((x) => x.scored)));
+  const composed = points.map((x) => ({ ...x.scored, composites: pointComposites(x.scored, knots, ctx.weights) }));
+  // Per framework: the mean over its points, and the between-model variance.
+  const byFw = new Map();
+  composed.forEach((p, i) => {
+    if (!byFw.has(p.framework)) byFw.set(p.framework, []);
+    byFw.get(p.framework).push(i);
+  });
+  const axisMean = (idx, axis) => {
+    const vals = idx.map((i) => (axis === 'R' ? composed[i].axes.R.s_R : axis === 'L' ? (composed[i].axes.L.X ? null : composed[i].axes.L.value) : composed[i].axes[axis].value));
+    const v = vals.filter((x) => x !== null && x !== undefined);
+    return v.length ? mean(v) : null;
+  };
+  const frameworks = [...byFw.entries()].map(([framework, idx]) => ({
+    framework,
+    points: idx.map((i) => composed[i].model),
+    total: mean(idx.map((i) => composed[i].composites.total)),
+    core: mean(idx.map((i) => composed[i].composites.core)),
+    between_model_sd_total: sampleSd(idx.map((i) => composed[i].composites.total)),
+    between_model_sd_core: sampleSd(idx.map((i) => composed[i].composites.core)),
+    axes: Object.fromEntries(['I', 'R', 'P', 'V', 'K', 'T', 'A', 'L'].map((a) => [a, axisMean(idx, a)])),
+  }));
+  // The confidence intervals (decision 2-8): percentile bootstraps over the runs of
+  // each unit, the B deduction's knots held at the panel's; R's from the norms.
+  let ci = null;
+  if (resamples > 0) {
+    const scoreOf = (x, rs) => scalarsOf(scoreRuns(x.point, rs, env, x.fw), knots, ctx.weights);
+    ci = {
+      method: {
+        resamples, seed, unit: 'runs resampled with replacement within each (type × level, condition), variants pooled',
+        bounds: 'percentile, 2.5 and 97.5', knots: "B's knots held at the panel's point estimate",
+      },
+      points: points.map((x, i) => ({
+        framework: x.point.framework, model: x.point.model,
+        ci: bootstrapPoint({ point: x.point, score: (rs) => scoreOf(x, rs), resamples, seed: seed + i }),
+        R: rInterval(composed[i].axes.R, ctx),
+      })),
+      frameworks: frameworks.map((f, k) => {
+        const mine = points.filter((x) => x.point.framework === f.framework);
+        return {
+          framework: f.framework,
+          ci: bootstrapFramework({ points: mine, score: (x, rs) => scoreOf(x, rs), resamples, seed: seed + 1000 + k, keys: ['total', 'core'] }),
+          R: mine.map((x) => rInterval(composed[points.indexOf(x)].axes.R, ctx)),
+        };
+      }),
+    };
+  }
+  return { version, readings: SCORING_READINGS, b_knots: knots, points: composed, frameworks, rows: ROWS, ci };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const dirs = [];
+  let out = null;
+  let resamples = 0;
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === '--dir') { dirs.push(args[i + 1]); i += 1; }
+    else if (args[i] === '--out') { out = args[i + 1]; i += 1; }
+    else if (args[i] === '--resamples') { resamples = Number(args[i + 1]); i += 1; }
+  }
+  if (!dirs.length) { console.error('usage: node tools/score/score.mjs --dir <run dir> [--dir …] [--resamples n] [--out file.json]'); process.exit(2); }
+  const report = scoreStage5({ dirs, resamples });
+  const json = JSON.stringify(report, null, 2) + '\n';
+  if (out) writeFileSync(out, json); else console.log(json);
+}

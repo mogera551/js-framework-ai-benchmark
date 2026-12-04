@@ -387,6 +387,21 @@ const runWith = (subs, o = {}) => mk({ submissions: subs, first: subs[0] ?? null
     'a test a run\'s own module imports is reinstated: it is charged again', JSON.stringify(touchedFiles(run, { root: ROOT })));
   rmSync(work, { recursive: true, force: true });
 }
+// ---- which runs scoring admits (audit §257) --------------------------------------------------
+{
+  const { admissionProblems } = await import('./score/lib/admit.mjs');
+  const ctxA = { harnessDigest: 'h', tasksDigest: 't', registryDigest: 'r', weightsDigest: 'w', excludedDigest: 'x' };
+  const stamps = { harness: 'harness@h', corpus: 'sealed@1', retriever: 'ret', catalog: 'catalog@c v', tasks: 'tasks@t', weights: 'weights@w excluded@x', registry: 'registry@r', judge: 'j', tokenizer: 'tok', mode: 'mode react' };
+  const run = (o = {}) => ({ file: o.file ?? 'a.json', type: o.type ?? 'Generation', framework: o.framework ?? 'react', index_version: 'AOI@2026-12', stamps: { ...stamps, ...(o.stamps ?? {}) } });
+  const yes = () => true;
+  check(admissionProblems([run(), run({ file: 'b.json' })], ctxA, yes).length === 0, 'two runs of one release, under the frozen objects the scorer reads, with their trees, are admitted');
+  check(admissionProblems([run({ stamps: { harness: 'unfrozen — tools/harness.mjs differs from harness@h; self@1' } })], ctxA, yes).some((p) => /names no frozen object/.test(p.why)), 'a run whose stamp says unfrozen is refused');
+  check(admissionProblems([run({ stamps: { tasks: 'none — no catalog/tasks-<v>.json' } })], ctxA, yes).some((p) => /tasks field names no frozen object/.test(p.why)), 'a run whose stamp says none is refused');
+  check(admissionProblems([run(), run({ file: 'b.json', stamps: { judge: 'j2' } })], ctxA, yes).some((p) => /judge field differs within the set/.test(p.why)), 'runs from two releases are refused together');
+  check(admissionProblems([run({ stamps: { registry: 'registry@old' } }), run({ file: 'b.json', stamps: { registry: 'registry@old' } })], ctxA, yes).some((p) => /scorer reads registry@r/.test(p.why)), 'a release under another registry than the one the scorer reads is refused');
+  check(admissionProblems([run()], ctxA, () => false).some((p) => /kept no checkpoint trees/.test(p.why)) && admissionProblems([run({ type: 'Comprehension' })], ctxA, () => false).length === 0, 'a code task\'s run without trees is refused, a Comprehension run needs none');
+  check(admissionProblems([run(), run({ file: 'b.json', stamps: { mode: 'mode react 2' } })], ctxA, yes).some((p) => /mode field differs within react/.test(p.why)) && admissionProblems([run(), run({ file: 'b.json', framework: 'vue', stamps: { mode: 'mode vue' } })], ctxA, yes).length === 0, 'the mode field agrees within a framework and may differ across them');
+}
 // ---- the population against its allocation (§10-1) ----------------------------------------
 {
   const cells = [

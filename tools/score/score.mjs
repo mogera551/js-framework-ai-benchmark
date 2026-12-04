@@ -5,6 +5,8 @@
 //
 //   node tools/score/score.mjs --dir <run dir> [--dir <run dir> …] [--out file.json]
 //                              [--resamples <n>]   (the registered 2,000 by default)
+//                              [--allow-unadmitted] (a development pass: report the runs
+//                              scoring would refuse instead of refusing them)
 //
 // A run directory is a model point's traces (tools/pilot.mjs's Stage 5 layout:
 // traces/runs/stage5-<version>-<model>). The readings the scorer applies where
@@ -33,6 +35,7 @@ import { mean, sampleSd } from './lib/stats.mjs';
 import { ROWS } from './lib/constants.mjs';
 import { bootstrapPoint, bootstrapFramework, rInterval, noInterval, RESAMPLES } from './lib/ci.mjs';
 import { checkAllocation } from './lib/allocation.mjs';
+import { admissionProblems } from './lib/admit.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -144,7 +147,7 @@ export function loadStartCore(root, version = '0.9') {
   return (run) => f.values?.[run.task]?.[run.framework]?.core_passed_any ?? null;
 }
 
-export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203 }) {
+export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203, allowUnadmitted = false }) {
   startCore ??= loadStartCore(root, version);
   const ctx = loadContext({ root, version });
   const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${version}.json`), 'utf8'));
@@ -153,6 +156,14 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
   const toolingWrites = (r) => taskManifest(root, r.task).handed_over_in?.tooling_writes?.[r.framework] ?? [];
   const env = { ctx, trap, matrix, toolingWrites, startCore };
   const runs = dirs.flatMap((d) => loadRuns({ root, dir: d }));
+  // Refuse before computing anything: one release, frozen objects, the trees kept
+  // (tools/score/lib/admit.mjs). A development pass may report instead.
+  const admission = admissionProblems(runs, ctx, (r) => treesOf(r) !== null);
+  if (admission.length && !allowUnadmitted) {
+    const NL = String.fromCharCode(10);
+    const head = admission.slice(0, 8).map((p) => `  ${p.file ?? '-'}: ${p.why}`).join(NL);
+    throw new Error(`scoring refused: ${admission.length} problem(s) with the runs —${NL}${head}${admission.length > 8 ? `${NL}  …` : ''}`);
+  }
   const points = pointsOf(runs).map((p) => {
     const fw = frameworkData(p.framework, env);
     return { point: p, fw, scored: scoreRuns(p, p.runs, env, fw) };
@@ -207,7 +218,7 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
       }),
     };
   }
-  return { version, readings: SCORING_READINGS, b_knots: knots, points: composed, frameworks, rows: ROWS, ci };
+  return { version, readings: SCORING_READINGS, admission: { problems: admission, admitted: admission.length === 0 }, b_knots: knots, points: composed, frameworks, rows: ROWS, ci };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -215,13 +226,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const dirs = [];
   let out = null;
   let resamples = RESAMPLES;
+  const allowUnadmitted = args.includes('--allow-unadmitted');
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--dir') { dirs.push(args[i + 1]); i += 1; }
     else if (args[i] === '--out') { out = args[i + 1]; i += 1; }
     else if (args[i] === '--resamples') { resamples = Number(args[i + 1]); i += 1; }
   }
   if (!dirs.length) { console.error('usage: node tools/score/score.mjs --dir <run dir> [--dir …] [--resamples n] [--out file.json]'); process.exit(2); }
-  const report = scoreStage5({ dirs, resamples });
+  const report = scoreStage5({ dirs, resamples, allowUnadmitted });
   const json = JSON.stringify(report, null, 2) + '\n';
   if (out) writeFileSync(out, json); else console.log(json);
 }

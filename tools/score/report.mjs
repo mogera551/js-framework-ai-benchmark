@@ -17,6 +17,10 @@ const fmt = (x, d = 2) => (x === null || x === undefined || Number.isNaN(x) ? '�
 const L = [];
 L.push(`# AOI ${r.version} — Stage 5 scored output`);
 L.push('');
+if (r.admission && !r.admission.admitted) {
+  L.push(`**Not admitted — a development pass.** Scoring would refuse these runs (${r.admission.problems.length} problem(s)); the first: ${r.admission.problems[0]?.why ?? ''}.`);
+  L.push('');
+}
 L.push('## Per framework (the uniform mean over its points)');
 L.push('');
 L.push('| Framework | Points | AOI-total | AOI-core | sd total | sd core | I | R | P | V | K | T | A | L |');

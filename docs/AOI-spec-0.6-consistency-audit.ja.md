@@ -54199,3 +54199,32 @@ readings 14 件（Stage 4 の 3 件、採点の 9 件、器械の識別 2 件）
 2. Stage 5 の sonnet の半分（約 $98）を走らせる。cap を約 $380 に上げる承認が要る。
 
 ---
+
+## §257 採点が受け付けない run を、計算の前に拒むようにした —— stamp が凍結物を名指さない run、release の中で stamp がそろわない組、採点が読む凍結物と違う組、checkpoint の木を持たない code task の run。有償の run の計画（sonnet の半分、2,800 本）は払う前の検査を通った
+
+2026-12-04、§256 の後。ユーザーは、有償の run の前にこの拒否を足す A を選んだ。
+
+### 1. 拒むもの（`tools/score/lib/admit.mjs`）
+
+- どれかの field が `unfrozen — …` か `none — …` の run（`tools/lib/stamps.mjs` が、凍結物が成り立たないときに書く。run は識別されるが、版の run ではない）。
+- 一つの組の中で、harness・corpus・retriever・catalog・tasks・weights・registry・judge・tokenizer・index_version のどれかが違う組（公開の値は一つの stamp の下に出る、§7.2）。mode は FW ごとの凍結 scaffold を名指すので、FW の中でそろうことを求める。
+- harness・tasks・registry・weights（excluded を含む）が、採点が読む `catalog/<stem>-<v>.json` と違う組（readings と knot が、run を走らせたときのものでなくなる）。
+- checkpoint の木を持たない code task の run（§2.2 の evidential がそれを読む、§255）。
+
+開発のための通し（置き換えた凍結物の下の stub の run など）は、`--allow-unadmitted` で拒まずに報告できる。報告の先頭に「Not admitted」と出る。公開の採点では使わない。
+
+### 2. 確かめ
+
+- `tools/test-score.mjs`：109 件、0 失敗（受け付けの検査 7 件を足した）。
+- §255 の掃引（340 本）は、拒まれる。理由は 1 件だけで、「run の registry は 944ab5961d127e11、採点が読むのは ef3852f8a1966801」（掃引は §256 の凍結し直しの前に走らせた）。ほかの判定（clean な stamp、組の中でそろうこと、木）は通っている。負の対照として期待どおりである。
+- `node tools/pilot.mjs --plan s5 --part claude-sonnet-5-5 --dry`：2,800 本（5 FW × 560、floor の割当）。払う前の stamp の検査（全 cell の harness と tasks、weights、registry）を通った。
+
+### 3. 費用
+
+なし。台帳は **$267.60/$300** のまま。
+
+### 次
+
+sonnet の半分を走らせる（見積り約 $98、cap を約 $380 に上げる。p28 の 1 本あたり 0.6 分から、約 28 時間）。
+
+---

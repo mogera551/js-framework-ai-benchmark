@@ -54228,3 +54228,84 @@ readings 14 件（Stage 4 の 3 件、採点の 9 件、器械の識別 2 件）
 sonnet の半分を走らせる（見積り約 $98、cap を約 $380 に上げる。p28 の 1 本あたり 0.6 分から、約 28 時間）。
 
 ---
+
+## §258 Stage 5 の sonnet の半分（2,800 本）を走らせ、2,758 本目で cap に届いて止まった。採点が page を読む module が prompt から決まらない欠陥（§4.5-c Derivability）が react・solid・angular に見つかり、ユーザーは直して取り直す A を選んだ。この組は公開しない
+
+2026-12-04〜12-06、§257 の後。cap $380 はユーザーの承認による（`1f1192df`）。
+
+### 1. 走ったもの
+
+`node tools/pilot.mjs --plan s5 --part claude-sonnet-5-5`、floor の割当で 2,800 本（5 FW × 560）。12-04 に始め、12-06 23:36 に止まった。wall clock は 50.32 時間で、そのうち約 9 時間は 2 で述べる PC のスリープと休止である。
+
+| FW | run | green | not_green | aborted | 費用 | 1 本あたり |
+|---|---|---|---|---|---|---|
+| react | 560 | 559 | 1 | 0 | $15.06 | $0.027 |
+| vue | 560 | 558 | 2 | 0 | $13.96 | $0.025 |
+| svelte | 560 | 558 | 2 | 0 | $12.44 | $0.022 |
+| solid | 560 | 560 | 0 | 0 | $16.01 | $0.029 |
+| angular | 518 | 453 | 64 | 1 | $54.96 | $0.106 |
+| 計 | 2,758 | 2,688 | 69 | 1 | $112.43 | |
+
+1 本あたりの API call は最小 3、中央値 3、最大 48。台帳は $267.60 から $380.03 になった。
+
+### 2. 止まり方と、記録の扱い
+
+**(a) PC のスリープと休止。** 12-05 17:48 に Windows が「蓋または電源ボタン」でスリープに入り、18:19 に一度復帰した直後に休止へ移って、12-06 03:02 まで止まった。pilot の起動 script が呼ぶ SetThreadExecutionState は、放置によるスリープしか防がない。その間に走っていた t-note-list.solid.c1-8000.v1.s4 は 18:19:23 に終わっていた（trace は検証を通り、checkpoint の木があり、台帳に green・$0.019862 の記録がある）。ところが pilot は休止をはさんで 554.4 分を数え、s5 の計画が run ごとに置く spawnSync の 120 分の timeout が、復帰した時点で実時間では過ぎていて発火し、「KILLED … no trace was written and no ledger entry exists」と報告した。最後の要約もこれを繰り返している。どちらの主張も誤りで、失われたものはない（再開しても trace があるので飛ばされる）。pilot はまだ直していない。状態 null を「trace なし」と読む前に、trace の有無を見るべきである。
+
+**(b) cap。** 2,758 本目の t-two-field-form.angular.c2.v2.s3 で、harness が「次の call で台帳が cap を越える」として run を打ち切った（この run は $0.3246）。台帳は $380.027634 で、最後の call の分（その call の後でしか分からない）だけ cap を越えている。run.end は `aborted`、stop_reason は `harness_fault`。次の run は valve が拒み（exit 3）、pilot は止まった。走っていないのは angular の t-two-field-form 42 本（c2.v2 が 12、c3.v1 が 15、c3.v2 が 15）。
+
+- §2.2 は「Aborted runs are not re-run to restore the §10-1 allocation」と書く。この組を残すなら、打ち切られた 1 本は aborted のまま分母に残る。
+- 0.7 が stop reason を記録できるようにしてから、これが最初の `harness_fault` の停止である（§13-11 は 0.7 の Stage 4 の 44 本でゼロと記録していた）。harness は cap による停止を `harness_fault` に分類する。§13-11 の材料として記録する。5 の判断でこの組は公開しないので、この 1 本の扱いは今回は問題にならない。
+
+**(c) 見張り。** 異常を探す見張りの正規表現が大文字小文字を区別していて、(a) の「KILLED」を見逃した。区別しない見張りに替えた（運用のことで、repo には何もない）。
+
+### 3. 採点の道具を実データに通した
+
+`node tools/score/score.mjs --dir stage5-0.9-claude-sonnet-5-5`：受け付けの問題は 0 件、2,758 本を 2,000 回の bootstrap 込みで 33 秒。参考値（angular は割当に 3 単位足りない。公開しない）は angular 41.82、react 49.59、solid 50.84、svelte 63.14、vue 62.53（AOI-core は 47.24、50.78、50.94、58.02、58.02）。
+
+道具の欠陥を一つ見つけて直した（`e933eb78`）。FW の値は点の平均だが、composite を持たない点（軸が欠けている点）の null を 0 として平均していた。P のセルを一つ空にした感度の計算で、全 FW が 0.00 と出て分かった。今は値なしになる。検査は 110 件、0 失敗。実データの値は動かない。
+
+### 4. 欠陥：採点が page を読む module が、prompt から決まらない
+
+**仕組み。** code task の core の mount は、FW ごとに一つの module から page を読む。t-saved-notes なら react と solid は `src/SavedNotes.tsx`、vue は `src/SavedNotes.vue`、svelte は `src/lib/SavedNotes.svelte`、angular は `src/app/saved-notes.ts`。run が受け取る prompt（`tools/push-bundle.mjs` の promptFor）は、variant、TASK.md、reference の木のパス一覧である。variants/v1.md・v2.md と TASK.md はこの module に一度も触れない。現れるのはパス一覧の中だけである。
+
+**数えたもの。** 残した提出の木から、最初の提出に page の module があるかを数えた。angular は module に @Component の class があるかで数えた。
+
+| FW | 最初の提出に module がない run | 内訳 |
+|---|---|---|
+| angular | 182/498 | t-basket 40/40、t-note-list 30/70、t-reload-key 39/60、t-saved-notes 40/40、t-shout-box 10/60、t-tally-board 5/70、t-two-field-form 18/18 |
+| react | 40/540 | t-saved-notes 40/40 |
+| solid | 40/540 | t-saved-notes 40/40 |
+| svelte | 1/540 | t-saved-notes 1/40 |
+| vue | 1/540 | t-saved-notes 1/40 |
+
+ほかの task × FW はすべて 0。pass@1（最初の提出が green）の数は、module がある最初の提出の数とほぼ一致する（ずれるのは angular の t-reload-key 18 対 21、vue の t-saved-notes 37 対 39 だけ）。
+
+**例。** react の t-saved-notes.c0.v1.s3：最初の提出は page を App.tsx に書き（59 行）、core の 5 件がすべて落ちた。二回目は同じ page を SavedNotes.tsx に移し（60 行。関数名を変え、空の store を null として読む一行を足した）、App.tsx はそれを描くだけになって green になった。angular では `saved-notes.ts` を src/lib の再 export や保存・読み込みの関数にし、page を app.ts に書く。そのため立ち直りにくく、t-saved-notes は 40 本中 green 2、t-basket は 40 本中 28 だった。angular の not_green 64 本のうち 53 本は、最後の提出でも module に component がない（module がない 32、再 export や helper 21）。
+
+**モデルによって出方が違い、前から見えていた。** react の t-saved-notes の最初の提出は、Stage 4 の slice_model（opus-5-5）では p20 2/2、p24 2/2、p25 49/50 が green だった。一方、haiku-4-5（p1・p5・p6）は 8/8、opus-5（p10）は 1/2、sonnet-5-5 の smoke（p28、§251）は 4/4 が、最初の提出で全件失敗していた。p28 の「1 回目で green 54/60」の 6 本のうち 4 本がこれだったのに、私はそこで原因を調べなかった。stub の掃引は reference の木を提出するので、module は必ずあり、この欠陥は原理的に見えない。
+
+**spec との関係。** 0.9 の §4.5-c Derivability は次のように書く。「For those types, the module the core set imports must be one the prompt, a shipped test or the starting repository names, …; and where these leave open the form of that module's export or the place in the page where the core set looks for what it checks, the core set must accept every reading they leave open rather than choose one (0.9)」。そして 0.8 の例として、「an agent that wrote the default export failed every core assertion at once and repaired nothing but the guess at its next submission, a guess the frameworks whose single-file components export by default never face」を挙げる。module はパス一覧で名指されているので、前半は字面では満たされている。しかし prompt は page を root component に置くか一覧の module に置くかを開いたままにし、core set は一方だけを選んでいる。そして出方は 0.8 の例と同じである。core の全件が一度に落ち、次の提出は推測だけを直し、慣習で推測しやすい FW はそれに出会わない。私はこれをこの条文の趣旨に反する task の欠陥と読む。spec の変更ではなく、task をこの条文に合わせる直しである。
+
+**値への影響。** P は C0 の pass@1 で、FW ごとに Generation の L2 と L3 の 10 本ずつから読む。L3 は t-saved-notes で、react 0/10、solid 0/10、angular 0/10、svelte 10/10、vue 10/10 だった。P は angular 0、react 40、solid 50、svelte 100、vue 95。V の Steps to Green、A、gates にも及ぶ。
+
+**感度。** t-saved-notes を全 FW から抜いて採点すると、angular 41.82→42.03、react 49.59→53.58、solid 50.84→63.11、svelte 63.14→63.11、vue 62.53→55.16 になる。一つの task で合成値が最大 12 点動く。P が FW あたり 20 本から読まれることと、L の降格（AOI(0) > 95）が切り替わることによる。vue の AOI-total の 95% 区間が 55.14〜66.06 と広いのも同じ理由とみられる。これは欠陥とは別の、0.9 の設計の性質であり、公開の注記に書く。
+
+### 5. 判断
+
+ユーザーには、A と B の二つを示した。
+
+- **A：直して取り直す。** core の mount が、一覧の module に component がなければ scaffold の root component も受け入れるようにする（条文の「すべての読みを受け入れる」をそのまま満たし、prompt は変えない）。tasks を凍結し直し、12-08 のクレジットで sonnet の半分を全部取り直す（約 $80）。この組は監査の証拠に残す。
+- **B：このまま公開に進む。** 残り 42 本（約 $10）を足し、欠陥を開示して公開し、直しは 1.0 に回す。
+
+推奨は A とした。ユーザーは **A** を選んだ（2026-12-07）。この組の 2,758 本は公開しない。`traces/runs/stage5-0.9-claude-sonnet-5-5/`（git の外）に、監査の証拠として残す。
+
+### 6. 費用
+
+この pilot で **$112.43**。台帳は **$380.03/$380**。クレジットは 12-08 の $200 まで、ほぼ残っていない。
+
+### 次
+
+直し方の具体案を選択肢で示す。中身は、mount が受け入れる範囲、angular の root component が要る router の provider、angular の app は zone で動くのに mount は zoneless で動かしている点を確かめること、t-clear-while-filtered v2 の文言を一緒に直すか、の四つ。そのあと直す。tasks を凍結し直し、check-tasks・test-tasks、pair と start-core の測り直し、stub の掃引を行う。12-08 以降に cap を上げる承認をもらい、sonnet の半分を取り直す。
+
+---

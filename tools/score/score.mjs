@@ -54,6 +54,15 @@ export function pointsOf(runs) {
   return [...by.values()];
 }
 
+/**
+ * A framework's value over its points: f of the points' values, or none where any
+ * point has none. pointComposites gives a point with a missing axis no composite —
+ * a hole in the allocation is not a zero — and the framework's mean read that null
+ * as 0 until audit §258, publishing 0.00 for every framework of a sensitivity pass
+ * that emptied one of P's cells.
+ */
+export const overPoints = (xs, f) => (xs.some((x) => x === null || x === undefined) ? null : f(xs));
+
 /** The units a point is missing against the allocation, and the count each holds. */
 export function unitCounts(runs) {
   const by = new Map();
@@ -184,10 +193,10 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
   const frameworks = [...byFw.entries()].map(([framework, idx]) => ({
     framework,
     points: idx.map((i) => composed[i].model),
-    total: mean(idx.map((i) => composed[i].composites.total)),
-    core: mean(idx.map((i) => composed[i].composites.core)),
-    between_model_sd_total: sampleSd(idx.map((i) => composed[i].composites.total)),
-    between_model_sd_core: sampleSd(idx.map((i) => composed[i].composites.core)),
+    total: overPoints(idx.map((i) => composed[i].composites.total), mean),
+    core: overPoints(idx.map((i) => composed[i].composites.core), mean),
+    between_model_sd_total: overPoints(idx.map((i) => composed[i].composites.total), sampleSd),
+    between_model_sd_core: overPoints(idx.map((i) => composed[i].composites.core), sampleSd),
     axes: Object.fromEntries(['I', 'R', 'P', 'V', 'K', 'T', 'A', 'L'].map((a) => [a, axisMean(idx, a)])),
   }));
   // The confidence intervals (decision 2-8): percentile bootstraps over the runs of

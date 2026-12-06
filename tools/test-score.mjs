@@ -29,7 +29,7 @@ import { loadTrap, placementsFor, trapMatrix } from './score/lib/trap.mjs';
 import { taskManifest } from './score/lib/runs.mjs';
 import { scoreI, classificationOf } from './score/axes/i.mjs';
 import { boilerplateFiles } from './score/axes/b.mjs';
-import { pointsOf, pointComposites, scoreRuns } from './score/score.mjs';
+import { pointsOf, pointComposites, scoreRuns, overPoints } from './score/score.mjs';
 import { checkAllocation, expectedUnits } from './score/lib/allocation.mjs';
 import { specifiersOf, candidates, importedTests, reinstated } from './score/lib/resolve.mjs';
 import { effectiveTests, excludedTests } from './score/axes/k.mjs';
@@ -301,6 +301,11 @@ const runWith = (subs, o = {}) => mk({ submissions: subs, first: subs[0] ?? null
   let threw = false;
   try { composites({ scores: { ...scores, V: null }, weights, demoted: new Set(['D']) }); } catch { threw = true; }
   check(threw, 'an axis with no score, not demoted, refuses to compose');
+  // A framework's value over its points (audit §258): a point with no composite leaves
+  // the framework with none — read as 0 before, it published 0.00.
+  check(overPoints([40, null], mean) === null && overPoints([40, undefined], sampleSd) === null
+    && overPoints([40, 60], mean) === 50 && close(overPoints([40, 60], sampleSd), Math.sqrt(200)) && overPoints([55], sampleSd) === null,
+    'a framework whose point has no composite has no value and no between-model spread; whole points average as before');
 }
 {
   // B's knots and the map.

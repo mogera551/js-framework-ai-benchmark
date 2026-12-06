@@ -463,6 +463,37 @@ for (const c of CASES) {
     `${resealed?.mark}: ${resealed?.detail}`);
   rmSync(a, { recursive: true, force: true });
 
+  // The tasks object the allocation was taken over (audit §259): the one the frozen
+  // tasks object supersedes is held, the rule reproducing the cells; any other is
+  // partial, and so is the superseded one once the tasks object no longer records
+  // superseding it. Neither field is identity, so no digest moves.
+  const tasksNow = JSON.parse(readFileSync(join(ROOT, 'catalog', 'tasks-0.9.json'), 'utf8'));
+  const harnessNow = JSON.parse(readFileSync(join(ROOT, 'catalog', 'harness-0.9.json'), 'utf8'));
+  if (tasksNow.supersedes && harnessNow.allocation?.matrix_from === `tasks@${tasksNow.supersedes.digest}`) {
+    check(rows0.get(ALLOC)?.mark === '+' && rows0.get(ALLOC)?.detail.includes(`(taken over tasks@${tasksNow.supersedes.digest}, which it supersedes)`),
+      'an allocation taken over the tasks object the frozen one supersedes is held, and says so', `${rows0.get(ALLOC)?.mark}: ${rows0.get(ALLOC)?.detail}`);
+  }
+  const m = fixture();
+  const mp = join(m, 'catalog', 'harness-0.9.json');
+  const other = JSON.parse(readFileSync(mp, 'utf8'));
+  other.allocation.matrix_from = 'tasks@0123456789abcdef';
+  writeFileSync(mp, JSON.stringify(other));
+  const elsewhere = run(m).rows.get(ALLOC);
+  check(elsewhere?.mark === '~' && /the allocation was taken over tasks@0123456789abcdef/.test(elsewhere?.detail ?? ''),
+    'an allocation taken over a tasks object the frozen one neither is nor supersedes goes partial', `${elsewhere?.mark}: ${elsewhere?.detail}`);
+  rmSync(m, { recursive: true, force: true });
+  if (tasksNow.supersedes && harnessNow.allocation?.matrix_from === `tasks@${tasksNow.supersedes.digest}`) {
+    const u = fixture();
+    const tp = join(u, 'catalog', 'tasks-0.9.json');
+    const unlinked = JSON.parse(readFileSync(tp, 'utf8'));
+    delete unlinked.supersedes;
+    writeFileSync(tp, JSON.stringify(unlinked));
+    const orphan = run(u).rows.get(ALLOC);
+    check(orphan?.mark === '~' && /the allocation was taken over tasks@/.test(orphan?.detail ?? ''),
+      '... and the superseded one goes partial once the tasks object no longer records superseding it', `${orphan?.mark}: ${orphan?.detail}`);
+    rmSync(u, { recursive: true, force: true });
+  }
+
   // The ladder: steps that moved since the registry froze them. The registry
   // row reads §6.4 before the steps, so this fixture carries the specification.
   const l = fixture();

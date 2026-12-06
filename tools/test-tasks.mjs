@@ -541,16 +541,18 @@ job((d) => {
 
 // A CORE MOUNT READS THE SUBJECT'S COMPONENT IN EITHER EXPORT FORM (audit §221).
 // Two ways back to the guess hole #24 records, and the rule is held to both: the
-// strict named import restored, and the namespace read kept with its fallback to
-// the default export dropped — which the first half of the rule alone would pass.
+// strict named import restored, and the read kept with its fallback to the
+// default export dropped — which the first half of the rule alone would pass.
+// Since audit §259 the read is the loader's component(), and the fallback lives
+// there.
 const MOUNT_RULE = "§4.5-c a core mount reads the subject's component in either export form";
 const saysMount = (r) => (r.stdout + r.stderr).includes(MOUNT_RULE);
 // One anchor per line: the mounts carry CRLF, and an anchor spanning the break
 // would match nothing — which replaceIn refuses rather than mutating nothing.
 job((d) => {
-  const mount = join(NOTE, 'core', 'react', 'mount.ts');
-  replaceIn(d, mount, "import * as subject from '../src/NoteList';", "import { NoteList } from '../src/NoteList';");
-  replaceIn(d, mount, 'const NoteList = ((subject as any).NoteList ?? (subject as any).default) as any;', '');
+  replaceIn(d, join(NOTE, 'core', 'react', 'mount.ts'),
+    "const LISTED = component(await load(import.meta.glob('../src/NoteList.{tsx,ts,jsx,js}')), 'NoteList');",
+    "import { NoteList } from '../src/NoteList';\r\nconst LISTED = NoteList;");
 }, [], (r) => [
   r.status === 1 && saysMount(r),
   'caught — a mount that imports the component by name alone again',
@@ -558,11 +560,35 @@ job((d) => {
 ]);
 
 job((d) => {
-  replaceIn(d, join(NOTE, 'core', 'solid', 'mount.ts'), ' ?? (subject as any).default', '');
+  replaceIn(d, join(NOTE, 'core', 'solid', 'mount.ts'), '  const c = (name ? m?.[name] : undefined) ?? m?.default;', '  const c = name ? m?.[name] : undefined;');
 }, [], (r) => [
   r.status === 1 && saysMount(r),
-  'caught — a namespace read that kept its form and dropped the fallback to the default export',
-  'not caught — a namespace read with no fallback to the default export\n' + r.stdout + r.stderr,
+  'caught — a read that kept its form and dropped the fallback to the default export',
+  'not caught — a read with no fallback to the default export\n' + r.stdout + r.stderr,
+]);
+
+// A CORE MOUNT READS THE PAGE FROM THE LISTED MODULE OR THE SCAFFOLD'S ROOT
+// COMPONENT (audit §259). Two ways back to the guess Stage 5's sonnet half paid
+// for: the root dropped, and the root kept but the listed module kept whether or
+// not it shows the page — the panel t-reload-key's runs made of it.
+const PAGE_RULE = "§4.5-c a core mount reads the page from the listed module or the scaffold's root component";
+const saysPage = (r) => (r.stdout + r.stderr).includes(PAGE_RULE);
+job((d) => {
+  replaceIn(d, join(NOTE, 'core', 'react', 'mount.ts'),
+    "const ROOT = component(await load(import.meta.glob('../src/App.{tsx,ts,jsx,js}')), 'App');",
+    'const ROOT = null;');
+}, [], (r) => [
+  r.status === 1 && saysPage(r),
+  'caught — a mount that reads the listed module alone again',
+  'not caught — a mount that reads the listed module alone\n' + r.stdout + r.stderr,
+]);
+
+job((d) => {
+  replaceIn(d, join(NOTE, 'core', 'solid', 'mount.ts'), '    if (shows(m.host)) return m;', '    return m;');
+}, [], (r) => [
+  r.status === 1 && saysPage(r),
+  'caught — a mount that keeps the listed module without looking for the page',
+  'not caught — a mount that keeps the listed module without looking for the page\n' + r.stdout + r.stderr,
 ]);
 
 // A FILE A PROMPT NAMES IS IN THE TREE THE TASK HANDS OVER, AND A STARTING

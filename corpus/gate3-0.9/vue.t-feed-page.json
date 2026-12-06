@@ -1,6 +1,6 @@
 {
   "framework": "vue",
-  "measured_at_utc": "2026-11-30T18:31:01.524Z",
+  "measured_at_utc": "2026-12-06T17:37:15.354Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "vue",
@@ -25,14 +25,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/vue at bb48adbce5cc6839 (vue 3.5.41)",
       "status": 0,
-      "ms": 26,
+      "ms": 57,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 4860,
-      "tail": "added 227 packages in 5s\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 9671,
+      "tail": "added 227 packages in 9s\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -40,14 +40,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1914,
-        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 build-only\n> vite build\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D3H3UHti.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index--J7bXArZ.js       96.87 kB │ gzip: 37.38 kB\n\n✓ built in 150ms"
+        "ms": 2754,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D3H3UHti.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index--J7bXArZ.js       96.87 kB │ gzip: 37.38 kB\n\n\u001b[32m✓ built in 223ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 4216,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-aWuL9h/app\n\n ✓ __core__/core.test.ts (5 tests) 2004ms\n   ✓ t-feed-page — the core acceptance set > the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives  486ms\n   ✓ t-feed-page — the core acceptance set > what comes back is on the page in the order it came, and the page says it is ready  308ms\n   ✓ t-feed-page — the core acceptance set > a failure is reported, and the page is not left saying it is loading  310ms\n   ✓ t-feed-page — the core acceptance set > asking again after a failure loads, and the failure is no longer reported  450ms\n   ✓ t-feed-page — the core acceptance set > asking again replaces what is shown rather than adding to it  450ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:31:09\n   Duration  2.83s (transform 75ms, setup 0ms, collect 141ms, tests 2.00s, environment 371ms, prepare 105ms)"
+        "ms": 4735,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-C1DBkQ/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1977\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22mthe page says it is loading while it is, goes on showing what it had, and stops when the answer arrives \u001b[33m 443\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again after a failure loads, and the failure is no longer reported \u001b[33m 473\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again replaces what is shown rather than adding to it \u001b[33m 465\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:37:29\n\u001b[2m   Duration \u001b[22m 3.02s\u001b[2m (transform 81ms, setup 0ms, collect 153ms, tests 1.98s, environment 471ms, prepare 116ms)\u001b[22m"
       }
     },
     "joint": {
@@ -56,14 +56,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1865,
-        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D3H3UHti.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index--J7bXArZ.js       96.87 kB │ gzip: 37.38 kB\n\n✓ built in 135ms"
+        "ms": 2717,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D3H3UHti.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index--J7bXArZ.js       96.87 kB │ gzip: 37.38 kB\n\n\u001b[32m✓ built in 190ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 4322,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-aWuL9h/app\n\n ✓ __core__/core.test.ts (5 tests) 2018ms\n   ✓ t-feed-page — the core acceptance set > the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives  482ms\n   ✓ t-feed-page — the core acceptance set > a failure is reported, and the page is not left saying it is loading  311ms\n   ✓ t-feed-page — the core acceptance set > asking again after a failure loads, and the failure is no longer reported  463ms\n   ✓ t-feed-page — the core acceptance set > asking again replaces what is shown rather than adding to it  466ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:31:27\n   Duration  2.82s (transform 73ms, setup 0ms, collect 137ms, tests 2.02s, environment 346ms, prepare 104ms)"
+        "ms": 5765,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-C1DBkQ/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2015\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22mthe page says it is loading while it is, goes on showing what it had, and stops when the answer arrives \u001b[33m 485\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22mwhat comes back is on the page in the order it came, and the page says it is ready \u001b[33m 312\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again after a failure loads, and the failure is no longer reported \u001b[33m 452\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again replaces what is shown rather than adding to it \u001b[33m 466\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:37:54\n\u001b[2m   Duration \u001b[22m 3.36s\u001b[2m (transform 128ms, setup 0ms, collect 244ms, tests 2.01s, environment 586ms, prepare 128ms)\u001b[22m"
       }
     }
   },

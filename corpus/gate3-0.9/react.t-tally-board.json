@@ -1,6 +1,6 @@
 {
   "framework": "react",
-  "measured_at_utc": "2026-11-30T19:07:06.140Z",
+  "measured_at_utc": "2026-12-06T18:22:32.086Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "react",
@@ -25,14 +25,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/react at 5963e6e37f416951 (react 19.2.8)",
       "status": 0,
-      "ms": 20,
+      "ms": 30,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 7797,
-      "tail": "added 79 packages in 8s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 6491,
+      "tail": "added 79 packages in 6s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -40,14 +40,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1918,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DVrbZvcP.js   191.10 kB │ gzip: 60.18 kB\n\n✓ built in 123ms"
+        "ms": 1867,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DVrbZvcP.js   191.10 kB │ gzip: 60.18 kB\n\n\u001b[32m✓ built in 145ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 3729,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-ysMofc/app\n\n ✓ __core__/core.test.ts (4 tests) 383ms\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  04:07:17\n   Duration  1.72s (transform 56ms, setup 0ms, collect 126ms, tests 383ms, environment 701ms, prepare 233ms)"
+        "ms": 3307,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-HR0uQD/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 400\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:22:42\n\u001b[2m   Duration \u001b[22m 1.30s\u001b[2m (transform 49ms, setup 0ms, collect 105ms, tests 400ms, environment 405ms, prepare 162ms)\u001b[22m"
       }
     },
     "joint": {
@@ -56,14 +56,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1386,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DVrbZvcP.js   191.10 kB │ gzip: 60.18 kB\n\n✓ built in 89ms"
+        "ms": 1778,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DVrbZvcP.js   191.10 kB │ gzip: 60.18 kB\n\n\u001b[32m✓ built in 132ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 2471,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-ysMofc/app\n\n ✓ __core__/core.test.ts (4 tests) 367ms\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  04:07:36\n   Duration  1.14s (transform 44ms, setup 0ms, collect 89ms, tests 367ms, environment 361ms, prepare 121ms)"
+        "ms": 3144,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-HR0uQD/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 424\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:22:56\n\u001b[2m   Duration \u001b[22m 1.28s\u001b[2m (transform 48ms, setup 0ms, collect 101ms, tests 424ms, environment 342ms, prepare 141ms)\u001b[22m"
       }
     }
   },

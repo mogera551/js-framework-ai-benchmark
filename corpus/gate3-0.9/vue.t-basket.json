@@ -1,6 +1,6 @@
 {
   "framework": "vue",
-  "measured_at_utc": "2026-11-30T18:22:40.997Z",
+  "measured_at_utc": "2026-12-06T17:24:48.024Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "vue",
@@ -25,14 +25,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/vue at bb48adbce5cc6839 (vue 3.5.41)",
       "status": 0,
-      "ms": 39,
+      "ms": 62,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 5607,
-      "tail": "added 227 packages in 5s\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 9632,
+      "tail": "added 227 packages in 9s\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'json-parse-even-better-errors@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-normalize-package-bin@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'npm-run-all2@9.0.3',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0', npm: '>= 10' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'read-package-json-fast@6.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'which@7.0.0',\nnpm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.19.0', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -40,14 +40,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 2037,
-        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D9hpyH0E.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-BQi4FSWV.js       96.97 kB │ gzip: 37.41 kB\n\n✓ built in 158ms"
+        "ms": 2923,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D9hpyH0E.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-BQi4FSWV.js       96.97 kB │ gzip: 37.41 kB\n\n\u001b[32m✓ built in 201ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 3467,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-ONmgiG/app\n\n ✓ __core__/core.test.ts (5 tests) 760ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:22:50\n   Duration  1.69s (transform 83ms, setup 0ms, collect 151ms, tests 760ms, environment 422ms, prepare 124ms)"
+        "ms": 3962,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-hKsjgJ/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 766\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:25:02\n\u001b[2m   Duration \u001b[22m 2.00s\u001b[2m (transform 152ms, setup 0ms, collect 279ms, tests 766ms, environment 546ms, prepare 181ms)\u001b[22m"
       }
     },
     "joint": {
@@ -56,14 +56,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 2052,
-        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 build-only\n> vite build\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D9hpyH0E.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-BQi4FSWV.js       96.97 kB │ gzip: 37.41 kB\n\n✓ built in 153ms"
+        "ms": 2703,
+        "tail": "> app@0.0.0 build\n> run-p type-check \"build-only {@}\" --\n\n\n> app@0.0.0 type-check\n> vue-tsc --build\n\n\n> app@0.0.0 build-only\n> vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 41 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                      0.42 kB │ gzip:  0.28 kB\ndist/assets/AboutView-CXtZgaLf.css   0.08 kB │ gzip:  0.10 kB\ndist/assets/index-Bfy2Sezx.css       2.91 kB │ gzip:  1.02 kB\ndist/assets/AboutView-D9hpyH0E.js    0.22 kB │ gzip:  0.20 kB\ndist/assets/index-BQi4FSWV.js       96.97 kB │ gzip: 37.41 kB\n\n\u001b[32m✓ built in 182ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 3114,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-ONmgiG/app\n\n ✓ __core__/core.test.ts (5 tests) 755ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:23:05\n   Duration  1.62s (transform 76ms, setup 0ms, collect 143ms, tests 755ms, environment 398ms, prepare 126ms)"
+        "ms": 3755,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-vue-hKsjgJ/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 757\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:25:21\n\u001b[2m   Duration \u001b[22m 2.09s\u001b[2m (transform 147ms, setup 0ms, collect 280ms, tests 757ms, environment 593ms, prepare 178ms)\u001b[22m"
       }
     }
   },

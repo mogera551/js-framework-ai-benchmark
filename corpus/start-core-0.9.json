@@ -2,30 +2,9 @@
   "schema": "aoi-start-core/0.1",
   "what": "the starting tree's core verdict per task and framework, from a stub-idle run (no edit, no submission) of the frozen harness",
   "harness": "harness@e1c207775371fdf6",
+  "tasks": "tasks@cf2c85b9a402e192",
   "version": "0.9",
   "values": {
-    "t-note-list": {
-      "react": {
-        "core_passed_any": false,
-        "build_ok": true
-      },
-      "vue": {
-        "core_passed_any": false,
-        "build_ok": true
-      },
-      "svelte": {
-        "core_passed_any": false,
-        "build_ok": true
-      },
-      "solid": {
-        "core_passed_any": false,
-        "build_ok": true
-      },
-      "angular": {
-        "core_passed_any": false,
-        "build_ok": true
-      }
-    },
     "t-basket": {
       "react": {
         "core_passed_any": false,
@@ -93,6 +72,28 @@
       }
     },
     "t-fix-sync": {
+      "react": {
+        "core_passed_any": false,
+        "build_ok": true
+      },
+      "vue": {
+        "core_passed_any": false,
+        "build_ok": true
+      },
+      "svelte": {
+        "core_passed_any": false,
+        "build_ok": true
+      },
+      "solid": {
+        "core_passed_any": false,
+        "build_ok": true
+      },
+      "angular": {
+        "core_passed_any": false,
+        "build_ok": true
+      }
+    },
+    "t-note-list": {
       "react": {
         "core_passed_any": false,
         "build_ok": true

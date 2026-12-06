@@ -6,7 +6,7 @@
 // solid says it with a component rather than an attribute: <For> is keyed by
 // the item, <Index> by the position. They are the same instruction the other
 // four give with a key, and this file gives the first of them.
-import { createSignal, For, For } from 'solid-js';
+import { createSignal, For } from 'solid-js';
 import type { JSX } from 'solid-js';
 import { ITEMS, type Item, type Which } from './items';
 import { Row } from './Row';

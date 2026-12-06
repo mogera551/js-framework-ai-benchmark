@@ -298,11 +298,18 @@ function allocationRow() {
   if (bad.length) return ['partial', `${rel}: ${bad.map((a) => `${runsPerPoint(cells, a)} runs per framework × model at the ${a} allocation where §10 states ${PER_POINT[a]}`).join('; ')}`];
   const tRel = latestFrozen('tasks');
   const t = tRel ? readJson(tRel) : null;
-  if (!t || f.allocation?.matrix_from !== `tasks@${t.digest}`) return ['partial', `${rel}: the allocation was taken over ${f.allocation?.matrix_from ?? '?'}, and the frozen tasks object is ${t ? `tasks@${t.digest}` : 'absent'}`];
+  // The allocation may have been taken over the tasks object the frozen one
+  // supersedes (audit §259: the tasks were re-frozen, the harness was not, its
+  // identity holding the cells and not the digest they were taken over). That is
+  // held where §10-1's rule over the frozen tasks object's matrix still yields the
+  // frozen cells, which is checked next either way.
+  const from = f.allocation?.matrix_from;
+  const viaSuperseded = Boolean(t?.supersedes && from === `tasks@${t.supersedes.digest}`);
+  if (!t || (from !== `tasks@${t.digest}` && !viaSuperseded)) return ['partial', `${rel}: the allocation was taken over ${from ?? '?'}, and the frozen tasks object is ${t ? `tasks@${t.digest}` : 'absent'}`];
   let rule;
   try { rule = allocationCells(t.matrix_tasks ?? [], (id) => readJson(`tasks/${id}/task.json`) ?? {}); } catch (e) { return ['partial', `${rel}: §10-1's rule cannot be applied to the matrix — ${e.message}`]; }
   if (canonical(rule) !== canonical(cells)) return ['partial', `${rel}: §10-1's rule (tools/lib/allocation.mjs) applied to tasks@${t.digest}'s matrix no longer yields the frozen cells`];
-  return ['held', `${rel} — harness@${f.digest}: ${cells.length} cell(s) per framework × model over tasks@${t.digest}'s ${(t.matrix_tasks ?? []).length}-task matrix, ${PER_POINT.floor} runs at the floor and ${PER_POINT.recommended} at the recommendation as §10 states, and the rule reproduces them`];
+  return ['held', `${rel} — harness@${f.digest}: ${cells.length} cell(s) per framework × model over tasks@${t.digest}'s ${(t.matrix_tasks ?? []).length}-task matrix${viaSuperseded ? ` (taken over ${from}, which it supersedes)` : ''}, ${PER_POINT.floor} runs at the floor and ${PER_POINT.recommended} at the recommendation as §10 states, and the rule reproduces them`];
 }
 
 /**

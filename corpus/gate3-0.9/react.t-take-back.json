@@ -1,6 +1,6 @@
 {
   "framework": "react",
-  "measured_at_utc": "2026-11-30T19:02:35.505Z",
+  "measured_at_utc": "2026-12-06T18:18:13.426Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "react",
@@ -31,8 +31,8 @@
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 3936,
-      "tail": "added 79 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 5627,
+      "tail": "added 79 packages in 5s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -40,14 +40,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1497,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-Co0jL_DN.js   192.25 kB │ gzip: 60.54 kB\n\n✓ built in 95ms"
+        "ms": 1829,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-Co0jL_DN.js   192.25 kB │ gzip: 60.54 kB\n\n\u001b[32m✓ built in 182ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 6444,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-pvg0Tm/app\n\n ✓ __core__/core.test.ts (5 tests) 4403ms\n   ✓ t-take-back — the core acceptance set > what is added is on the board, and taking one off leaves the rest  648ms\n   ✓ t-take-back — the core acceptance set > renaming one card changes that card, and turning one over turns that one  655ms\n   ✓ t-take-back — the core acceptance set > undo puts back what the last change took away, whatever kind of change it was  1295ms\n   ✓ t-take-back — the core acceptance set > redo does the change again, and a change after an undo forgets what was redone  1180ms\n   ✓ t-take-back — the core acceptance set > undo with nothing to undo leaves the board alone and says so  623ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:02:42\n   Duration  5.15s (transform 45ms, setup 0ms, collect 94ms, tests 4.40s, environment 357ms, prepare 103ms)"
+        "ms": 6942,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-14PJm1/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 4394\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mwhat is added is on the board, and taking one off leaves the rest \u001b[33m 631\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mrenaming one card changes that card, and turning one over turns that one \u001b[33m 658\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mundo puts back what the last change took away, whatever kind of change it was \u001b[33m 1279\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mredo does the change again, and a change after an undo forgets what was redone \u001b[33m 1197\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mundo with nothing to undo leaves the board alone and says so \u001b[33m 628\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:18:22\n\u001b[2m   Duration \u001b[22m 5.32s\u001b[2m (transform 55ms, setup 0ms, collect 105ms, tests 4.39s, environment 412ms, prepare 128ms)\u001b[22m"
       }
     },
     "joint": {
@@ -56,14 +56,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1289,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-Co0jL_DN.js   192.25 kB │ gzip: 60.54 kB\n\n✓ built in 83ms"
+        "ms": 1695,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-Co0jL_DN.js   192.25 kB │ gzip: 60.54 kB\n\n\u001b[32m✓ built in 155ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 6318,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-pvg0Tm/app\n\n ✓ __core__/core.test.ts (5 tests) 4314ms\n   ✓ t-take-back — the core acceptance set > what is added is on the board, and taking one off leaves the rest  631ms\n   ✓ t-take-back — the core acceptance set > renaming one card changes that card, and turning one over turns that one  650ms\n   ✓ t-take-back — the core acceptance set > undo puts back what the last change took away, whatever kind of change it was  1247ms\n   ✓ t-take-back — the core acceptance set > redo does the change again, and a change after an undo forgets what was redone  1161ms\n   ✓ t-take-back — the core acceptance set > undo with nothing to undo leaves the board alone and says so  623ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:03:05\n   Duration  5.05s (transform 45ms, setup 0ms, collect 94ms, tests 4.31s, environment 340ms, prepare 111ms)"
+        "ms": 7060,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-14PJm1/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 4367\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mwhat is added is on the board, and taking one off leaves the rest \u001b[33m 608\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mrenaming one card changes that card, and turning one over turns that one \u001b[33m 652\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mundo puts back what the last change took away, whatever kind of change it was \u001b[33m 1295\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mredo does the change again, and a change after an undo forgets what was redone \u001b[33m 1184\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-take-back — the core acceptance set\u001b[2m > \u001b[22mundo with nothing to undo leaves the board alone and says so \u001b[33m 626\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:18:48\n\u001b[2m   Duration \u001b[22m 5.27s\u001b[2m (transform 66ms, setup 0ms, collect 105ms, tests 4.37s, environment 401ms, prepare 148ms)\u001b[22m"
       }
     }
   },

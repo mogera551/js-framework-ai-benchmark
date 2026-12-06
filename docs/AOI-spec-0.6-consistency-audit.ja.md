@@ -54309,3 +54309,131 @@ sonnet の半分を走らせる（見積り約 $98、cap を約 $380 に上げ�
 直し方の具体案を選択肢で示す。中身は、mount が受け入れる範囲、angular の root component が要る router の provider、angular の app は zone で動くのに mount は zoneless で動かしている点を確かめること、t-clear-while-filtered v2 の文言を一緒に直すか、の四つ。そのあと直す。tasks を凍結し直し、check-tasks・test-tasks、pair と start-core の測り直し、stub の掃引を行う。12-08 以降に cap を上げる承認をもらい、sonnet の半分を取り直す。
 
 ---
+
+## §259 採点が page を読む module を、prompt が開いたままにした二つの読みのどちらでも受け入れるようにした（30 task × 5 FW の core mount）。angular の core の設定は外部テンプレートを読む。tasks を凍結し直した（tasks@cf2c85b9a402e192 が 0c78198734bbe449 を置き換える。0c78… を stamp した 2,758 本は公開しない）。harness と registry は変わらない。選ばれていない trap 7 task で、参照 7 個と negative control 5 個が凍結した scaffold で build しないこと、trap の測定がそれを読まずに clean と記録していたことを見つけた（扱いは未決）
+
+2026-12-07、§258 の後。費用はない。
+
+### 1. 判断
+
+ユーザーは §258 で A（直して取り直す）を選んだ。続く四つの判断も、すべて推奨どおりだった。
+
+- **page の module。** 一覧の module を mount して、prompt が名指す page の根が表示されなければ、scaffold の root component を mount する。判断のときの言い方では「DOM で選ぶ」。
+- **angular の外部テンプレート。** 読めるようにする。
+- **angular の change detection。** zoneless のままにし、残る読みを carry-forward 9 に登録する。
+- **t-clear-while-filtered v2 の文言。** 直さない。carry-forward 10 に記録する。
+
+凍結については「その場で置き換える」を選んだ（4）。
+
+### 2. 直したもの
+
+**(a) core mount。** `tools/fallback-mounts.mjs` で書き換え、FW ごとの root は `tools/lib/page-roots.mjs` の表から取った。
+
+- **対象。** 最初の木が page の module を持たない task は 31 ある。そのうち t-stamp-page を除いた 30 task × 5 FW、150 個の mount。
+- **読み込み。** 一覧の module と scaffold の root component を、top-level で読み込む。どちらも、読み込みの失敗は捕まえる。そのため、一覧の module がない木でも、core の検査ファイル全体が読めずに落ちることはなくなった。
+  - root component は FW ごとに次のとおり。react と solid は `src/App`、vue は `src/App.vue`（app 自身の router を入れる）、svelte は `src/routes/+page.svelte`、angular は `src/app/app.ts`（app 自身の routes を渡す）。
+- **選び方。** `mount()` はまず一覧の module を mount する。それが page の根 `[data-app]` を表示すればそれを使う。表示しなければ root component を試し、表示すればそれを使う。どちらも表示しなければ、従来どおり一覧の module を使い、その失敗は assertion が報告する。
+- **本体。** 古い本体は `mountWith(<component>)` としてほぼそのまま残した。react だけは、根をその場で探せるよう `flushSync` で描くようにした。
+- **t-stamp-page を除いた理由。** この task の mount は、一覧の module から描いた server の出力を hydrate する。ほかの component では hydrate できない（carry-forward 9）。0.9 では選ばれていない。
+- **prompt との関係。** 30 task のすべての prompt（variant と TASK.md）が `[data-app]` を名指していることは、check-tasks が確かめる。
+
+**(b) angular の core の設定（51 個）。** vite の pre-transform を足し、`templateUrl`・`styleUrl`・`styleUrls` を読み込み時に展開するようにした。テンプレートはテキストとして、.css もテキストとして読み、それ以外の stylesheet は空にする。これは angular CLI が build のときにしていることで、外部テンプレートは angular 標準の形である（scaffold の root component も両方を使う）。これまでの core の検査は JIT で resource を読まないため、この形の component は「Component is not resolved」で全件落ちていた（sonnet で 5 本）。
+
+**(c) solid の t-show-detail（選ばれていない trap）の参照実装。** `import { createSignal, For, For } from 'solid-js'` と重複していて、compile できなかった。ファイルを作った commit（2026-08-28 04:48 JST）のときからこの形である。直した。trap の測定の記録がこれを clean としていたことは 5 に書く。
+
+**(d) 検査。**
+
+- check-tasks：PAGE_RULE を足し、export の形の規則を loader の形にも広げた。
+- test-tasks：負の対照を 4 件にした（§221 の 2 件を新しい形に置き換え、2 件を新しく足した）。113 件、0 失敗。
+- test-freeze：負の対照を 3 件足した。57 件、0 失敗。
+
+**(e) pilot。**
+
+- 休止をはさんで時間切れになった run を、trace があるときは「TIMED OUT」（実行済み）と報告するようにした。§258 の 2(a) の誤報はこれで出なくなる。
+- harness の割当が、今の tasks が置き換えた物から取られている場合を受け入れるようにした（4）。
+
+**(f) freeze-components。** `--supersede-stamped` と STAMPED_DISPOSITION を足した（4）。
+
+**(g) starting tree の core の判定（`corpus/start-core-0.9.json`）に、測った tasks を記録するようにした。**
+
+- **これまでの欠陥。** 値は core set の判定でもあるのに、記録が名指していたのは harness だけだった。そのため測り直しの道具は、tasks が変わっても前の記録から再開した。§259 で測り直したとき、最初の起動は 70 組すべてを飛ばして「0 run」と報告した。
+- **直したこと。**
+  - 道具は、tasks と harness が catalog と同じ記録からしか再開しない。
+  - 各 run の stamp が catalog と違えば、その組は失敗として数える。
+  - 記録に `tasks` を書く。
+- **採点の側。** 採点は、記録の `tasks` が catalog の tasks と違えば拒む。開発のための通しは通す。
+
+### 3. 確かめたこと
+
+表の上の六行は作業場で確かめた。作業場とは、凍結した scaffold を `npm ci` した場所に木を置き、pair spec の core command を走らせるものである。harness と同じ判定が出ることは、§258 の 5 本で先に確かめた。残りの行は、それぞれの本来の道具で測った。
+
+| 何を | 結果 |
+|---|---|
+| 直す対象：sonnet の最初の提出で page の module がなかった 264 本 | 263 本が全件合格。残る 1 本（angular の t-tally-board）は page があって中身が違う、本物の失敗 |
+| 退行：green の run の最後の提出 206 本（7 task × 5 FW × 6 本。angular の t-saved-notes は green が 2 本しかない） | 206/206 green のまま |
+| 参照実装：書き換えた task のうち gate-3 の組にない 22 task × 5 FW | 110/110（solid の t-show-detail は (c) の後） |
+| pair：Generation の 4 task × 5 FW × 18 variant | in-class 160/160 が合格。inequivalent 200/200 が不合格で、どれも自分が壊すと書いた assertion で落ちる |
+| 負の対照：渡した lib だけを置いた scaffold | 5 FW とも 0/5 |
+| t-reload-key の panel 型（§258） | 0/5 から 2/5。残りの 3 件は page が mount されたうえでの本物の失敗 |
+| gate-3（85 組、`tools/measure-gate3.mjs --version 0.9`。`corpus/gate3-0.9/` を上書きした） | 85/85 verified。17 task すべてが全 FW で verified で、Stage 2 から分類が動いた組は 0（2026-12-06T17:24:11Z〜18:28:23Z）。記録の中身は時刻のほかは変わらない |
+| starting tree の core の判定（70 組、`corpus/start-core-0.9.json`） | (g) の道具で測り直した。70 run、失敗 0。値は §259 の前と 70 組すべてで同じ。記録は `tasks@cf2c85b9a402e192` を名指す |
+| stub の掃引（340 本、`node tools/pilot.mjs --plan s5 --stub`） | 340/340 green、trace はすべて validate する（FW ごとに 68 本、3.50 時間）。どれも tasks@cf2c85b9a402e192・harness@e1c207775371fdf6・registry@ef3852f8a1966801 を stamp し、採点の受け付けは問題 0 件。§255 の組は `traces/runs/stage5-0.9-stub-255/` に移した |
+| test-score / test-harness / test-freeze / test-tasks / check-tasks / check-freeze | 112/0（(g) の 2 件を含む） / 155/0 / 57/0 / 113/0 / OK / held 33・partial 1（harness の stand-in の既定値。前からある）・absent 1 |
+
+### 4. 凍結
+
+**tasks@cf2c85b9a402e192 が tasks@0c78198734bbe449 を置き換えた。**
+
+- **守りと、それを越えた理由。** freeze-components は、有償の run が stamp した物を置き換えない。一つの測定が二つの凍結物にまたがるのを防ぐためである。0c78… は 2,758 本が stamp しているが、§258 でその組を丸ごと公開しないと決めたので、置き換えても公開される測定は割れない。
+- **足した指定。** `--supersede-stamped <stem>@<digest>` を足した。STAMPED_DISPOSITION に、その物をどの run が stamp し、どの決定で公開しないかが書いてあるときだけ通る。
+- **記録。** 新しい物の `supersedes` に、`paid_runs_since` 2758、run の場所、決定を記録した。採点の受け付けは catalog にない物を名指す run を拒むので、二つの組は混ざらない。
+- **守りが働くことの確認。** 指定がないときも `--supersede` だけのときも拒むことを確かめた。
+
+**harness@e1c207775371fdf6 と registry@ef3852f8a1966801 はそのまま。**
+
+- harness の identity は割当の cell を持ち、cell を取った元の tasks の digest は持たない。cell は変わっていない。
+- 割当の元を書いた `allocation.matrix_from` は tasks@0c78… のままである（identity の外）。check-freeze と pilot は、今の tasks が置き換えた物を名指していて、§10-1 の規則が今の tasks の行列から cell を再現する場合を held と読む。
+
+**古い組は移した。** 古い組を `traces/runs/stage5-0.9-claude-sonnet-5-5-withdrawn-258/` に、残した提出を `traces/runs/stage5-0.9-artifacts/claude-sonnet-5-5-withdrawn-258/` に移した。取り直しが同じ場所に書けるようにするためである。台帳の記録は古い場所を名指したままである。
+
+### 5. 見つけたこと：選ばれていない trap 7 task で、参照 7 個と negative control 5 個が凍結した scaffold で build しない。trap の測定はそれを読まずに clean と記録していた（扱いは未決）
+
+(c) の記録を確かめたときに見つけた。(c) を書いたときは、記録は別の版のファイルを測ったのだろうと考えたが、開いてみると違った。
+
+- **solid の t-show-detail。** `tools/trap-results/solid.t-show-detail.json` は 2026-08-27T19:44:55Z の測定で、ファイルを作った commit（2026-08-27T19:48:49Z）の 4 分前である。測ったのはこのファイルである。
+  - 参照実装の build は `TS2300: Duplicate identifier 'For'` で失敗している（status 2）。
+  - core の検査ファイルは読み込めず、記録された assertion は 0 件である。
+  - それでも判定は `reference_clean: true`・`trap_bites: true` で、`tasks/t-show-detail/task.json` の negative_control にもそう写されている。
+- **原因。** `tools/measure-trap.mjs` は `reference_clean` を「落ちた assertion が 0 件」と計算する（`referenceFailures.length === 0`）。assertion が一つも走らなかった場合を区別せず、build の step の status も読まない。
+- **数えた範囲。** `tools/trap-results/` の 195 件を数えた。assertion が 0 件のまま clean になったのは、上の 1 件だけである。build が失敗したのに判定が通った記録は、ほかに 8 件ある。どれも core の assertion は 5 件とも走っていて、参照は 5/5 が通っている。
+  - react の参照 3 件：t-drop-first・t-refresh-order・t-show-detail。TS6133（使わない引数 `i`）。
+  - vue の参照と negative control の 4 組：t-move-up・t-refresh-order・t-step-back・t-undo-rename。TS2322・TS2532・TS18048（`noUncheckedIndexedAccess`）。
+  - solid の negative control 1 件：t-row-feed。TS6133（使わない import）。
+- **今の凍結した scaffold でも同じである。** 作業場で、凍結した scaffold の上に今の木を置き、`npm run build` を走らせた。
+  - 上の 7 個の参照（6 task）と 5 個の negative control は、記録と同じ型エラーで build に失敗した。
+  - solid の t-show-detail の参照は、(c) の後は build する。
+  - harness で走らせれば、§2.2（0.8）により、この 7 個の参照は登録した assertion がすべて失敗として採点される。
+- **Stage 5 への影響はない。**
+  - 7 task はどれも、0.9 で選ばれていない Trap である。
+  - 選ばれた 16 task は、stub の掃引で参照実装を書いて submit し、340 本すべてが build と core を通った（boot=true・core=true）。
+  - gate-3 の判定（`tools/measure-gates.mjs`）は、build と core command の終了コードを読む。この形の欠陥はない。
+- **扱いは未決。** 判断はユーザーに出す。木か task.json の記録を直せば、tasks@ が変わる。
+
+### 6. 訂正
+
+zone の判断を出したとき、「zone にすると、setInterval を使う task で whenStable が終わらなくなるおそれ」と書いた。数えてみると、setInterval を使う task は参照実装にも最初の木にも一つもない。危険があるのは、モデルが自分で周期 timer を書いた場合である。zoneless のままにする理由は残るが、挙げた例は誤りだった。carry-forward 9 には正しく書いた。§256 の 2 と同じ種類の誤り（数える前に示した）である。
+
+### 7. carry-forward
+
+- **9：** zone に頼る angular component と、t-stamp-page の hydration。
+- **10：** P が 20 本から読まれることと一つの task による感度、v2 の setFilter、cap による `harness_fault`。
+
+### 8. 費用
+
+なし。台帳は $380.03/$380 のまま。
+
+### 次
+
+5 の扱いをユーザーに決めてもらう。そのあと、12-08 のクレジットの後、cap を上げる承認をもらって sonnet の半分を取り直す。見積りは約 $80。§258 の 4 FW は 1 本あたり $0.025 で、直せば angular も同じ程度になる見込みである。
+
+---

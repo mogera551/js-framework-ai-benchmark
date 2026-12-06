@@ -1,6 +1,6 @@
 {
   "framework": "react",
-  "measured_at_utc": "2026-11-30T18:59:27.131Z",
+  "measured_at_utc": "2026-12-06T18:14:22.681Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "react",
@@ -25,14 +25,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/react at 5963e6e37f416951 (react 19.2.8)",
       "status": 0,
-      "ms": 18,
+      "ms": 33,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 4043,
-      "tail": "added 79 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 6117,
+      "tail": "added 79 packages in 6s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -40,14 +40,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1483,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-OUDvoQQ6.js   192.00 kB │ gzip: 60.42 kB\n\n✓ built in 109ms"
+        "ms": 1790,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-OUDvoQQ6.js   192.00 kB │ gzip: 60.42 kB\n\n\u001b[32m✓ built in 105ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 4255,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-VwBuhE/app\n\n ✓ __core__/core.test.ts (5 tests) 2272ms\n   ✓ t-stock-list — the core acceptance set > a name of nothing but spaces adds nothing, and so does a count below zero  325ms\n   ✓ t-stock-list — the core acceptance set > renaming one row changes that row and no other  437ms\n   ✓ t-stock-list — the core acceptance set > a row can be marked out of stock and back, and taking one off leaves the rest  610ms\n   ✓ t-stock-list — the core acceptance set > the filter shows only what it names, and the list is whole again when it is cleared  701ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:59:33\n   Duration  3.02s (transform 41ms, setup 0ms, collect 87ms, tests 2.27s, environment 350ms, prepare 111ms)"
+        "ms": 5142,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-h7c2Vl/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2224\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22ma name of nothing but spaces adds nothing, and so does a count below zero \u001b[33m 312\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22mrenaming one row changes that row and no other \u001b[33m 405\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22ma row can be marked out of stock and back, and taking one off leaves the rest \u001b[33m 594\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22mthe filter shows only what it names, and the list is whole again when it is cleared \u001b[33m 684\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:14:32\n\u001b[2m   Duration \u001b[22m 3.14s\u001b[2m (transform 44ms, setup 0ms, collect 92ms, tests 2.22s, environment 410ms, prepare 130ms)\u001b[22m"
       }
     },
     "joint": {
@@ -56,14 +56,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1298,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-OUDvoQQ6.js   192.00 kB │ gzip: 60.42 kB\n\n✓ built in 90ms"
+        "ms": 1476,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-OUDvoQQ6.js   192.00 kB │ gzip: 60.42 kB\n\n\u001b[32m✓ built in 95ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 4256,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-VwBuhE/app\n\n ✓ __core__/core.test.ts (5 tests) 2262ms\n   ✓ t-stock-list — the core acceptance set > a name of nothing but spaces adds nothing, and so does a count below zero  309ms\n   ✓ t-stock-list — the core acceptance set > renaming one row changes that row and no other  436ms\n   ✓ t-stock-list — the core acceptance set > a row can be marked out of stock and back, and taking one off leaves the rest  621ms\n   ✓ t-stock-list — the core acceptance set > the filter shows only what it names, and the list is whole again when it is cleared  703ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:59:50\n   Duration  3.01s (transform 42ms, setup 0ms, collect 92ms, tests 2.26s, environment 362ms, prepare 114ms)"
+        "ms": 4655,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-h7c2Vl/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2291\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22ma name of nothing but spaces adds nothing, and so does a count below zero \u001b[33m 328\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22mrenaming one row changes that row and no other \u001b[33m 423\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22ma row can be marked out of stock and back, and taking one off leaves the rest \u001b[33m 597\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-stock-list — the core acceptance set\u001b[2m > \u001b[22mthe filter shows only what it names, and the list is whole again when it is cleared \u001b[33m 705\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:14:52\n\u001b[2m   Duration \u001b[22m 3.16s\u001b[2m (transform 46ms, setup 0ms, collect 96ms, tests 2.29s, environment 363ms, prepare 151ms)\u001b[22m"
       }
     }
   },

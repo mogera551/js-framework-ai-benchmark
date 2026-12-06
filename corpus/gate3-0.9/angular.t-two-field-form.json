@@ -1,6 +1,6 @@
 {
   "framework": "angular",
-  "measured_at_utc": "2026-11-30T19:11:22.871Z",
+  "measured_at_utc": "2026-12-06T18:28:23.650Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "angular",
@@ -35,14 +35,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/angular at c6a107d9396a7b3b (angular 20.3.29)",
       "status": 0,
-      "ms": 21,
+      "ms": 47,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 9018,
-      "tail": "added 580 packages in 9s\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 13420,
+      "tail": "added 580 packages in 13s\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -50,14 +50,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 4986,
-        "tail": "> app@0.0.0 build\n> ng build\n\n> Building...\r\n√ Building...\r\nInitial chunk files   | Names         |  Raw size | Estimated transfer size\nmain-4BPEZSPT.js      | main          | 196.20 kB |                53.61 kB\npolyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB\nstyles-5INURTSO.css   | styles        |   0 bytes |                 0 bytes\n\n                      | Initial total | 230.79 kB |                64.94 kB\n\nApplication bundle generation complete. [2.454 seconds] - 2026-11-30T19:11:35.546Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-XE3Rrj\\app\\dist\\app"
+        "ms": 9432,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-4BPEZSPT.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m196.20 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.61 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.79 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.94 kB\u001b[22m\n\nApplication bundle generation complete. [3.651 seconds] - 2026-12-06T18:28:42.466Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-dUGjHZ\\app\\dist\\app"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 2292,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-XE3Rrj/app\n\n ✓ __core__/core.test.ts (5 tests) 51ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:11:38\n   Duration  1.05s (transform 41ms, setup 291ms, collect 32ms, tests 51ms, environment 386ms, prepare 114ms)"
+        "ms": 3132,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-dUGjHZ/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 50\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:28:48\n\u001b[2m   Duration \u001b[22m 1.42s\u001b[2m (transform 59ms, setup 362ms, collect 98ms, tests 50ms, environment 476ms, prepare 176ms)\u001b[22m"
       }
     },
     "joint": {
@@ -66,14 +66,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 2875,
-        "tail": "> app@0.0.0 build\n> ng build\n\n> Building...\r\n√ Building...\r\nInitial chunk files   | Names         |  Raw size | Estimated transfer size\nmain-4BPEZSPT.js      | main          | 196.20 kB |                53.61 kB\npolyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB\nstyles-5INURTSO.css   | styles        |   0 bytes |                 0 bytes\n\n                      | Initial total | 230.79 kB |                64.94 kB\n\nApplication bundle generation complete. [1.663 seconds] - 2026-11-30T19:11:52.701Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-XE3Rrj\\app\\dist\\app"
+        "ms": 3486,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-4BPEZSPT.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m196.20 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.61 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.79 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.94 kB\u001b[22m\n\nApplication bundle generation complete. [1.999 seconds] - 2026-12-06T18:29:07.058Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-dUGjHZ\\app\\dist\\app"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 2253,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-XE3Rrj/app\n\n ✓ __core__/core.test.ts (5 tests) 51ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  04:11:53\n   Duration  1.05s (transform 39ms, setup 286ms, collect 33ms, tests 51ms, environment 372ms, prepare 99ms)"
+        "ms": 2731,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-dUGjHZ/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 46\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:29:08\n\u001b[2m   Duration \u001b[22m 1.38s\u001b[2m (transform 60ms, setup 344ms, collect 97ms, tests 46ms, environment 440ms, prepare 169ms)\u001b[22m"
       }
     }
   },

@@ -35,6 +35,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { digestOfPairs } from './pair-digest.mjs';
+import { PAGE_ROOTS, PAGE_ROOT_EXCLUDED, PAGE_ROOT_MARK, PAGE_SELECTOR } from './lib/page-roots.mjs';
 
 const argv = process.argv.slice(2);
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -1082,6 +1083,74 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
     }
     if (/import \* as subject from ['"]\.\.\/src\//.test(src) && !/\(subject as any\)\.default\b/.test(src)) {
       fail(id, MOUNT_RULE, `${fw}: the namespace read of the subject's module has no fallback to its default export`);
+    }
+    // The loader form of audit §259 reads a module through component(), and the
+    // fallback to the default export has to live there instead.
+    if (src.includes(PAGE_ROOT_MARK) && !/\?\? m\?\.default\b/.test(src)) {
+      fail(id, MOUNT_RULE, `${fw}: the loader's component() has no fallback to the module's default export`);
+    }
+  }
+}
+
+// A CORE MOUNT READS THE PAGE FROM THE LISTED MODULE OR THE SCAFFOLD'S ROOT
+// COMPONENT (audit §259). Where the starting repository does not hold the module a
+// mount imports, the prompt names it only in the tree listing push-bundle appends,
+// and the scaffold's root component is where a page also goes: Stage 5's sonnet
+// half put it there on every first submission of react's and solid's
+// t-saved-notes and on 182 of angular's 498 first submissions, and a core set that
+// read the listed module alone failed every assertion at once. §4.5-c (0.9) asks
+// the core set to accept every reading left open. Such a mount therefore loads
+// both — the listed module and tools/lib/page-roots.mjs's root for its framework —
+// and keeps the one whose mount shows the page's root, which every prompt of
+// those tasks names; the excluded tasks are named with their reason.
+const PAGE_RULE = "§4.5-c a core mount reads the page from the listed module or the scaffold's root component";
+for (const id of [...new Set(found.map((x) => x.id))]) {
+  const coreDir = join(TASKS, id, 'core');
+  if (!existsSync(coreDir)) continue;
+  for (const fw of readdirSync(coreDir).filter((d) => Object.hasOwn(PAGE_ROOTS, d))) {
+    const mount = ['mount.ts', 'mount.tsx'].map((n) => join(coreDir, fw, n)).find((p) => existsSync(p));
+    if (!mount) continue;
+    const src = readFileSync(mount, 'utf8');
+    // The module the mount reads the page from, in either form.
+    const listedGlob = src.match(/^const LISTED = component\(await load\(import\.meta\.glob\('(\.\.\/src\/[^']+)'\)\)/m)?.[1];
+    const listed = listedGlob
+      ?? src.match(/^import \* as subject from '(\.\.\/src\/[^']+)';/m)?.[1]
+      ?? src.match(/^import \w+ from '(\.\.\/src\/[^']+\.(?:vue|svelte))';/m)?.[1];
+    if (!listed) continue;
+    const rel = listed.replace(/^\.\.\//, '').replace(/\.\{[^}]+\}$/, '');
+    const startBase = join(TASKS, id, 'start', fw, 'files');
+    const held = existsSync(startBase) && ['', '.ts', '.tsx', '.js', '.jsx'].some((x) => existsSync(join(startBase, rel + x)));
+    if (held) continue;
+    if (PAGE_ROOT_EXCLUDED.has(id)) {
+      if (src.includes(PAGE_ROOT_MARK)) fail(id, PAGE_RULE, `${fw}: excluded (${PAGE_ROOT_EXCLUDED.get(id)}), and its mount was rewritten anyway`);
+      continue;
+    }
+    const root = PAGE_ROOTS[fw];
+    const missing = [];
+    if (!src.includes(PAGE_ROOT_MARK)) missing.push('the rewrite (its marker line)');
+    if (!src.includes(`const ROOT = component(await load(import.meta.glob('${root.glob}')), ${root.name ? `'${root.name}'` : 'null'})`)) missing.push(`the root component ${root.glob}`);
+    if (!src.includes(`const PAGE = '${PAGE_SELECTOR}'`)) missing.push(`the page's root ${PAGE_SELECTOR}`);
+    if (!/if \(shows\(m\.host\)\) return m;/.test(src)) missing.push('the look for the page before a module is kept');
+    if (!/for \(const Page of \[LISTED, ROOT\]\)/.test(src)) missing.push('the listed module first, then the root');
+    if (missing.length) fail(id, PAGE_RULE, `${fw}: the starting repository does not hold ${rel}, and the mount lacks ${missing.join('; ')}`);
+  }
+  // The page's root is what every prompt of the task names; the rule reads it there.
+  const rewritten = readdirSync(coreDir).some((fw) => ['mount.ts', 'mount.tsx'].some((n) => {
+    const p = join(coreDir, fw, n);
+    return existsSync(p) && readFileSync(p, 'utf8').includes(PAGE_ROOT_MARK);
+  }));
+  if (rewritten) {
+    const prompts = [];
+    const vdir = join(TASKS, id, 'variants');
+    if (existsSync(vdir)) for (const v of readdirSync(vdir).filter((n) => n.endsWith('.md'))) prompts.push([`variants/${v}`, join(vdir, v)]);
+    for (const fw of Object.keys(PAGE_ROOTS)) {
+      for (const where of ['start', 'reference']) {
+        const t = join(TASKS, id, where, fw, 'files', 'TASK.md');
+        if (existsSync(t)) { prompts.push([`${where}/${fw}/files/TASK.md`, t]); break; }
+      }
+    }
+    for (const [name, p] of prompts) {
+      if (!readFileSync(p, 'utf8').includes(PAGE_SELECTOR.slice(1, -1))) fail(id, PAGE_RULE, `${name} does not name the page's root ${PAGE_SELECTOR}, which the mount looks for`);
     }
   }
 }

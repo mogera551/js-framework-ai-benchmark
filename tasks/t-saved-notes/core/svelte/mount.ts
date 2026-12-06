@@ -1,10 +1,27 @@
 // The mounting shim for svelte. It hands the store to the assertions along with
 // the host; this task is about what survives between one page and the next.
 import { mount as mountComponent, unmount, tick } from 'svelte';
-import SavedNotes from '../src/lib/SavedNotes.svelte';
+// THE PAGE IS READ FROM WHICHEVER OF TWO MODULES HOLDS IT (§4.5-c, 0.9; audit §259).
+// The prompt names the listed module only in its tree listing, and the scaffold's
+// root component is where a page also goes; a run took the second reading on every
+// first submission of react's and solid's t-saved-notes at Stage 5. Both are
+// loaded here, a failure to load either caught, and mount() below keeps the one
+// whose mount shows the page's root as the prompt names it.
+const load = async (loaders: Record<string, () => Promise<unknown>>) => {
+  for (const key of Object.keys(loaders)) {
+    try { return (await loaders[key]()) as Record<string, unknown>; } catch { return null; }
+  }
+  return null;
+};
+const component = (m: Record<string, unknown> | null, name: string | null) => {
+  const c = (name ? m?.[name] : undefined) ?? m?.default;
+  return typeof c === 'function' || (typeof c === 'object' && c !== null) ? (c as any) : null;
+};
+const LISTED = component(await load(import.meta.glob('../src/lib/SavedNotes.svelte')), null);
+const ROOT = component(await load(import.meta.glob('../src/routes/+page.svelte')), null);
 import * as store from '../src/lib/store';
 
-export function mount() {
+function mountWith(SavedNotes: any) {
   const host = document.createElement('div');
   document.body.appendChild(host);
   const instance = mountComponent(SavedNotes, { target: host });
@@ -14,4 +31,23 @@ export function mount() {
     settle: async () => { await tick(); await new Promise<void>((r) => setTimeout(r, 0)); },
     unmount: () => { unmount(instance); host.remove(); },
   };
+}
+
+/** The page's root as the prompt names it. */
+const PAGE = '[data-app]';
+const shows = (host: Element) => Boolean(host.matches?.(PAGE) || host.querySelector(PAGE));
+
+export function mount() {
+  let failed: unknown = null;
+  for (const Page of [LISTED, ROOT]) {
+    if (!Page) continue;
+    let m: ReturnType<typeof mountWith>;
+    try { m = mountWith(Page); } catch (e) { failed ??= e; continue; }
+    if (shows(m.host)) return m;
+    m.unmount();
+  }
+  // Neither shows the page: the listed module, as before; its failures are the
+  // assertions' to report.
+  if (LISTED || !failed) return mountWith(LISTED ?? ROOT);
+  throw failed;
 }

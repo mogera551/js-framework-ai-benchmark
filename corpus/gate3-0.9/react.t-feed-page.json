@@ -1,6 +1,6 @@
 {
   "framework": "react",
-  "measured_at_utc": "2026-11-30T18:30:35.576Z",
+  "measured_at_utc": "2026-12-06T17:36:39.351Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "react",
@@ -25,14 +25,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/react at 5963e6e37f416951 (react 19.2.8)",
       "status": 0,
-      "ms": 17,
+      "ms": 22,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 4021,
-      "tail": "added 79 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 7105,
+      "tail": "added 79 packages in 7s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -40,14 +40,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1467,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-3y1Tud-s.js   191.60 kB │ gzip: 60.39 kB\n\n✓ built in 95ms"
+        "ms": 1850,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-3y1Tud-s.js   191.60 kB │ gzip: 60.39 kB\n\n\u001b[32m✓ built in 106ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 4004,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-JUQu8S/app\n\n ✓ __core__/core.test.ts (5 tests) 1951ms\n   ✓ t-feed-page — the core acceptance set > the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives  455ms\n   ✓ t-feed-page — the core acceptance set > a failure is reported, and the page is not left saying it is loading  311ms\n   ✓ t-feed-page — the core acceptance set > asking again after a failure loads, and the failure is no longer reported  437ms\n   ✓ t-feed-page — the core acceptance set > asking again replaces what is shown rather than adding to it  451ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:30:42\n   Duration  2.72s (transform 46ms, setup 0ms, collect 96ms, tests 1.95s, environment 365ms, prepare 117ms)"
+        "ms": 4629,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-5V90Ds/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1899\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22mthe page says it is loading while it is, goes on showing what it had, and stops when the answer arrives \u001b[33m 446\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again after a failure loads, and the failure is no longer reported \u001b[33m 437\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again replaces what is shown rather than adding to it \u001b[33m 421\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:36:49\n\u001b[2m   Duration \u001b[22m 3.10s\u001b[2m (transform 73ms, setup 0ms, collect 119ms, tests 1.90s, environment 547ms, prepare 171ms)\u001b[22m"
       }
     },
     "joint": {
@@ -56,14 +56,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1311,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-3y1Tud-s.js   191.60 kB │ gzip: 60.39 kB\n\n✓ built in 83ms"
+        "ms": 1807,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-3y1Tud-s.js   191.60 kB │ gzip: 60.39 kB\n\n\u001b[32m✓ built in 113ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 3970,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-JUQu8S/app\n\n ✓ __core__/core.test.ts (5 tests) 1948ms\n   ✓ t-feed-page — the core acceptance set > the page says it is loading while it is, goes on showing what it had, and stops when the answer arrives  441ms\n   ✓ t-feed-page — the core acceptance set > what comes back is on the page in the order it came, and the page says it is ready  310ms\n   ✓ t-feed-page — the core acceptance set > asking again after a failure loads, and the failure is no longer reported  450ms\n   ✓ t-feed-page — the core acceptance set > asking again replaces what is shown rather than adding to it  451ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:30:58\n   Duration  2.71s (transform 44ms, setup 0ms, collect 95ms, tests 1.95s, environment 349ms, prepare 100ms)"
+        "ms": 5410,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-5V90Ds/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1946\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22mthe page says it is loading while it is, goes on showing what it had, and stops when the answer arrives \u001b[33m 441\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again after a failure loads, and the failure is no longer reported \u001b[33m 469\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-feed-page — the core acceptance set\u001b[2m > \u001b[22masking again replaces what is shown rather than adding to it \u001b[33m 438\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:37:09\n\u001b[2m   Duration \u001b[22m 3.24s\u001b[2m (transform 68ms, setup 0ms, collect 148ms, tests 1.95s, environment 666ms, prepare 174ms)\u001b[22m"
       }
     }
   },

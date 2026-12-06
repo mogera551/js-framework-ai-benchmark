@@ -31,8 +31,8 @@
   "pairs": 85,
   "measured": 85,
   "window_utc": [
-    "2026-11-30T18:22:15.099Z",
-    "2026-11-30T19:11:22.871Z"
+    "2026-12-06T17:24:11.934Z",
+    "2026-12-06T18:28:23.650Z"
   ],
   "verified": 85,
   "tasks_verified_on_every_framework": [
@@ -71,7 +71,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:22:15.099Z",
+      "measured_at_utc": "2026-12-06T17:24:11.934Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -125,7 +125,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:22:40.997Z",
+      "measured_at_utc": "2026-12-06T17:24:48.024Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -179,7 +179,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:23:09.496Z",
+      "measured_at_utc": "2026-12-06T17:25:26.268Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -240,7 +240,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:23:57.247Z",
+      "measured_at_utc": "2026-12-06T17:26:37.565Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -294,7 +294,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:24:27.158Z",
+      "measured_at_utc": "2026-12-06T17:27:22.980Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -348,7 +348,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:25:10.024Z",
+      "measured_at_utc": "2026-12-06T17:28:33.000Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -402,7 +402,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:25:27.827Z",
+      "measured_at_utc": "2026-12-06T17:29:02.650Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -456,7 +456,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:25:51.861Z",
+      "measured_at_utc": "2026-12-06T17:29:39.265Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -517,7 +517,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:26:26.655Z",
+      "measured_at_utc": "2026-12-06T17:30:38.959Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -571,7 +571,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:26:47.439Z",
+      "measured_at_utc": "2026-12-06T17:31:12.117Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -625,7 +625,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:27:24.694Z",
+      "measured_at_utc": "2026-12-06T17:32:15.496Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -679,7 +679,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:27:52.310Z",
+      "measured_at_utc": "2026-12-06T17:32:53.775Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -733,7 +733,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:28:19.264Z",
+      "measured_at_utc": "2026-12-06T17:33:36.168Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -794,7 +794,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:29:28.759Z",
+      "measured_at_utc": "2026-12-06T17:34:51.219Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -848,7 +848,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:29:58.145Z",
+      "measured_at_utc": "2026-12-06T17:35:36.710Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -902,7 +902,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:30:35.576Z",
+      "measured_at_utc": "2026-12-06T17:36:39.351Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -956,7 +956,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:31:01.524Z",
+      "measured_at_utc": "2026-12-06T17:37:15.354Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -1010,7 +1010,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:31:31.902Z",
+      "measured_at_utc": "2026-12-06T17:38:01.423Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -1071,7 +1071,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:32:20.200Z",
+      "measured_at_utc": "2026-12-06T17:39:12.067Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -1125,7 +1125,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:32:50.893Z",
+      "measured_at_utc": "2026-12-06T17:39:56.772Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -1179,7 +1179,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:33:32.424Z",
+      "measured_at_utc": "2026-12-06T17:41:04.485Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -1233,7 +1233,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:34:20.171Z",
+      "measured_at_utc": "2026-12-06T17:41:51.907Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -1287,7 +1287,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:35:24.992Z",
+      "measured_at_utc": "2026-12-06T17:42:47.328Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -1348,7 +1348,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:36:39.734Z",
+      "measured_at_utc": "2026-12-06T17:43:55.969Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -1402,7 +1402,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:37:18.257Z",
+      "measured_at_utc": "2026-12-06T17:44:43.340Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -1456,7 +1456,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:38:05.772Z",
+      "measured_at_utc": "2026-12-06T17:45:47.392Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -1510,7 +1510,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:38:25.703Z",
+      "measured_at_utc": "2026-12-06T17:46:17.083Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -1564,7 +1564,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:38:51.074Z",
+      "measured_at_utc": "2026-12-06T17:46:52.733Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -1625,7 +1625,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:39:30.932Z",
+      "measured_at_utc": "2026-12-06T17:47:46.534Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -1679,7 +1679,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:39:55.348Z",
+      "measured_at_utc": "2026-12-06T17:48:20.354Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -1733,7 +1733,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:40:36.437Z",
+      "measured_at_utc": "2026-12-06T17:49:14.514Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -1787,7 +1787,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:41:12.241Z",
+      "measured_at_utc": "2026-12-06T17:49:46.325Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -1841,7 +1841,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:41:44.332Z",
+      "measured_at_utc": "2026-12-06T17:50:23.211Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -1902,7 +1902,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:42:33.811Z",
+      "measured_at_utc": "2026-12-06T17:51:25.234Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -1956,7 +1956,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:43:01.202Z",
+      "measured_at_utc": "2026-12-06T17:52:02.515Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -2010,7 +2010,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:43:38.259Z",
+      "measured_at_utc": "2026-12-06T17:52:59.681Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -2064,7 +2064,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:44:09.411Z",
+      "measured_at_utc": "2026-12-06T17:53:38.994Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -2118,7 +2118,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:44:43.467Z",
+      "measured_at_utc": "2026-12-06T17:54:18.960Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -2179,7 +2179,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:45:46.793Z",
+      "measured_at_utc": "2026-12-06T17:55:31.130Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -2233,7 +2233,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:46:37.212Z",
+      "measured_at_utc": "2026-12-06T17:56:16.305Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -2287,7 +2287,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:47:28.828Z",
+      "measured_at_utc": "2026-12-06T17:57:17.215Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -2341,7 +2341,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:47:57.565Z",
+      "measured_at_utc": "2026-12-06T17:57:47.233Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -2395,7 +2395,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:48:22.007Z",
+      "measured_at_utc": "2026-12-06T17:58:22.098Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -2456,7 +2456,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:48:59.840Z",
+      "measured_at_utc": "2026-12-06T17:59:14.918Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -2510,7 +2510,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:49:25.007Z",
+      "measured_at_utc": "2026-12-06T17:59:49.829Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -2564,7 +2564,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:50:03.077Z",
+      "measured_at_utc": "2026-12-06T18:00:55.059Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -2618,7 +2618,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:50:19.216Z",
+      "measured_at_utc": "2026-12-06T18:01:19.813Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -2672,7 +2672,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:50:39.245Z",
+      "measured_at_utc": "2026-12-06T18:01:49.307Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -2733,7 +2733,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:51:11.189Z",
+      "measured_at_utc": "2026-12-06T18:02:38.086Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -2787,7 +2787,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:51:29.252Z",
+      "measured_at_utc": "2026-12-06T18:03:04.851Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -2841,7 +2841,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:52:01.513Z",
+      "measured_at_utc": "2026-12-06T18:03:57.520Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -2895,7 +2895,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:52:25.346Z",
+      "measured_at_utc": "2026-12-06T18:04:31.327Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -2949,7 +2949,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:52:51.257Z",
+      "measured_at_utc": "2026-12-06T18:05:07.702Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -3010,7 +3010,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:53:35.322Z",
+      "measured_at_utc": "2026-12-06T18:06:06.510Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -3064,7 +3064,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:54:04.046Z",
+      "measured_at_utc": "2026-12-06T18:06:45.113Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -3118,7 +3118,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:54:40.714Z",
+      "measured_at_utc": "2026-12-06T18:07:45.754Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -3172,7 +3172,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:54:59.162Z",
+      "measured_at_utc": "2026-12-06T18:08:13.255Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -3226,7 +3226,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:55:22.462Z",
+      "measured_at_utc": "2026-12-06T18:08:48.195Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -3287,7 +3287,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:56:06.411Z",
+      "measured_at_utc": "2026-12-06T18:09:45.903Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -3341,7 +3341,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:56:28.732Z",
+      "measured_at_utc": "2026-12-06T18:10:19.464Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -3395,7 +3395,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:57:10.128Z",
+      "measured_at_utc": "2026-12-06T18:11:11.183Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -3449,7 +3449,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:57:28.125Z",
+      "measured_at_utc": "2026-12-06T18:11:37.521Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -3503,7 +3503,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:57:49.988Z",
+      "measured_at_utc": "2026-12-06T18:12:09.935Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -3564,7 +3564,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:58:26.959Z",
+      "measured_at_utc": "2026-12-06T18:13:02.427Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -3618,7 +3618,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:58:51.749Z",
+      "measured_at_utc": "2026-12-06T18:13:32.119Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -3672,7 +3672,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:59:27.131Z",
+      "measured_at_utc": "2026-12-06T18:14:22.681Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -3726,7 +3726,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T18:59:54.187Z",
+      "measured_at_utc": "2026-12-06T18:14:57.431Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -3780,7 +3780,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:00:20.554Z",
+      "measured_at_utc": "2026-12-06T18:15:33.508Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -3841,7 +3841,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:01:11.631Z",
+      "measured_at_utc": "2026-12-06T18:16:35.321Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -3895,7 +3895,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:01:45.776Z",
+      "measured_at_utc": "2026-12-06T18:17:15.861Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -3949,7 +3949,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:02:35.505Z",
+      "measured_at_utc": "2026-12-06T18:18:13.426Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -4003,7 +4003,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:03:11.052Z",
+      "measured_at_utc": "2026-12-06T18:18:54.637Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -4057,7 +4057,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:03:51.609Z",
+      "measured_at_utc": "2026-12-06T18:19:33.017Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -4118,7 +4118,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:05:11.850Z",
+      "measured_at_utc": "2026-12-06T18:20:44.016Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -4172,7 +4172,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:06:13.055Z",
+      "measured_at_utc": "2026-12-06T18:21:32.188Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -4226,7 +4226,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:07:06.140Z",
+      "measured_at_utc": "2026-12-06T18:22:32.086Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -4280,7 +4280,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:07:38.419Z",
+      "measured_at_utc": "2026-12-06T18:22:59.322Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -4334,7 +4334,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:08:02.856Z",
+      "measured_at_utc": "2026-12-06T18:23:31.860Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -4395,7 +4395,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:08:40.757Z",
+      "measured_at_utc": "2026-12-06T18:24:26.506Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -4449,7 +4449,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:09:04.176Z",
+      "measured_at_utc": "2026-12-06T18:24:58.948Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",
@@ -4503,7 +4503,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:09:40.916Z",
+      "measured_at_utc": "2026-12-06T18:25:54.093Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/react",
@@ -4557,7 +4557,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:09:59.988Z",
+      "measured_at_utc": "2026-12-06T18:26:21.811Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/vue",
@@ -4611,7 +4611,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:10:22.456Z",
+      "measured_at_utc": "2026-12-06T18:26:54.196Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/svelte",
@@ -4672,7 +4672,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:11:00.211Z",
+      "measured_at_utc": "2026-12-06T18:27:48.782Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/solid",
@@ -4726,7 +4726,7 @@
         "g3": "verified",
         "g4": "verified"
       },
-      "measured_at_utc": "2026-11-30T19:11:22.871Z",
+      "measured_at_utc": "2026-12-06T18:28:23.650Z",
       "scaffold": {
         "frozen": true,
         "dir": "tools/scaffolds/angular",

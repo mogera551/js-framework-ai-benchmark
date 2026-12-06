@@ -3,6 +3,7 @@
 // version: components §2.1 stamps per run and nothing here held as an object.
 //
 //   node tools/freeze-components.mjs [--version 0.9] [--supersede <stem>@<digest>]
+//                                    [--supersede-stamped <stem>@<digest>]
 //
 // WHY (audit §252). §7.2's version stamp is read out of each run's `components`
 // fields (§2.1), and the harness wrote three of them as literals — `tasks` as
@@ -50,6 +51,17 @@
 // it holds AND no paid run on the ledger since its freeze stamped it, the one
 // case where replacing it splits nothing. The new object records what it
 // supersedes and why.
+//
+// AN OBJECT PAID RUNS STAMPED IS REPLACED ONLY WHERE THOSE RUNS ARE OUT OF EVERY
+// RELEASE (audit §259). The guard above exists so that no measurement is split
+// across two objects. Stage 5's sonnet half stamped tasks@0c78198734bbe449 and
+// was then withdrawn whole — the user decided at audit §258 not to publish it and
+// to re-run under fixed tasks — so replacing the object splits nothing that is
+// published. --supersede-stamped <stem>@<digest> names such an object, and is
+// refused unless STAMPED_DISPOSITION below records, for that object, which runs
+// stamped it and the decision that keeps them out; the new object carries the
+// count and the disposition, and scoring's admission refuses a run whose stamp
+// names an object the catalogue no longer holds, so the two sets cannot meet.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, isAbsolute } from 'node:path';
@@ -71,6 +83,14 @@ const flag = (name, fallback) => {
 const refuse = (why) => { console.error(`NOT FROZEN: ${why}`); process.exit(2); };
 const VERSION = flag('--version', '0.9');
 const SUPERSEDE = args.filter((a, i) => i > 0 && args[i - 1] === '--supersede');
+const SUPERSEDE_STAMPED = args.filter((a, i) => i > 0 && args[i - 1] === '--supersede-stamped');
+/** Per object: the paid runs that stamped it and the decision that keeps them out of every release. */
+const STAMPED_DISPOSITION = {
+  'tasks@0c78198734bbe449': {
+    runs: "Stage 5's sonnet-5-5 half, pilot s5, 2026-12-04 to 2026-12-06: 2,758 runs, moved at audit §259 from traces/runs/stage5-0.9-claude-sonnet-5-5/ to traces/runs/stage5-0.9-claude-sonnet-5-5-withdrawn-258/ (their kept submissions to traces/runs/stage5-0.9-artifacts/claude-sonnet-5-5-withdrawn-258/) so that the re-run writes its own; the ledger's entries name the old paths",
+    decision: 'not published: the core sets read the page from a module the prompt names only in its tree listing, which failed every first submission of react\'s and solid\'s t-saved-notes and 182 of angular\'s 498, and the user chose to fix the tasks and re-run the half whole (audit §258)',
+  },
+};
 const readJson = (rel) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8'));
 const need = (rel) => { if (!existsSync(join(ROOT, rel))) refuse(`${rel} does not exist`); return rel; };
 
@@ -204,6 +224,7 @@ const stampedBy = (stem, digest, since) => {
   return out;
 };
 const SUPERSEDE_WHY = {
+  tasks: "the core sets of the thirty tasks whose starting repository does not hold the page's module read the page from that module alone, which the prompt names only in its tree listing, while the scaffold's root component is a second reading §4.5-c (0.9) requires them to accept; they now read either and keep the one whose mount shows the page's root ([data-app]), t-stamp-page excepted (it hydrates server output rendered from the listed module). Angular's core config reads templateUrl / styleUrl / styleUrls at load, Angular's own default form, which failed every assertion before; and solid's t-show-detail reference, unselected, imported For twice and did not compile (audit §259)",
   registry: "the registry object did not carry the scoring readings the user decided before any Stage 5 result, nor the identities of the formatting-only scanner and of the static resolver, which §6.4's diff_id and resolver_id rows put on registry@v (audit §256)",
   harness: "the harness emitted no inject.seed and no inject.localized, so V's error observation rate — a scored view — had no input in any trace; it now emits both, deciding §4.4's localization predicate with tools/lib/localize.mjs. It graded a tree that does not build by running vitest on it, where §2.2 (0.8) has such a tree carry every registered assertion failed; and it wrote index_version '0.7', the trace schema's version, where §2.1's form is AOI@YYYY-MM (audit §255)",
 };
@@ -222,20 +243,30 @@ for (const [stem, file, identity] of [
     const held = JSON.parse(readFileSync(abs, 'utf8'));
     const heldDigest = frozenDigest(identity(held));
     if (heldDigest === file.digest) { outcomes.push(`${rel} already frozen at ${heldDigest}; left as it is`); continue; }
-    if (!SUPERSEDE.includes(`${stem}@${heldDigest}`)) refuse(`${rel} is frozen at ${heldDigest} and the tree now gives ${file.digest} — a frozen object is not rewritten (--supersede ${stem}@${heldDigest} replaces it where no paid run stamped it)`);
+    const named = `${stem}@${heldDigest}`;
+    const viaStamped = SUPERSEDE_STAMPED.includes(named);
+    if (!SUPERSEDE.includes(named) && !viaStamped) refuse(`${rel} is frozen at ${heldDigest} and the tree now gives ${file.digest} — a frozen object is not rewritten (--supersede ${named} replaces it where no paid run stamped it)`);
     if (heldDigest !== held.digest) refuse(`${rel} does not hash to the digest it records, and an edited object is not superseded — restore it first`);
     const stamped = stampedBy(stem, heldDigest, held.frozen_at_utc);
-    if (stamped.length) refuse(`${stem}@${heldDigest} is named by ${stamped.length} paid run(s) since its freeze (${stamped.slice(0, 3).join(', ')}) — an object a paid run stamped is not replaced`);
-    file.supersedes = { digest: heldDigest, frozen_at_utc: held.frozen_at_utc ?? null, why: SUPERSEDE_WHY[stem] ?? 'named by --supersede', paid_runs_since: 0 };
+    if (stamped.length && !viaStamped) refuse(`${named} is named by ${stamped.length} paid run(s) since its freeze (${stamped.slice(0, 3).join(', ')}) — an object a paid run stamped is not replaced (--supersede-stamped ${named} does, where STAMPED_DISPOSITION records why those runs are out of every release)`);
+    if (viaStamped && !stamped.length) refuse(`--supersede-stamped ${named}: no paid run stamped it — --supersede is the flag for that case`);
+    if (viaStamped && !STAMPED_DISPOSITION[named]) refuse(`--supersede-stamped ${named}: STAMPED_DISPOSITION records no decision keeping its ${stamped.length} paid run(s) out of every release`);
+    file.supersedes = {
+      digest: heldDigest, frozen_at_utc: held.frozen_at_utc ?? null, why: SUPERSEDE_WHY[stem] ?? 'named by --supersede',
+      paid_runs_since: stamped.length,
+      ...(viaStamped ? { paid_runs: STAMPED_DISPOSITION[named].runs, paid_runs_disposition: STAMPED_DISPOSITION[named].decision } : {}),
+    };
   }
   writes.push([rel, abs, stem, file]);
 }
-const unused = SUPERSEDE.filter((s) => !writes.some(([, , stem, file]) => file.supersedes && `${stem}@${file.supersedes.digest}` === s));
-if (unused.length) refuse(`--supersede ${unused.join(', ')} names no object this run replaces`);
+const unused = [...SUPERSEDE, ...SUPERSEDE_STAMPED].filter((s) => !writes.some(([, , stem, file]) => file.supersedes && `${stem}@${file.supersedes.digest}` === s));
+if (unused.length) refuse(`--supersede / --supersede-stamped ${unused.join(', ')} names no object this run replaces`);
 for (const [rel, abs, stem, file] of writes) {
   file.frozen_at_utc = new Date().toISOString();
   writeFileSync(abs, JSON.stringify(file, null, 2) + LF);
-  outcomes.push(file.supersedes ? `${rel} frozen at ${file.digest}, superseding ${stem}@${file.supersedes.digest} (no paid run stamped it)` : `${rel} frozen at ${file.digest}`);
+  outcomes.push(file.supersedes
+    ? `${rel} frozen at ${file.digest}, superseding ${stem}@${file.supersedes.digest} (${file.supersedes.paid_runs_since ? `${file.supersedes.paid_runs_since} paid run(s) stamped it, out of every release: ${file.supersedes.paid_runs_disposition}` : 'no paid run stamped it'})`
+    : `${rel} frozen at ${file.digest}`);
 }
 console.log(`components of ${VERSION}`);
 console.log(`  tasks@${tasksFile.digest}: ${ids.length} task(s), ${tasksFile.counts.files} file(s), ${matrix.length} in the matrix; ${GROUP_FILES.join(', ')}`);

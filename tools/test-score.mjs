@@ -360,6 +360,27 @@ const runWith = (subs, o = {}) => mk({ submissions: subs, first: subs[0] ?? null
   check(complete && file.harness === `harness@${harness.digest}`, 'the starting tree was measured once per code task and framework, under the frozen harness', `${tasks.filter((id) => !FW.every((fw) => file.values[id]?.[fw])).join()} ${file.harness}`);
   check(startCore({ task: 't-repair-todo', framework: 'react' }) === true && startCore({ task: 't-tally-board', framework: 'react' }) === false && startCore({ task: 'nope', framework: 'react' }) === null,
     'the verdict is read per task and framework, and a pair that was not measured is null');
+  // Measured over the tasks object the catalogue holds, and refused otherwise (audit §259).
+  const tasksDigest = JSON.parse(readFileSync(join(ROOT, 'catalog', 'tasks-0.9.json'), 'utf8')).digest;
+  check(file.tasks === `tasks@${tasksDigest}`, 'the starting tree was measured over the tasks object the catalogue holds', `${file.tasks} vs tasks@${tasksDigest}`);
+  const fake = mkdtempSync(join(tmpdir(), 'aoi-start-core-'));
+  mkdirSync(join(fake, 'catalog'));
+  mkdirSync(join(fake, 'corpus'));
+  writeFileSync(join(fake, 'catalog', 'tasks-0.9.json'), JSON.stringify({ digest: 'aaaaaaaaaaaaaaaa' }));
+  const refusedFor = (doc) => {
+    writeFileSync(join(fake, 'corpus', 'start-core-0.9.json'), JSON.stringify(doc));
+    try { loadStartCore(fake); return null; } catch (e) { return e.message; }
+  };
+  const vals = { values: { t: { react: { core_passed_any: true } } } };
+  const stale = refusedFor({ ...vals, tasks: 'tasks@bbbbbbbbbbbbbbbb' });
+  const unrecorded = refusedFor(vals);
+  const current = refusedFor({ ...vals, tasks: 'tasks@aaaaaaaaaaaaaaaa' });
+  writeFileSync(join(fake, 'corpus', 'start-core-0.9.json'), JSON.stringify({ ...vals, tasks: 'tasks@bbbbbbbbbbbbbbbb' }));
+  const devPass = loadStartCore(fake, '0.9', { allowStale: true });
+  check(/measured over tasks@bbbbbbbbbbbbbbbb/.test(stale ?? '') && /an unrecorded tasks object/.test(unrecorded ?? '') && current === null && devPass({ task: 't', framework: 'react' }) === true,
+    'a starting-tree file measured over another tasks object, or over none recorded, is refused; the held one reads; a development pass may read a stale one',
+    `${stale} | ${unrecorded} | ${current}`);
+  rmSync(fake, { recursive: true, force: true });
 }
 // ---- §2.2's reinstatement and its static resolver ------------------------------------------
 {

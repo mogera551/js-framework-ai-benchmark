@@ -25,10 +25,19 @@ const VERSION = '0.9';
 const out = resolve(ROOT, flag('--out', join('corpus', `start-core-${VERSION}.json`)));
 const only = flag('--only', null);
 const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular'];
-const tasks = JSON.parse(readFileSync(join(ROOT, 'catalog', `tasks-${VERSION}.json`), 'utf8')).matrix_tasks;
+const tasksObj = JSON.parse(readFileSync(join(ROOT, 'catalog', `tasks-${VERSION}.json`), 'utf8'));
+const tasks = tasksObj.matrix_tasks;
 const harnessObj = JSON.parse(readFileSync(join(ROOT, 'catalog', `harness-${VERSION}.json`), 'utf8'));
+const TASKS_STAMP = `tasks@${tasksObj.digest}`;
+const HARNESS_STAMP = `harness@${harnessObj.digest}`;
+// THE VALUES ARE THE CORE SETS' AS MUCH AS THE HARNESS'S (audit §259). A file
+// measured over another tasks object is not resumed from: until §259 it recorded
+// the harness alone and was resumed whatever the tasks were, so a re-measure after
+// the core mounts changed skipped every pair and reported nothing run.
 const before = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
-const values = before?.values ?? {};
+const resumable = before?.tasks === TASKS_STAMP && before?.harness === HARNESS_STAMP;
+if (before && !resumable) console.log(`not resuming ${out}: it was measured over ${before.tasks ?? 'an unrecorded tasks object'} and ${before.harness ?? '?'}, and the catalogue holds ${TASKS_STAMP} and ${HARNESS_STAMP}`);
+const values = resumable ? before.values ?? {} : {};
 const work = mkdtempSync(join(tmpdir(), 'aoi-start-core-'));
 let ran = 0;
 let failed = 0;
@@ -47,13 +56,19 @@ for (const id of tasks) {
       continue;
     }
     const t = JSON.parse(readFileSync(trace, 'utf8'));
+    const stamped = [t.run?.components?.tasks, t.run?.components?.harness];
+    if (stamped[0] !== TASKS_STAMP || stamped[1] !== HARNESS_STAMP) {
+      failed += 1;
+      console.error(`FAIL ${id} ${fw}: the run stamped ${stamped.join(' ')}, and the catalogue holds ${TASKS_STAMP} ${HARNESS_STAMP}`);
+      continue;
+    }
     const last = t.events.at(-1);
     const cp = last.checkpoints?.at(-1);
     if (cp?.kind !== 'run_end') { failed += 1; console.error(`FAIL ${id} ${fw}: no run-end checkpoint`); continue; }
     values[id] = values[id] ?? {};
     values[id][fw] = { core_passed_any: cp.core_passed_any === true, build_ok: cp.build_ok === true };
     console.log(`${id.padEnd(26)} ${fw.padEnd(8)} build ${cp.build_ok} core_passed_any ${cp.core_passed_any}`);
-    writeFileSync(out, JSON.stringify({ schema: 'aoi-start-core/0.1', what: 'the starting tree\'s core verdict per task and framework, from a stub-idle run (no edit, no submission) of the frozen harness', harness: `harness@${harnessObj.digest}`, version: VERSION, values }, null, 2) + '\n');
+    writeFileSync(out, JSON.stringify({ schema: 'aoi-start-core/0.1', what: 'the starting tree\'s core verdict per task and framework, from a stub-idle run (no edit, no submission) of the frozen harness', harness: HARNESS_STAMP, tasks: TASKS_STAMP, version: VERSION, values }, null, 2) + '\n');
   }
 }
 rmSync(work, { recursive: true, force: true });

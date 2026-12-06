@@ -730,7 +730,12 @@ async function stage5Plan() {
   if (!harnessName) refuse('no catalog/harness-<v>.json — Stage 5 runs the allocation frozen with the harness (tools/freeze-components.mjs)');
   const h = JSON.parse(readFileSync(join(CATALOG, harnessName), 'utf8'));
   if (frozenDigest(harnessIdentity(h)) !== h.digest) refuse(`catalog/${harnessName} does not hash to its digest`);
-  if (h.allocation?.matrix_from !== `tasks@${tasksObj.digest}`) refuse(`catalog/${harnessName}'s allocation was taken over ${h.allocation?.matrix_from}, and the frozen tasks object is tasks@${tasksObj.digest}`);
+  // Taken over the tasks object the frozen one supersedes is accepted (audit §259:
+  // the tasks were re-frozen and the harness, whose identity holds the cells and
+  // not the digest they were taken over, was not); the rule's reproduction of the
+  // cells over the frozen tasks object's matrix, checked next, is what holds it.
+  const fromSuperseded = Boolean(tasksObj.supersedes && h.allocation?.matrix_from === `tasks@${tasksObj.supersedes.digest}`);
+  if (h.allocation?.matrix_from !== `tasks@${tasksObj.digest}` && !fromSuperseded) refuse(`catalog/${harnessName}'s allocation was taken over ${h.allocation?.matrix_from}, and the frozen tasks object is tasks@${tasksObj.digest}`);
   const manifestOf = (id) => JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8'));
   const cells = h.allocation.cells;
   if (canonical(allocationCells(matrix, manifestOf)) !== canonical(cells)) refuse(`§10-1's rule (tools/lib/allocation.mjs) applied to tasks@${tasksObj.digest}'s matrix no longer yields the cells harness@${h.digest} froze`);
@@ -1095,7 +1100,17 @@ for (const [i, r] of runs.entries()) {
   // ledger; a signal catches nothing. p4 hit it twice, at 143.2 and 82.2
   // minutes against the 30-minute timeout below, and the summary still
   // reported both as executed. They are named as killed now, and counted apart.
-  const killed = p.status === null;
+  //
+  // A NULL STATUS WITH A TRACE WRITTEN IS NOT A KILL (audit §259). The timeout
+  // is wall clock, and a PC that sleeps or hibernates mid-run stops the child but
+  // not the clock: s5's t-note-list.solid.c1-8000.v1.s4 finished at 18:19:23 on
+  // 2026-12-05, trace, checkpoint trees and ledger entry all written, the PC
+  // hibernated as it ended, and on resume the 120-minute timeout fired on a run
+  // already over — reported here as "KILLED … no trace, no ledger entry", both
+  // false. The trace is the test, as it is for a refusal below: a run that wrote
+  // its trace executed, and the timeout is reported beside it.
+  const timedOutAfterTrace = p.status === null && existsSync(r.out);
+  const killed = p.status === null && !timedOutAfterTrace;
   // A RUN THE HARNESS REFUSED IS NOT A RUN THAT EXECUTED, AND THE REASON IS
   // NOT THIS FILE'S TO SWALLOW. The harness fails closed on anything it
   // cannot run — a missing task spec, an unreadable catalogue — and exits
@@ -1108,12 +1123,14 @@ for (const [i, r] of runs.entries()) {
   const wroteTrace = existsSync(r.out);
   const refused = !killed && p.status !== 0 && !wroteTrace;
   const why = (p.stderr ?? '').trim().split(LF).filter(Boolean)[0] ?? 'no reason on stderr';
-  results.push({ ...r, status: p.status, minutes: Number(mins), killed, refused, why: refused ? why : null, error: p.error?.message ?? null });
+  results.push({ ...r, status: p.status, minutes: Number(mins), killed, timedOutAfterTrace, refused, why: refused ? why : null, error: p.error?.message ?? null });
   console.log(`[${i + 1}/${runs.length}] ${label} — ${killed
     ? `KILLED after ${mins}m — no trace, no ledger entry; any spend before the kill is unrecorded${p.error ? ` (${p.error.message})` : ''}`
-    : refused
-      ? `REFUSED (exit ${p.status}, nothing written): ${why}`
-      : `exit ${p.status} in ${mins}m`}  ${summary}`);
+    : timedOutAfterTrace
+      ? `TIMED OUT after ${mins}m of wall clock with its trace already written (a sleep or hibernation stops the run, not the clock) — the run executed; its trace and ledger entry are the record`
+      : refused
+        ? `REFUSED (exit ${p.status}, nothing written): ${why}`
+        : `exit ${p.status} in ${mins}m`}  ${summary}`);
 }
 
 // ---- what the plan measured -------------------------------------------------------
@@ -1136,6 +1153,10 @@ for (const w of [...new Set(refusedRuns.map((r) => r.why))]) {
 for (const k of killedRuns) {
   console.log(`  KILLED — ${k.task} ${k.framework} ${k.condition} t${k.trial} after ${k.minutes}m: `
     + 'no trace was written and no ledger entry exists, so re-running retries it and any spend before the kill is unrecorded');
+}
+for (const k of results.filter((r) => r.timedOutAfterTrace)) {
+  console.log(`  TIMED OUT AFTER ITS TRACE — ${k.task} ${k.framework} ${k.condition} t${k.trial} after ${k.minutes}m of wall clock: `
+    + 'the run executed and is counted as executed; its trace and ledger entry are the record');
 }
 if (mine.length) {
   const cost = mine.reduce((n, e) => n + (e.cost_usd ?? 0), 0);

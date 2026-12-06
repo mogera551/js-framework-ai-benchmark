@@ -1,6 +1,6 @@
 {
   "framework": "angular",
-  "measured_at_utc": "2026-11-30T18:46:37.212Z",
+  "measured_at_utc": "2026-12-06T17:56:16.305Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "angular",
@@ -36,14 +36,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/angular at c6a107d9396a7b3b (angular 20.3.29)",
       "status": 0,
-      "ms": 64,
+      "ms": 59,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 11169,
-      "tail": "added 580 packages in 11s\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 13915,
+      "tail": "added 580 packages in 14s\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -51,14 +51,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 5684,
-        "tail": "> app@0.0.0 build\n> ng build\n\n> Building...\r\n√ Building...\r\nInitial chunk files   | Names         |  Raw size | Estimated transfer size\nmain-XVXEANG4.js      | main          | 198.12 kB |                54.15 kB\npolyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB\nstyles-5INURTSO.css   | styles        |   0 bytes |                 0 bytes\n\n                      | Initial total | 232.71 kB |                65.49 kB\n\nApplication bundle generation complete. [3.091 seconds] - 2026-11-30T18:46:52.755Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-9xtKXa\\app\\dist\\app"
+        "ms": 8517,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-XVXEANG4.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m198.12 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.15 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m232.71 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.49 kB\u001b[22m\n\nApplication bundle generation complete. [3.718 seconds] - 2026-12-06T17:56:35.568Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-0OE81v\\app\\dist\\app"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 4255,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-9xtKXa/app\n\n ✓ __core__/core.test.ts (5 tests) 1586ms\n   ✓ t-row-detail — the core acceptance set > the rows are shown, and selecting one shows its detail  324ms\n   ✓ t-row-detail — the core acceptance set > removing a row that is not the selected one leaves the panel alone  421ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:46:55\n   Duration  2.91s (transform 52ms, setup 357ms, collect 44ms, tests 1.59s, environment 545ms, prepare 167ms)"
+        "ms": 4346,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-0OE81v/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1552\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mthe rows are shown, and selecting one shows its detail \u001b[33m 363\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving a row that is not the selected one leaves the panel alone \u001b[33m 392\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:56:40\n\u001b[2m   Duration \u001b[22m 2.80s\u001b[2m (transform 50ms, setup 332ms, collect 46ms, tests 1.55s, environment 434ms, prepare 127ms)\u001b[22m"
       }
     },
     "joint": {
@@ -67,14 +67,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 3486,
-        "tail": "> app@0.0.0 build\n> ng build\n\n> Building...\r\n√ Building...\r\nInitial chunk files   | Names         |  Raw size | Estimated transfer size\nmain-XVXEANG4.js      | main          | 198.12 kB |                54.15 kB\npolyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB\nstyles-5INURTSO.css   | styles        |   0 bytes |                 0 bytes\n\n                      | Initial total | 232.71 kB |                65.49 kB\n\nApplication bundle generation complete. [1.963 seconds] - 2026-11-30T18:47:18.794Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-9xtKXa\\app\\dist\\app"
+        "ms": 3773,
+        "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-XVXEANG4.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m198.12 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.15 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m232.71 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.49 kB\u001b[22m\n\nApplication bundle generation complete. [2.195 seconds] - 2026-12-06T17:57:04.870Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-gate-angular-0OE81v\\app\\dist\\app"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 4834,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-9xtKXa/app\n\n ✓ __core__/core.test.ts (5 tests) 1608ms\n   ✓ t-row-detail — the core acceptance set > the rows are shown, and selecting one shows its detail  314ms\n   ✓ t-row-detail — the core acceptance set > removing a row that is not the selected one leaves the panel alone  463ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:47:20\n   Duration  3.09s (transform 54ms, setup 383ms, collect 48ms, tests 1.61s, environment 557ms, prepare 239ms)"
+        "ms": 4759,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-angular-0OE81v/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1636\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mthe rows are shown, and selecting one shows its detail \u001b[33m 336\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving a row that is not the selected one leaves the panel alone \u001b[33m 452\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:57:06\n\u001b[2m   Duration \u001b[22m 3.12s\u001b[2m (transform 51ms, setup 330ms, collect 46ms, tests 1.64s, environment 453ms, prepare 343ms)\u001b[22m"
       }
     }
   },

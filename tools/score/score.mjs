@@ -149,15 +149,23 @@ function scalarsOf(point, knots, weights) {
 /** Everything the Stage 5 scorer publishes, from the runs of the given directories. */
 /** The starting tree's core verdict per (task, framework), measured once on the
  *  frozen harness (tools/score/measure-start-core.mjs); null where it was not. */
-export function loadStartCore(root, version = '0.9') {
+export function loadStartCore(root, version = '0.9', { allowStale = false } = {}) {
   const p = join(root, 'corpus', `start-core-${version}.json`);
   if (!existsSync(p)) return () => null;
   const f = JSON.parse(readFileSync(p, 'utf8'));
+  // The values are the core sets' verdicts on the starting trees, so they hold
+  // for the tasks object they were measured over and no other (audit §259). A
+  // development pass may score against a stale file; a scoring pass may not.
+  const catalog = join(root, 'catalog', `tasks-${version}.json`);
+  const held = existsSync(catalog) ? `tasks@${JSON.parse(readFileSync(catalog, 'utf8')).digest}` : null;
+  if (!allowStale && f.tasks !== held) {
+    throw new Error(`scoring refused: corpus/start-core-${version}.json was measured over ${f.tasks ?? 'an unrecorded tasks object'}, and the catalogue holds ${held ?? 'no tasks object'} — re-measure with tools/score/measure-start-core.mjs`);
+  }
   return (run) => f.values?.[run.task]?.[run.framework]?.core_passed_any ?? null;
 }
 
 export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203, allowUnadmitted = false }) {
-  startCore ??= loadStartCore(root, version);
+  startCore ??= loadStartCore(root, version, { allowStale: allowUnadmitted });
   const ctx = loadContext({ root, version });
   const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${version}.json`), 'utf8'));
   const trap = loadTrap({ root, tasksFile });

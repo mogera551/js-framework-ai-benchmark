@@ -1,6 +1,6 @@
 {
   "framework": "react",
-  "measured_at_utc": "2026-11-30T18:22:15.099Z",
+  "measured_at_utc": "2026-12-06T17:24:11.934Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "react",
@@ -25,14 +25,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/react at 5963e6e37f416951 (react 19.2.8)",
       "status": 0,
-      "ms": 19,
+      "ms": 26,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 4533,
-      "tail": "added 79 packages in 4s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 8058,
+      "tail": "added 79 packages in 8s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -40,14 +40,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1508,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-06rEzKZu.js   191.57 kB │ gzip: 60.36 kB\n\n✓ built in 93ms"
+        "ms": 2318,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-06rEzKZu.js   191.57 kB │ gzip: 60.36 kB\n\n\u001b[32m✓ built in 179ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 3759,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-yWxDL2/app\n\n ✓ __core__/core.test.ts (5 tests) 1631ms\n   ✓ t-basket — the core acceptance set > more and fewer move one row, and fewer stops at nothing  387ms\n   ✓ t-basket — the core acceptance set > taking an item out leaves the others as they were  499ms\n   ✓ t-basket — the core acceptance set > showing only what is wanted hides the rows at nothing  514ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:22:22\n   Duration  2.44s (transform 44ms, setup 0ms, collect 91ms, tests 1.63s, environment 401ms, prepare 115ms)"
+        "ms": 4840,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-osCrxp/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1673\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-basket — the core acceptance set\u001b[2m > \u001b[22mmore and fewer move one row, and fewer stops at nothing \u001b[33m 406\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-basket — the core acceptance set\u001b[2m > \u001b[22mtaking an item out leaves the others as they were \u001b[33m 516\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-basket — the core acceptance set\u001b[2m > \u001b[22mshowing only what is wanted hides the rows at nothing \u001b[33m 514\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:24:24\n\u001b[2m   Duration \u001b[22m 2.75s\u001b[2m (transform 61ms, setup 0ms, collect 129ms, tests 1.67s, environment 459ms, prepare 176ms)\u001b[22m"
       }
     },
     "joint": {
@@ -56,14 +56,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 1346,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-06rEzKZu.js   191.57 kB │ gzip: 60.36 kB\n\n✓ built in 85ms"
+        "ms": 1722,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-06rEzKZu.js   191.57 kB │ gzip: 60.36 kB\n\n\u001b[32m✓ built in 105ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 3825,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-yWxDL2/app\n\n ✓ __core__/core.test.ts (5 tests) 1609ms\n   ✓ t-basket — the core acceptance set > more and fewer move one row, and fewer stops at nothing  405ms\n   ✓ t-basket — the core acceptance set > taking an item out leaves the others as they were  513ms\n   ✓ t-basket — the core acceptance set > showing only what is wanted hides the rows at nothing  483ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:22:37\n   Duration  2.47s (transform 42ms, setup 0ms, collect 93ms, tests 1.61s, environment 431ms, prepare 132ms)"
+        "ms": 4496,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-react-osCrxp/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1654\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-basket — the core acceptance set\u001b[2m > \u001b[22mmore and fewer move one row, and fewer stops at nothing \u001b[33m 392\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-basket — the core acceptance set\u001b[2m > \u001b[22mtaking an item out leaves the others as they were \u001b[33m 516\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-basket — the core acceptance set\u001b[2m > \u001b[22mshowing only what is wanted hides the rows at nothing \u001b[33m 500\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:24:42\n\u001b[2m   Duration \u001b[22m 2.92s\u001b[2m (transform 77ms, setup 0ms, collect 122ms, tests 1.65s, environment 685ms, prepare 149ms)\u001b[22m"
       }
     }
   },

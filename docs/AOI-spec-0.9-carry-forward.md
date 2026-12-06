@@ -356,3 +356,79 @@ What a version taking it up decides:
   states;
 - its own build gets an event type of its own, or none, since the checkpoint
   entries already carry the build verdict. Either is a schema change.
+
+## 9. Two readings §259's fix leaves open: an angular component that relies on zone, and a hydration task's page module
+
+**Found 2026-12-07, in the fix audit §259 records. Both are readings a starting
+repository leaves open and a core set does not accept; neither bore on a scored
+run at 0.9, and a version taking them up decides how the core set accepts them.**
+
+**Angular's core mounts run zoneless, and the scaffold's application runs on
+zone.js.** Every angular mount configures `provideZonelessChangeDetection()`; the
+frozen scaffold's `src/app/app.config.ts` configures
+`provideZoneChangeDetection({ eventCoalescing: true })` and depends on zone.js. A
+component that updates plain fields in an asynchronous callback and relies on
+zone to re-render works in the application the starting repository builds and
+fails in the core suite, whose zoneless detection never sees the change. In the
+withdrawn sonnet half (audit §258) no failure traced to it: of the 959 angular
+components the last submissions held, 458 used signals, 19 updated plain fields
+asynchronously (all in t-feed-page, every one of those runs green), and the rest
+did neither. §259 kept zoneless rather than move the core suite onto zone, for a
+reason the move would create: under zone, `fixture.whenStable()` waits on
+pending macrotasks, and a page that runs a periodic timer never stabilises, so
+the mount would hang where it now reads. No task's reference or starting tree
+runs one — the decision prompt at §259 said "tasks that use setInterval", which
+was wrong — but a subject's page may (a poll, a clock), and the hang would then
+be the instrument's and not the page's.
+
+What a version taking it up decides:
+
+- whether the core suite runs each framework's component under the change
+  detection its starting repository configures, and if it does, how the settle
+  step bounds a page that never stabilises under zone;
+- or whether the prompt states the detection model, which closes the reading
+  rather than accepting it.
+
+**t-stamp-page's mount hydrates server output rendered from the listed module.**
+Its core set reads `ssr-output.json`, prerendered from the reference's
+`src/Stamp` (and each framework's equivalent), and hydrates it with that module.
+§259's fallback — keep the scaffold's root component where the listed module does
+not show the page — cannot apply: no other component hydrates that output, and
+the task's prompts name `[data-stamp]` and `[data-early]` rather than
+`[data-app]`. The task is not selected at 0.9, so no run met it. A version that
+selects it decides how a hydration mount accepts the root-component reading — for
+instance by rendering the server output from whichever module holds the page —
+or whether its prompt names the module.
+
+## 10. What the withdrawn sonnet half shows a version should read
+
+**Found 2026-12-06, in audit §258. The half is withdrawn (§258) and none of this
+is a published value; it is recorded because each point bears on a design
+choice a version makes.**
+
+**P is read from twenty runs per framework, and one task moved composites by up
+to twelve points.** P is pass@1 under C0 over the Generation cells §5.2-P leaves
+scored at 0.9 — L2 and L3 — at ten runs each per framework × model at the floor
+allocation. With t-saved-notes (Generation L3) taken out for every framework, the
+reference composites moved from angular 41.82, react 49.59, solid 50.84, svelte
+63.14 and vue 62.53 to 42.03, 53.58, 63.11, 63.11 and 55.16: P's cells and L's
+demotion (AOI(0) > 95) both switch on so few runs. vue's AOI-total interval was
+55.14–66.06 for the same reason. A version deciding P's population, or the floor
+allocation's seeds in the cells P reads, has this as its one measured case.
+
+**t-clear-while-filtered's held-out variant drew a reading its public variant did
+not.** Five of v2's twenty-five runs listed `setFilter` — the function that sets
+the precondition the question states ("The filter is set to done") — among the
+symbols "which run as part of this behaviour"; v1, with the same structure, drew
+it in none of twenty-five. §259 left both variants as they are: v2 is the
+held-out side §9-3 reads, and rewording it after seeing its results would tune
+the instrument to them. A version decides whether the impact scope's "this
+behaviour" includes the setup a question states, and says so in both variants.
+
+**The first `harness_fault` stop since 0.7 was a spend cap.** The half's last
+run aborted when the next call would have taken the ledger past the cap, and the
+harness recorded `stop_reason: harness_fault` — the one stop reason §2.2 offers
+besides `run_limit`. §13-11 records that 0.7's Stage 4 arms had none, so this is
+the population's first member, and it is a stop the run's own course had no part
+in. §2.2 keeps such a run in every denominator; a version answering §13-11 reads
+whether an instrument-side stop of this kind belongs with faults, or apart.

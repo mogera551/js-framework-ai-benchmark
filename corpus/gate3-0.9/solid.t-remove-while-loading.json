@@ -1,6 +1,6 @@
 {
   "framework": "solid",
-  "measured_at_utc": "2026-11-30T18:45:46.793Z",
+  "measured_at_utc": "2026-12-06T17:55:31.130Z",
   "mode": "frozen-scaffold",
   "spec": {
     "framework": "solid",
@@ -36,14 +36,14 @@
     "scaffold": {
       "command": "lay the frozen scaffold tools/scaffolds/solid at 7bc133838d2bcfb9 (solid 1.9.15)",
       "status": 0,
-      "ms": 20,
+      "ms": 30,
       "tail": ""
     },
     "install": {
       "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 5907,
-      "tail": "added 126 packages in 6s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+      "ms": 8594,
+      "tail": "added 126 packages in 8s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "baseline": {
       "label": "baseline",
@@ -51,14 +51,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 2409,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BPy5vIDO.js   13.81 kB │ gzip: 5.65 kB\n\n✓ built in 160ms"
+        "ms": 2985,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BPy5vIDO.js   13.81 kB │ gzip: 5.65 kB\n\n\u001b[32m✓ built in 174ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 7454,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-74DZbU/app\n\n ✓ __core__/core.test.ts (5 tests) 2881ms\n   ✓ t-row-detail — the core acceptance set > the rows are shown, and selecting one shows its detail  506ms\n   ✓ t-row-detail — the core acceptance set > removing a row takes it off the list and leaves the others  502ms\n   ✓ t-row-detail — the core acceptance set > removing a row that is not the selected one leaves the panel alone  789ms\n   ✓ t-row-detail — the core acceptance set > removing the selected row while its detail is on its way leaves the panel empty  542ms\n   ✓ t-row-detail — the core acceptance set > after removing the selected row while it was on its way, another row’s detail is what shows  540ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:45:56\n   Duration  5.57s (transform 282ms, setup 0ms, collect 349ms, tests 2.88s, environment 1.76s, prepare 371ms)"
+        "ms": 6158,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-5P8Xfn/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2997\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mthe rows are shown, and selecting one shows its detail \u001b[33m 542\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving a row takes it off the list and leaves the others \u001b[33m 529\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving a row that is not the selected one leaves the panel alone \u001b[33m 781\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving the selected row while its detail is on its way leaves the panel empty \u001b[33m 550\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mafter removing the selected row while it was on its way, another row’s detail is what shows \u001b[33m 593\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:55:44\n\u001b[2m   Duration \u001b[22m 4.05s\u001b[2m (transform 135ms, setup 0ms, collect 152ms, tests 3.00s, environment 462ms, prepare 125ms)\u001b[22m"
       }
     },
     "joint": {
@@ -67,14 +67,14 @@
       "build": {
         "command": "npm run build",
         "status": 0,
-        "ms": 2109,
-        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BPy5vIDO.js   13.81 kB │ gzip: 5.65 kB\n\n✓ built in 181ms"
+        "ms": 2174,
+        "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 10 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.45 kB │ gzip: 0.29 kB\ndist/assets/index-nqMpL4T3.css   1.78 kB │ gzip: 0.81 kB\ndist/assets/index-BPy5vIDO.js   13.81 kB │ gzip: 5.65 kB\n\n\u001b[32m✓ built in 155ms\u001b[39m"
       },
       "core": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
-        "ms": 6232,
-        "tail": "RUN  v3.2.4 C:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-74DZbU/app\n\n ✓ __core__/core.test.ts (5 tests) 2882ms\n   ✓ t-row-detail — the core acceptance set > the rows are shown, and selecting one shows its detail  524ms\n   ✓ t-row-detail — the core acceptance set > removing a row takes it off the list and leaves the others  531ms\n   ✓ t-row-detail — the core acceptance set > removing a row that is not the selected one leaves the panel alone  734ms\n   ✓ t-row-detail — the core acceptance set > removing the selected row while its detail is on its way leaves the panel empty  530ms\n   ✓ t-row-detail — the core acceptance set > after removing the selected row while it was on its way, another row’s detail is what shows  561ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:46:31\n   Duration  4.07s (transform 174ms, setup 0ms, collect 199ms, tests 2.88s, environment 473ms, prepare 156ms)"
+        "ms": 5968,
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-5P8Xfn/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2918\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mthe rows are shown, and selecting one shows its detail \u001b[33m 559\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving a row takes it off the list and leaves the others \u001b[33m 517\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving a row that is not the selected one leaves the panel alone \u001b[33m 779\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mremoving the selected row while its detail is on its way leaves the panel empty \u001b[33m 546\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m t-row-detail — the core acceptance set\u001b[2m > \u001b[22mafter removing the selected row while it was on its way, another row’s detail is what shows \u001b[33m 515\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:56:09\n\u001b[2m   Duration \u001b[22m 4.07s\u001b[2m (transform 141ms, setup 0ms, collect 154ms, tests 2.92s, environment 607ms, prepare 130ms)\u001b[22m"
       }
     }
   },

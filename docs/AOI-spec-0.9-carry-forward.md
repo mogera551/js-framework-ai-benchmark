@@ -432,3 +432,53 @@ besides `run_limit`. §13-11 records that 0.7's Stage 4 arms had none, so this i
 the population's first member, and it is a stop the run's own course had no part
 in. §2.2 keeps such a run in every denominator; a version answering §13-11 reads
 whether an instrument-side stop of this kind belongs with faults, or apart.
+
+## 11. The trap measurement reads a reference on which no assertion ran as clean, and seven unselected trap tasks hold trees that do not build
+
+**Found 2026-12-07, in audit §259. The user chose on 2026-12-08 to carry it
+rather than fix it at 0.9 (audit §260). No selected task is affected; a version
+that selects any of these tasks does the work below first.**
+
+**What the tool reads.** `tools/measure-trap.mjs` sets `reference_clean` to "no
+core assertion failed on the reference" (`referenceFailures.length === 0`). It
+does not tell that apart from "no assertion ran", and it does not read the build
+step. solid's t-show-detail was measured on 2026-08-27 on a reference that
+imported `For` twice: the build failed (`TS2300: Duplicate identifier 'For'`),
+the core file did not load, no assertion was recorded, and the verdict was
+`reference_clean: true` and `trap_bites: true`, which
+`tasks/t-show-detail/task.json` copies. Of the 195 records in
+`tools/trap-results/`, that is the only one clean with no assertion run; eight
+more passed with a failed build and all five assertions run.
+
+**What does not build on the frozen scaffolds.** Audit §259 ran `npm run build`
+on each framework's frozen scaffold with today's trees laid on it:
+
+- references: react's t-drop-first, t-refresh-order and t-show-detail (TS6133, an
+  unused parameter under `noUnusedParameters`); vue's t-move-up, t-refresh-order,
+  t-step-back and t-undo-rename (TS2322, TS2532 and TS18048 under
+  `noUncheckedIndexedAccess`);
+- negative controls: vue's same four, and solid's t-row-feed (TS6133, an unused
+  import).
+
+Under §2.2 (0.8) a tree that does not build is graded with every registered
+assertion failing, so a run that wrote any of these seven references would score
+as a total failure. solid's t-show-detail reference builds since §259 fixed its
+import.
+
+**Why it does not bear on 0.9.** None of the seven tasks is selected. Every
+selected task's reference was written and submitted by the stub sweep under
+tasks@cf2c85b9a402e192, and all 340 runs passed boot and core. Gate 3
+(`tools/measure-gates.mjs`) reads the build's and the core command's exit codes
+and has no such gap.
+
+What a version taking it up does:
+
+- makes `reference_clean` require a build that succeeds and every registered
+  assertion run and passing, and has `control_caught` read the build too, so a
+  control the build already rejects is not reported as caught by the trap's
+  assertion alone;
+- fixes the seven references and five controls so they build on the frozen
+  scaffolds, and re-measures each affected (task, framework) record. The fixes
+  are type-only and should not move a verdict, but the measurement, not the
+  expectation, is what says so;
+- corrects the records each task.json copies, which changes the tasks object.

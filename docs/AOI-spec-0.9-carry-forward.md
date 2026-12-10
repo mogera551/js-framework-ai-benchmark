@@ -482,3 +482,69 @@ What a version taking it up does:
   are type-only and should not move a verdict, but the measurement, not the
   expectation, is what says so;
 - corrects the records each task.json copies, which changes the tasks object.
+
+## 12. A run that fails on an expired credential before the model is reached is recorded as a harness fault, and 0.9 set eleven of them aside
+
+**Found 2026-12-10, in audit §261. On 2026-12-10 the user chose to treat the
+eleven runs as not run and to re-run them. That departs from §2.2's disposal of
+aborted runs, and this item records the departure and the question it leaves
+for §13-11.**
+
+**What happened.** The API key the sonnet half ran on had an expiration set when
+it was created (2026-12-10 07:12 JST). The key is scoped to a workspace, so the
+Admin API's List API Keys refused it, and the expiration could be read only in
+the Console. When the key expired:
+
+- one run (t-stock-list.angular.c3.v2.s2) had already passed its first
+  submission. Its next call returned 401, and the run ended `green` with
+  `stop_reason: harness_fault`, as §2.2 has a fault after a verdict recorded. It
+  stands;
+- the next eleven runs (angular: t-stock-list c3.v2 seeds 3–5, t-take-back c2.v1
+  seeds 1–5 and c2.v2 seeds 1–3) got a 401 on their first call. Each trace holds
+  one event, `run.end` with `aborted` and `harness_fault`. There is no ledger
+  entry because there was no spend;
+- the pilot went on to the next run after each, as it is built to ("a red run is
+  a datum, not a reason to stop"), at about a minute a run, until it was stopped
+  by hand.
+
+**What §2.2 says and what 0.9 did instead.** §2.2 keeps a run aborted on
+`harness_fault` in every denominator, and §7.5 publishes the count beside the
+rates. Kept that way, the eleven would have scored t-take-back's angular c2.v1
+cell at 0 of 5 and t-stock-list's angular c3.v2 cell at 2 of 5. Audit §261 moved
+the eleven traces and work trees to
+`traces/runs/stage5-0.9-claude-sonnet-5-5-set-aside-261/` and
+`traces/runs/stage5-0.9-artifacts/claude-sonnet-5-5-set-aside-261/`, outside git,
+and re-ran them with a new key. All eleven were green. The reasons recorded
+there:
+
+- no call to the model succeeded in any of them, so they carry no measurement;
+- the cause was a credential expiring at a fixed time. It has nothing to do with
+  the framework, and all eleven fell on angular only because angular was running
+  at that hour;
+- runs the pilot kills (no trace, no ledger entry) are re-run, and these differ
+  from those only in that the harness wrote a trace.
+
+§13-11 warns that changing which runs count where the results go is a design
+decision. This was one, taken on eleven runs by the user, and it is disclosed
+here and in §261 rather than written into §2.2.
+
+**The population this joins.** Item 10 recorded the first `harness_fault` stop
+since 0.7: a spend cap, a stop the run's own course had no part in. This item
+adds a second kind. Audit §261 records a third kind that left no trace: runs the
+pilot killed at its 120-minute wall clock after the machine had slept through
+them. All three are stops caused outside the run: by an operator, a budget or the
+host.
+
+What a version taking it up decides:
+
+- whether a run that never reached the model is a run at all. One reading: a
+  trace whose only event is `run.end`, with no `agent.step` and no ledger entry,
+  is a failed start. It is re-run and reported apart, not entered in a
+  denominator;
+- whether §2.2's `stop_reason` gets a value for stops caused outside the run
+  (credential, spend cap, host). `harness_fault` would then mean a failure of the
+  instrument itself, which is what §13-11's question is about;
+- whether the pilot stops at the first such failure instead of going on. It
+  would stop on a 401 or 403, or on any run whose trace has no `agent.step`. A
+  pilot that goes on turns one expired key into a run of aborted traces, and a
+  resume skips each of them as done.

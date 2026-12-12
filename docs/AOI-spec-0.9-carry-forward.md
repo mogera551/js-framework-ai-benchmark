@@ -548,3 +548,87 @@ What a version taking it up decides:
   would stop on a 401 or 403, or on any run whose trace has no `agent.step`. A
   pilot that goes on turns one expired key into a run of aborted traces, and a
   resume skips each of them as done.
+
+---
+
+## 13. N_idle was derived on react alone, and at Stage 5 one framework × model crossed it on working-tree reads in every run of a cell
+
+**Found 2026-12-13 in audit §263, whose first account of it was wrong and is
+corrected in §264. Registered by the user's choice on 2026-12-13.**
+
+**What happened.** At Stage 5, all ten of angular × `claude-opus-5-5`'s
+t-saved-notes runs under C2 (Generation L3) received the ladder's idle hint
+(`hint.given`, kind `idle`, ladder step 1). All ten then went green at their
+first submission. Before the hint, each had taken exactly N_idle = 10 agent
+steps without a submission:
+
+- 8 to 10 working-tree reads (`agent.step`);
+- 0 or 1 edits;
+- 0 or 1 searches, and no `doc.open`.
+
+Most of each run's 10 to 18 searches came after the hint. Agent steps to the
+first submission, or to the hint, in the same cell (ten runs each):
+
+| Framework | claude-sonnet-5-5 | claude-opus-5-5 |
+|---|---|---|
+| react | 5–6 | 5–6 |
+| vue | 6–7 | 5–9 |
+| svelte | 5–6 | 5–6 |
+| solid | 5–7 | 5–9 |
+| angular | 6–8 | 10 in all ten, hinted |
+
+**The effect on the scores.** §5.2-A counts a run that received a ladder
+injection as a non-completion, even when it went green.
+
+- The cell's A is 0 at angular × opus. It is 100 at the other nine points.
+- A at the angular × opus point is 84.55. Eight of the other nine points have
+  95.45; solid × sonnet has 95.00.
+- The t-saved-notes cell accounts for 9.09 of the 10.91 points angular × opus
+  lost. The remaining 1.82 come from five more idle hints at that point, none of
+  which had searched before its hint: a sixth hinted run in t-repair-todo, where
+  every other point has five; one in t-note-list; and three in t-two-field-form.
+- The point's AOI-total falls by 0.90 for A. Angular's published value, the
+  mean over its two points, falls by 0.45.
+
+**What §2.3 already says.** The direction is registered:
+
+> the interval is consumed by exploration as well as by work, so a framework
+> whose scaffold spreads the same code over more files pays more steps to read
+> it, reaches the ladder sooner, and — since a ladder injection is a chain
+> failure for R and a non-completion for A — is scored worse for its file
+> layout. The direction is the honest one for a locality index and K already
+> prices the same property, but N_idle was sized before the unit included these
+> reads, so its value is re-derived on the pilot's observed distribution (§6.4)
+> and §7.5's agent steps and unhinted phase row publishes the achieved
+> unhinted-phase length and agent-step distribution per framework so the
+> confound is visible rather than assumed away.
+
+This item is evidence of the effect's size, not a defect.
+
+**Why it is carried anyway.**
+
+- **The population N_idle was derived on.** §6.4's N_idle row derives the value
+  on "the Stage 4 single-FW pilot, on the observed distribution of agent steps to
+  first submission". 0.9's pilot ran at react alone (P1's ten tasks under C2,
+  through p24). In this cell, react reached its first submission in 5 or 6 steps
+  at both models, as few as any framework did. The value derived there was
+  crossed at another framework by reading alone, and at angular only the opus
+  point crossed it.
+- **K did not price the property, so A is where it was priced.** §2.3 says K
+  already prices the same property. At Stage 5, K is 66.67 at every point, so
+  K did not distinguish the frameworks.
+- **§2.3's visibility does not exist yet.** §2.3 relies on §7.5's agent steps
+  and unhinted phase row to make the confound visible. 0.9's scoring tools do
+  not build that row yet (audit §256's 7). Until they do, this item is where the
+  size is recorded.
+
+**What a version taking it up decides:**
+
+- which population N_idle is derived on: the single-FW pilot's framework, the
+  multi-FW slice or the panel; and whether one value serves every framework;
+- whether working-tree reads advance the idle count at the same rate as other
+  invocations, given §2.3's own note that N_idle was sized before the unit
+  included them;
+- whether a run that goes green at its first submission after an idle hint is
+  a non-completion for A. The hint interrupted the run; whether the run needed
+  it is not observed.

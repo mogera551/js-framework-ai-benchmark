@@ -54815,3 +54815,26 @@ angular は sonnet でも 6〜8 と、提出までに他の FW より多めに s
 - FW の値（二点の平均）で見ると、この A の差が angular の値を下げた分は 0.45 である。
 
 ---
+
+## §265 §264 の読みを carry-forward 13 に登録した（A）
+
+2026-12-13、§264 の訂正した内容で、二つの選択肢を示した。A は carry-forward 13 に登録する（推奨）、B は登録せずに §264 と §7.5 の表に任せる、である。ユーザーは **A** を選んだ。
+
+`docs/AOI-spec-0.9-carry-forward.md` に「13. N_idle was derived on react alone, and at Stage 5 one framework × model crossed it on working-tree reads in every run of a cell」を足した。書いたことは次のとおりである。
+
+- **起きたこと。** hint の前の 10 step の内訳と、FW × モデルごとの提出までの step 数（§264 の 1）。
+- **採点への効き。**
+  - angular × opus の点の A が下がった 10.91 点のうち、9.09 点が t-saved-notes の cell である。
+  - 残りの 1.82 点は、ほかの idle hint 5 本である。t-repair-todo の 6 本目、t-note-list の 1 本、t-two-field-form の 3 本で、どれも hint の前に検索していない。
+  - 点の値は 0.90、FW の値は 0.45 下がった。
+- **§2.3 が既に書いていること。** 向きは登録済みなので、この項目は大きさの証拠であって、欠陥ではない。
+- **それでも登録する理由。**
+  - N_idle は react だけの pilot で決めた値で、別の FW で、読む step だけで毎回超えられた。
+  - §2.3 は「K が同じ性質を既に値づけている」と書くが、Stage 5 の K はどの点も 66.67 で、FW を分けなかった。
+  - §2.3 が頼る §7.5 の表は、まだ組み立てていない（§256 の 7）。
+- **次の版が決めること。**
+  - N_idle をどの集団の分布で決めるか。
+  - 作業ツリーを読む step を、ほかの呼び出しと同じ速さで数えるか。
+  - idle hint の後の最初の提出で green になった run を、A で未完了と数えるか。
+
+---

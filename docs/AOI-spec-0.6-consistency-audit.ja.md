@@ -54765,3 +54765,53 @@ zone の判断を出したとき、「zone にすると、setInterval を使う 
 - **Stage 5 全体。** sonnet の半分 $74.00 と opus の半分 $198.87 で、計 $272.87 である。§251 の見積りは約 $303 だった。
 
 ---
+
+## §264 §263 の A の観察を訂正する —— angular の opus の点で N_idle を使い切ったのは検索ではなく、作業ツリーを読む step だった。§2.3 が名指している交絡である
+
+2026-12-13。§263 の 5 で、angular の opus の点の A について、こう書いた。
+
+- t-saved-notes C2 の 10 本は、最初の提出の前に 10〜18 回検索していた。
+- 検索も agent step として数えるので、提出の前に長く検索した run は、C2 で ladder を受ける。
+
+**後半は誤りである。** ユーザーはこの説明のもとで、carry-forward 13 への登録（A）を選んだ。登録の前に hint までの event を数え直して、誤りが分かった。なので登録はせず、正しい内容で判断し直してもらう。
+
+### 1. 数え直したもの
+
+hint の前までの、agent が出した event を数えた（`agent.step`・`retrieval.query`・`doc.open`・`gen.edit`。§2.3 の agent step の単位）。
+
+- angular の opus の t-saved-notes C2 の 10 本は、どれも計がちょうど 10（N_idle）だった。内訳は、作業ツリーを読む `agent.step` が 8〜10 回、編集が 0〜1 回、検索が 0〜1 回、`doc.open` が 0 回である。
+- 検索の大半（10〜18 回のうちほとんど）は、hint の**後**である。ladder の hint の後に検索している。
+
+最初の提出（または hint）までの agent step の数、t-saved-notes C2、各 10 本：
+
+| FW | sonnet | opus |
+|---|---|---|
+| react | 5〜6 | 5〜6 |
+| vue | 6〜7 | 5〜9 |
+| svelte | 5〜6 | 5〜6 |
+| solid | 5〜7 | 5〜9 |
+| angular | 6〜8 | **10 本すべてが 10 で hint** |
+
+angular は sonnet でも 6〜8 と、提出までに他の FW より多めに step を使う。opus はさらに多く読み、10 本すべてが N_idle に届いた。
+
+### 2. 読み
+
+これは §2.3 が名指している交絡そのものである。
+
+> the interval is consumed by exploration as well as by work, so a framework whose scaffold spreads the same code over more files pays more steps to read it, reaches the ladder sooner, and — since a ladder injection is a chain failure for R and a non-completion for A — is scored worse for its file layout.
+
+§2.3 は、この向きを locality の指標として正直なものとし、§7.5 の「agent steps and unhinted phase」の行で、FW ごとの agent step の分布と、hint を受けずに進めた長さを公開して見えるようにする、としている。§2.3 は同時に、N_idle は working-tree の読みを単位に含める前に決めた値なので、pilot の分布で決め直す、とも書く。0.9 の N_idle 10 は、Stage 4 の単一 FW の pilot で決めた（§6.4 の N_idle の行）。その pilot は react だけで走った（P1 の 10 task × C2、p24 まで）。
+
+### 3. ほかの hint
+
+- t-repair-todo C2（Repair L2）は、どの点でも 10 本中 5 本が hint を受けた。hint の前は `agent.step` 9・編集 1 で、検索は 0 である。angular の opus だけ 6 本で、そのうち 5 本は `agent.step` 10・編集 0 だった。
+- angular の opus の t-note-list C2 の 1 本と、t-two-field-form の 3 本も、hint の前の検索は 0 である。
+- hint の前に検索していたのは、solid の sonnet の t-stock-list C3 の 1 本だけである（検索 3 回、`doc.open` 2 回）。
+
+### 4. §263 のどこが残るか
+
+- 数（A 84.55、Generation L3 が 0、点の差 1.96 のうち 0.90 が A）は正しい。
+- 「検索も agent step として数えるので、提出の前に長く検索した run は ladder を受ける」という因果の説明と、それを carry-forward 2 に繋いだ一文は、取り下げる。
+- FW の値（二点の平均）で見ると、この A の差が angular の値を下げた分は 0.45 である。
+
+---

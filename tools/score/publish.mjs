@@ -3,7 +3,7 @@
 // output, Stage 5's traces and the frozen records.
 //
 //   node tools/score/publish.mjs --score <score.json> --dir <run dir> [--dir …]
-//                                [--out <publication.json>]
+//                                [--out <publication.json>] [--only 822,823,…]
 //
 // The score JSON is tools/score/score.mjs's output over the same directories.
 // Nothing here scores: the composites and axes are the scorer's, and the rows
@@ -18,6 +18,13 @@ import { fpsr, effectiveContext, ladderSteps, r1Gap, submissionAndGreen, execTes
 import { lDiagnostics, kOutside, pResidual, interAxisCorrelation, contaminationGap, shippedTestEdits } from './views/score-rows.mjs';
 import { pushCoverage, l1Saturation } from './views/l1-rows.mjs';
 import { gateEvidence } from './views/gate-rows.mjs';
+import { rRows } from './views/r-rows.mjs';
+import { effectiveWeights } from './views/weights-rows.mjs';
+import { dJudgeRates, normApplicability, normCoverage, catalogReproduction, deltaMix, sliceRows } from './views/record-rows.mjs';
+import { equivalenceEntropy, judgedAgreement, microApiErrors, dConditionSet } from './views/state-rows.mjs';
+import { loadTrap, placementsFor, trapMatrix } from './lib/trap.mjs';
+import { trappedNorms } from './axes/r.mjs';
+import { taskManifest } from './lib/runs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -41,33 +48,60 @@ export function ledgerWallClock(root) {
   };
 }
 
-export function publish({ root = ROOT, dirs, score }) {
+export function publish({ root = ROOT, dirs, score, only = null }) {
   if (!score) throw new Error('the publication reads the scored output: pass --score');
   const ctx = loadContext({ root, version: score.version ?? '0.9' });
   const runs = dirs.flatMap((d) => loadRuns({ root, dir: d }));
   const wallClock = ledgerWallClock(root);
-  const coverage = pushCoverage(runs, { root });
-  const saturation = l1Saturation(runs, coverage, ctx);
-  // Table order (§7.5): each row's line in the spec is carried with it.
-  const rows = [
-    coverage,
-    saturation,
-    fpsr(runs),
-    effectiveContext(runs),
-    ladderSteps(runs),
-    r1Gap(runs),
-    lDiagnostics(score, ctx),
-    kOutside(runs, ctx),
-    pResidual(runs, score, saturation),
-    submissionAndGreen(runs),
-    execTest(runs),
-    agentStepsRow(runs, { wallClock }),
-    interAxisCorrelation(score),
-    shippedTestEdits(runs, { scaffoldTests: (fw) => scaffoldTestFiles(root, fw) }),
-    contaminationGap(runs),
-    gateEvidence(runs, score),
-  ].sort((a, b) => a.line - b.line);
-  return { version: score.version ?? '0.9', runs: runs.length, rows };
+  const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${score.version ?? '0.9'}.json`), 'utf8'));
+  const trap = loadTrap({ root, tasksFile });
+  const matrix = trapMatrix(root, ctx.matrix);
+  const normsFor = (framework) => {
+    const placements = placementsFor(framework, trap, matrix);
+    const manifests = new Map(placements.map((pl) => [pl.task, taskManifest(root, pl.task)]));
+    return trappedNorms({ framework, placements, goldSets: trap.goldSets, manifests });
+  };
+  let coverage = null;
+  const coverageRow = () => (coverage ??= pushCoverage(runs, { root }));
+  let saturation = null;
+  const saturationRow = () => (saturation ??= l1Saturation(runs, coverageRow(), ctx));
+  // One builder per row, keyed by the row's line in the spec; --only builds a subset
+  // (a development pass: the gate evidence alone takes minutes).
+  const builders = [
+    [841, () => coverageRow()],
+    [836, () => saturationRow()],
+    [817, () => fpsr(runs)],
+    [818, () => effectiveContext(runs)],
+    [819, () => ladderSteps(runs)],
+    [821, () => r1Gap(runs)],
+    [824, () => lDiagnostics(score, ctx)],
+    [825, () => kOutside(runs, ctx)],
+    [826, () => pResidual(runs, score, saturationRow())],
+    [827, () => submissionAndGreen(runs)],
+    [829, () => execTest(runs)],
+    [830, () => agentStepsRow(runs, { wallClock })],
+    [838, () => interAxisCorrelation(score)],
+    [847, () => shippedTestEdits(runs, { scaffoldTests: (fw) => scaffoldTestFiles(root, fw) })],
+    [849, () => contaminationGap(runs)],
+    [850, () => gateEvidence(runs, score)],
+    [[822, 823, 840], () => rRows(runs, score, { root, normsFor })],
+    [834, () => effectiveWeights(score, ctx, { root, normsFor })],
+    [833, () => dJudgeRates({ root })],
+    [835, () => normApplicability({ root })],
+    [837, () => deltaMix({ root })],
+    [839, () => normCoverage({ root })],
+    [[842, 848], () => sliceRows({ root, ctx })],
+    [846, () => catalogReproduction({ root })],
+    [820, () => equivalenceEntropy()],
+    [828, () => judgedAgreement()],
+    [831, () => microApiErrors()],
+    [843, () => dConditionSet()],
+  ];
+  const wanted = (lines) => !only || [].concat(lines).some((l) => only.includes(l));
+  const rows = builders.filter(([l]) => wanted(l)).flatMap(([, f]) => [].concat(f()))
+    .filter((r) => !only || only.includes(r.line))
+    .sort((x, y) => x.line - y.line);
+  return { version: score.version ?? '0.9', runs: runs.length, rows, ...(only ? { only } : {}) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -75,14 +109,16 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const dirs = [];
   let out = null;
   let scorePath = null;
+  let only = null;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--dir') { dirs.push(args[i + 1]); i += 1; }
     else if (args[i] === '--out') { out = args[i + 1]; i += 1; }
     else if (args[i] === '--score') { scorePath = args[i + 1]; i += 1; }
+    else if (args[i] === '--only') { only = args[i + 1].split(',').map(Number); i += 1; }
   }
   if (!dirs.length) { console.error('usage: node tools/score/publish.mjs --score <score.json> --dir <run dir> [--dir …] [--out file.json]'); process.exit(2); }
   const score = scorePath ? JSON.parse(readFileSync(scorePath, 'utf8')) : null;
-  const pub = publish({ dirs, score });
+  const pub = publish({ dirs, score, only });
   const json = JSON.stringify(pub, null, 2) + '\n';
   if (out) writeFileSync(out, json); else console.log(json);
 }

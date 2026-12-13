@@ -632,3 +632,59 @@ This item is evidence of the effect's size, not a defect.
 - whether a run that goes green at its first submission after an idle hint is
   a non-completion for A. The hint interrupted the run; whether the run needed
   it is not observed.
+
+---
+
+## 14. A norm the reading empty_gold_set untraps carries a cause §5.3's closed list does not hold
+
+**Found 2026-12-13, building §7.5's trap coverage and s_R ceiling row (audit
+§268). Registered by the user's choice on 2026-12-13.**
+
+**What happened.** The registry's reading empty_gold_set (audit §256, decision
+2-3) says that a norm whose gold document set is empty for a framework is
+untrapped there, with the cause "no gold document", and leaves the trapped set
+and its sum. At Stage 5 it untrapped three placements:
+
+| Framework | Norm | Level | Task |
+|---|---|---|---|
+| solid | n-control-diverges-from-state | L1 | t-shout-box |
+| solid | n-late-response-writes-to-gone-view | L4 | t-remove-while-loading |
+| svelte | n-late-response-writes-to-gone-view | L4 | t-remove-while-loading |
+
+So m is 2 at solid, 3 at svelte and 4 at the other three frameworks. Stage 2's
+selection (catalog/trap-selection.json) placed four norms at every framework.
+
+**What §5.3 says.** §5.3 assigns "exactly one" cause to each untrapped norm,
+from a list it owns:
+
+- trap-row saturation;
+- the reclassification of §5.2-I;
+- an empty set of trappable levels;
+- the removal of every authored placement by §4.5-c's minimum core set floor;
+- the withdrawal of the selected trap task by §5.2-I's reference-implementation
+  branch.
+
+"No gold document" is none of these. 0.9 publishes the reading's own cause in
+the trap coverage row and marks it as outside §5.3's list. The other untrapped
+silent norms carry trap-row saturation: §4.1's selection reached T_max = 4
+without drawing them.
+
+**What it moved at 0.9.**
+
+- s_R's attainable ceiling: 16.67 at solid (2 of 12 applicable norms) and 25 at
+  svelte (3 of 12), against 33.33 at the other three frameworks.
+- R's weight concentrates on fewer trap cells. At solid, R_effective's rescaled
+  marginal lands on Trap L2 and L3 alone: each cell's effective weight is 2.40
+  times its uniform share, past e_cap = 2. The class is per-framework (an R term
+  lands on the cell), so the breach is published and is a revision candidate,
+  not a trigger (§7.5's effective-weight table row).
+- R is 0 at every point, so no composite moved at 0.9.
+
+**What a version taking it up decides:**
+
+- whether a placement with no gold document is a sixth cause in §5.3's list, or
+  is kept out of §4.1's pool before selection, so the selection draws another
+  placement for that framework;
+- whether §4.5-f must supply a gold set for every placement before the trap
+  selection freezes. The reading was decided at scoring time, after the
+  selection had frozen.

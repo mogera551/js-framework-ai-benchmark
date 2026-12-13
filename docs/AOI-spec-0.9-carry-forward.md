@@ -726,3 +726,75 @@ nothing.
   per-framework class (published, a revision candidate, never a trigger), on the
   ground that L's demotion is a per-framework quantity in the same way R's
   placement is.
+
+---
+
+## 16. What the first anchoring version's Stage 5 sets has no place in the stamp, and a panel whose F rates were never measured has no name in §6.2
+
+**Found 2026-12-13, freezing §12 Stage 5's registry values (audit §271).
+Registered by the user's choice on 2026-12-13.**
+
+**What happened.** §12 Stage 5 says to set and freeze the cross-FW registry
+parameters before publication. At 0.9 two of them are registry values: B's
+absolute knots and F's slope (§6.4's B and F transfer rows). Both are read off
+the panel's own runs. The other two items that row lists are not registry
+values. The θ_sat row removed Stage 5's use of §7.3's majority rule from its
+second part, and the S₅₀ row calls the curve levels "an input to the next
+version's registration".
+
+**Part 1: the stamp cannot name the values its own scores used.** §2.1 says
+the stamp's per-version fields are "read off the run header". The header's
+`registry` field names the registry the run ran under. The runs that set B's
+knots ran before the knots existed. So the stamp's `registry@v` can never name
+the registry that carries the knots its own scores used.
+
+At 0.9 all 5,600 Stage 5 runs stamp registry@ef3852f8a1966801. That registry
+names B's knots and F's slope as pending. Replacing it would split a published
+measurement across two objects, which tools/freeze-components.mjs refuses for
+a stamped object.
+
+By the user's choice, the values are frozen as an extension instead:
+catalog/registry-stage5-0.9.json, registry-stage5@99646d24a0c4407d.
+
+- It extends registry@ef3852f8a1966801.
+- B's knots are 375.17 / 750.33 tokens.
+- F's slope is not set.
+- The stamp keeps the header's field.
+- The publication names the extension in the stamp's annex and in a Stage 5
+  section.
+- The scorer refuses the release if its panel's knots are not the frozen ones.
+
+The gap affects only the anchoring version. A later version carries the knots
+forward frozen in the registry its runs stamp (§6.3, §7.6). §7.6 conditions
+cross-version comparability "of every calibrated quantity on an unchanged
+registry". For the anchoring version, `registry@v` agreement is no longer
+sufficient for B: a reader also needs the extension.
+
+**Part 2: a panel whose F rates were never measured.** §6.2 names the panels
+that leave the F transfer row's rule unresolved: the zero-rate panel and the
+artifact-free panel. Both get the deferral branch. At 0.9 neither name fits:
+
+- No borrowed / invented classifier was run, so the macro rates the rule reads
+  were never measured (§7.5's micro API-error rates row).
+- Under the reading kappa_R_unmeasured, each class is below κ_R and contributes
+  0 to the deduction. So F is 0 at every point, whatever φ is (reading f_zero).
+
+The extension records F as "not set: the panel supplied no calibration". That
+is the deferral branch's wording, applied to a panel the branch does not name.
+§6.2 says the deferral branch publishes F as not-measurable and computes the
+composite with no F term. The f_zero reading (audit §256, decided before any
+Stage 5 result) instead publishes F as 0. The numbers agree. The labels do not.
+
+**What a version taking it up decides:**
+
+- whether the stamp of the anchoring version names the registry the values are
+  frozen in, which is a second registry field beside the header's or a field
+  read off the publication rather than the header, or whether an extension
+  object of this kind is the registered form, named in §2.1 and §2.4;
+- whether the order is changed instead: the anchoring is taken on an unscored
+  panel before the scored runs, so the scored runs can stamp the anchored
+  registry;
+- whether §6.2's closed list gains the panel whose rates were not measured
+  (instrument absence, not observation absence), and which label F carries on
+  it: not-measurable with no F term, as the deferral branch publishes, or 0, as
+  the f_zero reading published at 0.9.

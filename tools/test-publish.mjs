@@ -132,6 +132,28 @@ const { cell } = await import('./score/render-publication.mjs');
 check(cell({ state: 'not defined', reason: 'r' }) === '*not defined*: r', 'render: a state is its name and reason, never a number');
 check(cell({ value: 0.5, between_model_sd: 0.1, k: 3, n: 6 }) === '0.5 (sd 0.1) [3/6]', 'render: a value with its sd and pooled count');
 
+// ---- §12 Stage 5's confirmations and its registry extension (audit §271) -----------------
+const { pairValue } = await import('./score/views/stage5-rows.mjs');
+const { pairTest } = await import('./lib/non-degeneracy.mjs');
+const ctx5 = { rows: { n_K: 5, n_T: 5 }, settled: { doc_open_token_knots: { x_floor: 0, x_cap: 20000 } } };
+const cellRun = (extra) => ({ type: 'Modification', level: 'L3', cond: 'c2', green: true, submitted: true, opens: [], last: { accept: { new_regressions: [] } }, hints: [], ...extra });
+const opened = (tokens) => cellRun({ opens: [{ tokens }] });
+check(pairValue('K_ctx', 'Modification L3', 'c2', {}, [0, 0, 10000, 20000, 40000].map(opened), ctx5) === 50,
+  'K_ctx: the median doc.open total of the green runs on the context knots (10,000 of 20,000 is 50 points)');
+check(pairValue('K_ctx', 'Modification L3', 'c2', {}, [0, 0, 0, 0].map(opened), ctx5) === null, 'K_ctx: under n_K green runs the floor removes the point');
+const reg = (k) => cellRun({ last: { accept: { new_regressions: k ? ['t1'] : [] } } });
+check(pairValue('V_reg', 'Modification L3', 'c2', {}, [reg(1), reg(0), reg(0), reg(0), reg(0)], ctx5) === 80, 'V_reg: 100(1 − p) over the submitted runs\' last acceptance');
+check(pairValue('V_reg', 'Modification L3', 'c2', {}, [reg(1), reg(0), cellRun({ submitted: false }), reg(0), reg(0)], ctx5) === null, 'V_reg: under n_T submitted runs the floor removes the point');
+check(pairTest([100, 100, 100, 100, 100], { d_min: 5, d_near: 10 }).state === 'excluded' && pairTest([66.7, 66.7, 66.7, 66.7, 66.7], { d_min: 5, d_near: 10 }).state === 'not-near-top',
+  'the test excludes a constant pair at the top and keeps a constant one below the band (K\'s touch side at 0.9)');
+const { stage5RegistryIdentity } = await import('./lib/stage5-registry.mjs');
+const { frozenDigest } = await import('./lib/frozen-digest.mjs');
+const obj = { version: '0.9', extends: { stem: 'registry', digest: 'ef3852f8a1966801', path: 'x' }, values: { B: { lower_knot: 375, upper_knot: 750 }, F: { slope: null } }, sources: { a: 1 } };
+const d0 = frozenDigest(stage5RegistryIdentity(obj));
+check(d0 === frozenDigest(stage5RegistryIdentity({ ...obj, sources: { a: 2 }, frozen_at_utc: 'later' })), 'the Stage 5 registry\'s identity leaves its provenance out');
+check(d0 !== frozenDigest(stage5RegistryIdentity({ ...obj, values: { ...obj.values, B: { lower_knot: 376, upper_knot: 752 } } })), 'a knot moved is another Stage 5 registry');
+check(d0 !== frozenDigest(stage5RegistryIdentity({ ...obj, extends: { ...obj.extends, digest: '944ab5961d127e11' } })), 'an extension of another registry is another object');
+
 void pointsByFramework;
 console.log(`${ran} checks, ${failed} failed`);
 process.exit(failed ? 1 : 0);

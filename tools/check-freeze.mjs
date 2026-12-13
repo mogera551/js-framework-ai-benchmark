@@ -29,6 +29,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { frozenDigest, canonical, excludedIdentity, weightsIdentity, tasksIdentity, registryIdentity, harnessIdentity, catalogIdentity, CATALOG_FILES, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
 import { harnessSelf, moduleDigests, pairSpecDigests } from './lib/stamps.mjs';
+import { loadStage5Registry, STAGE5_STEM } from './lib/stage5-registry.mjs';
 import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
 import { parser } from './judge.mjs';
 
@@ -249,6 +250,30 @@ function registryRow() {
   }
   const ladderPart = f.ladder ? ` and ${f.ladder.path}` : '';
   return ['held', `${rel} — registry@${f.digest}: §6.4 of ${f.spec.path}${ladderPart} verified, ${Object.keys(f.settled ?? {}).length} value(s) settled at Stage 4, ${Object.keys(f.readings ?? {}).length} reading(s); pending at Stage 5: ${(f.pending_stage_5 ?? []).length}`];
+}
+
+/**
+ * §6.4's transfer functions — B's knots and F's slope — which §12 Stage 5 sets off
+ * the panel. They are frozen as an extension of the registry the panel's runs
+ * stamped, catalog/registry-stage5-<v>.json (tools/freeze-stage5.mjs, audit §271).
+ * The row holds where that object hashes to its digest, extends the latest
+ * registry, and the Stage 5 record it was frozen from still hashes to what it names.
+ */
+function transferRow() {
+  const rel = latestFrozen('registry');
+  if (!rel) return ['absent', 'registered in §6.4; no frozen registry for the Stage 5 values to extend'];
+  const reg = readJson(rel);
+  if (!reg) return ['partial', `${rel} does not parse`];
+  const s = loadStage5Registry(ROOT, reg.version, reg.digest);
+  if (s.state === 'none') return ['absent', `registered in §6.4 and set at Stage 5 (§12); no ${s.rel} freezes them (tools/freeze-stage5.mjs writes it)`];
+  if (s.state !== 'held') return ['partial', s.why];
+  const src = s.f.sources?.stage_5_record;
+  if (!src || !has(src.path ?? '')) return ['partial', `${s.rel} — names the Stage 5 record ${src?.path}, which is not here`];
+  const got = createHash('sha256').update(readFileSync(join(ROOT, src.path), 'utf8').split('\r\n').join('\n')).digest('hex');
+  if (got !== src.sha256) return ['partial', `${s.rel} — ${src.path} no longer hashes to the record the values were frozen from`];
+  const B = s.f.values?.B ?? {};
+  const b = typeof B.lower_knot === 'number' ? `B's knots ${B.lower_knot.toFixed(2)} / ${B.upper_knot.toFixed(2)}` : `B: ${B.state}`;
+  return ['held', `${s.rel} — ${STAGE5_STEM}@${s.f.digest}, extending registry@${reg.digest}: ${b}; F's slope ${s.f.values?.F?.state ?? 'absent'}; read off ${src.path}`];
 }
 
 /**
@@ -587,7 +612,7 @@ const MEMBERS = [
   { name: 'the execution mode, its scaffold classification, and the FW version it was made against', section: '§3.6', state: modeRow },
   { name: 'the submission protocol', section: '§2.2', state: submissionRow },
   { name: 'the run allocation of §10-1', section: '§10-1', state: allocationRow },
-  { name: 'transfer functions', section: '§6.4', state: () => ['absent', 'registered in §6.4; no frozen artifact here carries them'] },
+  { name: 'transfer functions', section: '§6.4', state: transferRow },
   { name: 'the tokenizer', section: '§6.4', state: tokenizerRow },
   { name: 'hint-ladder parameters', section: '§2.3', state: ladder },
   { name: 'the calibration registry', section: '§6.4', state: registryRow },

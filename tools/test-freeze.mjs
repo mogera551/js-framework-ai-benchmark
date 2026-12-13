@@ -522,6 +522,44 @@ for (const c of CASES) {
   rmSync(g, { recursive: true, force: true });
 }
 
+// ---- the transfer functions: B's knots and F's slope, frozen at Stage 5 (audit §271) ------
+//
+// The values §12 Stage 5 sets are frozen as an extension of the registry the runs
+// stamped. The row holds where that object hashes, extends the latest registry and
+// the record it was frozen from still hashes to what it names; each of the three
+// controls breaks one of those.
+{
+  const TRANSFER = 'transfer functions';
+  const held = baseline.rows.get(TRANSFER);
+  check(held?.mark === '+' && /registry-stage5@[0-9a-f]{16}, extending registry@[0-9a-f]{16}: B's knots [0-9.]+ \/ [0-9.]+; F's slope not set/.test(held?.detail ?? ''),
+    'the transfer row holds the Stage 5 registry: B\'s knots and F\'s state, extending the registry', `${held?.mark}: ${held?.detail}`);
+
+  const r = fixture();
+  const rec = join(r, 'corpus', 'stage-5-0.9.json');
+  writeFileSync(rec, readFileSync(rec, 'utf8') + ' ');
+  const moved = run(r).rows.get(TRANSFER);
+  check(moved?.mark === '~' && /no longer hashes to the record the values were frozen from/.test(moved?.detail ?? ''),
+    'a Stage 5 record edited after the freeze: the transfer row goes partial', `${moved?.mark}: ${moved?.detail}`);
+  rmSync(r, { recursive: true, force: true });
+
+  const v = fixture();
+  const obj = join(v, 'catalog', 'registry-stage5-0.9.json');
+  const f = JSON.parse(readFileSync(obj, 'utf8'));
+  f.values.B.lower_knot += 1;
+  writeFileSync(obj, JSON.stringify(f, null, 2));
+  const edited = run(v).rows.get(TRANSFER);
+  check(edited?.mark === '~' && /does not hash to registry-stage5@/.test(edited?.detail ?? ''),
+    'a knot edited in the frozen object: the transfer row goes partial', `${edited?.mark}: ${edited?.detail}`);
+  rmSync(v, { recursive: true, force: true });
+
+  const n = fixture();
+  rmSync(join(n, 'catalog', 'registry-stage5-0.9.json'));
+  const none = run(n).rows.get(TRANSFER);
+  check(none?.mark === '-' && /no catalog\/registry-stage5-0\.9\.json freezes them/.test(none?.detail ?? ''),
+    'without the Stage 5 registry the transfer row is absent and names the tool that writes it', `${none?.mark}: ${none?.detail}`);
+  rmSync(n, { recursive: true, force: true });
+}
+
 rmSync(base, { recursive: true, force: true });
 
 console.log(`\n${ran} checks, ${failures} failing`);

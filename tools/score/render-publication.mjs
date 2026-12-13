@@ -49,7 +49,11 @@ export function render(pub) {
   out.push('```', '', `Annex: ${pub.stamp.annex.digest_rule}.`, '');
   out.push(`- corpus = ${pub.stamp.annex.corpus.digest_of.join(', ')}`);
   out.push(`- mode = ${pub.stamp.annex.mode.digest_of.join('; ')}`);
-  out.push(`- catalog framework versions: ${pub.stamp.annex.catalog.framework_versions.join(', ')}`, '');
+  out.push(`- catalog framework versions: ${pub.stamp.annex.catalog.framework_versions.join(', ')}`);
+  const s5 = pub.stamp.annex.registry_stage5;
+  if (s5 && !isState(s5)) out.push(`- registry, Stage 5 extension = ${s5.object}, extending ${s5.extends}: ${stage5Values(s5.values)} — ${s5.reading}`);
+  else if (s5) out.push(`- registry, Stage 5 extension: ${cell(s5)}`);
+  out.push('');
   out.push('## Published values (§7.2)', '');
   out.push('| Framework | AOI-total (95% CI) | sd | AOI-core (95% CI) | sd | I | R | P | V | K | T | A | L | D |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const fw of p.order_by_aoi_total) {
@@ -80,7 +84,68 @@ export function render(pub) {
   }
   out.push('## Comparability declaration (§7.6)', '');
   for (const s of pub.comparability.statements) out.push(`- **${s.what}**${s.detail ? ` — ${s.detail}` : ''}${s.row ? ` (${s.row})` : ''}${s.rows ? ` (${s.rows.join('; ')})` : ''}`);
+  if (pub.stage_5) out.push('', ...renderStage5(pub.stage_5));
   return out.join(LF) + LF;
+}
+
+/** B's knots and F's slope as the frozen extension holds them. */
+function stage5Values(v) {
+  const b = typeof v.B?.lower_knot === 'number' ? `B's knots ${num(v.B.lower_knot)} / ${num(v.B.upper_knot)} ${v.B.unit}` : `B: ${v.B?.state}`;
+  return `${b}; F's slope ${v.F?.slope ?? v.F?.state}`;
+}
+
+const testCell = (t) => esc(`${t.state} (ŝ ${num(t.s_hat)}, U ${num(t.U)}, median ${num(t.median)})`);
+
+/** §12 Stage 5's items, as the frozen record holds them. */
+function renderStage5(s) {
+  if (isState(s)) return ['## Stage 5 record (§12)', '', cell(s)];
+  const out = ['## Stage 5 record (§12)', ''];
+  out.push(`Read from ${s.record} (sha256 ${s.record_sha256}), the record of the items ${s.spec_site} lists; the two registry values in it are frozen in ${s.registry_stage5.object} (${s.registry_stage5.path}), extending ${s.registry_stage5.extends}, the registry the ${num(s.panel.runs)} runs stamped.`, '');
+  const c = s.cross_fw_registry;
+  out.push('### Cross-FW registry parameters', '', '| Parameter | Value | Reading |', '|---|---|---|');
+  const b = c.b_knots;
+  out.push(`| B's absolute knots | ${typeof b.lower_knot === 'number' ? `${num(b.lower_knot)} / ${num(b.upper_knot)} tokens` : esc(b.state)} | ${esc([b.rule, b.population, b.panel, b.anchoring].filter(Boolean).join('; '))} |`);
+  out.push(`| F's slope | ${esc(c.f_slope.state)} | ${esc([c.f_slope.why, c.f_slope.named_panels, c.f_slope.consequence].join('; '))} |`);
+  const v = c.saturation.verdict;
+  out.push(`| Cross-FW saturation | removed from the P_L1 pool: ${v.excluded_from_the_pool.length ? esc(v.excluded_from_the_pool.join(', ')) : 'none'}; decided on no evidence: ${esc(v.tasks_with_an_empty_coverage_complete_set.join(', ') || 'none')} | ${esc(`${c.saturation.reading}; θ_sat ${c.saturation.theta_sat}; ${v.note}`)} |`);
+  out.push(`| R's merge configuration | ${esc(c.r_merge_configuration.configuration)} | ${esc(c.r_merge_configuration.reading)} |`, '');
+  if (Array.isArray(b.counts)) {
+    out.push('| Framework | B count (mean over its points) |', '|---|---|');
+    for (const x of b.counts) out.push(`| ${x.framework} | ${num(x.count)} |`);
+    out.push('');
+  }
+  const L = c.s50_curve_levels;
+  const taus = Object.values(L.levels)[0].map((x) => x.tau);
+  out.push(`The cross-FW AOI(τ) curve levels S₅₀ (${L.s50}) is read against — ${L.reading}.`, '');
+  out.push(`| Framework | ${taus.map((t) => `AOI(${t.toLocaleString('en-US')})`).join(' | ')} |`, `|---|${taus.map(() => '---').join('|')}|`);
+  for (const [fw, xs] of Object.entries(L.levels)) out.push(`| ${fw} | ${xs.map((x) => `${num(x.aoi)} (sd ${num(x.between_model_sd)})`).join(' | ')} |`);
+  out.push('');
+  const e = s.exclusion_set;
+  const models = Object.keys(e.tested[0]?.per_model ?? {});
+  out.push('### The Stage 4 exclusion set against the panel', '', `${e.item}. The test is §7.1's (d_min ${e.registered.d_min}, d_near ${e.registered.d_near}), at ${e.excluded_at}.`, '');
+  for (const g of e.grains) out.push(`- Grain: ${g}`);
+  out.push(`- D: ${cell(e.d_pairs)}`);
+  out.push(`- Tested at Stage 4: ${e.summary.tested_pairs} pairs, ${e.summary.agree_at_every_grain} agreeing at every grain; disagreeing: ${e.summary.disagree.length ? e.summary.disagree.map((d) => `${d.view} × ${d.cell} (${d.condition}), kept at Stage 4`).join('; ') : 'none'}; under-powered: ${e.summary.under_powered.length ? e.summary.under_powered.join('; ') : 'none'}`);
+  out.push(`- Not tested at Stage 4: ${e.summary.untested_pairs} pairs, of which the test would exclude ${e.summary.untested_the_test_would_exclude.length} at one grain or more; they keep their weight (§13-10)`, '');
+  out.push(`| View | Cell | Condition | Stage 4 | ${models.join(' | ')} | Framework means | Agrees |`, `|---|---|---|---|${models.map(() => '---').join('|')}|---|---|`);
+  for (const r of e.tested) {
+    const ag = Object.entries(r.agrees).map(([k, x]) => `${k}: ${x === null ? 'under-powered' : x ? 'yes' : 'no'}`).join('; ');
+    out.push(`| ${r.view} | ${r.cell} | ${r.condition} | ${r.stage_4} | ${models.map((m) => testCell(r.per_model[m].test)).join(' | ')} | ${testCell(r.framework_means.test)} | ${esc(ag)} |`);
+  }
+  out.push('', `| View | Cell | Condition | ${models.join(' | ')} | Framework means |`, `|---|---|---|${models.map(() => '---').join('|')}|---|`);
+  for (const r of e.untested) out.push(`| ${r.view} | ${r.cell} | ${r.condition} | ${models.map((m) => testCell(r.per_model[m].test)).join(' | ')} | ${testCell(r.framework_means.test)} |`);
+  out.push('');
+  const w = s.view_weights;
+  out.push('### The view weights against the panel', '', `${w.item}. The registered view weights stand (${w.weights_at}); the largest effective-weight ratio to the uniform share is ${num(w.largest_ratio_to_uniform_share)} against e_cap ${w.e_cap}. ${w.reading}.`, '');
+  if (w.cells_past_e_cap.length) {
+    out.push('| Framework | Cell | Ratio to the uniform share | Points past e_cap | Class |', '|---|---|---|---|---|');
+    for (const x of w.cells_past_e_cap) out.push(`| ${x.framework} | ${x.cell} | ${num(x.ratio_to_uniform_share)} | ${x.breach} | ${esc(x.class)} |`);
+    out.push('');
+  }
+  const a = s.redundancy_audit;
+  out.push('### The inter-axis redundancy audit (§11-8)', '', `- Unit: ${a.unit}`, `- V·K·I decision rule: ${cell(a.vki_decision_rule)}`, `- Defined pairs: ${a.defined_pairs.length ? a.defined_pairs.map((p) => `${p.pair} ρ ${num(p.rho)} (95% ${p.ci95_two_sided.map(num).join('–')})`).join('; ') : 'none'}`, `- Published in: ${a.published_in}`, '');
+  out.push('### The first published measurement', '', `- ${s.first_publication.publication}`, `- §2.4 residue: ${s.first_publication.section_2_4_residue}`);
+  return out;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

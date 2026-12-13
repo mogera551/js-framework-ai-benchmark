@@ -38,6 +38,14 @@ refuses to load the corpus rather than ranking an empty one, and
 - `adversarial.json`, `c-mix.json` — §3.4's noise and §3.5's C-mix set.
 - `judge-conformance.json`, `judge-residue.json` — §5.2-D's judge, measured.
 - `stage-3.json`, `stage-4.json` — what each stage built or could not reach.
+- `stage-5-0.9.json` — §12 Stage 5 of 0.9, item by item: the cross-FW
+  registry values with the readings they carry, the Stage 4 exclusion set and
+  view weights confirmed against the panel, the redundancy audit and the first
+  publication. `tools/record-stage5.mjs` writes it from the traces; B's knots
+  and F's slope are frozen from it by `tools/freeze-stage5.mjs` into
+  `catalog/registry-stage5-0.9.json`, an extension of the registry the runs
+  stamped (audit §271). Do not edit by hand: the frozen extension names this
+  file's digest.
 - `publication-0.9.json` — 0.9's publication: §7.2's stamp and published
   values, §7.4's between-model variance, §7.5's thirty-four rows and §7.6's
   statements, built by `tools/score/publish.mjs` from Stage 5's traces and

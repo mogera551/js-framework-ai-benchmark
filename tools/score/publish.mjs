@@ -26,6 +26,7 @@ import { exclusionComposites, thresholdBoundary } from './views/composite-rows.m
 import { unpricedProse } from './views/prose-rows.mjs';
 import { localizationOverCount } from './views/localization-rows.mjs';
 import { versionStamp, publishedValues, varianceReport, comparabilityStatements } from './views/published.mjs';
+import { stage5Section } from './views/stage5-rows.mjs';
 import { loadTrap, placementsFor, trapMatrix } from './lib/trap.mjs';
 import { trappedNorms } from './axes/r.mjs';
 import { taskManifest } from './lib/runs.mjs';
@@ -52,19 +53,24 @@ export function ledgerWallClock(root) {
   };
 }
 
+/** Per framework, the trapped norms the R rows and the effective-weight table read. */
+export function trapNormsFor({ root, ctx, version }) {
+  const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${version}.json`), 'utf8'));
+  const trap = loadTrap({ root, tasksFile });
+  const matrix = trapMatrix(root, ctx.matrix);
+  return (framework) => {
+    const placements = placementsFor(framework, trap, matrix);
+    const manifests = new Map(placements.map((pl) => [pl.task, taskManifest(root, pl.task)]));
+    return trappedNorms({ framework, placements, goldSets: trap.goldSets, manifests });
+  };
+}
+
 export function publish({ root = ROOT, dirs, score, only = null }) {
   if (!score) throw new Error('the publication reads the scored output: pass --score');
   const ctx = loadContext({ root, version: score.version ?? '0.9' });
   const runs = dirs.flatMap((d) => loadRuns({ root, dir: d }));
   const wallClock = ledgerWallClock(root);
-  const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${score.version ?? '0.9'}.json`), 'utf8'));
-  const trap = loadTrap({ root, tasksFile });
-  const matrix = trapMatrix(root, ctx.matrix);
-  const normsFor = (framework) => {
-    const placements = placementsFor(framework, trap, matrix);
-    const manifests = new Map(placements.map((pl) => [pl.task, taskManifest(root, pl.task)]));
-    return trappedNorms({ framework, placements, goldSets: trap.goldSets, manifests });
-  };
+  const normsFor = trapNormsFor({ root, ctx, version: score.version ?? '0.9' });
   let coverage = null;
   const coverageRow = () => (coverage ??= pushCoverage(runs, { root }));
   let saturation = null;
@@ -115,11 +121,12 @@ export function publish({ root = ROOT, dirs, score, only = null }) {
   return {
     version: score.version ?? '0.9',
     runs: runs.length,
-    stamp: versionStamp(runs, score),
+    stamp: versionStamp(runs, score, { root }),
     published: publishedValues(score, runs),
     variance: varianceReport(score),
     rows,
     comparability: comparabilityStatements(score, rows),
+    stage_5: stage5Section({ root, version: score.version ?? '0.9' }),
     ...(only ? { only } : {}),
   };
 }

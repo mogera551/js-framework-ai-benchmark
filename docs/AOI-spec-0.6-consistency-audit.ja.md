@@ -55140,3 +55140,114 @@ node tools/score/render-publication.mjs corpus/publication-0.9.json --out docs/A
 - 0.9 の Stage 5 は、floor の 5,600 本、採点、公開の表、公開物の置き場所まで終わった。0.9 の版で後に回したものは、carry-forward 1〜15（`docs/AOI-spec-0.9-carry-forward.md`）にある。
 
 ---
+
+## §271 §12 Stage 5 の残りを閉じた —— B の knot と F の slope を registry の拡張として凍結した（registry-stage5@99646d24a0c4407d）。Stage 5 の記録（`corpus/stage-5-0.9.json`）を作り、Stage 4 の除外集合と view の重みを panel に照らした。carry-forward 16
+
+2026-12-13、§270 の続き。1.0 に向けたユーザーのメモ（`docs/AOI-spec-1.0-convergence.ja.md`、未追跡）を読んで spec と照らし、ユーザーの承認を得て始めた。
+
+### 1. 見つけたこと
+
+§12 Stage 5 の行は、次の四つを挙げている。
+
+- cross-FW の registry の値を決め、公開の前に凍結する。
+- Stage 4 の除外集合と view の重みを panel に照らして確かめ、比べた結果を公開する（決め直さない）。
+- 軸の冗長性の監査（§11-8）をする。
+- 最初の公開をする。
+
+照らした結果、次の四点が分かった。
+
+1. **registry の値が凍結されていなかった。** registry@ef3852f8a1966801 の `pending_stage_5` に四つが残っていた。採点の道具は B の knot を計算して使っていたが、凍結はしていなかった。
+2. **照合をしていなかった。** 除外集合と view の重みを panel に照らす照合をしていなかった。
+3. **§255 の名指しの訂正。** pending の四つのうち、registry の値は B の knot と F の slope の二つだけである。θ_sat の行は「Stage 5 で §7.3 の多数決を当てる部分を、第二の部分から外した」と書いている（多数決は θ_sat を読む側である）。S₅₀ の行は、曲線の水準を「次の版の登録への入力」と書いている。§255 で pending として名指したとき、この区別をしていなかった。
+4. **二つの規定のぶつかり。**
+   - §2.1 は、stamp の版ごとの欄を run の header から読むと定めている。B の knot は、その run 自身から決まる。そのため、最初に anchor する版では、stamp の `registry@v` が knot を持つ registry を名指せない。
+   - F について、0.9 は分類器を走らせていないので、率そのものがない。§6.2 が閉じた一覧で名指す二つの panel（率がすべて 0 の panel、artifact がない panel）のどちらでもない。
+
+### 2. ユーザーの判断（すべて推奨）
+
+| 問い | 選んだもの | ほかの選択肢 |
+|---|---|---|
+| B と F の凍結の形 | 拡張の registry。ef38 は置き換えず、土台として名指す別の object にする。stamp の registry 欄は ef38 のまま（§2.1 どおり）で、公開物の付表と §2.4 の「版の registry」に拡張を載せる。採点は knot をこの object と照らし、合わなければ拒否する | stamp が新しい object を名指す（§2.1 の「header から読む」に反する）。凍結しない（§12 を実行しないまま） |
+| Stage 5 の記録 | `corpus/stage-5-0.9.json` を作る（`corpus/stage-4-0.9.json` と同じ形） | 公開物に書くだけ |
+| carry-forward | 16 に二点をまとめて登録する | 16 と 17 に分ける。登録しない |
+
+### 3. 作ったもの
+
+| ファイル | 中身 |
+|---|---|
+| `tools/lib/stage5-registry.mjs` | 拡張の identity（版、土台の registry の digest、値）。trace の集合の digest。読み込み。HARNESS_MODULES ではないので、harness@ は動かない |
+| `tools/record-stage5.mjs` | §12 Stage 5 の項目ごとの記録を trace と採点から作る。時刻も乱数も読まない |
+| `corpus/stage-5-0.9.json` | 上の出力（93,691 バイト） |
+| `tools/freeze-stage5.mjs` | 記録から B と F を取り、`catalog/registry-stage5-0.9.json` を凍結する。二度目の実行では同じ identity なので触らない。違えば拒否する |
+| `catalog/registry-stage5-0.9.json` | registry-stage5@99646d24a0c4407d。registry@ef3852f8a1966801 を拡張する。出所は記録の sha256 と、trace 5,600 本の集合の digest（`9e4f592d…`） |
+| `tools/score/views/stage5-rows.mjs` | 除外集合の照合、view の重みの照合、公開物の Stage 5 の節 |
+| `tools/score/score.mjs` | 拡張を読む。採点する集合が拡張を凍結した release と同じ trace（バイト単位）なら、panel の knot が凍結した値と一致しなければ拒否する。ほかの集合（片方のモデルだけなど）は、その集合の panel の knot で採点し、そう報告する |
+| `tools/check-freeze.mjs` | transfer functions の行を「凍結物がない」（absent）から held にした。拡張が digest どおりで、最新の registry を拡張し、記録が名指す sha256 のままであることを確かめる。held 34・partial 1・absent 0（前は 33・1・1） |
+| 公開物 | stamp の付表に拡張の行、§7.6 に「B の knot はこの版で anchor し、F の slope は anchor しない」、Stage 5 の節を足した。`tools/score/publish.mjs` は trap の norm を読む部分を `trapNormsFor` として切り出した |
+
+### 4. 凍結した値と記録したもの
+
+- **B の knot：** 375.17／750.33 token。FW ごとの数（点の平均）は react 375.17、vue 350.92、svelte 307.75、solid 376.75、angular 415.58 で、⌈5/2⌉ = 3 番目が react の 375.17 である。zero-median の panel でも artifact のない panel でもないので、規則は解ける。これが最初に較正を与えた panel なので、re-anchoring を宣言する版が来るまで、凍結したまま引き継がれる（§6.3、§7.6）。
+- **F の slope：** 「設定しない：この panel は較正を与えなかった」。理由は 1 の 4 のとおりで、carry-forward 16 の第二部に登録した。
+- **cross-FW の saturation：** L1 の二つの task（t-note-list、t-tally-board）は、どちらも coverage-complete な FW が 0 である。そのため P_L1 の pool に残り、「根拠なしで決まった」と注記される（§7.3）。pool から外れた task はない。
+- **R の merge の構成：** {R1, R2–5}。Stage 5 の結果より前に、読み kappa_R_unmeasured として凍結済みである。
+- **S₅₀ を読む AOI(τ) の水準**（次の版の入力。FW の値は二つの点の平均）：
+
+| FW | AOI(0) | AOI(8,000) | AOI(32,000) |
+|---|---|---|---|
+| react | 100 | 96.67（sd 4.71） | 83.33（sd 14.14） |
+| vue | 90（sd 14.14） | 91.67（sd 11.79） | 93.33（sd 9.43） |
+| svelte・solid・angular | 100 | 100 | 100 |
+
+### 5. 除外集合と view の重みの照合（決め直さない）
+
+検定は §7.1 のもの（d_min 5、d_near 10。Stage 4 の slice と同じ `tools/lib/non-degeneracy.mjs`）である。粒度は二つ取った。
+
+- **モデルごと：** 5 FW の、そのモデルの点の値。slice が一つのモデルで取った粒度である。
+- **FW の平均：** 公開値の粒度である。
+
+D の組は、D がどの点でも降格し、Stage 5 で D の統計を取っていないので、試していない。
+
+**Stage 4 が試した 12 組。** 11 組はどの粒度でも Stage 4 と一致した。違ったのは、A × Generation L1（C2）の 1 組である。
+
+- Stage 4 では「区間が d_min をまたぐ」として残した。
+- Stage 5 では、opus は同じく「またぐ」（angular だけが 95）、sonnet は 5 FW すべて 100 で「除外」、FW の平均（angular 97.5）でも「除外」になる。
+- 次の版の改訂の候補として記録する。
+
+K の touch の側の 2 組は、どの点でも 66.67（中央値 2 ファイル）である。散らばりはないが、上端の帯の外なので、検定は除外しない（`not-near-top`）。K は FW を分けていない（§265）。
+
+**Stage 4 が試さなかった 35 組（§13-10、重みを持ったまま）。** 33 組は、どれかの粒度で検定が「除外」を返す。
+
+- V（StG・EOR）の 4 組と T の 4 組は、どの粒度でも除外。
+- L は 9 組のうち 8 組（すべての粒度で除外は 4 組）。
+- A は 16 組のうち 15 組（同 12 組）。
+- P は 2 組とも opus で除外。
+- 除外されないのは、L の Generation L2（C1-32000）と、A の Repair L2（C2）だけである。
+
+0.9 では何も動かさない。天井に張りついた cell が多いという事実は、1.0 の検討（task の難しさ、§13-10 の重みを持ったままの組）の材料になる。
+
+**view の重み。** 登録の重み（weights@820e3c287b76b388）はそのまま立つ。panel に照らすと次のとおりである。
+
+- 有効重みの最大は solid の Trap L2・L3 の 2.396 倍で、R の配置による FW ごとの類である（公開して改訂の候補にするが、発火させない）。
+- 重みだけの類では、X = {D, L} の点で Repair L2・L3 が 2.089 倍になる。react・svelte・solid・angular は 2 点とも、vue は 1 点である。carry-forward 15 のとおりである。
+
+**冗長性の監査。** V・K・I はどの点でも一定なので、§11-8 の規則は読むものを持たない（「定義できない」）。定義できる組は P·A だけで、ρ −0.17 である。
+
+### 6. 検査
+
+- test-freeze 61/0（transfer functions の行に 4 件足した：held、記録を書き換えると partial、knot を書き換えると partial、拡張がないと absent）。
+- test-publish 47/0（8 件足した：K_ctx と V_reg の値と床、一定の組の検定、拡張の identity が出所を含まないこと、knot や土台が変われば別の object になること）。
+- test-score 112/0。
+- **拒否の確認。** knot を 341／682 にずらし、digest を合わせた拡張を一時的に置いて、release を採点した。採点は拒否した。そのあと元のファイルに戻し、`tools/freeze-stage5.mjs` が「already frozen; left untouched」を返すことで、99646d… に戻ったことを確かめた。
+- **公開物を作り直した。** §270 の三つの command は、そのまま公開物を作り直す。公開物は commit した記録と拡張を読み、記録が拡張の名指す sha256 でなければ止まる。
+
+### 7. 費用と残り
+
+費用はない（API を使っていない）。台帳は $652.90/$675 のままである。
+
+残りは次の二つである。
+
+- §2.4 が公開を求める trace と、tree_hash で結ばれた artifact の置き場所。
+- 1.0 に向けた判断（ユーザーのメモの §5）。
+
+---

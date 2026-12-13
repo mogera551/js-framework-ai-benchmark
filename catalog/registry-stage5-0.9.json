@@ -1,0 +1,34 @@
+{
+  "_what": "The registry values §12 Stage 5 of 0.9 set (§6.4's B and F transfer rows), frozen as an extension of registry@ef3852f8a1966801, the registry the panel's runs stamped. The runs' stamps keep that registry, as §2.1 reads the stamp off the run header; the publication carries this object beside it (§2.4). registry-stage5@v is the digest of its identity: the version, the registry it extends and these values (tools/lib/stage5-registry.mjs, audit §271).",
+  "version": "0.9",
+  "extends": {
+    "stem": "registry",
+    "digest": "ef3852f8a1966801",
+    "path": "catalog/registry-0.9.json"
+  },
+  "values": {
+    "B": {
+      "lower_knot": 375.16666666666663,
+      "upper_knot": 750.3333333333333,
+      "unit": "tokens, in the registered tokenizer",
+      "row": "§6.4 B transfer function"
+    },
+    "F": {
+      "slope": null,
+      "state": "not set: the panel supplied no calibration",
+      "row": "§6.4 F transfer function"
+    }
+  },
+  "sources": {
+    "stage_5_record": {
+      "path": "corpus/stage-5-0.9.json",
+      "sha256": "732c5004fb1a70954c591f539e23329192a66dbcb678c92bb381759f9c79e88c"
+    },
+    "traces": {
+      "traces": 5600,
+      "sha256": "9e4f592d33c41242561005337a2519e7df3643082d2781656270145c0c2c3181"
+    }
+  },
+  "digest": "99646d24a0c4407d",
+  "frozen_at_utc": "2026-12-13T07:31:15.139Z"
+}

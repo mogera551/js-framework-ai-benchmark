@@ -10,11 +10,12 @@
 // (the user's decision of 2026-12-13).
 import { createHash } from 'node:crypto';
 import { state, FRAMEWORKS, mean, sampleSd, round } from './common.mjs';
+import { loadStage5Registry, STAGE5_STEM } from '../../lib/stage5-registry.mjs';
 
 const sha16 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 const fieldOf = (name, v) => (v.startsWith(`${name}@`) ? v.split(' ')[0] : `${name}@${v}`);
 
-export function versionStamp(runs, score) {
+export function versionStamp(runs, score, { root = null } = {}) {
   const one = (k) => {
     const vals = [...new Set(runs.map((r) => r.stamps?.[k]))];
     if (vals.length !== 1) throw new Error(`the ${k} stamp is not one value over the runs: ${vals.length}`);
@@ -48,6 +49,20 @@ export function versionStamp(runs, score) {
     excluded: fieldOf('excluded', excluded),
   };
   const head = [fields.index, fields.model_set, fields.harness, fields.corpus, fields.retriever, fields.catalog, fields.tasks, fields.weights, fields.registry, fields.judge, fields.tokenizer, fields.mode, fields.excluded].join(' / ');
+  // The registry values Stage 5 set (B's knots, F's slope), frozen as an extension of the
+  // registry the runs stamped (audit §271). The stamp's field stays the header's (§2.1);
+  // the annex names the extension, which is part of the registry as it stood (§2.4).
+  const regDigest = /registry@([0-9a-f]{16})/.exec(fields.registry)?.[1] ?? null;
+  const s5 = root ? loadStage5Registry(root, score.version ?? '0.9', regDigest) : { state: 'none' };
+  if (s5.state !== 'none' && s5.state !== 'held') throw new Error(`the Stage 5 registry is not one the publication reads: ${s5.why}`);
+  const registryStage5 = s5.state === 'held'
+    ? {
+      object: `${STAGE5_STEM}@${s5.f.digest}`,
+      extends: `registry@${s5.f.extends.digest}`,
+      values: s5.f.values,
+      reading: 'the stamp\'s registry field is read off the run header (§2.1) and names the registry the runs ran under; the values §12 Stage 5 set off those runs cannot be in it, and are frozen in this extension, published with it as the registry as it stood for the version (§2.4). That the stamp alone cannot name them is carried as item 16',
+    }
+    : state('notApplicable', 'no Stage 5 registry is frozen for this version');
   return {
     fields,
     count: 14,
@@ -57,6 +72,7 @@ export function versionStamp(runs, score) {
       corpus: { digest_of: corpus.split(' ') },
       mode: { digest_of: modes },
       catalog: { framework_versions: catalog.split(' ').slice(1).join(' ').split('+') },
+      registry_stage5: registryStage5,
       digest_rule: 'a field whose component carries several digests is written as the first 16 hex digits of the SHA-256 of its component strings, one per line in sorted order (mode) or as the trace carries them (corpus)',
     },
   };
@@ -151,6 +167,9 @@ export function comparabilityStatements(score, rows) {
       { what: 'A\'s trap-row share', row: 'Trap-row effective weights (L823)' },
       { what: 'I\'s applicability profile and the false-positive bound per route; the runtime route is unsettled (κ not measured), so I is comparable within the version only', rows: ['Norm applicability profile (L835)', 'Norm coverage profile (L839)', 'Judged-instrument agreement (L828)'] },
       { what: 'cross-version conditions this version sets: T is scored from the migration success rate alone and F\'s classes contribute 0, both under the reading kappa_R_unmeasured' },
+      score.registry_stage5?.state === 'held'
+        ? { what: 'B\'s knots are anchored at this version and F\'s slope is not', detail: `B's knots ${round(score.registry_stage5.b_knots_frozen.lower, 2)} / ${round(score.registry_stage5.b_knots_frozen.upper, 2)} tokens, read off this panel as the first that supplies a calibration and frozen as ${score.registry_stage5.object}, extending ${score.registry_stage5.extends}; they are carried forward frozen until a version declares a re-anchoring (§6.3, §7.6). F's slope: ${score.registry_stage5.f_slope}, so no F anchoring stands after this version`, row: 'Stage 5 record (§12)' }
+        : { what: 'B\'s knots and F\'s slope', detail: 'not frozen for this version' },
       { what: 'F\'s trap share beside R\'s off-corpus share', rows: ['Micro API-error rates (L831)', 'R per-stage and per-norm detail (L822)'] },
       { what: 'submission rates beside F and B', row: 'Submission and green rates (L827)' },
       { what: 'capped values beside n_lev and the submission rate', detail: score.points.some((p) => p.caps?.boot || p.caps?.core) ? 'see the gate evidence row' : 'none: no value is capped at 0.9' },

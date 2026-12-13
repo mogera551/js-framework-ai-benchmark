@@ -36,6 +36,7 @@ import { ROWS } from './lib/constants.mjs';
 import { bootstrapPoint, bootstrapFramework, rInterval, noInterval, RESAMPLES } from './lib/ci.mjs';
 import { checkAllocation } from './lib/allocation.mjs';
 import { admissionProblems } from './lib/admit.mjs';
+import { loadStage5Registry, traceSetDigest, sameKnots, STAGE5_STEM } from '../lib/stage5-registry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -186,7 +187,8 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
     return { point: p, fw, scored: scoreRuns(p, p.runs, env, fw) };
   });
   const knots = bKnots(frameworkCounts(points.map((x) => x.scored)));
-  const composed = points.map((x) => ({ ...x.scored, composites: pointComposites(x.scored, knots, ctx.weights) }));
+  const stage5 = stage5Registry({ root, version, ctx, dirs, knots });
+  const composed =points.map((x) => ({ ...x.scored, composites: pointComposites(x.scored, knots, ctx.weights) }));
   // Per framework: the mean over its points, and the between-model variance.
   const byFw = new Map();
   composed.forEach((p, i) => {
@@ -235,7 +237,40 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
       }),
     };
   }
-  return { version, readings: SCORING_READINGS, admission: { problems: admission, admitted: admission.length === 0 }, b_knots: knots, points: composed, frameworks, rows: ROWS, ci };
+  return { version, readings: SCORING_READINGS, admission: { problems: admission, admitted: admission.length === 0 }, b_knots: knots, registry_stage5: stage5, points: composed, frameworks, rows: ROWS, ci };
+}
+
+/**
+ * The registry values Stage 5 set, frozen as an extension of the registry the runs
+ * stamped (tools/lib/stage5-registry.mjs, audit §271). Where the scored set is the
+ * release the values were read off — the same traces, byte for byte — the panel's
+ * knots must be the frozen ones, and scoring refuses otherwise; another set (a
+ * development pass, one model's half) is scored on its own panel's knots and says so.
+ */
+function stage5Registry({ root, version, ctx, dirs, knots }) {
+  const s = loadStage5Registry(root, version, ctx.registryDigest);
+  if (s.state === 'none') return { state: 'none', why: `no ${s.rel}: B's knots are the panel's and not frozen` };
+  if (s.state !== 'held') throw new Error(`scoring refused: ${s.why} — a frozen object edited after its freeze is not one scoring reads`);
+  const B = s.f.values?.B ?? {};
+  const frozen = { lower: B.lower_knot ?? null, upper: B.upper_knot ?? null };
+  const release = traceSetDigest(root, dirs).sha256 === s.f.sources?.traces?.sha256;
+  const agree = sameKnots(frozen, knots);
+  if (release && !agree) {
+    throw new Error(`scoring refused: the release the values in ${s.rel} were frozen on gives B's knots ${knots.lower} / ${knots.upper}, and ${STAGE5_STEM}@${s.f.digest} froze ${frozen.lower} / ${frozen.upper}`);
+  }
+  return {
+    state: 'held',
+    object: `${STAGE5_STEM}@${s.f.digest}`,
+    extends: `registry@${s.f.extends?.digest}`,
+    path: s.rel,
+    release,
+    b_knots_frozen: frozen,
+    b_knots_agree: agree,
+    f_slope: s.f.values?.F?.state ?? null,
+    reading: release
+      ? 'the scored set is the release the values were frozen on, and the panel\'s knots are the frozen ones'
+      : 'the scored set is not the release the values were frozen on; it is scored on its own panel\'s knots, which are not the version\'s',
+  };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

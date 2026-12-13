@@ -17,6 +17,7 @@ Annex: a field whose component carries several digests is written as the first 1
 - corpus = sealed@6fb61f8e16cfbead, adversarial@edfcb93cef5ac4a7, c-mix@8cfd6795b6668956
 - mode = documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b; documented default development configuration (§3.6); scaffold react@5963e6e37f416951; documented default development configuration (§3.6); scaffold solid@7bc133838d2bcfb9; documented default development configuration (§3.6); scaffold svelte@17bdc4cf34a729bd; documented default development configuration (§3.6); scaffold vue@bb48adbce5cc6839
 - catalog framework versions: angular@20.3.29, react@19.2.8, solid@1.9.15, svelte@5.56.10, vue@3.5.41
+- registry, Stage 5 extension = registry-stage5@99646d24a0c4407d, extending registry@ef3852f8a1966801: B's knots 375.1667 / 750.3333 tokens, in the registered tokenizer; F's slope not set: the panel supplied no calibration — the stamp's registry field is read off the run header (§2.1) and names the registry the runs ran under; the values §12 Stage 5 set off those runs cannot be in it, and are frozen in this extension, published with it as the registry as it stood for the version (§2.4). That the stamp alone cannot name them is carried as item 16
 
 ## Published values (§7.2)
 
@@ -4083,6 +4084,7 @@ Grain: per framework and cell (C2): the failing shares (the mean over the framew
 - **A's trap-row share** (Trap-row effective weights (L823))
 - **I's applicability profile and the false-positive bound per route; the runtime route is unsettled (κ not measured), so I is comparable within the version only** (Norm applicability profile (L835); Norm coverage profile (L839); Judged-instrument agreement (L828))
 - **cross-version conditions this version sets: T is scored from the migration success rate alone and F's classes contribute 0, both under the reading kappa_R_unmeasured**
+- **B's knots are anchored at this version and F's slope is not** — B's knots 375.17 / 750.33 tokens, read off this panel as the first that supplies a calibration and frozen as registry-stage5@99646d24a0c4407d, extending registry@ef3852f8a1966801; they are carried forward frozen until a version declares a re-anchoring (§6.3, §7.6). F's slope: not set: the panel supplied no calibration, so no F anchoring stands after this version (Stage 5 record (§12))
 - **F's trap share beside R's off-corpus share** (Micro API-error rates (L831); R per-stage and per-norm detail (L822))
 - **submission rates beside F and B** (Submission and green rates (L827))
 - **capped values beside n_lev and the submission rate** — none: no value is capped at 0.9
@@ -4091,3 +4093,128 @@ Grain: per framework and cell (C2): the failing shares (the mean over the framew
 - **excluded@v and the slice composition, with the untested pairs** — 9 pairs excluded (Non-degeneracy evidence (L842))
 - **cross-version comparability is a condition per quantity (§7.6, L867): its definition, excluded@v and every registry row, stamp field and instrument state it names must agree**
 - **warning** — plotting AOI-total across heterogeneous versions is invalid (§7.6)
+
+## Stage 5 record (§12)
+
+Read from corpus/stage-5-0.9.json (sha256 732c5004fb1a70954c591f539e23329192a66dbcb678c92bb381759f9c79e88c), the record of the items docs/AOI-spec-0.9.md, §12, the Stage 5 row lists; the two registry values in it are frozen in registry-stage5@99646d24a0c4407d (catalog/registry-stage5-0.9.json), extending registry@ef3852f8a1966801, the registry the 5600 runs stamped.
+
+### Cross-FW registry parameters
+
+| Parameter | Value | Reading |
+|---|---|---|
+| B's absolute knots | 375.1667 / 750.3333 tokens | the lower knot is the ⌈n/2⌉-th of the per-framework counts in non-decreasing order (§6.3; the B transfer row's order statistic), the upper twice it; a framework's count is the mean over its points (decision 2-1, audit §256); Generation tasks under C2, the final artifact, counted with the registered tokenizer (§6.3; reading b_count); neither a zero-median nor an artifact-free panel (§6.3), so the rule resolves; the first panel that supplies a calibration: these knots anchor B and are carried forward frozen until a version declares a re-anchoring (§6.3, the B transfer row, §7.6) |
+| F's slope | not set: the panel supplied no calibration | no borrowed / invented classifier was run at 0.9, so the macro rates the F transfer row's order statistics are taken over are not measured (the micro API-error rates row); under the reading kappa_R_unmeasured each class is below κ_R and contributes 0 to the deduction (§6.2), so F is 0 at every point whatever φ (reading f_zero); §6.2 names two panels that leave the rule unresolved, the zero-rate and the artifact-free panel; a panel whose rates were never measured is neither, which is carried as item 16 of the carry-forward record; no slope is anchored at 0.9; the first version whose panel supplies a calibration anchors φ under the F transfer row |
+| Cross-FW saturation | removed from the P_L1 pool: none; decided on no evidence: t-note-list, t-tally-board | not a registry value: the θ_sat row removed Stage 5's application of §7.3's cross-FW majority rule from its second part, the rule reading θ_sat rather than setting it; recorded because §12 Stage 5 lists it; θ_sat 75; a task whose coverage-complete set is empty stays in the P_L1 pool and is annotated as decided on no evidence (§7.3) |
+| R's merge configuration | {R1, R2–5} | decided before any Stage 5 result and frozen with the registry the runs stamped (reading kappa_R_unmeasured): R's floor configuration, T from the migration success rate alone, F 0, the runtime route unsettled |
+
+| Framework | B count (mean over its points) |
+|---|---|
+| react | 375.1667 |
+| vue | 350.9167 |
+| svelte | 307.75 |
+| solid | 376.75 |
+| angular | 415.5833 |
+
+The cross-FW AOI(τ) curve levels S₅₀ (50) is read against — an input to the next version's registration (the S₅₀ row); S₅₀ itself is measured against and not re-derived (§12 Stage 5). A framework's level is the mean over its points, the between-model sd beside it.
+
+| Framework | AOI(0) | AOI(8,000) | AOI(32,000) |
+|---|---|---|---|
+| react | 100 (sd 0) | 96.6667 (sd 4.714) | 83.3333 (sd 14.1421) |
+| vue | 90 (sd 14.1421) | 91.6667 (sd 11.7851) | 93.3333 (sd 9.4281) |
+| svelte | 100 (sd 0) | 100 (sd 0) | 100 (sd 0) |
+| solid | 100 (sd 0) | 100 (sd 0) | 100 (sd 0) |
+| angular | 100 (sd 0) | 100 (sd 0) | 100 (sd 0) |
+
+### The Stage 4 exclusion set against the panel
+
+the Stage 4 exclusion set, confirmed against the panel (§12 Stage 5); confirmed and not re-decided: excluded@v stands either way, and a divergence is a revision candidate for the next version. The test is §7.1's (d_min 5, d_near 10), at excluded@893bb9c4cee2f9dd.
+
+- Grain: per model: the five frameworks' values at that model's points (the grain the Stage 4 slice tested at, one model)
+- Grain: framework means: each framework's mean over its two points, the grain the published values have; a framework the floor removes at either point is left out
+- D: *not measured*: D is demoted at every point at 0.9 (§5.2-D) and no D statistic is computed at Stage 5, so the slice's D pair (Generation L1 under C0 and C2, kept) is not re-tested
+- Tested at Stage 4: 12 pairs, 11 agreeing at every grain; disagreeing: A × Generation L1 (c2), kept at Stage 4; under-powered: none
+- Not tested at Stage 4: 35 pairs, of which the test would exclude 33 at one grain or more; they keep their weight (§13-10)
+
+| View | Cell | Condition | Stage 4 | claude-opus-5-5 | claude-sonnet-5-5 | Framework means | Agrees |
+|---|---|---|---|---|---|---|---|
+| K_ctx | Comprehension L2 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| K_ctx | Comprehension L3 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| K_ctx | Modification L3 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| K_ctx | Modification L4 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| K_touch | Modification L3 | c2 | kept | not-near-top (ŝ 0, U 0, median 66.6667) | not-near-top (ŝ 0, U 0, median 66.6667) | not-near-top (ŝ 0, U 0, median 66.6667) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| K_touch | Modification L4 | c2 | kept | not-near-top (ŝ 0, U 0, median 66.6667) | not-near-top (ŝ 0, U 0, median 66.6667) | not-near-top (ŝ 0, U 0, median 66.6667) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| V_reg | Modification L3 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| V_reg | Modification L4 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| A | Modification L3 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| A | Modification L4 | c2 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+| A | Generation L1 | c2 | kept | interval-straddles-d_min (ŝ 2.2361, U 5.3047, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 1.118, U 2.6524, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: no; framework_means: no |
+| P | Generation L1 | c0 | excluded | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | claude-opus-5-5: yes; claude-sonnet-5-5: yes; framework_means: yes |
+
+| View | Cell | Condition | claude-opus-5-5 | claude-sonnet-5-5 | Framework means |
+|---|---|---|---|---|---|
+| P | Generation L2 | c0 | excluded (ŝ 0, U 0, median 100) | found-dispersion (ŝ 17.8885, U 42.438, median 100) | found-dispersion (ŝ 8.9443, U 21.219, median 100) |
+| P | Generation L3 | c0 | excluded (ŝ 0, U 0, median 100) | found-dispersion (ŝ 8.9443, U 21.219, median 100) | interval-straddles-d_min (ŝ 4.4721, U 10.6095, median 100) |
+| L | Generation L1 | c0 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| L | Generation L2 | c0 | excluded (ŝ 0, U 0, median 100) | found-dispersion (ŝ 17.8885, U 42.438, median 100) | found-dispersion (ŝ 8.9443, U 21.219, median 100) |
+| L | Generation L3 | c0 | excluded (ŝ 0, U 0, median 100) | found-dispersion (ŝ 8.9443, U 21.219, median 100) | interval-straddles-d_min (ŝ 4.4721, U 10.6095, median 100) |
+| L | Generation L1 | c1-8000 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| L | Generation L2 | c1-8000 | excluded (ŝ 0, U 0, median 100) | found-dispersion (ŝ 21.9089, U 51.9757, median 100) | found-dispersion (ŝ 10.9545, U 25.9879, median 100) |
+| L | Generation L3 | c1-8000 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| L | Generation L1 | c1-32000 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| L | Generation L2 | c1-32000 | found-dispersion (ŝ 8.9443, U 21.219, median 100) | found-dispersion (ŝ 34.9285, U 82.8628, median 100) | found-dispersion (ŝ 21.6795, U 51.4314, median 100) |
+| L | Generation L3 | c1-32000 | excluded (ŝ 0, U 0, median 100) | interval-straddles-d_min (ŝ 4.4721, U 10.6095, median 100) | interval-straddles-d_min (ŝ 2.2361, U 5.3047, median 100) |
+| V_StG | Repair L2 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| V_EOR | Repair L2 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| V_StG | Repair L3 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| V_EOR | Repair L3 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| T_mig | Migration L2 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| T_mig | Migration L2 | c3 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| T_mig | Migration L3 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| T_mig | Migration L3 | c3 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Generation L2 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Generation L3 | c2 | found-dispersion (ŝ 44.7214, U 106.095, median 100) | excluded (ŝ 0, U 0, median 100) | found-dispersion (ŝ 22.3607, U 53.0475, median 100) |
+| A | Repair L2 | c2 | interval-straddles-d_min (ŝ 4.4721, U 10.6095, median 50) | not-near-top (ŝ 0, U 0, median 50) | interval-straddles-d_min (ŝ 2.2361, U 5.3047, median 50) |
+| A | Repair L3 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Migration L2 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Migration L2 | c3 | excluded (ŝ 0, U 0, median 100) | interval-straddles-d_min (ŝ 4.4721, U 10.6095, median 100) | interval-straddles-d_min (ŝ 2.2361, U 5.3047, median 100) |
+| A | Migration L3 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Migration L3 | c3 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Trap L1 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Trap L1 | c3 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Trap L2 | c2 | interval-straddles-d_min (ŝ 2.9814, U 7.073, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 1.4907, U 3.5365, median 100) |
+| A | Trap L2 | c3 | excluded (ŝ 1.4907, U 3.5365, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0.7454, U 1.7683, median 100) |
+| A | Trap L3 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Trap L3 | c3 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Trap L4 | c2 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+| A | Trap L4 | c3 | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) | excluded (ŝ 0, U 0, median 100) |
+
+### The view weights against the panel
+
+the view weights, confirmed against the panel (§12 Stage 5); confirmed and not re-decided. The registered view weights stand (weights@820e3c287b76b388); the largest effective-weight ratio to the uniform share is 2.3963 against e_cap 2. the effective-weight table row, each point at its own demotion set; a breach is published and is a revision candidate, never a trigger (§7.5) — carried as item 15 of the carry-forward record.
+
+| Framework | Cell | Ratio to the uniform share | Points past e_cap | Class |
+|---|---|---|---|---|
+| react | Repair L2 | 2.0889 | 2 of 2 points | weights-alone |
+| react | Repair L3 | 2.0889 | 2 of 2 points | weights-alone |
+| vue | Repair L2 | 1.9729 | 1 of 2 points | weights-alone |
+| vue | Repair L3 | 1.9729 | 1 of 2 points | weights-alone |
+| svelte | Repair L2 | 2.0889 | 2 of 2 points | weights-alone |
+| svelte | Repair L3 | 2.0889 | 2 of 2 points | weights-alone |
+| solid | Repair L2 | 2.0889 | 2 of 2 points | weights-alone |
+| solid | Repair L3 | 2.0889 | 2 of 2 points | weights-alone |
+| solid | Trap L2 | 2.3963 | 2 of 2 points | per-framework (an R or D term lands on it) |
+| solid | Trap L3 | 2.3963 | 2 of 2 points | per-framework (an R or D term lands on it) |
+| angular | Repair L2 | 2.0889 | 2 of 2 points | weights-alone |
+| angular | Repair L3 | 2.0889 | 2 of 2 points | weights-alone |
+
+### The inter-axis redundancy audit (§11-8)
+
+- Unit: the 10 framework × model points (§11-8, the ρ_red row)
+- V·K·I decision rule: *not defined*: V, K and I are constant over the points, so no V·K·I pair has a ρ and §11-8's rule has nothing to read
+- Defined pairs: P·A ρ -0.1656 (95% -0.7305–0.5339)
+- Published in: the inter-axis correlation row of the publication
+
+### The first published measurement
+
+- corpus/publication-0.9.json, rendered as docs/AOI-0.9-publication.md
+- §2.4 residue: the traces and the artifacts they bind by tree_hash are not yet published: they are outside the repository (traces/runs is ignored), and where they are placed is open (audit §270, §271)

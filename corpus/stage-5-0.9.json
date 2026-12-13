@@ -1,0 +1,3609 @@
+{
+  "schema": "aoi-stage-5/0.9",
+  "what_this_is": "§12 Stage 5 of 0.9, item by item as that row lists them, read off the panel's traces and the scorer by tools/record-stage5.mjs. It sets nothing: the two registry values it reads (B's knots, F's slope) are frozen from it by tools/freeze-stage5.mjs into catalog/registry-stage5-0.9.json, an extension of the registry the runs stamped (audit §271)",
+  "version": "0.9",
+  "spec_site": "docs/AOI-spec-0.9.md, §12, the Stage 5 row",
+  "panel": {
+    "frameworks": [
+      "react",
+      "vue",
+      "svelte",
+      "solid",
+      "angular"
+    ],
+    "models": [
+      "claude-opus-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "runs": 5600,
+    "run_directories": [
+      "stage5-0.9-claude-sonnet-5-5",
+      "stage5-0.9-claude-opus-5-5"
+    ],
+    "traces": {
+      "traces": 5600,
+      "sha256": "9e4f592d33c41242561005337a2519e7df3643082d2781656270145c0c2c3181"
+    },
+    "registry_the_runs_stamped": "registry@ef3852f8a1966801"
+  },
+  "cross_fw_registry": {
+    "b_knots": {
+      "lower_knot": 375.16666666666663,
+      "upper_knot": 750.3333333333333,
+      "counts": [
+        {
+          "framework": "react",
+          "count": 375.16666666666663
+        },
+        {
+          "framework": "vue",
+          "count": 350.9166666666667
+        },
+        {
+          "framework": "svelte",
+          "count": 307.75
+        },
+        {
+          "framework": "solid",
+          "count": 376.75
+        },
+        {
+          "framework": "angular",
+          "count": 415.58333333333337
+        }
+      ],
+      "rule": "the lower knot is the ⌈n/2⌉-th of the per-framework counts in non-decreasing order (§6.3; the B transfer row's order statistic), the upper twice it; a framework's count is the mean over its points (decision 2-1, audit §256)",
+      "population": "Generation tasks under C2, the final artifact, counted with the registered tokenizer (§6.3; reading b_count)",
+      "panel": "neither a zero-median nor an artifact-free panel (§6.3), so the rule resolves",
+      "anchoring": "the first panel that supplies a calibration: these knots anchor B and are carried forward frozen until a version declares a re-anchoring (§6.3, the B transfer row, §7.6)"
+    },
+    "f_slope": {
+      "state": "not set: the panel supplied no calibration",
+      "why": "no borrowed / invented classifier was run at 0.9, so the macro rates the F transfer row's order statistics are taken over are not measured (the micro API-error rates row); under the reading kappa_R_unmeasured each class is below κ_R and contributes 0 to the deduction (§6.2), so F is 0 at every point whatever φ (reading f_zero)",
+      "named_panels": "§6.2 names two panels that leave the rule unresolved, the zero-rate and the artifact-free panel; a panel whose rates were never measured is neither, which is carried as item 16 of the carry-forward record",
+      "consequence": "no slope is anchored at 0.9; the first version whose panel supplies a calibration anchors φ under the F transfer row"
+    },
+    "saturation": {
+      "reading": "not a registry value: the θ_sat row removed Stage 5's application of §7.3's cross-FW majority rule from its second part, the rule reading θ_sat rather than setting it; recorded because §12 Stage 5 lists it",
+      "theta_sat": 75,
+      "verdict": {
+        "coverage_complete_frameworks": {
+          "t-note-list": [],
+          "t-tally-board": []
+        },
+        "tasks_with_an_empty_coverage_complete_set": [
+          "t-note-list",
+          "t-tally-board"
+        ],
+        "excluded_from_the_pool": [],
+        "selected": "P_L1",
+        "p_l1_unidentifiable": [],
+        "note": "a task whose coverage-complete set is empty stays in the P_L1 pool and is annotated as decided on no evidence (§7.3)"
+      }
+    },
+    "r_merge_configuration": {
+      "configuration": "{R1, R2–5}",
+      "reading": "decided before any Stage 5 result and frozen with the registry the runs stamped (reading kappa_R_unmeasured): R's floor configuration, T from the migration success rate alone, F 0, the runtime route unsettled"
+    },
+    "s50_curve_levels": {
+      "reading": "an input to the next version's registration (the S₅₀ row); S₅₀ itself is measured against and not re-derived (§12 Stage 5). A framework's level is the mean over its points, the between-model sd beside it",
+      "s50": 50,
+      "levels": {
+        "react": [
+          {
+            "tau": 0,
+            "condition": "c0",
+            "aoi": 100,
+            "between_model_sd": 0
+          },
+          {
+            "tau": 8000,
+            "condition": "c1-8000",
+            "aoi": 96.6667,
+            "between_model_sd": 4.714
+          },
+          {
+            "tau": 32000,
+            "condition": "c1-32000",
+            "aoi": 83.3333,
+            "between_model_sd": 14.1421
+          }
+        ],
+        "vue": [
+          {
+            "tau": 0,
+            "condition": "c0",
+            "aoi": 90,
+            "between_model_sd": 14.1421
+          },
+          {
+            "tau": 8000,
+            "condition": "c1-8000",
+            "aoi": 91.6667,
+            "between_model_sd": 11.7851
+          },
+          {
+            "tau": 32000,
+            "condition": "c1-32000",
+            "aoi": 93.3333,
+            "between_model_sd": 9.4281
+          }
+        ],
+        "svelte": [
+          {
+            "tau": 0,
+            "condition": "c0",
+            "aoi": 100,
+            "between_model_sd": 0
+          },
+          {
+            "tau": 8000,
+            "condition": "c1-8000",
+            "aoi": 100,
+            "between_model_sd": 0
+          },
+          {
+            "tau": 32000,
+            "condition": "c1-32000",
+            "aoi": 100,
+            "between_model_sd": 0
+          }
+        ],
+        "solid": [
+          {
+            "tau": 0,
+            "condition": "c0",
+            "aoi": 100,
+            "between_model_sd": 0
+          },
+          {
+            "tau": 8000,
+            "condition": "c1-8000",
+            "aoi": 100,
+            "between_model_sd": 0
+          },
+          {
+            "tau": 32000,
+            "condition": "c1-32000",
+            "aoi": 100,
+            "between_model_sd": 0
+          }
+        ],
+        "angular": [
+          {
+            "tau": 0,
+            "condition": "c0",
+            "aoi": 100,
+            "between_model_sd": 0
+          },
+          {
+            "tau": 8000,
+            "condition": "c1-8000",
+            "aoi": 100,
+            "between_model_sd": 0
+          },
+          {
+            "tau": 32000,
+            "condition": "c1-32000",
+            "aoi": 100,
+            "between_model_sd": 0
+          }
+        ]
+      }
+    }
+  },
+  "exclusion_set": {
+    "item": "the Stage 4 exclusion set, confirmed against the panel (§12 Stage 5); confirmed and not re-decided: excluded@v stands either way, and a divergence is a revision candidate for the next version",
+    "registered": {
+      "d_min": 5,
+      "d_near": 10,
+      "n_K": 5,
+      "n_T": 5,
+      "k_ctx_knots": {
+        "x_floor": 0,
+        "x_cap": 20000,
+        "state": "provisional, not re-derived",
+        "stage": "4 (b)"
+      },
+      "k_touch_knots": {
+        "floor": 1,
+        "cap": 4
+      }
+    },
+    "excluded_at": "excluded@893bb9c4cee2f9dd",
+    "grains": [
+      "per model: the five frameworks' values at that model's points (the grain the Stage 4 slice tested at, one model)",
+      "framework means: each framework's mean over its two points, the grain the published values have; a framework the floor removes at either point is left out"
+    ],
+    "d_pairs": {
+      "state": "not measured",
+      "reason": "D is demoted at every point at 0.9 (§5.2-D) and no D statistic is computed at Stage 5, so the slice's D pair (Generation L1 under C0 and C2, kept) is not re-tested"
+    },
+    "tested": [
+      {
+        "view": "K_ctx",
+        "cell": "Comprehension L2",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "provisional",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "K_ctx",
+        "cell": "Comprehension L3",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "provisional",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "K_ctx",
+        "cell": "Modification L3",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "provisional",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "K_ctx",
+        "cell": "Modification L4",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "provisional",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "K_touch",
+        "cell": "Modification L3",
+        "condition": "c2",
+        "stage_4": "kept",
+        "stage_4_state": "rederived",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 66.6667,
+              "vue": 66.6667,
+              "svelte": 66.6667,
+              "solid": 66.6667,
+              "angular": 66.6667
+            },
+            "test": {
+              "state": "not-near-top",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 66.6667,
+              "distance_from_top": 33.3333
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 66.6667,
+              "vue": 66.6667,
+              "svelte": 66.6667,
+              "solid": 66.6667,
+              "angular": 66.6667
+            },
+            "test": {
+              "state": "not-near-top",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 66.6667,
+              "distance_from_top": 33.3333
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 66.6667,
+            "vue": 66.6667,
+            "svelte": 66.6667,
+            "solid": 66.6667,
+            "angular": 66.6667
+          },
+          "test": {
+            "state": "not-near-top",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 66.6667,
+            "distance_from_top": 33.3333
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "K_touch",
+        "cell": "Modification L4",
+        "condition": "c2",
+        "stage_4": "kept",
+        "stage_4_state": "rederived",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 66.6667,
+              "vue": 66.6667,
+              "svelte": 66.6667,
+              "solid": 66.6667,
+              "angular": 66.6667
+            },
+            "test": {
+              "state": "not-near-top",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 66.6667,
+              "distance_from_top": 33.3333
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 66.6667,
+              "vue": 66.6667,
+              "svelte": 66.6667,
+              "solid": 66.6667,
+              "angular": 66.6667
+            },
+            "test": {
+              "state": "not-near-top",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 66.6667,
+              "distance_from_top": 33.3333
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 66.6667,
+            "vue": 66.6667,
+            "svelte": 66.6667,
+            "solid": 66.6667,
+            "angular": 66.6667
+          },
+          "test": {
+            "state": "not-near-top",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 66.6667,
+            "distance_from_top": 33.3333
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "V_reg",
+        "cell": "Modification L3",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "excluded",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "V_reg",
+        "cell": "Modification L4",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "excluded",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "A",
+        "cell": "Modification L3",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "excluded",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "A",
+        "cell": "Modification L4",
+        "condition": "c2",
+        "stage_4": "excluded",
+        "stage_4_state": "excluded",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      },
+      {
+        "view": "A",
+        "cell": "Generation L1",
+        "condition": "c2",
+        "stage_4": "kept",
+        "stage_4_state": "interval-straddles-d_min",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 95
+            },
+            "test": {
+              "state": "interval-straddles-d_min",
+              "n_eff": 5,
+              "s_hat": 2.2361,
+              "U": 5.3047,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 97.5
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 1.118,
+            "U": 2.6524,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": false,
+          "framework_means": false
+        }
+      },
+      {
+        "view": "P",
+        "cell": "Generation L1",
+        "condition": "c0",
+        "stage_4": "excluded",
+        "stage_4_state": "excluded",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": {
+          "claude-opus-5-5": true,
+          "claude-sonnet-5-5": true,
+          "framework_means": true
+        }
+      }
+    ],
+    "untested": [
+      {
+        "view": "P",
+        "cell": "Generation L2",
+        "condition": "c0",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 60,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 17.8885,
+              "U": 42.438,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 80,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "found-dispersion",
+            "n_eff": 5,
+            "s_hat": 8.9443,
+            "U": 21.219,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "P",
+        "cell": "Generation L3",
+        "condition": "c0",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 80,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 8.9443,
+              "U": 21.219,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 90,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "interval-straddles-d_min",
+            "n_eff": 5,
+            "s_hat": 4.4721,
+            "U": 10.6095,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L1",
+        "condition": "c0",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L2",
+        "condition": "c0",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 60,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 17.8885,
+              "U": 42.438,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 80,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "found-dispersion",
+            "n_eff": 5,
+            "s_hat": 8.9443,
+            "U": 21.219,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L3",
+        "condition": "c0",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 80,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 8.9443,
+              "U": 21.219,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 90,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "interval-straddles-d_min",
+            "n_eff": 5,
+            "s_hat": 4.4721,
+            "U": 10.6095,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L1",
+        "condition": "c1-8000",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L2",
+        "condition": "c1-8000",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 80,
+              "vue": 50,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 21.9089,
+              "U": 51.9757,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 90,
+            "vue": 75,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "found-dispersion",
+            "n_eff": 5,
+            "s_hat": 10.9545,
+            "U": 25.9879,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L3",
+        "condition": "c1-8000",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L1",
+        "condition": "c1-32000",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L2",
+        "condition": "c1-32000",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 80,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 8.9443,
+              "U": 21.219,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 20,
+              "vue": 70,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 34.9285,
+              "U": 82.8628,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 50,
+            "vue": 85,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "found-dispersion",
+            "n_eff": 5,
+            "s_hat": 21.6795,
+            "U": 51.4314,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "L",
+        "cell": "Generation L3",
+        "condition": "c1-32000",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 90,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "interval-straddles-d_min",
+              "n_eff": 5,
+              "s_hat": 4.4721,
+              "U": 10.6095,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 95,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "interval-straddles-d_min",
+            "n_eff": 5,
+            "s_hat": 2.2361,
+            "U": 5.3047,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "V_StG",
+        "cell": "Repair L2",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "V_EOR",
+        "cell": "Repair L2",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "V_StG",
+        "cell": "Repair L3",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "V_EOR",
+        "cell": "Repair L3",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "T_mig",
+        "cell": "Migration L2",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "T_mig",
+        "cell": "Migration L2",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "T_mig",
+        "cell": "Migration L3",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "T_mig",
+        "cell": "Migration L3",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Generation L2",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Generation L3",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 0
+            },
+            "test": {
+              "state": "found-dispersion",
+              "n_eff": 5,
+              "s_hat": 44.7214,
+              "U": 106.095,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 50
+          },
+          "test": {
+            "state": "found-dispersion",
+            "n_eff": 5,
+            "s_hat": 22.3607,
+            "U": 53.0475,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Repair L2",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 50,
+              "vue": 50,
+              "svelte": 50,
+              "solid": 50,
+              "angular": 40
+            },
+            "test": {
+              "state": "interval-straddles-d_min",
+              "n_eff": 5,
+              "s_hat": 4.4721,
+              "U": 10.6095,
+              "median": 50,
+              "distance_from_top": 50
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 50,
+              "vue": 50,
+              "svelte": 50,
+              "solid": 50,
+              "angular": 50
+            },
+            "test": {
+              "state": "not-near-top",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 50,
+              "distance_from_top": 50
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 50,
+            "vue": 50,
+            "svelte": 50,
+            "solid": 50,
+            "angular": 45
+          },
+          "test": {
+            "state": "interval-straddles-d_min",
+            "n_eff": 5,
+            "s_hat": 2.2361,
+            "U": 5.3047,
+            "median": 50,
+            "distance_from_top": 50
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Repair L3",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Migration L2",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Migration L2",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 90,
+              "angular": 100
+            },
+            "test": {
+              "state": "interval-straddles-d_min",
+              "n_eff": 5,
+              "s_hat": 4.4721,
+              "U": 10.6095,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 95,
+            "angular": 100
+          },
+          "test": {
+            "state": "interval-straddles-d_min",
+            "n_eff": 5,
+            "s_hat": 2.2361,
+            "U": 5.3047,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Migration L3",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Migration L3",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L1",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L1",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L2",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 93.3333
+            },
+            "test": {
+              "state": "interval-straddles-d_min",
+              "n_eff": 5,
+              "s_hat": 2.9814,
+              "U": 7.073,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 96.6667
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 1.4907,
+            "U": 3.5365,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L2",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 96.6667
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 1.4907,
+              "U": 3.5365,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 98.3333
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0.7454,
+            "U": 1.7683,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L3",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L3",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L4",
+        "condition": "c2",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      },
+      {
+        "view": "A",
+        "cell": "Trap L4",
+        "condition": "c3",
+        "stage_4": "not tested",
+        "per_model": {
+          "claude-opus-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          },
+          "claude-sonnet-5-5": {
+            "values": {
+              "react": 100,
+              "vue": 100,
+              "svelte": 100,
+              "solid": 100,
+              "angular": 100
+            },
+            "test": {
+              "state": "excluded",
+              "n_eff": 5,
+              "s_hat": 0,
+              "U": 0,
+              "median": 100,
+              "distance_from_top": 0
+            }
+          }
+        },
+        "framework_means": {
+          "values": {
+            "react": 100,
+            "vue": 100,
+            "svelte": 100,
+            "solid": 100,
+            "angular": 100
+          },
+          "test": {
+            "state": "excluded",
+            "n_eff": 5,
+            "s_hat": 0,
+            "U": 0,
+            "median": 100,
+            "distance_from_top": 0
+          }
+        },
+        "agrees": null
+      }
+    ],
+    "summary": {
+      "tested_pairs": 12,
+      "agree_at_every_grain": 11,
+      "disagree": [
+        {
+          "view": "A",
+          "cell": "Generation L1",
+          "condition": "c2",
+          "stage_4": "kept",
+          "per_grain": {
+            "claude-opus-5-5": "interval-straddles-d_min",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        }
+      ],
+      "under_powered": [],
+      "untested_pairs": 35,
+      "untested_the_test_would_exclude": [
+        {
+          "view": "P",
+          "cell": "Generation L2",
+          "condition": "c0",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "found-dispersion",
+            "framework_means": "found-dispersion"
+          }
+        },
+        {
+          "view": "P",
+          "cell": "Generation L3",
+          "condition": "c0",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "found-dispersion",
+            "framework_means": "interval-straddles-d_min"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L1",
+          "condition": "c0",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L2",
+          "condition": "c0",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "found-dispersion",
+            "framework_means": "found-dispersion"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L3",
+          "condition": "c0",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "found-dispersion",
+            "framework_means": "interval-straddles-d_min"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L1",
+          "condition": "c1-8000",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L2",
+          "condition": "c1-8000",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "found-dispersion",
+            "framework_means": "found-dispersion"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L3",
+          "condition": "c1-8000",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L1",
+          "condition": "c1-32000",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "L",
+          "cell": "Generation L3",
+          "condition": "c1-32000",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "interval-straddles-d_min",
+            "framework_means": "interval-straddles-d_min"
+          }
+        },
+        {
+          "view": "V_StG",
+          "cell": "Repair L2",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "V_EOR",
+          "cell": "Repair L2",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "V_StG",
+          "cell": "Repair L3",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "V_EOR",
+          "cell": "Repair L3",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "T_mig",
+          "cell": "Migration L2",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "T_mig",
+          "cell": "Migration L2",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "T_mig",
+          "cell": "Migration L3",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "T_mig",
+          "cell": "Migration L3",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Generation L2",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Generation L3",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "found-dispersion",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "found-dispersion"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Repair L3",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Migration L2",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Migration L2",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "interval-straddles-d_min",
+            "framework_means": "interval-straddles-d_min"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Migration L3",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Migration L3",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L1",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L1",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L2",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "interval-straddles-d_min",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L2",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L3",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L3",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L4",
+          "condition": "c2",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        },
+        {
+          "view": "A",
+          "cell": "Trap L4",
+          "condition": "c3",
+          "per_grain": {
+            "claude-opus-5-5": "excluded",
+            "claude-sonnet-5-5": "excluded",
+            "framework_means": "excluded"
+          }
+        }
+      ]
+    }
+  },
+  "view_weights": {
+    "item": "the view weights, confirmed against the panel (§12 Stage 5); confirmed and not re-decided",
+    "weights_at": "weights@820e3c287b76b388",
+    "registered_view_weights": {
+      "V": {
+        "StG": 0.5,
+        "EOR": 0.25,
+        "reg": 0.25
+      },
+      "K": {
+        "ctx": 0.5,
+        "touch": 0.5
+      },
+      "L": {
+        "H": 0.5,
+        "Ttau": 0.5
+      },
+      "T": {
+        "mig": 0.5,
+        "mix": 0.5
+      },
+      "P": {
+        "main": 1
+      },
+      "A": {
+        "main": 1
+      }
+    },
+    "e_cap": 2,
+    "largest_ratio_to_uniform_share": 2.3963,
+    "cells_past_e_cap": [
+      {
+        "framework": "react",
+        "cell": "Repair L2",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "react",
+        "cell": "Repair L3",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "vue",
+        "cell": "Repair L2",
+        "ratio_to_uniform_share": 1.9729,
+        "breach": "1 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "vue",
+        "cell": "Repair L3",
+        "ratio_to_uniform_share": 1.9729,
+        "breach": "1 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "svelte",
+        "cell": "Repair L2",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "svelte",
+        "cell": "Repair L3",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "solid",
+        "cell": "Repair L2",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "solid",
+        "cell": "Repair L3",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "solid",
+        "cell": "Trap L2",
+        "ratio_to_uniform_share": 2.3963,
+        "breach": "2 of 2 points",
+        "class": "per-framework (an R or D term lands on it)"
+      },
+      {
+        "framework": "solid",
+        "cell": "Trap L3",
+        "ratio_to_uniform_share": 2.3963,
+        "breach": "2 of 2 points",
+        "class": "per-framework (an R or D term lands on it)"
+      },
+      {
+        "framework": "angular",
+        "cell": "Repair L2",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      },
+      {
+        "framework": "angular",
+        "cell": "Repair L3",
+        "ratio_to_uniform_share": 2.0889,
+        "breach": "2 of 2 points",
+        "class": "weights-alone"
+      }
+    ],
+    "reading": "the effective-weight table row, each point at its own demotion set; a breach is published and is a revision candidate, never a trigger (§7.5) — carried as item 15 of the carry-forward record"
+  },
+  "redundancy_audit": {
+    "unit": "the 10 framework × model points (§11-8, the ρ_red row)",
+    "vki_decision_rule": {
+      "state": "not defined",
+      "reason": "V, K and I are constant over the points, so no V·K·I pair has a ρ and §11-8's rule has nothing to read"
+    },
+    "defined_pairs": [
+      {
+        "pair": "P·A",
+        "rho": -0.1656,
+        "n": 10,
+        "ci95_two_sided": [
+          -0.7305,
+          0.5339
+        ]
+      }
+    ],
+    "published_in": "the inter-axis correlation row of the publication"
+  },
+  "first_publication": {
+    "publication": "corpus/publication-0.9.json, rendered as docs/AOI-0.9-publication.md",
+    "section_2_4_residue": "the traces and the artifacts they bind by tree_hash are not yet published: they are outside the repository (traces/runs is ignored), and where they are placed is open (audit §270, §271)"
+  },
+  "_evidence_digest": "sha256 of each file read as UTF-8 with CRLF taken as LF, so a checkout that converts line endings names the same file",
+  "evidence": {
+    "catalog/registry-0.9.json": "8042e98c7da242f3f9afa6b204d4b135d1bffdf5202b0c5ef19d0fb103b4df64",
+    "catalog/weights-0.9.json": "6b9c6349aa1d3f2fd5059aca818d3f9fa3a5ae04fe247bcd69796703f54d72e0",
+    "catalog/excluded-0.9.json": "eb633333ddae8acab84a8f5f0193b77f132315e49279e4804b272ecc6a6fe108",
+    "catalog/tasks-0.9.json": "f9d7ae322156fe988c1c808db48a096defef7470b1fdff5baf06c2e903fb139e",
+    "catalog/harness-0.9.json": "d7227c3e4fe59d8c328d6a11cf1d463681c98b35a95df8b40b87436ee32e5ca3",
+    "corpus/slice-0.9.json": "41bd3dcf54f440d9e8dcf3df96a2794f9ccc6d5c4882477ba45718d5ddbe611e",
+    "corpus/stage-4-0.9.json": "9867f8f15c1ba8b2b2540e22c91d11be37c907a6e53706a0968b0b007d8cf197"
+  }
+}

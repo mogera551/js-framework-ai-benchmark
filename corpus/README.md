@@ -38,3 +38,11 @@ refuses to load the corpus rather than ranking an empty one, and
 - `adversarial.json`, `c-mix.json` — §3.4's noise and §3.5's C-mix set.
 - `judge-conformance.json`, `judge-residue.json` — §5.2-D's judge, measured.
 - `stage-3.json`, `stage-4.json` — what each stage built or could not reach.
+- `publication-0.9.json` — 0.9's publication: §7.2's stamp and published
+  values, §7.4's between-model variance, §7.5's thirty-four rows and §7.6's
+  statements, built by `tools/score/publish.mjs` from Stage 5's traces and
+  `tools/score/score.mjs`'s report. `docs/AOI-0.9-publication.md` is the same
+  publication rendered by `tools/score/render-publication.mjs`. Do not edit
+  either by hand. The traces under `traces/runs/` are not committed, so this
+  file is the durable record; where the traces are present, the three
+  commands in audit §270 rebuild both files byte for byte.

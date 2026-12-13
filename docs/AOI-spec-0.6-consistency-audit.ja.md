@@ -55094,3 +55094,49 @@ angular は sonnet でも 6〜8 と、提出までに他の FW より多めに s
 - 「測っていない」のまま残ったもので、器械がないもの：K の context 側と V の退行率の除外を戻した合成値、FW の粒度の軸の区間、D の判定器の内訳の分母。
 
 ---
+
+## §270 公開物を repo に置いた —— `corpus/publication-0.9.json` と `docs/AOI-0.9-publication.md`（A）
+
+2026-12-13、§269 の続き。
+
+### 1. ユーザーの判断
+
+§269 の 5 で残した問い（公開物を repo のどこに置くか、版の公開として扱うか）に、ユーザーは A を選んだ。
+
+- **A（選ばれた）：** JSON を `corpus/publication-0.9.json`、Markdown を `docs/AOI-0.9-publication.md` として commit し、0.9 の公開物として扱う。
+- **B：** repo には入れず、道具だけを残す。
+
+repo への commit であって、外部への公開ではない。
+
+### 2. 置く前に、HEAD の道具で作り直して一致を確かめた
+
+§269 の出力は作業用の場所にあった。置く前に、HEAD（`daa58632`）の道具で三つを作り直し、§269 の出力とバイト単位で比べた。
+
+```
+node tools/score/score.mjs --dir stage5-0.9-claude-sonnet-5-5 --dir stage5-0.9-claude-opus-5-5 --out score.json
+node tools/score/publish.mjs --score score.json --dir stage5-0.9-claude-sonnet-5-5 --dir stage5-0.9-claude-opus-5-5 --out corpus/publication-0.9.json
+node tools/score/render-publication.mjs corpus/publication-0.9.json --out docs/AOI-0.9-publication.md
+```
+
+| 出力 | 大きさ | §269 の出力との比較 | 時間 |
+|---|---|---|---|
+| 採点の報告（2,000 回の bootstrap） | 213,231 バイト | 一致 | 45 秒 |
+| `corpus/publication-0.9.json` | 612,380 バイト（SHA-256 の先頭 16 桁 `beb1adf9b1c53c5a`） | 一致 | 2 分 52 秒 |
+| `docs/AOI-0.9-publication.md` | 397,765 バイト、4,093 行（同 `6a7c828ec94e6c8d`） | 一致 | 1 秒未満 |
+
+三つの道具は、時刻も外からの乱数も読まない。採点の bootstrap は種 20261203 で固定されている。
+
+### 3. 置いたものの性質
+
+- **trace は commit していない**（`.gitignore` の `traces/runs/`）。そのため、JSON が残る記録になる。二つのファイルを作り直せるのは、Stage 5 の trace 5,600 本がある場所に限られる。
+- **採点の報告は commit しない。** 点（FW × モデル）ごとの合成値と軸の値を含み、§7.2 は単一モデルの値を公開しない（§266 の方針 1）。報告は上の 1 行目でいつでも作り直せる。
+- **手で直さない。** 直すときは道具を直して、三つの command をやり直す。`corpus/README.md` に一項を足し、このことと、作り直しの手順がこの節にあることを書いた。
+- **改行。** repo は `core.autocrlf` が有効で、二つのファイルに `.gitattributes` の指定はない。git の blob は道具の出力どおり LF である。Windows の作業ツリーでは CRLF で取り出されるので、作業ツリーのファイルを道具の出力と比べるとバイト単位では一致しない。比べるときは `git show HEAD:<path>` を使う。
+- **ローカルのパスや個人の情報は含まない**ことを確かめた。
+
+### 4. 残り
+
+- 「測っていない」のまま残ったもので、器械がないもの（§269 の 5 と同じ）：K の context 側と V の退行率の除外を戻した合成値、FW の粒度の軸の区間、D の判定器の内訳の分母。
+- 0.9 の Stage 5 は、floor の 5,600 本、採点、公開の表、公開物の置き場所まで終わった。0.9 の版で後に回したものは、carry-forward 1〜15（`docs/AOI-spec-0.9-carry-forward.md`）にある。
+
+---

@@ -47,7 +47,7 @@
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
         "ms": 3050,
-        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-IDgyP3/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 141\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:47:58\n\u001b[2m   Duration \u001b[22m 1.20s\u001b[2m (transform 164ms, setup 0ms, collect 191ms, tests 141ms, environment 463ms, prepare 140ms)\u001b[22m"
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90m<TEMP>/aoi-gate-solid-IDgyP3/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 141\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:47:58\n\u001b[2m   Duration \u001b[22m 1.20s\u001b[2m (transform 164ms, setup 0ms, collect 191ms, tests 141ms, environment 463ms, prepare 140ms)\u001b[22m"
       }
     },
     "joint": {
@@ -63,7 +63,7 @@
         "command": "npx vitest run --root . --config __core__/vitest.config.ts",
         "status": 0,
         "ms": 3452,
-        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90mC:/Users/kikuzawa/AppData/Local/Temp/aoi-gate-solid-IDgyP3/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 144\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:48:16\n\u001b[2m   Duration \u001b[22m 1.43s\u001b[2m (transform 170ms, setup 0ms, collect 190ms, tests 144ms, environment 546ms, prepare 176ms)\u001b[22m"
+        "tail": "\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.4 \u001b[39m\u001b[90m<TEMP>/aoi-gate-solid-IDgyP3/app\u001b[39m\n\n \u001b[32m✓\u001b[39m __core__/core.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 144\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:48:16\n\u001b[2m   Duration \u001b[22m 1.43s\u001b[2m (transform 170ms, setup 0ms, collect 190ms, tests 144ms, environment 546ms, prepare 176ms)\u001b[22m"
       }
     }
   },

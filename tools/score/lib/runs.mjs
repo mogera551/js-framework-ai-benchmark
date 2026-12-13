@@ -62,6 +62,10 @@ export function runRecord({ trace, file, root, path = null }) {
     tau: r.condition.tau,
     pull: r.condition.pull,
     variant: r.prompt_variant,
+    // The header's own side label. The harness writes it as the constant "public"
+    // (audit §272), so a side is read from variant against the task's split, never
+    // from this; it is carried so the publication can count where the two differ.
+    header_variant: r.task.variant,
     seed: r.seed,
     trial: r.trial,
     index_version: r.index_version,

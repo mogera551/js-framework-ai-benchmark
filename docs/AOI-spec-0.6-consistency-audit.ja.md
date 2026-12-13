@@ -55251,3 +55251,109 @@ K の touch の側の 2 組は、どの点でも 66.67（中央値 2 ファイ�
 - 1.0 に向けた判断（ユーザーのメモの §5）。
 
 ---
+
+## §272 §2.4 の公開の集合 —— v1 だけを公開して v2 は withheld のまま（公開値は公開の集合から計算し直せないと開示）、corpus は pin と封印で出す。bundle の道具を作った。carry-forward 17・18
+
+2026-12-13〜14、§271 の続き。§271 の残りの一つ目、§2.4 が公開を求める trace と artifact の置き場所を、ユーザーの指示で調べた。三つの判断は、ユーザーが推奨どおりに選んだ。
+
+### 1. 調べたこと
+
+- **公開の対象（§2.4、§9-4）。** trace と、それが tree_hash で結ぶ artifact。§9-4 が凍結するもののうち withheld でないものすべて（content 側は実物、instrument 側は識別子）。catalog の受け入れ記録、版の registry、stamp、§7.5 の表。withheld は三つで、held-out variant（とその trace）、held-out 側の Comprehension の答えの鍵と schema、harness が持つ core の受け入れ集合である。
+- **この repo は公開物にできない。**
+  - repo は private である。
+  - withheld のファイルが 930 個ある（`tasks/*/core/` 875、`tasks/*/variants/v2.md` 51、`tasks/*/answer/v2/` 4）。履歴にも入っている。
+  - 道具のコメントも同じことを言っている。`tools/check-freeze.mjs` の冒頭は「この repo は公開の bundle ではない」、各 task の `variant_split` は「公開の bundle が持ってはいけないのは variants/v2.md」と書く。
+  - bundle を組み立てる道具はなかった。
+- **大きさ（公開する v1 の側）。**
+  - trace 2,800 本、11.4MB（JSONL にして gzip で 0.3MB）。
+  - checkpoint の木、15.5MB。内容の重複を除くと 6.8MB。
+  - 提出の木、548MB。内容の重複を除くと一意な blob 2,460 個・4.0MB。大半は同じ `package-lock.json` の繰り返しである。
+  - §271 で書いた「trace 65MB＋68MB」は数え方の誤りである。
+- **tree_hash。** 5,772 個の提出すべてで、保存した木から計算し直した値が trace の値と一致した。式は path、NUL、UTF-8 として読んだ中身、の行を LF で結ぶもので、`tools/measure-d.mjs` の注記と同じである。最初は区切りを空白で計算して 0/5,772 になった。harness のソースに NUL の文字がそのまま入っていて、表示で空白に見えたためである（§244 の stub が見つけたのと同じ誤り）。
+- **中身。**
+  - trace に文書の本文はない。モデルとのやりとりの全文もない。`doc.open` と `retrieval.results` は doc_id と token 数、`agent.step` は引数の digest だけである。
+  - ユーザー名、ローカルのパス、API key、メールアドレスは、Stage 5 の trace・checkpoint・提出の木 156,521 ファイルのどこにも出てこなかった。
+- **withheld の漏れ。**
+  - 公開する側の 87,251 ファイル（withheld 以外の tracked ファイル、v1 の checkpoint と提出の木）に、withheld のファイルと同じ bytes はなかった（中身の重複と 40 バイト未満を除いて 420 通りを照合した）。
+  - 各 v2.md の 30 文字以上の行（v1 と共通の行を除いて 495 行）は、withheld 以外の tracked ファイルのどこにも出てこない。監査文書、carry-forward、公開物を含む。
+  - 提出の木にある `TASK.md` は、Comprehension の task が渡す reference の説明文で、variant の本文ではない。
+- **corpus のライセンス。** `corpus/sources.json` は 10 の文書の出所を pin している（6 つのリポジトリを版ごとの commit か tag で）。
+  - CC-BY-4.0：reactjs/react.dev（2 つ）、vuejs/docs。
+  - MIT：vuejs/v2.vuejs.org、sveltejs/svelte（2 つ）、angular/angular（2 つ）。
+  - 表記なし：solidjs/solid-docs（2 つ）。GitHub の API は 2026-12-13 にも license を null と返した。
+  - trace に本文は入っていないので、ライセンスが関わるのは corpus 自体だけである。
+
+### 2. 見つけた問題
+
+1. **held-out の v2 が採点の cell に入っている。**
+   - どの task の `variant_split` も、v1 を public、v2 を held-out としている。同じ二つのファイルが、§4.5-a の求める二つの言い換えでもある（各 manifest の `ships.a`）。
+   - §10-1 の割当は task × 条件 × 言い換えごとに走らせるので、両方を走らせた。Stage 5 は v1・v2 が 2,800 本ずつで、採点は合わせて計算している（採点の道具は variant で絞り込まない）。
+   - §2.4 は held-out の trace を公開しない。公開しない run から計算した値を公開してよい例外は、contamination gap の行だけである。§267 はこの行に「held-out 側の run は公開の集合に入らない」と注記した。しかし、ほかのすべての値も v2 を読んでいることは、どこにも書かれていなかった。
+   - 公開の集合からは、v1 の 2,800 本の上でしか値を計算し直せない。採点の道具の割当の点検は variant ごとに数えるので、v1 だけの集合は割当にも合わない。
+   - harness は run の見出しの `task.variant` を定数 `'public'` で書いている（`tools/harness.mjs` の見出しの組み立て）。schema は `"held-out"` も許す。v2 の 2,800 本は、この欄が誤っている。
+2. **corpus は content 側の項目なのに、実物を再配布できない。** §2.4 は content 側を実物で公開すると定める。しかし文書は第三者のもので、solid-docs にはライセンスの表記がない。repo は Stage 3 から文書を commit していない。
+
+### 3. ユーザーの判断（すべて推奨、2026-12-14）
+
+| 問い | 選んだもの | ほかの選択肢 |
+|---|---|---|
+| v2 の扱い | v1 だけを公開し、v2 は withheld のまま。公開値が公開の集合から計算し直せないことを公開物に書き、carry-forward 17 に登録する | v2 も公開する（すべて計算し直せるが、0.9 の §2.4・§9-4 から外れ、取り消せない）。v1 だけで採点し直す（1 cell 5 本、凍結した後に規則を変える） |
+| 置き場所 | まず bundle を組み立てる道具を repo に作る（外には出さない）。置き場所は公開用の別の GitHub repo を private で作り、中身を見てもらってからユーザーが public にする | Zenodo（DOI、公開後は事実上消せない、作成者の名前が出る。1.0 で検討）、Hugging Face、外に出さない |
+| corpus | pin・封印・組み立ての道具で出し、文書は再配布しない。§2.4 からの外れとして書き、carry-forward 18 に登録する | CC-BY・MIT の分は帰属表示を付けて同梱し、solid だけ手順で出す |
+
+判断を仰がずに次のように決めた（報告して異論を待つ形）。
+
+- checkpoint の木は入れる。採点が読むためである。
+- §261 で取り除いた 11 本のうち v1 の 5 本は、採点の集合とは別のディレクトリに入れる。
+- 取り下げた sonnet の 2,758 本は入れない（§258）。
+- instrument 側は識別子だけを載せる（§2.4 は実行できる形を求めていない）。
+- 監査文書と carry-forward は入れない。§2.4 の集合ではなく、carry-forward の item 10 は v2 の問いの文言の断片を引用している。
+- trap の negative control は入れる。§9-4 の項目ではないが withheld でもなく、trap の主張を確かめた証拠である。
+
+### 4. 公開物に足したもの
+
+- `published.runs.departures` に一行：公開値は各 task の public と held-out の両方を合わせており、held-out の trace は公開しないので、公開の集合からは public 側でしか計算し直せない。
+- 新しい節 `publication_set`（§2.4）。Markdown では「Publication set (§2.4)」。
+  - 側の規則：run の prompt variant を、その task の `variant_split` で引く。見出しの `task.variant` は読まない。
+  - 公開 2,800、withheld 2,800。モデルごとに 1,400 ずつ。
+  - withheld の trace は、bundle の manifest に SHA-256 で載せる。trace 集合の digest（registry-stage5@99646d24a0c4407d の sources、5,600 本、`9e4f592d…`）を計算し直せるようにするためである。
+  - 計算し直せること：公開値は両側を読む。見出しの誤りは 2,800 本で、公開する集合には入らない。
+  - withheld の三つと、それぞれを何が代わりに運ぶか。
+  - corpus：pin（10 の出所、6 つのリポジトリ、10 のパッケージ）、封印（sealed@6fb61f8e16cfbead、1,687 文書）、組み立ての道具。ライセンスは版ごとに数えて CC-BY-4.0 3・MIT 5・表記なし 2。
+  - set-aside と、公開しないもの。
+- **採点の値は変わらない。** run の記録に `header_variant` を足した（`tools/score/lib/runs.mjs`）。HEAD の worktree で採点した報告と、変更後の報告はバイト一致した。
+- **公開物の差分は追加だけである。** JSON は 718,749 バイトで、元の行で変わったのは末尾のカンマ 1 行だけ、追加は 55 行。Markdown は 4,253 行・417,506 バイトで、追加が 33 行。§270 の三つの command で作り直した。
+
+### 5. 作ったもの
+
+| ファイル | 中身 |
+|---|---|
+| `tools/score/views/publication-set.mjs` | 公開物の §2.4 の節。run の側は task の split で引き、どちらの側にも当たらない run は拒否する。ライセンスを版ごとに数え、表記のないリポジトリを名指す |
+| `tools/build-bundle.mjs` | bundle を commit と run のディレクトリから組み立てる。repo のファイルは commit の blob から取る（作業ツリーは autocrlf で CRLF になっているため）。入れる規則を列挙し、`tasks/` の下は種類ごとに名指して、名指していない種類があれば止まる。variant と答えは split の public 側だけを入れる。提出の木は内容ごとに一つ（`artifacts/blobs/<2 桁>/<sha256>`）と提出ごとの一覧にし、入れるときに tree_hash を確かめ、合わなければ止まる。trace 集合の digest が registry-stage5 の名指す値でなければ止まる。出力先が repo の中か空でなければ止まる。時刻を読まないので、同じ commit と run から同じ bytes になる。最後に bundle の verify.mjs を走らせる |
+| `tools/bundle-verify.mjs` | bundle に `verify.mjs` として同梱する検証。Node の標準モジュールだけで動く。(1) SHA256SUMS とファイルの一致と、一覧にないファイルがないこと。(2) 提出の木を blob から計算し直して tree_hash と照合。(3) 公開した trace の提出がすべて木を持つこと。(4) 公開した trace と withheld の digest から trace 集合の digest を計算し直し、registry-stage5 と照合。(5) withheld が入っていないこと（core、held-out の variant と答え、held-out の trace）。bundle の digest は SHA256SUMS の SHA-256 |
+| `tools/test-bundle.mjs` | 一時ディレクトリに小さな git repo と run を作り、本物の組み立てと検証を通す |
+| carry-forward 17・18 | 上の二つの問題と、次の版が決めること |
+
+### 6. 検査
+
+- **test-bundle 26/0（新規）。** 入るもの：public の variant、答え、reference、manifest、trace、checkpoint、verify.mjs。入らないもの：held-out の variant と答え、core、監査文書、道具、corpus の文書、held-out の trace。ほかに次を確かめた。
+  - withheld の trace が SHA-256 で載ること、提出の木が内容ごとに一つになること。
+  - 同じ入力から同じ digest になること。
+  - split を入れ替えると側も入れ替わること。
+  - 止まる場合：知らない種類の task のファイル、hash の合わない木、凍結した集合と違う trace、repo の中や空でない出力先。
+  - 組んだ後の改ざんを verify が見つけること。SHA256SUMS を書き直してもほかの検査で落ちることを、core を足す、held-out の variant と答えを足す、held-out の trace を足す、blob を同じ名前のまま差し替える、提出を別の内容に向ける、withheld の一覧を空にする、木を一つ消す、の七つで確かめた。
+  - 同梱の verify.mjs を、引数なしで bundle の中から走らせると通ること。
+- **変異。** 組み立ての道具を四通りに壊して走らせた。「core を入れる」「trace を常に public と読む」「held-out の variant を入れる」は検査で落ちた。「tree_hash を確かめない」は通った。組み立ての最後に走る verify が同じ不一致を見つけ、同じく止めるためで、「合わない木では組み立てが止まる」という性質はどちらの経路でも保たれている。
+- test-publish 54/0（7 件足した：側の読み、split の入れ替え、モデルごとの数、見出しの誤りの数、どちらの側にも当たらない run の拒否、ライセンスの数え方、表記のないリポジトリを一つと数えること）。
+- test-score 112/0、test-freeze 61/0、check-freeze は held 34・partial 1・absent 0 のまま。
+
+### 7. 費用と残り
+
+費用はない（API を使っていない）。
+
+残りは次の二つである。
+
+- この commit から bundle を組み立てて検証し、digest を記録する（§273）。
+- 公開用の別の repo を private で作って bundle を置く。public にするのはユーザーである。
+
+---

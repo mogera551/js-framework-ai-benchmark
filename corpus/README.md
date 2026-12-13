@@ -53,4 +53,9 @@ refuses to load the corpus rather than ranking an empty one, and
   publication rendered by `tools/score/render-publication.mjs`. Do not edit
   either by hand. The traces under `traces/runs/` are not committed, so this
   file is the durable record; where the traces are present, the three
-  commands in audit §270 rebuild both files byte for byte.
+  commands in audit §270 rebuild both files byte for byte. Its `publication_set`
+  section (audit §272) states §2.4's set: which runs' traces are published,
+  what is withheld and how each withheld member is still carried, and the
+  sealed corpus published by its pins and seal rather than as documents. The
+  set itself is assembled outside this repository by `tools/build-bundle.mjs`
+  and checked by `tools/bundle-verify.mjs`, which ships in it as `verify.mjs`.

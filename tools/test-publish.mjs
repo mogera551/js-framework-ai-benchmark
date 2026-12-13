@@ -154,6 +154,34 @@ check(d0 === frozenDigest(stage5RegistryIdentity({ ...obj, sources: { a: 2 }, fr
 check(d0 !== frozenDigest(stage5RegistryIdentity({ ...obj, values: { ...obj.values, B: { lower_knot: 376, upper_knot: 752 } } })), 'a knot moved is another Stage 5 registry');
 check(d0 !== frozenDigest(stage5RegistryIdentity({ ...obj, extends: { ...obj.extends, digest: '944ab5961d127e11' } })), 'an extension of another registry is another object');
 
+// ---- §2.4's publication set: a run's side is read off its task's split (audit §272) -----
+{
+  const { sideOf, runSides, sourceLicences, unlicensedRepositories } = await import('./score/views/publication-set.mjs');
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const m = { variant_split: { public: ['variants/v1.md'], held_out: ['variants/v2.md'] } };
+  check(sideOf(m, 'v1') === 'public' && sideOf(m, 'v2') === 'held_out' && sideOf(m, 'v3') === null, 'a variant is on the side its task\'s split names, and on none where neither names it');
+  const swapped = { variant_split: { public: ['variants/v2.md'], held_out: ['variants/v1.md'] } };
+  check(sideOf(swapped, 'v2') === 'public', 'the side follows the split, not the file name');
+  const root = mkdtempSync(join(tmpdir(), 'aoi-pubset-'));
+  try {
+    for (const [id, man] of [['t-a', m], ['t-b', swapped]]) { mkdirSync(join(root, 'tasks', id), { recursive: true }); writeFileSync(join(root, 'tasks', id, 'task.json'), JSON.stringify(man)); }
+    const run = (task, variant, model = 'm1') => ({ file: `${task}.${variant}.json`, task, variant, model: { name: model }, header_variant: 'public' });
+    const s = runSides([run('t-a', 'v1'), run('t-a', 'v2'), run('t-b', 'v1', 'm2'), run('t-b', 'v2', 'm2')], { root });
+    check(s.public === 2 && s.held_out === 2 && s.perModel.m1.public === 1 && s.perModel.m2.held_out === 1,
+      'the sides are counted per model over each run\'s own task', JSON.stringify(s));
+    check(s.mislabelled === 2, 'a held-out run whose header says "public" is counted, and a public one is not', String(s.mislabelled));
+    let refused = null;
+    try { runSides([run('t-a', 'v3')], { root }); } catch (e) { refused = e.message; }
+    check(/neither side/.test(refused ?? ''), 'a run whose variant neither side names is refused, not put on a side', refused);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+  const lic = sourceLicences({ repositories: [{ licence: 'CC-BY-4.0' }, { licence: 'MIT' }, { licence: 'MIT' }, { licence: 'unstated — no file' }, { licence: 'unstated' }] });
+  check(lic['CC-BY-4.0'] === 1 && lic.MIT === 2 && lic.unstated === 2, 'an unstated licence is counted as unstated whatever its note says', JSON.stringify(lic));
+  const un = unlicensedRepositories({ repositories: [{ repo: 'o/a', licence: 'unstated — x' }, { repo: 'o/a', licence: 'unstated' }, { repo: 'o/b', licence: 'MIT' }] });
+  check(JSON.stringify(un) === '["o/a"]', 'a repository pinned at two versions with no licence is one repository', JSON.stringify(un));
+}
+
 void pointsByFramework;
 console.log(`${ran} checks, ${failed} failed`);
 process.exit(failed ? 1 : 0);

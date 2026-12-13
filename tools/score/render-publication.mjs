@@ -85,7 +85,25 @@ export function render(pub) {
   out.push('## Comparability declaration (§7.6)', '');
   for (const s of pub.comparability.statements) out.push(`- **${s.what}**${s.detail ? ` — ${s.detail}` : ''}${s.row ? ` (${s.row})` : ''}${s.rows ? ` (${s.rows.join('; ')})` : ''}`);
   if (pub.stage_5) out.push('', ...renderStage5(pub.stage_5));
+  if (pub.publication_set) out.push('', ...renderPublicationSet(pub.publication_set));
   return out.join(LF) + LF;
+}
+
+/** §2.4's publication set: what is published, withheld and carried by reference (audit §272). */
+function renderPublicationSet(s) {
+  const t = s.traces;
+  const out = ['## Publication set (§2.4)', ''];
+  out.push(`- Traces: ${t.published} published, ${t.withheld} withheld — ${t.rule}.`);
+  for (const [m, x] of Object.entries(t.per_model)) out.push(`  - ${m}: ${x.public} public, ${x.held_out} held-out`);
+  out.push(`- Withheld traces: ${t.withheld_carried_as}.`, `- Submitted trees: ${t.submitted_trees}.`, `- Checkpoint trees: ${t.checkpoint_trees}.`);
+  out.push('', '### What the set re-derives', '', `- Published values: ${s.re_derivability.published_values}.`, `- Run headers: ${s.re_derivability.header_label}.`);
+  out.push('', '### Withheld members (§9-4)', '', '| Member | Carried by |', '|---|---|');
+  for (const w of s.withheld_members) out.push(`| ${esc(w.member)} | ${esc(w.carried_by)} |`);
+  const c = s.sealed_corpus;
+  out.push('', '### The sealed corpus', '', `- Published as ${c.published_as}.`, `- Licences the pinned documentation sources state, one count per pinned version: ${Object.entries(c.licences_per_pinned_source).map(([l, n]) => `${l} ${n}`).join(', ')}.`, `- Departure: ${c.departure}.`);
+  out.push('', `- Set aside: ${s.set_aside}.`);
+  for (const n of s.not_published) out.push(`- Not published: ${n}.`);
+  return out;
 }
 
 /** B's knots and F's slope as the frozen extension holds them. */

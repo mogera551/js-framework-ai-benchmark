@@ -27,6 +27,7 @@ import { unpricedProse } from './views/prose-rows.mjs';
 import { localizationOverCount } from './views/localization-rows.mjs';
 import { versionStamp, publishedValues, varianceReport, comparabilityStatements } from './views/published.mjs';
 import { stage5Section } from './views/stage5-rows.mjs';
+import { publicationSet } from './views/publication-set.mjs';
 import { loadTrap, placementsFor, trapMatrix } from './lib/trap.mjs';
 import { trappedNorms } from './axes/r.mjs';
 import { taskManifest } from './lib/runs.mjs';
@@ -127,6 +128,7 @@ export function publish({ root = ROOT, dirs, score, only = null }) {
     rows,
     comparability: comparabilityStatements(score, rows),
     stage_5: stage5Section({ root, version: score.version ?? '0.9' }),
+    publication_set: publicationSet(runs, { root, version: score.version ?? '0.9' }),
     ...(only ? { only } : {}),
   };
 }

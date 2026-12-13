@@ -43,6 +43,7 @@ Annex: a field whose component carries several digests is written as the first 1
 - Departure: eleven sonnet runs aborted by an expired credential before any call reached the model were set aside and re-run, by the user's choice (audit §261; carry-forward 12)
 - Departure: two sonnet runs and one opus run stopped across a host sleep or a power loss before writing a trace were re-run (audits §261, §263)
 - Departure: the first sonnet half (2,758 runs under tasks@0c78198734bbe449) was withdrawn and is not published (audits §258, §259)
+- Departure: every published value pools the public and the held-out variant of its task, and §2.4 withholds the held-out side's traces: the values are re-derivable from the published set over the public side only (the publication set, §2.4; audit §272; carry-forward 17)
 - Note: R ≈ 0 and N ≈ 0 at every framework measure that the models did not go to the documents — nearly every trap run reached green without a ladder injection and without opening a gold document (the off-corpus green share is 0.99 to 1, the R per-stage and per-norm detail row) — and not a failure of the instrument (audit §256, 3)
 - Note: Comprehension L2 and L3 were run and enter no view: K's context side is excluded at both and A is off them by construction; their C2 runs stay in the core gate's population (§7.1; corpus/stage-4-0.9.json, publication_duties)
 - Note: D is in the demoted set at every framework (π = 100/92 where X = {D}); L joins it at nine of the ten points (π = 100/82), AOI(0) being 100 there
@@ -4218,3 +4219,35 @@ the view weights, confirmed against the panel (§12 Stage 5); confirmed and not 
 
 - corpus/publication-0.9.json, rendered as docs/AOI-0.9-publication.md
 - §2.4 residue: the traces and the artifacts they bind by tree_hash are not yet published: they are outside the repository (traces/runs is ignored), and where they are placed is open (audit §270, §271)
+
+## Publication set (§2.4)
+
+- Traces: 2800 published, 2800 withheld — a run's side is its prompt variant looked up in its task's variant_split (§9-1); the public side's traces, checkpoint trees and submitted trees are published, and the held-out side's are withheld, following the variant (§2.4, §9-4).
+  - claude-sonnet-5-5: 1400 public, 1400 held-out
+  - claude-opus-5-5: 1400 public, 1400 held-out
+- Withheld traces: the SHA-256 of each withheld trace, listed in the bundle's manifest, so that the trace-set digest registry-stage5@99646d24a0c4407d names (5600 traces, 9e4f592d33c41242561005337a2519e7df3643082d2781656270145c0c2c3181) is recomputed from the published traces and those digests.
+- Submitted trees: each published submission's files, stored once per content and listed per submission, so that every tree_hash is recomputed from the published set (§2.2's formula: path, NUL, the file read as UTF-8, one line per file in the snapshot's order, joined by LF).
+- Checkpoint trees: published beside each public-side trace as the harness kept them (<trace>.checkpoints/, audit §255): scoring reads them for the evidential test, K's end tree and B, though no trace binds them by hash (§2.4's residue).
+
+### What the set re-derives
+
+- Published values: read both sides: every scored cell pools the public and the held-out variant of its task, §10-1's allocation running the two variant files as the paraphrase variants §4.5-a asks for while §9-1's split declares the second held out; a reader re-derives the values over the public side's 2800 runs only, not as published, and §2.4 excepts the contamination gap row alone (audit §272; carry-forward 17).
+- Run headers: 2800 held-out run(s) carry task.variant "public" in their run header, the harness writing the field as a constant (carry-forward 17); the published set holds public-side runs only, so no published header carries it.
+
+### Withheld members (§9-4)
+
+| Member | Carried by |
+|---|---|
+| the held-out variant of every task (§9-1) | tasks@cf2c85b9a402e192; the contamination gap row (L849); the withheld traces by digest |
+| the held-out side's Comprehension answer schemas and keys (§4.5-e) | tasks@cf2c85b9a402e192; the contamination gap row states the type outside the test, §4.5-e's equal-rate condition not being discharged at this version |
+| the harness-held core acceptance set (§4.5-c) | tasks@cf2c85b9a402e192; each task manifest's core / shipped split, runner manifest and core assertion count; every core verdict, as the core[] of the published traces (§2.2) |
+
+### The sealed corpus
+
+- Published as a reference and a seal: the pinned sources (corpus/sources.json: 10 documentation sources, 6 repositories each at a pinned commit or tag per version, and 10 packages at pinned versions), the seal (corpus/manifest.json, sealed@6fb61f8e16cfbead, 1687 documents with a SHA-256 each) and the assembler (tools/build-corpus.mjs), which re-derives the manifest or names the document that moved; the documents themselves are not redistributed.
+- Licences the pinned documentation sources state, one count per pinned version: CC-BY-4.0 3, MIT 5, unstated 2.
+- Departure: §2.4 publishes a content-side member as the artifact itself; the documents are third-party texts and one repository (solidjs/solid-docs) states no licence, so the set carries what fetches and verifies them instead, and the corpus is re-derivable only while its sources stay published (audit §272; carry-forward 18).
+
+- Set aside: the public-side traces among the eleven runs set aside in audit §261 are published apart from the scored set and enter no value.
+- Not published: the first sonnet half, 2,758 runs under tasks@0c78198734bbe449 (audits §258, §259).
+- Not published: the instrument side as programs: the harness, the retriever, the judge and the tokenizer are published as their identifiers, which §2.4 states is the weaker of its two guarantees.

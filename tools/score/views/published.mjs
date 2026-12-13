@@ -126,6 +126,7 @@ export function publishedValues(score, runs) {
         'eleven sonnet runs aborted by an expired credential before any call reached the model were set aside and re-run, by the user\'s choice (audit §261; carry-forward 12)',
         'two sonnet runs and one opus run stopped across a host sleep or a power loss before writing a trace were re-run (audits §261, §263)',
         'the first sonnet half (2,758 runs under tasks@0c78198734bbe449) was withdrawn and is not published (audits §258, §259)',
+        'every published value pools the public and the held-out variant of its task, and §2.4 withholds the held-out side\'s traces: the values are re-derivable from the published set over the public side only (the publication set, §2.4; audit §272; carry-forward 17)',
       ],
     },
   };

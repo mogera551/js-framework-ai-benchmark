@@ -798,3 +798,109 @@ Stage 5 result) instead publishes F as 0. The numbers agree. The labels do not.
   (instrument absence, not observation absence), and which label F carries on
   it: not-measurable with no F term, as the deferral branch publishes, or 0, as
   the f_zero reading published at 0.9.
+
+## 17. The held-out variant of every task ran in the scored cells, so the published values read traces §2.4 withholds, and every run header labels its side "public"
+
+**Found 2026-12-13, investigating §2.4's publication set (audit §272).
+Registered by the user's choice on 2026-12-14.**
+
+**What happened.** §9-1 splits each task into a public and a held-out variant.
+Every task manifest says which file is which in its `variant_split`: at 0.9,
+`variants/v1.md` is public and `variants/v2.md` is held out. The same two files
+are the two paraphrase variants §4.5-a asks for (each manifest's `ships.a`).
+§10-1's allocation runs each task × condition × paraphrase variant, so it ran
+both files: 2,800 Stage 5 runs on v1 and 2,800 on v2. The scorer pools them.
+
+§2.4 withholds the held-out variant's traces, which "follow the variant", and
+excepts one published figure from re-derivability: the contamination gap row.
+Every other published value also reads the withheld runs. From the published
+set a reader re-derives the values over the 2,800 public-side runs only, and
+not as published. The scorer's allocation check counts runs per variant, so a
+public-side set does not match the allocation either.
+
+Two smaller consequences come from the same fact:
+
+- §9-3's test reads the gap "beside the spread across paraphrase variants of
+  the public side". With one public variant per task that spread is not
+  defined, which the contamination gap row publishes (audit §267).
+- The harness writes the run header's `task.variant` as the constant
+  `"public"` (tools/harness.mjs), although the schema allows `"held-out"`. All
+  2,800 held-out runs carry the wrong label. The traces are the record and were
+  not rewritten. The publication counts the label and reads each run's side
+  from its prompt variant against its task's split.
+
+**What 0.9 did.** By the user's choice, the publication set holds the public
+side: its traces, checkpoint trees and submitted trees. The held-out side's are
+withheld, and each withheld trace is listed by its SHA-256, so the trace-set
+digest registry-stage5@99646d24a0c4407d names is recomputable. The publication
+says so in its departures and in a publication-set section (§2.4). Two other
+ways were not taken:
+
+- Publishing the held-out side too. Every value would be re-derivable, and
+  §9-3 moves a used held-out variant to the public side at the next version in
+  any case. But it departs from §2.4 and §9-4 at 0.9 and cannot be undone, and
+  it would take the held-out role from v2 if the next version reuses 0.9's
+  measurement.
+- Re-scoring on the public side alone. Each cell would drop to five runs, and
+  the scoring rule would change after the freeze.
+
+**What a version taking it up decides:**
+
+- whether scored cells read the held-out variant at all. If they do not, §10-1
+  separates the paraphrase variants of the public side (§4.5-a) from the
+  held-out variant (§9-1), and the held-out variant runs in an allocation of
+  its own that feeds the contamination gap alone;
+- if scored cells do read it, how §2.4's re-derivability guarantee states the
+  exception for every value and not for the contamination gap row alone;
+- whether v2 moves to the public side at the next version, as §9-3's rotation
+  reads, and whether its 0.9 traces are published then;
+- the harness writing `task.variant` from the task's split.
+
+## 18. The sealed corpus is published as a reference and a seal, not as the documents
+
+**Found 2026-12-13, investigating §2.4's publication set (audit §272).
+Registered by the user's choice on 2026-12-14.**
+
+**What happened.** §2.4 publishes every component §9-4 freezes, except the
+members §9-4 marks withheld, "as the artifact itself where the component is on
+the content side". The sealed corpus is a §9-4 member and is not withheld. Its
+documents are third-party texts. corpus/sources.json pins ten documentation
+sources: six repositories, each at a commit or tag per version.
+
+- CC-BY-4.0: reactjs/react.dev (two pins) and vuejs/docs.
+- MIT: vuejs/v2.vuejs.org, sveltejs/svelte (two pins) and angular/angular (two
+  pins).
+- No licence: solidjs/solid-docs (two pins). The GitHub API still reported no
+  licence on 2026-12-13.
+
+The repository has never committed these documents (.gitignore, Stage 3).
+
+**What 0.9 did.** By the user's choice, the publication set carries the corpus
+by reference:
+
+- the pins (corpus/sources.json);
+- the seal (corpus/manifest.json, sealed@6fb61f8e16cfbead): 1,687 documents
+  with a SHA-256 each;
+- the assembler (tools/build-corpus.mjs), which re-derives the manifest or
+  names the document that moved.
+
+No corpus document is in the set. This includes the twelve package README and
+LICENSE files committed under corpus/documents/, so one rule covers the corpus.
+The C-mix document set and the gold document sets name doc_ids and are carried
+the same way. The traces carry doc_ids and token counts and no document text.
+This was checked over all 156,521 trace, checkpoint and submitted-tree files of
+Stage 5. The publication states the departure.
+
+**The cost.** The corpus is re-derivable only while its sources stay published
+at those pins. Re-running the retriever needs the documents. That covers the
+C1 push bundle and the gold coverage row (§7.5).
+
+**What a version taking it up decides:**
+
+- whether §2.4 registers a by-reference form for third-party content-side
+  members (pins, a seal and an assembler) and names what happens when a source
+  disappears;
+- or whether the corpus admits only redistributable sources. That would leave
+  out solid's documentation site unless its owners give permission;
+- or whether the index keeps an archive of the sources, where their licences
+  allow it, beside the reference.

@@ -12,7 +12,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuns } from './lib/runs.mjs';
+import { loadContext } from './lib/context.mjs';
+import { scaffoldTestFiles } from './axes/k.mjs';
 import { fpsr, effectiveContext, ladderSteps, r1Gap, submissionAndGreen, execTest, agentStepsRow } from './views/trace-rows.mjs';
+import { lDiagnostics, kOutside, pResidual, interAxisCorrelation, contaminationGap, shippedTestEdits } from './views/score-rows.mjs';
+import { pushCoverage, l1Saturation } from './views/l1-rows.mjs';
+import { gateEvidence } from './views/gate-rows.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -37,18 +42,32 @@ export function ledgerWallClock(root) {
 }
 
 export function publish({ root = ROOT, dirs, score }) {
+  if (!score) throw new Error('the publication reads the scored output: pass --score');
+  const ctx = loadContext({ root, version: score.version ?? '0.9' });
   const runs = dirs.flatMap((d) => loadRuns({ root, dir: d }));
   const wallClock = ledgerWallClock(root);
+  const coverage = pushCoverage(runs, { root });
+  const saturation = l1Saturation(runs, coverage, ctx);
+  // Table order (§7.5): each row's line in the spec is carried with it.
   const rows = [
+    coverage,
+    saturation,
     fpsr(runs),
     effectiveContext(runs),
     ladderSteps(runs),
     r1Gap(runs),
+    lDiagnostics(score, ctx),
+    kOutside(runs, ctx),
+    pResidual(runs, score, saturation),
     submissionAndGreen(runs),
     execTest(runs),
     agentStepsRow(runs, { wallClock }),
-  ];
-  return { version: score?.version ?? '0.9', runs: runs.length, rows };
+    interAxisCorrelation(score),
+    shippedTestEdits(runs, { scaffoldTests: (fw) => scaffoldTestFiles(root, fw) }),
+    contaminationGap(runs),
+    gateEvidence(runs, score),
+  ].sort((a, b) => a.line - b.line);
+  return { version: score.version ?? '0.9', runs: runs.length, rows };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

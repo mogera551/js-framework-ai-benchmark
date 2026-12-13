@@ -80,6 +80,32 @@ check(sg.green_at_an_intermediate_index_not_at_the_highest.k === 1, 'a run green
 check(sg.unaided_ended_by_the_submission_cap_without_green.k === 1, 'the cap-ended unaided run is counted');
 check(sg.harness_fault.aborted === 1 && sg.harness_fault.green_after_the_verdict === 0, 'harness_fault runs are counted by how they ended');
 
+// ---- the scanner's counterfactuals (gate evidence) -------------------------------------
+const { withoutHoldout, withoutLineSequence, boundaryResidue } = await import('./score/views/gate-rows.mjs');
+const { isFormattingOnly, linesWithOffsets } = await import('./score/lib/formatting.mjs');
+const L = (t) => linesWithOffsets(t);
+// A re-spacing inside a string: not formatting-only as registered (the hold-out keeps the
+// quoted whitespace), formatting-only once the hold-out is dropped.
+let A = 'const s = "a b";'; let B = 'const s = "a  b";';
+let aE = [[10, 15]]; let bE = [[10, 16]];
+check(isFormattingOnly(L(A), aE, L(B), bE) === false && withoutHoldout(L(A), aE, L(B), bE) === true, 'the hold-out decides a re-spacing inside a quoted region');
+// A join of two non-blank lines: outside the class as registered, inside it once joined.
+A = 'f(a,\nb);'; B = 'f(a,b);';
+check(isFormattingOnly(L(A), [], L(B), []) === false && withoutLineSequence(L(A), [], L(B), []) === true, 'the line-sequence limb decides a join of non-blank lines');
+// Re-spacing around an operator: formatting-only, and a gap between tokens opened.
+A = 'x=a+b;'; B = 'x = a + b;';
+check(isFormattingOnly(L(A), [], L(B), []) === true && boundaryResidue(L(A), [], L(B), []) === true, 'a gap opened between tokens is the over-classification residue');
+// Re-indentation alone: formatting-only, no interior gap moves.
+A = '  return x;'; B = '    return x;';
+check(isFormattingOnly(L(A), [], L(B), []) === true && boundaryResidue(L(A), [], L(B), []) === false, 'indentation alone is not the residue');
+
+// ---- Spearman with ties ----------------------------------------------------------------
+const { spearman } = await import('./score/views/score-rows.mjs');
+const sp = spearman([1, 2, 3, 4, 5], [2, 4, 6, 8, 10]);
+check(Math.abs(sp.rho - 1) < 1e-12 && sp.ci95[1] <= 1, 'Spearman: a monotone pair has ρ = 1');
+const tied = spearman([1, 1, 2, 2], [1, 2, 3, 4]);
+check(Math.abs(tied.rho - 0.894427191) < 1e-6, 'Spearman: ties take average ranks', String(tied.rho));
+
 void pointsByFramework;
 console.log(`${ran} checks, ${failed} failed`);
 process.exit(failed ? 1 : 0);

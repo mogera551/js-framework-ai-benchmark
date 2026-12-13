@@ -54933,3 +54933,59 @@ angular は sonnet でも 6〜8 と、提出までに他の FW より多めに s
 読み方が開いている点は、行に着いたところで選択肢と推奨を付けて聞く。
 
 ---
+
+## §267 公開の表の続き —— 9 行を足して計 16 行。書式の判定を差し替えられるようにした（採点の値は不変）
+
+2026-12-13、§266 の続き。
+
+### 1. 足した行
+
+| 行 | 出したもの | 取った読み |
+|---|---|---|
+| L の診断（L824） | FW ごとに、τ₅₀、push の格子点（0・8,000・32,000）の AOI、H、区間ごとの傾き、測った push の帯の AUC | τ₅₀ は §5.2-L の定義（axes/l.mjs の tau50）で、AOI(0) が S₅₀ に届いていれば 0。AUC は τ = 0 から帯の上端までの台形の面積（L445） |
+| K の範囲外（L825） | 採点される Modification L3・L4 以外の cell（C2）の、K の touch 側 | touch 側だけを、C2 で、確定した knot 1/4 で計算した。context 側は 0.9 ではどの cell も除外されている。Comprehension は編集しないので除いた |
+| P residual（L826） | 「定義できない」 | P_L1（Generation L1 の C0 の pass@1）が 10 点すべてで 100 なので、説明変数が一定で傾きがない。§7.3 の分岐は P_L1 を選んだので、第三の分岐（公開しない）には当たらない |
+| L1 飽和（L836） | L1 の task × FW ごとに、S_C1 と言い換えごとの率、S_C1⁻、S_C0、片側 95% の Clopper-Pearson の下限、判定、retrievability-limited の注記。版の水準の項目 | 判定は点ごとに取った（点ごとに言い換え 1 つあたり 20 本、§7.3 が下限を述べる本数）。どの点も通れば、その (task, FW) は通る。点の下限のうち最も低いものを出す |
+| 軸の相関（L838） | 10 点の上の Spearman の ρ。両側 95% 区間 | 値は合成値が読む軸の値。区間は Fisher の z（Fieller の分散 1.06/(n−3)） |
+| push bundle の gold の被覆（L841） | task × FW ごとに、gold 文書の集合のうち bundle に入った割合。Stage 5 が走った push 点と言い換えごと | bundle は harness と同じ呼び出しで組み直した（bundle は event を出さない、§3.1）。被覆が完全とは、τ_max で両方の言い換えに gold が全部入ること。gold の集合のない task には被覆の値がない |
+| shipped test の編集（L847） | FW × cell × 条件で、shipped test に入った gen.edit の数と token の量 | shipped test は task の runner manifest のテストと、凍結 scaffold のテスト（angular の app.spec.ts、読み shipped_tests）。複数のファイルを書く event は丸ごと数えた（trace はファイルごとの量を持たない） |
+| contamination gap（L849） | task × FW × 条件で、公開側（v1）の green の率から非公開側（v2）の率を引いたもの | 「率」は終わりの green の率（§0.3）とした。公開側の言い換えは v1 一つなので、比べる spread は「定義できない」。Comprehension は「当てはまらない」（§4.5-e の等しい率の受け入れを 0.9 で確かめていない） |
+| gate の証拠（L850） | FW × cell（C2）ごとに、失敗の割合、gate の母集団の cell 数、checkpoint の証拠、書式の判定の点検、版の水準の記録 | 下の 2 |
+
+### 2. gate の証拠で取った読みと、採点の道具への変更
+
+- **非提出の checkpoint だけで決まった run。** evidential な checkpoint はあるが、evidential な提出の checkpoint がない run とした。gate の値が hint か run 終わりの checkpoint だけで決まる場合で、行の根拠（提出しなかった run に gate がどれだけ頼るか）に合わせた。
+- **書式の判定の二つの精緻化が決めた checkpoint。** 反実仮想で判定し直して、evidential の値が動くかで数えた。
+  - 引用領域の保護：保護なしで、引用領域の中の空白も消す。
+  - 非空行の並び：hunk の両側をつなげて比べる。
+- **過大分類の割合。** non-evidential の checkpoint のうち、書式だけの hunk で、引用領域の外の非空白文字の間の隙間を開けたか閉じたものを持つ割合。L845 が言う「上側の読み」である。
+- **採点の道具への変更。** 反実仮想のために、`tools/score/lib/evidential.mjs` の evidentialAt と `axes/gates.mjs` の checkpointVerdicts に、書式の判定の関数を渡せる省略可能な引数を足した。省略すれば登録の判定のままで、test-score は 112 件、0 失敗のままである。
+
+### 3. 分かったこと
+
+- **AOI(τ) は、push で下がる FW がある。**
+  - react は 100 → 96.67 → 83.33（区間ごとの傾きは −0.42 と −0.56 点/1,000 token）。
+  - vue は 90 → 91.67 → 93.33 と上がる。
+  - svelte・solid・angular は 100 のままである。
+- **t-note-list の gold 文書は、bundle に一度も入らなかった。** どの FW、どの τ、どの言い換えでも被覆は 0 である。本文（L841）が「設計上低い」と書くとおりである。
+  - Generation L1 の二つの task は、どちらも被覆が完全な FW の集合が空になる。t-tally-board は gold の集合がない。
+  - そのため二つの task は「証拠なしで決めた」と注記して pool に残り、P_L1 が選ばれる。
+- **飽和の判定。** 10 点のどれでも、S_C1⁻ = 100、片側の下限は 86.09 で、θ_sat 75 を超える。
+- **軸の相関。** ρ が定義できるのは P·A だけである（ρ −0.17、区間 −0.73〜0.53）。V・K・I はどれも 10 点で一定なので、§11-8 の規則は読むものがない。
+- **contamination gap。** Comprehension 以外では、どの task × FW × 条件でも 0 だった。
+- **shipped test の編集。** angular だけで、456 回あった（scaffold の app.spec.ts）。
+- **gate の証拠。**
+  - gate の母集団は、どの FW も boot 13 cell、core 15 cell である。どの gate も発火していない。
+  - Comprehension の core の失敗の割合への寄与は 0 で、cell 数の割合は 0.1333 である。
+  - 書式の判定の三つの点検は、どの FW でも 0 だった。
+  - C2 の code task の checkpoint の evidential の割合は 0.98〜1 である。
+
+### 4. 検査と実行の時間
+
+- `tools/test-publish.mjs` は 29 件、0 失敗である。足したのは次の検査である。
+  - 引用領域の保護が決める例と、非空行の並びが決める例。
+  - トークン境界の残りの例と、字下げだけの場合。
+  - 同順位を含む Spearman。
+- publish.mjs の実行は約 7 分かかる。gate の証拠が、checkpoint ごとに判定を 3 回取り、木を読み直すためである。
+
+---

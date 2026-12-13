@@ -34,7 +34,7 @@ export function isToolingWrite(path, writes) {
  * Returns { evidential, unclassified, hunks } — `unclassified` the count of hunks
  * on files the scanner does not read, `hunks` a short record for a report.
  */
-export function evidentialAt({ paths, start, now, excluded, writes }) {
+export function evidentialAt({ paths, start, now, excluded, writes, formattingOnly = isFormattingOnly }) {
   const inScope = paths.filter((p) => !excluded.has(p) && !isToolingWrite(p, writes));
   const gone = inScope.filter((p) => start(p) !== null && now(p) === null);
   const fresh = inScope.filter((p) => start(p) === null && now(p) !== null);
@@ -83,7 +83,9 @@ export function evidentialAt({ paths, start, now, excluded, writes }) {
     const bOff = linesWithOffsets(bText);
     for (const h of hunks) {
       found.hunks += 1;
-      const verdict = isFormattingOnly(aOff.slice(h.aFrom - 1, h.aTo), aExt, bOff.slice(h.bFrom - 1, h.bTo), bExt);
+      // `formattingOnly` is the registered predicate unless a diagnostic asks how the
+      // verdict would have fallen under a counterfactual one (§7.5's gate evidence row).
+      const verdict = formattingOnly(aOff.slice(h.aFrom - 1, h.aTo), aExt, bOff.slice(h.bFrom - 1, h.bTo), bExt);
       if (verdict === null) { found.unclassified += 1; continue; }
       if (!verdict) {
         found.evidential = true;

@@ -28,7 +28,7 @@ export { treesOf };
  * The evidential verdict of each of a run's checkpoints, in order, with the trees.
  * Returns [{ kind, build_ok, core_passed_any, evidential, unclassified, witness }].
  */
-export function checkpointVerdicts(run, { writesFor }) {
+export function checkpointVerdicts(run, { writesFor, formattingOnly = undefined }) {
   const trees = treesOf(run);
   const entries = run.checkpoints ?? [];
   const writes = writesFor(run);
@@ -47,7 +47,7 @@ export function checkpointVerdicts(run, { writesFor }) {
     const start = (p) => (p in startSha ? trees.blob(startSha[p]) : null);
     const now = (p) => (p in t.changed ? trees.blob(t.changed[p]) : t.deleted.includes(p) ? null : start(p));
     const paths = [...new Set([...Object.keys(t.changed), ...t.deleted])].filter((p) => !isToolingWrite(p, writes));
-    const r = evidentialAt({ paths, start, now, excluded, writes });
+    const r = evidentialAt({ paths, start, now, excluded, writes, ...(formattingOnly ? { formattingOnly } : {}) });
     return { ...cp, evidential: r.evidential, unclassified: r.unclassified, witness: r.witness };
   });
 }

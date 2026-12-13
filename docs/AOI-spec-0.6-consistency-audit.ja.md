@@ -54838,3 +54838,98 @@ angular は sonnet でも 6〜8 と、提出までに他の FW より多めに s
   - idle hint の後の最初の提出で green になった run を、A で未完了と数えるか。
 
 ---
+
+## §266 公開の表の組み立てを始めた —— 四つの方針（すべて推奨）と、最初の 7 行（`tools/score/publish.mjs`）
+
+2026-12-13、ユーザーの求めで、§256 の 7 が有償の run の後に回した公開の表（§7.2・§7.4・§7.5・§7.6）の組み立てを始めた。
+
+### 1. 棚卸し
+
+§7.5 の 34 行と §7.2〜§7.6 について、行ごとに次のことを洗い出した。
+
+- 要件（量と粒度）。spec の行番号付きの引用を付け、引用は機械で照合した。
+- 材料（Stage 5 の trace、採点の出力、凍結した Stage 2〜4 の記録）。
+- 既存の道具。
+- 本文の読み方が開いている点（37 個）。
+
+棚卸しは subagent に頼み、示す前に要点を自分で確かめた。
+
+- §7.2 の「Single-model values are never published.」は本文どおりである。
+- Generation L1 の 1,400 本は、すべて最初の提出で green だった。
+- hint は 67 件で、すべて idle だった。
+
+棚卸しの文書は作業用で、repo には入れない。
+
+主な分類（主たる分類で数えた 34 行）は次のとおりである。
+
+| 分類 | 行数 |
+|---|---|
+| trace・採点の出力から計算でき、コードはまだない | 21 |
+| 凍結記録から読む | 8 |
+| 既存の道具が出す | 1 |
+| 測定が要る（API は要らない） | 2 |
+| 値の代わりに状態を出す | 2 |
+
+### 2. ユーザーが決めた四つの方針（すべて推奨）
+
+1. **粒度。** FW の値だけを出す。
+   - FW の値は、二つの点の一様な平均で、モデル間の sd を添える。
+   - 点ごとの数は、行が点の粒度を名指すところ（R の観測数、軸の相関の単位）にだけ使う。点の合成値や軸の値は出さない。
+   - 根拠は §7.2 の「Single-model values are never published.」と、registry の読み model_axis である。
+2. **定義できない量。** 数値は入れず、理由付きの状態で出す。状態は次の五つである。
+   - 「定義できない」：空の分母、一定の説明変数など。
+   - 「構造上 0（測定ではない）」：carry-forward 8 の exec.* など。
+   - 「測っていない」
+   - 「Stage 5 で走らせていない」
+   - 「当てはまらない」
+3. **vue の demoted。** 点ごとに両方を書く。sonnet の点は {D}、opus の点は {D,L} である。
+4. **stamp。** 一つの欄に一つの digest を書き、内訳は付表に並べる。
+   - mode@ と corpus@ は、内訳の digest を連ねた文字列の digest にする。
+   - weights@ と excluded@ は、別の欄に分ける。
+
+### 3. 道具と最初の 7 行
+
+`tools/score/publish.mjs`（CLI）、`tools/score/views/common.mjs`（状態・FW の粒度・統計）、`tools/score/views/trace-rows.mjs` を作った。publish.mjs は score.mjs の出力と同じ run のディレクトリを読み、行ごとに次のものを返す。
+
+- 粒度
+- FW ごとの値（または状態）
+- 行の本文が実装に任せたところで取った読み
+
+| 行 | 出したもの | 取った読み |
+|---|---|---|
+| FPSR（L817） | FW ごとの pass@1。C2・C3 の (cell × 条件) の単位の一様平均で、C2 と C3 を添える | 粒度は表の既定（FW）。§5.2-P の統計なので §7.1 の規則で集計した。Comprehension は除いた（0.9 では Comprehension の cell はどの view にも入らない、stage-4-0.9.json の publication_duties） |
+| 文脈の消費（L818） | C2 の doc.open の token の合計（二点の合計の平均） | C1 は「構造上 0」（pull の経路がない）。C-mix は「Stage 5 で走らせていない」（Stage 4 の p25 は Δ_mix の行のもの） |
+| ladder の段の分布（L819） | FW × 条件（C2・C3）で、最高段 0〜3 の割合 | 母集団は ladder が生きている run（C2・C3 の code task）。Comprehension は 0.9 では採点されず、ladder も発火しない |
+| R1_gap（L821） | hint を受けた trap の run のうち green の割合 | 分子は分母の run のうち green になったもの全部。どの点も分母が空か、一方の点が空なので、5 FW とも「定義できない」（angular は 3 本・3 本 green、すべて opus の点） |
+| 提出と green の率（L827） | FW × cell × 条件。提出した割合、green の割合、途中で green になったが最後は green でない割合、cap で終わった hint なしの run の割合、Generation を条件ごとにまとめた値、harness_fault の本数 | cap は n_sub。Comprehension は §0.3 の 1 回の cap なので「当てはまらない」 |
+| exec.test（L829） | exec.* は「構造上 0」（carry-forward 8）。途中の提出での退行、C2 の Generation で最初の提出の前に hint を受けた割合（段ごと）、最初の checkpoint が evidential でない割合、最初の提出がない割合 | 途中の退行は「前の提出で通った core の assertion が後の提出で落ちる」。evidential は採点の道具が木から計算したもの |
+| agent step と hint の前の長さ（L830） | step の分布、hint の前の長さ、green の境界を越えて not_green で終わった割合、run_limit での aborted（0 本）、wall clock の分布、二つの trigger の発火の割合と和集合、全 FW をまとめた注記（stall は「never fired」） | 検出は §2.3 の trace の述語（harness の loop と同じ数え方）で数えた。wall clock は台帳の harness_ms で、sonnet の同じ trace の場所に二つ記録がある分は取り直し（2026-12-07T19:50:00Z 以降）のほうを取る |
+
+### 4. 検算と、分かったこと
+
+- trace の述語で数えた検出は、すべての run で注入された hint と一致した。条件は「注入数 ＝ min（検出数, 注入できる段の数）」である。
+  - norm を持つ trap の task は 3 段まで注入できる。norm のない task は 1 段目だけで、2・3 段目は norm を書くので注入しない（harness の inject）。
+  - 注入されなかった検出は 13 回ある。たとえば、angular の opus の t-saved-notes では、1 回目の hint の後も提出せずに検索を続け、2 回目の idle の検出に届いた。§2.3 は「注入しない検出も数える」と書くので、発火の割合はこの数え方で出す。
+- harness_fault は 1 本で、angular の Migration L2 C3（sonnet、green で終わった）に入った。
+- 1 回目の思い違いを一つ直した。検出が注入より多い run を最初は不一致と数えたが、上の理由で正しい数え方だった。
+
+### 5. 検査
+
+`tools/test-publish.mjs` を足した（23 件、0 失敗）。
+
+- 状態と FW の粒度。
+- §2.3 の述語。たとえば「直前の提出と比べる。最小値とは比べない」「green の後は発火しない」「検索は agent step」。
+- R1_gap・段の分布・提出と green の率の手計算の例。
+
+`tools/test-score.mjs` は 112 件、0 失敗のままである。
+
+### 6. 残り
+
+- trace から出す行の残り：L の診断、K の範囲外、P residual、L1 飽和、軸の相関、shipped test の編集、contamination gap、gate の証拠、実効重み、trap の行の実効重み、R の段ごとの詳細、trap の被覆、閾値の境界、push bundle の gold の被覆、scaffold の散文、localization の過大計数。
+- 凍結記録から読む行：8 行。
+- 状態を出す行：κ、D の条件集合、F、同値類のエントロピー。
+- §7.2 の stamp と公開値、§7.4 のモデル間の分散、§7.6 の宣言。
+
+読み方が開いている点は、行に着いたところで選択肢と推奨を付けて聞く。
+
+---

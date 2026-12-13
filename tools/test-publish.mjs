@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+// The publication tool's checks (tools/score/publish.mjs and tools/score/views/):
+// the named states, the framework grain, and §2.3's trace predicates, over small
+// records whose answers are worked out by hand.
+import { state, isState, overPoints, pointsByFramework, dist, ladderLive } from './score/views/common.mjs';
+import { detections, r1Gap, ladderSteps, submissionAndGreen } from './score/views/trace-rows.mjs';
+
+let ran = 0;
+let failed = 0;
+function check(ok, name, detail = '') {
+  ran += 1;
+  if (!ok) { failed += 1; console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`); }
+}
+
+// ---- states and the framework grain ---------------------------------------------------
+const s = state('notDefined', 'why');
+check(isState(s) && s.state === 'not defined' && s.reason === 'why', 'a state carries its name and reason');
+check(!isState(0) && !isState(null) && !isState({ value: 1 }), 'a number or a value object is not a state');
+
+const pts = new Map([['m1', [1, 2]], ['m2', [3]]]);
+const v = overPoints(pts, (rs) => rs.length);
+check(v.value === 1.5 && Math.abs(v.between_model_sd - Math.SQRT1_2) < 1e-12, 'the framework value is the mean over points with the between-model sd');
+const nd = overPoints(pts, (rs) => (rs.length === 1 ? null : 1), { why: 'empty' });
+check(isState(nd) && nd.state === 'not defined' && /1 of the framework's 2 points/.test(nd.reason), 'a point without a value leaves the framework without one, and says how many');
+const zs = overPoints(pts, () => state('zeroByConstruction', 'x'));
+check(isState(zs) && zs.state.startsWith('zero by construction'), 'a state every point shares is the framework\'s');
+
+const d = dist([3, 1, 2, 4]);
+check(d.n === 4 && d.min === 1 && d.max === 4 && d.median === 2.5 && d.mean === 2.5, 'a distribution summary');
+
+// ---- §2.3's trace predicates ----------------------------------------------------------
+const step = { type: 'agent.step' };
+const snap = (i) => ({ type: 'artifact.snapshot', submission_index: i });
+const accept = (i, failing, green = failing === 0) => ({ type: 'exec.accept', submission_index: i, green, core: [...Array(4)].map((_, k) => ({ test_id: `t${k}`, passed: k >= failing })) });
+const run = (events, extra = {}) => ({ events: [...events, { type: 'run.end' }], knobs: { N_idle: 10, N_stall: 3 }, hints: [], cond: 'c2', type: 'Generation', ...extra });
+
+let r = run([...Array(10)].map(() => step));
+check(detections(r).idle === 1 && detections(r).stall === 0, 'ten agent steps without a submission are one idle detection');
+r = run([...Array(9)].map(() => step));
+check(detections(r).idle === 0, 'nine are none');
+r = run([...Array(25)].map(() => step));
+check(detections(r).idle === 2, 'twenty-five are two: the counter restarts at each detection');
+r = run([...Array(9)].map(() => step).concat([snap(1), accept(1, 2)], [...Array(9)].map(() => step)));
+check(detections(r).idle === 0, 'a submission restarts the idle count');
+r = run([...Array(10)].map(() => ({ type: 'retrieval.query' })).concat([{ type: 'retrieval.results' }]));
+check(detections(r).idle === 1, 'a search is an agent step; its results are the harness\'s');
+r = run([snap(1), accept(1, 2), snap(2), accept(2, 2), snap(3), accept(3, 3), snap(4), accept(4, 3)]);
+check(detections(r).stall === 1, 'three consecutive submissions that do not shrink the distance from their predecessor\'s are one stall detection');
+r = run([snap(1), accept(1, 2), snap(2), accept(2, 2), snap(3), accept(3, 3), snap(4), accept(4, 2)]);
+check(detections(r).stall === 0, 'the comparison is with the immediate predecessor, not the running minimum: 3 → 2 shrinks');
+r = run([snap(1), accept(1, 2), snap(2), accept(2, 1), snap(3), accept(3, 1), snap(4), accept(4, 0)]);
+check(detections(r).stall === 0, 'a shrinking submission restarts the stall count, and green closes the domain');
+r = run([snap(1), accept(1, 0), ...[...Array(12)].map(() => step)]);
+check(detections(r).idle === 0, 'past the first green neither trigger fires');
+
+// ---- rows over hand-built points ------------------------------------------------------
+const mk = (fw, model, o) => ({ framework: fw, model: { name: model }, cond: 'c2', type: 'Trap', level: 'L1', hints: [], green: true, submitted: true, submissions: [], events: [], status: 'green', stop_reason: null, knobs: { n_sub: 10 }, ...o });
+const runs = [
+  mk('react', 'a', { hints: [{ step: 1, kind: 'idle', at: 0 }], green: true }),
+  mk('react', 'a', { hints: [{ step: 1, kind: 'idle', at: 0 }], green: false, status: 'not_green' }),
+  mk('react', 'b', { hints: [{ step: 2, kind: 'idle', at: 0 }], green: true }),
+  mk('react', 'b', {}),
+];
+const g = r1Gap(runs).frameworks.react;
+check(g.value === 0.75 && g.k === 2 && g.n === 3, 'R1_gap: the mean over points of the green share among hinted trap runs (½ and 1)', JSON.stringify(g));
+const onlyOne = r1Gap(runs.filter((x) => !(x.model.name === 'b' && x.hints.length))).frameworks.react;
+check(isState(onlyOne) && onlyOne.state === 'not defined', 'R1_gap: a point with no hinted trap run leaves the framework not defined');
+const ls = ladderSteps(runs).frameworks.react.c2;
+check(ls.n === 4 && ls.shares[0].value === 0.25 && ls.shares[1].value === 0.5 && ls.shares[2].value === 0.25, 'ladder steps: shares of the highest step per point, averaged', JSON.stringify(ls.shares));
+check(ladderLive({ cond: 'c3', type: 'Trap' }) && !ladderLive({ cond: 'c2', type: 'Comprehension' }) && !ladderLive({ cond: 'c0', type: 'Generation' }), 'the ladder is live under C2 and C3 in code tasks only');
+
+const sg = submissionAndGreen([
+  mk('vue', 'a', { type: 'Generation', submissions: [{ accept: { green: true } }, { accept: { green: false } }], green: false, status: 'not_green' }),
+  mk('vue', 'a', { type: 'Generation', stop_reason: 'harness_fault', status: 'aborted', green: false, submitted: false }),
+  mk('vue', 'b', { type: 'Generation', submissions: [...Array(10)].map(() => ({ accept: { green: false } })), green: false, status: 'not_green' }),
+  mk('vue', 'b', { type: 'Generation', submissions: [{ accept: { green: true } }] }),
+]).frameworks.vue.units['Generation L1|c2'];
+check(sg.submitted.value === 0.75 && sg.green.value === 0.25, 'submission and green shares, the mean over points', JSON.stringify([sg.submitted, sg.green]));
+check(sg.green_at_an_intermediate_index_not_at_the_highest.k === 1, 'a run green at an intermediate index and not at its end is counted');
+check(sg.unaided_ended_by_the_submission_cap_without_green.k === 1, 'the cap-ended unaided run is counted');
+check(sg.harness_fault.aborted === 1 && sg.harness_fault.green_after_the_verdict === 0, 'harness_fault runs are counted by how they ended');
+
+void pointsByFramework;
+console.log(`${ran} checks, ${failed} failed`);
+process.exit(failed ? 1 : 0);

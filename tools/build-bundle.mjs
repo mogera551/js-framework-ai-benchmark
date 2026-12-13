@@ -82,6 +82,8 @@ const TASK_DIRS = new Map([
   ['injected', 'the injection records (§4.4)'],
   ['pairs', 'the equivalence pair sets (§4.5-d)'],
   ['negative-control', 'the trap tasks\' negative controls (not a deliverable; the evidence each trap claim was checked against)'],
+  ['lib', 'the sources a task\'s starting, reference and injected trees are built from (t-repair-todo\'s framework-free modules)'],
+  ['component', 'the sources a task\'s starting, reference and injected trees are built from (t-repair-todo\'s per-framework component)'],
 ]);
 const NOT_INCLUDED = [
   [/^corpus\/documents\//, 'corpus documents: the sealed corpus is published by reference and seal, and no document is redistributed (carry-forward 18)'],

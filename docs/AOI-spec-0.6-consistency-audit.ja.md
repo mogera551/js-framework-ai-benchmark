@@ -55357,3 +55357,65 @@ K の touch の側の 2 組は、どの点でも 66.67（中央値 2 ファイ�
 - 公開用の別の repo を private で作って bundle を置く。public にするのはユーザーである。
 
 ---
+
+## §273 bundle を組み立てて検証し、公開用の repo（private）に置いた —— bundle の digest `7b512391…`（index の commit 78a4c052 から）
+
+2026-12-14、§272 の続き。
+
+### 1. 組み立て
+
+- **一度目は、入れる規則の列挙で止まった。** c19d442d から組んだとき、`tasks/t-repair-todo/component/` と `lib/` が、どの規則にも名指されていない task のファイルとして止めた。規則の列挙が設計どおりに働いた形である。これは task の starting・reference・injected の木を組み立てる元のソースで、withheld ではなく、withheld のファイルの bytes とも一致しない。規則に名指して入れた（c4f9d517）。tracked の 13,012 ファイルは、すべてどれかの規則に当たる。入れる 10,465、withheld 930（§272 で数えた数と一致）、入れない 1,617 である。
+- **組み立ては決定的である。** c4f9d517 から二回組んだ bundle は、SHA256SUMS までバイト一致した（30,633 ファイル、64.0MB、digest `03344df1…`）。
+
+### 2. 個人情報の走査で見つけたもの
+
+- **見つけたもの。** `corpus/gate3-0.9/` の 85 ファイルすべてに、アカウント名を含むローカルの一時ディレクトリのパスが計 234 か所あった。build とテストの出力の末尾（`steps.*.build.tail`・`steps.*.core.tail`）として記録されたものである。
+  - bundle に入るファイルで名前を含むのは、この 85 個だけだった。
+  - ほかに名前を含む tracked ファイル（`tools/gate-results` 90、`tools/injection-results` 10、`tools/pair-results` 60、`tools/trap-results` 195、この監査文書 1）は、bundle に入らない。
+- **伏せた（78a4c052）。** 234 か所を `<TEMP>` に置き換えた。
+  - どのファイルも JSON として読め、変わったのはその文字列だけである。`classification` も変わっていない。
+  - これらのファイルを digest で結ぶものはない。`mode@` が含むのは scaffold の digest で、`corpus/gate3-0.9.json` もファイルごとの digest を持たない。
+  - 公開物でこれらのファイルを読むのは scaffold の散文の行（844 行目）だけで、`classification` を読む。作り直した行は、commit した公開物とバイト一致した。
+  - test-freeze 61/0、check-freeze は held 34・partial 1・absent 0 のまま。
+- **判断を仰がずに伏せた。** 公開すると取り消せない側を避けた選択で、元の値は git の履歴に残っているので戻せる。報告して異論を待つ。
+- **残る点。** gate 3 を測る道具は、ツールが出したままの出力の末尾を書く。測り直すと同じパスが戻るので、測り直す版は commit の前に伏せるか、道具の側で伏せる。
+- `LICENSE` には著作権者として GitHub のアカウント名がある。公開用の repo の持ち主と同じ名前で、ライセンスに必要な表記なので、そのままにした。
+
+### 3. 最後の bundle（index の commit 78a4c052 から）
+
+| 項目 | 値 |
+|---|---|
+| repo から入れたファイル | 10,465 |
+| trace | 公開 2,800、withheld 2,800（SHA-256 で載せる） |
+| trace 集合の digest | 計算し直して `9e4f592d…`（registry-stage5@99646d24a0c4407d の名指す値） |
+| 提出の木 | 2,873 提出、一意な blob 2,460 |
+| 大きさ | 30,633 ファイル、64.0MB |
+| bundle の digest（SHA256SUMS の SHA-256） | `7b512391bf6ec6ea7ea95adf32235fc756dffbcf13b449672a2f814e8b7bba0d` |
+
+bundle の全ファイルを走査した。
+
+- ユーザー名、ローカルのパス、key、メールアドレスはない。LICENSE のアカウント名だけである。
+- withheld のファイルの中身（420 通り）と同じ bytes はない。
+- v2 の 30 文字以上の行（495 行）はない。
+- 同梱の verify.mjs は、bundle の中で引数なしで走らせて通る。
+
+### 4. 公開用の repo
+
+- `mogera551/js-framework-ai-benchmark-publication`、**private**。
+- 中身：`README.md`（版ごとの一覧と検証の仕方）、`.gitattributes`（`* -text`。改行を変換すると SHA256SUMS が壊れるため）、`aoi-0.9/`（bundle）。
+- commit：ec876ae3（0.9 の集合）、507def47（README に Windows での clone の仕方を足した）。
+- **GitHub を往復しても bytes は保たれる。** GitHub から clone し直した bundle は、同じ digest で検証が通った。
+  - 最初の clone は、深いディレクトリの下で checkout が失敗した。Windows のパス長の上限（260 文字）のためで、bundle の一番長いパスは repo の根から 172 文字である。
+  - `core.longpaths` を有効にして clone すると通る。README にその clone の仕方を書いた。
+- public にするのはユーザーである（GitHub の設定か `gh repo edit --visibility public`）。
+
+### 5. 費用と残り
+
+費用はない（API を使っていない）。
+
+残りは次のとおりである。
+
+- ユーザーが公開用の repo の中身を見て、public にするかを決める。
+- 1.0 に向けた判断（ユーザーのメモの §5）。carry-forward 17・18 も、その仕分けに入る。
+
+---

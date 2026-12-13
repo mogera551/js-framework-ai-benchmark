@@ -106,6 +106,32 @@ check(Math.abs(sp.rho - 1) < 1e-12 && sp.ci95[1] <= 1, 'Spearman: a monotone pai
 const tied = spearman([1, 1, 2, 2], [1, 2, 3, 4]);
 check(Math.abs(tied.rho - 0.894427191) < 1e-6, 'Spearman: ties take average ranks', String(tied.rho));
 
+// ---- the scaffold prose (L844) ---------------------------------------------------------
+const { scriptProse, fileProse } = await import('./score/views/prose-rows.mjs');
+const sp1 = scriptProse('// a comment\nconst a = "two words"; const b = "one"; /* block */');
+check(sp1.comments.length === 2 && sp1.strings.length === 1 && sp1.strings[0] === 'two words', 'prose: every comment, and only the strings holding whitespace', JSON.stringify(sp1));
+check(fileProse('src/app.css', '/* x */ a { color: red }').comments.length === 1, 'prose: a stylesheet\'s comments');
+check(fileProse('index.html', '<!-- note --><div title="a b"></div>').comments.length === 1, 'prose: markup comments (attribute strings are not read)');
+check(fileProse('_gitignore', '# logs\nnode_modules\n').comments.length === 1, 'prose: an ignore file\'s # comments');
+check(fileProse('src/a.png', '') === null, 'prose: a file type with no reading is named, not guessed');
+
+// ---- §4.1's disclosed selection properties (L823, L840) ----------------------------------
+const { selectionProperties } = await import('./score/views/r-rows.mjs');
+const pool = [
+  { norm: 'n-a', level: 'L1' }, { norm: 'n-a', level: 'L2' },
+  { norm: 'n-b', level: 'L1' }, { norm: 'n-b', level: 'L2' },
+];
+const props = selectionProperties(pool, 2, [{ norm: 'n-a', level: 'L1' }, { norm: 'n-b', level: 'L2' }]);
+check(props.tied_on_keys_1_to_4 === 2 && props.key5_settled_pairs.length === 2, 'key 5: an exchange of two norms\' levels ties on keys 1–4, and key 5 settles both pairs', JSON.stringify(props));
+check(props.m_with_one_less_level === 2, 'key 1\'s trade: one level fewer still holds both norms at L1', String(props.m_with_one_less_level));
+const solo = selectionProperties([{ norm: 'n-a', level: 'L1' }, { norm: 'n-b', level: 'L2' }], 2, [{ norm: 'n-a', level: 'L1' }, { norm: 'n-b', level: 'L2' }]);
+check(solo.tied_on_keys_1_to_4 === 1 && solo.key5_settled_pairs.length === 0, 'key 5 settles nothing where no candidate ties');
+
+// ---- the renderer ------------------------------------------------------------------------
+const { cell } = await import('./score/render-publication.mjs');
+check(cell({ state: 'not defined', reason: 'r' }) === '*not defined*: r', 'render: a state is its name and reason, never a number');
+check(cell({ value: 0.5, between_model_sd: 0.1, k: 3, n: 6 }) === '0.5 (sd 0.1) [3/6]', 'render: a value with its sd and pooled count');
+
 void pointsByFramework;
 console.log(`${ran} checks, ${failed} failed`);
 process.exit(failed ? 1 : 0);

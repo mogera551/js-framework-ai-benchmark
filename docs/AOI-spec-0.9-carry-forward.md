@@ -688,3 +688,41 @@ without drawing them.
 - whether §4.5-f must supply a gold set for every placement before the trap
   selection freezes. The reading was decided at scoring time, after the
   selection had frozen.
+
+---
+
+## 15. The effective-weight norm was settled at one demotion set, and Stage 5's scored points sit at another, past e_cap
+
+**Found 2026-12-13, building §7.5's effective-weight table (audit §268).
+Registered by the user's choice on 2026-12-13.**
+
+**What happened.** §7.5's effective-weight table checks that no cell's effective
+weight exceeds e_cap = 2 times its uniform share. At Stage 4 the check ran at the
+version's reading X = {D} (π = 1.087; tools/measure-weights.mjs,
+corpus/weights-0.9.json). It held: the highest cell was Repair L2 at 1.857
+times its uniform share.
+
+At Stage 5, L's identifiability guard fired at nine of the ten points: AOI(0) =
+100, so the headroom is under h_min and τ₅₀ is identifiable at none of them.
+Those points are scored at X = {D, L} (π = 1.2195). Re-taking the table at each
+point's own X (audit §268):
+
+| Cell | Stage 4 (X = {D}) | Stage 5, X = {D, L} (9 points) | Class |
+|---|---|---|---|
+| Repair L2 | 1.857 | 2.089 | weights-alone (V and A only) |
+| Repair L3 | 1.857 | 2.089 | weights-alone (V and A only) |
+
+The weights-alone class is the one §7.5 has cleared at the Stage 4 settlement,
+before `excluded@v` freezes. That settlement could not see this breach: X is a
+per-point result that only Stage 5 produces. 0.9 publishes the values and fires
+nothing.
+
+**What a version taking it up decides:**
+
+- whether the Stage 4 settlement checks the norm at every demotion set X ⊆ {D,
+  L} the version can reach, rather than at the version's reading alone. L's
+  guard is per framework and data-dependent, so every subset is reachable;
+- or whether a breach that only a demoted L produces is placed in the
+  per-framework class (published, a revision candidate, never a trigger), on the
+  ground that L's demotion is a per-framework quantity in the same way R's
+  placement is.

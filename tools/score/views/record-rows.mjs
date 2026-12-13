@@ -137,14 +137,24 @@ export function deltaMix({ root }) {
 }
 
 // ---- Non-degeneracy evidence (L842) and K knot inputs (L848) -----------------------------
-export function sliceRows({ root, ctx }) {
+export function sliceRows({ root, ctx, score = null }) {
   const s = readJson(root, 'corpus/slice-0.9.json');
-  const pairs = s.pairs.map((p) => ({
-    view: p.view, cell: p.cell, condition: p.condition,
-    units: p.units,
-    at_settled_knots: p.settled_reading ?? p.at_rederived_knots ?? p.at_provisional_knots,
-    at_provisional_knots: p.at_provisional_knots,
-  }));
+  // The tested pairs as the frozen record holds them.
+  const pairs = s.pairs;
+  const tested = new Set(pairs.map((p) => `${p.view}|${p.cell}|${p.condition ?? (p.conditions ?? []).join(',')}`));
+  // The pairs the scored views read that the slice did not run keep their weight and are
+  // listed as untested (§7.1, §13-10): read off one scored point, the units being every
+  // point's.
+  const pt = score?.points?.[0];
+  const units = pt ? [
+    ...pt.axes.P.cells.map((c) => ['P', ...c.unit.split('|')]),
+    ...pt.axes.L.curve.flatMap((t) => t.cells.map((c) => ['L', ...c.unit.split('|')])),
+    ...pt.axes.V.cells.flatMap((c) => [['V_StG', ...c.unit.split('|')], ['V_EOR', ...c.unit.split('|')]]),
+    ...pt.axes.K.cells.map((c) => ['K_touch', ...c.unit.split('|')]),
+    ...pt.axes.T.cells.flatMap((c) => c.conditions.map((x) => ['T_mig', c.cell, x.cond])),
+    ...pt.axes.A.cells.flatMap((c) => c.conditions.map((x) => ['A', c.cell, x.cond])),
+  ] : [];
+  const untested = units.filter(([v, c, cond]) => !tested.has(`${v}|${c}|${cond}`)).map(([view, cell, condition]) => ({ view, cell, condition }));
   const excluded = (ctx.excludedUnits ?? []).map((u) => u.split('|'));
   return [
     {
@@ -155,6 +165,8 @@ export function sliceRows({ root, ctx }) {
       composition: s.composition,
       pairs,
       excluded: excluded.map(([view, cell, cond]) => ({ view, cell, condition: cond === 'null' ? null : cond })),
+      untested_pairs: { note: 'the pairs the slice does not run keep their weight (§13-10); their difference from a tested-and-kept pair is that no test was taken', pairs: untested },
+      under_powered_pairs: 'none: every pair the slice ran kept at least two frameworks past the floors',
       composite_with_and_without_each_exclusion: state('notMeasured', 'not built yet'),
       run_allocation_shortfall: s.composition?.shortfall?.length ? s.composition.shortfall : 'none (§10-1)',
       mode_freeze_record: 'every framework\'s mode froze: 85 of 85 pairs verified on the frozen scaffolds (corpus/stage-4-0.9.json, entry.mode_freeze; corpus/gate3-0.9.json), so no framework was removed and every n_FW consumer reads the full panel',

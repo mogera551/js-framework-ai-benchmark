@@ -55039,3 +55039,58 @@ angular は sonnet でも 6〜8 と、提出までに他の FW より多めに s
 - §7.2 の stamp と公開値、§7.4 のモデル間の分散、§7.6 の宣言、Markdown の描画。
 
 ---
+
+## §269 公開の表がそろった —— 34 行すべて、§7.2 の stamp と公開値、§7.4、§7.6、Markdown の描画。ユーザーが決めた四つ（すべて推奨）と、carry-forward 15
+
+2026-12-13、§268 の続き。
+
+### 1. ユーザーが決めた四つ（すべて推奨）
+
+1. **e_cap を超える cell（§268 の 3）。** carry-forward 15 に登録した。e_cap の確定は Stage 4 で X = {D} だけを見たが、Stage 5 の 9 点は X = {D,L} で、Repair L2・L3 が 2.089 倍になる。0.9 では値を公開するだけで、何も発火させない。
+2. **閾値の境界（L832）。** 「近く」は spec に登録されていないので、判定せず、どの FW にも計算できるものを出す。定義できない合成値は、理由付きの状態にする。
+3. **計算すれば出せる三つの項目を計算する。** L842 の除外ごとの合成値と順位、L840 の key 1 の取引、L823 の key 5 の組である。
+4. **scaffold の散文（L844）。** コメントはすべて、文字列は空白を含むものを数える。tokenizer は登録のもの。task の開始の木は含めない。
+
+### 2. 足した行と項目
+
+| 行・項目 | 出したもの | 取った読み |
+|---|---|---|
+| 閾値の境界（L832） | FW ごとに、L を採点した場合と降格した場合の合成値、床（n_K・n_T・n_D）、trap 行がある場合とない場合の合成値。版の水準で、guard の閾値が格子の上で取る値 | AOI(0) の格子は、floor の割当の本数（20・10・10）で 1/60（1.667 点）刻み。headroom の h_min = 5 は格子の上にあり、それより上で最小の値は 6.667。L を採点した場合の合成値は、AOI(0) = 100 の点では H が headroom で割るので定義できない。trap 行のない合成値は、A を trap 以外の cell で取り直したもの（gate は 0、F と R はどちらでも 0） |
+| scaffold の散文（L844） | FW ごとに、code ファイルの散文（コメントと文字列）、build が消費する文書の token、合計。C2 の doc.open の token の合計を添える | 凍結した scaffold のファイルを読む。§3.6 の文書（README など）は code ではないので読まない。build が消費する文書は、凍結した mode の記録（corpus/gate3-0.9/）で、どの FW でも空である。package-lock.json の空白を含む文字列は版の範囲（`"^20.19.0 \|\| >=22.12.0"` など）なので、同じ規則で数えたうえで別の欄に出し、散文の合計には入れない |
+| localization の過大計数（L845） | FW × Repair の cell（C2）ごとに、ファイルの半分を超えて書き換えるか消す提出の割合、touch したファイルあたりの localize された注入の数、localize する hunk の書式だけの割合、精緻化が締め出した二つの割合、過大分類の残り、結果で分けた error observation rate | 採点する提出は最後のもの。hunk は登録の差分器（localize.mjs と同じ）。localize する hunk は、開始の側が注入の範囲に交わるもの |
+| L842 の除外ごとの合成値と順位 | 除外 9 個のうち、A の 2 個と P の 1 個について、戻した場合の FW の合成値と順位 | K の context 側と V の退行率は、採点の道具に実装がないので「測っていない」 |
+| L840 の key 1 の取引 | 被覆する level を一つ減らした候補のうち最良のものの m | §4.1 の候補をすべて数え上げ、選択の道具の比較関数で順位をつけた。凍結した選択が最良であることも確かめた |
+| L823 の key 5 の組 | key 1〜4 で選択と並ぶ候補がある場合に、key 5 が決めた (norm, level) の組 | 同上 |
+| §7.2 の stamp | 14 欄。mode@ と corpus@ は内訳の digest（SHA-256 の先頭 16 桁）で、内訳は付表に並べた。weights@ と excluded@ は分けた。demoted は FW ごとで、vue は点ごとに両方 | 方針 4（§266） |
+| §7.2 の公開値 | FW ごとに、AOI-total・AOI-core（モデル間の sd と 95% 区間）、九つの軸、AOI(τ) の曲線、減点（F は読み f_zero による 0、B と knot）、cap、D の条件集合。run の数、aborted 0 本、harness_fault 1 本、逸脱の開示（キー切れの 11 本、停電・スリープの 3 本、取り下げた 2,758 本）、注記三つ（R ≈ 0 の意味、Comprehension、降格集合） | |
+| §7.4 | FW ごとに、合成値と軸のモデル間の sd、R の区間 | FW の粒度の軸の区間は計算していない（採点の道具は点ごとに bootstrap し、点の値は公開しない）ので「測っていない」 |
+| §7.6 | 報告が必ず載せる宣言（版の中の例外、R の重み、残りの量、A の trap の取り分、I の比較の条件、版をまたぐ条件、AOI-total を版をまたいで描くことへの警告など） | |
+| Markdown の描画 | `tools/score/render-publication.mjs`。状態は名前と理由で書き、数字にしない | |
+| L842 の試していない pair | 採点される view が読む単位のうち、slice が走らせなかった 35 個 | stage-4 の公開の義務 7（§13-10） |
+
+### 3. 分かったこと
+
+- **選択の 4 組は、どの FW でも key 5 で決まっていた。**
+  - key 1〜4 で選択と並ぶ候補が 12 個ある。key 5 は、norm ID の順に level を低いほうから割り当てていた。
+  - solid と svelte で gold 文書がなかった置き場所（L1 の t-shout-box、L4 の t-remove-while-loading）も、key 5 がその level に割り当てたものである。carry-forward 14 の問いは、この割り当てとつながっている。
+  - level を一つ減らしても m は 4 のままで、key 1 の取引で m は失われていない。
+- **除外を戻しても順位は変わらない。** A の Modification の 2 個、P の Generation L1 の 1 個のどれを戻しても、svelte・react・solid・angular・vue の順のままである。
+- **trap 行を外すと、合成値は 0.15〜0.33 点下がる。** A の trap の cell が、どの点でも満点に近いためである。
+- **L を降格した場合の vue。** sonnet の点の合成値は 56.64 から 59.47 に上がり、FW の値は 61.30 になる（L が 33.33 で合成値を下げているため）。
+- **床（n_K・n_T）は発火していない。** どの cell も green が 10 本ある。
+- **scaffold の散文**（lock ファイルを除く）は、solid 47・react 50・svelte 273・vue 416・angular 755 token である。build が消費する文書はどの FW でも 0。
+- **localization。** どの FW・cell でも、localize する hunk は 80 個で、書式だけのものは 0、書き換え・削除の割合は 0、error observation rate は green の run で 1 である。not green の run はないので、その層は「定義できない」。
+
+### 4. 道具・検査・実行
+
+- `tools/score/views/` に composite-rows・prose-rows・localization-rows・published を足した。r-rows には §4.1 の性質（selectionProperties）を足し、record-rows には試していない pair を足した。
+- publish.mjs は、stamp・公開値・§7.4・§7.6 を返す。`--only` で行の一部だけを計算できる。
+- `tools/test-publish.mjs` は 39 件、0 失敗である。足したのは、散文の数え方、§4.1 の性質（level の入れ替え、並ぶ候補がない場合）、描画である。
+- 全体の実行は約 11 分かかる。gate の証拠と push の被覆が大半を占める。
+
+### 5. 残り
+
+- 公開物（JSON と Markdown）を repo のどこに置くか、版の公開として扱うかを、ユーザーに聞く。
+- 「測っていない」のまま残ったもので、器械がないもの：K の context 側と V の退行率の除外を戻した合成値、FW の粒度の軸の区間、D の判定器の内訳の分母。
+
+---

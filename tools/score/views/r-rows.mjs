@@ -17,6 +17,35 @@ import { join } from 'node:path';
 import { state, isState, FRAMEWORKS, mean, sampleSd, dist, round, pointsByFramework, share } from './common.mjs';
 import { chain } from '../axes/r.mjs';
 import { attribute } from '../../attribute.mjs';
+import { compareCandidates, compareIds } from '../../select-traps.mjs';
+
+/** Every candidate of at most tMax pairs over the pool (§4.1's candidate space). */
+function candidates(pool, tMax) {
+  const out = [];
+  const pick = (start, chosen) => {
+    if (chosen.length) out.push(chosen);
+    if (chosen.length === tMax) return;
+    for (let i = start; i < pool.length; i += 1) pick(i + 1, [...chosen, pool[i]]);
+  };
+  pick(0, []);
+  return out;
+}
+const levelNum = (l) => Number(String(l).replace(/^L/, ''));
+const keyOf = (c) => ({ levels: new Set(c.map((x) => x.level)).size, norms: new Set(c.map((x) => x.norm)).size, L: c.map((x) => levelNum(x.level)).sort((a, b) => a - b).join(','), N: [...c.map((x) => x.norm)].sort(compareIds).join(',') });
+
+/** §4.1's two disclosed properties of a selection: key 1's trade (the m the best
+ *  candidate covering one level fewer has) and the pairs key 5's tie-break settled
+ *  (where a candidate tied with the selection on keys 1–4 exists). */
+export function selectionProperties(pool, tMax, selection) {
+  const all = candidates(pool, tMax);
+  const nLev = new Set(selection.map((x) => x.level)).size;
+  const fewer = all.filter((c) => keyOf(c).levels === nLev - 1).sort(compareCandidates)[0] ?? null;
+  const ks = keyOf(selection);
+  const tied = all.filter((c) => { const k = keyOf(c); return k.levels === ks.levels && k.norms === ks.norms && k.L === ks.L && k.N === ks.N; });
+  const same = (a, b) => a.norm === b.norm && a.level === b.level;
+  const settled = tied.length > 1 ? selection.filter((x) => tied.some((c) => !c.some((y) => same(x, y)))) : [];
+  return { m_with_one_less_level: fewer ? new Set(fewer.map((x) => x.norm)).size : null, candidate_with_one_less_level: fewer, tied_on_keys_1_to_4: tied.length, key5_settled_pairs: settled, candidates_enumerated: all.length };
+}
 
 const N_MIN = 20; // §6.4's n_min, as corpus/stage-4-0.9.json reads it ("against n_min 20")
 const r4 = (v) => (isState(v) ? v : { value: round(v.value), between_model_sd: round(v.between_model_sd) });
@@ -106,6 +135,14 @@ export function rRows(runs, score, { root, normsFor }) {
       unhinted_query_count: dist(perPoint.flatMap((p) => p.queriesUnhinted)),
       off_corpus_green_share: meanSd(perPoint.map((p) => p.offCorpus)),
     };
+    // §4.1's pool for the framework: its silent norms × the levels each admits, less
+    // the placements the minimum core set floor removed (none at 0.9).
+    const silentForPool = silentNorms(root, fw);
+    const pool = silentForPool.flatMap((n) => (admits.get(n) ?? []).map((level) => ({ norm: n, level })))
+      .sort((a, b) => compareIds(a.norm, b.norm) || levelNum(a.level) - levelNum(b.level));
+    const frozenSel = selection.by_framework[fw]?.selection ?? [];
+    const props = selectionProperties(pool, selection.t_max, frozenSel);
+    if (props.candidates_enumerated && compareCandidates(frozenSel, candidates(pool, selection.t_max).sort(compareCandidates)[0]) !== 0) throw new Error(`${fw}: the frozen selection is not §4.1's best candidate over the pool read here`);
     // ---- L823 ------------------------------------------------------------------------
     const m = trapped.length;
     const anchoring = new Map();
@@ -119,7 +156,8 @@ export function rRows(runs, score, { root, normsFor }) {
       },
       frozen_selection: { m: selection.by_framework[fw]?.m, selection: selection.by_framework[fw]?.selection },
       targeted_norm_ids: trapped.map((n) => n.norm),
-      key5_tie_break_pairs: state('notMeasured', 'the selection (tools/select-traps.mjs, 2026-08-26) did not record which (norm, level) pairs key 5 settled; reproducing it needs an instrumented re-run of the selection'),
+      key5_tie_break_pairs: props.key5_settled_pairs.length ? props.key5_settled_pairs : 'none: no candidate ties the selection on keys 1–4',
+      key5_candidates_tied_on_keys_1_to_4: props.tied_on_keys_1_to_4,
     };
     // ---- L840 ------------------------------------------------------------------------
     const silent = silentNorms(root, fw);
@@ -137,7 +175,8 @@ export function rRows(runs, score, { root, normsFor }) {
       n_trap: new Set(trapped.map((t) => t.task)).size,
       m, silent: silent.length,
       levels_covered: lv, mean_level: lv.length ? round(mean(lv.map((l) => Number(l.slice(1)))), 2) : null,
-      m_with_one_less_level: state('notMeasured', 'key 1\'s trade needs §4.1\'s selection re-run at one fewer covered level; not built'),
+      m_with_one_less_level: props.m_with_one_less_level,
+      candidate_with_one_less_level: props.candidate_with_one_less_level,
       s_R_ceiling: round((m / applicable) * 100, 2),
       untrapped_silent_norms: untrapped,
       removed_placements: selection.by_framework[fw]?.removed_placements ?? null,

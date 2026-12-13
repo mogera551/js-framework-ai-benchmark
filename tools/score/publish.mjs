@@ -22,6 +22,10 @@ import { rRows } from './views/r-rows.mjs';
 import { effectiveWeights } from './views/weights-rows.mjs';
 import { dJudgeRates, normApplicability, normCoverage, catalogReproduction, deltaMix, sliceRows } from './views/record-rows.mjs';
 import { equivalenceEntropy, judgedAgreement, microApiErrors, dConditionSet } from './views/state-rows.mjs';
+import { exclusionComposites, thresholdBoundary } from './views/composite-rows.mjs';
+import { unpricedProse } from './views/prose-rows.mjs';
+import { localizationOverCount } from './views/localization-rows.mjs';
+import { versionStamp, publishedValues, varianceReport, comparabilityStatements } from './views/published.mjs';
 import { loadTrap, placementsFor, trapMatrix } from './lib/trap.mjs';
 import { trappedNorms } from './axes/r.mjs';
 import { taskManifest } from './lib/runs.mjs';
@@ -90,7 +94,14 @@ export function publish({ root = ROOT, dirs, score, only = null }) {
     [835, () => normApplicability({ root })],
     [837, () => deltaMix({ root })],
     [839, () => normCoverage({ root })],
-    [[842, 848], () => sliceRows({ root, ctx })],
+    [[842, 848], () => {
+      const rs = sliceRows({ root, ctx, score });
+      rs.find((r) => r.line === 842).composite_with_and_without_each_exclusion = exclusionComposites(score, runs, ctx);
+      return rs;
+    }],
+    [832, () => thresholdBoundary(score, runs, ctx)],
+    [844, () => unpricedProse(runs, { root, contextRow: effectiveContext(runs) })],
+    [845, () => localizationOverCount(runs, { root })],
     [846, () => catalogReproduction({ root })],
     [820, () => equivalenceEntropy()],
     [828, () => judgedAgreement()],
@@ -101,7 +112,16 @@ export function publish({ root = ROOT, dirs, score, only = null }) {
   const rows = builders.filter(([l]) => wanted(l)).flatMap(([, f]) => [].concat(f()))
     .filter((r) => !only || only.includes(r.line))
     .sort((x, y) => x.line - y.line);
-  return { version: score.version ?? '0.9', runs: runs.length, rows, ...(only ? { only } : {}) };
+  return {
+    version: score.version ?? '0.9',
+    runs: runs.length,
+    stamp: versionStamp(runs, score),
+    published: publishedValues(score, runs),
+    variance: varianceReport(score),
+    rows,
+    comparability: comparabilityStatements(score, rows),
+    ...(only ? { only } : {}),
+  };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

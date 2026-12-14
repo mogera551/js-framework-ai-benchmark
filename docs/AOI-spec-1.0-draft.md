@@ -149,39 +149,129 @@ Step 2 checks each against 0.9's text before it is disposed of:
 Output: `docs/AOI-spec-0.9-consolidated.md`. It claims to mean what
 `docs/AOI-spec-0.9.md` means, and nothing more.
 
-**What stays:**
+**How it is made.**
 
-- every section heading and number;
-- every definition, rule, formula, value, branch and cross-reference in force
-  at 0.9;
-- §0.4's definition sites;
-- every §6.4 row with its name and value. `tools/check-freeze.mjs` reads the
-  registry and ladder rows from §6.4.
+- The file starts as 0.9's text with its line endings made LF.
+- Sections are replaced one at a time, so at every point the file is a whole
+  specification. A section not yet consolidated is 0.9's, verbatim.
+- 0.9's file is never edited.
 
-**What goes:**
+**What a sentence is, for this edit:**
 
-- what an earlier form said;
-- why a form was withdrawn;
-- which revision moved what;
-- restatements of a rule outside the site §0.4 names for it. A reference
-  replaces them.
+1. **Normative.** It defines, requires, permits or forbids. It registers a value,
+   a name or a declared count. It states a branch, a scope, or which section owns
+   what. It keeps its meaning. It may be reworded, and it may be split or turned
+   into a list.
+2. **Design rationale.** It says why a rule exists. It stays, possibly shortened,
+   where a reader needs it to apply the rule.
+3. **Revision history.** It says what an earlier form said, that a sentence was
+   wrong, withdrawn, repaired or moved, which revision changed what, or what other
+   sections used to say. Self-justification of why a sentence is worded or placed
+   as it is also counts. It goes. 0.9's text, the earlier editions, the audit and
+   the carry-forward records keep it.
+4. **A statement about the document's own text.** Examples are the figures the
+   sweep expressions of §0.4 return. It stays, and it is recomputed on the
+   consolidated text when §0.4 is consolidated.
 
-A reason stays only where the rule's reading depends on it. 0.9's text, the
-audit and the carry-forward records remain the history.
+**Cut, do not paraphrase.** A history clause is cut out of 0.9's sentence, and
+what remains keeps 0.9's words. Glue is edited only where the cut leaves the
+sentence broken.
+
+Batch 1's collation is the reason for this rule. In five of the eight sections,
+rewording moved the meaning:
+
+- a closed list was turned into an open claim;
+- a rule about the row became a claim about other sections;
+- a universal statement became an enumeration;
+- a count was added that 0.9 does not make.
+
+**Where 0.9 contradicts itself**, the consolidated text keeps each statement as
+0.9 makes it, rationale clauses included. The contradiction is entered in the
+log below for step 2. Resolving it is step 2's work.
+
+Bold is kept for a term at its definition site and for markers that other text
+or a tool reads: the `**(iii)**` markers of §6.4, and the `**(P1)**`
+registrations `tools/check-sweeps.mjs` reads. 0.9's bold that marked a revised
+clause goes.
 
 **Checks:**
 
-1. **Mechanical checks.**
-   - The same headings.
-   - Every §-reference resolves.
-   - Every registry symbol and row name of 0.9 appears.
-   - §6.4's values are identical by machine extraction.
-   - check-freeze and test-freeze pass with the consolidated file in 0.9's
-     place.
-2. **A collation per section by a reviewer independent of the writer.** The
-   reviewer reads the 0.9 section and the consolidated section and lists every
-   normative statement lost, added or changed. The reviewer is given the two
-   texts and not the writer's account of them.
+1. **`tools/check-consolidation.mjs`** (tested by
+   `tools/test-consolidation.mjs`). It checks four things:
+   - the same headings in the same order;
+   - no §-reference that 0.9 never makes;
+   - no revision-history phrase left in a consolidated section;
+   - no quotation that resolved in 0.9 and no longer does. 0.9's sections quote
+     one another, and rewording a quoted sentence breaks the quote.
+
+   It also lists, per section, the references a consolidated section dropped,
+   for the reviewer. The history phrases are a floor, not a net: §4.4's
+   self-narration matched none of them.
+2. **A collation per section by a reviewer independent of the writer.**
+   - The reviewer is given the two texts and the rules above, and not the
+     writer's account.
+   - The reviewer lists:
+     - normative content lost or changed;
+     - content added;
+     - history left in;
+     - rationale a reader would need;
+     - contradictions inside 0.9.
+   - Every finding is answered: the text is fixed, or the finding is logged with
+     the reason it stands.
+3. **`tools/check-sweeps.mjs`** runs on the consolidated text once §0.4 is
+   consolidated, against the figures §0.4 then declares.
+4. **§6.4's values** are compared by machine extraction when §6.4 is
+   consolidated. The comparison tool is written then.
+
+**check-freeze is not one of the checks.**
+
+- registry@v's identity includes the digest of §6.4's text in
+  `docs/AOI-spec-0.9.md`, together with its path
+  (`tools/lib/frozen-digest.mjs`, `registryIdentity` and `registrySection`).
+- A consolidated §6.4 cannot hash to it, so check-freeze would fail on any edit
+  and says nothing about meaning.
+- The consolidated file sits at its own path, so every frozen object of 0.9 is
+  left as it is.
+
+That bears on step 2. 1.0's §6.4 is not the text registry@ef3852f8a1966801
+names, so 1.0 states that:
+
+- the first measurement's registry is 0.9's object;
+- its own §6.4 restates that object's values.
+
+**Progress.**
+
+| Batch | Sections | State |
+|---|---|---|
+| 1 | Title block, §0.2, §0.3, §3.1, §3.2, §4.4, §5.1, §7.4 | consolidated and collated; 15 findings, all answered by restoring 0.9's wording; machine checks pass |
+| 1 | §0.1, §1, §2 (chapter text), §3.3, §3.4, §4.2, §4.3, Appendix A | read; no history; kept verbatim |
+| 2 | §3.6, §6.3, §8.1 | consolidated before the cut-not-paraphrase rule; machine checks pass; collation pending |
+
+**Size.** The eleven consolidated sections went from 69.5 KB to 63.8 KB, a cut
+of 8%. The history phrases the checker counts are densest in §6.4 (362) and
+§0.4 (234), so those two may shrink more. Whatever they do, removing history
+alone does not make the body several times smaller.
+
+**Found while consolidating** (for step 2):
+
+1. **Classes of constant outside §6.4.**
+   - §0.2-4 names three such classes: the run allocation, the push grid and the
+     weight vector.
+   - Its own closing rationale says "the exception this section names is the
+     allocation figures and nothing else".
+   - §0.4's table names two classes ("the run allocation; the push grid").
+   - All three statements are kept as 0.9 has them.
+2. **The push grid's members.**
+   - §0.2-4 gives the push grid as "the base push budget and the top of the
+     measured push band", which is two members.
+   - §3.2 defines it as three points: zero push, the base push budget and the
+     top of the measured push band.
+   - Both statements are kept.
+3. **What re-aggregating traces achieves.**
+   - §0.2-2 keeps "adding or revising axes requires only re-aggregating past
+     traces" beside "traces alone do not suffice".
+   - 0.9 said §2.4 names the first sentence as a residue it carries.
+   - Both sentences are kept. The reviewer of batch 1 noted the tension.
 
 **Scale.**
 

@@ -3,7 +3,18 @@
 //
 //   node tools/check-consolidation.mjs [--old docs/AOI-spec-0.9.md]
 //                                      [--new docs/AOI-spec-0.9-consolidated.md]
+//                                      [--rationale docs/AOI-spec-0.9-rationale.md]
 //                                      [--json]
+//
+// Since audit §276 the consolidated text holds 0.9's normative statements only,
+// and 0.9's design rationale moves, in 0.9's words, to the rationale file under
+// the heading of the section it belongs to. The checks below run over the two
+// files together where a statement may sit in either: a reference or a quoted
+// span counts as kept when it is in either file, and history may be left in
+// neither. The rationale file's headings after its own title are 0.9's, in
+// 0.9's order. Whether a statement that moved to the rationale file was a rule
+// — which would make it lost, the rationale file not being normative — is the
+// reviewer's question and not this tool's.
 //
 // Exit status: 0 when every check passes, 1 when any fails, 2 on usage error.
 //
@@ -36,7 +47,7 @@
 // What this does not check: meaning. A section can pass all four and say
 // something else.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
@@ -46,6 +57,7 @@ const flag = (name, fallback) => {
 };
 const OLD = flag('--old', 'docs/AOI-spec-0.9.md');
 const NEW = flag('--new', 'docs/AOI-spec-0.9-consolidated.md');
+const RATIONALE = flag('--rationale', 'docs/AOI-spec-0.9-rationale.md');
 const JSON_OUT = args.includes('--json');
 const LF = String.fromCharCode(10), CR = String.fromCharCode(13);
 
@@ -121,78 +133,116 @@ export function resolves(text, span) {
   return n >= 2;
 }
 
-export function check(oldText, newText) {
-  const a = sections(oldText), b = sections(newText);
-  const findings = { headings: [], references: { invented: [], dropped: [] }, history: [], quotations: [], sections: [] };
+/** History phrases used (not mentioned inside double quotes) in a body of text. */
+function historyIn(heading, body, where) {
+  // A phrase inside double quotes is mentioned, not used: the header names
+  // 0.9's reading rule for its own wording by quoting it.
+  const quoted = [...body.matchAll(/"[^"\n]*"|“[^”\n]*”/g)].map((m) => [m.index, m.index + m[0].length]);
+  const inQuote = (at) => quoted.some(([s, e]) => at > s && at < e);
+  const out = [];
+  for (const re of HISTORY) {
+    for (const m of body.matchAll(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'))) {
+      if (inQuote(m.index)) continue;
+      out.push({ heading, where, phrase: m[0], context: body.slice(Math.max(0, m.index - 60), m.index + 60) });
+    }
+  }
+  return out;
+}
 
-  // headings
+// The rationale file (decided at audit §276): 0.9's design rationale, moved out
+// of the normative text in 0.9's words, under the heading of the section each
+// reason belongs to. Its own first heading is its title; every heading after
+// it is one of 0.9's, in 0.9's order.
+export function check(oldText, newText, rationaleText = null) {
+  const a = sections(oldText), b = sections(newText);
+  const rat = rationaleText == null ? [] : sections(rationaleText).filter((s) => s.heading !== '(before the first heading)');
+  const ratTitle = rat[0] ?? null;
+  const ratSections = rat.slice(1);
+  const ratByHeading = new Map(ratSections.map((s) => [s.heading, s.body]));
+  const findings = {
+    headings: [],
+    rationale_headings: [],
+    references: { invented: [], dropped: [] },
+    history: [],
+    quotations: [],
+    sections: [],
+  };
+
+  // headings: the normative text carries 0.9's, in order
   const n = Math.max(a.length, b.length);
   for (let i = 0; i < n; i++) {
     if (a[i]?.heading !== b[i]?.heading) findings.headings.push({ index: i, old: a[i]?.heading ?? null, new: b[i]?.heading ?? null });
   }
+  // the rationale's headings are a subsequence of 0.9's, each at most once
+  {
+    let j = 0;
+    for (const s of ratSections) {
+      while (j < a.length && a[j].heading !== s.heading) j++;
+      if (j >= a.length) findings.rationale_headings.push(s.heading);
+      else j++;
+    }
+  }
 
-  // references: invented anywhere, dropped per section
+  // references: invented anywhere, dropped per section from both files
   const oldRefs = refs(oldText);
-  for (const r of refs(newText)) if (!oldRefs.has(r)) findings.references.invented.push(r);
+  const newAll = newText + '\n' + (rationaleText ?? '');
+  for (const r of refs(newAll)) if (!oldRefs.has(r)) findings.references.invented.push(r);
 
   for (let i = 0; i < Math.min(a.length, b.length); i++) {
-    const same = a[i].body === b[i].body;
-    const row = {
+    const ratBody = ratByHeading.get(a[i].heading) ?? '';
+    const same = a[i].body === b[i].body && !ratBody;
+    findings.sections.push({
       heading: a[i].heading,
       consolidated: !same,
       old_bytes: Buffer.byteLength(a[i].body),
       new_bytes: Buffer.byteLength(b[i].body),
-    };
-    findings.sections.push(row);
+      rationale_bytes: Buffer.byteLength(ratBody),
+    });
     if (same) continue;
-    const ra = refs(a[i].body), rb = refs(b[i].body);
+    const ra = refs(a[i].body), rb = refs(b[i].body + '\n' + ratBody);
     const dropped = [...ra].filter((r) => !rb.has(r));
     if (dropped.length) findings.references.dropped.push({ heading: a[i].heading, refs: dropped });
-    // A phrase inside double quotes is mentioned, not used: the header names
-    // 0.9's reading rule for its own wording by quoting it.
-    const quoted = [...b[i].body.matchAll(/"[^"\n]*"|“[^”\n]*”/g)].map((m) => [m.index, m.index + m[0].length]);
-    const inQuote = (at) => quoted.some(([s, e]) => at > s && at < e);
-    for (const re of HISTORY) {
-      for (const m of b[i].body.matchAll(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'))) {
-        const at = m.index;
-        if (inQuote(at)) continue;
-        findings.history.push({ heading: a[i].heading, phrase: m[0], context: b[i].body.slice(Math.max(0, at - 60), at + 60) });
-      }
-    }
+    findings.history.push(...historyIn(a[i].heading, b[i].body, 'normative'));
+    if (ratBody) findings.history.push(...historyIn(a[i].heading, ratBody, 'rationale'));
   }
+  if (ratTitle) findings.history.push(...historyIn(ratTitle.heading, ratTitle.body, 'rationale'));
 
-  // quotations that resolved in 0.9 and no longer resolve
+  // quotations that resolved in 0.9 and no longer resolve, over both files
   const seen = new Set();
   for (const q of quotes(oldText)) {
     if (seen.has(q)) continue;
     seen.add(q);
     if (!resolves(oldText, q)) continue; // never resolved: a prompt, an external string
     // the quotation itself is gone with its sentence's rewrite: nothing quotes the span any more
-    if (!newText.includes(`"${q}"`) && !newText.includes(`“${q}”`)) continue;
-    if (!resolves(newText, q)) findings.quotations.push(q);
+    if (!newAll.includes(`"${q}"`) && !newAll.includes(`“${q}”`)) continue;
+    if (!resolves(newAll, q)) findings.quotations.push(q);
   }
   return findings;
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
-  const f = check(read(OLD), read(NEW));
-  const failed = f.headings.length + f.references.invented.length + f.history.length + f.quotations.length;
+  const rationale = existsSync(RATIONALE) ? read(RATIONALE) : null;
+  const f = check(read(OLD), read(NEW), rationale);
+  const failed = f.headings.length + f.rationale_headings.length + f.references.invented.length + f.history.length + f.quotations.length;
   if (JSON_OUT) {
-    console.log(JSON.stringify({ old: OLD, new: NEW, failed, ...f }, null, 2));
+    console.log(JSON.stringify({ old: OLD, new: NEW, rationale: rationale == null ? null : RATIONALE, failed, ...f }, null, 2));
   } else {
     const done = f.sections.filter((s) => s.consolidated);
-    const oldAll = f.sections.reduce((t, s) => t + s.old_bytes, 0), newAll = f.sections.reduce((t, s) => t + s.new_bytes, 0);
-    console.log(`${NEW} against ${OLD}`);
-    console.log(`  sections consolidated: ${done.length} of ${f.sections.length}; text ${(newAll / 1024).toFixed(1)} KB against ${(oldAll / 1024).toFixed(1)} KB`);
-    for (const s of done) console.log(`    ${s.heading.slice(0, 60).padEnd(60)} ${(s.old_bytes / 1024).toFixed(1).padStart(7)} → ${(s.new_bytes / 1024).toFixed(1).padStart(6)} KB`);
+    const kb = (x) => (x / 1024).toFixed(1);
+    const sum = (k, rows) => rows.reduce((t, s) => t + s[k], 0);
+    console.log(`${NEW}${rationale == null ? '' : ` and ${RATIONALE}`} against ${OLD}`);
+    console.log(`  sections consolidated: ${done.length} of ${f.sections.length}; whole text ${kb(sum('new_bytes', f.sections))} KB against ${kb(sum('old_bytes', f.sections))} KB`);
+    console.log(`  the consolidated sections: ${kb(sum('old_bytes', done))} KB in 0.9 → ${kb(sum('new_bytes', done))} KB normative + ${kb(sum('rationale_bytes', done))} KB rationale`);
+    for (const s of done) console.log(`    ${s.heading.slice(0, 56).padEnd(56)} ${kb(s.old_bytes).padStart(7)} → ${kb(s.new_bytes).padStart(6)} + ${kb(s.rationale_bytes).padStart(5)} KB`);
     console.log(`  headings: ${f.headings.length ? 'DIFFER' : 'identical'}`);
     for (const h of f.headings) console.log(`    at ${h.index}: ${h.old} | ${h.new}`);
+    if (rationale != null) console.log(`  rationale headings outside 0.9's order: ${f.rationale_headings.length ? f.rationale_headings.join(' | ') : 'none'}`);
     console.log(`  references invented: ${f.references.invented.length ? f.references.invented.join(', ') : 'none'}`);
     console.log(`  references dropped by a consolidated section (for the reviewer): ${f.references.dropped.length ? '' : 'none'}`);
     for (const d of f.references.dropped) console.log(`    ${d.heading.slice(0, 60)}: ${d.refs.join(', ')}`);
     console.log(`  history phrases left in consolidated sections: ${f.history.length || 'none'}`);
-    for (const h of f.history) console.log(`    ${h.heading.slice(0, 40)}: "${h.phrase}" … ${h.context.replace(/\s+/g, ' ')}`);
+    for (const h of f.history) console.log(`    ${h.heading.slice(0, 40)} (${h.where}): "${h.phrase}" … ${h.context.replace(/\s+/g, ' ')}`);
     console.log(`  quotations that resolved in 0.9 and no longer do: ${f.quotations.length || 'none'}`);
     for (const q of f.quotations) console.log(`    "${q}"`);
     console.log(failed ? `FAILED: ${failed} finding(s)` : 'passed');

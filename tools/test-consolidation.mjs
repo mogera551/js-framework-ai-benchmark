@@ -91,5 +91,29 @@ const OLD = [
   ok(failures(f) === 0, 'a dropped reference alone does not fail');
 }
 
+// 8. the rationale file (audit §276)
+{
+  const body = OLD.replace(' The term "a quoted rule of the second section" is used here.', '').replace(' The earlier form said otherwise.', '');
+  const rat = ['# Rationale', '', 'Not normative.', '', '### 1.1 One', '', 'The term "a quoted rule of the second section" is used here, and §1.2 is why.', ''].join('\n');
+  const f = check(OLD, body, rat);
+  ok(failures(f) + f.rationale_headings.length === 0, 'a reason moved to the rationale file passes', JSON.stringify(f).slice(0, 300));
+  ok(f.sections.find((s) => s.heading === '### 1.1 One').rationale_bytes > 0, 'the rationale bytes are counted per section');
+
+  const g = check(OLD, body, rat.replace('### 1.1 One', '### 1.9 Nowhere'));
+  ok(g.rationale_headings.includes('### 1.9 Nowhere'), 'a rationale heading 0.9 does not have is caught', JSON.stringify(g.rationale_headings));
+  const ordered = ['# Rationale', '', '### 1.2 Two', '', 'x', '', '### 1.1 One', '', 'y', ''].join('\n');
+  const h = check(OLD, body, ordered);
+  ok(h.rationale_headings.includes('### 1.1 One'), 'rationale headings out of 0.9\'s order are caught', JSON.stringify(h.rationale_headings));
+
+  const i = check(OLD, body, rat.replace('and §1.2 is why.', 'and §1.2 is why; the earlier form said otherwise.'));
+  ok(i.history.some((x) => x.where === 'rationale'), 'history left in the rationale file is caught', JSON.stringify(i.history));
+  const j = check(OLD, body, rat.replace('used here, and §1.2 is why.', 'used here.'));
+  ok(j.references.dropped.length === 0, 'a reference kept by the normative text is not listed as dropped', JSON.stringify(j.references.dropped));
+  const k = check(OLD, body.replace('A rule that §1.2 reads.', 'A rule.'), rat);
+  ok(k.references.dropped.length === 0, 'a reference kept by the rationale file is not listed as dropped', JSON.stringify(k.references.dropped));
+  const l = check(OLD, body, rat.replace('### 1.1 One', '### 1.1 One\n\nSee §8.8.'));
+  ok(l.references.invented.includes('§8.8'), 'a reference invented in the rationale file is caught', JSON.stringify(l.references));
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -146,44 +146,70 @@ Step 2 checks each against 0.9's text before it is disposed of:
 
 ### Step 1 — the consolidated 0.9 text
 
-Output: `docs/AOI-spec-0.9-consolidated.md`. It claims to mean what
-`docs/AOI-spec-0.9.md` means, and nothing more.
+Outputs (decided by the user at audit §276):
+
+- **`docs/AOI-spec-0.9-consolidated.md`** carries 0.9's normative content only.
+  It claims to mean what `docs/AOI-spec-0.9.md` means, and nothing more.
+- **`docs/AOI-spec-0.9-rationale.md`** carries 0.9's design rationale, under the
+  heading of the section each reason belongs to. It is not normative.
+
+The user chose this over removing history alone. Removing history alone cut
+the first eleven sections by 8%. A rules-only trial of §3.1 came to 2.5 KB
+against 6.7 KB.
 
 **How it is made.**
 
-- The file starts as 0.9's text with its line endings made LF.
+- The normative file starts as 0.9's text with its line endings made LF.
 - Sections are replaced one at a time, so at every point the file is a whole
-  specification. A section not yet consolidated is 0.9's, verbatim.
+  specification. A section not yet consolidated is 0.9's, verbatim, rationale
+  and history included.
 - 0.9's file is never edited.
 
-**What a sentence is, for this edit:**
+**What a clause is, for this edit:**
 
-1. **Normative.** It defines, requires, permits or forbids. It registers a value,
-   a name or a declared count. It states a branch, a scope, or which section owns
-   what. It keeps its meaning. It may be reworded, and it may be split or turned
-   into a list.
-2. **Design rationale.** It says why a rule exists. It stays, possibly shortened,
-   where a reader needs it to apply the rule.
-3. **Revision history.** It says what an earlier form said, that a sentence was
-   wrong, withdrawn, repaired or moved, which revision changed what, or what other
-   sections used to say. Self-justification of why a sentence is worded or placed
-   as it is also counts. It goes. 0.9's text, the earlier editions, the audit and
-   the carry-forward records keep it.
+1. **Normative.** It does one of these, and it stays in the normative file:
+   - defines, requires, permits or forbids;
+   - registers a value, a name or a declared count;
+   - states a branch, a scope, or which section owns what;
+   - states a property that decides an outcome.
+
+   **A clause another section names or cites stays in the normative file even
+   when it reads as a reason.** Examples are §6.4's "for the reason §6.3 states
+   — and at §6.3's stated price" and §0.4's "§7.4's interval coarseness
+   disclosure".
+2. **Design rationale.** It says why a rule exists, what would go wrong without
+   it, or gives an example. It moves to the rationale file.
+3. **Revision history.** It says what an earlier form said, or that a sentence
+   was wrong, withdrawn, repaired or moved. It says which revision changed what,
+   or what other sections used to say. Self-justification of why a sentence is
+   worded or placed as it is also counts.
+
+   It goes from both files. 0.9's text, the earlier editions, the audit and the
+   carry-forward records keep it.
 4. **A statement about the document's own text.** Examples are the figures the
    sweep expressions of §0.4 return. It stays, and it is recomputed on the
    consolidated text when §0.4 is consolidated.
 
-**Cut, do not paraphrase.** A history clause is cut out of 0.9's sentence, and
-what remains keeps 0.9's words. Glue is edited only where the cut leaves the
-sentence broken.
+**Cut and move, do not paraphrase.**
 
-Batch 1's collation is the reason for this rule. In five of the eight sections,
-rewording moved the meaning:
+- A clause is cut out of 0.9's sentence and kept or moved in 0.9's words.
+- Glue is edited only where the cut leaves a sentence broken.
+- The collations show why:
+  - In batch 1, rewording moved the meaning in five of eight sections. A closed
+    list was turned into an open claim, a rule about the row became a claim
+    about other sections, a universal became an enumeration, and a count was
+    added that 0.9 does not make.
+  - In the first rules-only collation, eleven clauses had moved to the rationale
+    file although they were normative. One was §7.4's coarseness disclosure,
+    which §0.4's registry-value list names. Another was §3.1's general rule
+    ("closed where the condition or the axis depends on it and open — but
+    measured — where neither does"), without which C-obs's non-trap cells were
+    left undecided.
 
-- a closed list was turned into an open claim;
-- a rule about the row became a claim about other sections;
-- a universal statement became an enumeration;
-- a count was added that 0.9 does not make.
+**Pointers into a section.** Before a section is split, every phrase other
+sections of 0.9 use to name something in it ("§X's <phrase>") is listed, and
+what each points at is kept in the normative file. The list is machine-made and
+is also given to the reviewer.
 
 **Where 0.9 contradicts itself**, the consolidated text keeps each statement as
 0.9 makes it, rationale clauses included. The contradiction is entered in the
@@ -197,24 +223,28 @@ clause goes.
 **Checks:**
 
 1. **`tools/check-consolidation.mjs`** (tested by
-   `tools/test-consolidation.mjs`). It checks four things:
-   - the same headings in the same order;
+   `tools/test-consolidation.mjs`) runs over both files. It checks:
+   - the normative file carries 0.9's headings in 0.9's order;
+   - the rationale file's headings are 0.9's, in 0.9's order;
    - no §-reference that 0.9 never makes;
-   - no revision-history phrase left in a consolidated section;
-   - no quotation that resolved in 0.9 and no longer does. 0.9's sections quote
-     one another, and rewording a quoted sentence breaks the quote.
+   - no revision-history phrase left in either file;
+   - no quotation that resolved in 0.9 and no longer does, over the two files
+     together. 0.9's sections quote one another, and rewording a quoted
+     sentence breaks the quote.
 
-   It also lists, per section, the references a consolidated section dropped,
-   for the reviewer. The history phrases are a floor, not a net: §4.4's
-   self-narration matched none of them.
+   It also lists, per section, the references neither file keeps, for the
+   reviewer. The history phrases are a floor, not a net: §4.4's self-narration
+   matched none of them.
 2. **A collation per section by a reviewer independent of the writer.**
-   - The reviewer is given the two texts and the rules above, and not the
-     writer's account.
+   - The reviewer is given 0.9's section, the normative section, the rationale
+     entry, the pointers into the section and the rules above. The reviewer is
+     not given the writer's account.
    - The reviewer lists:
      - normative content lost or changed;
+     - normative content moved to the rationale file;
      - content added;
      - history left in;
-     - rationale a reader would need;
+     - rationale lost;
      - contradictions inside 0.9.
    - Every finding is answered: the text is fixed, or the finding is logged with
      the reason it stands.
@@ -243,14 +273,25 @@ names, so 1.0 states that:
 
 | Batch | Sections | State |
 |---|---|---|
-| 1 | Title block, §0.2, §0.3, §3.1, §3.2, §4.4, §5.1, §7.4 | consolidated and collated; 15 findings, all answered by restoring 0.9's wording; machine checks pass |
-| 1 | §0.1, §1, §2 (chapter text), §3.3, §3.4, §4.2, §4.3, Appendix A | read; no history; kept verbatim |
-| 2 | §3.6, §6.3, §8.1 | consolidated before the cut-not-paraphrase rule; machine checks pass; collation pending |
+| 1 | Title block, §0.2, §0.3, §3.1, §3.2, §3.4, §4.3, §4.4, §5.1, §7.4, Appendix A | split into normative and rationale; collated three times; every finding answered; machine checks pass |
+| 2 | §3.6, §6.3, §8.1 | split; collated once; every finding answered; machine checks pass |
+| — | §0.1, §1, §2 (chapter text), §3.3, §4.2 | read and kept verbatim. They carry no history, and their reasons are rules or are cited by name: §3.1 and §13-2 cite "the identifiability argument of §3.3". |
 
-**Size.** The eleven consolidated sections went from 69.5 KB to 63.8 KB, a cut
-of 8%. The history phrases the checker counts are densest in §6.4 (362) and
-§0.4 (234), so those two may shrink more. Whatever they do, removing history
-alone does not make the body several times smaller.
+**Size.**
+
+| Form | The 14 sections | Change |
+|---|---|---|
+| 0.9 | 65.5 KB | — |
+| History removed only (batch 1, eleven sections) | 69.5 KB → 63.8 KB | −8% |
+| Normative file | 51.2 KB | −22% |
+| Rationale file | 12.8 KB | — |
+
+The history phrases the checker counts are densest in §6.4 (362) and §0.4 (234),
+so those two may shrink more. The sections done so far say nothing firm about
+the whole.
+
+**Pace.** The work so far is 65.5 KB of 1,594 KB (4%) in one session, three
+collations included.
 
 **Found while consolidating** (for step 2):
 
@@ -272,6 +313,21 @@ alone does not make the body several times smaller.
      traces" beside "traces alone do not suffice".
    - 0.9 said §2.4 names the first sentence as a residue it carries.
    - Both sentences are kept. The reviewer of batch 1 noted the tension.
+4. **A positional reference §0.4 calls repaired.**
+   - §0.4 says §8.1's "the second of the two" was repaired.
+   - 0.9's §8.1 still reads "The second of the two was missing", inside a history
+     clause.
+   - The consolidated §8.1 names the member ("The trapped share is the binding
+     one of the two"). This resolves the mismatch; it does not preserve it.
+5. **A citation with nothing behind it.**
+   - A §6.4 row cites "the ground §6.3 states for reading B's knots off order
+     statistics".
+   - Neither 0.9's §6.3 nor the consolidated one states that ground.
+6. **Attainability of every band.**
+   - §8.1 opens "Every band is attainable".
+   - It also registers the branch in which a revision leaves a composite's
+     Closed-loop band unreachable and reports it as empty.
+   - Both are kept.
 
 **Scale.**
 

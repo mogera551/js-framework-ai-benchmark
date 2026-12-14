@@ -1,0 +1,215 @@
+# AOI 1.0 — draft
+
+**Opened 2026-12-15 (audit §274).** This is a working document and not the
+specification. 0.9 stays adopted and canonical (audit §236) until 1.0 is
+adopted. Nothing here amends 0.9.
+
+---
+
+## What 1.0 is (decided by the user on 2026-12-15)
+
+These four decisions answer the branches the user's convergence note left open
+(its §5, 2026-12-09), with one question placed before them.
+
+1. **1.0 runs no new measurement.**
+   - 1.0 is 0.9's instrument with a consolidated text.
+   - The Stage 5 measurement released as AOI@2026-12 is 1.0's first measurement:
+     5,600 runs, every stamp field as `corpus/publication-0.9.json` publishes
+     it, and the registry extension registry-stage5@99646d24a0c4407d.
+   - What 1.0's text may add is limited by the rule in the next section.
+   - A change that would move a published value goes to the next measurement.
+2. **Stage 6 is split.**
+   - The held-out design and the versioning rules are in 1.0. They are text
+     only.
+   - C-obs calibration of the adversarial corpus goes to 1.1 or later. It is an
+     unscored calibration and needs a pull channel open to the live web, which
+     the harness does not have.
+3. **The history comes out of the body first.**
+   - Step 1 makes a text that means what 0.9 means, without the revision
+     history, and checks that it does.
+   - Only then are 1.0's normative changes applied to it, as a diff small
+     enough to review.
+   - Removing history and changing rules are never mixed in one edit.
+4. **The saturation finding is registered** as carry-forward 19.
+
+The ground for decision 1 (audit §274):
+
+- **Cost.** A new measurement would cost at least about $300–400: 0.9's
+  Stage 5 cost $272.87 for the two halves it scored, and its pilots p17–p27
+  cost $81.72. It would also need credit and a new key, since the current one
+  expires on 2027-01-08.
+- **It would not resolve what limits the first measurement.**
+  - At Stage 5, I, R, V, T and K each took one value at every point
+    (carry-forward 19).
+  - None of the carried fixes is expected to move those five axes.
+
+## The rule for what 1.0's text may add
+
+1.0's normative changes against the consolidated 0.9 text are of three kinds:
+
+1. **A reading 0.9 decided and applied.** It must have been decided before the
+   results it applies to were seen. It becomes 1.0's rule in the words 0.9
+   applied.
+2. **A statement of what the first measurement is and what it lacks.** This is
+   a known limitation. It names the carried item and the next measurement as
+   where it is fixed.
+3. **A rule that governs later versions and releases.** This covers the
+   versioning rules and the held-out design (Stage 6 less C-obs).
+
+No change of any kind may move a value AOI@2026-12 published. The check is
+mechanical: the scorer's report on the 5,600 runs is byte-identical before and
+after 1.0's text. The scorer does not read the specification, so the check
+holds only because every reading the scorer applies is one of 1.0's rules. That
+correspondence is part of what step 2 shows.
+
+A rule found after the results it would apply to is a limitation (kind 2), even
+when applying it would not move a value. §0.2-4 forbids deciding after the
+results, and 1.0 is written after them.
+
+## Definition of done
+
+1.0 is adopted when all five hold:
+
+1. **Stage 5's publication is issued.**
+   - At 0.9 the publication (`corpus/publication-0.9.json`,
+     `docs/AOI-0.9-publication.md`) and the §2.4 set are built (bundle digest
+     `7b512391…`).
+   - They sit in a private repository. Making it public is the user's step.
+2. **The versioning rules and the held-out design are in 1.0's text.**
+3. **Every carried item is closed in one of three ways:**
+   - (a) closed in 1.0's text, under the rule above;
+   - (b) declared a known limitation of the first measurement and carried to
+     the next one;
+   - (c) declined, with the reason.
+4. **The consolidated text is shown to mean what 0.9 means**, by step 1's
+   checks.
+5. **The scorer's report is unchanged** under 1.0's text: no published value
+   moves.
+
+§13's open questions are not a condition. Carry-forward 19 links to two of
+them (§13-2 and §13-10).
+
+---
+
+## Disposition of the carried items
+
+The dispositions below are proposed. Each is settled when step 2 writes it.
+
+### 0.9's carry-forward record
+
+| Item | Disposition | What 1.0 does |
+|---|---|---|
+| 1. C-mix's set has no floor (hole #25) | (a) + (b) | (a) narrows §3.5's motivating sentence to the regime the frozen set reaches. C-mix is unscored, so no value moves. (b) The floor or construction rule goes to the next measurement. A set "a team writes" is the one-author limit. |
+| 2. C2 firing rate against p₁ | (b) | Re-sizing p₁ needs the next measurement's own runs. It is taken with item 5 of 0.8's record (u₀, v₀). |
+| 3. Hole #14 read for p21 and p22 | (a) | Registers the stand-in rule 0.9 applied: a run at other values is admissible to a row where none of the differing values could have acted on it (audit §241). |
+| 4. Hole #16 at p24 | (a) | Names reading A (the candidate call ceiling) in the run_limit row, as applied (audit §239). |
+| 5. A K knot whose median forms no scale | (a) + (b) | (a) The (iii) branch covers a median that forms no scale, as read (audit §243). (b) Whether the view measures anything at the version's model is taken with item 19. |
+| 6. κ_R never measured | (a) + (b) | (a) The κ_R row's (iii): an agreement not measured is an agreement below κ_R. This is one sentence reaching all five consumers, as read (audit §250). (b) A second, independent judgment is the one-author limit. R stays at {R1, R2–5}, T is the success rate, F is 0 and D is demoted. |
+| 7. Boundary removal has no encoding | (b) | It needs a schema change. 1.0 states that no 0.9 record is a removal, so the clause decided nothing. |
+| 8. Two trace deviations scoring corrects | (b) | It needs a harness and schema change. Scoring already applies §6.1's rule. |
+| 9. angular zone, t-stamp-page hydration | (b) | Neither bore on a scored run. The core set's change goes to the next tasks object. |
+| 10. The withdrawn half's three lessons | (b) | P's population and seeds, the impact-scope wording in both variants, and the spend-cap stop (§13-11). |
+| 11. The trap tool, and seven unselected tasks that do not build | (b) | No selected task is affected. The fix changes the tasks object. |
+| 12. Failed starts on an expired key | (a) + (b) | (a) A run whose trace has no model call is a failed start. It is re-run and reported apart (audit §261). That was decided after those runs aborted, but on a ground independent of their outcome, so step 2 checks it against the rule. (b) The stop_reason value and the pilot stopping on 401 or 403 change the schema and tools. |
+| 13. N_idle derived on react alone | (b) | Any change moves A at angular × opus, and the item was found after the results. |
+| 14. "No gold document" is outside §5.3's list | (a) | Adds the cause to §5.3's list. The reading (audit §256) was decided before Stage 5's results and published as it stands. Keeping such placements out of the pool before selection goes to the next measurement. |
+| 15. e_cap past 2 at X = {D, L} | (b) | It was found after the results. 1.0 states the breach. |
+| 16. The anchoring version's stamp; F's label | (a) | Registers the extension object as the anchoring version's form, named in §2.1 and §2.4 (audit §271). Registers F's label on an unmeasured panel as the reading f_zero (audit §256, decided before Stage 5's results). Re-ordering the anchoring goes to the next measurement. |
+| 17. v2 ran in the scored cells | (a) + (b) | (a) This is the held-out design, Stage 6: the publication set is the public side; the re-derivability exception covers every value; and what v2 is at 1.0 (see below). (b) Separating the held-out allocation from the scored cells, and the harness label, go to the next measurement. |
+| 18. The sealed corpus by reference | (a) | Registers the by-reference form (pins, seal, assembler) in §2.4, and what happens when a source disappears (kind 3). |
+| 19. Five axes constant at Stage 5 | (b) | It is the first measurement's main limitation, stated in 1.0. It goes to the next measurement's design. |
+
+**What v2 is at 1.0 is a decision step 2 brings to the user.**
+
+- §9-3 moves a used held-out variant to the public side at the next version.
+- 1.0 is the next version, and it takes 0.9's measurement as its own.
+- So 1.0 either moves v2 to the public side, which publishes its 2,800 traces,
+  or registers why it does not while the measurement it rests on is 0.9's.
+
+### Holes 0.9 did not open, and 0.8's items it did not open
+
+These are holes #1–#5, #8, #9, #12, #15, #16 (with item 4 above), #18 and #19,
+and §13-11. Hole #14 is item 3 above. 0.8's items 2, 6 and 7 are holes #15 and
+#14 and §13-11.
+
+Step 2 checks each against 0.9's text before it is disposed of:
+
+- A hole the text already closes is marked closed, naming the clause.
+- A rule that only names what 0.9's instruments already compute is (a). An
+  example is the estimator the θ_D row leaves unnamed (hole #2).
+- Hole #15, when a pilot's return takes effect, is a versioning rule. It is
+  taken with Stage 6 under decision 2.
+
+---
+
+## Work order
+
+### Step 1 — the consolidated 0.9 text
+
+Output: `docs/AOI-spec-0.9-consolidated.md`. It claims to mean what
+`docs/AOI-spec-0.9.md` means, and nothing more.
+
+**What stays:**
+
+- every section heading and number;
+- every definition, rule, formula, value, branch and cross-reference in force
+  at 0.9;
+- §0.4's definition sites;
+- every §6.4 row with its name and value. `tools/check-freeze.mjs` reads the
+  registry and ladder rows from §6.4.
+
+**What goes:**
+
+- what an earlier form said;
+- why a form was withdrawn;
+- which revision moved what;
+- restatements of a rule outside the site §0.4 names for it. A reference
+  replaces them.
+
+A reason stays only where the rule's reading depends on it. 0.9's text, the
+audit and the carry-forward records remain the history.
+
+**Checks:**
+
+1. **Mechanical checks.**
+   - The same headings.
+   - Every §-reference resolves.
+   - Every registry symbol and row name of 0.9 appears.
+   - §6.4's values are identical by machine extraction.
+   - check-freeze and test-freeze pass with the consolidated file in 0.9's
+     place.
+2. **A collation per section by a reviewer independent of the writer.** The
+   reviewer reads the 0.9 section and the consolidated section and lists every
+   normative statement lost, added or changed. The reviewer is given the two
+   texts and not the writer's account of them.
+
+**Scale.**
+
+- 0.9's body is 1,595 KB.
+- §6.4 (463 KB) and §0.4 (243 KB) are 44% of it.
+- The work runs from the small sections, to set the form, to those two last.
+
+### Step 2 — 1.0's normative changes
+
+Output: `docs/AOI-spec-1.0.md`, made from step 1's text by the diff the rule
+above admits. It contains:
+
+- the (a) dispositions;
+- the versioning rules and the held-out design;
+- a section that states the first measurement's limitations, item by item;
+- the statement that AOI@2026-12 is 1.0's first measurement.
+
+**Checks:**
+
+- the scorer's report is byte-identical;
+- every reading the scorer applies is a rule of 1.0's text;
+- the dispositions of the holes in the previous section.
+
+### Step 3 — adoption
+
+The review the earlier versions went through, then adoption. Two questions are
+decided then, not now:
+
+- whether the publication and the §2.4 set are relabelled 1.0 or carried as
+  0.9's with a pointer;
+- how the carry-forward records continue into 1.0.

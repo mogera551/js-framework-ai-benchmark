@@ -904,3 +904,82 @@ C1 push bundle and the gold coverage row (§7.5).
   out solid's documentation site unless its owners give permission;
 - or whether the index keeps an archive of the sources, where their licences
   allow it, beside the reference.
+
+## 19. At Stage 5, five of the seven scored axes took one value at every point, and the composites differ on two cells and a deduction
+
+**Found 2026-12-15, preparing the 1.0 decisions (audit §274). Registered by the
+user's choice on 2026-12-15.**
+
+**What happened.** At the ten framework × model points of Stage 5 (the score
+report the publication is built from, `corpus/publication-0.9.json`):
+
+| Axis | Value |
+|---|---|
+| I | 0 at every point |
+| R | 0 at every point |
+| V | 100 at every point |
+| T | 100 at every point |
+| K | 66.67 at every point |
+| P | 100 at nine points; 70 at vue × claude-sonnet-5-5 |
+| A | 95.45 at eight points; 95.00 at solid × claude-sonnet-5-5; 84.55 at angular × claude-opus-5-5 |
+| D | demoted at every point |
+| L | demoted at nine points; scored at vue × claude-sonnet-5-5 alone (33.33) |
+
+- vue × claude-sonnet-5-5's P is two cells of ten runs each under C0: 6 green in
+  Generation L2 and 8 in Generation L3. At that point AOI(0) is 80, because
+  Generation L1 enters it and was green in all 20 runs. That leaves headroom
+  under the scale's top, so L's guard does not fire there and L is scored.
+- angular × claude-opus-5-5's A is item 13's idle hints.
+- B is 0 at five points and between 0.007 and 1.07 at the other five.
+
+**The size of the spread.** A point with these axis values, P at 100, A at 95.45
+and no deduction scores 63.14 on AOI-total. The published values, which are the
+means over the two models, run from 59.88 (vue) to 63.14 (svelte), so the five
+frameworks span 3.26 points. Three things separate them:
+
+- vue × claude-sonnet-5-5's six non-green runs in twenty;
+- A below 95.45 at two points: angular × claude-opus-5-5's idle hints, and
+  solid × claude-sonnet-5-5 at 95.00;
+- B.
+
+Nothing else differs.
+
+**What the record already says, and where.**
+
+- §11-8's audit could not read its rule, because V, K and I are constant over
+  the points (the publication's inter-axis correlation row).
+- No route of either kind passes for any pair (0 of 120), so every norm is
+  silent on every framework (item 6's table). That is I at 0.
+- The K context knot formed no scale at the slice (item 5), and the agent almost
+  never opened a document (items 2 and 5).
+- R is 0 at every point (item 14).
+
+What no record says is the sum of these: at this model generation and this
+task set, the index separates the panel's frameworks by two cells and a
+deduction.
+
+**Why it is carried.**
+
+- §13-2 expects P and R2–R5 to "compress upward as models improve" and names
+  that as an open question. At 0.9 the compression has happened: P sits at the
+  ceiling at nine points of ten, and V and T sit there at every point.
+- §13-10 records that most (view, cell) pairs are never tested for degeneracy.
+  §12 Stage 5's confirmation ran the test on the 35 pairs Stage 4 never tested.
+  It would exclude 33 of them at one grain or more (audit §271).
+- The non-degeneracy test of §7.1 excludes (view, cell) pairs. An axis that is
+  constant over the panel is not a state any rule reads. It shifts every
+  framework's composite by the same amount and carries none of the comparison.
+
+**What a version taking it up decides:**
+
+- whether the task set's levels are re-registered so the scored cells sit off
+  the ceiling at the version's models, or the constant axes are published as
+  constants;
+- whether an axis constant over the panel is treated differently from a varying
+  one: demoted, re-weighted or kept. Constant at 0 (I and R) and constant at the
+  ceiling (V and T) are different states. The first measured nothing the panel
+  could reach, and the second measured nothing the panel could miss;
+- whether a version checks discrimination before the scored runs, on the
+  Stage 4 slice, rather than learning it from the first publication;
+- how this item and items 2, 5, 6, 13 and 14 are taken up together. Each of them
+  is one cause of a constant or of a difference.

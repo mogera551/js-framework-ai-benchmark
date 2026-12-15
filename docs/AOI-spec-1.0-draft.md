@@ -146,12 +146,16 @@ Step 2 checks each against 0.9's text before it is disposed of:
 
 ### Step 1 — the consolidated 0.9 text
 
-Outputs (decided by the user at audit §276):
+Outputs (decided by the user at audit §276; the third at audit §278):
 
 - **`docs/AOI-spec-0.9-consolidated.md`** carries 0.9's normative content only.
   It claims to mean what `docs/AOI-spec-0.9.md` means, and nothing more.
 - **`docs/AOI-spec-0.9-rationale.md`** carries 0.9's design rationale, under the
   heading of the section each reason belongs to. It is not normative.
+- **`docs/AOI-spec-0.9-editing.md`** carries 0.9's discipline for writing and
+  revising the document, word for word. It binds whoever edits the specification
+  and decides no run, score, published value or report. Its own history stays in
+  it: it is moved, not restated.
 
 The user chose this over removing history alone. Removing history alone cut
 the first eleven sections by 8%. A rules-only trial of §3.1 came to 2.5 KB
@@ -186,9 +190,19 @@ against 6.7 KB.
 
    It goes from both files. 0.9's text, the earlier editions, the audit and the
    carry-forward records keep it.
-4. **A statement about the document's own text.** Examples are the figures the
-   sweep expressions of §0.4 return. It stays, and it is recomputed on the
-   consolidated text when §0.4 is consolidated.
+4. **Document discipline.** It says how the document is written or revised: how
+   one sentence may refer to another, what may not be restated, where a count is
+   declared, what a reviser edits when a value moves, what a sweep returned.
+
+   - The test: if the sentence were deleted, could any run, score, published
+     value, report or registered value differ, or a reader's answer to "which
+     rule applies here?" If yes, the clause is normative and stays.
+   - A clause that states a rule of the discipline moves to the editing file.
+   - A clause that only applies the discipline at its own site ("named rather
+     than restated here", "that count is the thing a check is run against") goes.
+     What it applies to stays: the count, the name, the ownership.
+   - Where it is unclear which of the two a clause is, it stays in the normative
+     file.
 
 **Cut and move, do not paraphrase.**
 
@@ -250,8 +264,10 @@ clause goes.
      - contradictions inside 0.9.
    - Every finding is answered: the text is fixed, or the finding is logged with
      the reason it stands.
-3. **`tools/check-sweeps.mjs`** runs on the consolidated text once §0.4 is
-   consolidated, against the figures §0.4 then declares.
+3. **`tools/check-sweeps.mjs --register docs/AOI-spec-0.9-editing.md`** runs the
+   sweep expressions, which moved with the discipline, over the consolidated
+   text. The figures the register declares are 0.9's, counted on 0.9's text, so
+   they are printed beside what is returned and none fails.
 4. **`tools/consolidate/compare-registry.mjs`** (tested by
    `tools/test-compare-registry.mjs`) compares §6.4 with 0.9's row by row,
    since §6.4 is consolidated a row at a time. It fails on:
@@ -286,6 +302,7 @@ names, so 1.0 states that:
 | 1 | Title block, §0.2, §0.3, §3.1, §3.2, §3.4, §4.3, §4.4, §5.1, §7.4, Appendix A | split into normative and rationale; collated three times; every finding answered; machine checks pass |
 | 2 | §3.6, §6.3, §8.1 | split; collated once; every finding answered; machine checks pass |
 | Trial | §6.4, five of its 51 rows: tokenizer_id, κ_R, s_base, h_min, n_core_min | split; collated once, no serious finding; every minor finding answered; row comparison and machine checks pass (audit §277) |
+| 3 | §0.4 | 243.3 KB split into 14.3 KB normative, 232.6 KB editing rules and 0.7 KB rationale; read in full by two readers for rules that must stay; collated once, every finding answered (audit §278) |
 | — | §0.1, §1, §2 (chapter text), §3.3, §4.2 | read and kept verbatim. They carry no history, and their reasons are rules or are cited by name: §3.1 and §13-2 cite "the identifiability argument of §3.3". |
 
 **Size.**
@@ -309,10 +326,10 @@ chosen by size and history density before they were read.
   with none kept 17–96%.
 - Applying 56–78% to what is left puts the whole body at about 900–1,100 KB, a
   cut of 30–45%. It does not become several times smaller.
-- A good part of what is left is not about the instrument. §0.4 is 243 KB, of which
-  198 KB is the discipline for writing this document and the report of how far
-  the document complies. Its table of definition sites is 7 KB. The same
-  discipline speaks in every section ("named rather than restated here").
+- A good part of what is left was not about the instrument. §0.4 was 243 KB, of
+  which 198 KB was the discipline for writing this document and the report of how
+  far the document complies. Audit §278 moved it to the editing file, which takes
+  the whole body to 1,337 KB before any other section is done.
 
 **Found while consolidating** (for step 2):
 
@@ -377,9 +394,32 @@ chosen by size and history density before they were read.
       registered values. §4.5-e takes the whole type out for the same state.
     - Both are kept.
 
-**To do when §0.4 is consolidated.** §0.4 says the h_min row's (iv) "records" that
-its pair constraint once stood in its (ii). That was history, and the consolidated
-row no longer records it. The sentence in §0.4 is history as well and goes with it.
+11. **Whether F_max's sum with B_max stands in a constraint with the narrowest rank
+    band.**
+    - §0.4's registry-value list calls it "a placement rationale rather than a
+      constraint".
+    - The F_max row's (iv) registers it as a constraint and its (iii) names
+      §8.1's branch for it.
+    - The first statement is in the editing file, the second in §6.4.
+12. **How far a removal reaches.**
+    - §0.4's task-matrix list says §5.2-I's catalog acceptance takes a task "from
+      every framework at once".
+    - §6.1 says it takes it for the one framework whose selection held it, where
+      the task is a trap placement. The allocation list says "for one framework
+      and one version".
+13. **Who registers that s_min's reciprocal is a whole number.**
+    - §0.4 and §5.2-I say the s_min row does.
+    - The s_min row says the condition "is withdrawn from this item", and the
+      n_core_max row registers it.
+14. **Whether §7.6 conditions on `tokenizer@v`.**
+    - The tokenizer_id row says counts under one `tokenizer@v` are comparable,
+      "which §7.6 conditions on".
+    - §0.4 says it is a stamp condition and "not a condition §7.6 states on this
+      row". §7.6 names the field only for the composites.
+15. **A citation with nothing behind it.** §7.6 says "§0.4's checklists carry" the
+    duty to write a comparability clause for each published quantity added,
+    renamed or withdrawn. No list in §0.4 has that entry. §7.6 states the duty
+    itself.
 
 **Scale.**
 

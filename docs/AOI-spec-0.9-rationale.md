@@ -49,6 +49,19 @@ written against the old version would read the new traces incorrectly.
   decided.
 - Every reading lives in the green row rather than as two rules in two sections.
 
+### 0.4 Normative Definition Sites
+
+**What a registry row may hold.** It is fixed because §0.2-4 and §0.4 pull in
+opposite directions. §0.2-4 requires every numeric constant, acceptance test and
+fallback to be registered in the calibration registry before the data that will
+decide it is collected, while §0.4 forbids restating a rule another section owns.
+A row that explains what happens to a cell, a view or an axis when a floor is
+missed has taken over a consuming section's rule, and the two will drift.
+
+**The precedence rule's proviso.** The row's (ii) is the row's own content, and a
+rule owned nowhere is worse than a rule owned by the registry. Where a consuming
+section exists to take the rule, moving it there is the better remedy.
+
 ### 3.1 Information Channels
 
 **The third channel.**

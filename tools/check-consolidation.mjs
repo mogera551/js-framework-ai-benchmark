@@ -4,6 +4,7 @@
 //   node tools/check-consolidation.mjs [--old docs/AOI-spec-0.9.md]
 //                                      [--new docs/AOI-spec-0.9-consolidated.md]
 //                                      [--rationale docs/AOI-spec-0.9-rationale.md]
+//                                      [--editing docs/AOI-spec-0.9-editing.md]
 //                                      [--json]
 //
 // Since audit §276 the consolidated text holds 0.9's normative statements only,
@@ -44,6 +45,12 @@
 //                without a word. Spans that do not resolve in 0.9 either (a
 //                prompt, an external string) are left alone.
 //
+// Since audit §278 a third file takes 0.9's document discipline: the rules for
+// writing the specification, which bind whoever edits it and no run, score or
+// publication. It is moved and not restated, so what is checked there is that
+// each of its paragraphs is 0.9's, word for word, from the section it stands
+// under. Its own history is left in it and not reported.
+//
 // §6.4 is consolidated a line at a time (audit §277): each of its rows is one
 // line, and the section is 29% of the text. There the lines still identical to
 // 0.9's are the part not done yet; history, dropped references and sizes are
@@ -64,6 +71,7 @@ const flag = (name, fallback) => {
 const OLD = flag('--old', 'docs/AOI-spec-0.9.md');
 const NEW = flag('--new', 'docs/AOI-spec-0.9-consolidated.md');
 const RATIONALE = flag('--rationale', 'docs/AOI-spec-0.9-rationale.md');
+const EDITING = flag('--editing', 'docs/AOI-spec-0.9-editing.md');
 const JSON_OUT = args.includes('--json');
 const LF = String.fromCharCode(10), CR = String.fromCharCode(13);
 
@@ -162,15 +170,18 @@ function historyIn(heading, body, where) {
 // of the normative text in 0.9's words, under the heading of the section each
 // reason belongs to. Its own first heading is its title; every heading after
 // it is one of 0.9's, in 0.9's order.
-export function check(oldText, newText, rationaleText = null) {
+export function check(oldText, newText, rationaleText = null, editingText = null) {
   const a = sections(oldText), b = sections(newText);
   const rat = rationaleText == null ? [] : sections(rationaleText).filter((s) => s.heading !== '(before the first heading)');
   const ratTitle = rat[0] ?? null;
   const ratSections = rat.slice(1);
   const ratByHeading = new Map(ratSections.map((s) => [s.heading, s.body]));
+  const edSections = editingText == null ? [] : sections(editingText).filter((s) => s.heading !== '(before the first heading)').slice(1);
+  const edByHeading = new Map(edSections.map((s) => [s.heading, s.body]));
   const findings = {
     headings: [],
     rationale_headings: [],
+    editing: [],
     references: { invented: [], dropped: [] },
     history: [],
     quotations: [],
@@ -181,6 +192,21 @@ export function check(oldText, newText, rationaleText = null) {
   // standing in it must resolve is this step's, and what a quotation standing in
   // 0.9's verbatim text must resolve waits for that text
   let doneText = rationaleText ?? '';
+  const squash = (s) => s.replace(/\s+/g, ' ').trim();
+  {
+    let j = 0;
+    for (const s of edSections) {
+      while (j < a.length && a[j].heading !== s.heading) j++;
+      if (j >= a.length) { findings.editing.push(`heading outside 0.9's order: ${s.heading}`); j = 0; continue; }
+      const own = squash(a[j].body);
+      // every paragraph is 0.9's text; an HTML comment is the file's own
+      for (const para of s.body.split('\n').slice(1)) {
+        const p = squash(para);
+        if (p && !p.startsWith('<!--') && !own.includes(p)) findings.editing.push(`${s.heading}: not 0.9's words: ${p.slice(0, 100)}`);
+      }
+      j++;
+    }
+  }
 
   // headings: the normative text carries 0.9's, in order
   const n = Math.max(a.length, b.length);
@@ -199,12 +225,13 @@ export function check(oldText, newText, rationaleText = null) {
 
   // references: invented anywhere, dropped per section from both files
   const oldRefs = refs(oldText);
-  const newAll = newText + '\n' + (rationaleText ?? '');
+  const newAll = newText + '\n' + (rationaleText ?? '') + '\n' + (editingText ?? '');
   for (const r of refs(newAll)) if (!oldRefs.has(r)) findings.references.invented.push(r);
 
   for (let i = 0; i < Math.min(a.length, b.length); i++) {
     const ratBody = ratByHeading.get(a[i].heading) ?? '';
-    const same = a[i].body === b[i].body && !ratBody;
+    const edBody = edByHeading.get(a[i].heading) ?? '';
+    const same = a[i].body === b[i].body && !ratBody && !edBody;
     // the part of the section that is done: all of it, or the changed lines
     let oldPart = a[i].body, newPart = b[i].body, lines = null;
     if (!same && BY_LINE.test(a[i].heading)) {
@@ -224,10 +251,11 @@ export function check(oldText, newText, rationaleText = null) {
       done_old_bytes: same ? 0 : Buffer.byteLength(oldPart),
       done_new_bytes: same ? 0 : Buffer.byteLength(newPart),
       rationale_bytes: Buffer.byteLength(ratBody),
+      editing_bytes: Buffer.byteLength(edBody),
     });
     if (same) continue;
     doneText += '\n' + newPart;
-    const ra = refs(oldPart), rb = refs(b[i].body + '\n' + ratBody);
+    const ra = refs(oldPart), rb = refs(b[i].body + '\n' + ratBody + '\n' + edBody);
     const dropped = [...ra].filter((r) => !rb.has(r));
     if (dropped.length) findings.references.dropped.push({ heading: a[i].heading, refs: dropped });
     findings.history.push(...historyIn(a[i].heading, newPart, 'normative'));
@@ -256,8 +284,9 @@ export function check(oldText, newText, rationaleText = null) {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const rationale = existsSync(RATIONALE) ? read(RATIONALE) : null;
-  const f = check(read(OLD), read(NEW), rationale);
-  const failed = f.headings.length + f.rationale_headings.length + f.references.invented.length + f.history.length + f.quotations.length;
+  const editing = existsSync(EDITING) ? read(EDITING) : null;
+  const f = check(read(OLD), read(NEW), rationale, editing);
+  const failed = f.headings.length + f.rationale_headings.length + f.editing.length + f.references.invented.length + f.history.length + f.quotations.length;
   if (JSON_OUT) {
     console.log(JSON.stringify({ old: OLD, new: NEW, rationale: rationale == null ? null : RATIONALE, failed, ...f }, null, 2));
   } else {
@@ -266,14 +295,18 @@ if (isMain) {
     const sum = (k, rows) => rows.reduce((t, s) => t + s[k], 0);
     console.log(`${NEW}${rationale == null ? '' : ` and ${RATIONALE}`} against ${OLD}`);
     console.log(`  sections consolidated: ${done.length} of ${f.sections.length}; whole text ${kb(sum('new_bytes', f.sections))} KB against ${kb(sum('old_bytes', f.sections))} KB`);
-    console.log(`  the consolidated text: ${kb(sum('done_old_bytes', done))} KB in 0.9 → ${kb(sum('done_new_bytes', done))} KB normative + ${kb(sum('rationale_bytes', done))} KB rationale`);
+    console.log(`  the consolidated text: ${kb(sum('done_old_bytes', done))} KB in 0.9 → ${kb(sum('done_new_bytes', done))} KB normative + ${kb(sum('rationale_bytes', done))} KB rationale${editing == null ? '' : ` + ${kb(sum('editing_bytes', done))} KB editing rules`}`);
     for (const s of done) {
       const name = s.lines ? `${s.heading} (${s.lines.done} of ${s.lines.of} lines)` : s.heading;
-      console.log(`    ${name.slice(0, 56).padEnd(56)} ${kb(s.done_old_bytes).padStart(7)} → ${kb(s.done_new_bytes).padStart(6)} + ${kb(s.rationale_bytes).padStart(5)} KB`);
+      console.log(`    ${name.slice(0, 56).padEnd(56)} ${kb(s.done_old_bytes).padStart(7)} → ${kb(s.done_new_bytes).padStart(6)} + ${kb(s.rationale_bytes).padStart(5)}${s.editing_bytes ? ` + ${kb(s.editing_bytes).padStart(5)}` : ''} KB`);
     }
     console.log(`  headings: ${f.headings.length ? 'DIFFER' : 'identical'}`);
     for (const h of f.headings) console.log(`    at ${h.index}: ${h.old} | ${h.new}`);
     if (rationale != null) console.log(`  rationale headings outside 0.9's order: ${f.rationale_headings.length ? f.rationale_headings.join(' | ') : 'none'}`);
+    if (editing != null) {
+      console.log(`  editing rules that are not 0.9's words or order: ${f.editing.length || 'none'}`);
+      for (const e of f.editing) console.log(`    ${e}`);
+    }
     console.log(`  references invented: ${f.references.invented.length ? f.references.invented.join(', ') : 'none'}`);
     console.log(`  references dropped by a consolidated section (for the reviewer): ${f.references.dropped.length ? '' : 'none'}`);
     for (const d of f.references.dropped) console.log(`    ${d.heading.slice(0, 60)}: ${d.refs.join(', ')}`);

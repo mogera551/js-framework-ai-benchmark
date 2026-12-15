@@ -3,6 +3,15 @@
 // what they return against what the specification declares they return.
 //
 //   node tools/check-sweeps.mjs [docs/AOI-spec-0.7.md]
+//   node tools/check-sweeps.mjs docs/AOI-spec-0.9-consolidated.md \
+//        --register docs/AOI-spec-0.9-editing.md
+//
+// --register reads the expressions from another file and runs them over the
+// first. 0.9's register moved to the editing rules with the rest of §0.4's
+// discipline (audit §278), so the consolidated text no longer carries the
+// expressions it is swept with. The figures the register declares were counted
+// on the register's own text and not on the one swept, so each is printed beside
+// what was returned and none fails; an expression that does not parse still does.
 //
 // Exit status: 0 when every expression returns its declared figure, 1 when any
 // does not, 2 on usage error.
@@ -34,16 +43,28 @@
 
 import { readFileSync } from 'node:fs';
 
-const file = process.argv[2] || 'docs/AOI-spec-0.7.md';
-const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
-
-let text;
-try {
-  text = readFileSync(file, 'utf8').split(CR + LF).join(LF);
-} catch (e) {
-  console.error(`cannot read ${file}: ${e.message}`);
+const argv = process.argv.slice(2);
+const at = argv.indexOf('--register');
+const registerFile = at >= 0 ? argv[at + 1] : null;
+if (at >= 0) argv.splice(at, 2);
+if (at >= 0 && !registerFile) {
+  console.error('--register needs a file');
   process.exit(2);
 }
+const file = argv[0] || 'docs/AOI-spec-0.7.md';
+const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
+
+const load = (p) => {
+  try {
+    return readFileSync(p, 'utf8').split(CR + LF).join(LF);
+  } catch (e) {
+    console.error(`cannot read ${p}: ${e.message}`);
+    process.exit(2);
+  }
+};
+// `text` is where the register is read; `swept` is what the expressions run over.
+const swept = load(file);
+const text = registerFile ? load(registerFile) : swept;
 
 // ---- the register, read out of the document ---------------------------------
 // Some registrations put a dash between the label and the expression and some
@@ -58,7 +79,7 @@ for (const m of text.matchAll(REGISTRATION)) {
   if (!expressions.has(m[1])) expressions.set(m[1], m[2]);
 }
 if (expressions.size === 0) {
-  console.error(`no registered expressions found in ${file} — the register is read from the document, and this one has none`);
+  console.error(`no registered expressions found in ${registerFile ?? file} — the register is read from the document, and this one has none`);
   process.exit(1);
 }
 
@@ -104,7 +125,7 @@ for (const [label, source] of [...expressions].sort()) {
     // sentence-initial forms that a case-sensitive run misses and that are
     // references like any other.
     const re = new RegExp(source, 'gmi');
-    count = [...text.matchAll(re)].length;
+    count = [...swept.matchAll(re)].length;
   } catch (e) {
     error = e.message;
   }
@@ -114,6 +135,7 @@ for (const [label, source] of [...expressions].sort()) {
   let verdict;
   if (error) { verdict = 'DOES NOT PARSE'; wrong++; }
   else if (isSet) { verdict = 'reported as a set — no declared total to check'; unchecked++; }
+  else if (registerFile) { verdict = want === undefined ? 'no declared figure found' : `the register declares ${want} of its own text`; unchecked++; }
   else if (want === undefined) { verdict = 'no declared figure found'; unchecked++; }
   else if (count === want) verdict = 'as declared';
   else { verdict = `DECLARED ${want}`; wrong++; }

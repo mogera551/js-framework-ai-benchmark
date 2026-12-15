@@ -136,5 +136,22 @@ const OLD = [
   ok(i.history.length === 1, 'any other section is checked whole', JSON.stringify(i.history));
 }
 
+// 10. the editing-rules file (audit §278): moved word for word, and counted as kept
+{
+  const RULE = 'A rule that §1.2 reads.';
+  const body = OLD.replace(`${RULE} The earlier form said otherwise. `, '');
+  const ed = (text, heading = '### 1.1 One') => ['# Editing rules', '', 'Its own preamble, in its own words.', '', heading, '', text, ''].join('\n');
+  const f = check(OLD, body, null, ed(`${RULE} The earlier form said otherwise.`));
+  ok(failures(f) + f.editing.length === 0, "0.9's words moved whole pass, their history included", JSON.stringify(f).slice(0, 300));
+  ok(f.sections.find((s) => s.heading === '### 1.1 One').editing_bytes > 0, 'the moved bytes are counted');
+  ok(f.references.dropped.length === 0, 'a reference kept by the editing file is not dropped', JSON.stringify(f.references.dropped));
+  const g = check(OLD, body, null, ed('A rule that §1.2 consults.'));
+  ok(g.editing.some((e) => /not 0\.9's words/.test(e)), 'a reworded rule is caught', JSON.stringify(g.editing));
+  const h = check(OLD, body, null, ed(RULE, '### 1.2 Two'));
+  ok(h.editing.some((e) => /not 0\.9's words/.test(e)), 'a rule filed under another section is caught', JSON.stringify(h.editing));
+  const i = check(OLD, body, null, ed(RULE, '### 1.9 Nowhere'));
+  ok(i.editing.some((e) => /outside 0\.9's order/.test(e)), 'a heading 0.9 does not have is caught', JSON.stringify(i.editing));
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -304,6 +304,7 @@ names, so 1.0 states that:
 | Trial | §6.4, five of its 51 rows: tokenizer_id, κ_R, s_base, h_min, n_core_min | split; collated once, no serious finding; every minor finding answered; row comparison and machine checks pass (audit §277) |
 | 3 | §0.4 | 243.3 KB split into 14.3 KB normative, 232.6 KB editing rules and 0.7 KB rationale; read in full by two readers for rules that must stay; collated once, every finding answered (audit §278) |
 | 4 | §2.4, §5.3, §6.2, §7.2, §7.3, §10 | split by three writers (two sections each) and collated by three readers who did not see the writers' notes; no serious finding, every minor one answered (audit §279) |
+| 5 | §2.1, §2.2, §2.3, §3.5, §4.1, §4.5, §6.1, §7.1, §8.2, §9, §11, §12, §13 | split by seven writers and collated by seven readers; one serious finding (what `aborted` means in a 0.6 trace, §2.1) and 53 minor ones, all answered (audit §280) |
 | — | §0.1, §1, §2 (chapter text), §3.3, §4.2 | read and kept verbatim. They carry no history, and their reasons are rules or are cited by name: §3.1 and §13-2 cite "the identifiability argument of §3.3". |
 
 **Size.**
@@ -341,8 +342,6 @@ in the consolidated text:
 
 - §6.4's T_max and s_trap rows send the reader to §10 for a withdrawn column of
   trap blocks.
-- §4.5-c cites "the cell-for-task substitution §10-1 records itself making and
-  correcting". The fact stays; the reference to the correction goes.
 - §7.5's opening says §7.3 records that the P residual row had no declaring
   section.
 - The h_min row calls §10-1's senders "the rows whose (iv) states an allocation

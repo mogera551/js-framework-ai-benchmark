@@ -303,6 +303,7 @@ names, so 1.0 states that:
 | 2 | §3.6, §6.3, §8.1 | split; collated once; every finding answered; machine checks pass |
 | Trial | §6.4, five of its 51 rows: tokenizer_id, κ_R, s_base, h_min, n_core_min | split; collated once, no serious finding; every minor finding answered; row comparison and machine checks pass (audit §277) |
 | 3 | §0.4 | 243.3 KB split into 14.3 KB normative, 232.6 KB editing rules and 0.7 KB rationale; read in full by two readers for rules that must stay; collated once, every finding answered (audit §278) |
+| 4 | §2.4, §5.3, §6.2, §7.2, §7.3, §10 | split by three writers (two sections each) and collated by three readers who did not see the writers' notes; no serious finding, every minor one answered (audit §279) |
 | — | §0.1, §1, §2 (chapter text), §3.3, §4.2 | read and kept verbatim. They carry no history, and their reasons are rules or are cited by name: §3.1 and §13-2 cite "the identifiability argument of §3.3". |
 
 **Size.**
@@ -331,95 +332,22 @@ chosen by size and history density before they were read.
   far the document complies. Audit §278 moved it to the editing file, which takes
   the whole body to 1,337 KB before any other section is done.
 
-**Found while consolidating** (for step 2):
+**Found while consolidating.** Every place where 0.9 contradicts itself, or cites
+what is not there, is in `docs/AOI-spec-0.9-contradictions.md`, with both
+statements quoted. The consolidated text keeps both. Step 2 decides them.
 
-1. **Classes of constant outside §6.4.**
-   - §0.2-4 names three such classes: the run allocation, the push grid and the
-     weight vector.
-   - Its own closing rationale says "the exception this section names is the
-     allocation figures and nothing else".
-   - §0.4's table names two classes ("the run allocation; the push grid").
-   - All three statements are kept as 0.9 has them.
-2. **The push grid's members.**
-   - §0.2-4 gives the push grid as "the base push budget and the top of the
-     measured push band", which is two members.
-   - §3.2 defines it as three points: zero push, the base push budget and the
-     top of the measured push band.
-   - Both statements are kept.
-3. **What re-aggregating traces achieves.**
-   - §0.2-2 keeps "adding or revising axes requires only re-aggregating past
-     traces" beside "traces alone do not suffice".
-   - 0.9 said §2.4 names the first sentence as a residue it carries.
-   - Both sentences are kept. The reviewer of batch 1 noted the tension.
-4. **A positional reference §0.4 calls repaired.**
-   - §0.4 says §8.1's "the second of the two" was repaired.
-   - 0.9's §8.1 still reads "The second of the two was missing", inside a history
-     clause.
-   - The consolidated §8.1 names the member ("The trapped share is the binding
-     one of the two"). This resolves the mismatch; it does not preserve it.
-5. **A citation with nothing behind it.**
-   - A §6.4 row cites "the ground §6.3 states for reading B's knots off order
-     statistics".
-   - Neither 0.9's §6.3 nor the consolidated one states that ground.
-6. **Attainability of every band.**
-   - §8.1 opens "Every band is attainable".
-   - It also registers the branch in which a revision leaves a composite's
-     Closed-loop band unreachable and reports it as empty.
-   - Both are kept.
-7. **Whether θ_sat stands in a constraint with s_base.**
-   - The s_base row counts four rows that do: n_K, n_T, n_D and θ_sat.
-   - §0.4 says θ_sat "was the fourth and does not belong here", its constraint
-     being with §10-1's carve-out.
-   - Both are kept.
-8. **Whose branch fires when h_min falls off the allocation's grid.**
-   - The h_min row says §5.2-L's, and that h_min is not one of §10-1's senders.
-   - §10-1 says its senders are the members of §0.4's allocation list, and that
-     list names h_min. The S₅₀ row sends the same state of its own to §10-1.
-   - All are kept.
-9. **κ_R's populations and branches.**
-   - (3)'s pool is stated as the shipped count times n_FW, and as candidates,
-     which are more than the shipped count. 0.9's narration said which was the
-     correction. The restatement does not.
-   - Consumer (2)'s pool is called the smallest registered pool and put above
-     200, beside three pools registered at exactly 200.
-   - Consumer (2)'s pool is "the only one that can fall below" the floor, and is
-     also "bounded below by the floor".
-   - The (ii) counts "two destructive branches". The same cell says that the
-     split of the five is not tabulated there.
-   - All are kept.
-10. **What disposes of a Comprehension task whose parts fall short of
-    n_core_min.**
-    - The n_core_min row says §4.5-c's "not used" branch.
-    - §4.5-c says the shortfall cannot arise for Comprehension, arguing from the
-      registered values. §4.5-e takes the whole type out for the same state.
-    - Both are kept.
+**To clean up when the section is split.** Clauses that point at history no longer
+in the consolidated text:
 
-11. **Whether F_max's sum with B_max stands in a constraint with the narrowest rank
-    band.**
-    - §0.4's registry-value list calls it "a placement rationale rather than a
-      constraint".
-    - The F_max row's (iv) registers it as a constraint and its (iii) names
-      §8.1's branch for it.
-    - The first statement is in the editing file, the second in §6.4.
-12. **How far a removal reaches.**
-    - §0.4's task-matrix list says §5.2-I's catalog acceptance takes a task "from
-      every framework at once".
-    - §6.1 says it takes it for the one framework whose selection held it, where
-      the task is a trap placement. The allocation list says "for one framework
-      and one version".
-13. **Who registers that s_min's reciprocal is a whole number.**
-    - §0.4 and §5.2-I say the s_min row does.
-    - The s_min row says the condition "is withdrawn from this item", and the
-      n_core_max row registers it.
-14. **Whether §7.6 conditions on `tokenizer@v`.**
-    - The tokenizer_id row says counts under one `tokenizer@v` are comparable,
-      "which §7.6 conditions on".
-    - §0.4 says it is a stamp condition and "not a condition §7.6 states on this
-      row". §7.6 names the field only for the composites.
-15. **A citation with nothing behind it.** §7.6 says "§0.4's checklists carry" the
-    duty to write a comparability clause for each published quantity added,
-    renamed or withdrawn. No list in §0.4 has that entry. §7.6 states the duty
-    itself.
+- §6.4's T_max and s_trap rows send the reader to §10 for a withdrawn column of
+  trap blocks.
+- §4.5-c cites "the cell-for-task substitution §10-1 records itself making and
+  correcting". The fact stays; the reference to the correction goes.
+- §7.5's opening says §7.3 records that the P residual row had no declaring
+  section.
+- The h_min row calls §10-1's senders "the rows whose (iv) states an allocation
+  share". §10-1 says they are the allocation list's members (contradictions,
+  item 8).
 
 **Scale.**
 

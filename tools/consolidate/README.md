@@ -59,6 +59,20 @@ Every one of these happened, and each changed the meaning:
 - A clause in a history sentence was a live claim: "the branch is not §10-1's,
   whose senders are …".
 
+From the first sections split by one writer and read by another (audit §279):
+
+- "The third was folded into the second": replacing "the second" with a noun made
+  it broader than what stood there. Name the thing 0.9 names.
+- A reason went to the rationale file and the sentence it supported stayed, so
+  the sentence no longer said why it was there. Keep the link ("the difference is
+  in what rests on it") with the sentence.
+- A digit stayed and the clause saying what the digit is ("a derivation and not
+  a second registration") went. That clause is about content that stays.
+- History put into the present tense became a false claim about the current rule.
+  In the rationale file, write what would happen without the rule as it is now.
+- A phrase another row quotes word for word went to the rationale file. Search
+  0.9 for the section's distinctive phrases, in quotation marks and out.
+
 ## What other sections rely on
 
 A clause another section cites by name stays in the normative file **even when it
@@ -76,8 +90,8 @@ both give".
 ## Contradictions
 
 Where 0.9 contradicts itself, keep both statements as they are and report the
-pair. Do not resolve it. The list is under "Found while consolidating" in
-`docs/AOI-spec-1.0-draft.md`.
+pair. Do not resolve it. They are collected in
+`docs/AOI-spec-0.9-contradictions.md`, both statements quoted.
 
 ## Form
 
@@ -105,5 +119,5 @@ reports what was lost, changed, added or filed in the wrong place. Every finding
 is answered: the text is fixed, or the finding is logged with the reason it
 stands.
 
-`extract-review.mjs` cuts the reviewer's files, `relines.mjs` applies a patch by
+`land.mjs` puts a finished section into the three files. `extract-review.mjs` cuts the reviewer's files, `relines.mjs` applies a patch by
 the opening words of a line, `revert.mjs` puts 0.9's text back for a section.

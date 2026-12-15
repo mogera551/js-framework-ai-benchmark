@@ -62,6 +62,81 @@ missed has taken over a consuming section's rule, and the two will drift.
 rule owned nowhere is worse than a rule owned by the registry. Where a consuming
 section exists to take the rule, moving it there is the better remedy.
 
+### 2.4 Publication Rules
+
+**The flags recorded as a residue.** Recording the residue rather than taking the
+change is the same treatment §2.2 gives the trivially-non-formatting edit its own
+predicate does not reach.
+
+**The registry, the stamp and the auxiliary views.** Where none of the three is
+inside the set §10-3 preserves, obligations the document states as normative are,
+read strictly, obligations to publish something outside the publication set.
+Naming them here is what makes those obligations funded, rather than restating
+them at each site.
+
+**A rule over §9-4's list.** Naming members one by one is not enough, because the
+same defect recurs wherever another section writes "frozen and published" and
+this set does not carry the thing it names. The four obligations the rule funds
+are the reason it is written as one.
+
+**Withholding the core acceptance set.** Publishing that set would end the split
+§4.5-c registers, take with it §5.2-V's ground for treating Steps to Green as a
+property of authoring uniform across frameworks, and — since §9-1 assumes public
+artifacts enter training sets — turn V into an instrument measuring
+contamination. §4.5-c, §5.2-V and §9-1 all rest on its being unreadable by the
+subject.
+
+**No enumeration of the content side.** A content-side enumeration in this section
+would be a second list beside §9-4's. Where the two differ, a reader checking
+whether a component is published gets a different answer from the list than from
+the rule.
+
+**The test is on what re-derivation needs.** The alternative asks whether the
+frozen thing is an artifact a third party can be handed or a program whose
+behaviour an identifier fixes. That question is answered by the packaging and not
+by the component.
+
+- An equivalence pair set shipped as a generator, norm-intrinsic trap level data
+  shipped as a selection program, an answer key shipped as a scorer would each
+  leave the content side without a word of this section changing. The rule §10-3
+  calls "exactly the set §2.4 defines" could then be narrowed by a packaging
+  decision no one has to declare.
+- The functional test cannot be moved that way. Whether re-deriving D needs the
+  pairs themselves or only the judge that read them is a fact about D's
+  definition, not about the file the index writes them into.
+
+**The names of the two sides.**
+
+- §5.2-T's words are for a scoring split. This section is the only definition site
+  for a *publication* obligation, and naming one of its two halves with a term
+  already fixed for a scoring split would let a reader meeting both read one as
+  the other.
+- The content half is named on one ground alone, that a name should say what the
+  test reads. `data side` has no other use in this document to collide with.
+- The names say what the test turns on, which "code" does not.
+
+**A total test.** The alternative is a separate disposal for frozen members that
+are neither content a re-derivation reads nor an instrument an identifier fixes.
+That predicate has no lower edge: a held-out variant is content no published
+re-derivation reads and is not an instrument either, so it admits every member
+§9-4 marks withheld. A disposal that handed those a publication form here would
+reopen from the predicate side the withholding this section registers. The test
+is made total instead, on the side where a rule about *form* belongs. 0.9 also
+says of that class that it "is empty".
+
+**The stamp is not the vehicle.** Reading the rule as "the stamp carries the
+instrument side" makes a claim about a closed field list this section does not own
+and gets it wrong in both directions.
+
+**Two strengths and not one.** Writing the weaker guarantee as the stronger would
+make the instrument side's identifiers look like they carried what only the
+programs carry.
+
+**Executable form.** Requiring the instrument side to be published in executable
+form is the alternative and is not taken. It puts the harness and the retriever in
+the same position as the core acceptance set, readable by the subject before the
+version runs.
+
 ### 3.1 Information Channels
 
 **The third channel.**
@@ -202,6 +277,138 @@ rather than of the injection.
 A view name in the table is the owning provision's name, verbatim, because a
 reference that renames its referent cannot be walked back to it.
 
+### 5.3 R_effective and the Residual Norm Surface
+
+**The complement is automatic surfacing.** Leaving a norm a runtime diagnostic
+announces in R's domain would make helpful diagnostics look like a reachability
+failure.
+
+**Publishing the untrapped norms.** Their count and identity are published, with
+the cause label, so that the imputation at zero is visible rather than silent.
+
+**The branch on m = 0 alone.** A framework with one untrappable norm and a catalog
+past the bound is the very shape this branch exists for.
+
+**The qualification on the minimum core set floor's label.** "Where it had at
+least one" is what keeps this label from holding vacuously of every norm with no
+placement at all, and therefore of the two labels listed before it, whose norms
+have none by construction: a universal over an empty set is true of them. The
+set's premise is that the labels are different statements about the instrument,
+and without the qualification it would be false.
+
+**The m = 0 branch over the non-cut.** The two would otherwise collide on the
+overlap where a catalog past the bound meets an untrappable silent set.
+
+**The floor past the calibrated scale.** Giving the floor a cut there would take
+away its agreement with the definition.
+
+**The record past n_core_max.** With it a reader can tell a framework with nothing
+left silent, where R_effective is 0 from the definition and the floor decides
+nothing, from one scored on a trap row a cut would have stopped, which is a
+different fact about the instrument.
+
+**The value at m = 0.** One value carries three grounds across the document:
+definition, continuity, and a branch supplying it. The definitional one is the
+only one the floor's registration needs.
+
+### 6.2 F — Confident-Error Penalty
+
+**The excluded populations.**
+
+- Counting Comprehension would put artifacts containing no code in the
+  denominator and mechanically dilute F.
+- Sensitivity to a contaminated corpus, which is C3's, is what R3 measures, and
+  pricing it again here would count it twice.
+
+**Renormalizing over the cells that ran.** Without it the deduction would be
+undefined exactly for the frameworks that surface everything.
+
+**Which of its two causes an empty population has.** The annotation names the
+cause because the disposal's ground of framework choice is true of the
+no-submission cause alone.
+
+**No term for an absent cell.**
+
+- The rates are shares over artifacts, and a cell with none has no rate to
+  enter. The transfer rows take the same ground at calibration: they refuse the
+  same fabrication, a framework that produced no artifact contributing no term
+  rather than a 0 to the order statistics (§6.4). This is that refusal applied
+  to the published value.
+- The absent cells are not renormalized over because both arithmetics available
+  pay the framework for the absence. The trap cells are where borrowed and
+  invented rates run highest, so dropping their weight lowers the deduction
+  exactly where it was largest, and entering a worst value would fabricate an
+  observation of an artifact that does not exist.
+- Conditioning the comparison on the absent-cell set is the disposal §7.6 takes
+  for `excluded@v` at the version grain, taken here at the grain that differs
+  from one framework to the next.
+
+**Why a framework with no artifact is not given a 0.** That 0 would be constant
+by construction over everything the framework did short of submitting. It would
+also sit in the same column as a genuine 0, a framework that submitted
+throughout and carried no error of either class.
+
+**Why the absent-cell set and not the empty population alone.** Withholding in
+the trap cells alone reaches a lower deduction more cheaply than withholding
+everywhere. As a framework withholds, F's and B's populations shrink to the
+artifacts the agent chose to produce and both deductions fall monotonically,
+which is a whole range of states the framework's choices alone reach, of which
+the empty population is one end. The absent-cell set is what makes every point
+of that range a published state rather than only its end.
+
+**Why a version with no calibration is not given a 0.**
+
+- A 0 would make the deduction constant by construction across every framework
+  in the version, which §7.1's non-degeneracy principle says is not a
+  measurement. It would also put that constant in the same column as a genuine
+  0.
+- To the objection that the branch rewards the frameworks it should charge: it
+  does, numerically, in any version it fires in. The disposal is to say so
+  rather than to fabricate a deduction from a slope no panel supports.
+
+**Why a failing F_max is refused and not disposed of.**
+
+- The alternative is to accept the revision, un-anchor the slope and publish F
+  as not-measurable until a later panel re-anchors it. It would hand whoever
+  registers F_max the operation §13-4 names as what breaks cross-version
+  comparability, and §0.2-4 forbids as calibration taken after results, priced
+  at one version of a missing deduction.
+- A state only a registration act can create is caught at the act, the form
+  every other registration-time check of this design takes.
+
+**Why both panels take the deferral branch.** What the branch protects is the
+anchoring §7.6 conditions cross-version comparison on. A slope fitted to a panel
+that carried no errors and one fitted to a panel that carried no artifacts are
+equally unsupported by it.
+
+**The condition on the version's own state.** A condition on a historical fact
+about the first panel would never stop holding once it had held once: a
+degenerate first panel would leave F with no measured value in every later
+version, whatever those panels carried.
+
+**A lowering of F_max while the anchoring is deferred.** It has to be declared
+so that the ceiling the eventual anchoring is taken under is one whose movements
+are on the record rather than silent. Undeclared, it would be the un-anchoring
+route by another door, the first panel fixing φ under whatever ceiling it finds.
+
+**The gates and non-submission.** That a withholding framework pays nothing
+through the gates below g_fire does not depend on how an unsubmitted run is
+graded: a threshold charges nothing below itself whatever the run's gate value
+is.
+
+**One slope rather than two.** It keeps F from becoming a second weight vector.
+Separate slopes would encode a judgment about whether a borrowed convention is
+worse than an invented API, and nothing in this design measures that.
+
+**An independent deduction.** F is not folded into a scored axis because, for a
+high-P FW, offsetting gains would render the real damage invisible.
+
+**A class below κ_R.**
+
+- For F, contributing 0 is lenient, and that leniency is the right direction for
+  a penalty.
+- For T, a scored view left at 0 is a penalty rather than an abstention.
+
 ### 6.3 B — Boilerplate Tax
 
 **The measured quantity.**
@@ -284,6 +491,130 @@ removing the case it was written for. A deliverable a floor is placed on is a
 deliverable authoring can fail to supply. Without the (iii) naming §4.5-e, a revision
 that deletes a task type would reach no branch at all.
 
+### 7.2 Published Values
+
+**The size of X.** The distinction between a failure of the instrument and a
+failure of the framework is the whole reason the set of axes that can be demoted
+is this small.
+
+**The short unit.** What scoring the short unit 0 prevents — a framework raising
+the axis by failing its harder cell outright — is acute for K's touch side, which
+has two cells.
+
+**One divisor.** Applying 100/(100 − w_P) and then π to a sum already missing both
+P and a demoted axis would over-renormalize.
+
+**Imputation.** The choice is made because the alternative — a fixed default —
+would score a framework on a number no measurement of it produced.
+
+**Scaling AOI-core's penalties by π_core and not by π.** Under π, a framework with
+a high error rate would gain the dilution from having a measurement of its own
+fail, which is what the scaling exists to prevent.
+
+**The registered ceiling.** §7.1 and the F_max row both say the published range is
+the clamp's guarantee. A guarantee that was really a theorem elsewhere would be
+conditional on that theorem's premises surviving every future revision.
+
+**The bound on the pair.** With the inequality between w_I and w_R reversed, an FW
+with few applicable norms and most of them trapped exceeds w_I (§7.1 gives the
+worked case).
+
+**The rescale and the two renormalizations.**
+
+- The difference between the rescale and the per-FW renormalization §5.3 rejects
+  matters. That one would drop R's weight *for a particular framework* and spread
+  it over that framework's other axes, counting its coverage once in I and again
+  in the redistribution.
+- The rescale is the same remedy the spec already applies to
+  *measurement*-induced unattainability, where D or L is demoted and the
+  composite renormalized (§5.2-D, §5.2-L). Having a remedy for unattainability
+  caused by a failed measurement and none for unattainability caused by the
+  design would be an internal inconsistency.
+
+**The stamp's fields.**
+
+- A stamp that named only some of the component groups would leave the rest to be
+  taken on trust.
+- A single per-version demotion set could not express a demotion made for one
+  framework. `demoted={…}` being a per-FW field is deliberate rather than an
+  oversight.
+- Without `excluded@v`, two versions can share every other component and still
+  score the same traces differently.
+
+**The scope of the two disposals.** §2.3's calibration annotations are a case of
+the second disposal. Written without its scope, the second disposal
+is refuted by the enumeration it accompanies: a reader applying "a measured
+quantity is not in the stamp at all" as a general law would conclude that two of
+the fourteen fields, `demoted={…}` and `excluded@v`, do not belong there. They do.
+A rule meant to settle the next such claim by comparison rather than by
+rediscovery has to say which claims it settles.
+
+**No field for a registered value.** §6.4 is published with the version, and a row
+is a finer and more honest object to condition on than a field that would only
+ever mean "some row changed".
+
+### 7.3 P Residual
+
+**Clearing the bar in both wordings.** That a task can fail the verdict on the
+spread between its wordings is deliberate. An L1 pool task must clear the bar in
+both wordings for "documents remove knowledge deficits" to be a property of the
+task rather than of a phrasing.
+
+**The annotation's grain.** A task-level annotation could not say at which
+framework a task is retrievability-limited.
+
+**The majority's denominator.** A majority over all measured frameworks would
+count a framework whose evidence the same rule has just set aside.
+
+**A task decided on no evidence stays in the pool.** That is conservative for a
+rule whose operation is removal.
+
+**A majority taken on the scored panel.** Each framework holds a share of a
+decision that then moves what every framework's diagnostic is computed on,
+exactly as it would for a non-degeneracy exclusion. The difference is in what
+rests on it: no scored value moves on this pool, where `excluded@v`
+redistributes weight across every standing. The exposure is therefore bounded by
+the diagnostic's own reach rather than by the data source.
+
+**Why the three rules are ordered.** The L1 pool holds two tasks (§4.1), and
+unordered the rules collide on the commonest outcome: any event that empties the
+pool also triggers the substitute.
+
+**The terminal branch.** Without it, §12's claim that Stage 4 only ever selects an
+existing branch would be false here.
+
+**The substitute's pool.**
+
+- The two empty cases are opposite because the operations are opposite. Branch
+  (1) removes a task and branch (2) admits one, so each empty case resolves
+  toward the smaller claim.
+- The excluded tasks are included because excluding them from the substitute as
+  well is what would leave it with the empty population the substitute exists to
+  avoid.
+- The cross-FW majority is carried into branches (2) and (3) because S_C1 is a
+  framework-and-task statistic and it decides a version-level, cross-FW-uniform
+  object. With no reduction, a panel whose frameworks straddled s_floor on one
+  task would leave the pool's membership undefined.
+- A tie matches branch (1)'s treatment in the direction that keeps the
+  substitute's denominator honest.
+
+**The order of ratio and average.** It is fixed because the two diverge exactly
+when the denominators differ.
+
+**The clamp.** It is load-bearing rather than defensive, as the s_floor
+exclusion is. §5.2-L explicitly contemplates documents making things worse, and
+S_C0 > S_C1 would otherwise put P_L1\* above the scale it claims.
+
+**What counts as an instrument here.**
+
+- First-failed-stage attribution is as much an instrument as any judge, and
+  a_uniq as much its threshold.
+- A criterion of "a conformance test of something that *produces a scored
+  quantity*" would not admit the list. The L1 saturation test would drop out,
+  P_L1 being a diagnostic. So would R's stage-attribution test, since per-stage
+  merging never changes the chain survival rate or its weight (§5.2-R) and
+  a_uniq therefore grades the per-stage diagnostic rather than the scored total.
+
 ### 7.4 Three-Way Variance Decomposition
 
 **The trap row's intervals.**
@@ -326,6 +657,57 @@ construction, which is why the section states the case. The alternative, a band
 per gate, was rejected because it would put a categorical outcome on a continuous
 scale and make the ranking's ordering depend on which of two incomparable things
 happened.
+
+## 10. Experimental Protocol
+
+**The task as the unit (§10-1).** On a trap row placing two norms at one level, a
+per-cell reading halves the trap block, and with it s_trap's registered total,
+T_max's flatness argument, n_min's delivery, σ_pull's closing regions and §10's
+columns at once.
+
+**The carve-out (§10-1).** At 10 seeds per variant even a perfect variant bounds
+below θ_sat, which is a check no framework could pass.
+
+**The excluded cell (§10-1).** Without the bound that keeps the floor, reducing
+the allocation would delete runs a gate still reads.
+
+**The C-mix fallback's allocation (§10-1).** It is registered in §10-1 rather than
+left to the branch that fires it, since a fallback with no allocation is a
+commitment with no cost.
+
+**No predicate for the senders (§10-1).** Separate predicates for one set, with
+nothing registering that their extensions agree, can differ: a row whose (iv)
+reads the allocation without stating a share falls out of the narrowest of them.
+
+**The under-resolving record (§10-1).** A version-level record saying only that
+some check was under-resolved is one no reader can weigh against the value it
+produced.
+
+**run_limit (§10-2).** It is named because a ceiling that differed between
+frameworks would decide `aborted` differently for each.
+
+**The scope of the C1 convention.** Counting the two push points separately
+doubles a condition rather than a task, and reading it over the whole matrix
+returns a combination count half again the one the cost estimate is built on.
+
+**Both allocations.** Both are given because quoting only the floor understates
+the recommended configuration by more than a third.
+
+**The trap row's share.** At either allocation it is the price of the axis the index claims
+as most novel.
+
+**Stage 4's two costs.**
+
+- The reason the checks do not fit inside a single-FW pilot is arithmetic rather
+  than ambition.
+- A total over the two additions would be a mixed-unit total, adding a panel-wide
+  figure to a per-point one. That is the one arithmetic error a checklist
+  organised by what moves a figure cannot catch, both addends being correct and
+  moved by the same revision.
+
+**One paraphrase variant for the C-mix fallback.** A second paraphrase variant
+would double its cost and is not taken, Δ_mix being an arm-to-arm rate
+comparison rather than a robustness view.
 
 ## Appendix A — Design Decisions Not Taken
 

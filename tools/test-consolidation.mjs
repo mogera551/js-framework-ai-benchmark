@@ -151,6 +151,13 @@ const OLD = [
   ok(h.editing.some((e) => /not 0\.9's words/.test(e)), 'a rule filed under another section is caught', JSON.stringify(h.editing));
   const i = check(OLD, body, null, ed(RULE, '### 1.9 Nowhere'));
   ok(i.editing.some((e) => /outside 0\.9's order/.test(e)), 'a heading 0.9 does not have is caught', JSON.stringify(i.editing));
+  // a quotation left standing in the editing file alone, its target reworded
+  const Q = 'The term "a quoted rule of the second section" is used here.';
+  const gone = OLD.replace(` ${Q}`, '').replace('Here is a quoted rule of the second section,', "Here is the second section's rule, reworded,");
+  const k = check(OLD, gone, null, ed(Q));
+  ok(k.quotations.length + k.pending_quotations.length === 0 && k.editing_quotations.length === 1, "a quotation standing in the editing file alone is listed as 0.9's", JSON.stringify(k));
+  const l = check(OLD, gone, ['# Rationale', '', '### 1.1 One', '', Q, ''].join('\n'), ed(Q));
+  ok(l.quotations.length === 1 && l.editing_quotations.length === 0, 'the same quotation standing in the rationale file as well is still caught', JSON.stringify(l));
 }
 
 console.log(`${passed} passed, ${failed} failed`);

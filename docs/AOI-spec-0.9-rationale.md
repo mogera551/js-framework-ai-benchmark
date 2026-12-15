@@ -4,16 +4,15 @@ This file holds the reasons `docs/AOI-spec-0.9.md` gives for its rules. They wer
 moved out of the normative text, in 0.9's own words as far as a reason can stand
 apart from its rule, when `docs/AOI-spec-0.9-consolidated.md` was made (step 1 of
 `docs/AOI-spec-1.0-draft.md`, audit §276). Each reason sits under the heading of
-the section it belongs to. A section with no entry here either gives no reason
-beyond its rules or has not been consolidated yet, in which case its reasons are
-still in the consolidated text.
+the section it belongs to. A section with no entry here gives no reason beyond its
+rules, or its reasons stay in the consolidated text because they are rules or are
+cited by name.
 
 **Nothing in this file is normative.** A reason never adds to, narrows or
 overrides a rule. Where a sentence here seems to state one, the consolidated text
 decides, and behind it `docs/AOI-spec-0.9.md`. A reason that another section
-cites by name is not here; it stays in the consolidated text. This file carries
-no revision history. The consolidated text carries none in the sections already
-consolidated; the sections not yet consolidated are 0.9's verbatim.
+cites by name is not here; it stays in the consolidated text. Neither this file nor
+the consolidated text carries revision history.
 
 **The title block: one edition.** Two editions are two definition sites for every
 normative statement in it, and a revision that reaches one and not the other
@@ -1206,6 +1205,475 @@ free.
 A view name in the table is the owning provision's name, verbatim, because a
 reference that renames its referent cannot be walked back to it.
 
+### 5.2 Per-Axis Provisions
+
+**P: what it measures.** Because it measures pre-existing knowledge from the
+training corpus, it is in effect an instrument of popularity. For emerging FWs,
+what matters is L and τ₅₀.
+
+**The one-shot window: the emitter qualification.** An unqualified prohibition
+would forbid the harness its own verdict and would not be the class §3.5's
+disclosure is published against.
+
+**The one-shot window: why it is closed.** Without this window the boundary of
+§2.2 fixes *when* the artifact is taken but not *what has already been done to
+it*: the agent invokes `exec.test` itself, so it could iterate against the
+acceptance suite and submit only on success, and pass@1 would become
+eventual-green — the exact statistic §5.2-L rejects on the grounds that repair
+ability would fold V into L. Moving the boundary without closing the window would
+merely trade "test-invocation habits decide pass@1" for "submission habits decide
+pass@1", and submission policy is a property of the agent, which §0.3 defines as
+an instrument rather than a subject.
+
+**τ₅₀.**
+
+- Reporting τ₅₀ = ∞ for an FW that never reaches S₅₀ is the honest answer.
+- Measured against each FW's own attainable ceiling, a framework whose
+  documentation barely helps would reach half of a low ceiling quickly and score
+  spuriously well.
+- The grid cannot distinguish reaching S₅₀ only at the top of the measured push
+  band from never reaching it, and pretending otherwise would extrapolate beyond
+  the data.
+
+**The raw signed value of H.** It is published because documentation that
+actively misleads is a finding, not a rounding artifact.
+
+**The guard on Tτ.** Tτ = 100 would hand an FW that clears S₅₀ at τ=0 half of L
+on the strength of P alone — smuggling P into AOI-core, which exists to exclude
+it.
+
+**Demoting L.** Demotion rather than substitution is deliberate: replacing an
+unidentifiable component with a full score would make L jump by up to half its
+range at the guard boundary, rewarding the very condition that destroyed the
+measurement.
+
+**Controlling the budget.** It is causally stronger than observing consumption.
+
+**V.** An FW with low V does not converge no matter how many iterations it is
+given; a design whose failures surface only at runtime, and silently, cannot
+sustain agent operation, however high its P.
+
+**Steps to Green: the share of runs green at an intermediate index only.** That
+population is the only place the disagreement with §0.3's reading is measurable.
+
+**Steps to Green: counting submissions.**
+
+- `exec.test` is agent-invoked, so counting it would score test-invocation
+  habits, and a run that never invoked it would score 1 — the best possible
+  value — for having skipped verification. A submission is harness-adjudicated
+  and cannot be spent without an answer being graded.
+- Submission behaviour is not a constant, because the agent decides when to
+  submit from what the framework's toolchain tells it, and that is a framework
+  property.
+- §5.2-P's objection — that submission policy is a property of the agent — bites
+  on pass@1, where the artifact is taken *once* and the choice of when decides
+  the value; it does not bite here, where the count is the quantity.
+
+**Regression rate.**
+
+- It is read from `exec.accept` for the same reason Steps to Green is:
+  `exec.test` is agent-invoked, so a run that never invoked it would report no
+  regressions and score full marks for having declined to look.
+- It is read at the highest index also so that submitting often does not by
+  itself raise the chance of being flagged.
+- Without the floor this view would be the one population in the index a
+  framework's own failure can empty with nothing registered for it.
+
+**The level of Steps to Green.** Each framework's tasks are authored separately
+(§12), so without §4.5-c's condition the split would be a per-FW choice and the
+disclosure that the level is uniform across frameworks would be false. The per-run
+`exec.test` distribution is published so the mechanism is visible.
+
+**Regression rate and K.** They are the read/write duals of each other: K measures
+the touch required, regression rate the blast radius beyond the touch.
+
+**K: normalizing before combining.** Adding the two sides raw would erase the
+touch side entirely.
+
+**K: the touch side over the Modification cells alone.** Aggregating it over cells
+where it is structurally 0 would place a constant at the top of its scale into a
+fixed share of K — nominal weight that no framework can move, and therefore not a
+measurement (§7.2 makes the same argument about the norm-handling pair).
+
+**K: a side with too few greens everywhere.** K's rule and knots work perfectly
+well: what is missing is greens, and a framework with no greens in the cells K
+reads has not shown locality, it has shown it cannot finish those tasks.
+
+**K: the context side of the Comprehension cells.** A Comprehension task asks about
+the repository rather than the corpus, so runs that answer without opening a
+document sit at the floor and score 100 there regardless of anything the framework
+does. That is the argument for the empirical exclusion, and what `doc.open`
+records weakens it: it does not record sealed-corpus documents alone (§2.2), and a
+framework that ships documentation inside the scaffold can accumulate context
+tokens in a Comprehension run without touching the corpus.
+
+**I: automatic surfacing.**
+
+- Static enforcement is the strongest form of surfacing, not the whole of it. A
+  development-time runtime diagnostic that names the violation ("each list child
+  needs a stable key") also removes the burden of noticing from the agent, at the
+  cost of requiring the code path to run and one repair iteration.
+- The catalog is two-layered to prevent the circularity in which lint completeness
+  itself depends on the subject.
+
+**I: the published IDs.** §4.1's keys 4 and 5 decide the trap selection, and their
+totality argument is an argument about an order on the IDs. Layer (b)'s "every norm
+must ship with an ID" is a condition on the declared layer and reaches nothing the
+trap row is selected from, so leaving the assignment to it would leave the scored
+layer's IDs unregistered at the one site §4.1 names for them.
+
+**I: exactly N_ex examples, and which ones.**
+
+- The count is exact rather than a floor, as §4.5-d has it for M_eq, the other
+  authored sample. The all-flag rule certifies sensitivity through sens_min^N_ex,
+  so a norm shipping more examples than N_ex would face a stricter effective test
+  than one shipping the count, without anyone editing a threshold.
+- "Exactly N_ex" creates the selection. Left unstated, the all-flag verdict — and
+  through it the surfaced / silent classification, the trap row and R — would turn
+  on which of a norm's examples someone happened to put in the sample, which is
+  the authorial discretion §4.1's keys are registered to remove from the
+  selection.
+- Attaching the sample size to the declared layer while leaving the scored layer
+  without one would put the scored classification on an unstated sample.
+
+**I: structural exclusions.**
+
+- Structural exclusions count as covered, so they can carry I toward its ceiling
+  on an argument rather than on behaviour, and the norm-handling pair is the
+  largest single term in the composite (§7.2).
+- Two things bound that. The documented failed construction attempt, overturned by
+  a single counterexample, is the strongest challenge route the index has. And the
+  applicability profile is published, so a framework whose coverage rests mostly
+  on exclusions rather than on surfacing is visible as such.
+- An I_coverage of 1 that rests on an exclusion is stated as such because a reader
+  comparing it against one that surfaced every norm is otherwise comparing two
+  different claims.
+
+**I: the specificity sample of ten.**
+
+- The selected trap row carries T_max tasks for one framework and fewer for
+  another (§4.1).
+
+**I: the sensitivity-support check.**
+
+- N_ex is the side that moves because the check has a value to move to on that
+  side and a declaration to overturn on the other.
+- Read as one rule from its two ends, the two states would make a derivation out
+  of the very pair the check is defined on. The non-firing state would be N_ex at
+  exactly the value the criterion returns from sens_min, so N_ex would become a
+  value sens_min fixes. §0.4's boundary, that a one-directional derivation is not
+  a constraint and neither row of a derived pair owes a branch for it, would then
+  take away the branch this check is, from both rows at once.
+- Lowering N_ex to restore a claim about its own value would move the conformance
+  sample of every norm in the catalog to keep a sentence true.
+- The record names which state fired because a record asking only which value was
+  re-registered is empty in exactly the case a breach is, which is the case where
+  none was.
+
+**I: the runtime route's κ.**
+
+- κ is a statistic over a set of items and is not defined on one norm's messages
+  taken alone, which is the grain §4.5-d takes for the pair set.
+- It is measured across the panel for the reason §6.2 gives for its own
+  classifiers: measured per framework it becomes a quantity the framework moves,
+  and a framework whose diagnostics are worded so that two judges cannot agree
+  would drop the route it was about to be scored on.
+- Falling to the static route is the conservative direction and gives no framework
+  anything for a judgment that could not be settled. A route that falls for want of
+  a sample takes the same direction.
+- Because the loss is not evenly borne, degrading one's own diagnostic wording is
+  close to free for a framework resting on static enforcement and costly to one
+  that surfaces norms mainly at runtime. That is an incentive running the wrong
+  way, and per-framework measurement would make it worse rather than better. It is
+  left uncorrected on the ground the pooling was chosen for.
+- The shares of the pooled message set are published so that a route that fell on
+  one framework's wording is readable as that rather than as a panel-wide result.
+
+**I: the tie-break between the routes.** Static enforcement is the stronger
+property, so attributing a norm that passes both routes to it is the honest
+reading.
+
+**I: why coverage is binary.**
+
+- Any credit ratio below w_R/w_I makes converting a silent norm into a
+  runtime-diagnosed one *lose* points for a framework with high R: the index would
+  pay a framework to delete a working diagnostic.
+- A ratio at or above that bound is not a measurement of anything. It is the
+  solution of an inequality imposed by the weights, and a later reweighting would
+  silently move it.
+
+**I: the bound on a conversion's loss.**
+
+- With only the first half of §4.1's constraint, a retained norm anchoring more
+  levels changes its own xⱼ, which is a mean over the levels it anchors (§5.2-R),
+  and the loss reaches 4/3 rather than 1, which w_R·(4/3) > w_I turns from a bound
+  into a counterexample.
+- Losing the trap cells tends to raise A and shrink F, so a state §5.3 reaches by
+  floor is also a state worth reaching. That is why the movement is published
+  rather than assumed to wash out.
+- Multiplying a four-norm mean by the full silent share would break the bound by a
+  factor of |silent| / m and restore, at an order of magnitude larger, precisely
+  the incentive inversion binary coverage exists to remove.
+
+**I: not scored below n_app.** I is not demoted into X because a composite
+renormalized without the axis that anchors the norm-handling pair would not be the
+same index.
+
+**I: the calibrated-interval check's defaults.**
+
+- The endpoint is refused because of what the interval is for. Catalog acceptance
+  holds norms out of a version and moves |applicable| between versions, so a range
+  of one point is one no framework need land in. "The largest admissible value at
+  or below the reciprocal of n_app" would be a search whose answer is that
+  reciprocal whatever the registered values are — a constant wearing the shape of a
+  search.
+- Raising n_app would repair a calibration defect through the weight vector.
+- A reweighting is named as an occasion because the act that moves n_app's floor
+  need edit no row of §6.4 and would otherwise reach no check at all.
+- A catalog past n_core_max is not carried by this check's record because that
+  would put one state behind two records and make "not a state a catalog can
+  reach" false of a check that is otherwise exactly that.
+
+**I: one denominator.** Giving coverage and silence different denominators would
+let their sum exceed 1 and drive the composite past 100.
+
+**I: why layer (b) is diagnostic, not scored.**
+
+- A framework would declare the norms its lint catches and stay quiet about those
+  it leaves silent, raising measured coverage without changing anything a user
+  would feel.
+- No choice of denominator repairs this. Putting layer (b) into I_coverage's
+  denominator opens the over-statement route just described, and putting it into
+  silent_share's opens the mirror route of padding the silent set to inflate
+  R_effective.
+
+**I: example validity and its repairs.**
+
+- Promoting from the surplus is what the surplus is for, and is what makes this
+  branch symmetric with §4.5-d's replenishment of the pair set.
+- The surplus is frozen and published because promoting into a sample from outside
+  the published set would make the offline route §2.4 guarantees unrunnable on
+  exactly the versions the repair fires on.
+- Uniform removal is what keeps a bad example from being worth anything to anyone.
+- Reference implementations are authored per framework (§12), so a per-framework
+  hold-out would give each framework a different task set, a different specificity
+  sample for this section's route table, and a different denominator for §4.5-d's
+  pool, all of them quantities this document registers as framework-independent.
+- Without the trap-task branch, the uniformity clause would either delete a
+  framework-specific task from every framework or leave a task with a known-bad
+  reference implementation in the version.
+- The dropped placement leaves the candidate set because the bare predicate "not
+  already in the selection" would allow the re-run to select it again, the norm
+  having left the selection at the moment its only placement did.
+
+**I: classification validity.**
+
+- A version in which many entries fail to reproduce is one whose R rests on a
+  measurement domain fixed later than it should have been.
+- On a surfaced → silent reclassification, the compensating term the pair's
+  monotonicity argument relies on is exactly the one the branch withholds.
+- Pre-authoring for every violable norm instead was considered and rejected: it
+  doubles Stage 2's task set to cover a reclassification that the conformance tests
+  are designed to make rare.
+- Confirming each classification by repeated trials instead was rejected with the
+  pre-authoring: it triples the acceptance cost to smooth a boundary the published
+  count already exposes.
+
+**I: trap tasks for every core silent norm.** The surplus is the price of keeping
+Stage 4 free of authoring, and it is what makes "no new design decisions" (§12)
+true rather than aspirational.
+
+**D: attraction and not dispersion.** Measuring raw dispersion (entropy) cannot
+distinguish "gathering in the right place" from "unable to scatter because the
+framework is cramped," so what is scored is attraction toward the canonical
+solution.
+
+**The judge's error rates at the lower limit.**
+
+- The estimator is named because a limit with no estimator is a figure two
+  conforming checkers compute differently from one count.
+- The interval side is stated because the branch is a version-wide demotion. Read
+  raw, a rate sitting at a threshold is past it about half the time before the
+  discreteness of the count is taken in, and a demotion of D for every framework
+  of the version would turn on which side of a coin the sample landed.
+- The upper limit is not a sample size away from working. It clears a threshold
+  wherever the sample has not established that the rate is *under* it, which a
+  judge sitting exactly at a threshold cannot establish at any pool size, so that
+  reading fails a conforming judge at the complement of this level and approaches
+  the complement from over it as the pool grows rather than falling away with it.
+  No allocation of §10 reaches that.
+
+**D: Generation L1 as a suspected pair.** §7.3 declares L1 design difficulty to
+sit below the noise floor, and a collapsed solution space means the reference
+equivalence class absorbs every green artifact and D_conv is 1 for every
+framework.
+
+**D: a condition short of n_D.** A low-P FW may produce few or no C0 greens, and an
+estimate from a handful of artifacts would be noise wearing D's weight (§7.1).
+
+**D: no condition reaching n_D.** Demotion imputes the axis at the weighted mean of
+the framework's own scored axes (§7.2), so a framework that converged too rarely
+to be estimated would be paid for it, and converging badly would score worse than
+not converging at all. The green counts and the rates are published so a reader
+can see that the 0 rests on an empty population rather than on measured
+dispersion.
+
+**T: the shipped test files.** The exclusion matters most here: a Migration task's
+shipped tests naturally keep calling the old API until the agent updates them, so
+reading them would classify a correctly migrated implementation as version-mixing
+and would pay an agent for deleting the tests instead.
+
+**T: an unsettled classifier.** A version-mixing rate of zero is what a reader would
+otherwise assume, and it would award full marks on the view for an unusable
+instrument.
+
+**T: the floor counts runs.** n_sub caps a run's submissions above one (§6.4), so a
+unit whose runs each submit more than once would clear a submission floor with
+fewer artifacts than the floor names — five runs submitting twice clear a floor of
+ten while holding five.
+
+**A: the denominator.** Excluding the runs that received a ladder injection would
+compute the rate over exactly the runs that never needed help, which is close to
+one by construction and measures nothing.
+
+**A: the population.**
+
+- Averaging in runs where no intervention was possible would let P's success rate
+  enter A directly.
+- The empirical test of §7.1 could not remove the Comprehension cells, since a
+  plain green rate varies across frameworks and would pass d_min comfortably.
+
+**Why R is an axis.**
+
+- No human injects documents for an agent in real operation, so R is the closer of
+  L and R to production.
+- Among the nine axes, R alone can be improved without changing a single line of
+  code, which makes it actionable.
+- Now that AI is the primary reader, documentation structure is a design decision
+  on the same tier as API design.
+
+**Scoring the stages separately.** Without per-stage scores, the cause of a low
+score cannot be diagnosed.
+
+**The residue on the trap row.** The incentive inversion arrives there on the axis
+where it costs the most.
+
+**No reclassification of a run the residue reaches.** The alternative would cost
+more than the defect. Deciding whether a given build-consumed file states a given
+norm is a content judgment, so a rule that moved attributions on it would
+introduce a measurement instrument, which §0.2-3 then requires a conformance test
+for — a whole instrument bought to correct a residue whose size is unknown.
+
+**Off-corpus green trap runs: the share.**
+
+- The denominator is written as the expression because a phrase would admit three
+  readings — the registered total per scored condition, that total across both
+  conditions, or the block — and a share whose denominator can be read three ways
+  is three quantities.
+- The reason for the share is not that rows differ in width: s_trap's registered
+  total makes the block identical across every n_trap the row can take, so a count
+  and a share differ by a fixed constant among the frameworks that run a trap row.
+  The reason is the frameworks that do *not* run one — a count there is 0 for a
+  framework the quantity is undefined on rather than small, and a share is
+  undefined and says so — and that the comparison §7.6 conditions on it is a
+  comparison of rates.
+
+**Off-corpus green trap runs: the documents opened and not the queries fired.**
+
+- A count of trap runs reaching green *with no `retrieval.query`* could not bound
+  the residue, and two clauses of §5.2-R make it too narrow. R1's marker is
+  behavioral presence and not relevance, so a single query with no bearing on the
+  trapped norm would remove a run from the count while leaving it exactly as much
+  a case of the residue — and such a run fails the chain at R2 rather than at R1,
+  so the damage is the same and the count would return zero for it.
+- Reading the gold document set needs no judgment the version has not already
+  registered: the set is authored and published per task (§4.5-f) and R2's own
+  marker already reads it.
+- The count on the documents opened contains the one on queries wherever a gold
+  document cannot be opened without a query having been fired, which is the
+  harness's pull channel as §3.1 describes it and is not registered as a property
+  of it. The containment is a consequence of how the channel is implemented rather
+  than of the two predicates. It is stated conditionally rather than asserted,
+  because the count is offered as a bound on the residue, and a bound that leaks in
+  exactly the case the residue produces would be worth less than it appears.
+
+**R4 and R5 without the shipped test files.** Whether the norm was applied and
+whether it was over-applied are questions about the implementation, and an agent's
+edits to the tests it was handed are neither.
+
+**Every trap run in the chain survival denominator.** Restricting the denominator
+to runs that never stalled would delete precisely the R1 failures from it, because
+a trap run that never suspects the norm is the run most likely to stall; R would
+then be biased upward by an amount set by ladder dynamics rather than by
+reachability, and the s_trap sizing of §6.4, which assumes every allocated trap run
+is in R1's denominator, would no longer hold.
+
+**The chain survival rate's value is not stated with its denominator.** Stating a
+pooled fraction there as well would give R two definition sites that disagree
+whenever s_trap differs by condition or one norm anchors more than one level, both
+of which §4.1 and §6.4 produce as a matter of course.
+
+**The ceiling of s_R.** It is published per FW so that a reader does not read s_R
+against a 100 no framework could reach.
+
+**The trapped share as multiplier.** Multiplying a subset mean by the full silent
+count would extrapolate m measurements onto |silent| norms and put w_R of weight on
+norms the index never trapped — the failure §5.3 warns about, in its sampling form.
+
+**The attribution criterion's reading.** A reading that counted only the traces
+placed at their planted stage would be capped by the floors before any interval is
+taken: with one trace in ten planted ambiguous by registration, no attributor
+obeying §5.2-R's rule could return a rate above nine in ten, so a_uniq would stand
+unreachable by construction and the criterion would measure the sample rather than
+the attributor.
+
+**The observation-count criterion's unit.** The model factor is written into the
+unit because every quantity sized against this criterion is computed at that grain:
+the s_trap row's expected observations are per framework × model, the n_min row's
+trap block is the s_trap row's registered trap seed total taken over the scored
+conditions and the paraphrase variants, per framework × model, and §11-8 correlates
+at framework × model points. A criterion stated
+per framework alone would double the sample its own consumers size for at the
+registered n_model and put the registered shortfall rates a factor of two out.
+
+**The observation-count criterion's floor on the total.** A floor applied to the
+unaided part alone would put both R4 and R5 below it at the registered allocation,
+and the sizing argument in the s_trap row would not hold.
+
+**The enlarged trap allocation.** Serial attrition makes the observation-count
+criterion demanding exactly when R1 is doing its job: under a uniform 5-seed
+allocation, a framework whose R1 pass rate matches the registered planning
+assumption would leave the late stages under-observed by construction.
+
+**Construct coverage.** Two target norms that both happened to be unusually salient
+(or unusually obscure) would bias R systematically no matter how many seeds were
+run.
+
+**A merged stage's population.** The ladder unlock table is stated over the stages it
+names, and a merged stage is not one of them; rows for merged stages would make it
+hold two kinds of entry. The union reading is the one the rule leaves out,
+and it is the reading the ladder unlock table's own ground forbids: step 1 is
+excluded from R2 because it supplies the query-formulation half, so admitting a
+step-1 run to R23 measures the merged rate on the mixture the exclusion exists to
+prevent.
+
+**A merge only where it raises the count.** Walked to unconditionally, the floor
+would spend the R4 / R5 distinction for no gain where the shortfall arises at R2,
+and the s_trap row's arithmetic makes a shortfall arising at R2 the commoner of the
+two.
+
+**The merge order.**
+
+- The walking reading is registered because the ground for the order is a walking
+  one, while wording that selects the failing stages admits a reading on which no
+  order operates at all.
+- Read as a proposition about share width the comparison inverts, v exceeding u,
+  and the order it returns is the reverse of the one the arithmetic returns.
+- Merging the deep pair first would spend the R4 / R5 distinction without touching
+  the stages the observation-count criterion actually fails on, and a rule applied
+  in order until no stage it reads falls under n_min would reach the failing pair
+  only after paying for the other one.
+
 ### 5.3 R_effective and the Residual Norm Surface
 
 **The complement is automatic surfacing.** Leaving a norm a runtime diagnostic
@@ -1545,6 +2013,444 @@ for.
 
 ### 6.4 Calibration Registry
 
+**Figures the weights force.**
+
+- The harm the prohibition names is a silent staling and not a figure going false. A reweighter is sent by the
+  reweighting list to a row whose value cell holds the expression and finds the
+  arithmetic rather than a number.
+- Treating e_cap like n_app would replace a design choice with an expression that
+  has no inequality behind it.
+- The alternative is to remove the forcing rather than to register it, and it is
+  the better one where the rule that produced it admits it. §5.2-I records one
+  such case, where binary scoring took a parameter out of the arithmetic
+  entirely. It is not available to a floor whose whole content is how much of the
+  composite one norm may move.
+
+**Source 4.** It exists because d_min is a cross-FW standard deviation and the
+exclusion set it decides has to be settled before the panel is collected (§7.1).
+
+**The source and the stage of a check are told apart** because the heading
+"Calibrated from" does not distinguish them, and a reader sweeping the column for
+sources would read two answers from one cell.
+
+**The second part names a statistic, in one phrase.**
+
+- Every registered threshold is compared against something at some stage. A part
+  that admitted a stage which merely *consumes* the value would discriminate
+  nothing, which is the objection §6.4 makes to a (iv) true of every value in a
+  range. Stage 5 applying §7.3's cross-FW majority rule, for one, is the consuming
+  rule reading θ_sat's value rather than a check against it.
+- The one phrase gives the form a marker a reader can sweep for.
+
+**The subject-to-re-registration form.** A row that writes the plain form when a
+stage can return its value has said the stage checks what it in fact decides.
+
+**The (ii) is owed per registered value.** A row whose derived values crowd out
+its chosen one would otherwise satisfy the property while leaving the choice
+unwritten.
+
+**Which figures count as registered.** Without the exclusion the rule would return
+the whole table: the s_trap row's seed figures and the n_app row's v0.6 digit are
+figures standing in cells. Read as the value cell alone it would return too
+little, the F transfer row's target fraction and the view-weights row's vector
+being values with no digit there.
+
+**Rows exempt from (iv).** A row with no (iv) is the case in which nothing in this
+table derives the value at all, which is where the item saying what decides it is
+needed most.
+
+**"No statistic decides this" is not enough.** The sentence is true of every
+design choice in this table, so a (ii) consisting of it alone is a constant across
+the rows it adjudicates. For a row unbounded on both sides the two-sided form
+returns nothing, and the (ii) would collapse back into that constant. The
+objection is about what the item states and not about the words that classify it.
+
+**Instrument rows.** A completeness test written over magnitudes alone would
+adjudicate them by terms that do not apply to them, and they would pass or fail on
+the reader's judgment.
+
+**A rule that resolves on a grid.** A limb of the test that cannot be satisfied by
+construction would fail the item for the shape of the rule rather than for
+anything the item left out.
+
+**cap_boot / cap_core.** Naming the pilot as the source would be the
+unsupplying-source delegation §6.4's preamble forbids: naming a source that cannot
+supply the statistic. A Stage 5 order check would be the same, no distribution being
+able to find a pair fixed now out of order.
+
+**Rank band boundaries.** Nothing can fall short of a structural constant, but a
+constraint a revision can break is something that can fall short, which is why the
+row owes a (iii).
+
+**F transfer function.** Registering the lowered-ceiling check in §6.2 is what keeps
+the anchoring §7.6 protects a statement about a panel that could support one.
+
+**B transfer function.**
+
+- *The multiplier's own ground.* Naming the multiplier without naming its own ground
+  would let this row's multiplier and the `doc.open` token knots row's read as one
+  derivation.
+- *The median's population.* If the F transfer row's (ii) were borrowed for it, then on
+  a panel where some frameworks submitted nothing the published knots would depend on
+  which reading a maintainer took.
+
+**F_max.** *Why the bound is not stated under demotion.* Stating the bound under
+demotion instead is the alternative, and is refused on the limit of a design choice
+rather than on this table's opening rule, which admits the form. The scaling factor is
+a function of w₁…w₉, so a pair bounded by the scaled sum would be the solution of an
+inequality the weights impose — registrable as an expression in the value cell on the
+preamble's own terms, the way n_app registers one. It is refused because taking it
+replaces a design choice with an inequality, and not because the opening bans it and a
+later reweighting would move this value with no one editing it.
+
+**B_max.** Were the digit written here as a second registration, a revision to one of
+the two ceilings could leave the other standing, and the pair would owe a branch for it.
+
+**n_FW / n_model and slice_model.**
+
+- *slice_model stays in this row rather than taking one of its own.* The test the
+  interruption share's promotion records is whether a value the decision rules of more
+  than one row read is used by no row's own derivation. This value is a selection out
+  of the very set the panel count beside it registers, so a row of its own would
+  separate it from the count it is drawn from.
+- *Why no derivation rule.*
+  - "The panel model at the median capability level" fails on both halves. At the
+    registered n_model = 2 a two-element set has no median element, so the rule returns
+    nothing for the panel this version actually runs; and "capability" appears nowhere
+    else in the document, so neither an ordering over models nor a procedure for
+    measuring one exists to evaluate it against.
+  - A derivation rule also defeats the comparability condition it would support. Two
+    versions whose registry text agrees word for word but whose model sets differ would
+    resolve the same rule to different models, so `registry@v` agreement would not
+    imply an agreeing slice_model and §7.6's condition on K would be unsound. Naming
+    the member closes both.
+- *Why no model is named.* A specification that named one would date at the next
+  release.
+
+**diff_id.**
+
+- *The quoted regions.* Deleting every whitespace character would make two
+  different programs compare equal in the constructs this index's own corpus is
+  written in. Without the hold-out on lines a quoted region reaches, adding a blank
+  line inside a template literal would change the string's value and still classify
+  formatting-only, the deletion having left nothing on the line for the per-line
+  protection to hold.
+- *The terminator side.* A terminator count would classify as formatting-only a
+  terminator moved inside one hunk, which joins one pair of lines and splits
+  another. It would read as semantic a blank line added, a blank line removed, and a
+  terminator added or removed at end of file. Each of those would then manufacture
+  an evidential checkpoint (§2.2) out of an edit the deletion erases whole, at the
+  price §2.2 computes for a checkpoint no submission buys: nothing.
+- *The file whose whole content is whitespace.* Putting it outside the property
+  altogether would leave the cheapest manufacture route open.
+- *The scanner.* "No instrument" and "no judgment" are not the same claim. Without the
+  scanner the deletion would be cheaper, and the framework would pay for that and not
+  the index.
+- *The three limits.* They are enumerated together because a residue list holding
+  two of them would read as the whole of what the property does not reach.
+- *The out-of-reach form.* That a version that runs produces hunks on both sides of
+  a boundary is an empirical claim about what a panel emits, which no allocation
+  establishes and which the form does not ask for.
+
+**N_stall.** The distribution is cut at the green because an untruncated one is
+made mostly of the stretch §2.3's domain removes, and the value would be sized
+against detections that section registers no trigger as reaching.
+
+**Interruption share.**
+
+- Carried in one of the consuming rows' value cells, the share would have no
+  calibration source, no decision rule, no (ii), no (iii) and no (iv): one
+  calibration column cannot name two sources.
+- Written as a digit in each of those rows, a recalibration of the share would stale
+  the others silently.
+- The share's independence of the *distribution* it is applied to is not
+  independence of the allocation that sizes the population.
+
+**N_idle.**
+
+- *The registered value.* 10 was chosen at the version boundary as the criterion's
+  value on the Stage 4 single-FW pilot that ran at 0.9's slice_model under the
+  request configuration §9-4 freezes, with N_stall, N_idle, n_sub and run_limit's
+  ceilings at the values 0.8 registers.
+- *The population.* Without the restriction to the runs the trigger is live in,
+  runs in which the ladder cannot fire at any value — every C0 and C1 run, every
+  C-mix run and every Comprehension run among them — would enter a criterion about
+  when it would have fired. C-mix is the class that matters, being the one such
+  class the pilot runs by construction (§3.5), the others reaching this criterion
+  only through the pilot's other arms.
+
+**g_fire.** The fallback names what stands and what governs because a prohibition
+alone, that the value is not tuned to the observed distribution, would say what
+the version may not do and return no value. That is not what §0.2-4 asks a
+fallback for.
+
+**T_max.** The budget is no side of a weighing only while the trap block is flat. A
+ceiling raised without the same-edit re-registration of the total would bring a
+trade-off between construct coverage and budget back.
+
+**n_core_max.**
+
+- *The bound.* Unregistered, it would leave §5.3's disposal and §13-5's disclosure
+  resting on an assumption about catalog size.
+- *No digit in the value cell.* A bare digit would be a second registration of a
+  value this row derives, and a re-registration of s_min would stale it silently.
+- *A signpost and not a marker.* A marker kept on the ground that a reviser arriving
+  at this bound needs sending to the branch would be the tie-breaker overruled by
+  judgment. What a reviser needs is the reference; the marker is what the
+  tie-breaker decides.
+- *The constraint is not registered here.* A (iv) registering it in this cell would
+  put a third party into a constraint that has two sides, and would hand this row a
+  (iii) §0.4's tie-breaker does not assign it.
+
+**e_cap.** The class is named by its property because a single enumeration of one
+case would leave a reader of the registry alone able to take a Generation-cell
+breach for a version-uniform weight-revision trigger. Naming the property leaves
+the enumeration where the branches live, and it cannot go stale as cases are added.
+
+**n_para.**
+
+- Each row states its arithmetic in terms of n_para so that the dependency is
+  visible rather than buried.
+- The row carries a (iii) although §4.5-a sets the floor and no measurement reads
+  this value as a bar. That negates the (a) generator of §0.4's property and leaves
+  its (c) generator standing.
+
+**s_floor.** The rule is written as a smallest-value rule because the inequality
+alone is satisfied by every floor above the least one. The row's (iv) could then
+derive neither the registered 20 nor the counterfactual it states for a larger
+carve-out.
+
+**pair_holdout.** The pool arithmetic is given at both scales. Reading the
+per-framework figures as the panel's would put a verdict demoting D for the whole
+version on one framework's sample.
+
+**θ_D / θ'_D.** *Why the lower limit.* An upper limit clears a threshold wherever
+the sample has not established that the rate is under it, which a judge sitting
+exactly at a threshold cannot establish at any pool size. Read at that limit the
+test would fail a conforming judge at the complement of the level however the pool
+is sized, a defect no allocation repairs.
+
+**ε_mix.**
+
+- *Who holds the interval's side.* A threshold's interval side is part of the
+  decision rule, and two rows describing one norm differently is how the norm stops
+  being checkable.
+- *Why not 5 points.* An interval fits inside 5 points only where the rate is below
+  about 0.013 or above 0.987, so at that value the closing branch would be empty for
+  every non-degenerate outcome and the fallback certain — a check that cannot fire
+  being not cheaper, only emptier. Resolving 5 points would take roughly 770 runs
+  per arm against the whole floor allocation §10 costs for one framework, a figure
+  that is §10-1's, which is why it is not bought.
+
+**σ_pull.**
+
+- *Why SE_rel moves with s.* Writing both terms of the standard error at p₁ and
+  freezing SE_rel at its s = 0 value would make the bound a linear function of s —
+  an expression in which the estimate moves and its precision does not, which no
+  estimator has. Closure under that model would be s ≤ (0.6 − k)/(1 − k) with
+  k = 1.645 · SE_rel(0), a region wider at every n_trap below T_max than the
+  registered one's, because it prices a large suppression with the precision of a
+  small one. An arithmetic that reproduces is evidence about the arithmetic and not
+  about the model it was taken from.
+- *Why a threshold is not written at a rounding.* A threshold set to the rounded
+  value of 1.645 × SE puts the boundary on the wrong side of an inequality the row's
+  own arithmetic decides, and the closing branch is then empty.
+- *Why not 20%.* Resolving 20% would take about 200 runs per arm against the arms a
+  full row gives — n_trap × s_base's recommendation under C-mix and the trap seed
+  total under C2.
+- *Both sensitivities.* Registering one of the two alone would leave an empty branch
+  on the other unseen.
+
+**θ_sat.**
+
+- *Why not 95 points.* That threshold would be unreachable outright: a one-sided 95%
+  bound of 95 needs n ≥ 59 even at a perfect pass rate.
+- *Why the count moved and not the threshold.* Where the per-variant seed count is
+  too small, even a perfect record's one-sided bound falls short of the threshold,
+  which is why §10-1's carve-out raises the per-variant count rather than the
+  threshold dropping.
+
+**S₅₀.**
+
+- *Why the qualifier on the (ii).* A value nothing can re-derive and a value whose
+  re-derivation is registered for the next version's registration are different
+  registrations, and reading the one onto the other is how a row acquires a source
+  it says it does not have.
+- *The upper segment.* Reading "before τ_max" as "inside the lower segment" would
+  collapse the upper segment into it, and the upper one is the commoner of the two
+  for a framework the documentation actually helps.
+
+**sens_min.** The (ii) writes both sides. With the upper bound named alone, the row
+would read as though the authoring cost derived the value, and the 0.7 the row
+works would read as a counterexample to it.
+
+**a_uniq / N_syn.** The reading of the rate counts a trace planted ambiguous that
+returns as ambiguous. Under a reading that did not, the floors registered here
+would cap the rate under this threshold by themselves.
+
+**s_trap.**
+
+- *The count is n_trap and not T.* T is the temporal-stability axis and Tτ is a view
+  of L.
+- *The binding stage's decay.* Sizing on the deepest stage's, p₁p₂p₃p₄, would size
+  the block so that R5's expectation equals n_min exactly, a requirement met at a
+  miss rate of one point in two. The margin would then come entirely from the
+  rounding up to the least common multiple and not from the requirement. The
+  registered total is the same on either decay, but the next revision to n_min or
+  to a planning assumption would be taken on the derivation.
+- *The model factor in the name.* §10 costs the panel per framework × model and
+  n_min's row states its own unit that way, and this row's own arithmetic computes
+  at that unit.
+- *The unit of the total.* "Per scored condition" alone would leave a reader to
+  decide whether 60 or 60 × n_para is the per-condition total. A reader taking the
+  registered total as the per-condition total across both variants computes a trap
+  block short by the n_para factor.
+- *One rule for the whole column.* Every closing region σ_pull registers is a
+  function of this column, so a value whose derivation is unwritten would put that
+  row's figures on an operating step no reader could check.
+- *The conjunction's rate.* A marginal rate, the deepest stage's or the thinnest's,
+  does not answer a question about a conjunction.
+
+**s_min.**
+
+- *The inequality that is an identity.* A property whose admissible range is a
+  function of the value it is a property of establishes nothing about the value. It
+  is the same shape as a decision rule whose population its own value selects, one
+  level up.
+- *The second (iv).* §0.4 decides which row owns a constraint by what a (iv) states.
+  Were the constraint stated on the n_app row's side alone, the tie-breaker would
+  return one party where the constraint has two, and the row that moves on its own
+  would be the one it did not return.
+
+**ρ_red.** That neither limb is empty at the registered value is checked in the row
+because a delegation leaving both limbs under one bound would hand §11-8 a limb this
+value rules out.
+
+**Tτ knots.** That (iii) does not arise is stated rather than left silent because a
+silent row is indistinguishable from one that owes a (iii) and has not written it.
+
+**`doc.open` token knots.**
+
+- *Why the empty-supply branch is §12 Stage 4(b)'s.* The section whose rules produce the
+  population owns what happens when the population is empty.
+- *Why no threshold gates the post-exclusion record.*
+  - With no resolution for a knot defined or registered, a threshold of "more than the
+    knot's own resolution" would fire wherever the exclusion set removed anything under
+    a token-grain reading and almost nowhere under a view-point reading, and it would
+    leave unsaid whether the difference is taken in raw units or in view points.
+  - Registering one is not available to this row. The cell states that no threshold
+    rests on a knot, which is the ground it carries no (iv) and the ground §0.4 exempts
+    it from that item, and §0.2-4 admits no constant outside this table, so a resolution
+    would have to enter as a registered value of a row that declares it registers none.
+  - What its absence costs is nothing, because the record is carried in full without it:
+    §7.5's K knot inputs row publishes both medians, so a reader takes the difference
+    from the destination whether or not this row repeats it.
+
+**Touched-file knots.** A (ii) declaring the anchored value itself a design choice would
+leave the row asserting both that a statistic decides it and that none does.
+
+**n_app.**
+
+- *Why the composite is named.* An unnamed band would leave the expression without one
+  evaluation where the branch on which a version carries a boundary set per composite
+  has fired.
+- *Why the value cell carries the expression.* A reweighting moves the solution, so a
+  cell holding the number would go false with no edit to the row. With the expression in
+  the cell the reviser §0.4's reweighting list sends here finds the arithmetic.
+- *Why the bound is not stated under demotion.* Taking the factor into the expression is
+  the alternative and is refused because the factor is not a registered quantity: it is
+  a function of which axes a version demoted, and §7.2's set of them is not settled
+  until the version is scored, so a floor defined with it could not be pre-registered
+  and §0.2-4 would put the value outside this table altogether.
+
+**d_min / d_near.**
+
+- *Why the second statistic is named.* "The common value" is exact only at zero
+  dispersion, and the condition is applied precisely where dispersion is small but
+  non-zero. Left unnamed, the statistic would leave the second condition of the
+  exclusion test undefined on every case it decides.
+- *Why d_near is not one rank band.* The reading that
+  ten points is one rank band at §8.1's registered widths, so no framework can be
+  placed a band above another by that view, states the width in composite points,
+  which the row's own scale clause forbids. It is also false as arithmetic: a width
+  in view points reaches the composite multiplied by the view's own effective weight
+  (§7.5's effective-weight table), which stays under the heaviest axis weight even in
+  the limit where one cell carried a whole axis — so ten view points is a fraction of
+  a band and not one of them.
+- *Why not a point estimate.* The exclusion is frozen as `excluded@v` and
+  redistributes weight across every framework's standing (§7.1), so a coin-flip at
+  that grain would be the most consequential unresolved threshold in the table.
+- *Why the grid is not taken over the slice's conditions.* A grid at twice
+  Generation L1's run count would average C0 with C2 on behalf of a view that
+  averages neither, which is the (cell × condition) error one dimension further out.
+- *Why three classes.* A class holding whatever is not version-uniform would collect
+  members on two different grounds, and the arithmetic of one is not the arithmetic
+  of the other.
+- *Why the population comes before the class.* Naming the class without the
+  population would put a limb of the classification in front of the question of
+  whether the statistic exists.
+- *Why every tested pair is published and not only the excluded ones.* Only the wider
+  population lets a reader check a pair the test kept.
+- *K's touch side.* Placing it in the result-dependent class would remove a
+  coincidence reading that holds.
+
+**run_limit.**
+
+- *The registered token and call ceilings.* The token ceiling was chosen at the
+  version boundary as the registered call ceiling times the p90 of the newly
+  supplied-or-generated tokens per call over the converging runs of the pilot the
+  registered N_idle was chosen from. The call ceiling stands at 600, no converging
+  run of that pilot having reached it and the fixed wall-clock having bought more at
+  that pilot's latencies.
+- *The named statistic.* A source naming the distribution and not the point of it
+  read would leave p50, p90 and the maximum all conforming for either ceiling and
+  two versions free to derive different ceilings from one pilot, the token ceiling
+  inheriting whatever the call ceiling's reading was. A direction rule with no
+  statistic would move a ceiling to a figure two versions compute differently.
+- *The fixed wall-clock.* A wall-clock the pilot's results could move would be the
+  design decision after results §0.2-4 forbids, on the value the other two are
+  derived from.
+- *The upward occasion.* §6.1 names this row's re-derivation as what shrinks its
+  empty-disjunction residue, and a naming with no occasion on the named row would
+  land nowhere.
+- *The direction of the derivation.* Written the other way, it would make the
+  ceiling a function of N_idle and therefore no bound on it at all. Reading 600 as
+  "half again on top of the ladder-paced bound" sets the margin by construction at
+  every N_idle, so the ladder-paced constraint is satisfied automatically and N_idle
+  has no upper bound from this row. Deriving the wall-clock back from the calls it
+  buys would be a circle, and under it the antecedent §2.3 registers — the fixed
+  wall-clock buying less — would name a quantity with nothing fixed about it.
+- *The bound's second term.* The product of n_sub and N_idle alone counts the
+  injections as free. That is the arithmetic of the reading in which an injection
+  does not reset the interval, which §2.3 rejects, since on it the ladder's steps
+  all fire in immediate succession.
+- *The symbol.* The step count is written n_ladder and not L, which §1 registers as an
+  axis symbol. A count §2.3 registers as movable is written symbolically because a
+  digit would stale on a ladder revision no edit of this row accompanies.
+- *The harness's own evaluation time.* A ceiling that charged an agent for the
+  grader's work would let a framework whose build is slow be aborted for it, which is
+  a property this index measures in K and B and does not price twice.
+
+**n_sub.**
+
+- *The bound.* At n_sub = 1 Steps to Green is *defined* rather than undefined,
+  taking two values instead of ten. That C2's loop closes at the first submission is
+  a consequence of n_sub = 1 and not a definedness condition. A lower bound a reader
+  cannot compute is not a bound.
+- *The population.* Counting C1 at its two push points as one condition would put
+  the population three cells short of the allocation it is drawn from.
+- *The fallback.* Saying that "raise it" is not reachable from this pilot is what
+  keeps the branch honest rather than decorative.
+
+**Intra-axis view weights.**
+
+- Were the consuming sections to carry the fractions themselves, they would be left
+  holding stale numbers at the Stage 4 settlement this row schedules.
+- The exemption is stated as a property because a list is what goes stale when a
+  further case is found.
+- Were this stage open to a Stage 5 review, that would be a route by which a settled
+  exclusion set could reopen.
+
 **κ_R.**
 
 - *The pooled panel as the unit.* The pool is pooled across the panel precisely so
@@ -1813,6 +2719,387 @@ S_C0 > S_C1 would otherwise put P_L1\* above the scale it claims.
 **Where a floor imposed a 0.** Such a value is an outcome of a population size
 rather than an estimate from a sample. It is not given a zero-width interval,
 which a reader would otherwise read as a precise measurement.
+
+### 7.5 Auxiliary Views (Unscored Diagnostics)
+
+**The walk over the declaring sections.** The sweep §0.4 registers for bare
+destinations cannot reach the case where no sentence names the row at all. The
+sweep and the walk are different operations and neither substitutes for the other:
+the sweep finds a destination stated at this section instead of at one of its rows,
+and the walk finds a row nothing states a destination to.
+
+**Effective context consumption.** The grain is stated because two other rows carry
+adjacent quantities at other grains.
+
+**Trap-row effective weights.**
+
+- Publishing the pairs key 5 settled is what makes the disclosure checkable rather
+  than merely stated.
+- Publishing the shares lets a reader check how far R's weight has drifted toward
+  the levels a given FW's norms happen to admit.
+
+**L diagnostics: AOI(0) beside H.** The pairing lands in this row rather than in the
+effective context consumption row, whose quantities are `doc.open` token totals and
+which carries none of these. The segment slopes this row publishes are computed from
+the same grid values.
+
+**Judged-instrument agreement: the row's name.** The row is named for the judgment
+rather than for the classifiers because two of the five are not classifiers.
+
+**exec.test invocations.**
+
+- The row keeps its name because a reader looking for the self-testing figure looks
+  for this name, and renaming the row would move every reference that names it.
+- The two directions are stated because a row whose heading names one direction
+  reads as though the other were a defect. Both quantities are published so that a
+  reader comparing two frameworks can see which trade each made.
+- A binary `hint.given` share does not separate a panel pointed at entry points from
+  one handed corrected versions, hence the break-out by ladder step.
+- Publishing three exclusive shares instead of the two break-outs and their union
+  would lose the union a reader actually compares across frameworks.
+- Both channels are carried because the one-shot window forbids both. The `exec.*`
+  share alone would publish half of a prohibition as though it were the whole of it,
+  and `exec.test` alone inside that half would leave pre-submission builds, the
+  commoner form of verification, outside the figure §3.5 reads.
+
+**Agent steps and unhinted phase.**
+
+- The post-boundary agent steps are disclosed here because §2.3's green boundary
+  leaves that stretch uninterruptible and no ladder charge prices it.
+- The pilot framework's identifier and the tool-latency distribution are
+  published since one framework's tooling is what re-derives the call and token
+  ceilings the whole panel runs under and, through §2.3's pair constraint, the
+  pacing of every framework's ladder. That is a confound of the same kind this
+  row publishes the step distribution for, and one no other row carries the
+  identity behind.
+- The abort breakdown is published since the wall-clock ceiling is primary and
+  the other two are what it buys at a framework's own tool latencies. The same
+  registered ceiling ends a slow framework's runs earlier than a fast one's, and
+  §10-2's equality of the numbers is not an equality of what they buy (§6.4).
+- The step unit counts working-tree reads, so a framework whose scaffold spreads
+  code over more files consumes the interval faster and reaches the ladder
+  sooner, which costs it in R1 and A. Publishing the step distribution and the
+  achieved length of the unhinted phase makes the size of that dependence
+  visible.
+- The items' numbers are labels, and an insertion appends rather than renumbers,
+  because that is what keeps §2.3's and §6.4's references by item number from
+  staling.
+- Item (1): that no *detection* reaches both criteria is a fact about a point in
+  a trace and settles nothing about a run, so the two shares are still not
+  exclusive. Each share's denominator is published because the population moves
+  with the trap row's cell count and a share resting on a handful of runs is
+  otherwise invisible as one.
+- Item (2): without the liveness restriction "fired in every run" would be
+  unreachable by construction, the version's scored runs including the C0, C1
+  and Comprehension runs no value of either trigger fires in.
+- Item (4): k is published so that a value settled on a handful of runs is
+  visible as one.
+- Item (5): whether the value under the bound came from the criterion or from a
+  repair is named because the two are different findings about the version.
+- Item (6): without this record a version could take the success side of a
+  constraint with nothing published to distinguish the result from one the
+  criterion reached alone.
+- The censored mass is the submission and green rates row's because that row
+  holds the cell's other submission-side populations.
+
+**Micro API-error rates.**
+
+- Each version names its own anchoring event because that is what makes "held
+  fixed across versions" and §7.6's same-event condition checkable from any two
+  versions' own publications.
+- Whether each deduction was measured or published as not-measurable is what a
+  reader comparing two versions' composites has to see.
+- The state is carried and not the label alone, since the names differ in what a
+  later panel has to supply before the anchoring can be taken.
+- The absent-cell set is what a label on its own could not give a reader. A
+  framework withholding in the trap cells alone — the cells §6.2 records as
+  running the highest borrowed and invented rates — is visible as having done
+  so, rather than reaching the same published deduction as a framework that
+  submitted throughout and erred nowhere in them.
+- φ does not land here because a row publishing the slope would be a second
+  publication site for a registered value, which is what §0.4 forbids a
+  consuming section to become.
+- That B's records stand in a row named for F's micro rates is stated because
+  the name is what a reader searching for them has to go on. The anchoring of a
+  slope or a knot pair is an event a reader has to be able to see.
+
+**Threshold-boundary discontinuity.**
+
+- The binding value on the attainable grid is published beside the composite
+  pair because that pair alone cannot recover it.
+- The three floors are here as well as the guards because a 0 in place of an
+  imputation makes the step larger, not smaller, and disclosing only the guards
+  would leave the bigger discontinuity unpublished.
+- The composite at a full row, beside the one at the framework's own n_lev and
+  the pair with and without the row, makes the whole range of the discontinuity
+  visible rather than only its endpoints.
+- Publishing the gap is what keeps §13-6's disclosure checkable.
+
+**D judge FN / FP rates.**
+
+- The verdict is pooled across the panel because a version-wide demotion needs a
+  panel-sized sample. The per-framework rates stand beside it so that a reader
+  can see whether one framework's artifacts carried the pooled figure.
+- The per-level breakout within Generation is there because Generation L1's
+  collapsed solution space (§7.3) makes its pairs the easiest to judge. A
+  Generation figure pooling L1 with L2 and L3 would hide the rate on exactly the
+  cells D still scores after an L1 exclusion (§7.1).
+- The Generation-only rates are what make the gap between the distribution the
+  judge is graded on and the one it is used on checkable.
+- The removal and replenishment counts are published because the judge is
+  validated on the agreeable pairs, and a reader weighs the rates against how
+  many pairs that filter removed.
+
+**Effective-weight table.**
+
+- The basis of E is stated because leaving it implicit makes two entries look
+  inconsistent.
+- The bound is written as e_cap · k · u because it is a product of three things.
+  The registered e_cap and the smallest multi-task k are both 2, so an
+  expression such as e_cap²·u agrees with the two-task bound by coincidence. At
+  an e_cap of 3 it would give 55.17 against a true bound of 36.78.
+- F and B stay out of E because folding F_max or B_max into a cell's effective
+  weight would price a penalty ceiling as though it were allocated weight.
+- A rule written for one fixed multi-task cell would be undefined on the cells
+  this norm is most often tested against, §4.1 admitting a two-task trap cell.
+- Cells are counted by n_lev and not by n_trap because reading the two symbols
+  as one would make every cell count in this row and in §7.6 a count of tasks
+  where the aggregation counts levels.
+- The breach condition is a conjunction of n_lev and n_trap because that is what
+  the arithmetic depends on.
+- The held-out tasks are published because the shares alone say a cell shrank
+  and not why. From §4.1's matrix and the surviving shares a reader could
+  reconstruct neither the difference nor its cause.
+
+**L1 saturation rate.**
+
+- The framework dimension is published because a task-level figure gives the
+  outcome of §7.3's majority and not the values it was taken over, so a reader
+  could see which tasks left the pool and not why.
+- Both variants' rates are published, and not only S_C1⁻, because one variant's
+  rate cannot show a spread. A saturation failure carried by one wording —
+  paraphrase difficulty rather than knowledge absence — is then visible as one.
+
+**Δ_mix / pull-suppression rate.**
+
+- The realized unhinted-phase length is published so that the window's size is
+  visible rather than argued.
+- Which arm realized the maximum is published because the disclosures §3.5
+  attaches to the comparison apply to different arms. Without the identification
+  a reader cannot tell which of them applies to the version in front of them.
+- Each state is published as itself, since a reader who cannot tell them apart
+  cannot tell an unmeasured framework from an unmeasurable check.
+- The pilot framework's identity is published because the choice is
+  pre-registered at Stage 2 precisely so that it can be read against the result.
+  The record that no pilot value was re-derived stands beside it because it is a
+  fact about the same framework slot.
+- The closing region and the grid step are published with the zero-bound-only
+  state so that a reader can see what the check certifies there.
+
+**Inter-axis correlation.** Publishing the two-sided interval alone would leave
+the decision quantity outside the publication set. The lower end of a two-sided
+95% interval is a one-sided 97.5% bound, so a reader could not recover the
+number the consolidation rule fires on, and a firing would be checkable only on
+the index's own arithmetic — the state §7.2 describes for a rule whose
+precondition the stamp cannot express.
+
+**Norm coverage profile.**
+
+- The false-positive bound and its n are published as a pair because the form is
+  the owned object and the n is what a version supplies to it. A bound published
+  without its n cannot be checked against the form.
+- The bound is published because the reference implementations are frozen and
+  published (§9-4, §2.4), so a route tuned to pass exactly them clears the test
+  at a real rate this sample cannot detect. A reader comparing two frameworks'
+  coverage is comparing two claims the test bounds only that loosely.
+- The breach record asks for the refusal as well as for the re-registered value.
+  An item asking only which value was re-registered would be empty on every
+  breach it exists to record, a breach being the case where none was.
+
+**Trap coverage and s_R ceiling.**
+
+- This is the diagnostic that makes the gap between silent_share and
+  trapped_share visible.
+- The per-FW entry on a catalog past n_core_max is what separates a framework
+  with nothing left silent, where R_effective is 0 from the definition and the
+  floor decides nothing, from one scored on a trap row a cut would have stopped.
+
+**Push bundle gold coverage.**
+
+- The grain is per task and framework because a coverage figure pooled over
+  frameworks cannot support the annotation §7.3 reads it for: the gold set is
+  shared, while the documentation that has to rank against it is each
+  framework's own.
+- Without §3.1's separation of procedure from content, the FW dimension of this
+  row would return the same value at every framework by construction, and the
+  annotation would have nothing to be taken per framework on.
+
+**Non-degeneracy evidence.**
+
+- The cross-FW median and its distance from the top are published because §7.1's
+  top-of-scale condition is decided on them. Without them, §11-9's state in
+  which the dispersion clears the floor and the median sits far from the ceiling
+  could not be reproduced from the published evidence.
+- The two further quantities are marked because a column that mixed them
+  silently would read as though they were members of the result-dependent class.
+- A × the trap cells is published here because a reader comparing an excluded
+  trap pair against a result-dependent one needs both figures in one place.
+- The realized denominator is published as well as the effective n. A reader
+  checking whether the cut was binding on a result-dependent pair would
+  otherwise have the count of frameworks and not the sample any of them rests
+  on.
+- How much sample each decision rests on is published rather than implied
+  because the exclusion redistributes weight across every framework's standing.
+- The shortfall record gives the sample each check was run at, and not one it
+  was resolved at, because the branch fires exactly where the allocation is
+  known not to resolve the check.
+- The mode-freeze record lands here because the row already carries the
+  effective n behind each decision, and the removal is the largest single move
+  the panel size can take.
+
+**Unpriced scaffold prose.**
+
+- The two figures are separated because a single summed figure lets neither
+  consumer be checked: a reader could not tell a framework with an empty
+  build-consumed class from one whose class carried the whole figure.
+- Publishing the volume is what keeps the route visible rather than merely
+  admitted.
+
+**Localization over-count.**
+
+- The number of injections localized per touched file makes a rate resting on a
+  few heavily-edited files visible as one.
+- The formatting-only share is not "the formatter over-count". A print-width
+  change is the commonest thing a save-time formatter does, and the
+  line-terminator limb of the predicate keeps it out of the class.
+- The rescued hunks are published as two shares because the zero reading belongs
+  to the first alone. Attached to the sum of the two it would be false, the
+  terminator side keeping that sum from ever being zero.
+- Both ends of the residue's reading are registered, since a bound carrying
+  neither is one a reader cannot tell an informative version from a saturated
+  one by. The upper end is exactly the version in which the meaning of that
+  share is most in doubt.
+- The error observation rate is stratified by outcome so that the pair shows
+  where the view's information actually sits.
+
+**Catalog reproduction failures.**
+
+- A version in which the count is large is one whose R rests on a measurement
+  domain fixed later than it should have been.
+- The challenger's identity is published because §9-6 registers that publication
+  as the bound on an incentive one framework has to challenge another's
+  scaffold, and an incentive bound with no published destination is not a bound.
+
+**Shipped-test edits.**
+
+- Manifest edits are reported apart because that is what makes the manifest's
+  immovability checkable rather than asserted.
+- The volume of created test files the discovery rules do not reach is the one
+  quantity a reader needs to tell "new tests are not charged" from "new tests
+  the manifest happens to find are not charged".
+- Charging on an unresolved edge is the strict direction against the laundering
+  route. The edge is published because that is the one reinstatement a reader
+  cannot reconstruct from the import graph alone.
+
+**K knot inputs.**
+
+- The re-derivation record is what a reader cannot infer from the exclusion
+  count alone, since a knot can be re-derived on a thin slice or not re-derived
+  at all, and the two are different facts. Without the knot's name the two
+  knots' states are indistinguishable in the one place they are published.
+- The exclusion count is the one a reader needs most, since a knot set from a
+  slice that lost half its units to the floor is a version-wide constant resting
+  on a sample the published knot does not show.
+
+**Contamination gap.** The gap is taken per task because Generation L1 holds two
+tasks and a cell rate is not any one of them.
+
+**Gate evidence.**
+
+- The population's cell count is published because §6.1's containment arguments
+  are arguments about the fraction the cell-weighted share is. A reader checking
+  a share against a denominator read off §4.1's matrix would be checking it
+  against a count no version is obliged to have.
+- The checkpoints with an undecided hunk are counted so that the residue the
+  affirmative form of §2.2's test leaves is visible rather than silent.
+- The share of runs holding no evidential checkpoint is the population §2.2's
+  restriction moved, and the one a reader needs to tell a run that produced
+  nothing from one that produced something that failed.
+- The runs a harness fault stopped have their own figure because, folded into
+  the rest of the share, a fault would read as a run choosing to produce
+  nothing, which is the reading the split exists to keep apart from being
+  stopped.
+- The non-blank line-sequence limb's share stands beside the quoted-region one
+  because joining or splitting non-blank lines is the cheapest re-wrap route on
+  the evidential side, and §2.2's "disclosed rather than priced" then covers
+  both causes and not one.
+
+### 7.6 Comparability Declaration
+
+**The off-corpus green trap runs as a share.** A bare count would be read across
+rows that differ in width between frameworks.
+
+**A's trap-row share is a share of cells and not of tasks.** A range written
+against n_trap, which counts tasks, would not describe it: four trap tasks at two
+levels give two cells and a share of two in eleven.
+
+**The F and B bullet where the version has no deduction.** A reader given neither
+the across-versions condition on the label nor what to write in its place would
+have a bullet requiring figures for a deduction the version declined to measure.
+
+**The scope of the claim on non-submission.** The charges §2.2 keeps in the other
+denominators are proportional, and the claim written without its scope would
+contradict them.
+
+**The gate condition is per gate.** With a ground quantified over every gate, a
+framework whose boot gate is not-applicable while its core gate was measured and
+passed would be said to have passed none, which §6.1 refutes in the words that
+make a cap a per-gate quantity.
+
+**The range of the overstatement.** Fivefold and twentyfold are both taken at
+|applicable| = n_core_max and differ only in m, so they are two points of one
+section rather than the ends of the range.
+
+**The slice composition beside `excluded@v`.** §13-10 records the slice extension
+that makes the two diverge, so the case is not hypothetical.
+
+**A condition per quantity, and not a list of "absolutely defined primary
+views".** Such a list would make its members comparable as long as their
+definitions and `excluded@v` were unchanged. Every one of them carries a further
+condition on a registered value or a stamp field, so the head of the list would be
+false of every member it had. No membership test closes that:
+
+- *The primary view of an axis* rests on a term no section of this document
+  decides. §5.1's `Views` column carries more than one entry on the L, V, K, T and
+  A rows. Under a strict reading of the definite article every member belonging to
+  an axis with more than one view leaves, which takes Steps to Green, the error
+  observation rate and the regression rate out together. Under a reading off
+  §5.1's column every view the non-degeneracy exclusion bullet aggregates over
+  cells enters.
+- *Read on an absolute scale the version fixes rather than against the panel* is
+  true of every view in the document, §5.2-P stating that pass@1 is expressed in
+  points on 0–100 like every other view (§7.1). The only things read against a
+  panel are the two deductions' anchorings, which are not views.
+- K, T's version-mixing rate and, among the six readings, K's touch side would
+  satisfy both limbs, and so would pass@1, A's zero-intervention completion rate,
+  I_coverage and the R per-stage rates. Only the gates would fall, on not being
+  axis views at all.
+
+The per-quantity conditions carry the whole of the bullet's content and a list
+would carry none of it.
+
+**The conditions on n_T, n_K and n_D.**
+
+- A reader revising n_T has to reach the condition of each view it floors, so the
+  two are stated beside each other.
+- §7.2 binds n_K, n_T and n_D under one rule. Closing a class one member at a time
+  is what leaves a member's condition unwritten.
+
+**pass@1's clause.** A quantity absent from every condition stated here would be
+in a state indistinguishable from having been overlooked.
+
+**Every field of the stamp but the date.** A rule quoting a subset could not be
+applied mechanically from the stamp, which is what the stamp is for.
 
 ### 8.1 Ranks
 

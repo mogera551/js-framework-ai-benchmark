@@ -4,6 +4,7 @@
 //
 //   node tools/consolidate/compare-registry.mjs [--old docs/AOI-spec-0.9.md]
 //        [--new docs/AOI-spec-0.9-consolidated.md] [--rationale <file>]
+//        [--allow "<row>:<number>"]... [--cut-name "<row>:<exact text>"]...
 //
 // Exit status: 0 when every check passes, 1 when any fails, 2 on usage error.
 //
@@ -14,6 +15,8 @@
 //
 //   rows       the same rows in the same order, four cells each, and the name
 //              cell unchanged — other rows and sections cite a row by its name.
+//              A history mark inside a name is cut only with --cut-name, which
+//              names the exact text: the cell must be 0.9's without it.
 //   values     the value cell keeps 0.9's numbers: none added, none dropped
 //              unless 0.9 names it only in a clause about an earlier form, which
 //              is listed and fails until the caller allows it with --allow.
@@ -64,18 +67,26 @@ const historyIn = (body) => {
   return out;
 };
 
-export function compare(oldText, newText, rationale = '', allow = new Set()) {
+export function compare(oldText, newText, rationale = '', allow = new Set(), cutName = new Map()) {
   const a = rows(oldText), b = rows(newText);
   if (!a || !b) return { fatal: 'no §6.4 in one of the texts' };
   const names = a.map((l) => nameOf(l).split(' (')[0].replace(/\*\*/g, '').trim());
   const fails = [], listed = [], done = [];
+  const unused = new Set(cutName.keys());
   if (a.length !== b.length) fails.push(`rows: ${b.length} against 0.9's ${a.length}`);
   for (let i = 0; i < Math.min(a.length, b.length); i++) {
     if (a[i] === b[i]) continue;
     const name = names[i];
     const ca = cells(a[i]), cb = cells(b[i]);
     done.push({ name, old_bytes: Buffer.byteLength(a[i]), new_bytes: Buffer.byteLength(b[i]) });
-    if (ca[0] !== cb[0]) fails.push(`${name}: the name cell moved`);
+    if (ca[0] !== cb[0]) {
+      const cut = cutName.get(name);
+      const once = cut && ca[0].split(cut).length === 2;
+      if (once && ca[0].replace(cut, () => '') === cb[0]) {
+        unused.delete(name);
+        listed.push(`${name}: cut from the name cell: ${cut.trim()}`);
+      } else fails.push(`${name}: the name cell moved`);
+    }
     if (cb.length !== ca.length) { fails.push(`${name}: ${cb.length} cells against ${ca.length}`); continue; }
     const va = numbers(ca[1]), vb = numbers(cb[1]);
     const addedV = vb.filter((x) => !va.includes(x)), goneV = va.filter((x) => !vb.includes(x));
@@ -99,6 +110,7 @@ export function compare(oldText, newText, rationale = '', allow = new Set()) {
     if (goneR.length) listed.push(`${name}: references in neither file: ${goneR.join(', ')}`);
     if (goneS.length) listed.push(`${name}: registered names in neither file: ${goneS.join(', ')}`);
   }
+  for (const n of unused) fails.push(`--cut-name ${n}: names no cut that was made`);
   return { rows: a.length, done, fails, listed };
 }
 
@@ -109,9 +121,10 @@ if (isMain) {
   const rd = (p) => readFileSync(p, 'utf8').split('\r\n').join('\n');
   const ratPath = flag('--rationale', 'docs/AOI-spec-0.9-rationale.md');
   const allow = new Set(args.filter((x, i) => args[i - 1] === '--allow'));
+  const cutName = new Map(args.filter((x, i) => args[i - 1] === '--cut-name').map((x) => [x.slice(0, x.indexOf(':')), x.slice(x.indexOf(':') + 1)]));
   let r;
   try {
-    r = compare(rd(flag('--old', 'docs/AOI-spec-0.9.md')), rd(flag('--new', 'docs/AOI-spec-0.9-consolidated.md')), existsSync(ratPath) ? rd(ratPath) : '', allow);
+    r = compare(rd(flag('--old', 'docs/AOI-spec-0.9.md')), rd(flag('--new', 'docs/AOI-spec-0.9-consolidated.md')), existsSync(ratPath) ? rd(ratPath) : '', allow, cutName);
   } catch (e) {
     console.error(e.message);
     process.exit(2);

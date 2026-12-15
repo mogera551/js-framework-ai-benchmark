@@ -66,6 +66,18 @@ fails('h_min', (l) => clean(l).replace(' | 5 points | fixed now | ', ' | 5 point
   const r = compare(OLD, withRow('s_base', (l) => l.replace('5 floor / 10 recommended', '5 floor')), '', new Set(['s_base:10']));
   ok(!r.fails.some((x) => /drops 10/.test(x)) && r.listed.some((x) => /drops 10/.test(x)), '--allow moves a named drop to the list');
 }
+{
+  const cut = ', **as Stage 4\'s single-FW part does (0.9)**';
+  const withName = (f) => { const l = rows(OLD).find((x) => x.startsWith('| n_FW / n_model (')); return OLD.replace(l, () => f(l)); };
+  const row = 'n_FW / n_model', text = withName((l) => l.replace(cut, ''));
+  if (text === OLD) throw new Error('the cut changed nothing');
+  const nameFails = (r) => r.fails.filter((x) => /name cell|cut-name/.test(x));
+  ok(nameFails(compare(OLD, text)).length === 1, 'a cut in a name cell fails when nothing allows it');
+  const r = compare(OLD, text, '', new Set(), new Map([[row, cut]]));
+  ok(nameFails(r).length === 0 && r.listed.some((x) => /cut from the name cell/.test(x)), '--cut-name allows exactly the named cut and lists it', JSON.stringify(r.fails));
+  ok(nameFails(compare(OLD, text, '', new Set(), new Map([[row, ' (0.9)']]))).length === 2, 'a cut larger than the one named fails');
+  ok(nameFails(compare(OLD, withName((l) => l.replace(cut, '').replace('(panel size)', '(panel)')), '', new Set(), new Map([[row, cut]]))).length === 2, 'a rewording beside an allowed cut fails');
+}
 ok(JSON.stringify(numbers('C1 at 8,000 and L3, §6.4 (2), 1.645 · SE')) === JSON.stringify(['8,000', '1.645']), 'numbers() skips condition names, references and item labels', JSON.stringify(numbers('C1 at 8,000 and L3, §6.4 (2), 1.645 · SE')));
 
 console.log(`${passed} passed, ${failed} failed`);

@@ -17,6 +17,9 @@ and that text governs where the two overlap.
   passages from §0.4 is §6.4's or §0.4's, as 0.9 has it.
 - The figures it reports about the document — what a sweep returned, how many rows
   carry a marker — are 0.9's, counted on 0.9's text.
+- Wording 0.9 carried over unchanged — "at this revision", "the earlier form" —
+  records the revisions of 0.6 and 0.7 and not 0.9's. Where a clause of 0.9 is new
+  it says 0.9.
 - A citation of §0.4 elsewhere in the specification is of the consolidated §0.4
   where that section states the thing cited, and of this file where it does not.
   The precedence rule, the rows that owe a (iii) or are exempt from a (iv), the
@@ -54,9 +57,77 @@ and that text governs where the two overlap.
 
 a section that writes the length of its own enumeration is obliged to re-check the number at every growth, and both growths arrived from sections that had no way to see the declaration.
 
+### 6.4 Calibration Registry
+
+**This table has fifty-one data rows; that count is the thing a row-count check on it is run against, it moves with any change to the table's membership, and it is stated here because §0.4's register of declared counts requires the declaring sentence to live in the owning section.** **A revision that changes that membership confirms the sections that read this count from outside in the same edit — at this revision §0.4 alone — and confirms with them the counts that section declares over this table, its (iii) row count and marker total and its (iv) row count and marker total, which move with the same membership and stand there because it registers the properties deciding them — which makes the obligation two-directional from this side as well as from the register's.** **Reading is not stating and the two are kept apart here**: §0.4 refers to this count without writing a figure for it and says so in its own words, so a sentence calling that section one of those *stating* the count returns the opposite answer from the one that section gives. **The register's own obligation runs the other way, on a revision that adds an entry to it, and a declaration figure-free leaves a reviser of *this table* no cue that any other section reads the count at all**: dropping the figures took away the one signal that a number lived elsewhere, so the referring sites are named where the count is declared rather than left to be found by searching for it. **The same obligation attaches to every declaring sentence this table carries**, and the list of referring sections is part of the declaration and not commentary on it — **the addition is this table's own and is not §0.4's: that section registers the declaring-sentence form and the register the sentences stand on, and no rule of it obliges a declaring sentence to name the sections that read the count, so a declaration elsewhere carrying no such list is not thereby in breach.**
+
+**The form is stated as a property in place of the naming**: a cell writes a digit where the digit is a recall, restating another site's registered value identically, and writes the expression where the value is the result of an operation on one; it writes an evaluation beside the expression only where the operands are values a reweighting moves, because §0.4's reweighting list sends a reviser to exactly those rows and the evaluation is what tells that reviser what moved — where nothing sends a reviser, an evaluation stales with nothing to catch it, which is what the n_core_max cell refuses and what admits n_app's "5 at v0.6".
+
+**which is why the rule is stated as a property of a row rather than as a list or a count of the rows it was found in, and why no count of them is written anywhere** — **which is the opposite of what §0.4 requires of the row properties it declares over this table, and the two are separated rather than left contradicting each other**: a property whose holders carry a marker a reader can sweep for is one §0.4 writes the count of, because the count is checkable against the table; a correction class whose members leave no marker once corrected is one no count can be checked against, and this is one of those — so the rule turns on whether the class is sweepable and not on which section is stating it
+
+**The n_app row, the run_limit row and this preamble had each carried a number for this one class of correction and no two of them agreed, none of which any reference could check against the rows themselves, and all are withdrawn rather than reconciled; a count that goes stale whenever another row takes the correction is one more quantity to hold in line for no gain, and §0.4's own remedy for a count no reference can check applies to this table's account of itself.** **The sites are named and their number is not written, and the edit that withdrew the counts had written a fresh one at every site it touched** — a count of the disagreeing counts, of objects that same edit had deleted, so the new numbers were uncheckable in the strictest way available: nothing they counted was left in the document. **A withdrawal that says how many it withdrew has not withdrawn the class.**
+
+**No row is the exemplar of this form, and the cells naming one name this preamble instead at this revision**: the ground is that a form named after a row moves when that row does and not any property of the row that was named
+
+**The form leaves a string behind, so the class is sweepable and this preamble's own test puts it on the side §0.4 writes a count for; the count is still not written and the string is named in its place**: a reviser establishing which rows take the form searches `subject to re-registration at`, §0.4 registering no expression that returns it, which is stated rather than left as the silence a class closed by substitution is left in.
+
+**A cell of this table refers to another row by that row's name and not by where it sits, and to an item of its own cell by what that item registers and not by its position — the convention is stated here because this is the table it governs and a reviser editing a row reads this preamble and not §0.4's checklists.** **A value a row registers beside its own becomes a row of this table where no row's own derivation uses it and the decision rules of more than one row read it, and stays in the registering row otherwise**: the interruption share was promoted on exactly that ground, belonging to none of the rows whose criteria read it, while a value the registering row's own derivation consumes has an owner already — the s_trap row's planning assumptions are of that sort and are named by that row and by their symbols wherever another cell computes with them. **The test is written here because it is a placement rule and the rows it decides fall on either hand of it**, and because a value with no owner is the one that comes to have no calibration source, no decision rule, none of this table's three marked properties and no place in any count §0.4 declares — which is what the promotion of the share records of it. **`this row's` is available inside a cell and means the row the cell is in**; §0.4 owns the rule, the expressions that sweep for breaches of it and the scope of the intra-cell form, and this sentence is the local statement of it, on the same two-part obligation this preamble takes for every count it declares.
+
+**A (iii) of this table opens with the state that generates it and names the owning section afterwards, and where the generator is a constraint the state is the revision that breaks it and not the standing relation**, which is §0.4's rule for the marker and is written here as well because a reviser adding a row to this table reads this preamble and not that section — the same ground on which the row-count declaration was moved here.
+
+**A (iv) written or rewritten from this revision forward names the form it is of, on the form the s_min, ρ_red and n_core_min items already take** — this is the format rule §0.4 registered as the revision that would close its residue, and it is registered here because this is the preamble a reviser of a row reads: it puts the membership on the marker side, where the (ii), (iii) and (iv) memberships already sit, and takes it off a list in another section that a row entering the form does not edit. **The forms classify what a (iv) states and not the rows, so the naming is per item**: a row with two (iv)s names a form in each, and a (iv) stating more than one form's content names each of them, the forms not partitioning what an item may say. **The items standing at this revision are attributed by the walk §0.4 runs and not by their own text, and that residue is recorded there rather than left as an unstated exception** — the walk is the check until the naming reaches every item.
+
+**A (ii) on a design-choice row is complete where it says what would move the value on each side and, for a side nothing registered bounds, says that in as many words — and "registered" is the narrow sense this preamble states for the fixed-function exemption, this table's values and §10-1's allocation, so a side another section fixes without registering it is a side nothing registered bounds and a ground no section states at all is not a bound of either kind; a cost §10 prices is of that second sort, that section stating the relative size of the two costs and registering no limit on either, so a row giving a side to authoring cost is giving it to nothing registered and says so — and discharging this item returns under §0.4's (P8), a side written against another being a comparative, so the return is the obligation met and not a locative to repair**: **the rows in that position are not named here and the naming that stood here was already short**, four sides having been listed while a sweep of the form returns what it returns and the figure is not written here, the same side being written in this table as "bounded by nothing registered" and as "nothing registered fixes" as well, so a count taken on one word order is a count of a spelling and not of the sides and every revision that writes an unbounded side to a row adds one without reaching this sentence — which is the failure a naming was supposed to be immune to and is not, a named list of members going stale by exactly the mechanism a count does once the membership grows from elsewhere.
+
+**Forty-nine of this table's rows carry a bold (ii) and the marker total is fifty-one, the B transfer function row and the M_eq / M_neq row carrying two apiece; that count is the thing a check on this property's output is run against, it moves with any change to this table or to the property — **wider than the membership condition the other declarations of this document take, because a row already in the table gains another marker where a further value of it takes the item, so the total moves while the membership does not** — and it is stated here because this preamble registers the property and §0.4's register of declared counts requires the declaring sentence to live in the section that owns what is counted. **The sections stating this count from outside are named with it and at this revision none does**: §0.4 names the declaration without writing the figure, which is a reference to a count and not a statement of one, so the list this obligation asks for is empty here and is written as empty rather than left off.**
+
+**Neither figure is the per-value check**: a row count and a marker total hold steady while an item reaches one value of five, which is what this preamble's per-value clause is for.
+
+<!-- from the θ_D / θ'_D row -->
+
+a withdrawn number is worth quoting only where a reader can re-derive it from a model this document still states
+
+<!-- from the σ_pull row -->
+
+a paraphrase of an enumeration is the enumeration
+
+A threshold whose closing region depends on a registered value belongs in the same sentence as that value's sensitivity.
+
+<!-- from the n_T row -->
+
+the name cell is what other sections quote as this row's name, and a correction note or a population statement inside it leaves no quotable name
+
+<!-- from the d_min / d_near row -->
+
+**(2) Framework-specific allocation**, whose name is written out in full wherever a cell of this table places a pair in it, the bare adjective being ordinary usage this document carries in §4.5-c, §4.5-e and §5.2-V and a name that collides with it being one no sweep can separate
+
+**A property that holds at some values of a per-framework quantity and not others is written with that quantity and not as a property of the view.**
+
+a cell consuming a state cannot widen the condition the section defining it registers
+
 ### 7.1 Normalization and Weights
 
 **§11-8 reads the count as arithmetic rather than as prose, setting it against n_panel in its degrees-of-freedom argument, so a member added to or taken from this set moves that clause's conclusion and is walked into it in the same edit.**
+
+### 7.5 Auxiliary Views (Unscored Diagnostics)
+
+<!-- from the agent steps and unhinted phase row -->
+
+the enumeration had been written by provenance and quantified over the row, so a version-grain entry declared from the other side fell outside a sentence that named it, and a revision adding one from either side widens the list it belongs to in the same edit
+
+<!-- from the Δ_mix / pull-suppression rate row -->
+
+the comparison being against the larger of the C1 arm at the base push budget and the C2 arm — **named as §3.2 names the point and not through the registry parameter registered equal to it, which is the derived side — τ_mix for the base push budget, τ_max and τ_cap for the top of the measured push band, **the rule stated over the class rather than over the one member it was written for, so that a site naming either point through §6.4 is a site this rule reaches** — and the rule is on prose that identifies a point, an arm or a condition, not on the symbols an expression is written in: **§5.2-L's AOI(τ_max), §5.2-P's S_C1 at τ_max and §10-1's carve-out are formulas and stand outside it
+
+<!-- from the K knot inputs row -->
+
+This row carries knot *formation* together with the diagnostics its settlement order leaves, which is what separates it from the **non-degeneracy evidence row**, which reports the d_min test's own inputs — named by row rather than by position, both because the position was wrong and because a table's row order is not a thing another row should depend on
+
+### 7.6 Comparability Declaration
+
+**the bullets of this list are referred to by the value they qualify and never by an ordinal **or by any position word**, since three of them carried ordinals while the three between them carried none and "the third exception" therefore named nothing — **the position limb is registered because the ordinal limb alone left "the bullets below", "the list above", "the one above" and "the bullet above it" forbidden by neither this rule nor §0.4's, which the narrow reading of that section's qualifier keeps out of this list**, and those four were repaired as though a rule covered them — and the rule covers references from other sections as much as references from inside the list, which is the half it was written without and the half that outlived it**: §8.1 was identifying one of these bullets as "§7.6's fifth exception" while this sentence stood, on a count that was wrong under every way of taking it, and a rule that reaches only its own section's text checks the writer's own work and nothing else (§0.4 covers positional references to what another section owns and, through (P8), references to material inside a table cell or to another row of the same table; this rule adds references from inside this list to its own bullets, so the three are related by those differences and not by being one widening)
+
+**A quantity added to this document is placed by writing its clause here, and the revision that adds, renames or withdraws a published quantity writes or removes that clause in the same edit** — **the obligation is registered because the clauses are per quantity and no walk of this document reaches them from the quantity's own side; §0.4's checklists carry it as an entry, which is where an obligation whose holder is a revision rather than a section stands, and a quantity published with no clause here is exactly the state those checklists exist to catch**, and what the clause states is what the quantity rests on.
 
 ### 8.2 Report Composition
 

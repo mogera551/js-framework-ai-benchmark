@@ -112,6 +112,18 @@ pair. Do not resolve it. They are collected in
     node tools/check-consolidation.mjs              # all three files
     node tools/consolidate/compare-registry.mjs     # §6.4, row by row
 
+§6.4 holds three cuts inside a name cell and seven numbers of an earlier value that
+left a value cell. Each is allowed by name, so anything else of the kind still
+fails. The whole command, as it passes at audit §281:
+
+    node tools/consolidate/compare-registry.mjs \
+      --cut-name "a_uniq / N_syn: — **N_syn had stood in the value cell with no place in the row's name, which is where §12 quotes it from**" \
+      --cut-name "s_trap: — **the model factor is written because §10 costs the panel per framework × model and n_min's row states its own unit that way, while this row's own arithmetic computes at that unit and its heading named only two of the three**" \
+      --cut-name "n_FW / n_model: (0.9)" \
+      --allow "a_uniq / N_syn:0.7" --allow "N_idle:0.8" --allow "N_idle:30" \
+      --allow "run_limit:0.9" --allow "run_limit:0.8" \
+      --allow "run_limit:2,000,000" --allow "run_limit:0"
+
 They catch what a machine can decide: headings, invented references, history
 phrases, broken quotations, moved values and markers. They do not read meaning. A
 reviewer who did not do the split reads 0.9's text against the two files and

@@ -137,14 +137,14 @@ export function quotes(text) {
   for (const m of text.matchAll(/"([^"\n]{15,400}?)"|“([^”\n]{15,400}?)”/g)) out.push(m[1] ?? m[2]);
   return out;
 }
-/** A quoted span resolves where it occurs in the text at some place other than the quotation itself. */
+/** A quoted span resolves where it occurs in the text outside a quotation of it: two quotations do not resolve each other. */
 export function resolves(text, span) {
-  let n = 0, i = text.indexOf(span);
+  let i = text.indexOf(span);
   while (i >= 0) {
-    n++;
+    if (!(/["“]/.test(text[i - 1] ?? '') && /["”]/.test(text[i + span.length] ?? ''))) return true;
     i = text.indexOf(span, i + 1);
   }
-  return n >= 2;
+  return false;
 }
 
 /** Sections consolidated a line at a time. */
@@ -186,6 +186,7 @@ export function check(oldText, newText, rationaleText = null, editingText = null
     history: [],
     quotations: [],
     pending_quotations: [],
+    editing_quotations: [],
     sections: [],
   };
   // the text already consolidated, with the rationale file: what a quotation
@@ -275,8 +276,12 @@ export function check(oldText, newText, rationaleText = null, editingText = null
     // The quoting sentence is still 0.9's verbatim: it may be a history clause
     // that goes when its section is done (§4.5 quotes an earlier form of the
     // n_core_min row). It is listed until then, and fails if it outlives that.
-    const inDone = doneText.includes(`"${q}"`) || doneText.includes(`“${q}”`);
-    (inDone ? findings.quotations : findings.pending_quotations).push(q);
+    // A quotation standing in the editing file alone is 0.9's own words about
+    // 0.9's own text, which is where it resolves: it is listed and does not fail.
+    const standsIn = (t) => t.includes(`"${q}"`) || t.includes(`“${q}”`);
+    if (standsIn(doneText)) findings.quotations.push(q);
+    else if (standsIn(newText)) findings.pending_quotations.push(q);
+    else findings.editing_quotations.push(q);
   }
   return findings;
 }
@@ -317,6 +322,10 @@ if (isMain) {
     if (f.pending_quotations.length) {
       console.log(`  the same, quoted from a section not yet consolidated (listed, not failed): ${f.pending_quotations.length}`);
       for (const q of f.pending_quotations) console.log(`    "${q}"`);
+    }
+    if (f.editing_quotations.length) {
+      console.log(`  the same, quoted in the editing file alone, whose words are 0.9's (listed, not failed): ${f.editing_quotations.length}`);
+      for (const q of f.editing_quotations) console.log(`    "${q}"`);
     }
     console.log(failed ? `FAILED: ${failed} finding(s)` : 'passed');
   }

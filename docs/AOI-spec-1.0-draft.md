@@ -244,8 +244,8 @@ clause goes.
    - the rationale file's headings are 0.9's, in 0.9's order;
    - no §-reference that 0.9 never makes;
    - no revision-history phrase left in either file;
-   - no quotation that resolved in 0.9 and no longer does, over the two files
-     together. 0.9's sections quote one another, and rewording a quoted
+   - no quotation that resolved in 0.9 and no longer does, over the files
+     together. Two quotations of one phrase do not resolve each other. 0.9's sections quote one another, and rewording a quoted
      sentence breaks the quote.
 
    It also lists, per section, the references neither file keeps, for the
@@ -271,7 +271,8 @@ clause goes.
 4. **`tools/consolidate/compare-registry.mjs`** (tested by
    `tools/test-compare-registry.mjs`) compares §6.4 with 0.9's row by row,
    since §6.4 is consolidated a row at a time. It fails on:
-   - a row lost, added, renamed or reordered;
+   - a row lost, added, renamed or reordered, a history mark cut from a name
+     being allowed only by its exact text;
    - a number moved in the value cell;
    - a (ii), (iii) or (iv) marker lost or out of order;
    - a number or a §-reference 0.9's row does not have;
@@ -305,9 +306,28 @@ names, so 1.0 states that:
 | 3 | §0.4 | 243.3 KB split into 14.3 KB normative, 232.6 KB editing rules and 0.7 KB rationale; read in full by two readers for rules that must stay; collated once, every finding answered (audit §278) |
 | 4 | §2.4, §5.3, §6.2, §7.2, §7.3, §10 | split by three writers (two sections each) and collated by three readers who did not see the writers' notes; no serious finding, every minor one answered (audit §279) |
 | 5 | §2.1, §2.2, §2.3, §3.5, §4.1, §4.5, §6.1, §7.1, §8.2, §9, §11, §12, §13 | split by seven writers and collated by seven readers; one serious finding (what `aborted` means in a 0.6 trace, §2.1) and 53 minor ones, all answered (audit §280) |
+| 6 | §5.2, §7.5, §7.6, and §6.4's text before the table and its other 46 rows | 713 KB split by eight writers and collated by eight readers who did not see the writers' notes; no serious finding, every minor one answered (audit §281) |
 | — | §0.1, §1, §2 (chapter text), §3.3, §4.2 | read and kept verbatim. They carry no history, and their reasons are rules or are cited by name: §3.1 and §13-2 cite "the identifiability argument of §3.3". |
 
+Every section is done.
+
 **Size.**
+
+| | 0.9 | Normative | Rationale | Editing rules |
+|---|---|---|---|---|
+| The whole text | 1,594 KB | 917 KB (58%) | 179 KB | 266 KB |
+| §6.4 | 463 KB | 288 KB | 27 KB | 12 KB |
+| §5.2 | 122 KB | 85 KB | 26 KB | — |
+| §7.5 | 104 KB | 71 KB | 17 KB | 2 KB |
+| §0.4 | 243 KB | 14 KB | 1 KB | 233 KB |
+
+- The rest of 0.9, about 230 KB, is its narration of its own revisions and the
+  clauses that only apply the writing rules at their own site. They go to none of
+  the three files.
+- Without §0.4, whose text is nearly all discipline, 1,351 KB became 902 KB, or
+  67%.
+
+The figures below are the ones each stage was decided on.
 
 | Form | The 14 sections | Change |
 |---|---|---|
@@ -337,22 +357,9 @@ chosen by size and history density before they were read.
 what is not there, is in `docs/AOI-spec-0.9-contradictions.md`, with both
 statements quoted. The consolidated text keeps both. Step 2 decides them.
 
-**To clean up when the section is split.** Clauses that point at history no longer
-in the consolidated text:
-
-- §6.4's T_max and s_trap rows send the reader to §10 for a withdrawn column of
-  trap blocks.
-- §7.5's opening says §7.3 records that the P residual row had no declaring
-  section.
-- The h_min row calls §10-1's senders "the rows whose (iv) states an allocation
-  share". §10-1 says they are the allocation list's members (contradictions,
-  item 8).
-
-**Scale.**
-
-- 0.9's body is 1,595 KB.
-- §6.4 (463 KB) and §0.4 (243 KB) are 44% of it.
-- The work runs from the small sections, to set the form, to those two last.
+**Left for step 2 to read with the contradictions.** The h_min row calls §10-1's
+senders "the rows whose (iv) states an allocation share". §10-1 says they are the
+allocation list's members (contradictions, entry 8).
 
 ### Step 2 — 1.0's normative changes
 

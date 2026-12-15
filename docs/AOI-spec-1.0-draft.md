@@ -206,7 +206,9 @@ against 6.7 KB.
     measured — where neither does"), without which C-obs's non-trap cells were
     left undecided.
 
-**Pointers into a section.** Before a section is split, every phrase other
+**Pointers into a section.** §6.4's rows are cited by the parameter's name, so
+`pointers.mjs --row <symbol>` lists every mention of the bare symbol. Before a
+section is split, every phrase other
 sections of 0.9 use to name something in it ("§X's <phrase>") is listed, and
 what each points at is kept in the normative file. The list is machine-made and
 is also given to the reviewer.
@@ -250,8 +252,16 @@ clause goes.
      the reason it stands.
 3. **`tools/check-sweeps.mjs`** runs on the consolidated text once §0.4 is
    consolidated, against the figures §0.4 then declares.
-4. **§6.4's values** are compared by machine extraction when §6.4 is
-   consolidated. The comparison tool is written then.
+4. **`tools/consolidate/compare-registry.mjs`** (tested by
+   `tools/test-compare-registry.mjs`) compares §6.4 with 0.9's row by row,
+   since §6.4 is consolidated a row at a time. It fails on:
+   - a row lost, added, renamed or reordered;
+   - a number moved in the value cell;
+   - a (ii), (iii) or (iv) marker lost or out of order;
+   - a number or a §-reference 0.9's row does not have;
+   - a history phrase left in.
+
+   It lists the numbers, references and registered names neither file keeps.
 
 **check-freeze is not one of the checks.**
 
@@ -275,6 +285,7 @@ names, so 1.0 states that:
 |---|---|---|
 | 1 | Title block, §0.2, §0.3, §3.1, §3.2, §3.4, §4.3, §4.4, §5.1, §7.4, Appendix A | split into normative and rationale; collated three times; every finding answered; machine checks pass |
 | 2 | §3.6, §6.3, §8.1 | split; collated once; every finding answered; machine checks pass |
+| Trial | §6.4, five of its 51 rows: tokenizer_id, κ_R, s_base, h_min, n_core_min | split; collated once, no serious finding; every minor finding answered; row comparison and machine checks pass (audit §277) |
 | — | §0.1, §1, §2 (chapter text), §3.3, §4.2 | read and kept verbatim. They carry no history, and their reasons are rules or are cited by name: §3.1 and §13-2 cite "the identifiability argument of §3.3". |
 
 **Size.**
@@ -286,12 +297,22 @@ names, so 1.0 states that:
 | Normative file | 51.2 KB | −22% |
 | Rationale file | 12.8 KB | — |
 
-The history phrases the checker counts are densest in §6.4 (362) and §0.4 (234),
-so those two may shrink more. The sections done so far say nothing firm about
-the whole.
+**What the §6.4 trial says about the whole (audit §277).** The five rows were
+chosen by size and history density before they were read.
 
-**Pace.** The work so far is 65.5 KB of 1,594 KB (4%) in one session, three
-collations included.
+| | 0.9 | Normative | Kept |
+|---|---|---|---|
+| The 14 sections | 65.5 KB | 51.2 KB | 78% |
+| The five §6.4 rows | 32.5 KB | 18.1 KB | 56% (51–71% by row) |
+
+- The density of history phrases does not predict how much is kept. Sections
+  with none kept 17–96%.
+- Applying 56–78% to what is left puts the whole body at about 900–1,100 KB, a
+  cut of 30–45%. It does not become several times smaller.
+- A good part of what is left is not about the instrument. §0.4 is 243 KB, of which
+  198 KB is the discipline for writing this document and the report of how far
+  the document complies. Its table of definition sites is 7 KB. The same
+  discipline speaks in every section ("named rather than restated here").
 
 **Found while consolidating** (for step 2):
 
@@ -328,6 +349,37 @@ collations included.
    - It also registers the branch in which a revision leaves a composite's
      Closed-loop band unreachable and reports it as empty.
    - Both are kept.
+7. **Whether θ_sat stands in a constraint with s_base.**
+   - The s_base row counts four rows that do: n_K, n_T, n_D and θ_sat.
+   - §0.4 says θ_sat "was the fourth and does not belong here", its constraint
+     being with §10-1's carve-out.
+   - Both are kept.
+8. **Whose branch fires when h_min falls off the allocation's grid.**
+   - The h_min row says §5.2-L's, and that h_min is not one of §10-1's senders.
+   - §10-1 says its senders are the members of §0.4's allocation list, and that
+     list names h_min. The S₅₀ row sends the same state of its own to §10-1.
+   - All are kept.
+9. **κ_R's populations and branches.**
+   - (3)'s pool is stated as the shipped count times n_FW, and as candidates,
+     which are more than the shipped count. 0.9's narration said which was the
+     correction. The restatement does not.
+   - Consumer (2)'s pool is called the smallest registered pool and put above
+     200, beside three pools registered at exactly 200.
+   - Consumer (2)'s pool is "the only one that can fall below" the floor, and is
+     also "bounded below by the floor".
+   - The (ii) counts "two destructive branches". The same cell says that the
+     split of the five is not tabulated there.
+   - All are kept.
+10. **What disposes of a Comprehension task whose parts fall short of
+    n_core_min.**
+    - The n_core_min row says §4.5-c's "not used" branch.
+    - §4.5-c says the shortfall cannot arise for Comprehension, arguing from the
+      registered values. §4.5-e takes the whole type out for the same state.
+    - Both are kept.
+
+**To do when §0.4 is consolidated.** §0.4 says the h_min row's (iv) "records" that
+its pair constraint once stood in its (ii). That was history, and the consolidated
+row no longer records it. The sentence in §0.4 is history as well and goes with it.
 
 **Scale.**
 

@@ -3,6 +3,13 @@
 // (docs/AOI-spec-1.0-draft.md, audit §276).
 //
 //   node tools/consolidate/pointers.mjs <label> [...]      e.g. 7.4 3.1 0.3
+//   node tools/consolidate/pointers.mjs --row <symbol>     e.g. h_min, "κ_R"
+//
+// --row is for §6.4, whose rows are cited by the parameter's name and not by a
+// section number: every mention of the symbol outside its own row is listed with
+// its context. The bare symbol is searched, not "the h_min row" alone — in the
+// §6.4 trial two lists that name a row by its symbol were missed that way, and
+// one of them contradicted the row (audit §277).
 //
 // Every "§<label>'s <phrase>" outside the section itself is listed, the phrase
 // cut at the first punctuation, with the sections that use it. What a phrase
@@ -19,12 +26,29 @@ import { sections } from '../check-consolidation.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const labels = process.argv.slice(2);
-if (!labels.length) {
-  console.error('usage: node tools/consolidate/pointers.mjs <label> [...]');
+if (!labels.length || (labels[0] === '--row' && labels.length !== 2)) {
+  console.error('usage: node tools/consolidate/pointers.mjs <label> [...] | --row <symbol>');
   process.exit(2);
 }
 const text = readFileSync(join(ROOT, 'docs', 'AOI-spec-0.9.md'), 'utf8').split('\r\n').join('\n');
 const secs = sections(text);
+if (labels[0] === '--row') {
+  const symbol = labels[1];
+  const re = new RegExp(`(?<![\\p{L}\\p{N}_])${symbol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'gu');
+  let n = 0;
+  for (const s of secs) {
+    for (const line of s.body.split('\n')) {
+      if (line.startsWith('| ') && line.slice(2).split(' (')[0].split(' / ').includes(symbol)) continue;
+      for (const m of line.matchAll(re)) {
+        n++;
+        const from = line.startsWith('| ') ? line.slice(2, 26).split(' (')[0] : s.heading.replace(/^#+\s*/, '').slice(0, 20);
+        console.log(`  [${from}] …${line.slice(Math.max(0, m.index - 180), m.index + 220).replace(/\*\*/g, '')}…`);
+      }
+    }
+  }
+  console.log(`== ${symbol}: ${n} mention(s) outside its own row`);
+  process.exit(0);
+}
 const esc = (s) => s.replace(/\./g, '\\.');
 for (const label of labels) {
   const own = secs.find((s) => new RegExp(`^#{2,3} ${esc(label)}[ .]`).test(s.heading));

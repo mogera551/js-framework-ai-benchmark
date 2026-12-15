@@ -233,6 +233,44 @@ should be deducted, and one in which every framework is equally terse should not
 Anchoring both the same way would make one of them measure something it is not
 for.
 
+### 6.4 Calibration Registry
+
+**κ_R.**
+
+- *The pooled panel as the unit.* The pool is pooled across the panel precisely so
+  that a version-wide route is not settled on one framework's sample.
+- *The judgment floor.* An argument stated at a pool the row itself calls an upper
+  reading needs a floor under it. Without one the destructive branch of consumer
+  (2) would be taken on a point estimate whose standard error the version had no
+  rule about.
+- *Why the point estimate and not a one-sided bound.*
+  - Every other judged threshold names its interval side, so the choice is stated.
+  - Judging on a one-sided lower bound would raise the effective bar by an amount
+    that runs from about 0.8 at the judgment floor to about 0.76 at the largest
+    registered pool, the bar being 0.7 + 1.645 · SE and SE falling as the pool
+    grows. It rises for every consumer at once, this being one parameter and not
+    five; the size of the rise differs.
+  - A bound raising the bar uniformly would fire the light branches on sampling
+    noise to buy protection the destructive ones already have from the size of
+    their pools. The destructive consequences are therefore taken on measured
+    disagreement rather than on sampling noise because the pool is large, and not
+    because the estimator is a bound.
+- *The split's criterion* is stated so that a reader can re-derive the split from
+  the five sections rather than take the row's word for it.
+
+**s_base.** Being sized against s_base and being an arm whose width is s_base are
+not the same dependency, which is why both are named. The three denominators
+differing, a single ratio written for all three would be false of one of them.
+
+**h_min.** Both sides of the (ii) are written because the row's (iv) is a
+grid-membership argument every value on that grid satisfies.
+
+**n_core_min.** What the floor secures is §6.1's core-gate distinction on the type
+with the smallest core set, and a raise that deletes that type secures it by
+removing the case it was written for. A deliverable a floor is placed on is a
+deliverable authoring can fail to supply. Without the (iii) naming §4.5-e, a revision
+that deletes a task type would reach no branch at all.
+
 ### 7.4 Three-Way Variance Decomposition
 
 **The trap row's intervals.**

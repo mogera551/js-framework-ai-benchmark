@@ -79,7 +79,10 @@ const OLD = [
 // 6. a quotation that resolved in 0.9 and no longer resolves is caught
 {
   const f = check(OLD, OLD.replace('Here is a quoted rule of the second section,', 'Here is the second section\'s rule, reworded,'));
-  ok(f.quotations.includes('a quoted rule of the second section'), 'a broken quotation is caught', JSON.stringify(f.quotations));
+  ok(f.quotations.length === 0 && f.pending_quotations.includes('a quoted rule of the second section'), 'a quotation broken from a section not yet consolidated is listed and waits', JSON.stringify(f));
+  const done = OLD.replace('Here is a quoted rule of the second section,', 'Here is the second section\'s rule, reworded,').replace(' The earlier form said otherwise.', '');
+  const d = check(OLD, done);
+  ok(d.quotations.includes('a quoted rule of the second section'), 'a quotation broken in consolidated text is caught', JSON.stringify(d.quotations));
   const g = check(OLD, OLD.replace(' The term "a quoted rule of the second section" is used here.', ''));
   ok(g.quotations.length === 0, 'a quotation removed with its sentence is not a broken one', JSON.stringify(g.quotations));
 }
@@ -113,6 +116,24 @@ const OLD = [
   ok(k.references.dropped.length === 0, 'a reference kept by the rationale file is not listed as dropped', JSON.stringify(k.references.dropped));
   const l = check(OLD, body, rat.replace('### 1.1 One', '### 1.1 One\n\nSee §8.8.'));
   ok(l.references.invented.includes('§8.8'), 'a reference invented in the rationale file is caught', JSON.stringify(l.references));
+}
+
+// 9. §6.4 is consolidated a line at a time (audit §277): a row still 0.9's is not
+//    checked, a changed one is, and no other section gets that treatment
+{
+  const REG = (one, two) => ['# Title', '', '### 6.4 Calibration Registry', '', '| Parameter | V |', '|---|---|', one, two, ''].join('\n');
+  const a1 = '| x_1 | 5, the earlier form having said 6 (§1.2) |', a2 = '| x_2 | 7, the earlier form having said 8 (§1.3) |';
+  const f = check(REG(a1, a2), REG('| x_1 | 5 (§1.2) |', a2));
+  ok(f.history.length === 0, 'a row still identical to 0.9 is not checked for history', JSON.stringify(f.history));
+  const s = f.sections.find((x) => x.heading.startsWith('### 6.4'));
+  ok(s.lines?.done === 1 && s.lines?.of === 2 && s.done_old_bytes === Buffer.byteLength(a1), 'the part done is counted by line', JSON.stringify(s));
+  const g = check(REG(a1, a2), REG('| x_1 | 5, the earlier form gone (§1.2) |', a2));
+  ok(g.history.length === 1, 'history left in a changed row is caught', JSON.stringify(g.history));
+  const h = check(REG(a1, a2), REG('| x_1 | 5 |', a2));
+  ok(h.references.dropped.some((d) => d.refs.join() === '§1.2'), 'only the changed row\'s references are compared', JSON.stringify(h.references.dropped));
+  const other = (t) => t.replace('### 6.4 Calibration Registry', '### 6.5 Other');
+  const i = check(other(REG(a1, a2)), other(REG('| x_1 | 5 (§1.2) |', a2)));
+  ok(i.history.length === 1, 'any other section is checked whole', JSON.stringify(i.history));
 }
 
 console.log(`${passed} passed, ${failed} failed`);

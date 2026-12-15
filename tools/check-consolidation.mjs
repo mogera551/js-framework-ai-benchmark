@@ -44,6 +44,12 @@
 //                without a word. Spans that do not resolve in 0.9 either (a
 //                prompt, an external string) are left alone.
 //
+// §6.4 is consolidated a line at a time (audit §277): each of its rows is one
+// line, and the section is 29% of the text. There the lines still identical to
+// 0.9's are the part not done yet; history, dropped references and sizes are
+// read off the lines that changed. tools/consolidate/compare-registry.mjs checks
+// the rows themselves.
+//
 // What this does not check: meaning. A section can pass all four and say
 // something else.
 
@@ -133,6 +139,9 @@ export function resolves(text, span) {
   return n >= 2;
 }
 
+/** Sections consolidated a line at a time. */
+const BY_LINE = /^### 6\.4 /;
+
 /** History phrases used (not mentioned inside double quotes) in a body of text. */
 function historyIn(heading, body, where) {
   // A phrase inside double quotes is mentioned, not used: the header names
@@ -165,8 +174,13 @@ export function check(oldText, newText, rationaleText = null) {
     references: { invented: [], dropped: [] },
     history: [],
     quotations: [],
+    pending_quotations: [],
     sections: [],
   };
+  // the text already consolidated, with the rationale file: what a quotation
+  // standing in it must resolve is this step's, and what a quotation standing in
+  // 0.9's verbatim text must resolve waits for that text
+  let doneText = rationaleText ?? '';
 
   // headings: the normative text carries 0.9's, in order
   const n = Math.max(a.length, b.length);
@@ -191,18 +205,32 @@ export function check(oldText, newText, rationaleText = null) {
   for (let i = 0; i < Math.min(a.length, b.length); i++) {
     const ratBody = ratByHeading.get(a[i].heading) ?? '';
     const same = a[i].body === b[i].body && !ratBody;
+    // the part of the section that is done: all of it, or the changed lines
+    let oldPart = a[i].body, newPart = b[i].body, lines = null;
+    if (!same && BY_LINE.test(a[i].heading)) {
+      const la = a[i].body.split('\n'), lb = b[i].body.split('\n');
+      const inA = new Set(la), inB = new Set(lb);
+      const goneA = la.filter((l) => !inB.has(l));
+      oldPart = goneA.join('\n');
+      newPart = lb.filter((l) => !inA.has(l)).join('\n');
+      lines = { done: goneA.length, of: la.filter((l) => l && !/^(#|\|-|-{3}|\| Parameter \|)/.test(l)).length };
+    }
     findings.sections.push({
       heading: a[i].heading,
       consolidated: !same,
+      lines,
       old_bytes: Buffer.byteLength(a[i].body),
       new_bytes: Buffer.byteLength(b[i].body),
+      done_old_bytes: same ? 0 : Buffer.byteLength(oldPart),
+      done_new_bytes: same ? 0 : Buffer.byteLength(newPart),
       rationale_bytes: Buffer.byteLength(ratBody),
     });
     if (same) continue;
-    const ra = refs(a[i].body), rb = refs(b[i].body + '\n' + ratBody);
+    doneText += '\n' + newPart;
+    const ra = refs(oldPart), rb = refs(b[i].body + '\n' + ratBody);
     const dropped = [...ra].filter((r) => !rb.has(r));
     if (dropped.length) findings.references.dropped.push({ heading: a[i].heading, refs: dropped });
-    findings.history.push(...historyIn(a[i].heading, b[i].body, 'normative'));
+    findings.history.push(...historyIn(a[i].heading, newPart, 'normative'));
     if (ratBody) findings.history.push(...historyIn(a[i].heading, ratBody, 'rationale'));
   }
   if (ratTitle) findings.history.push(...historyIn(ratTitle.heading, ratTitle.body, 'rationale'));
@@ -215,7 +243,12 @@ export function check(oldText, newText, rationaleText = null) {
     if (!resolves(oldText, q)) continue; // never resolved: a prompt, an external string
     // the quotation itself is gone with its sentence's rewrite: nothing quotes the span any more
     if (!newAll.includes(`"${q}"`) && !newAll.includes(`“${q}”`)) continue;
-    if (!resolves(newAll, q)) findings.quotations.push(q);
+    if (resolves(newAll, q)) continue;
+    // The quoting sentence is still 0.9's verbatim: it may be a history clause
+    // that goes when its section is done (§4.5 quotes an earlier form of the
+    // n_core_min row). It is listed until then, and fails if it outlives that.
+    const inDone = doneText.includes(`"${q}"`) || doneText.includes(`“${q}”`);
+    (inDone ? findings.quotations : findings.pending_quotations).push(q);
   }
   return findings;
 }
@@ -233,8 +266,11 @@ if (isMain) {
     const sum = (k, rows) => rows.reduce((t, s) => t + s[k], 0);
     console.log(`${NEW}${rationale == null ? '' : ` and ${RATIONALE}`} against ${OLD}`);
     console.log(`  sections consolidated: ${done.length} of ${f.sections.length}; whole text ${kb(sum('new_bytes', f.sections))} KB against ${kb(sum('old_bytes', f.sections))} KB`);
-    console.log(`  the consolidated sections: ${kb(sum('old_bytes', done))} KB in 0.9 → ${kb(sum('new_bytes', done))} KB normative + ${kb(sum('rationale_bytes', done))} KB rationale`);
-    for (const s of done) console.log(`    ${s.heading.slice(0, 56).padEnd(56)} ${kb(s.old_bytes).padStart(7)} → ${kb(s.new_bytes).padStart(6)} + ${kb(s.rationale_bytes).padStart(5)} KB`);
+    console.log(`  the consolidated text: ${kb(sum('done_old_bytes', done))} KB in 0.9 → ${kb(sum('done_new_bytes', done))} KB normative + ${kb(sum('rationale_bytes', done))} KB rationale`);
+    for (const s of done) {
+      const name = s.lines ? `${s.heading} (${s.lines.done} of ${s.lines.of} lines)` : s.heading;
+      console.log(`    ${name.slice(0, 56).padEnd(56)} ${kb(s.done_old_bytes).padStart(7)} → ${kb(s.done_new_bytes).padStart(6)} + ${kb(s.rationale_bytes).padStart(5)} KB`);
+    }
     console.log(`  headings: ${f.headings.length ? 'DIFFER' : 'identical'}`);
     for (const h of f.headings) console.log(`    at ${h.index}: ${h.old} | ${h.new}`);
     if (rationale != null) console.log(`  rationale headings outside 0.9's order: ${f.rationale_headings.length ? f.rationale_headings.join(' | ') : 'none'}`);
@@ -245,6 +281,10 @@ if (isMain) {
     for (const h of f.history) console.log(`    ${h.heading.slice(0, 40)} (${h.where}): "${h.phrase}" … ${h.context.replace(/\s+/g, ' ')}`);
     console.log(`  quotations that resolved in 0.9 and no longer do: ${f.quotations.length || 'none'}`);
     for (const q of f.quotations) console.log(`    "${q}"`);
+    if (f.pending_quotations.length) {
+      console.log(`  the same, quoted from a section not yet consolidated (listed, not failed): ${f.pending_quotations.length}`);
+      for (const q of f.pending_quotations) console.log(`    "${q}"`);
+    }
     console.log(failed ? `FAILED: ${failed} finding(s)` : 'passed');
   }
   process.exit(failed ? 1 : 0);

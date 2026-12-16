@@ -371,6 +371,14 @@ above admits. It contains:
 - a section that states the first measurement's limitations, item by item;
 - the statement that AOI@2026-12 is 1.0's first measurement.
 
+**Progress.**
+
+- The entries of the contradictions ledger that could reach a result were checked
+  against the instruments and Stage 5's runs (audit §282):
+  `docs/AOI-spec-1.0-readings.md`. Six choices reached the first measurement, one of
+  them a composite (vue's). It holds a proposed reading for each entry and a proposed
+  rule for the rest. Neither is decided.
+
 **Checks:**
 
 - the scorer's report is byte-identical;

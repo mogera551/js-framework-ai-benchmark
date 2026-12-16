@@ -21,8 +21,9 @@ Line numbers are `docs/AOI-spec-0.9.md`'s.
   AOI@2026-12 published is not open to 1.0 (the draft's rule for what 1.0's text
   may add), so an entry that reaches a score is settled the way the scorer reads
   it, or is carried to the next measurement.
-- An entry is a place to look, as the splitters and reviewers reported it. It
-  has not been checked against the instruments.
+- An entry is a place to look, as the splitters and reviewers reported it. The ones
+  that can reach a result have been checked against the instruments since (audit
+  §282): `docs/AOI-spec-1.0-readings.md`.
 
 **Entries that can reach a score, a gate, a published value or what has to be run
 again.** These come first in step 2:

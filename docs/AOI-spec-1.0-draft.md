@@ -388,7 +388,7 @@ in the record. It contains:
   them a composite (vue's). The user took the proposed
   reading for each entry and the rule for the other 370 (audit §283).
 - All 415 entries are settled and the text is built (audit §284):
-  `docs/AOI-spec-1.0.md`, from 451 recorded changes. The older holes #1 to #5, #8, #9 and
+  `docs/AOI-spec-1.0.md`, from 451 recorded changes before the review of step 3. The older holes #1 to #5, #8, #9 and
   most of #12 were closed by the text of 0.7 to 0.9; #12's rest is §13-11. #14, #15, #16 and
   #18 are closed in 1.0's text, and #19 in `docs/AOI-spec-1.0-editing.md`.
 
@@ -400,8 +400,33 @@ in the record. It contains:
 
 ### Step 3 — adoption
 
-The review the earlier versions went through, then adoption. Two questions are
-decided then, not now:
+The review the earlier versions went through, then adoption.
+
+**The review (audit §286).**
+
+- First round: seven readers took the text a part each, and one wrote a scorer from the
+  text alone, without the existing one or the published values. Its point values are the
+  published ones, 187 of 187. The round gave 126 findings, 26 of them severe, answered
+  by 77 changes and a rewritten §15.
+- Second round: two new readers took those changes and §15. 34 findings, one severe.
+- Third round: one reader took the answers to the second. 6 findings, none severe, and
+  the review closed there. The answers are files 13 to 15 of
+  `docs/AOI-spec-1.0-changes/`.
+- What it found that a reader of the results needs: N_idle was read on 20 of the 160 pilot
+  runs its row names. Over the 160 it would be 6, and the first two frameworks would
+  change places. The user chose on 2026-12-17 to state it as a limitation and go on to
+  adoption, with no new measurement.
+
+**What adoption does:**
+
+1. The title block takes the adoption date and status, and 1.0 becomes canonical.
+2. The text stops being a build product. The record of changes stays as it is.
+3. The publication set and its bundle are rebuilt with v2's prompts, answer keys and 2,800
+   traces, and with the 1,028 Stage 4 traces §2.4 covers and the set left out (p21, p22 and
+   p24 to p27; the user's decision of 2026-12-17). It goes to the private repository.
+   Making that repository public stays the user's step.
+
+Two questions are decided then, not now:
 
 - whether the publication and the §2.4 set are relabelled 1.0 or carried as
   0.9's with a pointer;

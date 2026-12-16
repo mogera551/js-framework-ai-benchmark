@@ -126,7 +126,7 @@ artifact reject such a trace rather than pass it through unread.
   cost.
 - `agent.step`. Without it an agent that only reads the working tree would
   advance no counter and could suppress the hint ladder indefinitely.
-- `exec.accept`. None of the three readings of `core[]` is derivable from a bare
+- `exec.accept`. None of the readings of `core[]` is derivable from a bare
   pass count, which is why the per-assertion form is fixed rather than left to
   the implementer.
 - `exec.accept`, where the acceptance set could not be run. An empty list would
@@ -323,7 +323,7 @@ renames.
 - The edge is required to sit in a module the run touched for the same reason the
   reinstated files are. Quantified over every module of the artifact, the limb is
   an existential over the whole import graph, which a scaffold that uses computed
-  specifiers or dynamic `import()` for code splitting satisfies in every run. The
+  specifiers for code splitting satisfies in every run. The
   exclusion would vanish for such a framework and stand for one whose scaffold
   resolves statically, and the six readings would then be computed over
   populations that differ by a framework's build idiom rather than by what an
@@ -871,9 +871,9 @@ could never be reached and §3.1's closure of the third channel could be lost
 without anything recording it.
 
 **Listing outside the ranking.** C0, C1 and the trap row all require a removal
-the check has just shown breaks the tree. Three of the five conditions therefore
-have no defined working tree for the framework, and a composite assembled from
-the remaining two would not be this index's.
+the check has just shown breaks the tree. C0, C1 and the trap tasks therefore have
+no defined working tree for the framework, and a composite assembled from what
+remains would not be this index's.
 
 **The deliberate exit.**
 
@@ -1876,12 +1876,15 @@ throughout and carried no error of either class.
 **Why the absent-cell set and not the empty population alone.** Withholding in
 the trap cells alone reaches a lower deduction more cheaply than withholding
 everywhere. As a framework withholds, F's and B's populations shrink to the
-artifacts the agent chose to produce and both deductions fall monotonically,
+artifacts the agent chose to produce, and either deduction can fall with them,
 which is a whole range of states the framework's choices alone reach, of which
 the empty population is one end. The absent-cell set is what makes every point
 of that range a published state rather than only its end.
 
-**Why a version with no calibration is not given a 0.**
+**Why a version whose panel leaves the rule unresolved is not given a 0.** This is
+not the state in which neither class has an agreement at κ_R, whose 0 is the sum of
+two classes that contribute 0 each and is published with that state named. Where
+the rule is unresolved:
 
 - A 0 would make the deduction constant by construction across every framework
   in the version, which §7.1's non-degeneracy principle says is not a
@@ -1916,10 +1919,10 @@ so that the ceiling the eventual anchoring is taken under is one whose movements
 are on the record rather than silent. Undeclared, it would be the un-anchoring
 route by another door, the first panel fixing φ under whatever ceiling it finds.
 
-**The gates and non-submission.** That a withholding framework pays nothing
-through the gates below g_fire does not depend on how an unsubmitted run is
-graded: a threshold charges nothing below itself whatever the run's gate value
-is.
+**The gates and non-submission.** A withholding framework pays nothing
+through the gates because the harness grades the tree of an unsubmitted run at its
+own checkpoints. Comprehension apart, withholding leaves the run in the population
+the share is taken over, and its verdict is still read off its own trees.
 
 **One slope rather than two.** It keeps F from becoming a second weight vector.
 Separate slopes would encode a judgment about whether a borrowed convention is
@@ -1942,9 +1945,9 @@ high-P FW, offsetting gains would render the real damage invisible.
 - Tokens are counted with tokenizer_id so that the count does not move when the
   model set does.
 
-**Clipping.** The lower half of the panel at exactly 0 is accepted deliberately:
-B prices verbosity *relative to peers*, and a framework at or below the median is
-not verbose relative to them.
+**Clipping.** That every point at or under the lower knot sits at exactly 0 is
+accepted deliberately: B prices verbosity *relative to peers*, and a count at or
+below the median is not verbose relative to them.
 
 **B_max as the top of the range.** That is what makes a revision to F_max reach
 this deduction at all. A map re-scaled between knots read off another panel is
@@ -2721,7 +2724,7 @@ rather than for the classifiers because three of the five are not classifiers.
   reads as though the other were a defect. Both quantities are published so that a
   reader comparing two frameworks can see which trade each made.
 - A binary `hint.given` share does not separate a panel pointed at entry points from
-  one handed corrected versions, hence the break-out by ladder step.
+  one handed the norm, hence the break-out by ladder step.
 - Publishing three exclusive shares instead of the two break-outs and their union
   would lose the union a reader actually compares across frameworks.
 - Both channels are carried because the one-shot window forbids both. The `exec.*`
@@ -2830,8 +2833,9 @@ rather than for the classifiers because three of the five are not classifiers.
 - Cells are counted by n_lev and not by n_trap because reading the two symbols
   as one would make every cell count in this row and in §7.6 a count of tasks
   where the aggregation counts levels.
-- The breach condition is a conjunction of n_lev and n_trap because that is what
-  the arithmetic depends on.
+- The breach condition is stated on where R's whole weight falls because that is
+  what the arithmetic depends on. n_lev and n_trap do not give it alone once §5.3
+  untraps a norm whose task still runs.
 - The held-out tasks are published because the shares alone say a cell shrank
   and not why. From §4.1's matrix and the surviving shares a reader could
   reconstruct neither the difference nor its cause.
@@ -3073,8 +3077,8 @@ best case.
 **Why AOI-core's ceiling is spelt out.** It is attained with one of the nine
 axes carrying a value the design assigns rather than measures. That is exactly
 the property the section states about the top of the scale, and the reason it is
-stated. The consequence for AOI-total is worth naming, because its Closed-loop
-band is reachable only on a demoted composite.
+stated. The consequence for AOI-total is worth naming, because 100 is
+reachable on it only with L demoted, where P keeps its three cells.
 
 **Half-open bands.** Composite values are continuous: the pair is rescaled by
 (w_I + w_R)/w_I, demotion multiplies by π, and F is a continuous function of a

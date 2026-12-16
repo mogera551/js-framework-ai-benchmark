@@ -36,6 +36,9 @@ the specification and the rationale file from the record. Neither is edited by h
   writes no count of catalog acceptance's checks, and no list of §0.4 carries the duty to
   write a comparability clause. §7.6's clauses are written by whoever adds, renames or
   withdraws a published quantity, in the same edit.
+- The second column of §6.4's table is headed "Registered value (provisional)".
+- *The predicates that read diff_id* are three: §4.4's, §2.2's evidential test and §2.2's
+  shipped-test predicate. Whoever adds one names it in the diff_id row and in §7.6.
 
 **New sections.** §14 and §15 are numbered after §13, whose number and heading stay. A
 rule about versions and releases goes to §14. A fact about the first measurement goes

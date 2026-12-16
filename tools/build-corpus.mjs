@@ -172,6 +172,11 @@ for (const src of sources.repositories ?? []) {
   mkdirSync(into, { recursive: true });
   const steps = [
     'git init -q',
+    // THE LINE ENDS ARE PART OF THE SEAL. The corpus was sealed from a checkout that
+    // wrote CRLF, and every digest of a repository document is over those bytes. Left to
+    // the machine's own setting, a checkout that keeps LF rebuilds other bytes and
+    // reports all of them as moved (audit §286).
+    'git config core.autocrlf true',
     `git remote add origin https://github.com/${src.repo}.git`,
     'git sparse-checkout init --cone',
     `git sparse-checkout set ${(src.paths ?? []).map((x) => `"${x}"`).join(' ')}`,

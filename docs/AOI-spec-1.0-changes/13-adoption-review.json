@@ -1,0 +1,1319 @@
+[
+ {
+  "id": "review P4-1",
+  "kind": "reading",
+  "settled": "A package import is no edge of the import graph. Only a computed specifier is unresolved.",
+  "ground": "registry@ef3852f8a1966801, its resolver reading (audit §256): \"a bare specifier names a package and is no edge\"; tools/score/lib/resolve.mjs. 13 runs at angular edited the scaffold's test file and wrote a package import: by the cell's old words angular's B would be 0.800 and its AOI-total 61.83, against the published 0.539 and 62.15.",
+  "edits": [
+   {
+    "in": "6.4",
+    "cell": "prose",
+    "find": "a specifier computed at run time, a dynamic `import()` on a non-literal expression, or a module the manifests do not map is **unresolved**",
+    "replace": "a specifier computed at run time, in a `require` call or a dynamic `import()`, is **unresolved**; a literal one in a dynamic `import()` is read as an `import` is; and a literal specifier that is neither relative to the importing file nor under a declared alias names a package and is no edge of the artifact's graph, resolved or unresolved"
+   }
+  ]
+ },
+ {
+  "id": "review P1-1",
+  "kind": "reading",
+  "settled": "A task that turns on no norm receives step 1 of the ladder alone.",
+  "ground": "tools/harness.mjs (RULE.ladder, inject) since its first version: steps 2 and 3 state the norm. Nine runs of angular × claude-opus-5-5 had a second idle detection and one hint.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "recording every injection as `hint.given`. **The ladder has three steps**;",
+    "replace": "recording every injection as `hint.given`. **A task that turns on no norm receives step 1 alone**, steps 2 and 3 stating the norm the task turns on: its ladder is exhausted after that step, and what this section says of the stretch past the third step holds of it from there. **The ladder has three steps**;"
+   }
+  ]
+ },
+ {
+  "id": "review P2-3",
+  "kind": "reading",
+  "settled": "The push bundle takes whole documents in rank order, passes over one that does not fit, and differs with the paraphrase variant.",
+  "ground": "tools/push-bundle.mjs, unchanged since 2026-09-02; tools/harness.mjs. 33 of the 80 bundles of the first measurement leave out the top-ranked document, and the two variants share a bundle at 7 of 40 (task, framework, budget) triples.",
+  "edits": [
+   {
+    "in": "3.1",
+    "find": "and the top-ranked documents are concatenated up to the τ budget.",
+    "replace": "and the documents are taken whole in rank order into the τ budget, one that does not fit in what is left of it being passed over and the next one tried."
+   },
+   {
+    "in": "3.1",
+    "find": "the *bundle* is a function of (task, framework), since",
+    "replace": "the *bundle* is a function of (task, framework, paraphrase variant) at a given budget, since"
+   },
+   {
+    "in": "3.1",
+    "find": "It is **deterministic** at that pair: the same task and framework return the same bundle in every run,",
+    "replace": "It is **deterministic** at those: the same task, framework and variant return the same bundle at the same budget in every run,"
+   },
+   {
+    "in": "3.1",
+    "find": "The coverage figure §7.5 publishes is per task and framework.",
+    "replace": "The coverage figure §7.5 publishes is per task and framework, at each push point and variant."
+   },
+   {
+    "in": "7.5",
+    "find": "that the bundle is therefore a function of (task, framework).",
+    "replace": "that the bundle is therefore a function of (task, framework, paraphrase variant) at a given budget, so the share is given at each push point and variant."
+   }
+  ]
+ },
+ {
+  "id": "review X-3, X-4, X-5 and P3-7",
+  "kind": "reading",
+  "settled": "B leaves out the files a task's manifest lists as given, changed or not, and the scaffold's own tests; it takes the two Generation L1 tasks' runs as one set; its knots are read off one count per framework and its deduction at each point.",
+  "ground": "registry@ef3852f8a1966801, its b_count and shipped_tests readings (audit §256); tools/score/axes/b.mjs and tools/score/lib/panel.mjs, 2026-12-03. A scorer written from the text alone met each as a choice, and each moves a composite by up to 0.52. react is the median framework and publishes a B of 0.179, one of its points standing over the knot.",
+  "edits": [
+   {
+    "in": "6.3",
+    "find": "less the modules the task hands over; a test file the run writes itself is counted.",
+    "replace": "less the modules the task hands over, which are the files its manifest lists as `given`, whether or not the run changed them; a test file the run writes itself is counted."
+   },
+   {
+    "in": "6.3",
+    "find": "excluding the task's shipped test files (§2.2) — and not cumulative generation.",
+    "replace": "excluding the shipped test files §2.2 excludes, the scaffold's own among them — and not cumulative generation."
+   },
+   {
+    "in": "2.2",
+    "find": "**Two consequences are stated.** A test file the agent *creates* is not excluded.",
+    "replace": "**Three consequences are stated.** A test file the agent *creates* is not excluded."
+   },
+   {
+    "in": "6.3",
+    "find": "A framework × model point enters the map with the mean over the Generation cells of each cell's median over its submitted runs.",
+    "replace": "A framework × model point enters the map with the mean over the Generation cells of each cell's median over its submitted runs, the two Generation L1 tasks' runs taken as one set. The knots are read off one count per framework, the mean of its points', and the deduction is taken at each point (§7.2)."
+   },
+   {
+    "in": "6.3",
+    "find": "so the whole lower half of the panel sits at exactly 0 and B does not discriminate inside it at all; B's effective band",
+    "replace": "so every point at or under it sits at exactly 0 and B does not discriminate among those points at all, while a framework whose count is at or under it still publishes a B above 0 where one of its points stands over it; B's effective band"
+   },
+   {
+    "in": "6.4",
+    "find": "so setting the upper knot at twice the median makes the median framework pay nothing and a framework at twice the median pay the whole tax.",
+    "replace": "so setting the upper knot at twice the median makes a count at the median pay nothing and a count at twice the median pay the whole tax.",
+    "cell": "prose"
+   }
+  ]
+ },
+ {
+  "id": "review X-2",
+  "kind": "reading",
+  "settled": "An interval resamples the runs of each (cell × condition) unit, its tasks and variants pooled, and reads a bound by linear interpolation between the ordered draws.",
+  "ground": "tools/score/lib/ci.mjs, 2026-12-03 (audit §256). With it a scorer written from the text gives all 20 published endpoints once it draws in the same order.",
+  "edits": [
+   {
+    "in": "7.4",
+    "find": "over the runs of each unit, the paraphrase variants pooled and B's knots held at the panel's, with the resample count",
+    "replace": "over the runs of each (cell × condition) unit, its tasks and paraphrase variants pooled and B's knots held at the panel's, each bound read by linear interpolation between the ordered draws, with the resample count"
+   }
+  ]
+ },
+ {
+  "id": "review P5-6 and P6-20",
+  "kind": "reading",
+  "settled": "A pair of axes one of which is constant has no correlation, and no verdict is taken on it. A constant P_L1 gives no residual.",
+  "ground": "the first measurement was in both states, and neither the rows nor §11-8 and §7.3 named them; corpus/stage-5-0.9.json, redundancy_audit (\"not defined\"), and the P residual row. No other reading is possible where the statistic does not exist.",
+  "edits": [
+   {
+    "in": "11",
+    "find": "**The side is stated here, this clause owning the decision rule.**",
+    "replace": "**Where one axis of a pair takes one value at every point, the pair has no ρ: neither antecedent can hold, no verdict is taken on it, and the row says which axis was constant.** **The side is stated here, this clause owning the decision rule.**"
+   },
+   {
+    "in": "6.4",
+    "find": "**(iii)** Exceedance is the state, and the sign-aware branch it selects",
+    "replace": "**(iii)** Exceedance is the state, and so is a pair with no ρ, whose branch is §11-8's as well; the sign-aware branch exceedance selects"
+   },
+   {
+    "in": "7.3",
+    "find": "raw-knowledge efficiency after controlling for popularity.",
+    "replace": "raw-knowledge efficiency after controlling for popularity. Where P_L1 is the same at every point the regression has no slope, and the row says that in place of a residual."
+   }
+  ]
+ },
+ {
+  "id": "review P3-1",
+  "kind": "user",
+  "settled": "Where the selection holds placements and every one is untrapped for want of a gold document, R is not measurable and the trap cells still run.",
+  "ground": "audit §286: the user's decision of 2026-12-17. The first measurement ran the trap tasks of such norms and counted them in A and the gates (two of solid's four, one of svelte's).",
+  "edits": [
+   {
+    "in": "5.3",
+    "find": "exactly as under the s_min floor, with the same consequences for the populations that lose those cells (§5.2-I, §6.2, §7.1).",
+    "replace": "exactly as under the s_min floor, with the same consequences for the populations that lose those cells (§5.2-I, §6.2, §7.1). **The trap cells stop where the selection holds no placement.** Where it holds placements and every one of them is untrapped for an empty gold document set (below), m is 0 with n_trap above 0: R is annotated not-measurable and R_effective is 0 on the same ground, the trap cells run and stay in the populations of A, the gates and F, and what another section says of an unrun trap row under this branch is said of the first state alone."
+   },
+   {
+    "in": "5.2",
+    "find": "the branches of §5.3 fire — R is not measurable, R_effective is 0, and **the trap cells are not run at all**, so A, the gates and F",
+    "replace": "the branches of §5.3 fire — R is not measurable, R_effective is 0, and, where the selection is left with no placement, **the trap cells are not run at all**, so A, the gates and F"
+   }
+  ]
+ },
+ {
+  "id": "review P1-5",
+  "kind": "user",
+  "settled": "A run that left no trace because the host or its operator stopped the harness is made again and counted with the failed starts.",
+  "ground": "audit §286: the user's decision of 2026-12-17. The first measurement did this three times (§15).",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "Aborted runs are not re-run to restore the §10-1 allocation. A failed start is not one of them.",
+    "replace": "Aborted runs are not re-run to restore the §10-1 allocation. A failed start is not one of them, and neither is a run that left no trace because the host or its operator stopped the harness before `run.end`: it is made again and counted with the failed starts."
+   }
+  ]
+ },
+ {
+  "id": "review P5-7",
+  "kind": "user",
+  "settled": "The converging runs are the pilot's runs that ended green. A run a ceiling stopped counts as converging where its last submission's green distance was smaller than its predecessor's.",
+  "ground": "audit §286: the user's decision of 2026-12-17. tools/measure-run-limit.mjs reads the two distributions over the runs that ended green, under which a run a ceiling stopped could never be one, and the raise could not fire.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the pilot observing the tool-latency and call-volume distributions of converging runs and returning what the fixed wall-clock buys at them",
+    "replace": "the pilot observing the tool-latency and call-volume distributions of converging runs, its runs that ended green, and returning what the fixed wall-clock buys at them"
+   },
+   {
+    "in": "6.4",
+    "find": "raising either where it truncates a run that was converging",
+    "replace": "raising either where it truncates a run that was converging — a run a ceiling stopped counts as one where its last submission's green distance was smaller than its predecessor's (§2.3) —"
+   }
+  ]
+ },
+ {
+  "id": "review P2-10",
+  "kind": "user",
+  "settled": "The Δ_mix interval is the wider of the normal-approximation one and the hybrid-score one, and the pull-suppression bound is 1 where C-mix never fired.",
+  "ground": "audit §286: the user's decision of 2026-12-17. corpus/c-mix-check-0.9.json holds both intervals, and the check closed on either.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "The interval for |Δ_mix| is Δ_mix's two-sided interval folded at zero",
+    "replace": "The interval for |Δ_mix| is Δ_mix's two-sided interval, the wider of the normal-approximation one at the two arms' own rates and the hybrid-score one (Wilson's on each arm), the first having no width where both rates are 0 or 1, folded at zero"
+   },
+   {
+    "in": "3.5",
+    "find": "which rises as s rises, and the reported quantity s = 1 − ρ̂ carries the one-sided 95% upper bound 1 − ρ̂(1 − 1.645 · SE_rel(s));",
+    "replace": "in which p₁ is the firing rate under C2 and ρ the ratio of the C-mix rate to it, not §3.1's fidelity; it rises as s rises, and the reported quantity s = 1 − ρ̂ carries the one-sided 95% upper bound 1 − ρ̂(1 − 1.645 · SE_rel(s)), which is 1 where C-mix never fired;"
+   }
+  ]
+ },
+ {
+  "id": "review P2-14",
+  "kind": "user",
+  "settled": "Where the re-run verification finds a trap-target norm in the C-mix set, the document that carries it leaves the set.",
+  "ground": "audit §286: the user's decision of 2026-12-17; §5.2-I has nothing new authored at Stage 4.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "so the set has to contain none of the trap-target norms of **any** framework it will be run against.",
+    "replace": "so the set has to contain none of the trap-target norms of **any** framework it will be run against. Where the re-run finds one, the document that carries it leaves the set before the arm runs, nothing being authored in its place, and the set is published as it then stands."
+   }
+  ]
+ },
+ {
+  "id": "review P2-3, the coverage",
+  "kind": "later",
+  "settled": "Coverage is complete where every gold document is in the bundle at τ_max under every variant.",
+  "ground": "tools/score/views/l1-rows.mjs, the publication's reading of 2026-12-13, after the results. Every coverage it published is 0 at both budgets and variants.",
+  "edits": [
+   {
+    "in": "7.3",
+    "find": "the bundle is a function of (task, framework), so one task can be",
+    "replace": "the bundle differs with the framework (§3.1), and the coverage is complete where every gold document is in the bundle at τ_max under every variant, so one task can be"
+   }
+  ]
+ },
+ {
+  "id": "review P6-18 and P6-19",
+  "kind": "later",
+  "settled": "A task with no gold document set is never coverage-complete and carries no annotation, and a framework clears saturation where every one of its points does.",
+  "ground": "tools/score/views/l1-rows.mjs, the publication's readings of 2026-12-13, after the results. No published verdict parts on either.",
+  "edits": [
+   {
+    "in": "7.3",
+    "find": "and the exclusion below is applied on the coverage-complete evidence.",
+    "replace": "and the exclusion below is applied on the coverage-complete evidence. A task with no gold document set has no coverage (§4.5-f): it is never coverage-complete, and it carries no annotation."
+   },
+   {
+    "in": "7.3",
+    "find": "The estimator is this section's, and §6.4's θ_sat row holds the value.",
+    "replace": "The verdict is taken at each framework × model point (§7.2), and a framework clears where every one of its points does. The estimator is this section's, and §6.4's θ_sat row holds the value."
+   }
+  ]
+ },
+ {
+  "id": "review P5-3",
+  "kind": "later",
+  "settled": "The panel's own median of the quantity each K knot scales is published at Stage 5, in §7.5's K knot inputs row.",
+  "ground": "both K knot rows name the check, and neither §12 nor §7.5 carried it.",
+  "edits": [
+   {
+    "in": "12",
+    "find": "rather than a change to this one. Run the inter-axis redundancy audit",
+    "replace": "rather than a change to this one. Publish the panel's cross-FW median of the quantity each K knot scales, the check §6.4's two K knot rows name, in **§7.5's K knot inputs row** beside the median the knot was set from; the knots stand whatever it shows. Run the inter-axis redundancy audit"
+   },
+   {
+    "in": "7.5",
+    "find": "This row carries knot *formation* together with the diagnostics its settlement order leaves",
+    "replace": "**The first panel's cross-FW median of the same quantity is published beside them at Stage 5 (§12)**, the check both K knot rows name. This row carries knot *formation* together with the diagnostics its settlement order leaves"
+   }
+  ]
+ },
+ {
+  "id": "review P5-11",
+  "kind": "later",
+  "settled": "A truncation that moves no ceiling is recorded in the agent steps and unhinted phase row.",
+  "ground": "the decision on \"§6.4, 125\" made the record and named no destination.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and the version records the truncation and the candidate beside it.**",
+    "replace": "and the version records the truncation and the candidate beside it, in §7.5's agent steps and unhinted phase row.**"
+   },
+   {
+    "in": "7.5",
+    "find": "the tool-latency distribution run_limit's Stage 4 re-derivation read (§6.4, §12)",
+    "replace": "the record §6.4's run_limit row makes of a ceiling that truncated a converging run and stands, and the tool-latency distribution run_limit's Stage 4 re-derivation read (§6.4, §12)"
+   }
+  ]
+ },
+ {
+  "id": "review P7-12",
+  "kind": "later",
+  "settled": "registry@v is read together with its extension when two composites are compared.",
+  "ground": "§14-4. Without it no composite of the first measurement could be compared with any later version's, the extension's values entering the next registry.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "— **the stamp of §7.2 being the enumeration this rule is applied against**.",
+    "replace": "— **the stamp of §7.2 being the enumeration this rule is applied against**, `registry@v` being read together with its extension where there is one (§14), so that a later registry which differs from that object only by holding the extension's values agrees with it."
+   }
+  ]
+ },
+ {
+  "id": "review P7-11, P7-13 and P7-15",
+  "kind": "later",
+  "settled": "A version that takes a measurement runs no stage of §12 and authors no held-out variant, and a counterexample accepted against it waits for a version that measures.",
+  "ground": "§14-1, §14-2 and §14-6, which §9-1, §9-3, §9-6 and §12 did not follow.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "each version's held-out variant is one authored for it at Stage 2** (§12), which is",
+    "replace": "each version's held-out variant is one authored for it at Stage 2** (§12) — a version that takes an earlier measurement authoring none (§14) — which is"
+   },
+   {
+    "in": "12",
+    "find": "reference implementations + paraphrase variants + equivalence pair sets, including",
+    "replace": "reference implementations + paraphrase variants + each task's held-out variant (§9-1, §9-3) + equivalence pair sets, including"
+   },
+   {
+    "in": "9",
+    "find": "accepted counterexamples are processed as reclassifications in the **next** version, so",
+    "replace": "accepted counterexamples are processed as reclassifications in the **next** version that measures (§14), so"
+   },
+   {
+    "in": "Appendix A",
+    "find": "1. **A version either measures or takes an earlier version's measurement as its own**, and says which.",
+    "replace": "1. **A version either measures or takes an earlier version's measurement as its own**, and says which. A version that takes one runs no stage of §12: where this document speaks of a version's pilot, slice, panel or scored runs, or of what a stage settles or records, it speaks for that version of the measuring version's."
+   }
+  ]
+ },
+ {
+  "id": "review P7-18",
+  "kind": "later",
+  "settled": "The classifiers of §6.2 and §5.2-T are frozen with the version and are Stage 3 deliverables.",
+  "ground": "both decide a scored quantity, as the equivalence judge does; §9-4 calls itself the only list of what is frozen. The first measurement had neither (corpus/stage-4-0.9.json, classifier_conformance).",
+  "edits": [
+   {
+    "in": "9",
+    "find": "   - the equivalence judge (whose version the stamp carries as `judge@v`, §7.2);",
+    "replace": "   - the equivalence judge (whose version the stamp carries as `judge@v`, §7.2);\n   - the borrowed / invented classifier of §6.2 and the version-mixing classifier of §5.2-T, where the version has them;"
+   },
+   {
+    "in": "12",
+    "find": "error injector / equivalence judge / hint ladder",
+    "replace": "error injector / equivalence judge / the classifiers of §6.2 and §5.2-T / hint ladder"
+   }
+  ]
+ },
+ {
+  "id": "review P4-14",
+  "kind": "later",
+  "settled": "The margin of §4.5-e's equal-rate condition gets a row of §6.4 at the first version that takes the condition up.",
+  "ground": "the decision on \"§4.5, 8\" asks for a margin registered in §6.4, whose table has no row for it.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "must be shown to answer both at the same rate before the version is scored, within a margin the version registers in §6.4 before they run.",
+    "replace": "must be shown to answer both at the same rate before the version is scored, within a margin the version registers in §6.4 before they run; that table holds no row for it yet, and the first version that takes the condition up adds one."
+   }
+  ]
+ },
+ {
+  "id": "review P2-9",
+  "kind": "later",
+  "settled": "A norm held out of the scored catalog vacates its trap slot, and the re-selection reads the silent set without it.",
+  "ground": "§5.2-I holds a norm out; §4.1 named two vacating routes and not this one. It vacated no slot at the first measurement (catalog/classification.json, held_out).",
+  "edits": [
+   {
+    "in": "4.1",
+    "find": "the slots a reclassification vacates and those a failed reference implementation vacates alike",
+    "replace": "the slots a reclassification vacates, those of a norm §5.2-I holds out of the scored catalog, and those a failed reference implementation vacates alike"
+   },
+   {
+    "in": "4.1",
+    "find": "after a classification re-run it is the unique selection the constrained rule above yields from the Stage 2 selection and the corrected silent set together;",
+    "replace": "after a classification re-run, or where a norm is held out of the scored catalog (§5.2-I) and leaves the silent set with it, it is the unique selection the constrained rule above yields from the Stage 2 selection and the corrected silent set together;"
+   }
+  ]
+ },
+ {
+  "id": "review P2-15",
+  "kind": "later",
+  "settled": "The record of the first remedy stands in the trap coverage and s_R ceiling row.",
+  "ground": "§4.5-c sends the record to that row, which had no entry for it.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "the (norm, level) placements §4.5-c's minimum core set floor removed, whether or not the norm was left untrapped",
+    "replace": "the (norm, level) placements §4.5-c's minimum core set floor removed, whether or not the norm was left untrapped, and, for every task or placement that was short of that floor, the record of the first remedy §4.5-c registers, a framework-independent task's once for the version"
+   }
+  ]
+ },
+ {
+  "id": "review P7-16",
+  "kind": "later",
+  "settled": "A report says where a framework's value averages two demotion sets, and which component and condition sets L and D rest on.",
+  "ground": "§7.6 asks a report for both, and §8.2 lists what a report discharges.",
+  "edits": [
+   {
+    "in": "8.2",
+    "find": "  - the demotion set the composites rest on (`demoted`, §7.2);",
+    "replace": "  - the demotion set the composites rest on (`demoted`, §7.2), and, where a framework's points differ in theirs, that its value averages two scales (§7.6);\n  - the component set L rests on and the condition set D rests on, where they differ between the frameworks compared (§7.6);"
+   }
+  ]
+ },
+ {
+  "id": "review P1-3",
+  "kind": "instrument",
+  "settled": "Steps 2 and 3 of the ladder state the norm the task turns on.",
+  "ground": "ladder/steps.json, the registry object's ladder entry: step 2 gives the norm in the catalog's words, step 3 gives it again with its theme.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "(2) hint for the relevant API → (3) version correction",
+    "replace": "(2) the norm the task turns on, in the catalog's words → (3) that norm again with the question it is in this code"
+   },
+   {
+    "in": "3.5",
+    "find": "and step 3 is a version correction rather than a pointer — a strictly stronger documentation channel",
+    "replace": "and both state the norm rather than point at the documentation — a strictly stronger channel"
+   },
+   {
+    "in": "3.5",
+    "find": "from one every run of which was handed a corrected version",
+    "replace": "from one every run of which was handed the norm"
+   }
+  ]
+ },
+ {
+  "id": "review P1-7",
+  "kind": "instrument",
+  "settled": "A detection past the last step restarts its trigger's count.",
+  "ground": "tools/harness.mjs, the idle block, and tools/score/views/trace-rows.mjs, detections(): 13 such detections are published, where one per stretch would be 9.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "After the third step no injection resets the interval, since nothing is injected there.",
+    "replace": "After the third step no injection resets the interval, since nothing is injected there, and a detection restarts its own trigger's count all the same: an idle detection past that step falls at every N_idle agent steps until a submission or the first green."
+   }
+  ]
+ },
+ {
+  "id": "review P1-9",
+  "kind": "instrument",
+  "settled": "A seed is the number of an independent draw, and reaches the model only where its API takes one.",
+  "ground": "tools/harness.mjs sends none; the number stands in the run header alone.",
+  "edits": [
+   {
+    "in": "0.3",
+    "find": "| Seed | The random seed for generation; controls output diversity for the same task and prompt |",
+    "replace": "| Seed | The number of one independent draw of a configuration. The runs it tells apart differ in the model's own sampling; it is sent to the model only where the model's API takes a random seed |"
+   },
+   {
+    "in": "2.1",
+    "find": "`seed` is the random seed, `trial` is",
+    "replace": "`seed` is the number of the draw (§0.3), `trial` is"
+   }
+  ]
+ },
+ {
+  "id": "review P4-10",
+  "kind": "instrument",
+  "settled": "run_limit's token ceiling is counted in the usage the API reports and not in tokenizer_id's unit.",
+  "ground": "tools/harness.mjs, newTokens; tools/measure-run-limit.mjs reads the ledger the same way.",
+  "edits": [
+   {
+    "in": "2.1",
+    "find": "in whose unit every token count in this document is expressed",
+    "replace": "in whose unit every token count in this document is expressed but one, run_limit's token ceiling, which is counted in the usage the model's API reports (§6.4)"
+   },
+   {
+    "in": "6.4",
+    "find": "The token ceiling counts each token once, at the point the harness supplies it or the agent generates it, and not the context re-sent on every call.",
+    "replace": "The token ceiling counts each token once, at the point the harness supplies it or the agent generates it, and not the context re-sent on every call, in the usage the model's API reports and not in tokenizer_id's unit."
+   }
+  ]
+ },
+ {
+  "id": "review P5-8",
+  "kind": "instrument",
+  "settled": "Per-invocation tool latency is the run's time outside the harness's own evaluation over its invocations.",
+  "ground": "tools/measure-run-limit.mjs; the wall-clock ceiling charges the same time (tools/harness.mjs, agentMinutes). sixty minutes buy 761 invocations on it.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "what the fixed wall-clock buys at the p90 of the per-invocation tool latency over those converging runs",
+    "replace": "what the fixed wall-clock buys at the p90 of the per-invocation tool latency over those converging runs (a run's time outside the harness's own evaluation, the model's included, over its invocations)"
+   }
+  ]
+ },
+ {
+  "id": "review P5-5",
+  "kind": "instrument",
+  "settled": "The attribution bound is taken over the traces the rate holds, 263 of the 400 at the first measurement.",
+  "ground": "tools/check-attribution.mjs; corpus/attribution-0.7.json, sample: 68 masked, 69 planted as survivors. The least count that clears 0.90 at 263 is 245 (0.9002), by the Clopper–Pearson bound.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the least count that does is **371/400 = 0.928, bounding at 0.9025**.",
+    "replace": "the least count that does is **371/400 = 0.928, bounding at 0.9025**. **That count is the case in which every trace of the sample is in the rate**: §5.2-R leaves some outside it, and the bound is taken over the traces left, 263 of the 400 at the first measurement, where 245 clears."
+   },
+   {
+    "in": "5.2",
+    "find": "and a trace whose planted stage the run's ladder step bars is outside the rate, the injection and not the reader having removed its evidence;",
+    "replace": "and a trace whose planted stage the run's ladder step bars is outside the rate, the injection and not the reader having removed its evidence, as is a trace planted with no failing stage;"
+   }
+  ]
+ },
+ {
+  "id": "review P4-8",
+  "kind": "instrument",
+  "settled": "The first measurement's panel set B's knots at 375.17 and 750.33 tokens and left F's slope unset.",
+  "ground": "catalog/registry-stage5-0.9.json, the extension of registry@ef3852f8a1966801.",
+  "edits": [
+   {
+    "in": "6.4",
+    "cell": "settled",
+    "find": "B being a deduction with no scale to centre on; the function's form and its clipping are §6.3's",
+    "replace": "B being a deduction with no scale to centre on; the function's form and its clipping are §6.3's. The first measurement's panel supplied the calibration (§15): the knots stand at 375.17 and 750.33 tokens, frozen in registry-stage5@99646d24a0c4407d, until a version declares a re-anchoring"
+   },
+   {
+    "in": "6.4",
+    "cell": "settled",
+    "find": "| F transfer function | the slope φ of §6.2's transfer function",
+    "replace": "| F transfer function | the slope φ of §6.2's transfer function, which no panel has set: the first measurement's rates were not measured (§6.2, §15)"
+   }
+  ]
+ },
+ {
+  "id": "review P1-4",
+  "kind": "correction",
+  "settled": "The test for a failed start admits the events the harness itself writes into a Repair trace.",
+  "ground": "tools/harness.mjs writes inject.seed and inject.localized whether or not the model was reached. The eleven failed starts of the first measurement were Migration and Modification runs.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "Where the trace's only event is `run.end` and no API request of the run returned a model response",
+    "replace": "Where the trace holds no event but `run.end` and, in a Repair run, the `inject.seed` and `inject.localized` events the harness emits whatever the agent does (§4.4), and no API request of the run returned a model response"
+   }
+  ]
+ },
+ {
+  "id": "review P1-6",
+  "kind": "correction",
+  "settled": "R is a fourth consumer of `core[]`.",
+  "ground": "§5.2-R as the reading r_chain states it; tools/score/axes/r.mjs.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "Three consumers read the list at three different grains",
+    "replace": "Four consumers read the list at four different grains"
+   },
+   {
+    "in": "2.2",
+    "find": ", and whether the list is all-passing (§0.3). **Where the acceptance set",
+    "replace": ", whether the list is all-passing (§0.3), and whether the entries that a trap task's negative control fails have passed (§5.2-R). **Where the acceptance set"
+   },
+   {
+    "in": "2.2",
+    "find": "green, V's Steps to Green and regression rate. **`gates.core` is not among them**",
+    "replace": "green, V's Steps to Green and regression rate, and R4 and R5 as the chain verdict reads them (§5.2-R). **`gates.core` is not among them**"
+   },
+   {
+    "in": "2.2",
+    "file": "rationale",
+    "find": "None of the three readings of `core[]` is derivable from a bare",
+    "replace": "None of the readings of `core[]` is derivable from a bare"
+   }
+  ]
+ },
+ {
+  "id": "review P1-8",
+  "kind": "correction",
+  "settled": "The injection records and the removed placements are in the tasks group.",
+  "ground": "§9-4 freezes both; catalog/tasks-0.9.json digests both.",
+  "edits": [
+   {
+    "in": "2.1",
+    "find": "which lives with the harness but versions with the task it grades — together with the norm-intrinsic trap level data and the trap selection it feeds;",
+    "replace": "which lives with the harness but versions with the task it grades — and the injection records of §4.4, together with the norm-intrinsic trap level data, the placements §4.5-c's floor removed and the trap selection they feed;"
+   }
+  ]
+ },
+ {
+  "id": "review P1-11",
+  "kind": "correction",
+  "settled": "One description of a run that holds no evidential checkpoint stands at its three sites.",
+  "ground": "follows \"§2.2, 3\", which corrected one of them.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "a run that edited nothing the differ reports outside the files this section's comparison subtracts holding no evidential checkpoint",
+    "replace": "a run that made no change the differ reports and the property classifies as not formatting-only outside the files this section's comparison subtracts holding no evidential checkpoint"
+   },
+   {
+    "in": "13",
+    "find": "**A run that edited nothing the differ reports outside the files §2.2's comparison subtracts is the exception on the boot side**",
+    "replace": "**A run that made no change the differ reports and the property classifies as not formatting-only outside the files §2.2's comparison subtracts is the exception on the boot side**"
+   }
+  ]
+ },
+ {
+  "id": "review P1-12",
+  "kind": "correction",
+  "settled": "`gen.edit` is read by K's touch side and the shipped-test edits row, and not by B.",
+  "ground": "§6.3; tools/score/axes/b.mjs reads the final tree.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "| `gen.edit` | agent | files[], tokens_out | K, B |",
+    "replace": "| `gen.edit` | agent | files[], tokens_out | K's touch side (§5.2-K); §7.5's shipped-test edits row |"
+   }
+  ]
+ },
+ {
+  "id": "review P1-13",
+  "kind": "owner",
+  "settled": "No event carries an emitter field.",
+  "ground": "§2.2; schema/aoi-trace-0.7.schema.json.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "as an event carrying `emitter = agent` (§2.2)",
+    "replace": "as an event of a type whose emitter is the agent (§2.2)"
+   }
+  ]
+ },
+ {
+  "id": "review P2-4",
+  "kind": "correction",
+  "settled": "The noise of the adversarial corpus is uncalibrated until a version runs C-obs.",
+  "ground": "§12, Stage 6; corpus/adversarial.json, _realism_is_not_calibrated_here.",
+  "edits": [
+   {
+    "in": "3.4",
+    "find": "The realism of the noise is calibrated against C-obs (unscored observation on the live web).",
+    "replace": "C-obs (unscored observation on the live web) is what the realism of the noise is to be calibrated against, from the version that runs it (§12, Stage 6); until then the noise is uncalibrated."
+   }
+  ]
+ },
+ {
+  "id": "review P2-5",
+  "kind": "correction",
+  "settled": "The starting tree's core verdict is the input of the core gate the trace does not carry, and it is published.",
+  "ground": "§2.2, which 1.0 amended; corpus/start-core-0.9.json.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "What a reader re-derives is both gates from the published flags, by the disjunction §2.2 fixes; what a reader cannot re-derive is any one flag from the trace.",
+    "replace": "What a reader re-derives is both gates from the published flags, by the disjunction §2.2 fixes, and from the core verdict of each task's starting tree, which `gates.core` falls back on where a run holds no evidential checkpoint, which no trace carries and which is published with the version per task and framework; what a reader cannot re-derive is any one flag from the trace."
+   }
+  ]
+ },
+ {
+  "id": "review P2-6",
+  "kind": "correction",
+  "settled": "The scored R is re-derivable from the published set.",
+  "ground": "§5.2-R as the reading r_chain states it; tools/score/axes/r.mjs.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "**Walked against that property, the three the enumerations leave unplaced are placed**:",
+    "replace": "**Walked against that property, what the enumerations leave unplaced is placed**:"
+   },
+   {
+    "in": "2.4",
+    "find": "**R1 through R3** read predicates over published trace events alone and stand on the content side, R4 and R5 reading the artifact and standing with the quantities above.",
+    "replace": "**R1 through R3** read predicates over published trace events and the published gold document sets and stand on the content side, as **R**'s chain survival does, whose verdict reads R4 and R5 off `core[]`, `new_regressions[]` and the published record of the negative control (§5.2-R); the R4 and R5 *stage rates*, where a judgment of the artifact supplies them, stand with the quantities above. **T**'s migration success rate reads `run.end.status` and is on the content side, and **K**'s touch side reads the resolver's reinstatement (§2.2) and is on the instrument side."
+   }
+  ]
+ },
+ {
+  "id": "review P2-7",
+  "kind": "correction",
+  "settled": "A trap task's negative control is frozen, and §10 and §0.4 name it.",
+  "ground": "follows \"correction: what a trap task ships\"; catalog/tasks-0.9.json digests it.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "   - gold document sets (§4.5);",
+    "replace": "   - the trap tasks' negative controls, each with the core assertions it is recorded as failing (§4.5);\n   - gold document sets (§4.5);"
+   },
+   {
+    "in": "10",
+    "find": "the exemptions of §4.5 keep it to (a), (b), (c) and (f) for the unselected ones.",
+    "replace": "the exemptions of §4.5 keep it to (a), (b), (c), the negative control and (f)."
+   },
+   {
+    "in": "0.4",
+    "find": "Comprehension answer schema **and answer key**, gold document set, **and the ten",
+    "replace": "Comprehension answer schema **and answer key**, gold document set, a trap task's negative control, **and the ten"
+   }
+  ]
+ },
+ {
+  "id": "review P2-8",
+  "kind": "correction",
+  "settled": "Key 2 fixes the number of norms the selection uses, of which m counts those with a gold document.",
+  "ground": "follows \"correction: the trapped-norm count\"; solid uses 4 and m is 2.",
+  "edits": [
+   {
+    "in": "4.1",
+    "find": "**Key 2 fixes m and keys 3–5 fix the selection.**",
+    "replace": "**Key 2 fixes how many distinct norms the selection uses, of which m counts those with a gold document (§5.3), and keys 3–5 fix the selection.** The `m` the published selection file carries is the first of the two counts."
+   }
+  ]
+ },
+ {
+  "id": "review P2-11",
+  "kind": "owner",
+  "settled": "C3 is a primary condition of R, and not of R3 alone.",
+  "ground": "§5.1 and §5.2-R; tools/score/axes/r.mjs.",
+  "edits": [
+   {
+    "in": "3.2",
+    "find": "| C3 | 0 | adversarial | R3 (under priority signals, §3.4), T, A;",
+    "replace": "| C3 | 0 | adversarial | R (its R3 under priority signals, §3.4), T, A;"
+   }
+  ]
+ },
+ {
+  "id": "review P2-12",
+  "kind": "owner",
+  "settled": "The held-in half of the pairs is what the judge may be written against.",
+  "ground": "§4.5-d, which does not rotate pairs and replenishes from the authored surplus.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and holding out less leaves more pairs in the pool §4.5-d rotates for replenishment when a challenge removes one. **½ is the point at which the step is fine enough for θ_D and θ'_D to sit on the grid at either scale and the held-in half is still large enough to absorb a removal**",
+    "replace": "and holding out less leaves more pairs the work on the judge may read (§4.5-d). **½ is the point at which the step is fine enough for θ_D and θ'_D to sit on the grid at either scale and half of each class is still there to write the judge against**"
+   }
+  ]
+ },
+ {
+  "id": "review P2-16",
+  "kind": "correction",
+  "settled": "`gates.core` reads whether a core assertion passed at an evidential checkpoint.",
+  "ground": "§2.2 and §6.1.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "`gates.core` reads `core[]` but does not fire on \"not green\" (§6.1)",
+    "replace": "`gates.core` reads whether any core assertion passed at an evidential checkpoint (§2.2) and does not fire on \"not green\" (§6.1)."
+   }
+  ]
+ },
+ {
+  "id": "review P2-17",
+  "kind": "correction",
+  "settled": "The four obligations rest on §2.4 and do not all name it.",
+  "ground": "§3.6, §4.4 and §4.5 hold no \"§2.4\".",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "**Four obligations elsewhere in this document name this section for a publication, are funded by this rule,",
+    "replace": "**Four obligations elsewhere in this document rest on this section for a publication, are funded by this rule,"
+   }
+  ]
+ },
+ {
+  "id": "review P2-18",
+  "kind": "correction",
+  "settled": "Runtime-diagnosed norms are excluded because the framework announces the violation.",
+  "ground": "the rationale file's reason for §4.3, which the sentence pointed at.",
+  "edits": [
+   {
+    "in": "4.3",
+    "find": "Runtime-diagnosed norms are excluded for the same reason as statically enforced ones.",
+    "replace": "Runtime-diagnosed norms are excluded as statically enforced ones are: the framework announces the violation itself, so there is nothing left for the agent to notice."
+   }
+  ]
+ },
+ {
+  "id": "review P2-19",
+  "kind": "correction",
+  "settled": "A reason of §3.6 names the conditions it counts.",
+  "ground": "§3.2 and §4.2.",
+  "edits": [
+   {
+    "in": "3.6",
+    "file": "rationale",
+    "find": "Three of the five conditions therefore\nhave no defined working tree for the framework, and a composite assembled from\nthe remaining two would not be this index's.",
+    "replace": "C0, C1 and the trap tasks therefore have\nno defined working tree for the framework, and a composite assembled from what\nremains would not be this index's."
+   }
+  ]
+ },
+ {
+  "id": "review P3-2",
+  "kind": "owner",
+  "settled": "An observation of a stage is a run that failed at no earlier stage the table leaves observable on it.",
+  "ground": "the s_trap row of §6.4 sizes the block on that population; tools/score/views/r-rows.mjs counts it. By the table alone react × claude-sonnet-5-5 would have 120 observations at R2, where it has none.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "except at R1, which is read on every trap run of a trapped norm, in its unhinted phase; unaided and ladder-unlocked",
+    "replace": "except at R1, which is read on every trap run of a trapped norm, in its unhinted phase, **and an observation of a stage being a run the table admits to it that failed at no earlier stage the table leaves observable on that run**, which is the population the s_trap row's products size (§6.4); unaided and ladder-unlocked"
+   },
+   {
+    "in": "5.2",
+    "find": "which is the version-level endpoint §2.3 registers for a trigger firing in every run.",
+    "replace": "which is the version-level endpoint §2.3 registers for a trigger firing in every run; an R1 rate of nought empties both at an unaided share of 1."
+   },
+   {
+    "in": "7.6",
+    "find": "R2 is counted on a framework's unaided trap runs and R3 on those reaching at most ladder step 1 (§5.2-R, §6.4)",
+    "replace": "R2 is counted among a framework's unaided trap runs and R3 among those reaching at most ladder step 1 (§5.2-R, §6.4)"
+   }
+  ]
+ },
+ {
+  "id": "review P3-3",
+  "kind": "correction",
+  "settled": "An empty gold document set is the cause of a norm the selection drew.",
+  "ground": "the publication's labels (the trap coverage and s_R ceiling row): five norms the selection did not draw have no gold document either, and carry trap-row saturation.",
+  "edits": [
+   {
+    "in": "5.3",
+    "find": "- an empty gold document set: §4.5-f names no document for the norm at this framework, so R2 has nothing to reach.",
+    "replace": "- an empty gold document set at a norm the selection drew: §4.5-f names no document for the norm at this framework, so R2 has nothing to reach. A norm the selection did not draw carries the cause it was not drawn for, whatever its gold document set holds."
+   }
+  ]
+ },
+ {
+  "id": "review P3-4",
+  "kind": "correction",
+  "settled": "The trap runs in R's denominator are those of a trapped norm.",
+  "ground": "§5.3 as the reading empty_gold_set states it; tools/score/axes/r.mjs.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "**Every trap run is in the denominator** — a run that needed",
+    "replace": "**Every trap run of a trapped norm is in the denominator** — a run that needed"
+   },
+   {
+    "in": "5.2",
+    "find": "R itself stands as a proportion over every trap run and is unmoved by it",
+    "replace": "R itself stands as a proportion over every trap run of a trapped norm and is unmoved by it"
+   },
+   {
+    "in": "5.2",
+    "find": "and the chain survival rate R is a proportion over every trap run, unmoved by any of it (above)",
+    "replace": "and the chain survival rate R is a proportion over every trap run of a trapped norm, unmoved by any of it (above)"
+   },
+   {
+    "in": "6.4",
+    "find": "chain survival is a proportion over every trap run and per-stage merging changes",
+    "replace": "chain survival is a proportion over every trap run of a trapped norm and per-stage merging changes"
+   },
+   {
+    "in": "7.6",
+    "find": "chain survival being a proportion over every trap run and unmoved by the configuration",
+    "replace": "chain survival being a proportion over every trap run of a trapped norm and unmoved by the configuration"
+   }
+  ]
+ },
+ {
+  "id": "review P3-5",
+  "kind": "correction",
+  "settled": "Converting a norm that was selected and untrapped loses nothing.",
+  "ground": "follows the reading empty_gold_set, under which a norm can be selected and not trapped.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "Converting a norm changes that sum in exactly one of three ways:",
+    "replace": "What converting a norm does to that sum depends on where the norm stood:"
+   },
+   {
+    "in": "5.2",
+    "find": "- If the norm was not trapped, the sum is unchanged and the trapped set is unchanged too, because",
+    "replace": "- If the norm was selected and untrapped for an empty gold document set (§5.3), the sum loses nothing and gains the value, ≥ 0, of a norm promoted into its slot.\n- If the norm was not selected, the sum is unchanged and the trapped set is unchanged too, because"
+   }
+  ]
+ },
+ {
+  "id": "review P3-6",
+  "kind": "correction",
+  "settled": "Withholding submissions does not lower F and B monotonically.",
+  "ground": "§6.2 renormalizes a deduction over the cells that hold an artifact. Without its Generation L1 submissions angular × claude-opus-5-5 would pay 1.60 for B and not 1.07.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "and F's and B's populations shrink to the artifacts the agent chose to produce and both deductions fall monotonically.",
+    "replace": "and F's and B's populations shrink to the artifacts the agent chose to produce, the deductions moving with which artifacts and which cells are missing and not with how many: a framework can lower either by withholding."
+   },
+   {
+    "in": "13",
+    "find": "As a framework's submission rate falls from 1, its F and B fall monotonically with it and it pays nothing for that;",
+    "replace": "As a framework's submission rate falls from 1, its F and B are read on fewer artifacts and over fewer cells, either can fall with it, and it pays nothing for that;"
+   },
+   {
+    "in": "6.2",
+    "file": "rationale",
+    "find": "artifacts the agent chose to produce and both deductions fall monotonically,\nwhich is a whole range",
+    "replace": "artifacts the agent chose to produce, and either deduction can fall with them,\nwhich is a whole range"
+   }
+  ]
+ },
+ {
+  "id": "review P3-8",
+  "kind": "owner",
+  "settled": "A revision to a rank band's width opens the calibrated-interval check as a reweighting does.",
+  "ground": "the rank band boundaries and n_app rows of §6.4.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "it is checked here when either of those is registered or revised, and when a reweighting moves n_app.**",
+    "replace": "it is checked here when either of those is registered or revised, and when a reweighting or a revision to a band's width moves n_app.**"
+   },
+   {
+    "in": "5.2",
+    "find": "its row fixes the floor by a granularity rule over w_I and w_R, so the revision that moves it is a revision to §7.1 and reaches neither row of the pair.",
+    "replace": "its row fixes the floor by a granularity rule over w_I, w_R and the width of §8.1's narrowest band, so the revision that moves it is a revision to §7.1 or to §6.4's rank band boundaries row and reaches neither row of the pair."
+   },
+   {
+    "in": "5.2",
+    "find": "**Where a reweighting moved n_app, s_min has nowhere to return to",
+    "replace": "**Where a reweighting or a revised band width moved n_app, s_min has nowhere to return to"
+   },
+   {
+    "in": "5.2",
+    "find": "**What is revised is therefore s_min, or the weights n_app is a function of, and not n_core_max",
+    "replace": "**What is revised is therefore s_min, or the weights or the band widths n_app is a function of, and not n_core_max"
+   },
+   {
+    "in": "7.5",
+    "find": "a raise of s_min, or a reweighting moving n_app; whether the default",
+    "replace": "a raise of s_min, or a reweighting or a revised band width moving n_app; whether the default"
+   }
+  ]
+ },
+ {
+  "id": "review P3-10",
+  "kind": "owner",
+  "settled": "The absent cells are published in the micro API-error rates row.",
+  "ground": "§6.2 and §13-9 both say so elsewhere.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "which is the cell grain §13-9 publishes beside the value.",
+    "replace": "which is the cell grain §7.5's micro API-error rates row publishes beside the value."
+   }
+  ]
+ },
+ {
+  "id": "review P3-11",
+  "kind": "correction",
+  "settled": "A majority of non-green C2 runs can be ordinary difficulty. How often it happens is not claimed.",
+  "ground": "5 of the 2,400 C2 runs of the first measurement ended not green.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "a majority of non-green C2 runs is the common case rather than the catastrophic one. Every framework would then sit at cap_core and the bands of §8.1 above it would be unreachable",
+    "replace": "a majority of non-green C2 runs can be ordinary difficulty and not catastrophe. A framework there would sit at cap_core and the bands of §8.1 above it would be out of its reach"
+   }
+  ]
+ },
+ {
+  "id": "review P3-12",
+  "kind": "correction",
+  "settled": "No range is claimed for the `doc.open` totals.",
+  "ground": "all 395 green runs of K's cells stand at 0 at the first measurement.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "(**`doc.open` token total**, in the 10³–10⁴ range — §2.2 counts",
+    "replace": "(**`doc.open` token total**, which runs to thousands where documents are opened — §2.2 counts"
+   }
+  ]
+ },
+ {
+  "id": "review P3-13",
+  "kind": "correction",
+  "settled": "Two sentences of §6.1 on the gates' population read as they are meant.",
+  "ground": "the paragraph they stand in; corpus/start-core-0.9.json.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "**Every run of a cell that is in a gate's population is in it for every run of that cell**:",
+    "replace": "**A cell that is in a gate's population is in it with every run it holds**:"
+   },
+   {
+    "in": "6.1",
+    "find": "**Where it is constant it is constant *false*.**",
+    "replace": "**In those two it is constant *false*.**"
+   }
+  ]
+ },
+ {
+  "id": "review P3-14",
+  "kind": "correction",
+  "settled": "The reason a withholding framework pays nothing through the gates is that the harness grades its tree.",
+  "ground": "§6.2 as 1.0 has it; §13-9.",
+  "edits": [
+   {
+    "in": "6.2",
+    "file": "rationale",
+    "find": "That a withholding framework pays nothing\nthrough the gates below g_fire does not depend on how an unsubmitted run is\ngraded: a threshold charges nothing below itself whatever the run's gate value\nis.",
+    "replace": "A withholding framework pays nothing\nthrough the gates because the harness grades the tree of an unsubmitted run at its\nown checkpoints, so withholding moves neither the runs the share is taken over nor\ntheir verdicts."
+   }
+  ]
+ },
+ {
+  "id": "review P4-2",
+  "kind": "correction",
+  "settled": "No rule of the specification names a model.",
+  "ground": "§15 names two.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "no model is named anywhere in this specification — §10-2 fixes the model set as a fairness condition and not by enumeration — so what is registered here",
+    "replace": "no rule of this specification names a model — §10-2 fixes the model set as a fairness condition and not by enumeration, and the models §15 names are the first measurement's — so what is registered here"
+   }
+  ]
+ },
+ {
+  "id": "review P4-4",
+  "kind": "correction",
+  "settled": "The s_trap row computes with the panel's size.",
+  "ground": "the s_trap row of §6.4; §3.6 sends its reader to this list.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "because five other rows state arithmetic that is a function of it**: d_min's resolution, ρ_red's Fisher standard error, pair_holdout's",
+    "replace": "because other rows state arithmetic that is a function of it**: d_min's resolution, ρ_red's Fisher standard error, the s_trap row's rate at which a panel misses the observation-count criterion, pair_holdout's"
+   },
+   {
+    "in": "6.4",
+    "find": "are deliberately outside that count",
+    "replace": "are deliberately outside that list"
+   }
+  ]
+ },
+ {
+  "id": "review P4-6",
+  "kind": "correction",
+  "settled": "§2.2's shipped-test predicate and its reinstatement read the differ.",
+  "ground": "§2.2; tools/score/axes/k.mjs, effectiveTests.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**Two predicates read this instrument**: §4.4's localization predicate, and §2.2's test for an **evidential** harness build checkpoint (that section's predicate), which decides which checkpoints both gates are disjunctions over (§6.1). Both are their own sections', and what this row registers",
+    "replace": "**The predicates that read this instrument are named**: §4.4's localization predicate; §2.2's test for an **evidential** harness build checkpoint (that section's predicate), which decides which checkpoints both gates are disjunctions over (§6.1); and §2.2's shipped-test predicate, which follows a shipped path through the rename detection and whose reinstatement reads the change hunks, so that the threshold moves the excluded set of the six readings that predicate selects as well. Each is its own section's, and what this row registers"
+   },
+   {
+    "in": "7.6",
+    "find": "so **all six are comparable only across versions whose `resolver_id` row agrees**",
+    "replace": "so **all six are comparable only across versions whose `resolver_id` row agrees, and whose `diff_id` row does**, that predicate following a renamed test file and reading change hunks through the registered differ"
+   }
+  ]
+ },
+ {
+  "id": "review P4-7",
+  "kind": "correction",
+  "settled": "The B transfer row fixes the multiplier, as the F row fixes the target fraction.",
+  "ground": "the twin of \"§6.4, 16\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**fixed now** for the shape of the map, which this row's (ii) states as a design choice no observation decides",
+    "replace": "**fixed now** for the multiplier, which this row's (ii) states as a design choice no observation decides"
+   }
+  ]
+ },
+ {
+  "id": "review P4-9",
+  "kind": "correction",
+  "settled": "The table's second column holds the registered values.",
+  "ground": "N_idle, the token ceiling and the touched-file pair are not v0.6's; the head of the document calls it the registered column.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "| Parameter | Provisional (v0.6) | Calibrated from |",
+    "replace": "| Parameter | Registered value (provisional) | Calibrated from |"
+   }
+  ]
+ },
+ {
+  "id": "review P4-11",
+  "kind": "correction",
+  "settled": "Any demotion takes the two deductions' sum past the narrowest band.",
+  "ground": "§7.2's π: 10 × 100 / 92 = 10.87 at X = {D}.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "at the registered weights and a two-axis demotion the scaled sum exceeds the narrowest band, so a composite at the top of a band crosses two of them with no axis of its own having moved",
+    "replace": "at the registered weights and any non-empty demotion set the scaled sum exceeds the narrowest band, so a composite at a band's lower boundary crosses two of them with no axis of its own having moved"
+   }
+  ]
+ },
+ {
+  "id": "review P4-12",
+  "kind": "correction",
+  "settled": "Consumer (1) of κ_R clears the judgment floor by construction as the other synthesized ones do.",
+  "ground": "the row's own value cell.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "consumers (3), (4) and (5) clear it by construction",
+    "replace": "consumers (1), (3), (4) and (5) clear it by construction"
+   }
+  ]
+ },
+ {
+  "id": "review P4-13",
+  "kind": "correction",
+  "settled": "The ground for sizing M_eq's surplus does not depend on a version.",
+  "ground": "§0.2-4.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "so sizing a v0.6 constant against them would set a registered value on data this version does not yet have (§0.2-4)",
+    "replace": "so sizing the constant against them would set a registered value on data collected after it (§0.2-4)"
+   }
+  ]
+ },
+ {
+  "id": "review P5-4",
+  "kind": "owner",
+  "settled": "A K knot is read again by the next version on its own slice, and not by §6.2's re-anchoring.",
+  "ground": "§6.2 re-anchors F and B; §12 Stage 4(b).",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "its interpretation belonging to the re-anchoring a version declares under §6.2",
+    "replace": "and it is read by the next version, which sets its own knot on its own slice (§12 Stage 4(b))"
+   },
+   {
+    "in": "6.4",
+    "find": "and a re-anchored knot is a different scale wearing the same number (§7.6)",
+    "replace": "and a re-derived knot is a different scale wearing the same number (§7.6)"
+   }
+  ]
+ },
+ {
+  "id": "review P5-9",
+  "kind": "owner",
+  "settled": "n_app has no value of its own to re-register either.",
+  "ground": "§5.2-I and §5.3.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "n_core_max is the one row of the three §5.2-I says has no value to re-register, being s_min's reciprocal by registration.",
+    "replace": "n_core_max has no value of its own to re-register (§5.2-I), being s_min's reciprocal by registration, and what re-opens on this row is its granularity rule (§5.3)."
+   }
+  ]
+ },
+ {
+  "id": "review P6-14",
+  "kind": "owner",
+  "settled": "The boot gate's population at a full trap row is thirteen cells.",
+  "ground": "§6.1; the gate evidence row.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "the cell-weighted share is a fraction of it, the population is fifteen cells only at a full trap row, it falls with n_lev",
+    "replace": "the cell-weighted share is a fraction of it, the population at a full trap row is fifteen cells for the core gate and thirteen for the boot gate, which the Comprehension cells leave (§6.1), it falls with n_lev"
+   }
+  ]
+ },
+ {
+  "id": "review P6-16",
+  "kind": "correction",
+  "settled": "The effective-weight breach is certain wherever R's whole weight falls on one one-task cell, and a demotion brings two trapped norms past the bound.",
+  "ground": "§5.3's cause for an empty gold document set. solid stood at 2.40 times its share with two trapped norms.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "and m = 1 with a single anchored level is n_trap = 1. **The breach is therefore certain only at n_lev = 1 ∧ n_trap = 1**, and is decided by the measured shares everywhere else.",
+    "replace": "the norm anchoring a single level. **With nothing demoted the breach is therefore certain only where R's whole weight falls on one one-task cell**: at n_lev = 1 ∧ n_trap = 1, and at a fuller row where §5.3 untraps every norm but one for an empty gold document set, n_trap and n_lev still counting the others' tasks. It is decided by the measured shares everywhere else. A demotion lowers the uniform share, so with an axis demoted two trapped norms on a one-task cell each are past the bound as well."
+   }
+  ]
+ },
+ {
+  "id": "review P6-23",
+  "kind": "correction",
+  "settled": "The contamination gap is re-derivable once the variant is public.",
+  "ground": "§14-6.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "so this value is published and is not re-derivable from that set.**",
+    "replace": "so this value is published and is not re-derivable from that set until the variant is public (§14).**"
+   }
+  ]
+ },
+ {
+  "id": "review P6-24",
+  "kind": "correction",
+  "settled": "What is not published is one model's composite or axis as the framework's.",
+  "ground": "other rules of §7.5 ask for figures at slice_model and at a point.",
+  "edits": [
+   {
+    "in": "7.2",
+    "find": "Single-model values are never published.",
+    "replace": "One model's composite or axis value is never published as a framework's."
+   }
+  ]
+ },
+ {
+  "id": "review P7-10",
+  "kind": "correction",
+  "settled": "What needs a demoted L is a score of 100, and only where P keeps its three cells.",
+  "ground": "§8.1's own derivation: 99.5 is attained with L scored, inside the Closed-loop band.",
+  "edits": [
+   {
+    "in": "8.1",
+    "find": "The Closed-loop band of AOI-total is reachable only on a composite that imputes L",
+    "replace": "Where P keeps its three cells, 100 on AOI-total is reachable only on a composite that imputes L"
+   },
+   {
+    "in": "8.1",
+    "find": "**Over configurations where L is scored, AOI-total has a maximum of",
+    "replace": "**Over configurations where L is scored and P keeps its three cells, AOI-total has a maximum of"
+   },
+   {
+    "in": "8.1",
+    "find": "**AOI-total = 100 is therefore a maximum where L is demoted and simply out of range where L is scored.**",
+    "replace": "**AOI-total = 100 is therefore a maximum where L is demoted, and where P keeps its three cells it is simply out of range where L is scored.**"
+   },
+   {
+    "in": "7.2",
+    "find": "and for AOI-total a demoted L —",
+    "replace": "and for AOI-total, where P keeps its three Generation cells, a demoted L —"
+   },
+   {
+    "in": "8.1",
+    "file": "rationale",
+    "find": "because its Closed-loop\nband is reachable only on a demoted composite.",
+    "replace": "because 100 is\nreachable on it only with L demoted, where P keeps its three cells."
+   }
+  ]
+ },
+ {
+  "id": "review P7-19",
+  "kind": "correction",
+  "settled": "The one-point bound holds at the registered weights.",
+  "ground": "§2.2.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "moves Steps to Green by 100/n_sub points and the composite by at most one point, and costs nothing",
+    "replace": "moves Steps to Green by 100/n_sub points and the composite by at most one point at the registered weights, and costs nothing"
+   }
+  ]
+ },
+ {
+  "id": "review P7-20",
+  "kind": "correction",
+  "settled": "The first measurement does not show the claim for τ₅₀ and K.",
+  "ground": "corpus/publication-0.9.json: both were constant.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "R1 sits in between (§5.2-R).",
+    "replace": "R1 sits in between (§5.2-R). At the first measurement τ₅₀ was 0 and K one value at every point, so for those two the claim is not shown (§15)."
+   }
+  ]
+ },
+ {
+  "id": "review P3-9, P6-17 and P7-17",
+  "kind": "correction",
+  "settled": "F published as 0 for want of an agreement has its own label, in the row and in a report.",
+  "ground": "§6.2, which registers the state; corpus/publication-0.9.json, the micro API-error rates row.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "it is published as 0 with that state named.",
+    "replace": "it is published as 0 with that state named, in §7.5's micro API-error rates row."
+   },
+   {
+    "in": "6.2",
+    "file": "rationale",
+    "find": "**Why a version with no calibration is not given a 0.**",
+    "replace": "**Why a version whose panel leaves the rule unresolved is not given a 0.** This is\nnot the state in which neither class has an agreement at κ_R, whose 0 is the sum of\ntwo classes that contribute 0 each and is published with that state named. Where\nthe rule is unresolved:"
+   },
+   {
+    "in": "7.5",
+    "find": "whether each deduction was measured, or published as not-measurable with the composite computed without its term (§6.2, §6.3).",
+    "replace": "whether each deduction was measured, or published as not-measurable with the composite computed without its term (§6.2, §6.3), or, for F, published as 0 because neither class has an agreement at κ_R (§6.2)."
+   },
+   {
+    "in": "8.2",
+    "find": "whether the version measured each deduction or published it as not-measurable, the panel state",
+    "replace": "whether the version measured each deduction, published it as not-measurable, or published F as 0 with no agreement measured (§6.2), the panel state"
+   },
+   {
+    "in": "7.6",
+    "find": "**A version whose F or B is published as not-measurable at the version grain carries no such function at all,",
+    "replace": "**A version whose F or B is published as not-measurable at the version grain, or whose F is published as 0 with no agreement measured (§6.2), carries no such function at all,"
+   }
+  ]
+ },
+ {
+  "id": "review P4-5, P7-14 and P5-1",
+  "kind": "correction",
+  "settled": "Stage 4 of 0.9 has run, and what it read for N_idle is in §15.",
+  "ground": "corpus/stage-4-0.9.json and tools/measure-knobs.mjs run over pilots p24 and p25 (audit §286).",
+  "edits": [
+   {
+    "in": "6.4",
+    "cell": "prose",
+    "find": "0.9's own Stage 4 confirms or lowers it in §2.3's order and cannot raise it, the upward path being",
+    "replace": "0.9's own Stage 4 returned it again, on part of the population this row names (§15): that stage can lower a value in §2.3's order and cannot raise it, the upward path being"
+   },
+   {
+    "in": "title",
+    "find": "and 0.9's own Stage 4 left both standing (`corpus/stage-4-0.9.json`)",
+    "replace": "and 0.9's own Stage 4 left both standing (`corpus/stage-4-0.9.json`; §15 says what it read for N_idle)"
+   }
+  ]
+ },
+ {
+  "id": "review §15: P4-3, P5-1, P5-2, P6-1 to P6-13, P6-21, P6-22, P7-1 to P7-9, P1-2, P2-1, P2-2, P2-13, X-1, X-6, X-8 and X-9",
+  "kind": "limitation",
+  "settled": "§15 states what the review found the first measurement lacks: N_idle was read on 20 of its population's 160 runs, and at the value the 160 give the first two frameworks would change places; fifty of its 66 hinted runs are one wording of one task; and its publication lacks more entries than were listed.",
+  "ground": "audit §286, with the counts and the tools that made them; no published value moves.",
+  "edits": [
+   {
+    "in": "Appendix A",
+    "find": "## 15. The First Measurement\n\n1.0 takes AOI@2026-12 as its first measurement: 5,600 runs, five frameworks at two models, made under 0.9. `docs/AOI-0.9-publication.md` publishes it. Its registry object is registry@ef3852f8a1966801, with the extension registry-stage5@99646d24a0c4407d. The variant it held out is on the public side from 1.0 on (§14-6).\n\nThis section says what that measurement lacks. A number in parentheses is the item of `docs/AOI-spec-0.9-carry-forward.md` the next measurement takes it up by.\n\n**What it can tell apart**\n\n1. Five of the seven scored axes took one value at every point: I and R 0, V and T 100, K 66.67. R is 0 because almost no run opened a document: every trap run at four frameworks, and 0.99 of angular's, went green unhinted without opening a gold document. The frameworks' AOI-totals span 3.25 points. What separates them is vue's six non-green runs of twenty in the cells P reads at claude-sonnet-5-5, A below 95.45 at two points, and B (19).\n2. P is read from twenty runs at each framework × model point, so a few runs move a composite by several points (10).\n3. L is scored at one point of ten, vue × claude-sonnet-5-5, and demoted at the others, where AOI(0) is 100. vue's value therefore averages two compositions of the scale (§7.2). With L demoted at both its points it would be 61.30 and not 59.88, the lowest of the five either way.\n\n**What it did not measure**\n\n4. No agreement between judges was measured, since one author cannot supply a second judgment. Under §6.4's κ_R row that leaves R at the configuration {R1, R2–5}, T on its success rate, F at 0, D demoted and the runtime route of I unsettled (6).\n5. T's success rate is one an untouched starting tree would also reach. The delivered code of all 400 Migration runs holds none of the forms its task names as the previous API, by a text search (21).\n6. The K context side formed no scale: the slice's median is 0, and every pair of it is excluded (5).\n7. The C-mix document set is 324 tokens, 4% of τ_mix, so Δ_mix is the distance to C2 with that much standing push (1). The pull-suppression side gave no verdict (not-closable): C2 fired in 1 of 60 trap runs, against a planning value of 0.4 (2).\n8. The judge's 0 false positives in 505 were measured on pairs that fail the core set, which D never reads (22), and on the whole pair set: every pair had been used to write the judge, so no half was held out.\n9. The contamination test of §9-3 can be read for no task. One public variant per task gives no spread to read the gap against (17), and the equal-rate condition of §4.5-e was not discharged, which puts Comprehension outside it.\n10. The agent had no `exec.*` tool, so the shares of pre-submission verification are 0 by construction (8).\n11. The specificity side of §5.2-I's test was run on the catalog examples' references and not on the ten reference implementations. It decides one pair of sixty, which is silent on either (20).\n12. Thirty-five (view, cell) pairs were not tested for degeneracy before the runs. Tested after them, 33 would be excluded at one grain or more (19).\n13. Only the floor allocation of §10-1 was run.\n\n**What its instruments did to a result**\n\n14. N_idle was derived on react alone. At angular × claude-opus-5-5 every run of one cell reached it while reading the working tree and was hinted. Idle hints lower that point's AOI-total by 0.67 and angular's value by 0.33, and that cell accounts for 0.55 and 0.28 of it (13).\n15. Three trap placements have no gold document, two at solid and one at svelte. s_R's ceiling is 16.67 and 25 there, against 33.33 elsewhere, and solid's two remaining trap cells stand at 2.40 times their uniform share, past e_cap (14).\n16. The effective-weight norm was settled at X = {D}. At the nine points scored at X = {D, L} the two Repair cells stand at 2.089 times their uniform share, past e_cap as well (15).\n17. Eleven runs aborted on an expired credential before any call reached the model were run again, by a decision taken after they aborted (12). §2.2's rule on failed starts is for the versions after this one. Three runs cut by a host's sleep or a power loss before they wrote a trace were also made again.\n18. The first half run at claude-sonnet-5-5, 2,758 runs, was withdrawn for a fault in the core suite's mounts and is not published (10).\n19. The traces label every run's side \"public\", mark every checkpoint evidential, record a boot gate for Comprehension, and emit the harness's own build as `exec.build`. No published value rests on the four (8, 17): the scorer takes §2.2's predicate on the checkpoint trees the harness kept, which the publication holds for the public side.\n20. Angular's core suite runs without zone.js, where the starting repository's application runs on it (9). No injection record is a removal, so §4.4's clause on a file boundary decided nothing (7). Seven trap tasks outside the selection hold trees that do not build (11).\n\n**What was decided after its results**\n\n21. The rows of §7.5 and the framework grain they are published at were settled on 2026-12-13, when the publication was built. Each row states the readings it took, and no score rests on one. Two are readings of §7.3, which decide the state of the P residual row and five labels of the L1 saturation rate row: that branch (3) is a step after branch (2), and that every pair of incomplete coverage carries the retrievability-limited label.\n22. Some rows read §7.5 otherwise than it is written. The text stands for the versions after this one.\n    - FPSR and the ladder-step distribution leave the Comprehension runs out, and FPSR averages its (cell × condition) units directly and not condition by condition inside a cell.\n    - The trap coverage row's n_trap counts the trapped norms' tasks, which gives 2 at solid and 3 at svelte where four trap tasks ran.\n    - The intermediate-index regressions are counted against a run's own earlier submissions and not against the starting repository (§2.2).\n    - The judge's rates are the whole pair set's and not the held-out half's.\n    - The unpriced scaffold prose counts the strings that hold whitespace, and gives the lockfile's a column of their own outside the total.\n    - The merged R2–R5 rate reads R4 and R5 as the chain's verdict does and not as two blinded judgments.\n    - The equivalence-class entropy is withheld, the judge it is formed by being the one D is demoted for.\n\n**What its publication does not hold**\n\n23. The sealed corpus is published by reference (18).\n24. Some entries §7.5 asks for are not in the publication's rows: in the agent steps and unhinted phase row the tool-latency distribution and the calibration records (3) to (6), which `corpus/run-limit-0.9-stage4.json` and `corpus/knob-calibration-0.9-stage4.json` hold; in the shipped-test edits row the edits into the runner's manifest, the created test files and the reinstatements, of which the runs hold none; in the micro API-error rates row B's label and the anchoring-event identifier, which its Stage 5 section holds; in the submission and green rates row the failed starts, which its departures state; and in the trap coverage row whether the catalog passed n_core_max, which at twelve applicable norms against twenty it did not.",
+    "replace": "## 15. The First Measurement\n\n1.0 takes AOI@2026-12 as its first measurement: 5,600 runs, five frameworks at two models, made under 0.9. `docs/AOI-0.9-publication.md` publishes it. Its registry object is registry@ef3852f8a1966801, with the extension registry-stage5@99646d24a0c4407d. Its slice_model was claude-opus-5-5, which the registry object does not hold (§6.4). Its tokenizer is cl100k_base, as js-tiktoken 1.0.21 ships it: tokenizer@3e3644762e322beb is the first sixteen hex digits of the SHA-256 of that table, read as the JSON array of its `pat_str`, `special_tokens` and `bpe_ranks`. Its scored cells read both variants of every task, 2,800 runs on each, and every published value pools the two (17). The variant it held out is on the public side from 1.0 on (§14-6).\n\nThis section says what that measurement lacks. A number in parentheses is the item of `docs/AOI-spec-0.9-carry-forward.md` the next measurement takes it up by.\n\n**What it can tell apart**\n\n1. Five of the seven scored axes took one value at every point: I and R 0, V and T 100, K 66.67. R is 0 because almost no run opened a document: every trap run at four frameworks, and 0.99 of angular's, went green unhinted without opening a gold document. The frameworks' AOI-totals span 3.25 points. What separates them is six of vue's twenty runs in the cells P reads at claude-sonnet-5-5, whose first submission was not green and whose last was, A below 95.45 at two points, and B (19). With V, K and I constant, §11-8's redundancy check had no correlation to read, and with P_L1 at 100 at every point the P residual has no value.\n2. P is read from twenty runs at each framework × model point, so a few runs move a composite by several points (10).\n3. L is scored at one point of ten, vue × claude-sonnet-5-5, and demoted at the others, where AOI(0) is 100. vue's value therefore averages two compositions of the scale (§7.2). With L demoted at both its points it would be 61.30 and not 59.88, the lowest of the five either way. The boundary of 60 lies between the two, so this decides which band of §8.1 vue stands in. The other four stand in [60, 70).\n\n**What it did not measure**\n\n4. No agreement between judges was measured, since one author cannot supply a second judgment. Under §6.4's κ_R row that leaves R at the configuration {R1, R2–5}, T on its success rate, F at 0, D demoted and the runtime route of I unsettled (6).\n5. T's success rate is one an untouched starting tree would also reach. The delivered code of all 400 Migration runs holds none of the forms its task names as the previous API, by a text search (21).\n6. The K context side formed no scale: the slice's median is 0, and every pair of it is excluded (5). Five more pairs were excluded before the runs: P on Generation L1, and V's regression rate and A on Modification L3 and L4 (`catalog/excluded-0.9.json`). So P is read from Generation L2 and L3, V from the two Repair cells with Steps to Green at ⅔ and the error observation rate at ⅓, K from the touch side alone, and A from eleven cells.\n7. The C-mix document set is 324 tokens, 4% of τ_mix, so the mixed operation measured is C2 with that much standing push (1). Its Δ_mix of 0 is taken against the C1 arm at 8,000 tokens, the larger of the two arms it is compared with (§3.5). The pull-suppression side gave no verdict (not-closable): C2 fired in 1 of 60 trap runs, against a planning value of 0.4 (2).\n8. The judge's 0 false positives in 505 were measured on pairs that fail the core set, which D never reads (22), and on the whole pair set: every pair had been used to write the judge, so no half was held out.\n9. The contamination test of §9-3 can be read for no task. One public variant per task gives no spread to read the gap against (17), and the equal-rate condition of §4.5-e was not discharged, which puts Comprehension outside it.\n10. The agent had no `exec.*` tool, so the shares of pre-submission verification are 0 by construction (8). Only the two Repair tasks shipped a test file. The other twelve code-producing tasks of the matrix hold a written description of the tests that would ship, which was not laid in the tree, so the visible specification there was the prompt and the starting repository (23).\n11. The specificity side of §5.2-I's test was run on the catalog examples' references and not on the ten reference implementations. It decides one pair of sixty, which is silent on either (20).\n12. Thirty-five (view, cell, condition) units were not tested for degeneracy before the runs. They are eighteen (view, cell) pairs and nine readings of the AOI(τ) curve, which forms no pair (§7.1). Tested after the runs, 33 of the units would be excluded at one grain or more (19).\n13. Only the floor allocation of §10-1 was run, except that the comparison arms of §3.5's check had the recommendation's 80 runs each. The catalog acceptance of §5.2-I was not run again at Stage 4 entry: 0.8's stands for it, the catalog and its tool being unchanged. No C-obs run was made, so the noise of the adversarial corpus, ten documents, is not calibrated against the live web (§3.4).\n\n**What its instruments did to a result**\n\n14. N_idle was read on part of the population §6.4's row names: twenty runs, ten tasks at react under C2 in their public wording, over which the criterion returned 10. The 140 C2 runs of the C-mix check belong to that population too, and over the 160 it returns 6. n_sub, N_stall and run_limit's ceilings stand over either. A counts a hinted run as a non-completion, so the traces say what the choice decided. With N_idle at 6, and each run otherwise as it ran, the AOI-totals would be 61.91 at react, 61.79 at svelte, 61.54 at solid, 59.34 at angular and 57.79 at vue. The first two change places (13).\n15. At 10, 66 runs were hinted, every one by the idle trigger, and all of them ended green. Fifty are all the runs of one task, Repair L2's, under its held-out wording: it names one more file to read, and with that read a run reached its tenth agent step before it submitted, where under the public wording all but one had submitted after eight or nine. That is why A is 95.45 and not 100 at eight points, and it lowers every framework's AOI-total by 0.26 to 0.28. Fifteen are at angular × claude-opus-5-5, ten of them every run of one cell, and one is at solid × claude-sonnet-5-5. A is 84.55 at the first and 95.00 at the second. The angular point's AOI-total stands 0.94 under what it would be without a hint, and 0.67 under what it would be at 95.45; angular's value stands 0.61 and 0.33 under (13).\n16. Three trap placements have no gold document, two at solid and one at svelte. s_R's ceiling is 16.67 and 25 there, against 33.33 elsewhere, and solid's two remaining trap cells stand at 2.40 times their uniform share, past e_cap (14).\n17. The effective-weight norm was settled at X = {D}. At the nine points scored at X = {D, L} the two Repair cells stand at 2.089 times their uniform share, past e_cap as well (15).\n18. Eleven runs aborted on an expired credential before any call reached the model were run again, by a decision taken after they aborted (12). §2.2's rule on failed starts is for the versions after this one. Three runs cut by a host's sleep or a power loss before they wrote a trace were also made again.\n19. The first half run at claude-sonnet-5-5, 2,758 runs, was withdrawn for a fault in the core suite's mounts and is not published (10).\n20. The traces label every run's side \"public\", mark every checkpoint evidential, record a boot gate for Comprehension, and emit the harness's own build as `exec.build`. The headers repeat the seed's number in `trial` and give every task the version 0.6, and no seed was sent to a model. No published value rests on these (8, 17): the scorer takes §2.2's predicate on the checkpoint trees the harness kept, which the publication holds for the public side. The traces also record a read of the scaffold's README as `agent.step` and not as `doc.open`. Three runs of angular × claude-opus-5-5 read it under C2, so angular's figure in the effective context consumption row is 498 tokens short, and no score rests on it.\n21. Angular's core suite runs without zone.js, where the starting repository's application runs on it (9). No injection record is a removal, so §4.4's clause on a file boundary decided nothing (7). Seven trap tasks outside the selection hold trees that do not build (11).\n\n**What was decided after its results**\n\n22. The rows of §7.5 and the framework grain they are published at were settled on 2026-12-13, when the publication was built. Each row states the readings it took, and no score rests on one. Five are readings of §7.3. Three of them decide the state of the P residual row and the ten retrievability labels of the L1 saturation rate row: that branch (3) is a step after branch (2), that every pair of incomplete coverage carries the retrievability-limited label, and that a pair with no gold document set carries none. The other two moved nothing: that a coverage is complete where every gold document is in the bundle at τ_max under every variant, and that a framework clears the saturation test where every one of its points does.\n23. Some rows read §7.5 otherwise than it is written. The text stands for the versions after this one.\n    - FPSR, the ladder-step distribution, and the agent-step and wall-clock distributions leave the Comprehension runs out, and FPSR averages its (cell × condition) units directly and not condition by condition inside a cell.\n    - The trap coverage row's n_trap counts the trapped norms' tasks, which gives 2 at solid and 3 at svelte where four trap tasks ran. Its levels covered and their mean are those norms' as well, where the selection covers four levels with a mean of 2.5. Its m for one less level of coverage, 4 at every framework, counts norms with no gold document: less those it is 2 at solid and 3 at svelte, which is the m achieved.\n    - The threshold-boundary row reads n_T against the green runs of the Migration cells under C2, and not against the submitted runs of each cell and condition. Every one of them was submitted and green.\n    - The intermediate-index regressions are counted against a run's own earlier submissions and not against the starting repository (§2.2).\n    - The judge's rates are the whole pair set's and not the held-out half's.\n    - The unpriced scaffold prose counts the strings that hold whitespace, and gives the lockfile's a column of their own outside the total.\n    - The merged R2–R5 rate reads R4 and R5 as the chain's verdict does and not as two blinded judgments.\n    - The equivalence-class entropy is withheld, the judge it is formed by being the one D is demoted for.\n\n**What its publication does not hold**\n\n24. The sealed corpus is published by reference (18). Its digests, and the token counts of `doc.open`, are over text with CRLF line ends, which the checkout that sealed it wrote: 1,675 of the 1,687 documents, all those that come from a repository. The assembler writes them so.\n25. No report of §8.2's composition was made, so no operability rank, the band of §8.1, is published, nor the attainable ceilings §8.1 asks a report for.\n26. §7.4's intervals are given for the two composites, and for R at each point. The other axes and the views have none. A composite's interval is 2,000 draws, from the seed `tools/score/score.mjs` fixes and in the order `tools/score/lib/ci.mjs` draws them, the claude-sonnet-5-5 runs read before the claude-opus-5-5 ones: another seed or order moves its last digits. R's is a t-interval (§7.4) and rests on neither. The published values of §7.2 are given to two decimals, and B to three.\n27. Some entries §7.5 asks for are not in the publication's rows.\n    - R per-stage and per-norm detail: R over the norms two frameworks share, which is 0 for every pair, as R is.\n    - Effective context consumption: the C-mix arm's `doc.open` total, which is 0.\n    - K outside the scored cells: K's context side, whose median is above 0 in Repair L2 at seven points of ten and in Generation L3 at one.\n    - Submission and green rates: the failed starts, which the publication's departures state.\n    - Agent steps and unhinted phase: the tool-latency distribution and the calibration records (3) to (6), which `corpus/run-limit-0.9-stage4.json` and `corpus/knob-calibration-0.9-stage4.json` hold.\n    - Micro API-error rates: the per-framework labels and the absent-cell sets, which are empty, every run having submitted; and B's label, the anchoring-event identifier and the record that F's anchoring was not taken, which the Stage 5 section holds.\n    - Threshold-boundary discontinuity: the composite with a K cell at the 0 the n_K floor imposes. No K cell holds fewer than ten green runs at a point, against the five the floor asks for.\n    - D judge FN / FP rates: the breakouts per framework, per task type and per Generation level, the judge's record holding the pooled counts alone.\n    - Effective-weight table: the attainable weight of the trap row, which is the R part of E times the trapped share, a sixth at solid, a quarter at svelte and a third elsewhere.\n    - Trap coverage and s_R ceiling: whether the catalog passed n_core_max, which at twelve applicable norms against twenty it did not.\n    - Non-degeneracy evidence: the composite and rank without the exclusion for K's context side and V's regression rate, which the scorer does not compute; the green runs behind D_conv; and the derived denominators of A on the trap cells.\n    - Shipped-test edits: the edits into the runner's manifest, the created test files and the reinstatements, of which the runs hold none.\n    - K knot inputs: the panel's own medians, which `corpus/stage-5-0.9.json` holds in view points alone; and that no knot crossed the margin of the d_min / d_near row, which the row gives as not recorded. The touched-file cap moved from 10 to 4, and that margin closes at 12."
+   }
+  ]
+ }
+]

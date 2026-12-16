@@ -608,7 +608,46 @@ injection as a non-completion, even when it went green.
 
 This item is evidence of the effect's size, not a defect.
 
-**Why it is carried anyway.**
+**N_idle was read on part of its population (found 2026-12-17, audit §286).** This part
+is a defect, and it is in how 0.9's Stage 4 was run.
+
+- §6.4's row resolves the value over the pilot runs in the cells the trigger is live in,
+  and §12 puts the C-mix check in the same single-FW pilot. Stage 4 read p24 alone:
+  twenty runs, over which the criterion returns 10.
+- p25 ran at 0.9's registered values and holds 140 C2 runs outside Comprehension. Over
+  the 160 the criterion returns 6 (`tools/measure-knobs.mjs --version 0.9 --dirs
+  pilot-p24,pilot-p25`). p21's eight C2 runs took at most four steps, so adding them
+  changes nothing. n_sub and N_stall return 1, under their bounds, over either
+  population. No run was cut by a ceiling, and over p24 and p25 the candidates are 835
+  calls and about 2.9 million tokens, above the registered 600 and 920,100. So the other
+  values stand.
+- The value was fixed before any scored run, so it decided nothing after the results.
+  It is not the value the rule gives.
+
+A counts a hinted run as a non-completion, so the traces say what the choice decided.
+With each run otherwise as it ran, the idle predicate of §2.3 at other values gives:
+
+| N_idle | Runs hinted | svelte | react | solid | angular | vue |
+|---|---|---|---|---|---|---|
+| 6 | 630 | 61.79 | 61.91 | 61.54 | 59.34 | 57.79 |
+| 8 | 269 | 62.47 | 62.37 | 62.34 | 60.88 | 59.26 |
+| 10 (as run) | 66 | 63.14 | 62.92 | 62.82 | 62.15 | 59.88 |
+| 11 | 15 | 63.41 | 63.20 | 63.11 | 62.37 | 60.15 |
+| no hint | 0 | 63.41 | 63.20 | 63.11 | 62.76 | 60.15 |
+
+At 6 the first two change places. The figures are an approximation: a hint also changes
+what a run does next.
+
+**Fifty of the 66 hinted runs are one wording of one task (audit §286).** They are all
+the runs of t-repair-todo under its held-out wording, at all ten points. That wording
+names `TASK.md`, which the public one does not. With that read a run reached its tenth
+agent step before it submitted, where under the public wording all but one had submitted
+after eight or nine. The pilot ran this task in its public wording alone. It is why A is
+95.45 and not 100 at eight points, and it lowers every framework's AOI-total by 0.26
+to 0.28. Against no hint at all, the angular × opus point loses 0.94 and angular 0.61: the
+0.67 and 0.33 above are against the other points' 95.45.
+
+**Why it is carried.**
 
 - **The population N_idle was derived on.** §6.4's N_idle row derives the value
   on "the Stage 4 single-FW pilot, on the observed distribution of agent steps to
@@ -620,15 +659,16 @@ This item is evidence of the effect's size, not a defect.
 - **K did not price the property, so A is where it was priced.** §2.3 says K
   already prices the same property. At Stage 5, K is 66.67 at every point, so
   K did not distinguish the frameworks.
-- **§2.3's visibility does not exist yet.** §2.3 relies on §7.5's agent steps
-  and unhinted phase row to make the confound visible. 0.9's scoring tools do
-  not build that row yet (audit §256's 7). Until they do, this item is where the
-  size is recorded.
+- **§2.3's visibility is at the framework and not at the point.** §2.3 relies on
+  §7.5's agent steps and unhinted phase row to make the confound visible. The row
+  was built with the publication on 2026-12-13, and it pools a framework's two
+  points. This item is where the size at one point, and on the scores, is recorded.
 
 **What a version taking it up decides:**
 
 - which population N_idle is derived on: the single-FW pilot's framework, the
-  multi-FW slice or the panel; and whether one value serves every framework;
+  multi-FW slice or the panel; and whether one value serves every framework. Whatever it
+  is, it holds both wordings of a task and every run §6.4's row names;
 - whether working-tree reads advance the idle count at the same rate as other
   invocations, given §2.3's own note that N_idle was sized before the unit
   included them;
@@ -940,7 +980,8 @@ and no deduction scores 63.14 on AOI-total. The published values, which are the
 means over the two models, run from 59.88 (vue) to 63.14 (svelte), so the five
 frameworks span 3.25 points. Three things separate them:
 
-- vue × claude-sonnet-5-5's six non-green runs in twenty;
+- six of vue × claude-sonnet-5-5's twenty runs, whose first submission was not green.
+  All twenty ended green (corrected 2026-12-17, audit §286);
 - A below 95.45 at two points: angular × claude-opus-5-5's idle hints, and
   solid × claude-sonnet-5-5 at 95.00;
 - B.
@@ -1076,11 +1117,33 @@ approaches before D is scored. §4.5-d's rule stands.
 
 ---
 
+## 23. Only the two Repair tasks shipped a test file
+
+**Found 2026-12-17, in the review before 1.0's adoption (audit §286).**
+
+**What happened.** §4.5-c has a task ship the remainder of its acceptance tests in the
+repository, and `exec.test` run them. Of the fourteen code-producing tasks of the matrix,
+t-repair-todo and t-fix-sync ship one. The other twelve hold, per framework, a README that
+describes the tests that would ship. Each manifest says so in `runner_manifest._state`,
+and the harness lays nothing of it in the tree. Four of the twelve are trap
+tasks, and the trap tasks outside the matrix are the same.
+
+**What it means.** Derivability (§4.5-c) reads a task's visible specification as the prompt
+together with the shipped tests. For the twelve it was the prompt and the starting
+repository. No scored quantity reads a shipped test, and the agent had no `exec.*` tool
+(item 8), so no published value rests on it.
+
+**What a version taking it up does:** it authors the shipped remainder with the tasks, or
+§4.5-c says a task may ship none. It is decided together with whether the agent gets
+`exec.*` tools, since a shipped test nobody can run is only text.
+
+---
+
 ## What the instruments change before the next measurement
 
-1.0's text settles rules the 0.9 instruments do not follow to the letter. None of them
-bore on the first measurement. Each is changed with the harness, the tools or the
-scorer the next measurement freezes:
+1.0's text settles rules the 0.9 instruments do not follow to the letter. Where one
+bore on the first measurement, §15 says what it moved. Each is changed with the harness,
+the tools or the scorer the next measurement freezes:
 
 - `tools/measure-knobs.mjs`: n_sub's lower bound is 4 (the pair constraint is
   N_stall ≤ n_sub − 2), where the tool has 3.
@@ -1100,6 +1163,26 @@ scorer the next measurement freezes:
   point with an empty cell a mean over the rest (§7.2), reads V's renormalized weights at
   four decimals, and applies neither the n_app nor the s_min floor. No run and no
   framework reached any of them.
-- The rows of §15 item 22 are built as §7.5 writes them. The threshold-boundary row
-  compares green counts with n_T, where the floor is on submitted runs.
-- Items 7, 8, 11, 12, 20, 21 and 22 each name their own.
+- The rows of §15 item 23 are built as §7.5 writes them, and the entries of item 27 are
+  added.
+- `tools/harness.mjs`: an idle hint leaves the count of consecutive submissions as it
+  was, where §2.3 resets both counts, and `tools/score/views/trace-rows.mjs` follows it.
+  A run goes on after its last submission until the agent asks for one more, where §2.2
+  ends it at the cap. A call of the wrong shape, or to a tool that is not offered, leaves
+  no event. A read of the scaffold's README is written as `agent.step` and not as
+  `doc.open` (§2.2). `task.version` is a constant, and `tools/pilot.mjs` passes
+  the seed's number as `trial`.
+- `tools/measure-run-limit.mjs` finds the runs a ceiling truncated while they were
+  converging and records each with the candidate beside it (§6.4).
+- The tools refuse an argument they do not know.
+- `catalog/registry@v`'s object holds slice_model's identifier, as §6.4's row says.
+- `tools/measure-knobs.mjs` is given every pilot directory the rows' population names
+  (item 13).
+- `tools/push-bundle.mjs`: a comment says the bundle stops at the last document that
+  fits. It passes over one that does not, and the code is right.
+- `tools/measure-c-mix.mjs` decides the check on the wider of its two intervals (§3.5).
+- §6.4 gets a row for the margin of §4.5-e's equal-rate condition.
+- `corpus/judge-conformance.json` keeps its counts per framework, per task type and per
+  Generation level (§4.5-d).
+- The scorer gives an interval for every axis and view (§7.4).
+- Items 7, 8, 11, 12, 13, 20, 21, 22 and 23 each name their own.

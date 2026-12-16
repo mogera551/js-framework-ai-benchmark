@@ -1,0 +1,265 @@
+[
+ {
+  "id": "second round Q1-1",
+  "kind": "later",
+  "settled": "A run a ceiling stopped counts as converging for the raise alone, and enters neither of the two distributions.",
+  "ground": "the calibration column of the row and tools/measure-run-limit.mjs take both distributions over the runs that ended green.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "raising either where it truncates a run that was converging — a run a ceiling stopped counts as one where its last submission's green distance was smaller than its predecessor's (§2.3) —, and lowering",
+    "replace": "raising either where it truncates a run that was converging — for this alone a run a ceiling stopped counts as one where its last submission's green distance was smaller than its predecessor's (§2.3), and it enters neither of the two distributions —, and lowering"
+   }
+  ]
+ },
+ {
+  "id": "second round Q1-2",
+  "kind": "correction",
+  "settled": "The run that takes the starting tree's core verdict is the one that holds no evidential checkpoint.",
+  "ground": "§2.2's run.end row; the rest of \"review P1-11\".",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "the run that edited nothing taking for that gate alone the verdict its starting tree carries",
+    "replace": "that run taking for this gate alone the verdict its starting tree carries"
+   }
+  ]
+ },
+ {
+  "id": "second round Q1-3",
+  "kind": "correction",
+  "settled": "Steps 2 and 3 can fire before a first submission only on a task that turns on a norm.",
+  "ground": "§2.3, \"review P1-1\"; one of the four Generation tasks turns on one.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "so steps 2 and 3 can each fire before a first submission where a run takes N_idle agent steps three times over without submitting, and both state",
+    "replace": "so on a task that turns on a norm steps 2 and 3 can each fire before a first submission as well, where a run takes N_idle agent steps three times over without submitting, and both state"
+   }
+  ]
+ },
+ {
+  "id": "second round Q1-5",
+  "kind": "correction",
+  "settled": "The three neighbours of the calibrated-interval check name the band width beside the weights.",
+  "ground": "the rest of \"review P3-8\".",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "so lowering it is a reweighting — and a reweighting is therefore an occasion this check fires at, alongside the registration or revision of either registered value — an act that moves every composite in the document and re-opens §7.1's own constraint.",
+    "replace": "so lowering it is a reweighting or a wider narrowest band — each therefore an occasion this check fires at, alongside the registration or revision of either registered value. The first moves every composite in the document and re-opens §7.1's own constraint, and the second moves the ranks §8.1 reads off them."
+   },
+   {
+    "in": "5.2",
+    "find": "while the reviser who empties it by reweighting reaches §7.1 and §0.4's reweighting list, which name it.",
+    "replace": "while the reviser who empties it by reweighting reaches §7.1 and §0.4's reweighting list, which name it, and the one who empties it by narrowing a band reaches §6.4's rank band boundaries row, which names it too."
+   },
+   {
+    "in": "6.4",
+    "find": "and empties the interval the same way, and §7.1's weight constraint carries that route",
+    "replace": "and empties the interval the same way, and §7.1's weight constraint carries that route, as a narrower band does from the rank band boundaries row"
+   }
+  ]
+ },
+ {
+  "id": "second round Q1-6",
+  "kind": "correction",
+  "settled": "What follows for a norm with no gold document is said of the norm the selection drew.",
+  "ground": "the sentence \"review P3-3\" inserted stood in between.",
+  "edits": [
+   {
+    "in": "5.3",
+    "find": "so R2 has nothing to reach. A norm the selection did not draw carries the cause it was not drawn for, whatever its gold document set holds. The norm leaves the trapped set and its sum, and its trap runs enter none of R's rates; its trap task still runs and stays in the populations of A, the gates and F, so n_trap and n_lev count it and m does not.",
+    "replace": "so R2 has nothing to reach. The norm leaves the trapped set and its sum, and its trap runs enter none of R's rates; its trap task still runs and stays in the populations of A, the gates and F, so n_trap and n_lev count it and m does not. A norm the selection did not draw carries the cause it was not drawn for, whatever its gold document set holds."
+   }
+  ]
+ },
+ {
+  "id": "second round Q1-13, Q1-14 and Q1-15",
+  "kind": "correction",
+  "settled": "Three sentences of §0.3, §4.1 and §5.2-R say what the changes beside them say.",
+  "ground": "\"review P1-9\", \"review P2-9\" and \"review P3-2\".",
+  "edits": [
+   {
+    "in": "4.1",
+    "find": "check drops a trap task whose reference implementation fails the behavior test and sends the vacated slot to this rule",
+    "replace": "check holds out a norm whose defective example cannot be repaired, or drops a trap task whose reference implementation fails the behavior test, and sends the vacated slot to this rule"
+   },
+   {
+    "in": "5.2",
+    "find": "an R1 rate of nought empties both at an unaided share of 1.",
+    "replace": "an R1 rate of nought empties both even at an unaided share of 1."
+   },
+   {
+    "in": "0.3",
+    "find": "The number of one independent draw of a configuration. The runs it tells apart",
+    "replace": "The number of one independent draw at a given FW, task, condition, model and paraphrase variant. The runs it tells apart"
+   }
+  ]
+ },
+ {
+  "id": "second round Q1-16, Q1-17, Q1-18, Q1-19 and Q2-14",
+  "kind": "correction",
+  "settled": "Five reasons follow the rules as 1.0 has them.",
+  "ground": "§6.3, §2.3, the resolver_id row, §6.1 and the effective-weight table row.",
+  "edits": [
+   {
+    "in": "6.3",
+    "file": "rationale",
+    "find": "**Clipping.** The lower half of the panel at exactly 0 is accepted deliberately:\nB prices verbosity *relative to peers*, and a framework at or below the median is\nnot verbose relative to them.",
+    "replace": "**Clipping.** That every point at or under the lower knot sits at exactly 0 is\naccepted deliberately: B prices verbosity *relative to peers*, and a count at or\nbelow the median is not verbose relative to them."
+   },
+   {
+    "in": "7.5",
+    "file": "rationale",
+    "find": "one handed corrected versions, hence",
+    "replace": "one handed the norm, hence"
+   },
+   {
+    "in": "2.2",
+    "file": "rationale",
+    "find": "uses computed\n  specifiers or dynamic `import()` for code splitting satisfies in every run.",
+    "replace": "uses computed\n  specifiers for code splitting satisfies in every run."
+   },
+   {
+    "in": "6.2",
+    "file": "rationale",
+    "find": "own checkpoints, so withholding moves neither the runs the share is taken over nor\ntheir verdicts.",
+    "replace": "own checkpoints. Comprehension apart, withholding leaves the run in the population\nthe share is taken over, and its verdict is still read off its own trees."
+   },
+   {
+    "in": "7.5",
+    "file": "rationale",
+    "find": "- The breach condition is a conjunction of n_lev and n_trap because that is what\n  the arithmetic depends on.",
+    "replace": "- The breach condition is stated on where R's whole weight falls because that is\n  what the arithmetic depends on. n_lev and n_trap do not give it alone once §5.3\n  untraps a norm whose task still runs."
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-5",
+  "kind": "owner",
+  "settled": "§9-5 points at §7.2 for what is not published of one model.",
+  "ground": "§7.2, as \"review P6-24\" has it.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "Versions include the date and the model set; single-model values are never published",
+    "replace": "Versions include the date and the model set; one model's composite or axis value is never published as a framework's (§7.2)"
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-6",
+  "kind": "owner",
+  "settled": "A report compares the six readings only where the resolver_id and diff_id rows agree.",
+  "ground": "§7.6, as \"review P4-6\" has it.",
+  "edits": [
+   {
+    "in": "8.2",
+    "find": "and comparable across versions only where `resolver_id` agrees;",
+    "replace": "and comparable across versions only where the `resolver_id` and `diff_id` rows agree;"
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-7",
+  "kind": "later",
+  "settled": "A classifier a version has is identified by a row of §6.4 the version adds.",
+  "ground": "§2.4 sends an instrument with no stamp field to such a row. The first measurement had neither classifier.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "the version-mixing classifier of §5.2-T, where the version has them;",
+    "replace": "the version-mixing classifier of §5.2-T, where the version has them, each carried by `registry@v` through a row of §6.4 the version adds to fix its identity (§2.4);"
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-8",
+  "kind": "correction",
+  "settled": "The truncation record is among the row's version-grain entries.",
+  "ground": "the rest of \"review P5-11\".",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "the row's version-grain entries are those together with the tool-latency distribution this row publishes at that grain, which §6.4's run_limit row declares and which no numbered item carries",
+    "replace": "the row's version-grain entries are those together with the truncation record and the tool-latency distribution this row publishes at that grain, both of which §6.4's run_limit row declares and no numbered item carries"
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-9",
+  "kind": "owner",
+  "settled": "F is published as 0 where neither class is at κ_R, measured or not.",
+  "ground": "§6.2.",
+  "edits": [
+   {
+    "in": "8.2",
+    "find": "or published F as 0 with no agreement measured (§6.2), the panel state",
+    "replace": "or published F as 0 with neither class at κ_R (§6.2), the panel state"
+   },
+   {
+    "in": "7.6",
+    "find": "or whose F is published as 0 with no agreement measured (§6.2), carries",
+    "replace": "or whose F is published as 0 with neither class at κ_R (§6.2), carries"
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-10",
+  "kind": "owner",
+  "settled": "The push bundle gold coverage row says how a bundle is filled as §3.1 does.",
+  "ground": "§3.1, as \"review P2-3\" has it; 33 of 80 bundles leave the top-ranked document out.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "the bundle is the top-ranked documents of the whole sealed corpus under the run's own prompt, that corpus holds",
+    "replace": "the bundle is taken in rank order from the whole sealed corpus under the run's own prompt, whole documents and as many as fit (§3.1), that corpus holds"
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-12",
+  "kind": "owner",
+  "settled": "A scaffold file is reclassified for the next version that measures.",
+  "ground": "§9-6, as \"review P7-11, P7-13 and P7-15\" has it.",
+  "edits": [
+   {
+    "in": "3.6",
+    "find": "which reclassifies it for the next version, on the counterexample form",
+    "replace": "which reclassifies it for the next version that measures, on the counterexample form"
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-13",
+  "kind": "later",
+  "settled": "A framework reaches s_floor where every one of its points does.",
+  "ground": "the reading \"review P6-18 and P6-19\" gives θ_sat. No measurement has met branch (2) of §7.3.",
+  "edits": [
+   {
+    "in": "7.3",
+    "find": "The verdict is taken at each framework × model point (§7.2), and a framework clears where every one of its points does.",
+    "replace": "The verdict is taken at each framework × model point (§7.2): a framework clears where every one of its points does, and it reaches branch (2)'s s_floor where every one of its points does."
+   }
+  ]
+ },
+ {
+  "id": "second round Q2-15",
+  "kind": "correction",
+  "settled": "The reason for the removed placements stands beside them.",
+  "ground": "the words \"review P2-15\" inserted stood in between.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": ", and, for every task or placement that was short of that floor, the record of the first remedy §4.5-c registers, a framework-independent task's once for the version — a floor that takes",
+    "replace": " — a floor that takes"
+   },
+   {
+    "in": "7.5",
+    "find": "so the placement detail this row carries is where that partial loss is visible and the label set is where it is not.",
+    "replace": "so the placement detail this row carries is where that partial loss is visible and the label set is where it is not. Beside them stands, for every task or placement that was short of that floor, the record of the first remedy §4.5-c registers, a framework-independent task's once for the version."
+   }
+  ]
+ }
+]

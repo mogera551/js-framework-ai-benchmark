@@ -61,6 +61,16 @@ refused(change({ edits: [{ in: '6.4', find: '| fixed now |', replace: '|' }] }),
   ok(build(BASE, [change({ ground: OBJ, edits: [{ in: '6.4', cell: 'settled', find: 'x_1 (a) | 5', replace: 'x_1 (a) | 4' }] })], IDS).problems.some((p) => /which stays/.test(p)), 'the registered figure cannot be replaced by it');
 }
 {
+  const OBJ = 'registry@0123456789abcdef, settled';
+  const B = BASE.replace('| 5 | fixed now', '| 5 of 7, its ground | fixed now');
+  const prose = (to) => ({ in: '6.4', cell: 'prose', find: '5 of 7', replace: to });
+  const settled = { in: '6.4', cell: 'settled', find: 'its ground', replace: 'its ground, and 4 as settled' };
+  const run = (to, s = settled) => build(B, [change({ ground: OBJ, edits: [prose(to), s] })], IDS).problems;
+  ok(!run('5 out of 7').length, 'one value cell can have its prose cut and a settled value stated', JSON.stringify(run('5 out of 7')));
+  ok(run('5 out of 8').some((p) => /registered figures moved/.test(p)), 'a registered number moved beside a settled value is refused');
+  ok(run('5').some((p) => /registered figures moved/.test(p)), 'a registered number lost beside a settled value is refused');
+}
+{
   const R = ['# Reasons', '', '### 1.1 One', '', 'Because of this.', ''].join('\n');
   const r = build(BASE, [change({ edits: [{ file: 'rationale', in: '1.1', find: 'this.', replace: 'that.' }] })], IDS, R);
   ok(!r.problems.length && r.rationale.includes('Because of that.') && r.text === BASE, 'an edit to the reasons leaves the rules alone', JSON.stringify(r.problems));

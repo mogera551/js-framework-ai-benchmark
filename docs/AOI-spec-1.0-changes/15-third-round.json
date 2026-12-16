@@ -1,0 +1,59 @@
+[
+ {
+  "id": "third round T1-2",
+  "kind": "owner",
+  "settled": "Catalog acceptance moves the trap selection on any of three findings.",
+  "ground": "§4.1, as \"review P2-9\" has it; §7.6 and §6.2 named two.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "which it does on either of its two findings** — a reclassified norm, or a trap task withdrawn for a reference implementation that fails its behaviour test, whose vacated slot the re-run refills from the unselected candidates or leaves empty. **Where a norm was reclassified**, the selection is",
+    "replace": "which it does on any of three findings** — a reclassified norm, a norm held out of the scored catalog, or a trap task withdrawn for a reference implementation that fails its behaviour test — whose vacated slot the re-run refills from the unselected candidates or leaves empty (§4.1). **Where a norm was reclassified or held out**, the selection is"
+   },
+   {
+    "in": "6.2",
+    "find": "by a reclassification, or by the withdrawal of a trap task",
+    "replace": "by a reclassification, by a norm held out of the scored catalog, or by the withdrawal of a trap task"
+   }
+  ]
+ },
+ {
+  "id": "third round T1-3",
+  "kind": "owner",
+  "settled": "Two versions compute the same populations where the resolver_id and diff_id rows both agree.",
+  "ground": "§7.6, as \"review P4-6\" has it.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "two versions agreeing in this row compute the same populations for the readings §2.2's clause selects",
+    "replace": "two versions agreeing in this row and in the diff_id row compute the same populations for the readings §2.2's clause selects"
+   }
+  ]
+ },
+ {
+  "id": "third round T1-4",
+  "kind": "correction",
+  "settled": "What is clipped at the lower knot is a point and not a framework.",
+  "ground": "§6.3's own rule, as \"review X-3, X-4, X-5 and P3-7\" has it; vue's count is under the knot and its B is 0.003.",
+  "edits": [
+   {
+    "in": "6.3",
+    "find": "every framework at or under the lower knot is clipped to deduction 0",
+    "replace": "every point at or under the lower knot is clipped to deduction 0"
+   }
+  ]
+ },
+ {
+  "id": "third round T1-5",
+  "kind": "correction",
+  "settled": "A narrower band moves n_app from the rank band boundaries row.",
+  "ground": "§5.2-I; the words \"second round Q1-5\" added hung on the wrong verb.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "a reweighting moves n_app from outside this table and empties the interval the same way, and §7.1's weight constraint carries that route, as a narrower band does from the rank band boundaries row",
+    "replace": "a reweighting moves n_app from outside this table and empties the interval the same way, and §7.1's weight constraint carries that route; a narrower band moves it from the rank band boundaries row, which carries the other"
+   }
+  ]
+ }
+]

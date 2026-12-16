@@ -39,7 +39,8 @@
 //            numbers must then stand as they were, in order: some value cells carry
 //            paragraphs of rules beside the value. With "cell": "settled" it states,
 //            beside the registered figures and leaving them in place, a value the
-//            registry object settled; `ground` then names that object.
+//            registry object settled; `ground` then names that object. In a row with both,
+//            the registered numbers must stand first and in order.
 //   no_edit  in place of edits: why the text needs none
 //
 // WHAT IS REFUSED: a find that is absent or not unique; a change without a ground; a
@@ -133,7 +134,10 @@ export function build(base, changes, ledgerIds, rationale = '') {
       const row = x[0].split(' (')[0].replace(/\*\*/g, '');
       if (x[0] !== y[0]) problems.push(`§6.4 ${row}: the name cell moved`);
       if (x[1] !== y[1]) {
-        if (settledRows.has(y[0])) { if (!y[1].startsWith(x[1])) problems.push(`§6.4 ${row}: the registered figures moved`); }
+        if (settledRows.has(y[0]) && proseRows.has(y[0])) {
+          const n = numbers(x[1]);
+          if (numbers(y[1]).slice(0, n.length).join(' ') !== n.join(' ')) problems.push(`§6.4 ${row}: the registered figures moved`);
+        } else if (settledRows.has(y[0])) { if (!y[1].startsWith(x[1])) problems.push(`§6.4 ${row}: the registered figures moved`); }
         else if (!proseRows.has(y[0])) problems.push(`§6.4 ${row}: the value cell moved`);
         else if (numbers(x[1]).join(' ') !== numbers(y[1]).join(' ')) problems.push(`§6.4 ${row}: a number of the value cell moved`);
       }

@@ -105,7 +105,7 @@ const TASK_DIRS = new Map([
   ['start', 'the starting repositories (§4.5-c)'],
   ['injected', 'the injection records (§4.4)'],
   ['pairs', 'the equivalence pair sets (§4.5-d)'],
-  ['negative-control', 'the trap tasks\' negative controls (not a deliverable; the evidence each trap claim was checked against)'],
+  ['negative-control', 'the trap tasks\' negative controls (§4.5): implementations that ignore the norm, each with the assertions it fails'],
   ['lib', 'the sources a task\'s starting, reference and injected trees are built from (t-repair-todo\'s framework-free modules)'],
   ['component', 'the sources a task\'s starting, reference and injected trees are built from (t-repair-todo\'s per-framework component)'],
 ]);
@@ -453,7 +453,8 @@ function readme({ version, full, manifest, set }) {
 function readmeReleased({ version, full, manifest, set }) {
   const t = manifest.traces;
   const p = t.pilots ?? [];
-  const count = (xs, k) => xs.reduce((a, x) => a + x[k], 0);
+  const num = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+  const count = (xs, k) => num(xs.reduce((a, x) => a + x[k], 0));
   return [
     `# AOI ${version} — publication set`,
     '',
@@ -476,9 +477,9 @@ function readmeReleased({ version, full, manifest, set }) {
     '|---|---|',
     `| \`docs/\` | the specification of ${version} with its reasons, the list of what the next measurement takes up, the specification and the publication of 0.9 |`,
     `| \`corpus/publication-0.9.json\` | the published values, as data |`,
-    `| \`traces/runs/stage5-…/\` | the ${t.published} scored runs, each with the trees of its checkpoints in \`.checkpoints/\` |`,
+    `| \`traces/runs/stage5-…/\` | the ${num(t.published)} scored runs, each with the trees of its checkpoints in \`.checkpoints/\` |`,
     `| \`traces/runs/pilot-…/\` | ${count(p, 'published')} calibration runs, from which the registered values were read. They enter no published value. |`,
-    `| \`artifacts/\` | the ${manifest.artifacts.submissions} submitted trees, stored once per content (${manifest.artifacts.blobs} files) |`,
+    `| \`artifacts/\` | the ${num(manifest.artifacts.submissions)} submitted trees, stored once per content (${num(manifest.artifacts.blobs)} files) |`,
     '| `tasks/` | every task: both wordings, the starting trees, the reference solutions and the checks on them |',
     '| `catalog/`, `corpus/`, `ladder/`, `schema/`, `tools/scaffolds/`, `tools/pair-specs/` | the other frozen components, at the paths they have in the index repository |',
     '| `MANIFEST.json` | what is here, what is not, and why |',

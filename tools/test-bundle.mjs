@@ -168,6 +168,37 @@ try {
   check(/^verified: /.test(outside), 'the repository\'s verifier, given a bundle, verifies it', outside);
   const shipped = execFileSync(process.execPath, [join(d, 'verify.mjs')], { encoding: 'utf8', cwd: work });
   check(/^verified: /.test(shipped) && shipped.includes(v(d).bundle_digest), 'the shipped verify.mjs, run inside the bundle with no argument, verifies it and prints its digest', shipped);
+
+  // ---- a set that releases the held-out side and carries calibration runs ---------------
+  // the held-out run has a submission of its own here, kept; the calibration runs' is not
+  w(join(runs, 'p/t-a.react.c2.v1.s9.json'), trace('v1', true));
+  w(join(runs, 'p/t-a.react.c2.v2.s9.json'), trace('v2', true));
+  w(join(runs, 'q/t-a.react.c2.v2.s9.json'), trace('v2', true));
+  for (const [p, s] of Object.entries(files)) w(join(runs, 'qart/t-a.react.c2.v2.s9/aoi-run-react-x/submissions/1', p), s);
+  const set10 = { ...set, released: { variants: ['v2'], why: 'released' }, pilots: [{ dir: 'p', artifacts: null, why: 'no trees' }, { dir: 'q', artifacts: 'qart', why: 'trees' }] };
+  const r10 = build('r1', { set: set10, version: '1.0' });
+  const in10 = (p) => existsSync(join(r10.out, ...p.split('/')));
+  const man10 = JSON.parse(readFileSync(join(r10.out, 'MANIFEST.json'), 'utf8'));
+  check(in10('tasks/t-a/variants/v2.md') && in10('tasks/t-a/answer/v2/key.json') && in10('traces/runs/s/t-a.react.c2.v2.s1.json') && man10.traces.withheld.length === 0 && man10.traces.published === 2,
+    'a released side goes in: its wording, its answer key and its trace', JSON.stringify(man10.traces));
+  check(!in10('tasks/t-a/core/assertions.mjs') && man10.repository.withheld['the harness-held core acceptance set (§4.5-c, §9-4)'] === 1, 'the core set stays out of a set that releases the held-out side');
+  check(in10('traces/runs/p/t-a.react.c2.v1.s9.json') && in10('traces/runs/p/t-a.react.c2.v2.s9.json') && man10.traces.pilots[0].submissions_without_trees === 2 && man10.traces.pilots[0].trees === 'not kept'
+    && in10('artifacts/q/t-a.react.c2.v2.s9.json') && man10.traces.pilots[1].submissions_without_trees === 0,
+    'calibration runs go in apart from the scored set, with their trees where they were kept and a count where not', JSON.stringify(man10.traces.pilots));
+  const v10 = verifyBundle(r10.out);
+  check(v10.ok && v10.unkept === 2 && v10.submissions === 2, 'the set verifies, and the verifier counts the submissions without trees', JSON.stringify(v10));
+  check(man10.traces.trace_set.sha256 === man.traces.trace_set.sha256, 'the scored trace set is the same one, the calibration runs outside it');
+
+  const edit10 = (name, fn) => { const x = build(name, { set: set10, version: '1.0' }).out; fn(x); resum(x); return x; };
+  d = edit10('r2', (x) => w(join(x, 'tasks/t-a/core/assertions.mjs'), 'export const core = 1;\n'));
+  check(says(d, 5), 'a planted core set fails in a set that releases the held-out side', JSON.stringify(v(d).problems));
+  d = edit10('r3', (x) => { const m = JSON.parse(readFileSync(join(x, 'MANIFEST.json'), 'utf8')); delete m.released; writeFileSync(join(x, 'MANIFEST.json'), JSON.stringify(m)); });
+  check(v(d).problems.filter((p) => p.startsWith('[5]')).length >= 3, 'without the release in its manifest the same files fail as withheld', JSON.stringify(v(d).problems));
+  d = edit10('r4', (x) => rmSync(join(x, 'traces/runs/p/t-a.react.c2.v2.s9.json')));
+  check(says(d, 3), 'a calibration trace taken out fails the count', JSON.stringify(v(d).problems));
+  d = edit10('r5', (x) => rmSync(join(x, 'artifacts/q/t-a.react.c2.v2.s9.json')));
+  check(says(d, 3), 'a kept tree of a calibration run taken out fails completeness', JSON.stringify(v(d).problems));
+  check(refusal(() => build('r6', { set: { ...set, pilots: set10.pilots }, version: '1.0' })) === null && !existsSync(join(work, 'r6/traces/runs/p/t-a.react.c2.v2.s9.json')), 'without a release a held-out calibration run stays out');
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

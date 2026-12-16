@@ -1,0 +1,56 @@
+[
+ {
+  "id": "adoption: the title block",
+  "kind": "user",
+  "settled": "1.0 is adopted on 2026-12-17 and is canonical.",
+  "ground": "audit §287: the user's decision of 2026-12-17, after the review of audit §286.",
+  "edits": [
+   {
+    "in": "title",
+    "find": "**Version**: 1.0 — draft\n**Date**: 2026-12-17 (draft)",
+    "replace": "**Version**: 1.0\n**Date**: 2026-12-17"
+   },
+   {
+    "in": "title",
+    "find": "**Status**: Design proposal — 1.0, not adopted; 0.9 (`docs/AOI-spec-0.9.md`) is canonical until it is. 1.0 is 0.9's normative text with a recorded diff: every change is in `docs/AOI-spec-1.0-changes/` with its ground, and `tools/consolidate/build-1.0.mjs` builds this file from them.",
+    "replace": "**Status**: Design proposal — **1.0, adopted; this edition is canonical and supersedes 0.9 and every earlier design document.** It is 0.9's normative text with a recorded diff: `docs/AOI-spec-1.0-changes/` holds every change with its ground, and `tools/consolidate/build-1.0.mjs --check` shows that this text is what they make."
+   }
+  ]
+ },
+ {
+  "id": "adoption: the record the next measurement reads",
+  "kind": "user",
+  "settled": "What is open is in 1.0's own carry-forward record, under the numbers of 0.9's.",
+  "ground": "audit §287: the user's decision of 2026-12-17.",
+  "edits": [
+   {
+    "in": "Appendix A",
+    "find": "A number in parentheses is the item of `docs/AOI-spec-0.9-carry-forward.md` the next measurement takes it up by.",
+    "replace": "A number in parentheses is the item of `docs/AOI-spec-1.0-carry-forward.md` the next measurement takes it up by."
+   },
+   {
+    "in": "Appendix A",
+    "find": "24. The sealed corpus is published by reference (18).",
+    "replace": "24. The sealed corpus is published by reference (§14-7)."
+   }
+  ]
+ },
+ {
+  "id": "adoption: the trees of the Stage 4 runs",
+  "kind": "limitation",
+  "settled": "The Stage 4 traces are in the published set, and the trees of 828 of the 1,028 were not kept.",
+  "ground": "audit §287: the user's decision of 2026-12-17 puts the traces of pilots p21, p22 and p24 to p27 in the set; traces/runs holds submitted trees for p27 alone.",
+  "edits": [
+   {
+    "in": "Appendix A",
+    "find": "which the row gives as not recorded. The touched-file cap moved from 10 to 4, and that margin closes at 12.",
+    "replace": "which the row gives as not recorded. The touched-file cap moved from 10 to 4, and that margin closes at 12.\n28. The published set holds the traces of the 1,028 runs of Stage 4, and the trees they submitted for 200 of them alone, the arm D's pair was read from. The trees of the other 828 were not kept: their traces name them by `tree_hash`."
+   },
+   {
+    "in": "Appendix A",
+    "find": "on the checkpoint trees the harness kept, which the publication holds for the public side.",
+    "replace": "on the checkpoint trees the harness kept, which the published set holds."
+   }
+  ]
+ }
+]

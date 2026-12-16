@@ -17,7 +17,12 @@
 //   4. The published traces and the withheld traces' digests give back the
 //      trace-set digest the Stage 5 registry extension names (sources.traces).
 //   5. Nothing §9-4 withholds is in it: no harness-held core set (tasks/*/core/),
-//      no variant its task's split holds out, no answer key or schema of one.
+//      no variant its task's split holds out, no answer key or schema of one — unless
+//      the manifest says the version released that variant (§9-3, §14-6). The core set
+//      is never released.
+//
+// A calibration run whose submitted trees were not kept is published as its trace; the
+// manifest counts such submissions, and the count is checked (audit §287).
 //
 // The bundle digest it prints is the SHA-256 of SHA256SUMS: one value naming every
 // byte of the bundle.
@@ -79,20 +84,27 @@ export function verifyBundle(dir) {
   const traceDirs = manifest.traces?.scored_dirs ?? [];
   const setAsideDirs = (manifest.traces?.set_aside ?? []).map((s) => s.dir);
   const base = (d) => d.split('/').pop();
+  const pilotDirs = (manifest.traces?.pilots ?? []).map((s) => s.dir);
+  const unkeptBy = new Map((manifest.traces?.pilots ?? []).filter((s) => s.trees === 'not kept').map((s) => [s.dir, s.submissions_without_trees]));
+  const released = new Set(manifest.released?.variants ?? []);
+  let unkept = 0;
 
   // 2 and 3 (and 5 for the traces). the submitted trees, over the scored and set-aside traces
   let submissions = 0;
-  for (const d of [...traceDirs, ...setAsideDirs]) {
+  for (const d of [...traceDirs, ...setAsideDirs, ...pilotDirs]) {
     const tdir = `traces/runs/${d}`;
-    if (!existsSync(at(tdir))) { fail(3, `${tdir} is named by the manifest and absent`); continue; }
+    let here = 0;
+    const none = (manifest.traces?.pilots ?? []).some((s) => s.dir === d && s.published === 0);
+    if (!existsSync(at(tdir))) { if (!none) fail(3, `${tdir} is named by the manifest and absent`); continue; }
     for (const f of readdirSync(at(tdir)).filter((x) => x.endsWith('.json')).sort()) {
       const trace = json(`${tdir}/${f}`);
       const tj = `tasks/${trace.run?.task?.id}/task.json`;
-      const heldOut = existsSync(at(tj)) && (json(tj).variant_split?.held_out ?? []).includes(`variants/${trace.run?.prompt_variant}.md`);
+      const heldOut = !released.has(trace.run?.prompt_variant) && existsSync(at(tj)) && (json(tj).variant_split?.held_out ?? []).includes(`variants/${trace.run?.prompt_variant}.md`);
       if (!existsSync(at(tj))) fail(5, `${tdir}/${f}: its task's manifest (${tj}) is not in the bundle, so its side cannot be read`);
       else if (heldOut) fail(5, `${tdir}/${f} is a held-out variant's trace (§2.4, §9-4)`);
       const snaps = (trace.events ?? []).filter((e) => e.type === 'artifact.snapshot');
       if (!snaps.length) continue;
+      if (unkeptBy.has(d)) { here += snaps.length; continue; }
       const ap = `artifacts/${d}/${f}`;
       if (!existsSync(at(ap))) { fail(3, `${tdir}/${f} names ${snaps.length} submission(s) and the bundle holds no ${ap}`); continue; }
       const art = json(ap);
@@ -108,6 +120,10 @@ export function verifyBundle(dir) {
         const h = treeHash(e.files, (p) => readFileSync(at(blobPath(shaOf.get(p)))));
         if (h !== e.tree_hash || h !== sub.tree_hash) fail(2, `${ap} submission ${e.submission_index}: the stored files hash to ${h.slice(0, 16)}…, the trace says ${e.tree_hash.slice(0, 16)}…`);
       }
+    }
+    if (unkeptBy.has(d)) {
+      unkept += here;
+      if (here !== unkeptBy.get(d)) fail(3, `${tdir}: ${here} submission(s) without trees, the manifest counts ${unkeptBy.get(d)}`);
     }
   }
   for (const p of present.filter((x) => x.startsWith('artifacts/blobs/'))) {
@@ -140,7 +156,7 @@ export function verifyBundle(dir) {
     const tj = `tasks/${id}/task.json`;
     if (!presentSet.has(tj)) { fail(5, `tasks/${id}/ is in the bundle without its task.json, so its split cannot be read`); continue; }
     const split = json(tj).variant_split ?? {};
-    const held = new Set((split.held_out ?? []).map((v) => v.replace(/^variants\//, '').replace(/\.md$/, '')));
+    const held = new Set((split.held_out ?? []).map((v) => v.replace(/^variants\//, '').replace(/\.md$/, '')).filter((v) => !released.has(v)));
     for (const p of present.filter((x) => x.startsWith(`tasks/${id}/`))) {
       const rest = p.slice(`tasks/${id}/`.length);
       if (rest.startsWith('core/')) fail(5, `${p} is the harness-held core acceptance set (§4.5-c, §9-4)`);
@@ -156,6 +172,7 @@ export function verifyBundle(dir) {
     problems,
     files: present.length,
     submissions,
+    unkept,
     bundle_digest: sha256(sumsBytes),
   };
 }
@@ -166,7 +183,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const r = verifyBundle(dir);
   for (const p of r.problems) console.log(`FAIL ${p}`);
   console.log(r.ok
-    ? `verified: ${r.files} files, ${r.submissions} submitted trees re-hashed, the trace set recomputed, nothing withheld present\nbundle digest (SHA-256 of SHA256SUMS): ${r.bundle_digest}`
+    ? `verified: ${r.files} files, ${r.submissions} submitted trees re-hashed${r.unkept ? ` (${r.unkept} more of the calibration runs were not kept)` : ''}, the trace set recomputed, nothing withheld present\nbundle digest (SHA-256 of SHA256SUMS): ${r.bundle_digest}`
     : `${r.problems.length}${r.problems.length === 50 ? '+' : ''} problem(s)`);
   process.exit(r.ok ? 0 : 1);
 }

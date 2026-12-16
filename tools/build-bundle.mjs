@@ -2,7 +2,7 @@
 // Assemble a version's publication bundle — the set §2.4 defines — from a commit
 // and the version's run directories (audit §272).
 //
-//   node tools/build-bundle.mjs --version 0.9 --out <empty dir outside the repo>
+//   node tools/build-bundle.mjs --version <0.9|1.0> --out <empty dir outside the repo>
 //                               [--commit HEAD] [--runs traces/runs]
 //
 // WHY A BUNDLE AND NOT THIS REPOSITORY. This repository holds every member §9-4
@@ -24,6 +24,15 @@
 // trees and submitted trees go in; each held-out trace is listed by its SHA-256,
 // so the trace-set digest the Stage 5 registry extension names is recomputed from
 // the bundle and the build stops if it is not.
+//
+// A VERSION THAT RELEASES THE HELD-OUT SIDE SAYS SO IN ITS SET (§9-3, §14-6). The
+// split in task.json is frozen with the runs and is not rewritten, so `released` is
+// what puts the side in: its wordings, its answer keys and its traces. The core
+// acceptance set has no such flag and never goes in.
+//
+// A CALIBRATION RUN IS PUBLISHED AS ITS TRACE (§2.4: all traces), apart from the
+// scored set. Where its submitted trees were not kept, the set says so and counts the
+// submissions, and the verifier checks the count (audit §287).
 //
 // REPOSITORY FILES COME FROM THE COMMIT, NOT THE WORKING TREE: core.autocrlf
 // rewrites the working tree's line endings, and the commit's blobs are the
@@ -60,6 +69,21 @@ export const SETS = {
     documents: ['docs/AOI-spec-0.9.md', 'docs/AOI-0.9-publication.md'],
   },
 };
+// 1.0 takes 0.9's measurement (§14, §15): the same runs, with the held-out side released
+// and the Stage 4 runs the calibrated values were read from.
+SETS['1.0'] = {
+  ...SETS['0.9'],
+  released: { variants: ['v2'], why: 'the wording 0.9 held out of every task, with its answer keys and traces, on the public side from 1.0 on (§9-3, §14-6)' },
+  pilots: [
+    { dir: 'pilot-p21', artifacts: null, why: 'Stage 4 (a): the trap tasks at react, for the observation counts of R' },
+    { dir: 'pilot-p22', artifacts: null, why: 'Stage 4 (a): the Generation L1 tasks at react, for L1 saturation' },
+    { dir: 'pilot-p24', artifacts: null, why: 'Stage 4 (a): ten tasks at react, for n_sub, N_stall, N_idle and run_limit' },
+    { dir: 'pilot-p25', artifacts: null, why: 'Stage 4 (a): the C-mix check and its two comparison arms, at react' },
+    { dir: 'pilot-p26', artifacts: null, why: 'Stage 4 (b): the slice over five frameworks, for the K knots and the exclusion set' },
+    { dir: 'pilot-p27', artifacts: 'pilot-p27-artifacts', why: 'Stage 4 (b): the Generation L1 tasks again with their submissions kept, for the pair D is tested on' },
+  ],
+  documents: ['docs/AOI-spec-1.0.md', 'docs/AOI-spec-1.0-rationale.md', 'docs/AOI-spec-1.0-carry-forward.md', 'docs/AOI-1.0-publication.md', 'docs/AOI-spec-0.9.md', 'docs/AOI-0.9-publication.md'],
+};
 
 // ---- the repository rules ------------------------------------------------------------
 const WHOLE = [
@@ -88,7 +112,7 @@ const TASK_DIRS = new Map([
 const NOT_INCLUDED = [
   [/^corpus\/documents\//, 'corpus documents: the sealed corpus is published by reference and seal, and no document is redistributed (carry-forward 18)'],
   [/^tools\//, 'the instrument side is published as identifiers (§2.4); the scorer and the other tools are not members of §9-4'],
-  [/^docs\//, 'working documents — the consistency audit, the carry-forward register, drafts and earlier versions — are not in §2.4\'s set; the carry-forward register quotes held-out wording (item 10)'],
+  [/^docs\//, 'working documents — the consistency audit, the record of changes, drafts, earlier versions and their registers — are not in §2.4\'s set'],
   [/^traces\//, 'synthetic conformance samples of the trace schema, not runs'],
   [/.*/, 'repository housekeeping'],
 ];
@@ -114,6 +138,7 @@ export function classify(path, splitOf, set) {
     if (v) {
       const s = side(v);
       if (s === 'public') return { put: true, why: 'the public variant of every task (§4.5-a, §9-1)' };
+      if (s === 'held_out' && set.released?.variants.includes(v)) return { put: true, why: 'the variant 0.9 held out of every task, released (§9-3, §14-6)' };
       if (s === 'held_out') return { withheld: 'the held-out variant of every task (§9-1, §9-4)' };
       throw new Error(`${path}: a variant file neither side of tasks/${id}'s variant_split names`);
     }
@@ -121,6 +146,7 @@ export function classify(path, splitOf, set) {
     if (a) {
       const s = side(a);
       if (s === 'public') return { put: true, why: 'the public variant\'s Comprehension answer schema and key (§4.5-e)' };
+      if (s === 'held_out' && set.released?.variants.includes(a)) return { put: true, why: 'the released variant\'s Comprehension answer schema and key (§4.5-e, §14-6)' };
       if (s === 'held_out') return { withheld: 'the held-out side\'s Comprehension answer schemas and keys (§4.5-e, §9-4)' };
       throw new Error(`${path}: an answer for a variant neither side of tasks/${id}'s variant_split names`);
     }
@@ -218,6 +244,7 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
   const setLines = [];
   const perDir = {};
   const storeArtifacts = [];
+  const stays = (side, v) => side === 'held_out' && !set.released?.variants.includes(v);
   const readTrace = (p) => { const raw = readFileSync(p); return { raw, t: JSON.parse(raw.toString('utf8')) }; };
   for (const { dir, artifacts } of set.scored) {
     const tdir = join(runs, ...dir.split('/'));
@@ -230,7 +257,7 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
       if (!side) throw new Error(`${dir}/${f}: prompt variant ${t.run?.prompt_variant} is on neither side of ${t.run?.task?.id}'s variant_split`);
       perDir[dir][side] += 1;
       setLines.push(`${dir.split('/').pop()}/${f} ${sha256(raw)}`);
-      if (side === 'held_out') { withheldTraces.push({ trace: `${dir.split('/').pop()}/${f}`, sha256: sha256(raw) }); continue; }
+      if (stays(side, t.run.prompt_variant)) { withheldTraces.push({ trace: `${dir.split('/').pop()}/${f}`, sha256: sha256(raw) }); continue; }
       put(`traces/runs/${dir}/${f}`, raw);
       const cp = join(tdir, f.replace(/\.json$/, '.checkpoints'));
       if (existsSync(cp)) for (const p of walkFiles(cp)) put(`traces/runs/${dir}/${f.replace(/\.json$/, '.checkpoints')}/${p}`, readFileSync(join(cp, ...p.split('/'))));
@@ -243,7 +270,30 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
   if (setLines.length !== named?.traces || got !== named?.sha256) {
     throw new Error(`the scored directories give ${setLines.length} trace(s) and ${got.slice(0, 16)}…, and ${set.registryStage5} names ${named?.traces} and ${String(named?.sha256).slice(0, 16)}…: these are not the runs the version froze its values on`);
   }
-  log(`traces: ${Object.values(perDir).reduce((a, x) => a + x.public, 0)} published, ${withheldTraces.length} withheld; the trace set recomputes to ${got.slice(0, 16)}…`);
+  log(`traces: ${setLines.length - withheldTraces.length} published, ${withheldTraces.length} withheld; the trace set recomputes to ${got.slice(0, 16)}…`);
+
+  // 2b. the calibration runs' traces, apart from the scored set
+  const pilots = [];
+  for (const { dir, artifacts, why } of set.pilots ?? []) {
+    const tdir = join(runs, ...dir.split('/'));
+    if (!existsSync(tdir)) throw new Error(`${tdir} does not exist`);
+    let pub = 0, held = 0, unkept = 0;
+    for (const f of readdirSync(tdir).filter((x) => x.endsWith('.json')).sort()) {
+      const { raw, t } = readTrace(join(tdir, f));
+      const side = sideOf(t.run?.task?.id, t.run?.prompt_variant);
+      if (!side) throw new Error(`${dir}/${f}: its prompt variant is on neither side of its task's split`);
+      if (stays(side, t.run.prompt_variant)) { held += 1; continue; }
+      put(`traces/runs/${dir}/${f}`, raw);
+      const cp = join(tdir, f.replace(/\.json$/, '.checkpoints'));
+      if (existsSync(cp)) for (const p of walkFiles(cp)) put(`traces/runs/${dir}/${f.replace(/\.json$/, '.checkpoints')}/${p}`, readFileSync(join(cp, ...p.split('/'))));
+      const snaps = t.events.filter((e) => e.type === 'artifact.snapshot');
+      if (snaps.length && artifacts) storeArtifacts.push({ dir, f, artifacts, snaps });
+      else unkept += snaps.length;
+      pub += 1;
+    }
+    pilots.push({ dir, published: pub, withheld: held, trees: artifacts ? 'kept' : 'not kept', submissions_without_trees: unkept, why });
+  }
+  if (pilots.length) log(`calibration runs: ${pilots.reduce((a, p) => a + p.published, 0)} traces`);
 
   // 3. the submitted trees, once per content
   const blobStore = new Map();
@@ -285,7 +335,7 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
       const { raw, t } = readTrace(join(tdir, f));
       const side = sideOf(t.run?.task?.id, t.run?.prompt_variant);
       if (!side) throw new Error(`${dir}/${f}: its prompt variant is on neither side of its task's split`);
-      if (side === 'held_out') { held += 1; continue; }
+      if (stays(side, t.run.prompt_variant)) { held += 1; continue; }
       if (t.events.some((e) => e.type === 'artifact.snapshot')) throw new Error(`${dir}/${f}: a set-aside trace with a submission, which this set does not carry`);
       put(`traces/runs/${dir}/${f}`, raw);
       const cp = join(tdir, f.replace(/\.json$/, '.checkpoints'));
@@ -296,7 +346,7 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
   }
 
   // 5. the manifest and the README
-  const published = Object.values(perDir).reduce((a, x) => a + x.public, 0);
+  const published = setLines.length - withheldTraces.length;
   const manifest = {
     bundle: `AOI ${version} publication set (§2.4)`,
     version,
@@ -314,7 +364,9 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
       trace_set: { named_by: set.registryStage5, traces: named.traces, sha256: named.sha256, rule: 'SHA-256 over the sorted lines "<directory name>/<trace file> <SHA-256 of the trace>", joined by LF, over the published traces of the scored directories and the withheld ones listed here' },
       checkpoint_trees: '<trace>.checkpoints/ beside each published trace, as the harness kept them (audit §255): the files of each checkpoint\'s tree that differ from the starting tree, and their starting side',
       set_aside: setAside,
+      ...(pilots.length ? { pilots } : {}),
     },
+    ...(set.released ? { released: set.released } : {}),
     artifacts: {
       layout: 'artifacts/<scored dir>/<trace file> lists each submission\'s files as [path, SHA-256] in the snapshot\'s order; artifacts/blobs/<first two hex digits>/<SHA-256> holds each content once',
       tree_hash: 'SHA-256 of the lines "<path>" NUL "<file read as UTF-8>", one per file in the snapshot\'s order, joined by LF (§2.2; tools/harness.mjs)',
@@ -328,7 +380,9 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
       not_included: Object.fromEntries([...notIncluded].sort()),
     },
     departures: [
-      'every published value pools the public and the held-out variant of its task, and the held-out side\'s traces are withheld here: a reader re-derives the values over the public side only (carry-forward 17)',
+      ...(set.released ? [] : ['every published value pools the public and the held-out variant of its task, and the held-out side\'s traces are withheld here: a reader re-derives the values over the public side only (carry-forward 17)']),
+      ...(pilots.some((p) => p.submissions_without_trees) ? [`the trees of ${pilots.reduce((a, p) => a + p.submissions_without_trees, 0)} submissions of the calibration runs were not kept, and their traces name them by tree_hash (§15, item 28)`] : []),
+      ...(set.released ? ['a withdrawn first half of 2,758 runs at one model is not published (§15, item 19)'] : []),
       'the sealed corpus is carried by its pins (corpus/sources.json), its seal (corpus/manifest.json) and its assembler (tools/build-corpus.mjs), not as documents (carry-forward 18)',
     ],
   };
@@ -351,6 +405,7 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
 
 function readme({ version, full, manifest, set }) {
   const t = manifest.traces;
+  if (set.released) return readmeReleased({ version, full, manifest, set });
   return [
     `# AOI ${version} — publication set`,
     '',
@@ -387,6 +442,57 @@ function readme({ version, full, manifest, set }) {
     '- The instrument side as programs: the harness, the retriever, the judge and the tokenizer are published as the identifiers the version stamp carries (§2.4).',
     `- ${set.setAside?.length ? `The set-aside runs' public-side traces are under traces/runs/ apart from the scored directories and enter no value: ${t.set_aside.map((s) => `${s.dir} (${s.published} published, ${s.withheld} withheld; ${s.why})`).join('; ')}.` : 'No set-aside runs.'}`,
     '',
+    '## Licence',
+    '',
+    'The index\'s own content is under `LICENSE`. The starting scaffolds are what each framework\'s own CLI wrote at the pinned version, and the submitted trees hold those scaffolds with the code the models wrote.',
+    '',
+  ].join('\n');
+}
+
+/** The README of a set that releases the held-out side and takes an earlier version's measurement. */
+function readmeReleased({ version, full, manifest, set }) {
+  const t = manifest.traces;
+  const p = t.pilots ?? [];
+  const count = (xs, k) => xs.reduce((a, x) => a + x[k], 0);
+  return [
+    `# AOI ${version} — publication set`,
+    '',
+    `AOI measures how well AI coding agents work with JavaScript frameworks. This is everything version ${version} publishes: the runs, the code they submitted, the tasks, the rules and the values. Version ${version} ran no measurement of its own. It takes the one made under 0.9, AOI@2026-12, as its first.`,
+    '',
+    `**Start with [\`docs/AOI-${version}-publication.md\`](docs/AOI-${version}-publication.md).** It gives the result, how far it can be trusted, and where the rest is.`,
+    '',
+    '## Verify it',
+    '',
+    '```',
+    'node verify.mjs            # Node 18 or later, nothing else installed',
+    'sha256sum -c SHA256SUMS    # the file hashes alone',
+    '```',
+    '',
+    'verify.mjs checks every file against SHA256SUMS, hashes every submitted tree again and compares it with its trace, recomputes the digest of the 5,600 scored traces that the registry extension names, and checks that nothing withheld is here. The bundle digest is the SHA-256 of SHA256SUMS.',
+    '',
+    '## What is here',
+    '',
+    '| Path | What it holds |',
+    '|---|---|',
+    `| \`docs/\` | the specification of ${version} with its reasons, the list of what the next measurement takes up, the specification and the publication of 0.9 |`,
+    `| \`corpus/publication-0.9.json\` | the published values, as data |`,
+    `| \`traces/runs/stage5-…/\` | the ${t.published} scored runs, each with the trees of its checkpoints in \`.checkpoints/\` |`,
+    `| \`traces/runs/pilot-…/\` | ${count(p, 'published')} calibration runs, from which the registered values were read. They enter no published value. |`,
+    `| \`artifacts/\` | the ${manifest.artifacts.submissions} submitted trees, stored once per content (${manifest.artifacts.blobs} files) |`,
+    '| `tasks/` | every task: both wordings, the starting trees, the reference solutions and the checks on them |',
+    '| `catalog/`, `corpus/`, `ladder/`, `schema/`, `tools/scaffolds/`, `tools/pair-specs/` | the other frozen components, at the paths they have in the index repository |',
+    '| `MANIFEST.json` | what is here, what is not, and why |',
+    '',
+    `It was assembled from the index repository at commit \`${full}\`. Paths a document names that are not here, such as the audit and the tools, are in that repository.`,
+    '',
+    '## What is not here',
+    '',
+    '- **The core acceptance set**, the assertions that decide whether a submission is right (§4.5-c, §9-4). It stays withheld because an agent could be trained on it. Each trace holds its verdicts, assertion by assertion.',
+    '- **The documents of the corpus.** They are third parties\' texts, and one source states no licence. `node tools/build-corpus.mjs` fetches them at the pinned commits and versions and rebuilds `corpus/manifest.json`, or names the document that moved.',
+    '- **The harness, the retriever, the judge and the scorer as programs.** The version stamp names them by digest (§2.4).',
+    ...manifest.departures.filter((d) => !/^the sealed corpus/.test(d)).map((d) => `- ${d[0].toUpperCase()}${d.slice(1)}.`),
+    '',
+    ...(t.set_aside.length ? ['## Runs set aside', '', ...t.set_aside.map((s) => `- \`${s.dir}\`: ${s.published} runs ${s.why}.`), ''] : []),
     '## Licence',
     '',
     'The index\'s own content is under `LICENSE`. The starting scaffolds are what each framework\'s own CLI wrote at the pinned version, and the submitted trees hold those scaffolds with the code the models wrote.',

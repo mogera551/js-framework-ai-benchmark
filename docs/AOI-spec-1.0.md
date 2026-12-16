@@ -1,8 +1,8 @@
 # JS Framework AI Operable Index (AOI) — Design Specification
 
-**Version**: 1.0 — draft
-**Date**: 2026-12-17 (draft)
-**Status**: Design proposal — 1.0, not adopted; 0.9 (`docs/AOI-spec-0.9.md`) is canonical until it is. 1.0 is 0.9's normative text with a recorded diff: every change is in `docs/AOI-spec-1.0-changes/` with its ground, and `tools/consolidate/build-1.0.mjs` builds this file from them. It takes 0.9's measurement, AOI@2026-12, as its first (§14, §15), and no change moves a value that measurement published. The reasons for the rules are in `docs/AOI-spec-1.0-rationale.md`, under the heading of the section each belongs to; that file is not normative, and a reason another section cites by name stays here. The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`, as `docs/AOI-spec-1.0-editing.md` amends them; they bind its editors, and no run, score or publication. The history of the text is in the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records.
+**Version**: 1.0
+**Date**: 2026-12-17
+**Status**: Design proposal — **1.0, adopted; this edition is canonical and supersedes 0.9 and every earlier design document.** It is 0.9's normative text with a recorded diff: `docs/AOI-spec-1.0-changes/` holds every change with its ground, and `tools/consolidate/build-1.0.mjs --check` shows that this text is what they make. It takes 0.9's measurement, AOI@2026-12, as its first (§14, §15), and no change moves a value that measurement published. The reasons for the rules are in `docs/AOI-spec-1.0-rationale.md`, under the heading of the section each belongs to; that file is not normative, and a reason another section cites by name stays here. The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`, as `docs/AOI-spec-1.0-editing.md` amends them; they bind its editors, and no run, score or publication. The history of the text is in the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records.
 **Language**: English. Single edition — the same discipline §0.4 imposes on quantities, applied to the document itself.
 
 **Figures and schema.** The registered figures are 0.9's and are provisional, as every value in §6.4's registered column is. N_idle and the token ceiling were chosen at 0.9's version boundary from the Stage 4 single-FW pilot that ran at its slice_model under the request configuration §9-4 freezes (`corpus/stage-4-0.8.json` records that pilot), and 0.9's own Stage 4 left both standing (`corpus/stage-4-0.9.json`; §15 says what it read for N_idle). The trace schema is `aoi-trace/0.7`, and `schema/aoi-trace-0.7.schema.json` stays frozen and unedited: no change of 1.0 touches a trace's payload, and the request configuration is identified by `harness@v`, which every trace stamps and whose coverage §2.1 names.
@@ -1801,7 +1801,7 @@ Unlike §11, these are not yet reducible to a registered check. They are listed 
 
 1.0 takes AOI@2026-12 as its first measurement: 5,600 runs, five frameworks at two models, made under 0.9. `docs/AOI-0.9-publication.md` publishes it. Its registry object is registry@ef3852f8a1966801, with the extension registry-stage5@99646d24a0c4407d. Its slice_model was claude-opus-5-5, which the registry object does not hold (§6.4). Its tokenizer is cl100k_base, as js-tiktoken 1.0.21 ships it: tokenizer@3e3644762e322beb is the first sixteen hex digits of the SHA-256 of that table, read as the JSON array of its `pat_str`, `special_tokens` and `bpe_ranks`. Its scored cells read both variants of every task, 2,800 runs on each, and every published value pools the two (17). The variant it held out is on the public side from 1.0 on (§14-6).
 
-This section says what that measurement lacks. A number in parentheses is the item of `docs/AOI-spec-0.9-carry-forward.md` the next measurement takes it up by.
+This section says what that measurement lacks. A number in parentheses is the item of `docs/AOI-spec-1.0-carry-forward.md` the next measurement takes it up by.
 
 **What it can tell apart**
 
@@ -1830,7 +1830,7 @@ This section says what that measurement lacks. A number in parentheses is the it
 17. The effective-weight norm was settled at X = {D}. At the nine points scored at X = {D, L} the two Repair cells stand at 2.089 times their uniform share, past e_cap as well (15).
 18. Eleven runs aborted on an expired credential before any call reached the model were run again, by a decision taken after they aborted (12). §2.2's rule on failed starts is for the versions after this one. Three runs cut by a host's sleep or a power loss before they wrote a trace were also made again.
 19. The first half run at claude-sonnet-5-5, 2,758 runs, was withdrawn for a fault in the core suite's mounts and is not published (10).
-20. The traces label every run's side "public", mark every checkpoint evidential, record a boot gate for Comprehension, and emit the harness's own build as `exec.build`. The headers repeat the seed's number in `trial` and give every task the version 0.6, and no seed was sent to a model. No published value rests on these (8, 17): the scorer takes §2.2's predicate on the checkpoint trees the harness kept, which the publication holds for the public side. The traces also record a read of the scaffold's README as `agent.step` and not as `doc.open`. Three runs of angular × claude-opus-5-5 read it under C2, so angular's figure in the effective context consumption row is 498 tokens short, and no score rests on it.
+20. The traces label every run's side "public", mark every checkpoint evidential, record a boot gate for Comprehension, and emit the harness's own build as `exec.build`. The headers repeat the seed's number in `trial` and give every task the version 0.6, and no seed was sent to a model. No published value rests on these (8, 17): the scorer takes §2.2's predicate on the checkpoint trees the harness kept, which the published set holds. The traces also record a read of the scaffold's README as `agent.step` and not as `doc.open`. Three runs of angular × claude-opus-5-5 read it under C2, so angular's figure in the effective context consumption row is 498 tokens short, and no score rests on it.
 21. Angular's core suite runs without zone.js, where the starting repository's application runs on it (9). No injection record is a removal, so §4.4's clause on a file boundary decided nothing (7). Seven trap tasks outside the selection hold trees that do not build (11).
 
 **What was decided after its results**
@@ -1848,7 +1848,7 @@ This section says what that measurement lacks. A number in parentheses is the it
 
 **What its publication does not hold**
 
-24. The sealed corpus is published by reference (18). Its digests, and the token counts of `doc.open`, are over text with CRLF line ends, which the checkout that sealed it wrote: 1,675 of the 1,687 documents, all those that come from a repository. The assembler writes them so.
+24. The sealed corpus is published by reference (§14-7). Its digests, and the token counts of `doc.open`, are over text with CRLF line ends, which the checkout that sealed it wrote: 1,675 of the 1,687 documents, all those that come from a repository. The assembler writes them so.
 25. No report of §8.2's composition was made, so no operability rank, the band of §8.1, is published, nor the attainable ceilings §8.1 asks a report for.
 26. §7.4's intervals are given for the two composites, and for R at each point. The other axes and the views have none. A composite's interval is 2,000 draws, from the seed `tools/score/score.mjs` fixes and in the order `tools/score/lib/ci.mjs` draws them, the claude-sonnet-5-5 runs read before the claude-opus-5-5 ones: another seed or order moves its last digits. R's is a t-interval (§7.4) and rests on neither. The published values of §7.2 are given to two decimals, and B to three.
 27. Some entries §7.5 asks for are not in the publication's rows.
@@ -1865,6 +1865,7 @@ This section says what that measurement lacks. A number in parentheses is the it
     - Non-degeneracy evidence: the composite and rank without the exclusion for K's context side and V's regression rate, which the scorer does not compute; the green runs behind D_conv; and the derived denominators of A on the trap cells.
     - Shipped-test edits: the edits into the runner's manifest, the created test files and the reinstatements, of which the runs hold none.
     - K knot inputs: the panel's own medians, which `corpus/stage-5-0.9.json` holds in view points alone; and that no knot crossed the margin of the d_min / d_near row, which the row gives as not recorded. The touched-file cap moved from 10 to 4, and that margin closes at 12.
+28. The published set holds the traces of the 1,028 runs of Stage 4, and the trees they submitted for 200 of them alone, the arm D's pair was read from. The trees of the other 828 were not kept: their traces name them by `tree_hash`.
 
 ---
 

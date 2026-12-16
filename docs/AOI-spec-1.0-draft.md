@@ -1,8 +1,8 @@
 # AOI 1.0 — draft
 
-**Opened 2026-12-15 (audit §274).** This is a working document and not the
-specification. 0.9 stays adopted and canonical (audit §236) until 1.0 is
-adopted. Nothing here amends 0.9.
+**Opened 2026-12-15 (audit §274). Closed 2026-12-17: 1.0 is adopted and canonical
+(`docs/AOI-spec-1.0.md`, audit §287).** This was the working document and not the
+specification. It is kept as the record of how the text was made.
 
 ---
 
@@ -426,8 +426,9 @@ The review the earlier versions went through, then adoption.
    p24 to p27; the user's decision of 2026-12-17). It goes to the private repository.
    Making that repository public stays the user's step.
 
-Two questions are decided then, not now:
+The user settled the last two questions on 2026-12-17:
 
-- whether the publication and the §2.4 set are relabelled 1.0 or carried as
-  0.9's with a pointer;
-- how the carry-forward records continue into 1.0.
+- The publication keeps 0.9's name, its stamp and registry object being 0.9's.
+  `docs/AOI-1.0-publication.md` points at it and says what has changed since.
+- 0.9's carry-forward record is closed. What is open goes on in
+  `docs/AOI-spec-1.0-carry-forward.md`, under the same numbers.

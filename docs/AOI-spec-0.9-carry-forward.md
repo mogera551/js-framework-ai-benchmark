@@ -2,6 +2,10 @@
 
 **Opened 2026-11-23 (audit §241). 0.9 is adopted and canonical (audit §236).**
 
+**Closed 2026-12-17, when 1.0 was adopted (audit §287).** What is open goes on in
+`docs/AOI-spec-1.0-carry-forward.md`, under the same numbers. This file keeps the evidence
+and is not added to. The instruments' list at its end is carried there whole.
+
 This file records what 0.9's own Stage 4 found after adoption, as evidence the
 next version starts from. Nothing here amends 0.9: **an adopted edition is not
 edited on results its own pilot produced**, which is the rule

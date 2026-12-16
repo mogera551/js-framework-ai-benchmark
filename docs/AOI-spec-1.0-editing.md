@@ -5,9 +5,12 @@ history and its figures about its own text. They bind 1.0's editors as well. Whe
 settled a rule another way (audit §283 and §284), that file's wording is read as
 amended here. Like it, this file binds editors, and no run, score or publication.
 
-**How a change is made until 1.0 is adopted.** It is recorded in
-`docs/AOI-spec-1.0-changes/` with its ground, and `tools/consolidate/build-1.0.mjs` builds
-the specification and the rationale file from the record. Neither is edited by hand.
+**How a change is made.** 1.0 was adopted on 2026-12-17 and is not edited. What is found
+after it goes to `docs/AOI-spec-1.0-carry-forward.md`, and a new rule to the draft of the
+next version. Until its adoption every change was recorded in
+`docs/AOI-spec-1.0-changes/` with its ground, and `tools/consolidate/build-1.0.mjs` built the
+specification and the rationale file from the record. The record stays, and `--check` shows
+that the two files are still what it makes.
 
 **The lists of what a revision moves**
 

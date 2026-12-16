@@ -1,7 +1,9 @@
 # AOI 1.0 — which reading 0.9 ran under, where 0.9 contradicts itself
 
-Step 2 of `docs/AOI-spec-1.0-draft.md`, first task (audit §282). **Nothing here is
-decided.** The column "Proposed for 1.0" is a proposal for the user.
+Step 2 of `docs/AOI-spec-1.0-draft.md`, first task (audit §282). **The user took every
+proposal here on 2026-12-16 (audit §283):** the reading in the column "Proposed for
+1.0" for each of the 45 entries, the rule at the end for the other 370, and the
+treatment of the two readings chosen after the results.
 
 `docs/AOI-spec-0.9-contradictions.md` quotes 415 places where 0.9 says two things.
 Its opening list names 41 entries that could reach a score, a gate, a published
@@ -41,8 +43,8 @@ Six choices reached it. One moves a composite.
 
 The last two were chosen after the results were seen. Under the draft's rule such a
 reading is not one of 1.0's rules for the first measurement, even though it moves no
-value. 1.0 would state both as limitations of the first measurement and register the
-readings for the versions after it.
+value. 1.0 states both as limitations of the first measurement and registers the
+readings for the versions after it. The publication stays as it is.
 
 ## What did not reach it
 
@@ -87,8 +89,7 @@ readings for the versions after it.
 
 They are quotations that do not resolve, counts that disagree, wrong direction
 words, two names for one thing, and rules that meet only in states no version has
-reached. Proposed rule for settling them in step 2, entry by entry, without asking
-about each:
+reached. The rule for settling them, entry by entry, without asking about each:
 
 1. Where the harness, the scorer or a registered tool implements one side, 1.0 takes
    that side.

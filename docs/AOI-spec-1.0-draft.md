@@ -119,12 +119,18 @@ The dispositions below are proposed. Each is settled when step 2 writes it.
 | 18. The sealed corpus by reference | (a) | Registers the by-reference form (pins, seal, assembler) in §2.4, and what happens when a source disappears (kind 3). |
 | 19. Five axes constant at Stage 5 | (b) | It is the first measurement's main limitation, stated in 1.0. It goes to the next measurement's design. |
 
-**What v2 is at 1.0 is a decision step 2 brings to the user.**
+**v2 moves to the public side when 1.0 is adopted** (the user's decision of
+2026-12-16, audit §283).
 
-- §9-3 moves a used held-out variant to the public side at the next version.
-- 1.0 is the next version, and it takes 0.9's measurement as its own.
-- So 1.0 either moves v2 to the public side, which publishes its 2,800 traces,
-  or registers why it does not while the measurement it rests on is 0.9's.
+- §9-3 moves a used held-out variant to the public side at the next version. 1.0 is
+  the next version, and it takes 0.9's measurement as its own.
+- At adoption (step 3) the publication set takes v2's prompts, answer keys and 2,800
+  traces, and every published value becomes re-derivable from it. 1.0 needs no
+  exception.
+- It cannot be undone. Nothing is published before adoption, and making the
+  publication repository public stays the user's step.
+- The next measurement's held-out variant is authored for it, as §9-3 already
+  requires.
 
 ### Holes 0.9 did not open, and 0.8's items it did not open
 
@@ -364,7 +370,10 @@ allocation list's members (contradictions, entry 8).
 ### Step 2 — 1.0's normative changes
 
 Output: `docs/AOI-spec-1.0.md`, made from step 1's text by the diff the rule
-above admits. It contains:
+above admits. Until adoption it is not edited by hand: `tools/consolidate/build-1.0.mjs`
+builds it, and its rationale file, from the changes recorded one by one in
+`docs/AOI-spec-1.0-changes/` (audit §283), so no change can be in the text that is not
+in the record. It contains:
 
 - the (a) dispositions;
 - the versioning rules and the held-out design;
@@ -376,8 +385,8 @@ above admits. It contains:
 - The entries of the contradictions ledger that could reach a result were checked
   against the instruments and Stage 5's runs (audit §282):
   `docs/AOI-spec-1.0-readings.md`. Six choices reached the first measurement, one of
-  them a composite (vue's). It holds a proposed reading for each entry and a proposed
-  rule for the rest. Neither is decided.
+  them a composite (vue's). The user took the proposed
+  reading for each entry and the rule for the other 370 (audit §283).
 
 **Checks:**
 

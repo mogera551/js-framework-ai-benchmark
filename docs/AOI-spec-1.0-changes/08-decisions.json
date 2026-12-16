@@ -1,0 +1,110 @@
+[
+ {
+  "id": "§3.5, 8",
+  "kind": "user",
+  "settled": "A closed pull-suppression check is zero-bound-only where its closing region holds no positive point of the ratio's grid.",
+  "ground": "audit §284: the user's decision of 2026-12-17; it is the condition of the paragraph that defines the state, and the certificate is then true wherever it is recorded.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "**and is the closing region wider than one step of the ratio's own grid** — it is not, so zero-bound-only",
+    "replace": "**and does the closing region hold a positive point of the ratio's own grid** — it holds none, so zero-bound-only"
+   },
+   {
+    "in": "3.5",
+    "find": "closed on a region wider than one step of the ratio's own grid, the record states",
+    "replace": "closed on a region that holds a positive point of the ratio's own grid, the record states"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 8",
+  "kind": "user",
+  "settled": "The two Comprehension vocabularies are shown to be answered at the same rate by the Stage 4 pilot's runs, within a margin registered before they run.",
+  "ground": "audit §284: the user's decision of 2026-12-17; a Comprehension reference implementation is an answer object and has no rate. The first measurement did not discharge the condition (§15).",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "and the reference implementation must be shown to answer both at the same rate before the version is scored.",
+    "replace": "and the Stage 4 pilot's runs must be shown to answer both at the same rate before the version is scored, within a margin the version registers before they run."
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 12",
+  "kind": "user",
+  "settled": "Known-inequivalent pairs are drawn from green artifacts, and the core set that decides green is a Stage 2 deliverable, so the pairs can be authored there.",
+  "ground": "audit §284: the user's decision of 2026-12-17: the rule stands, and what the first measurement's pairs were is a limitation (§15, carry-forward 22).",
+  "no_edit": "§4.5-d's sentence is the rule. When a trap task's gold document set exists is settled with §12, 5."
+ },
+ {
+  "id": "§6.4, 49",
+  "kind": "user",
+  "settled": "Where a revision leaves s_floor off the grid of the carve-out's sample, the carve-out moves, by §10-1's branch.",
+  "ground": "audit §284: the user's decision of 2026-12-17; the s_floor row already sends the state there.",
+  "edits": [
+   {
+    "in": "10",
+    "find": "a revision to it that leaves θ_sat outside the band the per-variant sample expresses (that row's (iv)) has no raise available",
+    "replace": "a revision to it that leaves θ_sat outside the band the per-variant sample expresses, or s_floor off the grid the task-grain sample gives (each row's (iv)), has no raise available"
+   },
+   {
+    "in": "10",
+    "find": "which is a registration-time check on the revised pair and the branch θ_sat's (iii) names.",
+    "replace": "which is a registration-time check on the revised pair and the branch θ_sat's (iii) and s_floor's name."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 125",
+  "kind": "user",
+  "settled": "Where a ceiling truncated a converging run and its candidate is below the registered figure, the registered ceiling stands and both facts are recorded.",
+  "ground": "audit §284: the user's decision of 2026-12-17; it is §2.3's treatment where a rule cannot place a value.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the candidates this row's calibration column names**.",
+    "replace": "the candidates this row's calibration column names**. **Where a ceiling truncated a converging run and its candidate lies below the registered figure, both conditions hold at once: the registered ceiling stands, and the version records the truncation and the candidate beside it.**"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 1",
+  "kind": "user",
+  "settled": "Where the exclusion set empties an axis, the weight revision is the next version's; nothing moves the axis weights at Stage 4.",
+  "ground": "audit §284: the user's decision of 2026-12-17; it keeps §0.2-4's one exception, which is the view weights.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "so the remedy is a weight revision made there — the axis is redefined, merged, or its weight redistributed, and the change is frozen with the version.",
+    "replace": "so the remedy is a weight revision and it is the next version's — the axis is redefined, merged, or its weight redistributed, nothing moving the axis weights at that stage."
+   }
+  ]
+ },
+ {
+  "id": "decision: a revised K knot",
+  "kind": "user",
+  "settled": "K is comparable only across versions whose K knots agree, as well as the model they were read at.",
+  "ground": "audit §284: the user's decision of 2026-12-17. §7.6's K clause named the model and n_K and not the knots, and the touched-file knot moved from 10 to 4 inside 0.9.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "so K is comparable only across versions whose **slice_model row** agrees — `doc.open` token totals move with the model, and a knot read at a different one is a different scale",
+    "replace": "so K is comparable only across versions whose **slice_model row** and whose two K knot rows agree — `doc.open` token totals move with the model, and a knot read at a different one, or re-derived, is a different scale"
+   }
+  ]
+ },
+ {
+  "id": "hole 15",
+  "kind": "user",
+  "settled": "A value a pilot returns takes effect in its own version, ahead of any scored run, and the pilot is read against the values registered when it ran.",
+  "ground": "audit §284: the user's decision of 2026-12-17; without it a pilot that lowers a value becomes a stand-in against the value it returned, and the evidence for the move goes with it.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "The branch reaches the rows holding those values and no other:",
+    "replace": "**The registered value this branch compares with is the one the register held when the pilot ran.** A value a criterion or a re-derivation returns on that pilot is the version's from that resolution on and ahead of any scored run, and it does not make the pilot that returned it a stand-in. The branch reaches the rows holding those values and no other:"
+   }
+  ]
+ }
+]

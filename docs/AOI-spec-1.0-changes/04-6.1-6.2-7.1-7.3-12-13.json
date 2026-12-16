@@ -1,0 +1,852 @@
+[
+ {
+  "id": "§6.1, 1",
+  "kind": "user",
+  "settled": "A run with no evidential checkpoint takes its starting tree's core verdict for the core gate and fails the boot gate.",
+  "ground": "audit §283: the reading applied (tools/score/axes/gates.mjs, gatesOf: ev.length ? … : startCore(run)).",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "the run fails the gate where its evidential checkpoints supply no passing core assertion",
+    "replace": "the run fails the gate where its evidential checkpoints, or its starting tree where it holds none, supply no passing core assertion"
+   },
+   {
+    "in": "6.1",
+    "find": "stays in the population and fails the gate in every one of its runs",
+    "replace": "stays in the population and fails the boot gate in every one of its runs"
+   },
+   {
+    "in": "6.1",
+    "find": "is not withholding evidence but failing the gate on the empty disjunction (§2.2)",
+    "replace": "is not withholding evidence but failing the boot gate on the empty disjunction (§2.2)"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 2",
+  "kind": "correction",
+  "settled": "Four is the smallest population at which the two Comprehension cells cannot fire the core gate.",
+  "ground": "Computed under the strict rule tools/score/axes/gates.mjs applies (share > g_fire): 2/3 fires, 2/4 = 0.5 does not and no larger population does, so three is the largest that fires and four the smallest that does not.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "so four is the largest population at which they cannot fire rather than the smallest at which they can",
+    "replace": "so four is the smallest population at which they cannot fire rather than the largest at which they can"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 3",
+  "kind": "correction",
+  "settled": "The state in which the two cells could fire the gate is one that has lost three quarters of the cells.",
+  "ground": "Computed: the sentence's own nine of twelve is three quarters; two thirds is eight of twelve, the bound of four cells the sentence gives up.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "the version has lost two thirds of its scored cells",
+    "replace": "the version has lost three quarters of its scored cells"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 4",
+  "kind": "correction",
+  "settled": "The claim is checked at twelve cells, the narrowest population a running trap row leaves, and a population can be narrower.",
+  "ground": "Computed from §4.1's fifteen cells and four trap levels: a trap row at one level leaves 15 − 3 = 12, the figure this paragraph writes, and one that does not run leaves 11, which is why twelve is not the narrowest. The derivation as written (less all four levels) gives 11 for both.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "the claim is checked at the narrowest population rather than asserted of the widest",
+    "replace": "the claim is checked at the narrowest population a running trap row leaves rather than asserted of the widest"
+   },
+   {
+    "in": "6.1",
+    "find": "§4.1's declared cell count less the levels a full trap row occupies, and it is not the narrowest population",
+    "replace": "§4.1's declared cell count less all but one of the levels a full trap row occupies, and it is not the narrowest population"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 5",
+  "kind": "instrument",
+  "settled": "What the checkpoints buy is that withholding a submission does not withhold the gates' evidence; the gates are not independent of when the agent submits.",
+  "ground": "tools/score/axes/gates.mjs reads every evidential checkpoint of a C2 run, a submission's among them, so a run that never submits is still graded and a submission still adds a checkpoint. §6.1 says the same (\"the agent still decides when to submit and therefore how many checkpoints of the first kind the run holds\"), and the replacing words are §13-9's (\"withholding a submission by itself neither withholds the gates' evidence …\").",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "that the gates are independent of an agent's submission policy is checkable only against",
+    "replace": "that withholding a submission does not withhold the gates' evidence is checkable only against"
+   },
+   {
+    "in": "13",
+    "find": "it is the reading that makes the predicates independent of an agent's submission policy",
+    "replace": "it is the reading under which withholding a submission does not withhold the gates' evidence"
+   },
+   {
+    "in": "2.2",
+    "find": "independence of the agent's *submission policy* is what the evidential restriction buys, and independence of its editing is not available from any checkpoint rule",
+    "replace": "independence of the agent's editing is not available from any checkpoint rule"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 6",
+  "kind": "owner",
+  "settled": "The residue of the evidential restriction is disclosed rather than priced.",
+  "ground": "§2.2 owns the evidential predicate (§0.4's table) and writes out the arithmetic that \"decides which of those two words applies\"; §13-9 uses its word.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "The residue is priced rather than denied",
+    "replace": "The residue is disclosed rather than priced"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 7",
+  "kind": "owner",
+  "settled": "The finding that a revision left g_fire off the grid is published in §7.5's gate evidence row.",
+  "ground": "§7.5 owns its rows (§0.4's table), and that row keeps its list open.",
+  "no_edit": "The row says its version-level findings \"are listed rather than counted, since the sections that produce them can add one and this row is not edited when they do\", so §6.1's declaration lands there without an entry of its own."
+ },
+ {
+  "id": "§6.1, 8",
+  "kind": "correction",
+  "settled": "The removal of the Comprehension type is a member of the held-out-tasks entry and not an entry of its own.",
+  "ground": "Counted: the list has five entries and this one is the fifth, and the paragraph above it says the enumeration carries no count.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "is a member of this entry rather than of a fourth",
+    "replace": "is a member of this entry rather than an entry of its own"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 9",
+  "kind": "owner",
+  "settled": "The gates read one set of checkpoints: the harness takes them, and the agent decides how many of the submission kind there are and what tree the last one holds.",
+  "ground": "§2.2 defines the three kinds (§0.4's table): \"The agent decides when to submit, so it decides how many checkpoints of the first kind the run holds\".",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "evaluating the core set at the same harness-chosen checkpoints removes",
+    "replace": "evaluating the core set at the same checkpoints removes"
+   },
+   {
+    "in": "2.2",
+    "find": "evaluates the working tree at a set of checkpoints of its own choosing, and this is their definition site",
+    "replace": "evaluates the working tree at a set of checkpoints, and this is their definition site"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 10",
+  "kind": "correction",
+  "settled": "The starting tree's core verdict is constant, and false, for every Generation task and every unsubmitted Comprehension run.",
+  "ground": "corpus/start-core-0.9.json: the six tasks whose starting trees pass a core assertion are one Repair, two Migration, two Modification and one Trap task, and no Generation task is among them.",
+  "no_edit": "The second sentence stands in the rationale file alone and there names the Comprehension constant, which is a property of that type; §6.1's text says only that both columns are constant."
+ },
+ {
+  "id": "§6.1, 11",
+  "kind": "owner",
+  "settled": "Where both caps have left their bands, cap_core is re-registered first, cap_boot after it, and the ordering rule is applied to the result.",
+  "ground": "§6.1 owns both rules and states the precedence: \"Band membership is restored first by the precedence the two rules share\", and the next paragraph reads the \"where both left\" clause as the same precedence, so both caps are back in their bands before the ordering rule runs.",
+  "edits": [
+   {
+    "in": "6.1",
+    "find": "cap_core is re-registered first and the ordering rule above is applied to the result, in that order",
+    "replace": "cap_core is re-registered first, cap_boot after it, and the ordering rule above is applied to the result, in that order"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 12",
+  "kind": "correction",
+  "settled": "§7.6 cites §5.2-I, which is where the trap cells are called hardest.",
+  "ground": "Searched: \"hardest\" is not in §6.1. §5.2-I says the trap cells \"are systematically among A's hardest cells and F's highest per-artifact rates\", and §5.3 cites it for that. The n_core_min row's citation has left the text with its history clause.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "and §6.1 reads as the population's hardest, so removing them",
+    "replace": "and §5.2-I puts among A's hardest, so removing them"
+   }
+  ]
+ },
+ {
+  "id": "§6.1, 13",
+  "kind": "owner",
+  "settled": "How far a removal reaches and what §6.2's empty populations lack are settled at their own entries.",
+  "ground": "The two items it points at.",
+  "no_edit": "settled with first list, 12 and §6.2, 7"
+ },
+ {
+  "id": "§6.2, 1",
+  "kind": "user",
+  "settled": "A deduction is renormalized over the cells in which the framework supplied an artifact, and the absent cells are published beside the value.",
+  "ground": "audit §283: the reading applied (tools/score/axes/b.mjs, scoreBCount: the mean over the cells whose median exists).",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "**The absent cells are not renormalized over.**",
+    "replace": "**The deduction is renormalized over the cells that hold one.**"
+   },
+   {
+    "in": "6.2",
+    "find": "- The absent cells are not renormalized over because both arithmetics available\n  pay the framework for the absence.",
+    "replace": "- The absence is published beside the value because both arithmetics available\n  pay the framework for it.",
+    "file": "rationale"
+   }
+  ]
+ },
+ {
+  "id": "§6.2, 2",
+  "kind": "instrument",
+  "settled": "A framework that withholds submissions pays nothing through the gates, at any rate of withholding.",
+  "ground": "tools/score/axes/gates.mjs takes the failing share over every C2 run of the cell and grades an unsubmitted code run on its evidential checkpoints, so withholding alone moves neither the population nor the share; §13-9 says so in those words. The one type it does not cover, Comprehension, is outside F's and B's populations and cannot carry the share past g_fire (§6.1).",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "pays **nothing** through the gates until the cell-weighted failing share crosses g_fire, and across that whole range F's and B's populations shrink",
+    "replace": "pays **nothing** through the gates, and F's and B's populations shrink"
+   },
+   {
+    "in": "6.2",
+    "find": "a small deduction resting on a small population is visible as one; and past g_fire the composite is capped, which is a far larger charge than either deduction.",
+    "replace": "a small deduction resting on a small population is visible as one."
+   }
+  ]
+ },
+ {
+  "id": "§6.2, 3",
+  "kind": "user",
+  "settled": "B joins the renormalization wherever a Generation task is held out of the version, whichever rule holds it out.",
+  "ground": "audit §283: B renormalizes wherever a Generation task is out.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "a Generation task held out by §5.2-I.",
+    "replace": "a Generation task held out of the version."
+   }
+  ]
+ },
+ {
+  "id": "§6.2, 4",
+  "kind": "instrument",
+  "settled": "What keeps the composite on the published scale is §7.2's clamp; F_max bounds the deduction.",
+  "ground": "tools/score/lib/composite.mjs clamps the composite to [0, min(100, cap)] after the deductions are taken, and §7.2 and the F_max row both say the range guarantee is the clamp's.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "F_max bounds the result so the composite cannot leave the published scale (§7.2), and the micro rates",
+    "replace": "F_max bounds the result, and the micro rates"
+   }
+  ]
+ },
+ {
+  "id": "§6.2, 5",
+  "kind": "owner",
+  "settled": "Below the certification floor a lowering of F_max is refused unless the version declares a re-anchoring.",
+  "ground": "§6.2 owns the route and the refusal (§0.4's table: F's transfer function), and the F_max row says one sentence earlier that the admissible route past the floor is §6.2's declared re-anchoring. The replacing words are §6.2's.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the certification floor remains the bound past which no route exists at all",
+    "replace": "the certification floor remains the bound past which no lowering survives the check short of that route"
+   }
+  ]
+ },
+ {
+  "id": "§6.2, 6",
+  "kind": "owner",
+  "settled": "Four quantities are the exceptions to keeping an unsubmitted run in the denominator: F, B, V's regression rate and T's version-mixing rate.",
+  "ground": "§2.2 owns the disposal of unsubmitted runs (\"This is the one normative site\") and names the four; §13-9 and §7.5's submission and green rates row name the same four.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "the same reason §2.2 makes these two deductions and V's regression rate the exceptions to its own rule",
+    "replace": "the same reason §2.2 makes these two deductions, V's regression rate and T's version-mixing rate the exceptions to its own rule"
+   }
+  ]
+ },
+ {
+  "id": "§6.2, 7",
+  "kind": "owner",
+  "settled": "What §6.2's empty populations lack is an artifact, whichever of the two causes emptied them.",
+  "ground": "§6.2 owns the empty-population states (§0.4's table).",
+  "no_edit": "§6.2 reads the second cause as a lack of artifacts too: \"a framework none of whose population cells ran has no artifact either and takes the empty-population disposal\". So §6.1's \"what its populations lack is an artifact\" holds of both causes."
+ },
+ {
+  "id": "§6.2, 8",
+  "kind": "correction",
+  "settled": "The clamp §6.2 names is the one its transfer function and §7.2 define.",
+  "ground": "Read §6.2: the words are \"the clamp publishes the 0\" and \"the clamp putting the deduction at 0\".",
+  "no_edit": "The text says \"the clamp\", with no direction word."
+ },
+ {
+  "id": "§6.2, 9",
+  "kind": "user",
+  "settled": "A held-out task leaves every framework's matrix where it is framework-independent and one framework's where it is a trap placement.",
+  "ground": "audit §283: a framework-independent task leaves every framework, a trap placement leaves one.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "the other removes a task from every framework's matrix at once. **That \"at once\" is true of the framework-independent tasks and not of the trap row**: the minimum core set floor",
+    "replace": "the other removes a task, **from every framework's matrix at once where it is a framework-independent one and from one framework's where it is a trap placement**: the minimum core set floor"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 2",
+  "kind": "instrument",
+  "settled": "A demotion is taken for one framework × model point by L's guards, or for every framework of the version by D's instrument branch.",
+  "ground": "tools/score/score.mjs puts D in the demoted set at every point and adds L where its guards fire; §7.2 and §5.2-D say D's failure demotes D for the whole version.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "Demotion is a per-framework operation applied at scoring time to an instrument that failed for one framework (§7.2).",
+    "replace": "Demotion is an operation applied at scoring time to an instrument that failed, for one framework × model point by §5.2-L's guards or for every framework of the version by §5.2-D's instrument branch (§7.2)."
+   },
+   {
+    "in": "7.2",
+    "find": "a demotion is a per-FW measurement failure, and letting one move",
+    "replace": "a demotion is a measurement failure, and letting one move"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 3",
+  "kind": "owner",
+  "settled": "The error observation rate's pair is adjudicated on the structural tier, which does not exclude it; its near-constancy is the empirical tier's to decide, and the slice does not run it.",
+  "ground": "§7.1 owns the non-degeneracy rule (§0.4's table) and says what was registered: not structurally excluded, \"it is the empirical tier that has to decide it\". §6.4's d_min / d_near row says the same, and tools/measure-slice.mjs reads no Repair cell.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "**One view is adjudicated here rather than left to the empirical tier, because the empirical tier cannot reach it and its near-constancy is a property of a rule this document registers**",
+    "replace": "**One view is adjudicated here on the structural tier, because its near-constancy is a property of a rule this document registers**"
+   },
+   {
+    "in": "6.1",
+    "find": "the treatment §7.1 gives a pair its empirical tier cannot reach",
+    "replace": "the treatment §7.1 gives a pair the slice does not run"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 4",
+  "kind": "instrument",
+  "settled": "The error observation rate is taken over every run of the Repair cells and saturates near the top of its scale on the green ones.",
+  "ground": "tools/score/axes/v.mjs takes the rate over every run of the cell, green or not; §5.2-V, which owns the view, says a green run \"almost always\" edited the span of every injection and the rate \"saturates near 1 on green runs\".",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "so a run that reaches green has observed all of them and the view saturates at the top of its scale on exactly the runs that supply it",
+    "replace": "so a run that reaches green has almost always localized all of them and the view saturates near the top of its scale on those runs"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 5",
+  "kind": "instrument",
+  "settled": "H and Tτ form no (view, cell) pair, so the two-grain rule runs empty on L.",
+  "ground": "tools/score/axes/l.mjs reads both off one pooled curve, and tools/measure-slice.mjs tests neither.",
+  "no_edit": "settled with §13, 1: §13-10 is corrected, and §7.1's citation of it then holds. §7.5's row states the two-grain rule of any view read under C1 alone and names neither H nor Tτ."
+ },
+ {
+  "id": "§7.1, 6",
+  "kind": "instrument",
+  "settled": "The exclusion set is settled first, the view weights are checked against it, and the two are frozen together.",
+  "ground": "tools/measure-slice.mjs settles the set, tools/measure-weights.mjs checks §7.5's norm at that set, and tools/freeze-4b.mjs freezes both and refuses a weights read-out taken at another set; §12 Stage 4(b), which owns the order, says the same.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "the exclusion set and the intra-axis view weights are therefore settled together, not one after the other, since both freeze at the same point",
+    "replace": "the exclusion set and the intra-axis view weights are therefore frozen together, the weights checked at the set once it is settled (§12 Stage 4(b))"
+   },
+   {
+    "in": "6.4",
+    "find": "§7.1 requires the weights and the exclusion set to be settled together",
+    "replace": "§7.1 requires the weights and the exclusion set to be frozen together"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 7",
+  "kind": "instrument",
+  "settled": "x_floor is where 100 sits; on the touched-file view a smaller count can be reached and scores 100 as well.",
+  "ground": "tools/score/axes/k.mjs clamps a green run's touched-file count up to the floor of 1, so a count of 0 and a count of 1 score alike; §6.4's touched-file knots row gives the ground (\"where 100 sits rather than whether 0 is reachable\").",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "x_floor is the best attainable value of the quantity, so a view at its floor scores 100",
+    "replace": "x_floor is where 100 sits, which is not always the best attainable value of the quantity (§6.4's touched-file knots row), so a view at its floor scores 100"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 8",
+  "kind": "owner",
+  "settled": "The per-condition reading of the non-degeneracy states is a pooled view's, which is D's; a cell-weighted view's pair is read once.",
+  "ground": "§7.1 owns the non-degeneracy rule and the state set (§0.4's table). It gives the per-condition statistic in the paragraph that defines D's pair, \"because D is pooled and the general rule above is written for cell-weighted views\", and §12 reads it as D's alone. tools/measure-slice.mjs gives every other view one condition.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "**§11-9's states are read per (pair × condition) and folded to the pair by the same rule**",
+    "replace": "**On this pair §11-9's states are read per (pair × condition) and folded to the pair by the same rule**"
+   },
+   {
+    "in": "11",
+    "find": "All five are read for a (pair × condition) and folded to the pair by §7.1's rule",
+    "replace": "All five are read for a pair, and for a pooled view's pair per condition and folded to the pair by §7.1's rule"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 9",
+  "kind": "owner",
+  "settled": "n_K and n_T score a short unit 0 and n_D excludes a short condition; each takes what it finds short out of the variance.",
+  "ground": "§7.2 \"owns the rule for all three floors\" (§5.2-K's words): n_K and n_T score the short unit 0, n_D excludes the short condition and renormalizes.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "the three floors do not send the same (view, unit) pair to 0, so the rule is stated per floor",
+    "replace": "the three floors do not act on the same (view, unit) pair, so the rule is stated per floor"
+   },
+   {
+    "in": "7.1",
+    "find": "A unit any of them zeroed is left out of the variance",
+    "replace": "A unit any of them finds short is left out of the variance"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 10",
+  "kind": "correction",
+  "settled": "The e_cap row gives its own ground for the bound and cites no objection of §7.1's.",
+  "ground": "Searched: §7.1 raises no objection to per-cell weights; its aggregation is cell-uniform and what it argues against is run-proportional weighting. \"A second weight vector\" is said of F's two slopes, in §6.2's rationale.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "starts reading as a second weight vector, which is the objection §7.1 raises to per-cell weights in general.",
+    "replace": "starts reading as a second weight vector."
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 11",
+  "kind": "owner",
+  "settled": "§7.1 owns P's conversion, and §5.2-P recalls it.",
+  "ground": "§0.4's table gives §7.1 the rate-to-point conversion of every axis score registered as a ratio, and §5.2-P cites §7.1 for the scale.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "P's conversion is stated at §5.2-P and read here, while these four",
+    "replace": "P's conversion is recalled at §5.2-P as well, while these four"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 12",
+  "kind": "instrument",
+  "settled": "No rate view needs a clamp before the median, and H, which can be negative, is clamped by the rate map.",
+  "ground": "tools/score/axes/l.mjs clamps H to [0, 100] at the map and no other rate view is clamped; §7.1 names H as the one signed ratio.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "Rate views need no clamp, their raw values being in [0, 1] already.",
+    "replace": "Rate views need no clamp, their raw values being in [0, 1] already, H excepted, whose clamp is the rate map's (above)."
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 13",
+  "kind": "user",
+  "settled": "The floors are evaluated after the exclusion set is fixed, and L's demotion is settled at scoring, per framework × model point.",
+  "ground": "audit §283: the reading applied (registry-0.9.json's model_axis reading; tools/score/axes/l.mjs on the scored AOI(0)).",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "so each axis's floor and demotion status is re-evaluated **after** the exclusion set is fixed, and the result is frozen with the version.",
+    "replace": "so each axis's floor is evaluated **after** the exclusion set is fixed, and a demotion by §5.2-L's guards is settled at scoring, per framework × model point, on the scored AOI(0)."
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 14",
+  "kind": "instrument",
+  "settled": "A is aggregated by §7.1's default rule over the conditions and cells its table row names.",
+  "ground": "tools/score/axes/a.mjs runs the default aggregation (cellMeanOverConditions) over C2 and C3 and leaves the Comprehension cells out.",
+  "no_edit": "The row names which conditions and cells supply A, and §5.2-A names the rule that runs over them; the structural exclusion is what the table lists A for."
+ },
+ {
+  "id": "§7.1, 15",
+  "kind": "correction",
+  "settled": "R_effective's weight is not the largest in the table.",
+  "ground": "Counted: 12 is the fourth of nine nominal weights (V 20, K 15, I 13 above it) and 23.08 the second of the marginal ones (I 25 above it).",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "to produce an axis whose weight is among the smaller\nones.",
+    "replace": "to produce an axis whose weight is not the\nlargest.",
+    "file": "rationale"
+   }
+  ]
+ },
+ {
+  "id": "§7.1, 16",
+  "kind": "instrument",
+  "settled": "The other five axes' views are converted before the view-to-axis mean and after the run-to-view aggregation.",
+  "ground": "tools/score/axes/k.mjs and v.mjs take the median first, then the map, then the mean; the paragraph's first sentence says the same.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "the other five reach the scale through views converted before aggregation",
+    "replace": "the other five reach the scale through views converted before that mean"
+   }
+  ]
+ },
+ {
+  "id": "§7.2, 1",
+  "kind": "correction",
+  "settled": "The stamp fields §7.6's three named conditions need are catalog@v, registry@v and demoted={…}.",
+  "ground": "Read off the stamp: the last four fields are tokenizer@v, mode@v, excluded@v and demoted={…}; the three reasons the sentence gives are for the core catalog, the registry and the demotion set.",
+  "edits": [
+   {
+    "in": "7.2",
+    "find": "The last four fields are there because §7.6's rules cannot otherwise be applied mechanically",
+    "replace": "`catalog@v`, `registry@v` and `demoted={…}` are there because §7.6's rules cannot otherwise be applied mechanically"
+   }
+  ]
+ },
+ {
+  "id": "§7.2, 2",
+  "kind": "instrument",
+  "settled": "With nothing demoted, AOI-total carries no renormalization and AOI-core carries P's alone.",
+  "ground": "tools/score/lib/composite.mjs multiplies AOI-core's sum by 100/(100 − w_P − W_dem), which at W_dem = 0 is 100/(100 − w_P); §8.1 gives the same divisor.",
+  "edits": [
+   {
+    "in": "7.2",
+    "find": "With X = ∅ both formulas reduce to the unrenormalized ones;",
+    "replace": "With X = ∅ both formulas reduce to the ones with no demotion renormalization;"
+   }
+  ]
+ },
+ {
+  "id": "§7.2, 3",
+  "kind": "instrument",
+  "settled": "The two composites subtract the same points where nothing is demoted.",
+  "ground": "tools/score/lib/composite.mjs subtracts the deductions times π from AOI-total and times π_core from AOI-core, and the two factors are equal only at W_dem = 0 (1.220 against 1.250 at X = {D, L}).",
+  "edits": [
+   {
+    "in": "7.2",
+    "find": "depends on the framework**: both composites subtract the same points against a ceiling of 100,",
+    "replace": "depends on the framework**: at X = ∅ both composites subtract the same points against a ceiling of 100,"
+   }
+  ]
+ },
+ {
+  "id": "§7.2, 4",
+  "kind": "correction",
+  "settled": "§5.2-I quotes §7.2's own words for when I is computable.",
+  "ground": "Found in §7.2: \"computable for any framework the index scores at all — the qualification matters\". \"I is always computable\" stands nowhere else.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "This is the one condition under which §7.2's \"I is always computable\" does not hold, and §7.2 states it as conditional for that reason.",
+    "replace": "This is the one condition under which I is not computable, and §7.2's \"computable for any framework the index scores at all\" is conditional for that reason."
+   }
+  ]
+ },
+ {
+  "id": "§7.2, 5",
+  "kind": "correction",
+  "settled": "§7.6 conditions the comparison of composites across versions on the tokenizer, with the other four components.",
+  "ground": "Found in §7.6's composite condition: \"the sealed corpus, the retriever, the harness, the execution mode and the tokenizer (corpus@v, retriever@v, harness@v, mode@v, tokenizer@v)\".",
+  "no_edit": "§7.2 says §7.6 conditions comparisons on the tokenizer, and §7.6 does so for the composites; §7.2 does not say it of every quantity."
+ },
+ {
+  "id": "§7.3, 1",
+  "kind": "user",
+  "settled": "Branch (3) is a step after branch (2) and fires only where (2) has replaced P_L1.",
+  "ground": "audit §283: the reading applied (tools/score/views/l1-rows.mjs selects P_L1 wherever two tasks are kept).",
+  "edits": [
+   {
+    "in": "7.3",
+    "find": "- **(3)** if no task of the original pool clears s_floor on that majority",
+    "replace": "- **(3)** if (2) fires and no task of the original pool clears s_floor on that majority"
+   }
+  ]
+ },
+ {
+  "id": "§7.3, 2",
+  "kind": "user",
+  "settled": "Every (task, framework) pair whose push-bundle gold coverage is incomplete is annotated retrievability-limited.",
+  "ground": "audit §283: the reading applied (tools/score/views/l1-rows.mjs: !cov.complete_at_tau_max).",
+  "edits": [
+   {
+    "in": "7.3",
+    "find": "a task failing saturation at a framework whose coverage on it is incomplete is annotated",
+    "replace": "a task at a framework whose coverage on it is incomplete is annotated"
+   }
+  ]
+ },
+ {
+  "id": "§7.3, 3",
+  "kind": "correction",
+  "settled": "§10-1's carve-out raises the L1 pool's seeds at τ_max.",
+  "ground": "Computed: §10 takes each variant from 5 seeds to 20, which is four times the floor and twice the recommendation, and Stage 5 ran 20 a variant (tools/score/views/l1-rows.mjs).",
+  "edits": [
+   {
+    "in": "7.3",
+    "find": "§10-1's carve-out doubles the seeds *because*",
+    "replace": "§10-1's carve-out raises the seeds *because*"
+   }
+  ]
+ },
+ {
+  "id": "§7.3, 4",
+  "kind": "owner",
+  "settled": "θ_sat is a precedent for the exclusion's shape; why it removes a task is §7.3's to say.",
+  "ground": "§7.3 owns the L1 saturation test (§0.4's table) and says a failing task \"is leaking design difficulty or task ambiguity\" and that §7.1's precedent \"is to the rule's *shape*\".",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "task-level and cross-FW-uniform, for exactly this reason: an instrument with no discriminating width is not an instrument.",
+    "replace": "task-level and cross-FW-uniform. An instrument with no discriminating width is not an instrument."
+   }
+  ]
+ },
+ {
+  "id": "§12, 1",
+  "kind": "instrument",
+  "settled": "Stage 4(a) runs R's observation-count criterion and (a′) its attribution acceptance.",
+  "ground": "tools/measure-r-observations.mjs reads the per-stage counts off the pilot's trap runs, and tools/check-attribution.mjs judges attribution on the synthetic traces; the same cell says so under (a′).",
+  "edits": [
+   {
+    "in": "12",
+    "find": "then R attribution acceptance, C-mix, L1 saturation",
+    "replace": "then R's observation-count criterion, C-mix, L1 saturation"
+   }
+  ]
+ },
+ {
+  "id": "§12, 2",
+  "kind": "instrument",
+  "settled": "The exclusion set is settled first, the view weights are checked against it, and the two are frozen together.",
+  "ground": "tools/measure-weights.mjs and tools/freeze-4b.mjs.",
+  "no_edit": "settled with §7.1, 6"
+ },
+ {
+  "id": "§12, 3",
+  "kind": "instrument",
+  "settled": "The view weights are re-registered where the norm fails on a breach the weights alone size.",
+  "ground": "tools/measure-weights.mjs classes each breach and tools/freeze-4b.mjs refuses only a norm that fails on the weights alone; §7.5's effective-weight table row owns the branch and says a per-framework breach is published and never a trigger.",
+  "edits": [
+   {
+    "in": "0.2",
+    "find": "where §7.5's effective-weight norm fails at the exclusion set the Stage 4 slice settles, the intra-axis view weights",
+    "replace": "where §7.5's effective-weight norm fails, on a breach the weights alone size, at the exclusion set the Stage 4 slice settles, the intra-axis view weights"
+   },
+   {
+    "in": "7.1",
+    "find": "where §7.5's effective-weight norm fails at the exclusion set the slice settles, they are re-registered until it holds",
+    "replace": "where §7.5's effective-weight norm fails, on a breach the weights alone size, at the exclusion set the slice settles, they are re-registered until it holds"
+   }
+  ]
+ },
+ {
+  "id": "§12, 4",
+  "kind": "correction",
+  "settled": "The `doc.open` token knots row cites §6.2 and §7.6 for a re-anchoring and §12 Stage 5 for nothing.",
+  "ground": "Read §12: Stage 5's row speaks of B's absolute knots and F's slope alone, and the K knots are set on every version's slice by Stage 4(b).",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": " and which §12 Stage 5 registers as the one route to setting a knot afresh. That difference",
+    "replace": ". That difference"
+   }
+  ]
+ },
+ {
+  "id": "§12, 5",
+  "kind": "instrument",
+  "settled": "A trap task's gold document set is added at Stage 3, when the sealed corpus exists.",
+  "ground": "tools/build-gold-sets.mjs derives the sets against corpus/manifest.json and tools/record-gold-sets.mjs refuses any derived against another corpus version; §12 Stage 3 says the set cannot exist before the corpus does.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "A trap task ships (a), (b), (c) and (f) — enough to be selectable and gradable —",
+    "replace": "A trap task ships (a), (b), (c) and, from Stage 3 (§12), (f) — enough to be selectable and gradable —"
+   }
+  ]
+ },
+ {
+  "id": "§12, 6",
+  "kind": "correction",
+  "settled": "The gloss is on the re-check of a repair; the ladder-paced bound is re-checked against the ceiling.",
+  "ground": "Counted in §2.3: \"re-checked\" is said of the bound once (\"re-checked against the new ceiling\") and of a repair's result everywhere else.",
+  "edits": [
+   {
+    "in": "12",
+    "find": "that section's \"re-check\" is the criterion-side check a repair's own result is taken against",
+    "replace": "that section's \"re-check\" of a repair is the criterion-side check the repair's own result is taken against"
+   }
+  ]
+ },
+ {
+  "id": "§12, 7",
+  "kind": "correction",
+  "settled": "What §7.5's agent steps and unhinted phase row publishes at the version grain outside its numbered items is declared by §6.4's run_limit row.",
+  "ground": "Found: §6.4's run_limit row names that destination for both; §12 records the pilot framework with the version and names no row.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "which §6.4 and §12 declare and which no numbered item carries",
+    "replace": "which §6.4's run_limit row declares and which no numbered item carries"
+   }
+  ]
+ },
+ {
+  "id": "§12, 8",
+  "kind": "correction",
+  "settled": "Nothing: 1.0 does not count how many sections had described the slice.",
+  "ground": "Searched both files for \"independently\" and \"four places\".",
+  "no_edit": "Both counts stood in a history clause that has left the files."
+ },
+ {
+  "id": "§13, 1",
+  "kind": "instrument",
+  "settled": "H and Tτ form no (view, cell) pair, so the two-grain rule runs empty on L for that reason and not for want of a C1 arm.",
+  "ground": "tools/score/axes/l.mjs reads H and τ₅₀ off one curve over the generation pool, and tools/measure-slice.mjs tests no pair of either; §7.1, which owns the rule, says the same and cites §13-10 for it.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "so H and Tτ have no observation on a cell the slice does run — which is why the state is a property of the (view, cell) pair and not of the cell (§7.1, §11-9).",
+    "replace": "so a view read only under C1 has no observation on a cell the slice does run — which is why the state is a property of the (view, cell) pair and not of the cell (§7.1, §11-9). H and Tτ, the views read under C1, form no such pair at all (§7.1), so the two-grain rule runs empty on L for that reason rather than for want of a C1 arm."
+   }
+  ]
+ },
+ {
+  "id": "§13, 2",
+  "kind": "owner",
+  "settled": "Outside the Repair cells a submission costs nothing in Steps to Green, and it can still advance the stall trigger.",
+  "ground": "§2.2 writes out the arithmetic §13-9 recalls: \"costs nothing **in Steps to Green** — and not nothing at all\", a submission whose green distance does not shrink advancing the stall trigger.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "and the composite by at most one point, and by nothing at all in the cells of the gate population where that view is not measured or in any run that never reaches green;",
+    "replace": "and the composite by at most one point, and costs nothing in Steps to Green — and not nothing at all (§2.2) — in the cells of the gate population where that view is not measured or in any run that never reaches green;"
+   }
+  ]
+ },
+ {
+  "id": "§13, 3",
+  "kind": "owner",
+  "settled": "The residue is disclosed rather than priced.",
+  "ground": "§2.2, which writes out the arithmetic.",
+  "no_edit": "settled with §6.1, 6"
+ },
+ {
+  "id": "§13, 4",
+  "kind": "correction",
+  "settled": "A judgment of a file's intent would be a further instrument with a conformance test of its own.",
+  "ground": "Counted: §7.3, which owns the enumeration of conformance-tested instruments, names seven, so a new one is not a fourth.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "would require a conformance test for — a fourth instrument, on the same argument",
+    "replace": "would require a conformance test for — a further instrument, on the same argument"
+   },
+   {
+    "in": "13",
+    "find": "that does not amount to a fourth instrument",
+    "replace": "that does not amount to a further instrument"
+   }
+  ]
+ },
+ {
+  "id": "§13, 5",
+  "kind": "correction",
+  "settled": "The second route has no entry in the threshold-boundary discontinuity row; AOI(0) beside H is published in §7.5's L diagnostics row.",
+  "ground": "Found: §7.5's L diagnostics row carries the pairing and names §13-6 as what declares it, and the sentence before is about the threshold-boundary discontinuity row.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "**The second route has no destination**: it is the shape",
+    "replace": "**The second route has no destination there**: it is the shape"
+   }
+  ]
+ },
+ {
+  "id": "§13, 6",
+  "kind": "correction",
+  "settled": "What §2.3 discloses of the immediate-predecessor comparison is the firing shares §7.5 publishes.",
+  "ground": "Searched §13-9: it names no trigger, no predecessor and no running minimum.",
+  "no_edit": "settled with §2.3, 15"
+ },
+ {
+  "id": "§13, 7",
+  "kind": "instrument",
+  "settled": "An untested pair carries the same weight as a tested and kept one, and §7.5's non-degeneracy evidence row tells them apart.",
+  "ground": "tools/score/lib/context.mjs reads only the exclusions, so the two score alike; the same sentence says the row labels the two apart.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "is also indistinguishable, in the published record, from a pair the test examined and kept",
+    "replace": "is also indistinguishable, in the weight it carries, from a pair the test examined and kept"
+   }
+  ]
+ },
+ {
+  "id": "§13, 8",
+  "kind": "instrument",
+  "settled": "The movement a cap imposes is the uncapped composite less the cap.",
+  "ground": "tools/score/lib/composite.mjs takes the smaller of the composite and the cap; §2.2 says \"the whole movement from an uncapped composite down to it\".",
+  "edits": [
+   {
+    "in": "13",
+    "find": "so what it is a distance to is the top of the uncapped scale and not the band it is in",
+    "replace": "so what it is a distance to is the uncapped composite and not the band it is in"
+   }
+  ]
+ },
+ {
+  "id": "§13, 9",
+  "kind": "owner",
+  "settled": "T's version-mixing rate leaves an unsubmitted run out of its population, as F, B and V's regression rate do, each over its own cells.",
+  "ground": "§2.2: \"All four are therefore measured on the submitted runs of the unit each is aggregated in\".",
+  "edits": [
+   {
+    "in": "13",
+    "find": "T's version-mixing rate has the same population as the other three and is floored by",
+    "replace": "T's version-mixing rate leaves an unsubmitted run out of its population as the other three do and is floored by"
+   }
+  ]
+ },
+ {
+  "id": "§13, 10",
+  "kind": "correction",
+  "settled": "Δ_mix is among the quantities a redefined bundle query moves.",
+  "ground": "Found in §3.5: Δ_mix is the C-mix rate less the larger of the rates under C1 at the base push budget and under C2.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "it moves every quantity read on C1 runs — L and τ₅₀ (§5.2-L), S_C1",
+    "replace": "it moves every quantity read on C1 runs — L and τ₅₀ (§5.2-L), Δ_mix (§3.5), S_C1"
+   }
+  ]
+ },
+ {
+  "id": "§13, 11",
+  "kind": "correction",
+  "settled": "What has not fired in the 44 runs is the disposal of an aborted run where a harness fault stopped it.",
+  "ground": "Read §2.2: the disposal covers a run stopped on run_limit as well, for which the item gives no figure. The time clause goes too: audit §261 and carry-forward 12 record harness_fault stops after those 44 runs.",
+  "edits": [
+   {
+    "in": "13",
+    "find": "has therefore not fired on a real run since 0.7 made the stop reason recordable",
+    "replace": "has therefore not fired on a harness fault in those runs"
+   }
+  ]
+ }
+]

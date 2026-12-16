@@ -983,3 +983,113 @@ deduction.
   Stage 4 slice, rather than learning it from the first publication;
 - how this item and items 2, 5, 6, 13 and 14 are taken up together. Each of them
   is one cause of a constant or of a difference.
+
+## 20. The specificity side of §5.2-I's conformance test was run on the catalog examples' references and not on the ten reference implementations
+
+**Found 2026-12-16, settling the contradictions ledger (audit §284). Registered by
+the user's choice on 2026-12-17.**
+
+**What §5.2-I says.** A surfacing route passes for a norm where every violation
+example is flagged and no reference implementation of the specificity sample is. The
+sample is the reference implementations of the ten framework-independent
+code-producing tasks.
+
+**What 0.9 did.** `tools/lib/static-route.mjs` and `tools/measure-runtime.mjs` judge the
+second side on the catalog examples' own references, one beside each violation
+example. Neither reads the ten tasks' implementations.
+
+**What it decides.** One of the sixty (norm, framework) pairs. For vue's
+n-late-response-writes-to-gone-view the lint flags all fourteen violations, and it
+flags all fourteen references too. No route flags every violation of any other pair,
+so the second side is not reached there.
+
+That pair is silent on the registered sample as well. The same lint over vue's ten
+reference implementations flags six of them, so the published I, the silent set and
+the trap selection stand.
+
+**What it leaves open.** The six are flagged by `vue/multi-word-component-names` and
+the fourteen violations by `vue/no-mutating-props`, which flags none of the ten. The
+tools count any finding as a flag, and §5.2-I does not say whether the finding has to
+come from the rule that caught the violations. Read that way, the norm would be
+surfaced for vue, on a rule that has nothing to do with late responses: it flags the
+examples' references just as it flags their violations.
+
+**What a version taking it up decides:**
+
+- the tools run the registered sample, or §5.2-I registers the examples' references
+  beside it. The second catches a rule that fires on what the examples have in
+  common, which the ten implementations do not;
+- whether a flag is any finding, or a finding of the rule that caught the violation.
+
+---
+
+## 21. T is read from a success rate an untouched tree would also reach
+
+**Found 2026-12-16, settling the contradictions ledger (audit §284). Registered by
+the user's choice on 2026-12-17.**
+
+**What happened.** A migration does not change behaviour, so a Migration task's
+starting tree meets its whole core set, and `tools/check-tasks.mjs` requires that. T has
+two views. The migration success rate says the behaviour survived, and the code
+version-mixing rate says what the code became. At 0.9 the second view's classifier was
+not measured, so T is the success rate alone (§5.2-T, the reading
+kappa_R_unmeasured). On that view a run that submits the tree it was handed scores
+full marks.
+
+**What the runs did.** They migrated. `tools/score/migrated.mjs` looks in the delivered
+code of all 400 Migration runs, every one of them green, for the forms each task names
+as the previous API. It finds none in any of them (`corpus/migrated-0.9.json`). The
+controls hold: the forms are in every starting tree and in no reference. It is a text
+search and not T's classifier. It says the old API is gone, and not that the new code
+is idiomatic.
+
+**What a version taking it up decides:**
+
+- T is scored only where the version-mixing classifier has an agreement, and is
+  published as not measured otherwise;
+- or the success rate takes a condition the starting tree fails, such as the previous
+  API's forms being gone, registered with the task.
+
+---
+
+## 22. The judge's false-positive rate was measured on trees that fail the core set, which D never reads
+
+**Found 2026-12-16, settling the contradictions ledger (audit §284). Registered by
+the user's choice on 2026-12-17.**
+
+**What happened.** §4.5-d draws the known-inequivalent pairs "from green artifacts of
+genuinely different approaches", and D is read on green artifacts alone. The pairs 0.9
+authored are the reference with one behaviour changed, and `tools/measure-pairs.mjs`
+accepts one only where it fails the core set. So the sample holds no pair that is
+green and not equivalent, which is the kind D meets.
+
+The published rate, 0 errors in 505 judgments, says the judge separates an
+implementation from one that fails the core set. It does not say the judge separates
+two green ones. D is demoted at 0.9 on another ground (§4.5-d's out-of-class class), so
+no axis and no composite rests on the rate.
+
+**What a version taking it up does:** it authors green pairs of genuinely different
+approaches before D is scored. §4.5-d's rule stands.
+
+---
+
+## What the instruments change before the next measurement
+
+1.0's text settles rules the 0.9 instruments do not follow to the letter. None of them
+bore on the first measurement. Each is changed with the harness, the tools or the
+scorer the next measurement freezes:
+
+- `tools/measure-knobs.mjs`: n_sub's lower bound is 4 (the pair constraint is
+  N_stall ≤ n_sub − 2), where the tool has 3.
+- `tools/measure-c-mix.mjs`: the zero-bound-only state is a closing region with no
+  positive grid point, where the tool compares the region's width with one step. It
+  also counts observations in which C-mix fired more often than C2 as part of the
+  region.
+- `tools/measure-r-observations.mjs`: R1 is counted on every trap run, where the tool
+  counts the unaided runs.
+- `tools/attribute.mjs` calls a trap run ambiguous where no query preceded a hint. R's
+  published R1 rate counts it as an R1 failure.
+- `tools/harness.mjs`: the descriptions of the stall rule and of the ladder's
+  conditions are out of date, and the code is right. The run header's `task.variant` is
+  a constant (item 17).
+- Items 7, 8, 11, 12, 20, 21 and 22 each name their own.

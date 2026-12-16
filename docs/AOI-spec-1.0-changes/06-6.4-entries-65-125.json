@@ -1,0 +1,803 @@
+[
+ {
+  "id": "§6.4, 65",
+  "kind": "user",
+  "settled": "§5.2-I's default re-registers s_min at the reciprocal of one more than the n_app row's floor, so it never lands at the endpoint, which stays admissible for a version that registers there.",
+  "ground": "audit §283: §5.2-I's default stands, the endpoint being refused as a default.",
+  "no_edit": "settled with §5.2, 12: its edit of the s_min row is the one this entry needs"
+ },
+ {
+  "id": "§6.4, 66",
+  "kind": "user",
+  "settled": "A fall in sens_min re-registers N_ex at the smallest value the lowered bound clears at; a count that is not the smallest that clears re-registers the claim.",
+  "ground": "audit §283: they are two states, and the sens_min row already states the first.",
+  "no_edit": "settled with §5.2, 11: the sens_min row's sentence is the side taken, and the sites that change are §5.2-I's route table (the further state no longer arises from a revision lowering sens_min) and the N_ex row's (ii) (§6.4, 39)"
+ },
+ {
+  "id": "§6.4, 67",
+  "kind": "user",
+  "settled": "A missed agreement or attribution criterion goes straight to the floor; only the observation-count criterion walks the order, and it stops where no merge raises the failing stage's count.",
+  "ground": "audit §283: the reading the registry applied (kappa_R_unmeasured), the order being the count criterion's alone.",
+  "no_edit": "settled with §5.2, 30 and 31: the same conflict, met in the s_trap row's clause on where the order stops"
+ },
+ {
+  "id": "§6.4, 68",
+  "kind": "correction",
+  "settled": "At the registered planning assumptions a point misses the full-depth criterion at the row's conjunction rate and the floor's at R2's rate, each taken over the panel's points.",
+  "ground": "Computed on the row's own figures (base 120, u₀ 0.5, v₀ 0.6, p₁ 0.4, p₂–p₄ 0.8): the conjunction misses at 0.307, the row's \"about three times in ten\", and the floor holds R2's count, which misses at 0.152, the row's \"about one point in seven\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the two figures each being this row's conjunction rate raised to a count the n_FW / n_model row registers",
+    "replace": "the full-depth figure being this row's conjunction rate and the floor's being R2's rate, each raised to a count the n_FW / n_model row registers"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 69",
+  "kind": "correction",
+  "settled": "The sizing formula counts the runs receiving at most ladder step 1, its v₀ factor.",
+  "ground": "The formula stands in the same cell as s = ⌈ n_min / (v₀p₁p₂ × n_trap × n_para) ⌉, and v₀ is the planning share receiving at most ladder step 1; tools/measure-r-observations.mjs evaluates the binding requirement with the same factor.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "while the sizing formula this row registers counts every draw",
+    "replace": "while the sizing formula this row registers counts the runs receiving at most ladder step 1"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 70",
+  "kind": "correction",
+  "settled": "Sizing on the guaranteed population is the opposite direction to calling p₁ = 0.4 the optimistic side.",
+  "ground": "Direction checked: the smaller, guaranteed population raises the raw requirement, while a higher p₁ lowers it, which the row itself calls \"the optimism this row takes deliberately\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "which is the same direction the row takes when it calls p₁ = 0.4",
+    "replace": "which is the opposite direction to the one the row takes when it calls p₁ = 0.4"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 71",
+  "kind": "instrument",
+  "settled": "v is the share of trap runs receiving at most ladder step 1, the unaided runs included.",
+  "ground": "tools/measure-r-observations.mjs computes v over the runs with no step or step 1 (atMostOne) and names \"exactly step 1\" as the reading that breaks v ≥ u; the s_trap row's own definition and §5.2-R's observation-count criterion say the same.",
+  "no_edit": "settled with §5.2, 33: its edits reach all four sites (the s_trap row, §5.2-R twice and §2.3)"
+ },
+ {
+  "id": "§6.4, 72",
+  "kind": "correction",
+  "settled": "Both sides of each planning value are stated in the row, v₀'s upper side as one nothing registered bounds.",
+  "ground": "Read in the same item, of v₀: \"nothing registered bounds it on the upper\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "are planning values and each is bounded here on both sides**",
+    "replace": "are planning values and both sides of each are stated here**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 73",
+  "kind": "correction",
+  "settled": "The products that apply the unaided decay to the ladder-unlocked part are those of R3, R4 and R5.",
+  "ground": "Read off §5.2-R's unlock table: a step-1 run is an observation of R3 to R5 and a step-2 or step-3 run of R4 and R5, so these three stages and no other have a ladder-unlocked part.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**Those three products apply the unaided decay",
+    "replace": "**The products for R3, R4 and R5 apply the unaided decay"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 74",
+  "kind": "correction",
+  "settled": "What falls as sens_min falls is the passing probability the N_ex row derives.",
+  "ground": "The N_ex row's (iv): a norm at exactly sens_min passes with probability sens_min^N_ex and is rejected with the complement, so the passing probability is the one that falls with sens_min.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "The rejection probability the N_ex row derives falls as sens_min falls",
+    "replace": "The passing probability the N_ex row derives falls as sens_min falls"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 75",
+  "kind": "owner",
+  "settled": "The authoring §10 prices and the scoring consequences weigh on a raise of sens_min, and neither is a registered ceiling.",
+  "ground": "§6.4's preamble owns what a (ii) says of a side: a cost §10 prices is a side nothing registered bounds, and a row giving a side to authoring cost says so; §5.2-I says no ceiling on authoring is registered anywhere.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and by the scoring consequences §5.2-I registers for a raise**: that section registers",
+    "replace": "and by the scoring consequences §5.2-I registers for a raise, neither being a registered ceiling**: that section registers"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 76",
+  "kind": "correction",
+  "settled": "The three ends are §5.2-I's and the pooling of R1 is §5.2-R's.",
+  "ground": "Found: the three ends stand in §5.2-I's sensitivity-support check and its defective-core-example branch, and the pooling of R1 in §5.2-R's trap-row aggregation.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is one of three ends this section registers",
+    "replace": "is one of three ends §5.2-I registers"
+   },
+   {
+    "in": "6.4",
+    "find": "under the pooling this section registers for that stage",
+    "replace": "under the pooling §5.2-R registers for that stage"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 77",
+  "kind": "owner",
+  "settled": "The row's source is \"fixed now\", and Stage 4 from synthesized or authored artifacts is where its check runs.",
+  "ground": "§6.4's preamble owns the column's form: the first part is the source and the second, \"is where the check runs\", is a stage that is not one; §12 says the row classifies no value under that source.",
+  "no_edit": "settled with §6.4, 3: its edit of the a_uniq / N_syn row's calibration column is the one this entry needs"
+ },
+ {
+  "id": "§6.4, 78",
+  "kind": "owner",
+  "settled": "The size of N_syn is a design choice; authoring is what the sample costs and not what sets it.",
+  "ground": "§6.4's preamble: a cost §10 prices bounds nothing, so it is not what sets the size; the row's (ii) states the choice and its lower side.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "so the sample is set by authoring cost and no run allocation can put it out of reach",
+    "replace": "so what the sample costs is authoring and no run allocation can put it out of reach"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 79",
+  "kind": "correction",
+  "settled": "At the registered pair the interval is non-empty and holds more than one catalog size.",
+  "ground": "Computed: the n_app row's floor is ⌈2 · 25 / 10⌉ = 5 and 1/s_min is 20, so the interval runs from 5 to 20 norms; \"closes\" is this item's word for an interval of one point.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "with the interval closed rather than empty",
+    "replace": "with the interval non-empty"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 80",
+  "kind": "owner",
+  "settled": "The constraint's arithmetic is that s_min's reciprocal is at or above the n_app row's floor; that it is a whole number is the n_core_max row's to register.",
+  "ground": "The n_core_max row's (ii) registers the range as the whole numbers of norms and says that is where the integrality is registered; the s_min row's own item puts the integrality outside this constraint. Computed: 20 is at or above 5.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and that reciprocal is a whole number of norms at the n_app row's registered floor",
+    "replace": "and that reciprocal is at or above the n_app row's registered floor"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 81",
+  "kind": "owner",
+  "settled": "The constraint with s_base is the n_D row's and the n_K and n_T rows'; θ_sat's is with the carve-out.",
+  "ground": "§0.4's tie-breaker assigns a (iii) to the row whose own (iv) registers the constraint, and θ_sat's (iv) registers one against §10-1's carve-out allocation and not against s_base.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the pair §0.4 assigns to this row and to n_K, n_T and θ_sat",
+    "replace": "the pair §0.4 assigns to this row and to n_K and n_T"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 82",
+  "kind": "owner",
+  "settled": "The branch for a panel that moves under ρ_red is named in the row: §3.6's exit, at the n_FW / n_model row's (iii), the value being re-registered where the smaller panel cannot certify it.",
+  "ground": "§0.4's tie-breaker has the row whose (iv) registers a constraint name its branch, and the n_FW / n_model row's (iv) says the §3.6 exit is the branch for this arithmetic and is that row's to name.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "removes a framework inside the version (the n_FW / n_model row's (iii)), and the arithmetic here",
+    "replace": "removes a framework inside the version (the n_FW / n_model row's (iii), which names the branch for the constraint this row's (iv) registers), and the arithmetic here"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 83",
+  "kind": "instrument",
+  "settled": "The d_min / d_near row reads the panel's frameworks on the slice, and ρ_red reads the scored panel.",
+  "ground": "tools/measure-slice.mjs takes d_min's spread over the Stage 4 slice's own traces, five frameworks at slice_model, and tools/score/views/score-rows.mjs takes the correlations over the ten scored points.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the d_min / d_near row reads the same panel at n_FW − 1",
+    "replace": "the d_min / d_near row reads the same frameworks at n_FW − 1"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 84",
+  "kind": "owner",
+  "settled": "The two readings whose divergence is judged and published are ρ_red's point reading and its cluster reading; the dispersion reading is the d_min / d_near row's and is taken on other runs.",
+  "ground": "§12 Stage 5 publishes \"the point-read and cluster-read bounds beside each other\" and calls a divergence between them a revision candidate, and §7.5's inter-axis correlation row carries those two.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and a version whose panel makes the two readings diverge further",
+    "replace": "and a version whose panel makes the point and cluster readings diverge further"
+   },
+   {
+    "in": "6.4",
+    "find": "**The readings are taken on different runs and not on one panel: the dispersion reading is",
+    "replace": "**The d_min / d_near row's reading and this row's are taken on different runs and not on one panel: the dispersion reading is"
+   },
+   {
+    "in": "6.4",
+    "find": "**Divergence is judged and published where §12 Stage 5",
+    "replace": "**Divergence of the point and cluster readings is judged and published where §12 Stage 5"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 85",
+  "kind": "owner",
+  "settled": "The plain form stands: the check run against ρ_red is Stage 5's audit, which returns nothing to registration, and a §3.6 exit moves the panel.",
+  "ground": "§6.4's preamble owns the forms: the subject-to-re-registration form is for a value whose admissibility is checkable only against something a stage settles and which that check can return, and ρ_red's is checkable at registration against the registered panel.",
+  "no_edit": "The two do not conflict on the preamble's definition. The calibration column speaks of the one check run against the value, Stage 5's audit. A §3.6 exit runs no check against ρ_red: it changes the panel, through the n_FW / n_model row's (iii), and the re-registration follows from that branch."
+ },
+ {
+  "id": "§6.4, 86",
+  "kind": "owner",
+  "settled": "ρ_red's second part says that Stage 5's audit is where the check runs.",
+  "ground": "§6.4's preamble fixes the phrase of the second part, \"is where the check runs\".",
+  "no_edit": "settled with §6.4, 4: it writes ρ_red's second part with the preamble's phrase"
+ },
+ {
+  "id": "§6.4, 87",
+  "kind": "correction",
+  "settled": "§5.2-L and §7.1 recall the Tτ pair, and this row is its site.",
+  "ground": "Read: §5.2-L writes \"(registry §6.4)\" and §7.1 gives the pair; neither names this row.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "both recall the pair for readability while naming this row as its site",
+    "replace": "both recall the pair for readability, this row being its site"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 88",
+  "kind": "instrument",
+  "settled": "x_cap follows n_sub; x_floor is 1 and does not move with it.",
+  "ground": "tools/score/lib/context.mjs builds the Steps-to-Green knots as { floor: stg_floor, cap: nSub + 1 }, with stg_floor fixed at 1 in tools/score/lib/constants.mjs.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**the pair follows the n_sub row and moves whenever that row does;",
+    "replace": "**x_cap follows the n_sub row and moves whenever that row does;"
+   },
+   {
+    "in": "6.4",
+    "find": "so a revision to n_sub carries the pair with it and leaves nothing for a revision to break",
+    "replace": "so a revision to n_sub carries x_cap with it and leaves nothing for a revision to break"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 89",
+  "kind": "correction",
+  "settled": "The Steps-to-Green knots row states that x_cap follows the n_sub row; that n_sub is set at the Stage 4 single-FW pilot is the n_sub row's calibration column's.",
+  "ground": "Found: the Steps-to-Green knots row leaves the stage to the n_sub row's calibration column, which reads \"Stage 4 single-FW pilot\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "that its x_cap follows the n_sub row and that the n_sub row is set at the Stage 4 single-FW pilot, and",
+    "replace": "that its x_cap follows the n_sub row, which is set at the Stage 4 single-FW pilot, and"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 90",
+  "kind": "owner",
+  "settled": "n_K, n_T and n_D are design choices in a constraint with §10-1's allocation: a revision there re-opens them and does not carry them.",
+  "ground": "§0.4: a dependency is a constraint where the row registers a value the governing side leaves behind, and each row's (ii) calls the value a design choice and its (iii) a constraint between two independently registered values.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**the value follows §10-1's allocation and moves whenever that section revises it; no stage checks this value**",
+    "replace": "**the value is re-opened whenever §10-1's allocation is revised; no stage checks this value**"
+   },
+   {
+    "in": "6.4",
+    "find": "**the value follows §10-1's allocation and moves whenever that section revises it** |",
+    "replace": "**the value is re-opened whenever §10-1's allocation is revised** |"
+   },
+   {
+    "in": "6.4",
+    "find": "**A revision to §10-1 re-derives the value between versions and is not a stage**",
+    "replace": "**A revision to §10-1 re-opens the value between versions and is not a stage**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 91",
+  "kind": "owner",
+  "settled": "The constraint with s_base is the n_K, n_T and n_D rows'; θ_sat's is with the carve-out.",
+  "ground": "§0.4's tie-breaker, as at §6.4, 81: θ_sat's (iv) registers its constraint against §10-1's carve-out allocation.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "§0.4 assigns the (iii) for this constraint to this row and to the n_T, n_D and θ_sat rows",
+    "replace": "§0.4 assigns the (iii) for this constraint to this row and to the n_T and n_D rows"
+   },
+   {
+    "in": "6.4",
+    "find": "the same pair and the same branch the n_K, n_D and θ_sat rows name, and the one §0.4 assigns to the four of them",
+    "replace": "the same pair and the same branch the n_K and n_D rows name, and the one §0.4 assigns to the three of them"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 92",
+  "kind": "owner",
+  "settled": "The touched-file row declares every quantity of the K knot inputs row but the boundary-crossing record, which is the d_min / d_near row's.",
+  "ground": "§7.5's K knot inputs row names each quantity with the row that declares it, and gives the crossing to §6.4's d_min / d_near row, \"which no knot row declares\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "every quantity that row carries, the re-derivation record included",
+    "replace": "every quantity that row carries but the boundary-crossing record, the re-derivation record included"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 93",
+  "kind": "correction",
+  "settled": "The granularity is stated in the n_app row's (ii).",
+  "ground": "Found in the (ii): \"n_app is the smallest floor at which one applicable norm moves AOI-total by at most half of §8.1's narrowest band\"; the calibration column and the (iv) both send a reader there.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "The value is derived from the granularity this row's (iv) states and is not a design choice",
+    "replace": "The value is derived from the granularity this item states and is not a design choice"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 94",
+  "kind": "owner",
+  "settled": "n_app is one of the two independently registered values, and what its row registers is the granularity rule that fixes the floor.",
+  "ground": "§5.2-I: n_app is \"the party with no value of its own to register: its row fixes the floor by a granularity rule over w_I and w_R\", and the independently registered values are n_app and s_min.",
+  "no_edit": "settled with §5.2, 17: its edit of the n_app row has the floor registered by the row's rule"
+ },
+ {
+  "id": "§6.4, 95",
+  "kind": "correction",
+  "settled": "The line is drawn where one norm stops being able to move a framework more than half a rank band.",
+  "ground": "Computed: (w_I + w_R)/n_app = 25/5 = 5 points, half of the narrowest band's 10; the value cell registers the same inequality.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "stops being able to move a framework most of a rank band on its own",
+    "replace": "stops being able to move a framework more than half a rank band on its own"
+   },
+   {
+    "in": "6.4",
+    "find": "— \"most of a rank band\" does not match that arithmetic, the reach at the registered floor being half a band and not most of one; the row moves",
+    "replace": "— the reach at the registered floor being half a band; the row moves"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 96",
+  "kind": "owner",
+  "settled": "A catalog outside the interval re-opens the n_app row's granularity rule and the s_min row.",
+  "ground": "§5.3 owns what a catalog past the scale does, and the n_app row's value cell registers the rule as an expression and no value of its own.",
+  "no_edit": "The two agree: re-opening the n_app row is re-opening what it registers, which is the granularity rule, and §5.3 denies only a value of the row's own to set."
+ },
+ {
+  "id": "§6.4, 97",
+  "kind": "owner",
+  "settled": "The bands are §8.1's and their boundaries are registered in §6.4's rank band boundaries row.",
+  "ground": "§0.4's table gives the rank bands to §8.1, and §8.1 says the boundaries themselves are registered in §6.4.",
+  "no_edit": "The wording stands in the n_app row's value cell, which this step may not change, and both readings reach one set of numbers: the rank band boundaries row, whose name cell carries \"(§8.1)\", holds the boundaries, and §8.1 the bands they bound."
+ },
+ {
+  "id": "§6.4, 98",
+  "kind": "owner",
+  "settled": "A constant stands in §6.4 or in one of the classes §0.2-4 names.",
+  "ground": "§0.2-4 owns the exception list and names three classes registered elsewhere: the run allocation, the push grid and the weight vector.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "6.4",
+    "find": "§0.2-4 admits no constant outside this table, so a resolution",
+    "replace": "§0.2-4 admits no constant outside this table beyond the classes it names, so a resolution"
+   },
+   {
+    "in": "6.4",
+    "find": "since §0.2-4 admits no constant outside this table and this one selects which cells the instrument scores",
+    "replace": "since §0.2-4 admits no constant outside this table beyond the classes it names, and this one selects which cells the instrument scores"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 99",
+  "kind": "owner",
+  "settled": "The demotion factor is a function of the axis weights and of the demoted set, which is not settled until the version is scored.",
+  "ground": "§7.2 defines it: π = 100/(100 − W_dem), W_dem being the summed weights of the axes demoted for the framework.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "6.4",
+    "find": "a function of w₁…w₉, so a pair bounded by the scaled sum",
+    "replace": "a function of w₁…w₉ at a given demoted set, so a pair bounded by the scaled sum"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 100",
+  "kind": "user",
+  "settled": "The test applies one statistic to every pair and reads no class; a pair's class is the one assigned at the registered knots and panel, says what a reader can expect of the pair and decides no exclusion.",
+  "ground": "audit §283: tools/lib/non-degeneracy.mjs takes the values and the two thresholds and no class.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the test itself is the one §7.1 and §11-9 register, and this classification prices this row's values against it rather than re-registering any part of it",
+    "replace": "the test itself is the one §7.1 and §11-9 register, it applies one statistic to every pair and reads no class, and this classification prices this row's values against it rather than re-registering any part of it, a class saying what a reader can expect of a pair and deciding no exclusion"
+   },
+   {
+    "in": "6.4",
+    "find": "and class membership is about whether a common grid exists at all.",
+    "replace": "and the class is the one assigned at the registered knots and panel."
+   },
+   {
+    "in": "6.4",
+    "find": "whether its step over √n_FW clears the observed cut**, which is why",
+    "replace": "whether its step over √n_FW clears the observed cut at the registered knots and panel**, which is why"
+   },
+   {
+    "in": "6.4",
+    "find": "so that an exclusion is read against the rule that actually decided it.",
+    "replace": "so that an exclusion is read with what its class says to expect of the pair."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 101",
+  "kind": "user",
+  "settled": "K's context side is in the result-dependent class on the ground of its step and not of its sample.",
+  "ground": "audit §283: the class decides no exclusion, so only the ground needs one statement, and the row's own later one is kept; K's touch side is a median over the same green runs and is version-uniform.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "nor for **K's context side**, which §5.2-K takes as a median over the cell's *green* runs — all of those denominators are results, differ",
+    "replace": "nor, on the ground of its step and not of its sample, for **K's context side** — the denominators of D_conv and of the two rates are results, differ"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 102",
+  "kind": "owner",
+  "settled": "τ₅₀ is outside the slice by construction: it is read off the generation pool as one scalar per framework and forms no (view, cell) pair.",
+  "ground": "§7.1 owns cell non-degeneracy (§0.4's table) and says neither (H, cell) nor (Tτ, cell) is a pair the rule can be applied to; the slice runs Generation L1 alone of the pool's three cells (§12).",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**τ₅₀ is outside on the other grain of the two this cell registers**: the slice does run the Generation cells τ₅₀ would be read on, and what it does not run is a C1 arm, so the pair fails the condition half of the two-grain rule and not the cell half;",
+    "replace": "**τ₅₀ is outside by construction and on neither grain**: it is read off the generation task pool as one scalar per framework and forms no (view, cell) pair (§7.1);"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 103",
+  "kind": "instrument",
+  "settled": "T's version-mixing denominators are published only where the slice runs a Migration cell.",
+  "ground": "tools/score/views/record-rows.mjs fills the non-degeneracy evidence row from corpus/slice-0.9.json's tested pairs, which hold no Migration cell, so no denominator of T's is published; the row itself is per pair the slice tested.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "the submitted runs behind V's regression rate and T's version-mixing rate. ",
+    "replace": "the submitted runs behind V's regression rate, and those behind T's version-mixing rate where the slice runs its cells. "
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 104",
+  "kind": "user",
+  "settled": "A cell no placement fills is no pair and takes no label; a pair the floors leave with one framework or none is under-powered.",
+  "ground": "audit §283: §7.1's fewer than two covers none, and a cell no placement fills is no pair.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**Where the floors and the placement leave that subset with one framework the pair is recorded under-powered",
+    "replace": "**Where some framework's placement fills the cell and the floors and the placement leave that subset with fewer than two frameworks, the pair is recorded under-powered"
+   },
+   {
+    "in": "6.4",
+    "find": "and where they leave it with none the cell is one no authored placement fills",
+    "replace": "and where the placement itself leaves it with none the cell is one no authored placement fills"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 105",
+  "kind": "owner",
+  "settled": "The K knot inputs row records a crossing on the touch side.",
+  "ground": "§7.5 owns its rows (§0.4's table), and its K knot inputs row says the margin a knot recorded there can cross is the touch side's in x_cap.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and the version records the crossing with the exclusion set, in **§7.5's K knot inputs row**",
+    "replace": "and the version records a crossing on the touch side with the exclusion set, in **§7.5's K knot inputs row**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 106",
+  "kind": "correction",
+  "settled": "The stage n_sub is set at is the n_sub row's calibration column's.",
+  "ground": "The same sentence and the same citation as §6.4, 89.",
+  "no_edit": "settled with §6.4, 89"
+ },
+ {
+  "id": "§6.4, 107",
+  "kind": "correction",
+  "settled": "The upper side of d_min is the two-task grid, 100/(2 · n_para · s_base), and d_near is one step of the one-task grid, 100/(n_para · s_base).",
+  "ground": "Computed at n_para 2 and s_base 5: 100/(2 · 10) = 5 points, the figure of the item's own \"Above\" clause, and 100/10 = 10 points, d_near's step; the (iv) gives the same two expressions.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the upper side is the grid 100/(n_para · s_base) the allocation yields, and d_near's registered ten points are one step of the same grid, so",
+    "replace": "the upper side is the grid 100/(2 · n_para · s_base) the allocation yields, and d_near's registered ten points are one step of the one-task grid 100/(n_para · s_base), so"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 108",
+  "kind": "owner",
+  "settled": "n_lev is registered in §4.1.",
+  "ground": "§0.4's table gives the trap cell count n_lev to §4.1, which defines it and says the counts of §6.1 are counts of it.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "being n_lev, which §6.1 registers and this cell reads",
+    "replace": "being n_lev, which §4.1 registers and this cell reads"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 109",
+  "kind": "correction",
+  "settled": "The exclusion cut rises as the panel grows.",
+  "ground": "Computed from 5 / √((n − 1)/χ²₀.₀₅,n−1): 1.13 points at three frameworks, 2.11 at five, 2.78 at eight; the d_min / d_near row writes the last two and no figure at three.",
+  "no_edit": "settled with §6.4, 24: its edit of the n_FW / n_model row turns the direction of the cut"
+ },
+ {
+  "id": "§6.4, 110",
+  "kind": "instrument",
+  "settled": "No value taken after Stage 4 excludes a pair the slice did not run, and neither threshold of this row is set from Stage 5 data.",
+  "ground": "tools/score/views/stage5-rows.mjs applies the test to the untested pairs on the scored panel and reports it with no comparison and no exclusion, and both thresholds are fixed now; source 6 is for a value set from Stage 5 data.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "no ŝ exists at Stage 4 and none is computed later — those pairs",
+    "replace": "no ŝ exists at Stage 4 and none taken later excludes it — those pairs"
+   },
+   {
+    "in": "6.4",
+    "find": "which is not a finding that they discriminate, and source 6 of this table's preamble applies to everything the slice cannot see. ",
+    "replace": "which is not a finding that they discriminate. "
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 111",
+  "kind": "owner",
+  "settled": "d_min and d_near are fixed now; the slice exists because d_min is read on cross-FW data, and no value of that row comes from it.",
+  "ground": "§6.4's preamble has each row name its source in the calibration column: the d_min / d_near row writes \"fixed now\" with the slice as where the check runs, and the two K knot rows write Stage 4 on the multi-FW slice.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "6.4",
+    "find": "**Source 4.** It exists because d_min is a cross-FW standard deviation",
+    "replace": "**Source 4.** The slice it names exists because d_min is a cross-FW standard deviation"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 112",
+  "kind": "correction",
+  "settled": "The effective cut is stated in the row's (iv).",
+  "ground": "Found: the arithmetic 5/2.37 = 2.11 stands where the row says it \"belongs with this row's (iv) rather than inside the (iii)\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "2.11 observed points at 5 and at the registered panel, which the (iii) states",
+    "replace": "2.11 observed points at 5 and at the registered panel, which this row's (iv) states"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 113",
+  "kind": "owner",
+  "settled": "D × Generation L1 is one of the three pairs the slice is sized to test.",
+  "ground": "§7.1 owns the non-degeneracy rule and names the pairs: K's context side over Comprehension L2 and L3, and D over Generation L1.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**What none of this arithmetic decides is the pair the slice exists for**: D × Generation L1",
+    "replace": "**What none of this arithmetic decides is one of the pairs the slice is sized to test**: D × Generation L1"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 114",
+  "kind": "instrument",
+  "settled": "A cell value in the slice rests on the runs §10-1's floor gives the unit.",
+  "ground": "tools/measure-slice.mjs reads the composition at n_para × s_base_floor runs per unit, and §12 Stage 4(b) fixes the slice at the floor seed allocation.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "a median or rate over the runs §10-1's floor and recommendation give the unit",
+    "replace": "a median or rate over the runs §10-1's floor gives the unit"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 115",
+  "kind": "owner",
+  "settled": "The condition for a version-uniform grid is a denominator the allocation and the frozen deliverables fix between them, which is wider than a run count.",
+  "ground": "The d_min / d_near row registers the condition, and its second qualification names the views whose denominators are results as outside it.",
+  "no_edit": "The clause saying the widening excludes nothing the run count excluded has left the files. What remains, that the condition is wider than a run count and that D_conv and the other result-dependent views do not meet it, does not conflict."
+ },
+ {
+  "id": "§6.4, 116",
+  "kind": "instrument",
+  "settled": "The wall-clock ceiling is a design choice, and what is split by condition is the derivation of the ladder-paced bound.",
+  "ground": "tools/measure-run-limit.mjs holds the sixty minutes fixed and derives the call and token candidates from it, with the bound computed beside them; the row's (ii) and calibration column say the same.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "The wall-clock provisional value is derived rather than delegated, and",
+    "replace": "The wall-clock provisional value is a design choice and is not delegated, and"
+   },
+   {
+    "in": "6.4",
+    "find": "and the derivation is split by condition, and inside a condition",
+    "replace": "and the derivation of the ladder-paced bound is split by condition, and inside a condition"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 117",
+  "kind": "owner",
+  "settled": "The registered token ceiling is a choice, the registered call ceiling is derived, and both are re-derived from the pilot.",
+  "ground": "The row's value cell, which §0.4 makes normative for the value, registers the token ceiling as \"a choice and not the calibration column's derivation, which Stage 4 performs\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and is not delegated, and the other two are derived for registration and re-derived from the pilot, and the derivation",
+    "replace": "and is not delegated, the call ceiling is derived for registration and the token ceiling is a choice, and both are re-derived from the pilot, and the derivation"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 118",
+  "kind": "user",
+  "settled": "n_sub's criterion reads every unaided green run in the types the cap governs, the C-mix arm's included.",
+  "ground": "audit §283: every run in the types the cap governs; tools/measure-knobs.mjs reads every run outside Comprehension.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "every other cell can submit more than once, C0 and C1 included, since",
+    "replace": "every other cell can submit more than once, C0, C1 and C-mix included, since"
+   },
+   {
+    "in": "6.4",
+    "find": "(§10-1) and the trap row's n_trap × two conditions × n_para × s_trap — the eligible count outside the trap row is what §4.1's matrix",
+    "replace": "(§10-1), **the C-mix arm's runs on the Generation and Trap tasks** and the trap row's n_trap × two conditions × n_para × s_trap — the eligible count outside the trap row and that arm is what §4.1's matrix"
+   },
+   {
+    "in": "6.4",
+    "find": "at each of the two allocation points, before the trap row's own contribution.",
+    "replace": "at each of the two allocation points, before those two contributions."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 119",
+  "kind": "owner",
+  "settled": "n_sub is raised by a re-registration at a version boundary argued from the published censored mass, and no pilot run at a raised cap is a step of it.",
+  "ground": "§2.3 owns the calibration: the pilot runs the three values and the ceilings at what §6.4 registers, and the upward path is a re-registration at a version boundary and is the only one.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "raising n_sub takes a pilot run at a raised cap and is a revision candidate for the next version",
+    "replace": "raising n_sub is a revision candidate for the next version"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 120",
+  "kind": "owner",
+  "settled": "The share of capped runs is published, is not judged, and is what a revision of n_sub at the next version is argued from; no fallback fires on it.",
+  "ground": "§2.3 publishes such shares and judges none of them, and registers no branch that raises a value inside a version; the row's next sentences say the same of this share.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**What the pilot can observe instead is registered here as the signal the fallback fires on**: the share",
+    "replace": "**What the pilot can observe instead is registered here**: the share"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 121",
+  "kind": "correction",
+  "settled": "The row states the eligible runs as products and writes no total.",
+  "ground": "Searched: neither \"neither total is written\" nor \"both endpoints are stated\" is in the normative text or in the rationale.",
+  "no_edit": "Both statements have left the files."
+ },
+ {
+  "id": "§6.4, 122",
+  "kind": "correction",
+  "settled": "At the registered n_sub Steps to Green takes eleven values, and two at n_sub = 1.",
+  "ground": "Counted: the map runs over the integers 1 to n_sub + 1 (tools/score/lib/context.mjs), which is eleven at n_sub = 10 and two at n_sub = 1.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "6.4",
+    "find": "taking two values instead of ten.",
+    "replace": "taking two values instead of eleven."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 123",
+  "kind": "owner",
+  "settled": "The cap bounds every run of every condition outside Comprehension.",
+  "ground": "§0.3 gives Comprehension a cap of its own, one submission, and the row says this cap governs every task type but that one.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "while the cap bounds every run of every condition — including",
+    "replace": "while the cap bounds every run of every condition outside Comprehension — including"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 124",
+  "kind": "owner",
+  "settled": "The n_sub and N_idle rows are sides of one constraint that has more than two, and \"pair constraint\" names the one between N_stall and n_sub alone.",
+  "ground": "§2.3 registers the ladder-paced constraint between run_limit, N_idle and n_sub, the ladder's step count being a further term, and §12 says §2.3's \"pair\" names the pair constraint alone and not the ladder one.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the two of them being the sides of one pair constraint**",
+    "replace": "the two of them being sides of one constraint**"
+   },
+   {
+    "in": "6.4",
+    "find": "which §2.3's pair constraint resolves this value against",
+    "replace": "which §2.3's ladder-paced constraint resolves this value against"
+   },
+   {
+    "in": "6.4",
+    "find": "and, through §2.3's pair constraint, the ladder pacing every framework runs under",
+    "replace": "and, through §2.3's ladder-paced constraint, the ladder pacing every framework runs under"
+   },
+   {
+    "file": "rationale",
+    "in": "7.5",
+    "find": "ceilings the whole panel runs under and, through §2.3's pair constraint, the",
+    "replace": "ceilings the whole panel runs under and, through §2.3's ladder-paced constraint, the"
+   }
+  ]
+ }
+]

@@ -1,0 +1,194 @@
+[
+ {
+  "id": "reading model_axis",
+  "kind": "reading",
+  "settled": "Everything scored is computed per framework × model point, and a framework's value is the mean over its points.",
+  "ground": "registry@ef3852f8a1966801, readings.model_axis: decided at audit §256, before any Stage 5 result; tools/score/score.mjs.",
+  "edits": [
+   {
+    "in": "7.2",
+    "find": "X = the axes demoted for this FW; X ⊆ {D, L}",
+    "replace": "X = the axes demoted at this point; X ⊆ {D, L}"
+   },
+   {
+    "in": "7.2",
+    "find": "**Demotion renormalization.** X is the set of axes demoted to unscored diagnostics for the framework in question, and only two axes can enter it",
+    "replace": "**The unit all of this is computed at is the framework × model point.** Every view, axis, guard, gate, cap and composite is computed per framework × model point, and a framework's published value is the uniform mean over its points, with the between-model variance beside it (§7.4). B's knots are taken over the frameworks' counts, each the mean of its points' (§6.3). Where this document gives a framework a value, it is that mean, and where it takes a guard, a gate or a demotion for a framework, it is taken at each of its points. The points of one framework can then differ in X, and its mean averages values taken at two compositions of the scale, which the comparability statement says (§7.6).\n\n**Demotion renormalization.** X is the set of axes demoted to unscored diagnostics at the point in question, and only two axes can enter it"
+   }
+  ]
+ },
+ {
+  "id": "reading r_chain, r3_neighbour; hole 18",
+  "kind": "reading",
+  "settled": "A trap run survives where it is green with no hint and holds at every stage, R4 read on the assertions its task's negative control fails and R5 on new regressions.",
+  "ground": "registry@ef3852f8a1966801, readings.r_chain: audit §256, before any Stage 5 result and readings.r3_neighbour; tools/score/axes/r.mjs. No section said how R4 and R5 are read for a run a model produced (hole 18).",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "Injections bear on the *per-stage* rates, not on the chain survival rate:",
+    "replace": "**A trap run survives the chain where it is green, received no `hint.given`, and holds at every stage.** For that verdict, and for the rate of a merged stage, R3 fails where the run opened a superseded neighbour of the gold document set in its unhinted phase; R4 holds where every core assertion the task's negative control fails passes at the run's last submission, the negative control being the task's implementation that ignores the norm and the assertions it fails being recorded with the task (§4.5); and R5 holds where that submission reports no new regression. Injections bear on the *per-stage* rates, not on the chain survival rate:"
+   }
+  ]
+ },
+ {
+  "id": "reading empty_gold_set; carry-forward 14",
+  "kind": "reading",
+  "settled": "A norm whose gold document set is empty at a framework is untrapped there, by a cause §5.3 lists.",
+  "ground": "registry@ef3852f8a1966801, readings.empty_gold_set: audit §256, before any Stage 5 result; tools/score/axes/r.mjs. The cause was outside §5.3's list (carry-forward 14).",
+  "edits": [
+   {
+    "in": "5.3",
+    "find": "- the withdrawal of the norm's selected trap task by §5.2-I's reference-implementation branch.",
+    "replace": "- the withdrawal of the norm's selected trap task by §5.2-I's reference-implementation branch;\n- an empty gold document set: §4.5-f names no document for the norm at this framework, so R2 has nothing to reach, and the norm leaves the trapped set and its sum."
+   }
+  ]
+ },
+ {
+  "id": "reading b_count",
+  "kind": "reading",
+  "settled": "B counts the code files a run created or changed, at their final content, less the shipped tests and the modules the task hands over.",
+  "ground": "registry@ef3852f8a1966801, readings.b_count: audit §256, before any Stage 5 result; tools/score/axes/b.mjs.",
+  "edits": [
+   {
+    "in": "6.3",
+    "find": "excluding the task's shipped test files (§2.2) — and not cumulative generation.",
+    "replace": "excluding the task's shipped test files (§2.2) — and not cumulative generation. The files counted are the ones the run created or changed relative to its starting tree, under `src/` and in the extensions ts, tsx, js, jsx, vue, svelte and html, at their final content and less the modules the task hands over; a test file the run writes itself is counted. A framework × model point enters the map with the mean over the Generation cells of each cell's median over its submitted runs."
+   }
+  ]
+ },
+ {
+  "id": "reading shipped_tests",
+  "kind": "reading",
+  "settled": "A test file the frozen scaffold ships is a shipped test.",
+  "ground": "registry@ef3852f8a1966801, readings.shipped_tests: audit §256, before any Stage 5 result; tools/score/axes/k.mjs.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "A test file the agent *creates* is not excluded.",
+    "replace": "A test file the agent *creates* is not excluded. A test file the frozen scaffold ships is a shipped test of the starting repository and is excluded with the task's own."
+   }
+  ]
+ },
+ {
+  "id": "reading aoi_zero",
+  "kind": "reading",
+  "settled": "AOI(0) is pass@1 under C0 over the whole generation pool, and is P only where no cell of P is excluded.",
+  "ground": "registry@ef3852f8a1966801, readings.aoi_zero: audit §256, before any Stage 5 result; tools/score/axes/l.mjs.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "This makes the intercept at τ=0 equal to P by construction, and it is pass@1 rather than eventual-green deliberately:",
+    "replace": "The intercept AOI(0) is pass@1 under C0 over the whole of that pool, Generation L1 to L3, and it equals P only where the non-degeneracy test excludes no cell of P (§7.1). It is pass@1 rather than eventual-green deliberately:"
+   }
+  ]
+ },
+ {
+  "id": "reading ci",
+  "kind": "reading",
+  "settled": "Intervals are percentile bootstraps over the runs of each unit, and R's are t-intervals over the trapped norms.",
+  "ground": "registry@ef3852f8a1966801, readings.ci: audit §256, before any Stage 5 result; tools/score/lib/ci.mjs.",
+  "edits": [
+   {
+    "in": "7.4",
+    "find": "**Confidence intervals on the trap row.** R's intervals are computed on",
+    "replace": "**How the intervals are taken.** An interval is a percentile bootstrap at the 2.5 and 97.5 percentiles over the runs of each unit, the paraphrase variants pooled and B's knots held at the panel's, with the resample count and the seed the registry object fixes (its `ci` reading, registry@v). R's is a t-interval over the trapped norms with m − 1 degrees of freedom. A value a floor imposed as 0 and a demoted axis carry none.\n\n**Confidence intervals on the trap row.** R's intervals are computed on"
+   }
+  ]
+ },
+ {
+  "id": "reading f_zero; carry-forward 16, part 2",
+  "kind": "reading",
+  "settled": "Where neither of F's classes has an agreement at κ_R, F is 0 and is published as 0 with that state named.",
+  "ground": "registry@ef3852f8a1966801, readings.f_zero: audit §256, before any Stage 5 result; tools/score/score.mjs. §6.2's deferral branch is for a panel that was measured (carry-forward 16).",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "**For F, a class below κ_R is reported as a diagnostic only and contributes 0 to the deduction.**",
+    "replace": "**For F, a class below κ_R is reported as a diagnostic only and contributes 0 to the deduction.** An agreement that was not measured is not one at or above κ_R (§6.4), so where neither class has one F is 0 at every point whatever φ is: it is published as 0 with that state named, and φ is not set on that panel."
+   }
+  ]
+ },
+ {
+  "id": "reading formatting_scanner",
+  "kind": "reading",
+  "settled": "The scanner's file types and quoted regions are listed in the registry object.",
+  "ground": "registry@ef3852f8a1966801, readings.formatting_scanner: audit §256; tools/score/lib/formatting.mjs.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the scanner is extent-only over quoted regions in the file types the version's tasks ship, its bound",
+    "replace": "the scanner is extent-only over quoted regions in the file types the version's tasks ship, the types and the regions it returns in each being listed in the registry object (its `formatting_scanner` reading, registry@v), its bound"
+   }
+  ]
+ },
+ {
+  "id": "reading resolver",
+  "kind": "reading",
+  "settled": "The edges the resolver resolves and leaves unresolved are listed in the registry object.",
+  "ground": "registry@ef3852f8a1966801, readings.resolver: audit §256; tools/score/lib/resolve.mjs.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "this row registers which edges resolve and which do not, and names §2.2 for the reinstatement",
+    "replace": "this row registers which edges resolve and which do not, the registry object listing the aliases it resolves and the edges it leaves unresolved (its `resolver` reading, registry@v), and names §2.2 for the reinstatement"
+   }
+  ]
+ },
+ {
+  "id": "reading kappa_R_unmeasured; carry-forward 6",
+  "kind": "reading",
+  "settled": "An agreement that was not measured is in the same state as one measured below κ_R.",
+  "ground": "registry@ef3852f8a1966801, readings.kappa_R_unmeasured: audit §250, before any Stage 5 result.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**(iii) The state is a measured agreement below this threshold**, and",
+    "replace": "**(iii) The state is an agreement that is not at or above this threshold, whether it was measured below it or not measured at all**, and"
+   }
+  ]
+ },
+ {
+  "id": "reading hole_16_token_ceiling; carry-forward 4",
+  "kind": "reading",
+  "settled": "The token ceiling's candidate is taken at the call ceiling's candidate.",
+  "ground": "registry@ef3852f8a1966801, readings.hole_16_token_ceiling: audit §239, before any Stage 5 result.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and, for the token ceiling, that call ceiling times the p90",
+    "replace": "and, for the token ceiling, that candidate call ceiling times the p90"
+   },
+   {
+    "in": "6.4",
+    "find": "and the token ceiling to that ceiling times the p90",
+    "replace": "and the token ceiling to the call ceiling's candidate times the p90"
+   }
+  ]
+ },
+ {
+  "id": "reading k_ctx_zero_median; carry-forward 5",
+  "kind": "reading",
+  "settled": "A slice median that forms no scale takes the branch for a slice that supplies none.",
+  "ground": "registry@ef3852f8a1966801, readings.k_ctx_zero_median: audit §243, before any Stage 5 result.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**(iii) Where no framework × cell unit clears n_K, the slice supplies no median at all, and the branch is §12 Stage 4(b)'s** — the clause that owns the slice, its order and what it settles.",
+    "replace": "**(iii) Where no framework × cell unit clears n_K, the slice supplies no median at all, and the branch is §12 Stage 4(b)'s** — the clause that owns the slice, its order and what it settles. A median that forms no scale, x_cap falling at or under x_floor, takes the same branch: the provisional knot stands and is recorded as not re-derived."
+   }
+  ]
+ },
+ {
+  "id": "carry-forward 3 (hole 14)",
+  "kind": "reading",
+  "settled": "A pilot run at other values is admissible to a row outside the stand-in branch where none of the differing values could have acted on it.",
+  "ground": "audit §241, decided by the user on 2026-11-23, before any Stage 5 result, and applied to p21 and p22.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "a row outside them that reads the pilot's runs registers no stand-in state at this version.",
+    "replace": "a row outside them that reads the pilot's runs registers no stand-in state. **A run at other values is admissible to such a row where none of the differing values could have acted on it** — N_idle acts only where the ladder is live and the run goes that many agent steps without a submission, a ceiling only where the run reaches it — and the version records which runs those were and which values differed."
+   }
+  ]
+ }
+]

@@ -35,6 +35,9 @@
 //   edits    [{ in, find, replace }]: `in` is the section's number ("6.4") or "title";
 //            `find` must occur exactly once in that section as it then stands.
 //            With "file": "rationale" the edit is to the reasons and not the rules.
+//            With "cell": "prose" it may touch a §6.4 row's value cell, whose
+//            numbers must then stand as they were, in order: some value cells carry
+//            paragraphs of rules beside the value.
 //   no_edit  in place of edits: why the text needs none
 //
 // WHAT IS REFUSED: a find that is absent or not unique; a change without a ground; a
@@ -45,7 +48,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sections } from '../check-consolidation.mjs';
-import { rows, cells } from './compare-registry.mjs';
+import { rows, cells, numbers } from './compare-registry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const LF = '\n';
@@ -75,6 +78,7 @@ export function build(base, changes, ledgerIds, rationale = '') {
   const ledger = new Set(ledgerIds);
   const seen = new Map();
   let applied = 0;
+  const prose = []; // edits that say they touch a value cell's prose
   for (const c of changes) {
     const name = `${c.file ?? ''} ${c.id ?? '(no id)'}`.trim();
     const bad = (why) => problems.push(`${name}: ${why}`);
@@ -99,6 +103,8 @@ export function build(base, changes, ledgerIds, rationale = '') {
       if (e.find === e.replace) { bad(`an edit of §${e.in} that changes nothing`); continue; }
       const n = s.body.split(e.find).length - 1;
       if (n !== 1) { bad(`§${e.in}: found ${n} times: "${e.find.slice(0, 90)}"`); continue; }
+      if (e.cell && (e.cell !== 'prose' || e.in !== '6.4' || e.file)) { bad(`"cell": "${e.cell}" is for the prose of a §6.4 value cell`); continue; }
+      if (e.cell) prose.push(s.body.split(LF).findIndex((l) => l.includes(e.find)));
       s.body = s.body.replace(e.find, () => e.replace);
       applied += 1;
     }
@@ -111,13 +117,18 @@ export function build(base, changes, ledgerIds, rationale = '') {
   const text = join_(secs);
   // a registered value is not this step's to move
   const a = rows(base), b = rows(text);
+  const reg = secs.find((x) => labelOf(x.heading) === '6.4');
+  const proseRows = new Set(prose.map((i) => cells(reg.body.split(LF)[i] ?? '')[0]));
   if (a && b) {
     if (a.length !== b.length) problems.push(`§6.4: ${b.length} rows against ${a.length}`);
     else a.forEach((l, i) => {
       const x = cells(l), y = cells(b[i]);
       const row = x[0].split(' (')[0].replace(/\*\*/g, '');
       if (x[0] !== y[0]) problems.push(`§6.4 ${row}: the name cell moved`);
-      if (x[1] !== y[1]) problems.push(`§6.4 ${row}: the value cell moved`);
+      if (x[1] !== y[1]) {
+        if (!proseRows.has(y[0])) problems.push(`§6.4 ${row}: the value cell moved`);
+        else if (numbers(x[1]).join(' ') !== numbers(y[1]).join(' ')) problems.push(`§6.4 ${row}: a number of the value cell moved`);
+      }
       if (x.length !== y.length) problems.push(`§6.4 ${row}: ${y.length} cells against ${x.length}`);
     });
   }

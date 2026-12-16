@@ -1,0 +1,607 @@
+[
+ {
+  "id": "§7.5, 1",
+  "kind": "correction",
+  "settled": "Three of the five κ procedures are not classifiers.",
+  "ground": "Counted on the row's own list: (4) and (5) are the classifiers; (1) the R4 / R5 double judgment, (2) the runtime route's message sets and (3) the out-of-class pool are not. tools/score/views/state-rows.mjs publishes the same five.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "7.5",
+    "find": "because two of the five are not classifiers",
+    "replace": "because three of the five are not classifiers"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 2",
+  "kind": "instrument",
+  "settled": "The three floors do not all operate at the cell: n_K does, n_T does for V, and n_T for T and n_D do not.",
+  "ground": "tools/score/axes/k.mjs applies n_K to each cell's green runs, and the same sentence of the row says n_K is a floor on a cell (§5.2-K, §6.4's n_K row).",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "exists to make checkable do not operate at the cell",
+    "replace": "exists to make checkable do not all operate at the cell"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 3",
+  "kind": "owner",
+  "settled": "An unsubmitted run stays in every scored denominator except the four §2.2 names.",
+  "ground": "§2.2 owns the disposal (\"the one normative\" statement of it) and names F, B, V's regression rate and T's version-mixing rate as the exceptions. The same sentence stands in §3.5.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "§2.2 keeps an unsubmitted run in every scored denominator and these are diagnostic shares",
+    "replace": "§2.2 keeps an unsubmitted run in every scored denominator except the four it names, and these are diagnostic shares"
+   },
+   {
+    "in": "3.5",
+    "find": "§2.2 keeps such a run in every scored denominator, but these are diagnostic shares",
+    "replace": "§2.2 keeps such a run in every scored denominator except the four it names, but these are diagnostic shares"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 4",
+  "kind": "correction",
+  "settled": "The two quantities that point in opposite directions are the invocation distribution and the pre-submission exec.* share.",
+  "ground": "The sentence's own explanation is of \"a low invocation count\" and \"a high pre-submission exec.* share\"; the mid-run index regression is introduced later in the row and is given no direction.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "**The invocation distribution and the mid-run index regression point in opposite directions",
+    "replace": "**The invocation distribution and the pre-submission `exec.*` share point in opposite directions"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 5",
+  "kind": "instrument",
+  "settled": "The table's default grain is per framework, as the R per-stage and per-norm detail row says.",
+  "ground": "tools/score/views/trace-rows.mjs applies it to the two rows that state no grain (FPSR and R1_gap: \"the framework grain is the table default\").",
+  "no_edit": "Nothing contradicts the clause: it states the default, the publication applies it, and the opening says nothing of a grain."
+ },
+ {
+  "id": "§7.5, 6",
+  "kind": "correction",
+  "settled": "§3.5's endpoints are read off the first two pre-submission shares alone.",
+  "ground": "§3.5 states its endpoints on the exec.* share and the hint.given share; the row says so of the third share, and calls the two \"the first two\" one sentence before.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "Those shares are the disclosure §3.5 registers beside Δ_mix",
+    "replace": "The first two shares are the disclosure §3.5 registers beside Δ_mix"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 7",
+  "kind": "owner",
+  "settled": "The view weights are registered in §6.4 and the cell weights in §7.1.",
+  "ground": "§0.4: §6.4 owns the intra-axis view weights, \"which are a registered value and not §7.1's\", and §7.1 owns cell and condition aggregation. \"Registered\" and not \"frozen\", since the same row has the view weights revised until the norm holds before excluded@v is frozen.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "their view and cell weights are frozen in §5.2 and §7.1",
+    "replace": "their view weights are registered in §6.4 and their cell weights in §7.1"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 8",
+  "kind": "owner",
+  "settled": "The effective-weight table publishes the tasks taken out for every framework at once; a trap placement's removal is the trap coverage and s_R ceiling row's.",
+  "ground": "§4.5-c: the removal of a framework-independent task is uniform across the panel, and on the trap row it is a per-framework removal of a placement, which this row's last clause sends to the trap coverage and s_R ceiling row. No case is left for \"one framework's\" here.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": ", and whether the removal was uniform across the panel or one framework's (§4.5-c); the trap row's own removals",
+    "replace": "; the trap row's own removals"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 9",
+  "kind": "owner",
+  "settled": "The per-framework not-measurable label carries which of its two causes holds.",
+  "ground": "§6.2 owns the empty-population state and its label (§0.4) and publishes the annotation with the label in this row. No framework of AOI@2026-12 has the label, every run having submitted (corpus/publication-0.9.json, the submission and green rates row), so the publication lacks nothing.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "— §6.2's empty-population state, an absence of observations",
+    "replace": "— §6.2's empty-population state, annotated with which of its two causes holds, an absence of observations"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 10",
+  "kind": "correction",
+  "settled": "The row states no count of the version-level records it takes.",
+  "ground": "Counted: after the realized median and the deferral record the row goes on to the anchoring-event identifier, the version's labels and the state that left the rule unresolved.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "**Two version-level records of the same deduction land here**",
+    "replace": "**Version-level records of the same deduction land here**"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 11",
+  "kind": "correction",
+  "settled": "No cell's total in the table is exact before Stage 4; I's 0 is exact by definition.",
+  "ground": "The same row gives I's entry as 0 for every cell because no cell's runs move it. Every cell's total holds an entry of P, L, V, K, T, D or A, whose surviving pairs Stage 4 settles (corpus/weights-0.9.json was measured there).",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "Nothing in the table is exact before Stage 4; what is frozen beforehand",
+    "replace": "No cell's total is exact before Stage 4; what is frozen beforehand"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 12",
+  "kind": "instrument",
+  "settled": "The pilot framework's identifier is published in the Δ_mix / pull-suppression rate row alone.",
+  "ground": "tools/score/views/record-rows.mjs (deltaMix) publishes pilot_framework in that row, and the agent steps row of corpus/publication-0.9.json does not carry it. §11-5 names the Δ_mix row.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "and, at the version grain, the pilot framework's identifier together with the tool-latency distribution run_limit's Stage 4 re-derivation read (§6.4, §12).",
+    "replace": "and, at the version grain, the tool-latency distribution run_limit's Stage 4 re-derivation read (§6.4, §12), taken on the pilot framework the Δ_mix / pull-suppression rate row identifies."
+   },
+   {
+    "in": "7.5",
+    "find": "are those together with the pilot framework's identifier and the tool-latency distribution this row publishes",
+    "replace": "are those together with the tool-latency distribution this row publishes"
+   },
+   {
+    "in": "6.4",
+    "find": "publishes the pilot framework's identifier and the observed latency distribution the re-derivation read",
+    "replace": "publishes the observed latency distribution the re-derivation read, and §7.5's Δ_mix / pull-suppression rate row the pilot framework's identifier"
+   },
+   {
+    "file": "rationale",
+    "in": "7.5",
+    "find": "- The pilot framework's identifier and the tool-latency distribution are\n  published since one framework's tooling is what re-derives the call and token\n  ceilings",
+    "replace": "- The tool-latency distribution is published since one framework's tooling is\n  what re-derives the call and token ceilings"
+   },
+   {
+    "file": "rationale",
+    "in": "7.5",
+    "find": "row publishes the step distribution for, and one no other row carries the\n  identity behind.",
+    "replace": "row publishes the step distribution for."
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 13",
+  "kind": "user",
+  "settled": "The over-classification residue counts the formatting-only hunks in which whitespace between two non-whitespace characters was opened or closed outside a quoted region.",
+  "ground": "audit §283: the reading applied, which is the gate evidence row's predicate (tools/score/views/gate-rows.mjs, boundaryResidue, read by localization-rows.mjs).",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "leaves in the class with a non-whitespace character removed or added at the boundary — an upper reading",
+    "replace": "leaves in the class with whitespace between two non-whitespace characters opened or closed outside a quoted region — an upper reading"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 14",
+  "kind": "owner",
+  "settled": "A build-consumed documentation file is a third class and not code.",
+  "ground": "§3.6 owns the classification into code, documentation and build-consumed documentation (§0.4). tools/score/views/prose-rows.mjs reads the third class off the mode records apart from the code files. §3.6's general rule takes the exception its own later paragraph registers.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "§3.6 classifies build-consumed files and in-source comments as code whatever prose they carry, so this is",
+    "replace": "§3.6 classifies in-source comments as code whatever prose they carry and keeps build-consumed documentation in the tree as a third class, so this is"
+   },
+   {
+    "in": "3.6",
+    "find": "everything the toolchain consumes is **code**, whatever prose it carries.",
+    "replace": "everything the toolchain consumes is **code**, whatever prose it carries, except a documentation file the build turns out to need, which is the third class this section registers."
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 15",
+  "kind": "instrument",
+  "settled": "The placement detail of the trap coverage row shows the partial loss §4.5-c's floor produces, and no other.",
+  "ground": "tools/select-traps.mjs counts the placements the floor removed and tools/score/views/r-rows.mjs publishes that count as removed_placements; neither reads a §5.2-I withdrawal. §5.2-I publishes nothing for a norm re-selected at a standing level, and its vacated slot is re-filled.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": ", and a §5.2-I withdrawal the re-selection replaces at a standing level does the same, so the placement detail this row carries is where both partial losses are visible and the label set is where neither is.",
+    "replace": ", so the placement detail this row carries is where that partial loss is visible and the label set is where it is not."
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 16",
+  "kind": "correction",
+  "settled": "Three further quantities land in the shipped-test edits row, and §2.2 declares all three.",
+  "ground": "Counted: edits into the runner's manifest, created test files the discovery rules do not reach, and reinstatements on an unresolved edge. §2.2 sends each to this row; §6.4's resolver_id row names it only as what §7.6's condition is stated against.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "**Two further quantities land here because §2.2 and §6.4 name this row for them.**",
+    "replace": "**Three further quantities land here because §2.2 names this row for them.**"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 17",
+  "kind": "correction",
+  "settled": "A K knot's family can have more than two cells.",
+  "ground": "§5.2-K takes the context side over the four K cells, and corpus/slice-0.9.json forms that knot over Comprehension L2 / L3 and Modification L3 / L4; only the touch side has two.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "whose exclusion set reaches neither cell of a knot's family",
+    "replace": "whose exclusion set reaches no cell of a knot's family"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 18",
+  "kind": "owner",
+  "settled": "The false-positive bound is published per route and framework.",
+  "ground": "§5.2-I owns the bound and publishes it \"per route and framework\"; the norm coverage profile row does the same, and tools/score/views/record-rows.mjs publishes it under each framework.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "the bound is published per route in **§7.5's norm coverage profile row**",
+    "replace": "the bound is published per route and framework in **§7.5's norm coverage profile row**"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 19",
+  "kind": "owner",
+  "settled": "The gate evidence row names, with a not-applicable gate, the entries of §6.1's list that emptied its population.",
+  "ground": "§7.6 owns what is stated with the label and sends it to this row, and §8.2 repeats it. §6.1 owns the list and says no single entry empties a population on its own, hence the plural at the three sites. No gate of AOI@2026-12 has the state (corpus/publication-0.9.json: empty_gate_population \"none\").",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "no cap applied on it, and the gate and the framework named",
+    "replace": "no cap applied on it, and the gate, the framework and the entries that emptied the population named"
+   },
+   {
+    "in": "7.6",
+    "find": "and the entry of §6.1's list that emptied the population is stated with the label",
+    "replace": "and the entries of §6.1's list that emptied the population are stated with the label"
+   },
+   {
+    "in": "8.2",
+    "find": "the gate, the framework, the entry of §6.1's list that emptied the population",
+    "replace": "the gate, the framework, the entries of §6.1's list that emptied the population"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 20",
+  "kind": "instrument",
+  "settled": "The share shows how much of a gate rests on checkpoints that are not submissions.",
+  "ground": "tools/score/views/gate-rows.mjs counts the runs with an evidential checkpoint and none at a submission, whether or not the run submitted. §6.1 reads the share the same way (\"not decided at a submission\").",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "which is what lets a reader see how much of a gate rests on runs that never submitted",
+    "replace": "which is what lets a reader see how much of a gate rests on checkpoints that are not submissions"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 21",
+  "kind": "instrument",
+  "settled": "What localizes every injection in a file is a wholesale rewrite or a deletion.",
+  "ground": "tools/lib/localize.mjs localizes all of a file's injections only where the file is deleted, and otherwise the spans a hunk meets, so a rewrite of more than half can leave a span untouched. §4.4 says \"wholesale\".",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "since either localizes every injection in that file",
+    "replace": "since a file rewritten wholesale or deleted has every injection in it localized (§4.4)"
+   }
+  ]
+ },
+ {
+  "id": "§7.5, 22",
+  "kind": "instrument",
+  "settled": "The pilot framework's identifier is published in the Δ_mix / pull-suppression rate row alone.",
+  "ground": "Settled with §7.5, 12 (tools/score/views/record-rows.mjs).",
+  "no_edit": "settled with §7.5, 12"
+ },
+ {
+  "id": "§7.5, 23",
+  "kind": "owner",
+  "settled": "The non-degeneracy evidence row carries the verdict per condition, and a split marked as one.",
+  "ground": "§7.1 owns the test and sends the verdict per condition to this row, and §11-9 the marking of a split. corpus/publication-0.9.json holds the verdict as each pair's test state, per condition for D's pair; no pair split.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "after the floors of §7.1 removed any units — each of them per condition",
+    "replace": "after the floors of §7.1 removed any units, and the verdict, a split marked as one — each of them per condition"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 1",
+  "kind": "user",
+  "settled": "The slice composition has to match as well, wherever excluded@v is named.",
+  "ground": "audit §283: the exclusion-set bullet's statement governs, and the across-versions bullets take it.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "where its definition and `excluded@v` are unchanged and every registry row",
+    "replace": "where its definition, `excluded@v` and the slice composition §12 Stage 4(b) registers are unchanged and every registry row"
+   },
+   {
+    "in": "7.6",
+    "find": "The `excluded@v` condition is not optional for any of the views this bullet names",
+    "replace": "The `excluded@v` condition and the slice composition's beside it are not optional for any of the views this bullet names"
+   },
+   {
+    "in": "7.6",
+    "find": "**pass@1 carries no condition beyond the definition and `excluded@v`**",
+    "replace": "**pass@1 carries no condition beyond the definition, `excluded@v` and the slice composition**"
+   },
+   {
+    "in": "7.6",
+    "find": "it is comparable wherever the definition and the exclusion set agree",
+    "replace": "it is comparable wherever the definition, the exclusion set and the slice composition agree"
+   },
+   {
+    "in": "7.6",
+    "find": "comparable only when the version stamps agree in **every** field but the date",
+    "replace": "comparable only when the slice composition §12 Stage 4(b) registers matches and the version stamps agree in **every** field but the date"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 2",
+  "kind": "owner",
+  "settled": "The raw τ₅₀ and the raw submission count carry no condition on S₅₀ or n_sub, and still carry the one on excluded@v.",
+  "ground": "§7.6 owns comparability, and its exclusion-set bullet puts every view aggregated over cells under excluded@v; the across-versions bullet says the condition \"is not optional\" for any of them.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "so the *raw* τ₅₀ is comparable outright while",
+    "replace": "so the *raw* τ₅₀ carries no condition on that row while"
+   },
+   {
+    "in": "7.6",
+    "find": "its raw count is a submission count and is comparable outright, but its *score*",
+    "replace": "its raw count is a submission count and does not carry it, but its *score*"
+   },
+   {
+    "in": "7.5",
+    "find": "§7.6 makes it comparable outright across versions)",
+    "replace": "§7.6 does not condition it on the S₅₀ row)"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 3",
+  "kind": "correction",
+  "settled": "A condition of the across-versions bullet names a registry row, a published diagnostic or a stamp field.",
+  "ground": "Read off the bullet: excluded@v for every quantity, judge@v for D_conv, and the core catalog (catalog@v, §7.2) for I_coverage and the R stage rates are stamp fields. The hint.given clause conditions the field and, in its own words, no publication, hence \"on a published quantity\".",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "**Every condition this bullet states names a registry row or a published diagnostic, except D_conv's, which names the `judge@v` stamp field and is the one condition of this bullet that does.**",
+    "replace": "**Every condition this bullet states on a published quantity names a registry row, a published diagnostic or a stamp field.**"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 4",
+  "kind": "instrument",
+  "settled": "The condition is the kind field's and not the firing shares', which are counted by §2.3's trace predicates.",
+  "ground": "tools/score/views/trace-rows.mjs (detections) counts the shares by the trace predicates and reads hint.given's kind nowhere.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "**The firing shares themselves carry a cross-version condition of their own, and it is registered here because the field they are counted from gained its definition",
+    "replace": "**The field that says which trigger fired carries a cross-version condition of its own, and it is registered here because it gained its definition"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 5",
+  "kind": "correction",
+  "settled": "Four quantities do not charge non-submission proportionally.",
+  "ground": "Counted in the same bullet: F, B, V's regression rate and T's version-mixing rate. §13-9 and §2.2 name the same four.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "is those three quantities and not the index",
+    "replace": "is those four quantities and not the index"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 6",
+  "kind": "user",
+  "settled": "A composite's non-same-task share is the sum of R_effective's, A's and I's, with F's share added where F is not 0.",
+  "ground": "audit §283: F's share is 0 in AOI@2026-12, so the published sum is the same. §8.2's entry follows.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "is their sum, not R_effective alone, and reports state all three.",
+    "replace": "is their sum with F's share added where F is not 0, not R_effective alone, and reports state each."
+   },
+   {
+    "in": "8.2",
+    "find": "all three of its non-same-task components rather than R_effective alone",
+    "replace": "all three of its non-same-task components, and F's share where F is not 0, rather than R_effective alone"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 7",
+  "kind": "correction",
+  "settled": "Steps to Green is one of the inverted views whose knot is a registry value.",
+  "ground": "§6.4 registers the knots of the doc.open token total and of the touched-file count as well, and §7.1's bounded-linear inversion reads all three.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "applied to the one inverted view whose knot is a registry value",
+    "replace": "applied to an inverted view whose knot is a registry value"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 8",
+  "kind": "correction",
+  "settled": "The two conditions on the per-stage rates do not attach to R the axis; the bullet's firing-share condition does.",
+  "ground": "The sentence is about the merge configuration and the observation shortfall (\"R itself carries neither condition\"). The same bullet conditions A and R on the firing shares.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "which is why this bullet's conditions attach to the decomposition and not to the axis",
+    "replace": "which is why the two attach to the decomposition and not to the axis"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 9",
+  "kind": "owner",
+  "settled": "n_D drops a short condition from D's mean and does not send a unit to 0.",
+  "ground": "§7.2 binds the three floors and tells them apart: n_D \"excludes the short condition and renormalizes over the conditions that qualify, scoring 0 only when none does\" (§5.2-D).",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "— a floor that zeroes a unit discontinuously and moves the effective n",
+    "replace": "— a floor that acts discontinuously and moves the effective n"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 10",
+  "kind": "correction",
+  "settled": "The anchoring condition is the across-versions bullet's.",
+  "ground": "Found: the across-versions bullet compares F, B and the composites \"only where both versions measured the deduction and anchored on the same event\"; the F and B bullet sends the reader there.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "in the form the anchoring condition of the F and B bullet takes",
+    "replace": "in the form the anchoring condition of the across-versions bullet takes"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 11",
+  "kind": "owner",
+  "settled": "A comparability baseline is opened by a declared re-anchoring of F and B alone; a re-anchored K knot is a different scale.",
+  "ground": "§7.6 owns what a baseline is and what opens one, as §6.4's transfer rows say; its definition names the F and B transfer functions and says nothing else opens one. The replacement keeps the consequence for K in the words of §7.6's K clause.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "a version declares under §6.2, which opens a new comparability baseline (§7.6)",
+    "replace": "a version declares under §6.2"
+   },
+   {
+    "in": "6.4",
+    "find": "and re-anchoring is a new comparability baseline (§7.6)",
+    "replace": "and a re-anchored knot is a different scale wearing the same number (§7.6)"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 12",
+  "kind": "instrument",
+  "settled": "A fired gate replaces a composite that stands above its cap, and leaves one at or below it.",
+  "ground": "tools/score/lib/composite.mjs clamps the composite to the smaller of 100 and the fired cap. §8.2 and §6.1 say the same.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "A fired gate replaces the composite with a registered cap (§6.4)",
+    "replace": "A fired gate replaces a composite above its registered cap with that cap (§6.4)"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 13",
+  "kind": "correction",
+  "settled": "The Demotion bullet's ground is same-scale.",
+  "ground": "Found in the bullet (\"not same-scale\") and in this section's own enumeration (\"on same-scale grounds\").",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "declares in its own words as a ground that is neither same-task nor same-instrument",
+    "replace": "declares in its own words as a same-scale ground"
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 14",
+  "kind": "correction",
+  "settled": "The exceptions are not listed in order of size.",
+  "ground": "Read off the list: the gates, \"the largest single discontinuity in the composite\", stand after R, A, I, F and B.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "The exceptions differ in kind and in size, and are listed in descending order below.",
+    "replace": "The exceptions differ in kind and in size."
+   }
+  ]
+ },
+ {
+  "id": "§7.6, 15",
+  "kind": "correction",
+  "settled": "The opening enumeration names the R stage rates on same-instrument grounds.",
+  "ground": "The across-versions bullet declares their within-a-version condition in those terms: two frameworks' per-stage rates \"are the same instrument only where\" the two shares are at comparable values.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "**L and D** on same-instrument grounds",
+    "replace": "**L, D and the R stage rates** on same-instrument grounds"
+   }
+  ]
+ },
+ {
+  "id": "§8.2, 1",
+  "kind": "correction",
+  "settled": "Item (7) is required by the sections its entries name.",
+  "ground": "Read off the sub-list: besides §7.6 and §8.1 its entries discharge obligations of §5.2-I, §11-5, §7.4, §4.5-e, §7.1 and §5.3.",
+  "edits": [
+   {
+    "in": "8.2",
+    "find": "(7) by §7.6 and §8.1 —",
+    "replace": "(7) by the sections its entries name —"
+   }
+  ]
+ },
+ {
+  "id": "§8.2, 2",
+  "kind": "owner",
+  "settled": "Items (4) and (6) stay required, by the sections that publish what they carry.",
+  "ground": "§0.4 gives §8.2 the report's items. §5.2-R publishes the per-stage rates with their annotations and §2.4 publishes the traces.",
+  "no_edit": "The two statements do not conflict: the cited sections require the content to be published, and the bars and the link are the form §8.2 gives it in a report. The editing file's sweep (R1), which returns nothing in either section, is over the obligations item (7) collects and not over these items."
+ },
+ {
+  "id": "§8.2, 3",
+  "kind": "correction",
+  "settled": "A report states the empty-band record in item (7).",
+  "ground": "Read off §8.2's seven items: none holds a rank, and the entry of (7) on an unreachable band holds the record.",
+  "edits": [
+   {
+    "in": "8.1",
+    "find": "and §8.2 requires a report to state it beside the ranks.",
+    "replace": "and §8.2 requires a report to state it."
+   }
+  ]
+ },
+ {
+  "id": "§8.2, 4",
+  "kind": "correction",
+  "settled": "What §5.3 requires of a report is settled at §5.3, 5.",
+  "ground": "The ledger's entry is a reference to §5.3, 5 and quotes nothing of its own.",
+  "no_edit": "settled with §5.3, 5"
+ }
+]

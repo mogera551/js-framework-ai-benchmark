@@ -1,0 +1,58 @@
+[
+ {
+  "id": "the title block",
+  "kind": "user",
+  "settled": "1.0's title block: a draft until it is adopted, built from 0.9's text and the recorded changes.",
+  "ground": "audit §274 and §283; the adoption writes the date and the status.",
+  "edits": [
+   {
+    "in": "title",
+    "find": "**Version**: 0.9 — consolidated text",
+    "replace": "**Version**: 1.0 — draft"
+   },
+   {
+    "in": "title",
+    "find": "**Date**: 2026-11-12 (0.9 adopted). This consolidated text was begun on 2026-12-15 and every section was done on 2026-12-16.",
+    "replace": "**Date**: 2026-12-17 (draft)"
+   },
+   {
+    "in": "title",
+    "find": "**Status**: Design proposal — 0.9, adopted; 0.9 is canonical and supersedes 0.8 and every earlier design document. **This file restates 0.9's normative content, without 0.9's revision history and without its design rationale** (step 1 of `docs/AOI-spec-1.0-draft.md`, audit §274 and audit §276). The rationale 0.9 gives is in `docs/AOI-spec-0.9-rationale.md`, under the heading of the section each reason belongs to; that file is not normative. A reason another section cites by name stays here. 0.9's rules for writing and revising the document are in `docs/AOI-spec-0.9-editing.md`, word for word (audit §278); they bind its editors, and no run, score or publication. This file means what `docs/AOI-spec-0.9.md` means and nothing more: where the two differ, `docs/AOI-spec-0.9.md` governs, and the difference is a defect of this file. 0.9's frozen objects name `docs/AOI-spec-0.9.md` (the registry object includes the digest of its §6.4 text) and none of them names this file. Every section has been through this. §0.1, §1, the opening text of §2, §3.3 and §4.2 are 0.9's words unchanged, since they carry no revision history and their reasons are rules or are cited by name. Where 0.9 contradicts itself, nothing is decided here; `docs/AOI-spec-0.9-contradictions.md` quotes both statements and says which have left this text. The revision history this text leaves out — what earlier forms said, why they were withdrawn, which revision moved what — stays in `docs/AOI-spec-0.9.md`, the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records.",
+    "replace": "**Status**: Design proposal — 1.0, not adopted; 0.9 (`docs/AOI-spec-0.9.md`) is canonical until it is. 1.0 is 0.9's normative text with a recorded diff: every change is in `docs/AOI-spec-1.0-changes/` with its ground, and `tools/consolidate/build-1.0.mjs` builds this file from them. It takes 0.9's measurement, AOI@2026-12, as its first (§14, §15), and no change moves a value that measurement published. The reasons for the rules are in `docs/AOI-spec-1.0-rationale.md`, under the heading of the section each belongs to; that file is not normative, and a reason another section cites by name stays here. The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`, as `docs/AOI-spec-1.0-editing.md` amends them; they bind its editors, and no run, score or publication. The history of the text is in the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records."
+   },
+   {
+    "in": "title",
+    "find": "**0.9's figures and schema.** 0.9's figures are provisional, as every value in §6.4's registered column is. N_idle and the token ceiling were chosen at the version boundary from the Stage 4 single-FW pilot that ran at 0.9's slice_model under the request configuration §9-4 freezes, with N_stall, N_idle, n_sub and run_limit's ceilings at the values 0.8 registers (`corpus/stage-4-0.8.json` records that pilot); 0.9's own Stage 4 resolves both figures in §2.3's order before its part (b) runs. `docs/AOI-spec-0.9-draft.md` records the two proposals 0.9 withdrew to the next version: when what a pilot returns takes effect, and the multiplier the token ceiling is derived with. 0.9's trace schema is `aoi-trace/0.7`, and `schema/aoi-trace-0.7.schema.json` stays frozen and unedited: no change of 0.9 touches a trace's payload, and the request configuration is identified by `harness@v`, which every trace stamps and whose coverage §2.1 names.",
+    "replace": "**Figures and schema.** The registered figures are 0.9's and are provisional, as every value in §6.4's registered column is. N_idle and the token ceiling were chosen at 0.9's version boundary from the Stage 4 single-FW pilot that ran at its slice_model under the request configuration §9-4 freezes (`corpus/stage-4-0.8.json` records that pilot), and 0.9's own Stage 4 left both standing (`corpus/stage-4-0.9.json`). The trace schema is `aoi-trace/0.7`, and `schema/aoi-trace-0.7.schema.json` stays frozen and unedited: no change of 1.0 touches a trace's payload, and the request configuration is identified by `harness@v`, which every trace stamps and whose coverage §2.1 names."
+   },
+   {
+    "in": "0.4",
+    "find": "**The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`**, in 0.9's words:",
+    "replace": "**The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`**, in 0.9's words and as `docs/AOI-spec-1.0-editing.md` amends them:"
+   },
+   {
+    "in": "Appendix A",
+    "find": "under this heading in `docs/AOI-spec-0.9-rationale.md`.",
+    "replace": "under this heading in `docs/AOI-spec-1.0-rationale.md`."
+   },
+   {
+    "in": "title",
+    "file": "rationale",
+    "find": "# AOI 0.9 — design rationale (not normative)",
+    "replace": "# AOI 1.0 — design rationale (not normative)"
+   },
+   {
+    "in": "title",
+    "file": "rationale",
+    "find": "This file holds the reasons `docs/AOI-spec-0.9.md` gives for its rules. They were\nmoved out of the normative text, in 0.9's own words as far as a reason can stand\napart from its rule, when `docs/AOI-spec-0.9-consolidated.md` was made (step 1 of\n`docs/AOI-spec-1.0-draft.md`, audit §276). Each reason sits under the heading of\nthe section it belongs to. A section with no entry here gives no reason beyond its\nrules, or its reasons stay in the consolidated text because they are rules or are\ncited by name.",
+    "replace": "This file holds the reasons for `docs/AOI-spec-1.0.md`'s rules, in 0.9's words as far as a\nreason can stand apart from its rule, with the changes `docs/AOI-spec-1.0-changes/` records.\nEach reason sits under the heading of the section it belongs to. A section with no entry here\ngives no reason beyond its rules, or its reasons stay in the specification because they are\nrules or are cited by name."
+   },
+   {
+    "in": "title",
+    "file": "rationale",
+    "find": "**Nothing in this file is normative.** A reason never adds to, narrows or\noverrides a rule. Where a sentence here seems to state one, the consolidated text\ndecides, and behind it `docs/AOI-spec-0.9.md`. A reason that another section\ncites by name is not here; it stays in the consolidated text. Neither this file nor\nthe consolidated text carries revision history.\n\n**The title block: one edition.** Two editions are two definition sites for every\nnormative statement in it, and a revision that reaches one and not the other\nproduces exactly the drift §0.4 exists to prevent.\n\n**The title block: the trace schema.** §2.1's criterion is whether a consumer\nwritten against the old version would read the new traces incorrectly.\n\n---",
+    "replace": "**Nothing in this file is normative.** A reason never adds to, narrows or overrides a rule.\nWhere a sentence here seems to state one, the specification decides. A reason that another\nsection cites by name is not here; it stays in the specification."
+   }
+  ]
+ }
+]

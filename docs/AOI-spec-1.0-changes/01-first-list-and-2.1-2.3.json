@@ -1,0 +1,1088 @@
+[
+ {
+  "id": "first list, 1",
+  "kind": "owner",
+  "settled": "Three classes of registered constant stand outside §6.4: the run allocation, the push grid and the weight vector.",
+  "ground": "§0.4's table gives these classes to §0.2-4, whose own list has the three, as §6.4's preamble has; the closing clause of §0.2-4 and the table's row named fewer.",
+  "edits": [
+   {
+    "in": "0.2",
+    "find": "which is why the exception this section names is the allocation figures and nothing else",
+    "replace": "which is why the classes this section names are the three above and nothing else"
+   },
+   {
+    "in": "0.4",
+    "find": "(the run allocation; the push grid)",
+    "replace": "(the run allocation; the push grid; the weight vector)"
+   }
+  ]
+ },
+ {
+  "id": "first list, 2",
+  "kind": "owner",
+  "settled": "The push grid is three points: zero push, the base push budget and the top of the measured push band.",
+  "ground": "§3.2 defines the grid (\"the push grid is those three points\") and §0.2-4 says that section names and owns it.",
+  "edits": [
+   {
+    "in": "0.2",
+    "find": "the **push grid** of §3.2 — the base push budget and the top of the measured push band, which that section",
+    "replace": "the **push grid** of §3.2 — zero push, the base push budget and the top of the measured push band, which that section"
+   }
+  ]
+ },
+ {
+  "id": "first list, 3",
+  "kind": "owner",
+  "settled": "Adding or revising an axis takes re-aggregating past traces as far as §2.4's guarantee reaches, and §2.4 says where it does not.",
+  "ground": "§0.2-2 says §2.4 owns the guarantee; §2.4 states its two strengths and names the gates as the point this sentence does not reach.",
+  "edits": [
+   {
+    "in": "0.2",
+    "find": "adding or revising axes requires only re-aggregating past traces.",
+    "replace": "adding or revising axes requires only re-aggregating past traces, as far as the guarantee §2.4 states reaches."
+   }
+  ]
+ },
+ {
+  "id": "first list, 4",
+  "kind": "correction",
+  "settled": "§8.1 names the member it means (\"The trapped share is the binding one of the two\").",
+  "ground": "Searched: the consolidated §8.1 has no \"the second of the two\", and §0.4's claim of a repair stands in the editing file alone, where it is true of this text.",
+  "no_edit": "The statement that contradicted the claim has left the files; §8.1 names the trapped share."
+ },
+ {
+  "id": "first list, 5",
+  "kind": "correction",
+  "settled": "The d_min / d_near row gives its own ground for the median and cites none of §6.3's.",
+  "ground": "Searched: §6.3 gives the reason for absolute knots and which order statistic the lower knot is, and states no ground about an extreme value moving a statistic. The clause stands in the value cell, whose numbers do not move.",
+  "edits": [
+   {
+    "in": "6.4",
+    "cell": "prose",
+    "find": ", which is the ground §6.3 states for reading B's knots off order statistics",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "first list, 6",
+  "kind": "owner",
+  "settled": "Every band is attainable at the registered boundaries; a revision to a boundary can leave one empty, and §8.1 holds the branch for that.",
+  "ground": "§0.4 gives the rank bands and each composite's attainable maximum to §8.1, whose unreachable-band branch is written for \"a revision to a boundary\".",
+  "edits": [
+   {
+    "in": "8.1",
+    "find": "**Every band is attainable, and what makes",
+    "replace": "**Every band is attainable at the registered boundaries, and what makes"
+   }
+  ]
+ },
+ {
+  "id": "first list, 7",
+  "kind": "owner",
+  "settled": "Three rows stand in a constraint with s_base: n_K, n_T and n_D. θ_sat's constraint is with §10-1's carve-out.",
+  "ground": "§0.4's tie-breaker reads the side that registers the constraint: θ_sat's own (iii) and (iv) register it against §10-1's carve-out allocation, and §10-1 fixes the carve-out at 20 seeds per variant \"rather than the floor the s_base row registers\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "Registered because n_K, n_T, n_D and θ_sat are all sized against what it yields",
+    "replace": "Registered because n_K, n_T and n_D are all sized against what it yields"
+   },
+   {
+    "in": "6.4",
+    "find": "and the n_K, n_T, n_D and θ_sat rows each carry that arithmetic against their own units",
+    "replace": "and the n_K, n_T and n_D rows each carry that arithmetic against their own units"
+   },
+   {
+    "in": "6.4",
+    "find": "and the four rows standing in reachability constraints with it — n_K, n_T, n_D and θ_sat — each register",
+    "replace": "and the three rows standing in reachability constraints with it — n_K, n_T and n_D — each register"
+   }
+  ]
+ },
+ {
+  "id": "first list, 8",
+  "kind": "owner",
+  "settled": "Where h_min falls off the allocation's grid the branch is §5.2-L's, as the h_min row's (iii) says.",
+  "ground": "§10-1 owns its branch and says \"the senders are the members of that list, which owns the membership\"; §5.2-L registers what 100 − h_min off the grid binds at and says the h_min row names that branch.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "It is not §10-1's, whose branch is registered for a check needing more than the allocation yields and whose senders are the rows whose (iv) states an allocation share, a property this row's (iv) does not have.",
+    "replace": "It is not §10-1's, whose branch is registered for a check needing more than the allocation yields."
+   }
+  ]
+ },
+ {
+  "id": "first list, 9",
+  "kind": "correction",
+  "settled": "Procedure (3)'s pool is the candidates, more than the shipped count; the smallest registered pools are the synthesized ones at the floor; only (2)'s realized pool can fall below it; and the cell does not count the destructive branches.",
+  "ground": "Read in the row: the value cell makes (3)'s population \"the whole candidate pool\", §4.5-d says it is larger than the shipped count whenever κ < 1, the three synthesized sets are 200 each while (2)'s is above 200, the judgment floor's own text has (2) as the only pool that can fall below it, and the row says the split \"is not tabulated here\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is the whole candidate pool **across the panel**, which is that product times n_FW and therefore above the floor",
+    "replace": "is the whole candidate pool **across the panel**, which is more than that product times n_FW and therefore above the floor"
+   },
+   {
+    "in": "6.4",
+    "find": "at the smallest registered pool — consumer (2)'s pool is",
+    "replace": "at the smallest registered pools, the synthesized ones — consumer (2)'s pool is"
+   },
+   {
+    "in": "6.4",
+    "find": "each of the two destructive branches this threshold gates fires where the estimate falls short of it, so a higher bar makes both fire",
+    "replace": "each destructive branch this threshold gates fires where the estimate falls short of it, so a higher bar makes them fire"
+   },
+   {
+    "in": "6.4",
+    "find": "stand on authoring and on measurement respectively, each bounded below by the floor this row quotes and on no other side by anything registered",
+    "replace": "stand on authoring and on measurement respectively, the first bounded below by the floor this row quotes and neither on any other side by anything registered"
+   }
+  ]
+ },
+ {
+  "id": "first list, 10",
+  "kind": "owner",
+  "settled": "Where n_core_min is put above the parts §4.5-e fixes, §4.5-e's branch takes the Comprehension type out of the version; §4.5-c's \"not used\" branch does not act there.",
+  "ground": "§4.5-e owns the answer object and registers this state's branch; §4.5-c says its own branch \"fires on the code tasks and on the trap row\". §0.4's precedence rule puts the consuming section over the row.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "no task of that type can meet it and the \"not used\" branch §4.5-c registers for this floor disposes of the task, and the branch for the state in which the type itself cannot be authored at all is §4.5-e's**",
+    "replace": "no task of that type can meet it, and the branch is §4.5-e's**"
+   }
+  ]
+ },
+ {
+  "id": "first list, 11",
+  "kind": "owner",
+  "settled": "The sum of F_max and B_max stands in a registered constraint with the narrowest rank band.",
+  "ground": "§0.4: a constraint is registered by the row that states it in its own (iv), which the F_max row does, its (iii) naming the branch.",
+  "no_edit": "The consolidated and the rationale files hold the F_max row's side alone. \"A placement rationale rather than a constraint\" stands only in docs/AOI-spec-0.9-editing.md, which this record does not reach (noticed.md)."
+ },
+ {
+  "id": "first list, 12",
+  "kind": "user",
+  "settled": "A removal moves the allocation's figures for one version: for every framework where the task is a framework-independent one, for one framework where it is a trap placement.",
+  "ground": "audit §283: four routes can remove a task, §4.5-d's included; a framework-independent task leaves every framework and a trap placement leaves one.",
+  "edits": [
+   {
+    "in": "0.4",
+    "find": "where §4.5-c's or §5.2-I's removal takes a task out, every figure it indexes being a function of the allocation the removed task carried; a removal moves them for one framework and one version while a revision to §10-1 moves them for the document.",
+    "replace": "where §4.5-c's, §4.5-d's or §5.2-I's removal takes a task out, every figure it indexes being a function of the allocation the removed task carried; a removal moves them for one version — for every framework where the task is a framework-independent one, for one framework where it is a trap placement — while a revision to §10-1 moves them for the document."
+   }
+  ]
+ },
+ {
+  "id": "first list, 13",
+  "kind": "owner",
+  "settled": "The n_core_max row registers that s_min's reciprocal is a whole number of norms; the s_min row registers the bound against n_app and names that row for the integrality.",
+  "ground": "The n_core_max row's (ii): \"that is where the integrality the s_min row's grid clause reads is registered\"; the s_min row says the same of it.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "**admissible** being the conditions the s_min row registers: at or below the reciprocal of n_app, and its own reciprocal a whole number of norms.",
+    "replace": "**admissible** being two conditions: at or below the reciprocal of n_app, which the s_min row registers, and its own reciprocal a whole number of norms, which the n_core_max row registers."
+   }
+  ]
+ },
+ {
+  "id": "first list, 14",
+  "kind": "owner",
+  "settled": "`tokenizer@v` is a stamp field §7.6 conditions the composites on, and §7.6 states no condition on the tokenizer_id row.",
+  "ground": "§0.4 gives the comparability rules to §7.6; searched, it names `tokenizer@v` once, among the stamp fields a composite rests on.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "produce comparable counts, which §7.6 conditions on |",
+    "replace": "produce comparable counts, and §7.6 conditions the composites on that stamp field |"
+   }
+  ]
+ },
+ {
+  "id": "first list, 15",
+  "kind": "correction",
+  "settled": "§7.6's duty to write a comparability clause is not an entry of a list in §0.4.",
+  "ground": "Searched: neither the consolidated nor the rationale file holds \"checklists carry\" or the duty.",
+  "no_edit": "Both sentences are in docs/AOI-spec-0.9-editing.md alone, which this record does not reach (noticed.md)."
+ },
+ {
+  "id": "§2.1, 1",
+  "kind": "instrument",
+  "settled": "No published quantity reads the payload of `exec.test` or of `exec.build`; what is published counts the events.",
+  "ground": "tools/score/views/trace-rows.mjs, execTest: the row counts events by type and reads no payload field. §7.5's row and §2.1 say the same.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "so what separates this row from the `exec.test` row is the payload side alone — that row's `passed[]` / `failed[]` feeds a published distribution and this row's `diagnostics[]` feeds none.",
+    "replace": "and no published quantity reads either type's payload."
+   }
+  ]
+ },
+ {
+  "id": "§2.1, 2",
+  "kind": "correction",
+  "settled": "The emitter column is one of the cases the criterion does not decide by itself; an added event type is another.",
+  "ground": "Counted in §2.1: the operating convention on an added event type is \"rather than a consequence of the criterion\", which is a second case.",
+  "edits": [
+   {
+    "in": "2.1",
+    "find": "and it is the one case where the criterion above does not decide by itself",
+    "replace": "and it is a case where the criterion above does not decide by itself"
+   }
+  ]
+ },
+ {
+  "id": "§2.1, 3",
+  "kind": "instrument",
+  "settled": "A consumer that drops `exec.test` events misderives no scored quantity; it does misderive the published step counts and the invocations row.",
+  "ground": "tools/score/views/trace-rows.mjs publishes exec.test per run, and §2.3's step count takes every agent-emitted event (§2.2), while no axis or gate under tools/score/axes reads the type.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "2.1",
+    "find": "so a consumer that dropped its events would misderive\n  nothing and the criterion would not fire.",
+    "replace": "so a consumer that dropped its events would misderive\n  no scored quantity, and on the scored quantities alone the criterion would not\n  fire."
+   }
+  ]
+ },
+ {
+  "id": "§2.1, 4",
+  "kind": "instrument",
+  "settled": "The intra-axis view weights are covered by `weights` as the resolved vector and by `registry` as a row of §6.4.",
+  "ground": "tools/lib/stamps.mjs: weightsStamp digests catalog/weights-0.9.json, which carries the view weights, and registryStamp digests §6.4's text whole.",
+  "no_edit": "The two statements do not conflict: no text says a frozen member is in one group only, §7.2's one-to-one correspondence is between groups and fields, and a change to a view weight moves both identifiers."
+ },
+ {
+  "id": "§2.1, 5",
+  "kind": "instrument",
+  "settled": "The resolver is carried by `registry@v` through its §6.4 row; an instrument with a stamp field, the retriever among them, needs no §6.4 row.",
+  "ground": "catalog/registry-0.9.json holds the resolver (readings.resolver) and tools/harness.mjs stamps `retriever` with the retriever's version alone; §2.1 and §2.4's own instrument-side sentence say the same.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "The differ has no field of its own and is carried by `registry@v` through the §6.4 row that registers it, the resolver being covered by `retriever@v` on §2.1's own statement of what that field covers, which this section takes rather than assigning it a second vehicle.",
+    "replace": "The differ and the resolver have no field of their own and are carried by `registry@v` through the §6.4 rows that register them."
+   },
+   {
+    "in": "2.4",
+    "find": "and every instrument-side component has a §6.4 row fixing its identity, whether or not it also has a stamp field, because",
+    "replace": "and an instrument-side component with no stamp field has a §6.4 row fixing its identity, because"
+   }
+  ]
+ },
+ {
+  "id": "§2.1, 6",
+  "kind": "owner",
+  "settled": "Supplying a definition where the schema carried none does not advance the schema version, by §2.1's criterion.",
+  "ground": "§0.4 gives the criterion to §2.1. The sentence applies it in its next clause: a consumer of the old version had \"no reading of the field to get wrong\".",
+  "no_edit": "The citation is to the criterion and the criterion is there; §2.3 states the application itself and attributes no ruling to §2.1."
+ },
+ {
+  "id": "§2.2, 1",
+  "kind": "user",
+  "settled": "A test file the run creates is inside the evidential comparison, and the same shipped files are subtracted there and in the scored readings.",
+  "ground": "audit §283: the reading applied; tools/score/axes/gates.mjs takes the excluded set of tools/score/axes/k.mjs, which holds shipped paths alone.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": " in the evidential test, and over those together with the test files the run itself writes in the scored readings.** A file the run creates that the shipped runner did not already execute is therefore inside the evidential test's comparison and outside the six scored readings, which is the one place the predicate's two uses come apart.",
+    "replace": ", in the evidential test and in the scored readings alike.** A test file the run creates is therefore inside the evidential test's comparison and inside the six scored readings."
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 2",
+  "kind": "user",
+  "settled": "The comparison subtracts three kinds — the shipped test files, the declared build outputs and the declared lock artifacts — and not the runner manifest.",
+  "ground": "audit §283: the reading applied; no path of a runner manifest is in the set tools/score/lib/evidential.mjs is handed.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "The shipped-test subtraction is taken over the paths and the runner manifest the task ships",
+    "replace": "The shipped-test subtraction is taken over the test paths the task ships"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 3",
+  "kind": "user",
+  "settled": "A run holds no evidential checkpoint where no hunk outside the subtracted files is classified as not formatting-only.",
+  "ground": "audit §283: the affirmative predicate stands and the sentence that describes it is corrected; tools/score/lib/evidential.mjs counts a hunk without a verdict apart and lets it witness nothing.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "**What it charges is a run that made no change the differ reports outside the files this comparison subtracts — the excluded",
+    "replace": "**What it charges is a run that made no change the differ reports and the property classifies as not formatting-only outside the files this comparison subtracts — the excluded"
+   },
+   {
+    "in": "2.2",
+    "find": "is in that state only where every hunk of its fix falls inside those files**",
+    "replace": "is in that state only where every hunk of its fix falls inside those files or is not so classified**"
+   },
+   {
+    "in": "7.5",
+    "find": "those are the runs the ceiling stopped before their first reportable edit",
+    "replace": "those are the runs the ceiling stopped before any edit §2.2's predicate counts"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 4",
+  "kind": "instrument",
+  "settled": "No published quantity reads `exec.test`'s payload.",
+  "ground": "tools/score/views/trace-rows.mjs, execTest, counts events and reads no payload field.",
+  "no_edit": "settled with §2.1, 1"
+ },
+ {
+  "id": "§2.2, 5",
+  "kind": "owner",
+  "settled": "Every trace is published but those of the variants §9-4 marks withheld.",
+  "ground": "§0.4 gives the publication set to §2.4, whose first sentence has the exception.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "§2.4 publishes every trace, so the events are available",
+    "replace": "§2.4 publishes every trace but those of the variants §9-4 marks withheld, so the events are available"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 6",
+  "kind": "instrument",
+  "settled": "A payload named without `[]` is not an array — a scalar, or an object such as `answer` and `gates` — and the table names `query` and `ceiling`.",
+  "ground": "schema/aoi-trace-0.7.schema.json: `answer` and `gates` are objects, `retrieval.query` carries `query`, and `run.end` carries `ceiling`; every other row's names were checked against it and agree.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "and a payload named without it is a scalar.",
+    "replace": "and a payload named without it is not an array."
+   },
+   {
+    "in": "2.2",
+    "find": "| `retrieval.query` | agent | query string |",
+    "replace": "| `retrieval.query` | agent | query — the query string |"
+   },
+   {
+    "in": "2.2",
+    "find": "| `run.end` | harness | status, stop_reason, gates{boot, core},",
+    "replace": "| `run.end` | harness | status, stop_reason, ceiling, gates{boot, core},"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 7",
+  "kind": "instrument",
+  "settled": "One subtraction serves the evidential comparison and the scored readings, on one ground; a test file the run creates is outside it in both.",
+  "ground": "tools/score/axes/gates.mjs hands the evidential test the set tools/score/axes/k.mjs gives the scored readings, so there is one extension and no reason for two (§2.2, 1 and 11). What the passage says of a created test suite is the reason that file is inside the comparison, and it stays.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "2.2",
+    "find": "**The two extensions of the shipped-test subtraction.** They are separated\nbecause the same subtraction reads in opposite directions in the two places it is\nused. In the six scored readings it exists so that a run is not charged for test\nwork §4.1 asks of it at L3. Applied unchanged to the evidential comparison it\nwould mean the same work produces no evidence at all — not charging becomes not\ncrediting, and a framework whose L3 deliverable is a test suite would hold no\nevidential checkpoint for having written one.",
+    "replace": "**A created test file in the evidential comparison.** Subtracting it would mean\nthat the test work §4.1 asks for at L3 produces no evidence at all, and a framework\nwhose L3 deliverable is a test suite would hold no evidential checkpoint for having\nwritten one."
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 8",
+  "kind": "instrument",
+  "settled": "The run-end checkpoint is what keeps the set of checkpoints non-empty.",
+  "ground": "tools/harness.mjs takes checkpoint('run_end') in every run, whatever the run submitted or was hinted.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": " The second kind is what leaves the set non-empty for a run that withholds submissions and still does work.",
+    "replace": ""
+   },
+   {
+    "file": "rationale",
+    "in": "2.2",
+    "find": "- The second kind is what leaves the set non-empty for a run that withholds\n  submissions and still does work. The ladder fires",
+    "replace": "- The second kind takes a checkpoint inside a run that withholds submissions and\n  still does work. The ladder fires"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 9",
+  "kind": "correction",
+  "settled": "The route is read against one cap, cap_boot.",
+  "ground": "§2.2's own arithmetic: the checkpoint puts out of reach \"cap_boot alone\", since a run with no evidential checkpoint already takes the starting tree's verdict on the core gate (tools/score/axes/gates.mjs).",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "one whose size is a fraction of a composite point against two caps",
+    "replace": "one whose size is a fraction of a composite point against one cap"
+   },
+   {
+    "in": "7.5",
+    "find": "a reader weighs it against the caps §2.2 and §13-9 price that route by",
+    "replace": "a reader weighs it against the cap §2.2 and §13-9 read that route against"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 10",
+  "kind": "owner",
+  "settled": "The route is disclosed rather than priced.",
+  "ground": "§2.2 owns the evidential predicate (§0.4) and writes out \"the arithmetic that decides which of those two words applies\"; §13-9 says the same.",
+  "no_edit": "settled with §6.1, 6"
+ },
+ {
+  "id": "§2.2, 11",
+  "kind": "user",
+  "settled": "The scored readings leave out the shipped test files, the starting repository's own; a test file the run creates is charged in all six.",
+  "ground": "audit §283: the reading applied; tools/score/axes/k.mjs excludes the scaffold's and the task's shipped paths, and catalog/registry-0.9.json (readings b_count, shipped_tests) counts a test file the run writes.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "**The test files of each task — the ones it ships and the ones the run writes — are excluded from every scored quantity that reads an artifact, on the wider of the two extensions registered above for the subtraction, since the ground for excluding them is that a run is not charged for test work §4.1 asks of it and that work is what the run writes**: from K's",
+    "replace": "**The shipped test files of each task are excluded from every scored quantity that reads an artifact**: from K's"
+   },
+   {
+    "in": "2.2",
+    "find": "and any file the task's shipped test runner executes **under",
+    "replace": "and any file of the starting repository the task's shipped test runner executes **under"
+   },
+   {
+    "in": "2.2",
+    "find": "A test file the agent *creates* is excluded where the frozen manifest's own discovery rules reach it.",
+    "replace": "A test file the agent *creates* is not excluded."
+   },
+   {
+    "in": "2.2",
+    "find": " **Created files belong in that reinstatement.**",
+    "replace": ""
+   },
+   {
+    "in": "2.2",
+    "find": "**A test file the run creates that the frozen manifest's discovery rules do *not* reach is outside the predicate",
+    "replace": "**A test file the run creates is outside the predicate"
+   },
+   {
+    "in": "5.2",
+    "find": "**less the task's test files, shipped and run-written alike, which §2.2 excludes from this union and from B and F on the scored-side extension it registers**",
+    "replace": "**less the task's shipped test files, which §2.2 excludes from this union and from B and F**"
+   },
+   {
+    "in": "7.5",
+    "find": "**The count and token volume of test files the run created that the frozen manifest's discovery rules do not reach** are reported",
+    "replace": "**The count and token volume of test files the run created** are reported"
+   },
+   {
+    "file": "rationale",
+    "in": "2.2",
+    "find": "A frozen list cannot decide the files a run\ncreates.",
+    "replace": "A frozen list cannot decide the files a run\nrenames."
+   },
+   {
+    "file": "rationale",
+    "in": "2.2",
+    "find": "- §4.1 makes \"adding tests\" part of L3, so charging for new tests would restore in\n  one edition the inverse incentive this rule removes, and deriving the case from\n  the manifest is what keeps it a consequence of the predicate rather than a\n  fourth limb asserted beside it.\n",
+    "replace": ""
+   },
+   {
+    "file": "rationale",
+    "in": "2.2",
+    "find": "- Created files belong in the reinstatement because a file the run creates at a\n  path the frozen manifest's discovery rules reach is excluded. Without them an\n  agent placing its implementation in a newly created `*.test.ts` and reaching it\n  from a non-test module through a computed specifier would leave all six readings\n  at once. A file the run created is by construction one the agent placed there.\n",
+    "replace": ""
+   },
+   {
+    "file": "rationale",
+    "in": "2.2",
+    "find": "- Publishing the created test files the manifest does not reach makes the residue\n  of the inverse incentive the exclusion removes visible rather than argued about.",
+    "replace": "- Publishing the created test files makes the residue of the inverse incentive the\n  exclusion removes visible rather than argued about."
+   },
+   {
+    "file": "rationale",
+    "in": "7.5",
+    "find": "- The volume of created test files the discovery rules do not reach is the one\n  quantity a reader needs to tell \"new tests are not charged\" from \"new tests\n  the manifest happens to find are not charged\".\n",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 12",
+  "kind": "instrument",
+  "settled": "Both gates are re-derived from the trace by the disjunction, with the starting tree's verdict as the one input the trace does not carry.",
+  "ground": "tools/score/axes/gates.mjs, runGates: the core verdict of a run with no evidential checkpoint comes from startCore, a per-task constant the caller supplies (corpus/start-core-0.9.json); no field of schema 0.7 holds it.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "so both gates are re-derivable from the trace by the disjunction this row states rather than asserted as verdicts by the harness",
+    "replace": "so both gates are re-derivable from the trace by the disjunction this row states, the starting tree's verdict being the one input the trace does not carry, rather than asserted as verdicts by the harness"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 13",
+  "kind": "owner",
+  "settled": "A run the ceiling stops after a green verdict is `green`, by §2.2.",
+  "ground": "§0.4 gives run-end status to §2.1–2.2 and makes a row normative for its value alone; tools/harness.mjs writes `green` wherever the last verdict was green.",
+  "no_edit": "The other statement is the run_limit row's name cell, a label that cites §2.2 for the rule; a name cell of §6.4 is not this step's to move (noticed.md)."
+ },
+ {
+  "id": "§2.2, 14",
+  "kind": "correction",
+  "settled": "The status rule §7.5's gate evidence row cites is §2.2's.",
+  "ground": "Found in §2.2: \"a run the harness stopped after a green verdict is `green`, not `aborted`\"; §2.1 lists the change and names §2.2 for it.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "which §2.1's status rule keeps out of `aborted`",
+    "replace": "which §2.2's status rule keeps out of `aborted`"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 15",
+  "kind": "correction",
+  "settled": "§13-9 discloses that such a run fails the boot gate and gives no figure in points for it.",
+  "ground": "§13-9 read whole: its point figures (100/n_sub, one point, cap_boot's movement) are for the opposite route.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "the price is disclosed in points rather than removed (§13-9)",
+    "replace": "the price is disclosed rather than removed (§13-9)"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 16",
+  "kind": "instrument",
+  "settled": "The harness takes a checkpoint at every submission, at every hint and at run end, and the agent's submissions set how many of the first kind there are.",
+  "ground": "tools/harness.mjs keeps a checkpoint at those three points alone, the first at each submission the agent makes; §2.2 and §6.1 both say the agent decides how many.",
+  "no_edit": "settled with §6.1, 9"
+ },
+ {
+  "id": "§2.2, 17",
+  "kind": "correction",
+  "settled": "Of the three, the checkpoint restriction is a bound, the ladder injection a charge, and the run-end checkpoint neither.",
+  "ground": "The same sentence goes on to call the second \"a charge and not a bound\" and the third \"neither a bound nor a charge\".",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "only the checkpoint-restriction one is a bound; the other two are disclosures**",
+    "replace": "only the checkpoint-restriction one is a bound**"
+   }
+  ]
+ },
+ {
+  "id": "§2.2, 18",
+  "kind": "owner",
+  "settled": "Four quantities are the exceptions to the denominator rule: F, B, V's regression rate and T's version-mixing rate.",
+  "ground": "§2.2 is \"the one normative site declaring the unsubmitted run's disposal\" and names the four.",
+  "no_edit": "settled with §6.2, 6"
+ },
+ {
+  "id": "§2.3, 1",
+  "kind": "user",
+  "settled": "Every detection after the ladder's exhaustion is a firing, though it injects nothing.",
+  "ground": "audit §283: the reading applied; tools/score/views/trace-rows.mjs, detections, counts every one.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "**The first post-exhaustion detection is a firing and the ones after it are not.**",
+    "replace": "**A post-exhaustion detection is a firing, the first and the ones after it alike.**"
+   },
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "**Only the first post-exhaustion detection is a firing.**\n\n- Nothing else bounds the ones after it. No injection follows, so no counter is\n  reset, so the condition that fired is true again at the next agent step and at\n  every following submission. A run's firing count would be a function of how long\n  run_limit lets it continue rather than of anything the ladder did.\n- Counting the first keeps the exhausted stretch visible in the shares §7.5's\n  agent steps and unhinted phase row publishes, without giving the count a ceiling\n  only the run's length supplies.\n",
+    "replace": "**A post-exhaustion detection is a firing.**\n\n- Counting it keeps the exhausted stretch visible in the shares §7.5's agent steps\n  and unhinted phase row publishes.\n"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 2",
+  "kind": "user",
+  "settled": "A run's first submission does not count as non-shrinking, and the pair constraint is N_stall ≤ n_sub − 2, so n_sub's lower bound is two above N_stall's.",
+  "ground": "audit §283: the constraint becomes N_stall ≤ n_sub − 2 so that the trigger can always inject; tools/harness.mjs does not count the first submission. n_sub's bound is defined as the smallest value at which the constraint leaves a value N_stall's bound admits, which is 4. The registered 3 and 10 satisfy both.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "a run has at most n_sub submissions (§2.2), each stall detection consumes N_stall of them, so stall detections alone reach at most ⌊n_sub / N_stall⌋ steps",
+    "replace": "a run has at most n_sub submissions (§2.2), the first has no predecessor to be compared with and a detection at the last can inject nothing, and each stall detection consumes N_stall of the rest, so stall detections alone reach at most ⌊(n_sub − 2) / N_stall⌋ steps"
+   },
+   {
+    "in": "2.3",
+    "find": "the pair repair returning n_sub − 1 for N_stall",
+    "replace": "the pair repair returning n_sub − 2 for N_stall"
+   },
+   {
+    "in": "2.3",
+    "find": "leaves the candidates 1 … n_sub − 1 non-empty at n_sub = 2",
+    "replace": "leaves the candidates 1 … n_sub − 2 non-empty at n_sub = 3"
+   },
+   {
+    "in": "2.3",
+    "find": "and with n_sub's bound at 3 it closes before arising: the pair repair below lowers N_stall to n_sub − 1, and n_sub − 1 ≥ 2 at every value",
+    "replace": "and with n_sub's bound at 4 it closes before arising: the pair repair below lowers N_stall to n_sub − 2, and n_sub − 2 ≥ 2 at every value"
+   },
+   {
+    "in": "2.3",
+    "find": "**a pair whose stall trigger constructively cannot fire is reachable",
+    "replace": "**a pair whose stall trigger constructively can inject nothing is reachable"
+   },
+   {
+    "in": "2.3",
+    "find": "**N_stall ≤ n_sub − 1, together with each row's own lower bound",
+    "replace": "**N_stall ≤ n_sub − 2, together with each row's own lower bound"
+   },
+   {
+    "in": "2.3",
+    "find": "N_stall's candidates run up to n_sub − 1 and the values admissible",
+    "replace": "N_stall's candidates run up to n_sub − 2 and the values admissible"
+   },
+   {
+    "in": "2.3",
+    "find": "N_stall ≤ n_sub − 1 is a constraint on the pair",
+    "replace": "N_stall ≤ n_sub − 2 is a constraint on the pair"
+   },
+   {
+    "in": "2.3",
+    "find": "**N_stall is lowered to n_sub − 1 and re-checked",
+    "replace": "**N_stall is lowered to n_sub − 2 and re-checked"
+   },
+   {
+    "in": "2.3",
+    "find": "smallest admissible value sits above n_sub − 1 — the pair value stands",
+    "replace": "smallest admissible value sits above n_sub − 2 — the pair value stands"
+   },
+   {
+    "in": "2.3",
+    "find": "standing the registered value instead would register a pair whose stall trigger constructively cannot fire",
+    "replace": "standing the registered value instead would register a pair whose stall trigger constructively can inject nothing"
+   },
+   {
+    "in": "2.3",
+    "find": "with n_sub at its bound the only admissible value is n_sub − 1",
+    "replace": "with n_sub at its bound the only admissible value is n_sub − 2"
+   },
+   {
+    "in": "2.3",
+    "find": "standing the registered N_stall would register a pair whose stall trigger constructively cannot fire",
+    "replace": "standing the registered N_stall would register a pair whose stall trigger constructively can inject nothing"
+   },
+   {
+    "in": "6.4",
+    "find": "then leave one admissible value, n_sub − 1, so what fixes the value",
+    "replace": "then leave one admissible value, n_sub − 2, so what fixes the value"
+   },
+   {
+    "in": "6.4",
+    "find": "the candidates the rule searches running up to n_sub − 1 as this row's (iv) registers",
+    "replace": "the candidates the rule searches running up to n_sub − 2 as this row's (iv) registers"
+   },
+   {
+    "in": "6.4",
+    "find": "at N_stall = n_sub the count first completes at the n_sub-th submission, the very moment",
+    "replace": "at N_stall = n_sub − 1 the count first completes at the n_sub-th submission, the first having no predecessor to be compared with, the very moment"
+   },
+   {
+    "in": "6.4",
+    "find": "the candidates the rule searches are 1 … n_sub − 1, and the ones admissible at the end of it are this row's bound … n_sub − 1, which is non-empty",
+    "replace": "the candidates the rule searches are 1 … n_sub − 2, and the ones admissible at the end of it are this row's bound … n_sub − 2, which is non-empty"
+   },
+   {
+    "in": "6.4",
+    "find": "leaves n_sub under 3",
+    "replace": "leaves n_sub under 4"
+   },
+   {
+    "in": "6.4",
+    "find": "N_stall's candidates, which run up to n_sub − 1 (§2.3",
+    "replace": "N_stall's candidates, which run up to n_sub − 2 (§2.3"
+   },
+   {
+    "in": "6.4",
+    "find": "**n_sub is therefore never lowered below one above the N_stall row's bound**",
+    "replace": "**n_sub is therefore never lowered below two above the N_stall row's bound**"
+   },
+   {
+    "in": "6.4",
+    "find": "at n_sub = 2 the constraint admits N_stall = 1 alone",
+    "replace": "at n_sub = 3 the constraint admits N_stall = 1 alone"
+   },
+   {
+    "in": "6.4",
+    "find": "that row's own bound up to n_sub − 1 — are non-empty",
+    "replace": "that row's own bound up to n_sub − 2 — are non-empty"
+   },
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "would publish a trigger that could never fire instead of",
+    "replace": "would publish a trigger that could never inject instead of"
+   },
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "stall trigger constructively cannot fire, with nothing published",
+    "replace": "stall trigger constructively can inject nothing, with nothing published"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 3",
+  "kind": "user",
+  "settled": "The registered value stands where the criterion returns a value under its row's bound, as it does under the stand-in branch and at a failed re-check of the ladder-paced repair.",
+  "ground": "audit §283: the registered value; tools/measure-knobs.mjs returns it under the below-bound branch, and Stage 4 recorded N_stall 3 and n_sub 10 on it.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "**except under the stand-in branch, where the registered value stands**",
+    "replace": "**except under the stand-in branch, under the below-bound branch and at a failed re-check of the ladder-paced repair, where the registered value stands**"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 4",
+  "kind": "user",
+  "settled": "A criterion reaches the below-bound branch only through a resolution on data; a repair that returns a value under the bound at k = 0 is that branch's too.",
+  "ground": "audit §283: at k = 0 the repair runs without a re-check, and a return under the bound is the below-bound branch's.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "**This branch and the below-bound branch do not overlap**",
+    "replace": "**This branch and the below-bound branch do not overlap on what a criterion returns**"
+   },
+   {
+    "in": "2.3",
+    "find": "and the below-bound branch is reached only through a resolution on data — the share test or its point-test degeneracy returning a value the row's bound rejects.",
+    "replace": "and a criterion reaches the below-bound branch only through a resolution on data — the share test or its point-test degeneracy returning a value the row's bound rejects; a repair that returns a value under the bound at k = 0 is the below-bound branch's."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 5",
+  "kind": "user",
+  "settled": "A repair's re-check is taken against the criterion, and at k = 0 there is none.",
+  "ground": "audit §283: at k = 0 the repair runs without a re-check.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "so that is what a repair prescribed for the same row reads and what the re-check is taken against.",
+    "replace": "so that is what a repair prescribed for the same row reads."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 6",
+  "kind": "user",
+  "settled": "A revision between versions that breaks the pair constraint is refused at registration; a re-derivation inside a version that breaks it is the repair's.",
+  "ground": "audit §283: refused at registration.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "where a revision to this value leaves N_stall outside the range that constraint admits, the repair that section prescribes for the pair and its record of a failed re-check are what dispose of it, this row naming",
+    "replace": "where a re-derivation of this value leaves N_stall outside the range that constraint admits, the repair that section prescribes for the pair and its record of a failed re-check are what dispose of it, and a revision between versions that does so is refused at registration there, this row naming"
+   },
+   {
+    "in": "12",
+    "find": "where either constraint's registration-time check is violated, the repairs that section registers for them",
+    "replace": "where a re-derivation breaks either constraint, the repairs that section registers for them"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 7",
+  "kind": "user",
+  "settled": "A between-version revision goes by the order where N_idle's criterion resolves, and by the ladder-paced repair at k = 0.",
+  "ground": "audit §283: between-version revisions go by the order where the criterion resolves, and at k = 0 the repair runs without a re-check.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "**The second and third are handled by the order and not by this repair**",
+    "replace": "**The second and third are handled by the order and not by this repair where N_idle's criterion resolves**"
+   },
+   {
+    "in": "2.3",
+    "find": "and the state never reaches this branch; what this repair exists for is the ceiling falling",
+    "replace": "and the state does not reach this branch, while at k = 0 that step returns nothing and the state is this repair's; what this repair exists for besides is the ceiling falling"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 8",
+  "kind": "owner",
+  "settled": "The pair check is registered in the N_stall row's (iv) in the registration-check form, beside that item's share-resolution form.",
+  "ground": "§2.3 owns the constraint and says where and in what form it is registered; by §0.4's discipline (the editing file) an item that states a constraint between two registered values is of that form, and this item states the range and the refusal.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**(iv) The form is the share-resolution form §0.4 registers.** The population the decision rule is resolved on is the pilot runs that **reach green unaided**",
+    "replace": "**(iv) The form is the share-resolution form §0.4 registers, and the registration-check form for the pair constraint against n_sub.** The population the decision rule is resolved on is the pilot runs that **reach green unaided**"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 9",
+  "kind": "instrument",
+  "settled": "The published firing shares are the scored runs'; the pilot's own are judged against nothing and land in no row.",
+  "ground": "tools/score/views/trace-rows.mjs, agentStepsRow, takes the shares over the version's scored runs; tools/measure-knobs.mjs publishes no firing share of the pilot.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "the share of runs each trigger actually fired on — and that share is published rather than judged.**",
+    "replace": "the share of runs each trigger actually fired on — and that share is not judged.**"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 10",
+  "kind": "instrument",
+  "settled": "A firing share is taken over the runs the firing rules leave the trigger live in and counts the ones it fired on.",
+  "ground": "tools/score/views/trace-rows.mjs: shareRow over ladderLive runs, the numerator being the runs with a detection of the kind.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "the two being quantities whose populations are disjoint by construction**",
+    "replace": "the two being shares over different populations**"
+   },
+   {
+    "in": "2.3",
+    "find": "while a firing share is taken over the runs a trigger *did* fire on.",
+    "replace": "while a firing share is taken over the runs this section's firing rules leave the trigger live in and counts the ones it *did* fire on."
+   },
+   {
+    "in": "6.4",
+    "find": "so the two are shares over disjoint populations and a comparison between them decides nothing",
+    "replace": "so the two are shares over different populations and a comparison between them decides nothing"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 11",
+  "kind": "instrument",
+  "settled": "A run counted as unaided is one neither trigger fired on before its green, or before its first submission; a trigger can fire on it later.",
+  "ground": "tools/measure-knobs.mjs: unaided_first_submission and unaided_green ask only that no hint.given precede that event.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "which are a subset of the runs neither trigger fired on — a run that used up its submissions or reached the resource ceiling without either trigger reaching it is in that set and outside the registered population, so the shares are taken over disjoint populations without those sets being equal — while",
+    "replace": "which neither trigger fired on before that point, while"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 12",
+  "kind": "instrument",
+  "settled": "The annotation \"never fired\" says that the scored runs held no detection, and nothing of the pilot's population.",
+  "ground": "tools/score/views/trace-rows.mjs takes the annotation over the scored runs and tools/measure-knobs.mjs resolves the criterion over the pilot's; §2.3 says neither record implies the other.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "the version observed nothing at the registered value, and the criterion above resolved on a population the trigger's own inactivity produced.",
+    "replace": "the version observed nothing at the registered value."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 13",
+  "kind": "instrument",
+  "settled": "Raising N_stall or N_idle is argued from the published firing shares, and raising n_sub from the censored mass.",
+  "ground": "tools/score/views/trace-rows.mjs publishes firing shares for the idle and stall triggers alone and the cap-ended share in the submission and green rates row, which the n_sub row names for this.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "argued from the published firing shares under §0.2-4, and it is the only one",
+    "replace": "argued from the published firing shares — for n_sub, from the censored mass §7.5's submission and green rates row publishes — under §0.2-4, and it is the only one"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 14",
+  "kind": "user",
+  "settled": "A regression after green does not move pass@1, which reads the verdict at submission 1.",
+  "ground": "audit §283: pass@1 is submission 1 (tools/score/axes/p.mjs).",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "and through the pass@1 and A figures a non-green end state moves",
+    "replace": "and through the A figure a non-green end state moves"
+   },
+   {
+    "in": "2.2",
+    "find": "pass@1 as not green, Steps to Green at its cap",
+    "replace": "pass@1 as not green unless its submission at index 1 was green, Steps to Green at its cap"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 15",
+  "kind": "correction",
+  "settled": "The residue of comparing against the immediate predecessor is disclosed in §2.3 and by §7.5's firing shares.",
+  "ground": "Searched §13 whole: \"green distance\", \"predecessor\", \"running minimum\" and a deliberately worse tree occur nowhere in it.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "beside the values the suppression would move, and §13-9 records the residue with the other unpriced routes.",
+    "replace": "beside the values the suppression would move."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 16",
+  "kind": "correction",
+  "settled": "The objection to a constant chosen against no data is the one §2.3 makes to a threshold on a firing share.",
+  "ground": "Found in §2.3: the two endpoints are endpoints \"because a threshold here would be a further registered constant chosen against no data\"; its words on a threshold on k give another ground.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "which is the objection the\nsection makes to a threshold on k.",
+    "replace": "which is the objection the\nsection makes to a threshold on a firing share."
+   },
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "the objection the section makes to a threshold on k arriving once more as a\n  return.",
+    "replace": "the objection the section makes to a threshold on a firing share arriving once\n  more as a return."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 17",
+  "kind": "correction",
+  "settled": "What falls under N_idle's bound is the value the ladder-paced repair returns.",
+  "ground": "Units: the bound (n_sub + n_ladder) · N_idle + n_sub counts tool calls and N_idle's bound counts agent steps; the repair's return is an N_idle, and the run_limit row says it that way.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "the ladder-paced bound falling under N_idle's own registered bound only where",
+    "replace": "the value that repair returns falling under N_idle's own registered bound only where"
+   },
+   {
+    "in": "2.3",
+    "find": "Where the ladder-paced bound itself falls under the bound N_idle's row registers",
+    "replace": "Where the value the repair returns falls under the bound N_idle's row registers"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 18",
+  "kind": "instrument",
+  "settled": "A submission resets the agent-step interval at any point of the run; after the third step no injection does.",
+  "ground": "tools/harness.mjs sets idleSince at every submission, whatever step the ladder is at, and tools/score/views/trace-rows.mjs reads the traces the same way.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "What no reset covers is the interval after the third step, since nothing is injected there to reset anything.",
+    "replace": "After the third step no injection resets the interval, since nothing is injected there."
+   },
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "precisely because there is no further interval to reset.",
+    "replace": "precisely because no injection resets an interval there."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 19",
+  "kind": "owner",
+  "settled": "The ladder is silent in a Comprehension run because §0.3 caps the type at one submission and §5.2-A gives those cells no intervention channel.",
+  "ground": "§2.3 owns the triggers (§0.4) and its idle trigger needs no submission, so an injection could precede the verdict.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "**Comprehension.** An injection could only ever arrive behind a decided verdict.\nLeaving",
+    "replace": "**Comprehension.** Leaving"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 20",
+  "kind": "correction",
+  "settled": "The branches are referred to by name.",
+  "ground": "Searched: \"fourth branch\" occurs in neither file, and the text has \"the below-bound branch\" at the place.",
+  "no_edit": "The reference by number has left the files."
+ },
+ {
+  "id": "§2.3, 21",
+  "kind": "correction",
+  "settled": "The bound on N_stall is the N_stall row's.",
+  "ground": "§2.3: \"Each bound is its own row's\"; the N_stall row: \"This row's lower bound is 2\".",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "a value this section's N_stall bound rejects",
+    "replace": "a value the N_stall row's bound rejects"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 22",
+  "kind": "correction",
+  "settled": "\"Pair\" names the constraint between N_stall and n_sub alone; the other constraint and its repair are the ladder-paced ones.",
+  "ground": "§12 says of §2.3 that its \"pair\" \"names the pair constraint alone and not the ladder one\", and §2.3's own records call the two \"the pair repair\" and \"the ladder-paced repair\".",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "the two pair repairs this section registers below",
+    "replace": "the two repairs this section registers below"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 23",
+  "kind": "instrument",
+  "settled": "C-mix's one-shot rate is compared with the larger of C1's at the base push budget and C2's.",
+  "ground": "tools/measure-c-mix.mjs takes Δ_mix against max(C1, C2) on pass@1, which is §3.5's definition, and §0.4 gives Δ_mix to §3.5.",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "§3.5 reads that arm as a one-shot comparison against C1 at τ_mix and A does not read it at all",
+    "replace": "§3.5 reads that arm as a one-shot comparison against the larger of C1 at τ_mix and C2, and A does not read it at all"
+   },
+   {
+    "in": "2.3",
+    "find": "would move a quantity §3.5 defines against an arm that received none.",
+    "replace": "would move a quantity §3.5 defines."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 24",
+  "kind": "instrument",
+  "settled": "A reads C2 and C3 only; the loop after index 1 under the one-shot conditions feeds D's C0 estimate.",
+  "ground": "tools/score/axes/a.mjs scores the C2 and C3 runs alone; §0.4 gives A to §5.2-A, which says the same.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "for whatever else those conditions feed (D's C0 estimate, A).",
+    "replace": "for whatever else those conditions feed (D's C0 estimate)."
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 25",
+  "kind": "owner",
+  "settled": "The third channel is the documentation the scaffold places; a ladder hint is a channel beside push and pull.",
+  "ground": "§3.1 gives the name (\"There is a third channel ...\") to the scaffold's documentation and does not name the ladder.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "supplies documentation-derived information, which is a third channel beside push\nand pull (§3.1).",
+    "replace": "supplies documentation-derived information, which is a channel beside push and\npull."
+   },
+   {
+    "file": "rationale",
+    "in": "2.3",
+    "find": "the ground the other two rest on — a third\nchannel breaking",
+    "replace": "the ground the other two rest on — a\nchannel breaking"
+   }
+  ]
+ },
+ {
+  "id": "§2.3, 26",
+  "kind": "correction",
+  "settled": "The sentence on keeping the ladder live names the calibration branches it means.",
+  "ground": "Searched: neither file has \"either branch above\" or \"All three leave the ladder live\"; §2.3 has \"These calibration branches all leave the ladder live\".",
+  "no_edit": "Both positions have left the files."
+ }
+]

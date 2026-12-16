@@ -1,0 +1,837 @@
+[
+ {
+  "id": "§6.4, 1",
+  "kind": "owner",
+  "settled": "\"Registered\" has the narrow sense, this table's values and §10-1's allocation, in the fixed-function exemption and the test of a (ii) alone; the classes of constant registered outside the table are the three §0.2-4 names.",
+  "ground": "§0.2-4 owns the list of classes registered outside §6.4 and names three. The preamble itself calls the other sense \"the narrow sense this preamble states for the fixed-function exemption\", and §0.4's generator (c) keeps the same vocabulary.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "This document uses \"registered\" for this table's values",
+    "replace": "This exemption uses \"registered\" for this table's values"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 2",
+  "kind": "owner",
+  "settled": "Three classes of registered constant stand outside §6.4, and the interruption share row gives no other number.",
+  "ground": "§0.2-4 names three classes (the run allocation, the push grid, the weight vector) and the preamble lists the same three. The ε_mix and d_min / d_near sites the entry quotes have left the files.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "§10-1's run allocation is one of the two registered classes",
+    "replace": "§10-1's run allocation is one of the registered classes"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 3",
+  "kind": "owner",
+  "settled": "The values of κ_R and a_uniq are fixed now, and Stage 4 from synthesized or authored artifacts is where the check runs and not the source.",
+  "ground": "The §6.4 preamble owns the two-part form: \"the first part is the source and the second is where a check runs\". §12 Stage 4(a′) says of a_uniq that \"the row's value is fixed now and §6.4 classifies no value of it under that source\", and both cells call their own value fixed now.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is the source, and the stage where the judgments the threshold is applied to are run is Stage 4's own step for them (§12)**",
+    "replace": "is where the check runs, at Stage 4's own step for them (§12)**"
+   },
+   {
+    "in": "6.4",
+    "find": "is the source — traces with planted stages, built on §4.4's injection infrastructure — and the stage the check runs at is Stage 4's own step for them (§12)**",
+    "replace": "is where the check runs — traces with planted stages, built on §4.4's injection infrastructure — at Stage 4's own step for them (§12)**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 4",
+  "kind": "owner",
+  "settled": "Every row in the plain two-part form writes its second part with the phrase \"is where the check runs\".",
+  "ground": "The §6.4 preamble owns the column's form and fixes the one phrase. Every cell of the column was read: six rows besides κ_R and a_uniq (§6.4, 3) wrote the second part another way.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "fixed now (majority reading); checked at Stage 5 against the first panel's distribution of",
+    "replace": "fixed now (majority reading); Stage 5 is where the check runs, on the first panel's distribution of"
+   },
+   {
+    "in": "6.4",
+    "find": "**the check this bound makes possible runs on §7.5's effective-weight table as §12 Stage 4(b)'s exclusion set settles it**",
+    "replace": "**§12 Stage 4(b) is where the check runs, on §7.5's effective-weight table as that step's exclusion set settles it**"
+   },
+   {
+    "in": "6.4",
+    "find": "the Stage 4 single-FW pilot runs the check, on the observed \\|Δ_mix\\|",
+    "replace": "the Stage 4 single-FW pilot is where the check runs, on the observed \\|Δ_mix\\|"
+   },
+   {
+    "in": "6.4",
+    "find": "the Stage 4 single-FW pilot runs the check, **on the pull-suppression ratio",
+    "replace": "the Stage 4 single-FW pilot is where the check runs, **on the pull-suppression ratio"
+   },
+   {
+    "in": "6.4",
+    "find": "Stage 4 authored artifacts are where the judge is *tested against* these thresholds, on the held-out pairs",
+    "replace": "Stage 4 from synthesized or authored artifacts is where the check runs, the judge being *tested against* these thresholds on the held-out pairs"
+   },
+   {
+    "in": "6.4",
+    "find": "Stage 5 runs the audit, **on the pairwise Spearman",
+    "replace": "Stage 5 is where the check runs, **on the pairwise Spearman"
+   },
+   {
+    "in": "6.4",
+    "find": "the registered value stands whatever the audit returns",
+    "replace": "the registered value stands whatever the check returns"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 5",
+  "kind": "owner",
+  "settled": "The d_min / d_near row writes one stage for its check, the slice; the comparison with the first panel is §7.1's, and no rule keeps a stage out of the column for being unable to return the value.",
+  "ground": "The §6.4 preamble owns the form: a check is written although \"the registered value [stands] whatever that check returns\", and a row \"names one further stage\". §7.1 states that the panel does not reopen the decision.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "a confirmation against the first panel that cannot return a value to registration is not written in this column and is §7.1's",
+    "replace": "a confirmation against the first panel is not written in this column and is §7.1's"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 6",
+  "kind": "owner",
+  "settled": "A stage that neither supplies a value nor checks it is written in the \"Calibrated from\" column only in the negative.",
+  "ground": "The §6.4 preamble says the column also names a stage in the negative (\"each say by naming a stage in the negative\"). The S₅₀ and θ_sat cells, beside the two rows it names, do that.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is not written in this column at all, in the second part or anywhere else, and a row",
+    "replace": "is not written in this column, in the second part or anywhere else, except in the negative, and a row"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 7",
+  "kind": "correction",
+  "settled": "No text cites the cap row for 10/45.",
+  "ground": "Searched: \"10/45\" stands in neither the consolidated text nor the rationale file. The cap row registers 20 / 50.",
+  "no_edit": "the wrong example has left both files"
+ },
+ {
+  "id": "§6.4, 8",
+  "kind": "correction",
+  "settled": "The preamble gives no count of the rows whose prose uses the words \"decision rule\".",
+  "ground": "Searched: the consolidated preamble keeps \"four values take this limb\" and not the count of twenty rows.",
+  "no_edit": "the clause has left the files"
+ },
+ {
+  "id": "§6.4, 9",
+  "kind": "owner",
+  "settled": "The midpoint rule places the two caps; the cap row's (iv) is a constraint on them and derives neither.",
+  "ground": "The §6.4 preamble: a (iv) that every value in a range satisfies \"is a registration-time check and not a derivation\". The row says it of its own (iv) in the same words.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is the band structure of §8.1 — this row's (iv) is the whole of their derivation — and no distribution the pilot observes moves either one",
+    "replace": "is the band structure of §8.1, and no distribution the pilot observes moves either one"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 10",
+  "kind": "correction",
+  "settled": "The cap pair is 20 / 50 wherever it is written.",
+  "ground": "Searched: the consolidated text writes the pair as 20 / 50 and 20 ≤ 50 only.",
+  "no_edit": "settled with §6.4, 7: the 10/45 has left the files"
+ },
+ {
+  "id": "§6.4, 11",
+  "kind": "owner",
+  "settled": "The boundary at 60 is fixed by §8.1's meanings; the cap row is placed against it and does not fix it.",
+  "ground": "The rank band boundaries row settles which of the two rows is the anchor, and says the cap row \"places its pair against the resulting bands\" at a boundary \"this row fixes independently of it\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the changeover at 60 is fixed on both sides by §8.1's meanings and by the band cap_core is registered inside, so it is",
+    "replace": "the changeover at 60 is fixed on both sides by §8.1's meanings, so it is"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 12",
+  "kind": "correction",
+  "settled": "The band width is one of the three design choices the boundaries derive from, beside the two anchors.",
+  "ground": "The row's own (ii) gives the width two sides and says \"nothing registered fixes either endpoint\". Anchors at 90 and 60 do not return a width of ten: fifteen and thirty fit between them as well.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**Both anchors are design choices and no statistic decides either; the widths follow from them.**",
+    "replace": "**Both anchors are design choices and no statistic decides either.**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 13",
+  "kind": "owner",
+  "settled": "The constraint on the caps the rank band row's (iv) registers is band membership: each cap inside the band the cap row registers it in.",
+  "ground": "The cap row's (iv) registers band membership, and §0.4's tie-breaker gives the (iii) to a row that registers the constraint in its own (iv). The rank band row carries that (iii), and the S₅₀ row describes the cap pair's as \"a shared constraint held at both (iv) columns\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is that cap_boot and cap_core each fall below Supervised's floor, which the **cap_boot / cap_core row** checks, and that",
+    "replace": "is that cap_boot and cap_core each lie inside the band the **cap_boot / cap_core row** registers it in, which that row checks, and that"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 14",
+  "kind": "correction",
+  "settled": "The caps falling in different bands is a property of the placement that no row checks.",
+  "ground": "Read: the cap row's (iv) holds each cap to its own band and both below Supervised. It states no check that the two bands differ, and the rank band row says so one sentence earlier.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is a true property of the placement and is checked where the cap row checks it; it is not the reason",
+    "replace": "is a true property of the placement; it is not the reason"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 15",
+  "kind": "owner",
+  "settled": "§0.2-4 admits no numeric constant outside §6.4 beyond the classes it names.",
+  "ground": "§0.2-4 owns the list and names three classes registered elsewhere. The d_min / d_near row's copy of the sentence and the `doc.open` row's, which is in the rationale file, are settled with §6.4, 98.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "§0.2-4 admits no numeric constant outside this table and these five decide",
+    "replace": "§0.2-4 admits no numeric constant outside this table beyond the classes it names, and these five decide"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 16",
+  "kind": "correction",
+  "settled": "What is fixed now in the F transfer row is the target fraction, which the row's (ii) states as a design choice; the form of the map is §6.2's.",
+  "ground": "Read: the row's (ii) holds the population of the order statistics and the target fraction, and calls the fraction the design choice (\"one half of F_max is a design choice and no statistic decides it\"). It says nothing of the map's shape, which §6.2 writes.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**fixed now** for the shape of the map, which this row's (ii) states as a design choice no observation decides; **Stage 5**, on the order statistics",
+    "replace": "**fixed now** for the target fraction, which this row's (ii) states as a design choice no observation decides; **Stage 5**, on the order statistics"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 17",
+  "kind": "owner",
+  "settled": "The F transfer row's (iv) registers the constraint between the slope and F_max, and its decision rule only applies it.",
+  "ground": "§0.4's tie-breaker reads the (iv) column, and the row's (iv) says the constraint \"is registered in this item\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "fails the constraint this decision rule registers",
+    "replace": "fails the constraint this row's (iv) registers"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 18",
+  "kind": "correction",
+  "settled": "The ceiling is registered by the F_max row.",
+  "ground": "The F_max row's value cell holds the 5 points. The F transfer row registers the slope and the target fraction.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "a fact about the ceiling this row registers, not a further quantity",
+    "replace": "a fact about the ceiling the F_max row registers, not a further quantity"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 19",
+  "kind": "owner",
+  "settled": "The artifact-free panel is one form of state read over two populations, and not one state.",
+  "ground": "§6.2 and §6.3 own the states: \"what the two deductions share is the form of the state and not one object\", and §6.2's panels are \"named here rather than numbered or counted\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "does not fire on it — the exact state §6.2 registers as its second for the slope.",
+    "replace": "does not fire on it — the form of the state §6.2 registers for the slope, read over this deduction's own population."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 20",
+  "kind": "owner",
+  "settled": "The band boundaries and F_max move independently; B_max is F_max's registered value and moves with it.",
+  "ground": "§0.4 (constraint and derivation) lists \"B_max is F_max\" as a fixed function by registration, and the B_max row says \"there is no state in which the two disagree\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "A revision to a boundary, or to either ceiling, that leaves the registered sum",
+    "replace": "A revision to a boundary, or to this value, that leaves the registered sum"
+   },
+   {
+    "in": "6.4",
+    "find": "the three values move independently, the branch",
+    "replace": "the boundaries and this value move independently, the branch"
+   },
+   {
+    "in": "6.4",
+    "find": "is a re-registration of the ceilings in the same edit",
+    "replace": "is a re-registration of this value in the same edit"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 21",
+  "kind": "correction",
+  "settled": "The rank band row's (iii) declines the F_max state from its side.",
+  "ground": "Read: the rank band row's (iii) says of \"F_max's sum with B_max\" that \"no branch this item names covers it from this side\", which is the declining. The words \"in as many words\" have left the F_max row.",
+  "no_edit": "the citation resolves as the consolidated text has it"
+ },
+ {
+  "id": "§6.4, 22",
+  "kind": "correction",
+  "settled": "No section registers a branch for a sum of the two ceilings past the narrowest band; the repair the F_max row names disposes of it.",
+  "ground": "Read §8.1 whole: its one branch is the unreachable Closed-loop band, and it says nothing of the two ceilings' sum. The T_max and n_min rows have the same shape, a state whose repair is the row's own and no section's branch.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the branch is **§8.1's** — the bands a doubly-crossed composite lands in and what the crossing means are that section's — and the admissible repair",
+    "replace": "no section registers a branch for this state, the bands a doubly-crossed composite lands in and what the crossing means being §8.1's, and the admissible repair"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 23",
+  "kind": "correction",
+  "settled": "B_max's cell holds F_max's registered value by name and no digit.",
+  "ground": "Read: the B_max value cell says \"the digit is that row's and is not written here\". The τ_mix and τ_max / τ_cap cells do write one.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "B_max, τ_mix and τ_max / τ_cap each declaring the digit in the cell a recall",
+    "replace": "B_max declaring its cell F_max's registered value, τ_mix and τ_max / τ_cap each declaring the digit in the cell a recall"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 24",
+  "kind": "correction",
+  "settled": "d_min's exclusion cut rises as the panel grows.",
+  "ground": "Computed from the d_min / d_near row's expression: 5 / √(2 / 0.1026) = 1.13 points at three frameworks and 5 / √(4 / 0.7107) = 2.11 at five. The row writes the cut at the registered panel only.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "computes an exclusion cut that falls as the panel grows, at three frameworks and at the registered five, and ρ_red's",
+    "replace": "computes an exclusion cut that rises as the panel grows, and ρ_red's"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 25",
+  "kind": "owner",
+  "settled": "A cost §10 prices is no bound: nothing registered bounds the panel size on either side, nor s_base and n_para from above.",
+  "ground": "The §6.4 preamble: \"a cost §10 prices is of that second sort\", so a row giving a side to it \"is giving it to nothing registered and says so\". §5.2-I reads the rows that write a cost as an upper bound the same way.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**(ii) Five and two are design choices bounded from above by §10's cost columns and by nothing else; nothing registered bounds them from below**",
+    "replace": "**(ii) Five and two are design choices nothing registered bounds on either side, §10's cost columns pricing a larger panel without registering a limit on it**"
+   },
+   {
+    "in": "6.4",
+    "find": "the floors that read them bound them from below and §10's cost columns from above)",
+    "replace": "the floors that read them bound them from below and nothing registered bounds them from above)"
+   },
+   {
+    "in": "6.4",
+    "find": "each is bounded from below by the floors that read it and from above by §10's cost columns.**",
+    "replace": "each is bounded from below by the floors that read it and from above by nothing registered, §10's cost columns pricing a raise without registering a limit on it.**"
+   },
+   {
+    "in": "6.4",
+    "find": "the lower side is §4.5-a's floor and the upper is §10's cost columns, every added variant",
+    "replace": "the lower side is §4.5-a's floor and the upper is §10's cost columns, which register no limit, every added variant"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 26",
+  "kind": "owner",
+  "settled": "The panel state is a (iii) that a Stage 4 measurement decides.",
+  "ground": "§0.4 owns which rows owe a (iii), and its generator (c) makes a state a revision produces owe one as well, so not being a revision is no reason for it.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is decided by a Stage 4 measurement rather than by a revision, which is why it is a (iii) at all.",
+    "replace": "is decided by a Stage 4 measurement rather than by a revision."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 27",
+  "kind": "instrument",
+  "settled": "Raising the rename threshold makes evidential checkpoints easier to hold, and lowering it makes them harder.",
+  "ground": "tools/score/lib/evidential.mjs reads a lost path as renamed where a new path keeps at least the threshold share of its lines, and otherwise as a deletion and an addition, whose hunks witness. A higher threshold gives more of the second.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "so lowering it makes evidential checkpoints easier to hold",
+    "replace": "so raising it makes evidential checkpoints easier to hold"
+   },
+   {
+    "in": "6.4",
+    "find": "which the property can classify, so raising it makes them harder",
+    "replace": "which the property can classify as formatting-only, so lowering it makes them harder"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 28",
+  "kind": "user",
+  "settled": "A whole-file addition or deletion is a hunk the formatting-only property classifies, and it is formatting-only only where the file is whitespace alone.",
+  "ground": "audit §283: the reading applied. tools/score/lib/formatting.mjs compares an empty side with the file's non-blank lines and returns a verdict.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "which are hunks the formatting-only property cannot classify, so",
+    "replace": "which are hunks the formatting-only property classifies as not formatting-only in every file but one of whitespace alone, so"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 29",
+  "kind": "user",
+  "settled": "A binary asset added, removed or replaced is never formatting-only and witnesses an evidential checkpoint; §2.2's predicate counts it among its hunks.",
+  "ground": "audit §283: the reading applied. tools/score/lib/evidential.mjs sets the checkpoint evidential on a binary difference. The edit stands in §2.2 because the words \"without producing a classifiable hunk\" are in the diff_id value cell, which may not change.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "classifies as not formatting-only (diff_id, §6.4)**",
+    "replace": "classifies as not formatting-only (diff_id, §6.4), the non-text difference that row registers for a binary asset among them**"
+   },
+   {
+    "in": "6.4",
+    "cell": "prose",
+    "find": "without producing a classifiable hunk",
+    "replace": "without producing a hunk of text"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 30",
+  "kind": "user",
+  "settled": "A hunk on a file the scanner cannot read has no verdict and witnesses nothing, so a run whose work is all in such files holds no evidential checkpoint.",
+  "ground": "audit §283: the reading applied. tools/score/lib/evidential.mjs counts such a hunk as unclassified and goes on.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**a run neither manufactures an evidential checkpoint nor avoids one by writing files the scanner cannot read.**",
+    "replace": "**a run does not manufacture an evidential checkpoint by writing files the scanner cannot read.**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 31",
+  "kind": "owner",
+  "settled": "§7.5's localization over-count row publishes the over-classification residue, as a disclosure and not as a charge.",
+  "ground": "The diff_id row owns the residue (\"this row owning it\") and says \"it is not a charge\"; it also says that §7.5's row publishes it, and tools/score/views/localization-rows.mjs does. What read the row the other way is §7.5's own clause.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "the disclosure ground and whether the residue is charged being disclosing that direction on the same footing and charging it to this publication",
+    "replace": "disclosing that direction on the same footing and not as a charge"
+   },
+   {
+    "in": "6.4",
+    "cell": "prose",
+    "find": " and **is not charged to the same publication**: ",
+    "replace": ": "
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 32",
+  "kind": "correction",
+  "settled": "A residue at its upper end is ground for reconsidering the wider scanner; §6.4 registers no condition for it.",
+  "ground": "Read the diff_id row whole: it calls the wider scanner \"a wider instrument than this row registers\" and says \"what stays open is the instrument\", and it states no condition.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "is one in which §6.4's condition for reconsidering the wider scanner is met and this publication is what shows it",
+    "replace": "is one in which there is ground for reconsidering the wider scanner §6.4 names and this publication is what shows it"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 33",
+  "kind": "owner",
+  "settled": "§0.2-3 applies to the index's own instruments as well: it requires a conformance test of a judgment and not of a mechanism.",
+  "ground": "§7.3 owns the enumeration of conformance-tested instruments (§0.4) and calls its entries \"recursive applications of §0.2-3 to a measurement instrument\"; §5.2-I applies the principle \"recursively to I itself\". The line between a judgment and a mechanism is the one the diff_id row says §0.2-3 draws. With it stated there, the citations in §2.2, §4.5-e, §6.2, §6.4 and §13 resolve.",
+  "edits": [
+   {
+    "in": "0.2",
+    "find": "A declaration is trusted only to the extent that it explains behavioral scores (§9).",
+    "replace": "A declaration is trusted only to the extent that it explains behavioral scores (§9). Applied recursively to a measurement instrument, the same principle requires a conformance test of a judgment and not of a mechanism (§7.3 enumerates the tests)."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 34",
+  "kind": "owner",
+  "settled": "Under the share's reciprocal the N_stall rule degenerates to a point test and still resolves; k = 0 is its only unresolvable state.",
+  "ground": "§2.3 owns the calibration branches: \"a point-test resolution is a resolution\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**The rule has a second unresolvable state, and both are named here**",
+    "replace": "**The rule has a degenerate state beside its unresolvable one, and both are named here**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 35",
+  "kind": "owner",
+  "settled": "Only a revision between versions can leave n_sub under its bound, and the pair is then refused at registration.",
+  "ground": "§2.3 owns the branches: a value a criterion returns under a row's bound is the below-bound branch's and the registered value stands, and the registration-time check is for a §0.2-4 revision between versions.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**It is empty wherever a re-derivation leaves",
+    "replace": "**It is empty wherever a revision between versions leaves"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 36",
+  "kind": "owner",
+  "settled": "Three classes of registered constant stand outside §6.4, and the interruption share row gives no other number.",
+  "ground": "§0.2-4 names three.",
+  "no_edit": "settled with §6.4, 2"
+ },
+ {
+  "id": "§6.4, 37",
+  "kind": "owner",
+  "settled": "At every registered pilot shape the share resolves over the whole pilot; over the population a criterion reads it can still degenerate.",
+  "ground": "§2.3 owns the populations: each criterion reads an unaided subset, and k may be anything from 0 up. The row's own (ii) calls the realized k a Stage 4 observation.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "at every pilot shape that allocation gives and no registered allocation leaves the criteria degenerate — the shapes",
+    "replace": "at every pilot shape that allocation gives where every run of the pilot is in the population a criterion reads — the shapes"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 38",
+  "kind": "owner",
+  "settled": "The ladder-paced bound is the largest pre-green, pre-exhaustion stretch of a ladder-paced run, and of no other class.",
+  "ground": "The run_limit row's (iv) derives the bound and states its scope in those words.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**the largest number of agent steps a run can spend without being interrupted is the bound",
+    "replace": "**the largest number of agent steps a ladder-paced run can spend on its pre-green, pre-exhaustion stretch is the bound"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 39",
+  "kind": "user",
+  "settled": "A fall in sens_min re-registers N_ex at the smallest count the lowered bound clears at. A count registered over the smallest that clears re-registers the claim of minimality.",
+  "ground": "audit §283: they are two states. §5.2-I and the sens_min row register the first default, and §5.2-I the second.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "is discharged by re-registering the claim rather than by moving the count** —",
+    "replace": "is discharged by re-registering the claim rather than by moving the count, the count being what moves where sens_min falls (§5.2-I)** —"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 40",
+  "kind": "correction",
+  "settled": "A larger N_ex widens the margin by which the bound clears sens_min and supports no more than the floor.",
+  "ground": "Both statements follow from 0.05^(1/N_ex): the bound rises with the count, and what it is checked against is one floor, met or not met.",
+  "no_edit": "the two do not conflict: one is about the margin, the other about the floor"
+ },
+ {
+  "id": "§6.4, 41",
+  "kind": "correction",
+  "settled": "The bound's rise toward one is read off the expression the N_ex row's (iv) gives.",
+  "ground": "Read: the N_ex (iv) gives 0.05^(1/N_ex) and states no limit. Computed: 0.717 at nine examples, 0.807 at fourteen.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the bound rises toward one as N_ex grows, which is the property the N_ex row's (iv) derives, so",
+    "replace": "the bound rises toward one as N_ex grows, on the expression the N_ex row's (iv) gives, so"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 42",
+  "kind": "correction",
+  "settled": "Two triggers detect a stalled run; n_sub is a cap.",
+  "ground": "§2.3 registers two triggers, one on N_stall and one on N_idle, and calls n_sub the submission cap.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "from a working one, which is what all three are registered to detect",
+    "replace": "from a working one, which is what both are registered to detect"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 43",
+  "kind": "owner",
+  "settled": "The N_idle criterion never raises the value, and §2.3 disposes of the case where its smallest admissible value sits above what the call ceiling admits.",
+  "ground": "§2.3 registers that case: \"the criterion's smallest admissible value sits above the largest one the ceiling admits, so no value satisfies both — the registered value stands\".",
+  "no_edit": "the two do not conflict: the criterion pushes against the ceiling in the repair's re-check, and nothing is raised there"
+ },
+ {
+  "id": "§6.4, 44",
+  "kind": "correction",
+  "settled": "A cell's run count is odd only where its task count, n_para and its seed count are all odd, so a trap cell is safe at an even number of tasks and not at any number above one.",
+  "ground": "Computed: three tasks × three variants × fifteen seeds is 135 runs, an odd count, in a cell n_trap = 4 at n_lev = 2 admits (§4.1). The row's (iii) names \"all three factors and not two\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**The evenness holds wherever either factor is even**",
+    "replace": "**The evenness holds wherever any of the three factors is even**"
+   },
+   {
+    "in": "6.4",
+    "find": "would put ½ off the grid only in the cells whose seed count is odd as well. Both factors carry the constraint.",
+    "replace": "would put ½ off the grid only in the cells whose task count and seed count are odd as well. Both n_para and the seed allocation carry the constraint."
+   },
+   {
+    "in": "6.4",
+    "find": "Generation L1 at two tasks and any trap cell at n_trap > n_lev stay on the grid",
+    "replace": "Generation L1 at two tasks and any trap cell holding an even number of tasks stay on the grid"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 45",
+  "kind": "owner",
+  "settled": "No check compares a catalog with n_core_max; §5.3 says what the floor does past it.",
+  "ground": "§5.3 owns what a catalog past the bound does and registers that \"no check compares the catalog against n_core_max at all\". No tool compares them: tools/score/views/r-rows.mjs publishes the state as not recorded.",
+  "no_edit": "settled with §5.2, 18"
+ },
+ {
+  "id": "§6.4, 46",
+  "kind": "correction",
+  "settled": "The upper side of e_cap is the multiple §7.5's Generation cell reaches under a concentrated split of greens.",
+  "ground": "Computed from §7.5: 11.05 / 6.13 = 1.80 and 15.05 / 6.13 = 2.46 for the Generation cell, 23.58 / 6.13 = 3.85 for the trap cell. The row places 2 between the first two and says its upper side is stated over that case.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the upper side is the multiple at which the thin-trap-row case §7.5 works breaches",
+    "replace": "the upper side is the concentrated multiple of the Generation-cell case §7.5 works"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 47",
+  "kind": "owner",
+  "settled": "More seeds move an effective weight only through the greens they add to a pooled axis.",
+  "ground": "§7.1 owns the cell weighting: D is pooled over the Generation cells, so \"a cell with more greens weighs more inside the condition\", and elsewhere the seed counts differ \"without affecting weight\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "so more seeds in a cell move no effective weight at all",
+    "replace": "so more seeds in a cell move an effective weight only through the greens they add to a pooled axis"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 48",
+  "kind": "owner",
+  "settled": "The n_para row fixes the count and §4.5-a its floor.",
+  "ground": "§0.4: §6.4 owns the registered value of every calibration parameter. The row says its value \"sits at the floor and is not derived from it\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the count being a structural constant §4.5-a fixes rather than a threshold",
+    "replace": "the count being a structural constant this row registers rather than a threshold"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 50",
+  "kind": "correction",
+  "settled": "The s_floor row's counterfactual is a smaller carve-out.",
+  "ground": "Computed: the row works \"a carve-out at half the registered per-variant count\", which doubles the step from 2.5 to 5 points and the floor from 20 to 40.",
+  "edits": [
+   {
+    "in": "6.4",
+    "file": "rationale",
+    "find": "the counterfactual it states for a larger",
+    "replace": "the counterfactual it states for a smaller"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 51",
+  "kind": "correction",
+  "settled": "n_core_max moves with s_min; the two independently registered values of the interval are n_app and s_min.",
+  "ground": "§0.4 lists n_core_max as 1/s_min by registration.",
+  "no_edit": "the two do not conflict: the consolidated sentence is \"This row and the s_min row therefore move together\", about n_core_max and s_min, and the pair called independent is n_app and s_min"
+ },
+ {
+  "id": "§6.4, 52",
+  "kind": "correction",
+  "settled": "§5.2-L's branch fires where S₅₀ is strictly above 100 − h_min, and that branch is the ground for the strict antecedent.",
+  "ground": "The complement of \"S₅₀ < 100 − h_min\" holds equality, so an inclusive antecedent is not wider than the constraint. It is wider than §5.2-L's branch, which fires where a recalibration puts S₅₀ \"above 100 − h_min\".",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the antecedent would be wider than both the constraint the h_min row registers and the branch §5.2-L carries, so equality would name a branch neither site has",
+    "replace": "the antecedent would be wider than the branch §5.2-L carries, so equality would name a branch that section does not have"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 53",
+  "kind": "instrument",
+  "settled": "Stage 5's curves are read against S₅₀; nothing in the version measures S₅₀ against them.",
+  "ground": "tools/score/axes/l.mjs finds τ₅₀ as the point where the curve reaches S50 and reads no statistic back to the value. The S₅₀ row says the same of the supply.",
+  "edits": [
+   {
+    "in": "12",
+    "find": "**S₅₀ itself is measured against and not re-derived here**",
+    "replace": "**S₅₀ itself is what the curves are read against and is not re-derived here**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 54",
+  "kind": "owner",
+  "settled": "The S₅₀ row's grid state is §10-1's branch.",
+  "ground": "§10-1 owns the branch and says its senders \"are the members of that list\", §0.4's allocation list, which names S₅₀.",
+  "no_edit": "the S₅₀ row agrees with §10-1; the description of the senders that does not is in the h_min row and is first list, 8's"
+ },
+ {
+  "id": "§6.4, 55",
+  "kind": "owner",
+  "settled": "θ_sat's branch is the one §10-1 registers for the carve-out, and not the raise the n_K, n_T and n_D rows take.",
+  "ground": "§10-1 owns both branches: the carve-out's \"is registered here rather than left on the general one\" and is \"the branch θ_sat's (iii) names\". The consolidated §0.4 assigns no group of four.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "**The branch is §10-1's**, the same one the n_K, n_T and n_D rows name for the same kind of pair and the one §0.4 assigns to the four of them.",
+    "replace": "**The branch is §10-1's**, the one that section registers for the carve-out."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 56",
+  "kind": "correction",
+  "settled": "M_neq moves with θ'_D, with pair_holdout and with §4.5-d's task pool.",
+  "ground": "Computed: the held-out non-equivalent count is the pool × M_neq / 2, and 0.02 × that count is whole at multiples of ten because the pool is ten. §0.4 has the pair rows move with §4.1.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "what moves it on each side is a revision to θ'_D or to pair_holdout and nothing else",
+    "replace": "what moves it on each side is a revision to θ'_D, to pair_holdout or to §4.5-d's pool and nothing else"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 57",
+  "kind": "correction",
+  "settled": "The θ_D / θ'_D row bounds the pair from above by nothing registered and compares its effect with no grid.",
+  "ground": "§7.1's rate map is 100 × p and puts a proportion on no grid, and the d_min / d_near row says D \"has no version-uniform grid at all\", so the comparison has nothing to be taken against.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": ": at a conditional attraction rate in the range the axis is expected to resolve, a 5% false-negative and 2% false-positive rate move the measured D_conv by less than the grid §7.1's rate map puts it on, and the asymmetry is deliberate",
+    "replace": "; the asymmetry is deliberate"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 58",
+  "kind": "correction",
+  "settled": "The trap seed total is the s_trap row's registered value.",
+  "ground": "Searched: the σ_pull row calls the total \"the s_trap row's registered value\" and \"the trap seed total the s_trap row holds fixed\", and nowhere its own.",
+  "no_edit": "the second statement has left the files"
+ },
+ {
+  "id": "§6.4, 59",
+  "kind": "owner",
+  "settled": "What makes a closing region zero-bound-only is §3.5's to state, and the σ_pull row names that section for it.",
+  "ground": "§0.4 gives §3.5 the C-mix decision rule, and the precedence rule keeps a row normative for its value alone. The condition itself is settled with §3.5, 8.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "names that section for it**: a region that is non-empty but under one grid step is the zero-bound-only state that section registers; which closing states",
+    "replace": "names that section for it**: which closing states"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 60",
+  "kind": "owner",
+  "settled": "The C-mix arm moves with n_trap and the C2 arm stays at the registered trap seed total.",
+  "ground": "The s_trap row holds n_trap × s_trap at a registered total, and the σ_pull row reads the C2 arm off it.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and §3.5 fixes the arms — **both of them as functions of the pilot framework's own n_trap**.",
+    "replace": "and §3.5 fixes the arms."
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 61",
+  "kind": "correction",
+  "settled": "The ε_mix row gives the half-width as an expression, and §3.5 gives the closing region in points and in grid steps.",
+  "ground": "Read: the row writes 1.96 × √(2 × 0.25 / arm size) and says \"the half-widths in points are not written\". It gives a figure at neither arm pair.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "which states it at both endpoints in points and in grid steps, for the reason this row states the half-width at both**",
+    "replace": "which states it at both endpoints in points and in grid steps**"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 62",
+  "kind": "correction",
+  "settled": "The allocation's state is the S₅₀ row's third.",
+  "ground": "Counted: the row's (iii)s are the curve that never reaches the value, the pair constraint with h_min, and the allocation's grid.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "off the grid this row's (iv) places it on is a second state",
+    "replace": "off the grid this row's (iv) places it on is a third state"
+   }
+  ]
+ },
+ {
+  "id": "§6.4, 63",
+  "kind": "correction",
+  "settled": "A check that cannot fire is \"not cheaper, only emptier\", in §10's words.",
+  "ground": "Searched: the consolidated §10 has \"a check that cannot fire is not cheaper, only emptier\", and the rationale file uses the words without attributing them.",
+  "no_edit": "no quotation is left without its source"
+ },
+ {
+  "id": "§6.4, 64",
+  "kind": "owner",
+  "settled": "A judged threshold's row registers what its comparison is taken on or names the section that does.",
+  "ground": "Read: θ_sat names §7.3, ε_mix and σ_pull §3.5 and ρ_red §11-8; a_uniq registers its own bound, and κ_R its point estimate. §0.4 gives the rule to the consuming section.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "every other judged threshold in this table registers the side and level of the interval its comparison is taken on",
+    "replace": "every other judged threshold in this table registers what its comparison is taken on or names the section that does"
+   }
+  ]
+ }
+]

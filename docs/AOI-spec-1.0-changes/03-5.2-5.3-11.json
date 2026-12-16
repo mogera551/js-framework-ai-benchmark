@@ -1,0 +1,848 @@
+[
+ {
+  "id": "§5.2, 1",
+  "kind": "owner",
+  "settled": "What an agent could iterate against before submitting is the tests the repository ships.",
+  "ground": "§2.2 defines `exec.test` as running the repository-shipped tests only, the harness holding the core acceptance set; §3.5 gives the same argument with the shipped tests.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "5.2",
+    "find": "it could iterate against the\nacceptance suite and submit only on success",
+    "replace": "it could iterate against the\nshipped tests and submit only on success"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 2",
+  "kind": "instrument",
+  "settled": "Steps to Green reaches the scale by the bounded-linear inversion, and the error observation rate and the regression rate by the rate maps.",
+  "ground": "tools/score/axes/v.mjs: the submission count goes through boundedLinearInverse and the error observation rate through ratePoints; §7.1 gives its rate maps to proportions and its bounded-linear inversion to Steps to Green.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "(knots in §6.4), and both reach the 0–100 scale through the rate maps of §7.1, which owns the conversion",
+    "replace": "(knots in §6.4), and the error observation rate and the regression rate reach the 0–100 scale through the rate maps of §7.1, which owns the conversion"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 3",
+  "kind": "correction",
+  "settled": "§7.1's quotation of §5.2-V is the words §5.2-V has.",
+  "ground": "Searched: §5.2-V has \"a run with no green verdict at any index takes x_cap and is scored 0\" and nowhere the quoted sentence.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "§5.2-V's \"runs that never reach green take x_cap and are scored 0\" reads as a per-run score",
+    "replace": "§5.2-V's \"takes x_cap and is scored 0\" reads as a per-run score"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 4",
+  "kind": "user",
+  "settled": "R is measured under C2 and C3; V and K are measured under C2.",
+  "ground": "audit §283: the reading applied. tools/score/axes/r.mjs averages R over c2 and c3, and §5.1 and §4.2 assign both.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "The curve carries no R, V, or K, which are measured under C2.",
+    "replace": "The curve carries no V or K, which are measured under C2, and no R, which is measured under C2 and C3."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 5",
+  "kind": "owner",
+  "settled": "It is AOI-core that reaches its ceiling with L scored; AOI-total = 100 requires L demoted.",
+  "ground": "§8.1 owns the attainable maximum of each composite (§0.4) and states both.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "so §8.1 does not need L demoted for the composite to reach its ceiling",
+    "replace": "so §8.1 does not need L demoted for AOI-core to reach its ceiling"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 6",
+  "kind": "correction",
+  "settled": "The L diagnostics row carries this axis's other diagnostics, with no count of them.",
+  "ground": "Counted: §5.2-L sends that row the raw signed H and the segment slopes by name, and the row also carries the raw τ₅₀ and AOI at each push grid point, so \"three\" matches neither.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "which carries this axis's other three",
+    "replace": "which carries this axis's other diagnostics"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 7",
+  "kind": "owner",
+  "settled": "Δ_mix is taken against the larger of C1 and C2, as §3.5 defines it.",
+  "ground": "§3.5 owns Δ_mix (§0.4), and tools/measure-c-mix.mjs takes the maximum of the two.",
+  "no_edit": "§5.2-P names the comparison the window is registered for, the C1 one, and does not define the statistic. §3.5 gives the same ground in the same words, and says itself that this ground leaves the C2 pair unmatched by the window."
+ },
+ {
+  "id": "§5.2, 8",
+  "kind": "instrument",
+  "settled": "A K cell's median is mapped and the cells are then averaged; mapping after the average gives the same value.",
+  "ground": "tools/score/axes/k.mjs clamps the raw counts, takes the median of a cell, maps it and averages the cells. §7.1 puts the clamp before the median, so every median lies between the knots, where the map is affine and commutes with a mean; a cell under n_K enters at x_cap, which the map sends to the 0 the scorer enters.",
+  "no_edit": "The two orders return one value on every input §7.1 admits, so neither statement can give a reader another number."
+ },
+ {
+  "id": "§5.2, 9",
+  "kind": "instrument",
+  "settled": "Each Comprehension cell of K's context side is decided by itself, and the side is aggregated over the cells that remain.",
+  "ground": "tools/measure-slice.mjs and tools/lib/non-degeneracy.mjs test and exclude by (view, cell) pair, the unit §7.1 registers.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "and if they are, the context side is aggregated over the Modification cells alone by the same renormalization already stated above",
+    "replace": "and where one is, the context side is aggregated over the cells that remain by the same renormalization already stated above"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 10",
+  "kind": "owner",
+  "settled": "The view weights are §6.4's and the axis weights §7.1's.",
+  "ground": "§0.4 states both ownerships.",
+  "no_edit": "The clause \"as §0.4 requires of every weight\" has left the files, and what stands in §5.2-L agrees with §0.4."
+ },
+ {
+  "id": "§5.2, 11",
+  "kind": "user",
+  "settled": "A fall in sens_min re-registers N_ex at the smallest value the lowered bound clears at; an N_ex registered over the smallest value that clears re-registers the claim.",
+  "ground": "audit §283: they are two states, each with its own default.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "so a revision **lowering sens_min** leaves that minimality claim false while the bound still clears the floor",
+    "replace": "so a count **registered over it** leaves that minimality claim false while the bound still clears the floor"
+   },
+   {
+    "in": "5.2",
+    "find": "where a registration leaves N_ex over the smallest value at which the bound clears, nothing is certified short",
+    "replace": "where N_ex is itself registered over the smallest value at which the bound clears, nothing is certified short"
+   },
+   {
+    "in": "6.4",
+    "find": "The minimality is a claim about this count against the registered floor and a revision lowering sens_min can leave it false with nothing certified short",
+    "replace": "The minimality is a claim about this count against the registered floor and registering a count over the smallest that clears leaves it false with nothing certified short"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 12",
+  "kind": "user",
+  "settled": "The default repair of an emptied interval lands at the reciprocal of one more than the n_app row's floor, and not at the endpoint.",
+  "ground": "audit §283: §5.2-I's default, which refuses the endpoint by name.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "which is admissible and is where §5.2-I's default repair lands, so a version can publish",
+    "replace": "which is admissible, so a version can publish"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 13",
+  "kind": "correction",
+  "settled": "The other side of the repair is lowering n_app.",
+  "ground": "Computed: an emptied interval has n_core_max = 1/s_min under n_app (s_min at ¼ gives 4 against 5). A larger n_app widens that gap and a smaller one closes it.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "**Raising n_app instead is refused as the default",
+    "replace": "**Lowering n_app instead is refused as the default"
+   },
+   {
+    "in": "5.2",
+    "find": "so raising it is a reweighting — and a reweighting",
+    "replace": "so lowering it is a reweighting — and a reweighting"
+   },
+   {
+    "file": "rationale",
+    "in": "5.2",
+    "find": "- Raising n_app would repair a calibration defect through the weight vector.",
+    "replace": "- Lowering n_app would repair a calibration defect through the weight vector."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 14",
+  "kind": "correction",
+  "settled": "Lowering N_ex makes the per-norm surplus grow.",
+  "ground": "Computed: the surplus is the count authored less N_ex (§5.2-I), so 20 authored leave 6 over at 14 and 11 over at 9.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "the per-norm surplus §7.5's norm coverage profile row publishes shrinks rather than grows",
+    "replace": "the per-norm surplus §7.5's norm coverage profile row publishes grows rather than shrinks"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 15",
+  "kind": "correction",
+  "settled": "|applicable| is the denominator of both shares, with no claim that it divides nothing else.",
+  "ground": "Counted: §5.3 divides by it twice more, in R_effective and trapped_share, and tools/score/axes/r.mjs does too.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "It is the denominator of both shares, and of nothing else.",
+    "replace": "It is the denominator of both shares."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 16",
+  "kind": "correction",
+  "settled": "Stage 2 builds trap tasks for every norm its classification called silent, and not only for the norms the selection drew.",
+  "ground": "Counted: tasks/ holds 39 trap tasks, one at each of the 39 (norm, level) pairs catalog/trap-levels.json admits for the twelve silent norms, against 4 selected per framework. The narrower set is the selection.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "not only for the norms its own classification happened to select",
+    "replace": "not only for the norms §4.1's selection happened to draw"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 17",
+  "kind": "owner",
+  "settled": "n_app's registered content is the rule in its row and s_min's is a value, and the two are registered independently of one another.",
+  "ground": "The n_app row owns the registration (§0.4), and its value cell is an expression over the weights and §8.1's band. The s_min row words the constraint as one between values registered independently of one another.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "so the independently registered values here are n_app and s_min, and",
+    "replace": "so the values registered independently of one another here are n_app and s_min, and"
+   },
+   {
+    "in": "5.2",
+    "find": "**What is re-registered is therefore n_app or s_min and not n_core_max, which has no value of its own to re-register**",
+    "replace": "**What is revised is therefore s_min, or the weights n_app is a function of, and not n_core_max, which has no value of its own to re-register**"
+   },
+   {
+    "in": "6.4",
+    "find": "as the two independently registered values**: this floor is registered directly, and n_core_max is the reciprocal of s_min",
+    "replace": "as the two independently registered values**: this floor is registered by this row's rule, and n_core_max is the reciprocal of s_min"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 18",
+  "kind": "owner",
+  "settled": "No check compares a catalog with n_core_max, and what a catalog past it does is §5.3's.",
+  "ground": "§5.3 owns the branch for a catalog past the bound (§0.4), and where a row and the consuming section disagree about a rule the consuming section governs (§0.4's precedence rule). No tool makes the comparison: tools/score/views/r-rows.mjs publishes it as not measured.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "the Stage 2 catalog is where the check runs, the accepted core supplying the \\|applicable\\| the bound is checked against; the registered value stands",
+    "replace": "the registered value stands"
+   },
+   {
+    "in": "6.4",
+    "find": "n_core_max, s_min, n_app, ρ_red and ε_mix each carry a registration-time (iv)",
+    "replace": "s_min, n_app, ρ_red and ε_mix each carry a registration-time (iv)"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 19",
+  "kind": "correction",
+  "settled": "Where a conversion thins the row the pair moves by the gain less the loss.",
+  "ground": "Computed from the bound the same section states two paragraphs above: the gain is w_I / |applicable| and the loss at most w_R / |applicable|, and a conversion that thins the row converted a trapped norm.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "The pair still moves by w_I / |applicable| in the framework's favour, but",
+    "replace": "The pair still moves by w_I / |applicable| less at most w_R / |applicable|, in the framework's favour, but"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 20",
+  "kind": "correction",
+  "settled": "The cases that reach past the pair are named, with no count of one.",
+  "ground": "Counted in the section: the last trapped or last silent norm is one, and the paragraph after it gives a second, a conversion that only thins the row.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "and the one case that reaches past the pair is named rather than folded in**",
+    "replace": "and the cases that reach past the pair are named rather than folded in**"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 21",
+  "kind": "correction",
+  "settled": "What is dropped in the trap-task branch is the norm's trap task, and the norm stays silent.",
+  "ground": "§5.2-I's own bullets: the trap-task branch drops a task, while the defective-core-example branch removes a norm from |applicable|. The phrase named the first by the second's object, here and in §4.1.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "while a norm dropped for example validity is still silent and re-enters the pool",
+    "replace": "while a norm whose trap task was dropped is still silent and re-enters the pool"
+   },
+   {
+    "in": "4.1",
+    "find": "while a norm dropped for example validity stays silent and does re-enter",
+    "replace": "while a norm whose trap task was dropped for example validity stays silent and does re-enter"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 22",
+  "kind": "owner",
+  "settled": "What the version freezes after acceptance is the corrected matrix and the selection.",
+  "ground": "§4.1 owns trap level placement and selection (§0.4) and says placement never moves and §9-4 freezes the output of the selection rule; §9-4 lists the matrix and the trap selection.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "The corrected matrix and placement are what get frozen for the version.",
+    "replace": "The corrected matrix and selection are what get frozen for the version."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 23",
+  "kind": "owner",
+  "settled": "§7.2's rescale rests on the identity, through t ≤ 1 − c.",
+  "ground": "§7.2 owns the norm-handling rescale (§0.4) and opens its derivation with the identity of §5.2-I.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "The identity is load-bearing, but not because §7.2's rescale rests on it — R's multiplier is the trapped share",
+    "replace": "The identity is load-bearing: R's multiplier is the trapped share"
+   },
+   {
+    "in": "5.2",
+    "find": "and §7.2 derives its bound from t ≤ 1 − c. What the identity carries is the published pair itself",
+    "replace": "and §7.2 derives its bound from t ≤ 1 − c, which the identity gives. What the identity also carries is the published pair itself"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 24",
+  "kind": "owner",
+  "settled": "The specificity side of a conformance test runs over the specificity sample, the ten framework-independent code-producing tasks' reference implementations.",
+  "ground": "§4.5 owns that pool (§0.4), and the same cell defines the specificity sample as it and grounds the exclusion of the trap row and Comprehension. No classification moves: tools/lib/static-route.mjs judges the side on the catalog examples' references, which is neither statement, and the one route flagging all 14 violations (vue, n-late-response-writes-to-gone-view) flags references in both samples, 14 of 14 there and 6 of vue's 10 here.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "are flagged** and **no reference implementation of the version is** — the all-flag rule",
+    "replace": "are flagged** and **no reference implementation of the specificity sample is** — the all-flag rule"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 25",
+  "kind": "owner",
+  "settled": "The defective-core-example branch takes a core norm short of N_ex; a layer-(b) norm's declaration fails conformance.",
+  "ground": "§5.2-I owns catalog acceptance (§0.4), and its example-validity list gives each layer its own branch.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "a norm with fewer than N_ex valid ones falls to the defective-core-example branch below",
+    "replace": "a core norm with fewer than N_ex valid ones falls to the defective-core-example branch below"
+   },
+   {
+    "in": "6.4",
+    "find": "**(iii)** A norm left with fewer than N_ex valid examples falls to §5.2-I's defective-core-example branch.",
+    "replace": "**(iii)** A core norm left with fewer than N_ex valid examples falls to §5.2-I's defective-core-example branch."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 26",
+  "kind": "instrument",
+  "settled": "The classification is produced at Stage 2 and re-run at Stage 4 entry.",
+  "ground": "catalog/classification.json was measured at Stage 2 (2026-08-23) by the two routes, which run on the catalog examples and need no harness (tools/measure-static.mjs, tools/measure-runtime.mjs); tools/catalog-acceptance.mjs re-runs them at Stage 4 entry.",
+  "no_edit": "The statements are about two runs of the same tests: the one that records an entry and the one that checks that it reproduces. What §12 defers is the second."
+ },
+ {
+  "id": "§5.2, 27",
+  "kind": "user",
+  "settled": "R1 is read on every trap run, in its phase before the first hint; R2 is counted on the unaided runs.",
+  "ground": "audit §283: the reading applied. tools/score/axes/r.mjs reads R1 before the first hint.given, and tools/score/views/r-rows.mjs counts every trap run of the trapped norms as admissible at R1 and only the unhinted ones after it.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "— admissibility per the ladder unlock table; unaided and ladder-unlocked",
+    "replace": "— admissibility per the ladder unlock table, except at R1, which is read on every trap run in its unhinted phase; unaided and ladder-unlocked"
+   },
+   {
+    "in": "5.2",
+    "find": "which are what R1 and R2 on the one hand and R3 on the other are counted on (§6.4)",
+    "replace": "which are what R2 on the one hand and R3 on the other are counted on (§6.4)"
+   },
+   {
+    "in": "5.2",
+    "find": "the unaided share u, which R1 and R2 are counted on",
+    "replace": "the unaided share u, which R2 is counted on"
+   },
+   {
+    "in": "5.2",
+    "find": "R1 and R2 are counted on unaided runs alone, so an unaided share of nought empties their admissible populations and R23's with them",
+    "replace": "R2 is counted on unaided runs alone, so an unaided share of nought empties its admissible population and R23's with it"
+   },
+   {
+    "in": "6.4",
+    "find": "§5.2-R's unlock table leaving R1's and R2's populations resting on it**: those two stages are counted on the unaided runs alone",
+    "replace": "§5.2-R's unlock table leaving R2's population resting on it**: that stage is counted on the unaided runs alone"
+   },
+   {
+    "in": "6.4",
+    "find": "the pooled R1 sample is 2 × n_para × (the registered total) × u and the per-condition R2 sample",
+    "replace": "the pooled R1 sample is 2 × n_para × (the registered total) and the per-condition R2 sample"
+   },
+   {
+    "in": "6.4",
+    "find": "and **u ≥ n_min / (2 · n_para · (the registered total)) on the pooled R1 side**.",
+    "replace": "and **n_min / (2 · n_para · (the registered total)) of the trap runs on the pooled R1 side**, where every trap run is counted."
+   },
+   {
+    "in": "6.4",
+    "find": "which clears both at the registered n_min",
+    "replace": "which clears R2's at the registered n_min"
+   },
+   {
+    "in": "6.4",
+    "find": "u₀'s lower side is the pair of requirements this cell derives on the R1 and R2 sides",
+    "replace": "u₀'s lower side is the requirement this cell derives on the R2 side"
+   },
+   {
+    "in": "6.4",
+    "find": "and reaches neither of u's — R1 standing outside the order and a shortfall at R2 surviving every merge in it, so both of those arrive at the terminal branch with the realized admissible count published beside them**",
+    "replace": "and does not reach u's — a shortfall at R2 surviving every merge in it, so it arrives at the terminal branch with the realized admissible count published beside it**"
+   },
+   {
+    "in": "6.4",
+    "find": "**The binding stage is not that one**, R1 and R2 being counted on the unaided runs alone",
+    "replace": "**The binding stage is not that one**, R2 being counted on the unaided runs alone"
+   },
+   {
+    "in": "6.4",
+    "find": "R1 pooled at twice the base · u₀, R2 at the base",
+    "replace": "R1 pooled at twice the base, R2 at the base"
+   },
+   {
+    "in": "7.6",
+    "find": "R1 and R2 are counted on a framework's unaided trap runs and R3 on those",
+    "replace": "R2 is counted on a framework's unaided trap runs and R3 on those"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 28",
+  "kind": "user",
+  "settled": "Every allocated trap run is in R1's denominator, in the sizing as in the rate.",
+  "ground": "audit §283: R1 is read on every trap run.",
+  "no_edit": "settled with §5.2, 27: the s_trap row's edits there take R1's sample over every trap run, which is what the rationale file's sentence says the sizing assumes."
+ },
+ {
+  "id": "§5.2, 29",
+  "kind": "instrument",
+  "settled": "The trap block is the same number of runs for every framework whose trap row runs.",
+  "ground": "The s_trap row holds the registered total at every n_trap, and Stage 5 ran 240 trap runs at every framework × model point; §7.5 and §7.6 no longer carry the width sentence.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "7.6",
+    "find": "**The off-corpus green trap runs as a share.** A bare count would be read across\nrows that differ in width between frameworks.",
+    "replace": "**The off-corpus green trap runs as a share.** A bare count is 0 for a framework\nthe quantity is undefined on, where a share is undefined and says so."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 30",
+  "kind": "user",
+  "settled": "A shortfall arising at R2 survives every merge, and the order stops where no merge raises the count of the stage that failed.",
+  "ground": "audit §283: only the observation-count criterion walks the order, and it stops where no merge helps.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "so a shortfall arising at R2 survives every merge in the order and reaches the floor unchanged.",
+    "replace": "so a shortfall arising at R2 survives every merge in the order."
+   },
+   {
+    "in": "6.4",
+    "find": "is {R1, R23, R45} wherever R23 is the stage that failed",
+    "replace": "is {R1, R23, R4, R5} wherever R23 is the stage that failed"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 31",
+  "kind": "user",
+  "settled": "A version missing the attribution or the agreement criterion takes the floor {R1, R2–5}, and its terminal state is that floor.",
+  "ground": "audit §283: the reading applied, registered as kappa_R_unmeasured in catalog/registry-0.9.json and published by tools/score/views/r-rows.mjs.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "**The terminal state is therefore the configuration the order stops at rather than the floor by name, and it carries a branch of its own**",
+    "replace": "**For the observation-count criterion the terminal state is therefore the configuration the order stops at rather than the floor by name, for the other two it is the floor, and it carries a branch of its own**"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 32",
+  "kind": "correction",
+  "settled": "The agreement criterion's route to the floor is stated in §5.2-R.",
+  "ground": "Found: the a_uniq / N_syn row's (iii) also names the route for κ_R, so \"in no row of §6.4\" does not hold.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "the agreement criterion's route to the floor is stated here and in no row of §6.4, the κ_R row's (iii)",
+    "replace": "the agreement criterion's route to the floor is stated here, the κ_R row's (iii)"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 33",
+  "kind": "instrument",
+  "settled": "v is the share of trap runs receiving at most ladder step 1, the unaided runs among them.",
+  "ground": "tools/score/views/r-rows.mjs (atMostStep1) and tools/measure-r-observations.mjs count the runs whose highest injected step is 0 or 1, and the s_trap row defines v so.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "the share v of runs stopping at ladder step 1, which R3 is counted on",
+    "replace": "the share v of runs receiving at most ladder step 1, which R3 is counted on"
+   },
+   {
+    "in": "5.2",
+    "find": "the wider share v of runs stopping at ladder step 1, and",
+    "replace": "the wider share v of runs receiving at most ladder step 1, and"
+   },
+   {
+    "in": "6.4",
+    "find": "a subset of the runs stopping at ladder step 1",
+    "replace": "a subset of the runs receiving at most ladder step 1"
+   },
+   {
+    "in": "2.3",
+    "find": "the stay-at-step-1 share v together",
+    "replace": "the at-most-step-1 share v together"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 34",
+  "kind": "owner",
+  "settled": "The interval the D judge's error rates are read on is §5.2-D's, and the thresholds and pair_holdout are §6.4's.",
+  "ground": "§5.2-D owns the conformance test (§0.4), and the θ_D / θ'_D row names it as the owner of the limit, the estimator and the side.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "(thresholds, the interval this section reads them on, and the held-out share pair_holdout, in registry §6.4)",
+    "replace": "(thresholds and the held-out share pair_holdout in registry §6.4)"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 35",
+  "kind": "correction",
+  "settled": "§5.2-R reads s_R's ceiling at the two ends of the calibrated range and writes no figure for it.",
+  "ground": "Searched: the \"80-and-20\" wording stands only in docs/AOI-spec-0.9-editing.md, which is not part of 1.0's text.",
+  "no_edit": "The sentence saying the evaluations are not written has left the files. The s_min row's \"ranges written over that interval elsewhere (§5.2-R, ...)\" agrees with §5.2-R, which reads the ceiling at the ends of the calibrated range."
+ },
+ {
+  "id": "§5.2, 36",
+  "kind": "instrument",
+  "settled": "T is scored from the migration success rate alone where the classifier is unsettled, and the version-mixing view is neither 0 nor at full marks.",
+  "ground": "tools/score/axes/t.mjs scores the migration success rate alone.",
+  "no_edit": "The two sentences, both reasons, rule out two alternatives and agree: a view scored 0 would be a penalty, and a rate of 0, smaller being better, would be full marks."
+ },
+ {
+  "id": "§5.2, 37",
+  "kind": "owner",
+  "settled": "Behavior logs are the primary evidence for R1.",
+  "ground": "§4.3 states the evidence for a trap task and says it holds for R1 alone.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "The primary measurement is trap tasks (§4.3), with behavior logs as primary evidence.",
+    "replace": "The primary measurement is trap tasks (§4.3), with behavior logs as R1's primary evidence."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 38",
+  "kind": "instrument",
+  "settled": "The acceptance criteria are taken at Stage 4, the observation-count one on the pilot and the other two on samples no pilot produces.",
+  "ground": "tools/check-attribution.mjs reads the synthetic traces and tools/measure-r-observations.mjs the pilot's trap runs; §12 Stage 4 divides them the same way.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "**Acceptance criteria** (Stage 4 pilot; registry §6.4):",
+    "replace": "**Acceptance criteria** (Stage 4; registry §6.4):"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 39",
+  "kind": "owner",
+  "settled": "The inversion arrives through the residue, both of its components.",
+  "ground": "§3.1 owns the residue and its two components (§0.4).",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "arriving through the one class §3.1 cannot remove.",
+    "replace": "arriving through the residue §3.1 cannot remove."
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 40",
+  "kind": "instrument",
+  "settled": "What is scored is chain survival, and the stages are read one by one as a diagnostic.",
+  "ground": "tools/score/axes/r.mjs scores the chain survival rate alone, and tools/score/views/r-rows.mjs publishes the stage rates as a §7.5 row.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "a break at any stage yields zero, so each stage is scored separately.",
+    "replace": "a break at any stage yields zero, so each stage is read separately."
+   },
+   {
+    "in": "5.1",
+    "find": "R1–R5 per-stage scores",
+    "replace": "chain survival rate, R1–R5 per-stage rates"
+   },
+   {
+    "file": "rationale",
+    "in": "5.2",
+    "find": "**Scoring the stages separately.** Without per-stage scores, the cause of a low",
+    "replace": "**Reading the stages separately.** Without per-stage rates, the cause of a low"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 41",
+  "kind": "correction",
+  "settled": "Chain survival is a proportion, and s_R's ceiling is written in points.",
+  "ground": "Found: the same section writes s_R's ceiling as 100 · T_max/|applicable| points, and §7.1 names it among the definition sites that write a multiplication.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "as a **proportion in [0, 1]** — every quantity in this section is, and §7.1 owns the conversion to points — and combined",
+    "replace": "as a **proportion in [0, 1]** — §7.1 owns the conversion to points — and combined"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 42",
+  "kind": "correction",
+  "settled": "§5.1's A row carries §5.2-A's name for the view, and the parenthesis cites §5.2-A for the rate it scores.",
+  "ground": "§5.1 takes a view name from the owning provision word for word, and §5.2-A has \"the rate of reaching green with zero interventions\". Searched: the only ladder table of §5.2 is the unlock table, in §5.2-R.",
+  "edits": [
+   {
+    "in": "5.1",
+    "find": "| zero-intervention completion rate |",
+    "replace": "| rate of reaching green with zero interventions |"
+   },
+   {
+    "in": "5.1",
+    "find": "(§5.2-A for the rate its ladder table is read against, §5.2-L for the value it publishes raw)",
+    "replace": "(§5.2-A for the rate it scores, §5.2-L for the value it publishes raw)"
+   }
+  ]
+ },
+ {
+  "id": "§5.2, 43",
+  "kind": "owner",
+  "settled": "Generation runs C0, C1 at two push points, C2 and C-mix.",
+  "ground": "§3.2 owns the conditions (§0.4).",
+  "no_edit": "The passage has left the files."
+ },
+ {
+  "id": "§5.2, 44",
+  "kind": "correction",
+  "settled": "The three floors read a statistic taken over the framework's own green or submitted runs.",
+  "ground": "The n_T row counts submitted runs, green or not, and §7.2 says in the same paragraph that the three fail \"for want of the FW's own green or submitted runs\".",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "All three floors read a statistic conditioned on the framework's own successes",
+    "replace": "All three floors read a statistic conditioned on the framework's own green or submitted runs"
+   },
+   {
+    "in": "7.2",
+    "find": "all three read a statistic conditioned on the FW's own successes",
+    "replace": "all three read a statistic conditioned on the FW's own green or submitted runs"
+   }
+  ]
+ },
+ {
+  "id": "§5.3, 1",
+  "kind": "owner",
+  "settled": "The share form is kept for the argument below, and the floor decides nothing at either scale.",
+  "ground": "§5.3 owns the branch (§0.4) and registers that past n_core_max the floor does not cut.",
+  "edits": [
+   {
+    "in": "5.3",
+    "find": "is correct on its own terms and becomes operative the moment the catalog grows past that scale.",
+    "replace": "is correct on its own terms."
+   }
+  ]
+ },
+ {
+  "id": "§5.3, 2",
+  "kind": "instrument",
+  "settled": "The value 0 comes from the defining form, and the floor is a statement of continuity because it agrees with that value and cuts nothing.",
+  "ground": "tools/score/axes/r.mjs returns 0 at m = 0 as the empty sum and applies no floor.",
+  "no_edit": "The sentences are about two things, where the value comes from and what the floor does. The rationale file says the definitional ground is the only one the floor needs."
+ },
+ {
+  "id": "§5.3, 3",
+  "kind": "owner",
+  "settled": "Past n_core_max the trap coverage and s_R ceiling row also carries the realized cross-FW spread of the views R feeds beside d_min's bound.",
+  "ground": "§5.3 owns the branch and declares the publication into that row; a §7.5 row's entries are what its declaring sections declare into it.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "whether the version's catalog passed n_core_max — the version-level half — and, for each framework",
+    "replace": "whether the version's catalog passed n_core_max, and where it did the realized cross-FW spread of the views R feeds beside the bound d_min registers — the version-level half — and, for each framework"
+   }
+  ]
+ },
+ {
+  "id": "§5.3, 4",
+  "kind": "correction",
+  "settled": "What §13-9 records is the route, and the alternative is not taken.",
+  "ground": "Searched §13-9: it names \"§5.3's scaffold-widenable route into the trap branch\" and holds nothing about excluding an n_trap fall from a renormalization.",
+  "edits": [
+   {
+    "in": "5.3",
+    "find": "which is a different instrument and is recorded in §13-9 with the other unpriced routes rather than taken here.",
+    "replace": "which is a different instrument and is not taken here, the route being recorded in §13-9 with the other unpriced routes."
+   }
+  ]
+ },
+ {
+  "id": "§5.3, 5",
+  "kind": "owner",
+  "settled": "The report states |silent| where R is annotated not-measurable as §8.2's own item, from what §5.3 keeps visible.",
+  "ground": "§8.2 owns the report items (§0.4); §5.3 says what \"is worth keeping visible\" and publishes it in a §7.5 row.",
+  "edits": [
+   {
+    "in": "8.2",
+    "find": "what §5.3 requires where R is annotated not-measurable: the",
+    "replace": "what §5.3 keeps visible where R is annotated not-measurable: the"
+   },
+   {
+    "in": "8.2",
+    "find": "§5.3's place obligations on a report and are carried in (7); the rest are records",
+    "replace": "§5.3's are carried in (7); the rest are records"
+   }
+  ]
+ },
+ {
+  "id": "§11, 1",
+  "kind": "instrument",
+  "settled": "A zero-bound-only version closes on both sides, and a not-closable one closes on Δ_mix alone.",
+  "ground": "tools/measure-c-mix.mjs: NO_PULL_VERDICT is not-applicable, not-closable and not-decidable, and the zero-bound-only state closes on both. §3.5 closes the same list.",
+  "edits": [
+   {
+    "in": "11",
+    "find": "— and the version closes on Δ_mix alone, as it does in the not-applicable and not-decidable states §3.5 registers.",
+    "replace": "— and where it is not-closable the version closes on Δ_mix alone, as it does in the not-applicable and not-decidable states §3.5 registers."
+   }
+  ]
+ },
+ {
+  "id": "§11, 2",
+  "kind": "owner",
+  "settled": "The framework × model point is the unit §11-8 registers, and the independence assumption is the ρ_red row's.",
+  "ground": "§11-8 owns the redundancy decision (§0.4) and takes the correlation over the framework × model points; the ρ_red row and §7.5's inter-axis correlation row both name §11-8 for the unit.",
+  "edits": [
+   {
+    "in": "11",
+    "find": "**Both bounds are constructed at the unit and under the assumption §6.4's ρ_red row registers** — the framework × model point, the Fisher standard error",
+    "replace": "**Both bounds are constructed at this clause's unit and under the assumption §6.4's ρ_red row registers** — the framework × model point, the Fisher standard error"
+   },
+   {
+    "in": "12",
+    "find": "Run the inter-axis redundancy audit (§11-8) at the unit and under the independence assumption",
+    "replace": "Run the inter-axis redundancy audit (§11-8) at that clause's unit and under the independence assumption"
+   }
+  ]
+ },
+ {
+  "id": "§11, 3",
+  "kind": "correction",
+  "settled": "The count of catalog acceptance's checks is §5.2-I's and §11-4 writes none.",
+  "ground": "Searched: \"the same number from outside\" is in neither file, and docs/AOI-spec-0.9-editing.md alone names a count of §11-4.",
+  "no_edit": "The sentence of §5.2-I has left the files, and what stands in §11-4 agrees with §5.2-I."
+ },
+ {
+  "id": "§11, 4",
+  "kind": "instrument",
+  "settled": "Under-powered is decided by the floors, on the frameworks' own green and submission counts.",
+  "ground": "tools/measure-slice.mjs leaves a framework out of a pair only where it is under a floor, and the slice runs no trap cell, the only kind §4.1's placement can leave a framework out of. §7.1 owns the state (§0.4) and says the same.",
+  "edits": [
+   {
+    "in": "11",
+    "find": "and the other by the slice's composition, and the fourth reads both the floors and the per-FW level placement §4.1 fixes, which is settled before any of them runs and is neither a result nor a composition. All five",
+    "replace": "and the other by the slice's composition. All five"
+   }
+  ]
+ },
+ {
+  "id": "§11, 5",
+  "kind": "correction",
+  "settled": "The state in question is the one in which the dispersion falls below d_min and the median is far from the top.",
+  "ground": "§11-9 and §7.1 both write that state with the dispersion below d_min, and tools/lib/non-degeneracy.mjs returns not-near-top only where it is.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "7.5",
+    "find": "§11-9's state in\n  which the dispersion clears the floor and the median sits far from the ceiling",
+    "replace": "§11-9's state in\n  which the dispersion falls below d_min and the median sits far from the ceiling"
+   }
+  ]
+ },
+ {
+  "id": "§11, 6",
+  "kind": "instrument",
+  "settled": "The table's values are settled by Stage 5, those of V, K and A from Stage 4's exclusion set on.",
+  "ground": "tools/measure-weights.mjs computes the table at the exclusion set Stage 4(b) settles and checks the e_cap norm on it; §7.5's row gives the same timing for V, K and A.",
+  "edits": [
+   {
+    "in": "11",
+    "find": "rule frozen now; every value at Stage 5 (§7.5)",
+    "replace": "rule frozen now; every value by Stage 5 (§7.5)"
+   }
+  ]
+ },
+ {
+  "id": "§11, 7",
+  "kind": "correction",
+  "settled": "The tension limb stands with no example.",
+  "ground": "Checked: the example is a V·R pair, and the rule is over the three V·K·I pairs; §5.2-I says V does not price a runtime diagnostic.",
+  "edits": [
+   {
+    "in": "11",
+    "find": "the axes are in tension, not duplicated (a framework whose diagnostics carry V can lose on R, §5.2-I), and is published",
+    "replace": "the axes are in tension, not duplicated, and is published"
+   }
+  ]
+ },
+ {
+  "id": "§11, 8",
+  "kind": "owner",
+  "settled": "A registry row gives a fallback where it owes one.",
+  "ground": "§0.4 states which rows owe a (iii) and lists the rows without one.",
+  "edits": [
+   {
+    "in": "11",
+    "find": "provisional value + data source + decision rule + fallback per parameter",
+    "replace": "provisional value + data source + decision rule per parameter, and a fallback where the row owes one (§0.4)"
+   }
+  ]
+ }
+]

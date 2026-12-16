@@ -1,0 +1,77 @@
+[
+ {
+  "id": "carry-forward 1",
+  "kind": "limitation",
+  "settled": "C-mix measures the distance from C2 to C2 under the frozen set's standing push, and how near that is to a real setup is what the set's size says.",
+  "ground": "carry-forward 1 (hole 25): the frozen set is 324 tokens, 4% of τ_mix, and §3.5 puts no floor under it. A floor or a construction rule is the next measurement's.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "C-mix quantifies the distance between C2 and that regime without contaminating any scored condition.",
+    "replace": "C-mix quantifies the distance between C2 and C2 under the standing push of the frozen document set, without contaminating any scored condition; how far that set reaches into the regime is how much of τ_mix it fills, and its token count is published with it."
+   }
+  ]
+ },
+ {
+  "id": "carry-forward 12",
+  "kind": "later",
+  "settled": "A run whose trace holds no model call is a failed start: it is run again and counted apart.",
+  "ground": "audit §261 and carry-forward 12. The first measurement did this for eleven runs by the user's decision of 2026-12-10, taken after they aborted, so it is a rule for the versions after it and a limitation there (§15).",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "**The two reasons are recorded apart and disposed of alike**",
+    "replace": "**A run that never reached the model is a failed start and not a run.** Where the trace's only event is `run.end` and no API request of the run was answered, the run is made again, it enters no denominator, and the failed starts are counted beside the faults in §7.5's submission and green rates row.\n\n**The two reasons are recorded apart and disposed of alike**"
+   }
+  ]
+ },
+ {
+  "id": "carry-forward 16, part 1",
+  "kind": "later",
+  "settled": "The values a version's own panel sets are frozen as an extension of the registry its runs stamp.",
+  "ground": "audit §271 and carry-forward 16. 0.9 froze B's knots so (catalog/registry-stage5-0.9.json), and tools/score/score.mjs refuses the release where the panel does not give them.",
+  "edits": [
+   {
+    "in": "2.1",
+    "find": "and a reader assembling the stamp takes every field but `demoted={…}` from the header and that one from the scored output.",
+    "replace": "and a reader assembling the stamp takes every field but `demoted={…}` from the header and that one from the scored output. **A registry value a version's own panel sets is in no run's header**, its runs being made before the value exists: it is frozen as an extension that names the registry object it extends, and the publication names the extension beside the stamp (§14)."
+   }
+  ]
+ },
+ {
+  "id": "carry-forward 18",
+  "kind": "later",
+  "settled": "A content-side member made of third-party documents is published by reference: pins, digests and an assembler.",
+  "ground": "audit §272 and carry-forward 18. 0.9 published the corpus so, as a departure from §2.4.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "as the artifact itself where the component is on the content side, and as the identifier that fixes it where it is on the instrument side,",
+    "replace": "as the artifact itself where the component is on the content side, and as the identifier that fixes it where it is on the instrument side — a content-side member whose documents are a third party's being published by reference (§14) —"
+   }
+  ]
+ },
+ {
+  "id": "the release rules",
+  "kind": "later",
+  "settled": "§14 holds the rules for versions and releases, and §15 what the first measurement is and lacks.",
+  "ground": "docs/AOI-spec-1.0-draft.md's decisions 1 and 2 (audit §274), audit §271, §272, §283 and §284.",
+  "edits": [
+   {
+    "in": "0.4",
+    "find": "| Frozen-component list | §9-4 |",
+    "replace": "| Frozen-component list | §9-4 |\n| Versions and releases: what a version that takes an earlier measurement may change, the extension of a registry, publication by reference | §14 |\n| The first measurement and what it lacks | §15 |"
+   },
+   {
+    "in": "12",
+    "find": "| 6 | Finalize held-out design and versioning rules — the equivalence pair split excepted, which is fixed as each pair is authored (§4.5-d); operationalize adversarial-corpus calibration via C-obs | 5 |",
+    "replace": "| 6 | Operationalize adversarial-corpus calibration via C-obs, at a version after 1.0. The held-out design is §9-1, §9-3 and §4.5-d, and the versioning rules are §14 | 5 |"
+   },
+   {
+    "in": "Appendix A",
+    "find": "## Appendix A — Design Decisions Not Taken",
+    "replace": "## 14. Versions and Releases\n\n1. **A version either measures or takes an earlier version's measurement as its own**, and says which. Any change to a frozen member after results are published makes a new version (§9-4).\n2. **A version that takes an earlier measurement changes three things and no more.** It may write down a reading that measurement applied and fixed before its results. It may state what the measurement is and what it lacks. It may register a rule for the versions after it. It moves no published value: the scorer's report on the measurement's runs is byte-identical before and after. A reading chosen after the results is a limitation of that measurement and not one of its rules, even where applying it would move nothing (§0.2-4).\n3. **What identifies the measurement stays the measuring version's.** The stamp is read off the run headers (§2.1), and the registry object it names holds the values the runs were made under. §6.4 of the version that takes the measurement restates those values, and where its rules say more than that object they govern the versions after it.\n4. **Values a version's own panel sets are frozen as an extension.** The runs that set them cannot stamp a registry that holds them. The extension names the registry object it extends, the publication names the extension beside the stamp, and the scorer refuses the measurement's runs where the panel does not give the frozen values. A later version carries the values in the registry its own runs stamp. A comparison with the version that set them reads the extension as well as `registry@v` (§7.6).\n5. **When a value a pilot returns takes effect is §2.3's**: in its own version, ahead of any scored run.\n6. **A version whose scored cells read the held-out variant publishes values a reader cannot re-derive while that variant is withheld.** It says so, and publishes the digest of each withheld trace beside the public ones. The variant moves to the public side at the next version (§9-3), a version that takes the measurement as its own included, and the values are then re-derivable from the published set.\n7. **Third-party documents are published by reference.** A content-side member (§2.4) whose documents belong to others is published as the pins of its sources, the digest of each document and the assembler that rebuilds it from the pins. What reads the documents' text is re-derivable while the sources stay published at those pins. Where one disappears, the version says which quantities that takes out of §2.4's guarantee.\n\n---\n\n## 15. The First Measurement\n\n1.0 takes AOI@2026-12 as its first measurement: 5,600 runs, five frameworks at two models, made under 0.9. `docs/AOI-0.9-publication.md` publishes it. Its registry object is registry@ef3852f8a1966801, with the extension registry-stage5@99646d24a0c4407d. The variant it held out is on the public side from 1.0 on (§14-6).\n\nThis section says what that measurement lacks. A number in parentheses is the item of `docs/AOI-spec-0.9-carry-forward.md` the next measurement takes it up by.\n\n**What it can tell apart**\n\n1. Five of the seven scored axes took one value at every point: I and R 0, V and T 100, K 66.67. The frameworks' AOI-totals span 3.26 points. What separates them is vue's six non-green runs of twenty in the cells P reads at claude-sonnet-5-5, A below 95.45 at two points, and B (19).\n2. P is read from twenty runs at each framework × model point, so a few runs move a composite by several points (10).\n3. L is scored at one point of ten, vue × claude-sonnet-5-5, and demoted at the others, where AOI(0) is 100. vue's value therefore averages two compositions of the scale (§7.2). With L demoted at both its points it would be 61.30 and not 59.88, the lowest of the five either way.\n\n**What it did not measure**\n\n4. No agreement between judges was measured, since one author cannot supply a second judgment. Under §6.4's κ_R row that leaves R at the configuration {R1, R2–5}, T on its success rate, F at 0, D demoted and the runtime route of I unsettled (6).\n5. T's success rate is one an untouched starting tree would also reach. The delivered code of all 400 Migration runs holds none of the forms its task names as the previous API, by a text search (21).\n6. The K context side formed no scale: the slice's median is 0, and every pair of it is excluded (5).\n7. The C-mix document set is 324 tokens, 4% of τ_mix, so Δ_mix is the distance to C2 with that much standing push (1). The pull-suppression side closed on no verdict: C2 fired in 1 of 60 trap runs, against a planning value of 0.4 (2).\n8. The judge's 0 false positives in 505 were measured on pairs that fail the core set, which D never reads (22). The equal-rate condition of §4.5-e was not discharged, so Comprehension is outside §9-3's test.\n9. The specificity side of §5.2-I's test was run on the catalog examples' references and not on the ten reference implementations. It decides one pair of sixty, which is silent on either (20).\n\n**What its instruments did to a result**\n\n10. N_idle was derived on react alone. At angular × claude-opus-5-5 every run of one cell reached it while reading the working tree and was hinted, which lowers that point's AOI-total by 0.90 and angular's value by 0.45 (13).\n11. Three trap placements have no gold document, two at solid and one at svelte. s_R's ceiling is 16.67 and 25 there, against 33.33 elsewhere (14).\n12. The effective-weight norm was settled at X = {D}. At the nine points scored at X = {D, L} the two Repair cells stand at 2.089 times their uniform share, past e_cap (15).\n13. Eleven runs aborted on an expired credential before any call reached the model were run again, by a decision taken after they aborted (12). §2.2's rule on failed starts is for the versions after this one.\n14. The traces label every run's side \"public\", record a boot gate for Comprehension, and emit the harness's own build as `exec.build`. No published value rests on the three (8, 17).\n15. Angular's core suite runs without zone.js, where the starting repository's application runs on it (9). No injection record is a removal, so §4.4's clause on a file boundary decided nothing (7). Seven trap tasks outside the selection hold trees that do not build (11).\n\n**What was decided after its results**\n\n16. Two readings of §7.3 were chosen on 2026-12-13, when the publication's rows were built: that branch (3) is a step after branch (2), and that every pair of incomplete coverage carries the retrievability-limited label. No value rests on either. They decide the state of the P residual row and five labels of the L1 saturation rate row.\n\n**What its publication does not hold**\n\n17. The sealed corpus is published by reference (18).\n18. Some entries §7.5 asks for are not in the publication's rows: in the agent steps and unhinted phase row the tool-latency distribution and the calibration records (3) to (6), which `corpus/run-limit-0.9-stage4.json` and `corpus/knob-calibration-0.9-stage4.json` hold; in the shipped-test edits row the edits into the runner's manifest, the created test files and the reinstatements, of which the runs hold none; and in the trap coverage row whether the catalog passed n_core_max, which at twelve applicable norms against twenty it did not.\n\n---\n\n## Appendix A — Design Decisions Not Taken"
+   }
+  ]
+ }
+]

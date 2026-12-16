@@ -1,0 +1,864 @@
+[
+ {
+  "id": "§2.4, 1",
+  "kind": "instrument",
+  "settled": "The acceptance record holds §5.2-I's two checks per norm and framework, and a fact about a task's core set is published per framework and task where §4.5-c publishes the split.",
+  "ground": "tools/catalog-acceptance.mjs writes example validity and classification validity per norm and framework and nothing about a task; tools/build-bundle.mjs publishes the split with the task (its task.json and its shipped/ tree).",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "published in the acceptance record §5.2-I keeps per framework and task, which is the destination §4.5-c already sends a remedy to (§4.5-c, §5.2-I) — which is what a reader needs",
+    "replace": "published per framework and task where §4.5-c publishes the split — which is what a reader needs"
+   },
+   {
+    "in": "4.5",
+    "find": "is recorded whether or not it succeeds, in the acceptance record §5.2-I publishes and beside the removed placements",
+    "replace": "is recorded whether or not it succeeds, beside the removed placements"
+   }
+  ]
+ },
+ {
+  "id": "§2.4, 2",
+  "kind": "instrument",
+  "settled": "The resolver is carried by `registry@v` through the resolver_id row, and `retriever@v` does not cover it.",
+  "ground": "tools/retrieve.mjs derives its version from what decides a ranking and holds no resolver; catalog/registry-0.9.json freezes the resolver's reading (tools/score/lib/resolve.mjs). §2.1 says the same: the field is named against §9-4 and not against the resolver_id row.",
+  "no_edit": "settled with §2.1, 5"
+ },
+ {
+  "id": "§2.4, 3",
+  "kind": "correction",
+  "settled": "An instrument with no stamp field of its own has a §6.4 row that fixes its identity.",
+  "ground": "Counted: §6.4's instrument rows are diff_id, tokenizer_id, resolver_id and the slice_model half of the n_FW / n_model row (§0.4), and none is the harness's, the retriever's (§2.1) or the judge's, which have stamp fields.",
+  "no_edit": "settled with §2.1, 5"
+ },
+ {
+  "id": "§2.4, 4",
+  "kind": "correction",
+  "settled": "The calibration registry is the member that satisfies both limbs; `mode@v` and `excluded@v` identify content-side components.",
+  "ground": "§2.4's own test applied to each: re-deriving a composite needs the exclusion set itself, and re-deriving the unpriced prose needs the scaffold classification itself, so both are content, and neither holds an instrument as the registry holds diff_id. tools/build-bundle.mjs publishes both as files (catalog/, tools/scaffolds/).",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": ", and what `mode@v` and `excluded@v` cover are the same shape — each is published as the artifact and carried by its identifier, both and not one",
+    "replace": ", and it is published as the artifact and carried by its identifier, both and not one"
+   }
+  ]
+ },
+ {
+  "id": "§2.4, 5",
+  "kind": "instrument",
+  "settled": "What `tasks@v` covers and is not published as the artifact is every member §9-4 marks withheld, the core acceptance set among them.",
+  "ground": "tools/build-bundle.mjs withholds three kinds of file under tasks/: the core set, the held-out variants, and the held-out side's Comprehension answer schemas and keys. They are §9-4's three.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "of which the harness-held core acceptance set is withheld and the rest are not, so it is the one thing that identifier covers which is carried and not also published as the artifact",
+    "replace": "of which the members §9-4 marks withheld, the harness-held core acceptance set among them, are carried and not also published as the artifact"
+   }
+  ]
+ },
+ {
+  "id": "§2.4, 6",
+  "kind": "owner",
+  "settled": "Why §7.6 puts L with D is §7.6's to say: L is computed by different formulas across the panel.",
+  "ground": "§0.4 gives the comparability rules to §7.6, whose bullet on L and D gives the guards as the ground and does not name the tokenizer.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": ", which is also why §7.6 treats L with D on same-instrument grounds",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "§2.4, 7",
+  "kind": "instrument",
+  "settled": "L and K's context side read what the published traces carry and stand on the content side, as V's views do.",
+  "ground": "§2.4 says the property decides and not the enumerations. tools/score/axes/l.mjs reads the verdicts of the C0 and C1 runs; K's context total is the sum of the `tokens` field of `doc.open` events (tools/measure-slice.mjs, tools/score/views/stage5-rows.mjs); tools/score/axes/v.mjs reads `inject.localized` events. None of the three runs the tokenizer or the differ.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "**L** and **K**'s context side read `doc.open` token totals and are therefore on the instrument side, the tokenizer being what fixes the unit (§2.1, §6.4)",
+    "replace": "**L** reads verdicts and **K**'s context side `doc.open` token totals, both carried by the published traces, and both are therefore on the content side"
+   }
+  ]
+ },
+ {
+  "id": "§2.4, 8",
+  "kind": "correction",
+  "settled": "The test is total, and the text does not say whether a class of members outside both halves is empty.",
+  "ground": "Searched: the consolidated text has neither half of the sentence, and the rationale file reports 0.9's \"is empty\" as 0.9's words about a withdrawn disposal.",
+  "no_edit": "The sentence is not in the normative text. The rationale file gives both halves as reasons about a disposal that is not taken."
+ },
+ {
+  "id": "§2.4, 9",
+  "kind": "correction",
+  "settled": "The guarantee has two strengths, and the gates hold the first of them conditional on the published flags.",
+  "ground": "Counted in the sentence itself: it says the gates \"hold this guarantee conditional on the published flags\", which is the first strength with a condition and not a third one. §0.2-2 and §2.1 count two.",
+  "edits": [
+   {
+    "in": "2.4",
+    "find": "the gates from the published flags (above) at a strength of their own: the disjunction",
+    "replace": "the gates from the published flags (above): the disjunction"
+   }
+  ]
+ },
+ {
+  "id": "§2.4, 10",
+  "kind": "owner",
+  "settled": "§7.5's contamination gap is not re-derivable from the published set, and the row makes no claim about the table's other quantities.",
+  "ground": "§0.4 gives the re-derivability guarantee to §2.4, which puts F's borrowed and invented API rates (the micro API-error rates row) on the side that needs the instruments.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "so this value is published and is not re-derivable from that set, which is stated here because every other quantity this table carries is.**",
+    "replace": "so this value is published and is not re-derivable from that set.**"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 1",
+  "kind": "correction",
+  "settled": "Pre-submission verification raises the C2 arm and with it the maximum, so it moves Δ_mix toward zero where Δ_mix is positive, and the reading rule stands on that branch.",
+  "ground": "Computed from the definition, Δ_mix = C-mix − max(C1, C2) (tools/measure-c-mix.mjs takes the same difference): a higher C2 lowers Δ_mix, which shrinks |Δ_mix| only above zero. §3.5 says so itself where it states the residue's sign on both branches.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "A second quantity moves the maximum the same way and it is not a regime gap but a behaviour, so it is disclosed against the same branch",
+    "replace": "A second quantity moves the maximum the other way and it is not a regime gap but a behaviour, so it is disclosed against the other branch"
+   },
+   {
+    "in": "3.5",
+    "find": "which on the Δ_mix < 0 branch moves the difference toward zero exactly as a depressed C1 does",
+    "replace": "which on the Δ_mix > 0 branch moves the difference toward zero, as a depressed C1 does on the Δ_mix < 0 one"
+   },
+   {
+    "in": "3.5",
+    "find": "a version that closes on the negative branch is read against the published share",
+    "replace": "a version that closes on the positive branch is read against the published share"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 2",
+  "kind": "user",
+  "settled": "A C2 arm that never fired is recorded not-decidable.",
+  "ground": "audit §283: the ratio has no denominator, which is the state the third question records.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "the region is empty and the check is recorded not-closable, which is the state the third question records",
+    "replace": "the region is empty and the check is recorded not-decidable, which is the state the third question records"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 3",
+  "kind": "instrument",
+  "settled": "The window and C2's unhinted phase part in three cases: a stall trigger inside the window, a submission inside it that is not green, and a first green inside it.",
+  "ground": "tools/harness.mjs resets the idle interval at every submission (mirrored in tools/score/views/trace-rows.mjs, `idleSince = inv` at an artifact.snapshot), and §2.3 says so; tools/measure-c-mix.mjs measures the phase to the first hint and the window as the first N_idle invocations.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "except in two cases: where a stall trigger ends the phase earlier, and where the run reaches its first green inside the window",
+    "replace": "except in three cases: where a stall trigger ends the phase earlier, where a submission inside the window that is not green resets the idle interval (§2.3), and where the run reaches its first green inside the window"
+   },
+   {
+    "in": "3.5",
+    "find": "at most N_idle steps except where the run reaches its first green inside it — there the boundary of §2.3 holds both triggers silent",
+    "replace": "at most N_idle steps except where the run submits inside it — a submission that is not green resets the interval, and at a first green the boundary of §2.3 holds both triggers silent"
+   },
+   {
+    "in": "7.5",
+    "find": "and the runs §2.3's green boundary carried past it — the classes",
+    "replace": "and the runs a submission inside it carried past it, by §2.3's green boundary or by a reset of the idle interval — the classes"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 4",
+  "kind": "instrument",
+  "settled": "The pull-suppression rate is read over each run's opening N_idle agent steps and not over the unhinted phase.",
+  "ground": "tools/measure-c-mix.mjs takes a firing inside the first N_idle invocations on both arms (`fired_in_window`).",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "that rate reads both arms inside the unhinted phase of §2.3, and Δ_mix has no equivalent restriction",
+    "replace": "that rate reads both arms over the run's opening N_idle agent steps, and Δ_mix has no equivalent restriction"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 5",
+  "kind": "correction",
+  "settled": "The recommended allocation widens the closing region, which §3.5 states.",
+  "ground": "Computed at mid-range rates: the half-width is 21.9 points at the floor's arms (40 against 40 runs) and 19.0 at the recommendation's (40 against 80), so the region inside 25 points is 3.1 and 6.0. The ε_mix row says the region's size is §3.5's.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "what the recommendation buys against a threshold of ε_mix is the narrower closing region the ε_mix row derives",
+    "replace": "what the recommendation buys against a threshold of ε_mix is the wider closing region the decision rule below states"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 6",
+  "kind": "correction",
+  "settled": "The ε_mix row gives the form of the half-width at each arm pair and no figure in points.",
+  "ground": "Read in the row: it writes the standard error and the 1.96 multiplier, and says \"the half-widths in points are not written\".",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "The ε_mix row states the half-width each arm pair yields and names this section for the grid",
+    "replace": "The ε_mix row states the form of the half-width each arm pair yields and names this section for the grid"
+   },
+   {
+    "in": "3.5",
+    "find": "the ε_mix row registers both endpoints and the half-width each yields",
+    "replace": "the ε_mix row registers both endpoints and the form of the half-width each yields"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 7",
+  "kind": "correction",
+  "settled": "Δ_mix is negative where C-mix is below the larger of its two comparison arms.",
+  "ground": "Computed from §3.5's definition, which takes the maximum of the two.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "Where Δ_mix < 0 — C-mix below both comparison arms, which",
+    "replace": "Where Δ_mix < 0 — C-mix below the larger of the two comparison arms, which"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 9",
+  "kind": "owner",
+  "settled": "A pull-suppression region with no positive point makes the check a one-sided test; a Δ_mix region under one step is a point test.",
+  "ground": "§0.4 gives C-mix's decision rule to §3.5, and §3.5 fixes the state's certificate as \"a one-sided statement and not a point match\"; the σ_pull row says \"a one-sided test\" of the same state. On the Δ_mix side the region is two-sided, so under one step it holds zero alone.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "the test σ_pull's row registers for its own closing region — a region narrower than one step is a point test and not an upper bound —",
+    "replace": "the test this bullet registers for the pull-suppression side's closing region — on the Δ_mix side a region narrower than one step is a point test and not an upper bound —"
+   },
+   {
+    "in": "6.4",
+    "find": "Below that the check degenerates to a point test, which is what this row's (iv) computes",
+    "replace": "Below that the check degenerates to a one-sided test, which is what this row's (iv) computes"
+   },
+   {
+    "in": "6.4",
+    "find": "which of its four points is a bound and which is a point test",
+    "replace": "which of its four points is a bound and which is a one-sided test"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 10",
+  "kind": "owner",
+  "settled": "The conversion into grid steps is registered by §3.5, and the σ_pull row reads it.",
+  "ground": "§0.4 gives C-mix's decision rule to §3.5; the σ_pull row says the states and their declaration points are §3.5's.",
+  "no_edit": "settled with §3.5, 9"
+ },
+ {
+  "id": "§3.5, 11",
+  "kind": "instrument",
+  "settled": "The version closes on Δ_mix alone in the not-applicable, not-closable and not-decidable states, and not in the zero-bound-only one.",
+  "ground": "tools/measure-c-mix.mjs: NO_PULL_VERDICT is those three, and a zero-bound-only side enters the conjunction with its own record.",
+  "no_edit": "settled with §11, 1"
+ },
+ {
+  "id": "§3.5, 12",
+  "kind": "instrument",
+  "settled": "The conjunction's closure is recorded in one of two forms, and a closure on Δ_mix alone records the state that produced it.",
+  "ground": "tools/measure-c-mix.mjs, `verdict()`: one of two records where both sides close, and a third where the pull-suppression side produces no verdict.",
+  "no_edit": "The two do not conflict: \"one of two things\" is said of the closure in which both bounds hold, and the third record is of the closure §3.5 registers apart from it."
+ },
+ {
+  "id": "§3.5, 13",
+  "kind": "instrument",
+  "settled": "The decision rule is applied once, on the pilot framework, and closes on Δ_mix alone where that framework has no trap row.",
+  "ground": "tools/measure-c-mix.mjs refuses a population of more than one framework and returns one verdict.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "which reports a measured zero denominator — and the decision rule below closes on Δ_mix alone for that framework.",
+    "replace": "which reports a measured zero denominator — and where that framework is the pilot the decision rule below closes on Δ_mix alone."
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 14",
+  "kind": "instrument",
+  "settled": "The C-mix trap arm falls with n_trap and the C2 arm stays at the registered trap seed total.",
+  "ground": "tools/lib/allocation.mjs runs ⌈60 / n_trap⌉ seeds per trap task and variant, so the C2 arm at one variant holds 60 runs at every n_trap from 1 to 4, and the C-mix arm holds n_trap × 10. The σ_pull row says the same.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "Both arms are functions of the pilot framework's n_trap (§6.4's σ_pull row: n_trap × s_base under C-mix, n_trap × s_trap under C2), and at a thin enough row",
+    "replace": "The C-mix arm is a function of the pilot framework's n_trap (§6.4's σ_pull row: n_trap × s_base under C-mix, the trap seed total under C2), and at a thin enough row"
+   },
+   {
+    "in": "11",
+    "find": "both of σ_pull's arms are functions of the pilot's own n_trap, so at a thin enough row",
+    "replace": "σ_pull's C-mix arm is a function of the pilot's own n_trap, so at a thin enough row"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 15",
+  "kind": "instrument",
+  "settled": "The bound reads three `doc.open` totals, under C2, C1 and C-mix.",
+  "ground": "tools/score/views/trace-rows.mjs (effectiveContext) publishes the row with a C2, a C1 and a C-mix entry, and §7.5's row says the bound reads every condition's total.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "the two totals are published in that row and read beside the realized gap",
+    "replace": "the three totals are published in that row and read beside the realized gap"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 16",
+  "kind": "instrument",
+  "settled": "The unsubmitted share is the complement of the submission rate pooled over the Generation cells under C2.",
+  "ground": "tools/score/views/trace-rows.mjs takes both over the same runs: `generation_pooled_per_condition` at c2 in the submission and green rates row, and `c2_generation_with_no_first_submission` in the exec.test invocations row.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "and this is its complement over a differently drawn population — pooled over the Generation cells and restricted to C2.",
+    "replace": "and this is the complement of its Generation-pooled figure under C2."
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 17",
+  "kind": "correction",
+  "settled": "More than one of the states can hold at once at the pilot, and not all of them.",
+  "ground": "An empty closing region and a non-empty one exclude each other, so not-closable and zero-bound-only cannot hold together. The paragraph that opens the order says \"more than one of them\".",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "where every one of the states can hold at once",
+    "replace": "where more than one of the states can hold at once"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 18",
+  "kind": "correction",
+  "settled": "The clamp is needed at the bottom, where C-mix fires more often than C2.",
+  "ground": "Computed: 1 − ρ is under 0 where ρ is over 1, and it never passes 1.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "3.5",
+    "find": "The clamp is needed at the top because",
+    "replace": "The clamp is needed at the bottom because"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 19",
+  "kind": "correction",
+  "settled": "What is cited is the Execution bullet.",
+  "ground": "§3.5 has Execution and Judged quantities as two bullets, and both citations stand in the second.",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "the C-mix arm is this bullet's Execution clause's own Generation task count",
+    "replace": "the C-mix arm is the Execution bullet's own Generation task count"
+   },
+   {
+    "in": "3.5",
+    "find": "the one variant this bullet's Execution clause registers",
+    "replace": "the one variant the Execution bullet registers"
+   }
+  ]
+ },
+ {
+  "id": "§3.5, 20",
+  "kind": "instrument",
+  "settled": "The comparison arm is the pilot's own scored Generation runs.",
+  "ground": "tools/measure-c-mix.mjs reads one pilot directory and refuses traces from more than one framework; the ε_mix row says \"the pilot's own scored Generation runs\".",
+  "edits": [
+   {
+    "in": "3.5",
+    "find": "the comparison arm is the version's scored Generation runs at n_para variants",
+    "replace": "the comparison arm is the pilot's own scored Generation runs at n_para variants"
+   }
+  ]
+ },
+ {
+  "id": "§4.1, 1",
+  "kind": "correction",
+  "settled": "§4.1 is cited for tasks sharing an anchoring norm, and not for the correlation of their errors.",
+  "ground": "Searched §4.1: it says one norm may anchor tasks at more than one level, and nothing about errors.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "because tasks sharing a norm have correlated errors (§4.1)",
+    "replace": "because tasks sharing a norm (§4.1) have correlated errors"
+   },
+   {
+    "file": "rationale",
+    "in": "7.4",
+    "find": "Tasks that share an anchoring norm have correlated errors (§4.1)",
+    "replace": "Tasks that share an anchoring norm (§4.1) have correlated errors"
+   }
+  ]
+ },
+ {
+  "id": "§4.1, 2",
+  "kind": "correction",
+  "settled": "That a trap task is authored on the framework's own scaffold is cited to §3.6.",
+  "ground": "§4.1 and §4.5-c name the framework's silent set and no scaffold; §3.6 has \"the scaffold of each task's starting repository\".",
+  "edits": [
+   {
+    "in": "5.3",
+    "find": "a trap task is authored against the framework's own scaffold (§4.1, §4.5-c), so",
+    "replace": "a trap task is authored against the framework's own scaffold (§3.6), so"
+   }
+  ]
+ },
+ {
+  "id": "§4.1, 3",
+  "kind": "correction",
+  "settled": "The loss bounded at 1 is cited to §5.2-I, and the second pointer is gone.",
+  "ground": "Read: the rationale file has \"the total loss §5.2-I bounds at 1 reaches 4/3\", §5.2-I states that bound, and neither file has \"the next paragraph\" in §4.1.",
+  "no_edit": "The split already corrected both pointers."
+ },
+ {
+  "id": "§4.1, 4",
+  "kind": "instrument",
+  "settled": "Changing one norm's classification can take that norm's tasks out and moves no retained norm's.",
+  "ground": "tools/select-traps.mjs, rerun(): the pairs of norms still silent are held, and a vacated slot is filled from norms not in the selection, so another norm's task can enter. §5.2-I keeps a surfaced → silent norm out of the trap row in that version.",
+  "edits": [
+   {
+    "in": "4.1",
+    "find": "changing one norm's classification adds or removes that norm's tasks and moves no other norm's —",
+    "replace": "changing one norm's classification can remove that norm's tasks and moves no retained norm's —"
+   }
+  ]
+ },
+ {
+  "id": "§4.1, 5",
+  "kind": "correction",
+  "settled": "The property that key 5 decides which norm sits at which level is the first of the three §4.1 discloses.",
+  "ground": "Counted in §4.1's list: key 5, then key 1, then key 3.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "the third disclosed property of the selection order is that those pairs",
+    "replace": "the first disclosed property of the selection order is that those pairs"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 1",
+  "kind": "user",
+  "settled": "The judge's rates are read on the one-sided 95% lower limit, against the substituted value where a threshold is inexpressible.",
+  "ground": "audit §283: §5.2-D registers the limit, and tools/check-judge.mjs applies it through tools/judge.mjs. Recomputed with tools/clopper-pearson.mjs: at pools of 1, 3, 7 and 9 tasks the substituted value admits 0, 3, 6 and 7 errors where θ'_D admits 2, 4, 7 and 8.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "**What the substitution changes is the published effective threshold and not the verdict**: error counts are integers, so \"rate ≤ θ'_D\" already means \"errors ≤ ⌊θ'_D · N⌋\", and the nearest expressible value below θ'_D admits exactly that count — the two rules agree on every pool.",
+    "replace": "**The rates are read against the substituted value on the one-sided 95% lower limit §5.2-D registers**, so the substitution can change the verdict as well as the published threshold."
+   },
+   {
+    "file": "rationale",
+    "in": "4.5",
+    "find": "The substitution is a formalization of the\ntruncation the direct comparison already performs. It is registered because the\n*value* the version was judged at is otherwise unpublished, not because a verdict\nwould move without it. Saying \"conservative direction\" without stating that the\nverdict does not change would invite the opposite reading.",
+    "replace": "It is registered because the *value* the\nversion was judged at is otherwise unpublished."
+   },
+   {
+    "file": "rationale",
+    "in": "4.5",
+    "find": "non-equivalent held-out count admits no positive error at θ'_D",
+    "replace": "non-equivalent held-out count expresses no positive rate at or under θ'_D"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 2",
+  "kind": "user",
+  "settled": "Four routes take a task out of a version: §5.2-I's catalog acceptance, §4.5-c's floor, §4.5-c's equivalence constraint and §4.5-d's replenishment. A framework-independent task leaves every framework and a trap placement leaves one.",
+  "ground": "audit §283: four routes, §4.5-d's included, and how far each reaches. No task was removed at AOI@2026-12.",
+  "edits": [
+   {
+    "in": "4.1",
+    "find": "§5.2-I's catalog acceptance and §4.5-c's two removals each take a task out of a version",
+    "replace": "§5.2-I's catalog acceptance, §4.5-c's two removals and §4.5-d's each take a task out of a version"
+   },
+   {
+    "in": "4.5",
+    "find": "**This section holds two removals** —",
+    "replace": "**§4.5-c holds two removals** —"
+   },
+   {
+    "in": "4.5",
+    "find": "is **replenished** to it before the version is scored; a task that cannot be replenished is not used.",
+    "replace": "is **replenished** to it before the version is scored; a task that cannot be replenished is not used, for every framework at once."
+   },
+   {
+    "in": "4.5",
+    "find": "this section's own \"not used\" branches, and §4.5-c's minimum core set floor where it reaches a framework-independent task each remove one —",
+    "replace": "§4.5-c's cross-framework equivalence constraint, §4.5-c's minimum core set floor where it reaches a framework-independent task, and §4.5-d's own \"not used\" branch each remove one —"
+   },
+   {
+    "in": "4.5",
+    "find": "the two-task condition below is read against all three.",
+    "replace": "the two-task condition below is read against all four."
+   },
+   {
+    "in": "6.1",
+    "find": "; and §4.5-c's **cross-framework equivalence constraint** removes a task whose split cannot be made equivalent across the panel, which reaches the framework-independent scored tasks alone.",
+    "replace": "; §4.5-c's **cross-framework equivalence constraint** removes a task whose split cannot be made equivalent across the panel, which reaches the framework-independent scored tasks alone; and §4.5-d removes a task whose equivalence pair set cannot be replenished, which reaches the framework-independent code-producing tasks alone."
+   },
+   {
+    "in": "6.1",
+    "find": "and §4.5-c's minimum core set floor and its cross-framework equivalence constraint each remove tasks from a version",
+    "replace": "and §4.5-c's two removals, §4.5-d's and §5.2-I's each remove tasks from a version"
+   },
+   {
+    "in": "6.1",
+    "find": "which takes nine of the twelve removed by those two constraints together",
+    "replace": "which takes nine of the twelve removed by those routes together"
+   },
+   {
+    "in": "6.2",
+    "find": "§5.2-I's catalog acceptance, §4.5-c's minimum core set floor or §4.5-c's cross-framework equivalence constraint held out of the version",
+    "replace": "§5.2-I's catalog acceptance, §4.5-c's minimum core set floor, §4.5-c's cross-framework equivalence constraint or §4.5-d's \"not used\" branch held out of the version"
+   },
+   {
+    "in": "7.5",
+    "find": "held out of the version by §5.2-I's catalog acceptance or by §4.5-c's cross-framework equivalence constraint moves the count",
+    "replace": "held out of the version by §5.2-I's catalog acceptance, by §4.5-c's cross-framework equivalence constraint or by §4.5-d's \"not used\" branch moves the count"
+   },
+   {
+    "in": "7.5",
+    "find": "for each task §4.5-c's minimum core set floor, §4.5-c's cross-framework equivalence constraint or §5.2-I's catalog acceptance took out of the version, the task's identity and which of the three removed it",
+    "replace": "for each task §4.5-c's minimum core set floor, §4.5-c's cross-framework equivalence constraint, §4.5-d's \"not used\" branch or §5.2-I's catalog acceptance took out of the version, the task's identity and which of the four removed it"
+   },
+   {
+    "in": "7.5",
+    "find": "it falls with n_lev, and §4.5-c's two removals can take it lower still",
+    "replace": "it falls with n_lev, and §4.5-c's two removals, §4.5-d's and §5.2-I's can take it lower still"
+   },
+   {
+    "in": "7.5",
+    "find": "it is re-derived whenever a hold-out moves n (§4.5-c, §5.2-I)",
+    "replace": "it is re-derived whenever a hold-out moves n (§4.5-c, §4.5-d, §5.2-I)"
+   },
+   {
+    "in": "10",
+    "find": "where §4.5-c's minimum core set floor or its cross-framework equivalence constraint, or §5.2-I's hold-out of a task",
+    "replace": "where §4.5-c's minimum core set floor or its cross-framework equivalence constraint, §4.5-d's \"not used\" branch, or §5.2-I's hold-out of a task"
+   },
+   {
+    "in": "10",
+    "find": "§4.5-c's and §5.2-I's removals take a task out of a version (§10-1)",
+    "replace": "§4.5-c's, §4.5-d's and §5.2-I's removals take a task out of a version (§10-1)"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 3",
+  "kind": "user",
+  "settled": "A placement the floor removes lowers n_trap where the narrowed set cannot fill T_max, and n_lev where a level has no placement left.",
+  "ground": "audit §283; tools/select-traps.mjs does it: run on a pool whose one L4 placement is taken out, it fills four slots over three levels.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "so removing one placement while candidates remain makes the selection draw a different pair and leaves n_trap, n_lev and s_trap where they were —",
+    "replace": "so removing one it would have drawn while candidates remain makes the selection draw a different pair and leaves n_trap and s_trap where they were, n_lev falling only where a level has no placement left —"
+   },
+   {
+    "in": "4.5",
+    "find": "on the trap row the reduction is a fall in n_trap, and the registered trap seed total",
+    "replace": "on the trap row the reduction is a fall in n_trap where the narrowed set cannot supply T_max placements, and the registered trap seed total"
+   },
+   {
+    "in": "7.5",
+    "find": "lowers n_trap and n_lev and produces no label at all",
+    "replace": "can lower n_trap or n_lev and produces no label at all"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 4",
+  "kind": "instrument",
+  "settled": "A removal changes the trapped norms only where the selection would have drawn the placement.",
+  "ground": "tools/select-traps.mjs takes the best candidate over the pool less the removed placements: with an undrawn placement taken out it returns the same selection, and with a drawn one it draws another norm where one is left.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "**What the removal always moves is *which* norms are trapped,",
+    "replace": "**What the removal moves, where the selection would have drawn the placement, is *which* norms are trapped,"
+   },
+   {
+    "in": "4.5",
+    "find": "so a placement this floor removes lowers the framework's R_effective by exactly the share that norm carried,",
+    "replace": "so a norm the selection would have drawn and this floor leaves untrapped lowers the framework's R_effective by exactly the share that norm carried where no other is drawn in its place,"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 5",
+  "kind": "correction",
+  "settled": "The floor settles at authoring; §5.2-I's hold-out settles at Stage 4 entry.",
+  "ground": "§5.2-I: catalog acceptance \"runs at Stage 4 entry\". §4.5-d itself ends \"at Stage 4 entry or earlier\".",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "it settles at authoring and therefore before Stage 4 entry as the other two do, and",
+    "replace": "it settles at authoring and therefore before Stage 4 entry, and"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 6",
+  "kind": "instrument",
+  "settled": "Five quantities read the gold document set, the off-corpus green trap runs among them.",
+  "ground": "tools/score/views/r-rows.mjs counts a green, unhinted trap run off-corpus where it opened none of its norm's gold documents; §5.2-R defines it so.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "because four separate quantities read it — R2's recall denominator, R3's precision criterion (§5.2-R), T's",
+    "replace": "because five separate quantities read it — R2's recall denominator, R3's precision criterion and the off-corpus green trap runs (§5.2-R), T's"
+   },
+   {
+    "in": "4.5",
+    "find": "R2's recall and R3's precision read the targeted norm",
+    "replace": "R2's recall, R3's precision and the off-corpus green trap runs read the targeted norm"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 7",
+  "kind": "owner",
+  "settled": "A free-text adjudicator would be a further measurement instrument; §7.3 counts the ones there are.",
+  "ground": "§0.4 gives the enumeration of conformance-tested instruments to §7.3, which has seven.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "would introduce a fourth measurement instrument",
+    "replace": "would introduce a further measurement instrument"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 9",
+  "kind": "instrument",
+  "settled": "A green run shows that a change was made only where its task's starting tree fails the core set.",
+  "ground": "tools/check-tasks.mjs requires a Repair task's starting tree to miss at least one core assertion and a Migration task's to meet every one, and both Migration tasks' manifests record all five met. §4.5-c asks for a failing starting tree of a task with injected errors alone.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "and a green run is in that state only where",
+    "replace": "and a green run of a task whose starting tree fails the core set is in that state only where"
+   },
+   {
+    "in": "2.2",
+    "find": "green being a submission that passes a core set §4.5-c requires the starting tree to fail, which establishes",
+    "replace": "green being a submission that passes a core set that tree does not, which establishes"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 10",
+  "kind": "correction",
+  "settled": "Deliverables (d), (e) and (f) each say which tasks they are for, and what the pre-authored trap tasks ship is stated apart.",
+  "ground": "Read: §4.5-d keeps the pair sets to the ten framework-independent code-producing tasks, §4.5-e is for Comprehension, and §4.5-f has \"no set\" as one of its four bases.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "**Not every deliverable is required of every task, and the exception is the pre-authored trap tasks.**",
+    "replace": "**Not every deliverable is required of every task: (d), (e) and (f) each say which tasks they are for, and what a pre-authored trap task ships is stated here.**"
+   }
+  ]
+ },
+ {
+  "id": "§4.5, 11",
+  "kind": "correction",
+  "settled": "That a trap task is authored on the framework's own scaffold is cited to §3.6.",
+  "ground": "The same citation as §4.1, 2.",
+  "no_edit": "settled with §4.1, 2"
+ },
+ {
+  "id": "§9, 1",
+  "kind": "instrument",
+  "settled": "§9-4 freezes the push grid with the run allocation that is laid over it.",
+  "ground": "catalog/harness-0.9.json freezes every cell of the allocation with its condition and its `tau`, so the three points of §3.2's grid (C0, 8,000 and 32,000) are inside harness@v; tools/lib/allocation.mjs holds them as TAU_BASE and TAU_MAX.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "**the run allocation of §10-1** — carried here because",
+    "replace": "**the run allocation of §10-1**, with the push grid of §3.2 it is laid over — carried here because"
+   }
+  ]
+ },
+ {
+  "id": "§9, 2",
+  "kind": "owner",
+  "settled": "The run allocation is one of the classes of constant §0.2-4 registers outside §6.4, and §9-4 gives no count of them.",
+  "ground": "§0.4 gives those classes to §0.2-4, which lists three.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "because §0.2-4 registers that one class of numeric constant outside §6.4",
+    "replace": "because §0.2-4 registers that class of numeric constant outside §6.4"
+   }
+  ]
+ },
+ {
+  "id": "§9, 3",
+  "kind": "user",
+  "settled": "Past traces are enough for a sustained challenge only where the trap selection and every file in the tree stay as they were; the affected cells run again otherwise.",
+  "ground": "audit §283: a file moved to documentation leaves the tree of C0, C1 and the trap row, and a reclassified norm can change the trap selection. No challenge was made at AOI@2026-12.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "the schema is unchanged, so re-aggregation of past traces suffices",
+    "replace": "the schema is unchanged, so re-aggregation of past traces suffices where the trap selection and every file in the working tree stay as they were, and the affected cells run again where they do not"
+   }
+  ]
+ },
+ {
+  "id": "§9, 4",
+  "kind": "owner",
+  "settled": "A norm's recorded classification is in the catalog's status matrix, and the Stage 2 record is the level data, the removed placements and the trap selection.",
+  "ground": "§0.4 gives the frozen-component list to §9-4, which defines the Stage 2 record by those three and puts the FW × norm status matrix inside the catalog.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "Norms that fall to silent this way are surfaced in the Stage 2 record, so",
+    "replace": "Norms that fall to silent this way are surfaced in the catalog's status matrix, so"
+   }
+  ]
+ },
+ {
+  "id": "§9, 5",
+  "kind": "instrument",
+  "settled": "The `judge` field covers the equivalence judge.",
+  "ground": "tools/harness.mjs stamps the field with tools/judge.mjs's version and nothing else, no κ agreement instrument was built at 0.9, and §9-4, the only list of what is frozen, has the equivalence judge alone.",
+  "edits": [
+   {
+    "in": "2.1",
+    "find": "`judge` covers the equivalence judge of §5.2-D and the κ agreement instrument that grades it;",
+    "replace": "`judge` covers the equivalence judge of §5.2-D;"
+   }
+  ]
+ },
+ {
+  "id": "§9, 6",
+  "kind": "instrument",
+  "settled": "A count of observations at one framework × model point is the sample behind a rate and not a single-model value.",
+  "ground": "tools/score/views/common.mjs publishes a point-level figure only where a row names the point grain, and never a point's axis or composite; tools/score/views/r-rows.mjs publishes R's admissible counts per point beside a rate that is the mean over the points.",
+  "no_edit": "The two do not conflict: §7.5's row asks for the count at the grain §5.2-R judges its criterion at, and the rate beside it is the framework's."
+ },
+ {
+  "id": "§10, 1",
+  "kind": "owner",
+  "settled": "The rows that send a state to §10-1's branch are the members of the allocation list whose (iii) names it.",
+  "ground": "§0.4: a registry row holds \"which section's branch fires when the threshold is not met, named by section\". Read in §6.4: T_max, n_min, g_fire, σ_pull, h_min and d_min / d_near name another section or none.",
+  "edits": [
+   {
+    "in": "10",
+    "find": "because the registry rows §0.4's allocation list enumerates name it** — **the senders are the members of that list, which owns the membership, and this clause states no predicate of its own**",
+    "replace": "because rows of §0.4's allocation list name it** — **the senders are the members of that list whose (iii) names this clause, and this clause states no predicate of its own**"
+   }
+  ]
+ },
+ {
+  "id": "§10, 2",
+  "kind": "instrument",
+  "settled": "The trap block is flat under a removal while n_trap stays at or above one.",
+  "ground": "tools/lib/allocation.mjs: ⌈60 / n_trap⌉ seeds per trap task at n_trap ≥ 1 and no trap cell at 0. §4.5-c and §10's own column (320 against 560) say the same.",
+  "edits": [
+   {
+    "in": "10",
+    "find": "the trap block being fixed in total either way and the trap block does not move at all, s_trap's registered rule holding the seed total fixed",
+    "replace": "the trap block being fixed in total either way while n_trap stays at or above one, s_trap's registered rule holding the seed total fixed"
+   }
+  ]
+ },
+ {
+  "id": "§10, 3",
+  "kind": "correction",
+  "settled": "The floor understates the recommended configuration by 30% where a trap row runs.",
+  "ground": "Computed: (800 − 560) / 800 = 0.30.",
+  "edits": [
+   {
+    "file": "rationale",
+    "in": "10",
+    "find": "the recommended configuration by more than a third.",
+    "replace": "the recommended configuration by 30% where a trap row runs."
+   }
+  ]
+ },
+ {
+  "id": "§10, 4",
+  "kind": "correction",
+  "settled": "The run figures are exact products.",
+  "ground": "Computed at the registered panel of 5 × 2: 560 × 10 = 5,600, 800 × 10 = 8,000, 80 × 5 = 400 and 80 × 10 = 800. Stage 5 ran 5,600.",
+  "edits": [
+   {
+    "in": "10",
+    "find": "**≈5,600 at the floor and ≈8,000 at the recommendation are upper ends**",
+    "replace": "**5,600 at the floor and 8,000 at the recommendation are upper ends**"
+   },
+   {
+    "in": "10",
+    "find": "80 · n_FW ≈ 400 across the registered panel",
+    "replace": "80 · n_FW = 400 across the registered panel"
+   },
+   {
+    "in": "10",
+    "find": "80 · n_panel ≈ 800 runs across the registered panel",
+    "replace": "80 · n_panel = 800 runs across the registered panel"
+   }
+  ]
+ },
+ {
+  "id": "§10, 5",
+  "kind": "correction",
+  "settled": "The fallback's panel figure is an upper end because its trap side follows n_trap.",
+  "ground": "§10's per-framework floor is 560 at every n_trap from 1 to T_max, so its reason is not the fallback's.",
+  "edits": [
+   {
+    "in": "10",
+    "find": "**The panel figure is an upper end and not a total**, for the same reason the per-framework floor above is: n_trap is",
+    "replace": "**The panel figure is an upper end and not a total**: n_trap is"
+   }
+  ]
+ },
+ {
+  "id": "§10, 6",
+  "kind": "correction",
+  "settled": "The C-mix fallback changes the standing allocation, and is not the only branch that does.",
+  "ground": "§10-1 registers three others: a removed task is allocated zero, the floor is raised to the recommendation, and the carve-out is re-registered.",
+  "edits": [
+   {
+    "in": "10",
+    "find": "because it is the one branch in this document that changes the standing allocation**",
+    "replace": "because it changes the standing allocation**"
+   }
+  ]
+ },
+ {
+  "id": "§10, 7",
+  "kind": "instrument",
+  "settled": "Judge conformance is read off the authored pair sets.",
+  "ground": "tools/check-judge.mjs reads tasks/*/pairs and no trace; §12 Stage 4(a′) calls the samples \"Stage 2 and Stage 3 artifacts rather than pilot runs\".",
+  "edits": [
+   {
+    "in": "10",
+    "find": "are read off runs the allocation already buys or off synthesized traces",
+    "replace": "are read off runs the allocation already buys or off synthesized or authored artifacts"
+   }
+  ]
+ }
+]

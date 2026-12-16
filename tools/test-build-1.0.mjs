@@ -47,6 +47,14 @@ refused(change({ edits: [{ in: '6.4', find: '| fixed now |', replace: '|' }] }),
   ok(!r.problems.length, 'the rule cell of a row can be edited', JSON.stringify(r.problems));
 }
 {
+  const B = BASE.replace('| 5 | fixed now', '| 5, the ground §9 states | fixed now');
+  const e = (o) => build(B, [change({ edits: [{ in: '6.4', find: '5, the ground §9 states', replace: '5', ...o }] })], IDS);
+  ok(e({}).problems.some((p) => /value cell moved/.test(p)), 'the prose of a value cell is refused unless the edit says so');
+  ok(!e({ cell: 'prose' }).problems.length, 'the prose of a value cell can be cut where the edit says so', JSON.stringify(e({ cell: 'prose' }).problems));
+  ok(e({ cell: 'prose', replace: '6' }).problems.some((p) => /a number of the value cell moved/.test(p)), 'a number moved under that name is refused');
+  ok(build(B, [change({ edits: [{ in: '1.1', cell: 'prose', find: 'A rule.', replace: 'x' }] })], IDS).problems.some((p) => /is for the prose/.test(p)), 'the name is for §6.4 alone');
+}
+{
   const R = ['# Reasons', '', '### 1.1 One', '', 'Because of this.', ''].join('\n');
   const r = build(BASE, [change({ edits: [{ file: 'rationale', in: '1.1', find: 'this.', replace: 'that.' }] })], IDS, R);
   ok(!r.problems.length && r.rationale.includes('Because of that.') && r.text === BASE, 'an edit to the reasons leaves the rules alone', JSON.stringify(r.problems));

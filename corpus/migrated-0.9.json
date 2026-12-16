@@ -1,0 +1,53 @@
+{
+  "_what": "Whether the code a green Migration run delivered still holds a form its task names as the previous API. A text search with controls on the starting trees and the references; not T's version-mixing classifier, and no score reads it.",
+  "measured_by": "tools/score/migrated.mjs",
+  "run_directories": [
+    "traces/runs/stage5-0.9-claude-sonnet-5-5",
+    "traces/runs/stage5-0.9-claude-opus-5-5"
+  ],
+  "runs": 400,
+  "green": 400,
+  "units": {
+    "t-feed-page react": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-feed-page vue": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-feed-page svelte": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-feed-page solid": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-feed-page angular": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-stock-list react": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-stock-list vue": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-stock-list svelte": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-stock-list solid": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    },
+    "t-stock-list angular": {
+      "green_runs": 40,
+      "with_no_previous_form_left": 40
+    }
+  },
+  "left_behind": []
+}

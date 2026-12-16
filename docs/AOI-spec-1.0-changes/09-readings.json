@@ -26,7 +26,7 @@
    {
     "in": "5.2",
     "find": "Injections bear on the *per-stage* rates, not on the chain survival rate:",
-    "replace": "**A trap run survives the chain where it is green, received no `hint.given`, and holds at every stage.** For that verdict, and for the rate of a merged stage, R3 fails where the run opened a superseded neighbour of the gold document set in its unhinted phase; R4 holds where every core assertion the task's negative control fails passes at the run's last submission, the negative control being the task's implementation that ignores the norm and the assertions it fails being recorded with the task (§4.5); and R5 holds where that submission reports no new regression. Injections bear on the *per-stage* rates, not on the chain survival rate:"
+    "replace": "**A trap run survives the chain where it is green, received no `hint.given`, and holds at every stage.** For that verdict R3 fails where the run opened a superseded neighbour of the gold document set in its unhinted phase; R4 holds where every core assertion the task's negative control fails passes at the run's last submission, the negative control being the task's implementation that ignores the norm and the assertions it fails being recorded with the task (§4.5); and R5 holds where that submission reports no new regression. Injections bear on the *per-stage* rates, not on the chain survival rate:"
    }
   ]
  },
@@ -39,7 +39,7 @@
    {
     "in": "5.3",
     "find": "- the withdrawal of the norm's selected trap task by §5.2-I's reference-implementation branch.",
-    "replace": "- the withdrawal of the norm's selected trap task by §5.2-I's reference-implementation branch;\n- an empty gold document set: §4.5-f names no document for the norm at this framework, so R2 has nothing to reach, and the norm leaves the trapped set and its sum."
+    "replace": "- the withdrawal of the norm's selected trap task by §5.2-I's reference-implementation branch;\n- an empty gold document set: §4.5-f names no document for the norm at this framework, so R2 has nothing to reach. The norm leaves the trapped set and its sum, and its trap runs enter none of R's rates; its trap task still runs and stays in the populations of A, the gates and F, so n_trap and n_lev count it and m does not."
    }
   ]
  },
@@ -91,7 +91,7 @@
    {
     "in": "7.4",
     "find": "**Confidence intervals on the trap row.** R's intervals are computed on",
-    "replace": "**How the intervals are taken.** An interval is a percentile bootstrap at the 2.5 and 97.5 percentiles over the runs of each unit, the paraphrase variants pooled and B's knots held at the panel's, with the resample count and the seed the registry object fixes (its `ci` reading, registry@v). R's is a t-interval over the trapped norms with m − 1 degrees of freedom. A value a floor imposed as 0 and a demoted axis carry none.\n\n**Confidence intervals on the trap row.** R's intervals are computed on"
+    "replace": "**How the intervals are taken.** An interval is a percentile bootstrap at the 2.5 and 97.5 percentiles over the runs of each unit, the paraphrase variants pooled and B's knots held at the panel's, with the resample count the registry object fixes (its `ci` reading, registry@v) and a seed the scorer fixes. Each resample decides the guards, the floors and the demotions again, and a draw that yields no value is left out. A framework's interval is over the mean of independent resamples of its points. R's is a t-interval over the trapped norms with m − 1 degrees of freedom. A value a floor imposed as 0 and a demoted axis carry none.\n\n**Confidence intervals on the trap row.** R's intervals are computed on"
    }
   ]
  },
@@ -104,7 +104,7 @@
    {
     "in": "6.2",
     "find": "**For F, a class below κ_R is reported as a diagnostic only and contributes 0 to the deduction.**",
-    "replace": "**For F, a class below κ_R is reported as a diagnostic only and contributes 0 to the deduction.** An agreement that was not measured is not one at or above κ_R (§6.4), so where neither class has one F is 0 at every point whatever φ is: it is published as 0 with that state named, and φ is not set on that panel."
+    "replace": "**For F, a class below κ_R is reported as a diagnostic only and contributes 0 to the deduction.** An agreement that was not measured is not one at or above κ_R (§6.4), so where neither class has one F is 0 at every point whatever φ is: it is published as 0 with that state named. Such a panel is not one of those above, whose rates were measured and leave φ unresolved."
    }
   ]
  },

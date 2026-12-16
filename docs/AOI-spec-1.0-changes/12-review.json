@@ -1,0 +1,235 @@
+[
+ {
+  "id": "settled: the touched-file knots",
+  "kind": "reading",
+  "settled": "K's touch side was read at 1 / 4, which the Stage 4 slice settled, where the row registers 1 / 10.",
+  "ground": "registry@ef3852f8a1966801, settled.touched_file_knots: re-derived at the slice, before any scored run (audit §242, §243); tools/score/lib/context.mjs reads it. At 1 / 10 K would be 88.89 and not 66.67 at every point.",
+  "edits": [
+   {
+    "in": "6.4",
+    "cell": "settled",
+    "find": "| touched-file knots x_floor / x_cap (§7.1) | 1 / 10",
+    "replace": "| touched-file knots x_floor / x_cap (§7.1) | 1 / 10, and 1 / 4 for the first measurement (§15), whose Stage 4 slice re-derived x_cap"
+   }
+  ]
+ },
+ {
+  "id": "reading: the median of an even count",
+  "kind": "reading",
+  "settled": "The median of an even number of values is the mean of the two central ones.",
+  "ground": "tools/score/lib/stats.mjs, written before any Stage 5 result (2026-12-03); B, K and V read it. With the lower median B's lower knot would be 359 and not 375.17.",
+  "edits": [
+   {
+    "in": "7.1",
+    "find": "then a uniform mean over the cells that supply the view. **The mean over conditions",
+    "replace": "then a uniform mean over the cells that supply the view. The median of an even number of values is the mean of the two central ones; §6.3's panel median is the lower one by that section's own rule. **The mean over conditions"
+   }
+  ]
+ },
+ {
+  "id": "instrument: the differ's alignment",
+  "kind": "instrument",
+  "settled": "The alignment is the longest common subsequence as the harness computes it, and a file keeping exactly half its lines is read as renamed.",
+  "ground": "tools/lib/localize.mjs, which harness@v covers (catalog/harness-0.9.json, modules), and tools/score/lib/evidential.mjs, which compares the kept share with the threshold by \"at least\". No scored run renamed a starting file.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "and which reported hunks are formatting-only, are what the instrument settles.",
+    "replace": "and which reported hunks are formatting-only, are what the instrument settles. The alignment is the longest common subsequence of the two files' lines as the harness computes it (harness@v): how a tie is broken, and when a difference is too large to align, are its."
+   },
+   {
+    "in": "6.4",
+    "find": "**Fifty is the point at which a file is read as renamed exactly while more of it survives than is rewritten**",
+    "replace": "**Fifty is the point at which a file is read as renamed while at least as much of it survives as is rewritten**"
+   }
+  ]
+ },
+ {
+  "id": "correction: the trapped-norm count",
+  "kind": "correction",
+  "settled": "m leaves out the norms §5.3 untraps for an empty gold document set.",
+  "ground": "follows the reading empty_gold_set; tools/score/axes/r.mjs counts m so.",
+  "edits": [
+   {
+    "in": "4.1",
+    "find": "- **m** is the number of distinct norms the selection uses — the trapped-norm count;",
+    "replace": "- **m** is the number of distinct norms the selection uses, less those §5.3 untraps for an empty gold document set — the trapped-norm count;"
+   },
+   {
+    "in": "5.2",
+    "find": "m is the trapped-norm count fixed by the selection rule of §4.1.",
+    "replace": "m is the trapped-norm count of §4.1."
+   },
+   {
+    "in": "5.2",
+    "find": "except at R1, which is read on every trap run in its unhinted phase;",
+    "replace": "except at R1, which is read on every trap run of a trapped norm, in its unhinted phase;"
+   }
+  ]
+ },
+ {
+  "id": "correction: AOI-total's ceiling where a cell of P is excluded",
+  "kind": "correction",
+  "settled": "P = 100 forces AOI(0) = 100 only where P keeps its three Generation cells.",
+  "ground": "follows the reading aoi_zero. With Generation L1 at 85 and L2 and L3 at 100, P without L1 is 100 and AOI(0) is 95, so L is scored and can reach 100.",
+  "edits": [
+   {
+    "in": "8.1",
+    "find": "but because s_P = 100 forces AOI(0) = 100, which fires both of §5.2-L's guards at once.",
+    "replace": "but because, where P keeps all three Generation cells, s_P = 100 forces AOI(0) = 100, which fires both of §5.2-L's guards at once. Where the non-degeneracy test excludes a cell of P (§7.1) it does not: AOI-total can then reach 100 with L scored, and 100 is its maximum and not the 99.5 below."
+   },
+   {
+    "in": "8.1",
+    "find": "the 99.5 this section derives for AOI-total over the configurations in which L is scored, and 100 for AOI-core",
+    "replace": "the 99.5 this section derives for AOI-total over the configurations in which L is scored and P keeps its three cells, and 100 for AOI-core"
+   }
+  ]
+ },
+ {
+  "id": "later: a point with a hole, and an axis demoted at one point",
+  "kind": "later",
+  "settled": "A point missing a run of its allocation has no composite, and an axis demoted at one of a framework's points has no published value for the framework.",
+  "ground": "the publication withholds vue's L so (tools/score/views/published.mjs, 2026-12-13). The first measurement's allocation had no hole.",
+  "edits": [
+   {
+    "in": "7.2",
+    "find": "which the comparability statement says (§7.6).\n\n**Demotion renormalization.**",
+    "replace": "which the comparability statement says (§7.6). An axis demoted at any of a framework's points has no published value for the framework, whose composites stand. A point missing a run of its allocation has no composite, and neither has its framework.\n\n**Demotion renormalization.**"
+   },
+   {
+    "in": "7.2",
+    "find": "while §5.2-L's guards demote for one framework. **L's guards are the only per-FW source**",
+    "replace": "while §5.2-L's guards demote at one framework × model point, the field giving the set at each of a framework's points where they differ. **L's guards are the only per-FW source**"
+   },
+   {
+    "in": "7.6",
+    "find": "and any report comparing across differing sets states which axes each value rests on.",
+    "replace": "and any report comparing across differing sets states which axes each value rests on. Where a framework's points differ in their sets, its value averages two scales, and a report says so."
+   }
+  ]
+ },
+ {
+  "id": "later: φ after a panel whose rates were not measured",
+  "kind": "later",
+  "settled": "A panel whose F rates were not measured leaves φ unregistered, and the next panel anchors it.",
+  "ground": "audit §271, after the results; the extension object records F's slope as not set.",
+  "edits": [
+   {
+    "in": "6.2",
+    "find": "Such a panel is not one of those above, whose rates were measured and leave φ unresolved.",
+    "replace": "Such a panel is not one of those above, whose rates were measured and leave φ unresolved. It leaves φ unregistered all the same, and the anchoring is the next panel's that measures the rates."
+   }
+  ]
+ },
+ {
+  "id": "later: the rate of a merged stage",
+  "kind": "later",
+  "settled": "Where R4 and R5 are merged with the stages before them, the merged rate reads them as the chain's verdict does.",
+  "ground": "tools/score/views/r-rows.mjs, 2026-12-13 (audit §268), after the results. A merge on the agreement criterion is one where no judgment is usable.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "and R5 holds where that submission reports no new regression.",
+    "replace": "and R5 holds where that submission reports no new regression. The rate of a stage merged for want of an agreement reads R4 and R5 the same way."
+   },
+   {
+    "in": "5.2",
+    "find": "**R4 and R5 read the artifact and therefore read it less its shipped test files** (§2.2)",
+    "replace": "**R4 and R5, as they are judged for the per-stage rates, read the artifact and therefore read it less its shipped test files** (§2.2)"
+   }
+  ]
+ },
+ {
+  "id": "correction: what a trap task ships",
+  "kind": "correction",
+  "settled": "A trap task ships its negative control, and a gold document set names its superseded neighbours.",
+  "ground": "tasks/*/task.json (negative_control.measured) and corpus/gold-sets.json (superseded_doc_ids) hold both, and §5.2-R reads both.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "A trap task ships (a), (b), (c) and, from Stage 3 (§12), (f) — enough to be selectable and gradable —",
+    "replace": "A trap task ships (a), (b), (c), a **negative control** and, from Stage 3 (§12), (f) — enough to be selectable and gradable, the negative control being an implementation per framework that ignores the norm, recorded with the core assertions it fails —"
+   },
+   {
+    "in": "4.5",
+    "find": "that state the norm the task turns on, together with the version_tag that counts as current.",
+    "replace": "that state the norm the task turns on, together with the version_tag that counts as current and with the **superseded neighbours** of those documents, the pages that correspond to them at a superseded version."
+   }
+  ]
+ },
+ {
+  "id": "later: where the equal-rate condition is read",
+  "kind": "later",
+  "settled": "§4.5-e's equal-rate condition is read on the Stage 4 slice's Comprehension runs.",
+  "ground": "audit §284: the user's decision of 2026-12-17; the slice already runs both cells at every variant.",
+  "edits": [
+   {
+    "in": "12",
+    "find": "plus Generation L1 under C0** — 6 tasks",
+    "replace": "plus Generation L1 under C0**, its Comprehension runs being the ones §4.5-e's equal-rate condition is read on — 6 tasks"
+   }
+  ]
+ },
+ {
+  "id": "later: the contamination gap's rate; the between-model figure",
+  "kind": "later",
+  "settled": "The gap is between rates of runs green at their end, and the between-model figure is a sample standard deviation.",
+  "ground": "tools/score/views/score-rows.mjs and common.mjs, 2026-12-13, after the results. No score reads either.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "the public variant's rate minus the held-out variant's, **each taken over",
+    "replace": "the public variant's rate of runs green at their end minus the held-out variant's, **each taken over"
+   },
+   {
+    "in": "7.4",
+    "find": "| between-model variance | always reported alongside published versions (never scored) |",
+    "replace": "| between-model variance | always reported alongside published versions, as the sample standard deviation over a framework's points (never scored) |"
+   }
+  ]
+ },
+ {
+  "id": "correction: §13-11 and the faults of the first measurement",
+  "kind": "correction",
+  "settled": "The first measurement recorded twelve harness faults, and none stopped a scored run between its start and its verdict.",
+  "ground": "audit §261 and carry-forward 12; corpus/publication-0.9.json, the submission and green rates row (one green after its verdict, none aborted).",
+  "edits": [
+   {
+    "in": "13",
+    "find": "**The question stands and the population that would settle it is empty: across the 44 runs of 0.7's Stage 4 arms, `run.end.stop_reason` recorded no `harness_fault` stop at all.**",
+    "replace": "**The question stands.** 0.7's Stage 4 arms recorded no `harness_fault` stop in 44 runs. The first measurement's runs recorded twelve: eleven failed starts, which were made again (§2.2, §15), and one after a green verdict, which stands."
+   },
+   {
+    "in": "13",
+    "find": "The disposal of an aborted run §2.2 states has therefore not fired on a harness fault in those runs, and a rule",
+    "replace": "No scored run was stopped by a fault between its start and its verdict, so the disposal of an aborted run §2.2 states has not fired on one, and a rule"
+   }
+  ]
+ },
+ {
+  "id": "correction: K's comparability in a report",
+  "kind": "correction",
+  "settled": "§8.2's K item names the two K knot rows as §7.6 does.",
+  "ground": "follows the decision on a revised K knot (audit §284).",
+  "edits": [
+   {
+    "in": "8.2",
+    "find": "that its knots are read at slice_model and comparable only across versions whose row for it agrees;",
+    "replace": "that its knots are read at slice_model and that it is comparable only across versions whose slice_model row and two K knot rows agree;"
+   }
+  ]
+ },
+ {
+  "id": "later: the extension in the anchoring record",
+  "kind": "later",
+  "settled": "The anchoring version is read off the published registry with its extension.",
+  "ground": "carry-forward 16 and §14.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "so the anchoring version is read off the published registry and the record",
+    "replace": "so the anchoring version is read off the published registry, its extension where there is one (§14), and the record"
+   }
+  ]
+ }
+]

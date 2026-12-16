@@ -587,8 +587,11 @@ injection as a non-completion, even when it went green.
   lost. The remaining 1.82 come from five more idle hints at that point, none of
   which had searched before its hint: a sixth hinted run in t-repair-todo, where
   every other point has five; one in t-note-list; and three in t-two-field-form.
-- The point's AOI-total falls by 0.90 for A. Angular's published value, the
-  mean over its two points, falls by 0.45.
+- The point's AOI-total falls by 0.67 for A: 10.91 points at A's weight of 5 and the
+  point's factor of 100/82. The t-saved-notes cell is 0.55 of it. Angular's published
+  value, the mean over its two points, falls by 0.33, of which that cell is 0.28.
+  (Corrected 2026-12-17, audit §285. This item and audit §263 and §264 gave 0.90 and
+  0.45, which the weight and the factor do not.)
 
 **What §2.3 already says.** The direction is registered:
 
@@ -935,7 +938,7 @@ report the publication is built from, `corpus/publication-0.9.json`):
 **The size of the spread.** A point with these axis values, P at 100, A at 95.45
 and no deduction scores 63.14 on AOI-total. The published values, which are the
 means over the two models, run from 59.88 (vue) to 63.14 (svelte), so the five
-frameworks span 3.26 points. Three things separate them:
+frameworks span 3.25 points. Three things separate them:
 
 - vue × claude-sonnet-5-5's six non-green runs in twenty;
 - A below 95.45 at two points: angular × claude-opus-5-5's idle hints, and
@@ -1004,8 +1007,8 @@ flags all fourteen references too. No route flags every violation of any other p
 so the second side is not reached there.
 
 That pair is silent on the registered sample as well. The same lint over vue's ten
-reference implementations flags six of them, so the published I, the silent set and
-the trap selection stand.
+reference implementations flags six of them (`corpus/specificity-vue-0.9.json`), so the
+published I, the silent set and the trap selection stand.
 
 **What it leaves open.** The six are flagged by `vue/multi-word-component-names` and
 the fourteen violations by `vue/no-mutating-props`, which flags none of the ten. The
@@ -1092,4 +1095,11 @@ scorer the next measurement freezes:
 - `tools/harness.mjs`: the descriptions of the stall rule and of the ladder's
   conditions are out of date, and the code is right. The run header's `task.variant` is
   a constant (item 17).
+- The scorer follows no rename into the excluded test files (§2.2), averages over the
+  placements and not over the norms where a norm anchors two levels (§5.2-R), gives a
+  point with an empty cell a mean over the rest (§7.2), reads V's renormalized weights at
+  four decimals, and applies neither the n_app nor the s_min floor. No run and no
+  framework reached any of them.
+- The rows of §15 item 22 are built as §7.5 writes them. The threshold-boundary row
+  compares green counts with n_T, where the floor is on submitted runs.
 - Items 7, 8, 11, 12, 20, 21 and 22 each name their own.

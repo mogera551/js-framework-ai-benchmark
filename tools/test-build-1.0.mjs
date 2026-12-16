@@ -55,6 +55,12 @@ refused(change({ edits: [{ in: '6.4', find: '| fixed now |', replace: '|' }] }),
   ok(build(B, [change({ edits: [{ in: '1.1', cell: 'prose', find: 'A rule.', replace: 'x' }] })], IDS).problems.some((p) => /is for the prose/.test(p)), 'the name is for §6.4 alone');
 }
 {
+  const OBJ = 'registry@0123456789abcdef, settled';
+  ok(!build(BASE, [change({ ground: OBJ, edits: [{ in: '6.4', cell: 'settled', find: 'x_1 (a) | 5', replace: 'x_1 (a) | 5, and 4 as settled' }] })], IDS).problems.length, 'a settled value can be stated after the registered one');
+  ok(build(BASE, [change({ ground: 'the slice', edits: [{ in: '6.4', cell: 'settled', find: 'x_1 (a) | 5', replace: 'x_1 (a) | 5, and 4 as settled' }] })], IDS).problems.some((p) => /names no registry object/.test(p)), 'a settled value has to name the registry object');
+  ok(build(BASE, [change({ ground: OBJ, edits: [{ in: '6.4', cell: 'settled', find: 'x_1 (a) | 5', replace: 'x_1 (a) | 4' }] })], IDS).problems.some((p) => /which stays/.test(p)), 'the registered figure cannot be replaced by it');
+}
+{
   const R = ['# Reasons', '', '### 1.1 One', '', 'Because of this.', ''].join('\n');
   const r = build(BASE, [change({ edits: [{ file: 'rationale', in: '1.1', find: 'this.', replace: 'that.' }] })], IDS, R);
   ok(!r.problems.length && r.rationale.includes('Because of that.') && r.text === BASE, 'an edit to the reasons leaves the rules alone', JSON.stringify(r.problems));

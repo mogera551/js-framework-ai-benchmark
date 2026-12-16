@@ -26,7 +26,7 @@
    {
     "in": "4.5",
     "find": "and the reference implementation must be shown to answer both at the same rate before the version is scored.",
-    "replace": "and the Stage 4 pilot's runs must be shown to answer both at the same rate before the version is scored, within a margin the version registers before they run."
+    "replace": "and the Comprehension runs of the Stage 4 slice (§12) must be shown to answer both at the same rate before the version is scored, within a margin the version registers in §6.4 before they run."
    }
   ]
  },
@@ -77,7 +77,7 @@
    {
     "in": "7.1",
     "find": "so the remedy is a weight revision made there — the axis is redefined, merged, or its weight redistributed, and the change is frozen with the version.",
-    "replace": "so the remedy is a weight revision and it is the next version's — the axis is redefined, merged, or its weight redistributed, nothing moving the axis weights at that stage."
+    "replace": "so the version that reaches this state is not published, and the remedy is a weight revision in the next one — the axis is redefined, merged, or its weight redistributed, nothing moving the axis weights at that stage."
    }
   ]
  },

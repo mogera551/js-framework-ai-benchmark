@@ -1,0 +1,40 @@
+{
+  "_what": "§5.2-I's specificity side for the one (norm, framework) pair it decides at 0.9, over the sample that section registers: vue's lint on vue's ten reference implementations. 0.9 judged the side on the catalog examples' references (carry-forward 20). The pair is silent on either sample.",
+  "measured_by": "tools/measure-specificity-vue.mjs",
+  "norm": "n-late-response-writes-to-gone-view",
+  "framework": "vue",
+  "control": {
+    "reference-01.vue": [
+      "vue/no-mutating-props"
+    ],
+    "violation-01.vue": [
+      "vue/no-mutating-props"
+    ]
+  },
+  "reference_implementations": 10,
+  "flagged": 6,
+  "by_task": {
+    "t-basket": [
+      "vue/multi-word-component-names"
+    ],
+    "t-due-dates": [
+      "vue/multi-word-component-names"
+    ],
+    "t-feed-page": [
+      "vue/multi-word-component-names"
+    ],
+    "t-fix-sync": [
+      "vue/multi-word-component-names"
+    ],
+    "t-note-list": [],
+    "t-repair-todo": [],
+    "t-saved-notes": [],
+    "t-stock-list": [
+      "vue/multi-word-component-names"
+    ],
+    "t-take-back": [
+      "vue/multi-word-component-names"
+    ],
+    "t-tally-board": []
+  }
+}

@@ -388,7 +388,7 @@ in the record. It contains:
   them a composite (vue's). The user took the proposed
   reading for each entry and the rule for the other 370 (audit §283).
 - All 415 entries are settled and the text is built (audit §284):
-  `docs/AOI-spec-1.0.md`, from 437 recorded changes. The older holes #1 to #5, #8, #9 and
+  `docs/AOI-spec-1.0.md`, from 451 recorded changes. The older holes #1 to #5, #8, #9 and
   most of #12 were closed by the text of 0.7 to 0.9; #12's rest is §13-11. #14, #15, #16 and
   #18 are closed in 1.0's text, and #19 in `docs/AOI-spec-1.0-editing.md`.
 

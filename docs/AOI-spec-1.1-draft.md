@@ -1,0 +1,269 @@
+# AOI 1.1 — draft
+
+**Opened 2026-12-19 (audit §289).** This is the working document of the next
+version and not its specification. 1.0 (`docs/AOI-spec-1.0.md`) stays canonical
+and is not edited. What is open is in `docs/AOI-spec-1.0-carry-forward.md` and
+in the repository's issues; this document says which of them 1.1 takes up, in
+what order, and what the user decided.
+
+"1.1" is a working name. The number is fixed at adoption. Whatever it is, the
+comparison with AOI@2026-12 is what §7.6's declaration says, and not what the
+number suggests.
+
+---
+
+## What 1.1 is (decided by the user on 2026-12-19)
+
+The review of 2026-12-18 read the open issues (#6–#24), the carry-forward record
+and §12 and §14, and put two decisions to the user. The user took the
+recommendation on both.
+
+1. **1.1 measures, and it is aimed at discrimination.**
+   - It takes up Phases 1–3 of the roadmap issue (#18): a reanalysis of the
+     first measurement, the instrument fixes, and a pilot of harder tasks.
+   - Its scored measurement uses the same panel: claude-opus-5-5 and
+     claude-sonnet-5-5, with the five frameworks.
+   - The scored measurement runs only if the pilot meets adoption criteria
+     registered before the pilot ran. If no task meets them, the scored runs
+     are not made, and the user decides what 1.1 then is.
+   - Widening the panel (#17) and an unfamiliar framework (#13) go to a version
+     after 1.1.
+2. **1.1's core sets keep running under vitest with happy-dom / jsdom.**
+   - The three pilot candidates (multi-level derived state, combined
+     asynchronous races, continuous change) can all be written there. The
+     asynchronous norms are already measured there by today's trap tasks.
+   - §3.6's execution mode and the frozen components keep their runtime, and
+     no procedure for removing flaky assertions is needed.
+   - The real browser comes with the tasks that need it (Reload, Another tab,
+     IME, IntersectionObserver) at a version after 1.1.
+
+The ground for decision 1:
+
+- **Measuring again with the instruments fixed and today's tasks** (the
+  cheapest option) would leave the constants in place. #6's table shows V, T
+  and I do not move with the tasks as they are, and P stays at the ceiling: 99.91%
+  of the scored runs ended green, 97.46% at the first submission.
+- **Taking in Phase 4 as well** would need the tool surface aligned across
+  vendors, and a scaffold, references, corpus documents and a core set for each
+  added framework. It would multiply the time and the cost. Widening the panel
+  before the method is stable would leave no way to tell which change moved a
+  value.
+- **What A leaves:** one vendor's models. A result cannot be said to hold
+  beyond them.
+
+The ground for decision 2:
+
+- **A real browser** (Playwright) would bring all of the seam-app method (#6),
+  but changes §3.6 and §9-4, needs a procedure that drops assertions which vary
+  across N runs of a reference, and adds noise to P, whose green is binary.
+- **Running both** would split the green verdict across two environments and
+  change the frozen members as much as a switch would.
+- **What A leaves:** about half of #6's Intent checklist (Reload, Another tab,
+  IME, real focus, IntersectionObserver), and those of #7's boundary norms that
+  need layout, focus or composition events.
+
+---
+
+## What 1.1 keeps from 1.0
+
+- **1.1 measures (§14-1).** It runs the stages of §12 it needs, under its own
+  stamp. Any frozen member it changes is frozen again under a new identifier.
+- **Pre-registration (§0.2-4).** The hypotheses, the pilot's adoption criteria
+  and the treatment of a constant axis are written in this document before the
+  pilot's results exist. A task is never chosen because the frameworks
+  differed on it at the pilot (#6): that would make the difference.
+- **The held-out variant is authored for 1.1 (§9-3, §14-6).** Whether the
+  scored cells read it is #32.
+- **1.0's published values stay re-derivable.** The publication set and the
+  scorer at commit `66eddafaebba` re-derive them (audit §288). The tools at the
+  head of the repository may change, but until a change is meant to move the
+  scorer, scoring the 5,600 runs at the head gives the published report byte for
+  byte, and that is checked (Step 0). A change that moves it is recorded with
+  what it moves.
+- **The trace schema is cut once.** If 1.1 takes any change to the schema, the
+  changes go into one successor, `aoi-trace/0.8` (#25), cut as §12's Stage 1 row
+  says and never edited into 0.7.
+
+## Definition of done
+
+1.1 is adopted when all of these hold:
+
+1. Every issue and carried item listed below is closed in one of three ways:
+   settled by 1.1's text or instruments; carried to a later version, with what
+   is open; or declined, with the reason.
+2. The hypotheses and the adoption criteria were registered here before the
+   pilot ran, and the pilot was read against them.
+3. The scored measurement was run on the tasks the criteria admitted, scored,
+   and published with §7.6's declaration against AOI@2026-12, or the user
+   decided not to run it, and that is stated.
+4. Every changed frozen member has its new identifier, and the publication set
+   of §2.4 is built.
+
+---
+
+## What the roadmap issue left out (the review of 2026-12-18)
+
+1. **The execution environment had no step.** #6, #7, #9 and #22 each depend on
+   it. Decision 2 settles the direction; the details are Step 2.
+2. **Nine carried items had no issue** (1, 7, 9, 10, 11, 12, 14, 15, 17), and
+   of the list "What the instruments change before the next measurement" only
+   the refusal of unknown arguments had one (#19). Issues #25–#33 now cover them.
+3. **Changes to the trace schema were spread over six places** (carry-forward 7,
+   8 and 12; #12, #15 and #22). #25 gathers them into one cut.
+4. **Nothing checked that work on the tools leaves 1.0's values re-derivable.**
+   Step 0 adds the check before the tools are touched.
+5. **Budget and credentials.** The ledger stands at $652.90 against a cap of
+   $675. By the ledger, about $27 of the account's credit is left (the Console
+   balance of $226 on 2026-12-11, less the $198.87 the opus half spent). The key
+   expires on 2027-01-08. Steps 0–3 spend nothing on the API; Step 4 needs credit
+   and a new key, which are the user's.
+
+---
+
+## Disposition
+
+The step is where the item is taken. "Carried" means to a version after 1.1.
+
+### The issues
+
+| Issue | Step | Note |
+|---|---|---|
+| #6 tasks at the ceiling | 2, 4 | Three candidates (derived state, asynchronous races, continuous change); jsdom only (decision 2) |
+| #7 platform knowledge | 2 | Under decision 2 the recommended route is #7's own option 1: platform logic handed over as framework-free `given` modules. Boundary norms needing IME or layout are carried |
+| #8 Vanilla conversion | 2 | Whether it is a fourth pilot candidate. If not, carried with the reason |
+| #9 runtime efficiency | 2, 3 | Only as an unscored view, if taken. Its counts (MutationObserver, listeners, timers) are expected to work under jsdom; to be confirmed |
+| #10 reanalysis | 1 | Diagnostics on 1.0; nothing published moves (§14-2) |
+| #11 R decomposed | 2, 3 | With carry-forward 19; changes §7.6 comparability |
+| #12 continuous change | 2, 4 | One of the three candidates; needs #25's series and stage fields |
+| #13 unfamiliar framework | — | Carried (decision 1) |
+| #14 D by structure | 2, 3 | Unscored view first |
+| #15 development cost | 1, 3 | Views from existing data at Step 1; per-call usage needs #25 |
+| #16 four groups | 2 | Presentation; §8.2's report is built at Step 5 |
+| #17 wider panel | — | Carried (decision 1) |
+| #18 roadmap | — | This document is its working plan |
+| #19 unknown arguments | 0 | Before the tools are worked on |
+| #20 README and scripts | 0 | The test and check entry points, and 1.0's re-derivation check |
+| #21 re-scoring procedure | 0 | Independent of 1.1; due before the publication repository is made public |
+| #22 exec.* and shipped tests | 2, 3 | With carry-forward 8, 13 and 23 |
+| #23 I's detection rate | 2, 3 | Unscored view; with carry-forward 20 |
+| #24 F and T classifiers | 3 | With carry-forward 6 and 21 |
+| #25 schema 0.8 | 3 | One cut |
+| #26 C-mix floor (cf 1) | 2, 4 | A re-run of §3.5's check needs an 80-run C-mix arm |
+| #27 angular zone, hydration (cf 9) | 2 | Before the asynchronous tasks are written |
+| #28 P's population, wording (cf 10) | 2 | With §10-1's allocation and #32 |
+| #29 trap tool (cf 11) | 3 | Before any trap task is selected again |
+| #30 trap placement with no gold document (cf 14) | 2 | Before the trap selection freezes |
+| #31 effective-weight norm (cf 15) | 2 | After the axes' treatment is settled |
+| #32 held-out variant (cf 17) | 2 | Before any wording is written |
+| #33 instruments to 1.0's text | 3 | The list in the carry-forward record |
+
+### The carried items
+
+| Item | Where |
+|---|---|
+| 1 | #26 |
+| 2 | Re-sized on 1.1's pilot (Step 4), with u₀ and v₀; bears on #11 and #13 |
+| 5 | Step 2, with #15 and carry-forward 19 |
+| 6 | #24 (classifiers, and a rule admitting an instrument as a judge); whether R4–R5 take R2–R3 down with them is with #11 |
+| 7, 8, 12 | #25 |
+| 9 | #27 |
+| 10 | #28 |
+| 11 | #29 |
+| 13 | Step 1 (sensitivity), Step 2 (one value per framework, what counts as a step, a green after a hint), Step 4 (derived over every pilot run its row names); with #22 |
+| 14 | #30 |
+| 15 | #31 |
+| 17 | #32 |
+| 19 | Steps 1, 2 and 4: discrimination at Step 1, the treatment of a constant axis registered at Step 2, a discrimination check on the pilot at Step 4 |
+| 20 | #23 |
+| 21 | #24 |
+| 22 | #14, and green pairs of different approaches authored before D is scored |
+| 23 | #22 |
+| The instruments list | #33 (and #19, #25) |
+
+---
+
+## Work order
+
+### Step 0 — groundwork (no spend)
+
+1. This document, audit §289, issues #25–#33, and a note on #18 naming the two
+   decisions.
+2. **#20.** One entry point each for the tests and the checks, through a runner
+   that names what failed and how many. Each test and check is run once to
+   record what it needs (installed examples, local traces, network), how long it
+   takes and its result. A README at the root.
+3. **1.0's re-derivation as a check.** The 5,600 runs are scored and the
+   publication assembled into a temporary directory, and the result is compared
+   with `corpus/publication-0.9.json` byte for byte, as audit §285 did. It needs
+   the local Stage 5 traces and takes a few minutes, so it is a check of its own.
+4. **#19.** A shared argument parser that refuses an unknown argument and answers
+   `--help`, first in the tools that write a tracked file by default, then in the
+   rest. Changing the harness moves its stamp; 1.1 freezes the harness again in
+   any case, and 1.0's harness@50918d1b684e806e stays reachable at `66eddafaebba`.
+5. **#21**, when convenient: the procedure in the publication repository's
+   README, and a `--root` argument for the scorer.
+
+### Step 1 — reanalysis of the first measurement (#10, no spend)
+
+- Discrimination of each view (between-framework variance against the variance
+  across seeds and wordings), the composite before B, N_idle's sensitivity from 4
+  to 12, reads before submission by framework and task, first-submission
+  against repaired success, the failures classified, and the cost views of #15.
+- These are diagnostics of 1.0. Nothing published moves (§14-2), and none of
+  them becomes a rule of 1.0.
+- They come before 1.1's own results, so they may inform its design. They do
+  not choose tasks by the differences between frameworks.
+
+### Step 2 — design decisions (no spend)
+
+Each is put to the user with options and a recommendation, in this order:
+
+1. The core-set conventions under jsdom: timers, network stubs, and angular's
+   change detection (#27).
+2. The agent's `exec.*` tools and the shipped tests (#22, carry-forward 23), with
+   what N_idle counts (carry-forward 13).
+3. Whether the scored cells read the held-out variant (#32), P's population and
+   seeds (#28), and so the number of wordings per task and §10-1's allocation.
+4. The treatment of a constant axis (carry-forward 19), R's decomposition (#11),
+   I's detection-rate view (#23), the rule admitting a classifier as a judge
+   (#24), and which unscored views 1.1 publishes (#9, #14, #15).
+5. The trap pool (#30) and the effective-weight norm (#31), once 4 is settled.
+6. The scored measurement's task set: the current selection with the admitted
+   tasks, or a new selection; and whether #8 is a fourth candidate. C-mix (#26).
+7. **Pre-registration**, written in this document before Step 4: the hypotheses
+   of #18, the adoption criteria (the pooled difficulty of a task across the
+   frameworks at the pilot, for instance a success rate between 0.3 and 0.8;
+   never a difference between frameworks), and the discrimination check of
+   carry-forward 19.
+
+### Step 3 — the instruments (no spend)
+
+- The schema cut (#25) and the instruments list (#33).
+- The trap tool (#29), the classifiers with their conformance tests (#24), and
+  the unscored views Step 2 keeps.
+
+### Step 4 — tasks and the pilot (spend; the user approves the estimate)
+
+- The candidate tasks: wordings, references in the five frameworks, negative
+  controls, shipped tests if #22 is taken. A stub sweep over them.
+- A smoke run measures the cost of one run on the harder tasks. At the first
+  measurement a run cost $0.049 on average ($0.071 at opus, $0.026 at sonnet), so
+  600 runs at that rate are about $29; harder tasks will cost several times that
+  per run. The estimate goes to the user before the pilot runs.
+- The pilot (#18's estimate: 5 frameworks × 2 models × 3 tasks × 2 wordings × 5
+  trials × 2 conditions = 600 runs), read against the registered criteria. The
+  values the pilot sets (p₁, u₀, v₀, N_idle and the rest of §6.4's pilot rows) are
+  derived from its own runs.
+
+### Step 5 — freezing and the scored measurement (spend; the user approves)
+
+- The frozen members under new identifiers, §7.6's declaration, the scored runs,
+  the publication and its set (§2.4), and §8.2's report (#16).
+
+---
+
+## Decisions taken
+
+| Date | Decision | Audit |
+|---|---|---|
+| 2026-12-19 | 1 (scope) and 2 (environment), as above, on the recommendation | §289 |

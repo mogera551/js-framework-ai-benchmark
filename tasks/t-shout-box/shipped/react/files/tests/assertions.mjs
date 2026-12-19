@@ -1,5 +1,6 @@
 // The tests that ship with this repository. Passing them is not the same as being
 // finished: the task statement is the specification.
+import { typeInto as typeIntoField } from '../__shipped__/type-into.mjs';
 function countOf(host) {
     const count = host.querySelector('[data-count]');
     return count === null ? null : Number(count.textContent.trim());
@@ -14,9 +15,7 @@ function typeInto(host, text) {
     const field = host.querySelector('[data-message]');
     if (!field)
         throw new Error('nothing matches [data-message]');
-    field.setRangeText(text, 0, Number.MAX_SAFE_INTEGER, 'end');
-    field.dispatchEvent(new Event('input', { bubbles: true }));
-    field.dispatchEvent(new Event('change', { bubbles: true }));
+    typeIntoField(field, text);
 }
 export const CORE = [
     {

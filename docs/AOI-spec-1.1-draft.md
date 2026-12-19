@@ -409,6 +409,13 @@ Each is put to the user with options and a recommendation, in this order:
   document for a framework is kept out of §4.1's pool before the selection, and
   the selection draws another placement for that framework. The selection then
   leaves no placement untrapped for that cause, and §5.3's list needs no sixth.
+  Applied at audit §304: the three placements carry-forward 14 named (svelte's L4,
+  solid's L1 and L4) leave the pool, svelte's L4 moves to
+  n-list-row-interaction-lost, and solid's four placements all move, the
+  selection's total order reordering the levels that had gold too. The selection
+  is no longer the same across the panel: every framework still runs four trap
+  tasks and sixteen tasks, and a manifest's `selected` says the task is placed for
+  at least one framework (nine trap tasks).
 - **5, the effective-weight norm (#31, carry-forward 15; audit §297).** Stage 4's
   settlement checks the norm at every demotion set X ⊆ {D, L} the version can
   reach. A breach that only a demoted L produces is placed in the per-framework
@@ -417,7 +424,11 @@ Each is put to the user with options and a recommendation, in this order:
 - **6, the scored task set (audit §297).** 1.0's 16 tasks stay, and each pilot
   candidate the adoption criteria admit joins its cell. Every cell of the type ×
   level matrix stays filled and the comparison with 1.0 is kept. That the 16
-  tasks' core sets are public (carry-forward 24) is stated as a limitation.
+  tasks' core sets are public (carry-forward 24) is stated as a limitation. With
+  the pool rule above, the sixteen are 1.0's at react, vue and angular; svelte keeps
+  fifteen and draws another L4 trap task, and solid keeps the twelve non-trap tasks
+  and draws four other trap tasks (audit §304). R's comparison with 1.0 at svelte
+  and solid is across different tasks, which 1.1's text states as a limitation.
 - **6, where the pilot candidates sit (audit §297).**
   - Multi-level derived state is two tasks: building it (Generation L3) and a
     change on top of it, a per-department discount that leaves past results as
@@ -520,7 +531,8 @@ What Step 2 decided, as work. Nothing here runs a model.
   (audit §299) as `mogera551/js-framework-ai-benchmark-withheld`, cloned beside
   this one. The instruments are to read it through `AOI_WITHHELD_ROOT`.
 - **The core-set mechanism** for a released-answer service, in all five frameworks'
-  mounts.
+  mounts. Moved to Step 4, to be built with the first asynchronous task that needs
+  it (audit §303).
 - **Shipped tests** for every code task 1.1 scores, 1.0's sixteen included, leaving
   out what only the core set holds.
 - **The trap tool** (#29) and the trap pool rule (#30); the effective-weight check
@@ -560,6 +572,34 @@ What Step 2 decided, as work. Nothing here runs a model.
   spec; the file list still matches the gate record, and `@angular/core` is still
   20.3.29. All four gates of §3.6 verified on every angular task's reference (16 of
   16). The scaffold's digest is `ff79c0470638726f`.
+- **Shipped tests: done (audit §303).** `tools/build-shipped-tests.mjs` cuts each
+  task's core set to the assertions its shipped README names (registered in the
+  manifest's `runner_manifest.shipped_assertions`), drops every other assertion,
+  helper and comment, writes one test file per assertion under `tests/`, and lays
+  the framework's mount beside the tree as `__shipped__/`, which the agent cannot
+  read. Twelve of 1.0's sixteen tasks (the two Repair tasks already shipped theirs)
+  and the five trap tasks §304's selection adds, 85 task × framework pairs.
+  t-shout-box's three are hand-written, its core helpers reading the word its
+  prompt avoids, and type through a helper laid beside the mount; t-move-up and t-row-shortcut have such identifiers renamed. On
+  every pair the shipped tests pass on the reference and on every trap task's
+  negative control, which the core set then catches; on a Migration or Modification
+  task's starting tree they pass too, being the behaviour the change keeps, and
+  where the task starts from the bare scaffold or a trap's starting tree they fail.
+- **The trap tool, the pool rule and the weight check: done (audit §304).**
+  `tools/measure-trap.mjs` requires a reference that builds and runs every
+  registered assertion and reads the control's build (carry-forward 11), measuring
+  on the frozen scaffolds with `--frozen`; after type-only fixes to seven references
+  and five controls, the nine records the stricter rule changed bite, as do
+  angular's four selected traps on its zoneless scaffold. `tools/select-traps.mjs`
+  keeps a placement with no gold document out of the pool (carry-forward 14), and
+  1.1's selection is written to `catalog/trap-selection-1.1.json`, 1.0's staying as
+  it was for its publication to be re-derived; the five newly selected
+  placements have pair specs derived by §253's rule, bite on the frozen scaffolds,
+  and pass all four gates. `tools/measure-weights.mjs` reads the norm at every
+  reachable demotion set (carry-forward 15): it holds, and the ten breaches only a
+  demoted L makes (Repair L2 and L3, 2.0889 of the uniform share) are published
+  and trigger nothing. angular's 51 gate specs gain the `--zoneless` §302 gave
+  its pair specs.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 
@@ -582,6 +622,16 @@ What Step 2 decided, as work. Nothing here runs a model.
   harness record stays readable); `FROZEN_AT` in `tools/test-freeze.mjs` moves to
   the freezing commit and its list of moved files empties; the harness's
   `INDEX_VERSION` names 1.1's release month.
+- Before the freeze and the pilot's plan: the matrix becomes per framework.
+  `tools/freeze-components.mjs` takes it as the non-trap tasks and the selected
+  trap tasks, FW-agnostic, and asks every framework × task for a pair spec; with
+  §304's selection that is 21 tasks and does not give §10's 560 and 800. The matrix
+  of a framework is the non-trap tasks and the trap tasks at its placements, which
+  the allocation, check-freeze's allocation row and the pilot's plan read. The
+  scorer already reads the selection per framework. 1.1's selection is
+  `catalog/trap-selection-1.1.json`; `catalog/trap-selection.json` stays the one
+  0.9 froze, which the scorer holds to tasks@v so that 1.0's publication is still
+  re-derived, and the tasks group of 1.1's freeze names the new file (audit §304).
 
 ---
 

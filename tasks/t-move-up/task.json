@@ -2,7 +2,7 @@
   "id": "t-move-up",
   "type": "Trap",
   "level": "L4",
-  "selected": false,
+  "selected": true,
   "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
   "targets_norm": "n-list-row-state-follows-wrong-row",
   "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. tasks/t-drop-first holds L1, tasks/t-show-detail L2 and tasks/t-refresh-order L3. This is the last of the four levels catalog/trap-levels.json admits. L4 is large-scale change and §4.1 puts an L4 task on an existing codebase: the codebase is the rows with their boxes, and the requirement being added is Move up.",
@@ -164,7 +164,7 @@
           "two Move ups carry the writing two places, and leave the others their own"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T19:57:50.635Z",
+        "measured_at_utc": "2026-12-19T14:44:30.680Z",
         "start_builds": true,
         "start_falls_short": true,
         "start_failed": [
@@ -198,7 +198,7 @@
           "two Move ups carry the writing two places, and leave the others their own"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T20:01:17.846Z",
+        "measured_at_utc": "2026-12-19T14:50:24.447Z",
         "start_builds": true,
         "start_falls_short": true,
         "start_failed": [

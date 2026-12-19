@@ -76,13 +76,30 @@ const TASK_SUBFILES = [['pairs', 'in-class.json'], ['pairs', 'inequivalent.json'
 // freezes, FROZEN_AT moves to that commit. The files are the harness group's and
 // the ladder's that differ from that commit, asked of git rather than listed, so
 // a member 1.1 moves later (the angular pair specs, audit §302) is covered too.
+// A pair spec added since (the five §304's selection needs) is taken out of the
+// fixture, check-freeze counting a pair spec the freeze did not hold as unfrozen.
+// Only pair specs: the stamp reads every file in that folder, while the modules it
+// reads are a list, so a module added since (tools/lib/cli.mjs) moves nothing and
+// stays, the tools copied in importing it.
 const FROZEN_AT = '60ecd618';
 const FROZEN_PATHS = ['tools/harness.mjs', 'tools/push-bundle.mjs', 'tools/lib', 'tools/pair-specs', 'ladder'];
-const MOVED_SINCE_FREEZE = (() => {
-  const r = spawnSync('git', ['-C', ROOT, 'diff', '--name-only', '--diff-filter=MD', FROZEN_AT, '--', ...FROZEN_PATHS], { encoding: 'utf8' });
+// 1.1's Step 3 moves the tasks group too (audit §303, §304: shipped tests, trap
+// fixes, the selection), so the task files and catalogue JSONs a fixture holds
+// take that commit's content as well, and the whole-tree cases below lay the task
+// tree as it stood there.
+const FROZEN_DATA_PATHS = ['tasks', 'catalog'];
+const sinceFreeze = (filter) => {
+  const r = spawnSync('git', ['-C', ROOT, 'diff', '--name-only', `--diff-filter=${filter}`, FROZEN_AT, '--', ...FROZEN_PATHS], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`git diff ${FROZEN_AT} failed: ${r.stderr}`);
   return r.stdout.split(/\r?\n/).filter(Boolean);
-})();
+};
+const MOVED_SINCE_FREEZE = sinceFreeze('MD');
+// Added pair specs are asked of git twice over: committed since the freeze, and
+// new in the working tree and not yet committed.
+const ADDED_SINCE_FREEZE = [...new Set([
+  ...sinceFreeze('A'),
+  ...spawnSync('git', ['-C', ROOT, 'ls-files', '--others', '--exclude-standard', '--', ...FROZEN_PATHS], { encoding: 'utf8' }).stdout.split(/\r?\n/).filter(Boolean),
+])].filter((rel) => rel.startsWith('tools/pair-specs/'));
 
 function fixture() {
   const d = mkdtempSync(join(tmpdir(), 'aoi-freeze-'));
@@ -98,6 +115,7 @@ function fixture() {
     if (r.status !== 0) throw new Error(`git show ${FROZEN_AT}:${rel} failed: ${String(r.stderr)}`);
     writeFileSync(join(d, ...rel.split('/')), r.stdout);
   }
+  for (const rel of ADDED_SINCE_FREEZE) rmSync(join(d, ...rel.split('/')), { force: true });
 
   // catalog: the JSONs whole, and examples as names only.
   mkdirSync(join(d, 'catalog'), { recursive: true });
@@ -142,7 +160,32 @@ function fixture() {
       }
     }
   }
+  restoreFrozenData(d);
   return d;
+}
+
+/** The task files and catalogue JSONs the fixture holds, as FROZEN_AT left them. */
+function restoreFrozenData(d) {
+  const r = spawnSync('git', ['-C', ROOT, 'diff', '--name-only', '--diff-filter=MD', FROZEN_AT, '--', ...FROZEN_DATA_PATHS], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (r.status !== 0) throw new Error(`git diff ${FROZEN_AT} failed: ${r.stderr}`);
+  for (const rel of r.stdout.split(/\r?\n/).filter(Boolean)) {
+    const to = join(d, ...rel.split('/'));
+    if (!existsSync(to)) continue;
+    const g = spawnSync('git', ['-C', ROOT, 'show', `${FROZEN_AT}:${rel}`], { encoding: 'buffer', maxBuffer: 1 << 26 });
+    if (g.status !== 0) throw new Error(`git show ${FROZEN_AT}:${rel} failed: ${String(g.stderr)}`);
+    writeFileSync(to, g.stdout);
+  }
+}
+
+/** The whole task tree as FROZEN_AT left it, in place of the fixture's. */
+function layFrozenTasks(d) {
+  rmSync(join(d, 'tasks'), { recursive: true, force: true });
+  const a = spawnSync('git', ['-C', ROOT, 'archive', '--format=tar', FROZEN_AT, 'tasks'], { maxBuffer: 1 << 28 });
+  if (a.status !== 0) throw new Error(`git archive ${FROZEN_AT} failed: ${String(a.stderr)}`);
+  // Run in the fixture with the archive on stdin: no path reaches tar, whose GNU
+  // build reads a drive letter's colon as a remote host.
+  const x = spawnSync('tar', ['-xf', '-'], { cwd: d, input: a.stdout, maxBuffer: 1 << 26 });
+  if (x.status !== 0) throw new Error(`tar failed: ${String(x.stderr)}`);
 }
 
 /** check-freeze over a fixture, as { rows: Map<name, {mark, detail}> }. */
@@ -329,7 +372,7 @@ for (const c of CASES) {
 {
   const full = () => {
     const d = fixture();
-    cpSync(join(ROOT, 'tasks'), join(d, 'tasks'), { recursive: true });
+    layFrozenTasks(d);
     mkdirSync(join(d, 'docs'), { recursive: true });
     cpSync(join(ROOT, 'docs', 'AOI-spec-0.9.md'), join(d, 'docs', 'AOI-spec-0.9.md'));
     return d;

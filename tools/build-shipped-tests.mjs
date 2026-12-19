@@ -209,6 +209,15 @@ export function shippedFiles(root, taskId, fw, names) {
   const lf = (path) => readFileSync(path, 'utf8').split('\r\n').join('\n');
   files[`harness/${mount}`] = lf(join(fwDir, mount));
   if (existsSync(join(fwDir, 'setup.ts'))) files['harness/setup.ts'] = lf(join(fwDir, 'setup.ts'));
+  // A hand-written task's own plumbing, laid beside the mount for every framework
+  // (tasks/<task>/shipped/harness/). t-shout-box types through the input's
+  // prototype setter, as its core set does, because React tracks the property and
+  // misses a write through it; the word the setter is named by is one the task's
+  // prompt avoids, so the helper sits where the agent cannot read it (audit §303).
+  const own = join(root, 'tasks', taskId, 'shipped', 'harness');
+  if (existsSync(own)) {
+    for (const f of readdirSync(own).sort()) files[`harness/${f}`] = lf(join(own, f));
+  }
   const testFile = readdirSync(fwDir).find((f) => /^core\.test\.tsx?$/.test(f));
   if (!testFile) throw new Error(`${taskId}/${fw}: no core test file`);
   const ext = testFile.endsWith('.tsx') ? 'tsx' : 'ts';

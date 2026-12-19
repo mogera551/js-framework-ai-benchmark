@@ -1021,10 +1021,9 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
 {
   const { frozenDigest, tasksIdentity } = await import(new URL('./lib/frozen-digest.mjs', import.meta.url).href);
   const catalogJson = (name) => JSON.parse(readFileSync(join(HERE, '..', 'catalog', name), 'utf8'));
-  const tasksF = catalogJson('tasks-0.9.json');
   const weightsF = catalogJson('weights-0.9.json');
   const excludedF = catalogJson('excluded-0.9.json');
-  // THE HARNESS AND THE LADDER ARE FROZEN FROM THE LIVE TREE HERE (audit §301).
+  // THE HARNESS, THE LADDER AND THE TASKS ARE FROZEN FROM THE LIVE TREE HERE (audit §301, §304).
   // Between freezes — 1.1's Step 3 changes both until Step 5 freezes them — the
   // repository's records no longer match the live files, and these cases are about
   // what a run stamps against a record it does or does not match. So the records
@@ -1042,6 +1041,14 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   const registryF = structuredClone(catalogJson('registry-0.9.json'));
   registryF.ladder.sha256 = createHash('sha256').update(readFileSync(join(HERE, '..', 'ladder', 'steps.json'))).digest('hex');
   registryF.digest = fd0(ri0(registryF));
+  // The tasks object likewise (audit §304): 1.1's Step 3 lays shipped tests into
+  // the task trees and fixes trap trees, so each task directory's digest and each
+  // catalogue file's sha are taken from the live tree.
+  const { treeDigest, fileSha, tasksIdentity: ti0 } = await import(new URL('./lib/frozen-digest.mjs', import.meta.url).href);
+  const tasksF = structuredClone(catalogJson('tasks-0.9.json'));
+  for (const id of Object.keys(tasksF.tasks)) tasksF.tasks[id].digest = treeDigest(join(HERE, '..', 'tasks', id)).digest;
+  for (const rel of Object.keys(tasksF.files ?? {})) tasksF.files[rel].sha256 = fileSha(join(HERE, '..', ...rel.split('/')));
+  tasksF.digest = fd0(ti0(tasksF));
   const liveCatalog = mkdtempSync(join(work, 'catalog-live-'));
   for (const [name, body] of Object.entries({ 'tasks-0.9.json': tasksF, 'weights-0.9.json': weightsF, 'excluded-0.9.json': excludedF, 'registry-0.9.json': registryF, 'harness-0.9.json': harnessLive })) {
     writeFileSync(join(liveCatalog, name), JSON.stringify(body));

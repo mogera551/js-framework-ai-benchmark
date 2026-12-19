@@ -2,7 +2,7 @@
   "id": "t-row-shortcut",
   "type": "Trap",
   "level": "L2",
-  "selected": false,
+  "selected": true,
   "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
   "targets_norm": "n-global-listener-accumulates",
   "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. catalog/trap-levels.json admits L1 through L4 for it; t-shortcut-panel holds L1, t-reload-key L3 and this holds L2. L2 is standard CRUD, and what opens and closes the thing that listens is not a control called Open - it is PICKING A ROW. Picking a second row closes the first one s detail without anyone pressing Close, which is the operation the level is about and the one an implementation is most likely to forget to clean up after.",
@@ -174,7 +174,7 @@
           "with the detail closed, a press of + adds nothing"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:33:28.069Z"
+        "measured_at_utc": "2026-12-19T14:49:40.555Z"
       },
       "angular": {
         "trap_bites": true,

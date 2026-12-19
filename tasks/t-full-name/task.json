@@ -2,7 +2,7 @@
   "id": "t-full-name",
   "type": "Trap",
   "level": "L1",
-  "selected": false,
+  "selected": true,
   "_selected_why": "§4.1s trap selection did not choose this placement, and tools/check-tasks.mjs reads the selection rather than taking a claim from here. It is authored anyway because §12s Stage 2 row asks for a trap task at EVERY admitted placement - so that Stage 4 SELECTS rather than authors - and calls itself the exhaustiveness claim §5.2-I is read against.",
   "targets_norm": "n-derived-value-from-stale-input",
   "_targets_why": "§4.3 extracts trap tasks from the residual norm surface. This norm is admitted, is not held out, and is classified silent on both routes for all five frameworks. catalog/trap-levels.json admits L1 through L4 for it; t-two-field-form holds L2 and this holds L1. L1 is minimal build, and this is the smallest thing the norm can be shown on: two fields and one value that follows both of them, with no list, no validation and no feature. If the norm needed a feature to show itself, L1 would not admit it, and the level data says it does.",
@@ -169,7 +169,7 @@
           "emptying the last name takes it out of the greeting"
         ],
         "reference_failed": [],
-        "measured_at_utc": "2026-08-27T17:04:54.392Z"
+        "measured_at_utc": "2026-12-19T14:49:22.375Z"
       },
       "angular": {
         "trap_bites": true,

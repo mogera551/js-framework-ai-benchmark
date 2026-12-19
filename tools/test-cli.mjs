@@ -70,7 +70,7 @@ check(checkArgs(['--nonsense', '--help'], {}).error !== undefined, 'an unknown a
 // when given --help (audit §286-8). Each is run with --help and with an unknown
 // argument, and the record it writes by default must not change.
 for (const [tool, record] of [
-  ['select-traps.mjs', 'catalog/trap-selection.json'],
+  ['select-traps.mjs', 'catalog/trap-selection-1.1.json'],
   ['measure-knobs.mjs', 'corpus/knob-calibration.json'],
 ]) {
   const recordPath = join(ROOT, ...record.split('/'));

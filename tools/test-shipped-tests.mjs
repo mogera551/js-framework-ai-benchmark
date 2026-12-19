@@ -11,7 +11,8 @@
 // committed tree: the files match what the generator builds, and every shipped
 // assertions file holds exactly the names its manifest registers.
 
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -73,7 +74,15 @@ function expectEqual(got, want, why) { if (got !== want) throw new Error(why); }
       const p = join(ROOT, 'tasks', id, 'shipped', fw, 'files', 'tests', 'assertions.mjs');
       files += 1;
       if (!existsSync(p)) { off.push(`${id}/${fw}: none`); continue; }
-      const m = await import(pathToFileURL(p).href);
+      // Imported where the tree has it, beside the harness side laid as __shipped__/:
+      // t-shout-box's imports its typing helper from there (audit §303).
+      const lay = mkdtempSync(join(tmpdir(), 'aoi-shipped-'));
+      mkdirSync(join(lay, 'tests'));
+      cpSync(p, join(lay, 'tests', 'assertions.mjs'));
+      const side = join(ROOT, 'tasks', id, 'shipped', fw, 'harness');
+      if (existsSync(side)) cpSync(side, join(lay, '__shipped__'), { recursive: true });
+      const m = await import(pathToFileURL(join(lay, 'tests', 'assertions.mjs')).href);
+      rmSync(lay, { recursive: true, force: true });
       if (JSON.stringify(m.CORE.map((a) => a.name)) !== JSON.stringify(names)) off.push(`${id}/${fw}`);
     }
   }

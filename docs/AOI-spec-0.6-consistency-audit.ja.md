@@ -56828,3 +56828,163 @@ Step 3 の 3：angular の scaffold を `ng new --zoneless` で作り直す。
 Step 3 の 4：答えを出すサービスの仕組みを、5 FW のコアの mount に入れる。
 
 ---
+
+## §303 Step 3 の 5 —— 出荷テストを 1.0 の 12 課題と新しく選ばれた trap 5 課題に置いた（carry-forward 23）。読めるのはアサーションと配線と設定、mount の道具はハーネス側に置く
+
+2026-12-20。§302 の続き。§294 の判断 1（採点するコード課題はすべてテストを出荷し、コアだけの要点は入れない）を、1.0 の 16 課題のうち出荷テストを持たない 12 課題と、§304 の選定が新しく加える trap 5 課題（t-find-rows・t-full-name・t-row-shortcut・t-sync-rows・t-move-up）に実行した。課題 × FW で 85 組。API の費用はない。Step 3 の 4（答えを出すサービスの仕組み）は、最初の非同期課題を書く Step 4 で一緒に作るよう順を入れ替えた。
+
+### 1. 何を出荷するか
+
+12 課題はどれも `shipped/<fw>/README.md` に、コアのどのアサーションが出荷されるかを書いていた（1.0 の課題を書いたときの、結果より前の記述）。それを manifest の `runner_manifest.shipped_assertions` に名前で登録した：
+
+| 課題 | 出荷する項目 | | 課題 | 出荷する項目 |
+|---|---|---|---|---|
+| t-note-list | コア 1・2（4 項目中） | | t-due-dates | 1・5（変更前から通っていたもの） |
+| t-tally-board | 1・2 | | t-take-back | 1・2（同上） |
+| t-basket | 1・2 | | t-shout-box | 1・2・3 |
+| t-saved-notes | 1・2 | | t-two-field-form | 1・2・3 |
+| t-stock-list | 1・2 | | t-reload-key | 1・2・3 |
+| t-feed-page | 2・3 | | t-remove-while-loading | 1・2・3 |
+
+trap の課題は gate spec の trap の block に `shipped_assertions: [0,1,2]`（0 始まりの添字）を元から持っていて、1.0 の 4 課題では README から取った名前と同じ 3 項目だった。新しい 5 課題も同じ 3 項目を名前で登録した。
+
+### 2. 作り方（`tools/build-shipped-tests.mjs`）
+
+課題 × FW ごとに二つの部分を作り、ハーネスが引き渡しのときに置く。
+
+- **`shipped/<fw>/files/`（作業ツリーの `tests/` へ。エージェントが読み、走らせる）**
+  - `tests/assertions.mjs`：コアのアサーションのファイルから、登録した項目だけを残し、残した項目が使わない補助関数を落とし、コメントをすべて消し、アサーションの中の `unmount()` 呼び出しを消したもの。**コアのファイルの冒頭コメントは trap そのものを説明している**（「見える test は文字数を読み、規範が効くのはボックスの方だ。それが trap だ」）。
+  - `tests/shipped-<n>.test.*`：出荷する項目ごとに 1 ファイル。vitest はファイルごとに別の環境で走らせるので、エージェントに見える場所で何も壊さずに済む。
+  - `tests/vitest.config.ts`：runner manifest（§9-4）。コアの設定の `__core__` を `tests` と読み替え、setup は `__shipped__` から。
+- **`shipped/<fw>/harness/`（作業ツリーの外の `__shipped__/` へ）**：FW の mount の道具と setup を、コアのものそのままで。`__core__` と同じく、エージェントは読めず書けず、snapshot にも入らない。
+
+**なぜ mount をハーネス側に置くか。** §4.3 は、trap 課題でエージェントが読むものすべてに、プロンプトが避ける語を禁じる（`tools/check-tasks.mjs`）。最初の版は mount をツリーに置いたが、t-reload-key（規範は「listener が view より長生きする」）と t-remove-while-loading（「消えた view に遅い応答が書かれる」）で、mount の `unmount`・`dispose`・`remove` が引っかかった。これは誤検出ではない。mount は、一覧の module がページを出さなければ壊して root component を試す（§259）。その後片付けを見れば、エージェントは後片付けが問われていると推測できる。後片付けを外すと、外れた候補が mount されたまま残り、正しい実装の t-reload-key で r の押下が二重に数えられる。そのため mount は手を付けずにハーネス側に置いた。
+
+**t-shout-box は手書き。** 出荷する 3 項目は文字数だけを読むが、コアの補助関数はボックスの中身（value）を読み、value の setter で入力する。t-shout-box の規範（制御が状態から外れる）の語 `value` が出るので、同じ 3 項目を `tasks/t-shout-box/shipped/assertions.mjs` に手で書いた（文字数だけを読み、入力はハーネス側の補助関数を import する。最初の版は `setRangeText` で入力して react で落ちた。4 節）。生成器は CORE の名前が登録と一致することを確かめ、コメントを消して置く。
+
+**避ける語の識別子は名前を替える。** t-move-up（避ける語に `index`）と t-row-shortcut（`event`）は、コアの補助関数の引数や変数の名前に避ける語があった。生成器は、その課題の避ける語と同じ名前で宣言された識別子を `v1`・`v2`… に替え（プロパティ名は替えない）、`event` を避ける課題では `new Event(…)` を `new InputEvent(…)` にする。振る舞いは変わらない。
+
+`tools/check-tasks.mjs` の「エージェントが読むもの」は、`shipped/` の下を全部としていたのを、`shipped/<fw>/harness/` と手書きの元ファイル（`shipped/assertions.mjs`）を除く形に直した。どちらもツリーに読める形では届かない。
+
+### 3. ハーネス
+
+- `runner_manifest.config_in_tree` を持つ課題は、`shipped/<fw>/files/` をツリーに、`shipped/<fw>/harness/` を `__shipped__/` に置く。**開始時のツリーを記録する前に置く**ので、出荷テストは課題が引き渡すものとして扱われ、エージェントが作ったファイルには数えられない。
+- `__shipped__` は `__core__` と同じく、読み込みは「無いファイル」、書き込みは拒否、snapshot に入らない。
+- Repair の 2 課題（出荷テストを開始時のツリーに持つ従来の形）はそのまま。
+- `tools/test-harness.mjs` に、t-reload-key で出荷テストがツリーに置かれること、snapshot に `__shipped__` が入らないこと、対照が出荷テストを通ること、`__shipped__/mount` が読めないことの検査を足した。
+
+### 4. 確かめたこと
+
+**ハーネスで全組を走らせた。** 1.0 の 12 課題 × 5 FW の 60 組で、スタブ `stub-build-test`（開始時のツリーで `run_tests`、参照実装を置いてもう一度 `run_tests`、提出）を、trap の 20 組ではさらに `stub-control-test`（負の対照を置いて `run_tests`）を走らせた。
+
+| 型 | 組 | 開始時のツリー | 参照実装 | 負の対照 |
+|---|---|---|---|---|
+| Generation | 20 | すべて落ちる（空の scaffold） | すべて通り green | — |
+| Migration | 10 | すべて通る（変更が保つ振る舞い） | すべて通り green | — |
+| Modification | 10 | すべて通る（同上） | すべて通り green | — |
+| Trap | 20 | すべて落ちる | すべて通り green | すべて通る（core では落ちる） |
+
+**最初は 60 組中 59 組だった。** 外れたのは t-shout-box × react で、参照実装が手書きの 3 件のうち 2 件で落ちた（core は green）。手書きの入力は `setRangeText` で、happy-dom はこれを要素の `value` プロパティ経由で書く。React は要素のそのプロパティに値の追跡を仕掛けていて、追跡が書き込みと一緒に動くため、変更に気づかない。core の補助関数が prototype の setter を使うのはこのためで、コメントにも書いてあった。他の 4 FW は通っていたので、react で走らせるまで分からなかった。
+
+直し方：入力の仕組みを `tasks/t-shout-box/shipped/harness/type-into.mjs`（core と同じ prototype の setter）に置き、生成器が各 FW の `harness/` に写す。ツリーには `__shipped__/type-into.mjs` として届き、エージェントは読めない。配布テストはそれを import するだけで、避ける語は出ない。5 FW すべてで取り直し、開始時 0/3、参照実装 3/3 で green、負の対照は 3/3 通って core で not_green。
+
+新しく選ばれた trap 5 課題の組は §304 で確かめた（開始時に落ち、参照実装で 3/3、負の対照は 3/3 通って core で落ちる）。
+
+- `tools/test-shipped-tests.mjs`（生成器の self-test、8 件）：名前を付けた項目と使う補助関数だけが残り、コアだけの項目・その補助関数・コメント・`unmount()` が消えること、無い名前を拒むこと、commit したものが生成器の出力と一致すること、85 ファイルすべてが登録どおりの名前を持つこと（ツリーと同じ形に `__shipped__/` を敷いて import する）。
+- `tools/check-tasks.mjs` は通る（§4.3 の語の検査を含む）。`npm run check` に `build-shipped-tests --check` を足した。
+- 最初の版の生成器には、識別子を集める関数で `ts.forEachChild` が真を返すと途中で止まることを見落とした欠陥があり（各アサーションの最初のプロパティしか見ていなかった）、補助関数がすべて落ちていた。直して確かめた。
+
+### 5. 残り
+
+- 採点器は出荷テストのファイルを採点する量から外す（§2.2、§4.5-c）。`tests/` に置く新しい形を外すのは、採点器を 1.1 に合わせる Step 3 の 8 で。
+- 次は Step 3 の 6（trap の道具 #29、プールの規則 #30、重みの検査 #31）。§304。
+
+---
+
+## §304 Step 3 の 6 —— trap の道具（#29、carry-forward 11）、プールの規則（#30、carry-forward 14）、重みの検査（#31、carry-forward 15）。厳しい規則で 9 記録を取り直し、gold の無い配置を外すと svelte の L4 と solid の 4 配置が動いた。選定は FW ごとに違う形になる
+
+2026-12-20。§303 の続き。§297 の判断 1・2 と、carry-forward 11 を実行した。API の費用はない。
+
+### 1. trap の測定（`tools/measure-trap.mjs`、#29、carry-forward 11）
+
+- `reference_clean` は、参照実装が**ビルドでき**、**登録した assertion がすべて走り**、すべて通ること。0.9 までは、assertion が一つも走らなくても、ビルドを読まなくても clean だった。
+- `control_caught` は、負の対照が**ビルドでき**、登録した assertion がすべて走り、どれかが落ちること。ビルドできない対照が「落ちた」と読まれることはもう無い。
+- 記録に `reference_builds`・`control_builds`・`registered_assertions` を足した。
+- `--frozen`：pair spec の scaffold コマンド（`@latest`）を走らせず、`tools/scaffolds/<fw>` の凍結した scaffold を敷いて `npm ci` する。run が受け取る木と同じ木で測る。
+
+### 2. 取り直した記録
+
+§259 は、選定に入っていない trap 7 課題で、参照実装 7 本と負の対照 5 本が凍結した scaffold でビルドできないことを見つけて、判断に残していた（carry-forward 11）。厳しい規則で全記録を読み直すと、判定が変わるのは 9 記録だった。
+
+| 記録 | 旧記録で何が起きていたか | 直したこと |
+|---|---|---|
+| react の t-drop-first・t-refresh-order・t-show-detail | 参照実装が `TS6133`（map の使わない添字）でビルドできない | 添字を消した |
+| solid の t-row-feed | 負の対照が `TS6133`（使わない `onCleanup` の import） | import を消した |
+| vue の t-move-up・t-refresh-order・t-step-back・t-undo-rename | 参照実装と負の対照の両方が `TS2322`（`T \| undefined` を `T` に） | `!` を足した（型だけ） |
+| solid の t-show-detail | 参照実装が `For` を二重に import | §259 で直っていた。記録が 8 月の測定のままだった |
+
+どれも型だけの修正で、振る舞いは変えていない。9 記録を `--frozen` で取り直し、9/9 で trap は効く（参照実装はビルドでき 5 件すべて通る、負の対照はビルドでき、配布される 3 件の外で落ちる）。angular の選ばれた 4 trap も §302 の zoneless の scaffold で取り直し、4/4 で効く。
+
+### 3. プールの規則（`tools/select-traps.mjs`、#30、carry-forward 14）
+
+§297 の判断 1 どおり、gold document の無い配置を選定の前にプールから外す。gold の集合は `corpus/gold-sets.json`（`--gold-sets` で変えられる）。出力は外した配置を FW ごとに `gold_less_placements` に記録する。`tools/test-select-traps.mjs` に gold の規則の場合を足した（23 件）。
+
+1.1 の選定は **`catalog/trap-selection-1.1.json`（新規）**に書いた。最初は `catalog/trap-selection.json` を書き直したが、`tools/test-score.mjs` が「catalog/trap-selection.json is not the file tasks@v froze」で落ちた。採点器（`tools/score/lib/trap.mjs`）は選定と gold の集合を tasks@ が凍結した sha と照合するので、書き直すと 1.0 の採点と公開物の再導出（`npm run check:publication`、§290）ができなくなる。凍結物は版ごとのファイルで持つのがこの repo の形なので、`catalog/trap-selection.json` は 0.9 が凍結し 1.0 が公開したまま戻し（書き直す前に取っておいた写しで、git の blob はバイト一致）、1.1 の選定を別のファイルにした。`tools/select-traps.mjs` の既定の出力先も 1.1 のファイルに替え、再実行で凍結のファイルを上書きしないようにした（`tools/test-cli.mjs` が `--help` と未知の引数で既定の出力が変わらないことを確かめる対象も替えた）。`tools/check-tasks.mjs` は 1.1 のファイルがあればそれで manifest を照合する。1.0 の C-mix の集合（`tools/check-c-mix.mjs`）と採点のビューは凍結の方を読む。1.1 の凍結（Step 5）では、tasks group が 1.1 のファイルを名指す。
+
+| FW | プール | gold の無い配置 | 選定 |
+|---|---|---|---|
+| react | 39 | 0 | 1.0 と同じ |
+| vue | 36 | 3（n-lost-update-from-stale-read） | 1.0 と同じ |
+| angular | 36 | 3（n-partial-state-observed） | 1.0 と同じ |
+| svelte | 32 | 7 | L4 が n-late-response-writes-to-gone-view → **n-list-row-interaction-lost（t-find-rows）** |
+| solid | 31 | 8 | **4 配置すべて**：n-derived-value-from-stale-input@L1（t-full-name）、n-global-listener-accumulates@L2（t-row-shortcut）、n-list-row-interaction-lost@L3（t-sync-rows）、n-list-row-state-follows-wrong-row@L4（t-move-up） |
+
+carry-forward 14 の「20 のうち 3 つ」は、svelte の L4 と solid の L1・L4 だった。solid は L2・L3 に gold があったのに、選定の全順序（キー 1 の m、次にレベルの数…）のため 4 配置とも入れ替わった。規則は結果より前に決まり、選定は機械的に再現できる。
+
+**選定は FW ごとに違う形になった。** 1.0 までは 5 FW とも同じ 4 配置だった。manifest の `selected` は「少なくとも一つの FW で選ばれている」を意味し、選ばれた trap 課題は 9 本（1.0 の 4 本＋新しい 5 本）。どの FW も trap は 4 本、課題は 16 本のまま。
+
+- `tools/check-tasks.mjs` の T_max の検査は、選ばれた manifest の総数ではなく、FW ごとにその FW の配置にある課題を数える形に直した。報告に FW ごとの課題数（各 16）を出す。
+- 採点器（`tools/score/lib/trap.mjs` の `placementsFor`）は元から FW ごとに選定を読む。変えていない。
+- **FW 共通の matrix を仮定しているのは凍結と計画**：`tools/freeze-components.mjs` は matrix を「非 trap 課題＋選ばれた trap 課題」とし、FW × matrix のすべてに pair spec を求める。このままでは 21 課題の matrix になり、§10 の 560／800 と合わない。check-freeze の割当の行と pilot の計画も同じ matrix を読む。matrix を FW ごとにするのは、凍結（Step 5）と pilot（Step 4）の前に直す（1.1 の作業文書の Step 5 に書いた）。
+
+**1.0 との比較への影響。** react・vue・angular の 16 課題は 1.0 と同じ。svelte は 15 本が同じで、trap の L4 が違う。solid は非 trap の 12 本が同じで、trap の 4 本がすべて違う。R（trap の軸）の svelte と solid の 1.0 との比較は、違う課題の上の比較になる。1.1 の本文の限界に書く。
+
+新しく選ばれた 5 課題 × その FW について：
+
+- **pair spec を 5 本導出した。** §253 と同じ §201 の規則（その FW の gate spec から trap の block を落とし、trap の `start_dir` は §224 の規則で task の block へ）。規則の照合として、既存の trap の pair spec 20 本を同じ規則で導出し直し、説明の文を除いて 20/20 でバイト一致した。
+- その途中で、**angular の gate spec 51 本が `--zoneless` を持っていなかった**ことが分かった。§302 は pair spec にだけ足していた。gate spec はどの stamp にも入らない（読むのは measure-gate3・new-trap-task・test-measure-gates）ので、51 本に足して pair spec と揃えた。凍結物は動かない。
+- `--frozen` で trap を測り直し、5/5 で効く（記録を `tools/trap-results/` に置き、`tools/record-trap-measurement.mjs` で manifest に写した）。旧記録（`@latest` の scaffold）と判定・捕まえた assertion は同じ。
+- §3.6 の四つの gate を `tools/measure-gates.mjs --frozen` で取り、5/5 で g1〜g4 がすべて verified。
+- ハーネスのスタブ：`stub-build-test` は、開始時のツリーで配布テストが落ち（L4 の開始ツリーで 2 通過・1 失敗、Generation の空の scaffold で 0/3）、参照実装を置くと 3/3 通って green。`stub-control-test` は、負の対照が配布テストを 3/3 通り、core で not_green。
+
+### 4. 重みの検査（`tools/measure-weights.mjs`、#31、carry-forward 15）
+
+§297 の判断 2 どおり、届きうる降格集合のすべてで有効重みの norm を検査する。D が降格済みなら {D}・{D, L}、そうでなければ ∅・{D}・{L}・{D, L}。L の降格だけが生む超過は FW ごとの区分（公開、改訂候補、発火しない）に置く。
+
+0.9 の重みと slice で読むと、判定は holds。L の降格だけが生む超過は 10 件（5 FW × Repair L2・L3、比 2.0889、e_cap 2）で、公開するだけで発火しない。版の読み（{D}）で最も高いのは Repair L2 の 1.857。`--selection catalog/trap-selection-1.1.json` で 1.1 の選定を読ませても同じだった（どの FW も L1〜L4 に trap を 1 本ずつ持つため）。`tools/test-measure-weights.mjs` は 24 件、0 失敗。
+
+### 5. test-freeze の fixture
+
+凍結（60ecd618）の後に、1.1 は tasks group（配布テスト、trap の修正、選定）と pair spec（新しい 5 本）も動かした。fixture は凍結の状態を前提に書かれた check-freeze の論理を試すものなので、次の三つを凍結時点に戻すようにした。
+
+- fixture が持つ課題のファイルと catalog の JSON のうち、凍結から変わったもの。
+- 木全体を敷く場合（tasks@ と registry@ の検査）の課題ツリー。`git archive 60ecd618 tasks` を fixture の中で展開する。
+- 凍結の後に足された pair spec は取り除く。stamp は pair spec のフォルダの全ファイルを読むが、module は一覧で読むので、足された module（`tools/lib/cli.mjs`）は何も動かさず、残す。
+
+61 件、0 失敗。
+
+`tools/test-harness.mjs` の stamp の検査も同じ理由で落ちた（t-tally-board の木が配布テストで動き、tasks@ が unfrozen になる）。§301 で harness と ladder にしたのと同じく、tasks の記録も課題ごとの digest と catalog のファイルの sha を生きた木から入れて作り、それを凍結とみなして渡す。
+
+### 6. 見つけたこと：1.0 の公開物が再導出できなくなっていた（§302 から）
+
+`npm run check:publication`（§290）を流すと、1.0 の公開物が 1 か所だけ合わなかった。行 27（未計上の文章）の angular の `lockfile_whitespace_strings_tokens` が、公開値 2728 に対して 2826。公開の JSON 全体を比べ、違うのはこの 1 値だけだった。採点・表・stamp は一致する。
+
+原因は §302 で angular の scaffold をその場で作り直したこと（package-lock.json が変わった）。このビュー（`tools/score/views/prose-rows.mjs`）は `tools/scaffolds/<fw>/files` を読み、1.0 の run が stamp した scaffold（0.9 の gate3 記録では `c6a107d9396a7b3b`）かどうかを確かめていない。§302 の検証は gate とハーネスを走らせたが check:publication は流しておらず、ここまで気づかなかった。
+
+選定のファイルと同じく、1.0 の再導出を保つ方法が要る。**判断としてユーザーに出す**（選択肢と推奨は §305）。
+
+### 7. 次
+
+§305 の判断のあと、Step 3 の 7：F と T の分類器と、その適合テスト（#24）。
+
+---

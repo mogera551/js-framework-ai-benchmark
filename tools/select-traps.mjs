@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 // §4.1's trap selection, run as an instrument rather than by hand.
 //
-//   node tools/select-traps.mjs [--t-max 4] [--out catalog/trap-selection.json]
+//   node tools/select-traps.mjs [--t-max 4] [--out catalog/trap-selection-1.1.json]
+//
+// The default output is the selection of the version under construction (1.1).
+// catalog/trap-selection.json is the selection 0.9 froze and 1.0 published: tasks@v
+// holds its digest and the scorer refuses another file in its place, so a rerun
+// does not write it (audit §304).
 //
 // §4.1 fixes the rule completely, and this file follows it rather than
 // inventing one. A candidate is a set of at most T_max (norm, level) pairs
@@ -193,7 +198,7 @@ function main() {
     console.error('--t-max must be a positive integer (§6.4 registers it as 4)');
     process.exit(2);
   }
-  const outPath = flag('--out', join(ROOT, 'catalog', 'trap-selection.json'));
+  const outPath = flag('--out', join(ROOT, 'catalog', 'trap-selection-1.1.json'));
 
   // The inputs are overridable so tools/test-select-traps.mjs can run the whole
   // tool against a fixture, rather than only the order it implements. The

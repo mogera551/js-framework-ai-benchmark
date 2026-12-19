@@ -171,7 +171,12 @@ const classification = JSON.parse(readFileSync(CLASSIFICATION, 'utf8'));
 // a version may not have reached them yet: where they are absent the placement
 // checks below are skipped and the report says so, rather than passing quietly.
 const LEVELS = join(ROOT, 'catalog', 'trap-levels.json');
-const SELECTION = join(ROOT, 'catalog', 'trap-selection.json');
+// The selection the manifests are held to is the version under construction's
+// (catalog/trap-selection-1.1.json, written by tools/select-traps.mjs), where it
+// exists; catalog/trap-selection.json is the one 0.9 froze and 1.0 published, which
+// the scorer holds to tasks@v's digest and which stays as it was (audit §304).
+const SELECTION = ['trap-selection-1.1.json', 'trap-selection.json'].map((f) => join(ROOT, 'catalog', f)).find((p) => existsSync(p)) ?? join(ROOT, 'catalog', 'trap-selection.json');
+const SELECTION_REL = 'catalog/' + SELECTION.split(/[\\/]/).pop();
 const trapLevels = existsSync(LEVELS) ? JSON.parse(readFileSync(LEVELS, 'utf8')) : null;
 const trapSelection = existsSync(SELECTION) ? JSON.parse(readFileSync(SELECTION, 'utf8')) : null;
 const admits = trapLevels ? Object.fromEntries(trapLevels.norms.map((n) => [n.norm_id, n.admits])) : null;
@@ -281,7 +286,8 @@ function agentVisible(dir, sub = '', out = []) {
     if (e.isDirectory()) {
       if (e.name === 'core') continue;
       // shipped/<fw>/harness/ is laid beside the tree as __shipped__/, which the
-      // agent can neither read nor write (audit §303).
+      // agent can neither read nor write, and so is a task's own shipped/harness/
+      // (t-shout-box's typing helper), which the generator copies into each (audit §303).
       if (rel.split('/')[0] === 'shipped' && e.name === 'harness') continue;
       agentVisible(dir, rel, out);
     } else if (e.isFile()) {
@@ -364,7 +370,7 @@ for (const id of dirs(TASKS)) {
     if (selectedPlacements) {
       const chosen = selectedPlacements.has(m.targets_norm + '@' + m.level);
       if (m.selected && !chosen) {
-        fail(id, '§4.1 a selected trap task is one the selection chose', `${m.targets_norm}@${m.level} is not in catalog/trap-selection.json`);
+        fail(id, '§4.1 a selected trap task is one the selection chose', `${m.targets_norm}@${m.level} is not in ${SELECTION_REL}`);
       }
       // And the converse. §4.1's selection is an argmax over published data,
       // fixed at Stage 2 and frozen per version; a task at a chosen placement
@@ -372,7 +378,7 @@ for (const id of dirs(TASKS)) {
       // otherwise is understating what the version runs rather than declining
       // anything.
       if (!m.selected && chosen) {
-        fail(id, '§4.1 a trap task at a chosen placement is selected', `${m.targets_norm}@${m.level} is in catalog/trap-selection.json and this manifest says selected: false`);
+        fail(id, '§4.1 a trap task at a chosen placement is selected', `${m.targets_norm}@${m.level} is in ${SELECTION_REL} and this manifest says selected: false`);
       }
     }
     m._in_the_selection = selectedPlacements ? selectedPlacements.has(m.targets_norm + '@' + m.level) : null;
@@ -1337,9 +1343,23 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
 const manifests = found.filter((x) => x.manifest).map((x) => x.manifest);
 const selected = manifests.filter((m) => m.selected);
 
-const selectedTraps = selected.filter((m) => m.type === 'Trap').length;
-if (selectedTraps > T_MAX) {
-  problems.push(`the selection: §6.4 T_max is ${T_MAX} — ${selectedTraps} trap tasks are selected`);
+// T_max bounds the trap tasks ONE framework runs (§6.4, §4.1's selection is per
+// framework). Until 1.1 every framework drew the same four placements, so the
+// count of selected manifests was each framework's count. Once a placement with
+// no gold document leaves a framework's pool (audit §297, §304), frameworks draw
+// different placements, and a manifest's `selected` says the task is placed for
+// at least one of them: the union can exceed T_max while no framework does. So
+// with the selection present the count is each framework's, of the selected trap
+// manifests at its placements; without it, the manifests' count as before.
+const selectedTrapManifests = selected.filter((m) => m.type === 'Trap');
+const trapCounts = trapSelection
+  ? Object.entries(trapSelection.by_framework ?? {}).map(([fw, r]) => {
+      const placed = new Set((r.selection ?? []).map((x) => x.norm + '@' + x.level));
+      return [fw, selectedTrapManifests.filter((m) => placed.has(m.targets_norm + '@' + m.level)).length];
+    })
+  : [['every framework', selectedTrapManifests.length]];
+for (const [fw, n] of trapCounts) {
+  if (n > T_MAX) problems.push(`the selection: §6.4 T_max is ${T_MAX} — ${n} trap tasks are selected for ${fw}`);
 }
 
 const w = Math.max(...manifests.map((m) => m.id.length), 4);
@@ -1376,6 +1396,10 @@ console.log(
   `\n§4.1 selects ${CELLS.length} cells and ${TASKS_WANTED} tasks. ` +
   `The version holds ${manifests.length} authored task(s), of which ${selected.length} are selected, covering ${cellsCovered} cell(s).`,
 );
+if (trapSelection) {
+  const nonTrap = selected.length - selectedTrapManifests.length;
+  console.log(`  per framework: ${trapCounts.map(([fw, n]) => `${fw} ${nonTrap + n}`).join(', ')} (${nonTrap} non-trap tasks and the trap tasks at that framework's placements; a selected trap task is placed for at least one framework)`);
+}
 if (gaps.length) {
   console.log(`cells not yet filled by a selected task: ${gaps.length}`);
   for (const g of gaps) console.log(`  ${g}`);

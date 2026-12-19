@@ -360,6 +360,25 @@ Each is put to the user with options and a recommendation, in this order:
   no norm gets a neutral step instead of the ladder's step 1, which says a
   requirement is missing from the prompt. The ladder gains that entry; its
   wording is checked like the others (no diagnosis, the same for every task).
+- **3, the held-out variant (#32, carry-forward 17; audit §295).** The scored
+  cells do not read it. Each task has two public paraphrase wordings, which are
+  §4.5-a's n_para = 2 and the scored allocation, and a third, held-out wording,
+  authored privately. The held-out wording runs in an allocation of its own (for
+  instance C2 at s_base 5, 50 runs a task across the panel) that feeds §9-3's
+  contamination gap alone, read against the spread between the two public
+  wordings. Every scored value is then re-derivable from the published set.
+- **3, P's population (#28, carry-forward 10; audit §295).** P's cells run at the
+  recommended s_base of 10 (40 runs a point instead of 20), and 1.1's new
+  Generation tasks join P's population. Every wording says the same thing about
+  what a question's "behaviour" includes, its stated precondition included or
+  not.
+- **3, where the withheld members live (carry-forward 24; audit §295).** In a new
+  private GitHub repository cloned beside this one: 1.1's core sets, held-out
+  wordings, their answer keys and schemas. The harness and the checks read it
+  from a path an environment variable gives; this repository holds each withheld
+  file's digest, so the tasks object still names them; the publication
+  repository never receives them. The repository is created at Step 3, its name
+  confirmed with the user first.
 
 ### Step 3 — the instruments (no spend)
 
@@ -395,3 +414,4 @@ Each is put to the user with options and a recommendation, in this order:
 | 2026-12-19 | The withheld members found public: the repository stays public; carry-forward 24; 1.1's withheld members kept privately, on the recommendation (A) | §291 |
 | 2026-12-19 | Step 2, 1: the frozen versions kept; angular's scaffold made zoneless with `ng new --zoneless`; a released-answer service for asynchronous order — all on the recommendation | §293 |
 | 2026-12-19 | Step 2, 2: `exec.build` and `exec.test` under C2 and C3 with shipped tests for every scored code task; N_idle counts steps that change nothing, one value; a neutral hint on a task with no norm (carry-forward 25) — all on the recommendation | §294 |
+| 2026-12-19 | Step 2, 3: the scored cells do not read the held-out wording (two public wordings and a third held out, with its own allocation); P's cells at s_base 10 with the new Generation tasks; the withheld members in a new private repository — all on the recommendation | §295 |

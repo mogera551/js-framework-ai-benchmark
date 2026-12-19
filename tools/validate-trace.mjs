@@ -21,6 +21,9 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--schema'], positionals: [1, Infinity] });
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // ONE ARTIFACT PER SCHEMA VERSION, AND THE TRACE SAYS WHICH. §12's Stage 1

@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from '../lib/cli.mjs';
 
 const LF = '\n';
 const isState = (x) => x && typeof x === 'object' && typeof x.state === 'string';
@@ -167,6 +168,7 @@ function renderStage5(s) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--out'], positionals: 1 });
   const args = process.argv.slice(2);
   const src = args[0];
   if (!src) { console.error('usage: node tools/score/render-publication.mjs <publication.json> [--out publication.md]'); process.exit(2); }

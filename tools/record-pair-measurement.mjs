@@ -24,6 +24,9 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { digestOfPairs } from './pair-digest.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { positionals: 1 });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

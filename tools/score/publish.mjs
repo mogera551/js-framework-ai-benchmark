@@ -31,6 +31,7 @@ import { publicationSet } from './views/publication-set.mjs';
 import { loadTrap, placementsFor, trapMatrix } from './lib/trap.mjs';
 import { trappedNorms } from './axes/r.mjs';
 import { taskManifest } from './lib/runs.mjs';
+import { guardArgs } from '../lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -134,6 +135,7 @@ export function publish({ root = ROOT, dirs, score, only = null }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--score', '--dir', '--out', '--only'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
   const dirs = [];
   let out = null;

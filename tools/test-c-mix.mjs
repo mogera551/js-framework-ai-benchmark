@@ -121,6 +121,8 @@ for (const [why, mutate] of cases) {
     cpSync(join(ROOT, 'catalog', f), join(dir, 'catalog', f));
   }
   cpSync(join(ROOT, 'tools', 'check-c-mix.mjs'), join(dir, 'tools', 'check-c-mix.mjs'));
+  mkdirSync(join(dir, 'tools', 'lib'), { recursive: true });
+  cpSync(join(ROOT, 'tools', 'lib', 'cli.mjs'), join(dir, 'tools', 'lib', 'cli.mjs'));
 
   const sel = JSON.parse(readFileSync(join(dir, 'catalog', 'trap-selection.json'), 'utf8'));
   const fws = Object.keys(sel.by_framework);

@@ -30,6 +30,9 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { analyzeLine, codeSpanMask, isFence } from './lib/emphasis.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { boolean: ['--write'], positionals: [1, Infinity] });
 
 const argv = process.argv.slice(2);
 const write = argv.includes('--write');

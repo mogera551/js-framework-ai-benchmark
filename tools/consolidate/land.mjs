@@ -14,6 +14,9 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sections } from '../check-consolidation.mjs';
+import { guardArgs } from '../lib/cli.mjs';
+
+guardArgs(import.meta.url, { positionals: [2, Infinity] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DOC = (n) => join(ROOT, 'docs', `AOI-spec-0.9${n}.md`);

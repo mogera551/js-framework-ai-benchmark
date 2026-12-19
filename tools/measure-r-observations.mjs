@@ -36,6 +36,9 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { attribute, admissible, highestStep, RULE, VERSION } from './attribute.mjs';
 import { conditionOf } from './lib/condition.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--dirs', '--dir', '--out'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

@@ -52,6 +52,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sections } from '../check-consolidation.mjs';
 import { rows, cells, numbers } from './compare-registry.mjs';
+import { guardArgs } from '../lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const LF = '\n';
@@ -159,6 +160,7 @@ export function loadChanges(dir) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--out', '--out-rationale', '--changes', '--base', '--ledger', '--rationale'], boolean: ['--open', '--check', '--dry'] });
   const args = process.argv.slice(2);
   const flag = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : join(ROOT, 'docs', d); };
   const out = flag('--out', 'AOI-spec-1.0.md');

@@ -51,6 +51,9 @@ import { attribute, admissible, VERSION, RULE } from './attribute.mjs';
 import { A_UNIQ, N_SYN, floorCounts, shortfalls, expectedAttribution } from './a-uniq-sample.mjs';
 // The estimator §6.4 names, from its one definition site (§0.4).
 import { lowerLimitExact } from './clopper-pearson.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--version', '--key', '--dir'], boolean: ['--json'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

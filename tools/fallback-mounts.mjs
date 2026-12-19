@@ -43,6 +43,9 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGE_ROOTS as ROOTS, PAGE_ROOT_EXCLUDED, PAGE_ROOT_MARK as MARK, PAGE_SELECTOR } from './lib/page-roots.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { boolean: ['--check'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');

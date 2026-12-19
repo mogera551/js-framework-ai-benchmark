@@ -13,6 +13,9 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'nod
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--out'], positionals: 1 });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EX = join(ROOT, 'catalog', 'examples');

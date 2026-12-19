@@ -39,6 +39,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { digestOfPairs } from './pair-digest.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--out', '--work'], boolean: ['--keep', '--reference-only'], positionals: 1 });
 
 const args = process.argv.slice(2);
 const specPath = args.find((a) => !a.startsWith('--'));

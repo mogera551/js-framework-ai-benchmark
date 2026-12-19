@@ -50,6 +50,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/cli.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -291,4 +292,4 @@ function main() {
 // test-select-traps.mjs as well: importing the module ran the whole selection
 // and exited before a single check had been made, and the self-test's output
 // was the tool's own report reading as a pass.
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) { guardArgs(import.meta.url, { string: ['--t-max', '--out', '--levels', '--classification', '--panel'] }); main(); }

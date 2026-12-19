@@ -17,6 +17,9 @@ import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { guardArgs } from '../lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--out', '--only'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);

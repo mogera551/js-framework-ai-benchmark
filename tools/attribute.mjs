@@ -41,6 +41,7 @@
 
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { guardArgs } from './lib/cli.mjs';
 
 /** The rule this attributor applies, and its version. */
 export const RULE = {
@@ -187,6 +188,7 @@ export function attribute(trace, norm) {
 }
 
 if (import.meta.url === new URL(`file:///${process.argv[1]?.split(String.fromCharCode(92)).join('/')}`).href) {
+  guardArgs(import.meta.url, { boolean: ['--why'], positionals: 1 });
   const [file, ...rest] = process.argv.slice(2);
   if (!file) {
     console.error('usage: node tools/attribute.mjs <trace.json> [--why]');

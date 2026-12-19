@@ -31,6 +31,9 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync, rea
 import { homedir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--tasks'], boolean: ['--no-typecheck'], positionals: 1 });
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');

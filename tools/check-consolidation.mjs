@@ -62,6 +62,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { guardArgs } from './lib/cli.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
@@ -288,6 +289,7 @@ export function check(oldText, newText, rationaleText = null, editingText = null
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
+  guardArgs(import.meta.url, { string: ['--old', '--new', '--rationale', '--editing'], boolean: ['--json'] });
   const rationale = existsSync(RATIONALE) ? read(RATIONALE) : null;
   const editing = existsSync(EDITING) ? read(EDITING) : null;
   const f = check(read(OLD), read(NEW), rationale, editing);

@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { loadRuns } from './lib/runs.mjs';
 import { treesOf, lastSubmission } from './lib/trees.mjs';
 import { FRAMEWORKS } from './views/common.mjs';
+import { guardArgs } from '../lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CODE = /\.(tsx?|jsx?|vue|svelte|html)$/;
@@ -85,6 +86,7 @@ export function migrated({ root = ROOT, dirs }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--dir', '--out'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
   const dirs = args.filter((x, i) => args[i - 1] === '--dir');
   if (!dirs.length) { console.error('usage: node tools/score/migrated.mjs --dir <run dir> [--dir …] [--out file.json]'); process.exit(2); }

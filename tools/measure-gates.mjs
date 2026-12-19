@@ -60,6 +60,9 @@ import { tmpdir } from 'node:os';
 import { join, relative, sep, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scaffoldDigest } from './lib/scaffold.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--out', '--scaffolds'], boolean: ['--keep', '--frozen'], positionals: 1 });
 
 const args = process.argv.slice(2);
 const valueFlags = new Set(['--out', '--scaffolds']);

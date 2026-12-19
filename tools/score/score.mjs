@@ -43,6 +43,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** The readings registry@v must carry for this scorer, by name (tools/score/lib/readings.mjs). */
 export { SCORING_READINGS as READINGS } from './lib/readings.mjs';
 import { SCORING_READINGS } from './lib/readings.mjs';
+import { guardArgs } from '../lib/cli.mjs';
 
 /** A point's runs, split out of a record list by framework and model name. */
 export function pointsOf(runs) {
@@ -274,6 +275,7 @@ function stage5Registry({ root, version, ctx, dirs, knots }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--dir', '--out', '--resamples'], boolean: ['--allow-unadmitted'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
   const dirs = [];
   let out = null;

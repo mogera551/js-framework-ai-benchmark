@@ -62,6 +62,9 @@ import { fileURLToPath } from 'node:url';
 import { conditionOf } from './lib/condition.mjs';
 import { round, pairTest as pairTestWith } from './lib/non-degeneracy.mjs';
 import { judge, VERSION as JUDGE } from './judge.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--version', '--traces', '--artifacts', '--out'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BS = String.fromCharCode(92);

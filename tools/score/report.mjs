@@ -7,6 +7,9 @@
 //
 //   node tools/score/report.mjs <report.json> [--out report.md]
 import { readFileSync, writeFileSync } from 'node:fs';
+import { guardArgs } from '../lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--out'], positionals: 1 });
 
 const args = process.argv.slice(2);
 const src = args.find((a) => !a.startsWith('--'));

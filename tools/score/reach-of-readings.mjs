@@ -27,6 +27,7 @@ import { evidentialAt, isToolingWrite } from './lib/evidential.mjs';
 import { isFormattingOnly, isBinary, scannerFor } from './lib/formatting.mjs';
 import { loadStartCore } from './score.mjs';
 import { AGENT_EMITTED, ladderLive, isComprehension, FRAMEWORKS, share, round } from './views/common.mjs';
+import { guardArgs } from '../lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TEST_FILE = /\.(spec|test)\.[A-Za-z]+$/;
@@ -196,6 +197,7 @@ export function reach({ root = ROOT, dirs, version = '0.9' }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--dir', '--out'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
   const dirs = args.filter((x, i) => args[i - 1] === '--dir');
   if (!dirs.length) { console.error('usage: node tools/score/reach-of-readings.mjs --dir <run dir> [--dir …] [--out file.json]'); process.exit(2); }

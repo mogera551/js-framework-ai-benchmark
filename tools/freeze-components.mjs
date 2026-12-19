@@ -72,6 +72,9 @@ import { harnessSelf, moduleDigests, pairSpecDigests, HARNESS_MODULES } from './
 import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
 import { parser } from './judge.mjs';
 import { SCORING_READINGS } from './score/lib/readings.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--version', '--supersede', '--supersede-stamped'], multiple: ['--supersede', '--supersede-stamped'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

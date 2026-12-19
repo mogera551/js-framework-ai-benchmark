@@ -51,6 +51,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { verifyBundle, treeHash, traceSetDigest, blobPath } from './bundle-verify.mjs';
+import { guardArgs } from './lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
@@ -502,6 +503,7 @@ function readmeReleased({ version, full, manifest, set }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--version', '--out', '--commit', '--runs'] });
   const args = process.argv.slice(2);
   const flag = (n, d = null) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
   const version = flag('--version');

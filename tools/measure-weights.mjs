@@ -48,6 +48,9 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--version', '--slice', '--exclusions', '--selection', '--out'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BS = String.fromCharCode(92);

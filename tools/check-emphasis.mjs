@@ -14,6 +14,9 @@
 
 import { readFileSync } from 'node:fs';
 import { analyzeLine, forEachLiveLine } from './lib/emphasis.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { positionals: [1, Infinity] });
 
 const files = process.argv.slice(2);
 if (files.length === 0) {

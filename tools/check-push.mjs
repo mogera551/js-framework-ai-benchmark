@@ -34,6 +34,9 @@ import { fileURLToPath } from 'node:url';
 import { load, rank, VERSION as RETRIEVER } from './retrieve.mjs';
 import { assemble, promptFor, take } from './push-bundle.mjs';
 import { countTokens, RULE as TOKENIZER_RULE, VERSION as TOKENIZER } from './tokenizer.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--budget'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

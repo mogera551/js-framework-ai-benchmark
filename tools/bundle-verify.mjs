@@ -178,6 +178,21 @@ export function verifyBundle(dir) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // The argument check of tools/lib/cli.mjs (issue #19), written out here because
+  // this file ships alone as verify.mjs and imports nothing of the repository's.
+  const argv = process.argv.slice(2);
+  if (argv.some((a) => a === '--help' || a === '-h')) {
+    const lines = readFileSync(fileURLToPath(import.meta.url), 'utf8').split(/\r?\n/);
+    const usage = [];
+    for (let i = lines[0].startsWith('#!') ? 1 : 0; i < lines.length && lines[i].startsWith('//'); i++) usage.push(lines[i].replace(/^\/\/ ?/, ''));
+    console.log(usage.join('\n').trim());
+    process.exit(0);
+  }
+  const unknown = argv.find((a) => a.startsWith('-'));
+  if (unknown !== undefined || argv.length > 1) {
+    console.error(`${unknown !== undefined ? `unknown argument ${unknown}` : 'one bundle directory at most'}. Nothing was read; --help prints the usage.`);
+    process.exit(2);
+  }
   const dir = resolve(process.argv[2] ?? join(fileURLToPath(import.meta.url), '..'));
   if (!existsSync(dir) || !statSync(dir).isDirectory()) { console.error(`no bundle at ${dir}`); process.exit(2); }
   const r = verifyBundle(dir);

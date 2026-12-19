@@ -1,4 +1,13 @@
+// Record gate 3's task set in catalog/panel.proposed.json, read off the verdicts
+// in tools/gate-results.
+//
+//   node tools/record-gate3.mjs        (from the repository root; takes no argument)
+//
+// It rewrites catalog/panel.proposed.json's gate3_task_set every time it runs.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, {});
 
 // The task set is READ OFF the measurements rather than typed, so the list and
 // the results cannot drift apart: a task is in it when gate 3 came back verified

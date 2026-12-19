@@ -35,6 +35,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rank, load } from './retrieve.mjs';
 import { promptFor } from './push-bundle.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--out'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

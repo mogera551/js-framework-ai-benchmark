@@ -42,6 +42,9 @@
 // runs, which is what a register of an expression can be held to.
 
 import { readFileSync } from 'node:fs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--register'], positionals: [0, 1] });
 
 const argv = process.argv.slice(2);
 const at = argv.indexOf('--register');

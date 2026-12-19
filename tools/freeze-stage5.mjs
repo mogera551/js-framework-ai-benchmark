@@ -19,6 +19,9 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { frozenDigest, registryIdentity } from './lib/frozen-digest.mjs';
 import { stage5RegistryIdentity, stage5RegistryPath, stage5RecordPath, STAGE5_STEM } from './lib/stage5-registry.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--version'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

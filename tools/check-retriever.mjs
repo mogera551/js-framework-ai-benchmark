@@ -34,6 +34,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RULE, VERSION, rank, load, terms } from './retrieve.mjs';
 import { createHash } from 'node:crypto';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--corpus'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);

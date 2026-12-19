@@ -36,6 +36,9 @@ import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runtimeReproduces, classify } from './lib/static-route.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--vue-parser', '--out', '--classification'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EX = join(ROOT, 'catalog', 'examples');

@@ -32,6 +32,9 @@ import { harnessSelf, moduleDigests, pairSpecDigests } from './lib/stamps.mjs';
 import { loadStage5Registry, STAGE5_STEM } from './lib/stage5-registry.mjs';
 import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
 import { parser } from './judge.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--root'] });
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 

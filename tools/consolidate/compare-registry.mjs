@@ -32,6 +32,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { refs, HISTORY, sections } from '../check-consolidation.mjs';
+import { guardArgs } from '../lib/cli.mjs';
 
 const HEAD = '### 6.4 ';
 const MARK = /\*\*\((i{2,3}|iv)\)/g;
@@ -116,6 +117,7 @@ export function compare(oldText, newText, rationale = '', allow = new Set(), cut
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
+  guardArgs(import.meta.url, { string: ['--old', '--new', '--rationale', '--allow', '--cut-name'], multiple: ['--allow', '--cut-name'] });
   const args = process.argv.slice(2);
   const flag = (n, d) => { const i = args.indexOf(n); return i >= 0 && i + 1 < args.length ? args[i + 1] : d; };
   const rd = (p) => readFileSync(p, 'utf8').split('\r\n').join('\n');

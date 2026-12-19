@@ -14,6 +14,9 @@
 // and never by a line number that moves as sections change length.
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { guardArgs } from '../lib/cli.mjs';
+
+guardArgs(import.meta.url, { positionals: 2 });
 
 const LF = '\n';
 const [target, patchFile] = process.argv.slice(2);

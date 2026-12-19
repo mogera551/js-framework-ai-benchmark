@@ -36,6 +36,9 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { digestOfPairs } from './pair-digest.mjs';
 import { PAGE_ROOTS, PAGE_ROOT_EXCLUDED, PAGE_ROOT_MARK, PAGE_SELECTOR } from './lib/page-roots.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--tasks', '--n-core-min', '--t-max', '--pair-pool', '--m-neq', '--pair-holdout-denom', '--stage'] });
 
 const argv = process.argv.slice(2);
 const HERE = dirname(fileURLToPath(import.meta.url));

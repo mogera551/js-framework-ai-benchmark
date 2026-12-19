@@ -12,6 +12,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sections } from '../check-consolidation.mjs';
+import { guardArgs } from '../lib/cli.mjs';
+
+guardArgs(import.meta.url, { positionals: [1, Infinity] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const rd = (p) => readFileSync(join(ROOT, p), 'utf8').split('\r\n').join('\n');

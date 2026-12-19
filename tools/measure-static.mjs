@@ -36,6 +36,9 @@ import { spawnSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { attribute, readEslint, readTsc, readSvelteCheck, verdict, reproduces } from './lib/static-route.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--json', '--framework', '--classification', '--vue-parser'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EX = join(ROOT, 'catalog', 'examples');

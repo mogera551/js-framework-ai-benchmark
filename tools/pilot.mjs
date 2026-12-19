@@ -29,6 +29,9 @@ import { frozenDigest, canonical, tasksIdentity, harnessIdentity } from './lib/f
 import { latestFrozen, harnessSelf, harnessStamp, tasksStamp, weightsStamp, registryStamp, isClean } from './lib/stamps.mjs';
 import { allocationCells, runsPerPoint, cellLabel, PER_POINT } from './lib/allocation.mjs';
 import { parser } from './judge.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--plan', '--model', '--seeds', '--n-idle', '--run-limit', '--effort', '--allocation', '--part', '--c0-seeds'], boolean: ['--dry', '--stub'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

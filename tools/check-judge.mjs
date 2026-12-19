@@ -47,6 +47,9 @@ import { judge, VERSION, RULE, THRESHOLDS, branch } from './judge.mjs';
 // The exact limit, from its one definition site (§0.4). Wilson stays below,
 // beside the comparison this file publishes.
 import { lowerLimitExact } from './clopper-pearson.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { boolean: ['--json'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);

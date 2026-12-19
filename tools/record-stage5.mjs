@@ -40,6 +40,7 @@ import { exclusionConfirmation, viewWeightsConfirmation } from './score/views/st
 import { FRAMEWORKS, mean, sampleSd, round } from './score/views/common.mjs';
 import { trapNormsFor } from './score/publish.mjs';
 import { traceSetDigest, stage5RecordPath } from './lib/stage5-registry.mjs';
+import { guardArgs } from './lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -144,6 +145,7 @@ export function recordStage5({ root = ROOT, dirs, version = '0.9' }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  guardArgs(import.meta.url, { string: ['--dir', '--version', '--out'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
   const dirs = [];
   let version = '0.9';

@@ -43,6 +43,9 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { N_SYN, floorCounts, shortfalls, expectedAttribution } from './a-uniq-sample.mjs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--version', '--draw', '--out', '--key', '--n', '--shape'], multiple: ['--shape'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);

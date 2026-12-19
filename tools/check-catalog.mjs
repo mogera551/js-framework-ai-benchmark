@@ -11,6 +11,9 @@
 // Exit status: 0 when every condition holds, 1 when any fails, 2 on usage error.
 
 import { readFileSync } from 'node:fs';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { positionals: 1 });
 
 const file = process.argv[2];
 if (!file) {

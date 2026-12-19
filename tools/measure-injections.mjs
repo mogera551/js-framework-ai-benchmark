@@ -39,6 +39,9 @@ import { mkdtempSync, writeFileSync, rmSync, existsSync, mkdirSync, copyFileSync
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/cli.mjs';
+
+guardArgs(import.meta.url, { string: ['--out'], boolean: ['--keep'], positionals: 1 });
 
 const args = process.argv.slice(2);
 const specPath = args.find((a) => !a.startsWith('--'));

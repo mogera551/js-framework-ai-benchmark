@@ -27,6 +27,10 @@ import {
  * (audit §255). retrieve.mjs, tokenizer.mjs and judge.mjs are stamped as
  * retriever@v, tokenizer@v and judge@v.
  */
+// tools/lib/withheld.mjs, which push-bundle and the harness import from 1.1 on
+// (carry-forward 24, audit §301), joins this list when 1.1 freezes its harness
+// group (Step 5 of docs/AOI-spec-1.1-draft.md). Until then the list is 0.9's, so
+// that catalog/harness-0.9.json stays readable against it.
 export const HARNESS_MODULES = ['tools/push-bundle.mjs', 'tools/lib/scaffold.mjs', 'tools/lib/frozen-digest.mjs', 'tools/lib/stamps.mjs', 'tools/lib/localize.mjs'];
 
 /** The latest catalog/<stem>-<v>.json in a directory, by version, or null. */

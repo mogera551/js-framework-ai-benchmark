@@ -67,5 +67,10 @@
       "_and_why_there_is_no_fourth": "A fourth step could only be the edit itself, and a run handed the edit measures nothing: R4 and R5 would both be unobservable and the table would have a row with an empty right-hand side.",
       "_why_the_wording_fits_the_field": "theme is a NOUN PHRASE in the catalog — \"list identity\", \"async races\", \"error containment\" — so a template reading \"when {theme}\" renders as \"when list identity\", which is not a sentence. A hint that does not parse is a hint an agent has to decode, and decoding it is not one of the five stages."
     }
-  ]
+  ],
+  "neutral": {
+    "template": "Re-read the task statement and the code in the working tree, then submit when the work might pass.",
+    "replaces": "step 1, on a task with no norm",
+    "_why": "carry-forward 25, audit §294: on a task with neither targets_norm nor turns_on_norm the harness withholds steps 2 and 3, which name the norm, and until 1.1 still sent step 1, which says a requirement is missing from the prompt and sends the agent to the documentation. On such a task that is untrue: 62 of the first measurement's 66 hinted runs were told it. The neutral step is an intervention as any step is (A counts it), carries no information about which trigger fired or what the agent has or has not done (§2.3, the checks of tools/check-ladder.mjs), names no requirement and no documentation, and is the same text for every task: it has no fills."
+  }
 }

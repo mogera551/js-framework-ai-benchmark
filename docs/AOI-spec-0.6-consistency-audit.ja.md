@@ -56764,3 +56764,44 @@ Step 3（器械、費用なし）。最初に要るユーザーの判断は、pr
 Step 3 の 2：ハーネス。
 
 ---
+
+## §301 Step 3 の 2 —— ハーネス：エージェントの `exec.build`・`exec.test`、N_idle の新しい数え方、中立のヒント、`model.call`、外からの停止、作業ツリーの外と `__core__` を閉じる、非公開物を private repo から読む
+
+2026-12-19〜20。§300 の続き。§294 と §300 で決めたことを、ハーネスと周りの道具に入れた。API の費用はない（スタブと、API の代わりに立てたローカルのサーバーだけで確かめた）。
+
+### 1. ハーネスに入れたもの
+
+- **trace は `aoi-trace/0.8`。** `knobs.idle_counts`（既定は `unchanging_steps`、`--idle-counts every_step` で 0.7 の規則でも走る）。`task.version` は manifest の版が無ければ tasks object の識別子（`tasks@…`）、`task.variant` は manifest の `variant_split` から（held-out の文言の run は `held-out`）。0.9 までは定数だった（carry-forward 17、#33）。
+- **エージェントの道具（§294）。** C2・C3 のコード課題に `build`（ビルドの成否と出力全体。出力から `{file, line, code}` を取り出して `exec.build.diagnostics` に記録）と `run_tests`（出荷テストを走らせ、通った・落ちたテストを返す。`exec.test`）。`run_tests` は課題がテストを出荷する場合だけ。出荷テストの runner manifest（`shipped/<fw>/vitest.config.ts`）を、引き渡す木に `vitest.shipped.config.ts` として置く（§4.5-c・§9-4 は runner manifest も repo の一部とする）。道具の時間はエージェントのもの（wall-clock の上限に数える）。C0・C1・C-mix と Comprehension では出さず、呼べば `agent.rejected`。
+- **ハーネス自身のビルドは `harness.build`**（carry-forward 8）。`exec.build` はエージェントだけ。
+- **N_idle（§294）。** `unchanging_steps` では、読む・検索・文書を開く・拒まれた呼び出しを数え、書く・`exec.*`・提出でリセットする。検出は両方の数（idle と stall）をリセットする（#33：0.9 は idle ヒントの後も stall の数を残していた）。
+- **中立のヒント（carry-forward 25）。** 規範の無い課題では step 1 の代わりに `ladder/steps.json` の `neutral`（「タスクの記述と作業ツリーのコードを読み直し、合格しうると思ったら提出せよ」）を送り、`hint.given.wording` に `neutral` と書く。`tools/check-ladder.mjs` は中立の step に、step と同じ禁止語（R の段階・trigger・hint・「〜していない」）と、穴埋めが無いこと、要件・文書・検索に触れないことを求める。
+- **上限で終わる（#33、§2.2）。** 最後の提出の後、エージェントがもう一回を求めるまで続いていたのを、上限の提出で終えるようにした。
+- **README の読み込みは `doc.open`（scaffold: true）**（#33）。scaffold が置いた文書が木に残る条件で。
+- **`model.call`（#15）。** API の呼び出しごとに、入力・出力・cache の読み書きのトークン、stop_reason、HTTP の試行回数。失敗した呼び出しも（使用量 0、stop_reason はエラー）。
+- **外からの停止（carry-forward 12）。** 401・403 は `credential`、402 か使用上限・残高の文言は `budget`、台帳の cap も `budget`、接続できないのは `host` として、`stop_reason: external` と `stopped_by` を書く。0.9 は期限切れの鍵と予算の停止を `harness_fault` と書いていた。`tools/pilot.mjs` は、外からの停止で終わった run が出た時点で計画を止める（0.9 の sonnet の半分は 11 本をそのまま書いた）。
+- **形の誤った呼び出し・出していない道具は `agent.rejected`**（#33）。0.9 はイベントを残さなかった。
+- **知らない引数を断る（#19）。** ハーネスの引数を宣言した。`tools/pilot.mjs` は `--trial` に seed の番号でなく 1 を渡す（#33：§2.1 の trial は同じ構成の中での繰り返しで、seed は構成の一部）。
+
+### 2. 見つけて閉じたもの（1.0 の run は該当しない）
+
+**エージェントの `read_file` は作業ツリーの外も、ハーネスが置いたコアセット（`__core__/`）も読めた。`write_files` は作業ツリーの外にも書けた。** ハーネスは `join(proj, path)` をそのまま開いていて、`../` で repo のコアセットにも届いた。初回測定の 5,600 本では、読み込み 21,348 回のどれも `__core__` の候補のパスの digest に一致せず、書き込み 11,349 件のどれも木の外や `__core__` を指していなかった。1.1 からは、木の外と `__core__` の読み込みは「無いファイル」として答え、書き込みは丸ごと拒んで `agent.rejected` にする。
+
+### 3. 非公開物を private repo から読む（carry-forward 24）
+
+`tools/lib/withheld.mjs` の `memberPath(root, rel)` は、`AOI_WITHHELD_ROOT` が指す private repo がそのパスを持てばそこを、持たなければこの repo を返す。ハーネスはコアセット・アサーション・held-out の答えとスキーマ・文言の存在の確認を、`tools/push-bundle.mjs` の `promptFor` は文言をこれで読む。
+
+`withheld.mjs` はハーネスに何が渡るかを決めるので、ハーネスの module の一覧（`tools/lib/stamps.mjs` の `HARNESS_MODULES`）に入るべきもの。ただし今入れると 0.9 の凍結記録（catalog/harness-0.9.json）と常に食い違う。そのため、**1.1 が Step 5 でハーネスを凍結し直すときに一覧へ足す**（stamps.mjs にコメントで書いた。コメントは digest に入らない）。
+
+### 4. 周りの道具
+
+- `tools/score/lib/runs.mjs`：0.7 と 0.8 の trace を読む。提出のビルドは 0.7 では `exec.build`、0.8 では `harness.build` から。`tools/measure-pilot.mjs`・`tools/measure-saturation.mjs` も同じ。1.0 の公開物はバイト単位で再導出できたまま（check-publication）。
+- `tools/test-freeze.mjs`：各ケースは凍結した状態の木から始まるように書かれている。1.1 の Step 3 が動かしているハーネス・`push-bundle.mjs`・ladder は、fixture では最後の凍結（commit `60ecd618`、1.0 が凍結し公開した木）の bytes を `git show` で使う。1.1 が凍結したら、その commit に移す。61 件、0 失敗。
+- `tools/test-harness.mjs`：0.8 の期待に直し、新しい検査を足した（`model.call`、401 での外からの停止、C2 の道具と C0 での拒否、拒まれた呼び出しと木の外・`__core__` の読み込み、二つの N_idle の規則、上限での終了、held-out の側と tasks の版、知らない引数、private repo のコアセット）。凍結した識別子を stamp するかの三つのケースは、凍結記録を生きた木の digest で作り（この木を凍結したら書かれる記録）、`AOI_CATALOG_PATH` で渡す形にした。168 件、0 失敗。そのほか check-publication（1.0 の公開物はバイト一致のまま）、test-freeze 61 件、test-ladder 23 件、test-validator 46 件、test-score・test-push・test-reach・test-publish・test-measure-pilot・test-measure-saturation、`npm run test:quick`（38 本）と `npm run check:quick`（17 件）がすべて通った。ladder を変えたので registry は 0.9 の凍結から外れ、check-freeze はハーネスと registry を「動いた」と報告する（失敗ではない。Step 5 で凍結し直す）。
+- `tools/check-ladder.mjs`・`tools/test-ladder.mjs`（中立の step、23 件）、`README.md`（引数を検査しない道具は、読むだけの 4 本。retrieve・judge・tokenizer は stamp に digest が入るので変えない）。
+
+### 5. 次
+
+Step 3 の 3：angular の scaffold を `ng new --zoneless` で作り直す。
+
+---

@@ -32,6 +32,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rank, load, VERSION as RETRIEVER, RULE } from './retrieve.mjs';
+import { memberPath } from './lib/withheld.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -68,7 +69,8 @@ function treeShape(base, prefix = '') {
 export function promptFor(taskId, framework, variant = 'v1') {
   const dir = join(ROOT, 'tasks', taskId);
   const parts = [];
-  const variantPath = join(dir, 'variants', `${variant}.md`);
+  // A held-out wording may live in the private repository (tools/lib/withheld.mjs).
+  const variantPath = memberPath(ROOT, `tasks/${taskId}/variants/${variant}.md`);
   if (existsSync(variantPath)) parts.push(readFileSync(variantPath, 'utf8'));
   // The starting tree where the task hands one over, the reference otherwise —
   // §9-4 freezes "the starting repository each task is handed over in", and for

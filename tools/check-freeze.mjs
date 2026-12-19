@@ -451,7 +451,7 @@ function harnessRow() {
     ...(allEvidential ? [`every checkpoint is marked evidential: §2.2's evidential test, which reads diff_id's formatting-only property, is not narrowed and the scanner it needs is not carried${keepsTrees ? ' — each checkpoint\'s tree is kept beside the trace (<trace>.checkpoints/, audit §255), so scoring can compute the test once 0.9 fixes which test files a reading leaves out' : ''}`] : []),
   ];
   return ['partial',
-    'tools/harness.mjs — the §2.2 loop: scaffolds the task, emits aoi-trace/0.7 and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates. The model driver runs behind a spend valve that refuses without a deliberate cap, without an explicit key, past the ledger, and on any model the price table cannot account, and pins each model\'s request configuration. '
+    'tools/harness.mjs — the §2.2 loop: scaffolds the task, emits aoi-trace/0.8 (0.7 through 1.0) and REFUSES a trace that does not validate, applies the hint ladder on no-progress, snapshots and runs the gates. The model driver runs behind a spend valve that refuses without a deliberate cap, without an explicit key, past the ledger, and on any model the price table cannot account, and pins each model\'s request configuration. '
     + `Partial: ${grounds.join('; and ')}. ${paidRuns === 0 ? 'No paid run is on the ledger yet.' : `${paidRuns} paid run(s) on the ledger, $${ledger?.spent_usd ?? 0} of $${ledger?.cap_usd ?? '?'} spent.`}`];
 }
 

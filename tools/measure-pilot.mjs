@@ -105,7 +105,8 @@ for (const f of files) {
     queries: ev('retrieval.query').length,
     opens: ev('doc.open').length,
     final_core: decisive ? `${decisive.core.filter((c) => c.passed).length}/${decisive.core.length}` : null,
-    final_build_ok: ev('exec.build').at(-1)?.ok ?? null,
+    // The harness's last build: exec.build up to aoi-trace/0.7, harness.build from 0.8.
+    final_build_ok: ev(t.schema === 'aoi-trace/0.8' ? 'harness.build' : 'exec.build').at(-1)?.ok ?? null,
     // §2.2 at 0.7: why the harness stopped the run, where it did, and which
     // of run_limit's ceilings bound; §2.1 at 0.7: what the run executed under.
     // A 0.6 trace carries none of these, and null here says so.

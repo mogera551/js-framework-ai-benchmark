@@ -74,10 +74,10 @@ shows what each entry needs.
 Every tool's usage is its leading comment, and `--help` prints it. A tool refuses an
 argument it does not know and ends with status 2 before it reads or writes anything.
 
-Five tools do not check their arguments yet, because their digests are frozen into the
-version stamp and they change only when the next version freezes them again:
-`tools/harness.mjs`, `tools/push-bundle.mjs`, `tools/retrieve.mjs`, `tools/judge.mjs` and
-`tools/tokenizer.mjs`. Read their leading comment before running them.
+Four tools do not check their arguments: `tools/retrieve.mjs`, `tools/judge.mjs`,
+`tools/tokenizer.mjs` and `tools/push-bundle.mjs`. They read and print and write nothing, and
+the first three are frozen into the version stamp by their digests, which a change would
+move. Read their leading comment before running them.
 
 The harness and the pilot driver call the Anthropic API and spend money; nothing else
 does.

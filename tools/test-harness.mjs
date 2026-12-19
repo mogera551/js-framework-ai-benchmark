@@ -101,6 +101,8 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   const r = run('t-note-list', 'react', 'stub-stall');
   check(r.status === 0, 'stub-stall exits 0 and its trace validates', `stub-stall exited ${r.status}\n${r.stdout}${r.stderr}`);
   const hintEvents = eventsOf(r.trace, 'hint.given');
+  check(hintEvents.length > 0 && hintEvents.every((h) => h.wording === 'ladder'),
+    'a task that turns on a norm gets the ladder\'s own wording (carry-forward 25)', `hints: ${JSON.stringify(hintEvents)}`);
   check(hintEvents.length === 2 && hintEvents[0].ladder_step === 1 && hintEvents[1].ladder_step === 2,
     'the ladder fired twice, steps 1 then 2, in order',
     `hints: ${JSON.stringify(hintEvents)}`);
@@ -118,8 +120,8 @@ const end = (t) => eventsOf(t, 'run.end')[0];
   const r = run('t-tally-board', 'react', 'stub-idle', ['--n-idle', '4']);
   check(r.status === 0, 'stub-idle exits 0 and its trace validates', `stub-idle exited ${r.status}\n${r.stdout}${r.stderr}`);
   const hintEvents = eventsOf(r.trace, 'hint.given');
-  check(hintEvents.length === 1 && hintEvents[0].kind === 'idle' && hintEvents[0].ladder_step === 1,
-    'idle detection fired once, step 1 — and a task with no norm can receive no more',
+  check(hintEvents.length === 1 && hintEvents[0].kind === 'idle' && hintEvents[0].ladder_step === 1 && hintEvents[0].wording === 'neutral',
+    'idle detection fired once, step 1 in its neutral wording (carry-forward 25) — and a task with no norm can receive no more',
     `hints: ${JSON.stringify(hintEvents)}`);
   check(eventsOf(r.trace, 'artifact.snapshot').length === 0 && end(r.trace)?.status === 'not_green',
     'no submission was made and the run is not green', `status ${end(r.trace)?.status}`);
@@ -428,8 +430,10 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   const k = r.trace?.run?.knobs;
   // index_version is the release, AOI@YYYY-MM (§2.1, §7.2), not the schema's
   // version: the harness wrote '0.7' there until §255.
-  check(r.trace?.schema === 'aoi-trace/0.7' && /^AOI@\d{4}-(0[1-9]|1[0-2])$/.test(r.trace?.run?.index_version ?? ''),
-    'the trace names aoi-trace/0.7, and its index_version is the release in §2.1\'s form AOI@YYYY-MM', `schema ${r.trace?.schema}, index_version ${r.trace?.run?.index_version}`);
+  check(r.trace?.schema === 'aoi-trace/0.8' && /^AOI@\d{4}-(0[1-9]|1[0-2])$/.test(r.trace?.run?.index_version ?? ''),
+    'the trace names aoi-trace/0.8, and its index_version is the release in §2.1\'s form AOI@YYYY-MM', `schema ${r.trace?.schema}, index_version ${r.trace?.run?.index_version}`);
+  check(k?.idle_counts === 'unchanging_steps',
+    'knobs record which steps N_idle counted, 1.1\'s unchanging_steps by default (audit §294)', `idle_counts ${k?.idle_counts}`);
   check(k?.n_sub === 5 && k?.N_stall === 2 && k?.N_idle === 7,
     'knobs record the values this run executed under, not the registered ones',
     `knobs: ${JSON.stringify(k)}`);
@@ -502,7 +506,7 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   const ids = JSON.parse(readFileSync(join(HERE, '..', 'tasks', 't-tally-board', 'task.json'), 'utf8')).core_assertions;
   const r = run('t-tally-board', 'react', 'stub-unbuildable');
   check(r.status === 0, 'the unbuildable-then-reference run exits 0 and validates', `stub-unbuildable exited ${r.status}\n${r.stdout}${r.stderr}`);
-  const builds = eventsOf(r.trace, 'exec.build');
+  const builds = eventsOf(r.trace, 'harness.build');
   const accepts = eventsOf(r.trace, 'exec.accept');
   check(builds.length === 2 && builds[0].ok === false && builds[1].ok === true,
     'the first submission does not build and the second does', `builds: ${builds.map((b) => b.ok).join(', ')}`);
@@ -682,6 +686,107 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   check(/^\d+\/end_turn\/529\+200$/.test(entry?.per_call ?? ''),
     'per_call keeps the call as ms/stop_reason/statuses on one line',
     `expected <ms>/end_turn/529+200, got ${JSON.stringify(entry?.per_call)}`);
+  // ONE model.call PER CALL, IN THE TRACE (#15, aoi-trace/0.8).
+  const traced = existsSync(join(work, 'mock-api.json')) ? JSON.parse(readFileSync(join(work, 'mock-api.json'), 'utf8')) : null;
+  const calls = eventsOf(traced, 'model.call');
+  check(calls.length === 1 && calls[0].input_tokens === 10 && calls[0].output_tokens === 5 && calls[0].stop_reason === 'end_turn' && calls[0].attempts === 2,
+    'the trace carries one model.call for the call, with its usage, its stop reason and its two attempts',
+    `model.call events: ${JSON.stringify(calls)}`);
+}
+
+// ---- a stop from outside the run is named (carry-forward 12, aoi-trace/0.8) -----------
+//
+// A stand-in that refuses the credential: the run ends aborted with stop_reason
+// external and stopped_by credential, where 0.9 recorded harness_fault.
+{
+  const MOCK = [
+    "const http = require('http');",
+    "const s = http.createServer((req, res) => { req.resume(); req.on('end', () => {",
+    "  res.writeHead(401, { 'content-type': 'application/json' });",
+    "  res.end(JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } })); }); });",
+    "s.listen(0, '127.0.0.1', () => console.log(s.address().port));",
+  ].join('\n');
+  const server = spawn(process.execPath, ['-e', MOCK], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const port = await new Promise((resolve, reject) => {
+    server.stdout.once('data', (d) => resolve(Number(String(d).trim())));
+    server.once('error', reject);
+  });
+  const ledger401 = join(work, 'mock-401-ledger.json');
+  writeFileSync(ledger401, JSON.stringify({ cap_usd: 25, spent_usd: 0, runs: [] }));
+  console.log('  running t-tally-board/react with the anthropic driver against a stand-in that refuses the key...');
+  const out = join(work, 'mock-401.json');
+  spawnSync(process.execPath,
+    [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic', '--model', 'claude-opus-5-5', '--condition', 'c2', '--out', out],
+    { encoding: 'utf8', timeout: 600000,
+      env: { ...process.env, ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`, ANTHROPIC_API_KEY: 'k', AOI_LEDGER_PATH: ledger401, AOI_SPEND_CAP_USD: '25' } });
+  server.kill();
+  const t = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  const e = end(t);
+  check(e?.status === 'aborted' && e?.stop_reason === 'external' && e?.stopped_by === 'credential' && eventsOf(t, 'model.call').length === 1,
+    'a refused credential ends the run as a stop from outside: stop_reason external, stopped_by credential, and its failed call is in the trace',
+    `run.end ${JSON.stringify(e && { status: e.status, stop_reason: e.stop_reason, stopped_by: e.stopped_by })}, model.call ${eventsOf(t, 'model.call').length}`);
+}
+
+// ---- 1.1's harness (audit §301) -------------------------------------------------------
+//
+// The agent's build and tests under C2 and C3 and not elsewhere; the calls the
+// harness refuses and records; the two N_idle rules; the run ending at its cap;
+// the side and version of the task in the run header; the argument check; and
+// the core set read from the private repository where it holds it.
+{
+  const bt = run('t-repair-todo', 'react', 'stub-build-test', ['--condition', 'c2']);
+  const builds = eventsOf(bt.trace, 'exec.build');
+  const tests = eventsOf(bt.trace, 'exec.test');
+  const hb = eventsOf(bt.trace, 'harness.build');
+  check(bt.status === 0 && builds.length === 2 && tests.length === 2 && hb.length === 1 && end(bt.trace)?.status === 'green',
+    'under C2 the agent builds and runs the shipped tests itself (exec.build, exec.test), and the harness\'s own build is harness.build',
+    `status ${bt.status}, exec.build ${builds.length}, exec.test ${tests.length}, harness.build ${hb.length}, end ${end(bt.trace)?.status}`);
+  check(tests.length === 2 && tests[0].failed.length > 0 && tests[1].failed.length === 0 && tests[1].passed.length >= tests[0].passed.length,
+    'the shipped tests fail on the starting tree and pass on the repaired one, under the runner manifest laid into the tree',
+    `exec.test ${JSON.stringify(tests.map((t) => ({ passed: t.passed.length, failed: t.failed.length })))}`);
+  const c0 = run('t-repair-todo', 'react', 'stub-build-test', ['--condition', 'c0']);
+  const rej = eventsOf(c0.trace, 'agent.rejected');
+  check(c0.status === 0 && eventsOf(c0.trace, 'exec.build').length === 0 && rej.length === 4 && rej.every((x) => x.reason === 'unknown_tool'),
+    'under C0 the two tools are not offered: each call is recorded as agent.rejected and nothing is built for the agent',
+    `status ${c0.status}, exec.build ${eventsOf(c0.trace, 'exec.build').length}, rejected ${JSON.stringify(rej)}`);
+  const rj = run('t-repair-todo', 'react', 'stub-reject', ['--condition', 'c2']);
+  const r2 = eventsOf(rj.trace, 'agent.rejected');
+  check(rj.status === 0 && end(rj.trace)?.status === 'green'
+    && r2.some((x) => x.tool === 'run_shell' && x.reason === 'unknown_tool') && r2.some((x) => x.tool === 'write_files' && x.reason === 'bad_arguments'),
+    'a tool not offered and a write outside the tree are recorded as agent.rejected; the core set and files outside the tree read as absent',
+    `status ${rj.status}, end ${end(rj.trace)?.status}, rejected ${JSON.stringify(r2)}\n${rj.stderr.slice(-400)}`);
+  const busyNew = run('t-tally-board', 'react', 'stub-busy', ['--n-idle', '2']);
+  const busyOld = run('t-tally-board', 'react', 'stub-busy', ['--n-idle', '2', '--idle-counts', 'every_step']);
+  check(busyNew.status === 0 && eventsOf(busyNew.trace, 'hint.given').length === 0
+    && busyOld.status === 0 && eventsOf(busyOld.trace, 'hint.given').length === 1 && busyOld.trace?.run?.knobs?.idle_counts === 'every_step',
+    'a run that writes between its reads is not idle under unchanging_steps, and is under 0.7\'s every_step',
+    `hints: unchanging ${eventsOf(busyNew.trace, 'hint.given').length}, every_step ${eventsOf(busyOld.trace, 'hint.given').length}`);
+  const cap = run('t-tally-board', 'react', 'stub-cap', ['--n-sub', '2']);
+  const ty = (cap.trace?.events ?? []).map((e) => e.type);
+  check(cap.status === 0 && eventsOf(cap.trace, 'exec.accept').length === 2 && ty.lastIndexOf('gen.edit') < ty.lastIndexOf('artifact.snapshot'),
+    'the run ends at its last submission (#33): nothing the agent does after it is in the trace',
+    `status ${cap.status}, event types after the last snapshot: ${ty.slice(ty.lastIndexOf('artifact.snapshot')).join(' ')}`);
+  const v2 = run('t-repair-todo', 'react', 'stub-green', ['--condition', 'c2', '--variant', 'v2']);
+  check(v2.status === 0 && v2.trace?.run?.task?.variant === 'held-out' && /^tasks@/.test(v2.trace?.run?.task?.version ?? ''),
+    'a run of the held-out wording says so in its header, and the task\'s version names the tasks object (carry-forward 17, #33)',
+    `task ${JSON.stringify(v2.trace?.run?.task)}`);
+  const bogus = spawnSync(process.execPath, [HARNESS, 't-tally-board', 'react', '--no-such-flag'], { encoding: 'utf8' });
+  check(bogus.status === 2 && /unknown argument --no-such-flag/.test(bogus.stderr),
+    'an argument the harness does not know is refused before anything runs (#19)', `status ${bogus.status}, stderr ${bogus.stderr.slice(0, 200)}`);
+  // THE PRIVATE REPOSITORY'S CORE SET IS THE ONE RUN (carry-forward 24). A
+  // stand-in for it holds t-tally-board's react core set with one assertion
+  // that cannot pass: the reference is not green with it and green without it.
+  const w = mkdtempSync(join(tmpdir(), 'aoi-withheld-'));
+  const coreRel = ['tasks', 't-tally-board', 'core'];
+  cpSync(join(HERE, '..', ...coreRel), join(w, ...coreRel), { recursive: true });
+  const assertions = join(w, ...coreRel, 'assertions.mjs');
+  writeFileSync(assertions, readFileSync(assertions, 'utf8') + '\nCORE.push({ name: \'the stand-in for the private repository is read\', async run() { throw new Error(\'read from the private repository\'); } });\n');
+  const withheld = run('t-tally-board', 'react', 'stub-green', ['--n-sub', '1'], { ...process.env, AOI_WITHHELD_ROOT: w });
+  const plainRun = run('t-tally-board', 'react', 'stub-green', ['--n-sub', '1']);
+  check(withheld.status === 0 && end(withheld.trace)?.status === 'not_green' && end(plainRun.trace)?.status === 'green',
+    'with AOI_WITHHELD_ROOT set the core set is read from the private repository where it holds it',
+    `with the stand-in ${end(withheld.trace)?.status}, without it ${end(plainRun.trace)?.status}`);
+  try { rmSync(w, { recursive: true, force: true }); } catch { /* leave it */ }
 }
 
 // ---- the frozen scaffold, §3.1's removal, the ladder's conditions and C-mix (audit §223)
@@ -897,8 +1002,29 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   const tasksF = catalogJson('tasks-0.9.json');
   const weightsF = catalogJson('weights-0.9.json');
   const excludedF = catalogJson('excluded-0.9.json');
-  const registryF = catalogJson('registry-0.9.json');
-  const r = run('t-tally-board', 'react', 'stub-green');
+  // THE HARNESS AND THE LADDER ARE FROZEN FROM THE LIVE TREE HERE (audit §301).
+  // Between freezes — 1.1's Step 3 changes both until Step 5 freezes them — the
+  // repository's records no longer match the live files, and these cases are about
+  // what a run stamps against a record it does or does not match. So the records
+  // the cases call frozen are the repository's with the live files' digests put
+  // in, which is what a freeze of this tree would write.
+  const { frozenDigest: fd0, harnessIdentity: hi0, registryIdentity: ri0, tokenDigest } = await import(new URL('./lib/frozen-digest.mjs', import.meta.url).href);
+  const { HARNESS_MODULES } = await import(new URL('./lib/stamps.mjs', import.meta.url).href);
+  const { parser } = await import(new URL('./judge.mjs', import.meta.url).href);
+  const TS = await parser();
+  const live = (rel) => readFileSync(join(HERE, '..', ...rel.split('/')), 'utf8');
+  const harnessLive = structuredClone(catalogJson('harness-0.9.json'));
+  harnessLive.self = tokenDigest(TS, live('tools/harness.mjs'), 'harness.mjs');
+  harnessLive.modules = Object.fromEntries(HARNESS_MODULES.map((m) => [m, tokenDigest(TS, live(m), m)]));
+  harnessLive.digest = fd0(hi0(harnessLive));
+  const registryF = structuredClone(catalogJson('registry-0.9.json'));
+  registryF.ladder.sha256 = createHash('sha256').update(readFileSync(join(HERE, '..', 'ladder', 'steps.json'))).digest('hex');
+  registryF.digest = fd0(ri0(registryF));
+  const liveCatalog = mkdtempSync(join(work, 'catalog-live-'));
+  for (const [name, body] of Object.entries({ 'tasks-0.9.json': tasksF, 'weights-0.9.json': weightsF, 'excluded-0.9.json': excludedF, 'registry-0.9.json': registryF, 'harness-0.9.json': harnessLive })) {
+    writeFileSync(join(liveCatalog, name), JSON.stringify(body));
+  }
+  const r = run('t-tally-board', 'react', 'stub-green', [], { ...process.env, AOI_CATALOG_PATH: liveCatalog });
   const c = r.trace?.run?.components ?? {};
   check(r.status === 0 && c.tasks === `tasks@${tasksF.digest}` && c.weights === `weights@${weightsF.digest} excluded@${excludedF.digest}` && c.registry === `registry@${registryF.digest}`,
     'a run stamps tasks@v, weights@v with excluded@v, and registry@v — the frozen objects, not literals',
@@ -941,7 +1067,7 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   // frozen object; not held, it names what moved, and the harness field keeps
   // the harness's own digest so the run stays identified.
   const { harnessIdentity, registryIdentity } = await import(new URL('./lib/frozen-digest.mjs', import.meta.url).href);
-  const harnessF = catalogJson('harness-0.9.json');
+  const harnessF = harnessLive;
   check(c.harness === `harness@${harnessF.digest}` && registryF.ladder?.path === 'ladder/steps.json',
     'a run stamps harness@v — the frozen harness group — and registry@v is the object that carries the ladder\'s steps',
     `harness ${c.harness}, registry ladder ${JSON.stringify(registryF.ladder)}`);
@@ -1037,7 +1163,7 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   const manifest = JSON.parse(readFileSync(join(HERE, '..', 'tasks', 't-repair-todo', 'task.json'), 'utf8'));
   const registered = manifest.core_assertions;
   const r = run('t-repair-todo', 'react', 'stub-type-error');
-  const builds = eventsOf(r.trace, 'exec.build');
+  const builds = eventsOf(r.trace, 'harness.build');
   const accepts = eventsOf(r.trace, 'exec.accept');
   const e = end(r.trace);
   const [a1, a2] = accepts;

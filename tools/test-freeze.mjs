@@ -67,6 +67,16 @@ const NEEDED = [
 const TASK_FILES = ['task.json', 'injections.json'];
 const TASK_SUBFILES = [['pairs', 'in-class.json'], ['pairs', 'inequivalent.json']];
 
+// THE CASES START FROM A FROZEN TREE, AND BETWEEN FREEZES THE LIVE TREE IS NOT ONE
+// (audit §301). Each case below is written against a member check-freeze reads as
+// held, and 1.1's Step 3 changes the harness, its prompt builder and the ladder
+// until Step 5 freezes them again. So the fixture takes those files as the last
+// freeze left them — commit 60ecd618, the tree 1.0 froze and published — and
+// check-freeze's logic is tested against the state it was written for. When 1.1
+// freezes, FROZEN_AT moves to that commit and this list empties.
+const FROZEN_AT = '60ecd618';
+const MOVED_SINCE_FREEZE = ['tools/harness.mjs', 'tools/push-bundle.mjs', 'ladder/steps.json'];
+
 function fixture() {
   const d = mkdtempSync(join(tmpdir(), 'aoi-freeze-'));
   for (const rel of NEEDED) {
@@ -75,6 +85,11 @@ function fixture() {
     const to = join(d, rel);
     mkdirSync(dirname(to), { recursive: true });
     cpSync(from, to, { recursive: true });
+  }
+  for (const rel of MOVED_SINCE_FREEZE) {
+    const r = spawnSync('git', ['-C', ROOT, 'show', `${FROZEN_AT}:${rel}`], { encoding: 'buffer', maxBuffer: 1 << 26 });
+    if (r.status !== 0) throw new Error(`git show ${FROZEN_AT}:${rel} failed: ${String(r.stderr)}`);
+    writeFileSync(join(d, ...rel.split('/')), r.stdout);
   }
 
   // catalog: the JSONs whole, and examples as names only.

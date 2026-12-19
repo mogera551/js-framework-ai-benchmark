@@ -50,7 +50,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, dirname, basename } from 'node:path';
+import { join, dirname, basename, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { load, rank, VERSION as RETRIEVER } from './retrieve.mjs';
@@ -60,6 +60,8 @@ import { VERSION as JUDGE, parser } from './judge.mjs';
 import { scaffoldDigest } from './lib/scaffold.mjs';
 import { harnessSelf, harnessStamp, corpusStamp, tasksStamp, weightsStamp, registryStamp, catalogStamp } from './lib/stamps.mjs';
 import { localize, splitLines } from './lib/localize.mjs';
+import { guardArgs } from './lib/cli.mjs';
+import { memberPath } from './lib/withheld.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -84,6 +86,14 @@ export const RULE = {
   token_limit: 920100,
   n_stall: 2,
   n_idle: 10,
+  // WHICH STEPS N_idle COUNTS (§2.3; audit §294, 1.1). 'unchanging_steps':
+  // consecutive steps that change nothing — reads, retrieval queries, document
+  // opens and rejected calls — reset by a write, an exec.* call or a
+  // submission, so an agent that writes or checks its own work is not idle.
+  // 'every_step' is 0.7's rule, every agent invocation reset by a submission,
+  // kept so a run can be made under it on purpose. run.knobs.idle_counts records
+  // which one a run executed under.
+  idle_counts: 'unchanging_steps',
   // A CALL THAT NEVER RETURNS IS A RUN THAT NEVER ENDS. The SDK has no default
   // timeout this harness relied on, and p4 showed what that costs: two runs sat
   // for 143.2 and 82.2 minutes and were killed by the OS, writing no trace and
@@ -95,9 +105,10 @@ export const RULE = {
   // seventeen times the worst observed and still finite.
   call_timeout_ms: 120000,
   _stand_ins: '§6.4 registers these four and §2.3 re-derives them on the Stage 4 pilot. These are conservative stand-ins so the plumbing can run; a trace records the harness version, and the version moves with them.',
-  stall: 'N_stall consecutive submissions whose passed set adds nothing over the best so far',
-  idle: 'N_idle consecutive agent invocations without a submission',
-  ladder: 'steps 1..3 in order, nothing after exhaustion (§2.3); a task with no norm can only receive step 1; fires under C2 alone — never under C0, C1 or C-mix, and never in a Comprehension run',
+  stall: 'N_stall consecutive submissions each reporting a green distance no smaller than its predecessor\'s (§2.3)',
+  idle: 'N_idle consecutive agent steps of the kind idle_counts names, without a reset (§2.3)',
+  ladder: 'steps 1..3 in order, nothing after exhaustion (§2.3); a task with no norm receives the neutral step in place of step 1 and nothing after it (carry-forward 25); a hint resets both counts; fires under C2 and C3 — never under C0, C1 or C-mix, and never in a Comprehension run',
+  exec: 'the agent\'s build and run_tests tools, under C2 and C3 on a code task (audit §294); their time is the agent\'s',
   c1: 'the bundle enters the context and emits no event (§3.1)',
   scaffold_docs: 'removed from the tree under C0 and C1, and on the trap tasks under every condition (§3.1)',
   scaffold: 'the frozen tools/scaffolds/<fw> tree at the panel version, checked byte for byte and installed with npm ci (§3.6, §9-4)',
@@ -140,6 +151,45 @@ function sh(cmd, cwd) {
     status: r.status === null ? 1 : r.status,
     tail: `${r.stdout ?? ''}${r.stderr ?? ''}`.split(LF).slice(-12).join(LF).trim().slice(0, 1500),
   };
+}
+
+// THE FULL OUTPUT, FOR THE AGENT'S BUILD AND TESTS (audit §301). sh() keeps the
+// last twelve lines, which is enough to say why the harness's own step failed;
+// the agent's build tool hands the compiler's messages back to the agent, and
+// exec.build carries the diagnostics parsed out of them. Counted as sh() is; a
+// caller that acts for the agent gives the time back (see agentExec below).
+function shFull(cmd, cwd) {
+  const t0 = Date.now();
+  const r = spawnSync(cmd, { cwd, shell: true, encoding: 'utf8', timeout: 600000, maxBuffer: 32 * 1024 * 1024 });
+  HARNESS_MS += Date.now() - t0;
+  return { status: r.status === null ? 1 : r.status, output: `${r.stdout ?? ''}${r.stderr ?? ''}`, ms: Date.now() - t0 };
+}
+
+/**
+ * The diagnostics of a build's output, as §2.2's exec.build carries them:
+ * { file, line, code }. Read off the two shapes the panel's checkers print —
+ * file(line,col) and file:line:col — with the code the line names (TS1234,
+ * NG1234, a checker's rule id) or 'error'. A heuristic over text, and so a
+ * record of what the build said, not a classification of it; no scored
+ * quantity reads it (§2.2).
+ */
+export function diagnosticsOf(output) {
+  const out = [];
+  const seen = new Set();
+  const FILE = /([\w@./-]+\.(?:tsx?|jsx?|mjs|cjs|vue|svelte))(?:\((\d+),\d+\)|:(\d+):\d+)/;
+  for (const line of String(output ?? '').split(/\r?\n/)) {
+    const m = FILE.exec(line);
+    if (!m) continue;
+    if (!/error|warning|\b(?:TS|NG)\d{3,5}\b/i.test(line)) continue;
+    const code = (/\b((?:TS|NG)\d{3,5})\b/.exec(line) ?? [])[1] ?? (/\b(warning)\b/i.test(line) ? 'warning' : 'error');
+    const d = { file: m[1].replace(/^\.\//, ''), line: Number(m[2] ?? m[3]), code };
+    const k = `${d.file}:${d.line}:${d.code}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(d);
+    if (out.length >= 100) break;
+  }
+  return out;
 }
 
 const IGNORED_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.angular', '.svelte-kit', '.vite', '__core__', 'out', '.output']);
@@ -466,6 +516,40 @@ const DRIVERS = {
   // Submits broken work forever: the run that spends its n_sub submissions
   // without going green. It must end not_green (a non-completion in A's
   // denominator, §0.3) — NOT aborted, which the first pilot wrongly gave it.
+  // The agent's own build and tests (audit §301): build the starting tree, run
+  // the shipped tests on it, write the reference, build and test again, and
+  // submit. A task that ships no tests answers run_tests as a tool not offered.
+  'stub-build-test': function* (view) {
+    yield { tool: 'build' };
+    yield { tool: 'test' };
+    yield { tool: 'write', files: view.reference() };
+    yield { tool: 'build' };
+    yield { tool: 'test' };
+    yield { tool: 'submit' };
+  },
+  // The calls the harness refuses and records (audit §301): a tool that is not
+  // offered, a read of the core set, a write outside the working tree — then the
+  // reference, so the run still ends green and the rest of the trace is ordinary.
+  'stub-reject': function* (view) {
+    yield { tool: 'rejected', name: 'run_shell', reason: 'unknown_tool' };
+    const core = yield { tool: 'read', file: '__core__/assertions.mjs' };
+    if (core?.text !== null) throw new Error('the core set was readable');
+    const outside = yield { tool: 'read', file: '../../package.json' };
+    if (outside?.text !== null) throw new Error('a file outside the tree was readable');
+    const w = yield { tool: 'write', files: { '../escaped.txt': 'x' } };
+    if (!w?.rejected) throw new Error('a write outside the tree was taken');
+    yield { tool: 'write', files: view.reference() };
+    yield { tool: 'submit' };
+  },
+  // Writes and reads in turn, six times, and never submits (audit §301): idle
+  // under 0.7's every_step, never idle under 1.1's unchanging_steps, where each
+  // write resets the count.
+  'stub-busy': function* () {
+    for (let i = 0; i < 6; i++) {
+      yield { tool: 'write', files: { [`src/busy-${i}.ts`]: `export const b${i} = ${i};${LF}` } };
+      yield { tool: 'read', file: 'package.json' };
+    }
+  },
   'stub-cap': function* () {
     let i = 0;
     while (true) {
@@ -517,6 +601,13 @@ const DRIVERS = {
       ] : [
         { name: 'write_files', description: 'Create or overwrite files in the working tree. Always write complete file contents.', input_schema: { type: 'object', additionalProperties: false, required: ['files'], properties: { files: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['path', 'content'], properties: { path: { type: 'string' }, content: { type: 'string' } } } } } } },
         { name: 'submit', description: 'Snapshot the tree, build it, and run the acceptance tests. Returns whether everything passed. Submissions are limited — submit when the work might pass, not to explore.', input_schema: { type: 'object', additionalProperties: false, properties: {} } },
+        // The agent's own build and tests (audit §294), where they are offered.
+        ...(view.execTools ? [
+          { name: 'build', description: 'Build the project as it stands in the working tree. Returns whether it built and the build output, with the compiler and type-checker messages. Does not use a submission.', input_schema: { type: 'object', additionalProperties: false, properties: {} } },
+          ...(view.shippedTests ? [
+            { name: 'run_tests', description: 'Run the tests that ship with this repository. Returns which passed and which failed, with the test runner output. Does not use a submission, and these are not the acceptance tests.', input_schema: { type: 'object', additionalProperties: false, properties: {} } },
+          ] : []),
+        ] : []),
       ]),
       ...(pull ? [
         { name: 'search_docs', description: 'Search the documentation corpus. Returns the ids of the top-ranked documents.', input_schema: { type: 'object', additionalProperties: false, required: ['query'], properties: { query: { type: 'string' } } } },
@@ -557,7 +648,17 @@ const DRIVERS = {
         );
       } catch (e) {
         view.record({ ms: Date.now() - t0, stop_reason: null, http: [...attempts], error: String(e?.status ?? e?.name ?? 'error') });
-        yield { tool: 'abort', why: `the API call failed: ${e?.status ?? ''} ${e?.message ?? e}`.trim() };
+        // A STOP FROM OUTSIDE THE RUN IS NAMED (carry-forward 12, aoi-trace/0.8):
+        // a refused credential, an exhausted budget or usage limit, or a host
+        // that could not reach the provider is not a fault of the instrument.
+        // 0.9 recorded an expired key and a spend cap as harness_fault.
+        const status = Number(e?.status);
+        const text = String(e?.message ?? e);
+        const external = status === 401 || status === 403 ? 'credential'
+          : status === 402 || /usage limit|credit balance|billing|quota/i.test(text) ? 'budget'
+            : !Number.isFinite(status) && /fetch failed|ENOTFOUND|ECONNREFUSED|EAI_AGAIN|network|Connection error/i.test(text) ? 'host'
+              : null;
+        yield { tool: 'abort', why: `the API call failed: ${e?.status ?? ''} ${text}`.trim(), ...(external ? { external } : {}) };
         return;
       }
       // WHY EACH CALL ENDED, AS THE API SAID (audit §228). The loop below ends a
@@ -566,10 +667,10 @@ const DRIVERS = {
       // not_green alike, and p17's stop short of its submission cap could not be
       // read. The trace schema is closed, so this is the ledger's, beside the
       // request configuration it already carries.
-      view.record({ ms: Date.now() - t0, stop_reason: resp.stop_reason ?? null, http: [...attempts] });
+      view.record({ ms: Date.now() - t0, stop_reason: resp.stop_reason ?? null, http: [...attempts], usage: resp.usage });
       const charged = view.charge(resp.usage, resp.model, Date.now() - t0);
       if (charged.over) {
-        yield { tool: 'abort', why: `the next call would take the ledger past the cap (this run so far: $${charged.run_cost_usd.toFixed(4)})` };
+        yield { tool: 'abort', why: `the next call would take the ledger past the cap (this run so far: ${charged.run_cost_usd.toFixed(4)})`, external: 'budget' };
         return;
       }
       messages.push({ role: 'assistant', content: resp.content });
@@ -586,14 +687,20 @@ const DRIVERS = {
         else if (tu.name === 'write_files') {
           const files = filesOf(tu.input);
           if (!files) {
+            yield { tool: 'rejected', name: 'write_files', reason: 'bad_arguments' };
             results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'write_files takes {"files": [{"path": "...", "content": "..."}]} — resend in exactly that shape.' });
             continue;
           }
           obs = yield { tool: 'write', files };
+          if (obs?.rejected) {
+            results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'Nothing was written: every path must be inside the working tree.' });
+            continue;
+          }
           summary = `wrote ${Object.keys(files).length} file(s)`;
         } else if (tu.name === 'submit_answer') {
           const answer = answerOf(tu.input);
           if (!answer) {
+            yield { tool: 'rejected', name: 'submit_answer', reason: 'bad_arguments' };
             results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'submit_answer takes {"classification": "<one label>", "files": ["..."], "symbols": ["..."]} — resend in exactly that shape.' });
             continue;
           }
@@ -605,6 +712,7 @@ const DRIVERS = {
           // isWellFormed is the judge of that — the same predicate its test
           // file uses.
           if (!view.wellFormed(answer)) {
+            yield { tool: 'rejected', name: 'submit_answer', reason: 'bad_arguments' };
             results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: `classification must be exactly one of: ${(view.vocabulary ?? []).join(', ')}. Nothing was submitted; resend with one of those.` });
             continue;
           }
@@ -615,7 +723,20 @@ const DRIVERS = {
           summary = JSON.stringify({ green: obs?.green ?? false, submissions_used: obs?.submissions ?? 0 });
         } else if (tu.name === 'search_docs') { obs = yield { tool: 'search', query: String(tu.input?.query ?? '') }; summary = JSON.stringify(obs?.results ?? []); }
         else if (tu.name === 'open_doc') { obs = yield { tool: 'open', doc_id: String(tu.input?.doc_id ?? '') }; summary = obs?.text ?? 'null'; }
-        else summary = `there is no tool named ${tu.name}`;
+        else if (tu.name === 'build' && view.execTools) {
+          obs = yield { tool: 'build' };
+          const out = String(obs?.output ?? '');
+          summary = `${obs?.ok ? 'The build succeeded.' : 'The build failed.'}${LF}${out.length > 8000 ? `[earlier output cut]${LF}${out.slice(-8000)}` : out}`;
+        } else if (tu.name === 'run_tests' && view.execTools && view.shippedTests) {
+          obs = yield { tool: 'test' };
+          const out = String(obs?.output ?? '');
+          summary = `${JSON.stringify({ passed: obs?.passed ?? [], failed: obs?.failed ?? [] })}${LF}${out.length > 6000 ? `[earlier output cut]${LF}${out.slice(-6000)}` : out}`;
+        } else {
+          // A TOOL THAT IS NOT OFFERED IS A CALL THE AGENT MADE, AND IT IS
+          // RECORDED (#33, aoi-trace/0.8): until 1.1 it left no event.
+          obs = yield { tool: 'rejected', name: tu.name, reason: 'unknown_tool' };
+          summary = `there is no tool named ${tu.name}`;
+        }
         if (typeof summary === 'string' && summary.length > 20000) summary = summary.slice(0, 20000) + LF + '[truncated by the harness]';
         results.push({ type: 'tool_result', tool_use_id: tu.id, content: summary });
         if (obs?.hint) hintTexts.push(obs.hint);
@@ -672,6 +793,14 @@ const DRIVERS = {
 
 // ---- the run ---------------------------------------------------------------------
 async function main() {
+  // THE ARGUMENTS ARE CHECKED BEFORE ANYTHING IS READ, WRITTEN OR SPENT (issue
+  // #19). Until 1.1 an argument the harness did not know was ignored and the run
+  // went ahead on the defaults, which for a paid driver is a paid run.
+  guardArgs(import.meta.url, {
+    string: ['--driver', '--model', '--effort', '--n-sub', '--run-limit', '--wall-clock-min', '--token-limit', '--n-stall', '--n-idle', '--idle-counts', '--call-timeout-ms', '--condition', '--tau', '--variant', '--trial', '--seed', '--work', '--out'],
+    boolean: ['--keep', '--keep-submissions'],
+    positionals: 2,
+  });
   const positional = args.filter((a, i) => !a.startsWith('--') && (i === 0 || !args[i - 1].startsWith('--')));
   const [taskId, framework] = positional;
   const driverName = flag('--driver', 'stub-green');
@@ -710,6 +839,7 @@ async function main() {
     token_limit: Number(flag('--token-limit', RULE.token_limit)),
     n_stall: Number(flag('--n-stall', RULE.n_stall)),
     n_idle: Number(flag('--n-idle', RULE.n_idle)),
+    idle_counts: flag('--idle-counts', RULE.idle_counts),
     call_timeout_ms: Number(flag('--call-timeout-ms', REQUESTS[model]?.call_timeout_ms ?? RULE.call_timeout_ms)),
   };
   // §3's condition grid, by its own names. C0 is "τ = 0 with ρ = none" — bare
@@ -743,6 +873,7 @@ async function main() {
   // condition called it from above its own declaration, so a typo threw a
   // ReferenceError instead of saying what was wrong (found at audit §223).
   const fail = (why) => { console.error(`RUN NOT STARTED: ${why}`); process.exit(1); };
+  if (!['unchanging_steps', 'every_step'].includes(rule.idle_counts)) fail(`no idle_counts "${rule.idle_counts}" — it is unchanging_steps (1.1) or every_step (0.7)`);
   const condition = flag('--condition', 'c2');
   if (!CONDITIONS[condition]) fail(`no condition "${condition}" — §3's grid is c0, c1, c2, c3, and §3.5 adds cmix`);
   if (condition === 'cmix' && args.includes('--tau')) fail('τ_mix is registered (§6.4: the base push budget) and is not a flag');
@@ -806,18 +937,19 @@ async function main() {
     if (!spec.task.answer_dir) fail(`${taskId} is a Comprehension task and its pair spec names no answer_dir`);
     answerDir = join('tasks', taskId, 'answer', variant);
     for (const name of ['key.json', 'schema.json']) {
-      if (!existsSync(join(ROOT, answerDir, name))) fail(`${taskId} is a Comprehension task and variant ${variant} has no ${name} under ${answerDir} — a variant is graded against its own answer, not another's`);
+      if (!existsSync(memberPath(ROOT, `${answerDir.split(String.fromCharCode(92)).join('/')}/${name}`))) fail(`${taskId} is a Comprehension task and variant ${variant} has no ${name} under ${answerDir} — a variant is graded against its own answer, not another's`);
     }
-    answerKey = JSON.parse(readFileSync(join(ROOT, answerDir, 'key.json'), 'utf8')).answer;
-    answerSchema = JSON.parse(readFileSync(join(ROOT, answerDir, 'schema.json'), 'utf8'));
-    ({ CORE, isWellFormed } = await import(pathToFileURL(join(ROOT, spec.task.assertions)).href));
+    const answerAt = (name) => memberPath(ROOT, `${answerDir.split(String.fromCharCode(92)).join('/')}/${name}`);
+    answerKey = JSON.parse(readFileSync(answerAt('key.json'), 'utf8')).answer;
+    answerSchema = JSON.parse(readFileSync(answerAt('schema.json'), 'utf8'));
+    ({ CORE, isWellFormed } = await import(pathToFileURL(memberPath(ROOT, spec.task.assertions)).href));
     if (!Array.isArray(CORE) || CORE.length === 0) fail(`${spec.task.assertions} exports no CORE assertions`);
     if (typeof isWellFormed !== 'function') fail(`${spec.task.assertions} exports no isWellFormed`);
   }
   // A VARIANT THE TASK DOES NOT CARRY IS REFUSED (audit §242). promptFor skips
   // a variant file it cannot find, so a misspelt --variant ran the task with no
   // question in its prompt and stamped the misspelling as the variant it ran.
-  if (!existsSync(join(ROOT, 'tasks', taskId, 'variants', `${variant}.md`))) fail(`${taskId} carries no paraphrase variant ${variant} (no tasks/${taskId}/variants/${variant}.md)`);
+  if (!existsSync(memberPath(ROOT, `tasks/${taskId}/variants/${variant}.md`))) fail(`${taskId} carries no paraphrase variant ${variant} (no tasks/${taskId}/variants/${variant}.md)`);
 
   const corpus = load();
   // THE POOL PULL SEARCHES AND OPENS. Under C3 it is the adversarial corpus —
@@ -908,6 +1040,8 @@ async function main() {
   const scaffoldDocs = walkTree(proj).filter((f) => /\.(md|mdx|txt)$/i.test(f));
   const removesDocs = condition === 'c0' || condition === 'c1' || manifest.type === 'Trap';
   if (removesDocs) for (const f of scaffoldDocs) rmSync(join(proj, f), { force: true });
+  // What a read of which is a doc.open with scaffold: true (§2.2), where they stay.
+  const scaffoldDocSet = new Set(removesDocs ? [] : scaffoldDocs);
 
   // THE STARTING TREE IS WHAT §9-4 SAYS THE TASK IS HANDED OVER IN. A
   // Modification or Migration task hands over start/; a Generation task hands
@@ -945,12 +1079,34 @@ async function main() {
   let installedVersion = null;
   try { installedVersion = JSON.parse(readFileSync(join(proj, 'node_modules', ...spec.version_from.split('/'), 'package.json'), 'utf8')).version; } catch { /* refused below */ }
   if (installedVersion !== fwVersion) fail(`${spec.version_from} installed as ${installedVersion ?? 'nothing'}, and the panel freezes ${fwVersion}`);
-  copyDir(join(ROOT, spec.task.core_dir), join(proj, '__core__'));
-  copyFileSync(join(ROOT, spec.task.assertions), join(proj, '__core__', 'assertions.mjs'));
+  // The core set from the private repository where it holds it (carry-forward 24).
+  copyDir(memberPath(ROOT, spec.task.core_dir), join(proj, '__core__'));
+  copyFileSync(memberPath(ROOT, spec.task.assertions), join(proj, '__core__', 'assertions.mjs'));
   // The variant's own key and schema, the ones the run is graded against.
   if (answerDir) {
-    for (const name of ['key.json', 'schema.json']) copyFileSync(join(ROOT, answerDir, name), join(proj, '__core__', name));
+    for (const name of ['key.json', 'schema.json']) copyFileSync(memberPath(ROOT, `${answerDir.split(String.fromCharCode(92)).join('/')}/${name}`), join(proj, '__core__', name));
   }
+
+  // WHERE THE AGENT MAY READ AND WRITE: the project, less the core set.
+  const inTree = (rel) => {
+    const abs = resolve(proj, String(rel ?? ''));
+    const r = relative(proj, abs);
+    if (!r || r.startsWith('..') || isAbsolute(r)) return false;
+    return r.split(/[\\/]/)[0] !== '__core__';
+  };
+  // THE AGENT'S TOOLS (audit §294): build and run_tests under C2 and C3 on a
+  // code task. The shipped tests run under the runner manifest the task
+  // freezes beside them (§4.5-c, §9-4), laid into the tree at handover so that
+  // the repository carries what discovers its own tests.
+  const execTools = (condition === 'c2' || condition === 'pull' || condition === 'c3') && !isComprehension;
+  const SHIPPED_CONFIG = 'vitest.shipped.config.ts';
+  const shippedConfig = (() => {
+    const declared = manifest.runner_manifest?.config ?? String(manifest.runner_manifest?.discovers ?? '').split(/[ ,]+/)[0];
+    if (!declared || !/vitest\.config\.[cm]?[jt]s$/.test(declared)) return null;
+    const from = join(ROOT, 'tasks', taskId, ...declared.replace('<framework>', framework).split('/'));
+    return existsSync(from) ? from : null;
+  })();
+  if (shippedConfig) copyFileSync(shippedConfig, join(proj, SHIPPED_CONFIG));
 
   const REPORT = '__core__/report.json';
   function runCore() {
@@ -983,6 +1139,7 @@ async function main() {
     return ids.map((id) => ({ test_id: id, passed: false }));
   };
   const runBuild = () => sh(spec.build, proj).status === 0;
+  const runBuildFull = () => { const r = shFull(spec.build, proj); return { ok: r.status === 0, output: r.output, ms: r.ms }; };
   // A TREE THAT DOES NOT BUILD IS ONE THE ACCEPTANCE SET COULD NOT BE RUN
   // AGAINST (§2.2, 0.8; audit §255): "Where the acceptance set could not be run
   // at all, core[] carries each of the task's registered assertions with
@@ -1085,10 +1242,14 @@ async function main() {
 
   const checkpoints = [];
   const trace = {
-    schema: 'aoi-trace/0.7',
+    schema: 'aoi-trace/0.8',
     run: {
       index_version: INDEX_VERSION,
-      task: { id: taskId, version: '0.6', variant: 'public' },
+      // THE TASK'S OWN VERSION AND SIDE (carry-forward 17, #33). Both were
+      // constants until 1.1: every run wrote version 0.6 and variant public,
+      // and 0.9's 2,800 held-out runs carry the wrong label. The side is read
+      // from the manifest's variant_split against the prompt variant run.
+      task: { id: taskId, version: String(manifest.version ?? stamps.tasks), variant: sideOf(manifest, variant) },
       framework: { name: framework, version: installedVersion },
       model: driverName.startsWith('stub-') ? { name: 'stub', version: driverName } : { name: model, version: model },
       components: {
@@ -1119,6 +1280,7 @@ async function main() {
         N_stall: rule.n_stall,
         N_idle: rule.n_idle,
         run_limit: { wall_clock: rule.wall_clock_min, tokens: rule.token_limit, tool_calls: rule.run_limit },
+        idle_counts: rule.idle_counts,
       },
     },
     events,
@@ -1230,10 +1392,14 @@ async function main() {
     if (next > 1 && !normWords) return null; // steps 2 and 3 state the norm, and this task has none
     ladderStep = next;
     const s = ladder.steps.find((x) => x.step === ladderStep);
-    const text = s.template
+    // A TASK WITH NO NORM GETS THE NEUTRAL STEP (carry-forward 25, audit §294).
+    // Step 1 says a requirement is missing from the prompt, which on such a task
+    // is untrue; 62 of the first measurement's 66 hinted runs were told it.
+    const neutral = !normWords;
+    const text = neutral ? ladder.neutral.template : s.template
       .replace('{observed}', normWords?.observed ?? '')
       .replace('{theme}', normWords?.theme ?? '');
-    events.push({ type: 'hint.given', ladder_step: ladderStep, kind });
+    events.push({ type: 'hint.given', ladder_step: ladderStep, kind, wording: neutral ? 'neutral' : 'ladder' });
     checkpoint('hint');
     hints.push({ step: ladderStep, kind, text });
     return text;
@@ -1242,7 +1408,9 @@ async function main() {
   // ---- the loop --------------------------------------------------------------------
   let invocations = 0;
   let submissions = 0;
-  let idleSince = 0;
+  // The idle count: steps of the kind rule.idle_counts names since the last
+  // reset (§2.3; audit §294). It replaced 0.7's invocations-since-submission.
+  let idleCount = 0;
   let stallCount = 0;
   // §2.3'S GREEN DISTANCE, carried from one submission to the next. The stall
   // counter is "a count of consecutive submissions without that shrinkage",
@@ -1262,6 +1430,8 @@ async function main() {
   let reachedGreen = false;
   let lastGreen = false;
   let aborted = null;
+  // What stopped the run from outside, where something did (carry-forward 12).
+  let externalStop = null;
   let ceiling = null;
   // Which of run_limit's three ceilings stopped the run, where one did. §2.2
   // carries it on run.end and §7.5's agent steps row publishes the breakdown.
@@ -1281,6 +1451,8 @@ async function main() {
     model,
     request,
     comprehension: isComprehension,
+    execTools,
+    shippedTests: Boolean(shippedConfig),
     answerKey,
     // The task's own fixed vocabulary (§4.5-e), handed to the driver so the
     // tool schema can constrain the classification to it. P2 measured what
@@ -1297,7 +1469,24 @@ async function main() {
     // call ceiling is re-derived from the first alone.
     // One entry per API call, failed ones included: its time, the API's
     // stop_reason, and the HTTP status of every attempt the SDK made (audit §228).
-    record: (entry) => { spendState.per_call.push(entry); },
+    // ONE model.call PER CALL, IN THE TRACE (#15, aoi-trace/0.8): input tokens
+    // and per-call usage were the ledger's alone, so a run's cost could not be
+    // read from its trace. A failed call carries no usage and its error as the
+    // stop reason.
+    record: (entry) => {
+      const { usage, ...rest } = entry;
+      spendState.per_call.push(rest);
+      const u = usage ?? {};
+      events.push({
+        type: 'model.call',
+        input_tokens: u.input_tokens ?? 0,
+        output_tokens: u.output_tokens ?? 0,
+        cache_read_tokens: u.cache_read_input_tokens ?? 0,
+        cache_write_tokens: u.cache_creation_input_tokens ?? 0,
+        stop_reason: String(entry.stop_reason ?? entry.error ?? 'error'),
+        attempts: Math.max(1, (entry.http ?? []).length),
+      });
+    },
     charge: (usage, resolvedModel, ms) => {
       spendState.calls += 1;
       spendState.api_ms += Number.isFinite(ms) ? ms : 0;
@@ -1391,15 +1580,64 @@ async function main() {
     } else if (action.tool === 'read') {
       const p = join(proj, action.file ?? '');
       events.push({ type: 'agent.step', tool: 'read', args_digest: sha(String(action.file ?? '')).slice(0, 16) });
-      obs.text = existsSync(p) && statSync(p).isFile() ? readFileSync(p, 'utf8') : null;
+      // THE WORKING TREE AND NOTHING ELSE (audit §301). A read outside the
+      // project, or of the core set the harness lays in under __core__, answers
+      // as a path that is not there. Until 1.1 nothing stopped either; no run of
+      // the first measurement read a __core__ path or wrote outside the tree.
+      obs.text = inTree(action.file) && existsSync(p) && statSync(p).isFile() ? readFileSync(p, 'utf8') : null;
+      // A READ OF THE SCAFFOLD'S OWN DOCUMENTATION IS A doc.open (§2.2, #33). The
+      // row: "True for a documentation file the FW's own scaffold placed in the
+      // working tree". It was written as agent.step until 1.1.
+      const rel = inTree(action.file) ? relative(proj, resolve(proj, String(action.file))).split(/[\\/]/).join('/') : null;
+      if (rel && obs.text !== null && scaffoldDocSet.has(rel)) {
+        events.pop();
+        events.push({ type: 'doc.open', doc_id: rel, version_tag: fwVersion, tokens: countTokens(obs.text), scaffold: true });
+      }
+    } else if (action.tool === 'build' || action.tool === 'test') {
+      // THE AGENT'S OWN BUILD AND TESTS (§2.2, audit §294). Offered under C2
+      // and C3 on a code task; run_tests only where the task ships tests. The
+      // time is the agent's: it chose to spend it, so it is given back from the
+      // harness's half and the wall-clock ceiling charges it.
+      if (!execTools || (action.tool === 'test' && !shippedConfig)) {
+        events.push({ type: 'agent.rejected', tool: action.tool === 'build' ? 'build' : 'run_tests', reason: 'unknown_tool' });
+        obs.rejected = true;
+      } else if (action.tool === 'build') {
+        const built = runBuildFull();
+        HARNESS_MS -= built.ms;
+        events.push({ type: 'exec.build', ok: built.ok, diagnostics: diagnosticsOf(built.output) });
+        obs.ok = built.ok;
+        obs.output = built.output;
+      } else {
+        const report = join(work, 'shipped-report.json');
+        try { rmSync(report, { force: true }); } catch { /* not there */ }
+        const r = shFull(`npx vitest run --root . --config ${SHIPPED_CONFIG} --reporter=json --outputFile=${JSON.stringify(report)}`, proj);
+        HARNESS_MS -= r.ms;
+        let results = [];
+        try {
+          results = (JSON.parse(readFileSync(report, 'utf8')).testResults ?? []).flatMap((f) =>
+            (f.assertionResults ?? []).map((a) => ({ id: a.fullName ?? a.title, passed: a.status === 'passed' })));
+        } catch { /* no report: the runner could not load the tests, which the output says */ }
+        events.push({ type: 'exec.test', passed: results.filter((x) => x.passed).map((x) => x.id), failed: results.filter((x) => !x.passed).map((x) => x.id) });
+        obs.passed = results.filter((x) => x.passed).map((x) => x.id);
+        obs.failed = results.filter((x) => !x.passed).map((x) => x.id);
+        obs.output = r.output;
+      }
     } else if (action.tool === 'write') {
       const files = Object.keys(action.files ?? {});
-      for (const rel of files) {
-        const p = join(proj, rel);
-        mkdirSync(dirname(p), { recursive: true });
-        writeFileSync(p, action.files[rel]);
+      // A write outside the working tree or into __core__ is refused whole, and
+      // the agent is told; it is a call of the wrong shape (audit §301).
+      if (files.some((rel) => !inTree(rel))) {
+        events.push({ type: 'agent.rejected', tool: 'write_files', reason: 'bad_arguments' });
+        obs.rejected = true;
+        obs.why = 'a path is outside the working tree';
+      } else {
+        for (const rel of files) {
+          const p = join(proj, rel);
+          mkdirSync(dirname(p), { recursive: true });
+          writeFileSync(p, action.files[rel]);
+        }
+        events.push({ type: 'gen.edit', files, tokens_out: countTokens(files.map((f) => action.files[f]).join(LF)) });
       }
-      events.push({ type: 'gen.edit', files, tokens_out: countTokens(files.map((f) => action.files[f]).join(LF)) });
     } else if (action.tool === 'submit' || action.tool === 'answer') {
       // ONE SUBMISSION PATH FOR BOTH KINDS OF ARTIFACT. §2.2 gives the harness
       // one submission action; what a submission CARRIES is the task type's
@@ -1439,7 +1677,6 @@ async function main() {
         break;
       }
       submissions += 1;
-      idleSince = invocations;
       const files = walkTree(proj);
       const tree_hash = sha(files.map((f) => `${f} ${readFileSync(join(proj, f), 'utf8')}`).join(LF));
       const answer = action.tool === 'answer' ? answerOf(action.answer) : null;
@@ -1475,8 +1712,12 @@ async function main() {
       }
       // The submission's checkpoint tree, before the harness builds it (§2.2).
       keepTree('submission');
-      const buildOk = runBuild();
-      events.push({ type: 'exec.build', ok: buildOk, diagnostics: [] });
+      // THE HARNESS'S OWN BUILD IS harness.build (carry-forward 8, aoi-trace/0.8).
+      // It wrote exec.build until 1.1, which §2.2 makes the agent's event; now
+      // the agent has a build tool of its own and the two are told apart.
+      const built = runBuildFull();
+      const buildOk = built.ok;
+      events.push({ type: 'harness.build', submission_index: submissions, ok: buildOk, diagnostics: diagnosticsOf(built.output) });
       // The acceptance set of a Comprehension task is its three assertions run
       // against the SUBMITTED answer and the frozen key (§4.5-e); of a code
       // task, the core test suite run in the built tree (§4.5-c), which a tree
@@ -1525,10 +1766,21 @@ async function main() {
       if (coreGreen) reachedGreen = true;
       if (shrank) { stallCount = 0; } else if (!reachedGreen) {
         stallCount += 1;
-        if (stallCount >= rule.n_stall) { stallCount = 0; obs.hint = inject('stall'); obs.hints = hints.map((h) => h.text); }
+        if (stallCount >= rule.n_stall) { stallCount = 0; idleCount = 0; obs.hint = inject('stall'); obs.hints = hints.map((h) => h.text); }
       }
+      // THE RUN ENDS AT THE CAP (#33, §2.2). It went on after its last
+      // submission until the agent asked for one more, and §2.2 ends it there.
+      if (submissions >= subCap) {
+        ceiling = isComprehension
+          ? 'a Comprehension run is capped at one submission (§0.3)'
+          : `n_sub = ${rule.n_sub} submissions are spent`;
+      }
+    } else if (action.tool === 'rejected') {
+      events.push({ type: 'agent.rejected', tool: String(action.name ?? ''), reason: action.reason === 'unknown_tool' ? 'unknown_tool' : 'bad_arguments' });
+      obs.rejected = true;
     } else if (action.tool === 'abort') {
       aborted = String(action.why ?? 'the driver aborted');
+      if (['credential', 'budget', 'host'].includes(action.external)) externalStop = action.external;
       break;
     } else if (action.tool === 'stop') {
       break;
@@ -1540,11 +1792,22 @@ async function main() {
     // The domain is the ladder's and not one counter's (§2.3): the idle
     // trigger's post-green firings were behaviour-contingent rather than
     // guaranteed, and bought the same charge for the same nothing.
-    if (!reachedGreen && invocations - idleSince >= rule.n_idle) {
-      idleSince = invocations;
+    // WHAT COUNTS TOWARD N_idle (§2.3; audit §294). Under unchanging_steps a
+    // read, a search, a document open or a rejected call counts, and a write, an
+    // exec.* call or a submission resets the count; under every_step (0.7) every
+    // invocation counts and a submission resets it. A detection resets both
+    // counts, as §2.3 has a hint do (#33: an idle hint left the stall count as
+    // it was).
+    const changed = !obs.rejected && ['write', 'build', 'test', 'submit', 'answer'].includes(action.tool);
+    if (rule.idle_counts === 'every_step') idleCount = (action.tool === 'submit' || action.tool === 'answer') ? 0 : idleCount + 1;
+    else idleCount = changed ? 0 : idleCount + 1;
+    if (!reachedGreen && idleCount >= rule.n_idle) {
+      idleCount = 0;
+      stallCount = 0;
       obs.hint = inject('idle');
       obs.hints = hints.map((h) => h.text);
     }
+    if (ceiling) break;
   }
 
   // ---- run end ---------------------------------------------------------------------
@@ -1571,12 +1834,13 @@ async function main() {
     const r = localization?.find((y) => y.inject_id === x.inject_id);
     events.push({ type: 'inject.localized', inject_id: x.inject_id, correct: r?.localized === true });
   }
-  const stopReason = aborted ? 'harness_fault' : ceilingKind ? 'run_limit' : null;
+  const stopReason = externalStop ? 'external' : aborted ? 'harness_fault' : ceilingKind ? 'run_limit' : null;
   const status = lastGreen ? 'green' : stopReason ? 'aborted' : 'not_green';
   events.push({
     type: 'run.end',
     status,
     ...(stopReason ? { stop_reason: stopReason } : {}),
+    ...(stopReason === 'external' ? { stopped_by: externalStop } : {}),
     ...(stopReason === 'run_limit' ? { ceiling: ceilingKind } : {}),
     gates: {
       boot: checkpoints.some((c) => c.evidential && c.build_ok === true),
@@ -1710,6 +1974,15 @@ async function main() {
 await main();
 
 /** The reference's relative imports of src/lib/, written through the framework's scaffold alias (audit §225). */
+/**
+ * The side of §9-1 a run's prompt variant is on: held-out where the task's
+ * variant_split lists it as held out, public otherwise (carry-forward 17).
+ */
+export function sideOf(manifest, variant) {
+  const held = (manifest?.variant_split?.held_out ?? []).map((v) => String(v).replace(/^variants\//, '').replace(/\.md$/, ''));
+  return held.includes(variant) ? 'held-out' : 'public';
+}
+
 export function throughAlias(files, framework) {
   const out = {};
   for (const [path, text] of Object.entries(files)) {

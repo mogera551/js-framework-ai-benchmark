@@ -129,6 +129,27 @@ for (const s of steps) {
   }
 }
 
+// ---- the neutral step (carry-forward 25, audit §294) ------------------------------
+//
+// A task with no norm receives it in place of step 1. It is held to the same
+// words as the steps, and to three more: it has no fills, since it is the same
+// text for every task; and it names no requirement and no documentation, since
+// telling a task with no norm that something is documented is what it replaced.
+{
+  const n = ladder.neutral;
+  if (!n || typeof n.template !== 'string' || !n.template.trim()) {
+    fail('carry-forward 25: the ladder carries a neutral step for a task with no norm', 'no neutral.template');
+  } else {
+    for (const [re, why] of FORBIDDEN) {
+      if (re.test(n.template)) fail('§2.3 the injected text carries no information about which stage failed', `the neutral step ${why}`);
+    }
+    if (/[{}]/.test(n.template)) fail('carry-forward 25: the neutral step is the same text for every task', 'it carries a fill');
+    if (/\b(requirement|document|documentation|docs?|search)\b/i.test(n.template)) {
+      fail('carry-forward 25: the neutral step names no requirement and no documentation', JSON.stringify(n.template));
+    }
+  }
+}
+
 // Step 1 declares no fills. That is the machine form of "names no norm", and it
 // is what §5.2-R's exclusion of step 1 from R2 rests on: step 1 supplies the
 // entry point and the query-formulation half, and nothing about which norm.

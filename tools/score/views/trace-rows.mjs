@@ -175,6 +175,7 @@ export function execTest(runs) {
   const execByAgent = runs.reduce((s, r) => s + r.events.filter((e) => e.type === 'exec.test').length, 0);
   // Every exec.build is the harness's own build at a submission (carry-forward 8): as
   // many as there are snapshots, each following one.
+  // From aoi-trace/0.8 the harness's builds are harness.build, and exec.build is the agent's.
   const harnessBuilds = runs.every((r) => r.events.filter((e) => e.type === 'exec.build').length === r.submissions.length);
   const zeroExec = execByAgent === 0 && harnessBuilds
     ? state('zeroByConstruction', 'the 0.9 harness gives the agent no exec.* tool: exec.test never occurs and every exec.build is the harness\'s build at a submission (carry-forward 8)')

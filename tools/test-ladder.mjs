@@ -87,6 +87,15 @@ const cases = [
     (l) => { step(l, 2).fills = ['nowhere']; step(l, 2).template = 'The requirement is this: {nowhere}.'; }],
   ['a rendered step has no placeholder left in it',
     (l) => { step(l, 3).template = 'The requirement is this: {observed}, at {site}.'; }],
+  // The neutral step a task with no norm receives in place of step 1
+  // (carry-forward 25, audit §294): it must be there, say nothing a step may not,
+  // be the same for every task, and send no one to the documentation.
+  ['carry-forward 25: the ladder carries a neutral step for a task with no norm', (l) => { delete l.neutral; }],
+  ['§2.3 the injected text carries no information about which stage failed',
+    (l) => { l.neutral.template = 'You have not submitted for a while; submit when ready.'; }],
+  ['carry-forward 25: the neutral step is the same text for every task', (l) => { l.neutral.template = 'Re-read {theme} and submit.'; }],
+  ['carry-forward 25: the neutral step names no requirement and no documentation',
+    (l) => { l.neutral.template = 'This task has a requirement that is documented. Look it up.'; }],
 ];
 
 for (const [why, mutate] of cases) {

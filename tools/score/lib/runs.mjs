@@ -11,6 +11,8 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 export const TRACE_SCHEMA = 'aoi-trace/0.7';
+/** The schemas a run record is read from: the first measurement's, and 1.1's (audit §301). */
+export const TRACE_SCHEMAS = new Set(['aoi-trace/0.7', 'aoi-trace/0.8']);
 
 /** The condition label of §3's grid, off the header's (tau, pull). */
 export function conditionLabel({ tau, pull }) {
@@ -44,7 +46,10 @@ export function taskManifest(root, id) {
  */
 export function runRecord({ trace, file, root, path = null }) {
   const t = trace;
-  if (t.schema !== TRACE_SCHEMA) throw new Error(`${file}: schema ${t.schema}, not ${TRACE_SCHEMA}`);
+  if (!TRACE_SCHEMAS.has(t.schema)) throw new Error(`${file}: schema ${t.schema}, not one of ${[...TRACE_SCHEMAS].join(', ')}`);
+  // Which event carries the harness's build of a submission: exec.build up to
+  // 0.7, harness.build from 0.8, where exec.build is the agent's (carry-forward 8).
+  const harnessBuild = t.schema === 'aoi-trace/0.7' ? 'exec.build' : 'harness.build';
   if (!Array.isArray(t.events) || t.events.at(-1)?.type !== 'run.end') throw new Error(`${file}: a trace that does not end in run.end`);
   const r = t.run;
   const task = taskManifest(root, r.task.id);
@@ -103,7 +108,8 @@ export function runRecord({ trace, file, root, path = null }) {
         rec.submissions.push(cur);
         break;
       case 'exec.build':
-        if (cur && cur.build_ok === null) cur.build_ok = e.ok === true;
+      case 'harness.build':
+        if (e.type === harnessBuild && cur && cur.build_ok === null) cur.build_ok = e.ok === true;
         break;
       case 'exec.accept':
         if (!cur || e.submission_index !== cur.index) throw new Error(`${file}: exec.accept ${e.submission_index} without its snapshot`);

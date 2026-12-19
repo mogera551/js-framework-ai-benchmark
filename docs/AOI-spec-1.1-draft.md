@@ -541,6 +541,18 @@ What Step 2 decided, as work. Nothing here runs a model.
   (46 checks). The injection record format keeps its schema: 1.1 adds no Repair
   task, so carry-forward 7 is carried. §2.1 and §2.2 of 1.1's text take the same
   rows when the text is written.
+- **The harness: done (audit §301).** The 0.8 trace; the agent's `build` and
+  `run_tests` under C2 and C3, with the shipped runner manifest laid into the
+  tree; `harness.build`; N_idle counting the steps that change nothing, a
+  detection resetting both counts; the neutral step, checked by
+  `tools/check-ladder.mjs`; the run ending at its submission cap; README reads as
+  `doc.open`; `model.call` per call; `external` stops, on which
+  `tools/pilot.mjs` stops its plan; `agent.rejected`; the argument check; the
+  task's side and version in the header; and withheld members read through
+  `tools/lib/withheld.mjs` from `AOI_WITHHELD_ROOT`. Found and closed on the way:
+  `read_file` could read outside the working tree and the core set laid in under
+  `__core__/`, and `write_files` could write outside the tree; no run of the
+  first measurement did either.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 
@@ -558,6 +570,11 @@ What Step 2 decided, as work. Nothing here runs a model.
 
 - The frozen members under new identifiers, §7.6's declaration, the scored runs,
   the publication and its set (§2.4), and §8.2's report (#16).
+- At the freeze, before any scored run: `tools/lib/withheld.mjs` joins
+  `HARNESS_MODULES` in `tools/lib/stamps.mjs` (kept out until then so that 0.9's
+  harness record stays readable); `FROZEN_AT` in `tools/test-freeze.mjs` moves to
+  the freezing commit and its list of moved files empties; the harness's
+  `INDEX_VERSION` names 1.1's release month.
 
 ---
 

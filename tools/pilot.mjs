@@ -119,7 +119,7 @@ const PLANS = {
             task, framework, condition: 'c2', trial: seed,
             out: join(ROOT, 'traces', 'runs', 'pilot-p4', `${task}.${framework}.c2.s${seed}.json`),
             argv: [task, framework, '--driver', 'anthropic', '--model', model,
-              '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+              '--condition', 'c2', '--trial', '1', '--seed', String(seed),
               '--n-idle', flag('--n-idle', '30'), '--run-limit', flag('--run-limit', '60')],
           });
         }
@@ -150,7 +150,7 @@ const PLANS = {
           out: join(ROOT, 'traces', 'runs', 'pilot-p5', `${task}.react.c2.s${seed}.json`),
           timeoutMs: 90 * 60000,
           argv: [task, 'react', '--driver', 'anthropic', '--model', model,
-            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+            '--condition', 'c2', '--trial', '1', '--seed', String(seed),
             '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
             '--wall-clock-min', '60', '--token-limit', '2000000'],
         });
@@ -203,7 +203,7 @@ const PLANS = {
             timeoutMs: 90 * 60000,
             argv: [task, 'react', '--driver', 'anthropic', '--model', model,
               '--condition', 'c1', '--tau', '32000', '--variant', variant,
-              '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+              '--trial', '1', '--seed', String(seed), ...REGISTERED],
           });
         }
       }
@@ -215,7 +215,7 @@ const PLANS = {
           out: join(ROOT, 'traces', 'runs', 'pilot-p6', `${task}.react.c0.s${seed}.json`),
           timeoutMs: 90 * 60000,
           argv: [task, 'react', '--driver', 'anthropic', '--model', model,
-            '--condition', 'c0', '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+            '--condition', 'c0', '--trial', '1', '--seed', String(seed), ...REGISTERED],
         });
       }
     }
@@ -259,7 +259,7 @@ const PLANS = {
           out: join(ROOT, 'traces', 'runs', 'pilot-p7', `${task}.react.c2.s${seed}.json`),
           timeoutMs: 90 * 60000,
           argv: [task, 'react', '--driver', 'anthropic', '--model', model,
-            '--condition', 'c2', '--trial', String(seed), '--seed', String(seed),
+            '--condition', 'c2', '--trial', '1', '--seed', String(seed),
             '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
             '--wall-clock-min', '60', '--token-limit', '2000000'],
         });
@@ -301,7 +301,7 @@ const PLANS = {
             out: join(ROOT, 'traces', 'runs', 'pilot-p8', `${task}.react.${cond}.s${seed}.json`),
             timeoutMs: 120 * 60000,
             argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-              '--condition', cond, '--trial', String(seed), '--seed', String(seed),
+              '--condition', cond, '--trial', '1', '--seed', String(seed),
               '--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
               '--wall-clock-min', '60', '--token-limit', '2000000'],
           });
@@ -569,7 +569,7 @@ const PLANS = {
               task, framework, condition: cond, trial: seed,
               out: join(ROOT, 'traces', 'runs', 'pilot-p3', `${task}.${framework}.${cond}.s${seed}.json`),
               argv: [task, framework, '--driver', 'anthropic', '--model', model,
-                '--condition', cond, '--trial', String(seed), '--seed', String(seed)],
+                '--condition', cond, '--trial', '1', '--seed', String(seed)],
             });
           }
         }
@@ -780,7 +780,7 @@ async function stage5Plan() {
             out: join(ROOT, 'traces', 'runs', dir, `${base}.json`),
             timeoutMs: 120 * 60000,
             argv: [c.task, framework, ...driver, '--condition', c.condition, ...(c.tau ? ['--tau', String(c.tau)] : []),
-              '--variant', c.variant, '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9, ...keep],
+              '--variant', c.variant, '--trial', '1', '--seed', String(seed), ...KNOBS_0_9, ...keep],
           });
         }
       }
@@ -845,7 +845,7 @@ function ladderPlan(name, knobs = KNOBS_0_8) {
         out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c2.s${seed}.json`),
         timeoutMs: 120 * 60000,
         argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...knobs],
+          '--condition', 'c2', '--trial', '1', '--seed', String(seed), ...knobs],
       });
     }
   }
@@ -868,7 +868,7 @@ function trapPlan(name) {
         out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.c2.s${seed}.json`),
         timeoutMs: 120 * 60000,
         argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
-          '--condition', 'c2', '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_8],
+          '--condition', 'c2', '--trial', '1', '--seed', String(seed), ...KNOBS_0_8],
       });
     }
   }
@@ -925,7 +925,7 @@ function saturationPlan(name) {
           timeoutMs: 120 * 60000,
           argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
             '--condition', 'c1', '--tau', '32000', '--variant', variant,
-            '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+            '--trial', '1', '--seed', String(seed), ...REGISTERED],
         });
       }
     }
@@ -939,7 +939,7 @@ function saturationPlan(name) {
           timeoutMs: 120 * 60000,
           argv: [task, 'react', '--driver', 'anthropic', '--model', slice,
             '--condition', 'c0', '--variant', variant,
-            '--trial', String(seed), '--seed', String(seed), ...REGISTERED],
+            '--trial', '1', '--seed', String(seed), ...REGISTERED],
         });
       }
     }
@@ -982,7 +982,7 @@ function cmixPlan(name) {
             out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${task}.react.${a.cond}.${v}.s${seed}.json`),
             timeoutMs: 120 * 60000,
             argv: [task, 'react', '--driver', 'anthropic', '--model', slice, ...a.extra(v),
-              '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9],
+              '--trial', '1', '--seed', String(seed), ...KNOBS_0_9],
           });
         }
       }
@@ -1029,7 +1029,7 @@ function slicePlan(name, { cells: only = null, keepArtifacts = false } = {}) {
             out: join(ROOT, 'traces', 'runs', `pilot-${name}`, `${base}.json`),
             timeoutMs: 120 * 60000,
             argv: [task, framework, '--driver', 'anthropic', '--model', slice,
-              '--condition', cond, '--variant', v, '--trial', String(seed), '--seed', String(seed), ...KNOBS_0_9, ...keep],
+              '--condition', cond, '--variant', v, '--trial', '1', '--seed', String(seed), ...KNOBS_0_9, ...keep],
           });
         }
       }
@@ -1134,6 +1134,19 @@ for (const [i, r] of runs.entries()) {
       : refused
         ? `REFUSED (exit ${p.status}, nothing written): ${why}`
         : `exit ${p.status} in ${mins}m`}  ${summary}`);
+  // A STOP FROM OUTSIDE THE RUN STOPS THE PILOT (carry-forward 12, aoi-trace/0.8).
+  // An expired key, an exhausted budget or a host that cannot reach the provider
+  // fails every run after it in seconds: 0.9's sonnet half wrote eleven such
+  // traces before anyone saw them. The first one ends the plan, and the runs not
+  // reached stay unrun and are re-run once the cause is cleared.
+  if (wroteTrace) {
+    let end = null;
+    try { end = JSON.parse(readFileSync(r.out, 'utf8')).events?.at(-1) ?? null; } catch { /* an unreadable trace is the harness's to refuse */ }
+    if (end?.stop_reason === 'external') {
+      console.log(`[${i + 1}/${runs.length}] stopped from outside (${end.stopped_by}) — pilot stops; clear the cause and run the plan again, which skips what is done`);
+      break;
+    }
+  }
 }
 
 // ---- what the plan measured -------------------------------------------------------

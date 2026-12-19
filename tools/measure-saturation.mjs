@@ -91,7 +91,8 @@ for (const d of dirs) {
     // pass@1 reads the acceptance at submission index 1. An empty core[] is no
     // verdict (§2.2, audit §196), so it is not a pass.
     const first = accepts.find((e) => e.submission_index === 1) ?? accepts[0];
-    const builds = ev.filter((e) => e.type === 'exec.build');
+    // The harness's builds: exec.build up to aoi-trace/0.7, harness.build from 0.8.
+    const builds = ev.filter((e) => e.type === (t.schema === 'aoi-trace/0.8' ? 'harness.build' : 'exec.build'));
     runs.push({
       dir: d,
       file: f,

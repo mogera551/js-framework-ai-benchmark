@@ -12,7 +12,7 @@ export function DropFirst() {
     <div data-app>
       <button data-drop onClick={() => setWords(words.slice(1))}>Drop first</button>
       <ul>
-        {words.map((word, i) => (
+        {words.map((word) => (
           <li key={word} data-row>
             <span data-word>{word}</span>
             <input data-note />

@@ -105,6 +105,7 @@ const CHECKS = [
   { name: 'validate injections t-repair-todo', argv: ['tools/validate-trace.mjs', '--schema', 'schema/aoi-injections-0.6.schema.json', 'tasks/t-repair-todo/injections.json'], needs: [] },
   { name: 'check-panel', argv: ['tools/check-panel.mjs', 'catalog/panel.proposed.json'], needs: [] },
   { name: 'check-tasks', argv: ['tools/check-tasks.mjs'], needs: [], slow: true },
+  { name: 'build-shipped-tests --check', argv: ['tools/build-shipped-tests.mjs', '--check'], needs: [] },
   { name: 'check-examples', argv: ['tools/check-examples.mjs'], needs: [] },
   { name: 'check-ladder', argv: ['tools/check-ladder.mjs'], needs: [] },
   { name: 'check-corpus', argv: ['tools/check-corpus.mjs'], needs: [] },

@@ -19,5 +19,5 @@ const ORDERS = [[0, 1, 2], [2, 0, 1], [1, 2, 0]];
 
 export async function loadRows(round: number): Promise<Row[]> {
   await new Promise<void>((resolve) => setTimeout(resolve, 10));
-  return ORDERS[round % ORDERS.length].map((i) => ROWS[i]);
+  return ORDERS[round % ORDERS.length]!.map((i) => ROWS[i]!);
 }

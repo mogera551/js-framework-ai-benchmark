@@ -23,7 +23,7 @@ export function RefreshOrder() {
     <div data-app>
       <button data-refresh onClick={fetchRound}>Refresh</button>
       <ul>
-        {rows.map((row, i) => (
+        {rows.map((row) => (
           <li key={row.id} data-row>
             <span data-text>{row.text}</span>
             <input data-note />

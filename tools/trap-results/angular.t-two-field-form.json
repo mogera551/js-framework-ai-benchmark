@@ -2,7 +2,7 @@
   "framework": "angular",
   "task": "t-two-field-form",
   "targets_norm": "n-derived-value-from-stale-input",
-  "measured_at_utc": "2026-08-24T22:41:54.796Z",
+  "measured_at_utc": "2026-12-19T14:46:29.163Z",
   "spec": {
     "framework": "angular",
     "project_dir": "app",
@@ -33,28 +33,22 @@
   },
   "steps": {
     "scaffold": {
-      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "command": "lay the frozen scaffold from C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\tools\\scaffolds\\angular",
       "status": 0,
-      "ms": 1667,
-      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+      "digest": "ff79c0470638726f",
+      "frozen_version": "20.3.29"
     },
     "install": {
-      "command": "npm install",
+      "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 21959,
-      "tail": "added 540 packages, and audited 541 packages in 22s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
-    },
-    "core_install": {
-      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
-      "status": 0,
-      "ms": 4808,
-      "tail": "added 40 packages, and audited 581 packages in 5s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 12880,
+      "tail": "added 579 packages in 13s\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 5288,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-4BPEZSPT.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m196.20 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.61 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.79 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.94 kB\u001b[22m\n\nApplication bundle generation complete. [2.670 seconds] - 2026-08-24T22:42:26.985Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\dist\\app"
+      "ms": 7245,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m\u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-DQ5QLU7M.js\u001b[39m   \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.97 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.56 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m\u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                  \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m195.97 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m53.56 kB\u001b[22m\n\nApplication bundle generation complete. [4.080 seconds] - 2026-12-19T14:46:47.409Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\dist\\app"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -62,8 +56,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 1937,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-DhbHtr/app/__core__/report.json"
+        "ms": 2918,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-zCkvRg/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -96,8 +90,8 @@
     "control_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 2308,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-IYK5OAZZ.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.49 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.48 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m230.08 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m64.81 kB\u001b[22m\n\nApplication bundle generation complete. [1.332 seconds] - 2026-08-24T22:42:32.726Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\dist\\app"
+      "ms": 3794,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m\u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-ODPTBNGT.js\u001b[39m   \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m195.26 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m53.37 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m\u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                  \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m195.26 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m53.37 kB\u001b[22m\n\nApplication bundle generation complete. [2.534 seconds] - 2026-12-19T14:46:55.989Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\dist\\app"
     },
     "control_core": {
       "label": "the negative control",
@@ -105,8 +99,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 1,
-        "ms": 2392,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-DhbHtr/app/__core__/report.json"
+        "ms": 2801,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-zCkvRg/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -127,15 +121,20 @@
         {
           "name": "Add can be pressed once the name and then the quantity are filled in",
           "status": "failed",
-          "why": "Error: Add cannot be pressed with both fields filled in, when the name was filled in first\n  expected true\n  got      false\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:138:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: Add cannot be pressed with both fields filled in, when the name was filled in first\n  expected true\n  got      false\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:138:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\core.test.ts:11:38"
         },
         {
           "name": "emptying the quantity takes Add back",
           "status": "failed",
-          "why": "Error: Add can still be pressed with the quantity emptied\n  expected false\n  got      true\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:156:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: Add can still be pressed with the quantity emptied\n  expected false\n  got      true\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:156:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\core.test.ts:11:38"
         }
       ]
     }
+  },
+  "scaffold": {
+    "frozen": true,
+    "digest": "ff79c0470638726f",
+    "frozen_version": "20.3.29"
   },
   "assertions": [
     {
@@ -168,7 +167,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: Add cannot be pressed with both fields filled in, when the name was filled in first\n  expected true\n  got      false\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:138:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: Add cannot be pressed with both fields filled in, when the name was filled in first\n  expected true\n  got      false\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:138:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\core.test.ts:11:38"
     },
     {
       "index": 4,
@@ -176,13 +175,16 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: Add can still be pressed with the quantity emptied\n  expected false\n  got      true\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\assertions.mjs:156:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-DhbHtr\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: Add can still be pressed with the quantity emptied\n  expected false\n  got      true\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:164:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\assertions.mjs:156:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-zCkvRg\\app\\__core__\\core.test.ts:11:38"
     }
   ],
   "verdict": {
     "measured": true,
     "reference_clean": true,
     "control_caught": true,
+    "reference_builds": true,
+    "control_builds": true,
+    "registered_assertions": 5,
     "caught_beyond_shipped": true,
     "caught_by": [
       "Add can be pressed once the name and then the quantity are filled in",

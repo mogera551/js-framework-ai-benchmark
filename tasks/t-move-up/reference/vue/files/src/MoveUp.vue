@@ -11,7 +11,7 @@ const rows = ref<Row[]>(ROWS);
 const moveUp = (at: number) => {
   if (at < 1) return;
   const next = [...rows.value];
-  [next[at - 1], next[at]] = [next[at], next[at - 1]];
+  [next[at - 1], next[at]] = [next[at]!, next[at - 1]!];
   rows.value = next;
 };
 </script>

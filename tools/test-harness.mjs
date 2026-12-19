@@ -773,6 +773,28 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   const bogus = spawnSync(process.execPath, [HARNESS, 't-tally-board', 'react', '--no-such-flag'], { encoding: 'utf8' });
   check(bogus.status === 2 && /unknown argument --no-such-flag/.test(bogus.stderr),
     'an argument the harness does not know is refused before anything runs (#19)', `status ${bogus.status}, stderr ${bogus.stderr.slice(0, 200)}`);
+  // THE SHIPPED TESTS OF A TASK THAT SHIPS FILES (audit §303): laid into the tree
+  // under tests/, run under their own runner manifest, with their plumbing beside
+  // the tree in __shipped__/, which the snapshot does not hold and a read cannot
+  // reach. On a trap task the negative control passes them: they hold none of the
+  // core-only assertions.
+  const sh = run('t-reload-key', 'react', 'stub-build-test', ['--condition', 'c2']);
+  const st = eventsOf(sh.trace, 'exec.test');
+  const snapFiles = eventsOf(sh.trace, 'artifact.snapshot')[0]?.files ?? [];
+  check(sh.status === 0 && st.length === 2 && st[0].passed.length === 0 && st[1].passed.length === 3 && st[1].failed.length === 0,
+    'a task\'s shipped tests are laid in at handover: they fail on the starting tree and the three pass on the reference',
+    `exec.test ${JSON.stringify(st.map((t) => ({ passed: t.passed.length, failed: t.failed.length })))}`);
+  check(snapFiles.includes('tests/shipped-1.test.ts') && !snapFiles.some((f) => f.startsWith('__shipped__/')),
+    'the shipped tests are in the tree the agent submits, and their plumbing is not',
+    `snapshot files under tests/ or __shipped__/: ${JSON.stringify(snapFiles.filter((f) => /^(tests|__shipped__)\//.test(f)))}`);
+  const ctl = run('t-reload-key', 'react', 'stub-control-test', ['--condition', 'c2']);
+  const ct = eventsOf(ctl.trace, 'exec.test')[0];
+  check(ctl.status === 0 && ct?.passed.length === 3 && ct?.failed.length === 0,
+    'the trap\'s negative control passes every shipped test: the shipped set holds none of the core-only assertions',
+    `exec.test on the control ${JSON.stringify(ct)}`);
+  const rr = run('t-reload-key', 'react', 'stub-reject', ['--condition', 'c2']);
+  check(rr.status === 0 && end(rr.trace)?.status === 'green',
+    'the shipped tests\' plumbing reads as absent, as the core set does', `status ${rr.status}, end ${end(rr.trace)?.status}\n${rr.stderr.slice(-300)}`);
   // THE PRIVATE REPOSITORY'S CORE SET IS THE ONE RUN (carry-forward 24). A
   // stand-in for it holds t-tally-board's react core set with one assertion
   // that cannot pass: the reference is not green with it and green without it.

@@ -2,7 +2,7 @@
   "framework": "angular",
   "task": "t-reload-key",
   "targets_norm": "n-global-listener-accumulates",
-  "measured_at_utc": "2026-08-25T22:28:50.809Z",
+  "measured_at_utc": "2026-12-19T14:47:02.410Z",
   "spec": {
     "framework": "angular",
     "project_dir": "app",
@@ -33,28 +33,22 @@
   },
   "steps": {
     "scaffold": {
-      "command": "npx --yes -p @angular/cli@20 ng new app --defaults --skip-git --skip-install --package-manager npm",
+      "command": "lay the frozen scaffold from C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\tools\\scaffolds\\angular",
       "status": 0,
-      "ms": 4797,
-      "tail": "\u001b[32mCREATE\u001b[39m app/angular.json (2526 bytes)\n\u001b[32mCREATE\u001b[39m app/package.json (1128 bytes)\n\u001b[32mCREATE\u001b[39m app/README.md (1526 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.json (1026 bytes)\n\u001b[32mCREATE\u001b[39m app/.editorconfig (331 bytes)\n\u001b[32mCREATE\u001b[39m app/.gitignore (647 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.app.json (444 bytes)\n\u001b[32mCREATE\u001b[39m app/tsconfig.spec.json (449 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/extensions.json (134 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/launch.json (490 bytes)\n\u001b[32mCREATE\u001b[39m app/.vscode/tasks.json (980 bytes)\n\u001b[32mCREATE\u001b[39m app/src/main.ts (228 bytes)\n\u001b[32mCREATE\u001b[39m app/src/index.html (302 bytes)\n\u001b[32mCREATE\u001b[39m app/src/styles.css (81 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.spec.ts (684 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.ts (297 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.css (0 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.html (20464 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.config.ts (412 bytes)\n\u001b[32mCREATE\u001b[39m app/src/app/app.routes.ts (80 bytes)\n\u001b[32mCREATE\u001b[39m app/public/favicon.ico (15086 bytes)"
+      "digest": "ff79c0470638726f",
+      "frozen_version": "20.3.29"
     },
     "install": {
-      "command": "npm install",
+      "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 38384,
-      "tail": "added 540 packages, and audited 541 packages in 38s\n\n113 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me"
-    },
-    "core_install": {
-      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
-      "status": 0,
-      "ms": 11741,
-      "tail": "added 40 packages, and audited 581 packages in 11s\n\n124 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 11711,
+      "tail": "added 579 packages in 11s\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   lmdb@3.4.2 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "reference_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 12566,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-AHTR4LLZ.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m198.23 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.19 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m232.81 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.52 kB\u001b[22m\n\nApplication bundle generation complete. [6.070 seconds] - 2026-08-25T22:29:54.482Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\dist\\app"
+      "ms": 6438,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m\u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-FHURAGZ5.js\u001b[39m   \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.76 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.06 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m\u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                  \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m197.76 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m54.06 kB\u001b[22m\n\nApplication bundle generation complete. [3.366 seconds] - 2026-12-19T14:47:18.728Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\dist\\app"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -62,8 +56,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 5028,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-gzPxMO/app/__core__/report.json"
+        "ms": 3039,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-I4fviE/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -96,8 +90,8 @@
     "control_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 6129,
-      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-Z3N3Q7DL.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m198.18 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.17 kB\u001b[39m\n\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m232.77 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m65.50 kB\u001b[22m\n\nApplication bundle generation complete. [3.645 seconds] - 2026-08-25T22:30:09.395Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\dist\\app"
+      "ms": 3713,
+      "tail": "> app@0.0.0 build\n> ng build\n\n\u001b[33m❯\u001b[39m Building...\r\n\u001b[32m✔\u001b[39m Building...\r\n\u001b[1mInitial chunk files\u001b[22m\u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\n\u001b[32mmain-AKSQ4NCF.js\u001b[39m   \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m197.72 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m54.08 kB\u001b[39m\n\u001b[32mstyles-5INURTSO.css\u001b[39m\u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m0 bytes\u001b[39m\u001b[2m | \u001b[22m                \u001b[36m0 bytes\u001b[39m\n\n\u001b[1m \u001b[22m                  \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m197.72 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m54.08 kB\u001b[22m\n\nApplication bundle generation complete. [2.368 seconds] - 2026-12-19T14:47:27.279Z\n\nOutput location: C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\dist\\app"
     },
     "control_core": {
       "label": "the negative control",
@@ -105,8 +99,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 1,
-        "ms": 5105,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-gzPxMO/app/__core__/report.json"
+        "ms": 2796,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-angular-I4fviE/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -127,15 +121,20 @@
         {
           "name": "after the panel has been opened and closed twice, one press of r still asks once",
           "status": "failed",
-          "why": "Error: one press of r did not ask exactly once more\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: one press of r did not ask exactly once more\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\core.test.ts:11:38"
         },
         {
           "name": "while the panel is closed, a press of r asks for nothing",
           "status": "failed",
-          "why": "Error: a press of r made while the panel was closed asked for the list\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: a press of r made while the panel was closed asked for the list\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\core.test.ts:11:38"
         }
       ]
     }
+  },
+  "scaffold": {
+    "frozen": true,
+    "digest": "ff79c0470638726f",
+    "frozen_version": "20.3.29"
   },
   "assertions": [
     {
@@ -168,7 +167,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: one press of r did not ask exactly once more\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: one press of r did not ask exactly once more\n  expected 1\n  got      3\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:149:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\core.test.ts:11:38"
     },
     {
       "index": 4,
@@ -176,13 +175,16 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: a press of r made while the panel was closed asked for the list\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-gzPxMO\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: a press of r made while the panel was closed asked for the list\n  expected 1\n  got      2\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:177:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\assertions.mjs:169:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-angular-I4fviE\\app\\__core__\\core.test.ts:11:38"
     }
   ],
   "verdict": {
     "measured": true,
     "reference_clean": true,
     "control_caught": true,
+    "reference_builds": true,
+    "control_builds": true,
+    "registered_assertions": 5,
     "caught_beyond_shipped": true,
     "caught_by": [
       "after the panel has been opened and closed twice, one press of r still asks once",

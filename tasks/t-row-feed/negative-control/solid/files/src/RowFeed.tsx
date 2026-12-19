@@ -2,7 +2,7 @@
 // effect that subscribes throws away the undo function, so every subscription
 // outlives the detail it was made for. That is
 // n-subscription-outlives-view exactly.
-import { createEffect, createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { JSX } from 'solid-js';
 import { pulse, subscribe } from './lib/feed';
 

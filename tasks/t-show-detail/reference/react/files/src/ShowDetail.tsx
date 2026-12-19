@@ -20,7 +20,7 @@ export function ShowDetail() {
         <button key={id} data-filter data-filter-id={id} onClick={() => setWhich(id)}>{id}</button>
       ))}
       <ul>
-        {shown.map((item, i) => (
+        {shown.map((item) => (
           <Row key={item.id} item={item} onToggle={() => toggle(item.id)} />
         ))}
       </ul>

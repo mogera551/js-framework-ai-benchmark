@@ -26,7 +26,7 @@
 // an intuition: byte-wise ID order, and the prefix rule that inverts.
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -176,6 +176,38 @@ const poolOf = (admits) =>
   const r = spawnSync(process.execPath, [TOOL, '--levels', levels, '--classification', classification, '--panel', panel, '--out', out], { encoding: 'utf8' });
   is(r.status, 1, '§4.3: a silent norm absent from the level data fails the run');
   is(/n-unknown/.test(r.stdout + r.stderr), true, '§4.3: and the run names it');
+  try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ }
+}
+
+// ---- 11. a placement with no gold document is kept out of the pool (carry-forward 14, #30)
+//
+// n-a has a trap task at L1 whose gold set for react is empty, and one at L2 whose
+// gold set is not. react's pool loses n-a@L1 and the output names it; vue's gold set
+// at L1 is not empty, so vue's pool keeps all three placements.
+{
+  const work = mkdtempSync(join(tmpdir(), 'aoi-traps-gold-'));
+  const w = (rel, body) => { mkdirSync(join(work, ...rel.split('/').slice(0, -1)), { recursive: true }); writeFileSync(join(work, ...rel.split('/')), JSON.stringify(body)); };
+  w('panel.json', { proposed: [{ framework: 'react' }, { framework: 'vue' }] });
+  w('classification.json', { measured: ['react', 'vue'].flatMap((fw) => ['n-a', 'n-b'].map((norm_id) => ({ framework: fw, norm_id, classification: 'silent' }))) });
+  w('levels.json', { norms: [{ norm_id: 'n-a', admits: ['L1', 'L2'] }, { norm_id: 'n-b', admits: ['L1'] }] });
+  w('tasks/t-a1/task.json', { id: 't-a1', type: 'Trap', level: 'L1', targets_norm: 'n-a' });
+  w('tasks/t-a2/task.json', { id: 't-a2', type: 'Trap', level: 'L2', targets_norm: 'n-a' });
+  w('gold.json', { sets: [
+    { task: 't-a1', framework: 'react', doc_ids: [] },
+    { task: 't-a1', framework: 'vue', doc_ids: ['vue@3/x.md'] },
+    { task: 't-a2', framework: 'react', doc_ids: ['react@19/y.md'] },
+    { task: 't-a2', framework: 'vue', doc_ids: ['vue@3/y.md'] },
+  ] });
+  const out = join(work, 'out.json');
+  const r = spawnSync(process.execPath, [TOOL, '--levels', join(work, 'levels.json'), '--classification', join(work, 'classification.json'), '--panel', join(work, 'panel.json'),
+    '--gold-sets', join(work, 'gold.json'), '--tasks', join(work, 'tasks'), '--t-max', '2', '--out', out], { encoding: 'utf8' });
+  const o = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  const pl = (fw) => (o?.by_framework?.[fw]?.selection ?? []).map((x) => `${x.norm}@${x.level}`).join(' ');
+  is(r.status === 0 && o.by_framework.react.pool_placements === 2 && !pl('react').includes('n-a@L1')
+    && JSON.stringify(o.by_framework.react.gold_less_placements.map((g) => `${g.norm}@${g.level}`)) === '["n-a@L1"]', true,
+    'carry-forward 14: a placement whose task has no gold document for the framework is kept out of its pool, and named');
+  is(o?.by_framework?.vue?.pool_placements === 3 && o.by_framework.vue.gold_less_placements.length === 0, true,
+    'carry-forward 14: and a framework that has a gold document keeps the placement in its pool');
   try { rmSync(work, { recursive: true, force: true }); } catch { /* leave it */ }
 }
 

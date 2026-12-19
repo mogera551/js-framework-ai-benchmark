@@ -280,9 +280,15 @@ function agentVisible(dir, sub = '', out = []) {
     const rel = sub ? sub + '/' + e.name : e.name;
     if (e.isDirectory()) {
       if (e.name === 'core') continue;
+      // shipped/<fw>/harness/ is laid beside the tree as __shipped__/, which the
+      // agent can neither read nor write (audit §303).
+      if (rel.split('/')[0] === 'shipped' && e.name === 'harness') continue;
       agentVisible(dir, rel, out);
     } else if (e.isFile()) {
       const first = rel.split('/')[0];
+      // shipped/assertions.mjs is a hand-written source the tree receives only as
+      // tools/build-shipped-tests.mjs prints it, comments removed (audit §303).
+      if (rel === 'shipped/assertions.mjs') continue;
       if (first === 'variants' || first === 'shipped' || e.name === 'TASK.md') out.push(rel);
     }
   }

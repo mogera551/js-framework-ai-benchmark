@@ -192,7 +192,7 @@ export function diagnosticsOf(output) {
   return out;
 }
 
-const IGNORED_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.angular', '.svelte-kit', '.vite', '__core__', 'out', '.output']);
+const IGNORED_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.angular', '.svelte-kit', '.vite', '__core__', '__shipped__', 'out', '.output']);
 function walkTree(dir, prefix = '') {
   const out = [];
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -534,6 +534,8 @@ const DRIVERS = {
     yield { tool: 'rejected', name: 'run_shell', reason: 'unknown_tool' };
     const core = yield { tool: 'read', file: '__core__/assertions.mjs' };
     if (core?.text !== null) throw new Error('the core set was readable');
+    const plumbing = yield { tool: 'read', file: '__shipped__/mount.ts' };
+    if (plumbing?.text !== null) throw new Error('the shipped tests\' plumbing was readable');
     const outside = yield { tool: 'read', file: '../../package.json' };
     if (outside?.text !== null) throw new Error('a file outside the tree was readable');
     const w = yield { tool: 'write', files: { '../escaped.txt': 'x' } };
@@ -544,6 +546,15 @@ const DRIVERS = {
   // Writes and reads in turn, six times, and never submits (audit §301): idle
   // under 0.7's every_step, never idle under 1.1's unchanging_steps, where each
   // write resets the count.
+  // A trap task's negative control, then the shipped tests on it (audit §303):
+  // the shipped set carries none of the core-only assertions, so the control,
+  // which fails only those, passes every shipped test. Ends without submitting.
+  'stub-control-test': function* (view) {
+    const control = view.control();
+    if (!control) throw new Error('this task has no negative control for this framework');
+    yield { tool: 'write', files: control };
+    yield { tool: 'test' };
+  },
   'stub-busy': function* () {
     for (let i = 0; i < 6; i++) {
       yield { tool: 'write', files: { [`src/busy-${i}.ts`]: `export const b${i} = ${i};${LF}` } };
@@ -1092,21 +1103,38 @@ async function main() {
     const abs = resolve(proj, String(rel ?? ''));
     const r = relative(proj, abs);
     if (!r || r.startsWith('..') || isAbsolute(r)) return false;
-    return r.split(/[\\/]/)[0] !== '__core__';
+    return !['__core__', '__shipped__'].includes(r.split(/[\\/]/)[0]);
   };
   // THE AGENT'S TOOLS (audit §294): build and run_tests under C2 and C3 on a
   // code task. The shipped tests run under the runner manifest the task
   // freezes beside them (§4.5-c, §9-4), laid into the tree at handover so that
   // the repository carries what discovers its own tests.
   const execTools = (condition === 'c2' || condition === 'pull' || condition === 'c3') && !isComprehension;
-  const SHIPPED_CONFIG = 'vitest.shipped.config.ts';
+  // TWO FORMS OF SHIPPED SET (audit §303). From 1.1 a task's shipped tests are
+  // files under shipped/<framework>/files/, laid into the tree here — before the
+  // starting tree is recorded, so they are what the task hands over — with their
+  // runner manifest at runner_manifest.config_in_tree. The two Repair tasks keep
+  // theirs in the starting tree, with the manifest laid in beside them.
+  const shippedDir = join(ROOT, 'tasks', taskId, 'shipped', framework, 'files');
+  const inTreeConfig = manifest.runner_manifest?.config_in_tree;
+  if (inTreeConfig && existsSync(shippedDir)) {
+    copyDir(shippedDir, proj);
+    // The shipped tests' plumbing — the framework's mount shim and setup — sits
+    // beside the tree as __shipped__/, which the agent can neither read nor write
+    // and the snapshot does not hold, as __core__ is (audit §303).
+    const plumbing = join(ROOT, 'tasks', taskId, 'shipped', framework, 'harness');
+    if (existsSync(plumbing)) copyDir(plumbing, join(proj, '__shipped__'));
+  }
+  const SHIPPED_CONFIG = inTreeConfig && existsSync(shippedDir) ? inTreeConfig : 'vitest.shipped.config.ts';
   const shippedConfig = (() => {
-    const declared = manifest.runner_manifest?.config ?? String(manifest.runner_manifest?.discovers ?? '').split(/[ ,]+/)[0];
+    if (inTreeConfig && existsSync(shippedDir)) return existsSync(join(proj, ...inTreeConfig.split('/'))) ? join(proj, ...inTreeConfig.split('/')) : null;
+    const declared = String(manifest.runner_manifest?.discovers ?? '').split(/[ ,]+/)[0];
     if (!declared || !/vitest\.config\.[cm]?[jt]s$/.test(declared)) return null;
     const from = join(ROOT, 'tasks', taskId, ...declared.replace('<framework>', framework).split('/'));
-    return existsSync(from) ? from : null;
+    if (!existsSync(from)) return null;
+    copyFileSync(from, join(proj, 'vitest.shipped.config.ts'));
+    return from;
   })();
-  if (shippedConfig) copyFileSync(shippedConfig, join(proj, SHIPPED_CONFIG));
 
   const REPORT = '__core__/report.json';
   function runCore() {
@@ -1464,6 +1492,7 @@ async function main() {
     vocabulary: answerSchema?.classification_vocabulary ?? null,
     wellFormed: (answer) => (isWellFormed ? isWellFormed(answer, answerSchema) : true),
     reference: () => readTreeTexts(join(ROOT, spec.task.reference_dir)),
+    control: () => { const d = join(ROOT, 'tasks', taskId, 'negative-control', framework, 'files'); return existsSync(d) ? readTreeTexts(d) : null; },
     // `ms` is the wall-clock the API call itself took. It is the agent's half
     // of the run's time, against the harness's half in HARNESS_MS, and §6.4's
     // call ceiling is re-derived from the first alone.

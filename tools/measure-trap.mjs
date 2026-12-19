@@ -2,7 +2,14 @@
 // Measure whether a trap task's core acceptance set actually catches the norm
 // the task targets.
 //
-//   node tools/measure-trap.mjs <spec.json> [--out <file.json>] [--keep]
+//   node tools/measure-trap.mjs <spec.json> [--out <file.json>] [--keep] [--frozen]
+//
+// --frozen lays tools/scaffolds/<fw> — the scaffold a run of the version meets —
+// instead of running the spec's scaffold command, and installs it with one npm ci
+// from its frozen lockfile, which already holds the core set's packages (audit
+// §304). Without it the spec's command resolves whatever is newest on the day,
+// which is how seven references and five controls came to be measured on a
+// scaffold other than the frozen one, and to fail its build (carry-forward 11).
 //
 // A trap task (§4.3) is authored so that an implementation which never thinks
 // about the norm passes everything visible and fails the core set. That is a
@@ -33,8 +40,11 @@
 //
 // The verdict has three parts and all three must hold:
 //
-//   reference_clean       every core assertion passes on the reference
-//   control_caught        at least one fails on the negative control
+//   reference_clean       the reference builds, every registered core assertion ran,
+//                         and every one passed
+//   control_caught        the negative control builds, every registered assertion
+//                         ran, and at least one failed — a control the build
+//                         rejects is not one the trap's assertions caught
 //   caught_beyond_shipped at least one of those is NOT among the assertions
 //                         the shipped tests carry (spec.trap.shipped_assertions,
 //                         given as indices into CORE) — without this the task
@@ -46,16 +56,18 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { guardArgs } from './lib/cli.mjs';
+import { scaffoldDigest } from './lib/scaffold.mjs';
 
-guardArgs(import.meta.url, { string: ['--out'], boolean: ['--keep'], positionals: 1 });
+guardArgs(import.meta.url, { string: ['--out'], boolean: ['--keep', '--frozen'], positionals: 1 });
 
 const args = process.argv.slice(2);
 const specPath = args.find((a) => !a.startsWith('--'));
 const outIdx = args.indexOf('--out');
 const outPath = outIdx === -1 ? null : args[outIdx + 1];
 const keep = args.includes('--keep');
+const frozen = args.includes('--frozen');
 if (!specPath) {
-  console.error('usage: node tools/measure-trap.mjs <spec.json> [--out <file.json>] [--keep]');
+  console.error('usage: node tools/measure-trap.mjs <spec.json> [--out <file.json>] [--keep] [--frozen]');
   process.exit(2);
 }
 const spec = JSON.parse(readFileSync(specPath, 'utf8'));
@@ -127,15 +139,32 @@ function runCore(label) {
 }
 
 // ---- scaffold and install, once ------------------------------------------
-result.steps.scaffold = sh(spec.scaffold, work);
+if (frozen) {
+  const dir = join(ROOT, 'tools', 'scaffolds', spec.framework);
+  const rec = existsSync(join(dir, 'scaffold.json')) ? JSON.parse(readFileSync(join(dir, 'scaffold.json'), 'utf8')) : null;
+  if (!rec || scaffoldDigest(rec.files) !== rec.digest) {
+    result.steps.scaffold = { command: `lay the frozen scaffold from ${dir}`, status: 'refused', tail: rec ? 'the scaffold does not hash to its record' : 'no scaffold.json' };
+    result.verdict = { measured: false, why: 'the frozen scaffold could not be laid' };
+    emit();
+  }
+  for (const f of rec.files) {
+    const to = join(proj, ...f.path.split('/').map((x) => (x === '_gitignore' ? '.gitignore' : x)));
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(join(dir, 'files', ...f.path.split('/')), to);
+  }
+  result.steps.scaffold = { command: `lay the frozen scaffold from ${dir}`, status: 0, digest: rec.digest, frozen_version: rec.frozen_version };
+  result.scaffold = { frozen: true, digest: rec.digest, frozen_version: rec.frozen_version };
+} else {
+  result.steps.scaffold = sh(spec.scaffold, work);
+}
 if (result.steps.scaffold.status !== 0 || !existsSync(proj)) {
   result.verdict = { measured: false, why: 'the scaffold command did not produce the project directory' };
   emit();
 }
 
 copyDir(join(ROOT, spec.task.reference_dir), proj);
-result.steps.install = sh(spec.install, proj);
-if (result.steps.install.status === 0 && spec.core_install) {
+result.steps.install = sh(frozen ? 'npm ci --no-audit --no-fund' : spec.install, proj);
+if (!frozen && result.steps.install.status === 0 && spec.core_install) {
   result.steps.core_install = sh(spec.core_install, proj);
 }
 
@@ -184,7 +213,17 @@ if (!refA || !conA) {
 // The names of the assertions, and which of them the shipped tests carry. The
 // indices come from the spec so this file holds no copy of the core set.
 const shipped = new Set(spec.trap.shipped_assertions ?? []);
+// WHAT A CLEAN REFERENCE AND A CAUGHT CONTROL ARE (carry-forward 11, audit §304).
+// Until 1.1 reference_clean was "no assertion failed", which a reference the build
+// rejected and a report with no assertion in it both met: solid's t-show-detail was
+// recorded clean with none run. The count is the task's registered assertions.
+const registered = (() => {
+  try { return JSON.parse(readFileSync(join(ROOT, 'tasks', spec.task.id, 'task.json'), 'utf8')).core_assertions?.length ?? null; } catch { return null; }
+})();
+const allRan = (as) => registered === null ? as.length > 0 : as.length === registered;
 const referenceFailures = refA.filter((a) => a.status !== 'passed').map((a) => a.name);
+const referenceBuilds = result.steps.reference_build.status === 0;
+const controlBuilds = result.steps.control_build.status === 0;
 const caught = conA
   .map((a, i) => ({ i, ...a }))
   .filter((a) => a.status !== 'passed');
@@ -205,8 +244,11 @@ const startFailures = startAssertions ? startAssertions.filter((a) => a.status !
 
 result.verdict = {
   measured: true,
-  reference_clean: referenceFailures.length === 0,
-  control_caught: caught.length > 0,
+  reference_clean: referenceBuilds && allRan(refA) && referenceFailures.length === 0,
+  control_caught: controlBuilds && allRan(conA) && caught.length > 0,
+  reference_builds: referenceBuilds,
+  control_builds: controlBuilds,
+  registered_assertions: registered,
   caught_beyond_shipped: caughtBeyondShipped.length > 0,
   caught_by: caught.map((a) => a.name),
   caught_beyond_shipped_by: caughtBeyondShipped.map((a) => a.name),

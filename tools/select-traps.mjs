@@ -47,7 +47,7 @@
 // n_lev <= n_trap, and this file checks both on its own output rather than
 // trusting them.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/cli.mjs';
@@ -210,6 +210,30 @@ function main() {
   const panel = JSON.parse(readFileSync(flag('--panel', join(ROOT, 'catalog', 'panel.proposed.json')), 'utf8'));
   const frameworks = (panel.proposed ?? []).map((f) => f.framework);
 
+  // A PLACEMENT WITH NO GOLD DOCUMENT IS KEPT OUT OF THE POOL (carry-forward 14, #30,
+  // audit §297 and §304). Its task's gold set for the framework is empty: the
+  // sealed corpus holds nothing on the norm for that framework, so R could not be
+  // read there, and 0.9 found it at scoring, after the selection had frozen, and
+  // untrapped three placements. Read here, before the selection, it draws another.
+  const goldPath = flag('--gold-sets', join(ROOT, 'corpus', 'gold-sets.json'));
+  const tasksDir = flag('--tasks', join(ROOT, 'tasks'));
+  const goldSets = existsSync(goldPath) ? (JSON.parse(readFileSync(goldPath, 'utf8')).sets ?? []) : [];
+  const trapTaskAt = new Map();
+  if (existsSync(tasksDir)) {
+    for (const id of readdirSync(tasksDir)) {
+      const mp = join(tasksDir, id, 'task.json');
+      if (!existsSync(mp)) continue;
+      const m = JSON.parse(readFileSync(mp, 'utf8'));
+      if (m.type === 'Trap' && m.targets_norm) trapTaskAt.set(`${m.targets_norm}@${m.level}`, id);
+    }
+  }
+  const goldless = (fw, norm, level) => {
+    const task = trapTaskAt.get(`${norm}@${level}`);
+    if (!task) return false;
+    const set = goldSets.find((g) => g.task === task && g.framework === fw);
+    return Boolean(set) && Array.isArray(set.doc_ids) && set.doc_ids.length === 0;
+  };
+
   const heldOut = new Set((classification.held_out?.norms ?? []).map((n) => n.norm_id));
   const admits = Object.fromEntries(data.norms.map((n) => [n.norm_id, n.admits]));
 
@@ -239,9 +263,11 @@ function main() {
       problems.push(`${fw}: silent but absent from the trap level data — ${notInData.join(', ')}`);
     }
     const pool = [];
+    const goldLess = [];
     for (const norm of silent) {
       for (const level of admits[norm] ?? []) {
         if (removed.some((r) => r.norm === norm && r.level === level)) continue;
+        if (goldless(fw, norm, level)) { goldLess.push({ norm, level, task: trapTaskAt.get(`${norm}@${level}`) }); continue; }
         pool.push({ norm, level });
       }
     }
@@ -254,6 +280,7 @@ function main() {
       silent_norms: silent.length,
       pool_placements: pool.length,
       removed_placements: removed.length,
+      gold_less_placements: goldLess,
       selection: [...selection].sort((a, b) => compareIds(a.norm, b.norm) || levelNum(a.level) - levelNum(b.level)),
       m: shape.m,
       n_trap: shape.n_trap,
@@ -292,4 +319,4 @@ function main() {
 // test-select-traps.mjs as well: importing the module ran the whole selection
 // and exited before a single check had been made, and the self-test's output
 // was the tool's own report reading as a pass.
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) { guardArgs(import.meta.url, { string: ['--t-max', '--out', '--levels', '--classification', '--panel'] }); main(); }
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) { guardArgs(import.meta.url, { string: ['--t-max', '--out', '--levels', '--classification', '--panel', '--gold-sets', '--tasks'] }); main(); }

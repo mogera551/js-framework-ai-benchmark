@@ -43,7 +43,7 @@ const undo = () => {
   if (id === null) return;
   const stack = past.value[id] ?? [];
   if (stack.length === 0) return;
-  const back = stack[stack.length - 1];
+  const back = stack[stack.length - 1]!;
   past.value = { ...past.value, [id]: stack.slice(0, -1) };
   rows.value = rows.value.map((r) => (r.id === id ? { ...r, name: back } : r));
   draft.value = back;

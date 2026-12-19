@@ -261,15 +261,43 @@ for (const r of Object.values(readings)) {
     .map((row) => ({ framework: row.framework, cell: row.cell, total: row.total, bound: row.bound, breach: row.breach, total_all_greens_here: row.total_all_greens_here ?? null, breach_all_greens_here: row.breach_all_greens_here ?? null }));
   r.problems = [...new Set(r.per_framework.flatMap((x) => x.problems))];
 }
+// ---- EVERY DEMOTION SET THE VERSION CAN REACH (carry-forward 15, #31, audit §297, §304)
+//
+// 0.9 settled the norm at X = {D} and scored nine points of ten at X = {D, L}, where
+// two cells stood past e_cap: L's identifiability guard is per framework and
+// data-dependent, so X is a per-point result the Stage 4 settlement could not see.
+// The norm is now read at every X ⊆ {D, L} the version can reach — with D wherever D
+// is demoted for the version, all four subsets otherwise. A weights-alone breach that
+// appears only once L is demoted (the same framework and cell hold without L) is
+// L-only: it is published and is a revision candidate, and it triggers nothing, L's
+// demotion being a per-framework quantity as R's placement is. 1.1 keeps 1.0's
+// weights (audit §296), and this is the class that lets it.
+const reachableSets = dDemoted ? [['D'], ['D', 'L']] : [[], ['L'], ['D'], ['D', 'L']];
+const keyOf = (b) => `${b.framework}|${b.cell}`;
+const reachable = reachableSets.map((X) => {
+  const per = frameworks.map((fw) => reading(fw, new Set(X)));
+  const all = per.flatMap((x) => x.rows.map((row) => ({ ...row, framework: x.framework })));
+  return { X, breaches: all.filter((row) => row.class === 'weights-alone' && row.breach).map((row) => ({ framework: row.framework, cell: row.cell, total: row.total, bound: row.bound, ratio: row.ratio })), problems: [...new Set(per.flatMap((x) => x.problems))] };
+});
+for (const r of reachable) {
+  if (!r.X.includes('L')) continue;
+  const without = reachable.find((x) => x.X.length === r.X.length - 1 && r.X.filter((i) => i !== 'L').every((i) => x.X.includes(i)));
+  const there = new Set((without?.breaches ?? []).map(keyOf));
+  for (const b of r.breaches) b.l_only = !there.has(keyOf(b));
+}
+const triggering = reachable.flatMap((r) => r.breaches.filter((b) => !b.l_only).map((b) => ({ ...b, X: r.X })));
+const lOnly = reachable.flatMap((r) => r.breaches.filter((b) => b.l_only).map((b) => ({ ...b, X: r.X })));
+
 const v = readings.version;
 const verdict = v.problems.length
   ? { state: 'axis-lost', why: v.problems.join('; ') }
-  : v.weights_alone.breaches.length
-    ? { state: 'breach-by-weights', why: `${v.weights_alone.breaches.length} cell(s) breach on the weights alone; §7.5: the view weights are revised before excluded@v freezes` }
-    : { state: 'holds', why: `no cell breaches on the weights alone at the registered view weights; the highest is ${v.weights_alone.highest.cell} at ${v.weights_alone.highest.ratio} of its uniform share against e_cap ${REGISTERED.e_cap}` };
+  : triggering.length
+    ? { state: 'breach-by-weights', why: `${triggering.length} cell(s) breach on the weights alone at a reachable demotion set; §7.5: the view weights are revised before excluded@v freezes` }
+    : { state: 'holds', why: `no cell breaches on the weights alone at any reachable demotion set (${reachableSets.map((x) => `{${x.join(', ')}}`).join(', ')}) but where only a demoted L makes it (${lOnly.length}, published); at the version's reading the highest is ${v.weights_alone.highest.cell} at ${v.weights_alone.highest.ratio} of its uniform share against e_cap ${REGISTERED.e_cap}`, l_only_breaches: lOnly };
 
 const out = {
-  _what: '§7.5\'s effective-weight norm at the exclusion set §12 Stage 4(b) settles: E(c,i) per cell, per framework, under the version\'s demoted set and the nominal one. It registers nothing.',
+  _what: '§7.5\'s effective-weight norm at the exclusion set §12 Stage 4(b) settles: E(c,i) per cell, per framework, under the version\'s demoted set and the nominal one, and its breaches at every demotion set the version can reach. It registers nothing.',
+  reachable_demotion_sets: reachable,
   measured_by: 'tools/measure-weights.mjs',
   version: VERSION,
   registered: REGISTERED,

@@ -243,8 +243,15 @@
   },
   "runner_manifest": {
     "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
-    "discovers": null,
-    "_state": "The shipped remainder of this task is a DESCRIPTION of what would ship rather than tests, so nothing discovers it yet. That is recorded rather than papered over: §4.4 makes localization an act of reading, and only tasks/t-repair-todo ships something readable by exec.test."
+    "discovers": "tests/vitest.config.ts, including tests/shipped.test.ts",
+    "_state": "From 1.1 (carry-forward 23, audit §303) the shipped remainder is tests laid into the tree under tests/: the 3 core assertion(s) shipped/<framework>/README.md names (the shipped_assertions indices above), built from the core set by tools/build-shipped-tests.mjs with every other assertion, every helper nothing kept uses and every comment taken out, beside the runner manifest; the framework's mount is laid beside the tree as __shipped__/. Until 1.1 it was the README alone.",
+    "config_in_tree": "tests/vitest.config.ts",
+    "files": "shipped/<framework>/files/",
+    "shipped_assertions": [
+      "the four birds are listed, none of them ticked",
+      "searching narrows the list to what matches, and clearing it brings the rest back",
+      "a box can be ticked, and only that one is ticked"
+    ]
   },
   "handed_over_in": {
     "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",

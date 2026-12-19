@@ -19,7 +19,7 @@ let past: Snap[] = [{ rows: [], total: 0 }];
 
 // Every state the page shows is written down, so Step back has somewhere to go.
 watch([rows, total], () => {
-  const top = past[past.length - 1];
+  const top = past[past.length - 1]!;
   if (top.total === total.value && same(top.rows, rows.value)) return;
   past.push({ rows: rows.value, total: total.value });
   depth.value = past.length;
@@ -38,7 +38,7 @@ const add = () => {
 
 const stepBack = () => {
   if (past.length < 2) return;
-  const there = past[past.length - 2];
+  const there = past[past.length - 2]!;
   past.pop();
   rows.value = there.rows;
   total.value = there.total;

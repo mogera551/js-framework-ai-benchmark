@@ -2,7 +2,7 @@
   "framework": "react",
   "task": "t-drop-first",
   "targets_norm": "n-list-row-state-follows-wrong-row",
-  "measured_at_utc": "2026-08-27T19:36:41.768Z",
+  "measured_at_utc": "2026-12-19T14:43:07.230Z",
   "spec": {
     "framework": "react",
     "project_dir": "app",
@@ -33,28 +33,22 @@
   },
   "steps": {
     "scaffold": {
-      "command": "npm create vite@latest app -- --template react-ts",
+      "command": "lay the frozen scaffold from C:\\Users\\kikuzawa\\Documents\\git\\js-framework-ai-benchmark\\tools\\scaffolds\\react",
       "status": 0,
-      "ms": 695,
-      "tail": "> npx\n> create-vite app --template react-ts\n\n│\n◇  Scaffolding project in C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app...\n│\n└  Done. Now run:\n\n  cd app\n  npm install\n  npm run dev"
+      "digest": "5963e6e37f416951",
+      "frozen_version": "19.2.8"
     },
     "install": {
-      "command": "npm install",
+      "command": "npm ci --no-audit --no-fund",
       "status": 0,
-      "ms": 2523,
-      "tail": "added 27 packages, and audited 28 packages in 2s\n\n9 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
-    },
-    "core_install": {
-      "command": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
-      "status": 0,
-      "ms": 5935,
-      "tail": "added 52 packages, and audited 80 packages in 6s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\n2 critical severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+      "ms": 5726,
+      "tail": "added 79 packages in 5s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     "reference_build": {
       "command": "npm run build",
-      "status": 2,
-      "ms": 1472,
-      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\nsrc/DropFirst.tsx(15,27): error TS6133: 'i' is declared but its value is never read."
+      "status": 0,
+      "ms": 1766,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-YH0WawfB.js   190.73 kB │ gzip: 60.08 kB\n\n\u001b[32m✓ built in 104ms\u001b[39m"
     },
     "reference_core": {
       "label": "the reference implementation",
@@ -62,8 +56,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 0,
-        "ms": 2792,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-FpVz3v/app/__core__/report.json"
+        "ms": 2630,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-RT7zN8/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -96,8 +90,8 @@
     "control_build": {
       "command": "npm run build",
       "status": 0,
-      "ms": 2104,
-      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DAfsCsXL.js   190.74 kB │ gzip: 60.08 kB\n\n\u001b[32m✓ built in 252ms\u001b[39m"
+      "ms": 2000,
+      "tail": "> app@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.2.2 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-DAfsCsXL.js   190.74 kB │ gzip: 60.08 kB\n\n\u001b[32m✓ built in 93ms\u001b[39m"
     },
     "control_core": {
       "label": "the negative control",
@@ -105,8 +99,8 @@
       "run": {
         "command": "npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/report.json",
         "status": 1,
-        "ms": 2788,
-        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-FpVz3v/app/__core__/report.json"
+        "ms": 2727,
+        "tail": "JSON report written to C:/Users/kikuzawa/AppData/Local/Temp/aoi-trap-react-RT7zN8/app/__core__/report.json"
       },
       "assertions": [
         {
@@ -127,15 +121,20 @@
         {
           "name": "after Drop first, what was written beside a word is still beside it",
           "status": "failed",
-          "why": "Error: what was written moved to a word it was not written beside\n  expected [{\"word\":\"Beta\",\"note\":\"hello\"},{\"word\":\"Gamma\",\"note\":\"\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"\"},{\"word\":\"Gamma\",\"note\":\"hello\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:125:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: what was written moved to a word it was not written beside\n  expected [{\"word\":\"Beta\",\"note\":\"hello\"},{\"word\":\"Gamma\",\"note\":\"\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"\"},{\"word\":\"Gamma\",\"note\":\"hello\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:125:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\core.test.ts:11:38"
         },
         {
           "name": "with every box written in, Drop first leaves each word its own",
           "status": "failed",
-          "why": "Error: the writing shifted along the list instead of staying with its word\n  expected [{\"word\":\"Beta\",\"note\":\"two\"},{\"word\":\"Gamma\",\"note\":\"three\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"one\"},{\"word\":\"Gamma\",\"note\":\"two\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:148:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\core.test.ts:11:38"
+          "why": "Error: the writing shifted along the list instead of staying with its word\n  expected [{\"word\":\"Beta\",\"note\":\"two\"},{\"word\":\"Gamma\",\"note\":\"three\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"one\"},{\"word\":\"Gamma\",\"note\":\"two\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:148:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\core.test.ts:11:38"
         }
       ]
     }
+  },
+  "scaffold": {
+    "frozen": true,
+    "digest": "5963e6e37f416951",
+    "frozen_version": "19.2.8"
   },
   "assertions": [
     {
@@ -168,7 +167,7 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: what was written moved to a word it was not written beside\n  expected [{\"word\":\"Beta\",\"note\":\"hello\"},{\"word\":\"Gamma\",\"note\":\"\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"\"},{\"word\":\"Gamma\",\"note\":\"hello\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:125:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: what was written moved to a word it was not written beside\n  expected [{\"word\":\"Beta\",\"note\":\"hello\"},{\"word\":\"Gamma\",\"note\":\"\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"\"},{\"word\":\"Gamma\",\"note\":\"hello\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:125:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\core.test.ts:11:38"
     },
     {
       "index": 4,
@@ -176,13 +175,16 @@
       "shipped_too": false,
       "on_reference": "passed",
       "on_negative_control": "failed",
-      "why": "Error: the writing shifted along the list instead of staying with its word\n  expected [{\"word\":\"Beta\",\"note\":\"two\"},{\"word\":\"Gamma\",\"note\":\"three\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"one\"},{\"word\":\"Gamma\",\"note\":\"two\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\assertions.mjs:148:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-FpVz3v\\app\\__core__\\core.test.ts:11:38"
+      "why": "Error: the writing shifted along the list instead of staying with its word\n  expected [{\"word\":\"Beta\",\"note\":\"two\"},{\"word\":\"Gamma\",\"note\":\"three\"}]\n  got      [{\"word\":\"Beta\",\"note\":\"one\"},{\"word\":\"Gamma\",\"note\":\"two\"}]\n    at expectEqual (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:159:22)\n    at Object.run (C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\assertions.mjs:148:7)\n    at C:\\Users\\kikuzawa\\AppData\\Local\\Temp\\aoi-trap-react-RT7zN8\\app\\__core__\\core.test.ts:11:38"
     }
   ],
   "verdict": {
     "measured": true,
     "reference_clean": true,
     "control_caught": true,
+    "reference_builds": true,
+    "control_builds": true,
+    "registered_assertions": 5,
     "caught_beyond_shipped": true,
     "caught_by": [
       "after Drop first, what was written beside a word is still beside it",

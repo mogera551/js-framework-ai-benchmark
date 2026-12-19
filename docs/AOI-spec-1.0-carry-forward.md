@@ -236,6 +236,27 @@ Open:
   reach it without the repository naming its content;
 - whether the first measurement's publication guide says so beside its four cautions.
 
+## 25. The ladder's first step told agents on tasks with no norm that a requirement was missing
+
+**Found 2026-12-19 (audit §294). Registered by the user's choice on 2026-12-19.**
+
+Under C2 and C3 the harness injects §2.3's ladder on an idle or a stall trigger, for
+every code task. Step 1 says: "This task has a requirement that is not written in the
+prompt. It is documented. Search the documentation you have been given access to before
+changing anything else." On a task with no norm (neither `targets_norm` nor
+`turns_on_norm`) the harness withholds steps 2 and 3, which name the norm, and still sends
+step 1.
+
+At the first measurement 62 of the 66 hinted runs were on such tasks: t-repair-todo
+(Repair L2) 51, t-saved-notes (Generation L3) 10, t-stock-list (Migration L2) 1. They were
+told something untrue. No published value moves: A counts a hinted run as not unaided
+whatever the hint said, and R reads trap runs alone.
+
+Decided (audit §294): from 1.1 a task with no norm gets a neutral step in place of step 1.
+
+Open: its wording, checked as the ladder's other steps are (no diagnosis, the same text
+for every task).
+
 ---
 
 ## What the instruments change before the next measurement

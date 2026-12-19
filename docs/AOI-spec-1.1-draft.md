@@ -219,6 +219,7 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
 | 22 | #14, and green pairs of different approaches authored before D is scored |
 | 23 | #22 |
 | 24 | Steps 2 and 3: the private location of 1.1's withheld members (decided at §291 that there is one) |
+| 25 | Step 3: the neutral step for a task with no norm (decided at §294) |
 | The instruments list | #33 (and #19, #25) |
 
 ---
@@ -342,6 +343,23 @@ Each is put to the user with options and a recommendation, in this order:
   `now()`. The prompt says the module is to be used. Fake timers are not used:
   they meet the frameworks' own schedulers unevenly. The existing tasks keep
   their real-timer answers.
+- **2, the agent's tools (#22, carry-forward 23; audit §294).** The agent gets
+  `exec.build` and `exec.test` under C2 and C3. They are not offered under C0, C1
+  or C-mix, where §5.2-P's one-shot window allows no agent-emitted `exec.*` event
+  before the first submission. Every code task 1.1 scores ships tests (§4.5-c as
+  1.0 has it). An assertion only the core set holds (a trap's or a race's point)
+  is never among the shipped tests. The harness's own build gets an event type of
+  its own (#25, carry-forward 8).
+- **2, N_idle (carry-forward 13; audit §294).** N_idle counts consecutive steps
+  that change nothing: reads, searches and document opens. A write, an `exec.*`
+  call or a submission resets the count. One value serves every framework. It is
+  derived on 1.1's pilot over every run its row names, both wordings. A's
+  definition stays (any hint makes a run not unaided); a view publishes beside it
+  the share of hinted runs green at their next submission.
+- **2, the hint on a task with no norm (carry-forward 25; audit §294).** A task with
+  no norm gets a neutral step instead of the ladder's step 1, which says a
+  requirement is missing from the prompt. The ladder gains that entry; its
+  wording is checked like the others (no diagnosis, the same for every task).
 
 ### Step 3 — the instruments (no spend)
 
@@ -376,3 +394,4 @@ Each is put to the user with options and a recommendation, in this order:
 | 2026-12-19 | 1 (scope) and 2 (environment), as above, on the recommendation | §289 |
 | 2026-12-19 | The withheld members found public: the repository stays public; carry-forward 24; 1.1's withheld members kept privately, on the recommendation (A) | §291 |
 | 2026-12-19 | Step 2, 1: the frozen versions kept; angular's scaffold made zoneless with `ng new --zoneless`; a released-answer service for asynchronous order — all on the recommendation | §293 |
+| 2026-12-19 | Step 2, 2: `exec.build` and `exec.test` under C2 and C3 with shipped tests for every scored code task; N_idle counts steps that change nothing, one value; a neutral hint on a task with no norm (carry-forward 25) — all on the recommendation | §294 |

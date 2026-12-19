@@ -122,7 +122,10 @@ The ground for decision 2:
 
 ## Found at Step 0: the withheld members are in a public repository
 
-**Found 2026-12-19 (audit §290). Put to the user; nothing is changed.**
+**Found 2026-12-19 (audit §290). Decided by the user on 2026-12-19 (audit §291):
+the repository stays public, the finding is carry-forward 24, and 1.1 keeps its
+withheld members in a private location the harness reads. Where, and how the
+harness and the checks reach it, is taken at Step 2 and built at Step 3.**
 
 §9-4 marks three members withheld: the held-out variants of every task, the
 answer keys and schemas of the held-out side, and the harness-held core
@@ -215,6 +218,7 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
 | 21 | #24 |
 | 22 | #14, and green pairs of different approaches authored before D is scored |
 | 23 | #22 |
+| 24 | Steps 2 and 3: the private location of 1.1's withheld members (decided at §291 that there is one) |
 | The instruments list | #33 (and #19, #25) |
 
 ---
@@ -287,7 +291,9 @@ Each is put to the user with options and a recommendation, in this order:
 2. The agent's `exec.*` tools and the shipped tests (#22, carry-forward 23), with
    what N_idle counts (carry-forward 13).
 3. Whether the scored cells read the held-out variant (#32), P's population and
-   seeds (#28), and so the number of wordings per task and §10-1's allocation.
+   seeds (#28), and so the number of wordings per task and §10-1's allocation;
+   and where the withheld members live and how the harness reads them
+   (carry-forward 24).
 4. The treatment of a constant axis (carry-forward 19), R's decomposition (#11),
    I's detection-rate view (#23), the rule admitting a classifier as a judge
    (#24), and which unscored views 1.1 publishes (#9, #14, #15).
@@ -331,3 +337,4 @@ Each is put to the user with options and a recommendation, in this order:
 | Date | Decision | Audit |
 |---|---|---|
 | 2026-12-19 | 1 (scope) and 2 (environment), as above, on the recommendation | §289 |
+| 2026-12-19 | The withheld members found public: the repository stays public; carry-forward 24; 1.1's withheld members kept privately, on the recommendation (A) | §291 |

@@ -56498,3 +56498,30 @@ Step 0 を進める（§290）。
 - 次は Step 1（#10 の再分析）。
 
 ---
+
+## §291 withheld の置き場所は A —— 本体 repo は public のまま、所見は carry-forward 24、1.1 の withheld は private の場所に置く。§288 を訂正する
+
+2026-12-19。§290 の 6 の判断。
+
+### 1. ユーザーの判断
+
+推奨の A を選んだ。
+
+- 本体 repo（`mogera551/js-framework-ai-benchmark`）は public のままにする。
+- §290 の所見を `docs/AOI-spec-1.0-carry-forward.md` の **24** として登録した。証拠（三つの場所と、いつからあるか）、初回測定と後のモデルへの効き方、決めたこと、開いていること（置き場所とハーネス・検査の読み方、公開の案内に書くか）を書いた。
+- 1.1 の withheld（新しいコアセット、held-out の文言とその答え・スキーマ）は本体 repo に置かず、private の場所に置き、ハーネスがそこを読む。どこに置き、ハーネスと検査（`tools/check-tasks.mjs` など）がどう届くかは、作業文書の Step 2 の 3 で決め、Step 3 で作る。公開用の repo（`mogera551/js-framework-ai-benchmark-publication`）は public にする前提の場所なので、置き場所には使わない。
+
+### 2. §288 の訂正
+
+§288 の 3 の「それまでは 51 課題の v2 も外には出ていない」は誤り。v2 は、遅くとも 2026-08-27 から public の本体 repo にあった。公開の集合が v2 を外していたことと、公開用の repo が private であることは正しい。
+
+### 3. 変えたもの
+
+- `docs/AOI-spec-1.0-carry-forward.md`：24 を足した（1.0 の本文は変えていない）。
+- `docs/AOI-spec-1.1-draft.md`：Step 0 の所見の節に判断を書き、振り分けの表に 24、Step 2 の 3 に置き場所を足し、判断の表に一行足した。
+
+### 4. 次
+
+Step 1（#10 の再分析）。
+
+---

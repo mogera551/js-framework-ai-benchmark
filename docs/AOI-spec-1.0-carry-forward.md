@@ -203,6 +203,39 @@ would ship, and nothing is laid in the tree.
 Open: the shipped tests are authored with the tasks, or §4.5-c says a task may ship none.
 It is decided with whether the agent gets `exec.*` tools.
 
+## 24. The members §9-4 withholds were public in the index repository
+
+**Found 2026-12-19 (audit §290). Registered by the user's choice on 2026-12-19 (audit
+§291).**
+
+The index repository, `mogera551/js-framework-ai-benchmark`, has been public since it was
+created on 2026-07-25. Its main branch holds all three members §9-4 marks withheld:
+
+- the held-out wording of all 51 tasks, `tasks/*/variants/v2.md`, there since 2026-08-27
+  or earlier;
+- the held-out side's answer keys and schemas, `tasks/*/answer/v2/`;
+- the harness-held core acceptance sets, `tasks/*/core/`, 875 files.
+
+The publication set left all three out (§2.4), and the verifier checks that it does. Audit
+§288's statement that v2 had not left the repository before 1.0 released it is wrong: v2
+was public before, and the core sets have been public throughout.
+
+- At the first measurement, §9-3's contamination gap compared two sides that were both
+  public. Whether a model of the panel could have read either depends on its training
+  cutoff against 2026-07-25, which is not established.
+- A model trained later may have read the 51 tasks' core sets and both wordings. They
+  cannot serve as a withheld side for a later measurement.
+
+Decided (audit §291): the repository stays public. The next measurement keeps its withheld
+members (its core sets, its held-out wordings, their keys and schemas) outside it, in a
+private location the harness reads.
+
+Open:
+
+- the location, and how the harness and the checks (`tools/check-tasks.mjs` among them)
+  reach it without the repository naming its content;
+- whether the first measurement's publication guide says so beside its four cautions.
+
 ---
 
 ## What the instruments change before the next measurement

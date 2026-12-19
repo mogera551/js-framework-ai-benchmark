@@ -56805,3 +56805,26 @@ Step 3 の 2：ハーネス。
 Step 3 の 3：angular の scaffold を `ng new --zoneless` で作り直す。
 
 ---
+
+## §302 Step 3 の 3 —— angular の scaffold を `ng new --zoneless` で作り直した。16 課題すべてで §3.6 の四つの gate が通る
+
+2026-12-20。§301 の続き。§293 の判断 2（#27）を実行した。API の費用はない。
+
+### 1. したこと
+
+- angular の pair spec 16 本の `scaffold` コマンドに `--zoneless` を足した（`npx --yes -p @angular/cli@20 ng new app --defaults --zoneless --skip-git --skip-install --package-manager npm`）。
+- `tools/build-scaffolds.mjs --framework angular` で作り直した。CLI は同じ `@angular/cli@20.3.34`、npm の `before` は gate の測定時点（2026-08-23T19:38:38Z）のまま。`@angular/core` は 20.3.29（パネルの凍結どおり）、ファイルは 22 個で gate の記録の一覧と一致した。digest は `ff79c0470638726f`。
+- 変わったのは 6 ファイル：`app.config.ts`（`provideZoneChangeDetection({ eventCoalescing: true })` → `provideZonelessChangeDetection()`）、`app.spec.ts`（TestBed に zoneless の provider）、`angular.json`（polyfills の zone.js が消えた）、`package.json`・`package-lock.json`（zone.js が消えた）、`scaffold.json`。
+- 参照実装には `app.config.ts` を上書きするものも、zone.js の API を使うものも無いことを先に確かめた。
+
+### 2. 確かめたこと
+
+- **§3.6 の四つの gate**（文書の分類、個別の削除、一括の削除、参照実装を置いたビルドとコアセット）を、angular の 16 課題すべての pair spec で `tools/measure-gates.mjs --frozen` で取り直し、16/16 で g1〜g4 がすべて verified。0.9 で非同期に普通のフィールドを書き換える書き方が出た t-feed-page も通った（参照実装は signal で書かれている）。記録は scratchpad に置き、1.1 の gate 3 の記録は凍結（Step 5）のときに `corpus/gate3-<version>/` へ取る。
+- ハーネスを t-feed-page × angular でスタブで走らせ、新しい scaffold の digest を mode に stamp して green。
+- `tools/test-freeze.mjs` の fixture が凍結時点に戻すファイルを、手書きの一覧から「凍結の commit（60ecd618）から変わったハーネス群と ladder のファイル」を git に聞く形にした（angular の pair spec 16 本も入る）。61 件、0 失敗。
+
+### 3. 次
+
+Step 3 の 4：答えを出すサービスの仕組みを、5 FW のコアの mount に入れる。
+
+---

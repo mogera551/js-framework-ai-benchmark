@@ -553,6 +553,13 @@ What Step 2 decided, as work. Nothing here runs a model.
   `read_file` could read outside the working tree and the core set laid in under
   `__core__/`, and `write_files` could write outside the tree; no run of the
   first measurement did either.
+- **angular's scaffold: done (audit §302).** Made again by `tools/build-scaffolds.mjs`
+  from the same pinned CLI (`@angular/cli@20.3.34`, npm's `before` at the gate run's
+  instant) with `ng new --zoneless`, which the 16 angular pair specs now name.
+  `provideZonelessChangeDetection()` replaces zone.js in the application and its
+  spec; the file list still matches the gate record, and `@angular/core` is still
+  20.3.29. All four gates of §3.6 verified on every angular task's reference (16 of
+  16). The scaffold's digest is `ff79c0470638726f`.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 

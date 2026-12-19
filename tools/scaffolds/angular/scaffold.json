@@ -6,7 +6,7 @@
   "cli": {
     "package": "@angular/cli",
     "version": "20.3.34",
-    "command": "npx --yes -p @angular/cli@20.3.34 ng new app --defaults --skip-git --skip-install --package-manager npm"
+    "command": "npx --yes -p @angular/cli@20.3.34 ng new app --defaults --zoneless --skip-git --skip-install --package-manager npm"
   },
   "install": [
     "npm install --before=2026-08-23T19:38:38.378Z --no-audit --no-fund",
@@ -26,7 +26,7 @@
     "framework_version": "matches the panel",
     "gate_file_list": "matches tools/gate-results/angular.t-note-list.json with the t-note-list reference laid in"
   },
-  "digest": "c6a107d9396a7b3b",
+  "digest": "ff79c0470638726f",
   "files": [
     {
       "path": ".editorconfig",
@@ -54,15 +54,15 @@
     },
     {
       "path": "angular.json",
-      "sha256": "89e8e5cccc5514bc5b73821eb68286af0f486628150c1efa547ab087f4bce376"
+      "sha256": "8848f4eb8694d148497bb2263fa129763f1af0e6b44cde27c85416ca3c9dda16"
     },
     {
       "path": "package-lock.json",
-      "sha256": "93d4361e0a2e856aa3f1433c4dd8867cd46d5f9b5157c0b6d613d23331976df7"
+      "sha256": "67bd1b82ae45302f25db301196fdf37c9baa7a693192532379e7bc0a48141b2c"
     },
     {
       "path": "package.json",
-      "sha256": "6005af8d1c276825714a0d9a16ababbdf4ce3c928a2d6ccd6d38c2578153234b"
+      "sha256": "b4e7a2373b878c8edb5f643178fa42726cb23b5bc08b80dc9a8aa75a62be878d"
     },
     {
       "path": "public/favicon.ico",
@@ -70,7 +70,7 @@
     },
     {
       "path": "src/app/app.config.ts",
-      "sha256": "4539ed4416794a0ababb3c62f3c67c8eef1324cec3254fb9e48c61ee243d16fb"
+      "sha256": "83b838bf475266fffbc0e1de769b65f2748d6c8d0408c9624001d499de97ba12"
     },
     {
       "path": "src/app/app.css",
@@ -86,7 +86,7 @@
     },
     {
       "path": "src/app/app.spec.ts",
-      "sha256": "48c1473c200f1afcac09e53fcbe7d3a1c8ee7372f4a22429a7e87734233c7847"
+      "sha256": "3729df16936b5690ac979b80f071f5644a428511536668fa39a192109cdf54e2"
     },
     {
       "path": "src/app/app.ts",

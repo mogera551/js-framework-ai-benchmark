@@ -73,9 +73,16 @@ const TASK_SUBFILES = [['pairs', 'in-class.json'], ['pairs', 'inequivalent.json'
 // until Step 5 freezes them again. So the fixture takes those files as the last
 // freeze left them — commit 60ecd618, the tree 1.0 froze and published — and
 // check-freeze's logic is tested against the state it was written for. When 1.1
-// freezes, FROZEN_AT moves to that commit and this list empties.
+// freezes, FROZEN_AT moves to that commit. The files are the harness group's and
+// the ladder's that differ from that commit, asked of git rather than listed, so
+// a member 1.1 moves later (the angular pair specs, audit §302) is covered too.
 const FROZEN_AT = '60ecd618';
-const MOVED_SINCE_FREEZE = ['tools/harness.mjs', 'tools/push-bundle.mjs', 'ladder/steps.json'];
+const FROZEN_PATHS = ['tools/harness.mjs', 'tools/push-bundle.mjs', 'tools/lib', 'tools/pair-specs', 'ladder'];
+const MOVED_SINCE_FREEZE = (() => {
+  const r = spawnSync('git', ['-C', ROOT, 'diff', '--name-only', '--diff-filter=MD', FROZEN_AT, '--', ...FROZEN_PATHS], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`git diff ${FROZEN_AT} failed: ${r.stderr}`);
+  return r.stdout.split(/\r?\n/).filter(Boolean);
+})();
 
 function fixture() {
   const d = mkdtempSync(join(tmpdir(), 'aoi-freeze-'));

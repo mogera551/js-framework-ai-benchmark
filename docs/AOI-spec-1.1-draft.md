@@ -434,24 +434,111 @@ Each is put to the user with options and a recommendation, in this order:
   is narrowed to the regime that set reaches; a floor or a construction rule goes
   to a later version.
 
+### Pre-registration (2026-12-19, audit §298)
+
+**Written before any run of 1.1, and decided by the user on the recommendation.**
+What follows is not changed after the pilot's results exist. A departure from it
+is recorded as a departure, with the reason, and is not a rule (§0.2-4). The
+commit that writes this section is the one Step 4 cites.
+
+**The questions (from #18).** Each is registered as a question, the quantity that
+answers it and how that quantity is read. No direction is predicted, so what 1.1
+can say is what it saw, not what it confirmed.
+
+| | Question | Quantity | Reading |
+|---|---|---|---|
+| H1 | Does a framework's way of writing change how often an agent breaks a norm it was not told about? | Norm compliance on the trap runs, at the first submission and at the run's end (the #11 view) | Per framework and model, with intervals; the discrimination ratio below |
+| H2 | Does automatic dependency tracking make a change to derived state easier? | On the derived-state change (Modification L4): green at the first submission and at the end; in the continuous-change arm, the stages survived | Per framework and model, with intervals. Which frameworks track dependencies automatically is described, not used to predict |
+| H4 | Is less boilerplate associated with more success? | B's count against the green rate at the first submission over the scored set, at the ten framework × model points | Spearman's rank correlation over the ten points, reported with its value and nothing more |
+| H5 | Do type and compiler diagnostics help an agent repair on its own? | The runs whose first build fails with diagnostics, and of them the share that end green with no hint; beside it the share of runs calling `exec.build` before their first submission | Per framework and model, with intervals |
+
+H3 (does freedom cost consistency) and H6 (does convergence help maintenance) need
+the distribution of approaches (#14), which is for a later version. 1.1 does not
+answer them.
+
+**The adoption criteria for the pilot's candidates.**
+
+- A scored candidate (the Generation L3 task and the two Modification L4 tasks) is
+  admitted when its rate of runs green at their first submission under C2,
+  pooled over the five frameworks, both models, both public wordings and five
+  seeds (100 runs), lies between 0.3 and 0.8 inclusive.
+- It must also stand as a task: its reference implementation is green at every
+  framework; its negative control, where it has one, fails the assertions only
+  the core set holds; and the reference run ten times gives every core assertion
+  the same verdict each time.
+- The continuous-change arm is admitted, as an unscored arm, when the median
+  number of stages its series survive is above the first stage and below the
+  last.
+- No difference between frameworks enters any criterion.
+- If no scored candidate is admitted, the scored measurement is not run, and the
+  user decides what 1.1 is.
+
+**The discrimination check.** For each axis and each view, on the pilot: the
+variance between the frameworks' values against the replicate noise, computed as
+`tools/score/reanalyze.mjs` computes it (replicates by wording × seed mod 5; the
+noise the replicate variance averaged over the points, divided by the replicates
+and by two points a framework). A ratio of 3 or more is read as separating the
+panel: roughly the 95% point for five frameworks, a reading and not a test. The
+check is published. It is not a condition for the scored measurement.
+
+**The pilot.** About 1,020 runs, all at claude-opus-5-5 and claude-sonnet-5-5:
+
+| Part | Runs |
+|---|---:|
+| The three scored candidates under C2: 5 frameworks × 2 models × 2 wordings × 5 seeds | 300 |
+| The Generation L3 candidate under C0, for P's population | 100 |
+| 1.0's 16 tasks under C2, one seed a wording, to derive N_idle and run_limit from runs with the new tools and counting | 320 |
+| The continuous-change arm: 60 series (5 × 2 × 2 × 3 seeds) of about five stages | about 300 |
+
+- §6.4's rows that a pilot sets (N_idle, run_limit, the C2 firing rate p₁ and
+  the hint rates u₀ and v₀ among them) are derived from these runs, over every
+  run each row names, both wordings.
+- A smoke run prices one run of each new part first. The estimate goes to the user
+  before the pilot runs. At the first measurement's mean the pilot would cost
+  about $50; with the harder tasks and the tools it may come to $150–250.
+- The pilot needs credit and a key valid past 2027-01-08 (the current one expires
+  then); both are the user's.
+
 ### Step 3 — the instruments (no spend)
 
-- The schema cut (#25) and the instruments list (#33).
-- The trap tool (#29), the classifiers with their conformance tests (#24), and
-  the unscored views Step 2 keeps.
+What Step 2 decided, as work. Nothing here runs a model.
+
+- **The trace schema** `aoi-trace/0.8`, cut once (#25): the agent's `exec.build`
+  and `exec.test` beside an event type of the harness's own build;
+  `not_applicable` for a gate that does not apply; a `stop_reason` for a stop
+  from outside the run; a marker for a removal; the series and stage fields of the
+  continuous-change arm; per-call usage, input tokens included; `task.variant`
+  from the task's split; an event for a call of the wrong shape.
+- **The harness**: `exec.build` and `exec.test` under C2 and C3; N_idle counting
+  the steps that change nothing; the neutral step for a task with no norm
+  (carry-forward 25); the rest of #33's list; the argument check of #19 in the
+  five tools a stamp carries; reading the withheld members from the private
+  repository's path.
+- **angular's scaffold** made again with `ng new --zoneless`, with its
+  classification (§3.6) and its gates.
+- **The private repository** for the withheld members, its name confirmed with the
+  user before it is created.
+- **The core-set mechanism** for a released-answer service, in all five frameworks'
+  mounts.
+- **Shipped tests** for every code task 1.1 scores, 1.0's sixteen included, leaving
+  out what only the core set holds.
+- **The trap tool** (#29) and the trap pool rule (#30); the effective-weight check
+  at every demotion set (#31).
+- **The classifiers** for F and T with their conformance tests (#24), and the
+  views #11, #23 (on the registered sample) and #15.
+- **1.1's text**: the changes Step 2 decided, §3.5's narrowed sentence among them.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 
-- The candidate tasks: wordings, references in the five frameworks, negative
-  controls, shipped tests if #22 is taken. A stub sweep over them.
-- A smoke run measures the cost of one run on the harder tasks. At the first
-  measurement a run cost $0.049 on average ($0.071 at opus, $0.026 at sonnet), so
-  600 runs at that rate are about $29; harder tasks will cost several times that
-  per run. The estimate goes to the user before the pilot runs.
-- The pilot (#18's estimate: 5 frameworks × 2 models × 3 tasks × 2 wordings × 5
-  trials × 2 conditions = 600 runs), read against the registered criteria. The
-  values the pilot sets (p₁, u₀, v₀, N_idle and the rest of §6.4's pilot rows) are
-  derived from its own runs.
+- **The candidates**: the Generation L3 and two Modification L4 tasks, and the
+  continuous-change series. Each has two public wordings and a held-out one,
+  references in the five frameworks, negative controls where a core-only point
+  needs one, shipped tests, and core sets kept in the private repository. A stub
+  sweep runs over them, and each is checked against the validity conditions of
+  the pre-registration.
+- **A smoke run** prices one run of each part of the pilot. The estimate goes to the
+  user before the pilot runs.
+- **The pilot** as the pre-registration allocates it, read against its criteria.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 
@@ -471,3 +558,4 @@ Each is put to the user with options and a recommendation, in this order:
 | 2026-12-19 | Step 2, 3: the scored cells do not read the held-out wording (two public wordings and a third held out, with its own allocation); P's cells at s_base 10 with the new Generation tasks; the withheld members in a new private repository — all on the recommendation | §295 |
 | 2026-12-19 | Step 2, 4: 1.0's axes and weights kept, new quantities as unscored views promoted only at a later version; views #11, #23, #15 now, #14 and #9 later; deterministic classifiers admitted by conformance test, F's and T's built and scored as 1.0 defines them — all on the recommendation | §296 |
 | 2026-12-19 | Step 2, 5 and 6: no-gold placements kept out of the pool; the weight norm checked at every demotion set, an L-only breach published only; 1.0's 16 tasks plus admitted candidates; the candidates as Generation L3, two Modification L4 tasks and an unscored continuous-change arm; #8 later, C-mix's set kept and §3.5's sentence narrowed — all on the recommendation | §297 |
+| 2026-12-19 | Step 2, 7: the pre-registration — four exploratory questions, adoption at a pooled first-submission green rate of 0.3 to 0.8, a published discrimination check read at 3, a pilot of about 1,020 runs — on the recommendation. Step 2 ends | §298 |

@@ -405,6 +405,34 @@ Each is put to the user with options and a recommendation, in this order:
   as the version-mixing rate — these being quantities 1.0 defined and could not
   compute, not new scores. T is scored only where the classifier agrees, which
   closes carry-forward 21.
+- **5, the trap pool (#30, carry-forward 14; audit §297).** A placement with no gold
+  document for a framework is kept out of §4.1's pool before the selection, and
+  the selection draws another placement for that framework. The selection then
+  leaves no placement untrapped for that cause, and §5.3's list needs no sixth.
+- **5, the effective-weight norm (#31, carry-forward 15; audit §297).** Stage 4's
+  settlement checks the norm at every demotion set X ⊆ {D, L} the version can
+  reach. A breach that only a demoted L produces is placed in the per-framework
+  class: published, a revision candidate, never a trigger, L's demotion being a
+  per-framework quantity as R's placement is. 1.0's weights stay (4 above).
+- **6, the scored task set (audit §297).** 1.0's 16 tasks stay, and each pilot
+  candidate the adoption criteria admit joins its cell. Every cell of the type ×
+  level matrix stays filled and the comparison with 1.0 is kept. That the 16
+  tasks' core sets are public (carry-forward 24) is stated as a limitation.
+- **6, where the pilot candidates sit (audit §297).**
+  - Multi-level derived state is two tasks: building it (Generation L3) and a
+    change on top of it, a per-department discount that leaves past results as
+    they were (Modification L4).
+  - Combined asynchronous races is a Modification L4 task: search, removal, retry
+    and an optimistic update with rollback added to an existing list
+    application, with the answers' order released by the test (1 above) and the
+    race points held by the core set alone.
+  - Continuous change (#12) is an unscored arm: series of stages, carried by the
+    series and stage fields of `aoi-trace/0.8` (#25).
+- **6, #8 and C-mix (#26; audit §297).** #8, converting a Vanilla application, goes
+  to a later version: it needs a task type and weights of its own, which 4 above
+  rules out for 1.1. C-mix keeps 1.0's frozen set, and §3.5's motivating sentence
+  is narrowed to the regime that set reaches; a floor or a construction rule goes
+  to a later version.
 
 ### Step 3 — the instruments (no spend)
 
@@ -442,3 +470,4 @@ Each is put to the user with options and a recommendation, in this order:
 | 2026-12-19 | Step 2, 2: `exec.build` and `exec.test` under C2 and C3 with shipped tests for every scored code task; N_idle counts steps that change nothing, one value; a neutral hint on a task with no norm (carry-forward 25) — all on the recommendation | §294 |
 | 2026-12-19 | Step 2, 3: the scored cells do not read the held-out wording (two public wordings and a third held out, with its own allocation); P's cells at s_base 10 with the new Generation tasks; the withheld members in a new private repository — all on the recommendation | §295 |
 | 2026-12-19 | Step 2, 4: 1.0's axes and weights kept, new quantities as unscored views promoted only at a later version; views #11, #23, #15 now, #14 and #9 later; deterministic classifiers admitted by conformance test, F's and T's built and scored as 1.0 defines them — all on the recommendation | §296 |
+| 2026-12-19 | Step 2, 5 and 6: no-gold placements kept out of the pool; the weight norm checked at every demotion set, an L-only breach published only; 1.0's 16 tasks plus admitted candidates; the candidates as Generation L3, two Modification L4 tasks and an unscored continuous-change arm; #8 later, C-mix's set kept and §3.5's sentence narrowed — all on the recommendation | §297 |

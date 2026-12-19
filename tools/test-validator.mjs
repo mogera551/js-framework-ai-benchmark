@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Self-test for tools/validate-trace.mjs against the two frozen trace schemas,
-// aoi-trace/0.6 and aoi-trace/0.7.
+// Self-test for tools/validate-trace.mjs against the frozen trace schemas,
+// aoi-trace/0.6 and aoi-trace/0.7, and 1.1's aoi-trace/0.8 (audit §300).
 //
 // The fixture must validate, and each mutation below must be rejected. Every
 // mutation names the clause it violates, so a failure here says which rule the
@@ -57,7 +57,47 @@ const mutations07 = [
   ['§2.1: knobs carries no field the schema does not define', (d) => { d.run.knobs.n_ladder = 3; }],
   ['§2.2: stop_reason is run_limit or harness_fault', (d) => { find(d, 'run.end').stop_reason = 'timeout'; }],
   ['§2.2: ceiling names one of run_limit\'s three', (d) => { find(d, 'run.end').stop_reason = 'run_limit'; find(d, 'run.end').ceiling = 'memory'; }],
-  ['§2.1: the schema string names this version', (d) => { d.schema = 'aoi-trace/0.8'; }],
+  ['§2.1: the schema string names this version', (d) => { d.schema = 'aoi-trace/0.9'; }],
+];
+
+// 0.8 IS 0.7 PLUS FOUR FIELDS AND THREE EVENT TYPES (audit §300). The 0.8 document
+// is the 0.7 one with the required knob and hint field added and one event of each
+// new type; a continuous-change stage carries run.series, which is optional.
+const to08 = (d) => {
+  const x = to07(d);
+  x.schema = 'aoi-trace/0.8';
+  x.run.knobs.idle_counts = 'unchanging_steps';
+  x.events = x.events.map((e) => (e.type === 'hint.given' ? { ...e, wording: 'ladder' } : e));
+  const at = x.events.findIndex((e) => e.type === 'artifact.snapshot');
+  x.events.splice(at + 1, 0, { type: 'harness.build', submission_index: x.events[at].submission_index, ok: true, diagnostics: [] });
+  x.events.unshift({ type: 'model.call', input_tokens: 1200, output_tokens: 300, cache_read_tokens: 0, cache_write_tokens: 900, stop_reason: 'tool_use', attempts: 1 });
+  x.events.splice(1, 0, { type: 'agent.rejected', tool: 'run_shell', reason: 'unknown_tool' });
+  return x;
+};
+const SERIES = { id: 's-1', stage: 2, stages: 5, start: 'own', from_tree_hash: 'abc' };
+
+const mutations08 = [
+  ['§2.3: a 0.8 knobs names which steps N_idle counts', (d) => { delete d.run.knobs.idle_counts; }],
+  ['§2.3: idle_counts is every_step or unchanging_steps', (d) => { d.run.knobs.idle_counts = 'reads'; }],
+  ['§2.3: a 0.8 hint.given says whether its text is the ladder\'s or neutral', (d) => { delete find(d, 'hint.given').wording; }],
+  ['§2.3: wording is ladder or neutral', (d) => { find(d, 'hint.given').wording = 'gentle'; }],
+  ['§2.2: harness.build names the submission it built', (d) => { delete find(d, 'harness.build').submission_index; }],
+  ['§2.2: model.call carries the input tokens', (d) => { delete find(d, 'model.call').input_tokens; }],
+  ['§2.2: model.call takes at least one attempt', (d) => { find(d, 'model.call').attempts = 0; }],
+  ['§2.2: agent.rejected says why', (d) => { find(d, 'agent.rejected').reason = 'slow'; }],
+  ['§2.2: stop_reason is run_limit, harness_fault or external', (d) => { find(d, 'run.end').stop_reason = 'timeout'; }],
+  ['§2.2: stopped_by names credential, budget or host', (d) => { find(d, 'run.end').stop_reason = 'external'; find(d, 'run.end').stopped_by = 'weather'; }],
+  ['§2.1: a series stage is 1-based', (d) => { d.run.series = { ...SERIES, stage: 0 }; }],
+  ['§2.1: a series starts from its own tree or the reference', (d) => { d.run.series = { ...SERIES, start: 'previous' }; }],
+  ['§2.1: a series carries every field', (d) => { const { from_tree_hash, ...rest } = SERIES; d.run.series = rest; }],
+  ['§2.1: the schema string names this version', (d) => { d.schema = 'aoi-trace/0.9'; }],
+];
+
+// The 0.7 artifact must refuse what 0.8 adds, as the 0.6 one refuses 0.7's.
+const mutations07refuse = [
+  ['§12: the 0.7 artifact refuses 0.8\'s harness.build', (d) => { d.events.push({ type: 'harness.build', submission_index: 1, ok: true, diagnostics: [] }); }],
+  ['§12: the 0.7 artifact refuses 0.8\'s idle_counts', (d) => { d.run.knobs.idle_counts = 'every_step'; }],
+  ['§12: the 0.7 artifact refuses 0.8\'s stop_reason external', (d) => { find(d, 'run.end').stop_reason = 'external'; }],
 ];
 
 // The 0.6 artifact must refuse what 0.7 adds: a 0.6 trace carrying knobs is
@@ -102,10 +142,34 @@ if (base7.status === 0) {
   console.log('FAIL  the 0.7 document does not validate\n' + base7.stdout + base7.stderr);
 }
 
+const base08 = join(work, 'fixture-0.8.json');
+writeFileSync(base08, JSON.stringify(to08(JSON.parse(readFileSync(FIXTURE, 'utf8')))));
+const base8 = run(base08);
+if (base8.status === 0) {
+  console.log('ok    the fixture carried to 0.8, with one event of each new type, validates against the 0.8 artifact');
+} else {
+  failures++;
+  console.log('FAIL  the 0.8 document does not validate\n' + base8.stdout + base8.stderr);
+}
+{
+  const d = to08(JSON.parse(readFileSync(FIXTURE, 'utf8')));
+  d.run.series = { ...SERIES };
+  const end = find(d, 'run.end');
+  end.stop_reason = 'external';
+  end.stopped_by = 'budget';
+  const file = join(work, 'fixture-0.8-series.json');
+  writeFileSync(file, JSON.stringify(d));
+  const r = run(file);
+  if (r.status === 0) console.log('ok    a 0.8 series stage stopped from outside validates');
+  else { failures++; console.log('FAIL  a 0.8 series stage does not validate\n' + r.stdout + r.stderr); }
+}
+
 const cases = [
   ...mutations.map(([why, mutate]) => [why, mutate, (d) => d]),
   ...mutations06.map(([why, mutate]) => [why, mutate, (d) => d]),
   ...mutations07.map(([why, mutate]) => [why, mutate, to07]),
+  ...mutations07refuse.map(([why, mutate]) => [why, mutate, to07]),
+  ...mutations08.map(([why, mutate]) => [why, mutate, to08]),
 ];
 for (const [why, mutate, carry] of cases) {
   const doc = carry(JSON.parse(readFileSync(FIXTURE, 'utf8')));

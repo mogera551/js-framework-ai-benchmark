@@ -56724,3 +56724,43 @@ Step 3（器械、費用なし）。最初に要るユーザーの判断は、pr
 次は Step 3 の器械づくり。
 
 ---
+
+## §300 Step 3 の 1 —— trace のスキーマ `aoi-trace/0.8` を切った
+
+2026-12-19。§299 の続き。表し方はユーザーに見せてから決めた（推奨どおり）。
+
+### 1. 0.8 が 0.7 に足すもの
+
+`schema/aoi-trace-0.8.schema.json` は、0.7 の成果物からスクリプトで作った。挙げたもの以外は 0.7 と同じ。0.7 の成果物は 0.7 の trace のために残す（§12 の Stage 1 の行）。
+
+| 変更 | 表し方 | 出どころ |
+|---|---|---|
+| ハーネス自身のビルド | 新しい型 `harness.build`（submission_index、ok、diagnostics）。`exec.build` はエージェントだけが出す | carry-forward 8、#22 |
+| 外からの停止 | `stop_reason` に `external`、そのときだけ `stopped_by`（credential・budget・host） | carry-forward 12 |
+| 継続的な変更の系列 | run ヘッダに任意の `series`（id、stage、stages、start＝own／reference、from_tree_hash） | #12 |
+| 呼び出しごとの使用量 | 新しい型 `model.call`（input・output・cache_read・cache_write の各トークン、stop_reason、attempts） | #15 |
+| 形の誤った呼び出し | 新しい型 `agent.rejected`（tool、reason＝unknown_tool／bad_arguments）。N_idle では何も変えない step | #33 |
+| N_idle の数え方 | `knobs.idle_counts`（every_step＝0.7 まで／unchanging_steps＝1.1）を必須に | carry-forward 13、§294 |
+| 中立のヒント | `hint.given.wording`（ladder／neutral）を必須に | carry-forward 25 |
+
+条件つきの欄（「〜のときだけ付ける」）は、0.7 と同じく説明文に書いた。検査器は JSON Schema の一部だけを実装していて `if`／`then` を持たない。
+
+### 2. スキーマを変えずに済んだもの
+
+- Comprehension の boot gate：0.7 にすでに `not_applicable` があり、ハーネスが真偽値を書いているだけ（ハーネスの直し）。
+- `task.variant` を課題の split から書くこと、scaffold の README の読み込みを `doc.open` にすること：ハーネスの直し。
+- 注入記録の削除の目印（carry-forward 7）：注入記録のスキーマの話で、1.1 は Repair の課題を足さないので持ち越す。
+
+### 3. 検査
+
+- `tools/validate-trace.mjs` は `aoi-trace/0.8` の trace に 0.8 の成果物を当てる。
+- `tools/test-validator.mjs` に 0.8 の検査を足した：0.8 に運んだ fixture（新しい型を一つずつ含む）と系列の段階（外からの停止つき）が通ること、0.8 の規則 14 個がそれぞれ違反を拒むこと、0.7 の成果物が 0.8 の追加を三つ拒むこと。46 件、0 失敗。
+- 公開した 0.7 の trace は 0.7 の成果物で通るまま。`check-freeze` は通り、`npm run test:quick` は 38 本すべて通過。
+
+1.1 の本文の §2.1・§2.2 には、本文を書くとき（Step 3 の 9）に同じ行を足す。
+
+### 4. 次
+
+Step 3 の 2：ハーネス。
+
+---

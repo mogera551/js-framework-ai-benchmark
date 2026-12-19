@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Validate AOI run traces against the frozen schema of the version each one
 // names: schema/aoi-trace-0.6.schema.json for a trace stamped aoi-trace/0.6,
-// schema/aoi-trace-0.7.schema.json for one stamped aoi-trace/0.7.
+// schema/aoi-trace-0.7.schema.json for one stamped aoi-trace/0.7, and
+// schema/aoi-trace-0.8.schema.json (version 1.1's, audit §300) for aoi-trace/0.8.
 //
 // Stage 3 of the roadmap (AOI-spec-0.6.md §12) needs the harness to reject a
 // trace that is not a trace of the frozen schema, and §2.2 makes that decidable:
@@ -35,6 +36,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SCHEMA_OF = {
   'aoi-trace/0.6': join(HERE, '..', 'schema', 'aoi-trace-0.6.schema.json'),
   'aoi-trace/0.7': join(HERE, '..', 'schema', 'aoi-trace-0.7.schema.json'),
+  'aoi-trace/0.8': join(HERE, '..', 'schema', 'aoi-trace-0.8.schema.json'),
 };
 
 const SUPPORTED = new Set([

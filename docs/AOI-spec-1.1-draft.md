@@ -529,6 +529,19 @@ What Step 2 decided, as work. Nothing here runs a model.
   views #11, #23 (on the registered sample) and #15.
 - **1.1's text**: the changes Step 2 decided, §3.5's narrowed sentence among them.
 
+**Where Step 3 stands.**
+
+- **The trace schema: done (audit §300).** `schema/aoi-trace-0.8.schema.json`, cut from
+  0.7 by a script so that nothing unlisted moved: `harness.build`, `model.call` and
+  `agent.rejected` as event types; `run.series`, `knobs.idle_counts`,
+  `hint.given.wording` and the stop reason `external` with `run.end.stopped_by` as
+  fields. `tools/validate-trace.mjs` reads it for a trace stamped `aoi-trace/0.8`;
+  `tools/test-validator.mjs` holds a 0.8 fixture, a series stage, 14 rules each
+  rejecting its violation, and the 0.7 artifact refusing three of 0.8's additions
+  (46 checks). The injection record format keeps its schema: 1.1 adds no Repair
+  task, so carry-forward 7 is carried. §2.1 and §2.2 of 1.1's text take the same
+  rows when the text is written.
+
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 
 - **The candidates**: the Generation L3 and two Modification L4 tasks, and the

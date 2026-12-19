@@ -1,0 +1,1006 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aoi-trace:0.8",
+  "title": "aoi-trace/0.8",
+  "description": "The AOI run trace schema of version 1.1, cut once from aoi-trace-0.7.schema.json as §12's Stage 1 row requires of a revision that advances the schema version; 0.7's artifact stays the artifact of the traces that name it. Derived from §2.1 (run header) and §2.2 (event types); it carries no rule of its own. What 0.8 adds over 0.7 (docs/AOI-spec-1.1-draft.md, Step 3, issue #25): three event types — harness.build, the harness's own build after a submission, so that exec.build is the agent's alone (carry-forward 8); model.call, the usage of each model call (issue #15); and agent.rejected, an agent call of the wrong shape or to a tool not offered (issue #33) — and four fields: run.series for a run of the continuous-change arm (issue #12), knobs.idle_counts naming which steps N_idle counts (carry-forward 13, audit §294), hint.given.wording separating the ladder's text from the neutral step a task with no norm receives (carry-forward 25), and run.end.stopped_by with the stop_reason external for a stop from outside the run (carry-forward 12). §9-4 is the only list of what is frozen; this file is the artifact of the schema member of that list, not a second list.",
+  "type": "object",
+  "required": [
+    "schema",
+    "run",
+    "events"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "aoi-trace/0.8"
+    },
+    "run": {
+      "$ref": "#/$defs/runHeader"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "description": "In emission order. §2.2 requires run.end.checkpoints[] to record its entries in order; array order carries it."
+    }
+  },
+  "$defs": {
+    "runHeader": {
+      "type": "object",
+      "required": [
+        "index_version",
+        "task",
+        "framework",
+        "model",
+        "components",
+        "condition",
+        "prompt_variant",
+        "seed",
+        "trial",
+        "knobs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index_version": {
+          "type": "string",
+          "description": "§2.1. Example: AOI@2026-07."
+        },
+        "task": {
+          "type": "object",
+          "required": [
+            "id",
+            "version",
+            "variant"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "variant": {
+              "enum": [
+                "public",
+                "held-out"
+              ],
+              "description": "§9-1 splits each task into a public and a held-out variant."
+            }
+          }
+        },
+        "framework": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "components": {
+          "type": "object",
+          "description": "Ten fields, one per component group §9-4 freezes. §7.2's version stamp is read out of these, which is why they are recorded per run and not per publication (§10-4).",
+          "required": [
+            "harness",
+            "corpus",
+            "retriever",
+            "catalog",
+            "tasks",
+            "weights",
+            "registry",
+            "judge",
+            "tokenizer",
+            "mode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "harness": {
+              "type": "string",
+              "description": "Covers the submission protocol and §10-1's run allocation."
+            },
+            "corpus": {
+              "type": "string"
+            },
+            "retriever": {
+              "type": "string"
+            },
+            "catalog": {
+              "type": "string"
+            },
+            "tasks": {
+              "type": "string",
+              "description": "Carries the norm-intrinsic trap level data and the trap selection it feeds."
+            },
+            "weights": {
+              "type": "string",
+              "description": "Axis weights, intra-axis view weights and §7.1's (view, cell) exclusion set."
+            },
+            "registry": {
+              "type": "string",
+              "description": "Covers §6.4 in full, so the transfer functions and the hint-ladder parameters."
+            },
+            "judge": {
+              "type": "string"
+            },
+            "tokenizer": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "description": "The execution mode of §3.6 and the scaffold classification it carries. Scored runs use the documented default development configuration; §3.6 does not fix a literal for it."
+            }
+          }
+        },
+        "condition": {
+          "type": "object",
+          "required": [
+            "tau",
+            "pull"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "tau": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The push budget in tokens (§3.1). τ = 0 is the no-push case."
+            },
+            "pull": {
+              "enum": [
+                "none",
+                "clean",
+                "adversarial",
+                "open web"
+              ],
+              "description": "ρ, the pull fidelity (§3.2). open web arises only under the unscored calibration condition C-obs."
+            }
+          }
+        },
+        "prompt_variant": {
+          "type": "string",
+          "description": "§2.1. Example: p2."
+        },
+        "seed": {
+          "type": "integer",
+          "description": "The random seed (§2.1)."
+        },
+        "trial": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The repetition number within an identical configuration (§2.1)."
+        },
+        "knobs": {
+          "$ref": "#/$defs/knobs"
+        },
+        "series": {
+          "type": "object",
+          "description": "§2.1, added at 0.8: present exactly where the run is a stage of a continuous-change series (issue #12) and absent otherwise. Such a run is unscored; it feeds the arm's view alone.",
+          "required": [
+            "id",
+            "stage",
+            "stages",
+            "start",
+            "from_tree_hash"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "The series this run is a stage of; every stage of one series carries the same id."
+            },
+            "stage": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "This run's stage, 1-based."
+            },
+            "stages": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "How many stages the series has."
+            },
+            "start": {
+              "enum": [
+                "own",
+                "reference"
+              ],
+              "description": "own: the stage starts from the last submitted tree of the series' previous stage (the chained series); reference: it starts from the stage's reference starting tree (the control series). Stage 1 is reference in both."
+            },
+            "from_tree_hash": {
+              "type": "string",
+              "description": "The tree_hash of the tree the stage starts from, binding a chained stage to the artifact it continues."
+            }
+          }
+        }
+      }
+    },
+    "knobs": {
+      "type": "object",
+      "description": "§2.1, added at 0.7: the values this run executed under, as the harness applied them, which is not necessarily as §6.4 registers them - a Stage 4 pilot may have run a stand-in (§2.3), and runs of one version may have executed under values differing from one another. A rule that reads one of these values reads it from here when it is applied to a published trace.",
+      "required": [
+        "n_sub",
+        "N_stall",
+        "N_idle",
+        "run_limit",
+        "idle_counts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_sub": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum submissions per run, as applied (§2.2, §6.4)."
+        },
+        "N_stall": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "No-progress submissions before the ladder fires, as applied (§2.3, §6.4)."
+        },
+        "N_idle": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Agent steps of the kind knobs.idle_counts names, without a reset, before the ladder fires, as applied (§2.3, §6.4)."
+        },
+        "run_limit": {
+          "type": "object",
+          "description": "Each of run_limit's three ceilings as applied (§6.4). The three are registered together and bind whichever comes first.",
+          "required": [
+            "wall_clock",
+            "tokens",
+            "tool_calls"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "wall_clock": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The wall-clock ceiling in minutes."
+            },
+            "tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The ceiling on newly supplied-or-generated tokens for the run."
+            },
+            "tool_calls": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The ceiling on agent invocations, which is the unit §2.3's step is counted in."
+            }
+          }
+        },
+        "idle_counts": {
+          "enum": [
+            "every_step",
+            "unchanging_steps"
+          ],
+          "description": "§2.3, added at 0.8: which agent steps N_idle counts, as applied. every_step is 0.7's rule: every agent invocation, reset by a submission. unchanging_steps is 1.1's (audit §294): consecutive steps that change nothing — reads, retrieval queries, document opens and rejected calls — reset by a write, an exec.* call or a submission."
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "description": "§2.2 fixes the envelope: an event carries type and exactly the payload fields its row names and nothing besides - no timestamp, no sequence number, no emitter field, the emitter being a property of the type - and a trace carrying a field no row defines is not a trace of this schema.",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/eventType"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ev_retrieval_query"
+        },
+        {
+          "$ref": "#/$defs/ev_retrieval_results"
+        },
+        {
+          "$ref": "#/$defs/ev_doc_open"
+        },
+        {
+          "$ref": "#/$defs/ev_gen_edit"
+        },
+        {
+          "$ref": "#/$defs/ev_agent_step"
+        },
+        {
+          "$ref": "#/$defs/ev_artifact_snapshot"
+        },
+        {
+          "$ref": "#/$defs/ev_exec_accept"
+        },
+        {
+          "$ref": "#/$defs/ev_exec_build"
+        },
+        {
+          "$ref": "#/$defs/ev_exec_test"
+        },
+        {
+          "$ref": "#/$defs/ev_exec_diagnostic"
+        },
+        {
+          "$ref": "#/$defs/ev_inject_seed"
+        },
+        {
+          "$ref": "#/$defs/ev_inject_localized"
+        },
+        {
+          "$ref": "#/$defs/ev_hint_given"
+        },
+        {
+          "$ref": "#/$defs/ev_run_end"
+        },
+        {
+          "$ref": "#/$defs/ev_harness_build"
+        },
+        {
+          "$ref": "#/$defs/ev_model_call"
+        },
+        {
+          "$ref": "#/$defs/ev_agent_rejected"
+        }
+      ]
+    },
+    "eventType": {
+      "enum": [
+        "retrieval.query",
+        "retrieval.results",
+        "doc.open",
+        "gen.edit",
+        "agent.step",
+        "artifact.snapshot",
+        "exec.accept",
+        "exec.build",
+        "exec.test",
+        "exec.diagnostic",
+        "inject.seed",
+        "inject.localized",
+        "hint.given",
+        "run.end",
+        "harness.build",
+        "model.call",
+        "agent.rejected"
+      ],
+      "description": "The rows of §2.2: fourteen at 0.7, seventeen at 0.8. Adding an event type advances the schema version (§2.2); 0.8 adds harness.build, model.call and agent.rejected."
+    },
+    "ev_retrieval_query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "query"
+      ],
+      "properties": {
+        "type": {
+          "const": "retrieval.query"
+        },
+        "query": {
+          "type": "string",
+          "description": "Emitter: agent. Whether it fires at all is R1's primary evidence (§5.2-R)."
+        }
+      }
+    },
+    "ev_retrieval_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "doc_id"
+      ],
+      "properties": {
+        "type": {
+          "const": "retrieval.results"
+        },
+        "doc_id": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Emitter: harness. Read by R2. §2.2 fixes name[] as a field named name whose value is an array."
+        }
+      }
+    },
+    "ev_doc_open": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "doc_id",
+        "version_tag",
+        "tokens",
+        "scaffold"
+      ],
+      "properties": {
+        "type": {
+          "const": "doc.open"
+        },
+        "doc_id": {
+          "type": "string"
+        },
+        "version_tag": {
+          "type": "string",
+          "description": "For an FW-shipped documentation file this is the FW version."
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scaffold": {
+          "type": "boolean",
+          "description": "True for a documentation file the FW's own scaffold placed in the working tree. Sealed-corpus documents and FW-shipped documentation only: reading a source file of the working tree is not a doc.open, and build-consumed documentation is not doc.open-able (§3.6)."
+        }
+      }
+    },
+    "ev_gen_edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "files",
+        "tokens_out"
+      ],
+      "properties": {
+        "type": {
+          "const": "gen.edit"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tokens_out": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Emitter: agent. Read by K and B."
+        }
+      }
+    },
+    "ev_agent_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "tool",
+        "args_digest"
+      ],
+      "properties": {
+        "type": {
+          "const": "agent.step"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "args_digest": {
+          "type": "string",
+          "description": "One event per agent tool invocation that produces no other event, working-tree reads included (§2.2). N_idle of §2.3 is the only scored-side consumer."
+        }
+      }
+    },
+    "ev_artifact_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "submission_index",
+        "tree_hash",
+        "files"
+      ],
+      "properties": {
+        "type": {
+          "const": "artifact.snapshot"
+        },
+        "submission_index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based (§2.2). The first artifact of §5.2-P is index 1; the final artifact is the highest index."
+        },
+        "tree_hash": {
+          "type": "string",
+          "description": "The key §10-3 publishes the artifact under, and the only thing binding a trace to the code it produced (§2.4)."
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer": {
+          "$ref": "#/$defs/structuredAnswer",
+          "description": "Present exactly where the task is a Comprehension task and absent otherwise (§2.2, §4.5-e). The absence is the field's absence and not a null."
+        }
+      }
+    },
+    "structuredAnswer": {
+      "type": "object",
+      "description": "§4.5-e: a machine-checkable object with three separately checkable parts. The classification vocabulary is per-task and is fixed with the task specifications at Stage 2, not here.",
+      "required": [
+        "classification",
+        "files",
+        "symbols"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "type": "string",
+          "description": "A value of the task's fixed vocabulary for the behavior asked about."
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The set of impacted files."
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The set of impacted symbols."
+        }
+      }
+    },
+    "ev_exec_accept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "submission_index",
+        "core",
+        "new_regressions",
+        "green"
+      ],
+      "properties": {
+        "type": {
+          "const": "exec.accept"
+        },
+        "submission_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "core": {
+          "type": "array",
+          "description": "One entry per independently failable core assertion of the task (§4.5-c). Its length is that assertion count and is constant across the submissions of a run. For a Comprehension task the set is the core assertions over the parts of the answer object §4.5-e fixes, evaluated against the answer artifact.snapshot carries and the task's frozen answer key (§4.5-c).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_id",
+              "passed"
+            ],
+            "properties": {
+              "test_id": {
+                "type": "string"
+              },
+              "passed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "new_regressions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "test_ids of core acceptance tests that pass on the starting tree and fail here (§2.2)."
+        },
+        "green": {
+          "type": "boolean",
+          "description": "True exactly when every core[] entry passed."
+        }
+      }
+    },
+    "ev_exec_build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "ok",
+        "diagnostics"
+      ],
+      "properties": {
+        "type": {
+          "const": "exec.build"
+        },
+        "ok": {
+          "type": "boolean",
+          "description": "Emitter: agent, from the build tool it is given under C2 and C3 (audit §294). The harness's own build after a submission is harness.build, not this."
+        },
+        "diagnostics": {
+          "type": "array",
+          "description": "Carried in the published trace and nowhere else; no scored view is derived from this payload (§2.2).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "line",
+              "code"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ev_exec_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "passed",
+        "failed"
+      ],
+      "properties": {
+        "type": {
+          "const": "exec.test"
+        },
+        "passed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The repository-shipped tests only (§4.5-c). No scored quantity reads this event."
+        }
+      }
+    },
+    "ev_exec_diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "norm_id",
+        "message",
+        "mode"
+      ],
+      "properties": {
+        "type": {
+          "const": "exec.diagnostic"
+        },
+        "norm_id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "development",
+            "production"
+          ],
+          "description": "The execution mode this diagnostic was emitted under (§3.6). Every scored run records development."
+        }
+      }
+    },
+    "ev_inject_seed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "inject_id",
+        "kind"
+      ],
+      "properties": {
+        "type": {
+          "const": "inject.seed"
+        },
+        "inject_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "api",
+            "import",
+            "state_update",
+            "old_syntax"
+          ],
+          "description": "The error class of §4.4's injection protocol, which opens with these four and only these."
+        }
+      }
+    },
+    "ev_inject_localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "inject_id",
+        "correct"
+      ],
+      "properties": {
+        "type": {
+          "const": "inject.localized"
+        },
+        "inject_id": {
+          "type": "string"
+        },
+        "correct": {
+          "type": "boolean",
+          "description": "Feeds V's error observation rate."
+        }
+      }
+    },
+    "ev_hint_given": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "ladder_step",
+        "kind",
+        "wording"
+      ],
+      "properties": {
+        "type": {
+          "const": "hint.given"
+        },
+        "ladder_step": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The ladder step of §2.3."
+        },
+        "kind": {
+          "enum": [
+            "stall",
+            "idle"
+          ],
+          "description": "The trigger that produced the detection; §2.3 is its definition site."
+        },
+        "wording": {
+          "enum": [
+            "ladder",
+            "neutral"
+          ],
+          "description": "Added at 0.8: ladder where the text is the ladder step's of §2.3; neutral where the task has no norm and step 1 is replaced by the neutral step (carry-forward 25, audit §294). A neutral hint is ladder_step 1 and is an intervention for A as any hint is."
+        }
+      }
+    },
+    "ev_run_end": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "status",
+        "gates",
+        "checkpoints"
+      ],
+      "properties": {
+        "type": {
+          "const": "run.end"
+        },
+        "status": {
+          "enum": [
+            "green",
+            "not_green",
+            "aborted"
+          ],
+          "description": "§2.2. Derived from §0.3's reading."
+        },
+        "stop_reason": {
+          "enum": [
+            "run_limit",
+            "harness_fault",
+            "external"
+          ],
+          "description": "§2.2: present exactly where the harness stopped the run, whether the run ended green or aborted, and absent where the run ended on its own or at the submission cap. run_limit is the resource ceiling of §6.4; harness_fault is a failure of the instrument, and an action of the agent's that the harness can answer is answered and is never one; external, added at 0.8, is a stop from outside the run (carry-forward 12), which stopped_by names."
+        },
+        "stopped_by": {
+          "enum": [
+            "credential",
+            "budget",
+            "host"
+          ],
+          "description": "Added at 0.8: what stopped the run from outside, present exactly where stop_reason is external and absent otherwise — the provider refusing the credential, the spend cap or the provider's usage limit, or the host the harness runs on."
+        },
+        "ceiling": {
+          "enum": [
+            "wall_clock",
+            "tokens",
+            "tool_calls"
+          ],
+          "description": "§2.2, added at 0.7: which of run_limit's three ceilings bound, present exactly where stop_reason is run_limit and absent otherwise. §7.5's agent steps and unhinted phase row publishes the breakdown of the runs aborted on run_limit by it."
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "boot",
+            "core"
+          ],
+          "description": "The disjunction over the checkpoints[] entries carrying evidential: boot fails exactly where no evidential checkpoint had build_ok, core exactly where none had core_passed_any. A run holding no evidential checkpoint fails boot, a disjunction over an empty set being false.",
+          "properties": {
+            "boot": {
+              "$ref": "#/$defs/gateVerdict",
+              "description": "Recorded not-applicable exactly where build_ok is not-applicable at every checkpoint, which is every Comprehension run (§6.1)."
+            },
+            "core": {
+              "$ref": "#/$defs/gateVerdict"
+            }
+          }
+        },
+        "checkpoints": {
+          "type": "array",
+          "description": "Every harness build checkpoint of the run, in order. Three kinds: one at every submission, one at every hint.given (§2.3), and one at run end whether or not the run ever submitted.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "build_ok",
+              "core_passed_any",
+              "evidential"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "submission",
+                  "hint",
+                  "run_end"
+                ],
+                "description": "Which of the three kinds this checkpoint is (§2.2): one at every submission, one at every hint.given, one at run end."
+              },
+              "build_ok": {
+                "$ref": "#/$defs/gateVerdict",
+                "description": "Not-applicable for a Comprehension run."
+              },
+              "core_passed_any": {
+                "type": "boolean",
+                "description": "Whether any core[] entry passed."
+              },
+              "evidential": {
+                "type": "boolean",
+                "description": "Whether this checkpoint counts toward the gates. The predicate setting it lives in §2.2."
+              }
+            }
+          }
+        }
+      }
+    },
+    "gateVerdict": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "const": "not_applicable"
+        }
+      ],
+      "description": "§2.2 records a verdict that is not applicable as the string not_applicable rather than as a boolean, because what §6.1 needs distinguished is not applicable from false."
+    },
+    "ev_harness_build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "submission_index",
+        "ok",
+        "diagnostics"
+      ],
+      "properties": {
+        "type": {
+          "const": "harness.build"
+        },
+        "submission_index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Emitter: harness. The submission whose tree it built; it follows that artifact.snapshot and precedes its exec.accept."
+        },
+        "ok": {
+          "type": "boolean",
+          "description": "Whether the build succeeded. A code task's submission that does not build is graded with every registered assertion failing (§2.2)."
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/ev_exec_build/properties/diagnostics"
+        }
+      }
+    },
+    "ev_model_call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "input_tokens",
+        "output_tokens",
+        "cache_read_tokens",
+        "cache_write_tokens",
+        "stop_reason",
+        "attempts"
+      ],
+      "properties": {
+        "type": {
+          "const": "model.call"
+        },
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Emitter: harness, once per model call, in the order of the calls. Uncached input tokens as the provider reports them."
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cache_read_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cache_write_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stop_reason": {
+          "type": "string",
+          "description": "The provider's stop reason for the call, as it reports it. Not run.end.stop_reason."
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "HTTP attempts the call took, retries included."
+        }
+      }
+    },
+    "ev_agent_rejected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "tool",
+        "reason"
+      ],
+      "properties": {
+        "type": {
+          "const": "agent.rejected"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Emitter: agent. The tool name the call named, as given."
+        },
+        "reason": {
+          "enum": [
+            "unknown_tool",
+            "bad_arguments"
+          ],
+          "description": "unknown_tool: no tool of that name is offered in this run; bad_arguments: the arguments do not fit the tool's input schema. The harness answers the call with an error and the run goes on. It is an agent step that changes nothing (§2.3)."
+        }
+      }
+    }
+  }
+}

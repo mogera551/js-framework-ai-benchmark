@@ -516,8 +516,9 @@ What Step 2 decided, as work. Nothing here runs a model.
   repository's path.
 - **angular's scaffold** made again with `ng new --zoneless`, with its
   classification (§3.6) and its gates.
-- **The private repository** for the withheld members, its name confirmed with the
-  user before it is created.
+- **The private repository** for the withheld members: created on 2026-12-19
+  (audit §299) as `mogera551/js-framework-ai-benchmark-withheld`, cloned beside
+  this one. The instruments are to read it through `AOI_WITHHELD_ROOT`.
 - **The core-set mechanism** for a released-answer service, in all five frameworks'
   mounts.
 - **Shipped tests** for every code task 1.1 scores, 1.0's sixteen included, leaving

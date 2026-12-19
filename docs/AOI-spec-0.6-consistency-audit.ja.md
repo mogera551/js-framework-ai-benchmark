@@ -56712,3 +56712,15 @@ Step 2 の 7：事前登録（#18 の仮説、パイロットの採用基準、�
 Step 3（器械、費用なし）。最初に要るユーザーの判断は、private repo の名前。
 
 ---
+
+## §299 非公開物の private repo を作った —— `mogera551/js-framework-ai-benchmark-withheld`
+
+2026-12-19。§298 の続き。名前はユーザーに確かめた（§295 の判断 3、carry-forward 24）。
+
+- `gh repo create --private` で作り、本体 repo の隣（`c:/Users/kikuzawa/Documents/git/js-framework-ai-benchmark-withheld`）に clone した。GitHub 上で PRIVATE であることを確かめた。
+- 最初の commit（`4179d44`）は README と `.gitattributes` だけ。README には、置くもの（`tasks/<task>/core/`、`tasks/<task>/variants/<variant>.md`、`tasks/<task>/answer/<variant>/`）、器械が `AOI_WITHHELD_ROOT` で読むこと、本体 repo が各ファイルの SHA-256 で名指すこと、公開しないことを書いた。`.gitattributes` は `* -text`（digest は bytes に対して取るので、改行の変換をしない）。
+- 中身はまだ無い。1.1 の候補の課題を書く Step 4 で入れる。
+
+次は Step 3 の器械づくり。
+
+---

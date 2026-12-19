@@ -56564,3 +56564,28 @@ N_idle の模擬（`firstIdleAt`、reach-of-readings の `firings()` と同じ�
 Step 2（設計の判断）。最初は jsdom での約束事と angular の検出の仕組み（#27）。
 
 ---
+
+## §293 Step 2 の 1 —— FW の版は据え置き、angular の scaffold は `ng new --zoneless` で作り直し、新しい非同期課題は「テストが答えを出す」サービスで
+
+2026-12-19。§292 の続き。ユーザーは三つとも推奨を選んだ。
+
+### 1. 調べたこと
+
+- 今のコアセットの非同期は、課題が渡す API モジュールが本物のタイマーで固定の遅れを付けて答え、テストは「短い待ち（15ms × 8）＋FW の settle」を繰り返して待つ（例：t-remove-while-loading）。angular の mount は `provideZonelessChangeDetection()` で、settle は `fixture.whenStable()`。
+- 凍結した angular の scaffold は `npx -p @angular/cli@20.3.34 ng new app --defaults ...` で作られ、`provideZoneChangeDetection({ eventCoalescing: true })` と zone.js を使う。
+- `@schematics/angular` 20.3.13 の `ng new` のスキーマに `zoneless`（「zone.js を使わない初期アプリを作る」、boolean、既定値の記載なし）がある（unpkg で確認）。
+- 凍結した版：angular 20.3.29、react 19.2.8、solid 1.9.15、svelte 5.56.10、vue 3.5.41。
+
+### 2. 判断（すべて推奨どおり）
+
+1. **FW の版は 1.0 で凍結した版のまま。** カタログの分類、コーパスの pin、scaffold、gate がそのまま使え、1.0 との比較に版の変化が混ざらない。最新でないことは受け入れる。
+2. **angular の変更検知（#27）：scaffold を同じ CLI の `ng new --zoneless` で作り直す。** アプリとコアが同じ zoneless になり、zone.js に頼る書き方はアプリでも動かない本物の誤りとして数える。angular だけ CLI の既定（`--defaults`）から外れる。scaffold、§3.6 のコード・文書の分類、gate を Step 3 で作り直す。採らなかった案：コアを zone.js で走らせる（vitest＋jsdom で zone.js が動くか未確認、angular の全 mount と trap の測り直し）、プロンプトに書く（repo の中身と食い違う注意書きが angular にだけ入る）。hydration の mount は、1.1 がその課題を選ぶときだけ決める。
+3. **新しい非同期課題の順番：課題が渡すサービスのモジュールを、コアが `vi.mock` で「テストが答えを出す」版に差し替える。** どの呼び出しに、どの順で、成功か失敗かを返すかをテストが決め、時刻も同じモジュールの `now()` で渡す。プロンプトでこのモジュールを使うと明示する。偽のタイマーは FW のスケジューラとぶつかるので使わない。既存の課題は今の方式のまま。
+
+作業文書の Step 2 に「Decided so far」として書き、判断の表に一行足した。
+
+### 3. 次
+
+Step 2 の 2：エージェントに `exec.*` を与えるか、出荷するテスト（carry-forward 23）、N_idle（carry-forward 13）。
+
+---

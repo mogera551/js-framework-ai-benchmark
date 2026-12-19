@@ -189,7 +189,7 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
 | #24 F and T classifiers | 3 | With carry-forward 6 and 21 |
 | #25 schema 0.8 | 3 | One cut |
 | #26 C-mix floor (cf 1) | 2, 4 | A re-run of §3.5's check needs an 80-run C-mix arm |
-| #27 angular zone, hydration (cf 9) | 2 | Before the asynchronous tasks are written |
+| #27 angular zone, hydration (cf 9) | 2 | Decided at §293: the scaffold made zoneless; hydration only if such a task is selected |
 | #28 P's population, wording (cf 10) | 2 | With §10-1's allocation and #32 |
 | #29 trap tool (cf 11) | 3 | Before any trap task is selected again |
 | #30 trap placement with no gold document (cf 14) | 2 | Before the trap selection freezes |
@@ -321,6 +321,28 @@ Each is put to the user with options and a recommendation, in this order:
    never a difference between frameworks), and the discrimination check of
    carry-forward 19.
 
+**Decided so far.**
+
+- **1, the frameworks' versions (audit §293).** 1.1 keeps the versions 1.0 froze:
+  angular 20.3.29, react 19.2.8, solid 1.9.15, svelte 5.56.10, vue 3.5.41. The
+  catalog's classification, the corpus pins, the scaffolds and the gates stand,
+  and no change of version is mixed into the comparison with 1.0.
+- **1, angular's change detection (#27, audit §293).** angular's scaffold is made
+  again with the same CLI and `ng new --zoneless` (the option is in
+  `@schematics/angular` 20.3's `ng new` schema), so the application and the core
+  set run zoneless alike. Code that relies on zone.js then fails in the
+  application as well, and counts as a real defect. This changes angular's
+  scaffold, its code / documentation classification (§3.6) and its gates, at
+  Step 3. A hydration mount (the rest of #27) is decided only if 1.1 selects a
+  hydration task.
+- **1, asynchronous order in the new tasks (audit §293).** A task that turns on the
+  order of answers hands over a framework-free service module, and its core set
+  replaces that module (`vi.mock`) with one whose answers the test releases: which
+  call, in what order, answered or failed. Time comes through the same module's
+  `now()`. The prompt says the module is to be used. Fake timers are not used:
+  they meet the frameworks' own schedulers unevenly. The existing tasks keep
+  their real-timer answers.
+
 ### Step 3 — the instruments (no spend)
 
 - The schema cut (#25) and the instruments list (#33).
@@ -353,3 +375,4 @@ Each is put to the user with options and a recommendation, in this order:
 |---|---|---|
 | 2026-12-19 | 1 (scope) and 2 (environment), as above, on the recommendation | §289 |
 | 2026-12-19 | The withheld members found public: the repository stays public; carry-forward 24; 1.1's withheld members kept privately, on the recommendation (A) | §291 |
+| 2026-12-19 | Step 2, 1: the frozen versions kept; angular's scaffold made zoneless with `ng new --zoneless`; a released-answer service for asynchronous order — all on the recommendation | §293 |

@@ -56403,3 +56403,98 @@ Step 4 にはクレジットと、2027-01-08 より後まで有効なキーが�
 Step 0 を進める（§290）。
 
 ---
+
+## §290 1.1 の Step 0 —— test と check の入口、1.0 の再導出の検査、知らない引数を断る道具。withheld の三つが public の repo にあった
+
+2026-12-19。§289 の続き。作業文書の Step 0 にあたる。API の費用はない。
+
+### 1. 変える前の基準
+
+変える前に、test 43 本と check を一度ずつ走らせた。
+
+- **test：43 本すべて通過、合計 52 分。** 長いのは test-harness（32 分）、test-tasks（12 分）、test-freeze（4 分）、test-sweeps（87 秒）。前後で作業ツリーは変わらなかった（test-corpus は `corpus/gold-sets.json` を一時的に差し替えて戻す。runner はどの entry も途中で止めない）。
+- **check：21 件中 19 件が通過、合計 9 分**（check-push が 8 分）。落ちた 2 件は check ではなく、私の呼び方と記録の問題だった。
+  - check-sweeps を 1.0 の本文に `--register docs/AOI-spec-1.0-editing.md` で走らせた。1.0 の編集規則には検査式の register が無い。0.9 の register で 0.9 の整理した本文に走らせる形（§278 以降の形）に替えた。
+  - `tasks/t-fix-sync/injections.json` は `aoi-injections/0.6` のスキーマに合わない。`_` で始まる注記が四つあり、`task` がスキーマの object でなく文字列である。意味の検査（`tools/check-injections.mjs`）は通る。凍結した記録なので、ここでは直さず #25 と一緒にする。check の一覧からは外し、外した理由を runner に書いた。
+
+### 2. 作ったもの
+
+- **`tools/run-suite.mjs`**：`test`（tools/test-*.mjs 全部）、`check`（凍結した記録と本文の検査）、`publication`（下の再導出）を順に走らせ、最後に落ちたものと飛ばしたものの名前と数を出す。`--quick` は 20 秒ほどを超えるものを外す（test は 1 分以内）。前提（取ってきたコーパスの文書、catalog/examples の install、手元の Stage 5 の trace）が無い entry は、通過ではなく「飛ばした」と理由つきで数える。前提は道具の読み方から書いた。きれいな clone で通しては確かめていない。
+- **`package.json` の scripts**：`npm test`、`test:quick`、`check`、`check:quick`、`check:publication`。
+- **`tools/check-publication.mjs`**：§270 の三つのコマンド（score → publish → render）を一時ディレクトリで走らせ、`corpus/publication-0.9.json` と `docs/AOI-0.9-publication.md` にバイト単位で比べる。§285 で一度手で行ったことを検査にした。1.1 で採点器を変えて、この検査が落ちるのは、変更が値を動かすときだけであるはず。動かすつもりの変更は、動かしたものと一緒に記録する。
+- **`README.md`**（英語）：何を測るか、最初に読む文書、ディレクトリの見取り図、準備、test と check の走らせ方、道具の約束事。言語は本文と公開文書に合わせた。
+- **`tools/lib/cli.mjs` と `tools/test-cli.mjs`**（#19）。
+
+### 3. 知らない引数を断る（#19）
+
+`guardArgs(import.meta.url, spec)` は、道具が何かを読む・書く前に引数を検査する。宣言に無い引数、一度しか読まない flag の二重指定、`--name=value`、値の欠け、位置引数の数の誤りは、何も読み書きせずに終了コード 2。`--help` / `-h` は先頭のコメントを出して 0。検査するだけで、道具の引数の読み方は変えない。
+
+- **77 本に入れた。** 75 本はサブエージェントが worktree で書き換え（宣言は道具の読み方、他の道具と test の呼び出し、`tools/consolidate/README.md` と docs のコマンド行すべてを通るように決めた）、私が差分を見て取り込んだ。残る 2 本は私が直した。
+  - `tools/check-c-mix.mjs`：test-c-mix がこのファイルだけを一時ディレクトリに写して走らせるので、test が `tools/lib/cli.mjs` も写すようにした。
+  - `tools/bundle-verify.mjs`：公開集合に `verify.mjs` として一つで入り、repo のものを import できない。同じ検査を中に書いた。
+- **`tools/record-gate3.mjs`** は引数を読まず、何を渡されても（`--help` でも）`catalog/panel.proposed.json` を書き直していた。先頭に使い方を書き、引数を一つも受けないようにした。
+- **新しく作った二つ**（run-suite、check-publication）も同じ検査を通る。
+- **入れていない 5 本**：`tools/harness.mjs`、`tools/push-bundle.mjs`、`tools/retrieve.mjs`、`tools/judge.mjs`、`tools/tokenizer.mjs`。stamp に digest が入る（harness@ の self と modules、retriever@・judge@・tokenizer@）ので、直すと 1.0 の凍結物の digest が動く。1.1 は Step 3 でハーネスを直して凍結し直すので、そのときに入れる。
+- **振る舞いが変わるところ。**
+  - 呼び出し元が渡しているのに道具が読まない flag は、一つも無かった。
+  - 値を省くと既定値に戻っていた flag（`--out` の後に何も無い、など）は「needs a value」で止まる。
+  - `tools/consolidate/revert.mjs` は引数なしで走ると、何も戻さずに 0.9 の整理した本文を LF で書き直していた。使い方どおり一つ以上を求めるので、引数なしは止まる。
+  - 位置引数の順序は見ない（`--out` を先に書いたときの読み違いは以前のまま）。`-` で始まる位置引数（数を除く）は断る。
+  - 16 本が、先頭のコメントに無い flag を読む（build-corpus の `--sources`・`--keep`、pilot の `--seeds` ほか）。宣言はしたが、`--help` には出ない。コメントは直していない。
+- **確かめたこと。** 書き換えた全部で `--help` が 0 と使い方、`--no-such-flag-xyz` が 2 と flag の名前を返し、前後で作業ツリーが変わらないこと。test-cli は、§286-8 で記録を上書きした select-traps と measure-knobs を本当に `--help` と知らない引数で走らせ、`catalog/trap-selection.json` と `corpus/knob-calibration.json` の bytes と更新時刻が変わらないことを確かめる。
+
+### 4. 途中で見つけたこと
+
+**(a) §9-4 が withheld とする三つが、public の本体 repo にある。**
+
+§9-4 が withheld と印を付けるのは、全課題の held-out の文言、held-out 側の答えとスキーマ、ハーネスが持つコアセットの三つだけである。§2.4 と公開集合はこれらを外し（§272、§288）、bundle-verify は集合に入っていないことを検査している。
+
+ところが `mogera551/js-framework-ai-benchmark` は 2026-07-25 の作成時から public で（GitHub の PublicEvent が作成時刻と同じ）、`origin/main` に次がある。
+
+- `tasks/*/variants/v2.md`：51 課題すべての held-out の文言（遅くとも 2026-08-27 から）
+- `tasks/*/answer/v2/`：held-out 側の答えとスキーマ
+- `tasks/*/core/`：コアセット 875 ファイル
+
+したがって §288 の「それまでは 51 課題の v2 も外には出ていない」は誤りで、v2 は 1.0 が公開する前から public だった。コアセットは最初から public だった。
+
+効くところ：
+
+- **初回測定。** §9-3 の汚染の差は、public 側と held-out 側を比べる。実際には両方とも public だった。パネルのモデルが読めたかは、学習の締め切りと 2026-07-25 の前後による。ここでは確かめていない。
+- **1.1。** held-out の文言と答え、新しいコアセットをこの repo に置けば、最初から §9-4 を破る。置き場所とハーネスの読み方は、Step 4 で課題を書く前に決める必要があり、ハーネスが変わる。
+- **後のモデル。** 2026-07 より後に学習したモデルは、初回測定のコアセットと両方の文言を読んだかもしれない。51 課題は、後の測定の withheld 側には使えない。
+
+**(b) `core.autocrlf` の新しい checkout で test-build-traces が落ちる。** サブエージェントの worktree（新しい checkout）では、`traces/synthetic/*.json` が CRLF で書き出され、LF で作り直した 0.6 の標本と 400 ファイルすべてが食い違った。本体では既存のファイルが LF のまま残っていて通っていた。`.gitattributes` に `traces/synthetic/**`、`traces/synthetic-*/**`、`traces/key*.json` の `-text` を足した。index の中身は 802 ファイルすべて LF で、bytes は動かない。
+
+**(c)** 上の t-fix-sync の injections.json（§1）と、record-gate3・revert（§3）。
+
+### 5. 変えた後の結果
+
+すべての変更を入れた後で、三つとも通した。作業ツリーは前後で変わらなかった。
+
+| 一式 | 結果 | 時間 |
+|---|---|---|
+| `npm test` | 44 本すべて通過（test-cli を含む） | 36 分（test-harness 23 分、test-tasks 8 分） |
+| `npm run check` | 20 件すべて通過 | 8.5 分（check-push 8 分） |
+| `npm run check:publication` | 1.0 の公開物を再導出し、`corpus/publication-0.9.json` と `docs/AOI-0.9-publication.md` の両方がバイト単位で一致 | 4.5 分 |
+
+`npm run test:quick` は 37 本で 40 秒。
+
+### 6. 判断を仰ぐこと：withheld の置き場所
+
+- **A（推奨）：本体 repo は public のまま。** 1.0 の 51 課題のコアセットと v2 は「public だった」として記録する（carry-forward 24 として登録し、§288 の誤りを訂正する）。1.1 の withheld（新しい課題のコアセット、held-out の文言と答え）は本体 repo に置かず、private の置き場所（たとえば新しい private repo）に置き、ハーネスはそこから読む（Step 3 でハーネスと一緒に実装）。
+  - メリット：Issue・README・作業文書の公開を保てる。事実をそのまま記録できる。
+  - デメリット：置き場所が二つになり、ハーネスと check-tasks などが repo の外を読む仕組みが要る。
+- **B：本体 repo を private にする**（ユーザーの操作。GitHub の設定か `gh repo edit --visibility private`）。
+  - メリット：今の仕組みのまま、1.1 の withheld も同じ repo で作れる。
+  - デメリット：5 か月公開されていた内容は戻らない（fork やクロールの可能性）。Issue と議論も非公開になる。いつか public に戻すとき、同じ問題がまた起きる。
+- **C：履歴から消す**（filter-branch と force push）。推奨しない。禁止の操作で、取り消せず、すでに公開されたものは戻らない。
+
+どれを選んでも、記録の訂正（§288、carry-forward 24）は要る。
+
+### 7. 残り
+
+- 5 本の道具の引数の検査は Step 3。#21 は未着手。
+- サブエージェントの worktree（`.claude/worktrees/agent-a5777883063c0a2e0`、branch `worktree-agent-a5777883063c0a2e0`）が残っている。中に本体の `node_modules` と `catalog/examples/node_modules` を指すジャンクションが二つあるので、消すときはジャンクションだけを外してから worktree を消す（再帰の削除はジャンクションの先を消しうる）。
+- 次は Step 1（#10 の再分析）。
+
+---

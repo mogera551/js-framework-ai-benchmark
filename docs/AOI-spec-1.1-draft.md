@@ -120,6 +120,43 @@ The ground for decision 2:
 
 ---
 
+## Found at Step 0: the withheld members are in a public repository
+
+**Found 2026-12-19 (audit §290). Put to the user; nothing is changed.**
+
+§9-4 marks three members withheld: the held-out variants of every task, the
+answer keys and schemas of the held-out side, and the harness-held core
+acceptance set. §2.4 and the publication set keep them out (audit §272, §288).
+
+This repository, `mogera551/js-framework-ai-benchmark`, has been public since it
+was created on 2026-07-25, and its `main` holds all three:
+
+- `tasks/*/variants/v2.md`, the held-out wording of all 51 tasks (in the
+  repository since 2026-08-27 or earlier);
+- `tasks/*/answer/v2/`, the held-out side's answer keys and schemas;
+- `tasks/*/core/`, 875 files of core acceptance sets.
+
+So audit §288's "v2 has not left the repository" is not so: v2 was public before
+1.0 released it, and the core sets have been public throughout.
+
+What it bears on:
+
+- **The first measurement.** The contamination gap of §9-3 compares a public and
+  a held-out side that were both public. Whether a model of the panel could have
+  learned either depends on its training cutoff against 2026-07-25; that is not
+  established here.
+- **1.1.** Its held-out wordings, their keys and its core sets have to be
+  authored and kept somewhere this repository does not publish, or §9-4 is broken
+  again from the start. Where they live and how the harness reads them is a
+  decision before Step 4's authoring, and it changes the harness.
+- **Later models.** A model trained after 2026-07 may have read the first
+  measurement's core sets and both wordings. The 51 tasks cannot serve as a
+  withheld side for a later measurement.
+
+The options and the recommendation are in audit §290.
+
+---
+
 ## Disposition
 
 The step is where the item is taken. "Carried" means to a version after 1.1.
@@ -202,6 +239,33 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
    any case, and 1.0's harness@50918d1b684e806e stays reachable at `66eddafaebba`.
 5. **#21**, when convenient: the procedure in the publication repository's
    README, and a `--root` argument for the scorer.
+
+**Where Step 0 stands (audit §290).**
+
+- Done: 1 to 4. `npm test`, `npm run check` and `npm run check:publication`
+  run through `tools/run-suite.mjs`, with quick variants; `README.md` is at the
+  root. 77 existing tools and the two new ones check their arguments through
+  `tools/lib/cli.mjs`, and `tools/bundle-verify.mjs` does the same inline, since
+  it ships alone as `verify.mjs`.
+- Not done: the five tools whose digests a stamp carries (`harness.mjs`,
+  `push-bundle.mjs`, `retrieve.mjs`, `judge.mjs`, `tokenizer.mjs`) still ignore
+  an unknown argument. They are changed at Step 3 with the re-freeze. #21 is not
+  started.
+- Found on the way, each recorded in audit §290:
+  - the withheld members are in this public repository (the section above);
+  - a fresh checkout with `core.autocrlf` on failed `tools/test-build-traces.mjs`
+    on all 400 files of the 0.6 sample: `.gitattributes` now keeps the samples
+    and keys as committed;
+  - `tasks/t-fix-sync/injections.json` fails `aoi-injections/0.6` (four
+    `_`-prefixed notes, and `task` a string where the schema has an object)
+    while `tools/check-injections.mjs` passes it. It is a frozen record; it goes
+    with #25;
+  - `tools/record-gate3.mjs` took no argument and rewrote
+    `catalog/panel.proposed.json` whatever it was given, `--help` included, and
+    `tools/consolidate/revert.mjs` with no argument rewrote the consolidated 0.9
+    text with LF line ends. Both now stop;
+  - 16 tools read flags their leading comment does not list, so `--help` does
+    not show them. The flags are declared; the comments are left as they are.
 
 ### Step 1 — reanalysis of the first measurement (#10, no spend)
 

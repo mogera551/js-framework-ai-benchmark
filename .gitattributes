@@ -20,3 +20,14 @@ corpus/documents/** -text
 # with LF; a conversion either way would move the digest of a scaffold nobody
 # changed (audit §223).
 tools/scaffolds/** -text
+
+# THE SYNTHETIC TRACE SAMPLES ARE COMPARED BYTE FOR BYTE.
+#
+# tools/test-build-traces.mjs rebuilds the 0.6 sample from its generator and
+# requires every file to be the committed one, byte for byte. The generator
+# writes LF. On a fresh checkout with core.autocrlf on, git wrote the sample
+# with CRLF and the test failed on all 400 files though nothing had changed
+# (audit §290). The 0.7 sample and the keys are written the same way.
+traces/synthetic/** -text
+traces/synthetic-*/** -text
+traces/key*.json -text

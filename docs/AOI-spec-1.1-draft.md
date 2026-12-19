@@ -379,6 +379,32 @@ Each is put to the user with options and a recommendation, in this order:
   file's digest, so the tasks object still names them; the publication
   repository never receives them. The repository is created at Step 3, its name
   confirmed with the user first.
+- **4, what is scored (carry-forward 19; audit §296).** 1.1 keeps 1.0's axes and
+  weights. Every new quantity enters as an unscored view, and a view is promoted
+  to a score at a later version, never on 1.1's own data. An axis that is constant
+  over the panel is kept and published with its state, "constant at the floor" or
+  "constant at the ceiling". The discrimination check (the ratio of
+  `docs/AOI-1.0-reanalysis.md` §1) is registered before the pilot and read on it.
+  The only differences from 1.0 in what a run is are Step 2's decisions above
+  (the tools, N_idle, the hint).
+- **4, the views 1.1 adds (#11, #23, #15; audit §296).** Norm compliance at the first
+  submission and at the run's end, with R's stages shown as "not observed" where a
+  run did not search, rather than as 0 (#11). I's detection and false-flag rates
+  per route, with Youden's J, the false flags taken on the ten registered
+  reference implementations (#23, carry-forward 20). Development cost: input and
+  output tokens, steps, submissions, lines added; input tokens are recorded under
+  #25 (#15). D by the distribution of approaches (#14) and runtime efficiency (#9)
+  go to a later version.
+- **4, classifiers as judges (#24, carry-forward 6 and 21; audit §296).** A
+  deterministic classifier is admitted as a judge when it passes a conformance
+  test of its own: false-negative and false-positive rates on synthetic positive
+  and negative examples, against thresholds registered before the pilot. 1.1
+  builds two: F's (invented and borrowed APIs, from type-check diagnostics and
+  import sources) and T's version-mixing one (old and current APIs by AST
+  pattern). One that passes is scored as 1.0 defines it — F as the deduction, T
+  as the version-mixing rate — these being quantities 1.0 defined and could not
+  compute, not new scores. T is scored only where the classifier agrees, which
+  closes carry-forward 21.
 
 ### Step 3 — the instruments (no spend)
 
@@ -415,3 +441,4 @@ Each is put to the user with options and a recommendation, in this order:
 | 2026-12-19 | Step 2, 1: the frozen versions kept; angular's scaffold made zoneless with `ng new --zoneless`; a released-answer service for asynchronous order — all on the recommendation | §293 |
 | 2026-12-19 | Step 2, 2: `exec.build` and `exec.test` under C2 and C3 with shipped tests for every scored code task; N_idle counts steps that change nothing, one value; a neutral hint on a task with no norm (carry-forward 25) — all on the recommendation | §294 |
 | 2026-12-19 | Step 2, 3: the scored cells do not read the held-out wording (two public wordings and a third held out, with its own allocation); P's cells at s_base 10 with the new Generation tasks; the withheld members in a new private repository — all on the recommendation | §295 |
+| 2026-12-19 | Step 2, 4: 1.0's axes and weights kept, new quantities as unscored views promoted only at a later version; views #11, #23, #15 now, #14 and #9 later; deterministic classifiers admitted by conformance test, F's and T's built and scored as 1.0 defines them — all on the recommendation | §296 |

@@ -166,7 +166,13 @@ export function loadStartCore(root, version = '0.9', { allowStale = false } = {}
   return (run) => f.values?.[run.task]?.[run.framework]?.core_passed_any ?? null;
 }
 
-export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203, allowUnadmitted = false }) {
+/**
+ * mapRuns, when given, transforms the loaded runs before anything is scored: a
+ * diagnostic pass reads the measurement under another reading or on a part of it
+ * (tools/score/reanalyze.mjs). A mapped set is never the release, so B's knots are
+ * its own and the frozen ones are not required of it. Without it nothing changes.
+ */
+export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203, allowUnadmitted = false, mapRuns = null }) {
   startCore ??= loadStartCore(root, version, { allowStale: allowUnadmitted });
   const ctx = loadContext({ root, version });
   const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${version}.json`), 'utf8'));
@@ -174,7 +180,8 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
   const matrix = trapMatrix(root, ctx.matrix);
   const toolingWrites = (r) => taskManifest(root, r.task).handed_over_in?.tooling_writes?.[r.framework] ?? [];
   const env = { ctx, trap, matrix, toolingWrites, startCore };
-  const runs = dirs.flatMap((d) => loadRuns({ root, dir: d }));
+  const loaded = dirs.flatMap((d) => loadRuns({ root, dir: d }));
+  const runs = mapRuns ? mapRuns(loaded) : loaded;
   // Refuse before computing anything: one release, frozen objects, the trees kept
   // (tools/score/lib/admit.mjs). A development pass may report instead.
   const admission = admissionProblems(runs, ctx, (r) => treesOf(r) !== null);
@@ -188,7 +195,7 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
     return { point: p, fw, scored: scoreRuns(p, p.runs, env, fw) };
   });
   const knots = bKnots(frameworkCounts(points.map((x) => x.scored)));
-  const stage5 = stage5Registry({ root, version, ctx, dirs, knots });
+  const stage5 = stage5Registry({ root, version, ctx, dirs, knots, mapped: mapRuns !== null });
   const composed =points.map((x) => ({ ...x.scored, composites: pointComposites(x.scored, knots, ctx.weights) }));
   // Per framework: the mean over its points, and the between-model variance.
   const byFw = new Map();
@@ -248,13 +255,13 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
  * knots must be the frozen ones, and scoring refuses otherwise; another set (a
  * development pass, one model's half) is scored on its own panel's knots and says so.
  */
-function stage5Registry({ root, version, ctx, dirs, knots }) {
+function stage5Registry({ root, version, ctx, dirs, knots, mapped = false }) {
   const s = loadStage5Registry(root, version, ctx.registryDigest);
   if (s.state === 'none') return { state: 'none', why: `no ${s.rel}: B's knots are the panel's and not frozen` };
   if (s.state !== 'held') throw new Error(`scoring refused: ${s.why} — a frozen object edited after its freeze is not one scoring reads`);
   const B = s.f.values?.B ?? {};
   const frozen = { lower: B.lower_knot ?? null, upper: B.upper_knot ?? null };
-  const release = traceSetDigest(root, dirs).sha256 === s.f.sources?.traces?.sha256;
+  const release = !mapped && traceSetDigest(root, dirs).sha256 === s.f.sources?.traces?.sha256;
   const agree = sameKnots(frozen, knots);
   if (release && !agree) {
     throw new Error(`scoring refused: the release the values in ${s.rel} were frozen on gives B's knots ${knots.lower} / ${knots.upper}, and ${STAGE5_STEM}@${s.f.digest} froze ${frozen.lower} / ${frozen.upper}`);

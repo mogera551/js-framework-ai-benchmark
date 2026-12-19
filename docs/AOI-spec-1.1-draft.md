@@ -282,6 +282,21 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
 - They come before 1.1's own results, so they may inform its design. They do
   not choose tasks by the differences between frameworks.
 
+**Done (audit §292).** `docs/AOI-1.0-reanalysis.md` and `corpus/reanalysis-1.0.json`,
+from `tools/score/reanalyze.mjs`. What it gives Step 2:
+
+- Five axes never moved, and the composite has a ceiling of 63.14 under them. The
+  frameworks are separated by three local things: P at vue × sonnet (one task's
+  first submission), A at angular × opus (files read before submitting), and B.
+- A and the order of the first two turn on N_idle: react leads at 6 and below,
+  svelte at 7 and above. 50 of the 66 hints are every run of one wording
+  (t-repair-todo v2).
+- The trap tasks separate the frameworks at the first submission (solid × opus
+  0.77, all others 0.97 or more, one task carrying it), which the published R,
+  read at the end of the run, does not see.
+- Output tokens and steps differ by framework more than the composite does;
+  input tokens are not recorded.
+
 ### Step 2 — design decisions (no spend)
 
 Each is put to the user with options and a recommendation, in this order:

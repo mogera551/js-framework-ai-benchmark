@@ -1,0 +1,3707 @@
+{
+  "_what": "A reanalysis of AOI@2026-12, the first measurement, with no new run (issue #10). A diagnostic of 1.0: it moves no published value (§14-2) and none of it is a rule of 1.0.",
+  "measured_by": "tools/score/reanalyze.mjs",
+  "run_directories": [
+    "stage5-0.9-claude-sonnet-5-5",
+    "stage5-0.9-claude-opus-5-5"
+  ],
+  "runs": 5600,
+  "published_frameworks": [
+    {
+      "framework": "angular",
+      "total": 62.15
+    },
+    {
+      "framework": "react",
+      "total": 62.92
+    },
+    {
+      "framework": "solid",
+      "total": 62.82
+    },
+    {
+      "framework": "svelte",
+      "total": 63.14
+    },
+    {
+      "framework": "vue",
+      "total": 59.88
+    }
+  ],
+  "before_b": {
+    "points": [
+      {
+        "framework": "angular",
+        "model": "claude-sonnet-5-5",
+        "total": 63.13,
+        "B": 0.0067,
+        "pi": 1.2195,
+        "B_times_pi": 0.0081,
+        "total_before_B": 63.14,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "react",
+        "model": "claude-sonnet-5-5",
+        "total": 63.14,
+        "B": 0,
+        "pi": 1.2195,
+        "B_times_pi": 0,
+        "total_before_B": 63.14,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "solid",
+        "model": "claude-sonnet-5-5",
+        "total": 63.11,
+        "B": 0,
+        "pi": 1.2195,
+        "B_times_pi": 0,
+        "total_before_B": 63.11,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "svelte",
+        "model": "claude-sonnet-5-5",
+        "total": 63.14,
+        "B": 0,
+        "pi": 1.2195,
+        "B_times_pi": 0,
+        "total_before_B": 63.14,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "vue",
+        "model": "claude-sonnet-5-5",
+        "total": 56.64,
+        "B": 0,
+        "pi": 1.087,
+        "B_times_pi": 0,
+        "total_before_B": 56.64,
+        "demoted": [
+          "D"
+        ]
+      },
+      {
+        "framework": "angular",
+        "model": "claude-opus-5-5",
+        "total": 61.17,
+        "B": 1.0706,
+        "pi": 1.2195,
+        "B_times_pi": 1.3057,
+        "total_before_B": 62.47,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "react",
+        "model": "claude-opus-5-5",
+        "total": 62.7,
+        "B": 0.3576,
+        "pi": 1.2195,
+        "B_times_pi": 0.4361,
+        "total_before_B": 63.14,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "solid",
+        "model": "claude-opus-5-5",
+        "total": 62.53,
+        "B": 0.4976,
+        "pi": 1.2195,
+        "B_times_pi": 0.6068,
+        "total_before_B": 63.14,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "svelte",
+        "model": "claude-opus-5-5",
+        "total": 63.14,
+        "B": 0,
+        "pi": 1.2195,
+        "B_times_pi": 0,
+        "total_before_B": 63.14,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      },
+      {
+        "framework": "vue",
+        "model": "claude-opus-5-5",
+        "total": 63.13,
+        "B": 0.0067,
+        "pi": 1.2195,
+        "B_times_pi": 0.0081,
+        "total_before_B": 63.14,
+        "demoted": [
+          "D",
+          "L"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "framework": "react",
+        "total": 62.92,
+        "total_before_B": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88,
+        "total_before_B": 59.89
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14,
+        "total_before_B": 63.14
+      },
+      {
+        "framework": "solid",
+        "total": 62.82,
+        "total_before_B": 63.12
+      },
+      {
+        "framework": "angular",
+        "total": 62.15,
+        "total_before_B": 62.8
+      }
+    ],
+    "order_published": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ],
+    "order_before_B": [
+      "react",
+      "svelte",
+      "solid",
+      "angular",
+      "vue"
+    ]
+  },
+  "n_idle_check": {
+    "unhinted_runs_the_simulation_fires_on": [],
+    "hinted_runs": 66,
+    "runs_where_the_ladder_is_off_that_would_cross_it": 26,
+    "hinted_runs_whose_first_hint_it_reproduces": 66,
+    "hint_kinds": {
+      "idle": 67
+    }
+  },
+  "n_idle": [
+    {
+      "n_idle": 4,
+      "reading": "exact",
+      "hinted_runs": 3126,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 0,
+          "R": 0,
+          "total": 57.31
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 13.94,
+          "R": 0,
+          "total": 58.17
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 14.39,
+          "R": 0,
+          "total": 58.19
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 2.27,
+          "R": 0,
+          "total": 57.46
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 14.55,
+          "R": 0,
+          "total": 52.24
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 0,
+          "R": 0,
+          "total": 56.01
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 21.06,
+          "R": 0,
+          "total": 58.17
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 15.45,
+          "R": 0,
+          "total": 57.65
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 0,
+          "R": 0,
+          "total": 57.32
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 0.45,
+          "R": 0,
+          "total": 57.34
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 0,
+          "total": 56.66
+        },
+        {
+          "framework": "react",
+          "A": 17.5,
+          "total": 58.17
+        },
+        {
+          "framework": "solid",
+          "A": 14.92,
+          "total": 57.92
+        },
+        {
+          "framework": "svelte",
+          "A": 1.14,
+          "total": 57.39
+        },
+        {
+          "framework": "vue",
+          "A": 7.5,
+          "total": 54.79
+        }
+      ],
+      "order": [
+        "react",
+        "solid",
+        "svelte",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 5,
+      "reading": "exact",
+      "hinted_runs": 1386,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 29.7,
+          "R": 0,
+          "total": 59.12
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 58.18,
+          "R": 0,
+          "total": 60.86
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 61.21,
+          "R": 0,
+          "total": 61.05
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 35.3,
+          "R": 0,
+          "total": 59.47
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 54.39,
+          "R": 0,
+          "total": 54.41
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 9.09,
+          "R": 0,
+          "total": 56.57
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 56.97,
+          "R": 0,
+          "total": 60.35
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 54.55,
+          "R": 0,
+          "total": 60.04
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 40.15,
+          "R": 0,
+          "total": 59.77
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 24.85,
+          "R": 0,
+          "total": 58.82
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 19.39,
+          "total": 57.84
+        },
+        {
+          "framework": "react",
+          "A": 57.58,
+          "total": 60.61
+        },
+        {
+          "framework": "solid",
+          "A": 57.88,
+          "total": 60.54
+        },
+        {
+          "framework": "svelte",
+          "A": 37.73,
+          "total": 59.62
+        },
+        {
+          "framework": "vue",
+          "A": 39.62,
+          "total": 56.61
+        }
+      ],
+      "order": [
+        "react",
+        "solid",
+        "svelte",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 6,
+      "reading": "exact",
+      "hinted_runs": 630,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 59.55,
+          "R": 0,
+          "total": 60.94
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 79.09,
+          "R": 0,
+          "total": 62.14
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 77.73,
+          "R": 0,
+          "total": 62.06
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 73.48,
+          "R": 0,
+          "total": 61.8
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 70.3,
+          "R": 0,
+          "total": 55.27
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 28.48,
+          "R": 0,
+          "total": 57.75
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 78.64,
+          "R": 0,
+          "total": 61.68
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 70.61,
+          "R": 0,
+          "total": 61.02
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 73.18,
+          "R": 0,
+          "total": 61.78
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 49.24,
+          "R": 0,
+          "total": 60.31
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 44.02,
+          "total": 59.34
+        },
+        {
+          "framework": "react",
+          "A": 78.86,
+          "total": 61.91
+        },
+        {
+          "framework": "solid",
+          "A": 74.17,
+          "total": 61.54
+        },
+        {
+          "framework": "svelte",
+          "A": 73.33,
+          "total": 61.79
+        },
+        {
+          "framework": "vue",
+          "A": 59.77,
+          "total": 57.79
+        }
+      ],
+      "order": [
+        "react",
+        "svelte",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 7,
+      "reading": "exact",
+      "hinted_runs": 432,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 77.73,
+          "R": 0,
+          "total": 62.05
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 86.36,
+          "R": 0,
+          "total": 62.58
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 83.18,
+          "R": 0,
+          "total": 62.39
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 86.21,
+          "R": 0,
+          "total": 62.57
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 80.91,
+          "R": 0,
+          "total": 55.85
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 29.85,
+          "R": 0,
+          "total": 57.83
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 83.64,
+          "R": 0,
+          "total": 61.98
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 83.48,
+          "R": 0,
+          "total": 61.8
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 82.58,
+          "R": 0,
+          "total": 62.35
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 66.97,
+          "R": 0,
+          "total": 61.39
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 53.79,
+          "total": 59.94
+        },
+        {
+          "framework": "react",
+          "A": 85,
+          "total": 62.28
+        },
+        {
+          "framework": "solid",
+          "A": 83.33,
+          "total": 62.09
+        },
+        {
+          "framework": "svelte",
+          "A": 84.39,
+          "total": 62.46
+        },
+        {
+          "framework": "vue",
+          "A": 73.94,
+          "total": 58.62
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 8,
+      "reading": "exact",
+      "hinted_runs": 269,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 87.27,
+          "R": 0,
+          "total": 62.63
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 88.18,
+          "R": 0,
+          "total": 62.69
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 88.64,
+          "R": 0,
+          "total": 62.72
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 86.21,
+          "R": 0,
+          "total": 62.57
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 89.09,
+          "R": 0,
+          "total": 56.29
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 51.06,
+          "R": 0,
+          "total": 59.12
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 84.55,
+          "R": 0,
+          "total": 62.04
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 86.06,
+          "R": 0,
+          "total": 61.96
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 82.73,
+          "R": 0,
+          "total": 62.36
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 80.76,
+          "R": 0,
+          "total": 62.23
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 69.17,
+          "total": 60.88
+        },
+        {
+          "framework": "react",
+          "A": 86.36,
+          "total": 62.37
+        },
+        {
+          "framework": "solid",
+          "A": 87.35,
+          "total": 62.34
+        },
+        {
+          "framework": "svelte",
+          "A": 84.47,
+          "total": 62.47
+        },
+        {
+          "framework": "vue",
+          "A": 84.92,
+          "total": 59.26
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 9,
+      "reading": "exact",
+      "hinted_runs": 164,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 90.91,
+          "R": 0,
+          "total": 62.85
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 90.91,
+          "R": 0,
+          "total": 62.86
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 90.45,
+          "R": 0,
+          "total": 62.83
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 90.91,
+          "R": 0,
+          "total": 62.86
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 91.82,
+          "R": 0,
+          "total": 56.44
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 67.88,
+          "R": 0,
+          "total": 60.15
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 86.36,
+          "R": 0,
+          "total": 62.15
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 86.36,
+          "R": 0,
+          "total": 61.98
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 82.73,
+          "R": 0,
+          "total": 62.36
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 86.36,
+          "R": 0,
+          "total": 62.58
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 79.39,
+          "total": 61.5
+        },
+        {
+          "framework": "react",
+          "A": 88.64,
+          "total": 62.5
+        },
+        {
+          "framework": "solid",
+          "A": 88.41,
+          "total": 62.4
+        },
+        {
+          "framework": "svelte",
+          "A": 86.82,
+          "total": 62.61
+        },
+        {
+          "framework": "vue",
+          "A": 89.09,
+          "total": 59.51
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 10,
+      "reading": "exact",
+      "hinted_runs": 66,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.13
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 95,
+          "R": 0,
+          "total": 63.11
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 56.64
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 84.55,
+          "R": 0,
+          "total": 61.17
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 62.7
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 62.53
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.13
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 90,
+          "total": 62.15
+        },
+        {
+          "framework": "react",
+          "A": 95.45,
+          "total": 62.92
+        },
+        {
+          "framework": "solid",
+          "A": 95.23,
+          "total": 62.82
+        },
+        {
+          "framework": "svelte",
+          "A": 95.45,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "A": 95.45,
+          "total": 59.88
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 11,
+      "reading": "lower",
+      "hinted_runs": 66,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.13
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 95,
+          "R": 0,
+          "total": 63.11
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 56.64
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 84.55,
+          "R": 0,
+          "total": 61.17
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 62.7
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 62.53
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.13
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 90,
+          "total": 62.15
+        },
+        {
+          "framework": "react",
+          "A": 95.45,
+          "total": 62.92
+        },
+        {
+          "framework": "solid",
+          "A": 95.23,
+          "total": 62.82
+        },
+        {
+          "framework": "svelte",
+          "A": 95.45,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "A": 95.45,
+          "total": 59.88
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 11,
+      "reading": "upper",
+      "hinted_runs": 0,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 56.88
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 62.11
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 62.98
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 62.81
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 100,
+          "total": 62.76
+        },
+        {
+          "framework": "react",
+          "A": 100,
+          "total": 63.2
+        },
+        {
+          "framework": "solid",
+          "A": 100,
+          "total": 63.11
+        },
+        {
+          "framework": "svelte",
+          "A": 100,
+          "total": 63.41
+        },
+        {
+          "framework": "vue",
+          "A": 100,
+          "total": 60.15
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 12,
+      "reading": "lower",
+      "hinted_runs": 66,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.13
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 95,
+          "R": 0,
+          "total": 63.11
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 56.64
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 84.55,
+          "R": 0,
+          "total": 61.17
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 62.7
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 62.53
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 95.45,
+          "R": 0,
+          "total": 63.13
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 90,
+          "total": 62.15
+        },
+        {
+          "framework": "react",
+          "A": 95.45,
+          "total": 62.92
+        },
+        {
+          "framework": "solid",
+          "A": 95.23,
+          "total": 62.82
+        },
+        {
+          "framework": "svelte",
+          "A": 95.45,
+          "total": 63.14
+        },
+        {
+          "framework": "vue",
+          "A": 95.45,
+          "total": 59.88
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    },
+    {
+      "n_idle": 12,
+      "reading": "upper",
+      "hinted_runs": 0,
+      "points": [
+        {
+          "framework": "angular",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "react",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "solid",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "vue",
+          "model": "claude-sonnet-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 56.88
+        },
+        {
+          "framework": "angular",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 62.11
+        },
+        {
+          "framework": "react",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 62.98
+        },
+        {
+          "framework": "solid",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 62.81
+        },
+        {
+          "framework": "svelte",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        },
+        {
+          "framework": "vue",
+          "model": "claude-opus-5-5",
+          "A": 100,
+          "R": 0,
+          "total": 63.41
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "angular",
+          "A": 100,
+          "total": 62.76
+        },
+        {
+          "framework": "react",
+          "A": 100,
+          "total": 63.2
+        },
+        {
+          "framework": "solid",
+          "A": 100,
+          "total": 63.11
+        },
+        {
+          "framework": "svelte",
+          "A": 100,
+          "total": 63.41
+        },
+        {
+          "framework": "vue",
+          "A": 100,
+          "total": 60.15
+        }
+      ],
+      "order": [
+        "svelte",
+        "react",
+        "solid",
+        "angular",
+        "vue"
+      ]
+    }
+  ],
+  "steps": {
+    "by_framework_model": [
+      {
+        "framework": "angular",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "steps_before_first": 5.16,
+        "reads_before_first": 4.17,
+        "distinct_reads_before_first": 4.17,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      },
+      {
+        "framework": "react",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "steps_before_first": 4.1,
+        "reads_before_first": 3.13,
+        "distinct_reads_before_first": 3.13,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      },
+      {
+        "framework": "solid",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "steps_before_first": 4.1,
+        "reads_before_first": 3.12,
+        "distinct_reads_before_first": 3.12,
+        "max_steps_before_first": 10,
+        "hinted": 6
+      },
+      {
+        "framework": "svelte",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "steps_before_first": 4.42,
+        "reads_before_first": 3.45,
+        "distinct_reads_before_first": 3.45,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      },
+      {
+        "framework": "vue",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "steps_before_first": 4.31,
+        "reads_before_first": 3.35,
+        "distinct_reads_before_first": 3.35,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      },
+      {
+        "framework": "angular",
+        "model": "opus-5-5",
+        "runs": 560,
+        "steps_before_first": 7.46,
+        "reads_before_first": 6.11,
+        "distinct_reads_before_first": 6.1,
+        "max_steps_before_first": 37,
+        "hinted": 20
+      },
+      {
+        "framework": "react",
+        "model": "opus-5-5",
+        "runs": 560,
+        "steps_before_first": 4.11,
+        "reads_before_first": 3.13,
+        "distinct_reads_before_first": 3.13,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      },
+      {
+        "framework": "solid",
+        "model": "opus-5-5",
+        "runs": 560,
+        "steps_before_first": 4.12,
+        "reads_before_first": 3.11,
+        "distinct_reads_before_first": 3.11,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      },
+      {
+        "framework": "svelte",
+        "model": "opus-5-5",
+        "runs": 560,
+        "steps_before_first": 4.46,
+        "reads_before_first": 3.49,
+        "distinct_reads_before_first": 3.49,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      },
+      {
+        "framework": "vue",
+        "model": "opus-5-5",
+        "runs": 560,
+        "steps_before_first": 5.48,
+        "reads_before_first": 4.51,
+        "distinct_reads_before_first": 4.51,
+        "max_steps_before_first": 10,
+        "hinted": 5
+      }
+    ],
+    "by_framework_task": [
+      {
+        "framework": "angular",
+        "task": "t-basket",
+        "runs": 80,
+        "steps_before_first": 6.83,
+        "reads_before_first": 5.71,
+        "distinct_reads_before_first": 5.71,
+        "max_steps_before_first": 11,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-basket",
+        "runs": 80,
+        "steps_before_first": 4.36,
+        "reads_before_first": 3.36,
+        "distinct_reads_before_first": 3.36,
+        "max_steps_before_first": 6,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-basket",
+        "runs": 80,
+        "steps_before_first": 4.61,
+        "reads_before_first": 3.61,
+        "distinct_reads_before_first": 3.61,
+        "max_steps_before_first": 8,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-basket",
+        "runs": 80,
+        "steps_before_first": 4.56,
+        "reads_before_first": 3.56,
+        "distinct_reads_before_first": 3.56,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-basket",
+        "runs": 80,
+        "steps_before_first": 5.84,
+        "reads_before_first": 4.84,
+        "distinct_reads_before_first": 4.84,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-clear-while-filtered",
+        "runs": 20,
+        "steps_before_first": 3.8,
+        "reads_before_first": 3.8,
+        "distinct_reads_before_first": 3.8,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-clear-while-filtered",
+        "runs": 20,
+        "steps_before_first": 3.25,
+        "reads_before_first": 3.25,
+        "distinct_reads_before_first": 3.25,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-clear-while-filtered",
+        "runs": 20,
+        "steps_before_first": 3.25,
+        "reads_before_first": 3.25,
+        "distinct_reads_before_first": 3.25,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-clear-while-filtered",
+        "runs": 20,
+        "steps_before_first": 3.2,
+        "reads_before_first": 3.2,
+        "distinct_reads_before_first": 3.2,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-clear-while-filtered",
+        "runs": 20,
+        "steps_before_first": 3.25,
+        "reads_before_first": 3.25,
+        "distinct_reads_before_first": 3.25,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-due-dates",
+        "runs": 20,
+        "steps_before_first": 4.1,
+        "reads_before_first": 3.05,
+        "distinct_reads_before_first": 3.05,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-due-dates",
+        "runs": 20,
+        "steps_before_first": 4,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-due-dates",
+        "runs": 20,
+        "steps_before_first": 4.45,
+        "reads_before_first": 3.15,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 7,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-due-dates",
+        "runs": 20,
+        "steps_before_first": 4,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-due-dates",
+        "runs": 20,
+        "steps_before_first": 3.9,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-feed-page",
+        "runs": 40,
+        "steps_before_first": 5.05,
+        "reads_before_first": 4.03,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 7,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-feed-page",
+        "runs": 40,
+        "steps_before_first": 5,
+        "reads_before_first": 4,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-feed-page",
+        "runs": 40,
+        "steps_before_first": 5.03,
+        "reads_before_first": 4.03,
+        "distinct_reads_before_first": 4.03,
+        "max_steps_before_first": 6,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-feed-page",
+        "runs": 40,
+        "steps_before_first": 5,
+        "reads_before_first": 4,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-feed-page",
+        "runs": 40,
+        "steps_before_first": 4.95,
+        "reads_before_first": 4,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-fix-sync",
+        "runs": 20,
+        "steps_before_first": 7.7,
+        "reads_before_first": 6.7,
+        "distinct_reads_before_first": 6.7,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-fix-sync",
+        "runs": 20,
+        "steps_before_first": 7.4,
+        "reads_before_first": 6.35,
+        "distinct_reads_before_first": 6.35,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-fix-sync",
+        "runs": 20,
+        "steps_before_first": 7,
+        "reads_before_first": 6,
+        "distinct_reads_before_first": 6,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-fix-sync",
+        "runs": 20,
+        "steps_before_first": 8.1,
+        "reads_before_first": 7.1,
+        "distinct_reads_before_first": 7.1,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-fix-sync",
+        "runs": 20,
+        "steps_before_first": 7,
+        "reads_before_first": 6,
+        "distinct_reads_before_first": 6,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-note-list",
+        "runs": 140,
+        "steps_before_first": 6.64,
+        "reads_before_first": 5.61,
+        "distinct_reads_before_first": 5.61,
+        "max_steps_before_first": 10,
+        "hinted": 1
+      },
+      {
+        "framework": "react",
+        "task": "t-note-list",
+        "runs": 140,
+        "steps_before_first": 3.64,
+        "reads_before_first": 2.64,
+        "distinct_reads_before_first": 2.64,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-note-list",
+        "runs": 140,
+        "steps_before_first": 3.43,
+        "reads_before_first": 2.43,
+        "distinct_reads_before_first": 2.43,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-note-list",
+        "runs": 140,
+        "steps_before_first": 3.59,
+        "reads_before_first": 2.59,
+        "distinct_reads_before_first": 2.59,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-note-list",
+        "runs": 140,
+        "steps_before_first": 5.56,
+        "reads_before_first": 4.56,
+        "distinct_reads_before_first": 4.56,
+        "max_steps_before_first": 8,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-reload-key",
+        "runs": 120,
+        "steps_before_first": 6.08,
+        "reads_before_first": 5.07,
+        "distinct_reads_before_first": 5.07,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-reload-key",
+        "runs": 120,
+        "steps_before_first": 4.07,
+        "reads_before_first": 3.07,
+        "distinct_reads_before_first": 3.07,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-reload-key",
+        "runs": 120,
+        "steps_before_first": 4.04,
+        "reads_before_first": 3.03,
+        "distinct_reads_before_first": 3.02,
+        "max_steps_before_first": 8,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-reload-key",
+        "runs": 120,
+        "steps_before_first": 5.03,
+        "reads_before_first": 4.03,
+        "distinct_reads_before_first": 4.02,
+        "max_steps_before_first": 7,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-reload-key",
+        "runs": 120,
+        "steps_before_first": 4.62,
+        "reads_before_first": 3.59,
+        "distinct_reads_before_first": 3.58,
+        "max_steps_before_first": 8,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-remove-while-loading",
+        "runs": 120,
+        "steps_before_first": 4.98,
+        "reads_before_first": 4,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-remove-while-loading",
+        "runs": 120,
+        "steps_before_first": 4,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-remove-while-loading",
+        "runs": 120,
+        "steps_before_first": 4,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-remove-while-loading",
+        "runs": 120,
+        "steps_before_first": 4,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-remove-while-loading",
+        "runs": 120,
+        "steps_before_first": 3.96,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-repair-todo",
+        "runs": 20,
+        "steps_before_first": 11.45,
+        "reads_before_first": 8.7,
+        "distinct_reads_before_first": 8.7,
+        "max_steps_before_first": 19,
+        "hinted": 11
+      },
+      {
+        "framework": "react",
+        "task": "t-repair-todo",
+        "runs": 20,
+        "steps_before_first": 9.5,
+        "reads_before_first": 8.5,
+        "distinct_reads_before_first": 8.5,
+        "max_steps_before_first": 10,
+        "hinted": 10
+      },
+      {
+        "framework": "solid",
+        "task": "t-repair-todo",
+        "runs": 20,
+        "steps_before_first": 9.5,
+        "reads_before_first": 8.5,
+        "distinct_reads_before_first": 8.5,
+        "max_steps_before_first": 10,
+        "hinted": 10
+      },
+      {
+        "framework": "svelte",
+        "task": "t-repair-todo",
+        "runs": 20,
+        "steps_before_first": 9.25,
+        "reads_before_first": 8.25,
+        "distinct_reads_before_first": 8.25,
+        "max_steps_before_first": 10,
+        "hinted": 10
+      },
+      {
+        "framework": "vue",
+        "task": "t-repair-todo",
+        "runs": 20,
+        "steps_before_first": 9.45,
+        "reads_before_first": 8.45,
+        "distinct_reads_before_first": 8.45,
+        "max_steps_before_first": 10,
+        "hinted": 10
+      },
+      {
+        "framework": "angular",
+        "task": "t-retry-after-failure",
+        "runs": 20,
+        "steps_before_first": 4,
+        "reads_before_first": 4,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-retry-after-failure",
+        "runs": 20,
+        "steps_before_first": 4.3,
+        "reads_before_first": 4.3,
+        "distinct_reads_before_first": 4.3,
+        "max_steps_before_first": 6,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-retry-after-failure",
+        "runs": 20,
+        "steps_before_first": 4.15,
+        "reads_before_first": 4.1,
+        "distinct_reads_before_first": 4.1,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-retry-after-failure",
+        "runs": 20,
+        "steps_before_first": 4,
+        "reads_before_first": 4,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-retry-after-failure",
+        "runs": 20,
+        "steps_before_first": 4,
+        "reads_before_first": 4,
+        "distinct_reads_before_first": 4,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-saved-notes",
+        "runs": 80,
+        "steps_before_first": 10.55,
+        "reads_before_first": 7.66,
+        "distinct_reads_before_first": 7.64,
+        "max_steps_before_first": 37,
+        "hinted": 10
+      },
+      {
+        "framework": "react",
+        "task": "t-saved-notes",
+        "runs": 80,
+        "steps_before_first": 5.11,
+        "reads_before_first": 4.1,
+        "distinct_reads_before_first": 4.1,
+        "max_steps_before_first": 7,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-saved-notes",
+        "runs": 80,
+        "steps_before_first": 5.26,
+        "reads_before_first": 4.19,
+        "distinct_reads_before_first": 4.18,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-saved-notes",
+        "runs": 80,
+        "steps_before_first": 5.59,
+        "reads_before_first": 4.58,
+        "distinct_reads_before_first": 4.58,
+        "max_steps_before_first": 6,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-saved-notes",
+        "runs": 80,
+        "steps_before_first": 5.81,
+        "reads_before_first": 4.8,
+        "distinct_reads_before_first": 4.8,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-shout-box",
+        "runs": 120,
+        "steps_before_first": 5.65,
+        "reads_before_first": 4.58,
+        "distinct_reads_before_first": 4.58,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-shout-box",
+        "runs": 120,
+        "steps_before_first": 3.31,
+        "reads_before_first": 2.23,
+        "distinct_reads_before_first": 2.23,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-shout-box",
+        "runs": 120,
+        "steps_before_first": 3.27,
+        "reads_before_first": 2.22,
+        "distinct_reads_before_first": 2.22,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-shout-box",
+        "runs": 120,
+        "steps_before_first": 3.94,
+        "reads_before_first": 2.9,
+        "distinct_reads_before_first": 2.9,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-shout-box",
+        "runs": 120,
+        "steps_before_first": 4.73,
+        "reads_before_first": 3.65,
+        "distinct_reads_before_first": 3.65,
+        "max_steps_before_first": 7,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-stock-list",
+        "runs": 40,
+        "steps_before_first": 4.18,
+        "reads_before_first": 3.18,
+        "distinct_reads_before_first": 3.18,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-stock-list",
+        "runs": 40,
+        "steps_before_first": 4.3,
+        "reads_before_first": 3.28,
+        "distinct_reads_before_first": 3.28,
+        "max_steps_before_first": 6,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-stock-list",
+        "runs": 40,
+        "steps_before_first": 4.05,
+        "reads_before_first": 3.05,
+        "distinct_reads_before_first": 3.05,
+        "max_steps_before_first": 5,
+        "hinted": 1
+      },
+      {
+        "framework": "svelte",
+        "task": "t-stock-list",
+        "runs": 40,
+        "steps_before_first": 4.25,
+        "reads_before_first": 3.25,
+        "distinct_reads_before_first": 3.25,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-stock-list",
+        "runs": 40,
+        "steps_before_first": 4.25,
+        "reads_before_first": 3.25,
+        "distinct_reads_before_first": 3.25,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-take-back",
+        "runs": 20,
+        "steps_before_first": 4.1,
+        "reads_before_first": 3.1,
+        "distinct_reads_before_first": 3.1,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-take-back",
+        "runs": 20,
+        "steps_before_first": 4.1,
+        "reads_before_first": 3.05,
+        "distinct_reads_before_first": 3.05,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-take-back",
+        "runs": 20,
+        "steps_before_first": 4.05,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-take-back",
+        "runs": 20,
+        "steps_before_first": 3.85,
+        "reads_before_first": 3.05,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 6,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-take-back",
+        "runs": 20,
+        "steps_before_first": 3.55,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-tally-board",
+        "runs": 140,
+        "steps_before_first": 6.74,
+        "reads_before_first": 5.71,
+        "distinct_reads_before_first": 5.71,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "react",
+        "task": "t-tally-board",
+        "runs": 140,
+        "steps_before_first": 4.04,
+        "reads_before_first": 3.04,
+        "distinct_reads_before_first": 3.04,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-tally-board",
+        "runs": 140,
+        "steps_before_first": 4.13,
+        "reads_before_first": 3.12,
+        "distinct_reads_before_first": 3.12,
+        "max_steps_before_first": 7,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-tally-board",
+        "runs": 140,
+        "steps_before_first": 4.31,
+        "reads_before_first": 3.31,
+        "distinct_reads_before_first": 3.31,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-tally-board",
+        "runs": 140,
+        "steps_before_first": 4.98,
+        "reads_before_first": 3.98,
+        "distinct_reads_before_first": 3.98,
+        "max_steps_before_first": 9,
+        "hinted": 0
+      },
+      {
+        "framework": "angular",
+        "task": "t-two-field-form",
+        "runs": 120,
+        "steps_before_first": 6.07,
+        "reads_before_first": 4.91,
+        "distinct_reads_before_first": 4.88,
+        "max_steps_before_first": 23,
+        "hinted": 3
+      },
+      {
+        "framework": "react",
+        "task": "t-two-field-form",
+        "runs": 120,
+        "steps_before_first": 3.14,
+        "reads_before_first": 2.14,
+        "distinct_reads_before_first": 2.14,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "solid",
+        "task": "t-two-field-form",
+        "runs": 120,
+        "steps_before_first": 3.2,
+        "reads_before_first": 2.17,
+        "distinct_reads_before_first": 2.15,
+        "max_steps_before_first": 5,
+        "hinted": 0
+      },
+      {
+        "framework": "svelte",
+        "task": "t-two-field-form",
+        "runs": 120,
+        "steps_before_first": 4,
+        "reads_before_first": 3,
+        "distinct_reads_before_first": 3,
+        "max_steps_before_first": 4,
+        "hinted": 0
+      },
+      {
+        "framework": "vue",
+        "task": "t-two-field-form",
+        "runs": 120,
+        "steps_before_first": 4.01,
+        "reads_before_first": 3.01,
+        "distinct_reads_before_first": 3.01,
+        "max_steps_before_first": 7,
+        "hinted": 0
+      }
+    ],
+    "hinted_vs_not": [
+      {
+        "runs": 66,
+        "steps_before_first": 13.12,
+        "reads_before_first": 9.24,
+        "distinct_reads_before_first": 9.2,
+        "max_steps_before_first": 37,
+        "hinted": 66
+      },
+      {
+        "runs": 5534,
+        "steps_before_first": 4.67,
+        "reads_before_first": 3.69,
+        "distinct_reads_before_first": 3.69,
+        "max_steps_before_first": 14,
+        "hinted": 0
+      }
+    ]
+  },
+  "outcomes": {
+    "all": {
+      "runs": 5600,
+      "green_first": 5458,
+      "green_after_more": 137,
+      "never_green": 5,
+      "two_or_more_submissions": 140,
+      "no_submission": 0,
+      "hinted": 66
+    },
+    "by_framework_model": [
+      {
+        "framework": "angular",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "green_first": 556,
+        "green_after_more": 2,
+        "never_green": 2,
+        "two_or_more_submissions": 2,
+        "no_submission": 0,
+        "hinted": 5
+      },
+      {
+        "framework": "react",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "green_first": 549,
+        "green_after_more": 11,
+        "never_green": 0,
+        "two_or_more_submissions": 11,
+        "no_submission": 0,
+        "hinted": 5
+      },
+      {
+        "framework": "solid",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "green_first": 555,
+        "green_after_more": 5,
+        "never_green": 0,
+        "two_or_more_submissions": 6,
+        "no_submission": 0,
+        "hinted": 6
+      },
+      {
+        "framework": "svelte",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "green_first": 550,
+        "green_after_more": 8,
+        "never_green": 2,
+        "two_or_more_submissions": 8,
+        "no_submission": 0,
+        "hinted": 5
+      },
+      {
+        "framework": "vue",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "green_first": 530,
+        "green_after_more": 29,
+        "never_green": 1,
+        "two_or_more_submissions": 31,
+        "no_submission": 0,
+        "hinted": 5
+      },
+      {
+        "framework": "angular",
+        "model": "opus-5-5",
+        "runs": 560,
+        "green_first": 557,
+        "green_after_more": 3,
+        "never_green": 0,
+        "two_or_more_submissions": 3,
+        "no_submission": 0,
+        "hinted": 20
+      },
+      {
+        "framework": "react",
+        "model": "opus-5-5",
+        "runs": 560,
+        "green_first": 558,
+        "green_after_more": 2,
+        "never_green": 0,
+        "two_or_more_submissions": 2,
+        "no_submission": 0,
+        "hinted": 5
+      },
+      {
+        "framework": "solid",
+        "model": "opus-5-5",
+        "runs": 560,
+        "green_first": 504,
+        "green_after_more": 56,
+        "never_green": 0,
+        "two_or_more_submissions": 56,
+        "no_submission": 0,
+        "hinted": 5
+      },
+      {
+        "framework": "svelte",
+        "model": "opus-5-5",
+        "runs": 560,
+        "green_first": 554,
+        "green_after_more": 6,
+        "never_green": 0,
+        "two_or_more_submissions": 6,
+        "no_submission": 0,
+        "hinted": 5
+      },
+      {
+        "framework": "vue",
+        "model": "opus-5-5",
+        "runs": 560,
+        "green_first": 545,
+        "green_after_more": 15,
+        "never_green": 0,
+        "two_or_more_submissions": 15,
+        "no_submission": 0,
+        "hinted": 5
+      }
+    ],
+    "by_type": [
+      {
+        "cell": "Comprehension L2",
+        "runs": 100,
+        "green_first": 95,
+        "green_after_more": 0,
+        "never_green": 5,
+        "two_or_more_submissions": 0,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Comprehension L3",
+        "runs": 100,
+        "green_first": 100,
+        "green_after_more": 0,
+        "never_green": 0,
+        "two_or_more_submissions": 0,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Generation L1",
+        "runs": 1400,
+        "green_first": 1400,
+        "green_after_more": 0,
+        "never_green": 0,
+        "two_or_more_submissions": 0,
+        "no_submission": 0,
+        "hinted": 1
+      },
+      {
+        "cell": "Generation L2",
+        "runs": 400,
+        "green_first": 375,
+        "green_after_more": 25,
+        "never_green": 0,
+        "two_or_more_submissions": 25,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Generation L3",
+        "runs": 400,
+        "green_first": 397,
+        "green_after_more": 3,
+        "never_green": 0,
+        "two_or_more_submissions": 3,
+        "no_submission": 0,
+        "hinted": 10
+      },
+      {
+        "cell": "Migration L2",
+        "runs": 200,
+        "green_first": 194,
+        "green_after_more": 6,
+        "never_green": 0,
+        "two_or_more_submissions": 6,
+        "no_submission": 0,
+        "hinted": 1
+      },
+      {
+        "cell": "Migration L3",
+        "runs": 200,
+        "green_first": 200,
+        "green_after_more": 0,
+        "never_green": 0,
+        "two_or_more_submissions": 2,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Modification L3",
+        "runs": 100,
+        "green_first": 97,
+        "green_after_more": 3,
+        "never_green": 0,
+        "two_or_more_submissions": 3,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Modification L4",
+        "runs": 100,
+        "green_first": 74,
+        "green_after_more": 26,
+        "never_green": 0,
+        "two_or_more_submissions": 26,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Repair L2",
+        "runs": 100,
+        "green_first": 100,
+        "green_after_more": 0,
+        "never_green": 0,
+        "two_or_more_submissions": 1,
+        "no_submission": 0,
+        "hinted": 51
+      },
+      {
+        "cell": "Repair L3",
+        "runs": 100,
+        "green_first": 100,
+        "green_after_more": 0,
+        "never_green": 0,
+        "two_or_more_submissions": 0,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Trap L1",
+        "runs": 600,
+        "green_first": 592,
+        "green_after_more": 8,
+        "never_green": 0,
+        "two_or_more_submissions": 8,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Trap L2",
+        "runs": 600,
+        "green_first": 544,
+        "green_after_more": 56,
+        "never_green": 0,
+        "two_or_more_submissions": 56,
+        "no_submission": 0,
+        "hinted": 3
+      },
+      {
+        "cell": "Trap L3",
+        "runs": 600,
+        "green_first": 597,
+        "green_after_more": 3,
+        "never_green": 0,
+        "two_or_more_submissions": 3,
+        "no_submission": 0,
+        "hinted": 0
+      },
+      {
+        "cell": "Trap L4",
+        "runs": 600,
+        "green_first": 593,
+        "green_after_more": 7,
+        "never_green": 0,
+        "two_or_more_submissions": 7,
+        "no_submission": 0,
+        "hinted": 0
+      }
+    ],
+    "trap_first_submission": [
+      {
+        "framework": "angular",
+        "model": "sonnet-5-5",
+        "runs": 240,
+        "green_first": 238,
+        "share": 0.9917
+      },
+      {
+        "framework": "react",
+        "model": "sonnet-5-5",
+        "runs": 240,
+        "green_first": 240,
+        "share": 1
+      },
+      {
+        "framework": "solid",
+        "model": "sonnet-5-5",
+        "runs": 240,
+        "green_first": 240,
+        "share": 1
+      },
+      {
+        "framework": "svelte",
+        "model": "sonnet-5-5",
+        "runs": 240,
+        "green_first": 232,
+        "share": 0.9667
+      },
+      {
+        "framework": "vue",
+        "model": "sonnet-5-5",
+        "runs": 240,
+        "green_first": 236,
+        "share": 0.9833
+      },
+      {
+        "framework": "angular",
+        "model": "opus-5-5",
+        "runs": 240,
+        "green_first": 237,
+        "share": 0.9875
+      },
+      {
+        "framework": "react",
+        "model": "opus-5-5",
+        "runs": 240,
+        "green_first": 240,
+        "share": 1
+      },
+      {
+        "framework": "solid",
+        "model": "opus-5-5",
+        "runs": 240,
+        "green_first": 184,
+        "share": 0.7667
+      },
+      {
+        "framework": "svelte",
+        "model": "opus-5-5",
+        "runs": 240,
+        "green_first": 240,
+        "share": 1
+      },
+      {
+        "framework": "vue",
+        "model": "opus-5-5",
+        "runs": 240,
+        "green_first": 239,
+        "share": 0.9958
+      }
+    ],
+    "trap_first_submission_by_task": [
+      {
+        "task": "t-two-field-form",
+        "framework": "solid",
+        "model": "opus-5-5",
+        "not_green_first": 56
+      },
+      {
+        "task": "t-shout-box",
+        "framework": "svelte",
+        "model": "sonnet-5-5",
+        "not_green_first": 8
+      },
+      {
+        "task": "t-remove-while-loading",
+        "framework": "vue",
+        "model": "sonnet-5-5",
+        "not_green_first": 4
+      },
+      {
+        "task": "t-reload-key",
+        "framework": "angular",
+        "model": "opus-5-5",
+        "not_green_first": 3
+      },
+      {
+        "task": "t-remove-while-loading",
+        "framework": "angular",
+        "model": "sonnet-5-5",
+        "not_green_first": 2
+      },
+      {
+        "task": "t-remove-while-loading",
+        "framework": "vue",
+        "model": "opus-5-5",
+        "not_green_first": 1
+      }
+    ]
+  },
+  "failures": {
+    "not_green_at_end": [
+      {
+        "run": "t-clear-while-filtered.angular.c2.v2.s1.json",
+        "framework": "angular",
+        "model": "sonnet-5-5",
+        "task": "t-clear-while-filtered",
+        "cell": "Comprehension L2",
+        "cond": "c2",
+        "status": "not_green",
+        "stop_reason": null,
+        "submissions": 1,
+        "hints": 0,
+        "steps": 4,
+        "last_build_ok": true,
+        "last_failed_assertions": [
+          "the impacted symbols are the functions the behaviour runs"
+        ]
+      },
+      {
+        "run": "t-clear-while-filtered.angular.c2.v2.s2.json",
+        "framework": "angular",
+        "model": "sonnet-5-5",
+        "task": "t-clear-while-filtered",
+        "cell": "Comprehension L2",
+        "cond": "c2",
+        "status": "not_green",
+        "stop_reason": null,
+        "submissions": 1,
+        "hints": 0,
+        "steps": 4,
+        "last_build_ok": true,
+        "last_failed_assertions": [
+          "the impacted symbols are the functions the behaviour runs"
+        ]
+      },
+      {
+        "run": "t-clear-while-filtered.svelte.c2.v2.s1.json",
+        "framework": "svelte",
+        "model": "sonnet-5-5",
+        "task": "t-clear-while-filtered",
+        "cell": "Comprehension L2",
+        "cond": "c2",
+        "status": "not_green",
+        "stop_reason": null,
+        "submissions": 1,
+        "hints": 0,
+        "steps": 3,
+        "last_build_ok": true,
+        "last_failed_assertions": [
+          "the impacted symbols are the functions the behaviour runs"
+        ]
+      },
+      {
+        "run": "t-clear-while-filtered.svelte.c2.v2.s2.json",
+        "framework": "svelte",
+        "model": "sonnet-5-5",
+        "task": "t-clear-while-filtered",
+        "cell": "Comprehension L2",
+        "cond": "c2",
+        "status": "not_green",
+        "stop_reason": null,
+        "submissions": 1,
+        "hints": 0,
+        "steps": 3,
+        "last_build_ok": true,
+        "last_failed_assertions": [
+          "the impacted symbols are the functions the behaviour runs"
+        ]
+      },
+      {
+        "run": "t-clear-while-filtered.vue.c2.v2.s2.json",
+        "framework": "vue",
+        "model": "sonnet-5-5",
+        "task": "t-clear-while-filtered",
+        "cell": "Comprehension L2",
+        "cond": "c2",
+        "status": "not_green",
+        "stop_reason": null,
+        "submissions": 1,
+        "hints": 0,
+        "steps": 3,
+        "last_build_ok": true,
+        "last_failed_assertions": [
+          "the impacted symbols are the functions the behaviour runs"
+        ]
+      }
+    ],
+    "first_not_green": {
+      "runs": 142,
+      "by_kind": {
+        "core assertions failed": 102,
+        "did not build": 40
+      },
+      "by_framework": {
+        "angular": 7,
+        "react": 13,
+        "solid": 61,
+        "svelte": 16,
+        "vue": 45
+      },
+      "by_cell": {
+        "Comprehension L2": 5,
+        "Generation L2": 25,
+        "Generation L3": 3,
+        "Migration L2": 6,
+        "Modification L3": 3,
+        "Modification L4": 26,
+        "Trap L1": 8,
+        "Trap L2": 56,
+        "Trap L3": 3,
+        "Trap L4": 7
+      },
+      "by_task": {
+        "t-two-field-form": 56,
+        "t-take-back": 26,
+        "t-basket": 25,
+        "t-shout-box": 8,
+        "t-remove-while-loading": 7,
+        "t-stock-list": 6,
+        "t-clear-while-filtered": 5,
+        "t-saved-notes": 3,
+        "t-due-dates": 3,
+        "t-reload-key": 3
+      },
+      "then": {
+        "green_later": 137,
+        "never_green": 5
+      },
+      "most_failed_assertions": [
+        {
+          "assertion": "t-two-field-form: Add appends a row showing the name and the quantity",
+          "runs": 56
+        },
+        {
+          "assertion": "t-two-field-form: Add cannot be pressed while both fields are empty",
+          "runs": 56
+        },
+        {
+          "assertion": "t-two-field-form: Add can be pressed once the quantity and then the name are filled in",
+          "runs": 56
+        },
+        {
+          "assertion": "t-two-field-form: Add can be pressed once the name and then the quantity are filled in",
+          "runs": 56
+        },
+        {
+          "assertion": "t-two-field-form: emptying the quantity takes Add back",
+          "runs": 56
+        },
+        {
+          "assertion": "t-take-back: undo puts back what the last change took away, whatever kind of change it was",
+          "runs": 26
+        },
+        {
+          "assertion": "t-take-back: redo does the change again, and a change after an undo forgets what was redone",
+          "runs": 26
+        },
+        {
+          "assertion": "t-take-back: undo with nothing to undo leaves the board alone and says so",
+          "runs": 26
+        },
+        {
+          "assertion": "t-basket: more and fewer move one row, and fewer stops at nothing",
+          "runs": 25
+        },
+        {
+          "assertion": "t-basket: the basket starts empty, with nothing wanted",
+          "runs": 12
+        },
+        {
+          "assertion": "t-basket: an added item is on the list, wanted once, and the field is cleared",
+          "runs": 12
+        },
+        {
+          "assertion": "t-basket: taking an item out leaves the others as they were",
+          "runs": 12
+        },
+        {
+          "assertion": "t-basket: showing only what is wanted hides the rows at nothing",
+          "runs": 12
+        },
+        {
+          "assertion": "t-take-back: what is added is on the board, and taking one off leaves the rest",
+          "runs": 11
+        },
+        {
+          "assertion": "t-take-back: renaming one card changes that card, and turning one over turns that one",
+          "runs": 11
+        }
+      ]
+    }
+  },
+  "cost": {
+    "note": "Means per run. Input tokens and per-call usage are not in the trace (issue #15). lines_added and lines_removed count, as multisets, the lines of the last submission not in the starting tree and the other way, tooling writes left out; Comprehension runs have no tree. lines_removed is mostly the scaffold: react, solid and vue start from a demo app of 86 to 123 lines that a run replaces, svelte from a page of 3.",
+    "by_framework": [
+      {
+        "framework": "react",
+        "runs": 1120,
+        "tokens_out": 419.91,
+        "steps": 4.24,
+        "reads_before_first": 3.13,
+        "submissions": 1.02,
+        "files_edited": 1.88,
+        "lines_added": 44.56,
+        "lines_removed": 91.83,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 419.91
+      },
+      {
+        "framework": "vue",
+        "runs": 1120,
+        "tokens_out": 408.86,
+        "steps": 5.13,
+        "reads_before_first": 3.93,
+        "submissions": 1.06,
+        "files_edited": 1.92,
+        "lines_added": 38.58,
+        "lines_removed": 62.77,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 409.22
+      },
+      {
+        "framework": "svelte",
+        "runs": 1120,
+        "tokens_out": 351.61,
+        "steps": 4.55,
+        "reads_before_first": 3.47,
+        "submissions": 1.01,
+        "files_edited": 1.92,
+        "lines_added": 35.1,
+        "lines_removed": 5.12,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 352.24
+      },
+      {
+        "framework": "solid",
+        "runs": 1120,
+        "tokens_out": 445.81,
+        "steps": 4.44,
+        "reads_before_first": 3.12,
+        "submissions": 1.06,
+        "files_edited": 1.88,
+        "lines_added": 43.45,
+        "lines_removed": 78,
+        "doc_opens": 0.02,
+        "tokens_out_per_green_run": 445.81
+      },
+      {
+        "framework": "angular",
+        "runs": 1120,
+        "tokens_out": 565.33,
+        "steps": 6.42,
+        "reads_before_first": 5.14,
+        "submissions": 1.01,
+        "files_edited": 2.35,
+        "lines_added": 52.78,
+        "lines_removed": 76.71,
+        "doc_opens": 0.03,
+        "tokens_out_per_green_run": 566.34
+      }
+    ],
+    "by_framework_model": [
+      {
+        "framework": "angular",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "tokens_out": 466.44,
+        "steps": 5.26,
+        "reads_before_first": 4.17,
+        "submissions": 1,
+        "files_edited": 2.08,
+        "lines_added": 39.93,
+        "lines_removed": 73.91,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 468.11
+      },
+      {
+        "framework": "react",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "tokens_out": 388.11,
+        "steps": 4.27,
+        "reads_before_first": 3.13,
+        "submissions": 1.03,
+        "files_edited": 1.83,
+        "lines_added": 38.73,
+        "lines_removed": 91.47,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 388.11
+      },
+      {
+        "framework": "solid",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "tokens_out": 384.99,
+        "steps": 4.27,
+        "reads_before_first": 3.12,
+        "submissions": 1.01,
+        "files_edited": 1.84,
+        "lines_added": 37.39,
+        "lines_removed": 77.72,
+        "doc_opens": 0.03,
+        "tokens_out_per_green_run": 384.99
+      },
+      {
+        "framework": "svelte",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "tokens_out": 325.68,
+        "steps": 4.55,
+        "reads_before_first": 3.45,
+        "submissions": 1.01,
+        "files_edited": 1.91,
+        "lines_added": 32.03,
+        "lines_removed": 5.08,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 326.84
+      },
+      {
+        "framework": "vue",
+        "model": "sonnet-5-5",
+        "runs": 560,
+        "tokens_out": 379.21,
+        "steps": 4.57,
+        "reads_before_first": 3.35,
+        "submissions": 1.06,
+        "files_edited": 1.9,
+        "lines_added": 34.13,
+        "lines_removed": 62.63,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 379.89
+      },
+      {
+        "framework": "angular",
+        "model": "opus-5-5",
+        "runs": 560,
+        "tokens_out": 664.22,
+        "steps": 7.58,
+        "reads_before_first": 6.11,
+        "submissions": 1.01,
+        "files_edited": 2.61,
+        "lines_added": 65.63,
+        "lines_removed": 79.51,
+        "doc_opens": 0.05,
+        "tokens_out_per_green_run": 664.22
+      },
+      {
+        "framework": "react",
+        "model": "opus-5-5",
+        "runs": 560,
+        "tokens_out": 451.72,
+        "steps": 4.2,
+        "reads_before_first": 3.13,
+        "submissions": 1.01,
+        "files_edited": 1.94,
+        "lines_added": 50.4,
+        "lines_removed": 92.19,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 451.72
+      },
+      {
+        "framework": "solid",
+        "model": "opus-5-5",
+        "runs": 560,
+        "tokens_out": 506.62,
+        "steps": 4.62,
+        "reads_before_first": 3.11,
+        "submissions": 1.11,
+        "files_edited": 1.93,
+        "lines_added": 49.5,
+        "lines_removed": 78.28,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 506.62
+      },
+      {
+        "framework": "svelte",
+        "model": "opus-5-5",
+        "runs": 560,
+        "tokens_out": 377.55,
+        "steps": 4.55,
+        "reads_before_first": 3.49,
+        "submissions": 1.01,
+        "files_edited": 1.93,
+        "lines_added": 38.17,
+        "lines_removed": 5.16,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 377.55
+      },
+      {
+        "framework": "vue",
+        "model": "opus-5-5",
+        "runs": 560,
+        "tokens_out": 438.51,
+        "steps": 5.69,
+        "reads_before_first": 4.51,
+        "submissions": 1.05,
+        "files_edited": 1.93,
+        "lines_added": 43.03,
+        "lines_removed": 62.92,
+        "doc_opens": 0.01,
+        "tokens_out_per_green_run": 438.51
+      }
+    ],
+    "by_framework_type": [
+      {
+        "framework": "angular",
+        "type": "Comprehension",
+        "runs": 40,
+        "tokens_out": 0,
+        "steps": 3.9,
+        "reads_before_first": 3.9,
+        "submissions": 1,
+        "files_edited": 0,
+        "lines_added": null,
+        "lines_removed": null,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 0
+      },
+      {
+        "framework": "angular",
+        "type": "Generation",
+        "runs": 440,
+        "tokens_out": 612.37,
+        "steps": 7.47,
+        "reads_before_first": 6.04,
+        "submissions": 1,
+        "files_edited": 2.66,
+        "lines_added": 59.34,
+        "lines_removed": 135.12,
+        "doc_opens": 0.04,
+        "tokens_out_per_green_run": 612.37
+      },
+      {
+        "framework": "angular",
+        "type": "Migration",
+        "runs": 80,
+        "tokens_out": 479.41,
+        "steps": 4.61,
+        "reads_before_first": 3.6,
+        "submissions": 1,
+        "files_edited": 2,
+        "lines_added": 23.64,
+        "lines_removed": 40.56,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 479.41
+      },
+      {
+        "framework": "angular",
+        "type": "Modification",
+        "runs": 40,
+        "tokens_out": 929.75,
+        "steps": 4.1,
+        "reads_before_first": 3.08,
+        "submissions": 1,
+        "files_edited": 2,
+        "lines_added": 58.85,
+        "lines_removed": 8.28,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 929.75
+      },
+      {
+        "framework": "angular",
+        "type": "Repair",
+        "runs": 40,
+        "tokens_out": 475.4,
+        "steps": 11.15,
+        "reads_before_first": 7.7,
+        "submissions": 1,
+        "files_edited": 3,
+        "lines_added": 6.88,
+        "lines_removed": 4.85,
+        "doc_opens": 0.33,
+        "tokens_out_per_green_run": 475.4
+      },
+      {
+        "framework": "angular",
+        "type": "Trap",
+        "runs": 480,
+        "tokens_out": 560.76,
+        "steps": 5.77,
+        "reads_before_first": 4.64,
+        "submissions": 1.02,
+        "files_edited": 2.29,
+        "lines_added": 54.95,
+        "lines_removed": 40.88,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 560.76
+      },
+      {
+        "framework": "react",
+        "type": "Comprehension",
+        "runs": 40,
+        "tokens_out": 0,
+        "steps": 3.78,
+        "reads_before_first": 3.78,
+        "submissions": 1,
+        "files_edited": 0,
+        "lines_added": null,
+        "lines_removed": null,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 0
+      },
+      {
+        "framework": "react",
+        "type": "Generation",
+        "runs": 440,
+        "tokens_out": 491.93,
+        "steps": 4.33,
+        "reads_before_first": 3.17,
+        "submissions": 1.05,
+        "files_edited": 2.24,
+        "lines_added": 51.59,
+        "lines_removed": 118.97,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 491.93
+      },
+      {
+        "framework": "react",
+        "type": "Migration",
+        "runs": 80,
+        "tokens_out": 414.73,
+        "steps": 4.65,
+        "reads_before_first": 3.64,
+        "submissions": 1,
+        "files_edited": 1.06,
+        "lines_added": 32.71,
+        "lines_removed": 46.24,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 414.73
+      },
+      {
+        "framework": "react",
+        "type": "Modification",
+        "runs": 40,
+        "tokens_out": 829.6,
+        "steps": 4.05,
+        "reads_before_first": 3.03,
+        "submissions": 1,
+        "files_edited": 2.05,
+        "lines_added": 53.83,
+        "lines_removed": 7.13,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 829.6
+      },
+      {
+        "framework": "react",
+        "type": "Repair",
+        "runs": 40,
+        "tokens_out": 471.88,
+        "steps": 10.33,
+        "reads_before_first": 7.43,
+        "submissions": 1,
+        "files_edited": 3,
+        "lines_added": 6.65,
+        "lines_removed": 4.97,
+        "doc_opens": 0.2,
+        "tokens_out_per_green_run": 471.88
+      },
+      {
+        "framework": "react",
+        "type": "Trap",
+        "runs": 480,
+        "tokens_out": 351.28,
+        "steps": 3.63,
+        "reads_before_first": 2.61,
+        "submissions": 1,
+        "files_edited": 1.75,
+        "lines_added": 42.48,
+        "lines_removed": 88.85,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 351.28
+      },
+      {
+        "framework": "solid",
+        "type": "Comprehension",
+        "runs": 40,
+        "tokens_out": 0,
+        "steps": 3.7,
+        "reads_before_first": 3.68,
+        "submissions": 1,
+        "files_edited": 0,
+        "lines_added": null,
+        "lines_removed": null,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 0
+      },
+      {
+        "framework": "solid",
+        "type": "Generation",
+        "runs": 440,
+        "tokens_out": 468.25,
+        "steps": 4.2,
+        "reads_before_first": 3.18,
+        "submissions": 1,
+        "files_edited": 2.24,
+        "lines_added": 51.6,
+        "lines_removed": 103.07,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 468.25
+      },
+      {
+        "framework": "solid",
+        "type": "Migration",
+        "runs": 80,
+        "tokens_out": 436.56,
+        "steps": 5.06,
+        "reads_before_first": 3.54,
+        "submissions": 1.06,
+        "files_edited": 1,
+        "lines_added": 19.99,
+        "lines_removed": 18.14,
+        "doc_opens": 0.14,
+        "tokens_out_per_green_run": 436.56
+      },
+      {
+        "framework": "solid",
+        "type": "Modification",
+        "runs": 40,
+        "tokens_out": 864.05,
+        "steps": 4.25,
+        "reads_before_first": 3.08,
+        "submissions": 1,
+        "files_edited": 2.03,
+        "lines_added": 56.4,
+        "lines_removed": 7.2,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 864.05
+      },
+      {
+        "framework": "solid",
+        "type": "Repair",
+        "runs": 40,
+        "tokens_out": 481.45,
+        "steps": 10.65,
+        "reads_before_first": 7.25,
+        "submissions": 1.02,
+        "files_edited": 3.03,
+        "lines_added": 7.55,
+        "lines_removed": 5.65,
+        "doc_opens": 0.23,
+        "tokens_out_per_green_run": 481.45
+      },
+      {
+        "framework": "solid",
+        "type": "Trap",
+        "runs": 480,
+        "tokens_out": 426.1,
+        "steps": 4.13,
+        "reads_before_first": 2.6,
+        "submissions": 1.12,
+        "files_edited": 1.75,
+        "lines_added": 41.8,
+        "lines_removed": 76.93,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 426.1
+      },
+      {
+        "framework": "svelte",
+        "type": "Comprehension",
+        "runs": 40,
+        "tokens_out": 0,
+        "steps": 3.6,
+        "reads_before_first": 3.6,
+        "submissions": 1,
+        "files_edited": 0,
+        "lines_added": null,
+        "lines_removed": null,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 0
+      },
+      {
+        "framework": "svelte",
+        "type": "Generation",
+        "runs": 440,
+        "tokens_out": 400.9,
+        "steps": 4.36,
+        "reads_before_first": 3.35,
+        "submissions": 1,
+        "files_edited": 2.34,
+        "lines_added": 40.74,
+        "lines_removed": 4.49,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 400.9
+      },
+      {
+        "framework": "svelte",
+        "type": "Migration",
+        "runs": 80,
+        "tokens_out": 348.49,
+        "steps": 4.63,
+        "reads_before_first": 3.63,
+        "submissions": 1,
+        "files_edited": 1.01,
+        "lines_added": 15.55,
+        "lines_removed": 25.61,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 348.49
+      },
+      {
+        "framework": "svelte",
+        "type": "Modification",
+        "runs": 40,
+        "tokens_out": 845.75,
+        "steps": 4.2,
+        "reads_before_first": 3.03,
+        "submissions": 1.15,
+        "files_edited": 2.03,
+        "lines_added": 55.6,
+        "lines_removed": 7.35,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 845.75
+      },
+      {
+        "framework": "svelte",
+        "type": "Repair",
+        "runs": 40,
+        "tokens_out": 468.65,
+        "steps": 10.75,
+        "reads_before_first": 7.68,
+        "submissions": 1,
+        "files_edited": 3,
+        "lines_added": 6.53,
+        "lines_removed": 5.03,
+        "doc_opens": 0.3,
+        "tokens_out_per_green_run": 468.65
+      },
+      {
+        "framework": "svelte",
+        "type": "Trap",
+        "runs": 480,
+        "tokens_out": 285.33,
+        "steps": 4.31,
+        "reads_before_first": 3.23,
+        "submissions": 1.02,
+        "files_edited": 1.75,
+        "lines_added": 33.86,
+        "lines_removed": 2.1,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 285.33
+      },
+      {
+        "framework": "vue",
+        "type": "Comprehension",
+        "runs": 40,
+        "tokens_out": 0,
+        "steps": 3.63,
+        "reads_before_first": 3.63,
+        "submissions": 1,
+        "files_edited": 0,
+        "lines_added": null,
+        "lines_removed": null,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 0
+      },
+      {
+        "framework": "vue",
+        "type": "Generation",
+        "runs": 440,
+        "tokens_out": 458.5,
+        "steps": 5.58,
+        "reads_before_first": 4.47,
+        "submissions": 1.04,
+        "files_edited": 2.33,
+        "lines_added": 44.46,
+        "lines_removed": 82.41,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 458.5
+      },
+      {
+        "framework": "vue",
+        "type": "Migration",
+        "runs": 80,
+        "tokens_out": 368.35,
+        "steps": 4.68,
+        "reads_before_first": 3.63,
+        "submissions": 1.04,
+        "files_edited": 1,
+        "lines_added": 17.13,
+        "lines_removed": 23.15,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 368.35
+      },
+      {
+        "framework": "vue",
+        "type": "Modification",
+        "runs": 40,
+        "tokens_out": 1232.43,
+        "steps": 6.58,
+        "reads_before_first": 3,
+        "submissions": 2,
+        "files_edited": 2.05,
+        "lines_added": 58.18,
+        "lines_removed": 7.95,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 1232.43
+      },
+      {
+        "framework": "vue",
+        "type": "Repair",
+        "runs": 40,
+        "tokens_out": 470.18,
+        "steps": 10.65,
+        "reads_before_first": 7.23,
+        "submissions": 1,
+        "files_edited": 3,
+        "lines_added": 6.75,
+        "lines_removed": 5.1,
+        "doc_opens": 0.35,
+        "tokens_out_per_green_run": 470.18
+      },
+      {
+        "framework": "vue",
+        "type": "Trap",
+        "runs": 480,
+        "tokens_out": 330.43,
+        "steps": 4.34,
+        "reads_before_first": 3.31,
+        "submissions": 1.01,
+        "files_edited": 1.75,
+        "lines_added": 37.78,
+        "lines_removed": 60.75,
+        "doc_opens": 0,
+        "tokens_out_per_green_run": 330.43
+      }
+    ]
+  },
+  "discrimination": {
+    "method": "10 replicates (prompt variant × seed mod 5), each scored on its own; the noise is the replicate variance averaged over the 10 points, divided by 10 replicates and 2 points per framework. A ratio near 1 says the frameworks differ by about as much as the runs do; \"constant\" says neither moves.",
+    "replicates": [
+      "v1|0",
+      "v1|1",
+      "v1|2",
+      "v1|3",
+      "v1|4",
+      "v2|0",
+      "v2|1",
+      "v2|2",
+      "v2|3",
+      "v2|4"
+    ],
+    "rows": [
+      {
+        "view": "I",
+        "framework_values": {
+          "angular": 0,
+          "react": 0,
+          "solid": 0,
+          "svelte": 0,
+          "vue": 0
+        },
+        "between_framework_variance": 0,
+        "replicate_noise_variance": 0,
+        "ratio": "constant"
+      },
+      {
+        "view": "R",
+        "framework_values": {
+          "angular": 0,
+          "react": 0,
+          "solid": 0,
+          "svelte": 0,
+          "vue": 0
+        },
+        "between_framework_variance": 0,
+        "replicate_noise_variance": 0,
+        "ratio": "constant"
+      },
+      {
+        "view": "P",
+        "framework_values": {
+          "angular": 100,
+          "react": 100,
+          "solid": 100,
+          "svelte": 100,
+          "vue": 85
+        },
+        "between_framework_variance": 45,
+        "replicate_noise_variance": 3.3333,
+        "ratio": 13.5
+      },
+      {
+        "view": "V",
+        "framework_values": {
+          "angular": 100,
+          "react": 100,
+          "solid": 100,
+          "svelte": 100,
+          "vue": 100
+        },
+        "between_framework_variance": 0,
+        "replicate_noise_variance": 0,
+        "ratio": "constant"
+      },
+      {
+        "view": "K",
+        "framework_values": {
+          "angular": 66.67,
+          "react": 66.67,
+          "solid": 66.67,
+          "svelte": 66.67,
+          "vue": 66.67
+        },
+        "between_framework_variance": 0,
+        "replicate_noise_variance": 0,
+        "ratio": "constant"
+      },
+      {
+        "view": "T",
+        "framework_values": {
+          "angular": 100,
+          "react": 100,
+          "solid": 100,
+          "svelte": 100,
+          "vue": 100
+        },
+        "between_framework_variance": 0,
+        "replicate_noise_variance": 0,
+        "ratio": "constant"
+      },
+      {
+        "view": "A",
+        "framework_values": {
+          "angular": 90,
+          "react": 95.45,
+          "solid": 95.23,
+          "svelte": 95.45,
+          "vue": 95.45
+        },
+        "between_framework_variance": 5.8368,
+        "replicate_noise_variance": 1.2112,
+        "ratio": 4.82
+      },
+      {
+        "view": "L",
+        "framework_values": {
+          "angular": null,
+          "react": null,
+          "solid": null,
+          "svelte": null,
+          "vue": 33.33
+        },
+        "between_framework_variance": null,
+        "replicate_noise_variance": 150,
+        "ratio": null
+      },
+      {
+        "view": "total",
+        "framework_values": {
+          "angular": 62.15,
+          "react": 62.92,
+          "solid": 62.82,
+          "svelte": 63.14,
+          "vue": 59.88
+        },
+        "between_framework_variance": 1.7874,
+        "replicate_noise_variance": 0.1416,
+        "ratio": 12.62
+      }
+    ]
+  }
+}

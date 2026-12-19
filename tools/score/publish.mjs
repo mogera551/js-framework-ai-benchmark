@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { loadRuns } from './lib/runs.mjs';
 import { loadContext } from './lib/context.mjs';
 import { scaffoldTestFiles } from './axes/k.mjs';
+import { runScaffold } from './lib/scaffolds.mjs';
 import { fpsr, effectiveContext, ladderSteps, r1Gap, submissionAndGreen, execTest, agentStepsRow } from './views/trace-rows.mjs';
 import { lDiagnostics, kOutside, pResidual, interAxisCorrelation, contaminationGap, shippedTestEdits } from './views/score-rows.mjs';
 import { pushCoverage, l1Saturation } from './views/l1-rows.mjs';
@@ -93,7 +94,7 @@ export function publish({ root = ROOT, dirs, score, only = null }) {
     [829, () => execTest(runs)],
     [830, () => agentStepsRow(runs, { wallClock })],
     [838, () => interAxisCorrelation(score)],
-    [847, () => shippedTestEdits(runs, { scaffoldTests: (fw) => scaffoldTestFiles(root, fw) })],
+    [847, () => shippedTestEdits(runs, { scaffoldTests: (r) => scaffoldTestFiles(root, r.framework, runScaffold(r)) })],
     [849, () => contaminationGap(runs)],
     [850, () => gateEvidence(runs, score)],
     [[822, 823, 840], () => rRows(runs, score, { root, normsFor })],

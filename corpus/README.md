@@ -59,3 +59,14 @@ refuses to load the corpus rather than ranking an empty one, and
   sealed corpus published by its pins and seal rather than as documents. The
   set itself is assembled outside this repository by `tools/build-bundle.mjs`
   and checked by `tools/bundle-verify.mjs`, which ships in it as `verify.mjs`.
+- `scaffolds-0.9/<fw>/` — a frozen scaffold of 0.9's runs that has since been
+  rebuilt in `tools/scaffolds/`, kept byte for byte as those runs were laid on
+  it (audit §305). Today only angular's: audit §302 rebuilt it with
+  `ng new --zoneless` for 1.1, and §7.5's prose row, which reads the
+  scaffold's files, stopped re-deriving 1.0's publication by one value. The
+  views now find a scaffold by the digest its records name
+  (`tools/score/lib/scaffolds.mjs`): the live one if it matches, else the copy
+  here, and they refuse a digest neither holds. When a release rebuilds another
+  scaffold, copy the old one here first, from the commit the release froze, and
+  name the place in `SCAFFOLD_PLACES` if it is a new one. Its line endings are
+  left alone (`.gitattributes`), as in `tools/scaffolds/`. Do not edit by hand.

@@ -56988,3 +56988,44 @@ carry-forward 14 の「20 のうち 3 つ」は、svelte の L4 と solid の L1
 §305 の判断のあと、Step 3 の 7：F と T の分類器と、その適合テスト（#24）。
 
 ---
+
+## §305 1.0 の公開物をふたたび再導出できるようにした —— 1.0 の angular scaffold の写しを corpus に置き、ビューは記録が名指す digest で scaffold を選ぶ（§304 の 6 の判断、A）
+
+### 1. 判断
+
+§304 の 6 で見つけたことの扱い。§302 で angular の scaffold をその場で作り直してから、1.0 の公開物が 1 値だけ合わなくなっていた。行 27（未計上の文章）の angular の `lockfile_whitespace_strings_tokens` で、公開値 2728 に対して 2826。選択肢を三つ出し、ユーザーは推奨の A を選んだ（2026-12-20）。
+
+- **A（採用）**：1.0 の angular scaffold の写しを corpus に置き、ビューは 0.9 の記録が名指す digest の scaffold を読む。
+- B：check:publication が 1.0 のリリース commit の入力をまとめて一時ディレクトリに敷いて再導出する。公開物は pilot の trace（`traces/runs/pilot-p25`）も読むので、`traces/runs` 全体の写しか採点器への引数の追加が要る。試作で重いと分かった。
+- C：この 1 値を既知の差として check:publication に登録する。バイト一致の保証が弱まる。
+
+A の理由。ビューが読むべきなのは run が敷かれた凍結物で、それは digest で名指されている。今日の `tools/scaffolds/<fw>` ではない。写しは 23 ファイルで小さい。digest で選び、どこにも無ければ断るので、今後 scaffold がまた動いても黙ってずれない。
+
+### 2. したこと
+
+- **写し** `corpus/scaffolds-0.9/angular/`（`scaffold.json` と `files/` の 22 ファイル）。1.0 のリリース commit（60ecd618）の `tools/scaffolds/angular` を `git archive` で取り出した。23 ファイルすべてが 60ecd618 の blob とバイト一致し、記録の sha256 は 22/22 一致、digest を計算し直して `c6a107d9396a7b3b`。行末を変換させないよう、`.gitattributes` に `corpus/scaffolds-*/** -text` を足した（`tools/scaffolds/` と同じ理由、§223）。
+- **探す関数** `tools/score/lib/scaffolds.mjs`（新規）。
+  - `frozenScaffold(root, fw, digest)`：`tools/scaffolds/<fw>`、次に `corpus/scaffolds-0.9/<fw>` を見て、ファイル一覧の digest が名指しと一致する方の `files/` を返す。digest は `tools/lib/scaffold.mjs` の `scaffoldDigest` で計算する（import するだけなので harness@ は動かない）。各ファイルの sha256 を記録と照合する。ハーネスが scaffold を敷く前にする照合と同じ。どこにも無い digest と、バイトの動いた写しは断る。
+  - `runScaffold(run)`：run の mode 欄（`…; scaffold <fw>@<digest>`、§223 からハーネスが書く）から、その run の FW の digest を読む。
+- **行 27**（`tools/score/views/prose-rows.mjs`）：0.9 の gate3 記録（`corpus/gate3-0.9/`）の `scaffold.digest` を FW ごとに読み、一つでなければ断り、その digest の scaffold を読む。readings の文言は公開物に載るので変えていない。
+- **K の軸の scaffold のテストファイル**（`tools/score/axes/k.mjs`）**と行 847（出荷テストの編集、`tools/score/views/score-rows.mjs`・`publish.mjs`）**：同じ欠陥なので同じ選び方に寄せた。run の mode 欄が名指す digest の scaffold から読む。mode 欄に scaffold が無い run（自己検査の合成 run）は従来どおり live の scaffold を読む。§302 の前後で angular のテストファイル（`src/app/app.spec.ts`）は同じなので、値は動かない。今後 scaffold のテストファイルが変わっても、1.0 の run は 1.0 の scaffold で読まれる。
+- **説明**。`corpus/README.md` に写しの項を足した。次に scaffold を作り直す版は、作り直す前に古い方をリリースの commit からここへ写し、新しい置き場所なら `SCAFFOLD_PLACES` に足す。`tools/build-bundle.mjs` の corpus の分類の説明にも写しを足した。公開の集合は `corpus/` を documents 以外まるごと持つので、1.1 の集合には写しが入る。1.0 のビューを再導出するのに要る。1.1 の作業文書の「Step 3 の現在地」に項を足した。
+
+### 3. 検査
+
+- `npm run check:publication`：`corpus/publication-0.9.json` と `docs/AOI-0.9-publication.md` の両方がバイト一致（sha256 の先頭 16 桁は `db8e6496de454122`・`ffc7274fa3eeda0f`、288 秒）。§302 から落ちていた検査が、ふたたび通る。
+- `tools/test-score.mjs` に 7 件を足した（119 件、0 失敗）。
+  - 1.0 の digest は写しで、作り直した digest（`ff79c0470638726f`）は `tools/scaffolds/` で見つかる。
+  - どこにも無い digest は断る。
+  - 負の対照：写しの 1 バイトを動かすと断る。
+  - run の mode 欄から、その run の FW の digest だけを読む。
+  - K の scaffold テストファイルを、run の名指す scaffold から読む。
+  - 行 27 の angular は、1.0 の scaffold から公開値（`beside_doc_open_c2` を除く全体）を再導出する。
+  - 対照：記録が作り直した scaffold の digest を名指すと、同じ行は公開値にならない（2826）。
+- test:quick 39/0、check:quick 18/0、test-bundle 36/0。
+
+### 4. 次
+
+Step 3 の 7：F と T の分類器と、その適合テスト（#24）。
+
+---

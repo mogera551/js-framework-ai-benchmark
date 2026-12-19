@@ -20,6 +20,11 @@ corpus/documents/** -text
 # with LF; a conversion either way would move the digest of a scaffold nobody
 # changed (audit §223).
 tools/scaffolds/** -text
+#
+# A release's scaffold that has since been rebuilt is kept beside the corpus,
+# byte for byte as the release laid it, so that the views re-deriving that
+# release read the files its runs were laid on (audit §305).
+corpus/scaffolds-*/** -text
 
 # THE SYNTHETIC TRACE SAMPLES ARE COMPARED BYTE FOR BYTE.
 #

@@ -600,6 +600,16 @@ What Step 2 decided, as work. Nothing here runs a model.
   demoted L makes (Repair L2 and L3, 2.0889 of the uniform share) are published
   and trigger nothing. angular's 51 gate specs gain the `--zoneless` §302 gave
   its pair specs.
+- **1.0's publication re-derived again: done (audit §305).** §302 rebuilt angular's
+  scaffold in place, and §7.5's prose row, which read `tools/scaffolds/<fw>`, gave
+  2826 for angular's lockfile column where 1.0 published 2728. 1.0's angular
+  scaffold is kept byte for byte under `corpus/scaffolds-0.9/angular/` (digest
+  `c6a107d9396a7b3b`), and `tools/score/lib/scaffolds.mjs` finds a scaffold by the
+  digest its records name, refusing one no place holds: the prose row by the digest
+  of the mode records, and K's scaffold test files by the digest a run's mode field
+  names. `npm run check:publication` re-derives both published files byte for byte.
+  When the scorer reads 1.1's runs, the prose row is to read the mode records of
+  1.1's freeze and find the rebuilt scaffold the same way.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 

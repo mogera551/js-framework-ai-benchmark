@@ -89,7 +89,7 @@ SETS['1.0'] = {
 // ---- the repository rules ------------------------------------------------------------
 const WHOLE = [
   [/^catalog\//, 'the norm catalog, the FW × norm status matrix, the violation examples, the frozen objects and their identities (registry, weights, excluded@, tasks@, harness@ with the run allocation)'],
-  [/^corpus\/(?!documents\/)/, 'the sealed corpus\'s pins and seal, the adversarial corpus, the C-mix set, the gold document sets, the catalog acceptance record, the stage records and the publication'],
+  [/^corpus\/(?!documents\/)/, 'the sealed corpus\'s pins and seal, the adversarial corpus, the C-mix set, the gold document sets, the catalog acceptance record, the stage records, the publication, and a release\'s scaffold that has since been rebuilt, kept as its runs were laid on it (audit §305)'],
   [/^ladder\//, 'the hint-ladder parameters'],
   [/^schema\//, 'the trace schema'],
   [/^tools\/scaffolds\//, 'the frozen framework scaffolds the starting repositories are laid over'],

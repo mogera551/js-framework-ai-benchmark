@@ -1,0 +1,120 @@
+{
+  "_what": "The angular starting scaffold, rebuilt as the panel froze it and checked against the gate record (audit §223). tools/harness.mjs lays files/ into every run and installs it with npm ci; tools/build-scaffolds.mjs is how it was made.",
+  "framework": "angular",
+  "before": "2026-08-23T19:38:38.378Z",
+  "before_source": "tools/gate-results/angular.json measured_at_utc — the gate run the panel read its version from",
+  "cli": {
+    "package": "@angular/cli",
+    "version": "20.3.34",
+    "command": "npx --yes -p @angular/cli@20.3.34 ng new app --defaults --skip-git --skip-install --package-manager npm"
+  },
+  "install": [
+    "npm install --before=2026-08-23T19:38:38.378Z --no-audit --no-fund",
+    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:38:38.378Z --no-audit --no-fund"
+  ],
+  "frozen_version": "20.3.29",
+  "resolved": {
+    "@angular/core": "20.3.29",
+    "vite": "7.3.6",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4",
+    "happy-dom": "19.0.2",
+    "@angular/cli": "20.3.34",
+    "@angular/build": "20.3.34"
+  },
+  "checks": {
+    "framework_version": "matches the panel",
+    "gate_file_list": "matches tools/gate-results/angular.t-note-list.json with the t-note-list reference laid in"
+  },
+  "digest": "c6a107d9396a7b3b",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "sha256": "9da1d179fa691e796ec7cb26d719e2308a073594b7c7c77756d1ba4560e295be"
+    },
+    {
+      "path": ".vscode/extensions.json",
+      "sha256": "2f13a5bb182525a4150f20e023a17eacb5411eaf6877d60209ac3cea86ab5c85"
+    },
+    {
+      "path": ".vscode/launch.json",
+      "sha256": "0dd378135c3d394a1e07e9c28af48edea54c5690a805de42c7df101d5e195574"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "sha256": "244aa35546e127ffc4c878347b36790eb46e1aa3b729ec071806f905db6920f0"
+    },
+    {
+      "path": "README.md",
+      "sha256": "561b16908db2d22da7a27e82df40d368cba02be529150ba71ce4c2b3cba68276"
+    },
+    {
+      "path": "_gitignore",
+      "sha256": "192116526c30fd8ac3a9e6222e5f982e7fac53ed5d6e458475bad5759b89cb40"
+    },
+    {
+      "path": "angular.json",
+      "sha256": "89e8e5cccc5514bc5b73821eb68286af0f486628150c1efa547ab087f4bce376"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "93d4361e0a2e856aa3f1433c4dd8867cd46d5f9b5157c0b6d613d23331976df7"
+    },
+    {
+      "path": "package.json",
+      "sha256": "6005af8d1c276825714a0d9a16ababbdf4ce3c928a2d6ccd6d38c2578153234b"
+    },
+    {
+      "path": "public/favicon.ico",
+      "sha256": "f9102be80297c0529207607be5277b4f90bca89d65988fa1771b91c7894e815f"
+    },
+    {
+      "path": "src/app/app.config.ts",
+      "sha256": "4539ed4416794a0ababb3c62f3c67c8eef1324cec3254fb9e48c61ee243d16fb"
+    },
+    {
+      "path": "src/app/app.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/app/app.html",
+      "sha256": "0571aed3d6eb64a9d8f4fae10a72d9f470f97a17b494ab498c7279beca226acc"
+    },
+    {
+      "path": "src/app/app.routes.ts",
+      "sha256": "e9dae25e22d9fe37472c3d164f53e36ea1eb00ffe8fe2e5d5a0225b927d86e46"
+    },
+    {
+      "path": "src/app/app.spec.ts",
+      "sha256": "48c1473c200f1afcac09e53fcbe7d3a1c8ee7372f4a22429a7e87734233c7847"
+    },
+    {
+      "path": "src/app/app.ts",
+      "sha256": "12424b7e82b2158c13822e4503aa5bb2db568327795a47510c77ce0723aa1c49"
+    },
+    {
+      "path": "src/index.html",
+      "sha256": "126989238b0eeff3008a297162e3bfcff8a7e6773b252f5622bf5dde6e634fbd"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "a53d8bf50034149a8d8b171377d40bfa2cb72535f30894af63a4429355332c76"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "824d9d64278c6aab436940460645eaf3c71c293a82a215fb9eef60581e358d55"
+    },
+    {
+      "path": "tsconfig.app.json",
+      "sha256": "33c72ad2ebdc804858966a339944f7b760be1470675989dc3a02ba73c2bfb8ab"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "2da4263542f1fe810a6b5eccfc128d164f9d626dbdce7ed8e269f84b27b49037"
+    },
+    {
+      "path": "tsconfig.spec.json",
+      "sha256": "706f7d8a50c66572f554337a9b0c5a61d9019ba70589e60d734dde30a69d0a73"
+    }
+  ]
+}

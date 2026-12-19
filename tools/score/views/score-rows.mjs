@@ -223,7 +223,7 @@ export function shippedTestEdits(runs, { scaffoldTests = () => [] } = {}) {
     if (!pts) continue;
     const all = [...pts.values()].flat();
     const cells = [...new Set(all.map((r) => `${cellOf(r)}|${r.cond}`))].sort();
-    const shipped = (r) => new Set([...(r.shippedTests ?? []), ...scaffoldTests(r.framework)]);
+    const shipped = (r) => new Set([...(r.shippedTests ?? []), ...scaffoldTests(r)]);
     out[fw] = {};
     for (const c of cells) {
       const rs = all.filter((r) => `${cellOf(r)}|${r.cond}` === c);

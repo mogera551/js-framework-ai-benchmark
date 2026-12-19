@@ -8,12 +8,16 @@
 // string literal that holds whitespace. Script text is read with the TypeScript
 // scanner (the files the formatting scanner reads, and the script blocks of .vue and
 // .svelte); markup and style text by its comment syntax; ignore-style files by their
-// # comments. The files are the scaffold's (tools/scaffolds/<fw>/files), not a task's
-// starting tree, and the documentation §3.6 removes is not code and is not read here.
+// # comments. The files are the frozen scaffold's, not a task's starting tree: the
+// scaffold the mode records (corpus/gate3-0.9/) name by digest, which
+// tools/score/lib/scaffolds.mjs finds in tools/scaffolds/<fw> or in the release's
+// copy under corpus/scaffolds-0.9/ (audit §305). The documentation §3.6 removes is
+// not code and is not read here.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { FRAMEWORKS } from './common.mjs';
+import { frozenScaffold } from '../lib/scaffolds.mjs';
 import { countTokens } from '../../tokenizer.mjs';
 
 const require = createRequire(import.meta.url);
@@ -69,10 +73,15 @@ function walk(dir, rel = '', out = []) {
 export function unpricedProse(runs, { root, contextRow }) {
   const out = {};
   for (const fw of FRAMEWORKS) {
-    const dir = join(root, 'tools', 'scaffolds', fw, 'files');
-    if (!existsSync(dir)) continue;
     // §3.6's classification of the scaffold's files, off the frozen mode records.
     const recs = readdirSync(join(root, 'corpus', 'gate3-0.9')).filter((f) => f.startsWith(`${fw}.`)).map((f) => JSON.parse(readFileSync(join(root, 'corpus', 'gate3-0.9', f), 'utf8')));
+    if (!recs.length) continue;
+    // The scaffold is the one those records were measured on, by its digest —
+    // not tools/scaffolds/<fw> as it stands today, which 1.1 rebuilt at angular
+    // (audit §302, §305).
+    const digests = [...new Set(recs.map((r) => r.scaffold?.digest))];
+    if (digests.length !== 1 || !digests[0]) throw new Error(`the ${fw} mode records name ${digests.length} scaffold digests (${digests.join(', ')}), and the frozen mode is one scaffold`);
+    const dir = frozenScaffold(root, fw, digests[0]);
     const documentation = new Set(recs.flatMap((r) => r.classification.documentation ?? []));
     const buildConsumed = [...new Set(recs.flatMap((r) => r.classification.build_consumed_documentation ?? []))];
     let comments = 0; let strings = 0; const unread = []; let files = 0;

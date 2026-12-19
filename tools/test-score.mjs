@@ -3,7 +3,7 @@
 // tools/lib/localize.mjs, the formatting-only property, §2.2's evidential test, and
 // the axes P, L, V, K, T, A, R and the gates over small records whose answers are
 // worked out by hand.
-import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -34,6 +34,8 @@ import { checkAllocation, expectedUnits } from './score/lib/allocation.mjs';
 import { specifiersOf, candidates, importedTests, reinstated } from './score/lib/resolve.mjs';
 import { effectiveTests, excludedTests } from './score/axes/k.mjs';
 import { resample, rng, percentile, rInterval, normMeans, bootstrapPoint, noInterval, RESAMPLES } from './score/lib/ci.mjs';
+import { frozenScaffold, runScaffold } from './score/lib/scaffolds.mjs';
+import { unpricedProse } from './score/views/prose-rows.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -475,6 +477,47 @@ const runWith = (subs, o = {}) => mk({ submissions: subs, first: subs[0] ?? null
   check(noInterval(scored(true, [false, false])).join() === 'L' && noInterval(scored(false, [true, true])).join() === 'K'
     && noInterval(scored(false, [true, false])).length === 0 && RESAMPLES === 2000,
     'a demoted L and a K whose every cell a floor set to 0 carry no interval; a K with one measured cell does; 2,000 resamples are registered');
+}
+
+// ---- The frozen scaffold a view reads is the one its runs were laid on (audit §305) ----
+// §302 rebuilt angular's scaffold in place for 1.1; §7.5's prose row read
+// tools/scaffolds/<fw> and 1.0's publication stopped re-deriving by one value.
+// A scaffold is now found by the digest its records name, in tools/scaffolds or
+// in a release's copy under corpus/scaffolds-<release>/.
+{
+  const RELEASE = 'c6a107d9396a7b3b';
+  const live = JSON.parse(readFileSync(join(ROOT, 'tools', 'scaffolds', 'angular', 'scaffold.json'), 'utf8')).digest;
+  const where = (d) => frozenScaffold(ROOT, 'angular', d).split(/[\\/]/).slice(-4).join('/');
+  check(where(RELEASE) === 'corpus/scaffolds-0.9/angular/files' && where(live) === 'tools/scaffolds/angular/files' && live !== RELEASE,
+    'a scaffold is found by its digest: 1.0\'s angular in the release\'s copy, the rebuilt one in tools/scaffolds', `${where(RELEASE)} ${live} ${where(live)}`);
+  const refused = (fn) => { try { fn(); return null; } catch (e) { return e.message; } };
+  check(/no frozen angular scaffold at 0{16}/.test(refused(() => frozenScaffold(ROOT, 'angular', '0'.repeat(16))) ?? ''), 'a digest no place holds is refused rather than read from the live scaffold');
+  // Negative control: one byte moved in a copy is refused, as tools/harness.mjs refuses it.
+  const fake = mkdtempSync(join(tmpdir(), 'aoi-score-scaffold-'));
+  cpSync(join(ROOT, 'corpus', 'scaffolds-0.9'), join(fake, 'corpus', 'scaffolds-0.9'), { recursive: true });
+  const appTs = join(fake, 'corpus', 'scaffolds-0.9', 'angular', 'files', 'src', 'app', 'app.ts');
+  writeFileSync(appTs, readFileSync(appTs, 'utf8') + ' ');
+  check(/does not match its record at src\/app\/app\.ts/.test(refused(() => frozenScaffold(fake, 'angular', RELEASE)) ?? ''), 'a kept scaffold whose bytes moved is refused');
+  check(runScaffold({ framework: 'angular', stamps: { mode: `documented default development configuration (§3.6); scaffold angular@${RELEASE}` } }) === RELEASE
+    && runScaffold({ framework: 'react', stamps: { mode: `documented default development configuration (§3.6); scaffold angular@${RELEASE}` } }) === null
+    && runScaffold({ framework: 'angular', stamps: {} }) === null,
+  'a run\'s scaffold is the digest its mode field names for its own framework');
+  check(scaffoldTestFiles(ROOT, 'angular', RELEASE).includes('src/app/app.spec.ts'), 'K\'s scaffold test files are read from the scaffold a run names');
+  // §7.5's prose row at angular reads 1.0's scaffold and gives the published figures;
+  // read from the rebuilt scaffold it does not (the control: records naming the live digest).
+  const published = JSON.parse(readFileSync(join(ROOT, 'corpus', 'publication-0.9.json'), 'utf8')).rows.find((r) => r.line === 844).frameworks.angular;
+  const strip = ({ beside_doc_open_c2, ...rest }) => JSON.stringify(rest);
+  const prose = unpricedProse([], { root: ROOT }).frameworks.angular;
+  check(strip(prose) === strip(published), 'the prose row at angular re-derives 1.0\'s published figures from 1.0\'s scaffold', `${prose.lockfile_whitespace_strings_tokens.tokens} vs ${published.lockfile_whitespace_strings_tokens.tokens}`);
+  mkdirSync(join(fake, 'corpus', 'gate3-0.9'), { recursive: true });
+  for (const f of readdirSync(join(ROOT, 'corpus', 'gate3-0.9')).filter((x) => x.startsWith('angular.'))) {
+    const rec = JSON.parse(readFileSync(join(ROOT, 'corpus', 'gate3-0.9', f), 'utf8'));
+    writeFileSync(join(fake, 'corpus', 'gate3-0.9', f), JSON.stringify({ ...rec, scaffold: { ...rec.scaffold, digest: live } }));
+  }
+  cpSync(join(ROOT, 'tools', 'scaffolds', 'angular'), join(fake, 'tools', 'scaffolds', 'angular'), { recursive: true });
+  const control = unpricedProse([], { root: fake }).frameworks.angular;
+  check(strip(control) !== strip(published), 'control: the same row read from the rebuilt scaffold does not give the published figures', String(control.lockfile_whitespace_strings_tokens.tokens));
+  rmSync(fake, { recursive: true, force: true });
 }
 
 console.log(`\n${ran} checks, ${failures} failing`);

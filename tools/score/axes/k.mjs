@@ -15,16 +15,20 @@ import { reinstated } from '../lib/resolve.mjs';
 import { isBinary } from '../lib/formatting.mjs';
 import { alignBoth, splitLines } from '../lib/differ.mjs';
 import { median, mean, boundedLinearInverse } from '../lib/stats.mjs';
+import { frozenScaffold, runScaffold } from '../lib/scaffolds.mjs';
 
 const CELLS = [['Modification', 'L3'], ['Modification', 'L4']];
 const TEST_FILE = /\.(spec|test)\.[A-Za-z]+$/;
 
 const SCAFFOLD_TESTS = new Map();
-/** The test files the frozen scaffold of a framework ships, as its paths. */
-export function scaffoldTestFiles(root, framework) {
-  const key = `${root}|${framework}`;
+/** The test files the frozen scaffold of a framework ships, as its paths. With a
+ *  digest — the one a run's mode field names — it is that scaffold's, wherever it
+ *  is kept (tools/score/lib/scaffolds.mjs, audit §305); without one, a run that
+ *  names none (the self-tests' synthetic runs), it is the live scaffold's. */
+export function scaffoldTestFiles(root, framework, digest = null) {
+  const key = `${root}|${framework}|${digest}`;
   if (SCAFFOLD_TESTS.has(key)) return SCAFFOLD_TESTS.get(key);
-  const dir = join(root, 'tools', 'scaffolds', framework, 'files');
+  const dir = digest ? frozenScaffold(root, framework, digest) : join(root, 'tools', 'scaffolds', framework, 'files');
   const out = [];
   const walk = (d, rel) => {
     if (!existsSync(d)) return;
@@ -44,7 +48,7 @@ export function scaffoldTestFiles(root, framework) {
  *  paths. §2.2's reinstatement cannot reach an excluded test file at 0.9 unless a
  *  non-test module of the artifact imports it; the caller checks the trees. */
 export function excludedTests(run, ctx) {
-  const set = new Set(scaffoldTestFiles(ctx.root, run.framework));
+  const set = new Set(scaffoldTestFiles(ctx.root, run.framework, runScaffold(run)));
   for (const p of run.shippedTests ?? []) set.add(p);
   return set;
 }

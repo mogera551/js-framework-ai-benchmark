@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-feed-page kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-feed-page/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "de215c8b028b158b6ad410a3450502f54f93a702a313455078e46b31d36af7c2"
+  }
+}

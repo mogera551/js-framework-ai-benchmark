@@ -164,6 +164,11 @@ check(d0 !== frozenDigest(stage5RegistryIdentity({ ...obj, extends: { ...obj.ext
   check(sideOf(m, 'v1') === 'public' && sideOf(m, 'v2') === 'held_out' && sideOf(m, 'v3') === null, 'a variant is on the side its task\'s split names, and on none where neither names it');
   const swapped = { variant_split: { public: ['variants/v2.md'], held_out: ['variants/v1.md'] } };
   check(sideOf(swapped, 'v2') === 'public', 'the side follows the split, not the file name');
+  // 1.1 rotated v2 onto the public side and kept 0.9's split beside it (audit §322).
+  const rotated = { variant_split: { public: ['variants/v1.md', 'variants/v2.md'], held_out: ['variants/v3.md'], as_frozen_at_0_9: { public: ['variants/v1.md'], held_out: ['variants/v2.md'] } } };
+  check(sideOf(rotated, 'v2', '0.9') === 'held_out' && sideOf(rotated, 'v3', '0.9') === null, "0.9's runs are read against the split 0.9 froze");
+  check(sideOf(rotated, 'v2', '1.1') === 'public' && sideOf(rotated, 'v3', '1.1') === 'held_out' && sideOf(rotated, 'v2') === 'public', "a later version's runs are read against the split as it stands");
+  check(sideOf(m, 'v2', '0.9') === 'held_out', "a task 1.1 did not rotate has one split, which 0.9's runs read");
   const root = mkdtempSync(join(tmpdir(), 'aoi-pubset-'));
   try {
     for (const [id, man] of [['t-a', m], ['t-b', swapped]]) { mkdirSync(join(root, 'tasks', id), { recursive: true }); writeFileSync(join(root, 'tasks', id, 'task.json'), JSON.stringify(man)); }

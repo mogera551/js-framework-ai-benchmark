@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-row-shortcut kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-row-shortcut/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "651b28dec9d2ffd451671d481affaaafa816fd74a538939488733aca15900b6b"
+  }
+}

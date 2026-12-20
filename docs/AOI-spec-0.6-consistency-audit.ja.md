@@ -57594,3 +57594,43 @@ test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43
   - 記録を書くこと、`--check`、公開されている部材の拒否、本体に無い課題の拒否、知らない引数。
 - `test-harness` の非公開の repo のケースを書き換えた。t-tally-board は記録を持たないので、非公開の repo に置いた core set の stand-in は、記録の無いファイルとして断られる。記録のある場合は test-withheld が持つ。この一件は手で走らせて、npm ci の前に断られることを確かめた。Comprehension のスタブ（t-clear-while-filtered × vue × v2、非公開の repo なし）は green。
 - test:quick 45/0。
+
+## §322 第三の文言（held-out の v3）を書き、v2 を公開側に回した —— α・β の判断
+
+2026-12-20。Step 4 の準備の三つ目。費用なし。
+
+### 1. 判断（ユーザーは二つとも推奨を選んだ）
+
+- **α：t-clear-while-filtered の v2 の文面 → B（段落を消す）。** v2 の冒頭は「Variant 2 — held out」で、「§9-4 はこの variant・schema・key を保留する……」という段落がエージェントに渡っていた（1.0 の run も読んだ）。1.1 では v2 が公開側に移るので、この段落は事実と違う。見出しの「— held out」と段落を消し、問い・語彙・答えは変えない。他の 50 課題の文言には、held out や § の話は無い。この 1 課題 × v2 のセルだけ prompt が 1.0 と違い、§7.6 の比較で開示する。
+- **β：Comprehension の held-out → A（第三の語彙で v3 を書き、held-out の run も走らせ、検査の外と宣言）。** §9-1 は「どの課題も held-out の文言を持つ」と書く。§4.5-e は、Comprehension の公開と held-out の差を汚染と読む前に「二つの語彙で同じ率で答える」ことを、幅を §6.4 に登録した上で示すよう求める。1.0 はこれを示しておらず、Comprehension を §9-3 の検査の外に置いた。1.1 の pilot には Comprehension の run が無く、採点の前に示す run が無いので、1.1 も同じく検査の外とする。そのうえで v3 は書き、§10-1 の held-out のセルも走らせる。その run は、幅を登録する後の版のために残す。
+
+### 2. したこと
+
+- **範囲。** v3 を書いたのは、1.1 のどれかの FW の表にある 21 課題。内訳は 1.0 の 16 課題と、svelte・solid の新しい trap 5 課題。1.1 でどの FW も置かない trap 30 課題は、1.0 の分け方（v1 公開・v2 held-out）のまま。
+- **v3 の文言（非公開の repo、`tasks/<t>/variants/v3.md`）。** v1・v2 と同じことを言う第三の言い換え。DOM の契約、ボタンの名前、状態の文字列、渡すモジュールの名前、固定の値は、v1・v2 と同じにした。trap の課題は manifest の `prompt_avoids` と全体の禁止語（`trap`・`hidden`・`held out`・`§` など）を使わない。書き手は v1・v2 と同じ一人で、これは限界として開示する。
+- **Comprehension の v3。**
+  - t-clear-while-filtered の v3 は、v1（Clear completed）とも v2（新しい項目を足す）とも違う第三の問い。「active のとき、見えている行のチェックボックスを入れる」。答えは「その行が見えなくなる」、関わるのは `store.ts` の `toggleTodo` と `filter.ts` の `visibleTodos`。
+  - t-retry-after-failure の v3 は、この課題の v2 と同じく、同じ問いの第三の言い換え。
+  - どちらも語彙は 5 語で、v1・v2 と重ならない。混同の役割は同じ順に揃えた。key と schema は非公開の repo の `answer/v3/` に置いた。
+  - v2 の key と schema の `side` を `public` にし、`_publication` を公開側の文にして、回転の注記を添えた。
+- **回転（21 課題の manifest）。** `variant_split` を「公開 v1・v2、held-out v3」にした。1.0 が凍結した分け方は `as_frozen_at_0_9` として残す。古い注記（「この repo は両方を持つ」）は、回転と置き場所の注記に置き換えた。Comprehension の `equal_rate_acceptance` には、1.1 での扱い（β）を書いた。
+- **`withheld.json`。** `record-withheld` で 21 課題について書いた。Comprehension は 3 ファイル、他は 1 ファイル。`--check` は一致する。
+- **1.0 の公開物を動かさない。** 採点器の公開集合のビュー（`views/publication-set.mjs`）は、run が公開か held-out かを今の manifest から読んでいた。回転のままだと 1.0 の v2 の run が公開と数えられ、1.0 の公開物が変わる。`sideOf` に版を渡し、0.9 の run は `as_frozen_at_0_9` で読むようにした。1.0 の bundle（`build-bundle`）は release の commit から manifest を読むので、影響はない。
+- **`check-tasks`。**
+  - 文言と答えを読む規則（ページの root、渡すファイル、固定の値、要素の印、trap の避ける語、Comprehension の語彙が互いに重ならないこと）は、`AOI_WITHHELD_ROOT` があれば非公開の v3 も読む。
+  - 無いときは、読まなかったファイルを最後に並べる（今は 25 件）。これは通ったとは数えない。
+  - 公開側に名指した文言が非公開にあれば断る。
+- **`check-freeze`。** Comprehension の schema と key の行は、`withheld.json` が名指すものも持っていると数える（6/6）。
+
+### 3. 検査
+
+- check-tasks：非公開の repo を読ませて OK。非公開の repo が無いときも OK で、25 件を「読んでいない」と並べる。
+- ハーネスのスタブ（`AOI_WITHHELD_ROOT` あり、v3）：t-retry-after-failure × vue、t-clear-while-filtered × angular（どちらも stub-answer）、t-tally-board × svelte（stub-green）。三つとも green で、trace の見出しは held-out。非公開の repo が無いときは run を始めずに断る。
+- test-matrix 49/0：今の木の 21 課題がすべて「v1・v2 公開、v3 held-out」で、held-out のセルは v3 で 1 点あたり 80 本。
+- test-publish 57/0：0.9 の run は凍結時の分け方で読む。
+- check-freeze の Comprehension の行は 6/6。
+- test-tasks（check-tasks の自己テスト）で一度 6 件落ちた。check-tasks は記録を「`--tasks` の親の `tasks/<課題>/withheld.json`」から読んでいたが、自己テストは課題ツリーの写しそのものを `--tasks` に渡す。`withheld.mjs` に `recordIn(課題のディレクトリ)` と `taskMemberPath` を足し、check-tasks は課題のディレクトリから記録を読むようにした。`memberPath` は同じ関数を通る。
+
+### 4. Step 5 に残すこと
+
+採点器の汚染の差の行（`score-rows` の `contaminationGap`）は、1.0 の形（v1 と v2 を名前で読む）のまま。1.1 では公開側の v1・v2 と held-out の v3 を比べ、公開側の二つの間のばらつきと並べる。これは公開物の行の作業（Step 5）で直す。

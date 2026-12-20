@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-basket kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-basket/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "7249dc7f1059e78f24593b9b4d669494ddce5ef62e16e5fb3645188e2fcb67de"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-move-up kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-move-up/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "d1889ce50c68e30a838b1765f264ba2c193edeae3b735141dfd1a8c94019345d"
+  }
+}

@@ -37,6 +37,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { digestOfPairs } from './pair-digest.mjs';
 import { PAGE_ROOTS, PAGE_ROOT_EXCLUDED, PAGE_ROOT_MARK, PAGE_SELECTOR } from './lib/page-roots.mjs';
 import { guardArgs } from './lib/cli.mjs';
+import { taskMemberPath, recordIn, withheldRoot } from './lib/withheld.mjs';
 
 guardArgs(import.meta.url, { string: ['--tasks', '--n-core-min', '--t-max', '--pair-pool', '--m-neq', '--pair-holdout-denom', '--stage'] });
 
@@ -48,6 +49,31 @@ const ROOT = join(HERE, '..');
 // way a self-test can ask what a wrong manifest does.
 const tIdx = argv.indexOf('--tasks');
 const TASKS = tIdx === -1 ? join(ROOT, 'tasks') : resolve(argv[tIdx + 1]);
+// THE WITHHELD FILES ARE READ WHERE THE PRIVATE REPOSITORY IS CONFIGURED (audit
+// §322). From 1.1 a task's held-out wording, and a Comprehension task's key and
+// schema for it, are kept in the private repository and named here by digest in
+// tasks/<task>/withheld.json (tools/lib/withheld.mjs). Every rule that reads a
+// variant or an answer reads those too where AOI_WITHHELD_ROOT is set; where it is
+// not, the withheld files are listed at the end as not read, which is not a pass.
+const unreadWithheld = new Set();
+/** A task file's path: this tree's, the private repository's where the task's record names it, or null (named and unreadable, or absent). */
+function taskFile(id, rel) {
+  const here = join(TASKS, id, ...rel.split('/'));
+  if (existsSync(here)) return here;
+  const recorded = Object.keys(recordIn(join(TASKS, id)));
+  if (!recorded.some((k) => k === rel || k.startsWith(`${rel}/`))) return null;
+  if (!withheldRoot()) { unreadWithheld.add(`tasks/${id}/${rel}`); return null; }
+  return taskMemberPath(join(TASKS, id), id, rel);
+}
+/** Whether a task file exists here or is named by the task's withheld record. */
+const taskFileNamed = (id, rel) => existsSync(join(TASKS, id, ...rel.split('/'))) || rel in recordIn(join(TASKS, id));
+/** A task's variant wordings it can read: [variants/<v>.md, path], this tree's and the withheld ones. */
+function variantFiles(id) {
+  const vdir = join(TASKS, id, 'variants');
+  const names = new Set(existsSync(vdir) ? readdirSync(vdir).filter((n) => /^v\d+\.md$/.test(n)) : []);
+  for (const k of Object.keys(recordIn(join(TASKS, id)))) if (/^variants\/v\d+\.md$/.test(k)) names.add(k.slice('variants/'.length));
+  return [...names].sort().map((n) => [`variants/${n}`, taskFile(id, `variants/${n}`)]).filter(([, p]) => p);
+}
 const PANEL = join(ROOT, 'catalog', 'panel.proposed.json');
 const ADMISSION = join(ROOT, 'catalog', 'admission.json');
 const CLASSIFICATION = join(ROOT, 'catalog', 'classification.json');
@@ -402,8 +428,9 @@ for (const id of dirs(TASKS)) {
       ...(Array.isArray(avoid) ? avoid : []),
       ...(m.targets_norm ? [m.targets_norm] : []),
     ];
-    for (const rel of agentVisible(dir)) {
-      const said = forbidden.filter((word) => hasWord(readFileSync(join(dir, rel), 'utf8'), word));
+    const visible = [...agentVisible(dir).map((rel) => [rel, join(dir, rel)]), ...variantFiles(id).filter(([rel]) => !existsSync(join(dir, rel)))];
+    for (const [rel, path] of visible) {
+      const said = forbidden.filter((word) => hasWord(readFileSync(path, 'utf8'), word));
       if (said.length) {
         fail(id, '§4.3 nothing the agent reads hints at the norm', rel + ' says ' + said.map((w) => JSON.stringify(w)).join(', '));
       }
@@ -530,8 +557,12 @@ for (const id of dirs(TASKS)) {
       fail(id, '§9-1 a task says which of its variants is public and which is held out', 'variant_split is missing or has an empty side');
     } else {
       for (const rel of [...pub, ...out]) {
-        if (!existsSync(join(dir, ...rel.split('/')))) {
+        if (!taskFileNamed(id, rel)) {
           fail(id, '§9-1 a variant the split names exists', rel);
+        } else if (!existsSync(join(dir, ...rel.split('/')))) {
+          // Withheld: read through the record, which refuses a moved digest.
+          try { taskFile(id, rel); } catch (e) { fail(id, '§9-4 a withheld variant is the file this repository names', e.message); }
+          if (pub.includes(rel)) fail(id, '§9-4 a public variant is in this repository', `${rel} is withheld`);
         }
       }
       if (pub.some((x) => out.includes(x))) {
@@ -697,12 +728,14 @@ for (const id of dirs(TASKS)) {
     for (const [side, list] of Object.entries(sides)) {
       for (const rel of list) {
         const v = variantOf(rel);
-        const sp = join(dir, 'answer', v, 'schema.json');
-        const kp = join(dir, 'answer', v, 'key.json');
-        if (!existsSync(sp) || !existsSync(kp)) {
+        if (!taskFileNamed(id, `answer/${v}/schema.json`) || !taskFileNamed(id, `answer/${v}/key.json`)) {
           fail(id, '§9-4 a Comprehension schema and key exist for every variant', `nothing at answer/${v}/`);
           continue;
         }
+        let sp = null;
+        let kp = null;
+        try { sp = taskFile(id, `answer/${v}/schema.json`); kp = taskFile(id, `answer/${v}/key.json`); } catch (e) { fail(id, '§9-4 a withheld answer is the file this repository names', e.message); continue; }
+        if (!sp || !kp) continue; // withheld, and no private repository to read it from (listed at the end)
         let sc = null, ky = null;
         try { sc = JSON.parse(readFileSync(sp, 'utf8')); ky = JSON.parse(readFileSync(kp, 'utf8')); }
         catch (e) { fail(id, '§4.5-e the schema and key parse', `${v}: ${e.message}`); continue; }
@@ -1156,8 +1189,7 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   }));
   if (rewritten) {
     const prompts = [];
-    const vdir = join(TASKS, id, 'variants');
-    if (existsSync(vdir)) for (const v of readdirSync(vdir).filter((n) => n.endsWith('.md'))) prompts.push([`variants/${v}`, join(vdir, v)]);
+    for (const [name, path] of variantFiles(id)) prompts.push([name, path]);
     for (const fw of Object.keys(PAGE_ROOTS)) {
       for (const where of ['start', 'reference']) {
         const t = join(TASKS, id, where, fw, 'files', 'TASK.md');
@@ -1189,8 +1221,8 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   const vdir = join(TASKS, id, 'variants');
   if (!m || !existsSync(vdir)) continue;
   const named = new Set();
-  for (const f of readdirSync(vdir).filter((n) => /^v\d+\.md$/.test(n))) {
-    for (const hit of readFileSync(join(vdir, f), 'utf8').matchAll(/`(src\/[^`\s]+\.[A-Za-z]+)`/g)) named.add(hit[1]);
+  for (const [, p] of variantFiles(id)) {
+    for (const hit of readFileSync(p, 'utf8').matchAll(/`(src\/[^`\s]+\.[A-Za-z]+)`/g)) named.add(hit[1]);
   }
   const given = Array.isArray(m.given) ? m.given : [];
   for (const fw of frameworks) {
@@ -1254,10 +1286,7 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   const fixed = [...readFileSync(corePath, 'utf8').matchAll(/^const ([A-Z][A-Z0-9_]*) = ('[^'\r\n]*'|"[^"\r\n]*"|-?\d[\d_.]*);/gm)]
     .map((h) => ({ name: h[1], lit: h[2] }));
   if (!fixed.length) continue;
-  const vdir = join(TASKS, id, 'variants');
-  const variants = existsSync(vdir)
-    ? readdirSync(vdir).filter((n) => /^v\d+\.md$/.test(n)).map((n) => readFileSync(join(vdir, n), 'utf8'))
-    : [];
+  const variants = variantFiles(id).map(([, p]) => readFileSync(p, 'utf8'));
   const given = Array.isArray(m.given) ? m.given : [];
   for (const fw of frameworks) {
     const specPath = join(ROOT, 'tools', 'pair-specs', `${fw}.${id}.json`);
@@ -1298,8 +1327,8 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
   const corePath = join(TASKS, id, 'core', 'assertions.mjs');
   if (!existsSync(vdir) || !existsSync(corePath)) continue;
   const marks = new Set();
-  for (const f of readdirSync(vdir).filter((n) => /^v\d+\.md$/.test(n))) {
-    const text = readFileSync(join(vdir, f), 'utf8');
+  for (const [, p] of variantFiles(id)) {
+    const text = readFileSync(p, 'utf8');
     for (const h of text.matchAll(/carr(?:y|ies) `\[(data-[a-z0-9-]+)\]`/g)) marks.add(h[1]);
     for (const h of text.matchAll(/`\[(data-[a-z0-9-]+)\]` appears on\b/g)) marks.add(h[1]);
   }
@@ -1516,6 +1545,11 @@ const deferred = manifests.flatMap((m) =>
 if (deferred.length) {
   console.log(`\ndeliverables a later stage authors, which are not debts of this one: ${deferred.length}`);
   for (const o of deferred) console.log(`  ${o}`);
+}
+
+if (unreadWithheld.size) {
+  console.log(`\nwithheld files not read, AOI_WITHHELD_ROOT naming no private repository: ${unreadWithheld.size} — the rules that read a variant or an answer did not read them`);
+  for (const f of [...unreadWithheld].sort()) console.log(`  ${f}`);
 }
 
 if (problems.length) {

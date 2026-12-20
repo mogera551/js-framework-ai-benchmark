@@ -136,14 +136,25 @@
   "variant_split": {
     "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
     "public": [
-      "variants/v1.md"
-    ],
-    "held_out": [
+      "variants/v1.md",
       "variants/v2.md"
     ],
-    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "held_out": [
+      "variants/v3.md"
+    ],
+    "as_frozen_at_0_9": {
+      "public": [
+        "variants/v1.md"
+      ],
+      "held_out": [
+        "variants/v2.md"
+      ]
+    },
+    "_as_frozen_at_0_9": "The split tasks@ froze at 0.9, which the first measurement's runs were made and published under: a reader of those runs reads a run's side here, not above (tools/score/views/publication-set.mjs).",
+    "_rotated_at_1_1": "1.0 held v2 out and scored it all the same (carry-forward 17). 1.1's scored cells read the public side only (§9-1, audit §295): v2 moves onto it, the one way §9-3 lets a variant move, and v3 is the held-out variant 1.1 authors for itself (audit §322).",
+    "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. v1 and v2 were both public in this repository before 1.1.",
     "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit.",
-    "_at_variant_grain": "§9-4 freezes this task s answer schema and key at variant grain, so the split names not only which prompt is withheld but which schema and key are: answer/v2/ goes with variants/v2.md."
+    "_at_variant_grain": "§9-4 freezes this task's answer schema and key at variant grain, so the split names not only which prompt is withheld but which schema and key are: answer/v3/ goes with variants/v3.md, and answer/v2/ moves to the public side with variants/v2.md."
   },
   "runner_manifest": {
     "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
@@ -186,10 +197,11 @@
     "_why_the_reference_is_the_starting_tree": "§4.5-b gives every task a reference implementation, and for a Comprehension task that implementation IS the subject of the question - the prompt says to read the code in this repository, and §2.2 says reading a source file of the working tree is not a doc.open, which presumes there are source files to read. §3.6 gate 3 already runs against the reference laid in. This clause read the scaffold with no task files laid in until §170, which is the Generation sentence: right where the subject WRITES the code, and wrong where the subject reads it. Pilot P2 measured what it cost - eight runs against a bare scaffold, every one of them answering about code that was not there."
   },
   "equal_rate_acceptance": {
-    "state": "not discharged - a Stage 4 measurement",
+    "state": "not discharged at 1.0 or at 1.1 - Comprehension is outside §9-3's contamination test at both (audit §322)",
     "what_it_requires": "§4.5-e: the two vocabularies must have equal cardinality and equal confusability structure, and THE REFERENCE IMPLEMENTATION MUST BE SHOWN TO ANSWER BOTH AT THE SAME RATE before the version is scored. The condition exists because §9-3 reads the public/held-out score gap as contamination, and a harder held-out vocabulary would produce the same gap.",
     "what_is_discharged_here": "Equal cardinality, disjointness, and the written statement of the confusability roles - all three checkable now and checked by tools/check-tasks.mjs.",
     "what_is_not": "The equal-rate showing itself, which needs runs and belongs to the stage that has them.",
-    "branch_if_no_pair_passes": "§4.5-e: a pair that fails the check is not used, and if no pair passes, Comprehension is declared outside §9-3 s contamination test for the version and the report says so."
+    "branch_if_no_pair_passes": "§4.5-e: a pair that fails the check is not used, and if no pair passes, Comprehension is declared outside §9-3 s contamination test for the version and the report says so.",
+    "at_1_1": "1.1 authors v3 with a vocabulary disjoint from both public ones and runs its held-out cells as §10-1 allocates them, and registers no margin for the equal-rate showing: its pilot runs no Comprehension cell, so the showing §4.5-e asks for before the version is scored has no runs, and the held-out runs are kept for a version that registers one (the user's decision on the recommendation, audit §322)."
   }
 }

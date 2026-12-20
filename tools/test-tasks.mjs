@@ -216,7 +216,8 @@ const cases = [
   ['§4.5-e: the two vocabularies are disjoint', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { s.classification_vocabulary[0] = 'nothing_visible_changes'; })],
   ['§4.5-e: the two vocabularies have equal cardinality', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { s.classification_vocabulary.pop(); })],
   ['§4.5-e: equal confusability structure is written down', (d) => editJson(d, join(COMP, 'answer', 'v2', 'schema.json'), (s) => { delete s._confusability_roles; })],
-  ['§9-4: a schema and key say which side of the split they are on', (d) => editJson(d, join(COMP, 'answer', 'v2', 'key.json'), (k) => { k.side = 'public'; })],
+  // v2 is on the public side from 1.1 (audit §322), so the spoiled key says held_out.
+  ['§9-4: a schema and key say which side of the split they are on', (d) => editJson(d, join(COMP, 'answer', 'v2', 'key.json'), (k) => { k.side = 'held_out'; })],
   ['§4.5-e: the equal-rate acceptance condition is stated with its branch', (d) => edit(d, COMP, (m) => { delete m.equal_rate_acceptance; })],
   ["§4.5-e: a floor above the answer object's three parts removes the type", (d) => { /* the tree stands; the floor moves */ }, ['--n-core-min', '4']],
   // §4.5-d fixes the pair pool's membership and declares its size. The size is

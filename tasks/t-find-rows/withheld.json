@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-find-rows kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-find-rows/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "c3fd8e9a7fbda5f0a92d9d7f484f11348c32dc77074d1d2acf5768e878a76932"
+  }
+}

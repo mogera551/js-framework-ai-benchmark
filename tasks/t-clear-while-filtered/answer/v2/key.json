@@ -1,8 +1,8 @@
 {
   "_what": "The answer key of §4.5-e for this variant, and the defining member of its answer equivalence class.",
-  "_publication": "§9-4 withholds it. This is the side §9-3's contamination test reads.",
+  "_publication": "§9-4 publishes it: §9-1 assumes the public side enters training sets, and §9-3 reads the HELD-OUT side as the one a memorised answer cannot hit.",
   "variant": "v2",
-  "side": "held_out",
+  "side": "public",
   "question_id": "add-while-filtered-to-done",
   "_why_this_is_the_answer": "addTodo appends the item with done false. visibleTodos, with the filter at done, returns only the rows that are done, so the item is in the list and not in the view. Reading either module alone gives the wrong answer, as in the public variant.",
   "answer": {
@@ -15,5 +15,6 @@
       "addTodo",
       "visibleTodos"
     ]
-  }
+  },
+  "_rotated": "Held out at 1.0 and public from 1.1: §9-3 rotates a variant one way, onto the public side, and 1.1 authors its own held-out variant, v3, in the private repository (audit §322)."
 }

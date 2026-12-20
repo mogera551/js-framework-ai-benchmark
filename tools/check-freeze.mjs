@@ -33,6 +33,7 @@ import { loadStage5Registry, STAGE5_STEM } from './lib/stage5-registry.mjs';
 import { runsPerPoint, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation } from './lib/allocation.mjs';
 import { frozenMatrixOf, FRAMEWORKS as MATRIX_FRAMEWORKS } from './lib/matrix.mjs';
 import { parser } from './judge.mjs';
+import { withheldRecord } from './lib/withheld.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
 guardArgs(import.meta.url, { string: ['--root'] });
@@ -610,7 +611,9 @@ const MEMBERS = [
         for (const rel of all) {
           variants++;
           const v = rel.split('/').pop().replace(/.md$/, '');
-          if (has(`tasks/${t.id}/answer/${v}/schema.json`) && has(`tasks/${t.id}/answer/${v}/key.json`)) held++;
+          // A withheld schema and key are named here by digest (tasks/<task>/withheld.json, audit §322).
+          const named = (f) => has(`tasks/${t.id}/answer/${v}/${f}`) || `answer/${v}/${f}` in withheldRecord(ROOT, t.id);
+          if (named('schema.json') && named('key.json')) held++;
         }
       }
       return [variants > 0 && held === variants ? 'held' : held === 0 ? 'absent' : 'partial',

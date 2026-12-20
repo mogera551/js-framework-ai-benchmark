@@ -31,14 +31,17 @@ import { fileSha, filesUnder } from './frozen-digest.mjs';
 /** The record's name inside a task directory. */
 export const RECORD = 'withheld.json';
 
-/** A task's record of its withheld files, { "<path under tasks/<task>>": sha256 }, or {} where it has none. */
-export function withheldRecord(root, taskId) {
-  const p = join(root, 'tasks', taskId, RECORD);
+/** The record in a task directory, { "<path under the task directory>": sha256 }, or {} where it has none. */
+export function recordIn(taskDir) {
+  const p = join(taskDir, RECORD);
   if (!existsSync(p)) return {};
   const files = JSON.parse(readFileSync(p, 'utf8')).files;
-  if (!files || typeof files !== 'object') throw new Error(`tasks/${taskId}/${RECORD} lists no files`);
+  if (!files || typeof files !== 'object') throw new Error(`${p} lists no files`);
   return files;
 }
+
+/** A task's record of its withheld files, { "<path under tasks/<task>>": sha256 }, or {} where it has none. */
+export const withheldRecord = (root, taskId) => recordIn(join(root, 'tasks', taskId));
 
 /** "tasks/<task>/<rest>" → [task, rest]; null for a path outside a task directory. */
 const taskPath = (rel) => {
@@ -59,13 +62,27 @@ export function withheldRoot(env = process.env) {
  * agree.
  */
 export function memberPath(root, rel, env = process.env) {
-  const w = withheldRoot(env);
   const tp = taskPath(rel);
-  const record = tp ? withheldRecord(root, tp[0]) : {};
+  if (tp) return taskMemberPath(join(root, 'tasks', tp[0]), tp[0], tp[1], env);
+  const w = withheldRoot(env);
+  const there = w ? join(w, ...String(rel).split('/')) : null;
+  if (there && existsSync(there)) throw new Error(`${rel} is in the private repository and outside every task directory, where no record can name it`);
+  return join(root, ...String(rel).split('/'));
+}
+
+/**
+ * memberPath for a path inside one task: `taskDir` is the task's directory in the
+ * tree being read (a copy of the tree included, as tools/check-tasks.mjs's
+ * --tasks reads one), its record read there, and `rest` the path under it.
+ */
+export function taskMemberPath(taskDir, taskId, rest, env = process.env) {
+  const w = withheldRoot(env);
+  const tp = [taskId, rest];
+  const rel = `tasks/${taskId}${rest ? `/${rest}` : ''}`;
+  const record = recordIn(taskDir);
   const under = tp ? Object.keys(record).filter((f) => f === tp[1] || f.startsWith(`${tp[1]}/`)) : [];
   const there = w ? join(w, ...String(rel).split('/')) : null;
   if (there && existsSync(there)) {
-    if (!tp) throw new Error(`${rel} is in the private repository and outside every task directory, where no record can name it`);
     const held = statSync(there).isDirectory() ? filesUnder(there).map((f) => (tp[1] ? `${tp[1]}/${f}` : f)) : [tp[1]];
     for (const f of held) {
       if (!(f in record)) throw new Error(`tasks/${tp[0]}/${f} is in the private repository and tasks/${tp[0]}/${RECORD} does not list it — a withheld file this repository does not name by its digest is not one a run reads`);
@@ -77,7 +94,7 @@ export function memberPath(root, rel, env = process.env) {
     return there;
   }
   if (under.length) throw new Error(`tasks/${tp[0]}/${under[0]} is withheld (tasks/${tp[0]}/${RECORD}) and ${w ? `the private repository at ${w} does not hold it` : 'AOI_WITHHELD_ROOT names no private repository to read it from'}`);
-  return join(root, ...String(rel).split('/'));
+  return rest ? join(taskDir, ...rest.split('/')) : taskDir;
 }
 
 /** Whether the private repository holds a repository-relative path. */

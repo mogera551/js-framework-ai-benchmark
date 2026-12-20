@@ -1,0 +1,8 @@
+{
+  "_what": "§9-4: the files of t-retry-after-failure kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-retry-after-failure/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "answer/v3/key.json": "8d01f576d363b756c35b251747303f5ca7dd6a7ce954b6b9383bf938cc6704a2",
+    "answer/v3/schema.json": "66519a8b0cc0b043bb995c1144bf63cde5cf9e21c6d75b98aa7a9e530d162b01",
+    "variants/v3.md": "7f682b7c545b58693b9ee26c508fe08fd2655809637a130849c828bcfcdcf97d"
+  }
+}

@@ -23,21 +23,28 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { taskManifest } from '../lib/runs.mjs';
 
-/** The side a run's prompt variant is on in its task's split, or null where neither side names it. */
-export function sideOf(manifest, variant) {
+/**
+ * The side a run's prompt variant is on in its task's split, or null where neither
+ * side names it. The split is the one the version's runs were made under: 1.1
+ * rotated v2 onto the public side of the tasks it runs (§9-3, audit §322), and a
+ * manifest it rotated keeps 0.9's split as variant_split.as_frozen_at_0_9, which
+ * the first measurement's runs are read against.
+ */
+export function sideOf(manifest, variant, version = null) {
   const file = `variants/${variant}.md`;
-  if (manifest?.variant_split?.public?.includes(file)) return 'public';
-  if (manifest?.variant_split?.held_out?.includes(file)) return 'held_out';
+  const split = (version === '0.9' ? manifest?.variant_split?.as_frozen_at_0_9 : null) ?? manifest?.variant_split;
+  if (split?.public?.includes(file)) return 'public';
+  if (split?.held_out?.includes(file)) return 'held_out';
   return null;
 }
 
 /** Per model, the runs on each side; refuses a run whose variant neither side names. */
-export function runSides(runs, { root }) {
+export function runSides(runs, { root, version = null }) {
   const perModel = {};
   const unplaced = [];
   let mislabelled = 0;
   for (const r of runs) {
-    const side = sideOf(taskManifest(root, r.task), r.variant);
+    const side = sideOf(taskManifest(root, r.task), r.variant, version);
     if (!side) { unplaced.push(r.file); continue; }
     const m = r.model?.name ?? String(r.model);
     perModel[m] ??= { public: 0, held_out: 0 };
@@ -64,7 +71,7 @@ export function sourceLicences(sources) {
 export const unlicensedRepositories = (sources) => [...new Set((sources.repositories ?? []).filter((r) => licenceOf(r) === 'unstated').map((r) => r.repo))].sort();
 
 export function publicationSet(runs, { root, version }) {
-  const sides = runSides(runs, { root });
+  const sides = runSides(runs, { root, version });
   const stamps = runs[0]?.stamps ?? {};
   const tasksAt = stamps.tasks ?? 'tasks@?';
   const sealedAt = /sealed@[0-9a-f]+/.exec(stamps.corpus ?? '')?.[0] ?? 'sealed@?';

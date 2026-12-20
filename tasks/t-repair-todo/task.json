@@ -380,12 +380,23 @@
   "variant_split": {
     "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
     "public": [
-      "variants/v1.md"
-    ],
-    "held_out": [
+      "variants/v1.md",
       "variants/v2.md"
     ],
-    "_this_repository_carries_both": "Withholding is a property of what a version PUBLISHES (§2.4), not of what its authoring tree holds — the harness-held core acceptance set is withheld on the same clause and sits in core/ here for the same reason. What a published bundle must not carry is variants/v2.md, and this declaration is what tells it which file that is. Nothing had said so before §144.",
+    "held_out": [
+      "variants/v3.md"
+    ],
+    "as_frozen_at_0_9": {
+      "public": [
+        "variants/v1.md"
+      ],
+      "held_out": [
+        "variants/v2.md"
+      ]
+    },
+    "_as_frozen_at_0_9": "The split tasks@ froze at 0.9, which the first measurement's runs were made and published under: a reader of those runs reads a run's side here, not above (tools/score/views/publication-set.mjs).",
+    "_rotated_at_1_1": "1.0 held v2 out and scored it all the same (carry-forward 17). 1.1's scored cells read the public side only (§9-1, audit §295): v2 moves onto it, the one way §9-3 lets a variant move, and v3 is the held-out variant 1.1 authors for itself (audit §322).",
+    "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. v1 and v2 were both public in this repository before 1.1.",
     "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
   },
   "runner_manifest": {

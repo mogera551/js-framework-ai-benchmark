@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-full-name kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-full-name/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "e8625a9cddc1ba4ff273b525ff6e47a15eec6b90cd1fa05931ba3dd9838ab31e"
+  }
+}

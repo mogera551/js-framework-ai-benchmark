@@ -790,6 +790,23 @@ What Step 2 decided, as work. Nothing here runs a model.
   before it installs anything. `tools/record-withheld.mjs` writes the records and,
   with `--check` (in the check suite where `AOI_WITHHELD_ROOT` is set), finds a
   difference, refusing a withheld file this repository also holds.
+- **The held-out wordings: done for 1.0's tasks (audit §322, the user's decisions on
+  the recommendation).** v3 is written in the private repository for the 21 tasks
+  some framework's matrix holds — 1.0's sixteen and the five trap tasks §304's
+  selection adds — saying what v1 and v2 say, with the trap tasks' avoided words
+  and the global ones left out; a Comprehension task's v3 has its own key and
+  schema, its vocabulary disjoint from both public ones (t-clear-while-filtered's
+  a third question, t-retry-after-failure's the same question worded a third
+  time). The 21 manifests name v1 and v2 public and v3 held out, keeping 0.9's
+  split as `as_frozen_at_0_9`, which the publication-set view reads for 0.9's runs
+  so that 1.0's publication is unchanged; v2's Comprehension keys and schemas say
+  public. t-clear-while-filtered's v2 loses its "held out" paragraph. Comprehension
+  stays outside §9-3's contamination test, as at 1.0: 1.1 registers no margin for
+  §4.5-e's equal-rate showing and its pilot runs no Comprehension cell, and the
+  held-out runs are kept for a version that registers one. check-tasks reads the
+  withheld wordings and answers where `AOI_WITHHELD_ROOT` is set and lists them
+  as unread where it is not. Step 5: the contamination gap row reads v1 and v2
+  against v3.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 
@@ -848,3 +865,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-20 | Step 3, 8: I scored on 1.0's frozen classification although vue's n-late-response-writes-to-gone-view passes the all-flag rule on the registered sample under #23's reading; the finding published with #23 and in carry-forward 20, the reading of a flag left to a later version — on the recommendation (A). Step 3, 8 ends | §312 |
 | 2026-12-20 | Step 3, 9: 1.1's text built from 1.0's and a record of every change, by a tool, its ledger the disposition tables — on the recommendation (A) | §313 |
 | 2026-12-20 | #19: push-bundle refuses an argument it does not know, the harness it belongs to being frozen anew; retrieve, judge and tokenizer keep 1.0's identities and the check is carried — on the recommendation (A) | §317 |
+| 2026-12-20 | Step 4: t-clear-while-filtered's v2 loses its "held out" heading and paragraph, the question, vocabulary and key unchanged, the one cell disclosed under §7.6 (B); Comprehension's v3 is authored with a third vocabulary and its held-out cells run, Comprehension staying outside §9-3's test as at 1.0, no margin registered (A) — on the recommendation | §322 |

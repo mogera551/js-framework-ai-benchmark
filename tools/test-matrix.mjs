@@ -101,9 +101,13 @@ check(throws(() => heldOutCells(by.y, of({ 'g-one': { variant_split: { public: [
 check(throws(() => heldOutCells(by.y, of({ 'g-one': { variant_split: { public: ['variants/v1.md', 'variants/v2.md'], held_out: ['variants/v2.md'] } } })), /both sides/), 'a variant on both sides is refused');
 check(PER_POINT_BY_RULE['1.1'] === null, "1.1's text states no per-point figure until Step 5 restates the matrix");
 
-// On the live tasks, with the split 1.1 is to give them (v1 and v2 public, v3 held out):
+// On the live tasks, which 1.1 has rotated (v1 and v2 public, v3 held out; audit §322):
 const lm = liveMatrix(ROOT, '1.1');
-const rotated = (id) => ({ ...lm.manifestOf(id), variant_split: { public: ['variants/v1.md', 'variants/v2.md'], held_out: ['variants/v3.md'] } });
+const rotated = lm.manifestOf;
+check(lm.union.every((id) => canonical(rotated(id).variant_split.public) === canonical(['variants/v1.md', 'variants/v2.md']) && canonical(rotated(id).variant_split.held_out) === canonical(['variants/v3.md'])),
+  'live: every task some framework runs names v1 and v2 public and v3 held out');
+check(FRAMEWORKS.every((fw) => heldOutCells(lm.byFramework[fw], rotated).every((c) => c.variant === 'v3')) && runsPerPoint(heldOutCells(lm.byFramework.react, rotated), 'floor') === 80,
+  "live: the held-out cells run v3, 80 runs per framework × model over 1.0's sixteen");
 const perFw = Object.fromEntries(FRAMEWORKS.map((fw) => [fw, allocationCells(lm.byFramework[fw], rotated, { rule: '1.1' })]));
 const nonTrap = (fw) => lm.byFramework[fw].filter((id) => lm.manifestOf(id).type !== 'Trap');
 check(FRAMEWORKS.every((fw) => canonical(nonTrap(fw)) === canonical(nonTrap('react'))), 'live: every framework runs the same non-trap tasks');

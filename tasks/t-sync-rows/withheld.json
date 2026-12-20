@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-sync-rows kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-sync-rows/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "de12049152cd42545299c5f70b2ecb40feaede1f3aa18ce96237bfaddf550345"
+  }
+}

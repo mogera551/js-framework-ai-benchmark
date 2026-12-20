@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-two-field-form kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-two-field-form/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "cac35ed99626f42cf176653731964109631e4af77b1cdd753658d6a3335bdb23"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "_what": "§9-4: the files of t-saved-notes kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-saved-notes/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "variants/v3.md": "e9ebdd1c36c091f94f6217eae326be739cf5525566bf70c9b097ff62305d1b03"
+  }
+}

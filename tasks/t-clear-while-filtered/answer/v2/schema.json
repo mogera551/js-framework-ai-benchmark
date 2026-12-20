@@ -11,8 +11,8 @@
   ],
   "_why_the_roles_are_written_down": "§4.5-e requires the two vocabularies to have equal cardinality AND equal confusability structure. Equal cardinality is countable; equal structure is a claim, so the claim is written as the roles each label plays, in the same order in both vocabularies, for a reader to hold against.",
   "variant": "v2",
-  "side": "held_out",
-  "_publication": "§9-4: the held-out variant's schema and key are WITHHELD. They are here because this is the authoring tree; a published bundle must not carry this directory.",
+  "side": "public",
+  "_publication": "§9-4: the public variant's schema and key are published with the version (§2.4).",
   "question_id": "add-while-filtered-to-done",
   "question": "The filter is set to done. The reader adds a new item. What happens to the list they see?",
   "classification_vocabulary": [
@@ -54,5 +54,6 @@
         }
       }
     }
-  }
+  },
+  "_rotated": "Held out at 1.0 and public from 1.1: §9-3 rotates a variant one way, onto the public side, and 1.1 authors its own held-out variant, v3, in the private repository (audit §322)."
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Resolve §2.3's three calibration criteria on the pilot's observed traces.
 //
-//   node tools/measure-knobs.mjs [--dirs pilot-p1,pilot-p2,pilot-p3] [--out corpus/knob-calibration.json] [--version 0.8|0.9]
+//   node tools/measure-knobs.mjs [--dirs pilot-p1,pilot-p2,pilot-p3] [--out corpus/knob-calibration.json] [--version 0.8|0.9|1.1]
 //
 // §2.3 re-derives N_stall, N_idle and n_sub "on the pilot's observed
 // distribution", each against the share §6.4's interruption-share row
@@ -14,7 +14,11 @@
 // THE POPULATIONS ARE THE SPEC'S, AND THEY ARE NOT THE SAME ONE.
 //   N_idle  — runs reaching a FIRST SUBMISSION unaided, in the cells §2.3
 //             leaves the trigger live in: C2 and C3, outside Comprehension.
-//             Statistic: agent steps before that first submission.
+//             Statistic: agent steps before that first submission — in a run
+//             whose knobs.idle_counts is unchanging_steps (aoi-trace/0.8, 1.1),
+//             the longest run of consecutive steps that changed nothing before
+//             it, which is the unit 1.1's §2.3 counts (audit §294, §318).
+//             A population mixing the two units is refused.
 //   N_stall — runs reaching GREEN unaided, same live cells, and inside each
 //             run only the PRE-GREEN stretch (§6.4's N_stall row: a submission
 //             past green cannot shrink the distance, so an untruncated
@@ -64,6 +68,8 @@ const flag = (name, fallback) => {
 const VALUES_BY_VERSION = {
   '0.8': { N_idle: 30, tokens: 2000000 },
   '0.9': { N_idle: 10, tokens: 920100 },
+  // 1.1 registers 1.0's figures, provisional, until its own pilot re-derives them.
+  '1.1': { N_idle: 10, tokens: 920100 },
 };
 const VERSION = flag('--version', '0.9');
 if (!VALUES_BY_VERSION[VERSION]) {
@@ -76,7 +82,10 @@ const REGISTERED = {
   interruption_share: { value: 0.10, row: "§6.4's interruption-share row", note: 'fixed now; no pilot statistic decides it' },
   N_stall: { value: 3, bound: 2, row: "§6.4's N_stall row" },
   N_idle: { value: V.N_idle, bound: 2, row: "§6.4's N_idle row" },
-  n_sub: { value: 10, bound: 3, row: "§6.4's n_sub row (one above the N_stall row's bound)" },
+  // n_sub's bound is two above N_stall's, the pair constraint being N_stall ≤
+  // n_sub − 2 (1.0's editing amendments; carry-forward's instruments list: the
+  // tool had 3).
+  n_sub: { value: 10, bound: 4, row: "§6.4's n_sub row (two above the N_stall row's bound)" },
   // run_limit's three ceilings are not re-derived here (tools/measure-run-limit.mjs
   // does that), but a pilot run at a stand-in on any of them touches every
   // population above — a run the ceiling cut short leaves the unaided
@@ -90,6 +99,12 @@ const COMPREHENSION = new Set(['t-clear-while-filtered', 't-retry-after-failure'
 // agent makes"; the submission action is the one invocation it does not cover,
 // because what a submission produces is harness-emitted.
 const AGENT_EMITTED = new Set(['agent.step', 'gen.edit', 'retrieval.query', 'doc.open']);
+// aoi-trace/0.8 (1.1): the agent's own exec.build and exec.test, and a refused
+// call, are agent steps too. A 0.7 trace's exec.build was the harness's own
+// build (carry-forward 8) and is not one.
+const AGENT_EMITTED_08 = new Set([...AGENT_EMITTED, 'exec.build', 'exec.test', 'agent.rejected']);
+// The steps that change nothing (1.1's §2.3); a write or an exec.* resets.
+const UNCHANGING = new Set(['agent.step', 'retrieval.query', 'doc.open', 'agent.rejected']);
 
 const dirs = flag('--dirs', 'pilot-p1,pilot-p2,pilot-p3').split(',').map((s) => s.trim()).filter(Boolean);
 const outPath = flag('--out', join(ROOT, 'corpus', 'knob-calibration.json'));
@@ -108,11 +123,25 @@ for (const d of dirs) {
     const firstHintAt = ev.findIndex((e) => e.type === 'hint.given');
     const hintedFrom = firstHintAt < 0 ? Infinity : firstHintAt;
     const firstSubAt = ev.findIndex((e) => e.type === 'artifact.snapshot');
+    const steps = t.schema === 'aoi-trace/0.8' ? AGENT_EMITTED_08 : AGENT_EMITTED;
+    const idleCounts = t.run.knobs?.idle_counts ?? 'every_step';
+    // The idle statistic up to an event index: every step, or the longest run of
+    // consecutive unchanging steps.
+    const idleUpTo = (end) => {
+      let all = 0; let now = 0; let longest = 0;
+      for (let i = 0; i < end; i += 1) {
+        const e = ev[i];
+        if (!steps.has(e.type)) continue;
+        all += 1;
+        if (UNCHANGING.has(e.type)) { now += 1; if (now > longest) longest = now; } else now = 0;
+      }
+      return idleCounts === 'unchanging_steps' ? longest : all;
+    };
 
     let stepsToFirstSub = 0;
     for (const e of ev) {
       if (e.type === 'artifact.snapshot') break;
-      if (AGENT_EMITTED.has(e.type)) stepsToFirstSub += 1;
+      if (steps.has(e.type)) stepsToFirstSub += 1;
     }
 
     const accepts = ev.map((e, i) => ({ e, i })).filter((x) => x.e.type === 'exec.accept');
@@ -145,9 +174,7 @@ for (const d of dirs) {
     // measurement the censoring detector below reads.
     let stepsAtPreSubHint = null;
     if (firstHintAt >= 0 && (firstSubAt < 0 || firstHintAt < firstSubAt)) {
-      let n = 0;
-      for (let i = 0; i < firstHintAt; i += 1) if (AGENT_EMITTED.has(ev[i].type)) n += 1;
-      stepsAtPreSubHint = { steps: n, kind: ev[firstHintAt].kind };
+      stepsAtPreSubHint = { steps: idleUpTo(firstHintAt), kind: ev[firstHintAt].kind };
     }
 
     // §2.1 at 0.7: the values this run executed under. A 0.6 trace carries
@@ -163,10 +190,12 @@ for (const d of dirs) {
       comprehension: COMPREHENSION.has(task),
       // §2.3: the ladder fires under C2 and C3 only, and never in a
       // Comprehension run under any condition.
-      trigger_live: condition === 'c2' && !COMPREHENSION.has(task),
+      trigger_live: (condition === 'c2' || condition === 'c3') && !COMPREHENSION.has(task),
       submitted: firstSubAt >= 0,
       unaided_first_submission: firstSubAt >= 0 && firstSubAt < hintedFrom,
       steps_to_first_submission: stepsToFirstSub,
+      idle_counts: idleCounts,
+      idle_statistic: firstSubAt >= 0 ? idleUpTo(firstSubAt) : null,
       reached_green: greenPos >= 0,
       unaided_green: greenPos >= 0 && firstGreenAt < hintedFrom,
       first_green_submission: greenPos < 0 ? null : greenPos + 1,
@@ -321,6 +350,13 @@ const censoring = {
     : `every pre-submission idle firing landed on exactly ${wall} agent steps, so the ladder ran under a stand-in N_idle of ${wall}. The population a criterion can see is "runs that submitted within ${wall - 1} steps", and the largest value the criterion can return is ${wall - 1} whatever the subjects did — BY CONSTRUCTION and not by measurement. §2.3's censoring argument assumes the pilot ran at the REGISTERED value (${REGISTERED.N_idle.value}); it did not, and that section registers no branch for a pilot run at a stand-in below the registered value.`,
 };
 
+const idlePopulation = live.filter((r) => r.unaided_first_submission);
+const idleUnits = [...new Set(idlePopulation.map((r) => r.idle_counts))];
+if (idleUnits.length > 1) {
+  console.error(`N_idle's population mixes two units (${idleUnits.join(', ')}): its runs counted different steps, and one criterion cannot read both. Name the directories of one version.`);
+  process.exit(2);
+}
+
 const result = {
   _what: "§2.3's three calibration criteria, resolved on the pilot's observed distributions. This file registers nothing — §6.4 registers, and that is a spec-side act.",
   measured_by: 'tools/measure-knobs.mjs',
@@ -329,9 +365,9 @@ const result = {
   registered: REGISTERED,
   executed_under: executedUnder,
   N_idle: resolve('N_idle',
-    live.filter((r) => r.unaided_first_submission),
-    (r) => r.steps_to_first_submission,
-    (r, v) => r.steps_to_first_submission >= v,
+    idlePopulation,
+    (r) => r.idle_statistic,
+    (r, v) => r.idle_statistic >= v,
     Array.from({ length: 60 }, (_, i) => i + 1)),
   N_stall: resolve('N_stall',
     live.filter((r) => r.unaided_green),

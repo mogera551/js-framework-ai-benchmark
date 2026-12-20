@@ -4,14 +4,14 @@
 // the implementer a choice (published with the row so a reader can check them).
 import {
   state, isState, FRAMEWORKS, mean, dist, round, pointsByFramework, overPoints, share, groupBy,
-  cellOf, isComprehension, ladderLive, AGENT_EMITTED,
+  cellOf, isComprehension, ladderLive, stepTypes, UNCHANGING,
 } from './common.mjs';
 import { checkpointVerdicts } from '../axes/gates.mjs';
 
 const r4 = (v) => (isState(v) ? v : { value: round(v.value), between_model_sd: round(v.between_model_sd) });
 const firstGreen = (r) => r.first?.accept?.green === true;
 const highestStep = (r) => r.hints.reduce((m, h) => Math.max(m, h.step), 0);
-const agentSteps = (r) => r.events.filter((e) => AGENT_EMITTED.has(e.type)).length;
+const agentSteps = (r) => r.events.filter((e) => stepTypes(r).has(e.type)).length;
 
 /** Pooled k / n at the framework grain, beside the mean over points. */
 function pooled(points, inPop, hit) {
@@ -237,9 +237,12 @@ export function execTest(runs) {
  * the idle detection — N_idle agent steps since the start, the last submission or
  * the last idle detection, before the first green; the stall detection — N_stall
  * consecutive submissions whose green distance did not shrink from its immediate
- * predecessor's, before the first green. Mirrors tools/harness.mjs's loop.
+ * predecessor's, before the first green. Mirrors tools/harness.mjs's loop as it
+ * ran at 0.9; a run made under 1.1's unit is replayed by detections08.
  */
 export function detections(r) {
+  if (r.knobs?.idle_counts === 'unchanging_steps') return detections08(r);
+  const AGENT_EMITTED = stepTypes(r);
   const nIdle = r.knobs?.N_idle ?? 10;
   const nStall = r.knobs?.N_stall ?? 3;
   let inv = 0;
@@ -265,16 +268,50 @@ export function detections(r) {
   return { idle, stall: stalls };
 }
 
+/**
+ * 1.1's §2.3 (audit §294, §301, §318), as tools/harness.mjs runs it under
+ * unchanging_steps: the idle count is the consecutive steps that change nothing,
+ * reset by a write, an agent exec.* or a submission; either detection resets both
+ * counts; neither fires from the first green on, read on the core set's verdict.
+ */
+export function detections08(r) {
+  const nIdle = r.knobs?.N_idle ?? 10;
+  const nStall = r.knobs?.N_stall ?? 3;
+  let idleCount = 0;
+  let stall = 0;
+  let prev = null;
+  let green = false;
+  let idle = 0;
+  let stalls = 0;
+  for (const e of r.events) {
+    if (e.type === 'exec.accept') {
+      const core = e.core ?? [];
+      const d = core.filter((a) => !a.passed).length;
+      const shrank = prev === null || d < prev;
+      prev = d;
+      if (e.green === true || (core.length > 0 && d === 0)) green = true;
+      if (shrank) stall = 0;
+      else if (!green) { stall += 1; if (stall >= nStall) { stall = 0; idleCount = 0; stalls += 1; } }
+    } else if (e.type === 'artifact.snapshot' || e.type === 'gen.edit' || e.type === 'exec.build' || e.type === 'exec.test') {
+      idleCount = 0;
+    } else if (UNCHANGING.has(e.type)) {
+      idleCount += 1;
+      if (!green && idleCount >= nIdle) { idleCount = 0; stall = 0; idle += 1; }
+    }
+  }
+  return { idle, stall: stalls };
+}
+
 export function agentSteps_(runs, { wallClock = () => null } = {}) {
   const byFw = pointsByFramework(runs);
   const code = (r) => !isComprehension(r);
   const unhintedLength = (r) => {
     const first = r.hints[0]?.at ?? Infinity;
-    return r.events.filter((e, i) => i < first && AGENT_EMITTED.has(e.type)).length;
+    return r.events.filter((e, i) => i < first && stepTypes(r).has(e.type)).length;
   };
   const boundaryAt = (r) => r.submissions.find((s) => s.accept?.green)?.accept.at ?? null;
   const crossedThenNotGreen = (r) => boundaryAt(r) !== null && !r.green;
-  const postBoundarySteps = (r) => r.events.filter((e, i) => i > boundaryAt(r) && AGENT_EMITTED.has(e.type)).length;
+  const postBoundarySteps = (r) => r.events.filter((e, i) => i > boundaryAt(r) && stepTypes(r).has(e.type)).length;
   // The trace predicates and the injections agree up to the ladder's exhaustion: a
   // task with a norm has three steps to inject, a task without one has step 1 alone
   // (steps 2 and 3 state the norm; tools/harness.mjs's inject), and a detection past

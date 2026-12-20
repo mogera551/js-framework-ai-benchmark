@@ -16,6 +16,7 @@ import { pointComposites } from './score/score.mjs';
 import { loadContext } from './score/lib/context.mjs';
 import { startingTree, finalArtifact } from './score/lib/artifact.mjs';
 import { createHash } from 'node:crypto';
+import { detections } from './score/views/trace-rows.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let ran = 0;
@@ -116,6 +117,25 @@ const trace = (schema, events, { task = 't-basket', framework = 'react', status 
   check(old.value === 100 && old.views === undefined && !old.demoted, 'a 0.7 run is scored as 1.0 scored it whatever the version admits');
   const old0 = scoreT(five.map((r) => ({ ...r, schema: 'aoi-trace/0.7' })), ctx(false));
   check(old0.value === 100 && !old0.demoted, 'control: on 0.7 runs a version that admits no classifier scores the success rate alone, as 1.0 did');
+}
+
+// ---- §2.3's detections replayed on 1.1's unit (audit §318) ---------------------------------------
+{
+  const read = { type: 'agent.step', tool: 'read_file' };
+  const write = { type: 'gen.edit', files: ['a'] };
+  const sub = (d) => [{ type: 'artifact.snapshot' }, { type: 'exec.accept', core: [0, 1, 2].map((i) => ({ test_id: `a${i}`, passed: i >= d })), green: d === 0 }];
+  const run = (events, idle_counts = 'unchanging_steps') => ({ schema: 'aoi-trace/0.8', knobs: { N_idle: 4, N_stall: 2, idle_counts }, events });
+  const busy = Array.from({ length: 6 }, () => [read, read, write]).flat();
+  check(detections(run(busy)).idle === 0 && detections(run(busy, 'every_step')).idle === 4,
+    'a write resets 1.1\'s idle count, where 0.7\'s every-step count fires', JSON.stringify([detections(run(busy)), detections(run(busy, 'every_step'))]));
+  check(detections(run([read, { type: 'agent.rejected' }, { type: 'retrieval.query' }, { type: 'doc.open' }])).idle === 1,
+    'reads, a refused call, a search and a document open are the steps that change nothing');
+  check(detections(run([read, read, read, { type: 'exec.build', ok: true }, read, read, read])).idle === 0,
+    'the agent\'s own exec.build resets the count');
+  // Two non-shrinking submissions fire the stall detection; a submission resets the idle count, so three reads before and three after make no idle detection.
+  check(JSON.stringify(detections(run([read, read, read, ...sub(2), ...sub(2), ...sub(2), read, read, read]))) === '{"idle":0,"stall":1}',
+    'two non-shrinking submissions fire the stall detection, and a submission resets the idle count', JSON.stringify(detections(run([read, read, read, ...sub(2), ...sub(2), ...sub(2), read, read, read]))));
+  check(detections(run([...sub(0), read, read, read, read, read])).idle === 0, 'neither detection fires from the first green on');
 }
 
 // ---- #11 -----------------------------------------------------------------------------------------

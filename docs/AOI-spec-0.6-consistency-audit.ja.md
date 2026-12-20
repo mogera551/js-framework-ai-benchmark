@@ -57437,3 +57437,42 @@ build-1.1 --check、test-build-1.1 20/0、test-score-1.1 46/0、test-score 119/0
 test-cli 25/0、push-bundle は知らない引数で exit 2、通常の引数では前と同じ出力。
 
 ---
+
+## §318 器械の一覧の点検（1）—— N_idle を 1.1 の単位で導く道具と、ヒントの発火を数え直すビュー。push-bundle のコメント
+
+2026-12-20。#33 と carry-forward の「器械の一覧」を Step 5 の前に一つずつ当たる、の最初。
+
+### 1. 一覧の仕分け
+
+| 項目 | 状態 |
+|---|---|
+| idle ヒントが stall の数を残す | ハーネスは §301 で直した。採点のビュー（`trace-rows.mjs`）は 0.9 のハーネスどおり数えて 1.0 の公開物を再現するので、0.7 の run ではそのまま。0.8 の run は下の 2 で |
+| 上限の提出の後も続く／形の誤った呼び出しにイベントが無い／README の読み込みが agent.step／task.version・variant・trial | §301 で済み |
+| stall と ladder の条件の説明が古い | §301 でハーネスの説明の文字列を直した |
+| measure-knobs：n_sub の下限 4、母集団のディレクトリ | 下の 2 |
+| measure-run-limit：収束中に上限で止まった run を候補と並べて記録 | 次 |
+| measure-c-mix | 1.1 は C-mix の腕を走らせない（§3.5 の検査は 0.9 で閉じ、集合は凍結のまま）。持ち越し |
+| measure-r-observations：R1 を trap run すべてで数える | 次（carry-forward 2 の p₁ を pilot で読む） |
+| attribute.mjs：ヒントの前に検索の無い trap run | 次（1.1 の R の採点） |
+| push-bundle のコメント | 下の 3 |
+| 知らない引数を断る | §290・§317 |
+| 採点器の細部（除外したテストへの rename、二つの水準に置かれた規範の平均、空のセル、V の重みの小数 4 桁、n_app・s_min の下限） | 次 |
+| §15 の 23・27（公開の行を §7.5 のとおりに）、§7.4 の区間をすべての軸とビューに | Step 5 の公開物の組み立てで |
+| pilot も提出した木を残す | Step 4 の pilot の計画で `--keep-submissions` |
+| registry に slice_model の識別子、§6.4 に §4.5-e の余裕の行 | Step 5 の凍結（§6.4 に行を足すのは値の種類の変更と一緒に） |
+| 判定器の適合の記録を FW・型・水準ごとに | 1.1 は判定器を変えず D は降格のまま（judge@ は 1.0 のまま、§317）。#14・carry-forward 22 と一緒に持ち越し |
+
+### 2. N_idle を 1.1 の単位で
+
+- **`tools/measure-knobs.mjs`**：0.8 の trace では、エージェント自身の `exec.build`・`exec.test` と `agent.rejected` も step に数える（0.7 の `exec.build` はハーネスのビルドなので数えない）。`knobs.idle_counts` が `unchanging_steps` の run では、N_idle の統計量を「最初の提出の前の、何も変えない step の最長の連続」にした（§2.3、§6.4 の行の出典の欄）。二つの単位が混ざった母集団は断る。trigger が生きているのは C2 と C3（§2.3。道具は C2 だけだった）。n_sub の下限は 4（N_stall の下限の二つ上）。`--version 1.1`（1.0 の値、暫定）。test-measure-knobs 35/0（0.8 の統計量、混ざった母集団を断る、C3、n_sub の下限）。
+- **`tools/score/views/trace-rows.mjs`**：`detections` は `idle_counts` が `unchanging_steps` の run を `detections08` で数え直す（何も変えない step の連続、書き込み・exec・提出でリセット、どちらの検出も両方の数をリセット、最初の green から後は発火しない）。step の数え方は `common.mjs` の `stepTypes(r)`（0.8 は exec と拒まれた呼び出しを足す）に揃え、#15 のビューも同じものを使う。ハーネスのスタブで確かめた：何もしない読み込みだけの run は idle 1、書き込みと読み込みを交互にする run は 1.1 の単位で 0・0.7 の単位で 3、stall の run は stall 2——どれもハーネスが実際に出したヒントと一致。test-score-1.1 51/0。0.7 の run は前のまま。
+
+### 3. push-bundle のコメント
+
+先頭と `assemble` のコメントが、§3.1 の古い文言（「上位の文書を予算まで連結する」）を引き、「入らない文書で止まる」と書いていた。コードは入らない文書を飛ばして次を試していて、1.0 の §3.1 もそう書く。コメントを 1.0 の文言とコードに合わせた。
+
+### 4. 検査
+
+test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43/0、check:publication はバイト一致。
+
+---

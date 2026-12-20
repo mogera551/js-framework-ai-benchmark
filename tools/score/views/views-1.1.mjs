@@ -14,7 +14,7 @@
 // Both read 0.8 traces; a 0.7 run carries no usage, and normCompliance reads any.
 import { taskManifest } from '../lib/runs.mjs';
 import { linesChanged } from '../lib/artifact.mjs';
-import { AGENT_EMITTED, round } from './common.mjs';
+import { stepTypes, round } from './common.mjs';
 
 /** Wilson's 95% interval of a proportion. */
 export function wilson(k, n, z = 1.959963984540054) {
@@ -95,8 +95,7 @@ export function normCompliance(runs) {
 
 /** The agent's tool calls: 1.0's agent-emitted events and 0.8's own builds, test
  *  runs and refused calls, and its submissions. */
-const AGENT_08 = new Set([...AGENT_EMITTED, 'exec.build', 'exec.test', 'agent.rejected']);
-export const agentSteps = (r) => r.events.filter((e) => (r.schema === 'aoi-trace/0.7' ? AGENT_EMITTED : AGENT_08).has(e.type)).length + r.submissions.length;
+export const agentSteps = (r) => r.events.filter((e) => stepTypes(r).has(e.type)).length + r.submissions.length;
 
 export function developmentCost(runs) {
   const row = (xs) => {

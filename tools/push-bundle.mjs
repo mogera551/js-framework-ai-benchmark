@@ -6,11 +6,12 @@
 // It refuses an argument it does not know (#19; audit §317): 1.1 re-freezes the
 // harness this module is part of, so the check moves no identifier 1.0 compared on.
 //
-// §3.1: "The C1 push bundle is assembled by the harness, not the agent: the
-// fixed retriever is applied to the run's own prompt over the WHOLE sealed
-// corpus, and the top-ranked documents are concatenated up to the τ budget. The
-// agent performs no search under C1, so the identifiability argument of §3.3 is
-// unaffected."
+// §3.1 (1.0): "The C1 push bundle is assembled by the harness, not the agent:
+// the fixed retriever is applied to the run's own prompt over the WHOLE sealed
+// corpus, and the documents are taken whole in rank order into the τ budget, one
+// that does not fit in what is left of it being passed over and the next one
+// tried. The agent performs no search under C1, so the identifiability argument
+// of §3.3 is unaffected."
 //
 // AND WHAT "UNIFORM ACROSS FWS" MEANS, WHICH §3.1 SEPARATES BY HAND BECAUSE A
 // CONSUMER READ IT THE OTHER WAY: "the retriever, the corpus it ranks over, the
@@ -102,12 +103,13 @@ export function promptFor(taskId, framework, variant = 'v1') {
 }
 
 /**
- * The bundle: the top-ranked documents concatenated up to the budget.
+ * The bundle: the documents taken whole in rank order into the budget.
  *
- * A document that does not fit whole is NOT truncated. §3.1 says "the
- * top-ranked documents are concatenated up to the τ budget", and half a
- * document is a document whose meaning the budget decided — so the assembler
- * stops at the last one that fits and records what it left behind. A harness
+ * A document that does not fit whole is NOT truncated: half a document is a
+ * document whose meaning the budget decided. It is passed over and the next one
+ * tried, as §3.1 says and as take() below has always done (this comment said the
+ * assembler stopped at the first that did not fit; carry-forward's instruments
+ * list), and what was left behind is recorded. A harness
  * that cut mid-document would hand two frameworks different halves of the same
  * page for reasons that have nothing to do with either.
  */

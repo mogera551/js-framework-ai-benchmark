@@ -111,3 +111,10 @@ export const isComprehension = (r) => r.type === 'Comprehension';
 export const ladderLive = (r) => (r.cond === 'c2' || r.cond === 'c3') && !isComprehension(r);
 /** §2.2's agent-emitter events: §2.3's step unit (the submission is harness-emitted). */
 export const AGENT_EMITTED = new Set(['agent.step', 'gen.edit', 'retrieval.query', 'doc.open']);
+// aoi-trace/0.8 (1.1): the agent's own exec.build and exec.test and a refused call
+// are agent steps too; a 0.7 trace's exec.build was the harness's own build.
+export const AGENT_EMITTED_08 = new Set([...AGENT_EMITTED, 'exec.build', 'exec.test', 'agent.rejected']);
+/** The event types that are agent steps in this run's trace. */
+export const stepTypes = (r) => (r.schema === 'aoi-trace/0.8' ? AGENT_EMITTED_08 : AGENT_EMITTED);
+/** 1.1's §2.3: the steps that change nothing, which N_idle counts under unchanging_steps. */
+export const UNCHANGING = new Set(['agent.step', 'retrieval.query', 'doc.open', 'agent.rejected']);

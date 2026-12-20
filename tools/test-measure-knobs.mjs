@@ -156,7 +156,7 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
   reset();
   // Every unaided green arrives at the first submission, which is the pilot
   // shape §6.4's n_sub row predicts: the criterion returns 1 and that is under
-  // the registered bound of 3.
+  // the registered bound of 4.
   for (let i = 0; i < 12; i += 1) writeTrace(`g${i}`, { script: ['step', 0] });
   const m = measure();
   check(m.json.n_sub.returns === 1 && m.json.n_sub.branch === 'below_bound',
@@ -313,6 +313,63 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
   check(r.longest_non_shrinking_streak === 5,
     'and the unreadable submissions count as no progress, not as a shrink: the streak runs through them',
     `streak ${r.longest_non_shrinking_streak} (expected 5: the five submissions after the first, none shrinking)`);
+}
+
+// ---- 1.1: aoi-trace/0.8 and N_idle's unit (audit §318) ----------------------------------
+// A 0.8 trace written directly: 'r' a read (agent.step), 'w' a write (gen.edit),
+// 'b' the agent's build (exec.build), 'x' a refused call (agent.rejected), and a
+// number a submission at that green distance.
+function write08(name, script, { idle = 'unchanging_steps', condition = { tau: 0, pull: 'clean' } } = {}) {
+  const ev = [];
+  let subs = 0;
+  for (const it of script) {
+    if (it === 'r') ev.push({ type: 'agent.step', tool: 'read_file', args_digest: 'd' });
+    else if (it === 'w') ev.push({ type: 'gen.edit', files: ['src/App.tsx'], tokens_out: 1 });
+    else if (it === 'b') ev.push({ type: 'exec.build', ok: true, diagnostics: [] });
+    else if (it === 'x') ev.push({ type: 'agent.rejected', tool: 'nope', reason: 'unknown_tool' });
+    else {
+      subs += 1;
+      ev.push({ type: 'artifact.snapshot', submission_index: subs, tree_hash: `h${subs}`, files: ['src/App.tsx'] });
+      ev.push({ type: 'harness.build', submission_index: subs, ok: true, diagnostics: [] });
+      ev.push({ type: 'exec.accept', submission_index: subs, core: Array.from({ length: 3 }, (_, i) => ({ test_id: `a${i}`, passed: i >= it })), new_regressions: [], green: it === 0 });
+    }
+  }
+  ev.push({ type: 'run.end', status: 'not_green', gates: { boot: true, core: false } });
+  writeFileSync(join(DIR, `${name}.json`), JSON.stringify({ schema: 'aoi-trace/0.8', run: { task: { id: 't-note-list' }, framework: { name: 'react' }, condition, trial: 1, knobs: { n_sub: 10, N_stall: 3, N_idle: 10, idle_counts: idle, run_limit: { wall_clock: 60, tokens: 920100, tool_calls: 600 } } }, events: ev }));
+}
+{
+  reset();
+  // Six steps before the first submission, of which the longest unchanging run is
+  // three: a write and an exec.build reset it, a refused call does not.
+  for (let i = 0; i < 4; i += 1) write08(`u${i}`, ['r', 'r', 'w', 'r', 'x', 'r', 'b', 2]);
+  const m = measure(['--version', '1.1']);
+  check(m.status === 0 && m.json.N_idle.k === 4 && m.json.N_idle.statistic.max === 3,
+    'at 0.8, N_idle reads the longest run of steps that changed nothing before the first submission, a refused call among them',
+    `exit ${m.status} ${m.stderr} statistic ${JSON.stringify(m.json?.N_idle?.statistic)}`);
+  check(m.json.runs[0].steps_to_first_submission === 7,
+    'control: every agent step is still counted, the agent\'s own exec.build among them at 0.8', `steps ${m.json.runs[0].steps_to_first_submission}`);
+}
+{
+  reset();
+  write08('new', ['r', 'w', 2]);
+  writeTrace('old', { knobs: {}, script: ['step', 'step', 2] });
+  const m = measure(['--version', '1.1']);
+  check(m.status === 2 && /mixes two units/.test(m.stderr), 'a population mixing 0.7\'s every_step and 1.1\'s unit is refused', `exit ${m.status} ${m.stderr}`);
+}
+{
+  reset();
+  write08('c3', ['r', 'r', 2], { condition: { tau: 0, pull: 'adversarial' } });
+  write08('c2', ['r', 2]);
+  const m = measure(['--version', '1.1']);
+  check(m.json.N_idle.k === 2, 'the trigger is live under C3 as under C2 (§2.3)', `k ${m.json.N_idle.k}`);
+}
+{
+  reset();
+  // Every unaided green at the third submission: the criterion returns 3, under n_sub's bound of 4.
+  for (let i = 0; i < 12; i += 1) writeTrace(`s${i}`, { script: ['step', 2, 1, 0] });
+  const m = measure();
+  check(m.json.n_sub.returns === 3 && m.json.n_sub.branch === 'below_bound' && m.json.n_sub.registered_bound === 4,
+    'n_sub\'s bound is 4, two above N_stall\'s', `returns ${m.json.n_sub.returns} branch ${m.json.n_sub.branch} bound ${m.json.n_sub.registered_bound}`);
 }
 
 // ---- a read-out over nothing refuses ------------------------------------------------

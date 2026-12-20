@@ -32,6 +32,10 @@
 // THE LEDGER is the draft's two disposition tables, "The issues" and "The carried
 // items". An item none of whose changes closes it is open; --open lists it.
 //
+// A §6.4 ROW'S NAME CELL may move, by an edit marked "cell": "name" that reaches nothing
+// else of the row: 1.1 measures, and what a row registers may change with it (N_idle's
+// unit, audit §294). Its value cell stays under build-1.0.mjs's rule.
+//
 // WHAT IS REFUSED, beyond build-1.0.mjs's: an item the ledger does not have; an item
 // closed twice, or in a way that is not one of the three; an item closed that the
 // change does not list; "carried" without what stays open.
@@ -67,7 +71,7 @@ export function ledgerItems(draft) {
 
 /** Apply the changes and settle the ledger. Returns build-1.0's result with closed and open. */
 export function build(base, changes, items, rationale = '') {
-  const r = build10(base, changes, [], rationale);
+  const r = build10(base, changes, [], rationale, { names: true });
   const ledger = new Set(items);
   const closed = new Map();
   const touched = new Map();

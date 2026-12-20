@@ -57329,3 +57329,28 @@ test-score-1.1 45/0（二つの読みは読みで通る組にだけ付く、通�
 test-build-1.1 17/0（台帳は二つの表だけを読み「7, 8, 12」の行を分ける、閉じた項目は open から消え触れただけの項目は残る、carried と declined、台帳に無い項目・items に無い項目を閉じる・三つ以外の閉じ方・open の無い carried・二度閉じる・items が一覧でない、を断る、1.0 の拒否（一意でない find、監査を名指さない user、§6.4 の値の欄）がそのまま効く）。
 
 ---
+
+## §314 Step 3 の 9（2）—— 1.1 の本文：trace の型 0.8（§2.1・§2.2）と §2.3 の N_idle・中立の step。§6.4 の行の名前の欄を記録つきで動かせるようにした
+
+2026-12-20。§313 の作り方で、最初の二群の変更を書いた。
+
+### 1. 変更（`docs/AOI-spec-1.1-changes/01-trace-0.8.json`、`02-hints.json`）
+
+- **#25（閉じた）**：題の欄と §2.1 の trace の型を `aoi-trace/0.8` に。§2.1 に「0.8 に進む七つ」（`harness.build`・`model.call`・`agent.rejected` の三型、`stop_reason: external`、`knobs.idle_counts`、`hint.given.wording`、継続的な変更の腕の `series`）。`idle_counts` は N_idle の値が数えるものを変えるので、0.7 の読み手が誤読する変更として数えた。
+- **carry-forward 8（閉じた）**：ハーネス自身のビルドは `harness.build`（§2.2 に行）、`exec.build` はエージェントだけ。Comprehension の boot gate が not-applicable なのは 1.0 の本文どおりで、ハーネスの直し（§301）。
+- **#22（触れた）**：エージェントの二つの道具は C2・C3 のコード課題だけで出し、他では出さない。出していない道具・形の誤った呼び出しは答えて `agent.rejected`。`exec.test` は出荷テストを出荷した runner manifest で走らせる。出荷テストそのもの（§4.5-c、carry-forward 23）は別の群で。
+- **#15・#33（触れた）**：`model.call` と `agent.rejected` の行。
+- **carry-forward 12（閉じた）**：外からの停止は `external`＋`stopped_by`、扱いは fault と同じ（分母に残り §7.5 で数える。分母から外すかは §13-11 の問いのまま）、計画は最初の外からの停止で止まる。
+- **carry-forward 13（触れた）**：N_idle は何も変えない step（`agent.step`・`retrieval.query`・`doc.open`・`agent.rejected`）を続けて数え、`gen.edit`・エージェントの `exec.*`・提出でリセット、一つの値をすべての FW に。§6.4 の N_idle の行の名前と出典の欄も合わせた（値は Step 5 で pilot が決める）。
+- **carry-forward 25（閉じた）**：規範の無い課題は step 1 の代わりに中立の step だけを受け取る。`hint.given.wording`。
+
+### 2. 道具
+
+- **§6.4 の行の名前の欄**：1.0 の道具は名前の欄が動くことを断る（1.0 は値を動かさない版）。1.1 は測る版で、N_idle の行は数える単位が変わるので名前が動く。`build-1.0.mjs` の `build()` に、呼び出し側が `{ names: true }` を渡したときだけ、`"cell": "name"` の印のある編集が行の名前の欄だけを動かせるようにした（名前の欄の外に届く編集は断る）。1.0 は渡さないので、1.0 の本文はバイト一致のまま（`build-1.0 --check`、test-build-1.0 32/0）。`build-1.1.mjs` は渡す。test-build-1.1 20/0（印のある名前の変更は通る、印の無いものと値の欄に届くものは断る）。
+- **書いている途中の誤り**：補助の関数が終わりの印の無い範囲を行末まで取り、そのまま置き換えた五つの編集が文の残りを落としていた（二つは道具が §6.4 で断って見つかった）。範囲を一意の語句そのものに直し、組み立て直した。1.0 との語単位の差分で、消えたのが意図した語だけであることを確かめた。
+
+### 3. 閉じた項目
+
+50 のうち 4（#25、carry-forward 8・12・25、すべて settled）。
+
+---

@@ -41,6 +41,9 @@
 //            beside the registered figures and leaving them in place, a value the
 //            registry object settled; `ground` then names that object. In a row with both,
 //            the registered numbers must stand first and in order.
+//            With "cell": "name", allowed only where the caller passes { names: true }
+//            (build-1.1.mjs does: 1.1 measures, and what a row registers may change),
+//            it moves a §6.4 row's name cell and nothing else of the row.
 //   no_edit  in place of edits: why the text needs none
 //
 // WHAT IS REFUSED: a find that is absent or not unique; a change without a ground; a
@@ -75,7 +78,7 @@ export function ledgerEntries(text) {
 }
 
 /** Apply the changes in order. Returns { text, problems, applied }. */
-export function build(base, changes, ledgerIds, rationale = '') {
+export function build(base, changes, ledgerIds, rationale = '', opts = {}) {
   const problems = [];
   const secs = sections(base);
   const reasons = sections(rationale);
@@ -84,6 +87,7 @@ export function build(base, changes, ledgerIds, rationale = '') {
   let applied = 0;
   const prose = []; // edits that say they touch a value cell's prose
   const settledAt = []; // and that state a settled value beside the registered one
+  const renamed = []; // and, where opts.names allows it (1.1), that move a row's name cell
   for (const c of changes) {
     const name = `${c.file ?? ''} ${c.id ?? '(no id)'}`.trim();
     const bad = (why) => problems.push(`${name}: ${why}`);
@@ -108,7 +112,12 @@ export function build(base, changes, ledgerIds, rationale = '') {
       if (e.find === e.replace) { bad(`an edit of §${e.in} that changes nothing`); continue; }
       const n = s.body.split(e.find).length - 1;
       if (n !== 1) { bad(`§${e.in}: found ${n} times: "${e.find.slice(0, 90)}"`); continue; }
-      if (e.cell && (!['prose', 'settled'].includes(e.cell) || e.in !== '6.4' || e.file)) { bad(`"cell": "${e.cell}" is for the prose of a §6.4 value cell, or a settled value stated in one`); continue; }
+      if (e.cell && (!['prose', 'settled', ...(opts.names ? ['name'] : [])].includes(e.cell) || e.in !== '6.4' || e.file)) { bad(`"cell": "${e.cell}" is for the prose of a §6.4 value cell, or a settled value stated in one${opts.names ? ", or a row's name cell" : ''}`); continue; }
+      if (e.cell === 'name') {
+        const at = s.body.split(LF).findIndex((l) => l.includes(e.find));
+        if (!(cells(s.body.split(LF)[at] ?? '')[0] ?? '').includes(e.find)) { bad('a name-cell edit reaches outside the name cell'); continue; }
+        renamed.push(at);
+      }
       if (e.cell === 'settled' && !/registry@[0-9a-f]{16}/.test(c.ground ?? '')) { bad('a settled value names no registry object'); continue; }
       if (e.cell === 'settled' && !e.replace.startsWith(e.find)) { bad('a settled value is stated after the registered one, which stays'); continue; }
       if (e.cell === 'settled') settledAt.push(s.body.split(LF).findIndex((l) => l.includes(e.find)));
@@ -127,13 +136,13 @@ export function build(base, changes, ledgerIds, rationale = '') {
   const a = rows(base), b = rows(text);
   const reg = secs.find((x) => labelOf(x.heading) === '6.4');
   const named = (xs) => new Set(xs.map((i) => cells(reg.body.split(LF)[i] ?? '')[0]));
-  const proseRows = named(prose), settledRows = named(settledAt);
+  const proseRows = named(prose), settledRows = named(settledAt), renamedRows = named(renamed);
   if (a && b) {
     if (a.length !== b.length) problems.push(`§6.4: ${b.length} rows against ${a.length}`);
     else a.forEach((l, i) => {
       const x = cells(l), y = cells(b[i]);
       const row = x[0].split(' (')[0].replace(/\*\*/g, '');
-      if (x[0] !== y[0]) problems.push(`§6.4 ${row}: the name cell moved`);
+      if (x[0] !== y[0] && !renamedRows.has(y[0])) problems.push(`§6.4 ${row}: the name cell moved`);
       if (x[1] !== y[1]) {
         if (settledRows.has(y[0]) && proseRows.has(y[0])) {
           const n = numbers(x[1]);

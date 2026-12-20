@@ -53,6 +53,12 @@ refused(change({ items: 'x' }), /not a list/, 'items that are not a list are ref
 refused(change({ edits: [{ in: '2.3', find: 'same word', replace: 'x' }] }), /found 2 times/, 'an ambiguous find is refused, as in 1.0');
 refused(change({ kind: 'user' }), /names no audit section/, 'a decision of the user cites the audit, as in 1.0');
 refused(change({ edits: [{ in: '6.4', find: '| 5 |', replace: '| 6 |' }] }), /value cell moved/, 'a registered value does not move, as in 1.0');
+{
+  const r = build(BASE, [change({ edits: [{ in: '6.4', cell: 'name', find: 'x_1 (a)', replace: 'x_1 (b)' }] })], ITEMS);
+  ok(!r.problems.length && r.text.includes('| x_1 (b) | 5 |'), 'a row\'s name cell moves when the edit says so', JSON.stringify(r.problems));
+}
+refused(change({ edits: [{ in: '6.4', find: 'x_1 (a)', replace: 'x_1 (b)' }] }), /name cell moved/, 'a name cell does not move unmarked');
+refused(change({ edits: [{ in: '6.4', cell: 'name', find: 'x_1 (a) | 5', replace: 'x_1 (b) | 6' }] }), /outside the name cell/, 'a name-cell edit that reaches the value is refused');
 
 console.log(`${passed + failed} checks, ${failed} failing`);
 process.exit(failed ? 1 : 0);

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "#25 aoi-trace/0.8",
+    "kind": "user",
+    "items": [
+      "#25",
+      "#12",
+      "#15",
+      "#33",
+      "carry-forward 13",
+      "carry-forward 25"
+    ],
+    "closes": {
+      "#25": "settled"
+    },
+    "settled": "The trace schema is aoi-trace/0.8, cut once from 0.7: three event types, an external stop, the run header's series, knobs.idle_counts and hint.given.wording.",
+    "ground": "audit §294 (what the harness does), §300 (the cut, schema/aoi-trace-0.8.schema.json) and §301 (the harness); the draft, Step 3: one cut (#25).",
+    "edits": [
+      {
+        "in": "title",
+        "find": "The trace schema is `aoi-trace/0.7`, and `schema/aoi-trace-0.7.schema.json` stays frozen and unedited: no change of 1.0 touches a trace's payload, and the request configuration is identified by `harness@v`, which every trace stamps and whose coverage §2.1 names.",
+        "replace": "The trace schema is `aoi-trace/0.8`, in `schema/aoi-trace-0.8.schema.json`; §2.1 says what it adds to `aoi-trace/0.7`, whose artifact stays frozen and unedited for the traces of AOI@2026-12. The request configuration is identified by `harness@v`, which every trace stamps and whose coverage §2.1 names."
+      },
+      {
+        "in": "2.1",
+        "find": "  \"schema\": \"aoi-trace/0.7\",",
+        "replace": "  \"schema\": \"aoi-trace/0.8\","
+      },
+      {
+        "in": "2.1",
+        "find": "    \"knobs\": { \"n_sub\": \"...\", \"N_stall\": \"...\", \"N_idle\": \"...\", \"run_limit\": { \"wall_clock\": \"...\", \"tokens\": \"...\", \"tool_calls\": \"...\" } }",
+        "replace": "    \"knobs\": { \"n_sub\": \"...\", \"N_stall\": \"...\", \"N_idle\": \"...\", \"idle_counts\": \"unchanging_steps\", \"run_limit\": { \"wall_clock\": \"...\", \"tokens\": \"...\", \"tool_calls\": \"...\" } }"
+      },
+      {
+        "in": "2.1",
+        "find": "**The field is 0.7's**, and a rule reading it is not applicable to a 0.6 trace, which carries none.",
+        "replace": "**The field is 0.7's**, and a rule reading it is not applicable to a 0.6 trace, which carries none. **`idle_counts` is 0.8's**: it names which agent steps N_idle counted (§2.3), and a 0.7 trace, which carries none, counted every one."
+      },
+      {
+        "in": "2.1",
+        "find": "- `run.end` gains `stop_reason` with the `ceiling` that accompanies it, with `aborted` widened from a run the resource ceiling stopped to a run the harness stopped for either reason, the field naming which and present on a green run the harness stopped as well — a consumer written against 0.6 reads every `aborted` trace as a ceiling stop, which is a change to what a payload value means and the case the criterion counts (§2.2).",
+        "replace": "- `run.end` gains `stop_reason` with the `ceiling` that accompanies it, with `aborted` widened from a run the resource ceiling stopped to a run the harness stopped for either reason, the field naming which and present on a green run the harness stopped as well — a consumer written against 0.6 reads every `aborted` trace as a ceiling stop, which is a change to what a payload value means and the case the criterion counts (§2.2).\n\n**It advances to `aoi-trace/0.8` for seven:**\n\n- three event types (§2.2): `harness.build`, the harness's own build at a submission, which a 0.7 trace writes as the agent's `exec.build`; `model.call`, the usage of each request to the model's API; and `agent.rejected`, an agent call the harness refuses, which a 0.7 trace leaves without an event;\n- `run.end.stop_reason` takes `external`, with `stopped_by` naming the credential, the budget or the host that stopped the run (§2.2);\n- `knobs` carries `idle_counts` (above), and N_idle counts the agent steps that change nothing (§2.3) — a change to what a payload value means, which a consumer written against 0.7 would misread;\n- `hint.given` carries `wording`, `ladder` or `neutral` (§2.3);\n- the run header carries `series` where the run is a stage of the continuous-change arm (§10): the series' id, the stage, the number of stages, whether the stage starts from the run's own earlier tree or from the reference, and the hash of the tree it starts from. A run outside the arm carries none."
+      }
+    ]
+  },
+  {
+    "id": "carry-forward 8: the harness's own build has an event of its own",
+    "kind": "user",
+    "items": [
+      "carry-forward 8",
+      "#22"
+    ],
+    "closes": {
+      "carry-forward 8": "settled"
+    },
+    "settled": "The harness's own build is harness.build and exec.build is the agent's alone; a Comprehension run records the boot gate not-applicable, as §2.2 and §6.1 already say.",
+    "ground": "audit §294 (an event type of the harness's own, #25) and §300; the not-applicable boot gate needed no schema change, 0.7 having it, and the harness writes it (audit §301).",
+    "edits": [
+      {
+        "in": "2.2",
+        "find": "**It does not decide `gates.boot`**: the emitter is the agent, and §6.1 sets the boot gate from the harness's own build instead |",
+        "replace": "**It does not decide `gates.boot`**: the emitter is the agent, and §6.1 sets the boot gate from the harness's own build, `harness.build`, instead |"
+      },
+      {
+        "in": "2.2",
+        "find": "| `exec.test` | agent | passed[], failed[] — the **repository-shipped** tests only (§4.5-c) | **no scored quantity reads this event.** Published as a diagnostic in **§7.5's exec.test invocations row** |",
+        "replace": "| `exec.test` | agent | passed[], failed[] — the **repository-shipped** tests only (§4.5-c) | **no scored quantity reads this event.** Published as a diagnostic in **§7.5's exec.test invocations row** |\n| `harness.build` | harness | submission_index, ok, diagnostics[{file, line, code}] — **the harness's own build of the submitted tree**, one event per submission of a code-producing task | the `build_ok` of the submission's checkpoint, and so `gates.boot` (§6.1); no published quantity reads `diagnostics[]` |"
+      }
+    ]
+  },
+  {
+    "id": "#22 the agent's exec tools",
+    "kind": "user",
+    "items": [
+      "#22",
+      "carry-forward 23"
+    ],
+    "settled": "The harness offers the agent exec.build and exec.test under C2 and C3 on a code-producing task and nowhere else; a call it does not offer is answered and recorded as agent.rejected.",
+    "ground": "audit §294 (decision 2 of Step 2: the tools under C2 and C3, never inside §5.2-P's one-shot window) and §301.",
+    "edits": [
+      {
+        "in": "2.2",
+        "find": "and it means that agent-emitted pair at each of them.",
+        "replace": "and it means that agent-emitted pair at each of them. **The harness offers the agent the two tools behind that pair under C2 and C3, on a code-producing task, and nowhere else**: under C0, C1 and C-mix it offers neither (§5.2-P, §3.5), and a Comprehension run has no tree to build. `exec.test` runs the task's repository-shipped tests under the runner manifest shipped with them (§4.5-c). A call to a tool the harness does not offer, or of a shape it cannot carry out, is answered and recorded as `agent.rejected`, and changes nothing in the tree."
+      }
+    ]
+  },
+  {
+    "id": "#15 #33 model.call and agent.rejected",
+    "kind": "user",
+    "items": [
+      "#15",
+      "#33",
+      "instruments list"
+    ],
+    "settled": "A request to the model's API is a model.call event with its usage; a refused agent call is an agent.rejected event, a step that changes nothing.",
+    "ground": "audit §296 (#15's development cost reads input tokens, recorded under #25) and §300–§301; carry-forward's instruments list: a call of the wrong shape, or to a tool that is not offered, left no event.",
+    "edits": [
+      {
+        "in": "2.2",
+        "find": "| `agent.step` | agent | tool, args_digest — **one event per agent tool invocation that produces no other event**, working-tree reads included. It exists so that the unit N_idle is measured in (§2.3) covers every action the agent can take | N_idle (§2.3) is the only **scored-side** consumer; the agent-step distribution §7.5's agent steps and unhinted phase row publishes reads the *unit* — every agent-emitter event, this one among them — and **§7.5's exec.test invocations row** counts agent-emitted `exec.*` events and never this one: an `exec.test` invocation produces an `exec.test` event and therefore no `agent.step` event, while still advancing §2.3's step count through its own event |",
+        "replace": "| `agent.step` | agent | tool, args_digest — **one event per agent tool invocation that produces no other event**, working-tree reads included. It exists so that the unit N_idle is measured in (§2.3) covers every action the agent can take | N_idle (§2.3) is the only **scored-side** consumer; the agent-step distribution §7.5's agent steps and unhinted phase row publishes reads the *unit* — every agent-emitter event, this one among them — and **§7.5's exec.test invocations row** counts agent-emitted `exec.*` events and never this one: an `exec.test` invocation produces an `exec.test` event and therefore no `agent.step` event, while still advancing §2.3's step count through its own event |\n| `agent.rejected` | agent | tool, reason — `unknown_tool`, a tool the harness does not offer under the run's condition and task type, or `bad_arguments`, a call it cannot carry out as made, a write outside the working tree among them — **one event per agent tool invocation the harness refuses**, which produces no other event | N_idle (§2.3), as a step that changes nothing; the agent-step distribution §7.5's agent steps and unhinted phase row publishes reads it as part of the unit |"
+      },
+      {
+        "in": "2.2",
+        "find": "| `run.end` | harness | status, stop_reason, ceiling, gates{boot, core}, checkpoints[{kind, build_ok, core_passed_any, evidential}] — `stop_reason` is present exactly where the harness stopped the run, whether the run ended `green` or `aborted`, is absent where the run ended on its own or at the submission cap, and takes `run_limit` or `harness_fault`; `ceiling` is present exactly where `stop_reason` is `run_limit` and names which of run_limit's three ceilings bound — `wall_clock`, `tokens` or `tool_calls` (§6.4) — which is the breakdown §7.5's agent steps and unhinted phase row publishes and which nothing else in a trace supplies, the three ceilings being registered together and binding whichever comes first (both defined below); `checkpoints[]` records **every harness build checkpoint** of the run in order (defined below), and `gates` is the disjunction over the entries carrying `evidential`: `gates.boot` fails exactly where no evidential checkpoint had `build_ok`, `gates.core` exactly where none had `core_passed_any`, and a run holding no evidential checkpoint takes for `gates.core` the verdict its starting tree carries (defined below) and **fails `gates.boot`, a disjunction over an empty set being false** — which is the reading this row's own rule gives. **`gates.boot` is recorded not-applicable only where `build_ok` is not-applicable at every checkpoint, which is every Comprehension run** (§6.1), this row being the payload definition site for that field. The list is carried whole, unevidential entries included, so both gates are re-derivable from the trace by the disjunction this row states, the starting tree's verdict being the one input the trace does not carry, rather than asserted as verdicts by the harness — **which is a claim about the gates and not about `evidential`**: a checkpoint outside a submission produces no artifact and no `tree_hash` (defined below), so the tree the flag was computed on is not in the published set and the flag is a harness computation a reader takes on trust, §2.4 recording the residue and what would close it | aggregation, gate application |",
+        "replace": "| `run.end` | harness | status, stop_reason, ceiling, gates{boot, core}, checkpoints[{kind, build_ok, core_passed_any, evidential}] — `stop_reason` is present exactly where the harness stopped the run, whether the run ended `green` or `aborted`, is absent where the run ended on its own or at the submission cap, and takes `run_limit` or `harness_fault`; `ceiling` is present exactly where `stop_reason` is `run_limit` and names which of run_limit's three ceilings bound — `wall_clock`, `tokens` or `tool_calls` (§6.4) — which is the breakdown §7.5's agent steps and unhinted phase row publishes and which nothing else in a trace supplies, the three ceilings being registered together and binding whichever comes first (both defined below); `checkpoints[]` records **every harness build checkpoint** of the run in order (defined below), and `gates` is the disjunction over the entries carrying `evidential`: `gates.boot` fails exactly where no evidential checkpoint had `build_ok`, `gates.core` exactly where none had `core_passed_any`, and a run holding no evidential checkpoint takes for `gates.core` the verdict its starting tree carries (defined below) and **fails `gates.boot`, a disjunction over an empty set being false** — which is the reading this row's own rule gives. **`gates.boot` is recorded not-applicable only where `build_ok` is not-applicable at every checkpoint, which is every Comprehension run** (§6.1), this row being the payload definition site for that field. The list is carried whole, unevidential entries included, so both gates are re-derivable from the trace by the disjunction this row states, the starting tree's verdict being the one input the trace does not carry, rather than asserted as verdicts by the harness — **which is a claim about the gates and not about `evidential`**: a checkpoint outside a submission produces no artifact and no `tree_hash` (defined below), so the tree the flag was computed on is not in the published set and the flag is a harness computation a reader takes on trust, §2.4 recording the residue and what would close it | aggregation, gate application |\n| `model.call` | harness | input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, stop_reason, attempts — **one event per request to the model's API**, a failed request included with no usage | **no scored quantity reads this event**; §7.5's development cost row |"
+      }
+    ]
+  },
+  {
+    "id": "carry-forward 12: a stop from outside the run",
+    "kind": "user",
+    "items": [
+      "carry-forward 12"
+    ],
+    "closes": {
+      "carry-forward 12": "settled"
+    },
+    "settled": "A credential, a budget or the host that stops a run is stop_reason external with stopped_by, disposed of as a fault is; a plan of runs stops at the first such run.",
+    "ground": "audit §300 (the value) and §301 (the harness writes it, and tools/pilot.mjs stops its plan there); 0.9 wrote such stops as harness_fault, and its sonnet half ran eleven more runs into an expired key (audit §261). Whether such runs leave the denominators stays §13-11's question.",
+    "edits": [
+      {
+        "in": "2.2",
+        "find": "and takes `run_limit` or `harness_fault`;",
+        "replace": "and takes `run_limit`, `harness_fault` or `external`, the last with `stopped_by` — `credential`, `budget` or `host` — naming what stopped the run from outside it;"
+      },
+      {
+        "in": "2.2",
+        "find": "on **`harness_fault`**, a failure of the instrument, whichever `run.end.stop_reason` names",
+        "replace": "on **`harness_fault`**, a failure of the instrument, or on **`external`**, a credential, a budget or the host stopping the run from outside it, whichever `run.end.stop_reason` names"
+      },
+      {
+        "in": "2.2",
+        "find": "**The two reasons are recorded apart and disposed of alike** — a run either one stopped short of green stays in every denominator it would otherwise have entered, on the disposal this section registers for aborted and unsubmitted runs — and what the field adds is visibility: the runs a fault stopped are counted in §7.5's submission and green rates row, and whether they should leave those denominators instead is §13-11's question and not a disposal this version makes. **An action of the agent's that the harness can answer is answered and is never a fault** — a refused action, a document that does not resolve, a tool the harness does not offer — so a fault is one the subject cannot produce, and the count §7.5's submission and green rates row carries is a count of the instrument's failures and of nothing the agent chose.",
+        "replace": "**The three reasons are recorded apart and disposed of alike** — a run any one of them stopped short of green stays in every denominator it would otherwise have entered, on the disposal this section registers for aborted and unsubmitted runs — and what the field adds is visibility: the runs a fault or an external stop ended are counted in §7.5's submission and green rates row, and whether they should leave those denominators instead is §13-11's question and not a disposal this version makes. **An action of the agent's that the harness can answer is answered and is never a fault** — a refused action, a document that does not resolve, a tool the harness does not offer — so a fault is one the subject cannot produce, and the count §7.5's submission and green rates row carries is a count of the instrument's failures and of nothing the agent chose; an external stop is neither the agent's nor the instrument's. **A plan of runs stops at the first run an external stop ended**, so that a credential or a budget that has run out does not end the plan's remaining runs the same way."
+      }
+    ]
+  }
+]

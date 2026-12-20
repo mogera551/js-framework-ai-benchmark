@@ -1,0 +1,63 @@
+[
+  {
+    "id": "carry-forward 13: what N_idle counts",
+    "kind": "user",
+    "items": [
+      "carry-forward 13"
+    ],
+    "settled": "N_idle counts consecutive agent steps that change nothing — reads, retrieval queries, document opens and refused calls — and a write, an agent-emitted exec.* or a submission resets the count; one value serves every framework.",
+    "ground": "audit §294 (decision 2 of Step 2: N_idle counts the steps that change nothing, one value) and §301 (the harness, knobs.idle_counts); carry-forward 13 asked whether reading the working tree counts as fast as other steps.",
+    "edits": [
+      {
+        "in": "2.3",
+        "find": "or no submission has occurred within N_idle **agent steps**, one agent step being one tool invocation the agent makes, every one of which the harness records as an event of a type whose emitter is the agent (§2.2) — the unit is defined here because N_idle is measured in it (both parameters, §6.4).",
+        "replace": "or N_idle consecutive **agent steps** have changed nothing, one agent step being one tool invocation the agent makes, every one of which the harness records as an event of a type whose emitter is the agent (§2.2) — the unit is defined here because N_idle is measured in it (both parameters, §6.4). **A step changes nothing where its event is an `agent.step` — a read of the working tree among them —, a `retrieval.query`, a `doc.open` or an `agent.rejected`; a `gen.edit`, an agent-emitted `exec.*` and a submission each reset the count**, so an agent that writes, builds or tests its own work is not idle. One value serves every framework. `knobs.idle_counts` records the rule a run executed under (§2.1); a 0.7 trace counted every agent step, and only a submission reset the count."
+      },
+      {
+        "in": "2.3",
+        "find": "**What the unit does cover is every working-tree read**, and that has a consequence: the interval is consumed by exploration as well as by work, so a framework whose scaffold spreads the same code over more files pays more steps to read it, reaches the ladder sooner, and — since a ladder injection is a chain failure for R and a non-completion for A — is scored worse for its file layout. N_idle's value is re-derived on the pilot's observed distribution (§6.4), and §7.5's agent steps and unhinted phase row publishes the achieved unhinted-phase length and agent-step distribution per framework so the confound is visible rather than assumed away. The green distance reads `core[]` and not the repository-shipped tests, so weakening the tests that ship in the working tree cannot make the distance shrink.",
+        "replace": "**What the unit does cover is every working-tree read**, and that has a consequence: the interval is consumed by exploration, work resetting it, so a framework whose scaffold spreads the same code over more files pays more steps to read it, reaches the ladder sooner, and — since a ladder injection is a chain failure for R and a non-completion for A — is scored worse for its file layout. N_idle's value is re-derived on the pilot's observed distribution (§6.4), and §7.5's agent steps and unhinted phase row publishes the achieved unhinted-phase length and agent-step distribution per framework so the confound is visible rather than assumed away. The green distance reads `core[]` and not the repository-shipped tests, so weakening the tests that ship in the working tree cannot make the distance shrink."
+      },
+      {
+        "in": "2.3",
+        "find": "A submission resets the agent-step interval alone; the consecutive-submission count is reset by a submission whose green distance shrank, the counter being a count of consecutive submissions without that shrinkage.** Without the reset the condition that fired is still true at the next step, so steps 1, 2 and 3 are injected in immediate succession and the ladder collapses into a single event; with it, the interval between two submissions is bounded by N_idle only *between resets*, and a run can therefore spend N_idle steps after each of its injections as well as after each of its submissions. The second is the intended shape, and it is the shape run_limit's own derivation is computed against (§6.4). After the third step no injection resets the interval, since nothing is injected there, and a detection restarts its own trigger's count all the same: an idle detection past that step falls at every N_idle agent steps until a submission or the first green. **After the third step the ladder is exhausted, and a further no-progress detection injects nothing**: the run continues to run_limit or to n_sub's submission cap, whichever binds first (§2.2, §6.4), those being the ceilings it has left — **run_limit's own derivation prices that stretch as margin rather than counting it** (§6.4), the row being explicit that the post-exhaustion interval is not separately bounded and cannot be, and §5.2-R's unlock table tops out at step 3 consistently with it. **A post-exhaustion detection is a firing, the first and the ones after it alike.**",
+        "replace": "A submission, a write and an agent-emitted `exec.*` reset the agent-step interval and not the consecutive-submission count; the consecutive-submission count is reset by a submission whose green distance shrank, the counter being a count of consecutive submissions without that shrinkage.** Without the reset the condition that fired is still true at the next step, so steps 1, 2 and 3 are injected in immediate succession and the ladder collapses into a single event; with it, the interval between two submissions is bounded by N_idle only *between resets*, and a run can therefore spend N_idle steps after each of its injections as well as after each of its submissions. The second is the intended shape, and it is the shape run_limit's own derivation is computed against (§6.4). After the third step no injection resets the interval, since nothing is injected there, and a detection restarts its own trigger's count all the same: an idle detection past that step falls at every N_idle agent steps until a submission or the first green. **After the third step the ladder is exhausted, and a further no-progress detection injects nothing**: the run continues to run_limit or to n_sub's submission cap, whichever binds first (§2.2, §6.4), those being the ceilings it has left — **run_limit's own derivation prices that stretch as margin rather than counting it** (§6.4), the row being explicit that the post-exhaustion interval is not separately bounded and cannot be, and §5.2-R's unlock table tops out at step 3 consistently with it. **A post-exhaustion detection is a firing, the first and the ones after it alike.**"
+      },
+      {
+        "in": "6.4",
+        "find": "N_idle (agent steps without a submission before the ladder fires, §2.3)",
+        "replace": "N_idle (consecutive agent steps that change nothing before the ladder fires, §2.3)",
+        "cell": "name"
+      },
+      {
+        "in": "6.4",
+        "find": "Stage 4 single-FW pilot, on the observed distribution of agent steps to first submission",
+        "replace": "Stage 4 single-FW pilot, on the observed distribution of agent steps to first submission; at 1.1, the pilot's runs over every task the row names, both wordings, counted as §2.3 counts"
+      }
+    ]
+  },
+  {
+    "id": "carry-forward 25: a neutral step for a task with no norm",
+    "kind": "user",
+    "items": [
+      "carry-forward 25"
+    ],
+    "closes": {
+      "carry-forward 25": "settled"
+    },
+    "settled": "A task that turns on no norm receives the neutral step in place of step 1, and nothing after it; hint.given.wording records which was given.",
+    "ground": "audit §294 (decision 2 of Step 2: step 1 told agents on 62 of the first measurement's 66 hinted runs on such tasks that a requirement was missing from the prompt) and §301 (ladder/steps.json's neutral entry, checked by tools/check-ladder.mjs).",
+    "edits": [
+      {
+        "in": "2.3",
+        "find": "**A task that turns on no norm receives step 1 alone**, steps 2 and 3 stating the norm the task turns on:",
+        "replace": "**A task that turns on no norm receives the neutral step alone, in place of step 1**: step 1 points to documentation of a requirement the prompt leaves out, which such a task does not have. The neutral step asks the agent to read the task and the working tree again and to submit when it judges the task done; it names no requirement, document or search, and the ladder's checks hold it to the steps' wording rules. Steps 2 and 3 stating the norm the task turns on,"
+      },
+      {
+        "in": "2.2",
+        "find": "| `hint.given` | harness | ladder_step, kind — **`kind` is the trigger that produced the detection, `stall` or `idle`, and §2.3 is its definition site**; the firing shares count §2.3's trace predicates and no published quantity reads this field (§7.5), which leaves it a trace payload §2.4's guarantee lets a reader break down under §2.3's definition | A (intervention), R stage unlocking (§2.3, §5.2-R) |",
+        "replace": "| `hint.given` | harness | ladder_step, kind, wording — **`wording` is `neutral` where the step given was the neutral step a task with no norm receives in place of step 1, and `ladder` otherwise (§2.3)**; **`kind` is the trigger that produced the detection, `stall` or `idle`, and §2.3 is its definition site**; the firing shares count §2.3's trace predicates and no published quantity reads this field (§7.5), which leaves it a trace payload §2.4's guarantee lets a reader break down under §2.3's definition | A (intervention), R stage unlocking (§2.3, §5.2-R) |"
+      }
+    ]
+  }
+]

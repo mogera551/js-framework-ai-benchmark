@@ -112,18 +112,28 @@ const withTraceKey = paid.filter((e) => typeof e.trace === 'string' && e.trace.l
 // is checked against is written in "invocations of any kind ... plus the n_sub
 // submissions themselves", so a submission is inside the count.
 const AGENT_EMITTED = new Set(['agent.step', 'gen.edit', 'retrieval.query', 'doc.open']);
+// aoi-trace/0.8 (1.1): the agent's own exec.build and exec.test and a refused call
+// are invocations too; a 0.7 trace's exec.build was the harness's own build.
+const AGENT_EMITTED_08 = new Set([...AGENT_EMITTED, 'exec.build', 'exec.test', 'agent.rejected']);
 const joined = withTraceKey.map((e) => {
   const p = resolve(ROOT, e.trace);
   if (!existsSync(p)) return null;
   let t;
   try { t = JSON.parse(readFileSync(p, 'utf8')); } catch { return null; }
   const ev = t.events ?? [];
-  const invocations = ev.filter((x) => AGENT_EMITTED.has(x.type)).length
+  const steps = t.schema === 'aoi-trace/0.8' ? AGENT_EMITTED_08 : AGENT_EMITTED;
+  const invocations = ev.filter((x) => steps.has(x.type)).length
     + ev.filter((x) => x.type === 'exec.accept').length;
   // §2.2 at 0.7: the reason the harness stopped the run and, on run_limit,
   // the ceiling that bound; §2.1 at 0.7: the ceilings the run executed under.
   const end = ev.find((x) => x.type === 'run.end') ?? {};
-  return invocations > 0 ? { ...e, invocations, stop_reason: end.stop_reason ?? null, ceiling: end.ceiling ?? null, executed_run_limit: t.run?.knobs?.run_limit ?? null } : null;
+  // CONVERGING WHEN STOPPED (the user's decision at audit §286; carry-forward's
+  // instruments list): a run a ceiling stopped is converging where its green
+  // distance shrank at its last submission against the one before. A run with one
+  // submission has nothing to compare and is counted apart.
+  const remaining = ev.filter((x) => x.type === 'exec.accept').map((x) => (x.core ?? []).filter((c) => !c.passed).length);
+  const converging_when_stopped = end.stop_reason === 'run_limit' && remaining.length >= 2 ? remaining.at(-1) < remaining.at(-2) : null;
+  return invocations > 0 ? { ...e, invocations, stop_reason: end.stop_reason ?? null, ceiling: end.ceiling ?? null, executed_run_limit: t.run?.knobs?.run_limit ?? null, submissions: remaining.length, converging_when_stopped } : null;
 }).filter(Boolean);
 const joinedConverging = joined.filter((e) => e.status === 'green');
 
@@ -251,6 +261,37 @@ const tokenCeiling = {
   })(),
 };
 
+// THE RUNS A CEILING STOPPED WHILE THEY WERE CONVERGING, each beside the candidates.
+// The population both ceilings are derived on is the converging runs, which these
+// are not — the ceiling cut them — so a candidate read on the rest can be one
+// that would have cut them too. Each is published with what it had spent and the
+// candidates, so a reader sees whether the candidate would have let it go on.
+const stoppedWhileConverging = (() => {
+  const stopped = joined.filter((e) => e.stop_reason === 'run_limit');
+  const callCand = callCeiling.wall_clock_buys_invocations?.at_p90_latency ?? null;
+  const tokA = tokenCeiling.candidates_per_invocation?.at_the_candidate_call_ceiling?.from_p90 ?? null;
+  const tokB = tokenCeiling.candidates_per_invocation?.from_p90 ?? null;
+  const runs = stopped.filter((e) => e.converging_when_stopped === true).map((e) => ({
+    trace: e.trace,
+    ceiling: e.ceiling,
+    submissions: e.submissions,
+    invocations: e.invocations,
+    newly_supplied_or_generated: newTokens(e),
+    api_minutes: Number.isFinite(e.api_ms) ? Number((e.api_ms / 60000).toFixed(2)) : null,
+    candidate_call_ceiling: callCand,
+    candidate_token_ceiling: { reading_A: tokA, reading_B: tokB },
+    the_candidates_would_have_let_it_go_on: callCand === null || tokA === null ? null : { calls: e.invocations < callCand, tokens_reading_A: newTokens(e) < tokA, tokens_reading_B: tokB === null ? null : newTokens(e) < tokB },
+  }));
+  return {
+    _what: 'runs the harness stopped on run_limit whose green distance shrank at their last submission (the user\'s decision, audit §286), each with the candidates beside it; they are outside the converging population the candidates are read on',
+    stopped_on_run_limit: stopped.length,
+    converging: runs.length,
+    not_converging: stopped.filter((e) => e.converging_when_stopped === false).length,
+    one_submission_or_none: stopped.filter((e) => e.converging_when_stopped === null).length,
+    runs,
+  };
+})();
+
 const out = {
   _what: "§2.3's fourth resolution step: what the pilot supplies for §6.4's run_limit row. This file registers nothing — §6.4 registers, and that is a spec-side act.",
   measured_by: 'tools/measure-run-limit.mjs',
@@ -261,6 +302,7 @@ const out = {
   ladder_paced_bound: ladderPaced,
   call_ceiling: callCeiling,
   token_ceiling: tokenCeiling,
+  stopped_while_converging: stoppedWhileConverging,
   // §7.5's agent steps and unhinted phase row: the runs aborted on run_limit
   // broken down by which of the three ceilings bound — readable only from a
   // 0.7 trace, which carries the ceiling (§2.2); and, beside it, the ceilings
@@ -287,6 +329,11 @@ console.log(`${paid.length} paid ledger entr(ies), ${converging.length} convergi
 if (out.ceilings_that_bound.joined_traces_carrying_the_field) {
   const c = out.ceilings_that_bound;
   console.log(`  ${c.joined_traces_carrying_the_field} joined 0.7 trace(s): ${c.stopped_on_run_limit} stopped on run_limit ${JSON.stringify(c.by_ceiling)}, ${c.stopped_on_harness_fault} on harness_fault; executed under ${Object.entries(c.executed_under).map(([k, n]) => `${n}x ${k}`).join(' | ')}`);
+}
+{
+  const c = stoppedWhileConverging;
+  console.log(`  stopped on run_limit: ${c.stopped_on_run_limit} — converging when stopped ${c.converging}, not ${c.not_converging}, one submission or none ${c.one_submission_or_none}`);
+  for (const r of c.runs) console.log(`    ${r.trace}: ${r.ceiling}, ${r.invocations} invocation(s), ${r.newly_supplied_or_generated.toLocaleString()} token(s); the candidates ${r.the_candidates_would_have_let_it_go_on ? JSON.stringify(r.the_candidates_would_have_let_it_go_on) : 'are not derivable here'}`);
 }
 console.log(`${LF}ladder-paced bound  ${ladderPaced.expression} = ${ladderPaced.at_registered_values}`);
 console.log(`  against the registered call ceiling ${ladderPaced.call_ceiling}: ${ladderPaced.holds ? `holds, slack ${ladderPaced.slack}` : 'VIOLATED'}`);

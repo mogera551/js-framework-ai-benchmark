@@ -276,6 +276,33 @@ const entry = (o) => {
   check(m.json.ceilings_that_bound.joined_traces_carrying_the_field === 0,
     'a join over 0.6-shaped traces carries no field and says so', JSON.stringify(m.json.ceilings_that_bound));
 
+  // THE RUNS A CEILING STOPPED WHILE CONVERGING (audit §286's decision; §319). One
+  // stopped with its distance shrinking at its last submission (2 then 1), one not
+  // (1 then 1), one with a single submission; each beside the candidates.
+  const writeStopped = (name, distances) => {
+    const ev = [];
+    for (let i = 0; i < 8; i += 1) ev.push({ type: 'agent.step', tool: 'read', args_digest: 'd' });
+    distances.forEach((d, i) => {
+      ev.push({ type: 'artifact.snapshot', submission_index: i + 1, tree_hash: 'h', files: [] });
+      ev.push({ type: 'exec.accept', submission_index: i + 1, core: [0, 1, 2].map((k) => ({ test_id: `a${k}`, passed: k >= d })), new_regressions: [], green: d === 0 });
+    });
+    ev.push({ type: 'run.end', status: 'aborted', stop_reason: 'run_limit', ceiling: 'tool_calls', gates: { boot: true, core: true } });
+    writeFileSync(join(traceDir, name), JSON.stringify({ schema: 'aoi-trace/0.8', run: { task: { id: 't-note-list' }, framework: { name: 'react' }, condition: { tau: 0, pull: 'clean' }, trial: 1, knobs: KN }, events: ev }));
+    return `${rel}/${name}`;
+  };
+  const stopped = [
+    entry({ calls: 5, api_ms: 20000, harness_ms: 20000, status: 'aborted', trace: writeStopped('s-conv.json', [2, 1]) }),
+    entry({ calls: 5, api_ms: 20000, harness_ms: 20000, status: 'aborted', trace: writeStopped('s-flat.json', [1, 1]) }),
+    entry({ calls: 5, api_ms: 20000, harness_ms: 20000, status: 'aborted', trace: writeStopped('s-one.json', [2]) }),
+  ];
+  const ms = measure(ledger('stopped', [...runs, ...stopped]), 'stopped');
+  const sc = ms.json?.stopped_while_converging;
+  check(sc && sc.stopped_on_run_limit === 3 && sc.converging === 1 && sc.not_converging === 1 && sc.one_submission_or_none === 1 && sc.runs[0].trace.endsWith('s-conv.json'),
+    'a run the ceiling stopped is converging where its distance shrank at its last submission; one submission is counted apart',
+    JSON.stringify(sc));
+  check(sc && sc.runs[0].candidate_call_ceiling === 1800 && sc.runs[0].the_candidates_would_have_let_it_go_on?.calls === true,
+    'and it is published beside the candidates, read on the converging runs it is not among', JSON.stringify(sc?.runs?.[0]));
+
   // `--traces` keeps the entries whose trace lives under the named pilot and
   // drops the rest — including entries with no trace key, which belong to no
   // pilot a reader can show. The fixture's traces live under one directory

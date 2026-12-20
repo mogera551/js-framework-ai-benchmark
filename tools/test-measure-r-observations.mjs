@@ -80,7 +80,7 @@ function writeTrace(name, o) {
   });
   ev.push({ type: 'run.end', status: 'not_green', gates: { boot: true, core: false } });
   writeFileSync(join(DIR, `${name}.json`), JSON.stringify({
-    schema: 'aoi-trace/0.7',
+    schema: o.schema ?? 'aoi-trace/0.7',
     run: {
       task: { id: o.task ?? TASK },
       framework: { name: FW },
@@ -202,6 +202,18 @@ const reset = () => { if (existsSync(DIR)) rmSync(DIR, { recursive: true, force:
   check(o.R1.unit.includes('pooled') && o.R2.unit.includes('per scored condition'),
     "R1 carries the pooled unit §5.2-R's exception gives it and the others do not",
     `${o.R1.unit} / ${o.R2.unit}`);
+}
+{
+  reset();
+  // The same runs at aoi-trace/0.8, read under 1.1's rule (audit §319): R1 is read
+  // on every trap run, so the step-2 run is an observation of R1 and still not of R2.
+  for (let i = 0; i < 6; i += 1) writeTrace(`u${i}`, { schema: 'aoi-trace/0.8', trial: i + 1, queries: 1, opens: goldOpen(), normOk: true });
+  writeTrace('stepped', { schema: 'aoi-trace/0.8', step: 2, queries: 1, opens: goldOpen(), normOk: true });
+  const m = measure();
+  const o = m.json.per_stage_observations;
+  check(o.R1.observations === 7 && o.R2.observations === 6,
+    'at 0.8 a run that took ladder step 2 is an observation of R1, which §5.2-R reads on every trap run, and still not of R2',
+    `R1 ${o.R1.observations}, R2 ${o.R2.observations} of 7 run(s)`);
 }
 
 // ---- u, v, and v ≥ u ------------------------------------------------------------------

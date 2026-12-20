@@ -86,8 +86,9 @@ export function frameworkData(framework, env) {
   const placements = placementsFor(framework, trap, matrix);
   const manifests = new Map(placements.map((p) => [p.task, taskManifest(ctx.root, p.task)]));
   return {
-    I: scoreI(ctx.root, framework),
+    I: scoreI(ctx.root, framework, { nApp: ctx.rows.n_app }),
     applicable: classificationOf(ctx.root, framework).applicable,
+    silentShare: (({ silent, applicable }) => (applicable ? silent / applicable : 0))(classificationOf(ctx.root, framework)),
     norms: trappedNorms({ framework, placements, goldSets: trap.goldSets, manifests }),
   };
 }
@@ -101,7 +102,7 @@ export function scoreRuns(point, runs, env, fw) {
   const K = scoreK(runs, ctx);
   const T = scoreT(runs, ctx);
   const A = scoreA(runs, ctx);
-  const R = scoreR(runs, { norms: fw.norms, applicable: fw.applicable });
+  const R = scoreR(runs, { norms: fw.norms, applicable: fw.applicable, silentShare: fw.silentShare, sMin: ctx.rows.s_min });
   const gates = scoreGates(runs, { writesFor: (r) => toolingWrites(r), startCore, gFire: ctx.rows.g_fire });
   const b = scoreBCount(runs);
   // F's rates, where the version admits its classifier and F was measured (audit
@@ -150,6 +151,13 @@ export function pointComposites(p, bKnotSet, weights, fSlopeSet = null) {
   const Fv = Fd ?? 0;
   const { total, core, ...parts } = composites({ scores, weights, demoted: new Set(p.demoted), F: Fv, B, caps: p.caps });
   return { total, core, B, F: Fv, ...(fSlopeSet ? { F_label: Fd === null ? 'not-measurable' : 'measured' } : {}), ...parts, scores };
+}
+
+/** A scored point's composites, withheld where the point misses a run of its allocation
+ *  and the pass is the scored one (§7.2; audit §319). */
+export function composeScored(p, knots, weights, fSlopeSet = null, { allocationHolds = true } = {}) {
+  const holes = allocationHolds ? (p.allocation?.missing ?? []) : [];
+  return holes.length ? { total: null, core: null, missing_runs: holes } : pointComposites(p, knots, weights, fSlopeSet);
 }
 
 /** The scalars a confidence interval is wanted for, off one scored point. */
@@ -220,7 +228,12 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
   const knots = bKnots(frameworkCounts(points.map((x) => x.scored)));
   const stage5 = stage5Registry({ root, version, ctx, dirs, knots, mapped: mapRuns !== null });
   const fSlopeSet = env.f ? fSlope(points.map((x) => x.scored)) : null;
-  const composed =points.map((x) => ({ ...x.scored, composites: pointComposites(x.scored, knots, ctx.weights, fSlopeSet) }));
+  // §7.2: "A point missing a run of its allocation has no composite, and neither has
+  // its framework." Until audit §319 the scorer gave such a point the mean over its
+  // remaining cells (carry-forward's instruments list); no point of the first
+  // measurement was missing one. Applied to the scored pass and not to one whose
+  // runs mapRuns transformed, a diagnostic over a subset of them.
+  const composed = points.map((x) => ({ ...x.scored, composites: composeScored(x.scored, knots, ctx.weights, fSlopeSet, { allocationHolds: mapRuns === null }) }));
   // Per framework: the mean over its points, and the between-model variance.
   const byFw = new Map();
   composed.forEach((p, i) => {

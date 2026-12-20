@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // §5.2-R's attribution criterion, the (i) of its acceptance criteria.
 //
-//   node tools/check-attribution.mjs [--json]
+//   node tools/check-attribution.mjs [--rule 1.1|0.9] [--json]
 //
 // §5.2-R: "(i) the attribution criterion — unique-attribution rate >= a_uniq,
 // validated against N_syn synthetic traces with known planted failure stages
@@ -47,13 +47,13 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { attribute, admissible, VERSION, RULE } from './attribute.mjs';
+import { attribute, admissible, VERSION, VERSION_1_1, RULE, RULE_1_1 } from './attribute.mjs';
 import { A_UNIQ, N_SYN, floorCounts, shortfalls, expectedAttribution } from './a-uniq-sample.mjs';
 // The estimator §6.4 names, from its one definition site (§0.4).
 import { lowerLimitExact } from './clopper-pearson.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
-guardArgs(import.meta.url, { string: ['--version', '--key', '--dir'], boolean: ['--json'] });
+guardArgs(import.meta.url, { string: ['--version', '--key', '--dir', '--rule'], boolean: ['--json'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -75,6 +75,15 @@ if (!existsSync(keyPath)) {
   process.exit(2);
 }
 const key = JSON.parse(readFileSync(keyPath, 'utf8'));
+// THE RULE THE ATTRIBUTOR IS HELD TO (audit §319). 0.9's bars R1 at a ladder step;
+// 1.1's reads R1 on every run (§5.2-R at 1.0), so a planted R1 is never masked.
+// The key's expected answers are the same under both: the generator plants no
+// R1 trace with markers of a later stage, and the key is still checked against
+// the rule it was written under.
+const RULE_NAME = String(flag('--rule', '1.1'));
+if (!['0.9', '1.1'].includes(RULE_NAME)) { console.error(`--rule is 0.9 or 1.1, not ${RULE_NAME}`); process.exit(2); }
+const r1EveryRun = RULE_NAME === '1.1';
+const ATTRIBUTOR = r1EveryRun ? VERSION_1_1 : VERSION;
 // THE SAMPLE IS CHECKED AGAINST THE FLOORS BEFORE THE CRITERION IS TAKEN ON IT
 // (§6.4's a_uniq row, (iv), 0.7). The counts are recounted from the key rather
 // than read off the field the generator wrote, so a key edited by hand is
@@ -90,8 +99,8 @@ for (const k of key.traces) {
   const file = join(dir, `${k.id}.json`);
   if (!existsSync(file)) continue;
   const trace = JSON.parse(readFileSync(file, 'utf8'));
-  const verdict = attribute(trace, k.norm);
-  const open = admissible(k.ladder_step);
+  const verdict = attribute(trace, k.norm, { r1EveryRun });
+  const open = admissible(k.ladder_step, { r1EveryRun });
   const expect = expectedAttribution(k.planted, k.confounders ?? {});
   if ('expected' in k && k.expected !== expect.expected) keyDisagrees.push(`${k.id}: key says ${k.expected}, the rule says ${expect.expected}`);
   rows.push({
@@ -137,7 +146,7 @@ const literal = scored.length ? unique.length / scored.length : 0;
 const bound = lowerLimitExact(correct.length, scored.length);
 const literalBound = lowerLimitExact(unique.length, scored.length);
 
-console.log(`attribute@${VERSION}  over ${rows.length} synthetic trace(s), N_syn = ${N_SYN} (§6.4)`);
+console.log(`attribute@${ATTRIBUTOR} (rule ${RULE_NAME})  over ${rows.length} synthetic trace(s), N_syn = ${N_SYN} (§6.4)`);
 console.log(`${LF}the sample against §6.4's floors (0.7): ` + Object.entries(floorCounts(key.traces.length)).map(([c, min]) => `${c} ${confounded[c] ?? 0} (floor ${min})`).join(', '));
 if (floorShort.length) {
   console.log('  UNDER A FLOOR — not the sample the row registers, and the criterion is not taken on it:');
@@ -198,7 +207,7 @@ console.log(`  "Unique attribution" is read as §5.2-R states it at 0.7 — agre
 
 if (args.includes('--json')) {
   process.stdout.write(JSON.stringify({
-    attributor: { version: VERSION, rule: RULE },
+    attributor: { version: ATTRIBUTOR, rule_version: RULE_NAME, rule: r1EveryRun ? RULE_1_1 : RULE },
     a_uniq: A_UNIQ, n_syn: N_SYN,
     sample: { total: rows.length, scored: scored.length, masked: masked.length, survived: survived.length },
     sample_floors: { counts: confounded, floors: floorCounts(key.traces.length), shortfalls: floorShort, version: SAMPLE_VERSION, draw: key.draw ?? null },

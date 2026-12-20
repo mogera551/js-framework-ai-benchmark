@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { state, isState, FRAMEWORKS, mean, sampleSd, dist, round, pointsByFramework, share } from './common.mjs';
 import { chain } from '../axes/r.mjs';
-import { attribute } from '../../attribute.mjs';
+import { attribute, ruleFor } from '../../attribute.mjs';
 import { compareCandidates, compareIds } from '../../select-traps.mjs';
 
 /** Every candidate of at most tMax pairs over the pool (§4.1's candidate space). */
@@ -91,7 +91,8 @@ export function rRows(runs, score, { root, normsFor }) {
         const n = normOf(r);
         if (!n) return false;
         const c = chain(r, n);
-        return attribute({ events: r.events }, { gold_documents: n.gold, version_tag: goldTag(r.task, fw), holds: c.r4 }).stage === 'ambiguous';
+        // A 0.8 run is read under 1.1's rule, R1 on every trap run (audit §319); a 0.7 run as 1.0 published it.
+        return attribute({ events: r.events }, { gold_documents: n.gold, version_tag: goldTag(r.task, fw), holds: c.r4 }, ruleFor(r.schema)).stage === 'ambiguous';
       }).length;
       const offCorpus = allTrap.filter((r) => { const n = normOf(r); return n && r.green && r.hints.length === 0 && !r.opens.some((o) => n.gold.includes(o.doc_id)); }).length;
       return {

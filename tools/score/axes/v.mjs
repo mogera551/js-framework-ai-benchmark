@@ -49,10 +49,22 @@ export function scoreV(runs, ctx) {
   const eor = mean(eorCells.map((c) => c.points));
   out.StG = { points: stg, cells: stgCells };
   out.EOR = { points: eor, cells: eorCells };
-  // V = Σ w·view over the surviving views: 0.9's after_exclusions weights.
-  const w = ctx.afterExclusions.V;
-  const views = [['StG', stg], ['EOR', eor]].filter(([, v]) => v !== null);
-  const wsum = views.reduce((s, [k]) => s + w[k].weight, 0);
-  out.value = wsum ? views.reduce((s, [k, v]) => s + (w[k].weight / wsum) * v, 0) : null;
+  // V = Σ w·view over the surviving views (§7.1): the registered view weights,
+  // renormalized over the views after_exclusions keeps. Until audit §319 the
+  // scorer read the weights after_exclusions records at four decimals (0.6667 and
+  // 0.3333) where the renormalization is exact (⅔ and ⅓); at 0.9 both views stood
+  // at 100 at every point, so V was 100 either way (carry-forward's instruments list).
+  out.value = combineV({ StG: stg, EOR: eor }, ctx);
   return out;
+}
+
+/** V from its views' points: the registered view weights renormalized over the views
+ *  after_exclusions keeps and that have a value. */
+export function combineV(points, ctx) {
+  const reg = ctx.viewWeights?.V ?? {};
+  const kept = ctx.afterExclusions.V;
+  const views = Object.entries(points).filter(([k, v]) => v !== null && v !== undefined && k in kept);
+  const weightOf = (k) => (Number.isFinite(reg[k]) ? reg[k] : kept[k].weight);
+  const wsum = views.reduce((s, [k]) => s + weightOf(k), 0);
+  return wsum ? views.reduce((s, [k, v]) => s + (weightOf(k) / wsum) * v, 0) : null;
 }

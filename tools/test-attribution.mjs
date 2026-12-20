@@ -20,7 +20,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { attribute, admissible, highestStep, VERSION, RULE } from './attribute.mjs';
+import { attribute, admissible, highestStep, VERSION, RULE, VERSION_1_1, ruleFor } from './attribute.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -134,6 +134,28 @@ if (existsSync(keyPath)) {
   check(!/planted|"R[1-5]"/.test(text), 'no trace carries its own planted stage');
 } else {
   check(false, 'traces/key.json exists', 'traces/key.json is missing — run node tools/build-traces.mjs');
+}
+
+// ---- 1.1's rule: R1 is read on every trap run (§5.2-R at 1.0; audit §319) ----------
+{
+  const r11 = { r1EveryRun: true };
+  const noQueryThenHint = [hint(1), q, other];
+  const old = attribute(trace(noQueryThenHint), NORM);
+  const now = attribute(trace(noQueryThenHint), NORM, r11);
+  check(old.stage === 'ambiguous' && now.stage === 'R1',
+    'a run hinted before it searched is an R1 failure under 1.1\'s rule, where 0.9\'s called it ambiguous',
+    `0.9: ${old.stage}, 1.1: ${now.stage}`);
+  const laterMarker = [hint(2), q, goldNow, accept([])];
+  const failsNorm = { ...NORM, holds: false };
+  check(attribute(trace(laterMarker), failsNorm).stage === 'R4' && attribute(trace(laterMarker), failsNorm, r11).stage === 'R1',
+    'R1 decides under 1.1\'s rule: a run that failed it is no observation of a later stage, whatever R4\'s marker says',
+    `0.9: ${attribute(trace(laterMarker), failsNorm).stage}, 1.1: ${attribute(trace(laterMarker), failsNorm, r11).stage}`);
+  check(attribute(trace([q, other]), NORM, r11).stage === 'R2' && attribute(trace([q, goldNow, accept(['c-02'])]), { ...NORM, holds: false }, r11).stage === 'ambiguous',
+    'control: a run that searched unaided is attributed as before, and R4 with R5 is still ambiguous');
+  check(admissible(2, r11).join() === 'R1,R4,R5' && admissible(2).join() === 'R4,R5' && admissible(0, r11).join() === admissible(0).join(),
+    'R1 is admissible at every ladder step under 1.1\'s rule, and the table is unchanged otherwise');
+  check(VERSION_1_1 !== VERSION && ruleFor('aoi-trace/0.8').r1EveryRun && !ruleFor('aoi-trace/0.7').r1EveryRun,
+    'the two rules carry different versions, and a trace takes 1.1\'s rule only at aoi-trace/0.8');
 }
 
 console.log(`\n${ran} checks, ${failures} failing`);

@@ -14,8 +14,12 @@ export function classificationOf(root, framework) {
   return { applicable: rows.length, silent: count('silent'), surfaced: count('surfaced'), excluded: count('excluded') };
 }
 
-export function scoreI(root, framework) {
+export function scoreI(root, framework, { nApp = 0 } = {}) {
   const c = classificationOf(root, framework);
   const rate = c.applicable ? (c.excluded + c.surfaced) / c.applicable : null;
+  // §5.2-I and §7.2: a framework with fewer than n_app applicable core norms is not
+  // scored on I and is listed outside the ranking rather than renormalized. With no
+  // I it has no composite (score.mjs's pointComposites).
+  if (c.applicable < nApp) return { axis: 'I', value: null, ...c, coverage: rate, not_scored: `fewer than n_app = ${nApp} applicable core norms: listed outside the ranking (§5.2-I, §7.2)` };
   return { axis: 'I', value: ratePoints(rate), ...c, coverage: rate };
 }

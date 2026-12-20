@@ -58,6 +58,27 @@ export const VERSION = createHash('sha256')
   .update(JSON.stringify([RULE.r1, RULE.r2, RULE.r3, RULE.r4, RULE.r5, RULE.unlock, RULE.ambiguous]))
   .digest('hex').slice(0, 16);
 
+// R1 OUTSIDE THE UNLOCK TABLE (1.1; carry-forward's instruments list, audit §319).
+// §5.2-R at 1.0 takes admissibility from the unlock table "except at R1, which is
+// read on every trap run of a trapped norm, in its unhinted phase", and counts an
+// observation of a stage as "a run the table admits to it that failed at no
+// earlier stage the table leaves observable on that run". R1 is observable on
+// every run, so a run with no query before its first hint failed at R1 and is no
+// observation of a later stage, whatever its later markers say. The rule above
+// barred R1 at a ladder step and called such a run ambiguous, while R's published
+// R1 rate counted it as an R1 failure. It stays the rule 0.7 traces are read
+// under, so that 1.0's publication is re-derived; a 0.8 trace takes this one.
+export const RULE_1_1 = {
+  ...RULE,
+  r1_every_run: 'R1 is read on every trap run, in its unhinted phase, whatever ladder step the run reached; where its marker fires the run failed at R1, and no later marker is read',
+  ambiguous: 'more than one of R2 to R5 fires, or the stage a marker among R2 to R5 names is not admissible at the run highest ladder step, or the evidence a stage needs is absent from the trace',
+};
+export const VERSION_1_1 = createHash('sha256')
+  .update(JSON.stringify([RULE_1_1.r1, RULE_1_1.r2, RULE_1_1.r3, RULE_1_1.r4, RULE_1_1.r5, RULE_1_1.unlock, RULE_1_1.ambiguous, RULE_1_1.r1_every_run]))
+  .digest('hex').slice(0, 16);
+/** The rule a trace is read under: 1.1's for an aoi-trace/0.8 trace, 0.9's otherwise. */
+export const ruleFor = (schema) => (schema === 'aoi-trace/0.8' ? { r1EveryRun: true, version: VERSION_1_1 } : { r1EveryRun: false, version: VERSION });
+
 /** The events of one type, in trace order. */
 const of = (trace, type) => (trace.events ?? []).filter((e) => e.type === type);
 
@@ -69,8 +90,9 @@ export function highestStep(trace) {
 }
 
 /** The stages §5.2-R's unlock table admits at that step. */
-export function admissible(step) {
-  return RULE.unlock[step === 0 ? 'none' : Math.min(step, 3)] ?? [];
+export function admissible(step, { r1EveryRun = false } = {}) {
+  const table = RULE.unlock[step === 0 ? 'none' : Math.min(step, 3)] ?? [];
+  return r1EveryRun && !table.includes('R1') ? ['R1', ...table] : table;
 }
 
 /**
@@ -82,9 +104,9 @@ export function admissible(step) {
  * neither is a property of the trace, and an attributor that read them off the
  * trace would be reading the answer.
  */
-export function attribute(trace, norm) {
+export function attribute(trace, norm, { r1EveryRun = false } = {}) {
   const step = highestStep(trace);
-  const open = admissible(step);
+  const open = admissible(step, { r1EveryRun });
   const why = [];
 
   const queries = of(trace, 'retrieval.query');
@@ -146,6 +168,10 @@ export function attribute(trace, norm) {
     R4: 'gold set reached at the current version_tag and the norm still does not hold',
     R5: 'the run carries a new regression, which is the norm applied past its scope',
   };
+
+  // Under 1.1's rule R1 is observable on every run, and a run that failed it
+  // failed at no later stage: R1 decides, and no later marker is read.
+  if (r1EveryRun && evidence.R1) return { stage: 'R1', survived: false, step, admissible: open, why: [reason.R1] };
 
   const fired = ['R1', 'R2', 'R3', 'R4', 'R5'].filter((s) => evidence[s]);
   const visible = fired.filter((s) => open.includes(s));

@@ -15,7 +15,7 @@ import { writeFileSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuns } from './lib/runs.mjs';
-import { finalArtifact } from './lib/artifact.mjs';
+import { finalArtifact, shippedTestFiles } from './lib/artifact.mjs';
 import { loadClassifiers } from './lib/classifiers.mjs';
 import { classifyConfidentErrors } from '../classifiers/f-classifier.mjs';
 import { apiReferences } from '../classifiers/api-references.mjs';
@@ -44,7 +44,7 @@ export function measureF({ root = ROOT, dirs, version = '1.1', log = () => {} })
     for (const r of loadRuns({ root, dir }).filter(inPopulation)) {
       const files = finalArtifact(r);
       if (!files) throw new Error(`${r.file}: a submitted run with no kept trees, whose artifact F cannot read`);
-      const excluded = new Set(r.shippedTests ?? []);
+      const excluded = shippedTestFiles(r);
       const c = classifyConfidentErrors({ framework: r.framework, files, excluded, root });
       out.runs[`${basename(dir)}/${r.file}`] = {
         framework: r.framework, model: r.model?.name, task: r.task, cell: `${r.type} ${r.level}`, cond: r.cond,

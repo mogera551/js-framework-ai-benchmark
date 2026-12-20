@@ -5,6 +5,7 @@ import {
   cellOf, isComprehension,
 } from './common.mjs';
 import { tau50 } from '../axes/l.mjs';
+import { shippedTestFiles } from '../lib/artifact.mjs';
 import { touchedFiles } from '../axes/k.mjs';
 import { pass1 } from '../axes/p.mjs';
 import { median, boundedLinearInverse } from '../lib/stats.mjs';
@@ -223,7 +224,7 @@ export function shippedTestEdits(runs, { scaffoldTests = () => [] } = {}) {
     if (!pts) continue;
     const all = [...pts.values()].flat();
     const cells = [...new Set(all.map((r) => `${cellOf(r)}|${r.cond}`))].sort();
-    const shipped = (r) => new Set([...(r.shippedTests ?? []), ...scaffoldTests(r)]);
+    const shipped = (r) => new Set([...shippedTestFiles(r), ...scaffoldTests(r)]);
     out[fw] = {};
     for (const c of cells) {
       const rs = all.filter((r) => `${cellOf(r)}|${r.cond}` === c);

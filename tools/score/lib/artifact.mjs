@@ -7,6 +7,8 @@ import { createHash } from 'node:crypto';
 import { treesOf, lastSubmission } from './trees.mjs';
 import { runScaffold, frozenScaffold } from './scaffolds.mjs';
 import { taskManifest } from './runs.mjs';
+import { keptShare, splitLines } from './differ.mjs';
+import { RENAME_THRESHOLD } from './evidential.mjs';
 
 /** The code files the classifiers read: under src/, these extensions. */
 export const CODE = /\.(tsx?|jsx?|mjs|cjs|mts|cts|vue|svelte|html)$/;
@@ -58,6 +60,44 @@ export function startingTree(run) {
 }
 
 /**
+ * A run's shipped test files (§2.2): the task's shipped test paths and the files they
+ * reach through the registered differ's rename and move detection — a shipped path
+ * gone at the run's end whose lines a file the run created keeps at RENAME_THRESHOLD
+ * (§6.4's diff_id row), the best such file taken once, as evidential.mjs pairs them.
+ * Until audit §319 the scorer took the paths alone; no run of the first measurement
+ * renamed one (carry-forward's instruments list). A run with no kept trees has the
+ * paths alone.
+ */
+export function shippedTestFiles(run) {
+  if (run._shippedFiles) return run._shippedFiles;
+  const set = new Set(run.shippedTests ?? []);
+  const trees = set.size ? treesOf(run) : null;
+  const end = trees?.manifest.checkpoints?.at(-1) ?? null;
+  if (end) {
+    const deleted = new Set(end.deleted ?? []);
+    const startSha = trees.manifest.start ?? {};
+    const gone = [...set].filter((p) => deleted.has(p));
+    if (gone.length) {
+      const startText = (p) => (p in startSha ? trees.blob(startSha[p]).toString('utf8') : (startingTree(run).get(p)?.toString('utf8') ?? ''));
+      const fresh = Object.keys(end.changed ?? {}).filter((p) => !(p in startSha) && !set.has(p));
+      const used = new Set();
+      for (const p of gone) {
+        const a = splitLines(startText(p));
+        let best = null;
+        for (const q of fresh) {
+          if (used.has(q)) continue;
+          const share = keptShare(a, splitLines(trees.blob(end.changed[q]).toString('utf8')));
+          if (share >= RENAME_THRESHOLD && (!best || share > best.share)) best = { to: q, share };
+        }
+        if (best) { set.add(best.to); used.add(best.to); }
+      }
+    }
+  }
+  run._shippedFiles = set;
+  return set;
+}
+
+/**
  * The last submission's tree as a Map of path to text — the starting tree with the
  * submission's changes over it and its deletions taken out — or null where the run
  * kept no trees or submitted nothing. The starting tree is rebuilt (startingTree)
@@ -81,7 +121,7 @@ export function finalArtifact(run, { code = false } = {}) {
     run._start = start;
   }
   const deleted = new Set(last.deleted ?? []);
-  const shipped = new Set(run.shippedTests ?? []);
+  const shipped = shippedTestFiles(run);
   const out = new Map();
   for (const p of [...new Set([...run._start.keys(), ...Object.keys(last.changed ?? {})])].sort()) {
     if (deleted.has(p)) continue;

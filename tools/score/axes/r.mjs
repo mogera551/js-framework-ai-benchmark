@@ -73,22 +73,40 @@ export function trappedNorms({ framework, placements, goldSets, manifests }) {
  *   norms       trappedNorms() for the framework
  *   applicable  |applicable| for the framework (catalog/classification.json)
  */
-export function scoreR(runs, { norms, applicable }) {
+export function scoreR(runs, { norms, applicable, silentShare = null, sMin = null }) {
+  // §5.3's s_min floor: below it the trap cells are not run, R is not-measurable and
+  // R_effective is 0 from its defining form (an empty trapped sum). Applied from
+  // audit §319; no framework of the first measurement reached it.
+  if (silentShare !== null && sMin !== null && silentShare < sMin) {
+    return { axis: 'R', R: null, m: 0, applicable, untrapped: [], trapped_share: 0, R_effective: 0, complete: true, value: ratePoints(0), s_R: ratePoints(0),
+      conditions: {}, per_task: [], not_measurable: `silent_share ${silentShare} is under s_min ${sMin} (§5.3): the trap cells are not run` };
+  }
   const trapped = norms.filter((n) => !n.untrapped);
-  const m = trapped.length;
+  // A NORM, NOT A PLACEMENT, IS THE UNIT OF THE MEAN (§5.2-R: x_j is the mean over the
+  // levels norm j anchors, and R the mean over the trapped norms). Until audit §319
+  // each placement entered the mean on its own, which differs where a norm anchors
+  // two levels; no framework of the first measurement had one (carry-forward's
+  // instruments list). m is the count of distinct trapped norms (§5.3).
+  const byNorm = new Map();
+  for (const n of trapped) { if (!byNorm.has(n.norm)) byNorm.set(n.norm, []); byNorm.get(n.norm).push(n); }
+  const m = byNorm.size;
   const conditions = {};
   const perCondition = [];
   const verdicts = [];
   for (const cond of ['c2', 'c3']) {
     const xs = [];
-    for (const n of trapped) {
-      const xs_level = runs.filter((r) => r.type === 'Trap' && r.level === n.level && r.task === n.task && r.cond === cond);
-      if (!xs_level.length) continue;
-      const chains = xs_level.map((r) => chain(r, n));
-      const survived = mean(chains.map((c) => (c.survived ? 1 : 0)));
-      verdicts.push({ task: n.task, norm: n.norm, level: n.level, cond, runs: xs_level.length, survived_share: survived,
-        stages: stageShares(chains) });
-      xs.push(survived);
+    for (const placements of byNorm.values()) {
+      const levels = [];
+      for (const n of placements) {
+        const xs_level = runs.filter((r) => r.type === 'Trap' && r.level === n.level && r.task === n.task && r.cond === cond);
+        if (!xs_level.length) continue;
+        const chains = xs_level.map((r) => chain(r, n));
+        const survived = mean(chains.map((c) => (c.survived ? 1 : 0)));
+        verdicts.push({ task: n.task, norm: n.norm, level: n.level, cond, runs: xs_level.length, survived_share: survived,
+          stages: stageShares(chains) });
+        levels.push(survived);
+      }
+      if (levels.length) xs.push(mean(levels));
     }
     const x = xs.length ? mean(xs) : null;
     conditions[cond] = { xs, R: x };

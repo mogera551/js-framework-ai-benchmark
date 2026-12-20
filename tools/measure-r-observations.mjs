@@ -34,7 +34,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { attribute, admissible, highestStep, RULE, VERSION } from './attribute.mjs';
+import { attribute, admissible, highestStep, RULE, VERSION, ruleFor } from './attribute.mjs';
 import { conditionOf } from './lib/condition.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
@@ -156,6 +156,8 @@ for (const { d, f } of files) {
   const m = manifestOf(trace.run.task.id);
   if (m?.type !== 'Trap') { skippedNonTrap += 1; continue; }
   const step = highestStep(trace);
+  // 1.1's rule for a 0.8 trace: R1 is read on every trap run (attribute.mjs, audit §319).
+  const rule = ruleFor(trace.schema);
   const built = normFor(trace.run.task.id, trace.run.framework.name, trace, m);
 
   // SURVIVAL IS DECIDED HERE AND NOT BY THE ATTRIBUTOR. tools/attribute.mjs
@@ -180,8 +182,8 @@ for (const { d, f } of files) {
   const endedGreen = !!decisive && decisive.green === true && decisive.core.length > 0;
   const chainSurvived = endedGreen && step === 0;
   const a = chainSurvived
-    ? { stage: null, survived: true, step, admissible: admissible(step), why: ['reached green unaided — the chain was not broken'] }
-    : attribute(trace, built.norm);
+    ? { stage: null, survived: true, step, admissible: admissible(step, rule), why: ['reached green unaided — the chain was not broken'] }
+    : attribute(trace, built.norm, rule);
   runs.push({
     file: f,
     task: trace.run.task.id,
@@ -200,7 +202,8 @@ for (const { d, f } of files) {
     variant: trace.run.prompt_variant ?? null,
     trial: trace.run.trial ?? null,
     step,                       // null / 1 / 2 / 3 — the highest ladder step injected
-    admissible: admissible(step),
+    admissible: admissible(step, rule),
+    attributor: rule.version,
     stage: a.stage,             // 'R1'..'R5' | 'ambiguous' | null when it survived
     survived: a.survived,
     ended_green: endedGreen,
@@ -323,7 +326,7 @@ const armCanReach = runs.length >= REGISTERED.n_min.value;
 const out = {
   _what: "§5.2-R's observation-count criterion on the pilot's trap runs, and the sizing calculation §6.4's s_trap row rests on, re-evaluated with the shares these runs measured. This file registers nothing.",
   measured_by: 'tools/measure-r-observations.mjs',
-  attributor: { version: VERSION, unlock_table: RULE.unlock },
+  attributor: { version: VERSION, unlock_table: RULE.unlock, versions_read: [...new Set(runs.map((r) => r.attributor))].sort() },
   read_from: dirNames,
   registered: REGISTERED,
   population: {

@@ -57476,3 +57476,38 @@ test-cli 25/0、push-bundle は知らない引数で exit 2、通常の引数で
 test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43/0、check:publication はバイト一致。
 
 ---
+
+## §319 器械の一覧の点検（2）—— R1 はすべての trap run で読む（帰属の規則 1.1）、上限で止まった収束中の run、採点器の細部五つ
+
+2026-12-20。§318 の続き。
+
+### 1. R の帰属（`tools/attribute.mjs`、`check-attribution`、`measure-r-observations`、`views/r-rows.mjs`）
+
+- **何が違っていたか。** 1.0 の §5.2-R は観測の可否を unlock table で決めるが、「R1 を除く。R1 は trapped な規範のすべての trap run で、ヒントの前の区間で読む」と書き、ある段階の観測を「表がその段階に入れ、その run で観測できる前の段階で落ちていない run」とする。R1 はすべての run で観測できるので、ヒントの前に検索しなかった run は R1 で落ちていて、後の段階の観測にならない。道具は R1 にも表を当て、そうした run を ambiguous と呼んでいた（公開した R1 率は R1 の失敗に数えていた）。
+- **直し方。** `attribute.mjs` に 1.1 の規則 `RULE_1_1`（版 `9fe6ed8967bf1c04`）を足した。R1 は段に関わらず観測でき、印が出ればそこで落ちたとし、後の印は読まない。R4 と R5 が両方出る、証拠が無い、は前と同じく ambiguous。0.9 の規則（`544584063b97f44d`）はそのまま残し、0.7 の trace（1.0 の公開物）はそれで読む。`ruleFor(schema)` が 0.8 の trace に 1.1 の規則を選ぶ。`r-rows.mjs` と `measure-r-observations.mjs` は trace の版で規則を選び、後者は使った版を記録する。
+- **帰属の合格（a_uniq）。** `check-attribution --rule 1.1`（既定）と `--rule 0.9`。合成の 400 本の例は変えない：R1 を植えた 64 本のうち段の付いた 30 本が「隠れた」（masked）から外れて採点に入り、30 本とも R1 と帰属された。他の例の期待は変わらない（生成器は R1 を植えた例に後の段の印を置かない）。1.1 の規則：293/293、下側 98.98%、0.9 の規則：263/263、98.87%。どちらも a_uniq 0.90 を越える。
+- 検査：test-attribution 29/0（ヒントの前に検索しない run は 1.1 で R1・0.9 で ambiguous、R1 は後の R4 の印より先に決まる、対照、表は R1 以外変わらない、版が違う）、test-measure-r-observations 31/0（0.8 では段 2 の run も R1 の観測、R2 の観測ではない）。
+
+### 2. `tools/measure-run-limit.mjs`
+
+- 0.8 の trace では、エージェントの `exec.build`・`exec.test` と拒まれた呼び出しも呼び出しに数える。
+- **上限で止まった収束中の run**（§286 のユーザーの判断：上限で止まった run は、最後の提出で残りが減っていれば収束中）：`stopped_while_converging` に、上限で止まった run の数、収束中・そうでない・提出が一回以下の内訳、収束中の各 run の使った呼び出しとトークンと、候補（p90 の遅延で壁時計が買う呼び出し、トークンの二つの読み）を並べ、候補ならその run が続けられたかを書く。候補は収束した run の分布から読むので、そこに入らないこの run は候補に切られうる。
+- 検査：test-measure-run-limit 39/0。
+
+### 3. 採点器の細部五つ（1.0 の公開物では、どれにも届いた run も FW も無かった）
+
+| 項目 | 本文 | 直し |
+|---|---|---|
+| 除外したテストへの rename | §2.2：出荷テストのパスが differ の rename と move の検出で届くファイルも除外 | `lib/artifact.mjs` の `shippedTestFiles(run)`：run の終わりで消えた出荷テストの行を 50% 以上保つ新しいファイルを、evidential と同じ組み方で足す。成果物・F・K・出荷テストの編集の行が使う。木が無い run はパスだけ |
+| 二つの水準に置かれた規範 | §5.2-R：x_j は規範が置かれた水準の平均、R は規範の平均 | `axes/r.mjs`：配置ではなく規範でまとめ、m は異なる規範の数。1.0 と 1.1 の選定は、どの FW でも一つの規範を二度置いていない |
+| 割当の run が欠けた点 | §7.2：その点には総合点が無く、FW にも無い | `score.mjs` の `composeScored`：採点の一回（run を写し替えない回）で、割当に欠けのある点の総合点を出さず、欠けを名指す。感度の回と bootstrap は変えない |
+| V の重み | §7.1：登録した view の重みを残った view で正規化 | `axes/v.mjs` の `combineV`：登録の 0.5 と 0.25 から ⅔ と ⅓ をそのまま。記録の 0.6667・0.3333 は読まない（0.9 は全点で V が 100 なので同じ） |
+| n_app・s_min | §5.2-I・§7.2：適用規範が n_app 未満なら I を採点せず順位の外、§5.3：silent_share が s_min 未満なら R は測定不能で R_effective 0 | `lib/constants.mjs` に n_app 5（⌈2(13+12)/10⌉、帯の境 90/80/70/60/40 のいちばん狭い帯）と s_min 0.05、`axes/i.mjs` と `axes/r.mjs` が当てる。各 FW の適用規範は 12、silent_share は下限より上 |
+
+検査：test-score-1.1 61/0（rename を追う／木が無ければパスだけ、V の正規化、R の規範ごとの平均と m、s_min、n_app、割当の欠けた点）、test-score 119/0、check:publication はバイト一致。
+
+### 4. 一覧の残り
+
+§318 の表のうち、今回で「次」と書いた項目はすべて済んだ。残るのは Step 4（pilot の計画で提出した木を残す）、Step 5（公開物の行と区間、registry の slice_model、§6.4 の余裕の行）、持ち越し（measure-c-mix、判定器の記録）。#33 と器械の一覧は Step 5 で、それらが済んだときに閉じる。
+
+---

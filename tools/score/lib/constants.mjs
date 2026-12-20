@@ -22,4 +22,11 @@ export const ROWS = {
   // Floors.
   n_K: 5, // "n_K" row
   n_T: 5, // "n_T" row (T's version-mixing view is unscored at 0.9; V_reg is excluded)
+  // n_app: ⌈2(w_I + w_R) / the narrowest band §8.1 registers for AOI-total⌉, the
+  // bands' boundaries being 90 / 80 / 70 / 60 / 40 (§6.4's rank band boundaries row),
+  // so ⌈2(13 + 12) / 10⌉ = 5. s_min is the silent-share floor (§5.3). The scorer
+  // applied neither until audit §319; no framework of the first measurement reached
+  // either (carry-forward's instruments list).
+  n_app: 5,
+  s_min: 0.05,
 };

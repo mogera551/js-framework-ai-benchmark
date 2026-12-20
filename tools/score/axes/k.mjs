@@ -11,6 +11,7 @@
 import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { treesOf, lastSubmission } from '../lib/trees.mjs';
+import { shippedTestFiles } from '../lib/artifact.mjs';
 import { reinstated } from '../lib/resolve.mjs';
 import { isBinary } from '../lib/formatting.mjs';
 import { alignBoth, splitLines } from '../lib/differ.mjs';
@@ -49,7 +50,7 @@ export function scaffoldTestFiles(root, framework, digest = null) {
  *  non-test module of the artifact imports it; the caller checks the trees. */
 export function excludedTests(run, ctx) {
   const set = new Set(scaffoldTestFiles(ctx.root, run.framework, runScaffold(run)));
-  for (const p of run.shippedTests ?? []) set.add(p);
+  for (const p of shippedTestFiles(run)) set.add(p);
   return set;
 }
 

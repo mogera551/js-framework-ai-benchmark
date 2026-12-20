@@ -9,12 +9,15 @@ import { fileURLToPath } from 'node:url';
 import { runRecord, shippedTestPaths, taskManifest } from './score/lib/runs.mjs';
 import { loadClassifiers } from './score/lib/classifiers.mjs';
 import { scoreT } from './score/axes/t.mjs';
+import { scoreR } from './score/axes/r.mjs';
+import { combineV } from './score/axes/v.mjs';
+import { scoreI } from './score/axes/i.mjs';
 import { normCompliance, developmentCost, wilson, kept, agentSteps, detectionRates } from './score/views/views-1.1.mjs';
 import { fRates, fSlope, fDeduction, recordKey } from './score/axes/f.mjs';
 import { apiReferences } from './classifiers/api-references.mjs';
-import { pointComposites } from './score/score.mjs';
+import { pointComposites, composeScored } from './score/score.mjs';
 import { loadContext } from './score/lib/context.mjs';
-import { startingTree, finalArtifact } from './score/lib/artifact.mjs';
+import { startingTree, finalArtifact, shippedTestFiles } from './score/lib/artifact.mjs';
 import { createHash } from 'node:crypto';
 import { detections } from './score/views/trace-rows.mjs';
 
@@ -138,6 +141,55 @@ const trace = (schema, events, { task = 't-basket', framework = 'react', status 
   check(detections(run([...sub(0), read, read, read, read, read])).idle === 0, 'neither detection fires from the first green on');
 }
 
+// ---- §2.2: a shipped test file renamed by the run stays excluded (audit §319) ---------------------------
+{
+  const dir = mkdtempSync(join(tmpdir(), 'aoi-rename-'));
+  const cp = join(dir, 'r.checkpoints');
+  mkdirSync(join(cp, 'blobs'), { recursive: true });
+  const body = Array.from({ length: 10 }, (_, i) => `expect(line${i}).toBe(true);`).join('\n');
+  writeFileSync(join(cp, 'blobs', 'a'), body);
+  writeFileSync(join(cp, 'blobs', 'b'), body.replace('line0', 'lineZero'));
+  writeFileSync(join(cp, 'blobs', 'c'), 'export const unrelated = 1;\n');
+  writeFileSync(join(cp, 'manifest.json'), JSON.stringify({ start: { 'tests/shipped-1.test.ts': 'a' }, checkpoints: [{ kind: 'run_end', changed: { 'tests/moved.test.ts': 'b', 'src/x.ts': 'c' }, deleted: ['tests/shipped-1.test.ts'] }] }));
+  const run = { path: join(dir, 'r.json'), shippedTests: ['tests/shipped-1.test.ts', 'tests/shipped-2.test.ts'] };
+  const got = [...shippedTestFiles(run)].sort();
+  check(got.join() === 'tests/moved.test.ts,tests/shipped-1.test.ts,tests/shipped-2.test.ts',
+    'a shipped test the run moved is followed by the differ\'s rename detection and stays excluded; an unrelated new file is not', got.join());
+  check([...shippedTestFiles({ shippedTests: ['tests/a.ts'] })].join() === 'tests/a.ts', 'a run with no kept trees has the shipped paths alone');
+  rmSync(dir, { recursive: true, force: true });
+}
+
+// ---- V: the registered view weights renormalized exactly (§7.1; audit §319) ---------------------------
+{
+  const ctx = loadContext({ root: ROOT, version: '0.9' });
+  const v = combineV({ StG: 100, EOR: 40 }, ctx);
+  check(Math.abs(v - 80) < 1e-9, 'V renormalizes the registered 0.5 and 0.25 to two thirds and one third exactly: 100 and 40 give 80, where the recorded 0.6667 and 0.3333 give 80.002', String(v));
+  check(combineV({ StG: 100, EOR: null }, ctx) === 100, 'a view with no value leaves the other at its full weight');
+}
+
+// ---- R: the mean is over norms, a norm anchoring two levels taking their mean (§5.2-R; audit §319) ---
+{
+  const norm = (n, level, task) => ({ norm: n, level, task, gold: ['g'], superseded: [], caught: ['c'], untrapped: null });
+  const run = (task, level, survives) => ({ type: 'Trap', task, level, cond: 'c2', hints: [], queriesUnhinted: 1, opens: [{ doc_id: 'g', at: 0 }], green: survives,
+    last: { accept: { core: [{ test_id: 'c', passed: survives }], new_regressions: [] } } });
+  const norms = [norm('A', 'L1', 'a1'), norm('A', 'L2', 'a2'), norm('B', 'L3', 'b')];
+  const runs = [run('a1', 'L1', true), run('a2', 'L2', false), run('b', 'L3', true)];
+  const r = scoreR(runs, { norms, applicable: 10 }).conditions.c2;
+  check(Math.abs(r.R - 0.75) < 1e-9 && r.xs.length === 2, 'R averages over norms: a norm at two levels is the mean of its levels (0.5), beside a norm at one (1), giving 0.75 and not 2/3', JSON.stringify(r));
+  check(scoreR(runs, { norms, applicable: 10 }).m === 2, 'and m counts the distinct trapped norms');
+  // §5.3's s_min floor (audit §319).
+  const under = scoreR(runs, { norms, applicable: 10, silentShare: 0.04, sMin: 0.05 });
+  check(under.R === null && under.R_effective === 0 && under.s_R === 0 && /s_min/.test(under.not_measurable ?? ''), 'under s_min, R is not-measurable and R_effective 0, whatever the trap runs say', JSON.stringify(under));
+  check(scoreR(runs, { norms, applicable: 10, silentShare: 0.05, sMin: 0.05 }).R !== null, 'at s_min itself R is measured');
+}
+{
+  // n_app (§5.2-I, §7.2; audit §319): every framework of the catalog has 12 applicable norms, so 13 is a floor none clears.
+  const i = scoreI(ROOT, 'react', { nApp: 13 });
+  const ok5 = scoreI(ROOT, 'react', { nApp: 5 });
+  check(i.value === null && /outside the ranking/.test(i.not_scored ?? '') && ok5.value !== null && ok5.applicable === 12,
+    'a framework with fewer than n_app applicable core norms is not scored on I; at n_app 5 the twelve clear it', JSON.stringify({ i: i.value, five: ok5.value, applicable: ok5.applicable }));
+}
+
 // ---- #11 -----------------------------------------------------------------------------------------
 {
   const names = taskManifest(ROOT, 't-shout-box').negative_control.measured.react.caught_beyond_shipped;
@@ -241,6 +293,12 @@ const trace = (schema, events, { task = 't-basket', framework = 'react', status 
   const p = { axes: Object.fromEntries(['I', 'P', 'V', 'K', 'T', 'A'].map((a) => [a, { value: 60 }])), demoted: ['D', 'L'], bCount: null, caps: {}, F: { sum: 0.3 } };
   p.axes.R = { s_R: 60 }; p.axes.L = { X: true };
   const none = pointComposites(p, { reason: 'test' }, w);
+  // §7.2 (audit §319): a point missing a run of its allocation has no composite on the scored pass.
+  const hole = { unit: 't-note-list|c2|v1', got: 4, floor: 5, recommended: 10 };
+  const withheld = composeScored({ ...p, allocation: { missing: [hole] } }, { reason: 'test' }, w);
+  const sensitivity = composeScored({ ...p, allocation: { missing: [hole] } }, { reason: 'test' }, w, null, { allocationHolds: false });
+  check(withheld.total === null && withheld.core === null && withheld.missing_runs[0].unit === hole.unit && sensitivity.total === none.total && composeScored({ ...p, allocation: { missing: [] } }, { reason: 'test' }, w).total === none.total,
+    'a point missing a run of its allocation has no composite on the scored pass; a pass over a subset, and a complete point, compose as before', JSON.stringify({ withheld, s: sensitivity.total, n: none.total }));
   const slope = { phi: 2.5 / 0.3 };
   const withF = pointComposites(p, { reason: 'test' }, w, slope);
   const unanchored = pointComposites(p, { reason: 'test' }, w, { phi: null, state: 'zero-rate panel' });

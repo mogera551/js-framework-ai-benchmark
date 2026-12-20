@@ -685,6 +685,17 @@ What Step 2 decided, as work. Nothing here runs a model.
 - **Step 3, 7 is done.** Next is 8: the views (#11, #23, #15) and the scorer that
   reads 0.8 traces — T's mixing view, F's rates and φ, the shipped tests' files
   kept out.
+- **Step 3, 8's readings (audit §309, the user's decisions on the
+  recommendation).** None moves a scored value. F's micro rate (§6.2's "per-API
+  rate") divides a class's occurrences by the references to the framework's API in
+  the artifact's scripts — names imported from its packages and its ambient names
+  — the template-heavy frameworks' smaller denominators being disclosed. #11 reads
+  a trap run as compliant at a submission when every core assertion the trap's
+  negative control fails passes, at the first submission and at the last, green
+  shown beside it. #23 takes its false flags, as §5.2-I says, on the reference
+  implementations of the ten framework-independent code-producing tasks, both
+  routes measured again there (carry-forward 20), a flag counting only where it is
+  raised by a rule that caught a violation example of that norm.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 
@@ -733,3 +744,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-19 | Step 2, 5 and 6: no-gold placements kept out of the pool; the weight norm checked at every demotion set, an L-only breach published only; 1.0's 16 tasks plus admitted candidates; the candidates as Generation L3, two Modification L4 tasks and an unscored continuous-change arm; #8 later, C-mix's set kept and §3.5's sentence narrowed — all on the recommendation | §297 |
 | 2026-12-19 | Step 2, 7: the pre-registration — four exploratory questions, adoption at a pooled first-submission green rate of 0.3 to 0.8, a published discrimination check read at 3, a pilot of about 1,020 runs — on the recommendation. Step 2 ends | §298 |
 | 2026-12-20 | Step 3, 7, added to the pre-registration: the classifiers are admitted at κ ≥ κ_R = 0.7 against the labels known by construction on 200 items each, FN and FP published; the items are injected into the references from a table registered before the pilot; F reads each framework's own checker and the import sources, with svelte's unchecked build and the zero-rate panel published; T counts the previous-API forms each Migration manifest names — all on the recommendation | §306 |
+| 2026-12-20 | Step 3, 8: F's micro rate over the references to the framework's API in scripts; #11 on the assertions the trap's negative control fails; #23's false flags on the ten references, both routes measured again, a flag counted only from a rule that caught a violation of that norm — all on the recommendation | §309 |

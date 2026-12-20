@@ -166,7 +166,36 @@ export function detectionRates(record) {
       framework,
       static: routeSummary(ps.map((p) => p.static)),
       runtime: routeSummary(ps.map((p) => p.runtime)),
-      pairs: ps.map((p) => ({ norm: p.norm, classification_1_0: p.classification, static: { detection: p.static.detection, false_flag_rate: p.static.false_flag_rate, J: p.static.J }, runtime: { detection: p.runtime.detection, false_flag_rate: p.runtime.false_flag_rate, J: p.runtime.J } })),
+      pairs: ps.map((p) => ({
+        norm: p.norm,
+        classification_1_0: p.classification,
+        static: { detection: p.static.detection, false_flag_rate: p.static.false_flag_rate, J: p.static.J },
+        runtime: { detection: p.runtime.detection, false_flag_rate: p.runtime.false_flag_rate, J: p.runtime.J },
+        ...readings(record, p),
+      })),
     })),
+  };
+}
+
+/**
+ * Where a pair's static route passes the all-flag rule on the sample under the
+ * view's reading, the reading decides its class, so the other reading — any
+ * finding on a reference is a flag — is shown beside it (audit §312). Shown
+ * nowhere else: svelte's and angular's "any finding" counts carry noise from
+ * laying the references in the examples' workspace (audit §311). The runtime
+ * route needs no second reading: no reference wrote a diagnostic.
+ */
+function readings(record, p) {
+  if (!(p.static.detected === record.n_ex && p.static.false_flags === 0)) return {};
+  const found = record.static_findings_on_references?.[p.framework];
+  if (!found) throw new Error(`${p.framework}/${p.norm}: the record holds no static findings on its references`);
+  const flagged = Object.entries(found).filter(([, fs]) => fs.length).map(([task]) => task).sort();
+  const n = Object.keys(found).length;
+  return {
+    readings: {
+      rule_that_caught: { references_flagged: 0, of: n, passes_all_flag: true },
+      any_finding: { references_flagged: flagged.length, of: n, passes_all_flag: flagged.length === 0, flagged },
+      scored_as: `1.0's frozen classification (${p.classification}); the reading of a flag is carry-forward 20`,
+    },
   };
 }

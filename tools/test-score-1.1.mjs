@@ -150,13 +150,37 @@ const trace = (schema, events, { task = 't-basket', framework = 'react', status 
 // ---- #23 -----------------------------------------------------------------------------------------
 {
   const row = (detected, false_flags) => ({ detected, false_flags, detection: detected / 14, false_flag_rate: false_flags / 10, J: Math.round((detected / 14 - false_flags / 10) * 10000) / 10000 });
-  const v = detectionRates({ n_ex: 14, specificity_sample: ['t'], pairs: [
+  const v = detectionRates({ n_ex: 14, specificity_sample: ['t'], static_findings_on_references: { vue: { t: [] } }, pairs: [
     { framework: 'vue', norm: 'a', classification: 'silent', static: row(14, 0), runtime: row(0, 0) },
     { framework: 'vue', norm: 'b', classification: 'silent', static: row(1, 2), runtime: row(12, 0) },
     { framework: 'vue', norm: 'c', classification: 'silent', static: row(14, 1), runtime: row(0, 0) },
   ] }).by_framework[0];
   check(v.static.passes_all_flag === 1 && v.static.j_negative === 1 && v.static.j_positive === 2 && v.runtime.silent_both_sides === 2 && v.static.max_j === 1,
     'per framework: J above and below 0, silent on both sides, and the pairs that would pass the all-flag rule on the sample', JSON.stringify({ s: v.static, r: v.runtime }));
+}
+{
+  // The two readings of a flag, shown only where the view's reading passes the pair (audit §312).
+  const row = (detected, false_flags) => ({ detected, false_flags, detection: detected / 14, false_flag_rate: false_flags / 10, J: 0 });
+  const record = (found) => ({ n_ex: 14, specificity_sample: ['t1', 't2', 't3'], static_findings_on_references: found, pairs: [
+    { framework: 'vue', norm: 'a', classification: 'silent', static: row(14, 0), runtime: row(0, 0) },
+    { framework: 'vue', norm: 'c', classification: 'silent', static: row(14, 1), runtime: row(0, 0) },
+  ] });
+  const ps = detectionRates(record({ vue: { t1: ['vue/multi-word-component-names'], t2: [], t3: ['x', 'y'] } })).by_framework[0].pairs;
+  const a = ps.find((p) => p.norm === 'a').readings;
+  check(a.rule_that_caught.passes_all_flag === true && a.any_finding.references_flagged === 2 && a.any_finding.of === 3 && a.any_finding.passes_all_flag === false && a.any_finding.flagged.join() === 't1,t3' && /frozen classification \(silent\)/.test(a.scored_as),
+    'a pair passing under the view\'s reading shows the any-finding reading beside it, and that it is scored on the frozen class', JSON.stringify(a));
+  check(!('readings' in ps.find((p) => p.norm === 'c')), 'a pair not passing under the view\'s reading carries no second reading');
+  const clean = detectionRates(record({ vue: { t1: [], t2: [], t3: [] } })).by_framework[0].pairs[0].readings;
+  check(clean.any_finding.passes_all_flag === true && clean.any_finding.flagged.length === 0, 'with no finding on any reference both readings pass');
+  check(/no static findings/.test(refused(() => detectionRates(record({}))) ?? ''), 'a passing pair whose framework has no findings recorded is refused');
+}
+{
+  // On the measured record: only vue's n-late-response-writes-to-gone-view carries two readings.
+  const rec = JSON.parse(readFileSync(join(ROOT, 'corpus', 'i-specificity-1.1.json'), 'utf8'));
+  const withReadings = detectionRates(rec).by_framework.flatMap((f) => f.pairs.filter((p) => p.readings).map((p) => ({ fw: f.framework, ...p })));
+  check(withReadings.length === 1 && withReadings[0].fw === 'vue' && withReadings[0].norm === 'n-late-response-writes-to-gone-view'
+    && withReadings[0].readings.any_finding.references_flagged === 6 && withReadings[0].readings.any_finding.of === 10,
+  'the measured record: one pair passes under the view\'s reading, and six of its ten references carry another finding', JSON.stringify(withReadings.map((p) => [p.fw, p.norm, p.readings?.any_finding])));
 }
 
 // ---- F ---------------------------------------------------------------------------------------------

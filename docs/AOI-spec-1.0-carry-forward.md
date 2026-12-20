@@ -181,6 +181,22 @@ examples' references.
 Open: the tools run the registered sample, or the text registers the other beside it; and
 whether a flag is any finding, or one of the rule that caught the violation.
 
+**Measured on the registered sample during 1.1's Step 3 (audit §311–§312).**
+`tools/measure-i-specificity.mjs` runs both routes with the ten reference implementations
+as the specificity sample; its record is `corpus/i-specificity-1.1.json`. Every reference
+passed its core set and wrote no diagnostic, and static detection reproduces 1.0's record
+on all 60 pairs. One pair moves. vue's n-late-response-writes-to-gone-view catches 14 of 14
+violations and flags none of the ten references by the rule that caught them, which passes
+the all-flag rule. Where any finding is a flag, six of the ten carry
+`vue/multi-word-component-names` and it does not. The other 59 pairs stay silent under
+either reading. 1.1 scores I on 1.0's frozen classification and publishes the measurement
+as its #23 view, a flag counted from the rule that caught a violation (audit §312). The
+record's "any finding" counts for svelte and angular include noise from laying the
+references in the examples' workspace, and are not read.
+
+Still open: the reading of a flag, registered by a later version before it measures the
+sample it scores, on grounds that do not rest on which pair moves.
+
 ## 21. T's success rate is one an untouched tree would reach
 
 A migration changes no behaviour, so the starting tree passes every assertion. The runs of

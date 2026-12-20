@@ -551,6 +551,11 @@ registration, decided by the user on the recommendation.
   classified as mixing and every reference as not. A previous-version form the
   manifest does not name is not counted, which is published as a limitation.
 
+**I's classification (added 2026-12-20, audit §312, before any run of 1.1).** I is
+scored on 1.0's frozen classification, unchanged. The reading of a flag that Step 3,
+8 took for #23 (a flag counted only from a rule that caught a violation of the
+norm) applies to that view alone.
+
 ### Step 3 — the instruments (no spend)
 
 What Step 2 decided, as work. Nothing here runs a model.
@@ -724,6 +729,18 @@ What Step 2 decided, as work. Nothing here runs a model.
   caught them, which passes §5.2-I's all-flag rule on the sample §5.2-I names — but
   six of the ten carry another vue rule's finding, so under "any finding is a flag"
   it does not. How I's classification takes this is a decision (audit §312).
+- **I's classification: 1.0's, kept (audit §312, the user's decision on the
+  recommendation).** 1.1 scores I on 1.0's frozen classification
+  (`catalog/classification.json`, unchanged in 1.1's catalog). Re-classifying on the
+  sample now, knowing which reading moves the vue pair, would be a choice made on a
+  result (§0.2-4), and would promote a view to a score on 1.1's own data (Step 2, 4).
+  In 1.0 all 60 pairs are silent; the other 59 stay silent under either reading. #23
+  publishes the vue pair under both readings, and 1.1's text states it as a
+  limitation. The record's "any finding" counts are kept and not shown: svelte's and
+  angular's include noise from laying the references in the examples' workspace.
+  Carry-forward 20 stays open with this evidence: a later version registers the
+  reading of a flag before it measures the sample it scores.
+- **Step 3, 8 is done.** Next is 9: 1.1's text.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 
@@ -773,3 +790,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-19 | Step 2, 7: the pre-registration — four exploratory questions, adoption at a pooled first-submission green rate of 0.3 to 0.8, a published discrimination check read at 3, a pilot of about 1,020 runs — on the recommendation. Step 2 ends | §298 |
 | 2026-12-20 | Step 3, 7, added to the pre-registration: the classifiers are admitted at κ ≥ κ_R = 0.7 against the labels known by construction on 200 items each, FN and FP published; the items are injected into the references from a table registered before the pilot; F reads each framework's own checker and the import sources, with svelte's unchecked build and the zero-rate panel published; T counts the previous-API forms each Migration manifest names — all on the recommendation | §306 |
 | 2026-12-20 | Step 3, 8: F's micro rate over the references to the framework's API in scripts; #11 on the assertions the trap's negative control fails; #23's false flags on the ten references, both routes measured again, a flag counted only from a rule that caught a violation of that norm — all on the recommendation | §309 |
+| 2026-12-20 | Step 3, 8: I scored on 1.0's frozen classification although vue's n-late-response-writes-to-gone-view passes the all-flag rule on the registered sample under #23's reading; the finding published with #23 and in carry-forward 20, the reading of a flag left to a later version — on the recommendation (A). Step 3, 8 ends | §312 |

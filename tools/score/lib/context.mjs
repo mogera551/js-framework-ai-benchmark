@@ -9,6 +9,8 @@ import {
 } from '../../lib/frozen-digest.mjs';
 import { ROWS } from './constants.mjs';
 import { loadClassifiers } from './classifiers.mjs';
+import { frozenCellsOf } from '../../lib/allocation.mjs';
+import { frozenMatrixOf } from '../../lib/matrix.mjs';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 function held(p, identity, name) {
@@ -41,6 +43,10 @@ export function loadContext({ root, version = '0.9' }) {
     tasksDigest: tasks.digest,
     harnessDigest: harness.digest,
     allocationCells: harness.allocation.cells,
+    // A framework's own cells and matrix where the version's allocation is per
+    // framework (1.1's rule, audit §320), the one list otherwise.
+    allocationCellsOf: (fw) => frozenCellsOf(harness, fw),
+    matrixOf: (fw) => frozenMatrixOf(tasks, fw),
     readings: registry.readings ?? {},
     settled,
     rows: ROWS,

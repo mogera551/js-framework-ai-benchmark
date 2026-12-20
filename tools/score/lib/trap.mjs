@@ -5,16 +5,22 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { selectionFileOf } from '../../lib/matrix.mjs';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const fileSha = (p) => createHash('sha256').update(readFileSync(p, 'utf8').split('\r\n').join('\n')).digest('hex');
 
-/** The gold sets and the trap selection, held to tasks@v's `files` digests. */
+/**
+ * The gold sets and the trap selection, held to tasks@v's `files` digests. The
+ * selection is the file the tasks object names: 0.9's catalog/trap-selection.json,
+ * or a later version's catalog/trap-selection-<v>.json (audit §320).
+ */
 export function loadTrap({ root, tasksFile }) {
   const goldPath = join(root, 'corpus', 'gold-sets.json');
-  const selPath = join(root, 'catalog', 'trap-selection.json');
+  const selRel = selectionFileOf(tasksFile);
+  const selPath = join(root, ...selRel.split('/'));
   const files = tasksFile?.files ?? {};
-  for (const [rel, p] of [['corpus/gold-sets.json', goldPath], ['catalog/trap-selection.json', selPath]]) {
+  for (const [rel, p] of [['corpus/gold-sets.json', goldPath], [selRel, selPath]]) {
     if (files[rel] && files[rel].sha256 && files[rel].sha256 !== fileSha(p)) throw new Error(`${rel} is not the file tasks@v froze`);
   }
   const gold = read(goldPath);

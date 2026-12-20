@@ -143,13 +143,24 @@ export function pairSpecDigest(path) {
   return frozenDigest(strip(JSON.parse(readFileSync(path, 'utf8'))));
 }
 
-/** harness@v: the version, the harness's own digest, its modules', the pair specs', and §10-1's allocation. */
+/**
+ * harness@v: the version, the harness's own digest, its modules', the pair specs',
+ * and §10-1's allocation. An allocation taken under 1.1's rule holds each
+ * framework's cells and its held-out cells (tools/lib/allocation.mjs, audit §320);
+ * one taken under 0.9's keeps the identity it was frozen at.
+ */
 export const harnessIdentity = (f) => ({
   version: f.version,
   self: f.self,
   modules: f.modules ?? {},
   pair_specs: f.pair_specs ?? {},
-  allocation: { cells: f.allocation?.cells ?? [], per_point: f.allocation?.per_point ?? {} },
+  allocation: {
+    cells: f.allocation?.cells ?? [],
+    per_point: f.allocation?.per_point ?? {},
+    ...(f.allocation?.rule_version
+      ? { rule_version: f.allocation.rule_version, by_framework: f.allocation.by_framework ?? {}, held_out: f.allocation.held_out ?? {} }
+      : {}),
+  },
 });
 
 /**

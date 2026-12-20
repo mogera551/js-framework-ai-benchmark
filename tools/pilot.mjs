@@ -25,9 +25,10 @@ import { readFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { frozenDigest, canonical, tasksIdentity, harnessIdentity } from './lib/frozen-digest.mjs';
+import { frozenDigest, tasksIdentity, harnessIdentity } from './lib/frozen-digest.mjs';
 import { latestFrozen, harnessSelf, harnessStamp, tasksStamp, weightsStamp, registryStamp, isClean } from './lib/stamps.mjs';
-import { allocationCells, runsPerPoint, cellLabel, PER_POINT } from './lib/allocation.mjs';
+import { runsPerPoint, cellLabel, PER_POINT, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation } from './lib/allocation.mjs';
+import { frozenMatrixOf } from './lib/matrix.mjs';
 import { parser } from './judge.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
@@ -696,6 +697,11 @@ function secondModelSmokePlan(name) {
 //
 // THE ARTIFACTS are kept (--keep-submissions): B, T's classifier, R4 / R5 and
 // D read the submitted tree, and a trace carries its file list and hash only.
+//
+// PER FRAMEWORK (audit §320). Under 1.1's allocation rule each framework runs its
+// own matrix (tools/lib/matrix.mjs) — the trap tasks at its placements — and the
+// held-out variant's cells beside its scored ones, after them; 0.9's object holds
+// one list every framework runs.
 async function stage5Plan() {
   const refuse = (why) => { console.error(why); process.exit(2); };
   const stub = args.includes('--stub');
@@ -717,14 +723,15 @@ async function stage5Plan() {
   const tasksObj = JSON.parse(readFileSync(join(CATALOG, tasksName), 'utf8'));
   if (frozenDigest(tasksIdentity(tasksObj)) !== tasksObj.digest) refuse(`catalog/${tasksName} does not hash to its digest`);
   const version = tasksObj.version;
-  const matrix = tasksObj.matrix_tasks ?? [];
+  let matrixOf;
+  try { for (const fw of FRAMEWORKS) frozenMatrixOf(tasksObj, fw); matrixOf = (fw) => frozenMatrixOf(tasksObj, fw); } catch (e) { refuse(`catalog/${tasksName}: ${e.message}`); }
   // EVERY CELL CAN BE SCAFFOLDED. The harness resolves a task's spec at
   // tools/pair-specs/<fw>.<task>.json and refuses a run without one, so a
   // missing file leaves the allocation short by whole cells, found only when
   // the plan reaches them. The stub sweep found sixteen missing — the trap tasks
   // at every framework but react, §201 having derived react's alone — so the
   // plan refuses before it runs anything (audit §253).
-  const unscaffoldable = FRAMEWORKS.flatMap((fw) => matrix
+  const unscaffoldable = FRAMEWORKS.flatMap((fw) => matrixOf(fw)
     .filter((id) => !existsSync(join(ROOT, 'tools', 'pair-specs', `${fw}.${id}.json`)))
     .map((id) => `${fw}.${id}`));
   if (unscaffoldable.length) refuse(`no tools/pair-specs file for ${unscaffoldable.length} framework × task cell(s), each of which the harness would refuse — ${unscaffoldable.join(', ')}`);
@@ -740,9 +747,20 @@ async function stage5Plan() {
   const fromSuperseded = Boolean(tasksObj.supersedes && h.allocation?.matrix_from === `tasks@${tasksObj.supersedes.digest}`);
   if (h.allocation?.matrix_from !== `tasks@${tasksObj.digest}` && !fromSuperseded) refuse(`catalog/${harnessName}'s allocation was taken over ${h.allocation?.matrix_from}, and the frozen tasks object is tasks@${tasksObj.digest}`);
   const manifestOf = (id) => JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8'));
-  const cells = h.allocation.cells;
-  if (canonical(allocationCells(matrix, manifestOf)) !== canonical(cells)) refuse(`§10-1's rule (tools/lib/allocation.mjs) applied to tasks@${tasksObj.digest}'s matrix no longer yields the cells harness@${h.digest} froze`);
-  if (runsPerPoint(cells, allocation) !== PER_POINT[allocation]) refuse(`harness@${h.digest} allocates ${runsPerPoint(cells, allocation)} runs per framework × model at the ${allocation} allocation and §10 states ${PER_POINT[allocation]}`);
+  const rule = ruleOf(h);
+  const perPoint = PER_POINT_BY_RULE[rule];
+  if (!perPoint) refuse(`§10 states no per framework × model figure for ${rule}'s allocation rule`);
+  let cellsOf;
+  let heldOf;
+  try {
+    cellsOf = Object.fromEntries(FRAMEWORKS.map((fw) => [fw, frozenCellsOf(h, fw)]));
+    heldOf = Object.fromEntries(FRAMEWORKS.map((fw) => [fw, frozenHeldOutOf(h, fw)]));
+  } catch (e) { refuse(`catalog/${harnessName}: ${e.message}`); }
+  const problems = reproduceAllocation(h, matrixOf, manifestOf, FRAMEWORKS);
+  if (problems.length) refuse(`§10-1's rule (tools/lib/allocation.mjs) applied to tasks@${tasksObj.digest}'s matrix no longer yields the cells harness@${h.digest} froze — ${problems.join('; ')}`);
+  for (const fw of FRAMEWORKS) {
+    if (runsPerPoint(cellsOf[fw], allocation) !== perPoint[allocation]) refuse(`harness@${h.digest} allocates ${runsPerPoint(cellsOf[fw], allocation)} runs per ${fw} × model at the ${allocation} allocation and §10 states ${perPoint[allocation]}`);
+  }
 
   if (!stub) {
     const TS = await parser();
@@ -752,10 +770,12 @@ async function stage5Plan() {
     const registry = registryStamp({ root: ROOT, catalogDir: CATALOG });
     if (!isClean(weights)) dirty.push(`weights — ${weights}`);
     if (!isClean(registry)) dirty.push(`registry — ${registry}`);
-    for (const task of matrix) {
+    for (const task of [...new Set(FRAMEWORKS.flatMap((fw) => matrixOf(fw)))]) {
       const t = tasksStamp({ root: ROOT, catalogDir: CATALOG, taskId: task });
       if (!isClean(t)) dirty.push(`${task} tasks — ${t}`);
-      for (const framework of FRAMEWORKS) {
+    }
+    for (const framework of FRAMEWORKS) {
+      for (const task of matrixOf(framework)) {
         const hs = harnessStamp({ T: TS, root: ROOT, catalogDir: CATALOG, framework, taskId: task, self });
         if (!isClean(hs)) dirty.push(`${framework}.${task} harness — ${hs}`);
       }
@@ -767,7 +787,7 @@ async function stage5Plan() {
   const runs = [];
   for (const model of runModels) {
     for (const framework of FRAMEWORKS) {
-      for (const c of cells) {
+      for (const c of [...cellsOf[framework], ...heldOf[framework]]) {
         const label = cellLabel(c);
         const n = stub ? 1 : c.seeds[allocation];
         for (let seed = 1; seed <= n; seed += 1) {

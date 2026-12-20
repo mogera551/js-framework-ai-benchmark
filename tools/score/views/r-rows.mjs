@@ -57,10 +57,11 @@ function silentNorms(root, fw) {
 }
 
 /** Per framework: the trapped norms (with each one's gold set and negative control). */
-export function rRows(runs, score, { root, normsFor }) {
+export function rRows(runs, score, { root, normsFor, selectionRel = 'catalog/trap-selection.json' }) {
   const byFw = pointsByFramework(runs);
   const levels = JSON.parse(readFileSync(join(root, 'catalog', 'trap-levels.json'), 'utf8'));
-  const selection = JSON.parse(readFileSync(join(root, 'catalog', 'trap-selection.json'), 'utf8'));
+  // The selection the version's tasks object names (tools/lib/matrix.mjs's selectionFileOf, audit §320).
+  const selection = JSON.parse(readFileSync(join(root, ...selectionRel.split('/')), 'utf8'));
   const admits = new Map(levels.norms.map((n) => [n.norm_id, n.admits ?? []]));
   const goldSets = JSON.parse(readFileSync(join(root, 'corpus', 'gold-sets.json'), 'utf8')).sets;
   const goldTag = (task, fw) => goldSets.find((g) => g.task === task && g.framework === fw)?.version_tag ?? null;

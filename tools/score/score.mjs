@@ -116,7 +116,7 @@ export function scoreRuns(point, runs, env, fw) {
     model: point.model,
     runs: runs.length,
     unit_counts: Object.fromEntries(unitCounts(runs)),
-    allocation: checkAllocation(runs, ctx.allocationCells),
+    allocation: checkAllocation(runs, ctx.allocationCellsOf(point.framework)),
     axes: { I: fw.I, P, L, V, K, T, A, R },
     gates,
     bCount: b.count,

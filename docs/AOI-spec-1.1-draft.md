@@ -799,6 +799,24 @@ What Step 2 decided, as work. Nothing here runs a model.
   `catalog/trap-selection-1.1.json`; `catalog/trap-selection.json` stays the one
   0.9 froze, which the scorer holds to tasks@v so that 1.0's publication is still
   re-derived, and the tasks group of 1.1's freeze names the new file (audit §304).
+  **Done (audit §320).** `tools/lib/matrix.mjs` gives a framework's matrix — the
+  selected non-trap tasks and the trap tasks at its placements, a candidate the
+  pilot does not admit staying `selected: false` and out — and
+  `tools/lib/allocation.mjs` gains 1.1's rule: each framework's own matrix, P's C0
+  cells at s_base's recommendation at either allocation, the two public variants
+  `variant_split` names, and the held-out variant's cells (C2, s_base's floor, one
+  a task) beside the allocation. `freeze-components` writes `matrix_by_framework`
+  and each framework's cells and held-out cells into the objects of a version after
+  0.9, harness@'s identity covering them where the rule is 1.1's and 0.9's object
+  keeping its digest; `check-freeze`'s allocation row, the Stage 5 plan and the
+  scorer read them per framework, and the scorer reads the selection file the tasks
+  object names. Over 1.0's sixteen, 1.1's rule gives 600 runs per framework × model
+  at the floor and 800 at the recommendation, with 80 held-out runs beside them.
+  1.1's text still states 1.0's 560 and 800 in §10's cost paragraph, which does not
+  agree with §10-1's P cells at the floor: Step 5 restates it with the matrix and
+  writes the same figures into `PER_POINT_BY_RULE`, a 1.1 freeze being refused
+  until then. The rule refuses the live tasks until their `variant_split` names v1
+  and v2 public and v3 held out, which is done with the held-out wordings (Step 4).
 
 ---
 

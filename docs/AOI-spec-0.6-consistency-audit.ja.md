@@ -57511,3 +57511,51 @@ test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43
 §318 の表のうち、今回で「次」と書いた項目はすべて済んだ。残るのは Step 4（pilot の計画で提出した木を残す）、Step 5（公開物の行と区間、registry の slice_model、§6.4 の余裕の行）、持ち越し（measure-c-mix、判定器の記録）。#33 と器械の一覧は Step 5 で、それらが済んだときに閉じる。
 
 ---
+
+## §320 割当の表を FW ごとに（Step 4・5 の前）—— 1.1 の割当の規則、凍結物・計画・採点器が FW ごとの表を読む
+
+2026-12-20。作業文書の Step 5 の項「凍結と pilot の計画の前に、表を FW ごとにする」（§304 で登録）を行った。費用なし。
+
+### 1. 何が足りなかったか
+
+§304 で gold の無い配置を外したので、1.1 の trap の選定は FW ごとに違う（svelte は L4 が t-find-rows、solid は 4 配置とも別の課題）。各 FW の表は 16 課題のままで、全体では 21 課題になる。ところが `freeze-components` は表を「trap でない課題と、どれかの FW で選ばれた trap 課題」の一つの並びとして取り、すべての FW × 課題に pair spec を求め、割当を一つの並びに掛けていた。21 課題に掛けると §10 の 560・800 にならず、凍結が断る。`check-freeze` の割当の行、pilot の Stage 5 の計画、採点器の割当の検査も、同じ一つの並びを読んでいた。
+
+### 2. 直したもの
+
+- **`tools/lib/matrix.mjs`（新）。** FW の表は「`selected` の trap でない課題」と「その FW の配置にある trap 課題」。`selected` は §4.1 の「測定に選ばれた」で、check-tasks がすでに検査している。採用されなかった候補課題は `selected: false` のまま表に入らない。次のものは断る：配置を担う trap 課題が 0 または 2 以上、置かれた課題の manifest が selected でない、selected の trap 課題がどの FW にも置かれていない、選定が FW を欠く。版の選定ファイルは 0.9 が `catalog/trap-selection.json`、それより後は `catalog/trap-selection-<v>.json`。凍結した tasks の物の表は、`matrix_by_framework` があればそれを読み、無ければ 1.0 の `matrix_tasks` を全 FW に当てる。
+- **`tools/lib/allocation.mjs` に 1.1 の規則。** 既定は 0.9 の規則のままで、`harness-0.9.json` は以前どおり再現できる。1.1 の規則で変わるのは三つ。
+  - (a) FW ごとの表に掛ける。s_trap はその FW の n_trap から決める。
+  - (b) P のセル（Generation の C0）は、どちらの割当でも推奨の 10（本文 §10-1、#28）。
+  - (c) 公開の文言は manifest の `variant_split.public` の二つ（n_para 2）。held-out の文言は `heldOutCells` が割当の外に置き、課題ごとに C2 を一つ、どちらの割当でも床の 5 本（§10-1、#32）。
+  
+  凍結物の読み手として `ruleOf`・`frozenCellsOf`・`frozenHeldOutOf`・`reproduceAllocation` を足した。
+- **harness@ の identity（`frozen-digest.mjs`）。** 1.1 の規則で取った割当では、`rule_version`・各 FW のセル・held-out のセルを identity に入れる。規則の記録が無い 0.9 の物は、凍結時と同じ identity のまま（`harness@e1c207775371fdf6` は動かない）。
+- **`freeze-components`。** 版の選定ファイルを tasks の群に入れる。1.1 からは `matrix_by_framework` を書き、`matrix_tasks` はその和集合とする。pair spec は FW ごとの表について求める。割当は FW ごとに取り、held-out のセルを並べる。§10 の 1 点あたりの値は規則ごとに `PER_POINT_BY_RULE` に置き、1.1 の値は Step 5 で本文の表を書き直すときに入れる。それまで 1.1 の凍結は断る。
+- **`check-freeze` の割当の行と、pilot の Stage 5 の計画（`--plan s5`）。** FW ごとのセルを読み、規則で再現できることと §10 の値を FW ごとに検査する。計画は FW ごとに、その FW の表と、その後に held-out のセルを走らせる。stamp の検査も FW ごとの表について行う。
+- **採点器。** `lib/context.mjs` に `allocationCellsOf(fw)` と `matrixOf(fw)`。`score.mjs` は点の FW のセルで割当を検査する。`lib/trap.mjs` の `loadTrap` と `views/r-rows.mjs` は、tasks の物が名指す選定ファイルを読む。これまでは 0.9 のファイルを名前で読んでいた。
+
+### 3. 数
+
+1.1 の選定では、各 FW の表は 16 課題（trap でない 12 と trap 4）、和集合は 21 課題。pair spec は angular・react・vue が 16、svelte が 17、solid が 20 で、どの FW の表にも欠けは無い。1.0 の 16 課題に 1.1 の規則を掛けると、1 点あたり床 600・推奨 800 になる。床の増分は Generation 4 課題 × C0 × 2 文言 × 5 本の 40 本。held-out は割当の外で 1 点あたり 80 本（16 × 5）。
+
+**1.1 の本文の §10 の費用の段落は、まだ 1.0 の 560・800 を書いている。** 床については、§10-1 の「P のセルは推奨で」と合わない。Step 5 で候補の採否が決まったら、表を書き直すときにこの段落も書き直し、同じ値を `PER_POINT_BY_RULE['1.1']` に入れる。
+
+### 4. 今の木で 1.1 の規則が断ること
+
+1.0 の 16 課題の manifest は、まだ `variant_split` が「公開 v1・held-out v2」になっている。1.1 の規則は公開の文言が二つでないとして断る。1.1 では v2 が公開側に移り（§9-3 の一方向の回転）、held-out の v3 を private の repo に書く。この回転は v3 を書く作業（Step 4 の準備の三つ目）で行う。テストでは manifest の分け方を置き換えて数を確かめた。
+
+### 5. 検査
+
+- `tools/test-matrix.mjs`（新）47/0。主な検査は次のとおり。
+  - FW の表の作り方と、四つの拒否。
+  - 選定ファイルの名指し。
+  - 0.9 の規則が `harness-0.9.json` のセルと digest を再現すること。
+  - 1.1 の規則の P・carve-out・s_trap・公開の文言・held-out。
+  - 1.1 の identity が FW ごとのセルと held-out を覆うこと。
+  - `reproduceAllocation` が動いた FW を名指すこと。
+  - `loadTrap` が名指された選定を読み、sha の違うファイルを断ること。
+  - 今の木で各 FW の表が 1.1 の選定どおりで、FW の間で同じでないこと。
+- 他の検査の結果：
+  - test:quick 44/0。
+  - check-freeze の割当の行は 0.9 のまま held。
+  - pilot の `--plan s5 --stub --dry` は 0.9 の物で以前と同じ並び。

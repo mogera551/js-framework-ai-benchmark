@@ -30,6 +30,7 @@ import { versionStamp, publishedValues, varianceReport, comparabilityStatements 
 import { stage5Section } from './views/stage5-rows.mjs';
 import { publicationSet } from './views/publication-set.mjs';
 import { loadTrap, placementsFor, trapMatrix } from './lib/trap.mjs';
+import { selectionFileOf } from '../lib/matrix.mjs';
 import { trappedNorms } from './axes/r.mjs';
 import { taskManifest } from './lib/runs.mjs';
 import { guardArgs } from '../lib/cli.mjs';
@@ -97,7 +98,7 @@ export function publish({ root = ROOT, dirs, score, only = null }) {
     [847, () => shippedTestEdits(runs, { scaffoldTests: (r) => scaffoldTestFiles(root, r.framework, runScaffold(r)) })],
     [849, () => contaminationGap(runs)],
     [850, () => gateEvidence(runs, score)],
-    [[822, 823, 840], () => rRows(runs, score, { root, normsFor })],
+    [[822, 823, 840], () => rRows(runs, score, { root, normsFor, selectionRel: selectionFileOf(JSON.parse(readFileSync(join(root, 'catalog', `tasks-${score.version ?? '0.9'}.json`), 'utf8'))) })],
     [834, () => effectiveWeights(score, ctx, { root, normsFor })],
     [833, () => dJudgeRates({ root })],
     [835, () => normApplicability({ root })],

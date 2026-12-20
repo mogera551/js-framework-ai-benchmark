@@ -69,7 +69,8 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { frozenDigest, tasksIdentity, registryIdentity, weightsIdentity, harnessIdentity, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
 import { harnessSelf, moduleDigests, pairSpecDigests, HARNESS_MODULES } from './lib/stamps.mjs';
-import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
+import { allocationCells, heldOutCells, runsPerPoint, PER_POINT_BY_RULE } from './lib/allocation.mjs';
+import { selectionFile, matrixByFramework, matrixUnion, FRAMEWORKS } from './lib/matrix.mjs';
 import { parser } from './judge.mjs';
 import { SCORING_READINGS } from './score/lib/readings.mjs';
 import { guardArgs } from './lib/cli.mjs';
@@ -85,6 +86,10 @@ const flag = (name, fallback) => {
 };
 const refuse = (why) => { console.error(`NOT FROZEN: ${why}`); process.exit(2); };
 const VERSION = flag('--version', '0.9');
+// §10-1's rule the version's allocation is taken under (tools/lib/allocation.mjs):
+// 0.9's for 0.9, 1.1's — a framework's own matrix, P's cells at the
+// recommendation, the held-out cells beside — for every version after it.
+const RULE = VERSION === '0.9' ? '0.9' : '1.1';
 const SUPERSEDE = args.filter((a, i) => i > 0 && args[i - 1] === '--supersede');
 const SUPERSEDE_STAMPED = args.filter((a, i) => i > 0 && args[i - 1] === '--supersede-stamped');
 /** Per object: the paid runs that stamped it and the decision that keeps them out of every release. */
@@ -108,9 +113,21 @@ for (const id of ids) {
   const t = treeDigest(join(tasksDir, id));
   tasks[id] = { type: m.type ?? null, level: m.level ?? null, ...(m.selected === true ? { selected: true } : {}), files: t.files, digest: t.digest };
 }
-const GROUP_FILES = ['catalog/trap-levels.json', 'catalog/trap-selection.json', 'corpus/gold-sets.json'];
+const SELECTION = selectionFile(VERSION);
+const GROUP_FILES = ['catalog/trap-levels.json', SELECTION, 'corpus/gold-sets.json'];
 const files = Object.fromEntries(GROUP_FILES.map((p) => [need(p), { sha256: fileSha(join(ROOT, p)) }]));
-const matrix = ids.filter((id) => tasks[id].type && (tasks[id].type !== 'Trap' || tasks[id].selected));
+const manifestOf = (id) => JSON.parse(readFileSync(join(tasksDir, id, 'task.json'), 'utf8'));
+// THE MATRIX (audit §320). 0.9's selection placed the same trap tasks at every
+// framework, and one list was every framework's matrix. From 1.1 the selection is
+// per framework (§304), so each framework's matrix is the selected non-trap tasks
+// and the trap tasks at its placements (tools/lib/matrix.mjs), and matrix_tasks is
+// their union, the tasks a run of the version can name.
+let byFramework = null;
+if (RULE !== '0.9') {
+  try { byFramework = matrixByFramework({ ids, manifestOf, selection: readJson(SELECTION), frameworks: FRAMEWORKS }); } catch (e) { refuse(`the matrix per framework: ${e.message}`); }
+}
+const matrix = byFramework ? matrixUnion(ids, byFramework) : ids.filter((id) => tasks[id].type && (tasks[id].type !== 'Trap' || tasks[id].selected));
+const matrixOf = (fw) => (byFramework ? byFramework[fw] : matrix);
 const tasksFile = {
   _what: `The tasks of ${VERSION}, frozen as one object for the stamp's tasks field (§2.1, §7.2): every task directory's digest and the catalogue files §2.1 puts in the group. tasks@v is the digest of its identity (tools/lib/frozen-digest.mjs). A run stamps tasks@v where its own task directory still hashes to the digest frozen here, and says it does not where it does not (tools/harness.mjs).`,
   version: VERSION,
@@ -118,7 +135,10 @@ const tasksFile = {
   digest_rule: 'a task directory\'s digest is sha256 over one line per file, "<path relative to tasks/<id>> <sha256>", sorted; each file is read as UTF-8 with CRLF taken as LF unless it holds a NUL byte',
   counts: { tasks: ids.length, files: Object.values(tasks).reduce((a, t) => a + t.files, 0) },
   matrix_tasks: matrix,
-  matrix_note: "the version runs §4.1's matrix: the non-trap tasks and the trap tasks the selection places; the other authored trap tasks are frozen with it because the selection is a function of the pool (catalog/trap-selection.json says it is not final until authoring settles removals)",
+  ...(byFramework ? { matrix_by_framework: byFramework } : {}),
+  matrix_note: byFramework
+    ? `each framework runs §4.1's matrix: the selected non-trap tasks and the trap tasks ${SELECTION} places for it (tools/lib/matrix.mjs); matrix_tasks is their union. The other authored trap tasks are frozen with them because the selection is a function of the pool`
+    : "the version runs §4.1's matrix: the non-trap tasks and the trap tasks the selection places; the other authored trap tasks are frozen with it because the selection is a function of the pool (catalog/trap-selection.json says it is not final until authoring settles removals)",
   tasks,
   files,
 };
@@ -181,14 +201,28 @@ registryFile.digest = frozenDigest(registryIdentity(registryFile));
 const TS = await parser();
 const pairSpecs = pairSpecDigests(ROOT);
 const fws = [...new Set(Object.keys(pairSpecs).map((k) => k.split('.')[0]))].sort();
-const unwired = fws.flatMap((fw) => matrix.filter((id) => !pairSpecs[`${fw}.${id}`]).map((id) => `${fw}.${id}`));
+if (byFramework) { const missing = FRAMEWORKS.filter((fw) => !fws.includes(fw)); if (missing.length) refuse(`no pair spec for any task of ${missing.join(', ')}`); }
+const unwired = fws.flatMap((fw) => matrixOf(fw).filter((id) => !pairSpecs[`${fw}.${id}`]).map((id) => `${fw}.${id}`));
 if (unwired.length) refuse(`no pair spec for ${unwired.join(', ')} — every framework × matrix task is a cell of the allocation, and the harness refuses a run without its pair spec (audit §253)`);
-const manifestOf = (id) => JSON.parse(readFileSync(join(tasksDir, id, 'task.json'), 'utf8'));
-const cells = allocationCells(matrix, manifestOf);
-const perPoint = { floor: runsPerPoint(cells, 'floor'), recommended: runsPerPoint(cells, 'recommended') };
-for (const a of Object.keys(PER_POINT)) {
-  if (perPoint[a] !== PER_POINT[a]) refuse(`§10-1's rule yields ${perPoint[a]} runs per framework × model at the ${a} allocation over this matrix, and §10 states ${PER_POINT[a]}`);
-}
+const PER_POINT = PER_POINT_BY_RULE[RULE];
+if (!PER_POINT) refuse(`§10 of the version's text states no per framework × model figure for ${RULE}'s rule yet — 1.1's matrix is restated at Step 5, when the pilot has said which candidates join it, and the figure is written into tools/lib/allocation.mjs's PER_POINT_BY_RULE with it`);
+const allocationOf = (fw) => {
+  let cells;
+  let held = [];
+  try {
+    cells = allocationCells(matrixOf(fw), manifestOf, { rule: RULE });
+    if (byFramework) held = heldOutCells(matrixOf(fw), manifestOf);
+  } catch (e) { refuse(`§10-1's rule over ${byFramework ? `${fw}'s` : 'the'} matrix: ${e.message}`); }
+  const perPoint = { floor: runsPerPoint(cells, 'floor'), recommended: runsPerPoint(cells, 'recommended') };
+  for (const a of Object.keys(PER_POINT)) {
+    if (perPoint[a] !== PER_POINT[a]) refuse(`§10-1's rule yields ${perPoint[a]} runs per framework × model at the ${a} allocation over ${byFramework ? `${fw}'s` : 'this'} matrix, and §10 states ${PER_POINT[a]}`);
+  }
+  return { cells, held, perPoint };
+};
+const one = byFramework ? null : allocationOf(fws[0]);
+const perFw = byFramework ? Object.fromEntries(FRAMEWORKS.map((fw) => [fw, allocationOf(fw)])) : null;
+const cells = one ? one.cells : [];
+const perPoint = one ? one.perPoint : perFw[FRAMEWORKS[0]].perPoint;
 const harnessFile = {
   _what: `The harness group of ${VERSION}, frozen as one object for the stamp's harness field (§2.1, §7.2): tools/harness.mjs's own digest, the modules it imports that decide what a run is handed, every pair spec, and §10-1's allocation. harness@v is the digest of its identity (tools/lib/frozen-digest.mjs). A run stamps harness@v where the harness, its modules and its own pair spec still hash to what is frozen here, and says it does not where they do not (tools/lib/stamps.mjs).`,
   version: VERSION,
@@ -205,6 +239,12 @@ const harnessFile = {
     matrix_from: `tasks@${tasksFile.digest}`,
     per_point: perPoint,
     cells,
+    ...(perFw ? {
+      rule_version: RULE,
+      rule_note: "1.1's rule (audit §320): each framework's cells over its own matrix, P's C0 cells at s_base's recommendation at either allocation, the two public variants the manifests' variant_split names; the held-out variant's cells (C2, s_base's floor, one a task) beside them and outside per_point; cells is empty, per_point is every framework's",
+      by_framework: Object.fromEntries(FRAMEWORKS.map((fw) => [fw, { cells: perFw[fw].cells, per_point: perFw[fw].perPoint }])),
+      held_out: Object.fromEntries(FRAMEWORKS.map((fw) => [fw, perFw[fw].held])),
+    } : {}),
   },
 };
 harnessFile.digest = frozenDigest(harnessIdentity(harnessFile));
@@ -274,5 +314,5 @@ for (const [rel, abs, stem, file] of writes) {
 console.log(`components of ${VERSION}`);
 console.log(`  tasks@${tasksFile.digest}: ${ids.length} task(s), ${tasksFile.counts.files} file(s), ${matrix.length} in the matrix; ${GROUP_FILES.join(', ')}`);
 console.log(`  registry@${registryFile.digest}: §6.4 of ${specRel} (${section.length} characters) and ladder/steps.json, with Stage 4's settled values and ${Object.keys(registryFile.readings).length} reading(s)`);
-console.log(`  harness@${harnessFile.digest}: tools/harness.mjs self@${harnessFile.self}, ${Object.keys(harnessFile.modules).length} module(s), ${Object.keys(pairSpecs).length} pair spec(s), ${cells.length} cell(s) per framework × model (${perPoint.floor} runs at the floor, ${perPoint.recommended} at the recommendation)`);
+console.log(`  harness@${harnessFile.digest}: tools/harness.mjs self@${harnessFile.self}, ${Object.keys(harnessFile.modules).length} module(s), ${Object.keys(pairSpecs).length} pair spec(s), ${perFw ? `each framework's cells over its own matrix (${FRAMEWORKS.map((fw) => `${fw} ${perFw[fw].cells.length}`).join(', ')}) and ${perFw[FRAMEWORKS[0]].held.length} held-out cell(s) each` : `${cells.length} cell(s) per framework × model`} (${perPoint.floor} runs at the floor, ${perPoint.recommended} at the recommendation)`);
 for (const o of outcomes) console.log(`  ${o}`);

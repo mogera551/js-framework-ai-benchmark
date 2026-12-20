@@ -27,10 +27,11 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { frozenDigest, canonical, excludedIdentity, weightsIdentity, tasksIdentity, registryIdentity, harnessIdentity, catalogIdentity, CATALOG_FILES, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
+import { frozenDigest, excludedIdentity, weightsIdentity, tasksIdentity, registryIdentity, harnessIdentity, catalogIdentity, CATALOG_FILES, treeDigest, fileSha, registrySection } from './lib/frozen-digest.mjs';
 import { harnessSelf, moduleDigests, pairSpecDigests } from './lib/stamps.mjs';
 import { loadStage5Registry, STAGE5_STEM } from './lib/stage5-registry.mjs';
-import { allocationCells, runsPerPoint, PER_POINT } from './lib/allocation.mjs';
+import { runsPerPoint, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation } from './lib/allocation.mjs';
+import { frozenMatrixOf, FRAMEWORKS as MATRIX_FRAMEWORKS } from './lib/matrix.mjs';
 import { parser } from './judge.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
@@ -313,6 +314,8 @@ function submissionRow() {
  * §10-1's run allocation, frozen in the harness object (audit §254): its totals
  * are §10's, it was taken over the frozen tasks object's matrix, and §10-1's
  * rule applied to that matrix still yields it. Until §254 a literal 'absent'.
+ * Under 1.1's rule (audit §320) each framework's cells are taken over its own
+ * matrix, and its held-out cells beside them, and both are reproduced.
  */
 function allocationRow() {
   const rel = latestFrozen('harness');
@@ -320,10 +323,17 @@ function allocationRow() {
   const f = readJson(rel);
   if (!f) return ['partial', `${rel} does not parse`];
   if (frozenDigest(harnessIdentity(f)) !== f.digest) return ['partial', `${rel} does not hash to harness@${f.digest} — edited since it was frozen`];
-  const cells = f.allocation?.cells ?? [];
-  if (!cells.length) return ['partial', `${rel} carries no allocation`];
-  const bad = Object.keys(PER_POINT).filter((a) => runsPerPoint(cells, a) !== PER_POINT[a]);
-  if (bad.length) return ['partial', `${rel}: ${bad.map((a) => `${runsPerPoint(cells, a)} runs per framework × model at the ${a} allocation where §10 states ${PER_POINT[a]}`).join('; ')}`];
+  const rule = ruleOf(f);
+  const PER_POINT = PER_POINT_BY_RULE[rule];
+  if (!PER_POINT) return ['partial', `${rel}: §10 states no per framework × model figure for ${rule}'s rule`];
+  const fws = rule === '0.9' ? [null] : MATRIX_FRAMEWORKS;
+  let cellsOf;
+  try { cellsOf = Object.fromEntries(fws.map((fw) => [fw, fw === null ? (f.allocation?.cells ?? []) : frozenCellsOf(f, fw)])); } catch (e) { return ['partial', `${rel}: ${e.message}`]; }
+  if (fws.some((fw) => !cellsOf[fw].length)) return ['partial', `${rel} carries no allocation${rule === '0.9' ? '' : ` for ${fws.filter((fw) => !cellsOf[fw].length).join(', ')}`}`];
+  const bad = fws.flatMap((fw) => Object.keys(PER_POINT).filter((a) => runsPerPoint(cellsOf[fw], a) !== PER_POINT[a])
+    .map((a) => `${runsPerPoint(cellsOf[fw], a)} runs per ${fw ?? 'framework'} × model at the ${a} allocation where §10 states ${PER_POINT[a]}`));
+  if (bad.length) return ['partial', `${rel}: ${bad.join('; ')}`];
+  const cells = cellsOf[fws[0]];
   const tRel = latestFrozen('tasks');
   const t = tRel ? readJson(tRel) : null;
   // The allocation may have been taken over the tasks object the frozen one
@@ -334,10 +344,13 @@ function allocationRow() {
   const from = f.allocation?.matrix_from;
   const viaSuperseded = Boolean(t?.supersedes && from === `tasks@${t.supersedes.digest}`);
   if (!t || (from !== `tasks@${t.digest}` && !viaSuperseded)) return ['partial', `${rel}: the allocation was taken over ${from ?? '?'}, and the frozen tasks object is ${t ? `tasks@${t.digest}` : 'absent'}`];
-  let rule;
-  try { rule = allocationCells(t.matrix_tasks ?? [], (id) => readJson(`tasks/${id}/task.json`) ?? {}); } catch (e) { return ['partial', `${rel}: §10-1's rule cannot be applied to the matrix — ${e.message}`]; }
-  if (canonical(rule) !== canonical(cells)) return ['partial', `${rel}: §10-1's rule (tools/lib/allocation.mjs) applied to tasks@${t.digest}'s matrix no longer yields the frozen cells`];
-  return ['held', `${rel} — harness@${f.digest}: ${cells.length} cell(s) per framework × model over tasks@${t.digest}'s ${(t.matrix_tasks ?? []).length}-task matrix${viaSuperseded ? ` (taken over ${from}, which it supersedes)` : ''}, ${PER_POINT.floor} runs at the floor and ${PER_POINT.recommended} at the recommendation as §10 states, and the rule reproduces them`];
+  let problems;
+  try { problems = reproduceAllocation(f, (fw) => frozenMatrixOf(t, fw), (id) => readJson(`tasks/${id}/task.json`) ?? {}, MATRIX_FRAMEWORKS); } catch (e) { return ['partial', `${rel}: §10-1's rule cannot be applied to the matrix — ${e.message}`]; }
+  if (problems.length) return ['partial', `${rel}: §10-1's rule (tools/lib/allocation.mjs) applied to tasks@${t.digest}'s matrix — ${problems.join('; ')}`];
+  const shape = rule === '0.9'
+    ? `${cells.length} cell(s) per framework × model over tasks@${t.digest}'s ${(t.matrix_tasks ?? []).length}-task matrix`
+    : `each framework's cells over its own matrix of tasks@${t.digest} (${MATRIX_FRAMEWORKS.map((fw) => `${fw} ${cellsOf[fw].length}`).join(', ')}), with ${MATRIX_FRAMEWORKS.map((fw) => frozenHeldOutOf(f, fw).length).join('/')} held-out cell(s) beside them`;
+  return ['held', `${rel} — harness@${f.digest}: ${shape}${viaSuperseded ? ` (taken over ${from}, which it supersedes)` : ''}, ${PER_POINT.floor} runs at the floor and ${PER_POINT.recommended} at the recommendation as §10 states, and the rule reproduces them`];
 }
 
 /**

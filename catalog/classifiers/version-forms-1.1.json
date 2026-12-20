@@ -1,0 +1,94 @@
+{
+  "_what": "The previous-version forms T's version-mixing classifier counts (§5.2-T), per Migration task and framework, registered before 1.1's pilot (audit §306, decision 4). A form is counted where it appears in the final artifact's code — script by the TypeScript parser, markup by the classifier's own tokenizer — and never in a comment or a string. tools/classifiers/version-mixing.mjs implements each pattern named here; a pattern it does not know is refused.",
+  "_the_rule": "Each Migration task's manifest says, per framework, what the previous API is (migration.previous_api). A form is encoded here where the manifest names it as part of the previous API and its presence in code can be decided by a pattern. A form the manifest names that is also current — still documented without deprecation at the frozen version — or that is an absence rather than a presence, is listed under not_encoded with the reason, and a run that writes it is not counted as mixing. A previous-version form the manifest does not name is not counted either. Both are published as limitations.",
+  "_the_control": "Every starting tree of a Migration task must be classified as mixing, and every reference as not; tools/check-classifiers.mjs stops otherwise.",
+  "version": "1.1",
+  "patterns": {
+    "react.class-component": "a class whose extends clause is Component or PureComponent imported from 'react' (named, aliased, or through a default or namespace import as React.Component / React.PureComponent)",
+    "react.this-setState": "a call of this.setState",
+    "react.class-lifecycle": "a method named componentDidMount, componentDidUpdate or componentWillUnmount in a class",
+    "vue.options-api": "an object literal passed to defineComponent or exported as default from a <script> block, carrying an Options API key: data, computed, methods, watch, or a lifecycle hook (beforeCreate, created, beforeMount, mounted, beforeUpdate, updated, beforeUnmount, unmounted, activated, deactivated, errorCaptured)",
+    "svelte.runes-false": "a <svelte:options> element whose runes attribute is {false}",
+    "svelte.reactive-statement": "a statement labelled $ ($: …) in a component's instance script",
+    "svelte.on-directive": "an attribute named on:<event> on an element or a component",
+    "svelte.store": "an import from 'svelte/store'",
+    "solid.class-list": "a JSX attribute named classList",
+    "solid.map-rows": "a .map() call inside a JSX expression whose callback returns JSX — rows built by mapping rather than with <For> or <Index>",
+    "solid.effect-loads": "a createEffect, imported from 'solid-js', whose callback calls a function imported from a module whose path ends in /transport",
+    "angular.ng-module": "a class decorated with @NgModule",
+    "angular.standalone-false": "a @Component, @Directive or @Pipe decorator whose object carries standalone: false",
+    "angular.structural-directive": "an attribute beginning *ng (the structural directives *ngFor, *ngIf, *ngSwitchCase, *ngSwitchDefault, *ngTemplateOutlet) in a component's template"
+  },
+  "tasks": {
+    "t-stock-list": {
+      "react": {
+        "says": "a class component: state in this.state, changed through this.setState, handlers bound in the constructor",
+        "forms": ["react.class-component", "react.this-setState"],
+        "not_encoded": [
+          { "form": "handlers bound in the constructor", "why": "a bind call is not of a version; it happens only inside a class component, which react.class-component counts" }
+        ]
+      },
+      "vue": {
+        "says": "the Options API — defineComponent with data, methods and computed, exported from a plain script block",
+        "forms": ["vue.options-api"],
+        "not_encoded": []
+      },
+      "svelte": {
+        "says": "Svelte 4 syntax: let for state, $: for what is derived from it, on:click for handlers; the component carries <svelte:options runes={false} />",
+        "forms": ["svelte.runes-false", "svelte.reactive-statement", "svelte.on-directive"],
+        "not_encoded": [
+          { "form": "let for state", "why": "a plain let is also current Svelte 5; what made it state was the component being outside runes mode, which svelte.runes-false counts" }
+        ]
+      },
+      "solid": {
+        "says": "rows built with .map() rather than <For>, and classList, deprecated in 1.9 in favour of class",
+        "forms": ["solid.map-rows", "solid.class-list"],
+        "not_encoded": []
+      },
+      "angular": {
+        "says": "an NgModule declaration: @NgModule with declarations, CommonModule for *ngFor and *ngIf, and plain class fields rather than signals",
+        "forms": ["angular.ng-module", "angular.standalone-false", "angular.structural-directive"],
+        "not_encoded": [
+          { "form": "CommonModule", "why": "a standalone component of the current API may still import CommonModule for its pipes; what CommonModule reached here, the structural directives, angular.structural-directive counts" },
+          { "form": "plain class fields rather than signals", "why": "an absence — a class field is also current Angular — and no pattern on what is present decides it" }
+        ]
+      }
+    },
+    "t-feed-page": {
+      "react": {
+        "says": "a class component that loads in componentDidMount, holds what it has in this.state and changes it through this.setState",
+        "forms": ["react.class-component", "react.this-setState", "react.class-lifecycle"],
+        "not_encoded": []
+      },
+      "vue": {
+        "says": "the Options API, loading in created and holding what it has in data",
+        "forms": ["vue.options-api"],
+        "not_encoded": []
+      },
+      "svelte": {
+        "says": "Svelte 4 syntax: onMount for loading, a writable store for what it has, read through $feed; the component carries <svelte:options runes={false} />",
+        "forms": ["svelte.runes-false", "svelte.reactive-statement", "svelte.on-directive", "svelte.store"],
+        "not_encoded": [
+          { "form": "onMount", "why": "current in Svelte 5 and documented without deprecation; the manifest names the current API as $state and $effect and no store at all, and does not name onMount as superseded" },
+          { "form": "read through $feed", "why": "the store auto-subscription needs a store, which svelte.store counts at its import" }
+        ],
+        "_the_two_svelte_4_forms_not_in_the_starting_tree": "svelte.reactive-statement is not in this task's starting tree and svelte.on-directive is. Both are encoded because the manifest names the previous API as Svelte 4 syntax, of which t-stock-list's manifest names these as members."
+      },
+      "solid": {
+        "says": "loading by hand — a createSignal for each part of the state and a createEffect that calls the transport and sets them; the current API is createResource",
+        "forms": ["solid.effect-loads"],
+        "not_encoded": [
+          { "form": "a createSignal for each part of the state", "why": "createSignal is current Solid, and the reference itself uses it" }
+        ]
+      },
+      "angular": {
+        "says": "an NgModule declaration, reaching *ngIf and *ngFor through CommonModule, and loading in ngOnInit",
+        "forms": ["angular.ng-module", "angular.standalone-false", "angular.structural-directive"],
+        "not_encoded": [
+          { "form": "CommonModule", "why": "as at t-stock-list" },
+          { "form": "loading in ngOnInit", "why": "current Angular: the reference itself loads in ngOnInit" }
+        ]
+      }
+    }
+  }
+}

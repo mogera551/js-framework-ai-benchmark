@@ -220,6 +220,7 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
 | 23 | #22 |
 | 24 | Steps 2 and 3: the private location of 1.1's withheld members (decided at §291 that there is one) |
 | 25 | Step 3: the neutral step for a task with no norm (decided at §294) |
+| 26 | Step 4: the core runner, found at §323 and decided at §324 |
 | The instruments list | #33 (and #19, #25) |
 
 ---
@@ -807,6 +808,32 @@ What Step 2 decided, as work. Nothing here runs a model.
   withheld wordings and answers where `AOI_WITHHELD_ROOT` is set and lists them
   as unread where it is not. Step 5: the contamination gap row reads v1 and v2
   against v3.
+- **The core runner: happy-dom 20.14.6 (audit §323, §324, the user's decisions on
+  the recommendation).** happy-dom 19.0.2, which every frozen scaffold held, returns
+  null for the nextSibling of a `<form>` or `<select>`, and solid's and svelte's
+  compiled templates walk by it: at the first measurement it failed 56 first
+  submissions of t-two-field-form at solid × claude-opus-5-5 that pass every assertion
+  under 20.14.6. `tools/build-scaffolds.mjs` installs 20.14.6 over the first
+  measurement's install in every scaffold, nothing else the lockfiles hold moving, and
+  1.0's scaffolds are kept under `corpus/scaffolds-0.9/`; every spec's core install
+  names it. `tools/regrade-core.mjs` graded the affected submissions again and
+  `tools/score/reanalyze-regrade.mjs` read 1.0 with those runs cut at their first green
+  submission: no scored value moves, and three rows move at solid (carry-forward 26,
+  closed in 1.1's text by `09-core-runner.json`). On the rebuilt scaffolds every
+  reference of 1.1's matrix and the first candidate is green (85 of 85) and every
+  selected trap's measurement decides as recorded (`corpus/runner-sweep-1.1.json`).
+  happy-dom matches no `<option>` by `:checked` in any version, so no task's contract
+  asks for a select.
+- **The first candidate, t-day-takings (Generation L3): authored (audit §323, §324).**
+  A shop's takings by department, closed day by day and kept in the given store: line
+  totals, each department's items, takings and share (a half rounded up) and the
+  leading department (the earlier of two level), the day's takings, numbered closed
+  days that a page opened later reads back, and a store it cannot read. Ten core
+  assertions, three shipped; core set and held-out wording in the private repository;
+  `selected: false` until the pilot admits it. `tools/check-candidate.mjs` holds the
+  registered validity conditions at every framework (`corpus/candidates-1.1.json`).
+  The reference keeps a closed day as its sales and works its figures out on display,
+  which the Modification L4 built on it turns on.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 
@@ -866,3 +893,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-20 | Step 3, 9: 1.1's text built from 1.0's and a record of every change, by a tool, its ledger the disposition tables — on the recommendation (A) | §313 |
 | 2026-12-20 | #19: push-bundle refuses an argument it does not know, the harness it belongs to being frozen anew; retrieve, judge and tokenizer keep 1.0's identities and the check is carried — on the recommendation (A) | §317 |
 | 2026-12-20 | Step 4: t-clear-while-filtered's v2 loses its "held out" heading and paragraph, the question, vocabulary and key unchanged, the one cell disclosed under §7.6 (B); Comprehension's v3 is authored with a third vocabulary and its held-out cells run, Comprehension staying outside §9-3's test as at 1.0, no margin registered (A) — on the recommendation | §322 |
+| 2026-12-21 | The core runner: happy-dom 19.0.2, every frozen scaffold's, returns null for the nextSibling of a <form> or <select>, which solid's and svelte's compiled templates walk by; 1.1 installs happy-dom 20.14.6 over it in every scaffold, 1.0's scaffolds kept under corpus/scaffolds-0.9 (A); 1.0's publication stands, and the defect's effect on it is measured by grading the affected submissions again and published as a note (A) — on the recommendation | §324 |

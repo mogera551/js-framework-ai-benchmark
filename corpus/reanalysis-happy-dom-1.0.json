@@ -1,0 +1,619 @@
+{
+  "_what": "1.0's scored values with the runs tools/regrade-core.mjs graded again read under their regraded verdicts, each cut at its first green submission (tools/score/reanalyze-regrade.mjs, audit §324). 1.0's publication is not changed: this is the size of the core runner defect's effect on it.",
+  "regrade": {
+    "path": "corpus/regrade-happy-dom-1.0.json",
+    "task": "t-two-field-form",
+    "framework": "solid",
+    "happy_dom": "20.14.6",
+    "submissions": 60
+  },
+  "runs_cut": 56,
+  "cuts": [
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s10",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s10.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s11",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s11.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s12",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s12.json",
+      "cut_at": 1,
+      "recorded_submissions": 4
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s13",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s13.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s14",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s14.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s15",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s15.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s2",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s2.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s3",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s5",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s6",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s6.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s7",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s7.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s8",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s8.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v1.s9",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s9.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s1",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s1.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s10",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s10.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s11",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s11.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s12",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s12.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s13",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s13.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s14",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s14.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s15",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s15.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s2",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s2.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s3",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s4",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s4.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s5",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s6",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s6.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s7",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s7.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s8",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s8.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c2.v2.s9",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s9.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s10",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s10.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s11",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s11.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s12",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s12.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s13",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s13.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s14",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s14.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s15",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s15.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s2",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s2.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s3",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s4",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s4.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s5",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s6",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s6.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s7",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s7.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s8",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s8.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v1.s9",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s9.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s1",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s1.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s10",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s10.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s11",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s11.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s13",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s13.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s14",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s14.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s15",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s15.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s2",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s2.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s3",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s4",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s4.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s5",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s6",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s6.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s7",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s7.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s8",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s8.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-two-field-form.solid.c3.v2.s9",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s9.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    }
+  ],
+  "points_moved": [],
+  "views_moved": {
+    "L817 first-pass success rate": [
+      {
+        "path": "frameworks.solid.c2_c3.value",
+        "recorded": 0.9377,
+        "regraded": 0.9868
+      },
+      {
+        "path": "frameworks.solid.c2_c3.between_model_sd",
+        "recorded": 0.0509,
+        "regraded": 0.0186
+      },
+      {
+        "path": "frameworks.solid.c2.value",
+        "recorded": 0.9526,
+        "regraded": 0.9885
+      },
+      {
+        "path": "frameworks.solid.c2.between_model_sd",
+        "recorded": 0.0344,
+        "regraded": 0.0163
+      },
+      {
+        "path": "frameworks.solid.c3.value",
+        "recorded": 0.9056,
+        "regraded": 0.9833
+      },
+      {
+        "path": "frameworks.solid.c3.between_model_sd",
+        "recorded": 0.0864,
+        "regraded": 0.0236
+      },
+      {
+        "path": "frameworks.solid.runs.k",
+        "recorded": 659,
+        "regraded": 715
+      }
+    ],
+    "L819 ladder steps": [],
+    "L827 submissions and green": [],
+    "L829 exec.test": [
+      {
+        "path": "frameworks.solid.intermediate_index_regressions.value",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.solid.intermediate_index_regressions.between_model_sd",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.solid.intermediate_index_regressions.n",
+        "recorded": 62,
+        "regraded": 6
+      },
+      {
+        "path": "frameworks.solid.intermediate_index_regressions.state",
+        "recorded": null,
+        "regraded": "not defined"
+      },
+      {
+        "path": "frameworks.solid.intermediate_index_regressions.reason",
+        "recorded": null,
+        "regraded": "no run made two submissions at 1 of the framework's 2 points"
+      }
+    ],
+    "L830 agent steps": [
+      {
+        "path": "frameworks.solid.agent_steps_per_run.p90",
+        "recorded": 6,
+        "regraded": 5
+      },
+      {
+        "path": "frameworks.solid.agent_steps_per_run.mean",
+        "recorded": 4.4712962962962965,
+        "regraded": 4.25
+      },
+      {
+        "path": "frameworks.solid.unhinted_phase_length.p25",
+        "recorded": 4,
+        "regraded": 3
+      },
+      {
+        "path": "frameworks.solid.unhinted_phase_length.p90",
+        "recorded": 7,
+        "regraded": 5
+      },
+      {
+        "path": "frameworks.solid.unhinted_phase_length.mean",
+        "recorded": 4.486111111111111,
+        "regraded": 4.154166666666667
+      }
+    ]
+  },
+  "frameworks": {
+    "recorded": [
+      {
+        "framework": "angular",
+        "total": 62.15
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ],
+    "regraded": [
+      {
+        "framework": "angular",
+        "total": 62.15
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ]
+  },
+  "order": {
+    "recorded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ],
+    "regraded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ]
+  }
+}

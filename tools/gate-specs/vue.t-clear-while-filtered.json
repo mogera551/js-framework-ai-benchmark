@@ -18,6 +18,6 @@
     "_note": "The answer key is harness-held like the assertions and is not inside core/<framework>/, because one key stands for the whole panel.",
     "_which_key": "§9-4 freezes the schema and key at VARIANT grain, and §4.5-e requires the two variants to share no label. The pair here is the PUBLIC variant s, both halves of it: the key alone would leave the core run naming a label without saying which vocabulary it came from, and after §145 there are two."
   },
-  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@20.14.6",
   "core": "npx vitest run --root . --config __core__/vitest.config.ts"
 }

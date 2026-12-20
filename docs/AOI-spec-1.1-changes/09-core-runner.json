@@ -1,0 +1,26 @@
+[
+ {
+  "id": "cf 26 the core runner",
+  "kind": "user",
+  "items": [
+   "carry-forward 26"
+  ],
+  "closes": {
+   "carry-forward 26": "settled"
+  },
+  "settled": "Every frozen scaffold installs happy-dom 20.14.6 over the first measurement's install, and no task's contract asks for a select while the runner is happy-dom. §15 states what the defect did to the first measurement.",
+  "ground": "audit §323, §324 (the user's decisions on the recommendation, 2026-12-21): happy-dom 19.0.2's nextSibling is null on a <form> or <select>, which solid's and svelte's compiled templates walk by; it is fixed from 20.0. happy-dom matches no <option> by :checked in any version, which svelte's binding of a select reads. The first measurement's publication stands, and the defect's effect on it is measured by grading the affected submissions again.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "Fake timers are not used, since they meet the frameworks' own schedulers unevenly; a task that does not turn on that order keeps real timers.",
+    "replace": "Fake timers are not used, since they meet the frameworks' own schedulers unevenly; a task that does not turn on that order keeps real timers. **The core suite runs where the frameworks' pages mount alike.** It runs under happy-dom, which the frozen scaffolds hold at 20.14.6 from this version (§15-29), and which matches no `<option>` by `:checked`, which svelte reads a bound select by; so no task's contract asks for a select, and a choice among a few is radio buttons."
+   },
+   {
+    "in": "15",
+    "find": "28. The published set holds the traces of the 1,028 runs of Stage 4, and the trees they submitted for 200 of them alone, the arm D's pair was read from. The trees of the other 828 were not kept: their traces name them by `tree_hash`.",
+    "replace": "28. The published set holds the traces of the 1,028 runs of Stage 4, and the trees they submitted for 200 of them alone, the arm D's pair was read from. The trees of the other 828 were not kept: their traces name them by `tree_hash`.\n29. The core suite ran under happy-dom 19.0.2, which every frozen scaffold held, and in which the `nextSibling` of a `<form>` or a `<select>` is null. solid's and svelte's compiled templates walk their nodes by it, so a page holding either with a sibling after it failed to mount and failed every core assertion, however right it was. It reached one cell: at t-two-field-form × solid × claude-opus-5-5, 57 of the 60 runs wrote a form, and 56 first submissions failed so; graded again under happy-dom 20.14.6, every one of the 60 such submissions passes every assertion (`corpus/regrade-happy-dom-1.0.json`). Each of those runs ended green, unhinted, so no scored value moves (`corpus/reanalysis-happy-dom-1.0.json`). Three rows move at solid: the first-pass success rate under C2 and C3 would be 0.9868 and not 0.9377, the agent steps per run 4.25 and not 4.47, and the intermediate-index regressions row would have no value (26)."
+   }
+  ]
+ }
+]

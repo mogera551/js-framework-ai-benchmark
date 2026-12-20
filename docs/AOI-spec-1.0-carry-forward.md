@@ -275,6 +275,42 @@ for every task).
 
 ---
 
+## 26. The core runner failed solid's pages that hold a form
+
+**Found 2026-12-21 (audit §323). Registered by the user's choice on 2026-12-21 (audit §324).**
+
+The core suite and the shipped tests run under vitest with happy-dom, and every frozen
+scaffold of the first measurement held happy-dom 19.0.2. In 19.0.2 the `nextSibling` of a
+`<form>` or a `<select>` is null. solid's and svelte's compiled templates walk their nodes
+by `nextSibling`, so a page holding either with a sibling after it fails to mount, and
+every core assertion fails however right the code is. react, vue and angular do not walk
+their templates so, and are not reached.
+
+At the first measurement it reached one cell. At t-two-field-form × solid × claude-opus-5-5,
+57 of the 60 runs wrote a form and 56 first submissions failed every assertion for that
+alone: graded again under happy-dom 20.14.6, every one of the 60 such submissions passes
+every assertion, and the same procedure under 19.0.2 reproduces the recorded verdicts
+(`corpus/regrade-happy-dom-1.0.json`). Every one of those runs ended green, unhinted, after
+rewriting the page without the form, so no scored value moves: read with each run cut at
+its first submission that passes, the AOI-totals and their order are unchanged
+(`corpus/reanalysis-happy-dom-1.0.json`). Three published rows move, at solid alone: the
+first-pass success rate under C2 and C3 would be 0.9868 and not 0.9377 (C2 0.9885, C3
+0.9833), the agent steps per run 4.25 and not 4.47, and the intermediate-index regressions
+row would have no value. sonnet wrote no form at solid; svelte's forms in that measurement
+had no sibling after them.
+
+A second difference was found with it, in every happy-dom version: no `<option>` is matched
+by `:checked`, and svelte reads a bound `<select>` by it, so a page that binds one never
+sees the choice change. No task of the first measurement asked for a select.
+
+Decided (audit §324): from 1.1 every frozen scaffold installs happy-dom 20.14.6 over the
+first measurement's install, its new packages resolved at its publication instant and
+nothing else the lockfiles hold moving; the first measurement's scaffolds are kept under
+`corpus/scaffolds-0.9/`. No task's contract asks for a select while the runner is happy-dom;
+a choice among a few is radio buttons. The first measurement's publication stands.
+
+---
+
 ## What the instruments change before the next measurement
 
 1.0's text has rules the instruments of 0.9 do not follow to the letter. Where one bore on

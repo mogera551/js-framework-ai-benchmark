@@ -766,10 +766,22 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   check(cap.status === 0 && eventsOf(cap.trace, 'exec.accept').length === 2 && ty.lastIndexOf('gen.edit') < ty.lastIndexOf('artifact.snapshot'),
     'the run ends at its last submission (#33): nothing the agent does after it is in the trace',
     `status ${cap.status}, event types after the last snapshot: ${ty.slice(ty.lastIndexOf('artifact.snapshot')).join(' ')}`);
+  // The side is the task's split (carry-forward 17, #33). From 1.1 v2 is public and
+  // v3, kept in the private repository, is held out (audit §322); the version names
+  // the tasks object, as tasks@v where the task is the one it froze and as what it
+  // differs from where it moved since.
+  const namesTasks = (v) => /^tasks@[0-9a-f]{16}$/.test(v ?? '') || /^unfrozen — t-repair-todo differs from tasks@[0-9a-f]{16}$/.test(v ?? '');
   const v2 = run('t-repair-todo', 'react', 'stub-green', ['--condition', 'c2', '--variant', 'v2']);
-  check(v2.status === 0 && v2.trace?.run?.task?.variant === 'held-out' && /^tasks@/.test(v2.trace?.run?.task?.version ?? ''),
-    'a run of the held-out wording says so in its header, and the task\'s version names the tasks object (carry-forward 17, #33)',
+  check(v2.status === 0 && v2.trace?.run?.task?.variant === 'public' && namesTasks(v2.trace?.run?.task?.version),
+    'a run of a public wording says so in its header, and the task\'s version names the tasks object (carry-forward 17, #33)',
     `task ${JSON.stringify(v2.trace?.run?.task)}`);
+  if (process.env.AOI_WITHHELD_ROOT) {
+    const v3 = run('t-repair-todo', 'react', 'stub-green', ['--condition', 'c2', '--variant', 'v3']);
+    check(v3.status === 0 && v3.trace?.run?.task?.variant === 'held-out' && namesTasks(v3.trace?.run?.task?.version),
+      'a run of the held-out wording, read from the private repository, says so in its header', `task ${JSON.stringify(v3.trace?.run?.task)}`);
+  } else {
+    console.log('skip  the held-out wording: AOI_WITHHELD_ROOT names no private repository');
+  }
   const bogus = spawnSync(process.execPath, [HARNESS, 't-tally-board', 'react', '--no-such-flag'], { encoding: 'utf8' });
   check(bogus.status === 2 && /unknown argument --no-such-flag/.test(bogus.stderr),
     'an argument the harness does not know is refused before anything runs (#19)', `status ${bogus.status}, stderr ${bogus.stderr.slice(0, 200)}`);
@@ -1040,6 +1052,9 @@ for (const [fw, file, spelled] of [['vue', 'src/TallyBoard.vue', "'@/lib/tally'"
   const harnessLive = structuredClone(catalogJson('harness-0.9.json'));
   harnessLive.self = tokenDigest(TS, live('tools/harness.mjs'), 'harness.mjs');
   harnessLive.modules = Object.fromEntries(HARNESS_MODULES.map((m) => [m, tokenDigest(TS, live(m), m)]));
+  // The pair specs too: §324 moved every spec's core install to happy-dom 20.14.6.
+  const { pairSpecDigests } = await import(new URL('./lib/stamps.mjs', import.meta.url).href);
+  harnessLive.pair_specs = pairSpecDigests(join(HERE, '..'));
   harnessLive.digest = fd0(hi0(harnessLive));
   const registryF = structuredClone(catalogJson('registry-0.9.json'));
   registryF.ladder.sha256 = createHash('sha256').update(readFileSync(join(HERE, '..', 'ladder', 'steps.json'))).digest('hex');

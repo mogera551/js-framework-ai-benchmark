@@ -10,22 +10,29 @@
   },
   "install": [
     "npm install --before=2026-08-23T19:37:53.621Z --no-audit --no-fund",
-    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:37:53.621Z --no-audit --no-fund"
+    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:37:53.621Z --no-audit --no-fund",
+    "npm i -D --save-exact happy-dom@20.14.6 --before=2026-10-08T23:18:03.000Z --no-audit --no-fund"
   ],
+  "core_runner": {
+    "package": "happy-dom",
+    "version": "20.14.6",
+    "before": "2026-10-08T23:18:03.000Z",
+    "why": "happy-dom 19.0.2's nextSibling is null on a <form> or <select>, and solid's and svelte's compiled templates walk by it (audit §323, §324)"
+  },
   "frozen_version": "1.9.15",
   "resolved": {
     "solid-js": "1.9.15",
     "vite": "8.2.2",
     "typescript": "6.0.3",
     "vitest": "3.2.4",
-    "happy-dom": "19.0.2",
+    "happy-dom": "20.14.6",
     "vite-plugin-solid": "2.11.14"
   },
   "checks": {
     "framework_version": "matches the panel",
     "gate_file_list": "matches tools/gate-results/solid.t-note-list.json with the t-note-list reference laid in"
   },
-  "digest": "7bc133838d2bcfb9",
+  "digest": "f168433075fb99c0",
   "files": [
     {
       "path": "README.md",
@@ -41,11 +48,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "04f8109b5739549c2be16e229a8276759564617e327a1d5e34b27da83b1ce8a6"
+      "sha256": "13039670f62e152e2c01ea5ca87872890cdda6abfa6b8d98689ab01aed0605e2"
     },
     {
       "path": "package.json",
-      "sha256": "b7916656d3c41c4c87b3bdeef265cc2c42815aca77837f3bebb71ec2c86c80a1"
+      "sha256": "4d86552e4e7429566dce5e1ca63382e4453c06e68d3c38bb27a3e2e1cf88cb12"
     },
     {
       "path": "public/favicon.svg",

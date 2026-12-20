@@ -10,15 +10,22 @@
   },
   "install": [
     "npm install --before=2026-08-23T19:38:38.378Z --no-audit --no-fund",
-    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:38:38.378Z --no-audit --no-fund"
+    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:38:38.378Z --no-audit --no-fund",
+    "npm i -D --save-exact happy-dom@20.14.6 --before=2026-10-08T23:18:03.000Z --no-audit --no-fund"
   ],
+  "core_runner": {
+    "package": "happy-dom",
+    "version": "20.14.6",
+    "before": "2026-10-08T23:18:03.000Z",
+    "why": "happy-dom 19.0.2's nextSibling is null on a <form> or <select>, and solid's and svelte's compiled templates walk by it (audit §323, §324)"
+  },
   "frozen_version": "20.3.29",
   "resolved": {
     "@angular/core": "20.3.29",
     "vite": "7.3.6",
     "typescript": "5.9.3",
     "vitest": "3.2.4",
-    "happy-dom": "19.0.2",
+    "happy-dom": "20.14.6",
     "@angular/cli": "20.3.34",
     "@angular/build": "20.3.34"
   },
@@ -26,7 +33,7 @@
     "framework_version": "matches the panel",
     "gate_file_list": "matches tools/gate-results/angular.t-note-list.json with the t-note-list reference laid in"
   },
-  "digest": "ff79c0470638726f",
+  "digest": "19fdf08be9ec1311",
   "files": [
     {
       "path": ".editorconfig",
@@ -58,11 +65,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "67bd1b82ae45302f25db301196fdf37c9baa7a693192532379e7bc0a48141b2c"
+      "sha256": "78397c56a299056e63d49fafab43f11c579ae37c06270897e2a8b19b091391af"
     },
     {
       "path": "package.json",
-      "sha256": "b4e7a2373b878c8edb5f643178fa42726cb23b5bc08b80dc9a8aa75a62be878d"
+      "sha256": "fb7f114ad4c929b5bccfaf945c1af7d9722bcde273e0f4d2abbc83858bbad8d0"
     },
     {
       "path": "public/favicon.ico",

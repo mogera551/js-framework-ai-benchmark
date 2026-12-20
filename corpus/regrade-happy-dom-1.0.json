@@ -1,0 +1,2325 @@
+{
+  "_what": "1.0's kept submissions of t-two-field-form at solid that hold a <form> or <select>, graded again under the core set with the core runner's happy-dom at 20.14.6 (tools/regrade-core.mjs, audit §324). happy-dom 19.0.2, which the first measurement ran, returns null for the nextSibling of either element, and solid's and svelte's compiled templates walk their nodes by it.",
+  "task": "t-two-field-form",
+  "framework": "solid",
+  "dirs": [
+    "stage5-0.9-claude-opus-5-5",
+    "stage5-0.9-claude-sonnet-5-5"
+  ],
+  "happy_dom": "20.14.6",
+  "installed_at": "exactly, resolved at 2026-10-08T23:18:03.000Z, as tools/build-scaffolds.mjs installs it",
+  "control": {
+    "happy_dom": "19.0.2",
+    "sample": 3,
+    "why": "the same procedure under the version the measurement ran, which has to reproduce the verdicts the traces recorded"
+  },
+  "submissions": [
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s10",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "happy_dom": "19.0.2",
+        "passed": 0,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": false
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": false
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": false
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": false
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s11",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "happy_dom": "19.0.2",
+        "passed": 0,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": false
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": false
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": false
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": false
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s12",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "happy_dom": "19.0.2",
+        "passed": 0,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": false
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": false
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": false
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": false
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s12",
+      "submission": 2,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s12",
+      "submission": 3,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s13",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s14",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s15",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s6",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s7",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s8",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v1.s9",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s10",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s11",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s12",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s13",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s14",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s15",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s6",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s7",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s8",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c2.v2.s9",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s10",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s11",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s12",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s13",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s14",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s15",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s6",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s7",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s8",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v1.s9",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s10",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s11",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s12",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s13",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s14",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s15",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s3",
+      "submission": 2,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s6",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s7",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s8",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-two-field-form.solid.c3.v2.s9",
+      "submission": 1,
+      "was": {
+        "passed": 0,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "happy_dom": "20.14.6",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "Add appends a row showing the name and the quantity",
+            "passed": true
+          },
+          {
+            "test_id": "Add cannot be pressed while both fields are empty",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the quantity and then the name are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "Add can be pressed once the name and then the quantity are filled in",
+            "passed": true
+          },
+          {
+            "test_id": "emptying the quantity takes Add back",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "submissions": 60,
+    "failed_every_assertion_then": 59,
+    "pass_every_assertion_now": 60,
+    "control_reproduces": true
+  }
+}

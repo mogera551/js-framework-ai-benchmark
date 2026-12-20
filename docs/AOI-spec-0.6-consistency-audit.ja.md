@@ -57669,3 +57669,82 @@ test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43
   - 1.1 の core runner の直し方。scaffold の lockfile を作り直すことになるので、1.0 の scaffold を保存する（§305 の形）。
   - 1.0 の公開値の扱い。
   - 候補課題の DOM の契約で select を使い続けるか。
+
+## §324 core runner を happy-dom 20.14.6 に、1.0 への影響を量った、候補課題 t-day-takings
+
+2026-12-21。§323 の判断二つについて、ユーザーは推奨を選んだ。
+- **Q1（A）：** happy-dom を 20.14.6 に固定し、5 FW の scaffold を作り直す。1.0 の scaffold は保存する。
+- **Q2（A）：** 1.0 の公開物はそのまま残す。影響は量って注記する。
+
+費用なし。
+
+### 1. core runner の版上げ
+
+- **`build-scaffolds`。** 三段目の install を足した。
+  - 1.0 の core install（`vitest@^3.2.4 happy-dom@^19.0.2`）は、凍結の時点（gate の時点）のまま再現する。これは pair spec から読まず、道具に定数として持つ。
+  - その上に `npm i -D --save-exact happy-dom@20.14.6` を、20.14.6 の公開時点（2026-10-08T23:18:03Z）を `before` にして入れる。
+  - `scaffold.json` に `core_runner` を記録する。
+  - 作り直す前に `--check` を走らせ、今の 4 つの scaffold がバイトどおり再現できることを確かめた。angular は、確認の途中で spec を書き換えたので比べていない。
+- **結果。** 5 FW とも、lockfile で動いたのは happy-dom と、それが連れてくる部品（ws・entities・buffer-image-size・@types/ws ほか）だけだった。FW・vite・typescript・vitest の版は動いていない。新しい digest は次のとおり。
+
+  | FW | digest |
+  |---|---|
+  | react | 662b94646e264645 |
+  | vue | c05cafef7e1c7cb2 |
+  | svelte | fe004d88615d7a8c |
+  | solid | f168433075fb99c0 |
+  | angular | 19fdf08be9ec1311 |
+
+- **1.0 の scaffold の保存。** react・vue・svelte・solid を `corpus/scaffolds-0.9/` にバイトどおり写した（angular は §305 で保存済み）。採点器は、run の mode 欄の digest でここから読む。
+- **spec。** pair spec 90 本と gate spec 255 本の `core_install` を `happy-dom@20.14.6` にした。凍結していない測定道具（measure-gates など）が新しく組み立てるときに使う。過去の測定の記録（gate-results・trap-results ほか）は、記録なので変えていない。
+- **連鎖して直したもの。**
+  - F の分類器は識別子に scaffold.json を含む。そのため `check-classifiers --write` で測り直した。判定と数は前と同じで、識別子だけが変わった。
+  - `measure-allocation` は、選ばれていない候補課題を数えていた。非 trap の課題は selected のものだけを数えるようにした。
+  - `check-tasks` は、非公開の core set を記録を通して読むようにした（`coreDirOf`）。
+- **もう一つの差（版上げでは直らない）。** happy-dom は、どの版（19.0.2〜21.0.4）でも `<option>` に `:checked` を当てない。svelte 5 の select の `bind:value` は、`:checked` の option から値を読む。そのため、select を束ねた svelte のページは、選び直しを拾えない。候補課題の svelte の参照実装は、select のままでは 10 件中 7 件で落ちた。1.0 の課題に select を求めるものは無い。**規則：** runner が happy-dom である間、課題の DOM の契約で select を求めない。少数から一つを選ぶのはラジオボタンにする（1.1 の本文 §4.5 に書いた）。happy-dom のラジオは、クリックで input・change が届き、checked も正しく切り替わることを確かめた。
+
+### 2. 1.0 への影響（Q2）
+
+- **`tools/regrade-core.mjs`（新）。** 指定した課題 × FW の Stage 5 の提出のうち、src に `<form` か `<select` を含むものを、保存した木のまま採点し直す。
+  - 手順：新しい一時ディレクトリ、npm ci、happy-dom を指定の版に入れる、core set を置く、vitest の JSON 報告を読む。
+  - `--control 19.0.2` は同じ手順を当時の版で走らせ、記録どおりの判定を再現するかを確かめる。
+  - 記録は `corpus/regrade-happy-dom-1.0.json`。
+  - **solid × t-two-field-form の 60 件：** 当時は 59 件が全件不合格、happy-dom 20.14.6 では 60 件が全件合格。19.0.2 での対照（3 件）は記録どおり 0/5 を再現した。
+- **`tools/score/reanalyze-regrade.mjs`（新）。** ハーネスは最初の green の提出で run を止める。
+  - 読み方：採点し直した提出は採点し直した判定で、他の提出は記録した判定で読む。最初の green の提出で trace と checkpoint の木を切り、その提出の木を最後の木にする。
+  - 採点器の mapRuns で採点し、記録どおりの採点と比べる。trace から読む §7.5 の行（L817・L819・L827・L829・L830）も比べる。
+  - 記録は `corpus/reanalysis-happy-dom-1.0.json`。
+  - **結果：** 56 run が切られた。**採点した値（8 軸・総合点・FW の総合点と順位）は一つも動かない。** それらの run はすべて、ヒント無しで最後は green だったため。
+  - **動くのは solid の三つの行：** 初回の提出で通った率（L817）は C2・C3 で 0.9377 → 0.9868（C2 0.9526 → 0.9885、C3 0.9056 → 0.9833）。エージェントの step 数の平均（L830）は 4.47 → 4.25。intermediate-index regressions（L829）は値が無くなる。
+  - 他の FW の L817 は react 0.9974、angular 0.9956、svelte 0.9772、vue 0.9325。欠陥が無ければ solid は svelte を上回っていた。
+- **登録。** carry-forward 26 に記録した。1.1 の台帳（作業文書の表）に 26 番の行を足し、変更の記録 `09-core-runner.json` で settled として閉じた。
+  - §4.5 には、core suite の runner と select の規則を書いた。
+  - §15 には 29 番として、1.0 への影響と数を書いた。
+  - 台帳は 51 項目中 44 が閉じている。
+- 検査：test-reanalyze-regrade 13/0（切り方、build しなかった提出は green にしない、一部だけ通るときは切らない、実際の run での切り方と木）。
+
+### 3. 候補課題 t-day-takings（続き）
+
+- **部門の選び方をラジオボタンに替えた。** `[data-dept]` が 3 つで、値は部門名。core set の補助関数、5 FW の参照実装、文言 3 つ、TASK.md を直した。
+- **solid の参照実装。** §323 の切り分けで ul と label にしていたのを、他の FW と同じ形（表、選択肢は For）に戻した。
+- **`tools/check-candidate.mjs`（新）。** 事前登録の妥当性の条件を確かめる。
+  - FW ごとに凍結した scaffold へ参照実装を置いて build し、core set を 10 回、出荷テストを 1 回走らせる。負の対照があれば、それも確かめる。
+  - 記録は `corpus/candidates-1.1.json`。
+  - **結果：** 5 FW すべてで、build が通り、10 回とも全件 green で、毎回同じ判定。出荷テストも参照実装で通る。
+
+### 4. 作り直した scaffold での一斉確認
+
+記録は `corpus/runner-sweep-1.1.json`。
+- **参照実装：** 1.1 の各 FW の表（16 課題）と候補課題を、ハーネスのスタブ（Comprehension は stub-answer）で走らせた。85 件すべて green。
+- **trap の負の対照：** 選ばれた trap の 20 配置を `measure-trap --frozen` で測り直した。判定の中身（参照実装と負の対照での各 assertion、噛むかどうか）は、20 件すべて記録と同じだった。新しい道具が足した欄があるだけなので、`tools/trap-results/` の記録はそのまま残す。
+- **その他：**
+  - check:publication は 1.0 の公開物をバイト一致で再導出した。1.0 の scaffold は digest で `corpus/scaffolds-0.9/` から読まれる。
+  - test:quick 46/0、check:quick 19 通過・1 飛ばし（非公開の repo が無い場合）。
+  - check-tasks は、非公開の repo があってもなくても通る。
+- **test-harness で 2 件落ちた。** どちらも §322・§324 の変更に期待が追いついていなかった。
+  - **一つ目：** t-repair-todo の v2 が held-out と読まれることを確かめるケース。§322 の回転で v2 は公開側になった。直したケースは次の三つを確かめる。
+    - v2 は `public` と読まれる。
+    - 非公開の repo があれば、v3 が `held-out` と読まれる。無ければ「飛ばした」と出す。
+    - 課題の版欄は、tasks@ か「unfrozen — <課題> differs from tasks@…」で tasks の物を名指す。
+  - **二つ目：** 生きた木の digest を入れた harness の記録で、pair spec だけを 0.9 の記録のまま使っていた。§324 で spec の `core_install` を書き換えたので、ずれた。pair spec も生きた木の digest にした。
+  - 直した後、test-harness は 173/0（非公開の repo あり）。test-freeze は 61/0。

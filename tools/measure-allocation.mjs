@@ -91,7 +91,7 @@ for (const d of readdirSync(taskDir)) {
   const p = join(taskDir, d, 'task.json');
   if (!existsSync(p)) continue;
   const t = JSON.parse(readFileSync(p, 'utf8'));
-  tasks.push({ id: t.id ?? d, type: t.type ?? null, level: t.level ?? null });
+  tasks.push({ id: t.id ?? d, type: t.type ?? null, level: t.level ?? null, selected: t.selected === true });
 }
 if (!tasks.length) { console.error('no task manifests'); process.exit(2); }
 
@@ -99,7 +99,10 @@ if (!tasks.length) { console.error('no task manifests'); process.exit(2); }
 // Trap is per framework and bounded by T_max: §4.1 selects at most T_max trap
 // tasks for a framework, so the trap block contributes T_max x its conditions
 // rather than one combination per authored trap task.
-const nonTrap = tasks.filter((t) => t.type && t.type !== 'Trap');
+// A non-trap task is in the matrix where its manifest says selected: a pilot
+// candidate the adoption criteria have not admitted is authored and not run here
+// (tools/lib/matrix.mjs, audit §324).
+const nonTrap = tasks.filter((t) => t.type && t.type !== 'Trap' && t.selected);
 const trapTasks = tasks.filter((t) => t.type === 'Trap');
 const registeredCombinations = [];
 for (const t of nonTrap) {

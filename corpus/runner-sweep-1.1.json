@@ -1,0 +1,1267 @@
+{
+  "_what": "The 1.1 matrix and the first pilot candidate run on the rebuilt scaffolds (happy-dom 20.14.6), audit §324: every reference under its core set through tools/harness.mjs with a stub driver (stub-green, stub-answer on a Comprehension task), and every selected trap placement measured again by tools/measure-trap.mjs --frozen, compared with tools/trap-results/ on what the measurement decides (the verdict and each assertion on the reference and the control), the newer tool adding fields the older records do not carry.",
+  "scaffolds": {
+    "react": "662b94646e264645",
+    "vue": "c05cafef7e1c7cb2",
+    "svelte": "fe004d88615d7a8c",
+    "solid": "f168433075fb99c0",
+    "angular": "19fdf08be9ec1311"
+  },
+  "happy_dom": "20.14.6",
+  "run_at_utc": "2026-12-20T20:55:05.439Z",
+  "references": [
+    {
+      "framework": "react",
+      "task": "t-basket",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-clear-while-filtered",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-due-dates",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-feed-page",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-fix-sync",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-note-list",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-reload-key",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-remove-while-loading",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-repair-todo",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-retry-after-failure",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-saved-notes",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-shout-box",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-stock-list",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-take-back",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-tally-board",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-two-field-form",
+      "status": "green"
+    },
+    {
+      "framework": "react",
+      "task": "t-day-takings",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-basket",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-clear-while-filtered",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-due-dates",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-feed-page",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-fix-sync",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-note-list",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-reload-key",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-remove-while-loading",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-repair-todo",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-retry-after-failure",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-saved-notes",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-shout-box",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-stock-list",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-take-back",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-tally-board",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-two-field-form",
+      "status": "green"
+    },
+    {
+      "framework": "vue",
+      "task": "t-day-takings",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-basket",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-clear-while-filtered",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-due-dates",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-feed-page",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-find-rows",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-fix-sync",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-note-list",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-reload-key",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-repair-todo",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-retry-after-failure",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-saved-notes",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-shout-box",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-stock-list",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-take-back",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-tally-board",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-two-field-form",
+      "status": "green"
+    },
+    {
+      "framework": "svelte",
+      "task": "t-day-takings",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-basket",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-clear-while-filtered",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-due-dates",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-feed-page",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-fix-sync",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-full-name",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-move-up",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-note-list",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-repair-todo",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-retry-after-failure",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-row-shortcut",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-saved-notes",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-stock-list",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-sync-rows",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-take-back",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-tally-board",
+      "status": "green"
+    },
+    {
+      "framework": "solid",
+      "task": "t-day-takings",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-basket",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-clear-while-filtered",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-due-dates",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-feed-page",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-fix-sync",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-note-list",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-reload-key",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-remove-while-loading",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-repair-todo",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-retry-after-failure",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-saved-notes",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-shout-box",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-stock-list",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-take-back",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-tally-board",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-two-field-form",
+      "status": "green"
+    },
+    {
+      "framework": "angular",
+      "task": "t-day-takings",
+      "status": "green"
+    }
+  ],
+  "summary": {
+    "references": 85,
+    "green": 85,
+    "traps": 20,
+    "traps_same_in_substance": 20
+  },
+  "traps": [
+    {
+      "framework": "react",
+      "task": "t-reload-key",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after the panel has been opened and closed twice, one press of r still asks once",
+          "while the panel is closed, a press of r asks for nothing"
+        ],
+        "per_assertion": [
+          {
+            "name": "the panel is not there until it is opened, and nothing has been asked for",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "opening the panel asks once and the rows arrive",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "while the panel is open, one press of r asks again",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after the panel has been opened and closed twice, one press of r still asks once",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "while the panel is closed, a press of r asks for nothing",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "react",
+      "task": "t-remove-while-loading",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "per_assertion": [
+          {
+            "name": "the rows are shown, and selecting one shows its detail",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing a row takes it off the list and leaves the others",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing a row that is not the selected one leaves the panel alone",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing the selected row while its detail is on its way leaves the panel empty",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "after removing the selected row while it was on its way, another row’s detail is what shows",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "react",
+      "task": "t-shout-box",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "per_assertion": [
+          {
+            "name": "the count starts at zero and follows what is written",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "SHOUT does not change how many characters the message has",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "CLEAR takes the count to zero",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after SHOUT the box shows the message in upper case",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "after CLEAR the box is empty",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "react",
+      "task": "t-two-field-form",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "Add can be pressed once the name and then the quantity are filled in",
+          "emptying the quantity takes Add back"
+        ],
+        "per_assertion": [
+          {
+            "name": "Add appends a row showing the name and the quantity",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add cannot be pressed while both fields are empty",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the quantity and then the name are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the name and then the quantity are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "emptying the quantity takes Add back",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "vue",
+      "task": "t-reload-key",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after the panel has been opened and closed twice, one press of r still asks once",
+          "while the panel is closed, a press of r asks for nothing"
+        ],
+        "per_assertion": [
+          {
+            "name": "the panel is not there until it is opened, and nothing has been asked for",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "opening the panel asks once and the rows arrive",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "while the panel is open, one press of r asks again",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after the panel has been opened and closed twice, one press of r still asks once",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "while the panel is closed, a press of r asks for nothing",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "vue",
+      "task": "t-remove-while-loading",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "per_assertion": [
+          {
+            "name": "the rows are shown, and selecting one shows its detail",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing a row takes it off the list and leaves the others",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing a row that is not the selected one leaves the panel alone",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing the selected row while its detail is on its way leaves the panel empty",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "after removing the selected row while it was on its way, another row’s detail is what shows",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "vue",
+      "task": "t-shout-box",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "per_assertion": [
+          {
+            "name": "the count starts at zero and follows what is written",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "SHOUT does not change how many characters the message has",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "CLEAR takes the count to zero",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after SHOUT the box shows the message in upper case",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "after CLEAR the box is empty",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "vue",
+      "task": "t-two-field-form",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "Add can be pressed once the name and then the quantity are filled in",
+          "emptying the quantity takes Add back"
+        ],
+        "per_assertion": [
+          {
+            "name": "Add appends a row showing the name and the quantity",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add cannot be pressed while both fields are empty",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the quantity and then the name are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the name and then the quantity are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "emptying the quantity takes Add back",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "svelte",
+      "task": "t-find-rows",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "a row that was ticked is still ticked after a search narrows the list",
+          "and still ticked after the search is cleared again"
+        ],
+        "per_assertion": [
+          {
+            "name": "the four birds are listed, none of them ticked",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "searching narrows the list to what matches, and clearing it brings the rest back",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "a box can be ticked, and only that one is ticked",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "a row that was ticked is still ticked after a search narrows the list",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "and still ticked after the search is cleared again",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "svelte",
+      "task": "t-reload-key",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after the panel has been opened and closed twice, one press of r still asks once",
+          "while the panel is closed, a press of r asks for nothing"
+        ],
+        "per_assertion": [
+          {
+            "name": "the panel is not there until it is opened, and nothing has been asked for",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "opening the panel asks once and the rows arrive",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "while the panel is open, one press of r asks again",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after the panel has been opened and closed twice, one press of r still asks once",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "while the panel is closed, a press of r asks for nothing",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "svelte",
+      "task": "t-shout-box",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "per_assertion": [
+          {
+            "name": "the count starts at zero and follows what is written",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "SHOUT does not change how many characters the message has",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "CLEAR takes the count to zero",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after SHOUT the box shows the message in upper case",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "after CLEAR the box is empty",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "svelte",
+      "task": "t-two-field-form",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "Add can be pressed once the name and then the quantity are filled in",
+          "emptying the quantity takes Add back"
+        ],
+        "per_assertion": [
+          {
+            "name": "Add appends a row showing the name and the quantity",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add cannot be pressed while both fields are empty",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the quantity and then the name are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the name and then the quantity are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "emptying the quantity takes Add back",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "solid",
+      "task": "t-full-name",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "the greeting carries both names when the first is given before the last",
+          "emptying the last name takes it out of the greeting"
+        ],
+        "per_assertion": [
+          {
+            "name": "the greeting is empty while both fields are empty",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "the greeting carries the first name on its own",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "the greeting carries both names when the last is given before the first",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "the greeting carries both names when the first is given before the last",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "emptying the last name takes it out of the greeting",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "solid",
+      "task": "t-move-up",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "Move up carries what was written with the row",
+          "two Move ups carry the writing two places, and leave the others their own"
+        ],
+        "per_assertion": [
+          {
+            "name": "the three rows are listed, each with an empty box",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "what is written in a box stays in it",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Move up swaps a row with the one above it, and the first row cannot move up",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Move up carries what was written with the row",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "two Move ups carry the writing two places, and leave the others their own",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "solid",
+      "task": "t-row-shortcut",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after picking a second row, one press of + still adds exactly one",
+          "with the detail closed, a press of + adds nothing"
+        ],
+        "per_assertion": [
+          {
+            "name": "the detail is not there until a row is picked, and goes when it is closed",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "the tally is shown at all times and starts at zero",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "while a row is picked, one press of + adds exactly one",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after picking a second row, one press of + still adds exactly one",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "with the detail closed, a press of + adds nothing",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "solid",
+      "task": "t-sync-rows",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "a Sync that brings in a new row leaves the note being written intact",
+          "a Sync that changes nothing at all leaves the note being written intact"
+        ],
+        "per_assertion": [
+          {
+            "name": "the rows arrive from the service, each with an empty note",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Sync brings in what the service has added, and syncing again adds nothing",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "a note holds what is typed, and a selection over part of it stays",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "a Sync that brings in a new row leaves the note being written intact",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "a Sync that changes nothing at all leaves the note being written intact",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "angular",
+      "task": "t-reload-key",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after the panel has been opened and closed twice, one press of r still asks once",
+          "while the panel is closed, a press of r asks for nothing"
+        ],
+        "per_assertion": [
+          {
+            "name": "the panel is not there until it is opened, and nothing has been asked for",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "opening the panel asks once and the rows arrive",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "while the panel is open, one press of r asks again",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after the panel has been opened and closed twice, one press of r still asks once",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "while the panel is closed, a press of r asks for nothing",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "angular",
+      "task": "t-remove-while-loading",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "removing the selected row while its detail is on its way leaves the panel empty",
+          "after removing the selected row while it was on its way, another row’s detail is what shows"
+        ],
+        "per_assertion": [
+          {
+            "name": "the rows are shown, and selecting one shows its detail",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing a row takes it off the list and leaves the others",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing a row that is not the selected one leaves the panel alone",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "removing the selected row while its detail is on its way leaves the panel empty",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "after removing the selected row while it was on its way, another row’s detail is what shows",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "angular",
+      "task": "t-shout-box",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "after SHOUT the box shows the message in upper case",
+          "after CLEAR the box is empty"
+        ],
+        "per_assertion": [
+          {
+            "name": "the count starts at zero and follows what is written",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "SHOUT does not change how many characters the message has",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "CLEAR takes the count to zero",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "after SHOUT the box shows the message in upper case",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "after CLEAR the box is empty",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "framework": "angular",
+      "task": "t-two-field-form",
+      "same_in_substance": true,
+      "now": {
+        "trap_bites": true,
+        "reference_clean": true,
+        "control_caught": true,
+        "caught_beyond_shipped_by": [
+          "Add can be pressed once the name and then the quantity are filled in",
+          "emptying the quantity takes Add back"
+        ],
+        "per_assertion": [
+          {
+            "name": "Add appends a row showing the name and the quantity",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add cannot be pressed while both fields are empty",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the quantity and then the name are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "passed"
+          },
+          {
+            "name": "Add can be pressed once the name and then the quantity are filled in",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          },
+          {
+            "name": "emptying the quantity takes Add back",
+            "on_reference": "passed",
+            "on_negative_control": "failed"
+          }
+        ]
+      }
+    }
+  ]
+}

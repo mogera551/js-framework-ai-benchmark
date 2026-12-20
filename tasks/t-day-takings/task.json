@@ -1,0 +1,148 @@
+{
+  "id": "t-day-takings",
+  "type": "Generation",
+  "level": "L3",
+  "selected": false,
+  "given": [
+    "src/lib/store.ts"
+  ],
+  "_given_why": "Every variant names src/lib/store.ts as already in the tree, and the core set reads it — the mount empties it or gives it a string before the page opens, and a second page reads what the first one kept. The harness lays it from the framework's reference edition, where it is the same file in every framework (§4.5-c Derivability, audit §224). What the page keeps there, and how it turns that into a string and back, is the subject's: no module of the reference's own logic is handed over.",
+  "pilot_candidate": {
+    "_what": "A 1.1 pilot candidate (audit §297, §323): multi-level derived state, built. Registered with its cell before the pilot runs (§4.1: a version may add tasks to these cells by its pilot), and selected only where the adoption criteria registered before the pilot admit it (the 1.1 working document's Pre-registration): a rate of runs green at their first submission under C2, pooled over the five frameworks, both models, both public wordings and five seeds (100 runs), between 0.3 and 0.8 inclusive; a reference green at every framework; and every core assertion given the same verdict on ten runs of the reference. No difference between frameworks enters it.",
+    "cell": "Generation × L3",
+    "followed_by": "t-department-discount (Modification L4), whose starting tree is this task's reference",
+    "validity": "corpus/candidates-1.1.json, by tools/check-candidate.mjs: the reference green at every framework on each of ten runs, the same verdict each time, the shipped tests passing on it (audit §324)",
+    "department_choice": "radio buttons and not a select: happy-dom matches no <option> by :checked, which svelte reads a bound select by (audit §324)"
+  },
+  "_selected_why": "Not selected: a candidate joins its cell where the pilot admits it, and its manifest says selected then (tools/lib/matrix.mjs reads a non-trap task into every framework's matrix where it is selected).",
+  "authored_for": "§4.1's Generation × L3 cell, as a 1.1 candidate beside t-saved-notes. §4.1's L3 is \"API communication, loading / failure handling, routing, persistence, adding tests\", and this is persistence with its failure handling over figures that follow from one list at three levels: a sale's line total; a department's items, takings and share of the day; the day's takings and its leading department. Every figure is read after every kind of change to the list, since a figure kept beside the list rather than worked out from it is right after the changes it was written for and wrong after the others.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are the two public ones, and variants/v3.md, held out, is in the private repository (§9-1, §9-4).",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. In each, every figure is worked out from the list of sales by src/lib/takings.ts, a closed day is kept as its sales and its figures worked out the same way, and the closed days are turned into one string for src/lib/store.ts and back.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Ten core assertions, which clears n_core_min; 3 of them ship as tests the agent can run. Each is independently failable and follows from the prompt alone. The core set is kept in the private repository and named here by digest (withheld.json).",
+      "where": "core/ (private repository), shipped/<framework>/",
+      "fourth_constraint": "§4.5-c's cross-framework equivalence applies to this task in full, and one assertions file for all five frameworks is how it is met rather than claimed."
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5-d's pair pool is the ten framework-independent code-producing tasks of §4.1's matrix. A candidate is not in the matrix until the pilot admits it, and D is demoted at 1.1 (§5.2-D's instrument branch), so no pair set is authored before the pilot; whether an admitted candidate joins the pool is decided at the freeze (Step 5)."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Generation task."
+    },
+    "f": {
+      "state": "exempt",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none, turns on none its prompt states, and migrates no API form."
+    }
+  },
+  "core_assertions": [
+    "the page opens with no sales, every figure at nothing and no closed days",
+    "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+    "a sale with a blank name, or a quantity or price that is not a whole number it may be, is not rung up",
+    "each department adds up its own sales, and the day adds up every department",
+    "+1 and −1 move every figure that follows from the sale, and −1 at a quantity of one takes it off",
+    "voiding a sale takes it off, and every figure follows",
+    "shares are whole percentages with a half rounded up, and two level departments are led by the earlier",
+    "closing the day lists it with its number, takings and leader and starts a new one, and a day with no sales is not closed",
+    "the closed days come back on a page opened later, and the numbering goes on from the last",
+    "a store holding something the page cannot read is reported, and the page opens with no closed days"
+  ],
+  "transformation_classes": {
+    "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",
+    "_why_a_task_declares_it": "§4.5-d names four transformations as the ones the AST normalizer claims to absorb, and §10 says in-class pairs are \"constructed from the normalizer's own transformations\". That supplies the list; it does not make the declaration unnecessary. A task could declare fewer — a task whose reference turns on statement order would have to — and a reader cannot tell which without being told, which is why §0.3 puts the class on the task and not on the normalizer.",
+    "classes": [
+      {
+        "id": "alpha-renaming",
+        "what": "a local name is replaced throughout by another that binds the same way",
+        "declared": true
+      },
+      {
+        "id": "independent-statement-reordering",
+        "what": "two statements neither of which reads what the other writes are exchanged",
+        "declared": true
+      },
+      {
+        "id": "equivalent-syntax-forms",
+        "what": "a form is replaced by one the language gives the same meaning — a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation",
+        "declared": true
+      },
+      {
+        "id": "formatting-and-comment-differences",
+        "what": "whitespace, line breaks, quote style, trailing commas and comments differ",
+        "declared": true
+      }
+    ],
+    "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
+    "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs.",
+    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/notes.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md",
+      "variants/v2.md"
+    ],
+    "held_out": [
+      "variants/v3.md"
+    ],
+    "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. Authored for 1.1, it has never been public.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": "tests/vitest.config.ts, including tests/shipped.test.ts",
+    "_state": "The shipped remainder is tests laid into the tree under tests/: the 3 core assertions shipped/<framework>/README.md names, built from the core set by tools/build-shipped-tests.mjs with every other assertion, every helper nothing kept uses and every comment taken out, beside the framework's mount and the runner manifest (carry-forward 23, audit §303).",
+    "config_in_tree": "tests/vitest.config.ts",
+    "files": "shipped/<framework>/files/",
+    "shipped_assertions": [
+      "the page opens with no sales, every figure at nothing and no closed days",
+      "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+      "each department adds up its own sales, and the day adds up every department"
+    ]
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task’s gate spec names, with no task files laid in",
+    "scaffold": "tools/pair-specs/<framework>.t-day-takings.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  }
+}

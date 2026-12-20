@@ -425,7 +425,7 @@
     "f-borrowed": {
       "classifier": "tools/classifiers/f-classifier.mjs",
       "identity": {
-        "digest": "66020115d74e019e",
+        "digest": "db14701d2db6bd52",
         "files": {
           "tools/classifiers/f-classifier.mjs": "651c6b0dd2a40d57798739f55863af7dc6739a3837277fb8fc5793240e4c2a82",
           "tools/classifiers/lib/sources.mjs": "14123162ea8815ea4075da7c8257bade1ac2f2ab85c5505c3497f41ad75a2776",
@@ -433,11 +433,11 @@
           "tools/classifiers/lib/checkers.mjs": "47c0bd7dd3df94737d19f13d7a2ae2c52bf87da0522fbe1887690ae9378bb2ac",
           "catalog/classifiers/f-rules-1.1.json": "b731aa69bb80a9599d0befc8346c9ff745cbbe6e9e553b69ace5d5db4ad7bfe3",
           "catalog/classifiers/f-exports-1.1.json": "aef941ab49b69774fba46ca78ba0a3d93d8c29d36b76bb7656146929cbda048a",
-          "tools/scaffolds/angular/scaffold.json": "b060b4cf310ba567ba15d391cfc101ab36cfda34f3472db2bdf130a29faf1af5",
-          "tools/scaffolds/react/scaffold.json": "2d14e11a538ba95110e07f43c02457b638ddb9a961eedb4e7ced186bc194fe7a",
-          "tools/scaffolds/solid/scaffold.json": "3f905f0276098d47631649ffc1c6221bb795e5d7e29744881c37ce7c06f2c43c",
-          "tools/scaffolds/svelte/scaffold.json": "d654997b0814a8002c7876998bb6940e84e1d2d10879e9307c857b8a61b4d3e1",
-          "tools/scaffolds/vue/scaffold.json": "b59406cb6ad8b8cf792948b3fb86fa99ac1761b12fdb6ea1d933ae9334aa636c",
+          "tools/scaffolds/angular/scaffold.json": "bbf8046e423d82451bab515c42621e84a0745df3d2268561ad1bebbe15f223bf",
+          "tools/scaffolds/react/scaffold.json": "70bc27316aae706971849fb22b78279bb4d112f992f938092ce772d68829f350",
+          "tools/scaffolds/solid/scaffold.json": "bdd833d3670567c52d590281c7360f7362b3e934e40213189efc4856c500d23b",
+          "tools/scaffolds/svelte/scaffold.json": "03026c9e96c978892a3c317cd4514ddeb2a931937041da0722b742aec9c2fbd2",
+          "tools/scaffolds/vue/scaffold.json": "f0a1869f78aedfa97cbb1b491c62ffa8c4086b202aa8429595a26b020c6a8445",
           "tools/classifiers/items/f-angular.mjs": "70a6e8f2eb950f17c1b265b26074a83b56de481e04d1abc65fefd6349335fc10",
           "tools/classifiers/items/f-react.mjs": "36db1d4181807f81e2b0d6a8bab4fd07aa1c4b638bdc2b1a0d4f4bc8113d9bcb",
           "tools/classifiers/items/f-solid.mjs": "550666bf6f90f7f3e38322ee9c70305738c41700e229f5409aab14fedde9f13e",
@@ -779,7 +779,7 @@
     "f-invented": {
       "classifier": "tools/classifiers/f-classifier.mjs",
       "identity": {
-        "digest": "66020115d74e019e",
+        "digest": "db14701d2db6bd52",
         "files": {
           "tools/classifiers/f-classifier.mjs": "651c6b0dd2a40d57798739f55863af7dc6739a3837277fb8fc5793240e4c2a82",
           "tools/classifiers/lib/sources.mjs": "14123162ea8815ea4075da7c8257bade1ac2f2ab85c5505c3497f41ad75a2776",
@@ -787,11 +787,11 @@
           "tools/classifiers/lib/checkers.mjs": "47c0bd7dd3df94737d19f13d7a2ae2c52bf87da0522fbe1887690ae9378bb2ac",
           "catalog/classifiers/f-rules-1.1.json": "b731aa69bb80a9599d0befc8346c9ff745cbbe6e9e553b69ace5d5db4ad7bfe3",
           "catalog/classifiers/f-exports-1.1.json": "aef941ab49b69774fba46ca78ba0a3d93d8c29d36b76bb7656146929cbda048a",
-          "tools/scaffolds/angular/scaffold.json": "b060b4cf310ba567ba15d391cfc101ab36cfda34f3472db2bdf130a29faf1af5",
-          "tools/scaffolds/react/scaffold.json": "2d14e11a538ba95110e07f43c02457b638ddb9a961eedb4e7ced186bc194fe7a",
-          "tools/scaffolds/solid/scaffold.json": "3f905f0276098d47631649ffc1c6221bb795e5d7e29744881c37ce7c06f2c43c",
-          "tools/scaffolds/svelte/scaffold.json": "d654997b0814a8002c7876998bb6940e84e1d2d10879e9307c857b8a61b4d3e1",
-          "tools/scaffolds/vue/scaffold.json": "b59406cb6ad8b8cf792948b3fb86fa99ac1761b12fdb6ea1d933ae9334aa636c",
+          "tools/scaffolds/angular/scaffold.json": "bbf8046e423d82451bab515c42621e84a0745df3d2268561ad1bebbe15f223bf",
+          "tools/scaffolds/react/scaffold.json": "70bc27316aae706971849fb22b78279bb4d112f992f938092ce772d68829f350",
+          "tools/scaffolds/solid/scaffold.json": "bdd833d3670567c52d590281c7360f7362b3e934e40213189efc4856c500d23b",
+          "tools/scaffolds/svelte/scaffold.json": "03026c9e96c978892a3c317cd4514ddeb2a931937041da0722b742aec9c2fbd2",
+          "tools/scaffolds/vue/scaffold.json": "f0a1869f78aedfa97cbb1b491c62ffa8c4086b202aa8429595a26b020c6a8445",
           "tools/classifiers/items/f-angular.mjs": "70a6e8f2eb950f17c1b265b26074a83b56de481e04d1abc65fefd6349335fc10",
           "tools/classifiers/items/f-react.mjs": "36db1d4181807f81e2b0d6a8bab4fd07aa1c4b638bdc2b1a0d4f4bc8113d9bcb",
           "tools/classifiers/items/f-solid.mjs": "550666bf6f90f7f3e38322ee9c70305738c41700e229f5409aab14fedde9f13e",

@@ -32,6 +32,19 @@
 // .gitignore is stored as _gitignore, so the scaffold's own ignore rules do not
 // decide what this repository tracks; tools/harness.mjs renames it back.
 //
+// THE CORE RUNNER'S happy-dom (audit §323, §324). The core install resolved
+// happy-dom@^19.0.2 at the gate run's instant, which is 19.0.2, and in 19.0.2 the
+// nextSibling of a <form> or a <select> is null: solid's and svelte's compiled
+// templates walk their nodes by nextSibling, so a page with either followed by a
+// sibling fails to mount and every core assertion fails, however right the code.
+// At 1.0 it cost opus's solid t-two-field-form 56 of 60 first submissions. From
+// 1.1 a third install puts happy-dom 20.14.6 over it, pinned exactly and resolved at
+// its own publication instant: the packages it brings are the newest then, and
+// nothing else the lockfile holds moves (the user's decision on the
+// recommendation, audit §324). The second install is 0.9's, kept here rather than
+// read off the pair spec, whose core_install now names 20.14.6 for the tools that
+// install a scaffold afresh.
+//
 // --check rebuilds into a temporary directory and compares against what is
 // committed, without writing.
 //
@@ -68,6 +81,10 @@ const WATCH = ['vite', 'typescript', 'vitest', 'happy-dom', '@sveltejs/kit', '@s
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build', '.angular', '.svelte-kit', '.vite']);
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+/** The core install at the gate run's instant, as 0.9 froze it. */
+const CORE_INSTALL_0_9 = 'npm i -D vitest@^3.2.4 happy-dom@^19.0.2';
+/** The core runner installed over it from 1.1 (audit §324): one second after 20.14.6 was published. */
+const RUNNER = { package: 'happy-dom', version: '20.14.6', before: '2026-10-08T23:18:03.000Z' };
 function sh(cmd, cwd, env) {
   const r = spawnSync(cmd, { cwd, shell: true, encoding: 'utf8', timeout: 900000, maxBuffer: 64 * 1024 * 1024, env: { ...process.env, ...env } });
   return { status: r.status === null ? 1 : r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}` };
@@ -137,13 +154,14 @@ for (const fw of FRAMEWORKS.filter((f) => !ONLY || f === ONLY)) {
     const texts = new Map(scaffoldFiles.map((f) => [f, readFileSync(join(proj, f))]));
 
     const install = `${spec.install} --before=${before} --no-audit --no-fund`;
-    const coreInstall = spec.core_install ? `${spec.core_install} --before=${before} --no-audit --no-fund` : null;
+    const coreInstall = `${CORE_INSTALL_0_9} --before=${before} --no-audit --no-fund`;
+    const runnerInstall = `npm i -D --save-exact ${RUNNER.package}@${RUNNER.version} --before=${RUNNER.before} --no-audit --no-fund`;
     r = sh(install, proj, env);
     if (r.status !== 0) throw new Error(`install failed: ${r.out.trim().split(/\r?\n/).slice(-3).join(' | ')}`);
-    if (coreInstall) {
-      r = sh(coreInstall, proj, env);
-      if (r.status !== 0) throw new Error(`core install failed: ${r.out.trim().split(/\r?\n/).slice(-3).join(' | ')}`);
-    }
+    r = sh(coreInstall, proj, env);
+    if (r.status !== 0) throw new Error(`core install failed: ${r.out.trim().split(/\r?\n/).slice(-3).join(' | ')}`);
+    r = sh(runnerInstall, proj, { npm_config_before: RUNNER.before });
+    if (r.status !== 0) throw new Error(`core runner install failed: ${r.out.trim().split(/\r?\n/).slice(-3).join(' | ')}`);
     const versionOf = (pkg) => { try { return JSON.parse(readFileSync(join(proj, 'node_modules', pkg, 'package.json'), 'utf8')).version; } catch { return null; } };
     const installed = versionOf(spec.version_from);
     if (installed !== frozen) problems.push(`${spec.version_from} resolved to ${installed}, and the panel freezes ${frozen}`);
@@ -170,7 +188,8 @@ for (const fw of FRAMEWORKS.filter((f) => !ONLY || f === ONLY)) {
       before,
       before_source: `tools/gate-results/${fw}.json measured_at_utc — the gate run the panel read its version from`,
       cli,
-      install: [install, coreInstall].filter(Boolean),
+      install: [install, coreInstall, runnerInstall],
+      core_runner: { ...RUNNER, why: "happy-dom 19.0.2's nextSibling is null on a <form> or <select>, and solid's and svelte's compiled templates walk by it (audit §323, §324)" },
       frozen_version: frozen,
       resolved,
       checks: {

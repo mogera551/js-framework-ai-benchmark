@@ -1,0 +1,337 @@
+{
+  "_what": "The 1.1 pilot candidates' validity as tasks, by the conditions the Pre-registration registers (tools/check-candidate.mjs): the reference green at every framework, the same verdict on each of ten runs, the shipped tests passing on the reference, and a negative control failing the core-only point.",
+  "tasks": {
+    "t-day-takings": {
+      "checked_at_utc": "2026-12-20T20:32:13.140Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "a sale with a blank name, or a quantity or price that is not a whole number it may be, is not rung up",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            },
+            {
+              "name": "+1 and −1 move every figure that follows from the sale, and −1 at a quantity of one takes it off",
+              "passed": true
+            },
+            {
+              "name": "voiding a sale takes it off, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "shares are whole percentages with a half rounded up, and two level departments are led by the earlier",
+              "passed": true
+            },
+            {
+              "name": "closing the day lists it with its number, takings and leader and starts a new one, and a day with no sales is not closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days come back on a page opened later, and the numbering goes on from the last",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "a sale with a blank name, or a quantity or price that is not a whole number it may be, is not rung up",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            },
+            {
+              "name": "+1 and −1 move every figure that follows from the sale, and −1 at a quantity of one takes it off",
+              "passed": true
+            },
+            {
+              "name": "voiding a sale takes it off, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "shares are whole percentages with a half rounded up, and two level departments are led by the earlier",
+              "passed": true
+            },
+            {
+              "name": "closing the day lists it with its number, takings and leader and starts a new one, and a day with no sales is not closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days come back on a page opened later, and the numbering goes on from the last",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "a sale with a blank name, or a quantity or price that is not a whole number it may be, is not rung up",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            },
+            {
+              "name": "+1 and −1 move every figure that follows from the sale, and −1 at a quantity of one takes it off",
+              "passed": true
+            },
+            {
+              "name": "voiding a sale takes it off, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "shares are whole percentages with a half rounded up, and two level departments are led by the earlier",
+              "passed": true
+            },
+            {
+              "name": "closing the day lists it with its number, takings and leader and starts a new one, and a day with no sales is not closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days come back on a page opened later, and the numbering goes on from the last",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "a sale with a blank name, or a quantity or price that is not a whole number it may be, is not rung up",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            },
+            {
+              "name": "+1 and −1 move every figure that follows from the sale, and −1 at a quantity of one takes it off",
+              "passed": true
+            },
+            {
+              "name": "voiding a sale takes it off, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "shares are whole percentages with a half rounded up, and two level departments are led by the earlier",
+              "passed": true
+            },
+            {
+              "name": "closing the day lists it with its number, takings and leader and starts a new one, and a day with no sales is not closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days come back on a page opened later, and the numbering goes on from the last",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "a sale with a blank name, or a quantity or price that is not a whole number it may be, is not rung up",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            },
+            {
+              "name": "+1 and −1 move every figure that follows from the sale, and −1 at a quantity of one takes it off",
+              "passed": true
+            },
+            {
+              "name": "voiding a sale takes it off, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "shares are whole percentages with a half rounded up, and two level departments are led by the earlier",
+              "passed": true
+            },
+            {
+              "name": "closing the day lists it with its number, takings and leader and starts a new one, and a day with no sales is not closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days come back on a page opened later, and the numbering goes on from the last",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no sales, every figure at nothing and no closed days",
+              "passed": true
+            },
+            {
+              "name": "a sale that is rung up is listed with its line total, the fields emptied and the department kept",
+              "passed": true
+            },
+            {
+              "name": "each department adds up its own sales, and the day adds up every department",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    }
+  }
+}

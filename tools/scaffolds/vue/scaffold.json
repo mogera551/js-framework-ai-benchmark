@@ -10,15 +10,22 @@
   },
   "install": [
     "npm install --before=2026-08-23T19:35:46.351Z --no-audit --no-fund",
-    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:35:46.351Z --no-audit --no-fund"
+    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:35:46.351Z --no-audit --no-fund",
+    "npm i -D --save-exact happy-dom@20.14.6 --before=2026-10-08T23:18:03.000Z --no-audit --no-fund"
   ],
+  "core_runner": {
+    "package": "happy-dom",
+    "version": "20.14.6",
+    "before": "2026-10-08T23:18:03.000Z",
+    "why": "happy-dom 19.0.2's nextSibling is null on a <form> or <select>, and solid's and svelte's compiled templates walk by it (audit §323, §324)"
+  },
   "frozen_version": "3.5.41",
   "resolved": {
     "vue": "3.5.41",
     "vite": "8.2.2",
     "typescript": "6.0.3",
     "vitest": "3.2.4",
-    "happy-dom": "19.0.2",
+    "happy-dom": "20.14.6",
     "@vitejs/plugin-vue": "6.0.8",
     "vue-tsc": "3.3.11"
   },
@@ -26,7 +33,7 @@
     "framework_version": "matches the panel",
     "gate_file_list": "matches tools/gate-results/vue.t-note-list.json with the t-note-list reference laid in"
   },
-  "digest": "bb48adbce5cc6839",
+  "digest": "c05cafef7e1c7cb2",
   "files": [
     {
       "path": ".vscode/extensions.json",
@@ -54,11 +61,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "3b0f261e66cb1e4c6e5baa20ad81cdefd0588a02d75362684d556b19bd5bbfb2"
+      "sha256": "1b8963a30f2b5af4ab48412ed73a2bb8dc3fa3e693381c39ab2efb9f602bd040"
     },
     {
       "path": "package.json",
-      "sha256": "341eb8c2743865ee93cfab0dc951aff46767a829209fb674ce4ab1ab0811031f"
+      "sha256": "007148b93a49a0e64fd6c29653430f3f1fb2233560926f9ba0280e8ef7bf9dbe"
     },
     {
       "path": "public/favicon.ico",

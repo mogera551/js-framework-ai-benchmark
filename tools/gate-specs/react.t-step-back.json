@@ -13,7 +13,7 @@
     "assertions": "tasks/t-step-back/core/assertions.mjs",
     "_note": "The reference implementation is laid into the scaffold before the file walk, because §3.1 removes documentation from the working tree and the task ships some. The core set is copied in only for the run."
   },
-  "core_install": "npm i -D vitest@^3.2.4 happy-dom@^19.0.2",
+  "core_install": "npm i -D vitest@^3.2.4 happy-dom@20.14.6",
   "core": "npx vitest run --root . --config __core__/vitest.config.ts",
   "trap": {
     "targets_norm": "n-partial-state-observed",

@@ -65,6 +65,12 @@ function taskFile(id, rel) {
   if (!withheldRoot()) { unreadWithheld.add(`tasks/${id}/${rel}`); return null; }
   return taskMemberPath(join(TASKS, id), id, rel);
 }
+/** Whether a directory of a task exists here or the task's withheld record names a file under it. */
+const taskDirNamed = (id, rel) => existsSync(join(TASKS, id, ...rel.split('/'))) || Object.keys(recordIn(join(TASKS, id))).some((k) => k.startsWith(`${rel}/`));
+/** A task's core set directory as it can be read: this tree's, the private repository's, or null. */
+function coreDirOf(id) {
+  try { return taskFile(id, 'core'); } catch { return null; }
+}
 /** Whether a task file exists here or is named by the task's withheld record. */
 const taskFileNamed = (id, rel) => existsSync(join(TASKS, id, ...rel.split('/'))) || rel in recordIn(join(TASKS, id));
 /** A task's variant wordings it can read: [variants/<v>.md, path], this tree's and the withheld ones. */
@@ -675,12 +681,18 @@ for (const id of dirs(TASKS)) {
   // a shipped remainder inside it, and at least n_core_min assertions.
   if (ships.c?.state === 'shipped') {
     for (const fw of frameworks) {
-      if (!existsSync(join(dir, 'core', fw))) fail(id, '§4.5-c a core set per panel framework', `nothing at core/${fw}`);
+      if (!taskDirNamed(id, `core/${fw}`)) fail(id, '§4.5-c a core set per panel framework', `nothing at core/${fw}`);
       if (!existsSync(join(dir, 'shipped', fw))) fail(id, '§4.5-c a shipped remainder per panel framework', `nothing at shipped/${fw}`);
     }
-    const assertions = join(dir, 'core', 'assertions.mjs');
-    if (!existsSync(assertions)) fail(id, '§4.5-c the core assertions are held', 'no core/assertions.mjs');
-    else found.push({ id, assertions });
+    // A core set kept in the private repository is read through the task's record
+    // (audit §323); where no private repository is configured it is listed at the
+    // end as unread, and the rules below that read it pass it over.
+    if (!taskFileNamed(id, 'core/assertions.mjs')) fail(id, '§4.5-c the core assertions are held', 'no core/assertions.mjs');
+    else {
+      let assertions = null;
+      try { assertions = taskFile(id, 'core/assertions.mjs'); } catch (e) { fail(id, '§9-4 a withheld core set is the one this repository names', e.message); }
+      if (assertions) found.push({ id, assertions });
+    }
   }
 
   // (e) §4.5-e's structured answer schema and its answer key, at the grain
@@ -1117,8 +1129,8 @@ for (const f of found.filter((x) => x.assertions)) {
 // hands over is not the subject's component and is not read here.
 const MOUNT_RULE = "§4.5-c a core mount reads the subject's component in either export form";
 for (const id of [...new Set(found.map((x) => x.id))]) {
-  const coreDir = join(TASKS, id, 'core');
-  if (!existsSync(coreDir)) continue;
+  const coreDir = coreDirOf(id);
+  if (!coreDir || !existsSync(coreDir)) continue;
   for (const fw of readdirSync(coreDir).filter((d) => !d.includes('.'))) {
     const mount = ['mount.ts', 'mount.tsx'].map((n) => join(coreDir, fw, n)).find((p) => existsSync(p));
     if (!mount) continue;
@@ -1153,8 +1165,8 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
 // those tasks names; the excluded tasks are named with their reason.
 const PAGE_RULE = "§4.5-c a core mount reads the page from the listed module or the scaffold's root component";
 for (const id of [...new Set(found.map((x) => x.id))]) {
-  const coreDir = join(TASKS, id, 'core');
-  if (!existsSync(coreDir)) continue;
+  const coreDir = coreDirOf(id);
+  if (!coreDir || !existsSync(coreDir)) continue;
   for (const fw of readdirSync(coreDir).filter((d) => Object.hasOwn(PAGE_ROOTS, d))) {
     const mount = ['mount.ts', 'mount.tsx'].map((n) => join(coreDir, fw, n)).find((p) => existsSync(p));
     if (!mount) continue;
@@ -1281,8 +1293,8 @@ const filesBelow = (root, sub = '') => {
 };
 for (const id of [...new Set(found.map((x) => x.id))]) {
   const m = found.find((x) => x.id === id && x.manifest)?.manifest;
-  const corePath = join(TASKS, id, 'core', 'assertions.mjs');
-  if (!m || !existsSync(corePath)) continue;
+  const corePath = coreDirOf(id) ? join(coreDirOf(id), 'assertions.mjs') : null;
+  if (!m || !corePath || !existsSync(corePath)) continue;
   const fixed = [...readFileSync(corePath, 'utf8').matchAll(/^const ([A-Z][A-Z0-9_]*) = ('[^'\r\n]*'|"[^"\r\n]*"|-?\d[\d_.]*);/gm)]
     .map((h) => ({ name: h[1], lit: h[2] }));
   if (!fixed.length) continue;
@@ -1324,8 +1336,8 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
 const MARK_RULE = '§4.5-c a mark the prompt puts on an element is read on that element as well as below it';
 for (const id of [...new Set(found.map((x) => x.id))]) {
   const vdir = join(TASKS, id, 'variants');
-  const corePath = join(TASKS, id, 'core', 'assertions.mjs');
-  if (!existsSync(vdir) || !existsSync(corePath)) continue;
+  const corePath = coreDirOf(id) ? join(coreDirOf(id), 'assertions.mjs') : null;
+  if (!existsSync(vdir) || !corePath || !existsSync(corePath)) continue;
   const marks = new Set();
   for (const [, p] of variantFiles(id)) {
     const text = readFileSync(p, 'utf8');
@@ -1360,7 +1372,8 @@ const ALIASES = {
 };
 for (const id of [...new Set(found.map((x) => x.id))]) {
   for (const [fw, alias] of Object.entries(ALIASES)) {
-    const dir = join(TASKS, id, 'core', fw);
+    if (!coreDirOf(id)) continue;
+    const dir = join(coreDirOf(id), fw);
     if (!existsSync(join(dir, 'mount.ts')) || !existsSync(join(dir, 'vitest.config.ts'))) continue;
     if (!readFileSync(join(dir, 'vitest.config.ts'), 'utf8').includes(alias)) {
       fail(id, ALIAS_RULE, `${fw}: core/${fw}/vitest.config.ts does not resolve ${alias.split(':')[0]}, which the frozen ${fw} scaffold defines`);

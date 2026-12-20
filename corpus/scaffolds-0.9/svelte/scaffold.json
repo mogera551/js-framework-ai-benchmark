@@ -1,0 +1,92 @@
+{
+  "_what": "The svelte starting scaffold, rebuilt as the panel froze it and checked against the gate record (audit §223). tools/harness.mjs lays files/ into every run and installs it with npm ci; tools/build-scaffolds.mjs is how it was made.",
+  "framework": "svelte",
+  "before": "2026-08-23T19:36:37.840Z",
+  "before_source": "tools/gate-results/svelte.json measured_at_utc — the gate run the panel read its version from",
+  "cli": {
+    "package": "sv",
+    "version": "0.17.0",
+    "command": "npx --yes sv@0.17.0 create app --template minimal --types ts --no-add-ons --no-install"
+  },
+  "install": [
+    "npm install --before=2026-08-23T19:36:37.840Z --no-audit --no-fund",
+    "npm i -D vitest@^3.2.4 happy-dom@^19.0.2 --before=2026-08-23T19:36:37.840Z --no-audit --no-fund"
+  ],
+  "frozen_version": "5.56.10",
+  "resolved": {
+    "svelte": "5.56.10",
+    "vite": "8.2.2",
+    "typescript": "6.0.3",
+    "vitest": "3.2.4",
+    "happy-dom": "19.0.2",
+    "@sveltejs/kit": "2.70.3",
+    "@sveltejs/vite-plugin-svelte": "7.3.0"
+  },
+  "checks": {
+    "framework_version": "matches the panel",
+    "gate_file_list": "matches tools/gate-results/svelte.t-note-list.json with the t-note-list reference laid in"
+  },
+  "digest": "17bdc4cf34a729bd",
+  "files": [
+    {
+      "path": ".npmrc",
+      "sha256": "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a"
+    },
+    {
+      "path": ".vscode/extensions.json",
+      "sha256": "613d3fbe180f7d0ef4381a7c5cd15e7ff5a7f35313cfe4d96b82c2215c3c796a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "aa6ad7d68fd539573c0c906b0657a86b50cb418f9d0594f1b43f97ada4da68af"
+    },
+    {
+      "path": "_gitignore",
+      "sha256": "d1aec8becdfa546cbb4ed193ffd576dd7f353c742cb9f361be4b2697ecefe992"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "f3f7d7839619ec8040326e621176ca1d3ed29e15074e68a445103dd9e58598c6"
+    },
+    {
+      "path": "package.json",
+      "sha256": "0dfaacef57e7ee9af87c8d826f0eea899f396f79605226179a06d384f2f5da49"
+    },
+    {
+      "path": "src/app.d.ts",
+      "sha256": "3d450fc2fc7b0f10b6a9493a682769aac34f8b612f0f5d1bc4845a7b0bfe9f0a"
+    },
+    {
+      "path": "src/app.html",
+      "sha256": "824aebe3df873b559437d5e9dbf97f09f35c3b006608950cb582bcfbeae85faa"
+    },
+    {
+      "path": "src/lib/assets/favicon.svg",
+      "sha256": "d7d9227f0fe5bfb4189fb6ba4dd9e2d524f6a1dfd02bd901c65330987675c0b3"
+    },
+    {
+      "path": "src/lib/index.ts",
+      "sha256": "4beec0ade3bea5be651939b305bccf69d48506c74eda0a1a50a0dd6c79c4e91a"
+    },
+    {
+      "path": "src/routes/+layout.svelte",
+      "sha256": "ebd8d1fe186e66679a9f5627747a0d9aa04853505d70c9f00cbbc7333dabe3d5"
+    },
+    {
+      "path": "src/routes/+page.svelte",
+      "sha256": "9dd633ced2345cf3712ded48cdba85cb07933348909e5681a3d2d941627403c0"
+    },
+    {
+      "path": "static/robots.txt",
+      "sha256": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "7a19bf2d57ef51ed3d7ddb0ed6ac3c4aa89025ab1cc2b0271132477905763134"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "8f489600e36ef36af5b82d1e7733b5026f9d41a49a94302cbb76833033a9254a"
+    }
+  ]
+}

@@ -109,6 +109,7 @@ export function scoreRuns(point, runs, env, fw) {
   const F = env.f ? fRates(runs, env.f.record, { admitted: env.f.admitted }) : null;
   const demoted = ['D'];
   if (L.X === true) demoted.push('L');
+  if (T.demoted) demoted.push('T');
   return {
     framework: point.framework,
     model: point.model,

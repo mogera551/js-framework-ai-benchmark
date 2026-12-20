@@ -1,0 +1,55 @@
+[
+  {
+    "id": "#6 #12 tasks a version adds by its pilot",
+    "kind": "user",
+    "items": [
+      "#6",
+      "#12"
+    ],
+    "settled": "A version may add tasks to the matrix's cells: a candidate registered before the pilot, with adoption criteria that read no difference between frameworks, joins its cell where the pilot admits it; the matrix and its counts are restated at the version's freeze.",
+    "ground": "audit §289 (1.1 measures and is aimed at discrimination), §297 (decision 6 of Step 2: 1.0's sixteen tasks stay and each admitted candidate joins its cell; the candidates at Generation L3 and Modification L4) and §298 (the adoption criteria, registered before the pilot).",
+    "edits": [
+      {
+        "in": "4.1",
+        "find": "The trap row spans all four levels because R is the axis this index claims as most novel",
+        "replace": "**A version may add tasks to these cells by its pilot.** A candidate is registered with its cell before the pilot runs, with adoption criteria that read the task's difficulty pooled over the frameworks and never a difference between them; it joins its cell where the pilot admits it, and the version restates this matrix with its counts at its freeze. A cell holding more than one task is aggregated as Generation L1 is (§7.1).\n\nThe trap row spans all four levels because R is the axis this index claims as most novel"
+      }
+    ]
+  },
+  {
+    "id": "#7 platform logic and asynchronous order handed over as framework-free modules",
+    "kind": "user",
+    "items": [
+      "#7"
+    ],
+    "closes": {
+      "#7": "carried"
+    },
+    "open": "The boundary norms that need IME, layout, real focus or composition events, and the tasks that need a real browser (a reload, another tab, IntersectionObserver), with a core set run outside jsdom.",
+    "settled": "Platform logic a task needs is handed over as a framework-free module the starting repository carries; a task that turns on the order of asynchronous answers hands over its service that way, and its core set replaces that module with one whose answers the test releases, fake timers not being used.",
+    "ground": "audit §289 (decision 2: the core sets keep running under vitest with jsdom / happy-dom, #7's own option 1) and §293 (decision 1 of Step 2: a released-answer service for asynchronous order, time through its now(), no fake timers).",
+    "edits": [
+      {
+        "in": "4.5",
+        "find": "Four constraints on the split are part of the deliverable, because the agent cannot see the core set and a task it cannot infer is a task it cannot solve.",
+        "replace": "**Platform logic a task needs is handed over, not asked for**: a module the frameworks would not write differently is in the starting repository, free of any framework, listed in the task's manifest as `given` and named by the prompt. **A task that turns on the order of asynchronous answers hands over its service this way**, and its core set replaces that module with one whose answers the test releases — which call, in what order, answered or failed — time coming through the same module's `now()`. Fake timers are not used, since they meet the frameworks' own schedulers unevenly; a task that does not turn on that order keeps real timers.\n\n  Four constraints on the split are part of the deliverable, because the agent cannot see the core set and a task it cannot infer is a task it cannot solve."
+      }
+    ]
+  },
+  {
+    "id": "#12 the continuous-change arm",
+    "kind": "user",
+    "items": [
+      "#12"
+    ],
+    "settled": "The continuous-change arm is unscored and runs beside the allocation: a series of stages, each a run of its own whose starting tree is the previous stage's tree or the reference, carried by the run header's series.",
+    "ground": "audit §297 (decision 6 of Step 2: continuous change, #12, is an unscored arm of series of stages carried by aoi-trace/0.8's series fields), §298 (its admission: the median number of stages its series survive is above the first and below the last) and §300.",
+    "edits": [
+      {
+        "in": "10",
+        "find": "**The Stage 4 multi-FW slice runs beside this allocation and not inside it**:",
+        "replace": "**The continuous-change arm runs beside this allocation and not inside it, and no scored view reads it.** A series is a sequence of stages on one application, each stage a run of its own whose prompt adds a change and whose starting tree is the tree the previous stage ended on, or the reference where that stage ended without a submission; the run header carries the series (§2.1). What the arm publishes is the number of stages each series survives — a stage survives where its run ends green — per framework × model. It is admitted, as an unscored arm, where the version's pilot gives a median number of stages survived above the first stage and below the last, and its allocation is registered with the version's freeze.\n\n   **The Stage 4 multi-FW slice runs beside this allocation and not inside it**:"
+      }
+    ]
+  }
+]

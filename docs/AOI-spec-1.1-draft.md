@@ -752,6 +752,21 @@ What Step 2 decided, as work. Nothing here runs a model.
   now; the values the pilot sets, §7.6's declaration and the limitations that rest on
   results are written at Step 5, with a kind of change for a value that names its
   registry object.
+- **1.1's text, written so far (audit §314–§316).** Ten files of changes in
+  `docs/AOI-spec-1.1-changes/` close 42 of the 50 items (28 settled, 14 carried):
+  `aoi-trace/0.8`, the agent's tools and the shipped tests, N_idle's unit and the
+  neutral step, the external stop, C-mix's sentence, angular zoneless, the held-out
+  variant and the private location, P's cells, the trap pool, the effective-weight
+  norm, the classifiers' admission (T demoted where its classifier is not admitted,
+  which the scorer now does on 0.8 runs), the five views with §7.6's clause, a
+  constant axis kept with its state, I's sample as a limitation, the task layer
+  (tasks added by the pilot, `given` modules, the continuous-change arm), and the
+  carried items. Open: #6, #12 and carry-forward 2 (the pilot), #16 (§8.2's report),
+  #19 (the four stamped tools, a decision: checking their arguments moves `judge@`,
+  `retriever@` and `tokenizer@`), #21 (independent of 1.1), #33 and the instruments
+  list (a sweep before Step 5). Written at Step 5: the values the pilot sets, the
+  classifiers' identity rows in §6.4, §7.6's declaration against AOI@2026-12, the
+  limitations that rest on results, and the restated matrix.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 

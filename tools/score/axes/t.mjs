@@ -16,6 +16,8 @@
 // is not one at κ_R — so T is the success rate alone, which is what this returns
 // for any version that does not admit the classifier, unchanged from 1.0. A
 // version that admits it (1.1, audit §307, §310) reads both views on its 0.8 runs.
+// On 0.8 runs a version that does not admit it demotes T (1.1's §5.2-T, audit
+// §315): the success rate alone is one a Migration task's starting tree reaches.
 import { cellMeanOverConditions } from '../lib/cells.mjs';
 import { mean, ratePoints } from '../lib/stats.mjs';
 import { admits } from '../lib/classifiers.mjs';
@@ -39,7 +41,10 @@ export function scoreT(runs, ctx) {
   const mig = cellMeanOverConditions(runs, CELLS, CONDS, (xs) => ({ value: mean(xs.map((r) => (r.green ? 1 : 0))) }));
   const migOut = { axis: 'T', value: ratePoints(mig.value), cells: mig.cells.map((c) => ({ ...c, points: ratePoints(c.value) })) };
   const reads = admits(ctx, 't-version-mixing') && runs.some((r) => r.type === 'Migration' && r.schema && r.schema !== 'aoi-trace/0.7');
-  if (!reads) return migOut;
+  if (!reads) {
+    const v08 = runs.some((r) => r.type === 'Migration' && r.schema && r.schema !== 'aoi-trace/0.7');
+    return v08 ? { ...migOut, demoted: 'the version-mixing classifier is not admitted (§5.2-T)' } : migOut;
+  }
   const nT = ctx.rows.n_T;
   const mix = cellMeanOverConditions(runs, CELLS, CONDS, (xs) => {
     const submitted = xs.filter((r) => r.submitted);

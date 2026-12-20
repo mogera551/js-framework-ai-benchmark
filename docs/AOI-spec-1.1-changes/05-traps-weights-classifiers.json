@@ -1,0 +1,118 @@
+[
+  {
+    "id": "#30 a placement with no gold document leaves the pool",
+    "kind": "user",
+    "items": [
+      "#30",
+      "carry-forward 14"
+    ],
+    "closes": {
+      "#30": "settled",
+      "carry-forward 14": "settled"
+    },
+    "settled": "A placement for which §4.5-f names no gold document at the framework is kept out of the pool before the selection, which draws another placement for that framework.",
+    "ground": "audit §297 (decision 5 of Step 2) and §304 (applied: svelte's L4 and solid's four placements move, and the selection is no longer the same across the panel); three of the first measurement's twenty placements had no gold document (carry-forward 14).",
+    "edits": [
+      {
+        "in": "4.1",
+        "find": "**Both inputs are frozen and published (§9-4, §2.4), which is what keeps this selection re-derivable from the published set.**",
+        "replace": "**Both inputs are frozen and published (§9-4, §2.4), which is what keeps this selection re-derivable from the published set.** **A placement for which §4.5-f names no gold document at the framework is kept out of the pool as well**, before the selection and on the same footing as the floor's removal: R2 would have nothing to reach there (§5.3). The selection then draws another placement for that framework, so no placement it draws is untrapped for an empty gold document set, and every framework still runs its T_max placements where its pool holds them."
+      }
+    ]
+  },
+  {
+    "id": "#29 the trap measurement reads the build and every assertion",
+    "kind": "instrument",
+    "items": [
+      "#29",
+      "carry-forward 11"
+    ],
+    "closes": {
+      "#29": "settled",
+      "carry-forward 11": "settled"
+    },
+    "settled": "The trap measurement records a reference clean only where it builds and every core assertion ran and passed, and a negative control caught only where it builds; the records were measured again and the trees that did not build were fixed.",
+    "ground": "audit §304: tools/measure-trap.mjs reads the build and every assertion, and the nine records were taken again with --frozen; reference_clean had been true where no assertion ran (carry-forward 11).",
+    "no_edit": "§4.5's negative control and §4.3's reference already require a build and the core set's verdicts; the tool did not read them."
+  },
+  {
+    "id": "#31 the norm at every demotion set",
+    "kind": "user",
+    "items": [
+      "#31",
+      "carry-forward 15"
+    ],
+    "closes": {
+      "#31": "settled",
+      "carry-forward 15": "settled"
+    },
+    "settled": "The effective-weight norm is checked at every demotion set the version can reach; a breach only a demoted L produces is in the per-framework class.",
+    "ground": "audit §297 (decision 5 of Step 2) and §304 (the check holds at 1.0's weights, ten L-only breaches published); 1.0 checked it at X = {D} while nine of ten points were scored at X = {D, L} (carry-forward 15).",
+    "edits": [
+      {
+        "in": "7.5",
+        "find": "and a breach whose size is fixed by a per-framework quantity is published and is a revision candidate for the next version, never a trigger.",
+        "replace": "and a breach whose size is fixed by a per-framework quantity is published and is a revision candidate for the next version, never a trigger. **The norm is checked at every demotion set X the version can reach (§7.2), and not at the settled exclusion set's one**; a breach that only a demoted L produces is in the second class — published, a revision candidate, never a trigger — L's demotion being a per-framework quantity as R's placement is."
+      }
+    ]
+  },
+  {
+    "id": "#24 deterministic classifiers admitted by a conformance test",
+    "kind": "user",
+    "items": [
+      "#24",
+      "carry-forward 6",
+      "carry-forward 21"
+    ],
+    "closes": {
+      "#24": "settled",
+      "carry-forward 21": "settled",
+      "carry-forward 6": "carried"
+    },
+    "open": "A second judge for the procedures κ_R grades that no deterministic classifier stands in for, and whether a missed agreement on R4 and R5 sends R2 and R3 to the floor as well (with #11).",
+    "settled": "A deterministic classifier is admitted as a judge at κ ≥ κ_R against the labels its injected items carry by construction; F's reads each framework's own checker and the import sources, T's counts the previous-version forms the Migration manifest names; T is scored only where its classifier is admitted and is demoted otherwise.",
+    "ground": "audit §296 (decision 4 of Step 2: classifiers admitted by a conformance test of their own, F and T built and scored as 1.0 defines them, T scored only where its classifier agrees, which closes carry-forward 21), §306 (the registration: κ_R and N_κ as 1.0 registers them, the items injected into the references from a table registered before the pilot, the one author a limitation), §307–§308 (T at κ 0.99, F at 1.0 and 0.98) and §309 (the per-API rate's denominator).",
+    "edits": [
+      {
+        "in": "6.2",
+        "find": "- **Invented**: fabricated FW-specific APIs — nonexistent, misnamed, or bearing the wrong signature",
+        "replace": "- **Invented**: fabricated FW-specific APIs — nonexistent, misnamed, or bearing the wrong signature\n\n**How the two classes are read is registered with the classifier** (`catalog/classifiers/f-rules-1.1.json`). Invented: the framework's own checker is run on the final artifact — `tsc` for react and solid, `vue-tsc` for vue, `svelte-check` for svelte, `ngc` with the scaffold's `strictTemplates` for angular — and only the diagnostics the registry names are counted: a missing export, subpath or member of the framework's declared types, a wrong signature on a framework callee or ambient name, a misnamed rune or macro. Borrowed: an import from another framework's package, an import from the framework's own package of a name another framework's package exports and this one does not, and the cross-framework idioms of a table registered before the pilot. **What the checkers do not see is published with F**: svelte's build runs no type check, so its green artifacts can carry what the other four builds refuse, and `ngc` reports a template's diagnostics only where the scripts type-check."
+      },
+      {
+        "in": "6.2",
+        "find": "Each class is aggregated at the micro level (per-API rate) and the macro level",
+        "replace": "Each class is aggregated at the micro level (per-API rate: a class's occurrences in an artifact over the references to the framework's API in the artifact's scripts — the names imported from its packages and its ambient names —, the frameworks whose templates carry much of their code having the smaller denominators, which §7.6 records) and the macro level"
+      },
+      {
+        "in": "6.2",
+        "find": "are therefore both graded the way §5.2-I grades its runtime route: blinded double judgment at κ ≥ κ_R on a held-out set of N_κ labelled artifacts (both registry §6.4), built with the injection infrastructure of §4.4 so the labels are known by construction.",
+        "replace": "are therefore both graded against labels known by construction, and **a deterministic classifier is admitted as a judge on that test alone**: Cohen's κ between its verdicts and the labels its items carry, at κ ≥ κ_R on N_κ items (both registry §6.4), half positive and half negative and the same number at every framework, built with the injection infrastructure of §4.4 into the reference implementations from a substitution table registered before the pilot. The labels stand where a second blinded judge stands for §5.2-I's runtime route; the false-negative and false-positive rates are published with κ, per framework and pooled, and so is that one author writes the items, the table and the classifier."
+      },
+      {
+        "in": "6.2",
+        "find": "**For T the consequence is not the same**: §5.2-T scores T from the migration success rate alone instead, and that section owns the rule.",
+        "replace": "**For T the consequence is not the same**: §5.2-T demotes T for the version instead, and that section owns the rule."
+      },
+      {
+        "in": "5.2",
+        "find": "decided against the version_tag carried by the task's gold document set (§4.5-f) by a classifier that carries the same conformance test as F's (§6.2). Below κ_R that classifier is unsettled, and **T is then scored from the migration success rate alone**, not from a version-mixing rate of zero,",
+        "replace": "decided against the version_tag carried by the task's gold document set (§4.5-f) by a classifier that carries the same conformance test as F's (§6.2): **it counts, by patterns over the artifact's syntax registered before the pilot, the previous-version forms the Migration task's manifest names for the framework**, a form the manifest does not name being uncounted, which §7.6 records. Below κ_R that classifier is unsettled, and **T is then demoted for every framework of the version** (§7.2) — not scored from the migration success rate alone, which a Migration task's starting tree reaches, a migration changing no behaviour, nor from a version-mixing rate of zero —"
+      },
+      {
+        "in": "7.2",
+        "find": "X = the axes demoted at this point; X ⊆ {D, L}",
+        "replace": "X = the axes demoted at this point; X ⊆ {D, L, T}"
+      },
+      {
+        "in": "7.2",
+        "find": "and only two axes can enter it, because **demotion is reserved for a failure of the instrument and never used for a failure of the framework.**",
+        "replace": "and only three axes can enter it, because **demotion is reserved for a failure of the instrument and never used for a failure of the framework.**"
+      },
+      {
+        "in": "7.2",
+        "find": "D enters when its equivalence judge fails conformance — a defect of the instrument, and one that therefore demotes D for the whole version (§5.2-D).",
+        "replace": "D enters when its equivalence judge fails conformance — a defect of the instrument, and one that therefore demotes D for the whole version (§5.2-D). T enters when its version-mixing classifier fails conformance — a defect of the instrument as well, which demotes T for the whole version (§5.2-T)."
+      }
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "#32 the scored cells do not read the held-out variant",
+    "kind": "user",
+    "items": [
+      "#32",
+      "carry-forward 17"
+    ],
+    "closes": {
+      "#32": "settled",
+      "carry-forward 17": "settled"
+    },
+    "settled": "A task's n_para paraphrase variants are public and are what the scored cells read; its held-out variant runs in an allocation of its own, under C2 at the s_base floor, and feeds §9-3's gap alone.",
+    "ground": "audit §295 (decision 3 of Step 2: two public wordings are §4.5-a's n_para = 2 and the scored allocation, a third authored privately and run in its own allocation, so every scored value is re-derivable from the published set); 1.0's scored cells read the held-out wording (carry-forward 17, §14-6).",
+    "edits": [
+      {
+        "in": "9",
+        "find": "1. Each task is split into a public and a held-out variant, rotated per version.",
+        "replace": "1. Each task has n_para public paraphrase variants, which are what its scored cells read, and a held-out variant, which no scored cell reads: it runs in the allocation §10-1 gives it, feeds §9-3's gap and nothing else, and is rotated per version."
+      },
+      {
+        "in": "10",
+        "find": "The threshold and the bound a perfect variant earns at the carve-out are the θ_sat row's, which derives both.",
+        "replace": "The threshold and the bound a perfect variant earns at the carve-out are the θ_sat row's, which derives both.\n\n   **The held-out variant runs beside this allocation and not inside it** (§9-1): on every scored task, under C2, s_base's floor of seeds per framework × model. Its runs enter no scored view's population, so every scored value is re-derivable from the published set; they are read only by §9-3's public / held-out gap, against the spread between the public variants, and their cost is counted separately below."
+      }
+    ]
+  },
+  {
+    "id": "#28 P's cells at the recommendation",
+    "kind": "user",
+    "items": [
+      "#28",
+      "carry-forward 10"
+    ],
+    "closes": {
+      "#28": "settled",
+      "carry-forward 10": "settled"
+    },
+    "settled": "P's cells run at s_base's recommendation, and the version's new Generation tasks join P's population; every wording of a task says the same of what a behaviour includes.",
+    "ground": "audit §295 (decision 3 of Step 2: P's cells at the recommended s_base of 10, the new Generation tasks in P's population, the wordings saying the same thing of a question's behaviour); P rested on twenty runs a point, and one wording of t-clear-while-filtered drew a reading the other did not (carry-forward 10).",
+    "edits": [
+      {
+        "in": "10",
+        "find": "**s_trap is not a constant and §10-1 allocates by it rather than by its registered value**:",
+        "replace": "**P's cells run at the recommendation**: every task × paraphrase variant P reads under C0 (§5.2-P) runs the count the s_base row recommends and not its floor, and a Generation task the version adds joins that population. **The paraphrase variants of one task say the same thing of what its behaviour includes** — a stated precondition included in it or not — so that a reading one variant draws is one the other draws too.\n\n   **s_trap is not a constant and §10-1 allocates by it rather than by its registered value**:"
+      }
+    ]
+  },
+  {
+    "id": "carry-forward 24: where the withheld members are kept",
+    "kind": "user",
+    "items": [
+      "carry-forward 24"
+    ],
+    "closes": {
+      "carry-forward 24": "settled"
+    },
+    "settled": "A version keeps the members marked withheld outside the index repository, which is public, in a private repository its harness and checks read from a path they are given; the index repository holds each such file's digest.",
+    "ground": "audit §291 (the index repository stays public, the next measurement keeps its withheld members privately), §295 (decision 3 of Step 2: a private repository, read through an environment variable, each file named by digest) and §299 (the repository); the first measurement's withheld members were public throughout (carry-forward 24), which §15 states.",
+    "edits": [
+      {
+        "in": "9",
+        "find": "and **the harness-held core acceptance set** (§4.5-c) — §2.4 states what is published in place of each, and no other member is withheld.",
+        "replace": "and **the harness-held core acceptance set** (§4.5-c) — §2.4 states what is published in place of each, and no other member is withheld. **Where they are kept is part of this clause**: the index repository is public, so a version keeps the members marked withheld outside it, in a private repository that its harness and its checks read from a path they are given. The index repository holds each withheld file's digest, so the tasks object names it, and the publication set never receives it."
+      }
+    ]
+  }
+]

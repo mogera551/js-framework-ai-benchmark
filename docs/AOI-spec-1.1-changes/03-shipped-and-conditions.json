@@ -1,0 +1,67 @@
+[
+  {
+    "id": "carry-forward 23: every code task ships tests",
+    "kind": "user",
+    "items": [
+      "carry-forward 23",
+      "#22"
+    ],
+    "closes": {
+      "carry-forward 23": "settled",
+      "#22": "settled"
+    },
+    "settled": "Every code-producing task ships tests, with the runner manifest that runs them; what only the core set holds is never shipped.",
+    "ground": "audit §294 (decision 2 of Step 2: every code task 1.1 scores ships tests, an assertion only the core set holds never among them) and §303 (tools/build-shipped-tests.mjs lays them for 1.0's twelve tasks without them and the five new trap tasks).",
+    "edits": [
+      {
+        "in": "4.5",
+        "find": "the remainder ship in the task repository and are what `exec.test` runs.",
+        "replace": "the remainder ship in the task repository, with the runner manifest that runs them (§9-4), and are what `exec.test` runs. **Every code-producing task ships tests**: they may restate core assertions the task registers as shipped, and **an assertion only the core set holds — the point a trap task turns on, or an order of answers the core set releases — is never among them**. Green stays the core set's (§2.2), so a shipped test the agent weakens weakens nothing the harness reads."
+      }
+    ]
+  },
+  {
+    "id": "#26 C-mix speaks for the regime its set reaches",
+    "kind": "user",
+    "items": [
+      "#26",
+      "carry-forward 1"
+    ],
+    "closes": {
+      "#26": "carried",
+      "carry-forward 1": "carried"
+    },
+    "open": "A floor for the C-mix document set, or a rule for how it is made and who writes it; a larger set is verified again by §3.5's check, which needs an 80-run C-mix arm.",
+    "settled": "C-mix keeps 1.0's frozen set, and §3.5 says it measures the regime that set reaches and not the few thousand tokens real setups carry.",
+    "ground": "audit §297 (decision 6 of Step 2: C-mix keeps 1.0's frozen set, §3.5's motivating sentence narrowed, a floor or a construction rule to a later version); the frozen set is 324 tokens, 4% of τ_mix (carry-forward 1).",
+    "edits": [
+      {
+        "in": "3.5",
+        "find": "Real agent setups typically combine a few thousand tokens of standing push (entry-point files, project instructions) with pull. C-mix quantifies the distance between C2 and C2 under the standing push of the frozen document set, without contaminating any scored condition;",
+        "replace": "Real agent setups typically combine standing push (entry-point files, project instructions), often a few thousand tokens of it, with pull. C-mix quantifies the distance between C2 and C2 under the standing push of the frozen document set, without contaminating any scored condition, **and speaks for the regime that set reaches and no further**: the set is bounded from above only, and the frozen one fills a small part of τ_mix;"
+      }
+    ]
+  },
+  {
+    "id": "#27 angular runs zoneless",
+    "kind": "user",
+    "items": [
+      "#27",
+      "carry-forward 9"
+    ],
+    "closes": {
+      "#27": "settled",
+      "carry-forward 9": "carried"
+    },
+    "open": "How a hydration mount finds the page, decided when a version selects a hydration task (t-stamp-page); 1.1 selects none.",
+    "settled": "angular's scaffold is made with ng new --zoneless, so its application and its core set run the same change detection; code that relies on zone.js fails in both.",
+    "ground": "audit §293 (decision 1 of Step 2: the frozen versions kept, angular's scaffold made again with the same CLI and --zoneless, an option of @schematics/angular 20.3's ng new schema) and §302 (the scaffold, its classification and its gates).",
+    "edits": [
+      {
+        "in": "3.6",
+        "find": "The mode is not a free variable.",
+        "replace": "The mode is not a free variable. **One framework's scaffold takes an option of the framework's own CLI, because its core set and its application would otherwise run different change detection**: angular's is made with `ng new --zoneless`, so that the application runs without zone.js as the core set does, and code that relies on zone.js fails in the application as well as in the core set and counts as a defect of the artifact."
+      }
+    ]
+  }
+]

@@ -111,9 +111,11 @@ const trace = (schema, events, { task = 't-basket', framework = 'react', status 
   const unsubmitted = scoreT([...five, run({ submitted: false, green: false })], ctx(true));
   check(unsubmitted.views.mix.points === 80 && Math.abs(unsubmitted.views.mig.points - 500 / 6) < 1e-9, 'the mixing rate is over submitted runs and the success rate over every run');
   const off = scoreT(five, ctx(false));
-  check(off.value === 100 && off.views === undefined, 'control: a version that admits no classifier scores the success rate alone, as 1.0 did');
+  check(off.views === undefined && /not admitted/.test(off.demoted ?? ''), 'on 0.8 runs a version that admits no version-mixing classifier demotes T (§5.2-T at 1.1)', JSON.stringify(off));
   const old = scoreT(five.map((r) => ({ ...r, schema: 'aoi-trace/0.7' })), ctx(true));
-  check(old.value === 100 && old.views === undefined, 'a 0.7 run is scored as 1.0 scored it whatever the version admits');
+  check(old.value === 100 && old.views === undefined && !old.demoted, 'a 0.7 run is scored as 1.0 scored it whatever the version admits');
+  const old0 = scoreT(five.map((r) => ({ ...r, schema: 'aoi-trace/0.7' })), ctx(false));
+  check(old0.value === 100 && !old0.demoted, 'control: on 0.7 runs a version that admits no classifier scores the success rate alone, as 1.0 did');
 }
 
 // ---- #11 -----------------------------------------------------------------------------------------

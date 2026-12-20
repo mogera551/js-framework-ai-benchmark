@@ -1,0 +1,153 @@
+[
+  {
+    "id": "#8 Vanilla conversion",
+    "kind": "later",
+    "items": [
+      "#8"
+    ],
+    "closes": {
+      "#8": "carried"
+    },
+    "open": "Converting a Vanilla application as a task type, with weights of its own.",
+    "settled": "Carried to a later version.",
+    "ground": "audit §297 (decision 6 of Step 2): it needs a task type and weights of its own, which decision 4 rules out for 1.1.",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "#9 runtime efficiency",
+    "kind": "later",
+    "items": [
+      "#9"
+    ],
+    "closes": {
+      "#9": "carried"
+    },
+    "open": "Runtime efficiency (MutationObserver, listeners, timers) as an unscored view.",
+    "settled": "Carried to a later version.",
+    "ground": "audit §296 (decision 4 of Step 2: #14 and #9 go to a later version).",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "#13 an unfamiliar framework",
+    "kind": "later",
+    "items": [
+      "#13"
+    ],
+    "closes": {
+      "#13": "carried"
+    },
+    "open": "A framework the panel's models know less well.",
+    "settled": "Carried to a later version.",
+    "ground": "audit §289 (decision 1: widening the panel and an unfamiliar framework go to a version after 1.1).",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "#14 D by the distribution of approaches",
+    "kind": "later",
+    "items": [
+      "#14"
+    ],
+    "closes": {
+      "#14": "carried"
+    },
+    "open": "D read by the distribution of approaches, with green pairs of different approaches authored before D is scored (carry-forward 22).",
+    "settled": "Carried to a later version.",
+    "ground": "audit §296 (decision 4 of Step 2: #14 goes to a later version).",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "#17 a wider panel",
+    "kind": "later",
+    "items": [
+      "#17"
+    ],
+    "closes": {
+      "#17": "carried"
+    },
+    "open": "Models of other vendors, with the tool surface aligned across them.",
+    "settled": "Carried to a later version.",
+    "ground": "audit §289 (decision 1).",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "carry-forward 5: K's context side",
+    "kind": "later",
+    "items": [
+      "carry-forward 5"
+    ],
+    "closes": {
+      "carry-forward 5": "carried"
+    },
+    "open": "Whether a view of opened documents is kept at a model that opens none, and whether a median that forms no scale is met by a floor on x_cap rather than by the registered knot.",
+    "settled": "Carried to a later version.",
+    "ground": "audit §296 (1.1 keeps 1.0's axes and weights; no decision was taken on K's context side).",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "carry-forward 7: a removal in an injection record",
+    "kind": "later",
+    "items": [
+      "carry-forward 7"
+    ],
+    "closes": {
+      "carry-forward 7": "carried"
+    },
+    "open": "An encoding for an injection that removes code, in the injection record's schema.",
+    "settled": "Carried to a later version.",
+    "ground": "audit §300: 1.1 adds no Repair task, so the injection record's schema is not cut.",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "carry-forward 22: the judge on the pairs D meets",
+    "kind": "later",
+    "items": [
+      "carry-forward 22"
+    ],
+    "closes": {
+      "carry-forward 22": "carried"
+    },
+    "open": "Green pairs of different approaches, authored before D is scored.",
+    "settled": "Carried to a later version, with #14.",
+    "ground": "audit §296 (D stays demoted in 1.1; #14 goes to a later version).",
+    "no_edit": "Nothing in 1.1's text: the item goes on in 1.1's carry-forward record, under its number, when 1.1 is adopted."
+  },
+  {
+    "id": "#10 the reanalysis",
+    "kind": "instrument",
+    "items": [
+      "#10"
+    ],
+    "closes": {
+      "#10": "settled"
+    },
+    "settled": "The first measurement was reanalysed at Step 1 (docs/AOI-1.0-reanalysis.md); nothing published moved.",
+    "ground": "audit §292; §14-2.",
+    "no_edit": "A diagnostic of 1.0's measurement, which 1.1's text does not restate."
+  },
+  {
+    "id": "#18 the roadmap",
+    "kind": "user",
+    "items": [
+      "#18"
+    ],
+    "closes": {
+      "#18": "settled"
+    },
+    "settled": "The draft is the roadmap's working plan, and its pre-registration holds the questions H1, H2, H4 and H5; H3 and H6 need #14 and go with it.",
+    "ground": "audit §289 and §298.",
+    "no_edit": "The plan and the pre-registration are the draft's, which 1.1's text does not restate."
+  },
+  {
+    "id": "#20 the README and the scripts",
+    "kind": "instrument",
+    "items": [
+      "#20"
+    ],
+    "closes": {
+      "#20": "settled"
+    },
+    "settled": "The test and check entry points and 1.0's re-derivation check are in the README and package.json.",
+    "ground": "audit §290.",
+    "no_edit": "An instrument of the repository, not a rule of the text."
+  }
+]

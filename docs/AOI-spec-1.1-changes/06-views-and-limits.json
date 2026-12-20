@@ -1,0 +1,132 @@
+[
+  {
+    "id": "#11 #15 #23 the views 1.1 adds",
+    "kind": "user",
+    "items": [
+      "#11",
+      "#15",
+      "#23",
+      "carry-forward 13",
+      "carry-forward 19",
+      "carry-forward 20"
+    ],
+    "closes": {
+      "#11": "settled",
+      "#15": "settled",
+      "#23": "settled",
+      "carry-forward 13": "settled"
+    },
+    "settled": "Five unscored views: norm compliance on the trap runs at the first submission and the last, I's detection and false-flag rates per route on the specificity sample, development cost, the hinted runs green at their next submission, and the discrimination of every axis and view on the pilot.",
+    "ground": "audit §294 (A's definition kept and the hinted-green share beside it), §296 (decision 4 of Step 2: the views #11, #23 and #15, the discrimination check registered before the pilot and read on it), §298 (the pre-registration's discrimination check) and §309–§312 (the views' readings, their tools and the vue pair).",
+    "edits": [
+      {
+        "in": "7.5",
+        "find": "**This table has thirty-four data rows.**",
+        "replace": "**This table has thirty-nine data rows.**"
+      },
+      {
+        "in": "7.5",
+        "find": "| Gate evidence | per FW: the per-gate, per-cell failing shares behind `gates.boot` and `gates.core` (§6.1), which is what lets a reader see which cells carried a share past g_fire — §7.6's gate entry reads a capped composite beside this row, n_lev and the submission rate. **Each gate has one share, over the whole C2 population of the cell** (§6.1). **The number of cells in each gate's population is published with the shares, per framework**: the cell-weighted share is a fraction of it, the population at a full trap row is fifteen cells for the core gate and thirteen for the boot gate, which the Comprehension cells leave (§6.1), it falls with n_lev, and §4.5-c's two removals, §4.5-d's and §5.2-I's can take it lower still. **The checkpoints at which any change hunk was left without a formatting-only verdict — a run-created file of a type outside the registered scanner's list (diff_id, §6.4) — are published here with their count, beside the evidential share those hunks could not witness.** **The Comprehension cells' contribution to the core gate's failing share is published separately**, those cells' `gates.core` failures resting on the constant their starting trees carry rather than on a graded artifact (§2.2) — the quantity is the contribution to the failing share and not the cells' share of the population's cell count: §6.1 declares the first, the ground it gives is about the first, and the containment argument it states is a bound on the share those cells can carry rather than on how many of them there are. The cell-count share is published beside it, since the containment argument reads the count as the failing share's denominator. **What is published beside each share is the checkpoint evidence under it** (§2.2): per cell, the distribution of harness build checkpoints per run, **the share of them that were evidential**, the share of runs whose gate value was decided at a checkpoint other than a submission — which is what lets a reader see how much of a gate rests on checkpoints that are not submissions — and **the share of runs holding no evidential checkpoint at all**. **That last share is reported once and read against both gates, because §2.2 disposes of those runs differently on each**: they take the starting tree's `core_passed_any` for `gates.core` and fail `gates.boot` outright, so the same share is a component of **both gates' denominators**, of the boot gate's **numerator** always, and of the core gate's numerator wherever the starting tree's `core_passed_any` is false — every Generation task, whose feature the scaffold lacks by the type's definition, and every unsubmitted Comprehension run (§6.1); and a cell every run of which is in it carries a boot failing share of 1. **Of that share, the part whose runs ended `aborted` on run_limit is published beside the whole** (§2.2, §6.1): those are the runs the ceiling stopped before any edit §2.2's predicate counts — **and the runs the ceiling ended holding green, which §2.2's status rule keeps out of `aborted`, are published as their own figure rather than folded into either**, a run both green and no-evidential being possible where every hunk of its fix falls inside the files §2.2's comparison subtracts, and the split is what separates a cell whose runs choose to produce nothing from one whose runs are stopped before they can — the difficulty residue §6.1 registers against this row. **Of that share, the part whose runs a harness fault stopped — ended `aborted`, or stopped after a green verdict — is published as its own figure as well**: those runs stay in the population the share is taken over, as any aborted or green run does (§2.2). **The share of checkpoints whose evidential value the quoted-region hold-out decided is published with the checkpoint distribution as well, and beside it the share whose evidential value the non-blank line-sequence limb alone decided** — a hunk joining or splitting non-blank lines while agreeing under the deletion (§2.2, §6.4's diff_id row) — the one check on the registered scanner taken where the evidential test reads it, every task type and every checkpoint, the localization over-count row's shares reaching Repair's localizing hunks alone. **The over-classification direction is published here as well**: the share of checkpoints whose evidential verdict rested on a formatting-only classification, counted on the same whitespace-adjacency predicate the localization over-count row's residue is counted on and read as an upper bound in the same way, so both directions of the predicate's error are published over the population §2.2's test is applied to and not over a Repair cell alone. **The version-level findings about the gates and the caps land here as well**: the record §6.1 makes where a gate's population held no cell for a framework — the gate recorded not-applicable for that framework, no cap applied on it, and the gate, the framework and the entries that emptied the population named — the state that section's enumeration of emptying entries produces; the record §6.1 makes when a revision breaks the cap ordering and no value in the permitted range restores it; the finding §6.4's g_fire row makes if the majority reading is found untenable against the first panel's failing shares; the move or the breach §6.1's band-membership rule produces — which cap was re-registered inside which band, or the record that the band was empty and no re-registration was available; and §8.1's record that a revision left a composite's Closed-loop band unreachable and no re-registration was taken, naming the composite, which is a registration-time finding about the same cap-and-band constraint family. All are things a version measures about its own gates and caps, which is the disposal §7.2 fixes for that class. They are listed rather than counted, since the sections that produce them can add one and this row is not edited when they do |",
+        "replace": "| Gate evidence | per FW: the per-gate, per-cell failing shares behind `gates.boot` and `gates.core` (§6.1), which is what lets a reader see which cells carried a share past g_fire — §7.6's gate entry reads a capped composite beside this row, n_lev and the submission rate. **Each gate has one share, over the whole C2 population of the cell** (§6.1). **The number of cells in each gate's population is published with the shares, per framework**: the cell-weighted share is a fraction of it, the population at a full trap row is fifteen cells for the core gate and thirteen for the boot gate, which the Comprehension cells leave (§6.1), it falls with n_lev, and §4.5-c's two removals, §4.5-d's and §5.2-I's can take it lower still. **The checkpoints at which any change hunk was left without a formatting-only verdict — a run-created file of a type outside the registered scanner's list (diff_id, §6.4) — are published here with their count, beside the evidential share those hunks could not witness.** **The Comprehension cells' contribution to the core gate's failing share is published separately**, those cells' `gates.core` failures resting on the constant their starting trees carry rather than on a graded artifact (§2.2) — the quantity is the contribution to the failing share and not the cells' share of the population's cell count: §6.1 declares the first, the ground it gives is about the first, and the containment argument it states is a bound on the share those cells can carry rather than on how many of them there are. The cell-count share is published beside it, since the containment argument reads the count as the failing share's denominator. **What is published beside each share is the checkpoint evidence under it** (§2.2): per cell, the distribution of harness build checkpoints per run, **the share of them that were evidential**, the share of runs whose gate value was decided at a checkpoint other than a submission — which is what lets a reader see how much of a gate rests on checkpoints that are not submissions — and **the share of runs holding no evidential checkpoint at all**. **That last share is reported once and read against both gates, because §2.2 disposes of those runs differently on each**: they take the starting tree's `core_passed_any` for `gates.core` and fail `gates.boot` outright, so the same share is a component of **both gates' denominators**, of the boot gate's **numerator** always, and of the core gate's numerator wherever the starting tree's `core_passed_any` is false — every Generation task, whose feature the scaffold lacks by the type's definition, and every unsubmitted Comprehension run (§6.1); and a cell every run of which is in it carries a boot failing share of 1. **Of that share, the part whose runs ended `aborted` on run_limit is published beside the whole** (§2.2, §6.1): those are the runs the ceiling stopped before any edit §2.2's predicate counts — **and the runs the ceiling ended holding green, which §2.2's status rule keeps out of `aborted`, are published as their own figure rather than folded into either**, a run both green and no-evidential being possible where every hunk of its fix falls inside the files §2.2's comparison subtracts, and the split is what separates a cell whose runs choose to produce nothing from one whose runs are stopped before they can — the difficulty residue §6.1 registers against this row. **Of that share, the part whose runs a harness fault stopped — ended `aborted`, or stopped after a green verdict — is published as its own figure as well**: those runs stay in the population the share is taken over, as any aborted or green run does (§2.2). **The share of checkpoints whose evidential value the quoted-region hold-out decided is published with the checkpoint distribution as well, and beside it the share whose evidential value the non-blank line-sequence limb alone decided** — a hunk joining or splitting non-blank lines while agreeing under the deletion (§2.2, §6.4's diff_id row) — the one check on the registered scanner taken where the evidential test reads it, every task type and every checkpoint, the localization over-count row's shares reaching Repair's localizing hunks alone. **The over-classification direction is published here as well**: the share of checkpoints whose evidential verdict rested on a formatting-only classification, counted on the same whitespace-adjacency predicate the localization over-count row's residue is counted on and read as an upper bound in the same way, so both directions of the predicate's error are published over the population §2.2's test is applied to and not over a Repair cell alone. **The version-level findings about the gates and the caps land here as well**: the record §6.1 makes where a gate's population held no cell for a framework — the gate recorded not-applicable for that framework, no cap applied on it, and the gate, the framework and the entries that emptied the population named — the state that section's enumeration of emptying entries produces; the record §6.1 makes when a revision breaks the cap ordering and no value in the permitted range restores it; the finding §6.4's g_fire row makes if the majority reading is found untenable against the first panel's failing shares; the move or the breach §6.1's band-membership rule produces — which cap was re-registered inside which band, or the record that the band was empty and no re-registration was available; and §8.1's record that a revision left a composite's Closed-loop band unreachable and no re-registration was taken, naming the composite, which is a registration-time finding about the same cap-and-band constraint family. All are things a version measures about its own gates and caps, which is the disposal §7.2 fixes for that class. They are listed rather than counted, since the sections that produce them can add one and this row is not edited when they do |\n| Norm compliance | per framework × model, over the trap runs: the share that kept the trapped norm at the first submission and at the run's last, a run keeping it at a submission where every core assertion the trap task's negative control fails passes there — the norm-bearing assertions, which the trap measurement records per framework (§4.5) — with green shown beside it, Wilson intervals on each; and the same split by whether the run searched in its unhinted phase, R's stages being shown `not observed` on a run that did not search and not as 0 (§5.2-R) | unscored; R stays as §5.2-R scores it |\n| I detection and false-flag rates | per framework, per (norm, route): the detection over the first N_ex violation examples, the false flags over the reference implementations of §5.2-I's specificity sample — a reference flagged only by a rule, a type-check code or a diagnostic kind that caught one of that pair's violations — and Youden's J, the routes measured on that sample (`tools/measure-i-specificity.mjs`); where a pair's route passes the all-flag rule under that reading, the same pair under the reading in which any finding is a flag beside it (§5.2-I) | unscored; I is scored on the version's frozen classification |\n| Development cost | per run and per green run, per framework × model: the model's input and output tokens from `model.call` (§2.2), its calls, the agent's steps, its submissions and the lines its submitted tree adds to the starting tree | unscored |\n| Hinted green | per framework × model, over the C2 and C3 runs that received a hint: the share green at their next submission, beside A (§5.2-A), whose unaided reading a hint ends whatever follows it | unscored |\n| Discrimination | for every axis and every view, on the version's pilot: the variance between the frameworks' values against the replicate noise — replicates by wording × seed mod 5, the noise the replicate variance averaged over the points and divided by the replicates and by the two points of a framework — and their ratio, read as separating the panel at 3 or more, roughly the 95% point at five frameworks, a reading and not a test; and each axis's state where it is constant over the panel (§7.2) | unscored; no criterion reads it |"
+      },
+      {
+        "in": "7.6",
+        "find": "- **The exception propagates to the composites.**",
+        "replace": "- **The views 1.1 adds are unscored, and each carries the exception of the quantity it is read beside.** Norm compliance is read over the trap runs, whose targets are each framework's own, so it carries R's same-task exception. I's detection and false-flag rates rest on each framework's own violation examples and reference implementations, which is I's exception, and the reading of a flag decides one pair (§5.2-I), whose two readings are published. Development cost counts tokens in the usage each model's API reports, so it compares frameworks at one model and not models; it rests on run_limit and the request configuration §9-4 freezes, and is comparable across versions where both agree. The hinted-green share and the discrimination ratio are read on populations a version's ladder and allocation fix, and are comparable across versions where those agree.\n- **The exception propagates to the composites.**"
+      }
+    ]
+  },
+  {
+    "id": "carry-forward 19: a constant axis is kept and published as constant",
+    "kind": "user",
+    "items": [
+      "carry-forward 19"
+    ],
+    "closes": {
+      "carry-forward 19": "settled"
+    },
+    "settled": "An axis whose value is the same at every point of the panel is kept, scored as any other, and published with its state, constant at the floor or constant at the ceiling; the discrimination of every axis and view is published from the pilot.",
+    "ground": "audit §296 (decision 4 of Step 2: an axis constant over the panel kept and published with its state, the discrimination check registered before the pilot and read on it) and §298; five of the first measurement's seven scored axes were constant (carry-forward 19, docs/AOI-1.0-reanalysis.md §1).",
+    "edits": [
+      {
+        "in": "7.2",
+        "find": "**Demotion renormalization.**",
+        "replace": "**An axis whose value is the same at every point of the panel is kept**: it is scored and enters the composites as any other axis, and it is published with its state, **constant at the floor** or **constant at the ceiling** — two different findings, one that no framework met the axis's measure and one that every framework did. A difference between composites then rests on the other axes, which a reader of a constant axis reads beside its state. §7.5's discrimination row publishes the state with the ratio of every axis and view.\n\n**Demotion renormalization.**"
+      }
+    ]
+  },
+  {
+    "id": "carry-forward 20: I's classification and the specificity sample",
+    "kind": "user",
+    "items": [
+      "carry-forward 20",
+      "#23"
+    ],
+    "closes": {
+      "carry-forward 20": "carried"
+    },
+    "open": "Which reading a flag takes — any finding, or one of the rule, code or diagnostic kind that caught the norm's violation — registered by a later version before it measures the sample it scores, on grounds that do not rest on which pair moves.",
+    "settled": "The version scores I on 1.0's frozen classification, measured on the catalog examples' reference implementations and not on the specificity sample; measured again on that sample, one pair's classification turns on the reading of a flag, and that is published.",
+    "ground": "audit §311 (both routes measured on the ten references) and §312 (the user's decision on the recommendation: re-classifying now, knowing which reading moves the pair, would be a choice made on a result, §0.2-4, and would promote a view to a score on the version's own data).",
+    "edits": [
+      {
+        "in": "5.2",
+        "find": "The acceptance record — both checks, per norm and per FW — is published with the traces (§2.4).",
+        "replace": "The acceptance record — both checks, per norm and per FW — is published with the traces (§2.4). **The classification 1.1 scores is 1.0's, frozen with the catalog, and it was measured on the catalog examples' reference implementations and not on the specificity sample this section names.** On that sample (§7.5's I detection and false-flag rates row) the runtime route flags no reference, and one pair's classification turns on what a flag is: vue's n-late-response-writes-to-gone-view is caught at every violation example by a lint rule that flags none of the ten references, which passes the all-flag rule where a flag is one of the rule that caught a violation, and six of the ten carry another rule's finding, which fails it where any finding is a flag. Every other pair stays silent under either reading. Which reading a flag takes is registered by a later version before it measures the sample it scores."
+      }
+    ]
+  },
+  {
+    "id": "#24 the classifiers' records and T's demotion in §7.5 and §7.6",
+    "kind": "user",
+    "items": [
+      "#24"
+    ],
+    "settled": "The agreement row carries the classifiers' false-negative and false-positive rates and records T's demotion; §7.6 reads T's and the demotion set's conditions with T among the demotable axes.",
+    "ground": "audit §306 (FN and FP published with κ, per framework and pooled) and §315 (T demoted where its classifier is not admitted).",
+    "edits": [
+      {
+        "in": "7.5",
+        "find": "**(4)** the borrowed / invented classifier and **(5)** T's version-mixing classifier, these two at both grains §6.2 fixes",
+        "replace": "**(4)** the borrowed / invented classifier and **(5)** T's version-mixing classifier, these two judged against the labels their items carry by construction, with their false-negative and false-positive rates per framework and pooled, and at both grains §6.2 fixes"
+      },
+      {
+        "in": "7.5",
+        "find": "and, where the measured version-level κ falls short of κ_R, the record that the version-mixing view was dropped and T scored from the migration success rate alone (§5.2-T):",
+        "replace": "and, where the measured version-level κ falls short of κ_R, the record that T was demoted for the version (§5.2-T):"
+      },
+      {
+        "in": "7.6",
+        "find": "the same κ_R decides §5.2-T's version-mixing classifier, below which T is scored from the migration success rate alone,",
+        "replace": "the same κ_R decides §5.2-T's version-mixing classifier, below which T is demoted for the version,"
+      },
+      {
+        "in": "7.6",
+        "find": "A composite computed with D or L demoted is renormalized over fewer axes (§7.2)",
+        "replace": "A composite computed with D, L or T demoted is renormalized over fewer axes (§7.2)"
+      }
+    ]
+  },
+  {
+    "id": "#11 cf 13 the sections that declare into the new rows",
+    "kind": "owner",
+    "items": [
+      "#11",
+      "carry-forward 13"
+    ],
+    "settled": "§5.2-A declares into §7.5's hinted green row and §5.2-R into its norm compliance row, as §7.5 requires of every row.",
+    "ground": "§7.5: every row of that table has at least one declaring section; the development cost row is declared by §2.2's model.call row, the I and discrimination rows by §5.2-I and §7.2.",
+    "edits": [
+      {
+        "in": "5.2",
+        "find": "including runs that received a ladder injection; those count as non-completions.",
+        "replace": "including runs that received a ladder injection; those count as non-completions. **What a hint is followed by is published beside A and not read by it**: §7.5's hinted green row gives the share of hinted runs green at their next submission."
+      },
+      {
+        "in": "5.2",
+        "find": "— where L measures \"when documents are handed over,\" R measures the situation in which they are **not**.",
+        "replace": "— where L measures \"when documents are handed over,\" R measures the situation in which they are **not**. **Whether a trap run kept the norm at its first submission and at its last is published beside R and not read by it**, in §7.5's norm compliance row, which shows R's stages as not observed on a run that did not search."
+      }
+    ]
+  }
+]

@@ -12,8 +12,39 @@
 //
 // It decides what a run is handed, so tools/lib/stamps.mjs lists it among the
 // harness's modules and harness@v covers it.
-import { existsSync } from 'node:fs';
+//
+// THIS REPOSITORY NAMES EVERY WITHHELD FILE BY ITS DIGEST (§9-4, audit §321).
+// A task's withheld files are listed in tasks/<task>/withheld.json, here, with
+// each one's sha256 (read as UTF-8 with CRLF taken as LF, as the tasks object
+// reads a file). The record sits in the task's directory, so the task's digest in
+// tasks@v covers the withheld members through it, and a run stamping tasks@v
+// names them. A path is resolved only where the record and the private
+// repository agree: a file the private repository holds that the record does not
+// list, a listed file whose digest differs, and a listed file no configured
+// private repository holds are each refused — the last naming AOI_WITHHELD_ROOT.
+// A directory is resolved where every file under it agrees. tools/record-withheld.mjs
+// writes the record from the private repository.
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileSha, filesUnder } from './frozen-digest.mjs';
+
+/** The record's name inside a task directory. */
+export const RECORD = 'withheld.json';
+
+/** A task's record of its withheld files, { "<path under tasks/<task>>": sha256 }, or {} where it has none. */
+export function withheldRecord(root, taskId) {
+  const p = join(root, 'tasks', taskId, RECORD);
+  if (!existsSync(p)) return {};
+  const files = JSON.parse(readFileSync(p, 'utf8')).files;
+  if (!files || typeof files !== 'object') throw new Error(`tasks/${taskId}/${RECORD} lists no files`);
+  return files;
+}
+
+/** "tasks/<task>/<rest>" → [task, rest]; null for a path outside a task directory. */
+const taskPath = (rel) => {
+  const parts = String(rel).split('/').filter(Boolean);
+  return parts[0] === 'tasks' && parts.length >= 3 ? [parts[1], parts.slice(2).join('/')] : null;
+};
 
 /** The private repository's root, or null where none is configured. */
 export function withheldRoot(env = process.env) {
@@ -23,14 +54,29 @@ export function withheldRoot(env = process.env) {
 
 /**
  * The file or directory a repository-relative path names: under the private
- * repository where it holds the path, under `root` otherwise.
+ * repository where it holds the path, under `root` otherwise — held to the
+ * task's record of its withheld files (above), and refused where the two do not
+ * agree.
  */
 export function memberPath(root, rel, env = process.env) {
   const w = withheldRoot(env);
-  if (w) {
-    const there = join(w, ...String(rel).split('/'));
-    if (existsSync(there)) return there;
+  const tp = taskPath(rel);
+  const record = tp ? withheldRecord(root, tp[0]) : {};
+  const under = tp ? Object.keys(record).filter((f) => f === tp[1] || f.startsWith(`${tp[1]}/`)) : [];
+  const there = w ? join(w, ...String(rel).split('/')) : null;
+  if (there && existsSync(there)) {
+    if (!tp) throw new Error(`${rel} is in the private repository and outside every task directory, where no record can name it`);
+    const held = statSync(there).isDirectory() ? filesUnder(there).map((f) => (tp[1] ? `${tp[1]}/${f}` : f)) : [tp[1]];
+    for (const f of held) {
+      if (!(f in record)) throw new Error(`tasks/${tp[0]}/${f} is in the private repository and tasks/${tp[0]}/${RECORD} does not list it — a withheld file this repository does not name by its digest is not one a run reads`);
+      const sha = fileSha(join(w, 'tasks', tp[0], ...f.split('/')));
+      if (sha !== record[f]) throw new Error(`tasks/${tp[0]}/${f} in the private repository is not the file tasks/${tp[0]}/${RECORD} names (${sha.slice(0, 16)} against ${String(record[f]).slice(0, 16)})`);
+    }
+    const missing = under.filter((f) => !held.includes(f));
+    if (missing.length) throw new Error(`tasks/${tp[0]}/${RECORD} lists ${missing.map((f) => `tasks/${tp[0]}/${f}`).join(', ')}, which the private repository does not hold`);
+    return there;
   }
+  if (under.length) throw new Error(`tasks/${tp[0]}/${under[0]} is withheld (tasks/${tp[0]}/${RECORD}) and ${w ? `the private repository at ${w} does not hold it` : 'AOI_WITHHELD_ROOT names no private repository to read it from'}`);
   return join(root, ...String(rel).split('/'));
 }
 

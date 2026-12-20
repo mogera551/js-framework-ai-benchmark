@@ -933,6 +933,15 @@ async function main() {
   let answerSchema = null;
   let CORE = null;
   let isWellFormed = null;
+  // EVERY MEMBER THE RUN READS IS RESOLVED BEFORE ANYTHING IS INSTALLED (audit
+  // §321). tools/lib/withheld.mjs reads a withheld file only where this
+  // repository's record names it by its digest, and refuses otherwise; resolving
+  // here refuses such a run before the scaffold is installed, not after.
+  for (const rel of [`tasks/${taskId}/variants/${variant}.md`, spec.task.core_dir, spec.task.assertions,
+    ...(isComprehension ? ['key.json', 'schema.json'].map((n) => `tasks/${taskId}/answer/${variant}/${n}`) : [])]) {
+    if (!rel) continue;
+    try { memberPath(ROOT, String(rel).split(String.fromCharCode(92)).join('/')); } catch (e) { fail(e.message); }
+  }
   // THE KEY AND THE VOCABULARY ARE THE VARIANT'S (audit §242). Each paraphrase
   // variant of a Comprehension task asks its own question and carries its own
   // answer under tasks/<task>/answer/<variant>/ — v2's prompt says "Answer

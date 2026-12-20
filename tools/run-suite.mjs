@@ -54,6 +54,10 @@ const NEEDS = {
     there: () => ['claude-opus-5-5', 'claude-sonnet-5-5'].every((m) => existsSync(join(ROOT, 'traces', 'runs', `stage5-0.9-${m}`))),
     missing: "the first measurement's traces are not under traces/runs (they are in the publication set, aoi-1.0/traces/runs)",
   },
+  withheld: {
+    there: () => Boolean(process.env.AOI_WITHHELD_ROOT && existsSync(process.env.AOI_WITHHELD_ROOT)),
+    missing: 'AOI_WITHHELD_ROOT names no private repository (the clone of mogera551/js-framework-ai-benchmark-withheld beside this one)',
+  },
 };
 
 /**
@@ -118,6 +122,7 @@ const CHECKS = [
   { name: 'check-judge', argv: ['tools/check-judge.mjs'], needs: [] },
   { name: 'check-classifiers', argv: ['tools/check-classifiers.mjs'], needs: [], slow: true },
   { name: 'check-freeze', argv: ['tools/check-freeze.mjs'], needs: [] },
+  { name: 'record-withheld --check', argv: ['tools/record-withheld.mjs', '--check'], needs: ['withheld'] },
 ];
 
 /** 1.0's published values, re-derived from the local traces (audit §285, §288). */

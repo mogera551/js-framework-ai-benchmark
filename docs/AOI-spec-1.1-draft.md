@@ -780,6 +780,17 @@ What Step 2 decided, as work. Nothing here runs a model.
   user before the pilot runs.
 - **The pilot** as the pre-registration allocates it, read against its criteria.
 
+**Where Step 4 stands.**
+
+- **The withheld members are named by their digests: done (audit §321).** A task's
+  files kept in the private repository are listed in `tasks/<task>/withheld.json`
+  here, each with its sha256, so the task's digest in tasks@ names them;
+  `tools/lib/withheld.mjs` reads a withheld file only where that record and the
+  private repository agree, and the harness resolves every member a run reads
+  before it installs anything. `tools/record-withheld.mjs` writes the records and,
+  with `--check` (in the check suite where `AOI_WITHHELD_ROOT` is set), finds a
+  difference, refusing a withheld file this repository also holds.
+
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 
 - The frozen members under new identifiers, §7.6's declaration, the scored runs,

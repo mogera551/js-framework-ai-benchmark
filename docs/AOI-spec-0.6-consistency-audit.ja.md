@@ -57559,3 +57559,38 @@ test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43
   - test:quick 44/0。
   - check-freeze の割当の行は 0.9 のまま held。
   - pilot の `--plan s5 --stub --dry` は 0.9 の物で以前と同じ並び。
+
+## §321 非公開の repo の中身を本体が digest で名指す（`withheld.json`）
+
+2026-12-20。Step 4 の準備の二つ目（held-out の第三の文言）に入る前に、それを置く仕組みを作った。費用なし。
+
+### 1. 何が足りなかったか
+
+1.1 の本文 §9-4（§295 の判断）は「本体の repo は非公開の各ファイルの digest を持ち、tasks の物がそれを名指す」と書いている。§301 の `tools/lib/withheld.mjs` は、非公開の repo にあるパスをそこから読むだけで、digest の記録も照合も無かった。そのため、非公開の repo の中身が変わっても、run の stamp（tasks@）は変わらなかった。
+
+### 2. 直したもの
+
+- **`tasks/<task>/withheld.json`（本体側）。** その課題の非公開のファイルを、`tasks/<task>/` からのパスで並べ、それぞれの sha256 を持つ。sha256 は tasks の物と同じ読み方で、UTF-8 として読み CRLF を LF に直す。記録が課題のディレクトリの中にあるので、tasks@ の課題の digest が記録を通して非公開のファイルを名指す。
+- **`withheld.mjs` の `memberPath` が記録と照合する。** 次の四つを断る。
+  - 非公開の repo にあって記録に無いファイル。
+  - digest が違うファイル。
+  - 記録にあって非公開の repo に無いファイル。
+  - 記録にあるのに非公開の repo が設定されていない場合。このときは `AOI_WITHHELD_ROOT` を名指す。
+
+  ディレクトリは、中のファイルを一つずつ照合する。課題のディレクトリの外のパスは、非公開の repo にあっても断る。
+- **ハーネスは、run が読む部材を scaffold の install の前にすべて解決する。** 部材は文言・core set・assertions、Comprehension なら key と schema。照合で断る run は npm ci の前に止まる（0.5 秒）。以前は npm ci の後に例外で落ちていた。
+- **`tools/record-withheld.mjs`（新）。** 非公開の repo から記録を書く。`--check` は書かずに、違いがあれば exit 1。次の二つは exit 2 で断る。
+  - 本体の repo も同じパスにファイルを持つ場合。非公開の部材が公開されていることになる。
+  - 本体に無い課題のディレクトリ。
+
+  検査の一式に `record-withheld --check` を足した。`AOI_WITHHELD_ROOT` が無いときは「飛ばした」と数え、通ったとは数えない。
+
+### 3. 検査
+
+- `tools/test-withheld.mjs`（新）20/0。
+  - 照合の拒否が四つ。
+  - CRLF と LF は同じファイルとして読む。
+  - ディレクトリの照合が三つ。
+  - 記録を書くこと、`--check`、公開されている部材の拒否、本体に無い課題の拒否、知らない引数。
+- `test-harness` の非公開の repo のケースを書き換えた。t-tally-board は記録を持たないので、非公開の repo に置いた core set の stand-in は、記録の無いファイルとして断られる。記録のある場合は test-withheld が持つ。この一件は手で走らせて、npm ci の前に断られることを確かめた。Comprehension のスタブ（t-clear-while-filtered × vue × v2、非公開の repo なし）は green。
+- test:quick 45/0。

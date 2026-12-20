@@ -795,9 +795,12 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   const rr = run('t-reload-key', 'react', 'stub-reject', ['--condition', 'c2']);
   check(rr.status === 0 && end(rr.trace)?.status === 'green',
     'the shipped tests\' plumbing reads as absent, as the core set does', `status ${rr.status}, end ${end(rr.trace)?.status}\n${rr.stderr.slice(-300)}`);
-  // THE PRIVATE REPOSITORY'S CORE SET IS THE ONE RUN (carry-forward 24). A
-  // stand-in for it holds t-tally-board's react core set with one assertion
-  // that cannot pass: the reference is not green with it and green without it.
+  // THE PRIVATE REPOSITORY IS READ ONLY WHERE THIS ONE NAMES ITS FILES (carry-forward
+  // 24, audit §321). A stand-in for it holds t-tally-board's react core set with
+  // one assertion that cannot pass. t-tally-board records no withheld file, so the
+  // stand-in is a file this repository does not name by its digest, and the run is
+  // refused before anything is graded — where until §321 it was read and graded.
+  // tools/test-withheld.mjs holds the recorded case, which reads it.
   const w = mkdtempSync(join(tmpdir(), 'aoi-withheld-'));
   const coreRel = ['tasks', 't-tally-board', 'core'];
   cpSync(join(HERE, '..', ...coreRel), join(w, ...coreRel), { recursive: true });
@@ -805,9 +808,9 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   writeFileSync(assertions, readFileSync(assertions, 'utf8') + '\nCORE.push({ name: \'the stand-in for the private repository is read\', async run() { throw new Error(\'read from the private repository\'); } });\n');
   const withheld = run('t-tally-board', 'react', 'stub-green', ['--n-sub', '1'], { ...process.env, AOI_WITHHELD_ROOT: w });
   const plainRun = run('t-tally-board', 'react', 'stub-green', ['--n-sub', '1']);
-  check(withheld.status === 0 && end(withheld.trace)?.status === 'not_green' && end(plainRun.trace)?.status === 'green',
-    'with AOI_WITHHELD_ROOT set the core set is read from the private repository where it holds it',
-    `with the stand-in ${end(withheld.trace)?.status}, without it ${end(plainRun.trace)?.status}`);
+  check(withheld.status !== 0 && /withheld\.json does not list it/.test(withheld.stderr) && end(plainRun.trace)?.status === 'green',
+    'a core set the private repository holds and this repository\'s record does not name is refused, and the run without it is green',
+    `with the stand-in status ${withheld.status}: ${withheld.stderr.slice(-300)}; without it ${end(plainRun.trace)?.status}`);
   try { rmSync(w, { recursive: true, force: true }); } catch { /* leave it */ }
 }
 

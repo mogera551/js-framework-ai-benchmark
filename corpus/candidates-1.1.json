@@ -854,6 +854,648 @@
           "already_held_matches": true
         }
       }
+    },
+    "t-book-search": {
+      "checked_at_utc": "2026-12-20T22:37:20.011Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": true
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": false
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": false
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": false
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": false
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page opens loading, and shows every book and ready once the service answers",
+            "once the service confirms a star, the book shows it"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": true
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": false
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": false
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": false
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": false
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page opens loading, and shows every book and ready once the service answers",
+            "once the service confirms a star, the book shows it"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": true
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": false
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": false
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": false
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": false
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page opens loading, and shows every book and ready once the service answers",
+            "once the service confirms a star, the book shows it"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": true
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": false
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": false
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": false
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": false
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page opens loading, and shows every book and ready once the service answers",
+            "once the service confirms a star, the book shows it"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": true
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "the page opens loading, and shows every book and ready once the service answers",
+              "passed": true
+            },
+            {
+              "name": "a failed opening search says failed and shows no books, and Retry asks again",
+              "passed": true
+            },
+            {
+              "name": "typing a query asks the service at once and shows its answer, loading until it comes",
+              "passed": true
+            },
+            {
+              "name": "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+              "passed": false
+            },
+            {
+              "name": "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+              "passed": false
+            },
+            {
+              "name": "removing a book takes it off at once, and it stays off once the service confirms",
+              "passed": true
+            },
+            {
+              "name": "a removed book is not brought back by a search asked before its removal, in either order of answers",
+              "passed": false
+            },
+            {
+              "name": "a removal that fails brings the book back where the latest answer has it",
+              "passed": true
+            },
+            {
+              "name": "once the service confirms a star, the book shows it",
+              "passed": true
+            },
+            {
+              "name": "pressing Star flips the book's star at once, before the service answers",
+              "passed": true
+            },
+            {
+              "name": "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed",
+              "passed": false
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page opens loading, and shows every book and ready once the service answers",
+            "once the service confirms a star, the book shows it"
+          ],
+          "already_held_matches": true
+        }
+      }
     }
   }
 }

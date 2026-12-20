@@ -1,0 +1,32 @@
+{
+  "_what": "§9-4: the files of t-book-search kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-book-search/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "core/angular/core.test.ts": "feb31b5c5f6b4f3160d01166cffdf3badc02640bf8fcdab40d254ef0e7dfe11d",
+    "core/angular/fake-api.mjs": "8d16fc0afd076049f625cf80bcdd7427fc0c763e9e8be6b213a8ddfd738db621",
+    "core/angular/mount.ts": "5a769ca315ff12b6530d2ce4cddd40ada236b6036ad98f0a1d8d48a719ed3134",
+    "core/angular/setup.ts": "538c736c694e5b44bb6ac15340d67d35edbfee7a094f69aaf9cf14c2c082deef",
+    "core/angular/vitest.config.ts": "fb320caa3de48aaabc08f08c2349cdfaf51f060aecb79e9cdff15fde8960071a",
+    "core/assertions.mjs": "395b32d52c6f67c5a0a89a1640aab4b915ad19b78c2f689634a823601910bc5e",
+    "core/react/core.test.ts": "feb31b5c5f6b4f3160d01166cffdf3badc02640bf8fcdab40d254ef0e7dfe11d",
+    "core/react/fake-api.mjs": "8d16fc0afd076049f625cf80bcdd7427fc0c763e9e8be6b213a8ddfd738db621",
+    "core/react/mount.ts": "f3f57f6b90081a37bc701462428d2d2ea2939b1c6e127f5b5a71976e34378b57",
+    "core/react/setup.ts": "105540f854c05bd0b868ecea036b8e0ea2381976d60b8a601f96d0b903d3f59c",
+    "core/react/vitest.config.ts": "7b8176dd7ecebed7c16acdad8e890aeda384a9134d6385a33b7e2ff6f82e9310",
+    "core/solid/core.test.ts": "feb31b5c5f6b4f3160d01166cffdf3badc02640bf8fcdab40d254ef0e7dfe11d",
+    "core/solid/fake-api.mjs": "8d16fc0afd076049f625cf80bcdd7427fc0c763e9e8be6b213a8ddfd738db621",
+    "core/solid/mount.ts": "9b25a5640122c3d100d36b96bb8542362464310a7ddda26dc9852abf05031230",
+    "core/solid/setup.ts": "105540f854c05bd0b868ecea036b8e0ea2381976d60b8a601f96d0b903d3f59c",
+    "core/solid/vitest.config.ts": "c0bf9c9912377096d29d860f20d363266a1596e65f8c3e785f83ca3ead698b60",
+    "core/svelte/core.test.ts": "feb31b5c5f6b4f3160d01166cffdf3badc02640bf8fcdab40d254ef0e7dfe11d",
+    "core/svelte/fake-api.mjs": "8d16fc0afd076049f625cf80bcdd7427fc0c763e9e8be6b213a8ddfd738db621",
+    "core/svelte/mount.ts": "04305db2fe48e9034e122e2c057c69d82d3fc5735812a6a94495f79abdfa8fc2",
+    "core/svelte/setup.ts": "105540f854c05bd0b868ecea036b8e0ea2381976d60b8a601f96d0b903d3f59c",
+    "core/svelte/vitest.config.ts": "ba9b2a1a49bf9a72c5f4a7e460927c8182b19f439dbb3c220047dcf7813c7060",
+    "core/vue/core.test.ts": "feb31b5c5f6b4f3160d01166cffdf3badc02640bf8fcdab40d254ef0e7dfe11d",
+    "core/vue/fake-api.mjs": "8d16fc0afd076049f625cf80bcdd7427fc0c763e9e8be6b213a8ddfd738db621",
+    "core/vue/mount.ts": "0cd50e915572b9e85ef861485ff92f1aeec1ef38467eb0c46f2fd0ef3ff35c91",
+    "core/vue/setup.ts": "105540f854c05bd0b868ecea036b8e0ea2381976d60b8a601f96d0b903d3f59c",
+    "core/vue/vitest.config.ts": "b6d18e75c6cdb72d74be15454e330d62b175f4496ec821a703cf04a8e9c819d4",
+    "variants/v3.md": "d758d1e67ce31f30493da4ecfb30daae0c232dfa6293a7cf84d605f9eb8dcf36"
+  }
+}

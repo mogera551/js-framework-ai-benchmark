@@ -1,0 +1,181 @@
+{
+  "id": "t-book-search",
+  "type": "Modification",
+  "level": "L4",
+  "selected": false,
+  "given": [
+    "src/lib/api.ts"
+  ],
+  "_given_why": "The service is handed over in the starting tree and named by every variant, and the page is to use it for every question (audit §293): the core set puts its own in its place with vi.mock, whose calls nobody answers until the test says which, in what order, answered or failed. It is framework-free and the same file in every edition.",
+  "pilot_candidate": {
+    "_what": "A 1.1 pilot candidate (audit §297, §323): combined asynchronous races. Registered with its cell before the pilot runs (§4.1: a version may add tasks to these cells by its pilot), and selected only where the adoption criteria registered before the pilot admit it (the 1.1 working document's Pre-registration): a rate of runs green at their first submission under C2, pooled over the five frameworks, both models, both public wordings and five seeds (100 runs), between 0.3 and 0.8 inclusive; a reference green at every framework; and every core assertion given the same verdict on ten runs of the reference. No difference between frameworks enters it.",
+    "cell": "Modification × L4",
+    "the_point": "Four answers that can arrive at the wrong moment: an earlier search answered after a later one (or before it, while the later waits); a retry after the latest search failed while an earlier one is still out; a search asked before a removal and answered after it; and a star press answered or failed while a later press of the same book is out. The core set alone holds those four, through a service whose answers the test releases (audit §293); the shipped tests read each feature with its answers in order.",
+    "the_service": "./fake-api.mjs beside the core set's mount, put in place of src/lib/api.ts by setup.ts with vi.mock; a search answers with the books as they stood when it was asked, a removal and a star take effect when they are answered, as src/lib/api.ts does. No timer decides an answer.",
+    "validity": "corpus/candidates-1.1.json, by tools/check-candidate.mjs (audit §326)"
+  },
+  "_selected_why": "Not selected: a candidate joins its cell where the pilot admits it, and its manifest says selected then (tools/lib/matrix.mjs reads a non-trap task into every framework's matrix where it is selected).",
+  "authored_for": "§4.1's Modification × L4 cell, as a 1.1 candidate for combined asynchronous races (audit §297): search, retry, removal and an optimistic star with its rollback added to a list that asks a service for its books, each feature's rule stated for every order its answers can come in.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are the two public ones, and variants/v3.md, held out, is in the private repository (§9-1, §9-4).",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. Every rule about an answer arriving at the wrong moment is in src/lib/shelf.ts — the latest search's number, the hidden books, each book's latest press and the stars the service confirmed — and the component renders the view it hands over.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Eleven core assertions, which clears n_core_min; 4 of them ship as tests the agent can run, and the four races are held by the core set alone. The core set and its service are kept in the private repository and named here by digest (withheld.json); the service the shipped tests run under is shipped/harness/fake-api.mjs, laid beside them where the agent cannot read it.",
+      "where": "core/ (private repository), shipped/<framework>/, shipped/harness/",
+      "fourth_constraint": "§4.5-c's cross-framework equivalence applies to this task in full, and one assertions file for all five frameworks is how it is met rather than claimed."
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5-d's pair pool is the ten framework-independent code-producing tasks of §4.1's matrix. A candidate is not in the matrix until the pilot admits it, and D is demoted at 1.1 (§5.2-D's instrument branch), so no pair set is authored before the pilot; whether an admitted candidate joins the pool is decided at the freeze (Step 5)."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Generation task."
+    },
+    "f": {
+      "state": "exempt",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none, turns on none its prompt states, and migrates no API form."
+    }
+  },
+  "core_assertions": [
+    "the page opens loading, and shows every book and ready once the service answers",
+    "a failed opening search says failed and shows no books, and Retry asks again",
+    "typing a query asks the service at once and shows its answer, loading until it comes",
+    "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+    "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+    "removing a book takes it off at once, and it stays off once the service confirms",
+    "a removed book is not brought back by a search asked before its removal, in either order of answers",
+    "a removal that fails brings the book back where the latest answer has it",
+    "once the service confirms a star, the book shows it",
+    "pressing Star flips the book's star at once, before the service answers",
+    "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed"
+  ],
+  "races": {
+    "_what": "The core assertions that turn on the order of answers, which the shipped tests never hold (§4.5-c).",
+    "held_by_the_core_set_alone": [
+      "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+      "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+      "a removed book is not brought back by a search asked before its removal, in either order of answers",
+      "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed"
+    ]
+  },
+  "transformation_classes": {
+    "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",
+    "_why_a_task_declares_it": "§4.5-d names four transformations as the ones the AST normalizer claims to absorb, and §10 says in-class pairs are \"constructed from the normalizer's own transformations\". That supplies the list; it does not make the declaration unnecessary. A task could declare fewer — a task whose reference turns on statement order would have to — and a reader cannot tell which without being told, which is why §0.3 puts the class on the task and not on the normalizer.",
+    "classes": [
+      {
+        "id": "alpha-renaming",
+        "what": "a local name is replaced throughout by another that binds the same way",
+        "declared": true
+      },
+      {
+        "id": "independent-statement-reordering",
+        "what": "two statements neither of which reads what the other writes are exchanged",
+        "declared": true
+      },
+      {
+        "id": "equivalent-syntax-forms",
+        "what": "a form is replaced by one the language gives the same meaning — a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation",
+        "declared": true
+      },
+      {
+        "id": "formatting-and-comment-differences",
+        "what": "whitespace, line breaks, quote style, trailing commas and comments differ",
+        "declared": true
+      }
+    ],
+    "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
+    "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs.",
+    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/notes.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md",
+      "variants/v2.md"
+    ],
+    "held_out": [
+      "variants/v3.md"
+    ],
+    "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. Authored for 1.1, it has never been public.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": "tests/vitest.config.ts, including tests/shipped.test.ts",
+    "_state": "The shipped remainder is tests laid into the tree under tests/: the 4 core assertions shipped/<framework>/README.md names, built from the core set by tools/build-shipped-tests.mjs with every other assertion, every helper nothing kept uses and every comment taken out, beside the framework's mount and the runner manifest (carry-forward 23, audit §303).",
+    "config_in_tree": "tests/vitest.config.ts",
+    "files": "shipped/<framework>/files/",
+    "shipped_assertions": [
+      "the page opens loading, and shows every book and ready once the service answers",
+      "typing a query asks the service at once and shows its answer, loading until it comes",
+      "removing a book takes it off at once, and it stays off once the service confirms",
+      "pressing Star flips the book's star at once, before the service answers"
+    ]
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task's pair spec names, with start/<framework>/files/ laid over it: the shelf listing every book from the service, with a star that changes once the service answers, and no search, retry or removal",
+    "scaffold": "tools/pair-specs/<framework>.t-book-search.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "regressions": {
+    "_what": "§4.1: \"the absence of regressions is additionally measured\" for this type, and §2.2 computes new_regressions[] against the repository as handed over.",
+    "handed_over_tree": "start/<framework>/files/",
+    "already_held": [
+      "the page opens loading, and shows every book and ready once the service answers",
+      "once the service confirms a star, the book shows it"
+    ],
+    "_measured": "tools/check-candidate.mjs builds start/<framework>/files/ and runs the core set against it, and holds the measured set to this list in either direction (corpus/candidates-1.1.json).",
+    "the_feature": [
+      "a failed opening search says failed and shows no books, and Retry asks again",
+      "typing a query asks the service at once and shows its answer, loading until it comes",
+      "only the latest search is shown: an earlier answer that arrives after it, or before it, never is",
+      "Retry after the latest search failed asks the latest query, and an earlier answer arriving meanwhile is not shown",
+      "removing a book takes it off at once, and it stays off once the service confirms",
+      "a removed book is not brought back by a search asked before its removal, in either order of answers",
+      "a removal that fails brings the book back where the latest answer has it",
+      "pressing Star flips the book's star at once, before the service answers",
+      "an earlier press answered or failed while a later one waits does not undo it, and a failure shows the star last confirmed"
+    ]
+  },
+  "start_tree": true,
+  "_start_tree_why": "§4.1 L4 is \"adding requirements to an existing codebase\": start/<framework>/files/ is the shelf that lists and stars, asking the service, and reference/ is where this task ends."
+}

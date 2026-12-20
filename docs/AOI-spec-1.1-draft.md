@@ -579,7 +579,7 @@ What Step 2 decided, as work. Nothing here runs a model.
   this one. The instruments are to read it through `AOI_WITHHELD_ROOT`.
 - **The core-set mechanism** for a released-answer service, in all five frameworks'
   mounts. Moved to Step 4, to be built with the first asynchronous task that needs
-  it (audit §303).
+  it (audit §303). Built with t-book-search (audit §326).
 - **Shipped tests** for every code task 1.1 scores, 1.0's sixteen included, leaving
   out what only the core set holds.
 - **The trap tool** (#29) and the trap pool rule (#30); the effective-weight check
@@ -846,6 +846,18 @@ What Step 2 decided, as work. Nothing here runs a model.
   discount's persistence, and passes the shipped tests, at every framework. Found on
   the way: solid's control first worked a closed day out inside `For`'s callback, which
   runs once and tracks nothing, and so kept the day fixed within the page by accident.
+- **The released-answer service and the third candidate, t-book-search (Modification
+  L4): authored (audit §326).** The core set's `fake-api.mjs` answers no call until the
+  test says which, in what order, answered or failed; `setup.ts` puts it in place of
+  the handed-over `src/lib/api.ts` with `vi.mock`, and the shipped tests run under the
+  same service from `__shipped__/`. The task adds search, retry, removal and an
+  immediate star to a list that asks the service for its books, each rule stated for
+  every order of answers; the four races (an earlier search answered after or before a
+  later one, a retry after the latest search failed, a search asked before a removal,
+  a star press answered or failed while a later one waits) are held by the core set
+  alone. Eleven core assertions, four shipped, two already held; the negative control,
+  each answer taken as it comes, fails the four races and nothing else at every
+  framework.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 

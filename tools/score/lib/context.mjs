@@ -8,6 +8,7 @@ import {
   frozenDigest, tasksIdentity, weightsIdentity, excludedIdentity, registryIdentity, harnessIdentity,
 } from '../../lib/frozen-digest.mjs';
 import { ROWS } from './constants.mjs';
+import { loadClassifiers } from './classifiers.mjs';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 function held(p, identity, name) {
@@ -51,5 +52,7 @@ export function loadContext({ root, version = '0.9' }) {
     isExcluded: (view, cell, cond) => excludedUnits.has(`${view}|${cell}|${cond}`),
     excludedUnits: [...excludedUnits].sort(),
     matrix: tasks.matrix_tasks,
+    // The classifiers the version admits (audit §310): none at 0.9.
+    classifiers: loadClassifiers(root, version),
   };
 }

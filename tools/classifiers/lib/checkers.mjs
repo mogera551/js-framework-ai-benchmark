@@ -75,7 +75,9 @@ export function parseDiagnostics(fw, output) {
       let d;
       try { d = JSON.parse(m[1]); } catch { continue; }
       if (d.type !== 'ERROR') continue;
-      out.push({ file: String(d.filename).replace(/\\/g, '/'), line: (d.start?.line ?? 0) + 1, column: (d.start?.character ?? 0) + 1, code: d.source === 'ts' ? `TS${d.code}` : String(d.code ?? ''), message: String(d.message ?? ''), source: d.source ?? '' });
+      // TypeScript's diagnostics come as source ts, or js for a checked .js file
+      // (audit §311); both carry TypeScript's number.
+      out.push({ file: String(d.filename).replace(/\\/g, '/'), line: (d.start?.line ?? 0) + 1, column: (d.start?.character ?? 0) + 1, code: (d.source === 'ts' || d.source === 'js') && Number.isInteger(d.code) ? `TS${d.code}` : String(d.code ?? ''), message: String(d.message ?? ''), source: d.source ?? '' });
     }
     return out;
   }

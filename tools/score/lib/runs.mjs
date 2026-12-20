@@ -23,8 +23,27 @@ export function conditionLabel({ tau, pull }) {
 }
 
 const manifestCache = new Map();
-/** The task's shipped test paths: the files its runner manifest names (§2.2). */
-export function shippedTestPaths(task) {
+/**
+ * The task's shipped test paths (§2.2). Up to 0.7, the files its runner manifest
+ * names under src/. From 1.1 a task's shipped tests are laid into the tree from
+ * tasks/<task>/shipped/<framework>/files — tests/ and the runner's configuration
+ * (audit §303) — so for a 0.8 trace they are those files, read off the task. A 0.7
+ * trace is read as before, so the first measurement's values do not move.
+ */
+export function shippedTestPaths(task, { root = null, framework = null, schema = TRACE_SCHEMA } = {}) {
+  if (schema !== TRACE_SCHEMA && task.runner_manifest?.config_in_tree && root && framework) {
+    const dir = join(root, 'tasks', task.id, 'shipped', framework, 'files');
+    const out = [];
+    const walk = (d, rel) => {
+      if (!existsSync(d)) return;
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const p = rel ? `${rel}/${e.name}` : e.name;
+        if (e.isDirectory()) walk(join(d, e.name), p); else out.push(p);
+      }
+    };
+    walk(dir, '');
+    return out.sort();
+  }
   const d = task.runner_manifest?.discovers;
   if (typeof d !== 'string') return [];
   return d.split(/[ ,]+/).filter((w) => w.startsWith('src/') && (w.includes('.test.') || w.includes('.spec.')));
@@ -79,7 +98,8 @@ export function runRecord({ trace, file, root, path = null }) {
     given: task.given ?? [],
     toolingWrites: task.handed_over_in?.tooling_writes?.[r.framework.name] ?? [],
     norm: task.targets_norm ?? task.turns_on_norm ?? null,
-    shippedTests: shippedTestPaths(task),
+    shippedTests: shippedTestPaths(task, { root, framework: r.framework.name, schema: t.schema }),
+    schema: t.schema,
     core_assertions: task.core_assertions ?? [],
     status: end.status,
     green: end.status === 'green',
@@ -96,7 +116,19 @@ export function runRecord({ trace, file, root, path = null }) {
     localized: [],
     seeds: [],
     events: t.events,
+    // From 0.8 (audit §301, §310): the model's usage per call, and the agent's own
+    // builds and test runs. A 0.7 trace has neither, and carries null.
+    usage: null,
+    agentBuilds: t.schema === TRACE_SCHEMA ? null : 0,
+    agentTests: t.schema === TRACE_SCHEMA ? null : 0,
   };
+  if (t.schema !== TRACE_SCHEMA) {
+    const calls = t.events.filter((e) => e.type === 'model.call');
+    const sum = (k) => calls.reduce((s, e) => s + (e[k] ?? 0), 0);
+    rec.usage = { calls: calls.length, input_tokens: sum('input_tokens'), output_tokens: sum('output_tokens'), cache_read_tokens: sum('cache_read_tokens'), cache_write_tokens: sum('cache_write_tokens') };
+    rec.agentBuilds = t.events.filter((e) => e.type === 'exec.build').length;
+    rec.agentTests = t.events.filter((e) => e.type === 'exec.test').length;
+  }
   // The submissions: each artifact.snapshot, the build that follows it and the
   // acceptance verdict. The harness emits them in that order, one set per index.
   let cur = null;

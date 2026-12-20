@@ -45,7 +45,7 @@ import { scoreStage5 } from './score.mjs';
 import { loadRuns } from './lib/runs.mjs';
 import { composites } from './lib/composite.mjs';
 import { loadContext } from './lib/context.mjs';
-import { treesOf, lastSubmission } from './lib/trees.mjs';
+import { linesChanged } from './lib/artifact.mjs';
 import { mean } from './lib/stats.mjs';
 import { AGENT_EMITTED, FRAMEWORKS, ladderLive } from './views/common.mjs';
 import { guardArgs } from '../lib/cli.mjs';
@@ -109,40 +109,9 @@ export function hintsAt(r, n, end = 'exact') {
   return firstIdle === -1 ? r.hints : r.hints.slice(0, firstIdle);
 }
 
-/** Lines in the new text and not the old (added), and the other way (removed), as multisets. */
-export function churnOf(a, b) {
-  const count = (t) => {
-    const m = new Map();
-    for (const l of (t ?? '').split(/\r?\n/)) m.set(l, (m.get(l) ?? 0) + 1);
-    return m;
-  };
-  const ca = count(a);
-  const cb = count(b);
-  let removed = 0;
-  let added = 0;
-  for (const [l, k] of ca) removed += Math.max(0, k - (cb.get(l) ?? 0));
-  for (const [l, k] of cb) added += Math.max(0, k - (ca.get(l) ?? 0));
-  return { added, removed };
-}
-
-/** The lines a code run changed from its starting tree to its last submission. */
-function linesChanged(r) {
-  const t = treesOf(r);
-  if (!t) return null;
-  const last = lastSubmission(t);
-  if (!last) return null;
-  const start = t.manifest.start ?? {};
-  const text = (sha) => t.blob(sha).toString('utf8');
-  const writes = new Set(r.toolingWrites ?? []);
-  const n = { added: 0, removed: 0 };
-  const add = (c) => { n.added += c.added; n.removed += c.removed; };
-  for (const [p, sha] of Object.entries(last.changed ?? {})) {
-    if (writes.has(p)) continue;
-    add(churnOf(p in start ? text(start[p]) : '', text(sha)));
-  }
-  for (const p of last.deleted ?? []) if (!writes.has(p) && p in start) add(churnOf(text(start[p]), ''));
-  return n;
-}
+// churnOf and linesChanged moved to lib/artifact.mjs (audit §310), where the
+// cost view of 1.1 reads them too; churnOf is re-exported for test-reanalyze.
+export { churnOf } from './lib/artifact.mjs';
 
 /** What the trace records of one run, read once. */
 function facts(r) {

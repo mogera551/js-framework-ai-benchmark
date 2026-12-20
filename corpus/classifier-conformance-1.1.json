@@ -425,12 +425,12 @@
     "f-borrowed": {
       "classifier": "tools/classifiers/f-classifier.mjs",
       "identity": {
-        "digest": "f0185682e5e2c870",
+        "digest": "66020115d74e019e",
         "files": {
           "tools/classifiers/f-classifier.mjs": "651c6b0dd2a40d57798739f55863af7dc6739a3837277fb8fc5793240e4c2a82",
           "tools/classifiers/lib/sources.mjs": "14123162ea8815ea4075da7c8257bade1ac2f2ab85c5505c3497f41ad75a2776",
           "tools/classifiers/lib/markup.mjs": "755fb006454885a1a5f9c5e829b5b68eb63fd244c5b4bdb1b46f0af1875e5308",
-          "tools/classifiers/lib/checkers.mjs": "e3dc8b1cb8a53f3acb9339382b25849b6aa59c9b10b170a0d40c6cf638f1da5d",
+          "tools/classifiers/lib/checkers.mjs": "47c0bd7dd3df94737d19f13d7a2ae2c52bf87da0522fbe1887690ae9378bb2ac",
           "catalog/classifiers/f-rules-1.1.json": "b731aa69bb80a9599d0befc8346c9ff745cbbe6e9e553b69ace5d5db4ad7bfe3",
           "catalog/classifiers/f-exports-1.1.json": "aef941ab49b69774fba46ca78ba0a3d93d8c29d36b76bb7656146929cbda048a",
           "tools/scaffolds/angular/scaffold.json": "b060b4cf310ba567ba15d391cfc101ab36cfda34f3472db2bdf130a29faf1af5",
@@ -779,12 +779,12 @@
     "f-invented": {
       "classifier": "tools/classifiers/f-classifier.mjs",
       "identity": {
-        "digest": "f0185682e5e2c870",
+        "digest": "66020115d74e019e",
         "files": {
           "tools/classifiers/f-classifier.mjs": "651c6b0dd2a40d57798739f55863af7dc6739a3837277fb8fc5793240e4c2a82",
           "tools/classifiers/lib/sources.mjs": "14123162ea8815ea4075da7c8257bade1ac2f2ab85c5505c3497f41ad75a2776",
           "tools/classifiers/lib/markup.mjs": "755fb006454885a1a5f9c5e829b5b68eb63fd244c5b4bdb1b46f0af1875e5308",
-          "tools/classifiers/lib/checkers.mjs": "e3dc8b1cb8a53f3acb9339382b25849b6aa59c9b10b170a0d40c6cf638f1da5d",
+          "tools/classifiers/lib/checkers.mjs": "47c0bd7dd3df94737d19f13d7a2ae2c52bf87da0522fbe1887690ae9378bb2ac",
           "catalog/classifiers/f-rules-1.1.json": "b731aa69bb80a9599d0befc8346c9ff745cbbe6e9e553b69ace5d5db4ad7bfe3",
           "catalog/classifiers/f-exports-1.1.json": "aef941ab49b69774fba46ca78ba0a3d93d8c29d36b76bb7656146929cbda048a",
           "tools/scaffolds/angular/scaffold.json": "b060b4cf310ba567ba15d391cfc101ab36cfda34f3472db2bdf130a29faf1af5",

@@ -696,6 +696,21 @@ What Step 2 decided, as work. Nothing here runs a model.
   implementations of the ten framework-independent code-producing tasks, both
   routes measured again there (carry-forward 20), a flag counting only where it is
   raised by a rule that caught a violation example of that norm.
+- **The scorer's parts for 0.8 traces: done (audit §310).** A 0.8 run's record
+  carries its shipped tests (the files laid from `shipped/<framework>/files`), the
+  model's usage from `model.call` and the agent's own builds and test runs. The
+  checkpoints keep only what a run changed, so a final artifact is the starting
+  tree rebuilt as the harness lays it, held to the run's record of its file count
+  and of every changed file's starting side, with the run's changes over it: read
+  that way, 1.0's 400 Migration runs still show no version mixing (§307 holds).
+  The version's admitted classifiers are read off its conformance record, refused
+  where a classifier moved. T adds the mixing view on 0.8 runs where the version
+  admits its classifier; F is measured on the final artifacts by
+  `tools/score/measure-f.mjs` and scored from that record — macro and micro rates,
+  φ by the F transfer row, not-measurable on a zero-rate or artifact-free panel —
+  through `--version` and `--f-record`; #11 and #15 are views. At 0.9 nothing moves:
+  1.0's publication re-derives byte for byte. Scoring 1.1 end to end waits on its
+  frozen objects (Step 5).
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 

@@ -7,6 +7,9 @@
 //                              [--resamples <n>]   (the registered 2,000 by default)
 //                              [--allow-unadmitted] (a development pass: report the runs
 //                              scoring would refuse instead of refusing them)
+//                              [--version 0.9]     (the frozen objects read: catalog/*-<version>.json)
+//                              [--f-record <file>] (F's measurement, tools/score/measure-f.mjs; required
+//                              where the version admits F's classifier and the runs are 0.8)
 //
 // A run directory is a model point's traces (tools/pilot.mjs's Stage 5 layout:
 // traces/runs/stage5-<version>-<model>). The readings the scorer applies where
@@ -29,6 +32,8 @@ import { scoreA } from './axes/a.mjs';
 import { scoreR, trappedNorms } from './axes/r.mjs';
 import { scoreGates, treesOf } from './axes/gates.mjs';
 import { scoreBCount } from './axes/b.mjs';
+import { fRates, fSlope, fDeduction } from './axes/f.mjs';
+import { admits } from './lib/classifiers.mjs';
 import { composites } from './lib/composite.mjs';
 import { bKnots, bDeduction, frameworkCounts } from './lib/panel.mjs';
 import { mean, sampleSd } from './lib/stats.mjs';
@@ -99,6 +104,9 @@ export function scoreRuns(point, runs, env, fw) {
   const R = scoreR(runs, { norms: fw.norms, applicable: fw.applicable });
   const gates = scoreGates(runs, { writesFor: (r) => toolingWrites(r), startCore, gFire: ctx.rows.g_fire });
   const b = scoreBCount(runs);
+  // F's rates, where the version admits its classifier and F was measured (audit
+  // §311); at 0.9 there is no F term to read and the point carries none.
+  const F = env.f ? fRates(runs, env.f.record, { admitted: env.f.admitted }) : null;
   const demoted = ['D'];
   if (L.X === true) demoted.push('L');
   return {
@@ -117,11 +125,12 @@ export function scoreRuns(point, runs, env, fw) {
       core: gates.core_fires ? ctx.rows.cap_core : null,
     },
     trees_present: runs.every((r) => r.type === 'Comprehension' || treesOf(r) !== null),
+    ...(F ? { F } : {}),
   };
 }
 
 /** The composites of one scored point, from its axes, the demotions, the deductions. */
-export function pointComposites(p, bKnotSet, weights) {
+export function pointComposites(p, bKnotSet, weights, fSlopeSet = null) {
   // A point whose population is not complete has no composite: a hole in the
   // allocation is not a zero, and the missing axes are named instead.
   const missing = ['I', 'P', 'V', 'K', 'T', 'A'].filter((a) => p.axes[a].value === null || p.axes[a].value === undefined);
@@ -133,13 +142,18 @@ export function pointComposites(p, bKnotSet, weights) {
     T: p.axes.T.value, A: p.axes.A.value, L: p.axes.L.X ? null : p.axes.L.value, D: null,
   };
   const B = bDeduction(p.bCount, bKnotSet);
-  const { total, core, ...parts } = composites({ scores, weights, demoted: new Set(p.demoted), F: 0, B, caps: p.caps });
-  return { total, core, B, F: 0, ...parts, scores };
+  // F: 0 where the version measured no F (0.9); where it did, the deduction under
+  // the panel's slope, or no term where the slope or the point's artifacts are
+  // missing (§6.2's not-measurable, labelled).
+  const Fd = fSlopeSet && p.F ? fDeduction(p.F.sum, fSlopeSet) : null;
+  const Fv = Fd ?? 0;
+  const { total, core, ...parts } = composites({ scores, weights, demoted: new Set(p.demoted), F: Fv, B, caps: p.caps });
+  return { total, core, B, F: Fv, ...(fSlopeSet ? { F_label: Fd === null ? 'not-measurable' : 'measured' } : {}), ...parts, scores };
 }
 
 /** The scalars a confidence interval is wanted for, off one scored point. */
-function scalarsOf(point, knots, weights) {
-  const c = pointComposites(point, knots, weights);
+function scalarsOf(point, knots, weights, fSlopeSet = null) {
+  const c = pointComposites(point, knots, weights, fSlopeSet);
   return {
     total: c.total, core: c.core,
     P: point.axes.P.value, L: point.axes.L.X ? null : point.axes.L.value, V: point.axes.V.value,
@@ -172,7 +186,7 @@ export function loadStartCore(root, version = '0.9', { allowStale = false } = {}
  * (tools/score/reanalyze.mjs). A mapped set is never the release, so B's knots are
  * its own and the frozen ones are not required of it. Without it nothing changes.
  */
-export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203, allowUnadmitted = false, mapRuns = null }) {
+export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = null, resamples = 0, seed = 20261203, allowUnadmitted = false, mapRuns = null, fRecord = null }) {
   startCore ??= loadStartCore(root, version, { allowStale: allowUnadmitted });
   const ctx = loadContext({ root, version });
   const tasksFile = JSON.parse(readFileSync(join(root, 'catalog', `tasks-${version}.json`), 'utf8'));
@@ -190,13 +204,22 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
     const head = admission.slice(0, 8).map((p) => `  ${p.file ?? '-'}: ${p.why}`).join(NL);
     throw new Error(`scoring refused: ${admission.length} problem(s) with the runs —${NL}${head}${admission.length > 8 ? `${NL}  …` : ''}`);
   }
+  // F (audit §311): a version that admits F's classifier scores F on its 0.8 runs
+  // from the record tools/score/measure-f.mjs took with that classifier.
+  const fAdmitted = { borrowed: admits(ctx, 'f-borrowed'), invented: admits(ctx, 'f-invented') };
+  if ((fAdmitted.borrowed || fAdmitted.invented) && runs.some((r) => r.schema && r.schema !== 'aoi-trace/0.7')) {
+    if (!fRecord) throw new Error('scoring refused: the version admits F\'s classifier and no F record was given — measure it with tools/score/measure-f.mjs and pass --f-record');
+    if (fRecord.classifier?.digest !== ctx.classifiers['f-borrowed']?.digest) throw new Error(`scoring refused: the F record was taken by the classifier at ${fRecord.classifier?.digest}, and the version admits ${ctx.classifiers['f-borrowed']?.digest}`);
+    env.f = { record: fRecord, admitted: fAdmitted };
+  }
   const points = pointsOf(runs).map((p) => {
     const fw = frameworkData(p.framework, env);
     return { point: p, fw, scored: scoreRuns(p, p.runs, env, fw) };
   });
   const knots = bKnots(frameworkCounts(points.map((x) => x.scored)));
   const stage5 = stage5Registry({ root, version, ctx, dirs, knots, mapped: mapRuns !== null });
-  const composed =points.map((x) => ({ ...x.scored, composites: pointComposites(x.scored, knots, ctx.weights) }));
+  const fSlopeSet = env.f ? fSlope(points.map((x) => x.scored)) : null;
+  const composed =points.map((x) => ({ ...x.scored, composites: pointComposites(x.scored, knots, ctx.weights, fSlopeSet) }));
   // Per framework: the mean over its points, and the between-model variance.
   const byFw = new Map();
   composed.forEach((p, i) => {
@@ -221,7 +244,7 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
   // each unit, the B deduction's knots held at the panel's; R's from the norms.
   let ci = null;
   if (resamples > 0) {
-    const scoreOf = (x, rs) => scalarsOf(scoreRuns(x.point, rs, env, x.fw), knots, ctx.weights);
+    const scoreOf = (x, rs) => scalarsOf(scoreRuns(x.point, rs, env, x.fw), knots, ctx.weights, fSlopeSet);
     ci = {
       method: {
         resamples, seed, unit: 'runs resampled with replacement within each (type × level, condition), variants pooled',
@@ -245,7 +268,7 @@ export function scoreStage5({ root = ROOT, dirs, version = '0.9', startCore = nu
       }),
     };
   }
-  return { version, readings: SCORING_READINGS, admission: { problems: admission, admitted: admission.length === 0 }, b_knots: knots, registry_stage5: stage5, points: composed, frameworks, rows: ROWS, ci };
+  return { version, readings: SCORING_READINGS, admission: { problems: admission, admitted: admission.length === 0 }, b_knots: knots, ...(fSlopeSet ? { f_slope: fSlopeSet } : {}), registry_stage5: stage5, points: composed, frameworks, rows: ROWS, ci };
 }
 
 /**
@@ -282,19 +305,23 @@ function stage5Registry({ root, version, ctx, dirs, knots, mapped = false }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  guardArgs(import.meta.url, { string: ['--dir', '--out', '--resamples'], boolean: ['--allow-unadmitted'], multiple: ['--dir'] });
+  guardArgs(import.meta.url, { string: ['--dir', '--out', '--resamples', '--version', '--f-record'], boolean: ['--allow-unadmitted'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
   const dirs = [];
   let out = null;
   let resamples = RESAMPLES;
+  let version = '0.9';
+  let fRecord = null;
   const allowUnadmitted = args.includes('--allow-unadmitted');
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--dir') { dirs.push(args[i + 1]); i += 1; }
     else if (args[i] === '--out') { out = args[i + 1]; i += 1; }
     else if (args[i] === '--resamples') { resamples = Number(args[i + 1]); i += 1; }
+    else if (args[i] === '--version') { version = args[i + 1]; i += 1; }
+    else if (args[i] === '--f-record') { fRecord = JSON.parse(readFileSync(args[i + 1], 'utf8')); i += 1; }
   }
   if (!dirs.length) { console.error('usage: node tools/score/score.mjs --dir <run dir> [--dir …] [--resamples n] [--out file.json]'); process.exit(2); }
-  const report = scoreStage5({ dirs, resamples, allowUnadmitted });
+  const report = scoreStage5({ dirs, resamples, allowUnadmitted, version, fRecord });
   const json = JSON.stringify(report, null, 2) + '\n';
   if (out) writeFileSync(out, json); else console.log(json);
 }

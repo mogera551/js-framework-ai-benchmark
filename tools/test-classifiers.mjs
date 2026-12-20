@@ -12,6 +12,7 @@ import { sourcesOf } from './classifiers/lib/sources.mjs';
 import { classifyMixing, PATTERNS, REGISTRY_PATH } from './classifiers/version-mixing.mjs';
 import { applyItem, buildItems, checkCounts } from './classifiers/items.mjs';
 import { classifyWith } from './classifiers/f-classifier.mjs';
+import { parseDiagnostics } from './classifiers/lib/checkers.mjs';
 import { kappa, agreement, measure, compareRecord, RECORD } from './check-classifiers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -182,6 +183,18 @@ const hits = (pattern, o) => PATTERNS[pattern](sourcesOf(files(o))).length;
   check(r7c.borrowed.length === 1 && r7c.borrowed[0].detail === 'v-if on <p>', 'angular: v-if on a native element is borrowed; in a comment, a value, an animation trigger or a component it is not', JSON.stringify(r7c.borrowed));
   const r7d = run('vue', { 'src/A.vue': '<template><p @click="f" :class="c" #x on:click="g"></p></template>' }, []);
   check(r7d.borrowed.length === 1 && r7d.borrowed[0].detail === 'on:click on <p>', 'vue: its own @, : and # are not borrowed and Svelte\'s on: is', JSON.stringify(r7d.borrowed));
+}
+
+// ---- the checkers' output, read -------------------------------------------------------------
+{
+  const sv = parseDiagnostics('svelte', [
+    '1 {"type":"ERROR","filename":"src/a.js","start":{"line":0,"character":4},"message":"m","code":2305,"source":"js"}',
+    '2 {"type":"ERROR","filename":"src/B.svelte","start":{"line":1,"character":0},"message":"m","code":"global_reference_invalid","source":"svelte"}',
+    '3 {"type":"WARNING","filename":"src/B.svelte","start":{"line":1,"character":0},"message":"m","code":1,"source":"ts"}',
+  ].join('\n'));
+  check(sv.length === 2 && sv[0].code === 'TS2305' && sv[0].line === 1 && sv[0].column === 5 && sv[1].code === 'global_reference_invalid', 'svelte-check: TypeScript\'s numbers from a ts or a js source, Svelte\'s codes as they are, warnings left out', JSON.stringify(sv));
+  const tsc = parseDiagnostics('react', "src/a.tsx(3,10): error TS2305: Module '\"react\"' has no exported member 'x'.\nsrc/b.ts:4:2 - error NG8004: No pipe found with name 'p'.");
+  check(tsc.length === 2 && tsc[0].code === 'TS2305' && tsc[1].code === 'NG8004' && tsc[1].line === 4, 'tsc\'s and ngc\'s lines read alike');
 }
 
 // ---- kappa and the record --------------------------------------------------------------

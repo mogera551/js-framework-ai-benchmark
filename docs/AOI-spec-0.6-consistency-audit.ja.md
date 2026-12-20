@@ -57634,3 +57634,38 @@ test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43
 ### 4. Step 5 に残すこと
 
 採点器の汚染の差の行（`score-rows` の `contaminationGap`）は、1.0 の形（v1 と v2 を名前で読む）のまま。1.1 では公開側の v1・v2 と held-out の v3 を比べ、公開側の二つの間のばらつきと並べる。これは公開物の行の作業（Step 5）で直す。
+
+## §323 候補課題の一つ目（t-day-takings、作業中）と、core runner の欠陥（happy-dom 19.0.2 の form・select）
+
+2026-12-21。Step 4 の候補課題に着手した。その途中で、1.0 の測定にも及んでいた器械の欠陥が見つかった。直し方はユーザーの判断を待つ。
+
+### 1. 候補課題の一つ目（commit していない）
+
+- **t-day-takings（Generation L3、§297 の「多段の派生状態を作る」）。** 店の売上を部門別に数え、一日を締めるページ。
+  - 派生値は三段。行の合計 → 部門の点数・売上・割合（整数の百分率で、半分は切り上げ）と首位（同点なら先の部門） → 一日の売上。
+  - L3 の永続化として、締めた日を渡す `src/lib/store.ts`（文字列一つ）に残し、後で開いたページが番号を続けて表示する。読めない store は報告する。
+  - core set は 10 件で、そのうち 3 件を出荷テストにする。数値はすべて手で確かめた。
+  - core set・v3・mount は非公開の repo に置き、`withheld.json`（18 ファイル）で名指す。pair spec は 5 本。manifest は `selected: false` で、`pilot_candidate` に事前登録の採用基準を書いた。pair set（d）は未作成（outstanding）とし、採用されたときに凍結で決める。
+  - 参照実装は、閉じた日を売上の一覧のまま持ち、表示のたびに派生させる。次の Modification L4（部門ごとの割引、締めた日は変えない）は、この作りを出発点に罠を置く。
+  - ハーネスのスタブでは、react・vue・angular は core set の 10 件すべてで green。solid と svelte は全件不合格で、これが下の欠陥だった。
+- **`build-shipped-tests`。** 非公開の core set を withheld の照合（`taskMemberPath`）を通して読む。`AOI_WITHHELD_ROOT` が無いときは「確かめていない」と並べ、失敗とは数えない。
+
+### 2. 器械の欠陥：happy-dom 19.0.2 では `<form>` と `<select>` の `nextSibling` が null
+
+- **何が起きるか。** core set と出荷テストは vitest＋happy-dom で走る。happy-dom 19.0.2 は、5 FW すべての凍結した scaffold の lockfile に入っている。
+  - happy-dom 19.0.2 では、`<form>` と `<select>` の要素の `nextSibling` が null を返す（他の form 部品、input・textarea・option・button・label・fieldset などは正しい）。
+  - solid と svelte 5 は、コンパイルしたテンプレートを `firstChild`・`nextSibling` でたどる。そのため、form や select の後ろに兄弟要素があるページは、mount の時点で例外を投げる。コードが正しくても、core set が全件不合格になる。
+  - react・vue・angular は、この形でテンプレートをたどらないので当たらない。
+- **確かめたこと。**
+  - テンプレートの文字列は正しく、happy-dom の HTML の解釈も正しい。`nextSibling` だけが壊れている。
+  - happy-dom 20.0 以降（20.0.11〜20.14.6、21.0.4）では直っている。19 系は 19.0.2 が最後。
+- **1.0 への影響（Stage 5 の保存した提出物で数えた、読むだけ）。**
+  - `<form>`・`<select>` を含む提出は、t-two-field-form（solid・react・vue・angular・svelte）と svelte の t-basket の 2 件にあった。
+  - **solid の t-two-field-form では、form を含む提出 60 件のうち 59 件が core set の全件で不合格だった。** 同じ課題で form を含む他の FW の提出は、すべて green。svelte の form は、1.0 の提出の形では当たらなかった。
+  - **run 単位では、opus × solid × t-two-field-form の 60 run のうち 57 run が form を使い、56 run の初回の提出が全件不合格（初回の green は 4/60）。** 60 run とも form を外して書き直し、最後は green で終わった（ヒントは 0）。sonnet は solid で form を使わなかった。
+  - 不合格の提出の一つ（opus、c2、v1、s10、提出 1）を採点し直した。happy-dom 19.0.2 では 5 件とも不合格（`Cannot set properties of null`）、20.14.6 では 5 件とも合格。コードは正しく、不合格は器械のせいである。
+  - §292 で「trap の初回提出で solid×opus だけ 0.77（t-two-field-form 56/60、ヒントなしで修復）」と書いた所見は、この欠陥で説明できる。
+- **判断を待つこと（推奨は次のメッセージでユーザーに出す）。**
+  - 1.1 の core runner の直し方。scaffold の lockfile を作り直すことになるので、1.0 の scaffold を保存する（§305 の形）。
+  - 1.0 の公開値の扱い。
+  - 候補課題の DOM の契約で select を使い続けるか。

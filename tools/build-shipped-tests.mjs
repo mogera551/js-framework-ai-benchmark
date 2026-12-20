@@ -47,6 +47,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { guardArgs } from './lib/cli.mjs';
+import { taskMemberPath, withheldRoot } from './lib/withheld.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular'];
@@ -186,7 +187,9 @@ function stripped(src, file) {
 /** Every file the shipped set of one task and framework holds, as { path: text }. */
 export function shippedFiles(root, taskId, fw, names) {
   const avoid = JSON.parse(readFileSync(join(root, 'tasks', taskId, 'task.json'), 'utf8')).prompt_avoids ?? [];
-  const core = join(root, 'tasks', taskId, 'core');
+  // A task authored from 1.1 keeps its core set in the private repository, named
+  // here by digest (tools/lib/withheld.mjs, audit §323); 1.0's tasks keep theirs here.
+  const core = taskMemberPath(join(root, 'tasks', taskId), taskId, 'core');
   const fwDir = join(core, fw);
   const files = {};
   const override = join(root, 'tasks', taskId, 'shipped', 'assertions.mjs');
@@ -251,6 +254,7 @@ const args = process.argv.slice(2);
 const ONLY = args.includes('--task') ? args[args.indexOf('--task') + 1] : null;
 const CHECK = args.includes('--check');
 let failed = 0;
+const unread = [];
 const tasks = readdirSync(join(ROOT, 'tasks')).filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json'))).sort();
 for (const id of tasks) {
   if (ONLY && id !== ONLY) continue;
@@ -274,10 +278,14 @@ for (const id of tasks) {
         console.log(`wrote ${id}/${fw}: ${Object.keys(files).length} files, ${names.length} assertion(s)`);
       }
     } catch (e) {
+      // A withheld core set with no private repository to read it from is not built
+      // or checked, and is listed as such — which is not a pass.
+      if (!withheldRoot() && /AOI_WITHHELD_ROOT/.test(e.message)) { unread.push(`${id}/${fw}`); continue; }
       failed++;
       console.log(`FAIL  ${id}/${fw}: ${e.message}`);
     }
   }
 }
+if (unread.length) console.log(`not ${CHECK ? 'checked' : 'built'}, the core set withheld and AOI_WITHHELD_ROOT naming no private repository: ${unread.join(', ')}`);
 process.exit(failed ? 1 : 0);
 }

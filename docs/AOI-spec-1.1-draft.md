@@ -651,6 +651,21 @@ What Step 2 decided, as work. Nothing here runs a model.
   names. `npm run check:publication` re-derives both published files byte for byte.
   When the scorer reads 1.1's runs, the prose row is to read the mode records of
   1.1's freeze and find the rebuilt scaffold the same way.
+- **T's version-mixing classifier: admitted (audit §307).** Its forms
+  (`catalog/classifiers/version-forms-1.1.json`, fourteen patterns over the two
+  Migration tasks, with the named forms it does not count and why) and its 200
+  items (`tools/classifiers/items/`) were committed before the classifier was
+  written. `tools/classifiers/version-mixing.mjs` reads scripts with the
+  TypeScript parser and templates with a tokenizer that never reads a comment, a
+  string or page text. Every starting tree is classified as mixing and every
+  reference as not; on the items κ = 0.99 (100 of 100 positives, 99 of 100
+  negatives), the one false positive being one the registered wording of
+  `react.class-lifecycle` makes, kept as registered. `tools/check-classifiers.mjs`
+  holds the record `corpus/classifier-conformance-1.1.json`. On 1.0's 400 Migration
+  runs it finds no mixing at any framework: carry-forward 21 closes, since an
+  unmigrated tree now fails the mixing view, but on that evidence T gains no
+  separation, and 1.1 adds no Migration task. T's scoring with the view is the
+  scorer's, with the views.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 

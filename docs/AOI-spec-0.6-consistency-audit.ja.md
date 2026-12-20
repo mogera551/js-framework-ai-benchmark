@@ -57053,3 +57053,45 @@ Step 3 の 7：F と T の分類器と、その適合テスト（#24）。
 T の分類器から作る（範囲が小さく、carry-forward 21 を閉じる）。次に F の分類器。どちらも適合性の例と置換表を先に固定してから分類器の判定を測る。
 
 ---
+
+## §307 Step 3 の 7（T）—— T の版混在の分類器を作り、200 例で κ 0.99（偽陰性 0・偽陽性 1）で認めた。1.0 の Migration 400 本では混在 0
+
+2026-12-20。§306 の判断 4 の実装。登録と例を分類器より先に commit し（`f37a5318`）、そのあと分類器を書いて測った。
+
+### 1. 先に固定したもの（`f37a5318`）
+
+- **旧い形の登録** `catalog/classifiers/version-forms-1.1.json`：Migration 課題 2 本（t-stock-list、t-feed-page）× 5 FW について、manifest の `migration.previous_api` が名指す旧い形と、それを数えるパターン 14 個。名指されているが数えない形は理由とともに `not_encoded` に置いた——svelte の onMount と angular の ngOnInit（現行の API。angular の参照実装自身が ngOnInit で読み込む）、svelte の「let で状態」と angular の「signal でなくクラスの欄」（不在であって、あるものを見るパターンでは決まらない）、angular の CommonModule（現行の standalone コンポーネントも pipe のために import しうる。CommonModule が届けていた構造ディレクティブは数える）。catalog の stamp は固定のファイル一覧だけを覆うので、1.0 の凍結物は動かない。
+- **適合性の例 200** `tools/classifiers/items/t-<fw>.mjs`：FW ごとに正例 20・負例 20、課題ごとに 10・10。正例は参照実装に旧い形を 1 か所残したもの（クラスコンポーネントの子、`on:click` 一つ、`$:` 一行、`*ngIf` 一つ、`classList` 一つ、`createEffect` からの transport の呼び出しなど）。負例は参照実装そのもの（課題ごとに 1）と、正例に似ているが正例でないもの——旧い形をコメント・文字列・属性値・画面のテキストに書く、同じ名前の現行 API（`computed` の import、hook の setter を `setState` と名付ける、`runes={true}`、`bind:`・`class:` ディレクティブ、`[ngClass]`、`@switch`）、別の出所の同名の識別子（手元の `Component` 基底クラス、`./store` の `writable`、手元で定義した `createEffect`）。
+- **組み立て** `tools/classifiers/items.mjs`：参照実装の src/ の code ファイルに例の編集を当てる。find が当てる時点で一度だけ現れること、足すファイルが無いこと、件数が登録どおりであることを確かめ、分類器は走らせない。作業ツリーの参照実装は autocrlf で CRLF なので、読むときに LF に揃える。
+
+### 2. 分類器
+
+- `tools/classifiers/version-mixing.mjs`：`classifyMixing({ framework, task, files })`。登録がその課題と FW に名指す形だけを照合し、登録にないパターン名や登録の無い課題は断る。
+- `tools/classifiers/lib/sources.mjs`：スクリプトは TypeScript のパーサで読む（.ts/.tsx、vue の各 `<script>`（setup か否か）、svelte の各 `<script>`（instance か module か））。テンプレートは vue の `<template>`、svelte のマークアップ（スクリプトとスタイルを空白にして位置を保つ）、angular のデコレータの `template` と `templateUrl` の .html。
+- `tools/classifiers/lib/markup.mjs`：要素と属性だけを読む字句解析器。コメント、`<script>`・`<style>` の中身、svelte の `{…}`、vue・angular の `{{ … }}` を丸ごと飛ばすので、式の中の `<` や `>`、画面のテキスト、ほかの属性の値から属性を読むことはない。
+- パターンは登録の文言どおりに実装した。import の出所を見るもの（react の Component は 'react' から、solid の createEffect は 'solid-js' から、transport は `/transport` で終わる module から）と、見ないもの（angular の `@NgModule`、vue の `defineComponent`）は登録の文言に従う。
+
+### 3. 測ったこと（`tools/check-classifiers.mjs`、記録 `corpus/classifier-conformance-1.1.json`）
+
+- **統制**：Migration 2 課題 × 5 FW の開始時のツリーは 10/10 で混在あり（登録した形のうち木にあるものをすべて見つけた）、参照実装は 10/10 で混在なし。
+- **適合性**：正例 100 のうち 100 を混在あり、負例 100 のうち 99 を混在なし。κ = 0.99（偽陰性率 0、偽陽性率 0.01）で κ_R = 0.7 以上、**認めた**。FW ごとの κ は angular・solid・svelte・vue が 1、react が 0.95。
+- **偽陽性の 1 件は react.feed.n06**（コンポーネントでないクラスの `componentDidMount` メソッド）。登録は `react.class-lifecycle` を「クラスの中の componentDidMount・componentDidUpdate・componentWillUnmount のメソッド」と書いており、この例はそれに当たる。分類器を書く前に、この食い違いに気づいていた。結果を見てからパターンを直すと事前登録の意味がなくなるので、登録どおりに実装して偽陽性として記録した。直すなら、次の版の登録で「Component を継承するクラスの中の」とする。
+- 記録には、分類器・登録・例の表・組み立てのファイルの sha256 とその digest、200 例それぞれの判定、誤りの一覧を置いた。check-classifiers は記録と違う測定（判定、件数、ファイルの digest、合否）で落ちるので、分類器が動けば測り直して記録し直すことになる。run-suite の check に入れた。
+- 例を書いたのは分類器と同じ作者で、偽陽性の 1 件も作者が書く前に予想できた。κ の高さはこの条件の上のものであることを限界として書く（§306 の判断 2）。
+
+### 4. 採点しない読み：1.0 の Migration の 400 本
+
+1.0 の Stage 5 の Migration の run（2 課題 × 5 FW × 2 モデル × C2・C3、400 本、すべて提出あり）の最後の提出に分類器を当てた。エラーは 0、**混在ありは 0 本**（5 FW とも 80 本中 0）。§284 の文字列検索（`tools/score/migrated.mjs`）の「green な run は旧い形を残していない」と同じ結果になった。
+
+- carry-forward 21 は閉じる。開始時のツリーは混在ありと判定されるので、移行しない run は版混在のビューで落ちる。
+- ただし 1.0 の証拠の上では、版混在の率はどの FW も 0 で、T の識別力は増えない見込み。1.1 の課題に Migration は足されないので、1.1 でも同じになりうる。1.1 の本文に書く。
+
+### 5. 検査
+
+test-classifiers 39/0（字句解析の 5、取り出しの 2、パターンごとの正例と負例 14 と全パターンの網羅と登録との一致、断る場合 2、例の組み立ての 6、κ と記録の照合 8。負の対照として、例が 1 つ欠けると件数で落ちる、判定が 1 つ動くと記録と違う、ファイルが動くと記録と違う）。check:quick 19/0（check-classifiers を含む）。
+
+### 6. 次
+
+T の採点への組み込み（w_mig・w_mix で版混在のビューを足すのは 1.1 の run を読む採点器で、Step 3 の 8）。F の分類器（§306 の判断 3）：先に置換表と例を固定し、各 FW の検査器を最終成果物に走らせる道具を作る。
+
+---

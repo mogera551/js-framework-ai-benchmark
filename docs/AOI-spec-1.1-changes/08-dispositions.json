@@ -149,5 +149,19 @@
     "settled": "The test and check entry points and 1.0's re-derivation check are in the README and package.json.",
     "ground": "audit §290.",
     "no_edit": "An instrument of the repository, not a rule of the text."
+  },
+  {
+    "id": "#19 the tools refuse an argument they do not know",
+    "kind": "instrument",
+    "items": [
+      "#19"
+    ],
+    "closes": {
+      "#19": "carried"
+    },
+    "open": "tools/retrieve.mjs, tools/judge.mjs and tools/tokenizer.mjs still ignore an argument they do not know. Their digests are retriever@, judge@ and tokenizer@, on which §7.6 compares versions, and 1.1 keeps 1.0's; the check goes in with the next change each of them takes.",
+    "settled": "Every tool but those three refuses an argument it does not know and prints its usage on --help; push-bundle does from 1.1, the harness it belongs to being frozen anew.",
+    "ground": "audit §290 (the argument check in 77 tools; five stamped tools left for Step 3), §301 (the harness) and §317 (the user's decision on the recommendation: push-bundle checked, retrieve, judge and tokenizer kept at 1.0's identities).",
+    "no_edit": "An instrument of the repository, not a rule of the text."
   }
 ]

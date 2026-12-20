@@ -57415,3 +57415,25 @@ pilot が決める値（N_idle、run_limit、p₁・u₀・v₀）、§9-4 が�
 build-1.1 --check、test-build-1.1 20/0、test-score-1.1 46/0、test-score 119/0、check:publication はバイト一致、test:quick 43/0、check:quick 19/0。1.0 との語単位の差分で消えた語は 62 か所で、どれも意図した置き換え。
 
 ---
+
+## §317 Step 3 の 9（5）—— #19：push-bundle も知らない引数を断る。retrieve・judge・tokenizer は 1.0 の識別子のまま残し、後の版へ
+
+2026-12-20。ユーザーの判断（推奨の A）。
+
+### 1. 選択肢と理由
+
+- **A（採った）**：`tools/push-bundle.mjs` だけ直す。push-bundle はハーネスの module の一覧（`HARNESS_MODULES`）に入っていて、1.1 では非公開物を読むために既に中身が変わっている。ハーネス自体も変わっているので、`harness@` は 1.1 の凍結で新しい識別子になる。検査を足しても、比較の面で失うものが無い。
+- **B**：4 本とも直す。`retriever@`・`judge@`・`tokenizer@` の digest が動き、§7.6 が版をまたいで比べる条件（D_conv は judge@、R と検索は retriever@、トークン数は tokenizer@ の一致）が 1.0 と切れる。振る舞いが同じでも、条件は識別子の一致。
+- **C**：どれも直さない。
+
+### 2. したこと
+
+- `tools/push-bundle.mjs`：コマンドとして走るときだけ `guardArgs`（`--variant`・`--budget`・`--corpus`・`--json`、位置引数 2）。使い方の行に `--corpus` を足した。知らない引数は exit 2、`--help` は使い方。ハーネスは関数を import するので、ハーネスの動きは変わらない。
+- `README.md`：検査しない道具は 3 本と書き直した。
+- 変更の記録 `08-dispositions.json` に #19（持ち越し、開いているもの：3 本の検査は、それぞれが次に変わるときに入れる）。50 項目のうち 43 を閉じた。
+
+### 3. 検査
+
+test-cli 25/0、push-bundle は知らない引数で exit 2、通常の引数では前と同じ出力。
+
+---

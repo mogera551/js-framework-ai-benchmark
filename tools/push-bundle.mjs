@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // The push injector of §3.1: the C1 bundle.
 //
-//   node tools/push-bundle.mjs <task-id> <framework> [--variant v1] [--budget 2000] [--json]
+//   node tools/push-bundle.mjs <task-id> <framework> [--variant v1] [--budget 2000] [--corpus f] [--json]
+//
+// It refuses an argument it does not know (#19; audit §317): 1.1 re-freezes the
+// harness this module is part of, so the check moves no identifier 1.0 compared on.
 //
 // §3.1: "The C1 push bundle is assembled by the harness, not the agent: the
 // fixed retriever is applied to the run's own prompt over the WHOLE sealed
@@ -33,6 +36,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rank, load, VERSION as RETRIEVER, RULE } from './retrieve.mjs';
 import { memberPath } from './lib/withheld.mjs';
+import { guardArgs } from './lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -143,6 +147,7 @@ const RUN_AS_COMMAND = process.argv[1]
   && import.meta.url === new URL(`file:///${process.argv[1].split(String.fromCharCode(92)).join('/')}`).href;
 
 if (RUN_AS_COMMAND) {
+  guardArgs(import.meta.url, { string: ['--variant', '--budget', '--corpus'], boolean: ['--json'], positionals: 2 });
   const positional = args.filter((a, i) => !a.startsWith('--') && !['--variant', '--budget', '--corpus'].includes(args[i - 1]));
   const [taskId, framework] = positional;
   if (!taskId || !framework) {

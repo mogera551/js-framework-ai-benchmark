@@ -96,6 +96,7 @@ const tests = () => readdirSync(join(ROOT, 'tools'))
  */
 const CHECKS = [
   { name: 'build-1.0 --check', argv: ['tools/consolidate/build-1.0.mjs', '--check'], needs: [] },
+  { name: 'build-1.1 --check', argv: ['tools/consolidate/build-1.1.mjs', '--check'], needs: [] },
   { name: 'check-consolidation', argv: ['tools/check-consolidation.mjs'], needs: [] },
   { name: 'check-sweeps 0.9', argv: ['tools/check-sweeps.mjs', 'docs/AOI-spec-0.9-consolidated.md', '--register', 'docs/AOI-spec-0.9-editing.md'], needs: [] },
   { name: 'check-catalog', argv: ['tools/check-catalog.mjs', 'catalog/core-norms.json'], needs: [] },

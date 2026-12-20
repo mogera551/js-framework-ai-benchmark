@@ -741,6 +741,17 @@ What Step 2 decided, as work. Nothing here runs a model.
   Carry-forward 20 stays open with this evidence: a later version registers the
   reading of a flag before it measures the sample it scores.
 - **Step 3, 8 is done.** Next is 9: 1.1's text.
+- **1.1's text is built as 1.0's was (audit §313, the user's decision on the
+  recommendation).** `tools/consolidate/build-1.1.mjs` applies the changes recorded in
+  `docs/AOI-spec-1.1-changes/` to 1.0's text and rationale file, with build-1.0.mjs's
+  refusals (a moved §6.4 value among them), and writes `docs/AOI-spec-1.1.md` and
+  `docs/AOI-spec-1.1-rationale.md`. Its ledger is this document's two disposition
+  tables (50 items); a change names the items it bears on and the ones it closes, as
+  settled, carried or declined, and `--open` lists what no change closes yet, which
+  is the definition of done's first condition. What Steps 2 and 3 decided is written
+  now; the values the pilot sets, §7.6's declaration and the limitations that rest on
+  results are written at Step 5, with a kind of change for a value that names its
+  registry object.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 
@@ -791,3 +802,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-20 | Step 3, 7, added to the pre-registration: the classifiers are admitted at κ ≥ κ_R = 0.7 against the labels known by construction on 200 items each, FN and FP published; the items are injected into the references from a table registered before the pilot; F reads each framework's own checker and the import sources, with svelte's unchecked build and the zero-rate panel published; T counts the previous-API forms each Migration manifest names — all on the recommendation | §306 |
 | 2026-12-20 | Step 3, 8: F's micro rate over the references to the framework's API in scripts; #11 on the assertions the trap's negative control fails; #23's false flags on the ten references, both routes measured again, a flag counted only from a rule that caught a violation of that norm — all on the recommendation | §309 |
 | 2026-12-20 | Step 3, 8: I scored on 1.0's frozen classification although vue's n-late-response-writes-to-gone-view passes the all-flag rule on the registered sample under #23's reading; the finding published with #23 and in carry-forward 20, the reading of a flag left to a later version — on the recommendation (A). Step 3, 8 ends | §312 |
+| 2026-12-20 | Step 3, 9: 1.1's text built from 1.0's and a record of every change, by a tool, its ledger the disposition tables — on the recommendation (A) | §313 |

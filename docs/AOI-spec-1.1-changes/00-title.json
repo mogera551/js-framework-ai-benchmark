@@ -1,0 +1,31 @@
+[
+  {
+    "id": "the title block",
+    "kind": "user",
+    "settled": "1.1's title block: a draft until it is adopted, built from 1.0's text and the recorded changes.",
+    "ground": "audit §289 and §313; the adoption writes the date and the status.",
+    "edits": [
+      {
+        "in": "title",
+        "find": "**Version**: 1.0",
+        "replace": "**Version**: 1.1 — draft"
+      },
+      {
+        "in": "title",
+        "find": "**Date**: 2026-12-17",
+        "replace": "**Date**: 2026-12-20 (draft)"
+      },
+      {
+        "in": "title",
+        "find": "**Status**: Design proposal — **1.0, adopted; this edition is canonical and supersedes 0.9 and every earlier design document.** It is 0.9's normative text with a recorded diff: `docs/AOI-spec-1.0-changes/` holds every change with its ground, and `tools/consolidate/build-1.0.mjs --check` shows that this text is what they make. It takes 0.9's measurement, AOI@2026-12, as its first (§14, §15), and no change moves a value that measurement published. The reasons for the rules are in `docs/AOI-spec-1.0-rationale.md`, under the heading of the section each belongs to; that file is not normative, and a reason another section cites by name stays here. The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`, as `docs/AOI-spec-1.0-editing.md` amends them; they bind its editors, and no run, score or publication. The history of the text is in the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records.",
+        "replace": "**Status**: Design proposal — 1.1, not adopted; 1.0 (`docs/AOI-spec-1.0.md`) is canonical until it is. 1.1 is 1.0's text with a recorded diff: every change is in `docs/AOI-spec-1.1-changes/` with its ground and the items of `docs/AOI-spec-1.1-draft.md` it bears on, and `tools/consolidate/build-1.1.mjs` builds this file from them. 1.1 is a version that measures (§14-1). Its scored measurement runs only where its pilot admits a task by the criteria the draft registered before the pilot ran, and §7.6 declares its comparability with AOI@2026-12. The reasons for the rules are in `docs/AOI-spec-1.1-rationale.md`, under the heading of the section each belongs to; that file is not normative, and a reason another section cites by name stays here. The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`, as `docs/AOI-spec-1.0-editing.md` amends them; they bind its editors, and no run, score or publication. The history of the text is in the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records."
+      },
+      {
+        "file": "rationale",
+        "in": "title",
+        "find": "# AOI 1.0 — design rationale (not normative)\n\nThis file holds the reasons for `docs/AOI-spec-1.0.md`'s rules, in 0.9's words as far as a\nreason can stand apart from its rule, with the changes `docs/AOI-spec-1.0-changes/` records.",
+        "replace": "# AOI 1.1 — design rationale (not normative)\n\nThis file holds the reasons for `docs/AOI-spec-1.1.md`'s rules: 1.0's, in 0.9's words as far as a\nreason can stand apart from its rule, with the changes `docs/AOI-spec-1.0-changes/` records, and\nthe changes `docs/AOI-spec-1.1-changes/` records."
+      }
+    ]
+  }
+]

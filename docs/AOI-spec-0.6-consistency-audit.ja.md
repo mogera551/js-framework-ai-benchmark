@@ -57095,3 +57095,53 @@ test-classifiers 39/0（字句解析の 5、取り出しの 2、パターンご�
 T の採点への組み込み（w_mig・w_mix で版混在のビューを足すのは 1.1 の run を読む採点器で、Step 3 の 8）。F の分類器（§306 の判断 3）：先に置換表と例を固定し、各 FW の検査器を最終成果物に走らせる道具を作る。
 
 ---
+
+## §308 Step 3 の 7（F）—— F の借用・捏造の分類器を作り、借用 κ 1.0・捏造 κ 0.98 で認めた。Step 3 の 7 はこれで終わる
+
+2026-12-20。§306 の判断 3 の実装。T と同じく、規則と例を分類器より先に commit し（`8a6c6899`）、そのあと分類器を書いて測った。
+
+### 1. 先に固定したもの（`8a6c6899`）
+
+- **規則** `catalog/classifiers/f-rules-1.1.json`。
+  - 検査器：react・solid は `tsc -p tsconfig.app.json --noEmit`、vue は `vue-tsc`（テンプレートも）、svelte は `svelte-kit sync` のあと `svelte-check --output machine-verbose`、angular は scaffold の strictTemplates のまま `ngc -p tsconfig.app.json`。
+  - 捏造として数える診断：FW のパッケージに無い export（TS2305・TS2724・TS2614）、FW のパッケージに無い subpath（TS2307）、FW の型に無いメンバー（TS2339・TS2551、`typeof import(…)`・丸ごと import した名前の typeof・rune などの ambient 名の typeof・FW が export する型名）、FW の呼び先への引数違い（TS2554・TS2555・TS2556・TS2769・TS2345、呼び先は FW から import した名前か、丸ごと import した名前のメンバーか、ambient 名）、名前違いの rune・マクロ（TS2304・TS2552、vue は `define…`・`with…`、svelte は `$…`）。
+  - 借用：他の FW のパッケージからの import、他の FW が export し自分の FW は export しない名前の自 FW からの import（診断から）、react 以外での `'use client'`・`'use server'`、ネイティブ要素の上の他 FW の属性（react の `class`・`for`・`classList`・小文字の `on…`・`v-…`、solid の `className`・`htmlFor`・`v-…`、svelte・vue・angular のテンプレートは FW ごとの表）。angular の `@…` は Angular 自身のアニメーションのトリガーなので数えない。
+  - 数えないもの（理由つき）：angular の NG 診断（import の欠け、走らせた側の欠け）、svelte のコンパイラの診断（旧い形は T の範囲、名前違いの rune は TS2552 で数える）、TS2322 などの代入の型、走らせた側の型・関数・名前、`this` 経由で届く FW のオブジェクトのメソッドへの引数違い、src/ の外と出荷テストのファイル。
+  - 書く前に一点直した：呼び出しの規則が「FW から import した呼び先」だけを見ていて、`$state(1, 2)` のような ambient 名の引数違いを数えなかった。測る前なので設計の修正として ambient 名を呼び先に足した。
+- **export 一覧** `catalog/classifiers/f-exports-1.1.json`：`tools/classifiers/build-f-exports.mjs` が、凍結 scaffold の install の型定義から TypeScript の checker で導く（angular 5 module・react 3・solid 3・svelte 10・vue 1、値と型の両方）。手で書かない。
+- **検査器の部品** `tools/classifiers/lib/checkers.mjs`：凍結 scaffold を記録と照合して一時ディレクトリに一度だけ `npm ci` で入れ、成果物はその中に作るディレクトリに置く。node のモジュール解決が親の node_modules までさかのぼるので、リンクを作らず、後片付けで消すのは書いたものだけ。
+- **例** `tools/classifiers/items/f-<fw>.mjs`：FW ごと・課題ごとに、借用の正例 10（うち 4 は捏造の負例を兼ねる）、捏造の正例 10（うち 4 は借用の負例を兼ねる）、両方の負例 6（参照実装、コメント、画面のテキスト、現行の API、走らせた側の型の誤り・名前の誤り、FW の API と同名の手元の関数）。各分類が 200 例（FW ごとに 20・20、課題ごとに 10・10）、例は計 260。
+
+### 2. 確かめたこと（作る前）
+
+- 5 FW の検査器は 0.5〜3.4 秒で終わり、2 課題の参照実装に診断は 0。
+- **angular の ngc は、スクリプトに型の誤りがあるとテンプレートの診断を出さない**（スクリプトだけの誤りでは出ない、テンプレートだけの誤りでは出る）。スクリプトに FW と関係の無い型の誤りがある成果物では、テンプレートの捏造が見えない。限界として書く。
+
+### 3. 分類器
+
+`tools/classifiers/f-classifier.mjs`：`classifyConfidentErrors({ framework, files, excluded })` が検査器を走らせ、`classifyWith` が規則で振り分ける。借用の形はコード（TypeScript の木とマークアップの字句解析器）から読み、コメント・文字列・画面のテキストは読まない。同じ位置の同じ出来事は一つに数える（§6.2 の micro はこの数、macro は一つ以上ある成果物）。
+
+### 4. 測ったこと（記録 `corpus/classifier-conformance-1.1.json`）
+
+- **統制**：2 課題 × 5 FW の参照実装は、検査器の診断が 10/10 で 0。
+- **借用**：κ = 1.0（正例 100 中 100、負例 100 中 100）。**認めた**。
+- **捏造**：κ = 0.98（正例 100 中 98、負例 100 中 100、偽陰性率 0.02、偽陽性率 0）。**認めた**。FW ごとの κ は solid・svelte・vue が 1、angular・react が 0.95。見逃した 2 件はどちらも登録の文言が生むもので、直さずに記録した。
+  - angular.stock.i08（`this.name.set('', '')`）：`this` 経由の値のメソッドへの引数違いは数えないと登録に書いた限界そのもの。
+  - react.feed.i16（`import * as R from 'react'` の `R.useFeed()`）：TypeScript は名前空間 import をどんな名前で付けても型を `typeof React`（@types/react が宣言する名前空間の名）と表示する。登録は「丸ごと import した名前（ここでは `R`）の typeof」なので当たらない。`React` という名で import した react.stock.i04 は捕まえた。直すなら、次の版の登録で「FW の型定義が宣言する名前空間の typeof」を足す。
+- 1 回目の測定のあと、自己検査のために分類器を二つの関数に分けた（`classifyWith` を出す、振る舞いは変えない）。ファイルの digest が動いたので測り直し、200 例 × 2 分類の判定が 1 回目と同じであることを確かめて記録した。T の記録も、例の組み立て（items.mjs）に F の表を足して digest が動いたので測り直した（判定は §307 と同じ）。
+- 例を書いたのは分類器と同じ作者であることは限界として書く（§306 の判断 2）。とくに借用の κ 1.0 は、作者が書いた属性の表と作者が書いた例の上の値である。
+
+### 5. 1.1 で F がどう読まれるか
+
+- §306 で書いたとおり、react・solid・vue・angular の green な成果物は build の型検査を通っているので、捏造の診断が出るのは green でない提出と svelte の成果物になる。借用の属性やコードの形は型検査と関係なく数える。
+- φ はパネルの中央の FW の率で決まり、0 なら率ゼロのパネルとして F は測定不能になる（§6.2）。どちらになるかは 1.1 の run が決める。
+
+### 6. 検査
+
+test-classifiers 56/0（§307 の 39 に、F の規則ごとの両側の検査 15 と F の例の組み立て 2 を足した）。check-classifiers は F で各例に検査器を走らせるので数分かかり、run-suite では slow の check にした。
+
+### 7. 次
+
+Step 3 の 8：ビュー（#11・#23・#15）と 0.8 の trace を読む採点器（T の版混在のビュー、F の micro・macro の率と φ の読み、出荷テストのファイルの除外を含む）。
+
+---

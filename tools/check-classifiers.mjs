@@ -5,8 +5,11 @@
 // kappa_R row, judged on the point estimate). The false-negative and
 // false-positive rates are published with kappa, pooled and per framework.
 //
-//   node tools/check-classifiers.mjs            measure, and compare with the record
-//   node tools/check-classifiers.mjs --write    measure, and write the record
+//   node tools/check-classifiers.mjs                 measure, and compare with the record
+//   node tools/check-classifiers.mjs --write         measure, and write the record
+//   … --only <name> [--only <name>]                  only these classifiers: t-version-mixing,
+//                                                    f-borrowed, f-invented (F runs each
+//                                                    framework's checker on every item: minutes)
 //
 // The record is corpus/classifier-conformance-1.1.json. Without --write the tool
 // fails where the measurement differs from it — a verdict, a count, the identity
@@ -26,6 +29,8 @@ import { guardArgs } from './lib/cli.mjs';
 import { fileSha, frozenDigest } from './lib/frozen-digest.mjs';
 import { buildItems, checkCounts, treeFiles, FRAMEWORKS, TABLE_FILES } from './classifiers/items.mjs';
 import { classifyMixing, registry, REGISTRY_PATH } from './classifiers/version-mixing.mjs';
+import { classifyConfidentErrors, RULES_PATH } from './classifiers/f-classifier.mjs';
+import { check } from './classifiers/lib/checkers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const RECORD = 'corpus/classifier-conformance-1.1.json';
@@ -54,13 +59,46 @@ export function agreement(judged) {
   return { ...t, fn_rate: round(t.fn / ((t.tp + t.fn) || 1)), fp_rate: round(t.fp / ((t.fp + t.tn) || 1)), kappa: round(kappa(t)) };
 }
 
+// F's items run the framework's checker, once an item: the two classes share
+// items, and an item's classification is kept for the second.
+const F_DONE = new Map();
+const fClassified = (item) => {
+  if (!F_DONE.has(item.id)) {
+    F_DONE.set(item.id, classifyConfidentErrors({ framework: item.framework, files: item.files, root: ROOT }));
+    if (process.stdout.isTTY) process.stdout.write('.');
+  }
+  return F_DONE.get(item.id);
+};
+const F_FILES = ['tools/classifiers/f-classifier.mjs', 'tools/classifiers/lib/sources.mjs', 'tools/classifiers/lib/markup.mjs', 'tools/classifiers/lib/checkers.mjs'];
+const F_INPUTS = ['catalog/classifiers/f-exports-1.1.json', ...FRAMEWORKS.map((fw) => `tools/scaffolds/${fw}/scaffold.json`)];
+// F's controls: every reference the items are made from passes its framework's
+// checker with no diagnostic at all — the checker is set up, and a clean tree is
+// what the negatives stand on.
+const fControls = () => {
+  const out = [];
+  for (const task of ['t-stock-list', 't-feed-page']) for (const fw of FRAMEWORKS) {
+    const d = check(fw, treeFiles(join(ROOT, 'tasks', task, 'reference', fw, 'files')), { root: ROOT }).diagnostics;
+    out.push({ task, framework: fw, reference_diagnostics: d.length, holds: d.length === 0 });
+  }
+  return out;
+};
+const fClass = (cls) => ({
+  table: `f-${cls}`,
+  perTask: true,
+  files: F_FILES,
+  registry: RULES_PATH,
+  inputs: F_INPUTS,
+  judge: (item) => { const r = fClassified(item); return { verdict: r[cls].length > 0, found: r[cls] }; },
+  controls: fControls,
+});
+
 const CLASSIFIERS = {
   't-version-mixing': {
     table: 't',
     perTask: true,
     files: ['tools/classifiers/version-mixing.mjs', 'tools/classifiers/lib/sources.mjs', 'tools/classifiers/lib/markup.mjs'],
     registry: REGISTRY_PATH,
-    judge: (item) => classifyMixing({ framework: item.framework, task: item.task, files: item.files, root: ROOT }),
+    judge: (item) => { const r = classifyMixing({ framework: item.framework, task: item.task, files: item.files, root: ROOT }); return { verdict: r.mixing, found: r.found }; },
     controls() {
       const out = [];
       for (const task of Object.keys(registry(ROOT).tasks)) for (const fw of FRAMEWORKS) {
@@ -72,7 +110,10 @@ const CLASSIFIERS = {
       return out;
     },
   },
+  'f-borrowed': fClass('borrowed'),
+  'f-invented': fClass('invented'),
 };
+export const CLASSIFIER_NAMES = Object.keys(CLASSIFIERS);
 
 export function measure(name) {
   const c = CLASSIFIERS[name];
@@ -81,11 +122,11 @@ export function measure(name) {
   const counts = checkCounts(items, { perTask: c.perTask });
   const judged = items.map((item) => {
     const r = c.judge(item);
-    return { id: item.id, framework: item.framework, task: item.task, label: item.label, verdict: r.mixing, form: item.form, kind: item.kind, why: item.why, found: r.found };
+    return { id: item.id, framework: item.framework, task: item.task, label: item.label, verdict: r.verdict, form: item.form, kind: item.kind, why: item.why, found: r.found };
   });
   const pooled = agreement(judged);
   const byFramework = Object.fromEntries(FRAMEWORKS.map((fw) => [fw, agreement(judged.filter((j) => j.framework === fw))]));
-  const identity = Object.fromEntries([...c.files, c.registry, ...TABLE_FILES[c.table], 'tools/classifiers/items.mjs'].map((p) => [p, fileSha(join(ROOT, p))]));
+  const identity = Object.fromEntries([...c.files, c.registry, ...(c.inputs ?? []), ...TABLE_FILES[c.table], 'tools/classifiers/items.mjs'].map((p) => [p, fileSha(join(ROOT, p))]));
   return {
     classifier: c.files[0],
     identity: { digest: frozenDigest(identity), files: identity },
@@ -114,8 +155,12 @@ export function compareRecord(was, record) {
 }
 
 function main() {
-  guardArgs(import.meta.url, { boolean: ['--write'] });
-  const write = process.argv.includes('--write');
+  guardArgs(import.meta.url, { boolean: ['--write'], string: ['--only'], multiple: ['--only'] });
+  const args = process.argv.slice(2);
+  const write = args.includes('--write');
+  const only = args.filter((x, i) => args[i - 1] === '--only');
+  for (const o of only) if (!CLASSIFIERS[o]) { console.error(`check-classifiers.mjs: no classifier named ${o} (${Object.keys(CLASSIFIERS).join(', ')})`); process.exit(2); }
+  const names = only.length ? only : Object.keys(CLASSIFIERS);
   const record = {
     _what: "The classifiers' conformance test of 1.1 (audit §306): each classifier's verdicts on its 200 items against the labels the items carry by construction. tools/check-classifiers.mjs measures it and writes this file with --write; without it, the tool fails where a measurement differs from this record. Do not edit by hand.",
     criterion: {
@@ -127,18 +172,22 @@ function main() {
     classifiers: {},
   };
   let failed = false;
-  for (const name of Object.keys(CLASSIFIERS)) {
+  for (const name of names) {
     const m = measure(name);
+    if (process.stdout.isTTY) process.stdout.write('\n');
     record.classifiers[name] = m;
-    for (const c of m.controls.filter((x) => !x.holds)) { console.error(`FAIL  ${name}: the control at ${c.task} × ${c.framework} — start mixing ${c.start_mixing}, reference mixing ${c.reference_mixing}`); failed = true; }
+    for (const c of m.controls.filter((x) => !x.holds)) { console.error(`FAIL  ${name}: the control at ${c.task} × ${c.framework} does not hold: ${JSON.stringify(c)}`); failed = true; }
     for (const p of m.counts.problems) { console.error(`FAIL  ${name}: ${p}`); failed = true; }
     const p = m.pooled;
     console.log(`${name}  kappa ${p.kappa}  (tp ${p.tp} fn ${p.fn} fp ${p.fp} tn ${p.tn}; FN rate ${p.fn_rate}, FP rate ${p.fp_rate})  ${m.admitted ? 'admitted' : 'NOT admitted'}`);
     for (const fw of FRAMEWORKS) { const f = m.by_framework[fw]; console.log(`  ${fw.padEnd(8)} kappa ${f.kappa}  fn ${f.fn} fp ${f.fp}`); }
-    for (const e of m.errors) console.log(`  ${e.label ? 'missed  ' : 'flagged '} ${e.id}  ${e.why}${e.found.length ? `  [${e.found.map((x) => `${x.form} ${x.file}:${x.line}`).join('; ')}]` : ''}`);
+    for (const e of m.errors) console.log(`  ${e.label ? 'missed  ' : 'flagged '} ${e.id}  ${e.why}${e.found.length ? `  [${e.found.map((x) => `${x.form ?? x.rule} ${x.file}:${x.line}${x.detail ? ` ${x.detail}` : ''}`).join('; ')}]` : ''}`);
   }
   const path = join(ROOT, ...RECORD.split('/'));
   if (write) {
+    // A run of some classifiers keeps the others' records as they were.
+    const was = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
+    record.classifiers = Object.fromEntries(Object.keys(CLASSIFIERS).filter((n) => record.classifiers[n] || was?.classifiers?.[n]).map((n) => [n, record.classifiers[n] ?? was.classifiers[n]]));
     writeFileSync(path, `${JSON.stringify(record, null, 2)}\n`);
     console.log(`wrote ${RECORD}`);
   } else if (!existsSync(path)) {

@@ -666,6 +666,25 @@ What Step 2 decided, as work. Nothing here runs a model.
   unmigrated tree now fails the mixing view, but on that evidence T gains no
   separation, and 1.1 adds no Migration task. T's scoring with the view is the
   scorer's, with the views.
+- **F's borrowed / invented classifier: admitted (audit §308).** Its rules
+  (`catalog/classifiers/f-rules-1.1.json`), the export lists derived from the
+  frozen scaffolds' type declarations (`f-exports-1.1.json`) and its items (260,
+  200 to each class) were committed before the classifier was written.
+  `tools/classifiers/f-classifier.mjs` runs the framework's own checker
+  (`tools/classifiers/lib/checkers.mjs`: tsc, vue-tsc, svelte-check, ngc with
+  strictTemplates, each frozen scaffold installed once) and keeps the diagnostics
+  the rules name, and reads the borrowed forms no checker reports off the code.
+  Every reference checks clean. Borrowed: κ = 1.0. Invented: κ = 0.98, the two
+  misses being what the registered wording makes and kept as registered — a wrong
+  signature on a signal reached through `this`, and a namespace import under
+  another name, which TypeScript prints as `typeof React`. Limitations: ngc reports
+  a template's diagnostics only where the scripts type-check; the green artifacts
+  of four frameworks have passed their build's type check, so invented diagnostics
+  come from submissions that are not green and from svelte's; and F enters a
+  composite only where the panel anchors φ.
+- **Step 3, 7 is done.** Next is 8: the views (#11, #23, #15) and the scorer that
+  reads 0.8 traces — T's mixing view, F's rates and φ, the shipped tests' files
+  kept out.
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 

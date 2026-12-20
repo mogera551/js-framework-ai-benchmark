@@ -115,7 +115,7 @@ const CHECKS = [
   { name: 'check-push', argv: ['tools/check-push.mjs'], needs: ['documents'], slow: true },
   { name: 'check-attribution', argv: ['tools/check-attribution.mjs'], needs: [] },
   { name: 'check-judge', argv: ['tools/check-judge.mjs'], needs: [] },
-  { name: 'check-classifiers', argv: ['tools/check-classifiers.mjs'], needs: [] },
+  { name: 'check-classifiers', argv: ['tools/check-classifiers.mjs'], needs: [], slow: true },
   { name: 'check-freeze', argv: ['tools/check-freeze.mjs'], needs: [] },
 ];
 

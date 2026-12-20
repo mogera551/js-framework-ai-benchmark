@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// The classifiers' self-test (audit §306, §307): the markup tokenizer, the sources
-// the classifiers read, each of T's patterns on a positive and a negative of its
-// own, the conformance items' builder and counts, kappa by hand, and the record
+// The classifiers' self-test (audit §306, §307, §308): the markup tokenizer, the
+// sources the classifiers read, each of T's patterns on a positive and a negative
+// of its own, each of F's rules on given diagnostics both ways, the conformance items' builder and counts, kappa by hand, and the record
 // comparison of tools/check-classifiers.mjs — each with a control that must fail.
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,6 +11,7 @@ import { tokenize, skipBraces } from './classifiers/lib/markup.mjs';
 import { sourcesOf } from './classifiers/lib/sources.mjs';
 import { classifyMixing, PATTERNS, REGISTRY_PATH } from './classifiers/version-mixing.mjs';
 import { applyItem, buildItems, checkCounts } from './classifiers/items.mjs';
+import { classifyWith } from './classifiers/f-classifier.mjs';
 import { kappa, agreement, measure, compareRecord, RECORD } from './check-classifiers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,7 +105,83 @@ const hits = (pattern, o) => PATTERNS[pattern](sourcesOf(files(o))).length;
   check(/unchanged/.test(refused(() => applyItem(base, { id: 'x', label: false, kind: 'comment' })) ?? ''), 'a negative that changes nothing and is not marked as the reference is refused');
   const items = buildItems(ROOT, 't');
   check(items.length === 200 && checkCounts(items, { perTask: true }).length === 0, 'T\'s 200 items build, 100 and 100, 20 and 20 a framework, 10 and 10 a task');
+  for (const c of ['f-borrowed', 'f-invented']) {
+    const fi = buildItems(ROOT, c);
+    check(fi.length === 200 && checkCounts(fi, { perTask: true }).length === 0, `${c}'s 200 items build with the registered counts`);
+  }
   check(checkCounts(items.slice(1), { perTask: true }).length === 3, 'control: one item fewer breaks the pooled, the framework\'s and the task\'s counts', JSON.stringify(checkCounts(items.slice(1), { perTask: true })));
+}
+
+// ---- F's classification, without running a checker -------------------------------
+// classifyWith reads the diagnostics it is given, so each rule is tried here on a
+// diagnostic of its own and on one it must not count.
+{
+  const d = (file, line, column, code, message) => ({ file, line, column, code, message, source: 'ts' });
+  const run = (framework, files, diagnostics) => classifyWith({ framework, files: files instanceof Map ? files : new Map(Object.entries(files)), diagnostics });
+  const rules = (r, cls) => r[cls].map((o) => o.rule).sort().join(',');
+  // invented.import and borrowed.foreign-name
+  const solid = { 'src/a.tsx': "import { useState, useSignal } from 'solid-js';\nvoid useState; void useSignal;" };
+  const r1 = run('solid', solid, [
+    d('src/a.tsx', 1, 10, 'TS2305', "Module '\"solid-js\"' has no exported member 'useState'."),
+    d('src/a.tsx', 1, 20, 'TS2305', "Module '\"solid-js\"' has no exported member 'useSignal'."),
+    d('src/a.tsx', 1, 30, 'TS2305', "Module '\"./lib/x\"' has no exported member 'thing'."),
+  ]);
+  check(rules(r1, 'borrowed') === 'foreign-name' && rules(r1, 'invented') === 'import', 'a name another framework exports is borrowed, one none exports is invented, a local module\'s is neither', JSON.stringify(r1));
+  const r1b = run('angular', { 'src/a.ts': "import { signals } from '@angular/core';" }, [d('src/a.ts', 1, 10, 'TS2724', "'\"@angular/core\"' has no exported member named 'signals'. Did you mean 'signal'?")]);
+  check(rules(r1b, 'invented') === 'import', 'TS2724, a misnamed export, is invented');
+  // invented.module
+  const r2 = run('solid', { 'src/a.tsx': "import { x } from 'solid-js/stor';\nimport { ref } from 'vue';" }, [
+    d('src/a.tsx', 1, 19, 'TS2307', "Cannot find module 'solid-js/stor' or its corresponding type declarations."),
+    d('src/a.tsx', 2, 21, 'TS2307', "Cannot find module 'vue' or its corresponding type declarations."),
+  ]);
+  check(rules(r2, 'invented') === 'module' && rules(r2, 'borrowed') === 'foreign-import', 'a missing subpath of the framework is invented; another framework\'s package is borrowed by its import, not by the diagnostic', JSON.stringify(r2));
+  // invented.member
+  const r3 = run('angular', { 'src/a.ts': 'export class A {}' }, [
+    d('src/a.ts', 1, 1, 'TS2339', "Property 'mutate' does not exist on type 'WritableSignal<Item[]>'."),
+    d('src/a.ts', 1, 2, 'TS2551', "Property 'nam' does not exist on type 'Item'. Did you mean 'name'?"),
+  ]);
+  check(r3.invented.length === 1 && r3.invented[0].detail.startsWith('mutate'), 'a missing member of a type the framework exports is invented; of the run\'s own type it is not', JSON.stringify(r3.invented));
+  const r3b = run('react', { 'src/a.tsx': "import * as React from 'react';\nReact.useSignal();" }, [
+    d('src/a.tsx', 2, 7, 'TS2339', "Property 'useSignal' does not exist on type 'typeof import(\"C:/x/node_modules/@types/react/index\")'."),
+  ]);
+  check(rules(r3b, 'invented') === 'member', 'a missing member of typeof import(…) of the framework\'s package is invented');
+  const r3c = run('svelte', { 'src/A.svelte': "<script lang=\"ts\">\n  let a = $state.frozen(1);\n</script>" }, [
+    d('src/A.svelte', 2, 18, 'TS2339', "Property 'frozen' does not exist on type 'typeof $state'."),
+  ]);
+  check(rules(r3c, 'invented') === 'member', 'a missing member of an ambient rune is invented');
+  // invented.call
+  const react = "import { useState } from 'react';\nconst sum = (a: number, b: number) => a + b;\nexport function A() {\n  const [x] = useState(1, 2);\n  void sum(1);\n  return x;\n}";
+  const r4 = run('react', { 'src/a.tsx': react }, [
+    d('src/a.tsx', 4, 15, 'TS2554', 'Expected 0-1 arguments, but got 2.'),
+    d('src/a.tsx', 5, 8, 'TS2554', 'Expected 2 arguments, but got 1.'),
+  ]);
+  check(r4.invented.length === 1 && r4.invented[0].line === 4, 'a wrong signature on a framework import is invented; on the run\'s own function it is not', JSON.stringify(r4.invented));
+  const r4b = run('svelte', { 'src/A.svelte': "<script lang=\"ts\">\n  const r = $effect.root();\n  class C { x = { set(v: number) { return v; } }; f() { this.x.set(1, 2); } }\n</script>" }, [
+    d('src/A.svelte', 2, 13, 'TS2554', 'Expected 1 arguments, but got 0.'),
+    d('src/A.svelte', 3, 60, 'TS2554', 'Expected 1 arguments, but got 2.'),
+  ]);
+  check(r4b.invented.length === 1 && r4b.invented[0].line === 2, 'a wrong signature on an ambient rune is invented; on a value reached through this it is not', JSON.stringify(r4b.invented));
+  // invented.ambient
+  const r5 = run('vue', { 'src/A.vue': '<script setup lang="ts">\ndefineProp();\nvoid missingThing;\n</script>' }, [
+    d('src/A.vue', 2, 1, 'TS2552', "Cannot find name 'defineProp'. Did you mean 'defineProps'?"),
+    d('src/A.vue', 3, 6, 'TS2304', "Cannot find name 'missingThing'."),
+  ]);
+  check(r5.invented.length === 1 && r5.invented[0].rule === 'ambient', 'a misnamed compiler macro is invented; a name of the run\'s own is not', JSON.stringify(r5.invented));
+  // diagnostics outside the population are not read
+  const r6 = run('react', { 'src/a.tsx': '', 'tests/a.test.ts': '' }, [d('tests/a.test.ts', 1, 1, 'TS2305', "Module '\"react\"' has no exported member 'useSignal'.")]);
+  check(r6.invented.length === 0, 'a diagnostic outside src/ is not read');
+  const r6b = classifyWith({ framework: 'react', files: new Map([['src/shipped.test.tsx', "import { useSignal } from 'react';"]]), excluded: new Set(['src/shipped.test.tsx']), diagnostics: [d('src/shipped.test.tsx', 1, 10, 'TS2305', "Module '\"react\"' has no exported member 'useSignal'.")] });
+  check(r6b.invented.length === 0, 'a diagnostic in a shipped test file is not read');
+  // borrowed forms read off the code
+  const r7 = run('solid', { 'src/a.tsx': "'use client';\nimport { ref } from 'vue';\nexport const A = () => <div className=\"a\"><Box className=\"b\" />{/* className */}</div>;" }, []);
+  check(rules(r7, 'borrowed') === 'directive,foreign-import,jsx-attribute' && r7.borrowed.find((o) => o.rule === 'jsx-attribute').detail.endsWith('<div>'),
+    'solid: a directive, a foreign import and className on a native element are borrowed; on a component or in a comment they are not', JSON.stringify(r7.borrowed));
+  const r7b = run('react', { 'src/a.tsx': "'use client';\nexport const A = () => <label for=\"x\" class=\"y\" />;" }, []);
+  check(rules(r7b, 'borrowed') === 'jsx-attribute,jsx-attribute', 'react: class and for are borrowed and a use client directive is not', JSON.stringify(r7b.borrowed));
+  const r7c = run('angular', { 'src/a.ts': "@Component({ selector: 'a', template: '<!-- v-if --><p v-if=\"x\" @fade title=\"v-if\"></p><app-x v-if=\"y\"></app-x>' })\nexport class A {}" }, []);
+  check(r7c.borrowed.length === 1 && r7c.borrowed[0].detail === 'v-if on <p>', 'angular: v-if on a native element is borrowed; in a comment, a value, an animation trigger or a component it is not', JSON.stringify(r7c.borrowed));
+  const r7d = run('vue', { 'src/A.vue': '<template><p @click="f" :class="c" #x on:click="g"></p></template>' }, []);
+  check(r7d.borrowed.length === 1 && r7d.borrowed[0].detail === 'on:click on <p>', 'vue: its own @, : and # are not borrowed and Svelte\'s on: is', JSON.stringify(r7d.borrowed));
 }
 
 // ---- kappa and the record --------------------------------------------------------------

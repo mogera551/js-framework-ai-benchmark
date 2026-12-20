@@ -510,6 +510,47 @@ check is published. It is not a condition for the scored measurement.
 - The pilot needs credit and a key valid past 2027-01-08 (the current one expires
   then); both are the user's.
 
+**The classifiers' conformance test (added 2026-12-20, audit §306, before any run
+of 1.1).** Step 2, 4 admits a deterministic classifier as a judge when it passes a
+conformance test whose thresholds are registered before the pilot; this is that
+registration, decided by the user on the recommendation.
+
+- **The criterion is 1.0's.** Each classifier — F's borrowed class, F's invented
+  class, and T's version-mixing classifier, each on its own — is put to N_κ = 200
+  synthetic items (§6.4's κ_R row registers 200 for these classifiers): 100
+  positive and 100 negative, 20 and 20 a framework. It is admitted when Cohen's κ
+  between its verdicts and the labels the items carry by construction is at or
+  above κ_R = 0.7, judged on the point estimate as that row judges it. The labels
+  known by construction stand where 1.0 put a second blinded judge. The
+  false-negative and false-positive rates are published with κ, per framework and
+  pooled. No new constant is registered. A class below κ_R is handled as §6.2 and
+  §5.2-T handle an agreement below κ_R.
+- **The items are made by injection into the references** (§4.4's way: the label
+  is known by construction). A positive is a reference implementation with one
+  form injected from a substitution table written per framework and class before
+  the pilot — a borrowed form, an invented API, or a previous-version form. A
+  negative is a reference as it is, or with a change that resembles a positive and
+  is not one (a previous API named in a comment or a string, a current-API
+  identifier sharing an old name). The items and the table are written by the one
+  author who writes the classifiers, which is published as a limitation.
+- **F's classifier.** Invented: the framework's own checker is run on the final
+  artifact — `tsc` for react and solid, `vue-tsc` for vue, `svelte-check` for
+  svelte, `ngc` with the scaffold's `strictTemplates` for angular — and only the
+  diagnostics saying that an API the framework's packages declare does not exist,
+  is misnamed or is called with the wrong signature are counted. Borrowed: an
+  import from another framework's package, an import from the framework's own
+  package of a name another framework's package exports and this one does not,
+  and the cross-framework idioms of a table registered before the pilot (`className`
+  in a solid component, for one). Two things are published with F: svelte's
+  build runs no type check, so its green artifacts can carry what the other four
+  builds refuse; and F enters a composite only where the panel anchors φ (the F
+  transfer row), which a panel whose median framework has a rate of 0 does not.
+- **T's classifier** counts, by AST pattern, the previous-API forms each Migration
+  task's manifest names for the framework (`migration.previous_api`), the
+  patterns registered before the pilot. Its control: every starting tree is
+  classified as mixing and every reference as not. A previous-version form the
+  manifest does not name is not counted, which is published as a limitation.
+
 ### Step 3 — the instruments (no spend)
 
 What Step 2 decided, as work. Nothing here runs a model.
@@ -657,3 +698,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-19 | Step 2, 4: 1.0's axes and weights kept, new quantities as unscored views promoted only at a later version; views #11, #23, #15 now, #14 and #9 later; deterministic classifiers admitted by conformance test, F's and T's built and scored as 1.0 defines them — all on the recommendation | §296 |
 | 2026-12-19 | Step 2, 5 and 6: no-gold placements kept out of the pool; the weight norm checked at every demotion set, an L-only breach published only; 1.0's 16 tasks plus admitted candidates; the candidates as Generation L3, two Modification L4 tasks and an unscored continuous-change arm; #8 later, C-mix's set kept and §3.5's sentence narrowed — all on the recommendation | §297 |
 | 2026-12-19 | Step 2, 7: the pre-registration — four exploratory questions, adoption at a pooled first-submission green rate of 0.3 to 0.8, a published discrimination check read at 3, a pilot of about 1,020 runs — on the recommendation. Step 2 ends | §298 |
+| 2026-12-20 | Step 3, 7, added to the pre-registration: the classifiers are admitted at κ ≥ κ_R = 0.7 against the labels known by construction on 200 items each, FN and FP published; the items are injected into the references from a table registered before the pilot; F reads each framework's own checker and the import sources, with svelte's unchecked build and the zero-rate panel published; T counts the previous-API forms each Migration manifest names — all on the recommendation | §306 |

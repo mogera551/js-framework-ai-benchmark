@@ -3,6 +3,9 @@
 //
 //   node tools/harness.mjs <task-id> <framework> [--driver stub-green|stub-stall|stub-idle|stub-bad-open|anthropic]
 //        [--model claude-haiku-4-5] [--condition pull|c1] [--tau 8000] [--variant v1] [--trial 1] [--seed 0]
+//        [--series <id>:<stage>:<stages>:<own|reference> [--start-tree <dir>]]   a stage of a
+//        continuous-change series (§10-1, #12): the header's series, and with own the tree the
+//        previous stage last submitted in place of the task's own starting tree
 //        [--out traces/runs/<task>.<fw>.<driver>.json] [--work <dir>] [--keep]
 //        [--n-sub 6] [--run-limit 40] [--n-stall 2] [--n-idle 10]
 //
@@ -808,7 +811,7 @@ async function main() {
   // #19). Until 1.1 an argument the harness did not know was ignored and the run
   // went ahead on the defaults, which for a paid driver is a paid run.
   guardArgs(import.meta.url, {
-    string: ['--driver', '--model', '--effort', '--n-sub', '--run-limit', '--wall-clock-min', '--token-limit', '--n-stall', '--n-idle', '--idle-counts', '--call-timeout-ms', '--condition', '--tau', '--variant', '--trial', '--seed', '--work', '--out'],
+    string: ['--driver', '--model', '--effort', '--n-sub', '--run-limit', '--wall-clock-min', '--token-limit', '--n-stall', '--n-idle', '--idle-counts', '--call-timeout-ms', '--condition', '--tau', '--variant', '--trial', '--seed', '--work', '--out', '--series', '--start-tree'],
     boolean: ['--keep', '--keep-submissions'],
     positionals: 2,
   });
@@ -929,6 +932,28 @@ async function main() {
   // finding, not a workaround: §4.5-c does not say how a Comprehension
   // acceptance set receives artifact.snapshot.answer, and 0.7 should.
   const isComprehension = manifest.type === 'Comprehension';
+  // A STAGE OF A CONTINUOUS-CHANGE SERIES (§10-1, #12, audit §327). --series
+  // <id>:<stage>:<stages>:<own|reference> runs this task as that stage, which its
+  // manifest's series has to name; the run is unscored and its header carries the
+  // series (§2.1). An own start is the tree the previous stage last submitted,
+  // handed over with --start-tree in place of the task's own starting tree; a
+  // reference start is the task's own (stage 1 always, and a stage whose previous
+  // stage submitted nothing).
+  const seriesArg = flag('--series', null);
+  const startTreeDir = flag('--start-tree', null);
+  let series = null;
+  if (seriesArg !== null) {
+    const sm = /^([a-z0-9-]+):(\d+):(\d+):(own|reference)$/.exec(seriesArg);
+    if (!sm) fail(`--series is <id>:<stage>:<stages>:<own|reference>, not ${seriesArg}`);
+    series = { id: sm[1], stage: Number(sm[2]), stages: Number(sm[3]), start: sm[4] };
+    const ms = manifest.series ?? null;
+    if (!ms || ms.id !== series.id || ms.stage !== series.stage || ms.stages !== series.stages) fail(`${taskId} is not stage ${series.stage} of ${series.stages} of series ${series.id} (its manifest's series is ${JSON.stringify(ms)})`);
+    if (series.start === 'own' && !startTreeDir) fail('a stage started from its own earlier tree needs --start-tree');
+    if (series.start === 'reference' && startTreeDir) fail("a stage started from the reference is handed the task's own starting tree, and --start-tree names another");
+    if (series.stage === 1 && series.start === 'own') fail('stage 1 of a series starts from the reference');
+  }
+  if (startTreeDir !== null && !series) fail('--start-tree hands over a stage of a continuous-change series, and --series names none');
+  if (startTreeDir !== null && !existsSync(startTreeDir)) fail(`no tree at --start-tree ${startTreeDir}`);
   let answerKey = null;
   let answerSchema = null;
   let CORE = null;
@@ -1088,7 +1113,8 @@ async function main() {
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(from, to);
   }
-  if (spec.task.start_dir) copyDir(join(ROOT, spec.task.start_dir), proj);
+  if (startTreeDir) copyDir(startTreeDir, proj);
+  else if (spec.task.start_dir) copyDir(join(ROOT, spec.task.start_dir), proj);
   else if (isComprehension) copyDir(join(ROOT, spec.task.reference_dir), proj);
 
   // The frozen lockfile already holds the core set's own packages (the pair
@@ -1239,9 +1265,11 @@ async function main() {
   // so the baseline is that tree's passed set — and only a task that hands one
   // over has a baseline at all.
   let baseline = new Set();
-  if (spec.task.start_dir || given.length) {
+  if (spec.task.start_dir || given.length || startTreeDir) {
     for (const a of gradeTree().core) if (a.passed) baseline.add(a.test_id);
   }
+  // The tree a stage of a series starts from, hashed as a submission is (§2.2).
+  const fromTreeHash = series ? sha(walkTree(proj).map((f) => `${f} ${readFileSync(join(proj, f), 'utf8')}`).join(LF)) : null;
 
   // ---- the trace -------------------------------------------------------------------
   const events = [];
@@ -1319,6 +1347,7 @@ async function main() {
         run_limit: { wall_clock: rule.wall_clock_min, tokens: rule.token_limit, tool_calls: rule.run_limit },
         idle_counts: rule.idle_counts,
       },
+      ...(series ? { series: { ...series, from_tree_hash: fromTreeHash } } : {}),
     },
     events,
   };

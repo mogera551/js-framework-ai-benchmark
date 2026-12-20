@@ -57847,3 +57847,79 @@ test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43
   - 出発点は build でき、すでに通るのは manifest どおりの 2 件。
 - **ハーネスのスタブ。** vue・angular は green。svelte の負の対照は、出荷テストに 4/4 で通る。
 - **検査。** check-tasks OK、record-withheld 24 課題一致、test:quick 46/0、check:quick 20/20（非公開の repo あり）。
+
+## §327 候補の四つ目：継続的な変更の腕（出席簿の系列、5 段）と、段をつなぐ仕組み
+
+2026-12-21。§297 の「継続的な変更（#12）は採点しない腕」。1.1 の本文 §10-1 は次のように書く。
+- 系列は一つのアプリの段の並びで、各段は一つの run。
+- 段の出発点は前の段が終わった木。前の段が提出しなかったときは、その段の参照の出発点。
+- 公表するのは、各系列で green で終わった段の数。
+
+事前登録は 60 系列（5 FW × 2 モデル × 2 文言 × 3 seed）× 約 5 段 ≈ 300 run で、すべての段を走らせる勘定と合う。費用なし。
+
+### 1. 系列：クラスの出席簿（tasks/t-register-1〜5）
+
+| 段 | 足す要求 | 種類 | core |
+|---|---|---|---|
+| 1 | 生徒の追加（末尾へ。空白・同名は足さない）・削除・人数。白紙の scaffold から | Generation L1 | 3 |
+| 2 | 出欠の印（追加時は absent）と出席人数 | Modification L4 | 4 |
+| 3 | 赤・青の組（追加時は赤）、組の切り替え、All・Red・Blue での絞り込み。人数と出席人数は見えている生徒で数える | Modification L4 | 7 |
+| 4 | 渡す `src/lib/store.ts`（given）への保存と読み込み。読めない store は報告し、表示中の組は保存しない | Modification L4 | 9 |
+| 5 | 取り消し。追加・削除・印・切り替え・読み込みを一つずつ戻す。戻すものが無ければ「nothing to take back」 | Modification L4 | 11 |
+
+- 各段の core set は、それまでの段の assertion を全部含む。後の段で前の機能を壊すと、そこで落ちる。腕が数えるのはこれである。
+- 出発点ですでに通る assertion（`regressions.already_held`）は、前の段の全件。
+- 出荷テストは各段 2 件。
+- 文言は各段 v1・v2（本体）と v3（非公開）。
+- manifest は `selected: false` と `series: {id, stage, stages}`。どの割当の升にも入らない（腕は割当の外）。
+
+### 2. 段ごとの元から切り出す（`tools/build-series.mjs`）
+
+- 5 段 × 5 FW の参照実装を手で書き分けると食い違うので、FW ごとの元の部品を一つずつ書き、段の印で各段を切り出す。
+  - 行末の `@a+` / `@a-b` は、その範囲の段でだけ行を残す。
+  - `@a{` … `}@` は、その範囲の段でだけブロックを残す。
+  - 注釈の形は `//`、`/* */`、`{/* */}`、`<!-- -->`。
+- 元の置き場所：
+  - 本体：`tools/series/register/`（series.json、各 FW の files、共有の lib、TASK.md、文言）。
+  - 非公開：`series/register/`（core の元、mount、v3）。
+- 道具が段ごとに書くもの：参照実装、出発点（前の段の参照実装）、core set（非公開）、pair spec、manifest、出荷テストの README。
+- `--check` は書かずに食い違いを調べる。検査の一式に入れた（非公開の repo があるとき）。
+- mount は段 1〜5 で同じものを使う。store は段 4 からしか無いので、glob で読み、無ければ storeHolds を読まない。
+
+### 3. 段をつなぐ（ハーネスと pilot）
+
+- **ハーネス。** `--series <id>:<段>:<段の数>:<own|reference>` で run の見出しに `series` を書く。own のときは `--start-tree <dir>` を、課題の出発点の代わりに置く。`from_tree_hash` は、置いた木を提出と同じ式で計算する。次の指定は断る。
+  - manifest の series と合わない。
+  - own なのに木が無い。
+  - reference なのに木を渡した。
+  - 段 1 を own で始める。
+  - `--series` 無しで `--start-tree` を使う。
+- **`tools/lib/series.mjs`。**
+  - `seriesRuns`：各 run に `argvAt()` を持たせる。前の段を走らせた後で、own か reference かを決める。
+  - `handOn`：前の段の最後の提出から、前の段の出荷テストのファイルを除いた木を作る。エージェント自身のテストは残す。再試行で作業ディレクトリが複数あれば、いちばん新しいものを読む。削除は使わず、毎回新しい名前で作る。
+  - `stagesSurvived`：系列ごとに、green で終わった段を数える。
+- **`tools/pilot.mjs`。** 実行の輪が `argvAt` を読む。計画 `p1.1-arm` は事前登録どおり 300 run。`--stub` は 25 run（5 FW × v1 × seed 1、stub-green）。
+- **スタブの一斉確認（`traces/runs/pilot-1.1-arm-stub/`）。**
+  - 5 FW とも、段 1 は reference、段 2〜5 は own で始まった。
+  - vue の段 5 だけビルドに失敗した。vue の tsconfig では、配列の添字で読んだ値が `undefined` かもしれないと扱われ、`was[was.length - 1]` を代入できない（TS2322）。元の部品を、末尾の要素を確かめてから代入する形に直した。
+  - 直した版を、段 4 の提出から始めて走らせ直すと green。他の 24 run は green。
+- **連鎖して直したもの。** `measure-allocation` の θ_sat の特例と、古い pilot の計画（p6・saturation）が、選ばれていない系列の段 1（Generation L1）を数えていた。選ばれた課題に限った。
+
+### 4. 検査
+
+- `check-candidate`：5 段 × 5 FW すべてで、次を満たす（`corpus/candidates-1.1.json`）。
+  - 参照実装は 10 回とも全件 green で、毎回同じ判定。
+  - 出荷テストは参照実装で通る。
+  - 出発点は build でき、すでに通るのは前の段の全件。
+- `tools/test-series.mjs`（新）21/0：段の印の文法と拒否、前の段の提出の受け渡し、段ごとの引数の決め方、生き残りの数え方、ハーネスの拒否五つ。
+- その他：check-tasks OK、test:quick 47/0、check:quick 21/21（非公開の repo あり）。
+
+### 5. Step 4 の準備はここまで
+
+候補課題は四つ揃った。
+- t-day-takings（Generation L3）
+- t-department-discount（Modification L4）
+- t-book-search（Modification L4）
+- 出席簿の系列（腕）
+
+pilot の他の部分（1.0 の 16 課題の C2、Generation L3 の C0）は既存の課題で、これから計画を書く。その後が smoke run（費用あり。見積りをユーザーに出してから）。

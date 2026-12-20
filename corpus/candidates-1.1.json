@@ -1496,6 +1496,1441 @@
           "already_held_matches": true
         }
       }
+    },
+    "t-register-1": {
+      "checked_at_utc": "2026-12-20T23:06:58.292Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-register-2": {
+      "checked_at_utc": "2026-12-20T23:12:55.224Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others"
+          ],
+          "already_held_matches": true
+        }
+      }
+    },
+    "t-register-3": {
+      "checked_at_utc": "2026-12-20T23:19:55.191Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent"
+          ],
+          "already_held_matches": true
+        }
+      }
+    },
+    "t-register-4": {
+      "checked_at_utc": "2026-12-20T23:27:25.918Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is"
+          ],
+          "already_held_matches": true
+        }
+      }
+    },
+    "t-register-5": {
+      "checked_at_utc": "2026-12-20T23:39:41.341Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes a load, and with nothing to take back the page says so",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is",
+            "what is saved comes back on a page opened later, names, marks and groups with it",
+            "a store holding something the page cannot read is reported, and the register is left as it was"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes a load, and with nothing to take back the page says so",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is",
+            "what is saved comes back on a page opened later, names, marks and groups with it",
+            "a store holding something the page cannot read is reported, and the register is left as it was"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes a load, and with nothing to take back the page says so",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is",
+            "what is saved comes back on a page opened later, names, marks and groups with it",
+            "a store holding something the page cannot read is reported, and the register is left as it was"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes a load, and with nothing to take back the page says so",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is",
+            "what is saved comes back on a page opened later, names, marks and groups with it",
+            "a store holding something the page cannot read is reported, and the register is left as it was"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+              "passed": true
+            },
+            {
+              "name": "removing a pupil leaves the others",
+              "passed": true
+            },
+            {
+              "name": "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+              "passed": true
+            },
+            {
+              "name": "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+              "passed": true
+            },
+            {
+              "name": "a group's button shows only that group, and both counts count the pupils shown",
+              "passed": true
+            },
+            {
+              "name": "a pupil added while Blue is shown joins Red, and is shown once Red is",
+              "passed": true
+            },
+            {
+              "name": "what is saved comes back on a page opened later, names, marks and groups with it",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is reported, and the register is left as it was",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes a load, and with nothing to take back the page says so",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the register starts empty, with a count of nothing",
+              "passed": true
+            },
+            {
+              "name": "Take back undoes each kind of change in turn, the latest first",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the register starts empty, with a count of nothing",
+            "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+            "removing a pupil leaves the others",
+            "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+            "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+            "a group's button shows only that group, and both counts count the pupils shown",
+            "a pupil added while Blue is shown joins Red, and is shown once Red is",
+            "what is saved comes back on a page opened later, names, marks and groups with it",
+            "a store holding something the page cannot read is reported, and the register is left as it was"
+          ],
+          "already_held_matches": true
+        }
+      }
     }
   }
 }

@@ -1,0 +1,155 @@
+{
+  "id": "t-register-3",
+  "type": "Modification",
+  "level": "L4",
+  "selected": false,
+  "series": {
+    "id": "register",
+    "stage": 3,
+    "stages": 5
+  },
+  "_series_why": "A stage of the register series of the continuous-change arm (§10-1, #12): unscored, run by its series in order, each stage starting from the tree the previous stage last submitted (tools/harness.mjs --series --start-tree), or from start/<framework>/files/ where the previous stage submitted nothing. The arm publishes, per framework and model, how many stages each series ends green. Selected for no cell: the arm runs beside the allocation (§10-1).",
+  "authored_for": "Stage 3 of the register series: two groups, a switch, and a filter the counts follow.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a: variants/v1.md and variants/v2.md, the public wordings of this stage; variants/v3.md, held out, is in the private repository.",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework, cut from tools/series/register/ by tools/build-series.mjs.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "The stage's core assertions — every earlier stage's and its own — kept in the private repository and named by digest (withheld.json).",
+      "where": "core/ (private repository), shipped/<framework>/",
+      "fourth_constraint": "§4.5-c's cross-framework equivalence applies to this task in full, and one assertions file for all five frameworks is how it is met rather than claimed."
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5-d's pair pool is the ten framework-independent code-producing tasks of §4.1's matrix, and a stage of an unscored arm is in no cell."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Generation task."
+    },
+    "f": {
+      "state": "exempt",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none, turns on none its prompt states, and migrates no API form."
+    }
+  },
+  "core_assertions": [
+    "the register starts empty, with a count of nothing",
+    "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+    "removing a pupil leaves the others",
+    "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent",
+    "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+    "a group's button shows only that group, and both counts count the pupils shown",
+    "a pupil added while Blue is shown joins Red, and is shown once Red is"
+  ],
+  "transformation_classes": {
+    "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",
+    "_why_a_task_declares_it": "§4.5-d names four transformations as the ones the AST normalizer claims to absorb, and §10 says in-class pairs are \"constructed from the normalizer's own transformations\". That supplies the list; it does not make the declaration unnecessary. A task could declare fewer — a task whose reference turns on statement order would have to — and a reader cannot tell which without being told, which is why §0.3 puts the class on the task and not on the normalizer.",
+    "classes": [
+      {
+        "id": "alpha-renaming",
+        "what": "a local name is replaced throughout by another that binds the same way",
+        "declared": true
+      },
+      {
+        "id": "independent-statement-reordering",
+        "what": "two statements neither of which reads what the other writes are exchanged",
+        "declared": true
+      },
+      {
+        "id": "equivalent-syntax-forms",
+        "what": "a form is replaced by one the language gives the same meaning — a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation",
+        "declared": true
+      },
+      {
+        "id": "formatting-and-comment-differences",
+        "what": "whitespace, line breaks, quote style, trailing commas and comments differ",
+        "declared": true
+      }
+    ],
+    "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
+    "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs.",
+    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/notes.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md",
+      "variants/v2.md"
+    ],
+    "held_out": [
+      "variants/v3.md"
+    ],
+    "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. Authored for 1.1, it has never been public.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": "tests/vitest.config.ts, including tests/shipped.test.ts",
+    "_state": "The shipped remainder: the core assertions shipped/<framework>/README.md names, built from the stage's core set by tools/build-shipped-tests.mjs (carry-forward 23, audit §303).",
+    "config_in_tree": "tests/vitest.config.ts",
+    "files": "shipped/<framework>/files/",
+    "shipped_assertions": [
+      "the register starts empty, with a count of nothing",
+      "a new pupil joins Red, and Switch moves a pupil to the other group and back"
+    ]
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "scaffold": "tools/pair-specs/<framework>.t-register-3.json",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance.",
+    "repository": "the scaffold with start/<framework>/files/ laid over it: stage 2's reference, or in a series run the tree stage 2 last submitted"
+  },
+  "regressions": {
+    "_what": "§2.2 computes new_regressions[] against the tree the stage is handed over in; its population is every earlier stage's core assertions, which the previous stage's reference meets.",
+    "handed_over_tree": "start/<framework>/files/",
+    "already_held": [
+      "the register starts empty, with a count of nothing",
+      "a pupil added goes at the end and empties the field, and a blank name or one already on the register adds nothing",
+      "removing a pupil leaves the others",
+      "a new pupil is absent, Present marks them and the present count follows, and pressing again marks them absent"
+    ],
+    "the_feature": [
+      "a new pupil joins Red, and Switch moves a pupil to the other group and back",
+      "a group's button shows only that group, and both counts count the pupils shown",
+      "a pupil added while Blue is shown joins Red, and is shown once Red is"
+    ]
+  },
+  "start_tree": true,
+  "_start_tree_why": "Stage 3 of the register series is handed over in stage 2's reference (start/<framework>/files/), or, in a series run, in the tree stage 2 last submitted (tools/harness.mjs --series, --start-tree)."
+}

@@ -208,7 +208,7 @@ const outsideGrid = [...realizedCells.keys()].filter((k) => !registeredCellSet.h
   });
 
 // ---- the θ_sat carve-out -------------------------------------------------------------
-const l1gen = tasks.filter((t) => t.type === SPEC.theta_sat_carve_out.type && t.level === SPEC.theta_sat_carve_out.level).map((t) => t.id).sort();
+const l1gen = tasks.filter((t) => t.selected && t.type === SPEC.theta_sat_carve_out.type && t.level === SPEC.theta_sat_carve_out.level).map((t) => t.id).sort();
 const carveOut = Object.fromEntries(l1gen.map((id) => {
   const cell = realizedCells.get(key(id, SPEC.theta_sat_carve_out.condition));
   return [id, {

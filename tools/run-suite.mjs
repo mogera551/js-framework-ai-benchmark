@@ -123,6 +123,7 @@ const CHECKS = [
   { name: 'check-classifiers', argv: ['tools/check-classifiers.mjs'], needs: [], slow: true },
   { name: 'check-freeze', argv: ['tools/check-freeze.mjs'], needs: [] },
   { name: 'record-withheld --check', argv: ['tools/record-withheld.mjs', '--check'], needs: ['withheld'] },
+  { name: 'build-series --check register', argv: ['tools/build-series.mjs', '--series', 'register', '--check'], needs: ['withheld'] },
 ];
 
 /** 1.0's published values, re-derived from the local traces (audit §285, §288). */

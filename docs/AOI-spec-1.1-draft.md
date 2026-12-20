@@ -858,6 +858,20 @@ What Step 2 decided, as work. Nothing here runs a model.
   alone. Eleven core assertions, four shipped, two already held; the negative control,
   each answer taken as it comes, fails the four races and nothing else at every
   framework.
+- **The continuous-change arm, the register series: authored (audit §327).** Five
+  stages of one class register — pupils added and removed; attendance; two groups
+  and a filter the counts follow; the register saved to and loaded from the given
+  store; Take back over every kind of change — each stage a task
+  (`tasks/t-register-<k>`, `selected: false`, `series` in its manifest) whose core set
+  holds every earlier stage's assertions too. `tools/build-series.mjs` cuts every
+  stage from one marked source per framework. The harness runs a stage of a series
+  (`--series`, `--start-tree`, the header's `series` with `from_tree_hash`), and the
+  pilot's plan `p1.1-arm` chains each series stage to stage (`tools/lib/series.mjs`): a
+  stage starts from the tree the previous stage last submitted, less its shipped
+  tests, or from its own reference where that stage submitted nothing — 300 runs as
+  registered. Every stage holds the validity conditions at every framework, and the
+  stub sweep chains all five stages green at every framework (vue's stage 5 after a
+  type fix to its source).
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 

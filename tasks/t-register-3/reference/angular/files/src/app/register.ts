@@ -1,0 +1,57 @@
+// The register of pupils, for angular: the page holds the list, and every change
+// to it goes through src/lib/register.ts.
+import { Component, computed, signal } from '@angular/core';
+import { add, removePupil, shownBy, switchGroup, togglePresent, type Filter, type Pupil } from '../lib/register';
+
+@Component({
+  selector: 'app-register',
+  standalone: true,
+  template: `
+    <div data-app>
+      <input data-name [value]="fresh()" (input)="fresh.set(valueOf($event))" />
+      <button data-add (click)="addPupil()">Add</button>
+      <button data-show-all (click)="filter.set('All')">All</button>
+      <button data-show-red (click)="filter.set('Red')">Red</button>
+      <button data-show-blue (click)="filter.set('Blue')">Blue</button>
+      <p>Pupils <span data-count>{{ shown().length }}</span></p>
+      <p>Present <span data-present-count>{{ presentCount() }}</span></p>
+      <ul>
+        @for (p of shown(); track p.id) {
+          <li data-pupil>
+            <span data-pupil-name>{{ p.name }}</span>
+            <span data-mark>{{ p.present ? 'present' : 'absent' }}</span>
+            <button data-present (click)="change(togglePresent(pupils(), p.id))">Present</button>
+            <span data-group>{{ p.group }}</span>
+            <button data-switch (click)="change(switchGroup(pupils(), p.id))">Switch</button>
+            <button data-remove (click)="change(removePupil(pupils(), p.id))">Remove</button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class Register {
+  protected readonly removePupil = removePupil;
+  protected readonly togglePresent = togglePresent;
+  protected readonly switchGroup = switchGroup;
+  protected readonly pupils = signal<Pupil[]>([]);
+  protected readonly fresh = signal('');
+  protected readonly filter = signal<Filter>('All');
+  protected readonly shown = computed(() => shownBy(this.pupils(), this.filter()));
+  protected readonly presentCount = computed(() => this.shown().filter((p) => p.present).length);
+
+  protected valueOf(e: Event): string {
+    return (e.target as HTMLInputElement).value;
+  }
+
+  protected change(next: Pupil[]): void {
+    this.pupils.set(next);
+  }
+
+  protected addPupil(): void {
+    const next = add(this.pupils(), this.fresh());
+    if (next === null) return;
+    this.change(next);
+    this.fresh.set('');
+  }
+}

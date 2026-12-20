@@ -29,6 +29,7 @@ import { frozenDigest, tasksIdentity, harnessIdentity } from './lib/frozen-diges
 import { latestFrozen, harnessSelf, harnessStamp, tasksStamp, weightsStamp, registryStamp, isClean } from './lib/stamps.mjs';
 import { runsPerPoint, cellLabel, PER_POINT, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation } from './lib/allocation.mjs';
 import { frozenMatrixOf } from './lib/matrix.mjs';
+import { seriesRuns } from './lib/series.mjs';
 import { parser } from './judge.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
@@ -191,7 +192,7 @@ const PLANS = {
       .map((f) => f.split('.')[0])
       .filter((id) => { const p = join(ROOT, 'tasks', id, 'task.json'); return existsSync(p) && pred(JSON.parse(readFileSync(p, 'utf8'))); }))].sort();
     const generation = tasksOf((m) => m.type === 'Generation');
-    const generationL1 = tasksOf((m) => m.type === 'Generation' && m.level === 'L1');
+    const generationL1 = tasksOf((m) => m.type === 'Generation' && m.level === 'L1' && m.selected === true);
     const REGISTERED = ['--n-sub', '10', '--n-stall', '3', '--n-idle', '30', '--run-limit', '600',
       '--wall-clock-min', '60', '--token-limit', '2000000'];
     const runs = [];
@@ -559,6 +560,7 @@ const PLANS = {
   // --stub runs each distinct cell once with the stub drivers, at no cost, to
   // show the whole allocation runs before any of it is paid for.
   s5: () => stage5Plan(),
+  'p1.1-arm': () => armPlan(),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -809,6 +811,34 @@ async function stage5Plan() {
   return runs;
 }
 
+// 1.1's continuous-change arm (§10-1, #12, audit §327): the register series of
+// tools/series/register/, as the pre-registration allocates it — every framework, both
+// models of the set, both public wordings and three seeds, 60 series of five stages —
+// each series run stage by stage, a stage starting from the tree the stage before it
+// last submitted (tools/lib/series.mjs). --stub runs one series a framework, v1 and seed
+// 1, at stub-green, which chains the references and so ends every stage green. The
+// stages' core sets are in the private repository (AOI_WITHHELD_ROOT).
+function armPlan() {
+  const stub = args.includes('--stub');
+  const series = JSON.parse(readFileSync(join(ROOT, 'tools', 'series', 'register', 'series.json'), 'utf8'));
+  const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
+  const slice = panel.models?.slice_model;
+  const models = stub ? ['stub'] : [slice, ...(panel.models?.chosen ?? []).filter((m) => m !== slice)];
+  const variants = stub ? ['v1'] : ['v1', 'v2'];
+  const seeds = stub ? [1] : [1, 2, 3];
+  const cells = models.flatMap((model) => FRAMEWORKS.flatMap((framework) => variants.flatMap((variant) => seeds.map((seed) => ({ framework, model, variant, seed })))));
+  const dir = stub ? 'pilot-1.1-arm-stub' : 'pilot-1.1-arm';
+  const base = (c, k) => `${series.task_prefix}${k}.${c.framework}.c2.${c.variant}.s${c.seed}`;
+  return seriesRuns({
+    root: ROOT,
+    series,
+    cells,
+    harnessArgs: (c) => (c.model === 'stub' ? ['--driver', 'stub-green'] : ['--driver', 'anthropic', '--model', c.model]),
+    outOf: (c, k) => join(ROOT, 'traces', 'runs', stub ? dir : `${dir}-${c.model}`, `${base(c, k)}.json`),
+    workOf: (c, k) => join(ROOT, 'traces', 'runs', `${dir}-artifacts`, c.model, base(c, k)),
+  });
+}
+
 // p29's plan (audit §251): the cells §4.2 runs under C3 — Migration L2 / L3 and
 // the selected trap row — at react, one run each, at slice_model and at the
 // second model.
@@ -926,7 +956,7 @@ function saturationPlan(name) {
   }
   const tasks = readdirSync(join(ROOT, 'tasks'))
     .filter((id) => existsSync(join(ROOT, 'tasks', id, 'task.json')))
-    .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Generation' && m.level === 'L1'; })
+    .filter((id) => { const m = JSON.parse(readFileSync(join(ROOT, 'tasks', id, 'task.json'), 'utf8')); return m.type === 'Generation' && m.level === 'L1' && m.selected === true; })
     .sort();
   if (tasks.length === 0) { console.error(`no L1 Generation task in the catalogue — ${name} has no pool to test`); process.exit(2); }
   const carve = Number(flag('--seeds', '20'));
@@ -1105,7 +1135,15 @@ for (const [i, r] of runs.entries()) {
   }
   mkdirSync(dirname(r.out), { recursive: true });
   const started = Date.now();
-  const p = spawnSync(process.execPath, [join(ROOT, 'tools', 'harness.mjs'), ...r.argv, '--out', r.out],
+  // A stage of a continuous-change series knows its argv only once the stage before it
+  // has run (tools/lib/series.mjs): argvAt() reads it then.
+  let argv;
+  try { argv = r.argvAt ? r.argvAt() : r.argv; } catch (e) {
+    console.log(`[${i + 1}/${runs.length}] ${label} — NOT STARTED: ${e.message}`);
+    results.push({ ...r, refused: true, why: e.message });
+    continue;
+  }
+  const p = spawnSync(process.execPath, [join(ROOT, 'tools', 'harness.mjs'), ...argv, '--out', r.out],
     { encoding: 'utf8', timeout: r.timeoutMs ?? 1800000 });
   const mins = ((Date.now() - started) / 60000).toFixed(1);
   const summary = (p.stdout ?? '').split(LF).filter((l) => /run\.end|spend:|ABORTED/.test(l)).map((l) => l.trim()).join('  |  ');

@@ -68,3 +68,7 @@ corpus/documents/repositories/
 # frozen (schema/aoi-trace-0.6.schema.json, and schema/aoi-trace-0.7.schema.json beside it) and the synthetic conformance
 # sample lives in traces/, but a live run's output is not a repository record.
 traces/runs/
+
+# tools/measure-i-specificity.mjs lays the specificity sample here for one run of the
+# catalog's lint and type check, and takes it out after (audit §311).
+catalog/examples/n-zz-references/

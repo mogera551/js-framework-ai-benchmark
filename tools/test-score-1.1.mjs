@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { runRecord, shippedTestPaths, taskManifest } from './score/lib/runs.mjs';
 import { loadClassifiers } from './score/lib/classifiers.mjs';
 import { scoreT } from './score/axes/t.mjs';
-import { normCompliance, developmentCost, wilson, kept, agentSteps } from './score/views/views-1.1.mjs';
+import { normCompliance, developmentCost, wilson, kept, agentSteps, detectionRates } from './score/views/views-1.1.mjs';
 import { fRates, fSlope, fDeduction, recordKey } from './score/axes/f.mjs';
 import { apiReferences } from './classifiers/api-references.mjs';
 import { pointComposites } from './score/score.mjs';
@@ -145,6 +145,18 @@ const trace = (schema, events, { task = 't-basket', framework = 'react', status 
     'input is uncached with the cache; per green run divides the group\'s spending by its green runs', JSON.stringify(c));
   const noUsage = developmentCost([r({ usage: null })]).by_point[0];
   check(noUsage.with_usage === 0 && noUsage.per_run.input_tokens === null && noUsage.per_green_run === null, 'a run with no usage gives no token figure rather than 0');
+}
+
+// ---- #23 -----------------------------------------------------------------------------------------
+{
+  const row = (detected, false_flags) => ({ detected, false_flags, detection: detected / 14, false_flag_rate: false_flags / 10, J: Math.round((detected / 14 - false_flags / 10) * 10000) / 10000 });
+  const v = detectionRates({ n_ex: 14, specificity_sample: ['t'], pairs: [
+    { framework: 'vue', norm: 'a', classification: 'silent', static: row(14, 0), runtime: row(0, 0) },
+    { framework: 'vue', norm: 'b', classification: 'silent', static: row(1, 2), runtime: row(12, 0) },
+    { framework: 'vue', norm: 'c', classification: 'silent', static: row(14, 1), runtime: row(0, 0) },
+  ] }).by_framework[0];
+  check(v.static.passes_all_flag === 1 && v.static.j_negative === 1 && v.static.j_positive === 2 && v.runtime.silent_both_sides === 2 && v.static.max_j === 1,
+    'per framework: J above and below 0, silent on both sides, and the pairs that would pass the all-flag rule on the sample', JSON.stringify({ s: v.static, r: v.runtime }));
 }
 
 // ---- F ---------------------------------------------------------------------------------------------

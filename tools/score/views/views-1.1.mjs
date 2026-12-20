@@ -4,6 +4,9 @@
 //   normCompliance  #11 — whether a trap run kept the norm it was not told about,
 //                   at its first submission and at its last; and R's stages,
 //                   "not observed" where the run did not search before a hint.
+//   detectionRates  #23 — §5.2-I's routes per (framework, norm) pair: detection
+//                   on the violation examples, false flags on the specificity
+//                   sample and Youden's J, off corpus/i-specificity-1.1.json.
 //   developmentCost #15 — what a run cost: the model's input and output tokens,
 //                   its calls, the agent's steps, submissions and the lines it
 //                   added, per run and per green run.
@@ -132,5 +135,38 @@ export function developmentCost(runs) {
     reading: 'input tokens are the uncached input with the cache reads and writes; steps are the agent\'s tool calls and its submissions; lines added count the last submission\'s lines not in the starting tree, as multisets, the task\'s tooling writes left out; per green run divides what every run of the group spent by its green runs',
     by_point: groups(runs, pointKey).map(([k, xs]) => ({ framework: k.split('|')[0], model: k.split('|')[1], ...row(xs) })),
     by_point_and_cell: groups(runs, (r) => `${pointKey(r)}|${r.type} ${r.level}`).map(([k, xs]) => ({ framework: k.split('|')[0], model: k.split('|')[1], cell: k.split('|')[2], ...row(xs) })),
+  };
+}
+
+// ---- #23 -----------------------------------------------------------------------------
+
+/**
+ * #23 (audit §309, decision 3; §311), off the record tools/measure-i-specificity.mjs
+ * writes: per framework, each pair's two routes, and how J falls across its norms —
+ * where a route is inverted (J < 0), silent on both sides (no detection, no false
+ * flag), and where it would pass §5.2-I's all-flag rule on the sample §5.2-I names
+ * (every sample violation flagged, no reference of the sample flagged).
+ */
+export function detectionRates(record) {
+  const byFw = new Map();
+  for (const p of record.pairs) { if (!byFw.has(p.framework)) byFw.set(p.framework, []); byFw.get(p.framework).push(p); }
+  const routeSummary = (rows) => ({
+    pairs: rows.length,
+    j_positive: rows.filter((r) => r.J > 0).length,
+    j_negative: rows.filter((r) => r.J < 0).length,
+    silent_both_sides: rows.filter((r) => r.detected === 0 && r.false_flags === 0).length,
+    passes_all_flag: rows.filter((r) => r.detected === record.n_ex && r.false_flags === 0).length,
+    max_j: rows.length ? Math.max(...rows.map((r) => r.J)) : null,
+  });
+  return {
+    view: '#23 I\'s detection and false-flag rates',
+    reading: 'detection over the catalog\'s first n_ex violation examples; false flags over the reference implementations of the ten framework-independent code-producing tasks, a flag counting only from a rule, code or diagnostic kind that caught one of the pair\'s violations; J is detection less the false-flag rate',
+    specificity_sample: record.specificity_sample,
+    by_framework: [...byFw.entries()].map(([framework, ps]) => ({
+      framework,
+      static: routeSummary(ps.map((p) => p.static)),
+      runtime: routeSummary(ps.map((p) => p.runtime)),
+      pairs: ps.map((p) => ({ norm: p.norm, classification_1_0: p.classification, static: { detection: p.static.detection, false_flag_rate: p.static.false_flag_rate, J: p.static.J }, runtime: { detection: p.runtime.detection, false_flag_rate: p.runtime.false_flag_rate, J: p.runtime.J } })),
+    })),
   };
 }

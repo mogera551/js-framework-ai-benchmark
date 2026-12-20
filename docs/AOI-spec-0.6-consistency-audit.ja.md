@@ -57221,3 +57221,36 @@ test-score-1.1 39/0（新設：0.8 と 0.7 の記録、開始時のツリーの�
 #23：10 の参照実装で、静的・実行時の両経路を測り直す（§309 の判断 3）。
 
 ---
+
+## §311 Step 3 の 8（2）—— #23：I の二つの経路を 10 の参照実装で測り直した（carry-forward 20）。誤検出の率は 1.0 の記録より低く、vue の 1 組は「捕まえた規則に限る」読みでは 1.0 の all-flag の規則を本文どおりの標本で満たす
+
+2026-12-20。§309 の判断 3 の実装。採点しないビューだが、採点される I の分類に効く所見があったので、判断として出す（§312）。
+
+### 1. 道具（`tools/measure-i-specificity.mjs`、記録 `corpus/i-specificity-1.1.json`）
+
+- **標本**：凍結した課題一覧の 16 課題から trap と Comprehension を除いた 10 課題（t-basket、t-due-dates、t-feed-page、t-fix-sync、t-note-list、t-repair-todo、t-saved-notes、t-stock-list、t-take-back、t-tally-board）の参照実装。§5.2-I の「10 の FW 非依存のコード課題」。
+- **静的**：`tools/measure-static.mjs` と同じ lint と型検査（同じ設定、`catalog/examples` から）。参照実装の code ファイルを `catalog/examples/n-zz-references/<fw>/<task>/` に一時的に置いて（設定が `n-*/<fw>/**` を拾う）、違反例と同じ一回の走りで読み、走り終えたら取り除く（git に入らないよう `.gitignore` に足した）。違反例を一つでも捕まえた規則・型の番号だけを、その組の参照実装へのフラグとして数える（§309 の判断 3）。lint が置いた参照実装を読まなかったら止める。
+- **実行時**：違反例が診断を出した組（11 組）だけに、探す種類がある。参照実装をその課題の core set で、凍結 scaffold の一度だけのインストール（`tools/classifiers/lib/checkers.mjs`）の上で走らせ、vitest が中継する console の出力を読む。診断の種類は、最初の行から console の水準（warn・error）と最初の置換記号から後を除いた 60 文字まで。その組の違反例で見られた種類と同じものが出たらフラグ。検出率は 1.0 の記録（`catalog/classification.json`、`tools/measure-runtime.mjs` が再現する）。参照実装が core set を通らなかったら止める。
+- **測る途中で見つけたこと**：svelte の参照実装が core set で 10/10 落ちた。共有のインストールはスクリプトを止めて入れるので、SvelteKit の `svelte-kit sync`（`.svelte-kit/tsconfig.json` を作る、install の prepare）が走っていなかった。core set の前に sync を走らせるよう直し、測り直した。
+- ビュー：`tools/score/views/views-1.1.mjs` の `detectionRates`（FW ごとに、J が正・負の組、両側とも何も言わない組、標本で all-flag を満たす組、J の最大）。
+
+### 2. 結果
+
+- 問題 0。50 の参照実装すべてが core set を通り、lint は置いたファイルをすべて読んだ。静的経路の検出数は、60 組のどれも 1.0 の記録を下回らない（記録を再現する）。
+- **実行時**：どの参照実装も console に診断を出さなかった。実行時の誤検出は全組 0。
+- **静的の誤検出（捕まえた規則に限る）**：react の 3 組で t-feed-page と t-fix-sync（`react-hooks/set-state-in-effect`、effect の中で state を設定する正しいコード）、solid で `solid/reactivity` が捕まえた 10 組すべてで t-take-back（1 つの参照実装に 1 つの規則）。それ以外は 0。組ごとの率は 1.0 の記録（カタログの例の参照）より低い（例：react の n-control-diverges-from-state は 12/14 → 2/10、solid の同じ規範は 10/14 → 1/10）。誤検出のある組の数は 15 → 13 で大きくは変わらない。
+- **J（静的）**：react 12 組のうち正 7、vue 3、svelte 5、solid 8（負 2：n-lost-update-from-stale-read と n-stale-response-overwrites-fresh、検出 1/14 に対して t-take-back の 1/10）、angular 0（静的は何も言わない）。最大は vue の 1.0、svelte 0.786、solid 0.686、react 0.586。実行時は vue の n-render-error-leaves-partial-ui が 0.857、angular の同じ規範が 0.5、solid の同じ規範が 0.429。
+
+### 3. 所見：vue の 1 組の分類が、フラグの読み方で変わる
+
+- **vue の n-late-response-writes-to-gone-view（静的、`vue/no-mutating-props`）は、違反例 14/14 を捕まえ、10 の参照実装に 0/10。** 1.0 の all-flag の規則（§5.2-I：違反例すべてにフラグ、標本の参照実装には一つも無い）を本文どおりの標本で当てると surfaced になる。1.0 はカタログの例の参照で測り、14/14 にフラグが立っていた（飽和）ので silent だった。
+- ただし「どんな指摘でもフラグ」と読むと、vue の参照実装 10 のうち 6 に `vue/multi-word-component-names`（コンポーネントのファイル名が 1 語）が付くので、満たさない。carry-forward 20 が残していた二つ目の問い（フラグはどんな指摘か、違反を捕まえた規則のものか）が、この組の分類を決める。
+- 他の組は、どちらの読みでも all-flag を満たさない（検出が 14 に届かない）。
+- 「どんな指摘でも」の数は記録に置いた（`static_findings_on_references`）。svelte（全参照実装に svelte-check の ERROR）と angular（2 つの参照実装に TS2304・TS2593）の分は、例の作業場所に置いたことによる雑音（`$lib` の別名が解決できない、参照実装の中のテストファイルの globals）を含み、そのまま読める数ではない。
+- I は採点される軸で、1.1 は 1.0 の軸と重みを保つ（§296）。I の分類は凍結した catalog にある。どう扱うかは判断として出す（§312）。
+
+### 4. 検査
+
+test-measure-i-specificity 6/0（標本が 10 課題で trap と Comprehension を含まない、console の塊の読み取り、診断の種類の作り方と、別の種類は一致しない対照）、test-score-1.1 40/0（#23 のビュー）。
+
+---

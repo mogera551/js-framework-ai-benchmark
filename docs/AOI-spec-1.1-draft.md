@@ -711,6 +711,19 @@ What Step 2 decided, as work. Nothing here runs a model.
   through `--version` and `--f-record`; #11 and #15 are views. At 0.9 nothing moves:
   1.0's publication re-derives byte for byte. Scoring 1.1 end to end waits on its
   frozen objects (Step 5).
+- **#23 measured on the specificity sample: done (audit §311).**
+  `tools/measure-i-specificity.mjs` runs §5.2-I's two routes again with the reference
+  implementations of the ten framework-independent code-producing tasks as the
+  specificity sample (carry-forward 20): the static route with the catalog's lint
+  and type check, the references laid in for one run; the runtime route by running
+  each reference under its core set and reading what it writes to the console.
+  Every reference passed its core set and none wrote a diagnostic; static false
+  flags, counted from the rules that caught the pair's violations, fall well below
+  1.0's per-pair rates. One pair moves: vue's n-late-response-writes-to-gone-view
+  catches 14 of 14 violations and flags none of the ten references by the rule that
+  caught them, which passes §5.2-I's all-flag rule on the sample §5.2-I names — but
+  six of the ten carry another vue rule's finding, so under "any finding is a flag"
+  it does not. How I's classification takes this is a decision (audit §312).
 
 ### Step 4 — tasks and the pilot (spend; the user approves the estimate)
 

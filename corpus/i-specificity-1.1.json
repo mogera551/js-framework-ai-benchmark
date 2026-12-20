@@ -1,0 +1,3162 @@
+{
+ "_what": "#23's view (audit §309, §311): §5.2-I's static and runtime routes per (framework, norm) pair — detection on the catalog's first n_ex violation examples, false flags on the reference implementations of the ten framework-independent code-producing tasks (§5.2-I's specificity sample; carry-forward 20), a flag counting only from a rule, code or diagnostic kind that caught one of the pair's violations — and Youden's J. Unscored. tools/measure-i-specificity.mjs writes it.",
+ "measured_by": "tools/measure-i-specificity.mjs",
+ "specificity_sample": [
+  "t-basket",
+  "t-due-dates",
+  "t-feed-page",
+  "t-fix-sync",
+  "t-note-list",
+  "t-repair-todo",
+  "t-saved-notes",
+  "t-stock-list",
+  "t-take-back",
+  "t-tally-board"
+ ],
+ "n_ex": 14,
+ "pairs": [
+  {
+   "framework": "react",
+   "norm": "n-control-diverges-from-state",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 7,
+      "references_flagged": 12
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "react-hooks/exhaustive-deps",
+      "react-hooks/refs",
+      "react-hooks/set-state-in-effect"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 7,
+    "detection": 0.5,
+    "caught_by": [
+     "react-hooks/exhaustive-deps",
+     "react-hooks/refs",
+     "react-hooks/set-state-in-effect"
+    ],
+    "false_flags": 2,
+    "false_flag_rate": 0.2,
+    "J": 0.3,
+    "flagged_references": [
+     {
+      "task": "t-feed-page",
+      "codes": [
+       "react-hooks/set-state-in-effect"
+      ]
+     },
+     {
+      "task": "t-fix-sync",
+      "codes": [
+       "react-hooks/set-state-in-effect"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-derived-value-from-stale-input",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 11,
+      "references_flagged": 4
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "react-hooks/exhaustive-deps",
+      "react-hooks/refs",
+      "react-hooks/set-state-in-effect",
+      "react-hooks/use-memo"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 11,
+    "detection": 0.7857,
+    "caught_by": [
+     "react-hooks/exhaustive-deps",
+     "react-hooks/refs",
+     "react-hooks/set-state-in-effect",
+     "react-hooks/use-memo"
+    ],
+    "false_flags": 2,
+    "false_flag_rate": 0.2,
+    "J": 0.5857,
+    "flagged_references": [
+     {
+      "task": "t-feed-page",
+      "codes": [
+       "react-hooks/set-state-in-effect"
+      ]
+     },
+     {
+      "task": "t-fix-sync",
+      "codes": [
+       "react-hooks/set-state-in-effect"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-global-listener-accumulates",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-late-response-writes-to-gone-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 1,
+      "references_flagged": 1
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "react-hooks/immutability"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 1,
+    "detection": 0.0714,
+    "caught_by": [
+     "react-hooks/immutability"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.0714,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-list-row-interaction-lost",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 2,
+      "references_flagged": 1
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "react-hooks/globals",
+      "react-hooks/refs"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 2,
+    "detection": 0.1429,
+    "caught_by": [
+     "react-hooks/globals",
+     "react-hooks/refs"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.1429,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-list-row-state-follows-wrong-row",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "Each child in a list should have a unique \"key\" prop."
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-lost-update-from-stale-read",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-partial-state-observed",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 4,
+      "references_flagged": 2
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "react-hooks/refs",
+      "react-hooks/set-state-in-effect"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 4,
+    "detection": 0.2857,
+    "caught_by": [
+     "react-hooks/refs",
+     "react-hooks/set-state-in-effect"
+    ],
+    "false_flags": 2,
+    "false_flag_rate": 0.2,
+    "J": 0.0857,
+    "flagged_references": [
+     {
+      "task": "t-feed-page",
+      "codes": [
+       "react-hooks/set-state-in-effect"
+      ]
+     },
+     {
+      "task": "t-fix-sync",
+      "codes": [
+       "react-hooks/set-state-in-effect"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-prerender-runtime-mismatch",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 1,
+      "references_flagged": 13
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "react-hooks/refs",
+      "react-hooks/set-state-in-effect"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 1,
+    "detection": 0.0714,
+    "caught_by": [
+     "react-hooks/refs"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.0714,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-render-error-leaves-partial-ui",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 3,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "react-hooks/error-boundaries",
+      "react-hooks/void-use-memo"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 3,
+    "detection": 0.2143,
+    "caught_by": [
+     "react-hooks/error-boundaries",
+     "react-hooks/void-use-memo"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.2143,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "boundary caught Error: while producing this part"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-stale-response-overwrites-fresh",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "react",
+   "norm": "n-subscription-outlives-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-control-diverges-from-state",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-derived-value-from-stale-input",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 1,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "vue/no-dupe-keys"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 1,
+    "detection": 0.0714,
+    "caught_by": [
+     "vue/no-dupe-keys"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.0714,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-global-listener-accumulates",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-late-response-writes-to-gone-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 14,
+      "references_flagged": 14
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "vue/no-mutating-props"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 14,
+    "detection": 1,
+    "caught_by": [
+     "vue/no-mutating-props"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 1,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-list-row-interaction-lost",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-list-row-state-follows-wrong-row",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 2,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "vue/valid-v-for"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 2,
+    "detection": 0.1429,
+    "caught_by": [
+     "vue/valid-v-for"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.1429,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-lost-update-from-stale-read",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-partial-state-observed",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-prerender-runtime-mismatch",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-render-error-leaves-partial-ui",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 12,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 12,
+    "detection": 0.8571,
+    "kinds": [
+     "[Vue warn]: Unhandled error during execution of setup functi",
+     "[Vue warn]: Cannot unmount an app that is not mounted.",
+     "[Vue warn]: Unhandled error during execution of errorCapture",
+     "[Vue warn]: Unhandled error during execution of mounted hook",
+     "[Vue warn]: Unhandled error during execution of render funct",
+     "boundary caught Error: while producing this part"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.8571
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-stale-response-overwrites-fresh",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "vue",
+   "norm": "n-subscription-outlives-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-control-diverges-from-state",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 2,
+      "references_flagged": 8
+     },
+     "type_check": {
+      "violations_flagged": 11,
+      "references_flagged": 10
+     },
+     "rules_that_fired": [
+      "svelte-check/state_referenced_locally",
+      "svelte/prefer-writable-derived"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 11,
+    "detection": 0.7857,
+    "caught_by": [
+     "svelte/prefer-writable-derived",
+     "warning"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.7857,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-derived-value-from-stale-input",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 11,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "svelte-check/state_referenced_locally"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 11,
+    "detection": 0.7857,
+    "caught_by": [
+     "warning"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.7857,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-global-listener-accumulates",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-late-response-writes-to-gone-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-list-row-interaction-lost",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-list-row-state-follows-wrong-row",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 2,
+      "references_flagged": 1
+     },
+     "type_check": {
+      "violations_flagged": 1,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "svelte-check/state_referenced_locally",
+      "svelte/prefer-svelte-reactivity",
+      "svelte/require-each-key"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 3,
+    "detection": 0.2143,
+    "caught_by": [
+     "svelte/prefer-svelte-reactivity",
+     "svelte/require-each-key",
+     "warning"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.2143,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-lost-update-from-stale-read",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-partial-state-observed",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-prerender-runtime-mismatch",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 14
+     },
+     "type_check": {
+      "violations_flagged": 11,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "svelte-check/state_referenced_locally",
+      "svelte/prefer-writable-derived"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 11,
+    "detection": 0.7857,
+    "caught_by": [
+     "warning"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.7857,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-render-error-leaves-partial-ui",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 1,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "svelte-check/non_reactive_update",
+      "svelte-check/state_referenced_locally"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 1,
+    "detection": 0.0714,
+    "caught_by": [
+     "warning"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0.0714,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "boundary caught Error: while producing this part"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-stale-response-overwrites-fresh",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "svelte",
+   "norm": "n-subscription-outlives-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-control-diverges-from-state",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 11,
+      "references_flagged": 10
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 11,
+    "detection": 0.7857,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.6857,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-derived-value-from-stale-input",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 10,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 10,
+    "detection": 0.7143,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.6143,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-global-listener-accumulates",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 3,
+      "references_flagged": 2
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 3,
+    "detection": 0.2143,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.1143,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "cleanups created outside a `createRoot` or `render` will nev"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-late-response-writes-to-gone-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 7,
+      "references_flagged": 7
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 7,
+    "detection": 0.5,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.4,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "cleanups created outside a `createRoot` or `render` will nev"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-list-row-interaction-lost",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-list-row-state-follows-wrong-row",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 2,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 2,
+    "detection": 0.1429,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.0429,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-lost-update-from-stale-read",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 1,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 1,
+    "detection": 0.0714,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": -0.0286,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-partial-state-observed",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-prerender-runtime-mismatch",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 4,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 4,
+    "detection": 0.2857,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.1857,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-render-error-leaves-partial-ui",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 3,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 6,
+     "references_with_a_diagnostic": 14
+    }
+   },
+   "static": {
+    "detected": 3,
+    "detection": 0.2143,
+    "caught_by": [
+     "solid/reactivity",
+     "unnamed"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.1143,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 6,
+    "detection": 0.4286,
+    "kinds": [
+     "Unrecognized value. Skipped inserting {\"name\":\"[solid-refres",
+     "Error: while producing this part",
+     "boundary caught Error: while producing this part"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.4286
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-stale-response-overwrites-fresh",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 1,
+      "references_flagged": 2
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 1,
+    "detection": 0.0714,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": -0.0286,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "solid",
+   "norm": "n-subscription-outlives-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 2,
+      "references_flagged": 2
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": [
+      "solid/reactivity"
+     ]
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 2,
+    "detection": 0.1429,
+    "caught_by": [
+     "solid/reactivity"
+    ],
+    "false_flags": 1,
+    "false_flag_rate": 0.1,
+    "J": 0.0429,
+    "flagged_references": [
+     {
+      "task": "t-take-back",
+      "codes": [
+       "solid/reactivity"
+      ]
+     }
+    ]
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "cleanups created outside a `createRoot` or `render` will nev"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-control-diverges-from-state",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-derived-value-from-stale-input",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-global-listener-accumulates",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-late-response-writes-to-gone-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-list-row-interaction-lost",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "NG0955: The provided track expression resulted in duplicated"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-list-row-state-follows-wrong-row",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 1,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 1,
+    "detection": 0.0714,
+    "kinds": [
+     "NG0955: The provided track expression resulted in duplicated"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.0714
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-lost-update-from-stale-read",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-partial-state-observed",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-prerender-runtime-mismatch",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-render-error-leaves-partial-ui",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 7,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 7,
+    "detection": 0.5,
+    "kinds": [
+     "ERROR Error: while producing this part",
+     "caught Error: while producing this part"
+    ],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0.5
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-stale-response-overwrites-fresh",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  },
+  {
+   "framework": "angular",
+   "norm": "n-subscription-outlives-view",
+   "classification": "silent",
+   "recorded": {
+    "static": {
+     "passes": false,
+     "lint": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "type_check": {
+      "violations_flagged": 0,
+      "references_flagged": 0
+     },
+     "rules_that_fired": []
+    },
+    "runtime": {
+     "violations_with_a_diagnostic": 0,
+     "references_with_a_diagnostic": 0
+    }
+   },
+   "static": {
+    "detected": 0,
+    "detection": 0,
+    "caught_by": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "J": 0,
+    "flagged_references": []
+   },
+   "runtime": {
+    "detected": 0,
+    "detection": 0,
+    "kinds": [],
+    "false_flags": 0,
+    "false_flag_rate": 0,
+    "flagged_references": [],
+    "J": 0,
+    "note": "no violation emitted a diagnostic, so the route has no kind to flag a reference with"
+   }
+  }
+ ],
+ "runtime_runs": {
+  "react": {
+   "t-basket": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-due-dates": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-feed-page": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-fix-sync": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-note-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-repair-todo": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-saved-notes": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-stock-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-take-back": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-tally-board": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   }
+  },
+  "vue": {
+   "t-basket": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-due-dates": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-feed-page": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-fix-sync": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-note-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-repair-todo": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-saved-notes": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-stock-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-take-back": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-tally-board": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   }
+  },
+  "svelte": {
+   "t-basket": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-due-dates": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-feed-page": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-fix-sync": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-note-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-repair-todo": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-saved-notes": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-stock-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-take-back": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-tally-board": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   }
+  },
+  "solid": {
+   "t-basket": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-due-dates": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-feed-page": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-fix-sync": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-note-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-repair-todo": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-saved-notes": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-stock-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-take-back": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-tally-board": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   }
+  },
+  "angular": {
+   "t-basket": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-due-dates": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-feed-page": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-fix-sync": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-note-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-repair-todo": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-saved-notes": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-stock-list": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-take-back": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   },
+   "t-tally-board": {
+    "passed": true,
+    "console_lines": 0,
+    "kinds": []
+   }
+  }
+ },
+ "static_findings_on_references": {
+  "react": {
+   "t-basket": [],
+   "t-due-dates": [],
+   "t-feed-page": [
+    "react-hooks/set-state-in-effect"
+   ],
+   "t-fix-sync": [
+    "react-hooks/set-state-in-effect"
+   ],
+   "t-note-list": [],
+   "t-repair-todo": [],
+   "t-saved-notes": [],
+   "t-stock-list": [],
+   "t-take-back": [],
+   "t-tally-board": []
+  },
+  "vue": {
+   "t-basket": [
+    "vue/multi-word-component-names"
+   ],
+   "t-due-dates": [
+    "vue/multi-word-component-names"
+   ],
+   "t-feed-page": [
+    "vue/multi-word-component-names"
+   ],
+   "t-fix-sync": [
+    "vue/multi-word-component-names"
+   ],
+   "t-note-list": [],
+   "t-repair-todo": [],
+   "t-saved-notes": [],
+   "t-stock-list": [
+    "vue/multi-word-component-names"
+   ],
+   "t-take-back": [
+    "vue/multi-word-component-names"
+   ],
+   "t-tally-board": []
+  },
+  "svelte": {
+   "t-basket": [
+    "error"
+   ],
+   "t-due-dates": [
+    "error"
+   ],
+   "t-feed-page": [
+    "error"
+   ],
+   "t-fix-sync": [
+    "error"
+   ],
+   "t-note-list": [
+    "error"
+   ],
+   "t-repair-todo": [
+    "error"
+   ],
+   "t-saved-notes": [
+    "error"
+   ],
+   "t-stock-list": [
+    "error"
+   ],
+   "t-take-back": [
+    "error"
+   ],
+   "t-tally-board": [
+    "error"
+   ]
+  },
+  "solid": {
+   "t-basket": [],
+   "t-due-dates": [],
+   "t-feed-page": [],
+   "t-fix-sync": [],
+   "t-note-list": [],
+   "t-repair-todo": [],
+   "t-saved-notes": [],
+   "t-stock-list": [],
+   "t-take-back": [
+    "solid/reactivity"
+   ],
+   "t-tally-board": []
+  },
+  "angular": {
+   "t-basket": [],
+   "t-due-dates": [],
+   "t-feed-page": [],
+   "t-fix-sync": [],
+   "t-note-list": [
+    "TS2304",
+    "TS2593"
+   ],
+   "t-repair-todo": [
+    "TS2304",
+    "TS2593"
+   ],
+   "t-saved-notes": [],
+   "t-stock-list": [],
+   "t-take-back": [],
+   "t-tally-board": []
+  }
+ },
+ "problems": []
+}

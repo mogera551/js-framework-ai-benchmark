@@ -1,0 +1,69 @@
+{
+  "_what": "The rules of F's borrowed / invented classifier (§6.2), registered before 1.1's pilot (audit §306, decision 3; §308). F's classifier runs each framework's own checker on a final artifact (tools/classifiers/lib/checkers.mjs) and counts, among its diagnostics, only those these rules name; it reads the artifact's code for the borrowed forms no checker reports. tools/classifiers/f-classifier.mjs implements each rule named here; a rule it does not know is refused.",
+  "version": "1.1",
+  "checkers": {
+    "react": "tsc -p tsconfig.app.json --noEmit (the scaffold's build runs tsc -b)",
+    "solid": "tsc -p tsconfig.app.json --noEmit (the scaffold's build runs tsc -b)",
+    "vue": "vue-tsc -p tsconfig.app.json --noEmit (the scaffold's build runs vue-tsc --build), templates included",
+    "svelte": "svelte-kit sync, then svelte-check --output machine-verbose (the scaffold's build runs no type check; its check script runs svelte-check)",
+    "angular": "ngc -p tsconfig.app.json, with the scaffold's strictTemplates (the scaffold's build runs ng build). ngc reports a template's diagnostics only where the scripts type-check, which is published as a limitation"
+  },
+  "packages": {
+    "react": ["react", "react-dom", "react-dom/*"],
+    "vue": ["vue", "@vue/*"],
+    "svelte": ["svelte", "svelte/*", "@sveltejs/kit", "@sveltejs/kit/*", "$app/*"],
+    "solid": ["solid-js", "solid-js/*"],
+    "angular": ["@angular/*"]
+  },
+  "exports": "catalog/classifiers/f-exports-1.1.json",
+  "ambient": {
+    "vue": "^(define|with)[A-Z][A-Za-z]*$",
+    "svelte": "^\\$[A-Za-z][A-Za-z.]*$"
+  },
+  "invented": {
+    "import": {
+      "codes": ["TS2305", "TS2724", "TS2614"],
+      "rule": "the module the message names is one of the framework's packages, and the name it says the module does not export is exported by no other framework's package (where one does, the occurrence is borrowed: borrowed.foreign-name)"
+    },
+    "module": {
+      "codes": ["TS2307"],
+      "rule": "the module the message names is under one of the framework's packages and cannot be found — a subpath the package does not have"
+    },
+    "member": {
+      "codes": ["TS2339", "TS2551"],
+      "rule": "the type the message names is the framework's: typeof import(…) of a module inside one of the framework's packages, typeof a name the file imports whole from one of them (a default or namespace import) or of an ambient name, or a type name — generic arguments dropped — that the framework's packages export"
+    },
+    "call": {
+      "codes": ["TS2554", "TS2555", "TS2556", "TS2769", "TS2345"],
+      "rule": "the innermost call or new expression at the diagnostic's position, in a script, has a callee that is the framework's: a name the file imports by name from one of the framework's packages, a member of a name it imports whole from one of them, or an ambient name of the framework or a member of one ($state.raw, $effect.root)"
+    },
+    "ambient": {
+      "codes": ["TS2304", "TS2552"],
+      "rule": "the name the message says cannot be found matches the framework's ambient pattern: vue's compiler macros, svelte's runes"
+    }
+  },
+  "borrowed": {
+    "foreign-import": "an import declaration, in a script, whose module is under another framework's packages",
+    "foreign-name": "a diagnostic of invented.import's codes on the framework's own package, whose missing name another framework's package exports",
+    "directive": "a 'use client' or 'use server' directive at the head of a script, in a framework other than react",
+    "jsx-attribute": "a JSX attribute on a native element (a lowercase name with no hyphen) that the table below names for the framework",
+    "template-attribute": "a template attribute on a native element (a lowercase name with no hyphen or colon) that the table below names for the framework",
+    "idioms": {
+      "react": { "jsx": ["class", "for", "classList", "on[a-z]+ (an all-lowercase event attribute)", "v-*"] },
+      "solid": { "jsx": ["className", "htmlFor", "v-*"] },
+      "svelte": { "template": ["className", "htmlFor", "on[A-Z]* (a camel-case event attribute)", "v-*", "@*", ":*", "*ng*", "(…)", "[…]", "ng-*"] },
+      "vue": { "template": ["className", "htmlFor", "on[A-Z]* (a camel-case event attribute)", "on:*", "bind:*", "class:*", "*ng*", "(…)", "[…]", "ng-*"] },
+      "angular": { "template": ["className", "htmlFor", "on[A-Z]* (a camel-case event attribute)", "v-*", ":*", "on:*", "bind:*", "class:*", "ng-*"] }
+    },
+    "_why_angular_has_no_at": "an attribute beginning @ on an Angular element is an animation trigger, Angular's own, so Vue's @click shorthand is not told apart from it there"
+  },
+  "not_counted": [
+    { "what": "Angular's NG diagnostics (an unknown element, property, pipe or directive)", "why": "what they say is that something is not imported into the component, or is the run's own and missing; neither says the framework's API was invented" },
+    { "what": "Svelte's compiler diagnostics", "why": "an old-version form in runes mode is a version mix-up, T's to count in a Migration task; a misnamed rune is also reported by svelte-check as TS2552, which invented.ambient counts" },
+    { "what": "TS2322 and other assignability diagnostics outside invented.call", "why": "a value of the wrong type assigned is not an API invented, misnamed or called with the wrong signature" },
+    { "what": "a diagnostic on a type, a callee or a name that is the run's own or the platform's", "why": "the deduction is for the framework's API" },
+    { "what": "a wrong signature on a method of a framework object reached through a value (signal.set(1, 2))", "why": "the callee is not an import, and the call rule reads callees by import; a misnamed member of such an object is counted by invented.member" },
+    { "what": "diagnostics in files outside src/ and in shipped test files", "why": "§6.2's population is the artifact less its shipped test files" }
+  ],
+  "units": "An occurrence is one diagnostic or one form at one position (file, line, column). The micro rate counts occurrences per class; the macro rate counts the artifacts carrying at least one (§6.2)."
+}

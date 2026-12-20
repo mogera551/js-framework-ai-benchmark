@@ -14,14 +14,28 @@ import { ITEMS as T_VUE } from './items/t-vue.mjs';
 import { ITEMS as T_SVELTE } from './items/t-svelte.mjs';
 import { ITEMS as T_SOLID } from './items/t-solid.mjs';
 import { ITEMS as T_ANGULAR } from './items/t-angular.mjs';
+import { ITEMS as F_REACT } from './items/f-react.mjs';
+import { ITEMS as F_VUE } from './items/f-vue.mjs';
+import { ITEMS as F_SVELTE } from './items/f-svelte.mjs';
+import { ITEMS as F_SOLID } from './items/f-solid.mjs';
+import { ITEMS as F_ANGULAR } from './items/f-angular.mjs';
 
 export const FRAMEWORKS = ['angular', 'react', 'solid', 'svelte', 'vue'];
+const F = { react: F_REACT, vue: F_VUE, svelte: F_SVELTE, solid: F_SOLID, angular: F_ANGULAR };
+// F's items carry a label for each class they are put to (borrowed, invented); a
+// class's table is the items labelled for it, the label being that class's.
+const fTable = (cls) => Object.fromEntries(Object.entries(F).map(([fw, items]) => [fw,
+  items.filter((i) => typeof i[cls] === 'boolean').map((i) => ({ ...i, label: i[cls] }))]));
 export const TABLES = {
   t: { react: T_REACT, vue: T_VUE, svelte: T_SVELTE, solid: T_SOLID, angular: T_ANGULAR },
+  'f-borrowed': fTable('borrowed'),
+  'f-invented': fTable('invented'),
 };
 /** The table files, for the record's digest. */
 export const TABLE_FILES = {
   t: FRAMEWORKS.map((fw) => `tools/classifiers/items/t-${fw}.mjs`),
+  'f-borrowed': FRAMEWORKS.map((fw) => `tools/classifiers/items/f-${fw}.mjs`),
+  'f-invented': FRAMEWORKS.map((fw) => `tools/classifiers/items/f-${fw}.mjs`),
 };
 
 /** The code files a classifier reads: under src/, these extensions. */
@@ -88,7 +102,7 @@ export function buildItems(root, classifier) {
       if (!item.id.startsWith(`${fw}.`)) throw new Error(`${item.id} is in ${fw}'s table`);
       if (typeof item.label !== 'boolean') throw new Error(`${item.id} has no label`);
       if (item.label && !item.form) throw new Error(`${item.id} is a positive that names no form`);
-      if (!item.label && !item.kind) throw new Error(`${item.id} is a negative that names no kind`);
+      if (!item.label && !item.kind && !item.form) throw new Error(`${item.id} is a negative that names no kind`);
       const key = `${item.task}|${fw}`;
       if (!bases.has(key)) {
         const dir = join(root, 'tasks', item.task, 'reference', fw, 'files');

@@ -332,6 +332,528 @@
           "shipped_pass": true
         }
       }
+    },
+    "t-department-discount": {
+      "checked_at_utc": "2026-12-20T22:10:51.750Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": true
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": true
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": false
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": false
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": false
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": false
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "with no discount set the page adds up as it did: line totals, departments and the day",
+            "a store holding something the page cannot read is still reported, and the page opens with no closed days"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": true
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": true
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": false
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": false
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": false
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": false
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "with no discount set the page adds up as it did: line totals, departments and the day",
+            "a store holding something the page cannot read is still reported, and the page opens with no closed days"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": true
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": true
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": false
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": false
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": false
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": false
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "with no discount set the page adds up as it did: line totals, departments and the day",
+            "a store holding something the page cannot read is still reported, and the page opens with no closed days"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": true
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": true
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": false
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": false
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": false
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": false
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "with no discount set the page adds up as it did: line totals, departments and the day",
+            "a store holding something the page cannot read is still reported, and the page opens with no closed days"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": true
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": true
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": true
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "control_builds": true,
+          "control": [
+            {
+              "name": "with no discount set the page adds up as it did: line totals, departments and the day",
+              "passed": true
+            },
+            {
+              "name": "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+              "passed": true
+            },
+            {
+              "name": "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+              "passed": true
+            },
+            {
+              "name": "a discount applies to every open sale of its department, whenever it was rung up",
+              "passed": true
+            },
+            {
+              "name": "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+              "passed": false
+            },
+            {
+              "name": "a day closed under a discount comes back on a page opened later as it was closed",
+              "passed": false
+            },
+            {
+              "name": "the closed days the page kept before this change come back as they were",
+              "passed": false
+            },
+            {
+              "name": "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+              "passed": false
+            },
+            {
+              "name": "a store holding something the page cannot read is still reported, and the page opens with no closed days",
+              "passed": true
+            }
+          ],
+          "control_fails_core_only": true,
+          "start_builds": true,
+          "start_already_held": [
+            "with no discount set the page adds up as it did: line totals, departments and the day",
+            "a store holding something the page cannot read is still reported, and the page opens with no closed days"
+          ],
+          "already_held_matches": true
+        }
+      }
     }
   }
 }

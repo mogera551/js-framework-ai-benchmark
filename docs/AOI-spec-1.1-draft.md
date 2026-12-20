@@ -834,6 +834,18 @@ What Step 2 decided, as work. Nothing here runs a model.
   registered validity conditions at every framework (`corpus/candidates-1.1.json`).
   The reference keeps a closed day as its sales and works its figures out on display,
   which the Modification L4 built on it turns on.
+- **The second candidate, t-department-discount (Modification L4): authored (audit
+  §325).** Handed over in t-day-takings's reference, it adds a discount per department
+  (a whole percentage, 0 to 100, set by each department's Apply) that comes off every
+  open sale of the department, a half rounded up, with every figure above following.
+  The point the core set alone holds is that a closed day is a result: its takings
+  and leader stay what they were closed with after a discount changes, on a page
+  opened later, and for the days the starting tree's format kept. Nine core
+  assertions, two shipped, two already held by the starting tree; a negative control
+  — the discount added the plain way — fails the three closed-day points and the
+  discount's persistence, and passes the shipped tests, at every framework. Found on
+  the way: solid's control first worked a closed day out inside `For`'s callback, which
+  runs once and tracks nothing, and so kept the day fixed within the page by accident.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 

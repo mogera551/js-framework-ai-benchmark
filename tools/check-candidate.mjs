@@ -12,7 +12,10 @@
 //     the same verdict each time;
 //   - the shipped tests pass on the reference;
 //   - where the task has a negative control, it builds and fails every assertion
-//     the core set alone holds (the shipped tests' names are the others).
+//     the core set alone holds (the shipped tests' names are the others);
+//   - where the task is handed over in a starting tree, that tree builds and the
+//     core assertions it already meets are the ones its manifest names as
+//     regressions.already_held.
 // The adoption criterion itself — the pooled first-submission green rate — is read
 // on the pilot's runs, not here.
 //
@@ -102,15 +105,44 @@ for (const fw of FRAMEWORKS) {
     r.control = c;
     r.control_fails_core_only = Boolean(r.control_builds && coreOnly.length > 0 && coreOnly.some((t) => !t.passed));
   }
+  // A task handed over in a starting tree (Modification): it builds, and the core
+  // assertions it already meets are the ones the manifest names as held — the
+  // population §4.1's no-regressions measurement reads (§2.2's new_regressions[]).
+  if (spec.task.start_dir) {
+    const s = mkdtempSync(join(tmpdir(), `aoi-candidate-start-${fw}-`));
+    cpSync(join(ROOT, 'tools', 'scaffolds', fw, 'files'), s, { recursive: true });
+    if (existsSync(join(s, '_gitignore'))) renameSync(join(s, '_gitignore'), join(s, '.gitignore'));
+    if (sh('npm ci --no-audit --no-fund --prefer-offline', s).status !== 0) r.start_error = 'npm ci failed';
+    else {
+      cpSync(join(ROOT, spec.task.start_dir), s, { recursive: true });
+      r.start_builds = sh(spec.build, s).status === 0;
+      mkdirSync(join(s, '__core__'));
+      cpSync(core, join(s, '__core__'), { recursive: true });
+      copyFileSync(taskMemberPath(taskDir, TASK, 'core/assertions.mjs'), join(s, '__core__', 'assertions.mjs'));
+      sh('npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/start.json', s);
+      const st = report(s, '__core__/start.json');
+      r.start_already_held = (st ?? []).filter((t) => t.passed).map((t) => t.name);
+      const claimed = manifest.regressions?.already_held;
+      r.already_held_matches = Array.isArray(claimed) && JSON.stringify([...claimed].sort()) === JSON.stringify([...r.start_already_held].sort());
+    }
+  }
   results[fw] = r;
-  console.log(`${fw}: builds ${r.builds}, green on every one of ${RUNS} runs ${r.green_every_run}, same verdict ${r.same_verdict_every_run}${r.shipped ? `, shipped tests pass ${r.shipped_pass}` : ''}${r.control ? `, control fails the core-only point ${r.control_fails_core_only}` : ''}`);
+  console.log(`${fw}: builds ${r.builds}, green on every one of ${RUNS} runs ${r.green_every_run}, same verdict ${r.same_verdict_every_run}${r.shipped ? `, shipped tests pass ${r.shipped_pass}` : ''}${r.control ? `, control fails the core-only point ${r.control_fails_core_only}` : ''}${'start_builds' in r ? `, starting tree builds ${r.start_builds}, already holds ${r.start_already_held.length} (as the manifest names: ${r.already_held_matches})` : ''}`);
 }
-const holds = FRAMEWORKS.every((fw) => results[fw]?.green_every_run && results[fw]?.same_verdict_every_run && results[fw]?.shipped_pass !== false && results[fw]?.control_fails_core_only !== false);
+// Where --framework measured part of the panel, the task's record keeps the other
+// frameworks' results, and holds is read over the whole panel.
+const PANEL = ['react', 'vue', 'svelte', 'solid', 'angular'];
+if (OUT && existsSync(join(ROOT, OUT))) {
+  const before = JSON.parse(readFileSync(join(ROOT, OUT), 'utf8')).tasks?.[TASK]?.frameworks ?? {};
+  for (const fw of PANEL) if (!(fw in results) && before[fw]) results[fw] = before[fw];
+}
+const holds = PANEL.every((fw) => results[fw]?.green_every_run && results[fw]?.same_verdict_every_run && results[fw]?.shipped_pass !== false && results[fw]?.control_fails_core_only !== false
+  && results[fw]?.start_builds !== false && results[fw]?.already_held_matches !== false && !results[fw]?.start_error);
 if (OUT) {
   const p = join(ROOT, OUT);
   const all = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : { _what: "The 1.1 pilot candidates' validity as tasks, by the conditions the Pre-registration registers (tools/check-candidate.mjs): the reference green at every framework, the same verdict on each of ten runs, the shipped tests passing on the reference, and a negative control failing the core-only point.", tasks: {} };
-  all.tasks[TASK] = { checked_at_utc: new Date().toISOString(), runs: RUNS, holds, frameworks: results };
+  all.tasks[TASK] = { checked_at_utc: new Date().toISOString(), runs: RUNS, holds, frameworks: Object.fromEntries(PANEL.filter((fw) => results[fw]).map((fw) => [fw, results[fw]])) };
   writeFileSync(p, JSON.stringify(all, null, 2) + '\n');
 }
-console.log(holds ? `${TASK}: every condition holds at ${FRAMEWORKS.join(', ')}` : `${TASK}: a condition does not hold`);
+console.log(holds ? `${TASK}: every condition holds at ${PANEL.join(', ')}` : `${TASK}: a condition does not hold`);
 process.exit(holds ? 0 : 1);

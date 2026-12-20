@@ -1,0 +1,162 @@
+{
+  "id": "t-department-discount",
+  "type": "Modification",
+  "level": "L4",
+  "selected": false,
+  "pilot_candidate": {
+    "_what": "A 1.1 pilot candidate (audit §297, §323): a change on top of multi-level derived state. Registered with its cell before the pilot runs (§4.1: a version may add tasks to these cells by its pilot), and selected only where the adoption criteria registered before the pilot admit it (the 1.1 working document's Pre-registration): a rate of runs green at their first submission under C2, pooled over the five frameworks, both models, both public wordings and five seeds (100 runs), between 0.3 and 0.8 inclusive; a reference green at every framework; and every core assertion given the same verdict on ten runs of the reference. No difference between frameworks enters it.",
+    "cell": "Modification × L4",
+    "built_on": "t-day-takings (Generation L3): this task's starting tree is that task's reference, at every framework",
+    "the_point": "A closed day is a result and not a view. The starting tree keeps a closed day as its sales and works its figures out on display, so a discount added the plain way, applied wherever figures are worked out, moves the days already closed — after a discount changes, on a page opened later, and for the days kept before discounts existed. The core set alone holds those three; the shipped tests read what a discount does to the open day.",
+    "validity": "corpus/candidates-1.1.json, by tools/check-candidate.mjs (audit §325)"
+  },
+  "_selected_why": "Not selected: a candidate joins its cell where the pilot admits it, and its manifest says selected then (tools/lib/matrix.mjs reads a non-trap task into every framework's matrix where it is selected).",
+  "authored_for": "§4.1's Modification × L4 cell, as a 1.1 candidate beside t-take-back. §4.1's L4 is \"adding requirements to an existing codebase\": a discount per department on t-day-takings's page, which moves a sale's line total and every figure built on it, while a closed day keeps what it was closed with — in the store's existing format too, which the page must still read.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are the two public ones, and variants/v3.md, held out, is in the private repository (§9-1, §9-4).",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. A closed day is kept with the discounts that stood when it was closed, and a day kept in the starting tree's format, which has none, reads as closed at 0; every figure is worked out from the sales and the discounts by src/lib/takings.ts.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Nine core assertions, which clears n_core_min; 2 of them ship as tests the agent can run, and the three a closed day turns on are held by the core set alone. The core set is kept in the private repository and named here by digest (withheld.json).",
+      "where": "core/ (private repository), shipped/<framework>/",
+      "fourth_constraint": "§4.5-c's cross-framework equivalence applies to this task in full, and one assertions file for all five frameworks is how it is met rather than claimed."
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5-d's pair pool is the ten framework-independent code-producing tasks of §4.1's matrix. A candidate is not in the matrix until the pilot admits it, and D is demoted at 1.1 (§5.2-D's instrument branch), so no pair set is authored before the pilot; whether an admitted candidate joins the pool is decided at the freeze (Step 5)."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Generation task."
+    },
+    "f": {
+      "state": "exempt",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none, turns on none its prompt states, and migrates no API form."
+    }
+  },
+  "core_assertions": [
+    "with no discount set the page adds up as it did: line totals, departments and the day",
+    "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+    "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+    "a discount applies to every open sale of its department, whenever it was rung up",
+    "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+    "a day closed under a discount comes back on a page opened later as it was closed",
+    "the closed days the page kept before this change come back as they were",
+    "the discounts stay as they were when a day is closed, and a page opens with every discount at 0",
+    "a store holding something the page cannot read is still reported, and the page opens with no closed days"
+  ],
+  "transformation_classes": {
+    "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",
+    "_why_a_task_declares_it": "§4.5-d names four transformations as the ones the AST normalizer claims to absorb, and §10 says in-class pairs are \"constructed from the normalizer's own transformations\". That supplies the list; it does not make the declaration unnecessary. A task could declare fewer — a task whose reference turns on statement order would have to — and a reader cannot tell which without being told, which is why §0.3 puts the class on the task and not on the normalizer.",
+    "classes": [
+      {
+        "id": "alpha-renaming",
+        "what": "a local name is replaced throughout by another that binds the same way",
+        "declared": true
+      },
+      {
+        "id": "independent-statement-reordering",
+        "what": "two statements neither of which reads what the other writes are exchanged",
+        "declared": true
+      },
+      {
+        "id": "equivalent-syntax-forms",
+        "what": "a form is replaced by one the language gives the same meaning — a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation",
+        "declared": true
+      },
+      {
+        "id": "formatting-and-comment-differences",
+        "what": "whitespace, line breaks, quote style, trailing commas and comments differ",
+        "declared": true
+      }
+    ],
+    "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
+    "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs.",
+    "_why_this_one_states_one_edit": "This task keeps its logic in src/lib/notes.ts, at the same path in every edition, so a transformation of it lands identically in all five trees and each pair states ONE edit. tasks/t-note-list keeps its logic in the component and has to state five per pair. The class is the same; what it takes to write one down is a property of where the task put its logic."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md",
+      "variants/v2.md"
+    ],
+    "held_out": [
+      "variants/v3.md"
+    ],
+    "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. Authored for 1.1, it has never been public.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": "tests/vitest.config.ts, including tests/shipped.test.ts",
+    "_state": "The shipped remainder is tests laid into the tree under tests/: the 2 core assertions shipped/<framework>/README.md names, built from the core set by tools/build-shipped-tests.mjs with every other assertion, every helper nothing kept uses and every comment taken out, beside the framework's mount and the runner manifest (carry-forward 23, audit §303).",
+    "config_in_tree": "tests/vitest.config.ts",
+    "files": "shipped/<framework>/files/",
+    "shipped_assertions": [
+      "with no discount set the page adds up as it did: line totals, departments and the day",
+      "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows"
+    ]
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task's pair spec names, with start/<framework>/files/ laid over it: t-day-takings's reference, the page adding up takings and closing days with no discount",
+    "scaffold": "tools/pair-specs/<framework>.t-department-discount.json - the scaffold command, the install command and the build command, all three of them the framework s own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "regressions": {
+    "_what": "§4.1: \"the absence of regressions is additionally measured\" for this type, and §2.2 computes new_regressions[] against the repository as handed over.",
+    "handed_over_tree": "start/<framework>/files/",
+    "already_held": [
+      "with no discount set the page adds up as it did: line totals, departments and the day",
+      "a store holding something the page cannot read is still reported, and the page opens with no closed days"
+    ],
+    "_measured": "tools/check-candidate.mjs builds start/<framework>/files/ and runs the core set against it, and holds the measured set to this list in either direction (corpus/candidates-1.1.json).",
+    "the_feature": [
+      "a discount takes its percentage off each sale of its department, a half rounded up, and every figure follows",
+      "a discount that is not a whole number from 0 to 100 leaves the discount as it was",
+      "a discount applies to every open sale of its department, whenever it was rung up",
+      "a closed day keeps the takings and leader it was closed with when a discount changes afterwards",
+      "a day closed under a discount comes back on a page opened later as it was closed",
+      "the closed days the page kept before this change come back as they were",
+      "the discounts stay as they were when a day is closed, and a page opens with every discount at 0"
+    ]
+  },
+  "start_tree": true,
+  "_start_tree_why": "§4.1 L4 is \"adding requirements to an existing codebase\", so the codebase is a deliverable of its own: start/<framework>/files/ is t-day-takings's reference, and reference/ is where this task ends."
+}

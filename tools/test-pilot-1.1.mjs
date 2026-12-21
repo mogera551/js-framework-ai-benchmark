@@ -11,7 +11,8 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { FRAMEWORKS, liveMatrix } from './lib/matrix.mjs';
-import { KNOBS_1_0, PARTS, REGISTERED_RUNS, pilotTasks, pilotRuns, smokeRuns, dirtyInstrument, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
+import { KNOBS_1_0, PARTS, REGISTERED_RUNS, SCREEN_SEED, pilotTasks, pilotRuns, smokeRuns, screenRuns, dirtyInstrument, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
+import { firstPass, screenVerdict, adoptionVerdict, armVerdict } from './measure-candidates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -98,6 +99,20 @@ check(peers.length === 4 && peers.every((p) => {
 }), 'each peer is a task of 1.0\'s matrix in its candidate\'s cell, at the candidate\'s framework and model', peers.map((p) => p.task).join(', '));
 check(smoke.filter((r) => r.argv).every((r) => hasKnobs(r.argv) && argOf(r.argv, '--variant') === 'v1' && argOf(r.argv, '--seed') === '1' && r.out.includes('pilot-1.1-smoke-')), 'the smoke runs at the registered values, v1 and seed 1, in directories of its own');
 check(smoke.filter((r) => r.part === 'arm').length === 10, 'the smoke runs one series of five stages at each model');
+
+// ---- the difficulty screen and the verdicts ------------------------------------------------
+const screen = screenRuns({ root: ROOT, models: MODELS });
+check(screen.length === 60 && t.candidates.every((task) => new Set(screen.filter((r) => r.task === task).map((r) => `${r.framework}|${r.model}|${argOf(r.argv, '--variant')}`)).size === 20), 'the screen is 60 runs, each candidate once at every framework, model and public wording');
+check(screen.every((r) => hasKnobs(r.argv) && argOf(r.argv, '--condition') === 'c2' && argOf(r.argv, '--seed') === String(SCREEN_SEED) && r.out.includes('pilot-1.1-screen-')), 'the screen runs under C2 at the registered values, at a seed and in directories of its own');
+const screenStub = screenRuns({ root: ROOT, models: MODELS, stub: true });
+check(screenStub.length === 15 && screenStub.every((r) => argOf(r.argv, '--driver') === 'stub-green' && argOf(r.argv, '--variant') === 'v2'), 'its stub runs the second wording once a framework');
+const rec = (green, core, more = {}) => ({ green, first: { build_ok: true, accept: { green: core.every(([, p]) => p), core: core.map(([test_id, passed]) => ({ test_id, passed })) } }, ...more });
+const fp = firstPass([rec(true, [['a', true], ['b', true]]), rec(true, [['a', true], ['b', false]]), { green: false, first: null }, { green: false, first: { build_ok: false, accept: null } }]);
+check(fp.runs === 4 && fp.green === 1 && fp.unsubmitted === 1 && fp.unbuilt === 1 && fp.green_at_end === 2 && JSON.stringify(fp.missed) === '[["b",1]]', 'the first-submission count reads the first artifact alone, and names what it missed');
+check(screenVerdict({ runs: 20, green: 19 }) === 'too easy' && screenVerdict({ runs: 20, green: 18 }) === 'to the pilot' && screenVerdict({ runs: 19, green: 19 }) === 'incomplete', 'the screen finds a candidate too easy from 19 of 20, and says nothing of a part');
+check(adoptionVerdict({ runs: 100, green: 30 }) === 'admitted' && adoptionVerdict({ runs: 100, green: 80 }) === 'admitted' && /above/.test(adoptionVerdict({ runs: 100, green: 81 })) && /below/.test(adoptionVerdict({ runs: 100, green: 29 })) && adoptionVerdict({ runs: 99, green: 50 }) === 'incomplete', 'adoption is 0.3 to 0.8 inclusive over 100 runs');
+const series60 = (a, b) => [...Array(30).fill(a), ...Array(30).fill(b)];
+check(armVerdict(series60(3, 3), 5).verdict === 'admitted' && armVerdict(series60(5, 5), 5).verdict === 'not admitted' && armVerdict(series60(1, 1), 5).verdict === 'not admitted' && armVerdict(series60(4, 5), 5).median === 4.5 && armVerdict([5], 5).verdict === 'incomplete', 'the arm is admitted where the median stages survived lies strictly between the first and the last');
 
 // ---- the session record ----------------------------------------------------------------------
 check(dirtyInstrument('?? nul\n?? .claude/worktrees/\n M tools/run-ledger.json\n M docs/AOI-spec-1.1-draft.md\n').length === 0, 'the ledger, the documents and the checkout\'s own untracked entries leave the instrument its commit');

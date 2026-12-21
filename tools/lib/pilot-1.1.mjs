@@ -1,6 +1,7 @@
 // 1.1's pilot as the pre-registration allocates it (docs/AOI-spec-1.1-draft.md,
 // "Pre-registration", audit §298), and the smoke run that prices it first (audit §328).
-// tools/pilot.mjs runs both: --plan p1.1 and --plan p1.1-smoke.
+// tools/pilot.mjs runs both: --plan p1.1 and --plan p1.1-smoke; and between them the
+// screen of the candidates' difficulty, --plan p1.1-screen (audit §330).
 //
 // THE FOUR PARTS, 1,020 runs at both models of the version's set:
 //   candidates  the three scored candidates under C2 — 5 frameworks × 2 models × the 2
@@ -193,6 +194,26 @@ export function smokeRuns({ root, models }) {
     });
   });
   return runs;
+}
+
+/**
+ * The difficulty screen (audit §330): each scored candidate under C2 at both models, every
+ * framework and both public wordings, once — 20 runs a candidate, 60 in all. It was
+ * added after the smoke's 22 runs all went green at their first submission and before
+ * any run of the pilot; tools/measure-candidates.mjs --screen reads it by the rule fixed
+ * before it ran. Its seed is none of the pilot's or the smoke's, its traces are not the
+ * pilot's, and it admits nothing. `stub` runs the second wording once a framework at the
+ * stub driver, the first being in the pilot's own sweep.
+ */
+export const SCREEN_SEED = 101;
+export function screenRuns({ root, models, stub = false }) {
+  const t = pilotTasks(root);
+  const dir = (m) => (stub ? 'pilot-1.1-screen-stub' : `pilot-1.1-screen-${m}`);
+  const artifacts = (m) => (stub ? 'pilot-1.1-screen-stub-artifacts' : join('pilot-1.1-screen-artifacts', m));
+  return (stub ? ['v2'] : WORDINGS).flatMap((variant) => (stub ? ['stub'] : models).flatMap((model) => FRAMEWORKS.flatMap((framework) => t.candidates.map((task) => oneRun({
+    root, dir: dir(model), artifacts: artifacts(model), part: 'screen', task, framework, model, condition: 'c2', variant, seed: SCREEN_SEED,
+    driver: stub ? ['--driver', 'stub-green'] : ['--driver', 'anthropic', '--model', model],
+  })))));
 }
 
 // ---- the instrument a paid session runs ----------------------------------------------------

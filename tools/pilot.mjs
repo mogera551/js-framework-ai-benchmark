@@ -29,7 +29,7 @@ import { frozenDigest, tasksIdentity, harnessIdentity } from './lib/frozen-diges
 import { latestFrozen, harnessSelf, harnessStamp, tasksStamp, weightsStamp, registryStamp, isClean } from './lib/stamps.mjs';
 import { runsPerPoint, cellLabel, PER_POINT, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation } from './lib/allocation.mjs';
 import { frozenMatrixOf } from './lib/matrix.mjs';
-import { PARTS, pilotRuns, smokeRuns, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
+import { PARTS, pilotRuns, smokeRuns, screenRuns, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
 import { parser } from './judge.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
@@ -575,6 +575,10 @@ const PLANS = {
   // candidates, the C0 candidate, one series — on two frameworks a part, and beside two
   // candidates the task of 1.0's matrix in their cell; 22 runs that price the pilot.
   'p1.1-smoke': () => pilot11SmokePlan(),
+  // THE CANDIDATES' DIFFICULTY SCREEN (audit §330): the three candidates under C2, both
+  // models, every framework, both public wordings, once — 60 runs, before the pilot and
+  // no part of it. tools/measure-candidates.mjs --screen reads it.
+  'p1.1-screen': () => pilot11ScreenPlan(),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -860,8 +864,15 @@ function pilot11SmokePlan() {
   try { return smokeRuns({ root: ROOT, models }); } catch (e) { return refusePlan(`p1.1-smoke: ${e.message}`); }
 }
 
+// The candidates' difficulty screen (tools/lib/pilot-1.1.mjs, audit §330).
+function pilot11ScreenPlan() {
+  const models = versionModels('p1.1-screen');
+  for (const f of ['--part', '--only']) if (args.includes(f)) refusePlan(`p1.1-screen is 60 runs read together; ${f} is the pilot's`);
+  try { return screenRuns({ root: ROOT, models, stub: args.includes('--stub') }); } catch (e) { return refusePlan(`p1.1-screen: ${e.message}`); }
+}
+
 // The plans whose paid sessions record the instrument they ran (openSession).
-const SESSION_FILES = { 'p1.1': 'pilot-1.1.sessions.json', 'p1.1-smoke': 'pilot-1.1-smoke.sessions.json' };
+const SESSION_FILES = { 'p1.1': 'pilot-1.1.sessions.json', 'p1.1-smoke': 'pilot-1.1-smoke.sessions.json', 'p1.1-screen': 'pilot-1.1-screen.sessions.json' };
 
 // p29's plan (audit §251): the cells §4.2 runs under C3 — Migration L2 / L3 and
 // the selected trap row — at react, one run each, at slice_model and at the

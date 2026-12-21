@@ -903,8 +903,17 @@ What Step 2 decided, as work. Nothing here runs a model.
   The candidates may be too easy for the registered 0.3 to 0.8 — six of six C2 runs
   green at the first submission and both series surviving all five stages — though six
   runs do not show it: a rate of 0.8 gives six of six with probability 0.26. No
-  criterion reads the smoke. Whether to screen the candidates' difficulty before the
-  pilot is the user's to decide.
+  criterion reads the smoke.
+- **The candidates' difficulty screen: fixed before it runs (audit §330, the user's
+  decision on the recommendation).** `p1.1-screen` runs each candidate under C2 once at
+  every framework, model and public wording: 20 runs a candidate, 60 in all, no part of
+  the pilot. A candidate with 19 or 20 of its 20 runs green at the first submission is
+  too easy and is written again before the pilot; any other goes to the pilot as it is.
+  A rate of 0.8 meets that rule with probability 0.07 and one of 0.95 with probability
+  0.74. The registered criteria and allocation do not move, no difference between
+  frameworks is read, and the publication says that the candidates were screened on
+  live runs, a step the pre-registration does not name. `tools/measure-candidates.mjs`
+  reads the screen and, after it, the pilot's adoption criteria.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 
@@ -965,3 +974,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-20 | #19: push-bundle refuses an argument it does not know, the harness it belongs to being frozen anew; retrieve, judge and tokenizer keep 1.0's identities and the check is carried — on the recommendation (A) | §317 |
 | 2026-12-20 | Step 4: t-clear-while-filtered's v2 loses its "held out" heading and paragraph, the question, vocabulary and key unchanged, the one cell disclosed under §7.6 (B); Comprehension's v3 is authored with a third vocabulary and its held-out cells run, Comprehension staying outside §9-3's test as at 1.0, no margin registered (A) — on the recommendation | §322 |
 | 2026-12-21 | The core runner: happy-dom 19.0.2, every frozen scaffold's, returns null for the nextSibling of a <form> or <select>, which solid's and svelte's compiled templates walk by; 1.1 installs happy-dom 20.14.6 over it in every scaffold, 1.0's scaffolds kept under corpus/scaffolds-0.9 (A); 1.0's publication stands, and the defect's effect on it is measured by grading the affected submissions again and published as a note (A) — on the recommendation | §324 |
+| 2026-12-22 | Step 4: the candidates' difficulty is screened before the pilot, 60 runs, a candidate at 19 of 20 or more green at the first submission written again; the ledger's cap goes to $774 — on the recommendation | §330 |

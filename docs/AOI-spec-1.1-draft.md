@@ -803,8 +803,10 @@ What Step 2 decided, as work. Nothing here runs a model.
   so that 1.0's publication is unchanged; v2's Comprehension keys and schemas say
   public. t-clear-while-filtered's v2 loses its "held out" paragraph. Comprehension
   stays outside §9-3's contamination test, as at 1.0: 1.1 registers no margin for
-  §4.5-e's equal-rate showing and its pilot runs no Comprehension cell, and the
-  held-out runs are kept for a version that registers one. check-tasks reads the
+  §4.5-e's equal-rate showing and its pilot runs no held-out Comprehension cell (its
+  matrix part runs the two Comprehension tasks at the public wordings, as the
+  pre-registration's 320 runs count them; audit §328 corrects "no Comprehension
+  cell"), and the held-out runs are kept for a version that registers one. check-tasks reads the
   withheld wordings and answers where `AOI_WITHHELD_ROOT` is set and lists them
   as unread where it is not. Step 5: the contamination gap row reads v1 and v2
   against v3.
@@ -866,12 +868,35 @@ What Step 2 decided, as work. Nothing here runs a model.
   holds every earlier stage's assertions too. `tools/build-series.mjs` cuts every
   stage from one marked source per framework. The harness runs a stage of a series
   (`--series`, `--start-tree`, the header's `series` with `from_tree_hash`), and the
-  pilot's plan `p1.1-arm` chains each series stage to stage (`tools/lib/series.mjs`): a
+  pilot's arm (`p1.1-arm` at §327, the part `arm` of `p1.1` from §328) chains each
+  series stage to stage (`tools/lib/series.mjs`): a
   stage starts from the tree the previous stage last submitted, less its shipped
   tests, or from its own reference where that stage submitted nothing — 300 runs as
   registered. Every stage holds the validity conditions at every framework, and the
   stub sweep chains all five stages green at every framework (vue's stage 5 after a
   type fix to its source).
+- **The pilot's plan and its smoke: written (audit §328).** `tools/pilot.mjs --plan
+  p1.1` (`tools/lib/pilot-1.1.mjs`) is the pre-registration's table, 1,020 runs at
+  both models: the three candidates under C2 (300), the Generation L3 candidate under
+  C0 (100), each framework's matrix under C2 at one seed a wording (320, the two
+  Comprehension tasks included; the pre-registration's "1.0's 16 tasks" were written
+  the day before §304 drew svelte's and solid's trap tasks again, and §304 and §320
+  have the pilot read each framework's own sixteen) and the arm (300). Every run
+  executes at §6.4's registered values — 1.0's, with 1.1's idle counting named — and
+  keeps its submitted trees; the arm's plan of §327 passed none and would have run at
+  the harness's stand-ins, and it is the part `arm` now. The parts run in that order,
+  each seed-major. The candidates and stages are read from their validity record and
+  refused where it does not hold. A paid session starts only from clean trees, this
+  repository's and the private one's, and records both commits; commits other than
+  the last session's are a departure, recorded with its reason, and a run stopped from
+  outside before a green verdict keeps the plan from resuming until the user decides
+  whether it stays (§2.2) or is run again, a decision to take before the pilot's
+  results. `p1.1-smoke` is 22
+  runs that price it: at each model one run of each new part on frameworks rotated so
+  each part meets two, and beside two candidates the task of 1.0's matrix in their
+  cell at the same framework and model, which 1.0 priced without the tools and the
+  counting. The stub sweep runs each of the plan's 125 distinct cells once, all green
+  at the registered values. Next: the smoke, on the user's approval of its estimate.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 

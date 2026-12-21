@@ -57923,3 +57923,104 @@ test-measure-knobs 35/0、test-score-1.1 51/0、test-score 119/0、test:quick 43
 - 出席簿の系列（腕）
 
 pilot の他の部分（1.0 の 16 課題の C2、Generation L3 の C0）は既存の課題で、これから計画を書く。その後が smoke run（費用あり。見積りをユーザーに出してから）。
+
+---
+
+## §328 pilot の計画 `p1.1` と、単価を測る smoke `p1.1-smoke`
+
+2026-12-22。§327 の続き。事前登録（§298）の pilot を計画にした。費用なし。
+
+### 1. 計画 `p1.1`（`tools/lib/pilot-1.1.mjs`、`tools/pilot.mjs --plan p1.1`）
+
+事前登録の表どおり 1,020 run。両モデル（claude-opus-5-5・claude-sonnet-5-5）。
+
+| 部分（`--only`） | 中身 | run |
+|---|---|---:|
+| candidates | 採点用の候補 3 課題 × C2 × 5 FW × 2 モデル × 公開の 2 文言 × 5 seed | 300 |
+| c0 | Generation L3 の候補（t-day-takings）× C0。P の母集団 | 100 |
+| matrix | 各 FW の表の 16 課題 × C2 × 2 モデル × 2 文言 × seed 1。Comprehension の 2 課題を含む | 320 |
+| arm | 出席簿の系列 60 本（5 FW × 2 モデル × 2 文言 × 3 seed）× 5 段 | 300 |
+
+- **候補は記録から読む。** `corpus/candidates-1.1.json` の課題のうち系列でないもの。Generation L3 が 1 つ、Modification L4 が 2 つでなければ断る。次の場合も断る。
+  - 妥当性の条件を満たす記録が無い。
+  - 5 FW のどこかで確かめていない。
+  - manifest が `selected` である。
+  - 系列の段に記録が無い。
+  - FW の表が 16 課題でない、または表に候補が入っている。
+  - 公開の v1・v2 が無い。
+- **matrix の部分は FW ごとの表。** 事前登録は「1.0 の 16 課題」と書いた（12/19）。その翌日に §304 が svelte と solid の trap を選び直し、§304・§320 が「pilot の計画は FW ごとの表を読む」と決めた。react・vue・angular では 1.0 の 16 課題そのまま。svelte は L4 の trap 1 つ、solid は trap 4 つが 1.1 の選定になる。本数は変わらない。
+- **全 run を §6.4 の登録値で走らせる。** n_sub 10、N_stall 3、N_idle 10、run_limit 600 回・60 分・920,100 トークン（1.0 の値、0.9 の数字）。N_idle の数え方は 1.1 の `unchanging_steps` で、引数に明示した。§2.3 は、導く値を登録値以外で走らせた pilot を stand-in の扱いにし、その値は導かれずに登録値のまま残る。
+- **見つけて直したもの：§327 の `p1.1-arm` は値を渡していなかった。** ハーネスの仮置きの値（n_sub 6、N_stall 2、40 回）で走るところだった。腕は `p1.1` の部分 `arm` になり、`p1.1-arm` は無くした。スタブの trace（`traces/runs/pilot-1.1-arm-stub/`）は残る。
+- **順序。** 部分の順は次のとおり。部分の中は seed が外側の順で、上限やクレジットで止まっても、どの課題・FW・モデルも同じ seed だけ欠ける。
+  1. candidates：採用される候補が無ければ本測定は走らない。
+  2. c0：Generation L3 が採用されたときだけ要る。
+  3. matrix：§6.4 の行を決める。
+  4. arm：採点しない。
+- **提出した木を残す（`--keep-submissions`）。** 判別力の検査は pilot で全部の軸とビューを読む。B・F・T は木を読む。
+- **置き場所。** trace は `traces/runs/pilot-1.1-<model>/`、木は `traces/runs/pilot-1.1-artifacts/<model>/`。
+- **選び方。** `--part <model>` は片方のモデルだけ（クレジットを分けるとき）、`--only <part>` は一つの部分だけ。`--model` と `--seeds` は断る（Stage 5 と同じ）。`--stub` は異なる升を一度ずつ（v1・seed 1）、スタブで走らせる：15 + 5 + 80 + 25 = 125 run。
+
+### 2. 有償の session は器械を記録する
+
+1.1 の凍結は pilot の後（Step 5）なので、pilot の trace の stamp は「unfrozen」になり、何が走ったかを言えるのは commit だけ。そこで `p1.1` と `p1.1-smoke` の有償の session には次の決まりを置いた。
+- **始める前に、二つの木がきれいなことを確かめる。** 本体と非公開の repo が、それぞれの commit と違えば始めない。本体では次のものは違っていてよい。
+  - 台帳（`tools/run-ledger.json`）。
+  - `docs/`。run は読まない。registry の stamp は §6.4 の文を読んで記録する。
+  - この checkout の `nul` と `.claude/`。
+- **記録する。** 二つの commit を `traces/runs/pilot-1.1.sessions.json`（smoke は `pilot-1.1-smoke.sessions.json`）に書く。
+- **前の session と commit が違うときは外れとして扱う。** `--departure "<理由>"` が無ければ始めない。あれば理由と一緒に記録する。何も動いていないのに `--departure` を渡したら断る。スタブと他の計画での `--departure` も断る。
+- **外からの停止で green 前に終わった run が残っていれば始めない。** 計画は trace のある run を飛ばすので、そのまま再開すると「済み」になる。1.1 の §2.2 はその run を分母に残すと書き、1.0 はモデルに届かなかった 11 本をユーザーの判断でやり直した（§261）。道具は決めず、残すか脇へよけてやり直すかを決めるまで断る。
+
+系列にも同じ種類の穴があった。段が kill されると提出した木は残るが trace は無く、次の段がその木から始まりえた。`seriesRuns` は、前の段の trace が無ければ次の段を始めない。
+
+### 3. smoke `p1.1-smoke`（22 run）
+
+事前登録の「smoke で新しい部分を 1 本ずつ走らせて単価を測る」。
+- **各モデルで新しい部分を 1 本ずつ。** v1・seed 1。
+  - 候補 3 課題（C2）
+  - C0 の候補
+  - 系列 1 本（5 段）
+- **FW は回す。** i 番目の項目を、m 番目のモデルでは FW[(i + 2m) mod 5] に置く。どの部分も二つの FW に当たる。
+  - opus：react・vue・svelte・solid・angular
+  - sonnet：svelte・solid・angular・react・vue
+- **比べる相手（peer）を同じ升に置く。** t-day-takings の隣に t-saved-notes（Generation L3）、t-book-search の隣に t-take-back（Modification L4）を、同じ FW・モデルで走らせる。1.0 はこの升の値段を、新しい道具と N_idle の数え方の無い状態で測っている。比べれば、1.0 の値段から matrix の部分を見積もる倍率になる。
+- **置き場所。** `traces/runs/pilot-1.1-smoke-<model>/`。どの基準も smoke の trace を読まない。
+
+### 4. 検査
+
+- **スタブの掃引：125 run すべて green**（`traces/runs/pilot-1.1-stub/`）。
+  - 全 trace の `run.knobs` は登録値（10・3・10、60 分・920,100・600 回、`unchanging_steps`）。
+  - 系列は 5 FW とも、段 1 が reference、段 2〜5 が own。vue の段 5 も初回で green（§327 で直した版）。
+  - 途中でセッションが終わって一度止まり、同じコマンドで続きから走らせた（7 本は飛ばした）。
+- `tools/test-pilot-1.1.mjs`（新）52/0。次を確かめる。
+  - 表の本数（300・100・320・300）と部分の順。
+  - 候補ごとに 100 の異なる升。seed が外側の順。
+  - C0 の部分。
+  - FW ごとの表（各 16 × 4）、Comprehension の 40 run。
+  - 腕の 60 系列。
+  - 全 run の登録値と木の保存。
+  - スタブの 125 run と driver。
+  - `pilotTasks` の拒否四つ。
+  - smoke の回し方と peer。
+  - session の記録と拒否、外からの停止の見分け。
+  - `pilot.mjs` の dry と拒否。
+- `tools/test-series.mjs` 22/0（kill された段の次を始めないことを足した）。
+- test:quick 48/0、check:quick 21/21（非公開の repo あり）。
+
+### 5. 草案の誤りを直した：Comprehension
+
+§322 で草案に「its pilot runs no Comprehension cell」と書いた（§322 の本文も「1.1 の pilot には Comprehension の run が無く」）。事前登録の 320 run（16 課題 × 20）は Comprehension の 2 課題を含むので、これは誤り。正しくは「held-out の Comprehension の run は無い」。β の判断の中身は変わらない。
+- Comprehension を §9-3 の検査の外に置く。
+- §4.5-e の幅は登録しない。
+- held-out の run は後の版のために残す。
+
+草案のその文を直した。
+
+### 6. pilot の前に決めること、smoke の見積り
+
+- **外からの停止で終わった run の扱い。** pilot の結果が出る前に決める（§13-11 の警告）。smoke の trace はどの基準も読まないので、smoke には要らない。pilot の見積りと一緒にユーザーに出す。
+- **smoke の見積り：$3〜15（中心 $6 ほど）。**
+  - 1.0 の C2 の 1 本あたりは opus $0.061・sonnet $0.028（台帳の stage5-0.9 の集計）。peer の升は t-saved-notes が $0.125・$0.113、t-take-back が $0.099・$0.040。
+  - 候補の参照実装は peer の 1.1〜2.8 倍の大きさで、道具（build・run_tests）の分の step も増える。倍率は測っていないので幅を持たせた。
+  - 台帳の上限は呼び出しごとに効く。今の残りは $675 − $652.90 = $22.10 で、最悪でもそこで止まる。
+- **pilot の本番** は、smoke の単価で見積もってからユーザーに出す。クレジット、上限の引き上げ、2027-01-08 より後まで使えるキーが要る。

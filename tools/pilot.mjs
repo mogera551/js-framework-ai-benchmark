@@ -29,11 +29,11 @@ import { frozenDigest, tasksIdentity, harnessIdentity } from './lib/frozen-diges
 import { latestFrozen, harnessSelf, harnessStamp, tasksStamp, weightsStamp, registryStamp, isClean } from './lib/stamps.mjs';
 import { runsPerPoint, cellLabel, PER_POINT, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation } from './lib/allocation.mjs';
 import { frozenMatrixOf } from './lib/matrix.mjs';
-import { seriesRuns } from './lib/series.mjs';
+import { PARTS, pilotRuns, smokeRuns, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
 import { parser } from './judge.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
-guardArgs(import.meta.url, { string: ['--plan', '--model', '--seeds', '--n-idle', '--run-limit', '--effort', '--allocation', '--part', '--c0-seeds'], boolean: ['--dry', '--stub'] });
+guardArgs(import.meta.url, { string: ['--plan', '--model', '--seeds', '--n-idle', '--run-limit', '--effort', '--allocation', '--part', '--c0-seeds', '--only', '--departure'], boolean: ['--dry', '--stub'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LF = String.fromCharCode(10);
@@ -560,7 +560,21 @@ const PLANS = {
   // --stub runs each distinct cell once with the stub drivers, at no cost, to
   // show the whole allocation runs before any of it is paid for.
   s5: () => stage5Plan(),
-  'p1.1-arm': () => armPlan(),
+  // 1.1's PILOT (the pre-registration, audit §298; the plan, audit §328): the three
+  // scored candidates under C2 (300), the Generation L3 candidate under C0 (100), each
+  // framework's matrix under C2 at one seed a wording (320) and the continuous-change
+  // arm (300), at both models of the set and §6.4's registered values, the submitted
+  // trees kept — tools/lib/pilot-1.1.mjs builds it. --only <part> runs one part
+  // (candidates, c0, matrix, arm), --part <model> one model; --stub runs each distinct
+  // cell once at the stub drivers. A paid session records the commits it ran at and
+  // starts only from clean trees (--departure "<reason>" where the commits moved).
+  // The arm's own plan of audit §327, p1.1-arm, is its part "arm" now: it passed no
+  // registered values and would have run at the harness's stand-ins.
+  'p1.1': () => pilot11Plan(),
+  // ITS SMOKE (audit §328): one run of each new part at each model — the three
+  // candidates, the C0 candidate, one series — on two frameworks a part, and beside two
+  // candidates the task of 1.0's matrix in their cell; 22 runs that price the pilot.
+  'p1.1-smoke': () => pilot11SmokePlan(),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -811,33 +825,43 @@ async function stage5Plan() {
   return runs;
 }
 
-// 1.1's continuous-change arm (§10-1, #12, audit §327): the register series of
-// tools/series/register/, as the pre-registration allocates it — every framework, both
-// models of the set, both public wordings and three seeds, 60 series of five stages —
-// each series run stage by stage, a stage starting from the tree the stage before it
-// last submitted (tools/lib/series.mjs). --stub runs one series a framework, v1 and seed
-// 1, at stub-green, which chains the references and so ends every stage green. The
-// stages' core sets are in the private repository (AOI_WITHHELD_ROOT).
-function armPlan() {
-  const stub = args.includes('--stub');
-  const series = JSON.parse(readFileSync(join(ROOT, 'tools', 'series', 'register', 'series.json'), 'utf8'));
+// The version's model set, slice_model first, which 1.1's pilot runs whole: --model
+// is refused, as Stage 5 refuses it, and --part names one model of the set.
+function versionModels(name) {
   const panel = JSON.parse(readFileSync(join(ROOT, 'catalog', 'panel.proposed.json'), 'utf8'));
   const slice = panel.models?.slice_model;
-  const models = stub ? ['stub'] : [slice, ...(panel.models?.chosen ?? []).filter((m) => m !== slice)];
-  const variants = stub ? ['v1'] : ['v1', 'v2'];
-  const seeds = stub ? [1] : [1, 2, 3];
-  const cells = models.flatMap((model) => FRAMEWORKS.flatMap((framework) => variants.flatMap((variant) => seeds.map((seed) => ({ framework, model, variant, seed })))));
-  const dir = stub ? 'pilot-1.1-arm-stub' : 'pilot-1.1-arm';
-  const base = (c, k) => `${series.task_prefix}${k}.${c.framework}.c2.${c.variant}.s${c.seed}`;
-  return seriesRuns({
-    root: ROOT,
-    series,
-    cells,
-    harnessArgs: (c) => (c.model === 'stub' ? ['--driver', 'stub-green'] : ['--driver', 'anthropic', '--model', c.model]),
-    outOf: (c, k) => join(ROOT, 'traces', 'runs', stub ? dir : `${dir}-${c.model}`, `${base(c, k)}.json`),
-    workOf: (c, k) => join(ROOT, 'traces', 'runs', `${dir}-artifacts`, c.model, base(c, k)),
-  });
+  const models = [slice, ...(panel.models?.chosen ?? []).filter((m) => m !== slice)];
+  if (!slice || models.length !== 2) refusePlan(`the panel does not name a two-model set with a slice_model — ${name} runs at both`);
+  if (args.includes('--model')) refusePlan(`${name} runs the version's model set; --model is not a choice it leaves (--part runs one model of it)`);
+  if (args.includes('--seeds')) refusePlan(`${name}'s seeds are the pre-registration's; --seeds is not a choice it leaves`);
+  return models;
 }
+
+function refusePlan(why) { console.error(why); process.exit(2); }
+
+// 1.1's pilot (tools/lib/pilot-1.1.mjs, audit §328).
+function pilot11Plan() {
+  const models = versionModels('p1.1');
+  const stub = args.includes('--stub');
+  const part = flag('--part', null);
+  const only = flag('--only', null);
+  if (part !== null && !models.includes(part)) refusePlan(`--part names one model of the version's set (${models.join(', ')}), not ${part}`);
+  if (part !== null && stub) refusePlan('--part splits the paid runs; the stub sweep runs every cell once at no model');
+  if (only !== null && !PARTS.includes(only)) refusePlan(`--only names one part of the pilot (${PARTS.join(', ')}), not ${only}`);
+  let runs;
+  try { runs = pilotRuns({ root: ROOT, models, stub, only }); } catch (e) { refusePlan(`p1.1: ${e.message}`); }
+  return part === null ? runs : runs.filter((r) => r.model === part);
+}
+
+// Its smoke (tools/lib/pilot-1.1.mjs, audit §328).
+function pilot11SmokePlan() {
+  const models = versionModels('p1.1-smoke');
+  for (const f of ['--stub', '--part', '--only']) if (args.includes(f)) refusePlan(`p1.1-smoke is 22 paid runs that price the pilot; ${f} is the pilot's`);
+  try { return smokeRuns({ root: ROOT, models }); } catch (e) { return refusePlan(`p1.1-smoke: ${e.message}`); }
+}
+
+// The plans whose paid sessions record the instrument they ran (openSession).
+const SESSION_FILES = { 'p1.1': 'pilot-1.1.sessions.json', 'p1.1-smoke': 'pilot-1.1-smoke.sessions.json' };
 
 // p29's plan (audit §251): the cells §4.2 runs under C3 — Migration L2 / L3 and
 // the selected trap row — at react, one run each, at slice_model and at the
@@ -1115,9 +1139,30 @@ const runs = await PLANS[planName]();
 // that model and not the flag's default, which the plan never used.
 const planModels = [...new Set(runs.map((r) => r.model ?? model))];
 console.log(`pilot ${planName}: ${runs.length} run(s), model ${planModels.join(', ')}${dry ? ' (dry — nothing executes)' : ''}`);
+const partsOf = [...new Set(runs.map((r) => r.part).filter(Boolean))];
+for (const p of partsOf) console.log(`  part ${p}: ${runs.filter((r) => r.part === p).length} run(s)`);
+if (args.includes('--departure') && (!SESSION_FILES[planName] || args.includes('--stub'))) {
+  refusePlan(`--departure is recorded by a paid session of ${Object.keys(SESSION_FILES).join(' or ')}`);
+}
 if (dry) {
-  for (const r of runs) console.log(`  ${r.task} ${r.framework} ${r.condition} trial ${r.trial}${existsSync(r.out) ? '  [already done — would skip]' : ''}`);
+  for (const r of runs) console.log(`  ${r.task} ${r.framework} ${r.condition} trial ${r.trial}${r.model ? ` ${r.model}` : ''}${existsSync(r.out) ? '  [already done — would skip]' : ''}`);
   process.exit(0);
+}
+
+// A PAID SESSION OF 1.1's PILOT RECORDS THE INSTRUMENT IT RAN (audit §328). 1.1 freezes
+// after its pilot, so the pilot's traces stamp "unfrozen" and only the commits say what
+// ran: the session starts from clean trees, this repository's and the private one's,
+// and records both commits; commits other than the last session's are a departure.
+if (SESSION_FILES[planName] && !args.includes('--stub')) {
+  const withheldRoot = process.env.AOI_WITHHELD_ROOT;
+  if (!withheldRoot) refusePlan(`${planName} reads the withheld members (AOI_WITHHELD_ROOT names the private repository), and a session records its commit`);
+  const stopped = stoppedOutside(runs);
+  if (stopped.length) refusePlan(`${planName} does not start: ${stopped.length} run(s) were stopped from outside before a green verdict, and whether each stays or is set aside and run again is the user's to decide (§2.2, audit §261, §328) — ${stopped.map((r) => r.out).join(', ')}`);
+  let state;
+  try { state = instrumentState({ root: ROOT, withheldRoot }); } catch (e) { refusePlan(`${planName}: ${e.message}`); }
+  const s = openSession({ file: join(ROOT, 'traces', 'runs', SESSION_FILES[planName]), plan: planName, argv: args, state, departure: flag('--departure', null) });
+  if (!s.ok) refusePlan(`${planName} does not start: ${s.why}`);
+  console.log(`session ${s.sessions} of ${planName}: ${state.commit.slice(0, 12)}, private ${state.withheld_commit.slice(0, 12)}`);
 }
 
 const ledgerPath = process.env.AOI_LEDGER_PATH || join(ROOT, 'tools', 'run-ledger.json');
@@ -1127,7 +1172,7 @@ const t0 = Date.now();
 const results = [];
 
 for (const [i, r] of runs.entries()) {
-  const label = `${r.task} ${r.condition} t${r.trial}`;
+  const label = `${r.task} ${r.framework} ${r.condition} t${r.trial}${r.model ? ` ${r.model}` : ''}`;
   if (existsSync(r.out)) {
     console.log(`[${i + 1}/${runs.length}] ${label} — already done, skipped`);
     results.push({ ...r, skipped: true });
@@ -1201,7 +1246,7 @@ for (const [i, r] of runs.entries()) {
     let end = null;
     try { end = JSON.parse(readFileSync(r.out, 'utf8')).events?.at(-1) ?? null; } catch { /* an unreadable trace is the harness's to refuse */ }
     if (end?.stop_reason === 'external') {
-      console.log(`[${i + 1}/${runs.length}] stopped from outside (${end.stopped_by}) — pilot stops; clear the cause and run the plan again, which skips what is done`);
+      console.log(`[${i + 1}/${runs.length}] stopped from outside (${end.stopped_by}) — pilot stops; clear the cause, decide whether this run stays (§2.2) or is set aside and run again, and run the plan again, which skips what is done`);
       break;
     }
   }

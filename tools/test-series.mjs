@@ -69,10 +69,13 @@ const argv1 = runs[0].argvAt();
 check(argv1.includes('s:1:3:reference') && !argv1.includes('--start-tree') && argv1.includes('--keep-submissions'), 'stage 1 starts from the reference and keeps its submissions');
 check(throws(() => runs[1].argvAt(), /has not run/), 'a stage whose previous stage has not run is not started');
 put(join(workOf({ framework: 'react' }, 1), 'aoi-run-react-x', 'submissions', '1', 'src', 'a.ts'), 'stage one');
+check(throws(() => runs[1].argvAt(), /ended without a trace/), 'a stage whose previous stage was killed before its trace is not started');
+put(join(base, '1.json'), '{}');
 const argv2 = runs[1].argvAt();
 const at = argv2.indexOf('--start-tree');
 check(argv2.includes('s:2:3:own') && at >= 0 && readFileSync(join(argv2[at + 1], 'src', 'a.ts'), 'utf8') === 'stage one', 'stage 2 starts from the tree stage 1 last submitted');
 mkdirSync(workOf({ framework: 'react' }, 2), { recursive: true });
+put(join(base, '2.json'), '{}');
 const argv3 = runs[2].argvAt();
 check(argv3.includes('s:3:3:reference') && !argv3.includes('--start-tree'), 'a stage whose previous stage submitted nothing starts from its own reference');
 

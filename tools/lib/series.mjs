@@ -63,6 +63,9 @@ export function seriesRuns({ root, series, cells, harnessArgs, outOf, workOf, co
           if (k === 1) return [...common, '--series', `${series.id}:1:${series.stages}:reference`];
           const prevWork = workOf(cell, k - 1);
           if (!existsSync(prevWork)) throw new Error(`stage ${k - 1} of this series has not run (no ${prevWork})`);
+          // A run the OS killed leaves submissions and no trace, and is run again: the stage
+          // after it waits for that run, or it would start from a tree no trace records.
+          if (!existsSync(outOf(cell, k - 1))) throw new Error(`stage ${k - 1} of this series ended without a trace (no ${outOf(cell, k - 1)}) — run it again first`);
           // A fresh directory each try, so a stage run again never meets an earlier try's tree.
           const into = join(workOf(cell, k), `start-tree-${Date.now()}`);
           const from = handOn({ root, prevTask, framework: cell.framework, prevWork, into });

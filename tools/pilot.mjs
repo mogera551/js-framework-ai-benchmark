@@ -1284,6 +1284,7 @@ if (mine.length) {
   const mid = (xs) => (xs.length ? xs[Math.floor(xs.length / 2)] : 0);
   console.log(`  ${mine.length} paid run(s): ${green} green, $${cost.toFixed(4)} this pilot, $${ledger.spent_usd} of $${ledger.cap_usd} on the ledger`);
   console.log(`  API calls per run: min ${calls[0]} / median ${mid(calls)} / max ${calls.at(-1)}`);
-  console.log(`${LF}The per-run detail is in the ledger and in traces/runs/pilot-${planName}/; the`);
+  const dirs = [...new Set(runs.map((r) => dirname(r.out).slice(ROOT.length + 1)))];
+  console.log(`${LF}The per-run detail is in the ledger and in ${dirs.join(', ')}; the`);
   console.log('calibration read-out (invocations, submissions, hints, per §2.3) comes from the traces.');
 }

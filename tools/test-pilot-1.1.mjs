@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { FRAMEWORKS, liveMatrix } from './lib/matrix.mjs';
-import { KNOBS_1_0, PARTS, REGISTERED_RUNS, pilotTasks, pilotRuns, smokeRuns, dirtyInstrument, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
+import { KNOBS_1_0, PARTS, REGISTERED_RUNS, pilotTasks, pilotRuns, smokeRuns, dirtyInstrument, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -104,15 +104,20 @@ check(dirtyInstrument('?? nul\n?? .claude/worktrees/\n M tools/run-ledger.json\n
 check(dirtyInstrument(' M tools/harness.mjs\n?? tasks/t-x/task.json\nR  tools/a.mjs -> tools/b.mjs\n').length === 3, 'a changed tool, an untracked task file and a renamed tool do not');
 const dir = mkdtempSync(join(tmpdir(), 'aoi-pilot11-'));
 const file = join(dir, 's.json');
-const at = (commit, withheld = 'w1', dirty = []) => ({ commit, withheld_commit: withheld, dirty });
+const at = (commit, withheld = 'w1', dirty = []) => ({ commit, withheld_commit: withheld, dirty, movedSince: (last) => [...(last.commit === commit || commit === 'c1-docs' ? [] : ['tools/harness.mjs']), ...(last.withheld_commit === withheld ? [] : ['private repository: x'])] });
 check(!openSession({ file, plan: 'p', argv: [], state: at('c1', 'w1', [' M tools/harness.mjs']) }).ok && !existsSync(file), 'a session from a tree that is not its commit does not start, and nothing is recorded');
 check(openSession({ file, plan: 'p', argv: ['--part', 'm'], state: at('c1') }).ok && JSON.parse(readFileSync(file, 'utf8')).sessions[0].commit === 'c1', 'the first session records its commits');
 check(openSession({ file, plan: 'p', argv: [], state: at('c1') }).ok, 'a session at the same commits resumes');
+check(openSession({ file, plan: 'p', argv: [], state: at('c1-docs') }).ok, 'a session at a commit that moved only the ledger or the documents resumes');
 const moved = openSession({ file, plan: 'p', argv: [], state: at('c2') });
-check(!moved.ok && /departure/.test(moved.why), 'a session at other commits does not start without a departure', moved.why);
-check(!openSession({ file, plan: 'p', argv: [], state: at('c1', 'w2') }).ok, 'nor at another commit of the private repository');
-check(openSession({ file, plan: 'p', argv: [], state: at('c2'), departure: 'a defect fixed' }).ok && JSON.parse(readFileSync(file, 'utf8')).sessions.at(-1).departure === 'a defect fixed', 'a departure is recorded with its reason');
+check(!moved.ok && /departure/.test(moved.why) && /tools\/harness\.mjs/.test(moved.why), 'a session whose instrument moved does not start without a departure, and says what moved', moved.why);
+check(!openSession({ file, plan: 'p', argv: [], state: at('c1-docs', 'w2') }).ok, 'nor where the private repository moved');
+check(openSession({ file, plan: 'p', argv: [], state: at('c2'), departure: 'a defect fixed' }).ok && JSON.parse(readFileSync(file, 'utf8')).sessions.at(-1).departure === 'a defect fixed' && JSON.parse(readFileSync(file, 'utf8')).sessions.at(-1).moved.includes('tools/harness.mjs'), 'a departure is recorded with its reason and what moved');
 check(!openSession({ file, plan: 'p', argv: [], state: at('c2'), departure: 'again' }).ok, 'a departure where nothing moved is refused');
+
+const live2 = instrumentState({ root: ROOT, withheldRoot: ROOT });
+const head = { commit: live2.commit, withheld_commit: live2.withheld_commit };
+check(live2.movedSince(head).length === 0 && live2.movedSince({ ...head, commit: `${live2.commit}~1` }).every((p) => !p.startsWith('docs/') && p !== 'tools/run-ledger.json'), 'nothing moves between a commit and itself, and the ledger and the documents are never what moved');
 
 const ended = (name, end) => { const out = join(dir, name); writeFileSync(out, JSON.stringify({ events: [{ type: 'run.end', ...end }] })); return { out }; };
 const stops = [ended('a.json', { status: 'aborted', stop_reason: 'external', stopped_by: 'budget' }), ended('b.json', { status: 'green', stop_reason: 'external', stopped_by: 'credential' }),

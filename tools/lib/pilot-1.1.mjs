@@ -35,8 +35,9 @@
 // THE INSTRUMENT A PAID SESSION RAN is recorded (openSession): 1.1 freezes at Step 5,
 // after the pilot, so the pilot's traces stamp "unfrozen" and only the commit says
 // what ran. A paid session starts only from clean trees, this repository's and the
-// private one's, and a session at other commits than the last one's is a departure,
-// recorded with its reason.
+// private one's, and a session whose instrument differs from the last one's is a
+// departure, recorded with its reason; a commit that moved the ledger or the documents
+// alone is not one (audit §329).
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -200,17 +201,21 @@ export function smokeRuns({ root, models }) {
 // ledger the valve writes, the documents (no run reads them; the registry stamp reads
 // §6.4's text and records it), and two untracked entries of this checkout's own.
 const ALLOWED = [/^nul$/, /^\.claude\//, /^tools\/run-ledger\.json$/, /^docs\//];
+const isInstrument = (path) => !ALLOWED.some((re) => re.test(path));
 
 /** The lines of `git status --porcelain` that leave the instrument other than its commit. */
 export function dirtyInstrument(porcelain) {
   return porcelain.split(/\r?\n/).filter(Boolean).filter((line) => {
     const raw = line.slice(3);
     const path = (raw.includes(' -> ') ? raw.split(' -> ')[1] : raw).replace(/^"|"$/g, '');
-    return !ALLOWED.some((re) => re.test(path));
+    return isInstrument(path);
   });
 }
 
-/** The commits of this repository and the private one, and what keeps either from being its commit. */
+/**
+ * The commits of this repository and the private one, what keeps either from being its
+ * commit, and what of the instrument moved between another session's commits and these.
+ */
 export function instrumentState({ root, withheldRoot }) {
   const git = (cwd, ...a) => {
     const r = spawnSync('git', ['-C', cwd, ...a], { encoding: 'utf8' });
@@ -219,10 +224,12 @@ export function instrumentState({ root, withheldRoot }) {
   };
   const dirty = dirtyInstrument(git(root, 'status', '--porcelain'));
   const withheldDirty = git(withheldRoot, 'status', '--porcelain').split(/\r?\n/).filter(Boolean).map((l) => `private repository: ${l}`);
+  const between = (cwd, from) => git(cwd, 'diff', '--name-only', from, 'HEAD').split(/\r?\n/).filter(Boolean);
   return {
     commit: git(root, 'rev-parse', 'HEAD').trim(),
     withheld_commit: git(withheldRoot, 'rev-parse', 'HEAD').trim(),
     dirty: [...dirty, ...withheldDirty],
+    movedSince: (last) => [...between(root, last.commit).filter(isInstrument), ...between(withheldRoot, last.withheld_commit).map((p) => `private repository: ${p}`)],
   };
 }
 
@@ -243,7 +250,7 @@ export function stoppedOutside(runs) {
 
 /**
  * Records a paid session of a plan in `file`, or says why it may not start: a tree that
- * is not its commit, or commits other than the last session's without a departure's
+ * is not its commit, or an instrument other than the last session's without a departure's
  * reason (and a reason where nothing moved).
  */
 export function openSession({ file, plan, argv, state, departure = null, now = new Date() }) {
@@ -251,17 +258,18 @@ export function openSession({ file, plan, argv, state, departure = null, now = n
     return { ok: false, why: `a paid session starts from clean trees, and ${state.dirty.length} path(s) differ from the commits — ${state.dirty.slice(0, 8).join('; ')}${state.dirty.length > 8 ? '; …' : ''}` };
   }
   const rec = existsSync(file) ? readJson(file) : {
-    _what: `The paid sessions of pilot plan ${plan}: the commits of this repository and of the private one each ran at (tools/lib/pilot-1.1.mjs, audit §328). A session at other commits than the one before it is a departure, with its reason.`,
+    _what: `The paid sessions of pilot plan ${plan}: the commits of this repository and of the private one each ran at (tools/lib/pilot-1.1.mjs, audit §328). A session whose instrument differs from the one before it is a departure, with its reason and the paths that moved.`,
     plan,
     sessions: [],
   };
   const last = rec.sessions.at(-1);
-  const moved = Boolean(last) && (last.commit !== state.commit || last.withheld_commit !== state.withheld_commit);
+  const paths = last ? state.movedSince(last) : [];
+  const moved = paths.length > 0;
   if (moved && !departure) {
-    return { ok: false, why: `the last session of ${plan} ran at ${last.commit.slice(0, 12)} (private ${last.withheld_commit.slice(0, 12)}) and the trees are at ${state.commit.slice(0, 12)} (private ${state.withheld_commit.slice(0, 12)}): a pilot run across two instruments is a departure — say why with --departure "<reason>"` };
+    return { ok: false, why: `the last session of ${plan} ran at ${last.commit.slice(0, 12)} (private ${last.withheld_commit.slice(0, 12)}) and the trees are at ${state.commit.slice(0, 12)} (private ${state.withheld_commit.slice(0, 12)}), and ${paths.length} path(s) of the instrument moved between them — ${paths.slice(0, 8).join(', ')}${paths.length > 8 ? ', …' : ''}: a pilot run across two instruments is a departure — say why with --departure "<reason>"` };
   }
-  if (!moved && departure) return { ok: false, why: '--departure names a move, and the trees are at the commits the last session ran at' };
-  rec.sessions.push({ started_utc: now.toISOString(), commit: state.commit, withheld_commit: state.withheld_commit, argv, ...(moved ? { departure } : {}) });
+  if (!moved && departure) return { ok: false, why: '--departure names a move, and nothing of the instrument moved since the last session' };
+  rec.sessions.push({ started_utc: now.toISOString(), commit: state.commit, withheld_commit: state.withheld_commit, argv, ...(moved ? { departure, moved: paths } : {}) });
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify(rec, null, 2)}\n`);
   return { ok: true, sessions: rec.sessions.length };

@@ -896,7 +896,15 @@ What Step 2 decided, as work. Nothing here runs a model.
   each part meets two, and beside two candidates the task of 1.0's matrix in their
   cell at the same framework and model, which 1.0 priced without the tools and the
   counting. The stub sweep runs each of the plan's 125 distinct cells once, all green
-  at the registered values. Next: the smoke, on the user's approval of its estimate.
+  at the registered values.
+- **The smoke: run (audit §329).** 22 runs, $2.01, every one green at its first
+  submission with no hint; the tools, the released-answer service and the chained
+  series work with live models. At its prices the pilot is about $84–90 and 25 hours.
+  The candidates may be too easy for the registered 0.3 to 0.8 — six of six C2 runs
+  green at the first submission and both series surviving all five stages — though six
+  runs do not show it: a rate of 0.8 gives six of six with probability 0.26. No
+  criterion reads the smoke. Whether to screen the candidates' difficulty before the
+  pilot is the user's to decide.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 

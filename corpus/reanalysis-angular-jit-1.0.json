@@ -1,0 +1,185 @@
+{
+  "_what": "1.0's scored values with the runs tools/regrade-core.mjs graded again read under their regraded verdicts, each cut at its first green submission (tools/score/reanalyze-regrade.mjs, audit §332). 1.0's publication is not changed: this is the size of the core runner defect's effect on it.",
+  "regrade": {
+    "path": "corpus/regrade-angular-jit-1.0.json",
+    "task": "every task",
+    "framework": "angular",
+    "remedy": "angularJitApplicationTransform, as tools/lib/angular-core-config.mjs runs it",
+    "submissions": 7
+  },
+  "runs_cut": 3,
+  "cuts": [
+    {
+      "key": "claude-opus-5-5|t-reload-key.angular.c2.v1.s12",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c2.v1.s12.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    },
+    {
+      "key": "claude-opus-5-5|t-reload-key.angular.c2.v2.s8",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c2.v2.s8.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    },
+    {
+      "key": "claude-opus-5-5|t-reload-key.angular.c3.v2.s11",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c3.v2.s11.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    }
+  ],
+  "points_moved": [],
+  "views_moved": {
+    "L817 first-pass success rate": [
+      {
+        "path": "frameworks.angular.c2_c3.value",
+        "recorded": 0.9956,
+        "regraded": 0.9982
+      },
+      {
+        "path": "frameworks.angular.c2_c3.between_model_sd",
+        "recorded": 0.0012,
+        "regraded": 0.0025
+      },
+      {
+        "path": "frameworks.angular.c2.value",
+        "recorded": 0.9962,
+        "regraded": 0.9987
+      },
+      {
+        "path": "frameworks.angular.c3.value",
+        "recorded": 0.9944,
+        "regraded": 0.9972
+      },
+      {
+        "path": "frameworks.angular.c3.between_model_sd",
+        "recorded": 0,
+        "regraded": 0.0039
+      },
+      {
+        "path": "frameworks.angular.runs.k",
+        "recorded": 715,
+        "regraded": 718
+      }
+    ],
+    "L819 ladder steps": [],
+    "L827 submissions and green": [],
+    "L829 exec.test": [
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.value",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.between_model_sd",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.n",
+        "recorded": 5,
+        "regraded": 2
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.state",
+        "recorded": null,
+        "regraded": "not defined"
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.reason",
+        "recorded": null,
+        "regraded": "no run made two submissions at 1 of the framework's 2 points"
+      }
+    ],
+    "L830 agent steps": [
+      {
+        "path": "frameworks.angular.agent_steps_per_run.p75",
+        "recorded": 8,
+        "regraded": 7
+      },
+      {
+        "path": "frameworks.angular.agent_steps_per_run.mean",
+        "recorded": 6.512037037037037,
+        "regraded": 6.4981481481481485
+      },
+      {
+        "path": "frameworks.angular.unhinted_phase_length.max",
+        "recorded": 12,
+        "regraded": 10
+      },
+      {
+        "path": "frameworks.angular.unhinted_phase_length.mean",
+        "recorded": 5.801388888888889,
+        "regraded": 5.780555555555556
+      }
+    ]
+  },
+  "frameworks": {
+    "recorded": [
+      {
+        "framework": "angular",
+        "total": 62.15
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ],
+    "regraded": [
+      {
+        "framework": "angular",
+        "total": 62.15
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ]
+  },
+  "order": {
+    "recorded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ],
+    "regraded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ]
+  }
+}

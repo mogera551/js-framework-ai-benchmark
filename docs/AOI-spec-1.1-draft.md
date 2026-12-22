@@ -221,6 +221,7 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
 | 24 | Steps 2 and 3: the private location of 1.1's withheld members (decided at §291 that there is one) |
 | 25 | Step 3: the neutral step for a task with no norm (decided at §294) |
 | 26 | Step 4: the core runner, found at §323 and decided at §324 |
+| 27 | Step 4: the angular core runner, found at §331 and decided at §332 |
 | The instruments list | #33 (and #19, #25) |
 
 ---
@@ -922,16 +923,26 @@ What Step 2 decided, as work. Nothing here runs a model.
   instrument's (below), one a type error at the build, one a malformed write submitted
   with nothing written. At the screen's prices the pilot is
   about $95–104.
-- **Two faults of the instrument, open (audit §331).** The angular core configurations
-  compile in JIT without `angularJitApplicationTransform`, so a component that builds
-  with signal `input()`, `viewChild()` or a constructor's injected parameter can fail
+- **Two faults of the instrument, repaired (audit §331, §332).** The angular core configurations
+  compiled in JIT without `angularJitApplicationTransform`, so a component that builds
+  with signal `input()`, `viewChild()` or a constructor's injected parameter could fail
   the core set; and happy-dom 20.14.6 answers `querySelector(':checked')` with the
   radio that was checked before. Together they failed t-day-takings' one miss, a correct
   program. The first also failed three correct first submissions of 1.0 (t-reload-key,
   angular, opus): 1.0's composites, axes and intervals are the same with the three
-  corrected, and one R1 diagnostic moves. Whether the repair comes before the next paid
-  run, what 1.0's publication says of it, and how the candidates are made harder are the
-  user's to decide.
+  corrected, and diagnostic rows move at angular alone (carry-forward 27). One text,
+  `tools/lib/angular-core-config.mjs`, is now the configuration of all 57 angular core
+  runners that mount a page and, through `tools/build-shipped-tests.mjs`, of the 25
+  shipped ones; `tools/lib/radio-setup.mjs` is in the core sets of the two tasks that
+  speak of radio buttons; `tools/core-runner-files.mjs` writes both, check-tasks holds the
+  copies to them, and `tools/test-core-runners.mjs` runs both on the frozen scaffold with
+  their negative controls. Every angular reference, negative control and starting tree
+  gives the verdicts it gave before, 122 trees.
+- **How the candidates are made harder: decided (audit §332, the user's decision on the
+  recommendation).** A rewritten candidate is prototyped at one framework, and about ten
+  paid runs read its difficulty before the other four editions are made; what it must keep
+  to is in the code it is handed, to be found by reading, and not in the prompt. Each
+  prototype's runs are approved before they start.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 
@@ -993,3 +1004,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-20 | Step 4: t-clear-while-filtered's v2 loses its "held out" heading and paragraph, the question, vocabulary and key unchanged, the one cell disclosed under §7.6 (B); Comprehension's v3 is authored with a third vocabulary and its held-out cells run, Comprehension staying outside §9-3's test as at 1.0, no margin registered (A) — on the recommendation | §322 |
 | 2026-12-21 | The core runner: happy-dom 19.0.2, every frozen scaffold's, returns null for the nextSibling of a <form> or <select>, which solid's and svelte's compiled templates walk by; 1.1 installs happy-dom 20.14.6 over it in every scaffold, 1.0's scaffolds kept under corpus/scaffolds-0.9 (A); 1.0's publication stands, and the defect's effect on it is measured by grading the affected submissions again and published as a note (A) — on the recommendation | §324 |
 | 2026-12-22 | Step 4: the candidates' difficulty is screened before the pilot, 60 runs, a candidate at 19 of 20 or more green at the first submission written again; the ledger's cap goes to $774 — on the recommendation | §330 |
+| 2026-12-23 | Step 4: the angular core runner runs Angular's JIT transform and the radio groups' stale answers are cleared, before any further paid run; 1.0's values stand and its publication names the fault; a rewritten candidate is prototyped at one framework, about ten runs, before five editions are made, with what it must keep to in the code and not in the prompt — on the recommendation | §332 |

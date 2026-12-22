@@ -6,6 +6,7 @@ export default defineConfig({
     test: {
         environment: 'happy-dom',
         include: ['tests/shipped-*.test.ts'],
+        setupFiles: ['./__shipped__/setup.ts'],
         globals: false,
     },
 });

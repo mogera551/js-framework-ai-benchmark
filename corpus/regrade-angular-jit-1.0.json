@@ -1,0 +1,471 @@
+{
+  "_what": "1.0's kept submissions at angular that use a form the JIT compiler needs Angular's transform for, graded again under the core set with the transform in its configuration (tools/regrade-core.mjs --angular-jit, audit §332). Until §332 the angular core runner compiled just in time without it, and a component that builds with a signal input(), a query or an injected constructor parameter could fail.",
+  "task": "every task",
+  "framework": "angular",
+  "dirs": [
+    "stage5-0.9-claude-opus-5-5",
+    "stage5-0.9-claude-sonnet-5-5"
+  ],
+  "remedy": "angularJitApplicationTransform, as tools/lib/angular-core-config.mjs runs it",
+  "core_sets_at": "60ecd618",
+  "control": {
+    "sample": "every submission",
+    "why": "the same install under the configuration the measurement ran, which has to reproduce the verdicts the traces recorded"
+  },
+  "submissions": [
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c2.v1.s12",
+      "submission": 1,
+      "was": {
+        "passed": 2,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "config": "with angularJitApplicationTransform",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": true
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "config": "as measured",
+        "passed": 2,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": false
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c2.v1.s12",
+      "submission": 2,
+      "was": {
+        "passed": 2,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "config": "with angularJitApplicationTransform",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": true
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "config": "as measured",
+        "passed": 2,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": false
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c2.v2.s8",
+      "submission": 1,
+      "was": {
+        "passed": 2,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "config": "with angularJitApplicationTransform",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": true
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "config": "as measured",
+        "passed": 2,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": false
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c2.v2.s8",
+      "submission": 2,
+      "was": {
+        "passed": 2,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "config": "with angularJitApplicationTransform",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": true
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "config": "as measured",
+        "passed": 2,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": false
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c3.v2.s11",
+      "submission": 1,
+      "was": {
+        "passed": 2,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "config": "with angularJitApplicationTransform",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": true
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "config": "as measured",
+        "passed": 2,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": false
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-reload-key.angular.c3.v2.s11",
+      "submission": 2,
+      "was": {
+        "passed": 2,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "config": "with angularJitApplicationTransform",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": true
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": true
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "config": "as measured",
+        "passed": 2,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+            "passed": true
+          },
+          {
+            "test_id": "opening the panel asks once and the rows arrive",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is open, one press of r asks again",
+            "passed": false
+          },
+          {
+            "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+            "passed": false
+          },
+          {
+            "test_id": "while the panel is closed, a press of r asks for nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-saved-notes.angular.c1-32000.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "config": "with angularJitApplicationTransform",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the page starts with no notes and nothing to report",
+            "passed": true
+          },
+          {
+            "test_id": "a note that is written down is on the list, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "what is saved comes back when it is loaded",
+            "passed": true
+          },
+          {
+            "test_id": "a store holding something the page did not write is reported, not obeyed",
+            "passed": true
+          },
+          {
+            "test_id": "taking a note off leaves the others, and saving keeps that",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "config": "as measured",
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the page starts with no notes and nothing to report",
+            "passed": true
+          },
+          {
+            "test_id": "a note that is written down is on the list, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "what is saved comes back when it is loaded",
+            "passed": true
+          },
+          {
+            "test_id": "a store holding something the page did not write is reported, not obeyed",
+            "passed": true
+          },
+          {
+            "test_id": "taking a note off leaves the others, and saving keeps that",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "submissions": 7,
+    "changed": 6,
+    "pass_every_assertion_now": 7,
+    "control_reproduces": true
+  }
+}

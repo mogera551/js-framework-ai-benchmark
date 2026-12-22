@@ -1,0 +1,26 @@
+[
+ {
+  "id": "cf 27 the angular core runner",
+  "kind": "user",
+  "items": [
+   "carry-forward 27"
+  ],
+  "closes": {
+   "carry-forward 27": "settled"
+  },
+  "settled": "The angular core runner and the shipped tests' run Angular's own JIT transform before the compiler, and a task that offers radio buttons is graded with happy-dom's stale answers for the group cleared. §15 states what the first of the two did to the first measurement.",
+  "ground": "audit §331, §332 (the user's decisions on the recommendation, 2026-12-23): Angular's JIT compiler reads signal inputs, outputs and queries and a constructor's parameters only where angularJitApplicationTransform has written them down, as the CLI's JIT test build does; the core runner did not run it. happy-dom clears a checked radio button's cached queries and not those of the buttons it unchecks. The first measurement's publication stands, and the defect's effect on it is measured by grading the affected submissions again.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "so no task's contract asks for a select, and a choice among a few is radio buttons.",
+    "replace": "so no task's contract asks for a select, and a choice among a few is radio buttons. An angular page is compiled just in time with Angular's own transform run first, so that every form its build compiles is graded; and where a task offers radio buttons the runner clears what happy-dom remembers of a group when its choice moves, so that `:checked` names the button that is checked (§15-30)."
+   },
+   {
+    "in": "15",
+    "find": "the agent steps per run 4.25 and not 4.47, and the intermediate-index regressions row would have no value (26).",
+    "replace": "the agent steps per run 4.25 and not 4.47, and the intermediate-index regressions row would have no value (26).\n30. The angular core suite compiled just in time without the transform Angular ships for it, so a component made with signal inputs, outputs or queries, or with an injected constructor parameter, could fail core assertions its build gave no sign of. It reached three runs of one cell: at t-reload-key × angular × claude-opus-5-5, three first submissions failed so, and each passes every assertion graded again with the transform (`corpus/regrade-angular-jit-1.0.json`). Each of those runs ended green, unhinted, so no scored value moves (`corpus/reanalysis-angular-jit-1.0.json`). At angular the first-pass success rate under C2 and C3 would be 0.9982 and not 0.9956, R1 0.0229 and not 0.0292, and the agent steps per run 6.50 and not 6.51, and the intermediate-index regressions row would have no value (27)."
+   }
+  ]
+ }
+]

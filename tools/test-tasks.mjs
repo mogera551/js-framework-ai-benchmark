@@ -25,6 +25,11 @@ import { spawn, spawnSync } from 'node:child_process';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CHECK = join(HERE, 'check-tasks.mjs');
 const TASKS = join(HERE, '..', 'tasks');
+// The cases read this repository's tree alone. With the private repository named, the
+// checker also read each task's withheld wording, which a case that edits every public
+// one leaves as it was, and two cases answered by whether the variable was set (audit
+// §332).
+delete process.env.AOI_WITHHELD_ROOT;
 const work = mkdtempSync(join(tmpdir(), 'aoi-tasks-test-'));
 
 const run = (dir, extra = []) =>
@@ -647,6 +652,22 @@ job((d) => {
   r.status === 1 && says(ALIAS_RULE)(r),
   "caught — a svelte core runner that cannot resolve '$lib' again",
   "not caught — a svelte core runner without '$lib'\n" + r.stdout + r.stderr,
+]);
+
+// THE ANGULAR CORE RUNNER AND THE RADIO SETUP (audit §332): Angular's transform taken
+// out of one runner, and a prompt that comes to speak of radio buttons over core sets
+// that carry no setup for them.
+const JIT_RULE = '§4.5-c the angular core runner compiles the forms ng build compiles';
+const RADIO_RULE = '§4.5-c a task with radio buttons is graded where :checked names the button that is checked';
+job((d) => replaceIn(d, join(NOTE, 'core', 'angular', 'vitest.config.ts'), 'before: [angularJitApplicationTransform(p)]', 'before: []'), [], (r) => [
+  r.status === 1 && says(JIT_RULE)(r),
+  "caught — an angular core runner without Angular's JIT transform again",
+  'not caught — an angular core runner that cannot compile input()\n' + r.stdout + r.stderr,
+]);
+job((d) => writeFileSync(join(d, NOTE, 'variants', 'v1.md'), `${readFileSync(join(d, NOTE, 'variants', 'v1.md'), 'utf8')}\nEach note is chosen by a radio button.\n`), [], (r) => [
+  r.status === 1 && says(RADIO_RULE)(r),
+  'caught — a task that comes to offer radio buttons with no radio setup in its core set',
+  'not caught — radio buttons with no radio setup\n' + r.stdout + r.stderr,
 ]);
 
 // A VALUE THE CORE SET FIXES REACHES THE SUBJECT (audit §227): t-due-dates's

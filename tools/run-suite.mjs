@@ -70,6 +70,7 @@ const NEEDS = {
  * not run end to end, so a need found later is added here.
  */
 const TEST_NEEDS = {
+  'test-core-runners': { slow: true },
   'test-freeze': { needs: ['documents'], slow: true },
   'test-harness': { needs: ['examples'], slow: true },
   'test-measure-d': { slow: true },
@@ -110,6 +111,7 @@ const CHECKS = [
   { name: 'validate injections t-repair-todo', argv: ['tools/validate-trace.mjs', '--schema', 'schema/aoi-injections-0.6.schema.json', 'tasks/t-repair-todo/injections.json'], needs: [] },
   { name: 'check-panel', argv: ['tools/check-panel.mjs', 'catalog/panel.proposed.json'], needs: [] },
   { name: 'check-tasks', argv: ['tools/check-tasks.mjs'], needs: [], slow: true },
+  { name: 'core-runner-files --check', argv: ['tools/core-runner-files.mjs', '--check'], needs: ['withheld'] },
   { name: 'build-shipped-tests --check', argv: ['tools/build-shipped-tests.mjs', '--check'], needs: [] },
   { name: 'check-examples', argv: ['tools/check-examples.mjs'], needs: [] },
   { name: 'check-ladder', argv: ['tools/check-ladder.mjs'], needs: [] },

@@ -58185,3 +58185,50 @@ pilot の他の部分（1.0 の 16 課題の C2、Generation L3 の C0）は既�
 1. angular の検査と radio の件を、次の有償の run の前に直すか。
 2. 1.0 の公開物に、点の変わらないこの誤りをどう書くか。
 3. 候補をどう難しくするか。腕（t-register）も smoke の 2 本が 5 段すべてを残ったので、同じ問いがある。
+
+---
+
+## §332 §331 の判断は三つとも推奨：angular の検査と radio を直し、1.0 には書き足し、候補は 1 つの FW で試作してから作る
+
+2026-12-23。ユーザーは §331 の 6 の三つについて、どれも推奨の案を選んだ。この節は一つ目と二つ目の結果と、三つ目の進め方を書く。有償の run は使っていない。
+
+### 1. angular の core の設定
+
+- **直したこと。** `tools/lib/angular-core-config.mjs` を正本にし、core の設定をこの一つの文から書き出す。中身は、プロジェクトの .ts をまとめて一つの TypeScript program にし、`@angular/compiler-cli` の `angularJitApplicationTransform` を掛けてから JIT に渡すもの。§259 の template と stylesheet の読み込みは残した。構文の誤りがある file には掛けず、これまでどおり runner に断らせる。
+- **数の訂正。** §331 は core 59 個、渡すテスト 27 個と書いた。そのうち 2 個ずつは page を mount しない課題の設定で、angular を compile しない。直した対象は **core 57 個（公開 49、非公開 8）と渡すテスト 25 個** である。腕の課題は `series/register/` の原本も直した。
+- **書き出し。** `tools/core-runner-files.mjs`（`--check` あり）。渡すテストの設定は、従来どおり `tools/build-shipped-tests.mjs` が core の設定から作る。
+- **途中で検査が拾ったもの。** 最初の文には `.bind(` があり、check-tasks の「agent が読むものに罠の手がかりを置かない」規則が t-shout-box で断った。書き方を変えた。
+
+**判定が動いていないこと。** angular の 57 課題について、参照実装 57・負の対照 41・出発木 24 の計 122 本を、古い設定と新しい設定で採点した。**122 本とも assertion ごとの判定が同じで、参照実装は 57 本すべて合格した。**
+
+### 2. radio
+
+- `tools/lib/radio-setup.mjs`。happy-dom が radio のキャッシュを消すとき、同じ組の radio のキャッシュも消す。`querySelector` だけでなく、`matches(':checked')` も古い答えを返していた（§331 は `querySelector` だけを書いた）。
+- happy-dom の最新版 21.0.4 にも同じ欠陥がある（ソースで確かめた）ので、版を上げても直らない。
+- 指示文・出発木・参照実装のどれかが radio に触れる課題に入れる。今は t-day-takings と t-department-discount の二つ、5 FW ずつ。
+- §331 の t-day-takings の木は、両方を入れて 10/10 になった。
+
+### 3. 二度と通さないための検査
+
+- **check-tasks の規則を二つ。** 「angular の core の設定は `ng build` が通す書き方を compile する」（正本と一致するか）と、「radio のある課題は補正を持つ」。test-tasks に負の対照を一つずつ足し、どちらも捕まえた。
+- **`tools/test-core-runners.mjs`（新）。** 凍結した angular scaffold を lockfile で入れ、実際に走らせる。`input()`、`@for` の中の `input.required()`、`output()`、`model()`、`viewChild()`、`contentChild()`、constructor の注入、外部 template の 7 件が通ること、変換を外すと 7 件とも落ちること、構文の誤りは断られること、radio の 5 件が通り、補正を外すと 4 件落ちることを見る。6/0。§149 の（四）で「JIT では落ちる」とした `@for` の中の `input.required()` は、変換を掛ければ通る。
+- run-suite に `core-runner-files --check` と `test-core-runners`（slow）を足した。
+
+**ついでに直したもの。** `tools/test-tasks.mjs` は `AOI_WITHHELD_ROOT` を設定して走らせると 2 件落ちていた。check-tasks が非公開の v3 の文言まで読み、公開の文言をすべて書き換える検査で v3 だけが元のまま残るためである。検査の側で変数を外し、設定の有無で結果が変わらないようにした（115/0）。
+
+### 4. 1.0 への影響を、残る形で測り直した
+
+§331 の 4 は手元の写しで計算した。同じことを、項目 26 と同じ道具で記録に残した。
+
+- `tools/regrade-core.mjs --angular-jit --core-at 60ecd618`：1.0 の angular の全提出から該当する書き方を探し、一つの install の中で、1.0 の core set を当時の設定と変換を足した設定の両方で採点する。当たったのは 4 run の 7 提出。**当時の設定での判定は 7 つとも trace と同じで、変換を足すと 7 つとも合格する**（うち 6 つは 2/5 から）。`corpus/regrade-angular-jit-1.0.json`。
+- `tools/score/reanalyze-regrade.mjs`：3 run を 1 回目の提出で切る。**動いた点は 0、総合点と順番は同じ。** 動くのは angular の行だけで、C2・C3 の 1 回目の合格率が 0.9956 → 0.9982、R1 が 0.0292 → 0.0229、1 run あたりの step が 6.51 → 6.50、途中の回帰の行は値なしになる。R1 と gate の行は `publish.mjs` を写しの上で回して出した。`corpus/reanalysis-angular-jit-1.0.json`。
+- 同じ道具で項目 26 の記録を作り直すと、バイト単位で一致した。
+- **radio は 1.0 に及んでいない。** 残してある 5,600 run の提出を検索し、page に radio を置いたものは無かった（当たった 20 件は、page を mount しない課題の vue の `:checked=` という属性）。
+
+**書いた場所。** 1.0 の未解決項目の一覧に 27 を足した。公開物 `docs/AOI-1.0-publication.md` には「公開の後に見つかったこと」の節を足し、27 だけでなく、まだ公開物に書いていなかった 26（solid の form）も並べた。1.1 の本文は `docs/AOI-spec-1.1-changes/10-angular-runner.json` で §4.5 と §15-30 に入れた。**非公開の公開用 repo に置いてある一式は、まだ前の版のままである。** 作り直して push するかはユーザーが決める。
+
+### 5. 候補の作り直し方（決まったこと）
+
+- まず 1 つの FW で試作する。10 run ほどで難しさを確かめ、よければ残りの 4 つを作る。FW の間の差を読むためのものではない。
+- 守るべき約束は、指示文ではなく渡すコードの中に置き、読んで見つけさせる。
+- 試作の run は、走らせる前に毎回承認を取る。試作の結果は採用の判定に使わない。

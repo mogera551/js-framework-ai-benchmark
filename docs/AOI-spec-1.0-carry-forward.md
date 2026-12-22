@@ -309,6 +309,41 @@ nothing else the lockfiles hold moving; the first measurement's scaffolds are ke
 `corpus/scaffolds-0.9/`. No task's contract asks for a select while the runner is happy-dom;
 a choice among a few is radio buttons. The first measurement's publication stands.
 
+## 27. The angular core runner failed forms that `ng build` compiles
+
+**Found 2026-12-22 (audit §331). Registered by the user's choice on 2026-12-23 (audit §332).**
+
+The angular core suite compiles just in time. Angular's JIT compiler does not see, of
+itself, that a field made by `input()`, `output()`, `model()`, `viewChild()` or
+`contentChild()` is an input, an output or a query, or what a constructor's parameters
+are; Angular ships a transform that writes both down, `angularJitApplicationTransform`,
+and the core runner did not run it. A component of either form builds with `ng build`
+and can fail every core assertion that reaches it, however right it is. No other
+framework is reached.
+
+At the first measurement seven kept submissions at angular use such a form, in four runs of
+the 1,120, all of claude-opus-5-5. Six of them, the first and second submissions of three
+runs of t-reload-key, failed two or more assertions for that alone: graded again with the
+transform, each passes all five, and the same install without it reproduces every
+recorded verdict (`corpus/regrade-angular-jit-1.0.json`). The three first
+submissions among them are all of claude-opus-5-5's at angular that failed a core set. The three runs ended green at
+their third submission, after rewriting the component in the older form, so no scored
+value moves: read with each run cut at its first submission, the AOI-totals, the axes and
+their order are unchanged (`corpus/reanalysis-angular-jit-1.0.json`). Rows move at angular
+alone: the first-pass success rate under C2 and C3 would be 0.9982 and not 0.9956 (C2
+0.9987, C3 0.9972), R1 0.0229 and not 0.0292, the agent steps per run 6.50 and not 6.51,
+the intermediate-index regressions row would have no value, and the gate evidence row
+would count six checkpoints fewer. The runs' wall clock would be shorter by an
+amount the traces do not give.
+
+A second fault was found with it, in happy-dom 20.14.6 and 21.0.4: where one radio button
+of a group is checked, `querySelector(':checked')` can go on naming the one checked before.
+No kept submission of the first measurement holds a radio button on a page.
+
+Decided (audit §332): from 1.1 the angular core runner and the shipped tests' run
+Angular's transform, and a task that offers radio buttons is graded with the group's
+stale answers cleared. The first measurement's publication stands, and says so.
+
 ---
 
 ## What the instruments change before the next measurement

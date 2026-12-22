@@ -38,6 +38,8 @@ import { digestOfPairs } from './pair-digest.mjs';
 import { PAGE_ROOTS, PAGE_ROOT_EXCLUDED, PAGE_ROOT_MARK, PAGE_SELECTOR } from './lib/page-roots.mjs';
 import { guardArgs } from './lib/cli.mjs';
 import { taskMemberPath, recordIn, withheldRoot } from './lib/withheld.mjs';
+import { isAngularCoreConfig } from './lib/angular-core-config.mjs';
+import { RADIO_SETUP, offersRadios } from './lib/radio-setup.mjs';
 
 guardArgs(import.meta.url, { string: ['--tasks', '--n-core-min', '--t-max', '--pair-pool', '--m-neq', '--pair-holdout-denom', '--stage'] });
 
@@ -1377,6 +1379,33 @@ for (const id of [...new Set(found.map((x) => x.id))]) {
     if (!existsSync(join(dir, 'mount.ts')) || !existsSync(join(dir, 'vitest.config.ts'))) continue;
     if (!readFileSync(join(dir, 'vitest.config.ts'), 'utf8').includes(alias)) {
       fail(id, ALIAS_RULE, `${fw}: core/${fw}/vitest.config.ts does not resolve ${alias.split(':')[0]}, which the frozen ${fw} scaffold defines`);
+    }
+  }
+}
+
+// THE ANGULAR CORE RUNNER COMPILES WHAT ng build COMPILES (audit §332). It is one
+// text for every task that mounts a page, and the text runs Angular's own transform
+// before the JIT compiler; until §332 none did, and a component with a signal input()
+// or an injected constructor parameter built and failed every assertion that reached
+// it — three correct first submissions of 1.0. tools/test-core-runners.mjs runs the
+// text; this holds each copy to it. A task with radio buttons carries the setup that
+// keeps :checked true in happy-dom, at every framework, and its runner names it.
+const JIT_RULE = '§4.5-c the angular core runner compiles the forms ng build compiles';
+const RADIO_RULE = '§4.5-c a task with radio buttons is graded where :checked names the button that is checked';
+for (const id of [...new Set(found.map((x) => x.id))]) {
+  const core = coreDirOf(id);
+  if (!core) continue;
+  const radios = offersRadios(join(TASKS, id));
+  for (const fw of ['react', 'vue', 'svelte', 'solid', 'angular']) {
+    const dir = join(core, fw);
+    const config = join(dir, 'vitest.config.ts');
+    if (!existsSync(join(dir, 'mount.ts')) || !existsSync(config)) continue;
+    const text = readFileSync(config, 'utf8');
+    if (fw === 'angular' && !isAngularCoreConfig(text)) fail(id, JIT_RULE, 'core/angular/vitest.config.ts is not the text of tools/lib/angular-core-config.mjs — tools/core-runner-files.mjs writes it');
+    if (!radios) continue;
+    const setup = join(dir, 'setup.ts');
+    if (!existsSync(setup) || !readFileSync(setup, 'utf8').split('\r\n').join('\n').includes(RADIO_SETUP) || !text.includes("setupFiles: ['./__core__/setup.ts']")) {
+      fail(id, RADIO_RULE, `${fw}: core/${fw}/setup.ts does not carry tools/lib/radio-setup.mjs, or the runner does not name it — tools/core-runner-files.mjs writes both`);
     }
   }
 }

@@ -58,6 +58,23 @@ it says one of these, read it so:
   from, are now in the set. For 828 of them the submitted files were not kept, and the trace
   names them by hash alone.
 
+## What has been found since
+
+Two faults of the program that grades a submission failed code that was right. Both were
+found while the next version was made, and the affected submissions were graded again.
+**No score, interval or place in the table moves**, because every run involved went on to
+end right, and none of them is read by an axis that asks for the first submission.
+Some diagnostic rows would differ, and are left as they were published.
+
+| Fault | Reached | What would differ |
+|---|---|---|
+| Solid's pages that hold a `<form>` did not mount in the grading environment | 56 first submissions, one task, Opus | Solid's first-pass success rate under C2 and C3: 0.9868 and not 0.9377 |
+| Angular components that use signal inputs, signal queries or constructor injection were not compiled as Angular's own build compiles them | 3 first submissions, one task, Opus | Angular's first-pass success rate under C2 and C3: 0.9982 and not 0.9956; R1: 0.0229 and not 0.0292 |
+
+Items 26 and 27 of `docs/AOI-spec-1.0-carry-forward.md` give the evidence and every row.
+
+## What is still withheld
+
 Still withheld is the core acceptance set, the assertions that decide whether a submission
 is right. An agent that had read them would not be tested by them. Each trace holds their
 verdicts, assertion by assertion.

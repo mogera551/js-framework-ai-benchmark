@@ -4,7 +4,7 @@
     "core/angular/core.test.ts": "16bf334e9bae4b80b037e0d06691c387b9b233c5da1885e5ca7ba07796c537bc",
     "core/angular/mount.ts": "91fad0177d986df7cb0486223d24b8ec26aca25bf340564cc63139f00689b6ac",
     "core/angular/setup.ts": "66a9b1cdc65be7c87277373450fe8c0656e4b35aeb14281548a1ef308f098196",
-    "core/angular/vitest.config.ts": "fb320caa3de48aaabc08f08c2349cdfaf51f060aecb79e9cdff15fde8960071a",
+    "core/angular/vitest.config.ts": "3188cb109e981487e5a9c7a5348b3cd0e5c569fa9d9c6da78e08ac2bf1f74e22",
     "core/assertions.mjs": "6b388a7d47f802d076bfc75f385ed4a708e12775dd0e7dcd1c112320bac425e5",
     "core/react/core.test.ts": "16bf334e9bae4b80b037e0d06691c387b9b233c5da1885e5ca7ba07796c537bc",
     "core/react/mount.ts": "8c071b2e6aaed4b34fc170766c0b7f19c44a1c679eece2966a11e273a62605ec",

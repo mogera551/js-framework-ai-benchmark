@@ -1,10 +1,21 @@
 #!/usr/bin/env node
-// Grade kept submissions of a measurement again, under the core set with the core
-// runner's happy-dom at another version (audit §323, §324).
+// Grade kept submissions of a measurement again, under the core set with a defect of
+// the core runner gone: happy-dom at another version (audit §323, §324), or Angular's
+// JIT transform in the angular configuration (audit §331, §332).
 //
 //   node tools/regrade-core.mjs --task t-two-field-form --framework solid
 //        [--happy-dom 20.14.6] [--control 19.0.2] [--control-sample 3]
 //        [--dir stage5-0.9-claude-opus-5-5]... [--out corpus/regrade-happy-dom-1.0.json]
+//   node tools/regrade-core.mjs --angular-jit --core-at 60ecd618 [--task <id>]
+//        [--dir …]... [--out corpus/regrade-angular-jit-1.0.json]
+//
+// --angular-jit reads every task's submissions at angular, or --task's, whose kept
+// tree makes a field by input(), output(), model(), viewChild(), viewChildren(),
+// contentChild() or contentChildren(), or takes a constructor parameter, in a source
+// file that imports from @angular/core; it grades each twice in one install, under the
+// core set as --core-at's commit holds it and under the same set with
+// tools/lib/angular-core-config.mjs as its configuration. The first is the control,
+// taken on every submission. The rest of this text is of the happy-dom form.
 //
 // WHY. happy-dom 19.0.2, the core runner every frozen scaffold of 0.9 carried,
 // returns null for the nextSibling of a <form> or a <select>, and solid's and
@@ -36,16 +47,20 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/cli.mjs';
+import { ANGULAR_CORE_CONFIG } from './lib/angular-core-config.mjs';
 
-guardArgs(import.meta.url, { string: ['--task', '--framework', '--happy-dom', '--control', '--control-sample', '--dir', '--out'], multiple: ['--dir'] });
+guardArgs(import.meta.url, { string: ['--task', '--framework', '--happy-dom', '--control', '--control-sample', '--dir', '--out', '--core-at'], boolean: ['--angular-jit'], multiple: ['--dir'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(name); return i >= 0 && i + 1 < args.length ? args[i + 1] : fallback; };
 const refuse = (why) => { console.error(`regrade-core: ${why}`); process.exit(2); };
 const TASK = flag('--task', null);
-const FW = flag('--framework', null);
-if (!TASK || !FW) refuse('--task and --framework are required');
+const JIT = args.includes('--angular-jit');
+const CORE_AT = flag('--core-at', null);
+const FW = JIT ? 'angular' : flag('--framework', null);
+if (!JIT && (!TASK || !FW)) refuse('--task and --framework are required');
+if (JIT && !CORE_AT) refuse('--angular-jit needs --core-at, the commit whose core sets graded the runs');
 const VERSION = flag('--happy-dom', '20.14.6');
 const CONTROL = flag('--control', null);
 const SAMPLE = Number(flag('--control-sample', '3'));
@@ -54,6 +69,12 @@ const dirs = DIRS.length ? DIRS : ['stage5-0.9-claude-opus-5-5', 'stage5-0.9-cla
 const OUT = flag('--out', null);
 const BEFORE = '2026-10-08T23:18:03.000Z';
 const ELEMENT = /<(form|select)[\s>]/;
+const JIT_FORM = /=\s*(input|output|model|viewChild|viewChildren|contentChild|contentChildren)(\.required)?\s*[<(]|constructor\s*\(\s*[^)\s]/;
+/** Whether a kept tree reaches the defect this pass grades without. */
+const reached = (tree) => {
+  const files = walk(join(tree, 'src')).filter((p) => /\.(tsx|jsx|ts|js|svelte|vue)$/.test(p) && !(JIT && /\.spec\.ts$/.test(p))).map((p) => readFileSync(p, 'utf8'));
+  return JIT ? files.some((t) => t.includes('@angular/core') && JIT_FORM.test(t)) : ELEMENT.test(files.join('\n'));
+};
 
 const sh = (cmd, cwd) => spawnSync(cmd, { cwd, shell: true, encoding: 'utf8', timeout: 900000, maxBuffer: 1 << 26 });
 const walk = (d) => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(join(d, e.name))) : [join(d, e.name)])) : []);
@@ -65,7 +86,7 @@ for (const dir of dirs) {
   if (!existsSync(tdir)) refuse(`no traces/runs/${dir}`);
   const model = dir.replace(/^stage5-[^-]+-/, '');
   const adirRoot = join(ROOT, 'traces', 'runs', dir.replace(/-claude-.*$/, '-artifacts'), model);
-  for (const f of readdirSync(tdir).filter((x) => x.startsWith(`${TASK}.${FW}.`) && x.endsWith('.json')).sort()) {
+  for (const f of readdirSync(tdir).filter((x) => (TASK ? x.startsWith(`${TASK}.${FW}.`) : x.split('.')[1] === FW) && x.endsWith('.json')).sort()) {
     const run = f.replace(/\.json$/, '');
     const trace = JSON.parse(readFileSync(join(tdir, f), 'utf8'));
     const adir = join(adirRoot, run);
@@ -73,13 +94,12 @@ for (const dir of dirs) {
     if (!runDir) refuse(`${dir}/${f}: no kept submissions at ${adir}`);
     for (const a of trace.events.filter((e) => e.type === 'exec.accept')) {
       const tree = join(adir, runDir, 'submissions', String(a.submission_index));
-      const text = walk(join(tree, 'src')).filter((p) => /\.(tsx|jsx|ts|js|svelte|vue)$/.test(p)).map((p) => readFileSync(p, 'utf8')).join('\n');
-      if (!ELEMENT.test(text)) continue;
-      subs.push({ dir, model, run, submission: a.submission_index, tree, was: { passed: (a.core ?? []).filter((c) => c.passed).length, total: (a.core ?? []).length, green: a.green === true } });
+      if (!reached(tree)) continue;
+      subs.push({ task: f.split('.')[0], dir, model, run, submission: a.submission_index, tree, was: { passed: (a.core ?? []).filter((c) => c.passed).length, total: (a.core ?? []).length, green: a.green === true } });
     }
   }
 }
-console.log(`${subs.length} submission(s) of ${TASK} at ${FW} hold a <form> or <select>`);
+console.log(JIT ? `${subs.length} submission(s) at angular use a form the JIT compiler needs Angular's transform for` : `${subs.length} submission(s) of ${TASK} at ${FW} hold a <form> or <select>`);
 
 // ---- grading ----------------------------------------------------------------------------
 function grade(tree, version) {
@@ -99,8 +119,43 @@ function grade(tree, version) {
   } catch { return { happy_dom: installed, error: 'no report' }; }
 }
 
+/** One install, graded under the core set as it was and under it with Angular's transform: [now, control]. */
+function gradeJit(s) {
+  const d = mkdtempSync(join(tmpdir(), 'aoi-regrade-'));
+  cpSync(s.tree, d, { recursive: true });
+  if (sh('npm ci --no-audit --no-fund --prefer-offline', d).status !== 0) return [{ error: 'npm ci failed' }, null];
+  mkdirSync(join(d, '__core__'));
+  const at = (rel) => { const r = spawnSync('git', ['show', `${CORE_AT}:tasks/${s.task}/core/${rel}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }); if (r.status !== 0) refuse(`${CORE_AT} holds no tasks/${s.task}/core/${rel}`); return r.stdout; };
+  for (const f of ['core.test.ts', 'mount.ts', 'setup.ts', 'vitest.config.ts']) writeFileSync(join(d, '__core__', f), at(`angular/${f}`));
+  writeFileSync(join(d, '__core__', 'assertions.mjs'), at('assertions.mjs'));
+  writeFileSync(join(d, '__core__', 'jit.config.ts'), ANGULAR_CORE_CONFIG);
+  return ['jit.config.ts', 'vitest.config.ts'].map((config) => {
+    sh(`npx vitest run --root . --config __core__/${config} --reporter=json --outputFile=__core__/${config}.json`, d);
+    try {
+      const tests = JSON.parse(readFileSync(join(d, '__core__', `${config}.json`), 'utf8')).testResults.flatMap((t) => t.assertionResults.map((x) => ({ test_id: x.title, passed: x.status === 'passed' })));
+      return { config: config === 'jit.config.ts' ? 'with angularJitApplicationTransform' : 'as measured', passed: tests.filter((t) => t.passed).length, total: tests.length, core: tests };
+    } catch { return { error: 'no report' }; }
+  });
+}
+
 const out = [];
-const record = () => ({
+const summary = () => ({
+  submissions: out.length,
+  changed: out.filter((s) => s.now?.total > 0 && s.now.passed !== s.was.passed).length,
+  pass_every_assertion_now: out.filter((s) => s.now?.total > 0 && s.now.passed === s.now.total).length,
+  control_reproduces: out.every((s) => s.control?.passed === s.was.passed && s.control?.total === s.was.total),
+});
+const record = () => (JIT ? {
+  _what: "1.0's kept submissions at angular that use a form the JIT compiler needs Angular's transform for, graded again under the core set with the transform in its configuration (tools/regrade-core.mjs --angular-jit, audit §332). Until §332 the angular core runner compiled just in time without it, and a component that builds with a signal input(), a query or an injected constructor parameter could fail.",
+  task: TASK ?? 'every task',
+  framework: FW,
+  dirs,
+  remedy: 'angularJitApplicationTransform, as tools/lib/angular-core-config.mjs runs it',
+  core_sets_at: CORE_AT,
+  control: { sample: 'every submission', why: 'the same install under the configuration the measurement ran, which has to reproduce the verdicts the traces recorded' },
+  submissions: out,
+  summary: summary(),
+} : {
   _what: `1.0's kept submissions of ${TASK} at ${FW} that hold a <form> or <select>, graded again under the core set with the core runner's happy-dom at ${VERSION} (tools/regrade-core.mjs, audit §324). happy-dom 19.0.2, which the first measurement ran, returns null for the nextSibling of either element, and solid's and svelte's compiled templates walk their nodes by it.`,
   task: TASK,
   framework: FW,
@@ -118,6 +173,12 @@ const record = () => ({
 });
 let n = 0;
 for (const s of subs) {
+  if (JIT) {
+    const [now, control] = gradeJit(s);
+    out.push({ model: s.model, run: s.run, submission: s.submission, was: s.was, now, control });
+    console.log(`${s.model} ${s.run} submission ${s.submission}: was ${s.was.passed}/${s.was.total}, with the transform ${now.passed ?? now.error}/${now.total ?? ''}, control ${control?.passed ?? control?.error}/${control?.total ?? ''}`);
+    continue;
+  }
   const now = grade(s.tree, VERSION);
   const control = CONTROL && n < SAMPLE ? grade(s.tree, CONTROL) : null;
   n += 1;

@@ -5,6 +5,8 @@
 //   node tools/score/reanalyze-regrade.mjs --regrade corpus/regrade-happy-dom-1.0.json
 //        [--dir stage5-0.9-claude-sonnet-5-5 --dir stage5-0.9-claude-opus-5-5]
 //        [--out corpus/reanalysis-happy-dom-1.0.json]
+// and for the angular runner's defect (audit §332) the same over
+// corpus/regrade-angular-jit-1.0.json, into corpus/reanalysis-angular-jit-1.0.json.
 //
 // THE READING. The harness ends a run at its first green submission. A run of the
 // regrade record is read again submission by submission, each regraded submission
@@ -159,8 +161,8 @@ function main() {
   const fwRows = (s) => s.frameworks.map((f) => ({ framework: f.framework, total: r2(f.total) }));
   const order = (rows) => [...rows].sort((a, b) => b.total - a.total).map((r) => r.framework);
   const out = {
-    _what: "1.0's scored values with the runs tools/regrade-core.mjs graded again read under their regraded verdicts, each cut at its first green submission (tools/score/reanalyze-regrade.mjs, audit §324). 1.0's publication is not changed: this is the size of the core runner defect's effect on it.",
-    regrade: { path: regradePath, task: record.task, framework: record.framework, happy_dom: record.happy_dom, submissions: record.submissions.length },
+    _what: `1.0's scored values with the runs tools/regrade-core.mjs graded again read under their regraded verdicts, each cut at its first green submission (tools/score/reanalyze-regrade.mjs, audit ${record.remedy ? '§332' : '§324'}). 1.0's publication is not changed: this is the size of the core runner defect's effect on it.`,
+    regrade: { path: regradePath, task: record.task, framework: record.framework, ...(record.remedy ? { remedy: record.remedy } : { happy_dom: record.happy_dom }), submissions: record.submissions.length },
     runs_cut: cuts.length,
     cuts,
     points_moved: moved,

@@ -914,6 +914,24 @@ What Step 2 decided, as work. Nothing here runs a model.
   frameworks is read, and the publication says that the candidates were screened on
   live runs, a step the pre-registration does not name. `tools/measure-candidates.mjs`
   reads the screen and, after it, the pilot's adoption criteria.
+- **The screen: run, and what it found (audit §331).** 60 runs, $8.56, every run green
+  in the end. Green at the first submission: t-day-takings 19 of 20, t-department-discount
+  20 of 20, t-book-search 18 of 20. By the rule the first two are written again before the
+  pilot and the third goes to it, though a rate of 0.9 is above the registered 0.8. No
+  first miss came of getting wrong a rule the core set alone holds: one was the
+  instrument's (below), one a type error at the build, one a malformed write submitted
+  with nothing written. At the screen's prices the pilot is
+  about $95–104.
+- **Two faults of the instrument, open (audit §331).** The angular core configurations
+  compile in JIT without `angularJitApplicationTransform`, so a component that builds
+  with signal `input()`, `viewChild()` or a constructor's injected parameter can fail
+  the core set; and happy-dom 20.14.6 answers `querySelector(':checked')` with the
+  radio that was checked before. Together they failed t-day-takings' one miss, a correct
+  program. The first also failed three correct first submissions of 1.0 (t-reload-key,
+  angular, opus): 1.0's composites, axes and intervals are the same with the three
+  corrected, and one R1 diagnostic moves. Whether the repair comes before the next paid
+  run, what 1.0's publication says of it, and how the candidates are made harder are the
+  user's to decide.
 
 ### Step 5 — freezing and the scored measurement (spend; the user approves)
 

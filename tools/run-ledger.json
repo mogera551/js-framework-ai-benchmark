@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside. Raised to 160 by the user on 2026-10-10 (audit §217), for Stage 4 (a) at slice_model: the ladder-calibration arm and the L1 saturation check at the registered allocation. Raised to 180 by the user on 2026-10-10 (audit §219), to complete p11. The Console workspace limit, the independent valve, stopped October at $100.44 before this cap was reached, so p11 resumes when that limit resets on 2026-11-01. Raised to 225 by the user on 2026-10-11 (audit §222), for p12, the L1 saturation arm re-taken on the task set §221 corrected; at 225 October can reach at most 192.85, inside the Console limit of 200. Raised to 290 by the user on 2026-11-19 (audit §239), for 0.9's C-mix check (p25, §3.5, 300 runs, about $20) and part (b) of 0.9's Stage 4 (about $60); November 2026 reaches about $98 on this ledger at both, and the Console workspace limit, the independent valve, is the user's to keep above that plus whatever else the key spends. Raised to 300 by the user on 2026-12-01 (audit §251), for a smoke of claude-sonnet-5-5, the panel's second model, which had not run in this repository: about $3 to $5 over the slice cells and the matrix cells Stage 5 runs. The user has put the remaining promotional credit ($117.84, and $200 more due on 2026-12-08) wholly to this repository, and the other user of the key no longer calls the API, so the Console balance and this ledger should now move together. Raised to 380 by the user on 2026-12-04 (audit §258) for Stage 5’s sonnet-5-5 half: 2,800 runs at the floor allocation, estimated at about $98, the remaining $112.40 inside the credit then held; the opus half follows the credit due on 2026-12-08. Raised to 500 on 2026-12-08 (audit §260), with the user's go-ahead once the $200 credit arrived, for the re-run of Stage 5's sonnet-5-5 half under tasks@cf2c85b9a402e192 (audit §259 withdrew the first): 2,800 runs, estimated at about $80 — the four frameworks the withdrawn half measured at $0.022 to $0.029 a run, and angular at about the same once §259's fix stops failing its runs. The headroom reaches what the withdrawn half's angular rate would cost (about $117), so the re-run does not stop at the cap as §258's did, and it stays inside the credit. The opus half needs more credit than will remain. Raised to 675 on 2026-12-11 (audit §262), with the user's go-ahead once $100 of credit was added, for Stage 5's opus-5-5 half: 2,800 runs, estimated at about $170 ($150 to $190) from the sonnet half's $74.00 actual, opus's prices being exactly twice sonnet's in every token category, scaled by the two models' token ratios on cells both have run. The Console balance was $226 at 454.03 spent, so the credit runs out at about 680.03; the cap sits about $5 below that, so that the ledger's valve stops the spend before the credit does — an exhausted credit refuses every call and aborts every remaining run, as the expired key did (carry-forward item 12) — and about $31 above the estimate's upper end. Raised to 774 by the user on 2026-12-22 (audit §330), for 1.1's difficulty screen (60 runs, about $6.4) and its pilot (1,020 runs, about $84 to $90 at the smoke's prices). The Console balance was $124.19 at 654.91 spent, so the credit runs out at about 779.10, and the cap sits about $5 below that, as at §262; the Console's monthly limit was $680 with $390.65 used. A pilot about a third dearer than its estimate stops at the cap.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 774,
-  "spent_usd": 654.910669,
+  "spent_usd": 663.468961,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -394223,6 +394223,2406 @@
       },
       "per_call": "1676/tool_use/200 2249/tool_use/200 10902/tool_use/200 3688/end_turn/200",
       "trace": "traces/runs/pilot-1.1-smoke-claude-sonnet-5-5/t-register-5.vue.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-21T22:46:33.175Z",
+      "task": "t-day-takings",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 7,
+      "input_tokens": 16,
+      "output_tokens": 5182,
+      "cache_read_input_tokens": 40156,
+      "cache_creation_input_tokens": 10515,
+      "cost_usd": 0.16431,
+      "status": "green",
+      "api_ms": 45227,
+      "harness_ms": 33177,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 6,
+          "end_turn": 1
+        },
+        "attempts": 7,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2079,
+          "p90": 30519,
+          "max": 30519
+        }
+      },
+      "per_call": "2309/tool_use/200 1238/tool_use/200 2079/tool_use/200 30519/tool_use/200 1552/tool_use/200 1464/tool_use/200 6066/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.react.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T22:47:36.858Z",
+      "task": "t-book-search",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 3009,
+      "cache_read_input_tokens": 11947,
+      "cache_creation_input_tokens": 6195,
+      "cost_usd": 0.093584,
+      "status": "green",
+      "api_ms": 25700,
+      "harness_ms": 32811,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2052,
+          "p90": 17375,
+          "max": 17375
+        }
+      },
+      "per_call": "2052/tool_use/200 17375/tool_use/200 1235/tool_use/200 5038/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.react.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T22:49:26.660Z",
+      "task": "t-department-discount",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 7,
+      "input_tokens": 16,
+      "output_tokens": 8827,
+      "cache_read_input_tokens": 60713,
+      "cache_creation_input_tokens": 14975,
+      "cost_usd": 0.263622,
+      "status": "green",
+      "api_ms": 65732,
+      "harness_ms": 35453,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 6,
+          "end_turn": 1
+        },
+        "attempts": 7,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5597,
+          "p90": 22982,
+          "max": 22982
+        }
+      },
+      "per_call": "2220/tool_use/200 22982/tool_use/200 18595/tool_use/200 14317/tool_use/200 1003/tool_use/200 1018/tool_use/200 5597/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.react.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T22:50:57.432Z",
+      "task": "t-day-takings",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 8,
+      "input_tokens": 18,
+      "output_tokens": 5584,
+      "cache_read_input_tokens": 47797,
+      "cache_creation_input_tokens": 11334,
+      "cost_usd": 0.177981,
+      "status": "green",
+      "api_ms": 49013,
+      "harness_ms": 27126,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 7,
+          "end_turn": 1
+        },
+        "attempts": 8,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2389,
+          "p90": 30177,
+          "max": 30177
+        }
+      },
+      "per_call": "2389/tool_use/200 1450/tool_use/200 2445/tool_use/200 2505/tool_use/200 30177/tool_use/200 1631/tool_use/200 1550/tool_use/200 6865/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.vue.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T22:52:10.803Z",
+      "task": "t-book-search",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 4254,
+      "cache_read_input_tokens": 19883,
+      "cache_creation_input_tokens": 7997,
+      "cost_usd": 0.12909,
+      "status": "green",
+      "api_ms": 34506,
+      "harness_ms": 30255,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 4738,
+          "p90": 17039,
+          "max": 17039
+        }
+      },
+      "per_call": "1824/tool_use/200 17039/tool_use/200 10058/tool_use/200 847/tool_use/200 4738/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.vue.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T22:54:16.828Z",
+      "task": "t-department-discount",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 8,
+      "input_tokens": 18,
+      "output_tokens": 12031,
+      "cache_read_input_tokens": 95903,
+      "cache_creation_input_tokens": 20545,
+      "cost_usd": 0.362598,
+      "status": "green",
+      "api_ms": 85512,
+      "harness_ms": 27245,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 7,
+          "end_turn": 1
+        },
+        "attempts": 8,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2320,
+          "p90": 33198,
+          "max": 33198
+        }
+      },
+      "per_call": "2320/tool_use/200 33198/tool_use/200 29548/tool_use/200 1536/tool_use/200 11610/tool_use/200 861/tool_use/200 802/tool_use/200 5637/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.vue.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T22:56:36.798Z",
+      "task": "t-day-takings",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 8,
+      "input_tokens": 18,
+      "output_tokens": 5223,
+      "cache_read_input_tokens": 46418,
+      "cache_creation_input_tokens": 11874,
+      "cost_usd": 0.173186,
+      "status": "green",
+      "api_ms": 46717,
+      "harness_ms": 65587,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 7,
+          "end_turn": 1
+        },
+        "attempts": 8,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1963,
+          "p90": 28368,
+          "max": 28368
+        }
+      },
+      "per_call": "2670/tool_use/200 1516/tool_use/200 1963/tool_use/200 1653/tool_use/200 28368/tool_use/200 2202/tool_use/200 1275/tool_use/200 7070/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.svelte.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T22:58:54.977Z",
+      "task": "t-book-search",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2886,
+      "cache_read_input_tokens": 13389,
+      "cache_creation_input_tokens": 7585,
+      "cost_usd": 0.098363,
+      "status": "green",
+      "api_ms": 25341,
+      "harness_ms": 92596,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2084,
+          "p90": 17295,
+          "max": 17295
+        }
+      },
+      "per_call": "2084/tool_use/200 17295/tool_use/200 843/tool_use/200 5119/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.svelte.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:01:23.113Z",
+      "task": "t-department-discount",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 5444,
+      "cache_read_input_tokens": 34229,
+      "cache_creation_input_tokens": 12917,
+      "cost_usd": 0.180359,
+      "status": "green",
+      "api_ms": 41194,
+      "harness_ms": 78850,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1872,
+          "p90": 31373,
+          "max": 31373
+        }
+      },
+      "per_call": "1872/tool_use/200 31373/tool_use/200 805/tool_use/200 940/tool_use/200 6204/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.svelte.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:04:13.079Z",
+      "task": "t-day-takings",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 11,
+      "input_tokens": 24,
+      "output_tokens": 10173,
+      "cache_read_input_tokens": 90500,
+      "cache_creation_input_tokens": 18138,
+      "cost_usd": 0.312346,
+      "status": "green",
+      "api_ms": 82791,
+      "harness_ms": 53583,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 10,
+          "end_turn": 1
+        },
+        "attempts": 11,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3027,
+          "p90": 16007,
+          "max": 28456
+        }
+      },
+      "per_call": "2394/tool_use/200 1755/tool_use/200 2084/tool_use/200 3027/tool_use/200 1953/tool_use/200 28456/tool_use/200 3118/tool_use/200 16007/tool_use/200 15790/tool_use/200 1399/tool_use/200 6808/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.solid.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:05:51.387Z",
+      "task": "t-book-search",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 3287,
+      "cache_read_input_tokens": 19027,
+      "cache_creation_input_tokens": 6766,
+      "cost_usd": 0.103423,
+      "status": "green",
+      "api_ms": 29329,
+      "harness_ms": 50983,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2025,
+          "p90": 20399,
+          "max": 20399
+        }
+      },
+      "per_call": "2025/tool_use/200 20399/tool_use/200 969/tool_use/200 917/tool_use/200 5019/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.solid.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:07:45.958Z",
+      "task": "t-department-discount",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 5692,
+      "cache_read_input_tokens": 32747,
+      "cache_creation_input_tokens": 11948,
+      "cost_usd": 0.180177,
+      "status": "green",
+      "api_ms": 42606,
+      "harness_ms": 50333,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2272,
+          "p90": 33246,
+          "max": 33246
+        }
+      },
+      "per_call": "2272/tool_use/200 33246/tool_use/200 1090/tool_use/200 882/tool_use/200 5116/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.solid.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:13:17.189Z",
+      "task": "t-day-takings",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 18,
+      "input_tokens": 40,
+      "output_tokens": 22305,
+      "cache_read_input_tokens": 497520,
+      "cache_creation_input_tokens": 46109,
+      "cost_usd": 0.776309,
+      "status": "green",
+      "api_ms": 187892,
+      "harness_ms": 92559,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 17,
+          "end_turn": 1
+        },
+        "attempts": 18,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3333,
+          "p90": 26855,
+          "max": 44077
+        }
+      },
+      "per_call": "2543/tool_use/200 2998/tool_use/200 2884/tool_use/200 44077/tool_use/200 2323/tool_use/200 16553/tool_use/200 26855/tool_use/200 11907/tool_use/200 2025/tool_use/200 1319/tool_use/200 3333/tool_use/200 5548/tool_use/200 19963/tool_use/200 12017/tool_use/200 21187/tool_use/200 1454/tool_use/200 2114/tool_use/200 8790/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.angular.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:15:14.992Z",
+      "task": "t-book-search",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 3633,
+      "cache_read_input_tokens": 19919,
+      "cache_creation_input_tokens": 7172,
+      "cost_usd": 0.112552,
+      "status": "green",
+      "api_ms": 31893,
+      "harness_ms": 60696,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2005,
+          "p90": 21511,
+          "max": 21511
+        }
+      },
+      "per_call": "2005/tool_use/200 21511/tool_use/200 1132/tool_use/200 741/tool_use/200 6503/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.angular.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:17:47.272Z",
+      "task": "t-department-discount",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 6011,
+      "cache_read_input_tokens": 34062,
+      "cache_creation_input_tokens": 12497,
+      "cost_usd": 0.189565,
+      "status": "green",
+      "api_ms": 45201,
+      "harness_ms": 75227,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2388,
+          "p90": 35245,
+          "max": 35245
+        }
+      },
+      "per_call": "2388/tool_use/200 35245/tool_use/200 1196/tool_use/200 865/tool_use/200 5505/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.angular.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:19:21.057Z",
+      "task": "t-day-takings",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 4318,
+      "cache_read_input_tokens": 17516,
+      "cache_creation_input_tokens": 9104,
+      "cost_usd": 0.067712,
+      "status": "green",
+      "api_ms": 26142,
+      "harness_ms": 52522,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1910,
+          "p90": 20150,
+          "max": 20150
+        }
+      },
+      "per_call": "1910/tool_use/200 20150/tool_use/200 862/tool_use/200 3220/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.react.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:20:36.605Z",
+      "task": "t-book-search",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2823,
+      "cache_read_input_tokens": 5836,
+      "cache_creation_input_tokens": 5861,
+      "cost_usd": 0.043482,
+      "status": "green",
+      "api_ms": 19010,
+      "harness_ms": 48262,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3822,
+          "p90": 13678,
+          "max": 13678
+        }
+      },
+      "per_call": "1510/tool_use/200 13678/tool_use/200 3822/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.react.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:22:09.626Z",
+      "task": "t-department-discount",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5146,
+      "cache_read_input_tokens": 20346,
+      "cache_creation_input_tokens": 11232,
+      "cost_usd": 0.081595,
+      "status": "green",
+      "api_ms": 28043,
+      "harness_ms": 52766,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1924,
+          "p90": 22283,
+          "max": 22283
+        }
+      },
+      "per_call": "1924/tool_use/200 22283/tool_use/200 771/tool_use/200 3064/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.react.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:23:59.164Z",
+      "task": "t-day-takings",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 5488,
+      "cache_read_input_tokens": 26295,
+      "cache_creation_input_tokens": 10305,
+      "cost_usd": 0.083296,
+      "status": "green",
+      "api_ms": 31027,
+      "harness_ms": 58490,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2992,
+          "p90": 17275,
+          "max": 17275
+        }
+      },
+      "per_call": "1704/tool_use/200 17275/tool_use/200 8385/tool_use/200 671/tool_use/200 2992/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.vue.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:26:29.135Z",
+      "task": "t-book-search",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 9,
+      "input_tokens": 20,
+      "output_tokens": 6807,
+      "cache_read_input_tokens": 55245,
+      "cache_creation_input_tokens": 12110,
+      "cost_usd": 0.10391,
+      "status": "green",
+      "api_ms": 49911,
+      "harness_ms": 71077,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 8,
+          "end_turn": 1
+        },
+        "attempts": 9,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5611,
+          "p90": 13201,
+          "max": 13201
+        }
+      },
+      "per_call": "1428/tool_use/200 13201/tool_use/200 1362/tool_use/200 5611/tool_use/200 6276/tool_use/200 10010/tool_use/200 6662/tool_use/200 1084/tool_use/200 4277/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.vue.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:28:26.483Z",
+      "task": "t-department-discount",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 8837,
+      "cache_read_input_tokens": 34716,
+      "cache_creation_input_tokens": 14886,
+      "cost_usd": 0.129081,
+      "status": "green",
+      "api_ms": 45286,
+      "harness_ms": 56747,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3835,
+          "p90": 20713,
+          "max": 20713
+        }
+      },
+      "per_call": "1765/tool_use/200 20713/tool_use/200 18214/tool_use/200 759/tool_use/200 3835/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.vue.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:30:20.160Z",
+      "task": "t-day-takings",
+      "framework": "svelte",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 3850,
+      "cache_read_input_tokens": 21143,
+      "cache_creation_input_tokens": 9423,
+      "cost_usd": 0.064196,
+      "status": "green",
+      "api_ms": 23549,
+      "harness_ms": 71031,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1606,
+          "p90": 17341,
+          "max": 17341
+        }
+      },
+      "per_call": "1606/tool_use/200 974/tool_use/200 17341/tool_use/200 720/tool_use/200 2907/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.svelte.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:31:59.113Z",
+      "task": "t-book-search",
+      "framework": "svelte",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2388,
+      "cache_read_input_tokens": 5836,
+      "cache_creation_input_tokens": 5501,
+      "cost_usd": 0.038232,
+      "status": "green",
+      "api_ms": 16358,
+      "harness_ms": 73193,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        },
+        "attempts": 3,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3007,
+          "p90": 11872,
+          "max": 11872
+        }
+      },
+      "per_call": "1479/tool_use/200 11872/tool_use/200 3007/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.svelte.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:34:01.427Z",
+      "task": "t-department-discount",
+      "framework": "svelte",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5035,
+      "cache_read_input_tokens": 21347,
+      "cache_creation_input_tokens": 12405,
+      "cost_usd": 0.083517,
+      "status": "green",
+      "api_ms": 27624,
+      "harness_ms": 76227,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1736,
+          "p90": 21667,
+          "max": 21667
+        }
+      },
+      "per_call": "1736/tool_use/200 21667/tool_use/200 783/tool_use/200 3438/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.svelte.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:35:45.899Z",
+      "task": "t-day-takings",
+      "framework": "solid",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 6,
+      "input_tokens": 14,
+      "output_tokens": 6453,
+      "cache_read_input_tokens": 41311,
+      "cache_creation_input_tokens": 13682,
+      "cost_usd": 0.102894,
+      "status": "green",
+      "api_ms": 36360,
+      "harness_ms": 51982,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 5,
+          "end_turn": 1
+        },
+        "attempts": 6,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1625,
+          "p90": 18339,
+          "max": 18339
+        }
+      },
+      "per_call": "1625/tool_use/200 18339/tool_use/200 837/tool_use/200 12263/tool_use/200 713/tool_use/200 2583/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.solid.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:37:09.513Z",
+      "task": "t-book-search",
+      "framework": "solid",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2877,
+      "cache_read_input_tokens": 11982,
+      "cache_creation_input_tokens": 6160,
+      "cost_usd": 0.045388,
+      "status": "green",
+      "api_ms": 22854,
+      "harness_ms": 50466,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2009,
+          "p90": 15146,
+          "max": 15146
+        }
+      },
+      "per_call": "1353/tool_use/200 15146/tool_use/200 2009/tool_use/200 4346/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.solid.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:38:50.214Z",
+      "task": "t-department-discount",
+      "framework": "solid",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5247,
+      "cache_read_input_tokens": 20476,
+      "cache_creation_input_tokens": 11355,
+      "cost_usd": 0.082925,
+      "status": "green",
+      "api_ms": 28571,
+      "harness_ms": 59427,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1737,
+          "p90": 22643,
+          "max": 22643
+        }
+      },
+      "per_call": "1737/tool_use/200 22643/tool_use/200 988/tool_use/200 3203/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.solid.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:41:16.964Z",
+      "task": "t-day-takings",
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 4523,
+      "cache_read_input_tokens": 42122,
+      "cache_creation_input_tokens": 19483,
+      "cost_usd": 0.098174,
+      "status": "green",
+      "api_ms": 28616,
+      "harness_ms": 100617,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2033,
+          "p90": 20444,
+          "max": 20444
+        }
+      },
+      "per_call": "2033/tool_use/200 1524/tool_use/200 20444/tool_use/200 1741/tool_use/200 2873/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.angular.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:43:11.968Z",
+      "task": "t-book-search",
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2962,
+      "cache_read_input_tokens": 12268,
+      "cache_creation_input_tokens": 6366,
+      "cost_usd": 0.046782,
+      "status": "green",
+      "api_ms": 22571,
+      "harness_ms": 63840,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2056,
+          "p90": 14596,
+          "max": 14596
+        }
+      },
+      "per_call": "1436/tool_use/200 14596/tool_use/200 2056/tool_use/200 4483/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.angular.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:45:02.000Z",
+      "task": "t-department-discount",
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5415,
+      "cache_read_input_tokens": 21208,
+      "cache_creation_input_tokens": 11837,
+      "cost_usd": 0.085883,
+      "status": "green",
+      "api_ms": 29633,
+      "harness_ms": 62692,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1803,
+          "p90": 23757,
+          "max": 23757
+        }
+      },
+      "per_call": "1803/tool_use/200 23757/tool_use/200 775/tool_use/200 3298/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.angular.c2.v1.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:47:39.487Z",
+      "task": "t-day-takings",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 9,
+      "input_tokens": 20,
+      "output_tokens": 9317,
+      "cache_read_input_tokens": 70882,
+      "cache_creation_input_tokens": 17338,
+      "cost_usd": 0.287286,
+      "status": "green",
+      "api_ms": 71463,
+      "harness_ms": 52194,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 8,
+          "end_turn": 1
+        },
+        "attempts": 9,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1851,
+          "p90": 38429,
+          "max": 38429
+        }
+      },
+      "per_call": "2149/tool_use/200 1294/tool_use/200 1734/tool_use/200 1476/tool_use/200 38429/tool_use/200 1851/tool_use/200 17056/tool_use/200 676/tool_use/200 6797/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.react.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:49:35.918Z",
+      "task": "t-book-search",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 6,
+      "input_tokens": 14,
+      "output_tokens": 5707,
+      "cache_read_input_tokens": 31753,
+      "cache_creation_input_tokens": 10825,
+      "cost_usd": 0.174672,
+      "status": "green",
+      "api_ms": 46553,
+      "harness_ms": 53201,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 5,
+          "end_turn": 1
+        },
+        "attempts": 6,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2301,
+          "p90": 22080,
+          "max": 22080
+        }
+      },
+      "per_call": "1927/tool_use/200 22080/tool_use/200 2301/tool_use/200 13880/tool_use/200 927/tool_use/200 5438/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.react.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:51:33.205Z",
+      "task": "t-department-discount",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 6006,
+      "cache_read_input_tokens": 33168,
+      "cache_creation_input_tokens": 12160,
+      "cost_usd": 0.187602,
+      "status": "green",
+      "api_ms": 45765,
+      "harness_ms": 53132,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2239,
+          "p90": 35798,
+          "max": 35798
+        }
+      },
+      "per_call": "2239/tool_use/200 35798/tool_use/200 1101/tool_use/200 768/tool_use/200 5859/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.react.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:53:36.505Z",
+      "task": "t-day-takings",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 8,
+      "input_tokens": 18,
+      "output_tokens": 5818,
+      "cache_read_input_tokens": 48960,
+      "cache_creation_input_tokens": 11619,
+      "cost_usd": 0.184319,
+      "status": "green",
+      "api_ms": 46430,
+      "harness_ms": 51296,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 7,
+          "end_turn": 1
+        },
+        "attempts": 8,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1823,
+          "p90": 31368,
+          "max": 31368
+        }
+      },
+      "per_call": "2131/tool_use/200 2140/tool_use/200 1823/tool_use/200 1514/tool_use/200 31368/tool_use/200 631/tool_use/200 617/tool_use/200 6205/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.vue.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:55:09.234Z",
+      "task": "t-book-search",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2695,
+      "cache_read_input_tokens": 11844,
+      "cache_creation_input_tokens": 6031,
+      "cost_usd": 0.086464,
+      "status": "green",
+      "api_ms": 24026,
+      "harness_ms": 53589,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2203,
+          "p90": 15832,
+          "max": 15832
+        }
+      },
+      "per_call": "2203/tool_use/200 15832/tool_use/200 886/tool_use/200 5105/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.vue.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-21T23:57:28.150Z",
+      "task": "t-department-discount",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 7,
+      "input_tokens": 16,
+      "output_tokens": 8802,
+      "cache_read_input_tokens": 65220,
+      "cache_creation_input_tokens": 17369,
+      "cost_usd": 0.275993,
+      "status": "green",
+      "api_ms": 65185,
+      "harness_ms": 52321,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 6,
+          "end_turn": 1
+        },
+        "attempts": 7,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2213,
+          "p90": 29249,
+          "max": 29249
+        }
+      },
+      "per_call": "2213/tool_use/200 24049/tool_use/200 2079/tool_use/200 29249/tool_use/200 885/tool_use/200 702/tool_use/200 6008/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.vue.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:00:07.789Z",
+      "task": "t-day-takings",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 8,
+      "input_tokens": 18,
+      "output_tokens": 4962,
+      "cache_read_input_tokens": 46723,
+      "cache_creation_input_tokens": 11866,
+      "cost_usd": 0.167987,
+      "status": "green",
+      "api_ms": 41010,
+      "harness_ms": 83342,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 7,
+          "end_turn": 1
+        },
+        "attempts": 8,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1826,
+          "p90": 26753,
+          "max": 26753
+        }
+      },
+      "per_call": "2221/tool_use/200 1203/tool_use/200 1826/tool_use/200 2072/tool_use/200 26753/tool_use/200 1289/tool_use/200 705/tool_use/200 4941/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.svelte.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:02:21.622Z",
+      "task": "t-book-search",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 2684,
+      "cache_read_input_tokens": 20997,
+      "cache_creation_input_tokens": 7828,
+      "cost_usd": 0.097067,
+      "status": "green",
+      "api_ms": 24434,
+      "harness_ms": 83193,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2056,
+          "p90": 15788,
+          "max": 15788
+        }
+      },
+      "per_call": "2056/tool_use/200 15788/tool_use/200 872/tool_use/200 877/tool_use/200 4841/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.svelte.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:05:32.881Z",
+      "task": "t-department-discount",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 6,
+      "input_tokens": 14,
+      "output_tokens": 9915,
+      "cache_read_input_tokens": 56783,
+      "cache_creation_input_tokens": 19428,
+      "cost_usd": 0.306853,
+      "status": "green",
+      "api_ms": 71261,
+      "harness_ms": 83714,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 5,
+          "end_turn": 1
+        },
+        "attempts": 6,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5387,
+          "p90": 33376,
+          "max": 33376
+        }
+      },
+      "per_call": "2419/tool_use/200 33376/tool_use/200 17593/tool_use/200 11598/tool_use/200 888/tool_use/200 5387/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.svelte.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:07:56.945Z",
+      "task": "t-day-takings",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 10,
+      "input_tokens": 24,
+      "output_tokens": 5865,
+      "cache_read_input_tokens": 64601,
+      "cache_creation_input_tokens": 12327,
+      "cost_usd": 0.191951,
+      "status": "green",
+      "api_ms": 48721,
+      "harness_ms": 66975,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 9,
+          "end_turn": 1
+        },
+        "attempts": 10,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1479,
+          "p90": 5262,
+          "max": 32067
+        }
+      },
+      "per_call": "2172/tool_use/200 1321/tool_use/200 1778/tool_use/200 1479/tool_use/200 1011/tool_use/200 1837/tool_use/200 32067/tool_use/200 998/tool_use/200 795/tool_use/200 5262/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.solid.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:09:38.803Z",
+      "task": "t-book-search",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 3297,
+      "cache_read_input_tokens": 12241,
+      "cache_creation_input_tokens": 6463,
+      "cost_usd": 0.100743,
+      "status": "green",
+      "api_ms": 27735,
+      "harness_ms": 59988,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2028,
+          "p90": 19005,
+          "max": 19005
+        }
+      },
+      "per_call": "2028/tool_use/200 19005/tool_use/200 1329/tool_use/200 5373/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.solid.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:11:46.952Z",
+      "task": "t-department-discount",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 6026,
+      "cache_read_input_tokens": 33538,
+      "cache_creation_input_tokens": 12324,
+      "cost_usd": 0.188896,
+      "status": "green",
+      "api_ms": 46409,
+      "harness_ms": 60368,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2343,
+          "p90": 36916,
+          "max": 36916
+        }
+      },
+      "per_call": "2343/tool_use/200 36916/tool_use/200 1498/tool_use/200 852/tool_use/200 4799/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.solid.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:14:46.226Z",
+      "task": "t-day-takings",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 10,
+      "input_tokens": 24,
+      "output_tokens": 9782,
+      "cache_read_input_tokens": 150126,
+      "cache_creation_input_tokens": 28926,
+      "cost_usd": 0.370391,
+      "status": "green",
+      "api_ms": 74558,
+      "harness_ms": 75780,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 9,
+          "end_turn": 1
+        },
+        "attempts": 10,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2026,
+          "p90": 16380,
+          "max": 39373
+        }
+      },
+      "per_call": "2131/tool_use/200 2623/tool_use/200 2026/tool_use/200 1913/tool_use/200 1633/tool_use/200 39373/tool_use/200 1152/tool_use/200 1013/tool_use/200 16380/tool_use/200 6312/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-day-takings.angular.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:16:52.019Z",
+      "task": "t-book-search",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 3637,
+      "cache_read_input_tokens": 12876,
+      "cache_creation_input_tokens": 6976,
+      "cost_usd": 0.110235,
+      "status": "green",
+      "api_ms": 31122,
+      "harness_ms": 67004,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2084,
+          "p90": 22768,
+          "max": 22768
+        }
+      },
+      "per_call": "2084/tool_use/200 22768/tool_use/200 1055/tool_use/200 5215/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-book-search.angular.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:19:16.720Z",
+      "task": "t-department-discount",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 6080,
+      "cache_read_input_tokens": 34424,
+      "cache_creation_input_tokens": 12647,
+      "cost_usd": 0.191768,
+      "status": "green",
+      "api_ms": 46416,
+      "harness_ms": 64456,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2502,
+          "p90": 36338,
+          "max": 36338
+        }
+      },
+      "per_call": "2502/tool_use/200 36338/tool_use/200 1256/tool_use/200 756/tool_use/200 5564/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-opus-5-5/t-department-discount.angular.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:21:08.591Z",
+      "task": "t-day-takings",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 5796,
+      "cache_read_input_tokens": 27709,
+      "cache_creation_input_tokens": 10749,
+      "cost_usd": 0.087627,
+      "status": "green",
+      "api_ms": 34525,
+      "harness_ms": 52820,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3510,
+          "p90": 18994,
+          "max": 18994
+        }
+      },
+      "per_call": "2074/tool_use/200 18994/tool_use/200 9040/tool_use/200 906/tool_use/200 3510/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.react.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:22:36.660Z",
+      "task": "t-book-search",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2727,
+      "cache_read_input_tokens": 11787,
+      "cache_creation_input_tokens": 5982,
+      "cost_usd": 0.043424,
+      "status": "green",
+      "api_ms": 21958,
+      "harness_ms": 53915,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1462,
+          "p90": 14207,
+          "max": 14207
+        }
+      },
+      "per_call": "1462/tool_use/200 14207/tool_use/200 1241/tool_use/200 5047/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.react.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:24:13.281Z",
+      "task": "t-department-discount",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5157,
+      "cache_read_input_tokens": 20308,
+      "cache_creation_input_tokens": 11162,
+      "cost_usd": 0.081526,
+      "status": "green",
+      "api_ms": 30162,
+      "harness_ms": 54077,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2288,
+          "p90": 22397,
+          "max": 22397
+        }
+      },
+      "per_call": "2288/tool_use/200 22397/tool_use/200 1040/tool_use/200 4437/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.react.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:26:03.833Z",
+      "task": "t-day-takings",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 7,
+      "input_tokens": 16,
+      "output_tokens": 6388,
+      "cache_read_input_tokens": 44535,
+      "cache_creation_input_tokens": 11651,
+      "cost_usd": 0.097493,
+      "status": "green",
+      "api_ms": 39829,
+      "harness_ms": 51721,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 6,
+          "end_turn": 1
+        },
+        "attempts": 7,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2256,
+          "p90": 17718,
+          "max": 17718
+        }
+      },
+      "per_call": "2256/tool_use/200 1757/tool_use/200 17718/tool_use/200 11683/tool_use/200 1660/tool_use/200 933/tool_use/200 3822/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.vue.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:28:29.347Z",
+      "task": "t-book-search",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 10,
+      "input_tokens": 22,
+      "output_tokens": 7266,
+      "cache_read_input_tokens": 71972,
+      "cache_creation_input_tokens": 13724,
+      "cost_usd": 0.114211,
+      "status": "green",
+      "api_ms": 46545,
+      "harness_ms": 72061,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 9,
+          "end_turn": 1
+        },
+        "attempts": 10,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3986,
+          "p90": 6685,
+          "max": 12037
+        }
+      },
+      "per_call": "1482/tool_use/200 12037/tool_use/200 6685/tool_use/200 1695/tool_use/200 6493/tool_use/200 5705/tool_use/200 1055/tool_use/200 6671/tool_use/200 736/tool_use/200 3986/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.vue.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:30:06.757Z",
+      "task": "t-department-discount",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5062,
+      "cache_read_input_tokens": 20092,
+      "cache_creation_input_tokens": 11097,
+      "cost_usd": 0.080392,
+      "status": "green",
+      "api_ms": 30126,
+      "harness_ms": 52107,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2134,
+          "p90": 22608,
+          "max": 22608
+        }
+      },
+      "per_call": "2134/tool_use/200 22608/tool_use/200 1278/tool_use/200 4106/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.vue.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:32:13.461Z",
+      "task": "t-day-takings",
+      "framework": "svelte",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 3770,
+      "cache_read_input_tokens": 20981,
+      "cache_creation_input_tokens": 9280,
+      "cost_usd": 0.063022,
+      "status": "green",
+      "api_ms": 26065,
+      "harness_ms": 81766,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2092,
+          "p90": 17963,
+          "max": 17963
+        }
+      },
+      "per_call": "2092/tool_use/200 1170/tool_use/200 17963/tool_use/200 984/tool_use/200 3856/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.svelte.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:34:12.179Z",
+      "task": "t-book-search",
+      "framework": "svelte",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2388,
+      "cache_read_input_tokens": 13003,
+      "cache_creation_input_tokens": 7198,
+      "cost_usd": 0.043195,
+      "status": "green",
+      "api_ms": 17092,
+      "harness_ms": 82918,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1582,
+          "p90": 11355,
+          "max": 11355
+        }
+      },
+      "per_call": "1582/tool_use/200 11355/tool_use/200 596/tool_use/200 3559/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.svelte.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:36:25.003Z",
+      "task": "t-department-discount",
+      "framework": "svelte",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5124,
+      "cache_read_input_tokens": 21463,
+      "cache_creation_input_tokens": 12489,
+      "cost_usd": 0.084629,
+      "status": "green",
+      "api_ms": 30934,
+      "harness_ms": 83386,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2290,
+          "p90": 23016,
+          "max": 23016
+        }
+      },
+      "per_call": "2290/tool_use/200 23016/tool_use/200 1377/tool_use/200 4251/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.svelte.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:38:23.411Z",
+      "task": "t-day-takings",
+      "framework": "solid",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 6,
+      "input_tokens": 14,
+      "output_tokens": 6660,
+      "cache_read_input_tokens": 34901,
+      "cache_creation_input_tokens": 11758,
+      "cost_usd": 0.099513,
+      "status": "green",
+      "api_ms": 40723,
+      "harness_ms": 59742,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 5,
+          "end_turn": 1
+        },
+        "attempts": 6,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2115,
+          "p90": 21315,
+          "max": 21315
+        }
+      },
+      "per_call": "2112/tool_use/200 2115/tool_use/200 21315/tool_use/200 9652/tool_use/200 956/tool_use/200 4572/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.solid.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:39:57.580Z",
+      "task": "t-book-search",
+      "framework": "solid",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2737,
+      "cache_read_input_tokens": 11994,
+      "cache_creation_input_tokens": 6158,
+      "cost_usd": 0.043984,
+      "status": "green",
+      "api_ms": 20054,
+      "harness_ms": 59975,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1390,
+          "p90": 14174,
+          "max": 14174
+        }
+      },
+      "per_call": "1390/tool_use/200 14174/tool_use/200 771/tool_use/200 3718/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.solid.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:41:42.524Z",
+      "task": "t-department-discount",
+      "framework": "solid",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5227,
+      "cache_read_input_tokens": 20484,
+      "cache_creation_input_tokens": 11293,
+      "cost_usd": 0.082571,
+      "status": "green",
+      "api_ms": 30298,
+      "harness_ms": 60293,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2457,
+          "p90": 22920,
+          "max": 22920
+        }
+      },
+      "per_call": "2457/tool_use/200 22920/tool_use/200 1094/tool_use/200 3827/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.solid.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:43:37.657Z",
+      "task": "t-day-takings",
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 5311,
+      "cache_read_input_tokens": 43280,
+      "cache_creation_input_tokens": 20390,
+      "cost_usd": 0.108437,
+      "status": "green",
+      "api_ms": 35273,
+      "harness_ms": 63225,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2320,
+          "p90": 25832,
+          "max": 25832
+        }
+      },
+      "per_call": "2320/tool_use/200 2176/tool_use/200 25832/tool_use/200 1525/tool_use/200 3419/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-day-takings.angular.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:45:27.987Z",
+      "task": "t-book-search",
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2706,
+      "cache_read_input_tokens": 12106,
+      "cache_creation_input_tokens": 6190,
+      "cost_usd": 0.043766,
+      "status": "green",
+      "api_ms": 19747,
+      "harness_ms": 65345,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1551,
+          "p90": 13291,
+          "max": 13291
+        }
+      },
+      "per_call": "1551/tool_use/200 13291/tool_use/200 759/tool_use/200 4146/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-book-search.angular.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-22T00:47:30.979Z",
+      "task": "t-department-discount",
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5571,
+      "cache_read_input_tokens": 21354,
+      "cache_creation_input_tokens": 11951,
+      "cost_usd": 0.087743,
+      "status": "green",
+      "api_ms": 31863,
+      "harness_ms": 65549,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2215,
+          "p90": 24441,
+          "max": 24441
+        }
+      },
+      "per_call": "2215/tool_use/200 24441/tool_use/200 1131/tool_use/200 4076/end_turn/200",
+      "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.angular.c2.v2.s101.json"
     }
   ]
 }

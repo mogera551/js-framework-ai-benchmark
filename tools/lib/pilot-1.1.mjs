@@ -1,7 +1,8 @@
 // 1.1's pilot as the pre-registration allocates it (docs/AOI-spec-1.1-draft.md,
 // "Pre-registration", audit §298), and the smoke run that prices it first (audit §328).
 // tools/pilot.mjs runs both: --plan p1.1 and --plan p1.1-smoke; and between them the
-// screen of the candidates' difficulty, --plan p1.1-screen (audit §330).
+// screen of the candidates' difficulty, --plan p1.1-screen (audit §330), and the runs of
+// a rewritten candidate's prototype, --plan p1.1-proto --task <id> (audit §332, §333).
 //
 // THE FOUR PARTS, 1,020 runs at both models of the version's set:
 //   candidates  the three scored candidates under C2 — 5 frameworks × 2 models × the 2
@@ -214,6 +215,29 @@ export function screenRuns({ root, models, stub = false }) {
     root, dir: dir(model), artifacts: artifacts(model), part: 'screen', task, framework, model, condition: 'c2', variant, seed: SCREEN_SEED,
     driver: stub ? ['--driver', 'stub-green'] : ['--driver', 'anthropic', '--model', model],
   })))));
+}
+
+/**
+ * A prototype's runs (audit §332, §333): a candidate being rewritten is authored at one
+ * framework first, and ten runs read its difficulty before the other four editions are
+ * made — v1 under C2 at both models, five seeds, at the framework its manifest's
+ * `prototype` names. No part of the pilot, and no difference between frameworks can be
+ * read from it. tools/measure-candidates.mjs --prototype reads it by a rule fixed before
+ * the runs. `stub` is one run at the stub driver.
+ */
+export const PROTOTYPE_SEEDS = [1, 2, 3, 4, 5];
+export function prototypeRuns({ root, models, task, stub = false }) {
+  const file = join(root, 'tasks', String(task), 'task.json');
+  if (!task || !existsSync(file)) throw new Error(`no task ${task ?? '(--task names it)'}`);
+  const m = readJson(file);
+  if (!FRAMEWORKS.includes(m.prototype?.framework)) throw new Error(`${task} is not a prototype: its manifest names no framework it is authored at`);
+  if (m.selected !== false) throw new Error(`${task} is a prototype and says selected`);
+  const dir = (model) => (stub ? `pilot-1.1-proto-${task}-stub` : `pilot-1.1-proto-${task}-${model}`);
+  const artifacts = (model) => (stub ? `pilot-1.1-proto-${task}-stub-artifacts` : join(`pilot-1.1-proto-${task}-artifacts`, model));
+  return (stub ? [1] : PROTOTYPE_SEEDS).flatMap((seed) => (stub ? ['stub'] : models).map((model) => oneRun({
+    root, dir: dir(model), artifacts: artifacts(model), part: 'prototype', task, framework: m.prototype.framework, model, condition: 'c2', variant: 'v1', seed,
+    driver: stub ? ['--driver', 'stub-green'] : ['--driver', 'anthropic', '--model', model],
+  })));
 }
 
 // ---- the instrument a paid session runs ----------------------------------------------------

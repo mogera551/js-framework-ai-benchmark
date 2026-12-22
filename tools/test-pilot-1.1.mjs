@@ -5,14 +5,14 @@
 // what would leave it unnamed.
 //
 //   node tools/test-pilot-1.1.mjs
-import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { FRAMEWORKS, liveMatrix } from './lib/matrix.mjs';
-import { KNOBS_1_0, PARTS, REGISTERED_RUNS, SCREEN_SEED, pilotTasks, pilotRuns, smokeRuns, screenRuns, dirtyInstrument, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
-import { firstPass, screenVerdict, adoptionVerdict, armVerdict } from './measure-candidates.mjs';
+import { KNOBS_1_0, PARTS, REGISTERED_RUNS, SCREEN_SEED, pilotTasks, pilotRuns, smokeRuns, screenRuns, prototypeRuns, dirtyInstrument, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
+import { firstPass, screenVerdict, prototypeVerdict, adoptionVerdict, armVerdict } from './measure-candidates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -104,6 +104,18 @@ check(smoke.filter((r) => r.part === 'arm').length === 10, 'the smoke runs one s
 const screen = screenRuns({ root: ROOT, models: MODELS });
 check(screen.length === 60 && t.candidates.every((task) => new Set(screen.filter((r) => r.task === task).map((r) => `${r.framework}|${r.model}|${argOf(r.argv, '--variant')}`)).size === 20), 'the screen is 60 runs, each candidate once at every framework, model and public wording');
 check(screen.every((r) => hasKnobs(r.argv) && argOf(r.argv, '--condition') === 'c2' && argOf(r.argv, '--seed') === String(SCREEN_SEED) && r.out.includes('pilot-1.1-screen-')), 'the screen runs under C2 at the registered values, at a seed and in directories of its own');
+// A prototype: ten runs at the one framework its manifest names, and no other task.
+const protoRoot = mkdtempSync(join(tmpdir(), 'aoi-proto-'));
+const protoTask = (id, m) => { mkdirSync(join(protoRoot, 'tasks', id), { recursive: true }); writeFileSync(join(protoRoot, 'tasks', id, 'task.json'), JSON.stringify(m)); };
+protoTask('t-one', { selected: false, prototype: { framework: 'react' } });
+protoTask('t-chosen', { selected: true, prototype: { framework: 'react' } });
+protoTask('t-whole', { selected: false });
+const proto = prototypeRuns({ root: protoRoot, models: MODELS, task: 't-one' });
+check(proto.length === 10 && new Set(proto.map((r) => `${r.model}|${argOf(r.argv, '--seed')}`)).size === 10 && proto.every((r) => r.framework === 'react' && hasKnobs(r.argv) && argOf(r.argv, '--condition') === 'c2' && argOf(r.argv, '--variant') === 'v1' && r.out.includes('pilot-1.1-proto-t-one-')), "a prototype's ten runs: both models, five seeds, its one framework, under C2 at the registered values");
+check(prototypeRuns({ root: protoRoot, models: MODELS, task: 't-one', stub: true }).length === 1, 'its stub is one run');
+const refusesProto = (task, re) => { try { prototypeRuns({ root: protoRoot, models: MODELS, task }); return false; } catch (e) { return re.test(e.message); } };
+check(refusesProto('t-chosen', /says selected/) && refusesProto('t-whole', /not a prototype/) && refusesProto('t-none', /no task/) && refusesProto(null, /--task names it/), 'a selected task, a whole one and one that is not there are refused');
+check(['too hard', 'the other four editions are made', 'the other four editions are made', 'too easy'].every((v, i) => prototypeVerdict({ runs: 10, green: [2, 3, 8, 9][i] }) === v) && prototypeVerdict({ runs: 9, green: 5 }) === 'incomplete', 'a prototype goes on at 3 to 8 of ten');
 const screenStub = screenRuns({ root: ROOT, models: MODELS, stub: true });
 check(screenStub.length === 15 && screenStub.every((r) => argOf(r.argv, '--driver') === 'stub-green' && argOf(r.argv, '--variant') === 'v2'), 'its stub runs the second wording once a framework');
 const rec = (green, core, more = {}) => ({ green, first: { build_ok: true, accept: { green: core.every(([, p]) => p), core: core.map(([test_id, passed]) => ({ test_id, passed })) } }, ...more });

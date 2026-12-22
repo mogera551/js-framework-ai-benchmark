@@ -938,6 +938,19 @@ What Step 2 decided, as work. Nothing here runs a model.
   copies to them, and `tools/test-core-runners.mjs` runs both on the frozen scaffold with
   their negative controls. Every angular reference, negative control and starting tree
   gives the verdicts it gave before, 122 trees.
+- **Two prototypes, both likely too easy; what 1.1 compares is open (audit §333).** Read
+  without a paid run, by agents outside the harness given the prompt and the starting tree
+  alone: t-week-board (rules kept in the code's own notes) green at both larger models, and
+  t-stock-room (every change shown ahead of its answer) green in six of six, the smallest
+  model among them. No run of `p1.1-proto` has been made. Reading 1.0's 142 first misses by
+  cause: 97 are the instrument's, 40 do not build, 5 are Comprehension answers, and none is
+  a behaviour a user could see go wrong. Two of the instrument's faults are new and not
+  repaired: a submission in the same response as a refused `write_files` is carried out on
+  the tree as it stood (25 of 1.0's first misses, at vue, svelte and angular), and
+  t-basket's core set presses twice inside one task, which no user can and react's pages
+  alone fail (13, and react's L curve with them). Whether they are repaired, what 1.0's
+  publication says of them, and what 1.1 compares — the effort of reaching green, a smaller
+  model's success, harder tasks, or nothing new — are the user's to decide.
 - **How the candidates are made harder: decided (audit §332, the user's decision on the
   recommendation).** A rewritten candidate is prototyped at one framework, and about ten
   paid runs read its difficulty before the other four editions are made; what it must keep

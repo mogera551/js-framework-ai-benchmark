@@ -95,6 +95,7 @@ export const CORE = [
         async run({ mount }) {
             const m = await opened(mount);
             pressOnBook(m.host, 'Atlas', '[data-star]');
+            await rest(m);
             pressOnBook(m.host, 'Bridge', '[data-star]');
             await rest(m);
             const at = stateOf(m.host);

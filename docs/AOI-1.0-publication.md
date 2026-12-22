@@ -60,18 +60,29 @@ it says one of these, read it so:
 
 ## What has been found since
 
-Two faults of the program that grades a submission failed code that was right. Both were
-found while the next version was made, and the affected submissions were graded again.
-**No score, interval or place in the table moves**, because every run involved went on to
-end right, and none of them is read by an axis that asks for the first submission.
-Some diagnostic rows would differ, and are left as they were published.
+Four faults of the programs that ran and graded the submissions failed code that was
+right, or graded files that had not been written yet. All were found while the next
+version was made, and the affected runs were read again.
+
+**No place in the table changes. One score does: Angular's would be 62.14 and not 62.15.**
+The intervals of Angular, React and Solid would move by 0.01. Every run involved went on to
+end right. Some diagnostic rows would differ, and are left as they were published.
 
 | Fault | Reached | What would differ |
 |---|---|---|
 | Solid's pages that hold a `<form>` did not mount in the grading environment | 56 first submissions, one task, Opus | Solid's first-pass success rate under C2 and C3: 0.9868 and not 0.9377 |
 | Angular components that use signal inputs, signal queries or constructor injection were not compiled as Angular's own build compiles them | 3 first submissions, one task, Opus | Angular's first-pass success rate under C2 and C3: 0.9982 and not 0.9956; R1: 0.0229 and not 0.0292 |
+| When a model wrote its files and submitted in one step, and the write was refused for its form, the submission still ran on the old files | 25 first submissions (Vue 17, Svelte 6, Angular 2), three tasks | First-pass success rate under C2 and C3: Vue 0.9447 and not 0.9325, Svelte 0.9930 and not 0.9772, Angular 0.9974 and not 0.9956 |
+| One task's test pressed a button two or three times with no pause. No user can do that, and React does not redraw between such presses | 13 first submissions, one task, React | React's first-pass success rate under C2 and C3: 1 and not 0.9974; Angular's score; and React's L curve, below |
 
-Items 26 and 27 of `docs/AOI-spec-1.0-carry-forward.md` give the evidence and every row.
+Each row is that fault alone.
+
+**Do not read React's L curve as published.** L asks whether code is still right the first
+time as more documentation is put before the model. The published curve falls for React
+alone, from 100 to 96.67 at 8,000 tokens and 83.33 at 32,000. All of that fall is the
+fourth fault. Without it React stays at 100.
+
+Items 26 to 29 of `docs/AOI-spec-1.0-carry-forward.md` give the evidence and every row.
 
 ## What is still withheld
 

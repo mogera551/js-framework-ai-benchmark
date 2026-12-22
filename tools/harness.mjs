@@ -378,6 +378,26 @@ function filesOf(input) {
 }
 
 /**
+ * What a tool input filesOf could not read looked like, for the ledger (audit §334).
+ * Until 1.1 a refused write left nothing of itself, so nobody could say what was wrong
+ * with it: the fields it had and each one's type, and where a field was a string that is
+ * not JSON, what the parser said and the string's two ends.
+ */
+function shapeOf(input) {
+  const of = (v) => {
+    if (typeof v === 'string') {
+      const out = { string: v.length };
+      try { JSON.parse(v); } catch (e) { Object.assign(out, { not_json: String(e.message).slice(0, 120), head: v.slice(0, 80), tail: v.slice(-80) }); }
+      return out;
+    }
+    if (Array.isArray(v)) return { array: v.length, of: v.slice(0, 3).map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).slice(0, 8).map(([k, y]) => [k.slice(0, 80), typeof y])) : typeof x)) };
+    if (v && typeof v === 'object') return { object: Object.fromEntries(Object.entries(v).slice(0, 8).map(([k, y]) => [k.slice(0, 80), Array.isArray(y) ? 'array' : typeof y])) };
+    return v === null ? 'null' : typeof v;
+  };
+  return input && typeof input === 'object' && !Array.isArray(input) ? Object.fromEntries(Object.entries(input).slice(0, 8).map(([k, v]) => [k.slice(0, 80), of(v)])) : of(input);
+}
+
+/**
  * A submitted Comprehension answer, normalized to §2.2's structuredAnswer.
  *
  * The trace schema fixes the object exactly — classification, files, symbols,
@@ -694,28 +714,51 @@ const DRIVERS = {
       if (resp.stop_reason !== 'tool_use' || uses.length === 0) return;
       const results = [];
       const hintTexts = [];
+      // A CALL THE HARNESS REFUSES (§2.2): its event, its answer, and the hint its step
+      // may bring. The hint was recorded and never handed over from a refused write or
+      // answer until audit §334.
+      const refuse = function* (tu, content) {
+        const o = yield { tool: 'rejected', name: tu.name, reason: 'bad_arguments' };
+        results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content });
+        if (o?.hint) hintTexts.push(o.hint);
+      };
+      let writeRefused = false;
       for (const tu of uses) {
         let obs = null;
         let summary = '';
+        // WHAT WAS MEANT FOR A TREE THAT WAS NOT WRITTEN IS NOT CARRIED OUT (audit §333,
+        // §334). The model sends a write and its submission in one response; where the
+        // write was refused, the submission went on to snapshot the tree as it stood
+        // before, and 25 of 1.0's 142 first misses are that tree. A submission, a build or
+        // a test run after a refused write in the same response is a call the harness
+        // cannot carry out as made, as a malformed answer is (below), and it spends
+        // nothing.
+        if (writeRefused && ['submit', 'build', 'run_tests'].includes(tu.name)) {
+          yield* refuse(tu, `${tu.name} was not carried out: the write_files call before it in the same response was refused, so the working tree does not hold what you meant it to. Send the files again, and then ${tu.name}. No submission was used.`);
+          continue;
+        }
         if (tu.name === 'read_file') { obs = yield { tool: 'read', file: String(tu.input?.path ?? '') }; summary = obs?.text ?? 'null'; }
         else if (tu.name === 'write_files') {
           const files = filesOf(tu.input);
           if (!files) {
-            yield { tool: 'rejected', name: 'write_files', reason: 'bad_arguments' };
-            results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'write_files takes {"files": [{"path": "...", "content": "..."}]} — resend in exactly that shape.' });
+            writeRefused = true;
+            view.refusedInput({ tool: 'write_files', call: view.calls(), shape: shapeOf(tu.input) });
+            yield* refuse(tu, 'write_files takes {"files": [{"path": "...", "content": "..."}]} — resend in exactly that shape.');
             continue;
           }
           obs = yield { tool: 'write', files };
           if (obs?.rejected) {
+            writeRefused = true;
             results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'Nothing was written: every path must be inside the working tree.' });
+            if (obs.hint) hintTexts.push(obs.hint);
             continue;
           }
           summary = `wrote ${Object.keys(files).length} file(s)`;
         } else if (tu.name === 'submit_answer') {
           const answer = answerOf(tu.input);
           if (!answer) {
-            yield { tool: 'rejected', name: 'submit_answer', reason: 'bad_arguments' };
-            results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: 'submit_answer takes {"classification": "<one label>", "files": ["..."], "symbols": ["..."]} — resend in exactly that shape.' });
+            view.refusedInput({ tool: 'submit_answer', call: view.calls(), shape: shapeOf(tu.input) });
+            yield* refuse(tu, 'submit_answer takes {"classification": "<one label>", "files": ["..."], "symbols": ["..."]} — resend in exactly that shape.');
             continue;
           }
           // A MALFORMED ANSWER IS NOT A WRONG ANSWER, AND MUST NOT SPEND A
@@ -726,8 +769,7 @@ const DRIVERS = {
           // isWellFormed is the judge of that — the same predicate its test
           // file uses.
           if (!view.wellFormed(answer)) {
-            yield { tool: 'rejected', name: 'submit_answer', reason: 'bad_arguments' };
-            results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: `classification must be exactly one of: ${(view.vocabulary ?? []).join(', ')}. Nothing was submitted; resend with one of those.` });
+            yield* refuse(tu, `classification must be exactly one of: ${(view.vocabulary ?? []).join(', ')}. Nothing was submitted; resend with one of those.`);
             continue;
           }
           obs = yield { tool: 'answer', answer };
@@ -1507,7 +1549,7 @@ async function main() {
   // call, adds it, and answers whether the NEXT call would cross the cap —
   // the driver aborts on 'over' before calling again, so the cap is a wall
   // the run stops at rather than a line it reports having crossed.
-  const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null, api_ms: 0, per_call: [] };
+  const spendState = { calls: 0, input: 0, output: 0, cache_read: 0, cache_creation: 0, cost: 0, resolved: null, api_ms: 0, per_call: [], refused_inputs: [] };
   const view = {
     framework,
     prompt,
@@ -1540,6 +1582,9 @@ async function main() {
     // and per-call usage were the ledger's alone, so a run's cost could not be
     // read from its trace. A failed call carries no usage and its error as the
     // stop reason.
+    // The inputs the driver could not read, each with the call it came in (audit §334).
+    calls: () => spendState.calls,
+    refusedInput: (entry) => { spendState.refused_inputs.push(entry); },
     record: (entry) => {
       const { usage, ...rest } = entry;
       spendState.per_call.push(rest);
@@ -1967,6 +2012,9 @@ async function main() {
       api: apiSummary(spendState.per_call),
       per_call: spendState.per_call
         .map((c) => `${c.ms}/${c.stop_reason ?? `error:${c.error}`}/${c.http.join('+') || '-'}`).join(' '),
+      // What a refused write_files or submit_answer looked like: the trace names the
+      // refusal (agent.rejected) and not its cause.
+      ...(spendState.refused_inputs.length ? { refused_inputs: spendState.refused_inputs } : {}),
       trace: traceRel,
     }];
     writeFileSync(valve.ledgerPath, JSON.stringify(valve.ledger, null, 2) + LF);

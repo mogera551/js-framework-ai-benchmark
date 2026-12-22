@@ -1,0 +1,6286 @@
+{
+  "_what": "1.0's kept submissions of t-basket at react, graded again under the core set as this tree holds it and as 60ecd618 held it (tools/regrade-core.mjs --repaired-core, audit §334). Until §334 the set pressed one button two and three times inside one task, which no user can do and between which react renders nothing.",
+  "task": "t-basket",
+  "framework": "react",
+  "dirs": [
+    "stage5-0.9-claude-opus-5-5",
+    "stage5-0.9-claude-sonnet-5-5"
+  ],
+  "remedy": "one press at a time, the page at rest after each",
+  "audit": "§334",
+  "core_sets_at": "60ecd618",
+  "control": {
+    "sample": "every submission",
+    "why": "the same install under the core set the measurement ran, which has to reproduce the verdicts the traces recorded"
+  },
+  "submissions": [
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c0.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s3",
+      "submission": 2,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s3",
+      "submission": 3,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s5",
+      "submission": 2,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s5",
+      "submission": 3,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-8000.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c2.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c0.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s3",
+      "submission": 2,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s4",
+      "submission": 2,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s5",
+      "submission": 2,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s1",
+      "submission": 2,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s1",
+      "submission": 3,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s2",
+      "submission": 2,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s2",
+      "submission": 3,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s3",
+      "submission": 2,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s3",
+      "submission": 3,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s3",
+      "submission": 4,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s3",
+      "submission": 5,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s4",
+      "submission": 2,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s5",
+      "submission": 2,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s3",
+      "submission": 2,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s5",
+      "submission": 2,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s5",
+      "submission": 3,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v1.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v1.s2",
+      "submission": 1,
+      "was": {
+        "passed": 4,
+        "total": 5,
+        "green": false
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 4,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": false
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v1.s2",
+      "submission": 2,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v1.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v1.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v1.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v2.s1",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v2.s2",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v2.s3",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v2.s4",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v2.s5",
+      "submission": 1,
+      "was": {
+        "passed": 5,
+        "total": 5,
+        "green": true
+      },
+      "now": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      },
+      "control": {
+        "passed": 5,
+        "total": 5,
+        "core": [
+          {
+            "test_id": "the basket starts empty, with nothing wanted",
+            "passed": true
+          },
+          {
+            "test_id": "an added item is on the list, wanted once, and the field is cleared",
+            "passed": true
+          },
+          {
+            "test_id": "more and fewer move one row, and fewer stops at nothing",
+            "passed": true
+          },
+          {
+            "test_id": "taking an item out leaves the others as they were",
+            "passed": true
+          },
+          {
+            "test_id": "showing only what is wanted hides the rows at nothing",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "submissions": 101,
+    "changed": 21,
+    "pass_every_assertion_now": 101,
+    "control_reproduces": true
+  }
+}

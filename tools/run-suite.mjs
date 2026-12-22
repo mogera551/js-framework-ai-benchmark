@@ -113,6 +113,7 @@ const CHECKS = [
   { name: 'check-tasks', argv: ['tools/check-tasks.mjs'], needs: [], slow: true },
   { name: 'core-runner-files --check', argv: ['tools/core-runner-files.mjs', '--check'], needs: ['withheld'] },
   { name: 'build-shipped-tests --check', argv: ['tools/build-shipped-tests.mjs', '--check'], needs: [] },
+  { name: 'check-user-acts', argv: ['tools/check-user-acts.mjs'], needs: [], slow: true },
   { name: 'check-examples', argv: ['tools/check-examples.mjs'], needs: [] },
   { name: 'check-ladder', argv: ['tools/check-ladder.mjs'], needs: [] },
   { name: 'check-corpus', argv: ['tools/check-corpus.mjs'], needs: [] },

@@ -1,0 +1,54 @@
+{
+  "_what": "How often the main test of tools/measure-effort.mjs would separate the frameworks, by the number of new tasks and of seeds a wording (--design, audit §334). The tasks are drawn from the ten of corpus/effort-1.0.json, so it says what those ten make likely and not what new tasks will show.",
+  "from": "corpus/effort-1.0.json",
+  "lines": [
+    {
+      "tasks": 10,
+      "seeds": 2,
+      "separated_with_these_differences": 0.723,
+      "separated_with_0_7_of_them": 0.455
+    },
+    {
+      "tasks": 10,
+      "seeds": 3,
+      "separated_with_these_differences": 0.731,
+      "separated_with_0_7_of_them": 0.463
+    },
+    {
+      "tasks": 12,
+      "seeds": 2,
+      "separated_with_these_differences": 0.814,
+      "separated_with_0_7_of_them": 0.492
+    },
+    {
+      "tasks": 12,
+      "seeds": 3,
+      "separated_with_these_differences": 0.821,
+      "separated_with_0_7_of_them": 0.497
+    },
+    {
+      "tasks": 15,
+      "seeds": 2,
+      "separated_with_these_differences": 0.921,
+      "separated_with_0_7_of_them": 0.586
+    },
+    {
+      "tasks": 15,
+      "seeds": 3,
+      "separated_with_these_differences": 0.925,
+      "separated_with_0_7_of_them": 0.59
+    },
+    {
+      "tasks": 18,
+      "seeds": 2,
+      "separated_with_these_differences": 0.973,
+      "separated_with_0_7_of_them": 0.677
+    },
+    {
+      "tasks": 18,
+      "seeds": 3,
+      "separated_with_these_differences": 0.975,
+      "separated_with_0_7_of_them": 0.687
+    }
+  ]
+}

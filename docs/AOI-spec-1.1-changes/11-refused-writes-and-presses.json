@@ -1,0 +1,50 @@
+[
+ {
+  "id": "cf 28 a submission after a refused write",
+  "kind": "user",
+  "items": [
+   "carry-forward 28"
+  ],
+  "closes": {
+   "carry-forward 28": "settled"
+  },
+  "settled": "A submission, a build or a test run that comes in the same response as a write the harness refused is a call it cannot carry out as made: it is refused with the write, spends no submission and leaves its agent.rejected event. §15 states what carrying it out did to the first measurement.",
+  "ground": "audit §333, §334 (the user's decisions on the recommendation, 2026-12-23): the model writes and submits in one response; where the write's argument could not be read, the submission went on to snapshot the tree as it stood before the write. A Comprehension answer of the wrong shape already spent no submission. The first measurement's publication stands, and the fault's effect on it is measured by taking those submissions out.",
+  "edits": [
+   {
+    "in": "2.2",
+    "find": "`bad_arguments`, a call it cannot carry out as made, a write outside the working tree among them —",
+    "replace": "`bad_arguments`, a call it cannot carry out as made, among them a write outside the working tree, and a submission, a build or a test run that follows a refused write in the same response of the model, since the tree does not hold what it was meant for; such a submission is not counted —"
+   },
+   {
+    "in": "15",
+    "find": "and the agent steps per run 6.50 and not 6.51, and the intermediate-index regressions row would have no value (27).",
+    "replace": "and the agent steps per run 6.50 and not 6.51, and the intermediate-index regressions row would have no value (27).\n31. Where a model's write was refused for the shape of its argument, a submission in the same response was carried out all the same, on the tree as it stood before the write. It reached 27 runs, whose first submission is the tree they were handed: 25 of those submissions are not green, 17 at vue, 6 at svelte and 2 at angular. With them taken out no scored value and no interval moves (`corpus/reanalysis-refused-writes-1.0.json`). The first-pass success rate under C2 and C3 would be 0.9447 at vue and not 0.9325, 0.9930 at svelte and not 0.9772, and 0.9974 at angular and not 0.9956, and the intermediate-index regressions row 0 at vue and not 0.3, and without a value at svelte and angular (28)."
+   }
+  ]
+ },
+ {
+  "id": "cf 29 user acts one at a time",
+  "kind": "user",
+  "items": [
+   "carry-forward 29"
+  ],
+  "closes": {
+   "carry-forward 29": "settled"
+  },
+  "settled": "A core set performs its user acts one at a time, the page at rest between them, and a check runs every core set that mounts a page and refuses two acts inside one task. §15 states what pressing twice inside one task did to the first measurement.",
+  "ground": "audit §333, §334 (the user's decisions on the recommendation, 2026-12-23): a browser runs each press in a task of its own and a framework renders between two; t-basket's core set pressed two and three times inside one task, where react renders nothing, and failed pages that are right for every user. t-tally-board and one candidate held the same form. The first measurement's publication stands, and the fault's effect on it is measured by grading every submission of the task at react again.",
+  "edits": [
+   {
+    "in": "4.5",
+    "find": "so that `:checked` names the button that is checked (§15-30).",
+    "replace": "so that `:checked` names the button that is checked (§15-30). **A core set acts on a page as a user can**: its presses, and what it types, come one at a time, each in a task of its own with the page at rest after it, since a framework renders between two acts of a user and need not between two inside one task (§15-32)."
+   },
+   {
+    "in": "15",
+    "find": "and without a value at svelte and angular (28).",
+    "replace": "and without a value at svelte and angular (28).\n32. t-basket's core set pressed one button two and three times inside one task, which no user can do. react renders nothing between such presses, so a page computing the next value from the one it last rendered failed one assertion. It reached 21 submissions of the task at react, 13 of them first submissions; graded again with one press at a time, every one of the 101 submissions kept there passes every assertion (`corpus/regrade-basket-presses-1.0.json`). **It moves scored values**: through the median boilerplate count, four AOI-totals would be lower by 0.004 to 0.009, angular's 62.14 and not 62.15 and the others the same at two decimals, with the order unchanged (`corpus/reanalysis-basket-presses-1.0.json`). react's AOI(τ) would be 100 at 8,000 and at 32,000 tokens, and not 96.67 and 83.33: the fall published there is this fault's (29)."
+   }
+  ]
+ }
+]

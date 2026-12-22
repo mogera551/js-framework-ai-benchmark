@@ -1,0 +1,318 @@
+{
+  "_what": "1.0's scored values with the runs tools/regrade-core.mjs graded again read under their regraded verdicts, each cut at its first green submission (tools/score/reanalyze-regrade.mjs, audit §334). 1.0's publication is not changed: this is the size of the core runner defect's effect on it.",
+  "regrade": {
+    "path": "corpus/regrade-basket-presses-1.0.json",
+    "task": "t-basket",
+    "framework": "react",
+    "remedy": "one press at a time, the page at rest after each",
+    "submissions": 101
+  },
+  "runs_cut": 13,
+  "cuts": [
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v1.s3",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v1.s4",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s4.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v1.s5",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v1.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v2.s1",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s1.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v2.s2",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s2.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v2.s3",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 5
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v2.s4",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s4.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-32000.v2.s5",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-32000.v2.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-8000.v2.s3",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c1-8000.v2.s5",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c1-8000.v2.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    },
+    {
+      "key": "claude-sonnet-5-5|t-basket.react.c2.v1.s2",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "run": "t-basket.react.c2.v1.s2.json",
+      "cut_at": 1,
+      "recorded_submissions": 2
+    },
+    {
+      "key": "claude-opus-5-5|t-basket.react.c1-32000.v1.s3",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v1.s3.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    },
+    {
+      "key": "claude-opus-5-5|t-basket.react.c1-32000.v2.s5",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "run": "t-basket.react.c1-32000.v2.s5.json",
+      "cut_at": 1,
+      "recorded_submissions": 3
+    }
+  ],
+  "points_moved": [
+    {
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "moved": {
+        "total": {
+          "recorded": 63.13,
+          "regraded": 63.12
+        }
+      }
+    },
+    {
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "moved": {
+        "total": {
+          "recorded": 61.17,
+          "regraded": 61.16
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "moved": {
+        "total": {
+          "recorded": 62.7,
+          "regraded": 62.69
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "moved": {
+        "total": {
+          "recorded": 62.53,
+          "regraded": 62.52
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "moved": {
+        "total": {
+          "recorded": 63.13,
+          "regraded": 63.12
+        }
+      }
+    }
+  ],
+  "l_curves_moved": [
+    {
+      "path": "react × claude-sonnet-5-5.8000",
+      "recorded": 93.33,
+      "regraded": 100
+    },
+    {
+      "path": "react × claude-sonnet-5-5.32000",
+      "recorded": 73.33,
+      "regraded": 100
+    },
+    {
+      "path": "react × claude-opus-5-5.32000",
+      "recorded": 93.33,
+      "regraded": 100
+    }
+  ],
+  "views_moved": {
+    "L817 first-pass success rate": [
+      {
+        "path": "frameworks.react.c2_c3.value",
+        "recorded": 0.9974,
+        "regraded": 1
+      },
+      {
+        "path": "frameworks.react.c2_c3.between_model_sd",
+        "recorded": 0.0037,
+        "regraded": 0
+      },
+      {
+        "path": "frameworks.react.c2.value",
+        "recorded": 0.9962,
+        "regraded": 1
+      },
+      {
+        "path": "frameworks.react.c2.between_model_sd",
+        "recorded": 0.0054,
+        "regraded": 0
+      },
+      {
+        "path": "frameworks.react.runs.k",
+        "recorded": 719,
+        "regraded": 720
+      }
+    ],
+    "L819 ladder steps": [],
+    "L827 submissions and green": [],
+    "L829 exec.test": [
+      {
+        "path": "frameworks.react.intermediate_index_regressions.value",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.react.intermediate_index_regressions.between_model_sd",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.react.intermediate_index_regressions.n",
+        "recorded": 13,
+        "regraded": 0
+      },
+      {
+        "path": "frameworks.react.intermediate_index_regressions.state",
+        "recorded": null,
+        "regraded": "not defined"
+      },
+      {
+        "path": "frameworks.react.intermediate_index_regressions.reason",
+        "recorded": null,
+        "regraded": "no run made two submissions at 2 of the framework's 2 points"
+      }
+    ],
+    "L830 agent steps": [
+      {
+        "path": "frameworks.react.agent_steps_per_run.mean",
+        "recorded": 4.252777777777778,
+        "regraded": 4.187962962962963
+      },
+      {
+        "path": "frameworks.react.unhinted_phase_length.mean",
+        "recorded": 4.106944444444444,
+        "regraded": 4.098611111111111
+      }
+    ]
+  },
+  "frameworks": {
+    "recorded": [
+      {
+        "framework": "angular",
+        "total": 62.15
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ],
+    "regraded": [
+      {
+        "framework": "angular",
+        "total": 62.14
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ]
+  },
+  "order": {
+    "recorded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ],
+    "regraded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ]
+  }
+}

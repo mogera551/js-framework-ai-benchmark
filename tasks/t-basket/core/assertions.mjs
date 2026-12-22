@@ -50,13 +50,19 @@ function press(host, selector) {
   button.click();
 }
 
-function pressOn(host, name, selector, times = 1) {
+/**
+ * Presses one at a time, the page at rest after each: two presses inside one task are
+ * no act a user can perform, and React rendered nothing between them, so an update
+ * computed from the state its closure held lost all but the last (audit §333, §334).
+ */
+async function pressOn(m, name, selector, times = 1) {
   for (let i = 0; i < times; i++) {
-    const row = [...host.querySelectorAll('[data-row]')]
+    const row = [...m.host.querySelectorAll('[data-row]')]
       .find((r) => r.querySelector('[data-name]')?.textContent?.trim() === name);
     const button = row?.querySelector(selector);
     if (!button) throw new Error(`no ${selector} on the row for ${name}`);
     button.click();
+    await rest(m);
   }
 }
 
@@ -119,10 +125,8 @@ export const CORE = [
       await m.settle();
       await addItem(m, 'Bread');
       await addItem(m, 'Milk');
-      pressOn(m.host, 'Bread', '[data-more]', 2);
-      await rest(m);
-      pressOn(m.host, 'Milk', '[data-less]', 3);
-      await rest(m);
+      await pressOn(m, 'Bread', '[data-more]', 2);
+      await pressOn(m, 'Milk', '[data-less]', 3);
       const at = stateOf(m.host);
       m.unmount();
       expectEqual(at.rows, [
@@ -140,10 +144,8 @@ export const CORE = [
       await addItem(m, 'Bread');
       await addItem(m, 'Milk');
       await addItem(m, 'Eggs');
-      pressOn(m.host, 'Milk', '[data-more]');
-      await rest(m);
-      pressOn(m.host, 'Bread', '[data-remove]');
-      await rest(m);
+      await pressOn(m, 'Milk', '[data-more]');
+      await pressOn(m, 'Bread', '[data-remove]');
       const at = stateOf(m.host);
       m.unmount();
       expectEqual(at.rows, [
@@ -159,8 +161,7 @@ export const CORE = [
       await m.settle();
       await addItem(m, 'Bread');
       await addItem(m, 'Milk');
-      pressOn(m.host, 'Milk', '[data-less]');
-      await rest(m);
+      await pressOn(m, 'Milk', '[data-less]');
       press(m.host, '[data-only-wanted]');
       await rest(m);
       const narrowed = stateOf(m.host);

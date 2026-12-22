@@ -33,13 +33,15 @@ export function stateOf(host) {
   };
 }
 
-function bump(host, label, times = 1) {
+/** Presses one at a time, the page at rest after each: two presses inside one task are no act a user can perform (audit §333, §334). */
+async function bump(m, label, times = 1) {
   for (let i = 0; i < times; i++) {
-    const row = [...host.querySelectorAll('[data-row]')]
+    const row = [...m.host.querySelectorAll('[data-row]')]
       .find((r) => r.querySelector('[data-label]')?.textContent?.trim() === label);
     const button = row?.querySelector('[data-bump]');
     if (!button) throw new Error(`no counter for ${label}`);
     button.click();
+    await rest(m);
   }
 }
 
@@ -87,8 +89,7 @@ export const CORE = [
     async run({ mount }) {
       const m = mount();
       await m.settle();
-      bump(m.host, 'Apples');
-      await rest(m);
+      await bump(m, 'Apples');
       const at = stateOf(m.host);
       m.unmount();
       expectEqual(at.rows, [
@@ -102,9 +103,8 @@ export const CORE = [
     async run({ mount }) {
       const m = mount();
       await m.settle();
-      bump(m.host, 'Apples', 3);
-      bump(m.host, 'Pears', 2);
-      await rest(m);
+      await bump(m, 'Apples', 3);
+      await bump(m, 'Pears', 2);
       const at = stateOf(m.host);
       m.unmount();
       expectEqual(at.rows, [
@@ -119,9 +119,8 @@ export const CORE = [
     async run({ mount }) {
       const m = mount();
       await m.settle();
-      bump(m.host, 'Apples', 2);
-      bump(m.host, 'Pears', 1);
-      await rest(m);
+      await bump(m, 'Apples', 2);
+      await bump(m, 'Pears', 1);
       press(m.host, '[data-reset]');
       await rest(m);
       const at = stateOf(m.host);

@@ -1,0 +1,417 @@
+{
+  "_what": "1.0's values with each first submission of an untouched tree taken out: the submission its harness carried out although the write before it, in the same response, had been refused (tools/score/reanalyze-refused.mjs, audit §334). 1.0's publication is not changed: this is the size of the fault's effect on it.",
+  "runs_changed": 27,
+  "first_submissions_not_green": 25,
+  "by_framework": {
+    "angular": 2,
+    "svelte": 6,
+    "vue": 19
+  },
+  "by_task": {
+    "t-due-dates": 3,
+    "t-feed-page": 2,
+    "t-remove-while-loading": 7,
+    "t-take-back": 15
+  },
+  "runs": [
+    {
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "run": "t-feed-page.vue.c2.v1.s1.json",
+      "first_submission_was_green": true
+    },
+    {
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "run": "t-feed-page.vue.c3.v1.s5.json",
+      "first_submission_was_green": true
+    },
+    {
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "run": "t-remove-while-loading.angular.c2.v1.s12.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "run": "t-remove-while-loading.angular.c3.v2.s15.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "run": "t-remove-while-loading.vue.c2.v2.s11.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "run": "t-remove-while-loading.vue.c2.v2.s3.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "run": "t-remove-while-loading.vue.c3.v2.s2.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "run": "t-remove-while-loading.vue.c3.v2.s9.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-due-dates.vue.c2.v1.s5.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-due-dates.vue.c2.v2.s1.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-due-dates.vue.c2.v2.s4.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-remove-while-loading.vue.c2.v2.s10.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.svelte.c2.v1.s1.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.svelte.c2.v1.s2.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.svelte.c2.v2.s1.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.svelte.c2.v2.s2.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.svelte.c2.v2.s3.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.svelte.c2.v2.s5.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v1.s1.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v1.s2.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v1.s3.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v1.s4.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v1.s5.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v2.s1.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v2.s3.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v2.s4.json",
+      "first_submission_was_green": false
+    },
+    {
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "run": "t-take-back.vue.c2.v2.s5.json",
+      "first_submission_was_green": false
+    }
+  ],
+  "points_moved": [],
+  "rows_moved": {
+    "817": [
+      {
+        "path": "frameworks.vue.c2_c3.value",
+        "recorded": 0.9325,
+        "regraded": 0.9447
+      },
+      {
+        "path": "frameworks.vue.c2_c3.between_model_sd",
+        "recorded": 0.0112,
+        "regraded": 0.0037
+      },
+      {
+        "path": "frameworks.vue.c2.value",
+        "recorded": 0.9038,
+        "regraded": 0.9192
+      },
+      {
+        "path": "frameworks.vue.c2.between_model_sd",
+        "recorded": 0.0199,
+        "regraded": 0.0054
+      },
+      {
+        "path": "frameworks.vue.c3.value",
+        "recorded": 0.9944,
+        "regraded": 1
+      },
+      {
+        "path": "frameworks.vue.c3.between_model_sd",
+        "recorded": 0.0079,
+        "regraded": 0
+      },
+      {
+        "path": "frameworks.vue.runs.k",
+        "recorded": 691,
+        "regraded": 699
+      },
+      {
+        "path": "frameworks.svelte.c2_c3.value",
+        "recorded": 0.9772,
+        "regraded": 0.993
+      },
+      {
+        "path": "frameworks.svelte.c2_c3.between_model_sd",
+        "recorded": 0.0124,
+        "regraded": 0.0099
+      },
+      {
+        "path": "frameworks.svelte.c2.value",
+        "recorded": 0.9731,
+        "regraded": 0.9962
+      },
+      {
+        "path": "frameworks.svelte.c2.between_model_sd",
+        "recorded": 0.0272,
+        "regraded": 0.0054
+      },
+      {
+        "path": "frameworks.svelte.runs.k",
+        "recorded": 706,
+        "regraded": 712
+      },
+      {
+        "path": "frameworks.angular.c2_c3.value",
+        "recorded": 0.9956,
+        "regraded": 0.9974
+      },
+      {
+        "path": "frameworks.angular.c2_c3.between_model_sd",
+        "recorded": 0.0012,
+        "regraded": 0.0037
+      },
+      {
+        "path": "frameworks.angular.c2.value",
+        "recorded": 0.9962,
+        "regraded": 0.9974
+      },
+      {
+        "path": "frameworks.angular.c2.between_model_sd",
+        "recorded": 0.0018,
+        "regraded": 0.0036
+      },
+      {
+        "path": "frameworks.angular.c3.value",
+        "recorded": 0.9944,
+        "regraded": 0.9972
+      },
+      {
+        "path": "frameworks.angular.c3.between_model_sd",
+        "recorded": 0,
+        "regraded": 0.0039
+      },
+      {
+        "path": "frameworks.angular.runs.k",
+        "recorded": 715,
+        "regraded": 717
+      }
+    ],
+    "829": [
+      {
+        "path": "frameworks.vue.intermediate_index_regressions.value",
+        "recorded": 0.3,
+        "regraded": 0
+      },
+      {
+        "path": "frameworks.vue.intermediate_index_regressions.between_model_sd",
+        "recorded": 0.4243,
+        "regraded": 0
+      },
+      {
+        "path": "frameworks.vue.intermediate_index_regressions.k",
+        "recorded": 9,
+        "regraded": 0
+      },
+      {
+        "path": "frameworks.vue.intermediate_index_regressions.n",
+        "recorded": 46,
+        "regraded": 36
+      },
+      {
+        "path": "frameworks.svelte.intermediate_index_regressions.value",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.svelte.intermediate_index_regressions.between_model_sd",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.svelte.intermediate_index_regressions.n",
+        "recorded": 14,
+        "regraded": 8
+      },
+      {
+        "path": "frameworks.svelte.intermediate_index_regressions.state",
+        "recorded": null,
+        "regraded": "not defined"
+      },
+      {
+        "path": "frameworks.svelte.intermediate_index_regressions.reason",
+        "recorded": null,
+        "regraded": "no run made two submissions at 1 of the framework's 2 points"
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.value",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.between_model_sd",
+        "recorded": 0,
+        "regraded": null
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.n",
+        "recorded": 5,
+        "regraded": 3
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.state",
+        "recorded": null,
+        "regraded": "not defined"
+      },
+      {
+        "path": "frameworks.angular.intermediate_index_regressions.reason",
+        "recorded": null,
+        "regraded": "no run made two submissions at 1 of the framework's 2 points"
+      }
+    ]
+  },
+  "rows_not_read": [
+    850
+  ],
+  "frameworks": {
+    "recorded": [
+      {
+        "framework": "angular",
+        "total": 62.15
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ],
+    "regraded": [
+      {
+        "framework": "angular",
+        "total": 62.15
+      },
+      {
+        "framework": "react",
+        "total": 62.92
+      },
+      {
+        "framework": "solid",
+        "total": 62.82
+      },
+      {
+        "framework": "svelte",
+        "total": 63.14
+      },
+      {
+        "framework": "vue",
+        "total": 59.88
+      }
+    ]
+  },
+  "order": {
+    "recorded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ],
+    "regraded": [
+      "svelte",
+      "react",
+      "solid",
+      "angular",
+      "vue"
+    ]
+  }
+}

@@ -344,6 +344,73 @@ Decided (audit §332): from 1.1 the angular core runner and the shipped tests' r
 Angular's transform, and a task that offers radio buttons is graded with the group's
 stale answers cleared. The first measurement's publication stands, and says so.
 
+## 28. A submission in the same response as a refused write was carried out
+
+**Found 2026-12-22 (audit §333). Registered by the user's choice on 2026-12-23 (audit §334).**
+
+A model may write its files and submit in one response. Where the harness could not read
+the shape of a `write_files` argument it refused the write and asked for it again, and
+then carried out the submission that came with it. That submission snapshotted, built and
+graded the tree as it stood before the write. The rule for a Comprehension answer already
+says that an answer of the wrong shape spends no submission; the write had no such rule.
+
+The traces of the first measurement do not name a refused call. A run it reached is known
+by its trees: the first submission is the tree the run was handed, no edit comes before
+it, and one comes after. There are 27 of 5,600, and 25 of those first submissions are not
+green: 17 at vue, 6 at svelte and 2 at angular, in t-take-back, t-remove-while-loading
+and t-due-dates. The other two, at vue, submitted a Migration task's starting tree, which passes. In
+the 82 live runs made for 1.1, whose traces do name a refusal, the six refused writes were
+all in runs at vue or svelte. The refused argument itself was not kept, so why is not
+known.
+
+With those submissions taken out no scored value moves, and neither does an interval
+(`corpus/reanalysis-refused-writes-1.0.json`). The rows that move are the first-pass
+success rate under C2 and C3 — vue 0.9447 and not 0.9325 (C2 0.9192 and not 0.9038),
+svelte 0.9930 and not 0.9772 (C2 0.9962 and not 0.9731), angular 0.9974 and not 0.9956 —
+and the intermediate-index regressions, 0 at vue and not 0.3 and without a value at svelte
+and angular. The gate evidence row was not read again.
+
+Decided (audit §334): from 1.1 what follows a refused write in the same response — a
+submission, a build or a test run — is refused with it and spends nothing, and the
+ledger keeps the shape of what was refused. The first measurement's publication stands,
+and says so.
+
+## 29. A core set pressed a button several times inside one task
+
+**Found 2026-12-22 (audit §333). Registered by the user's choice on 2026-12-23 (audit §334).**
+
+t-basket's core set presses More twice and Fewer three times with nothing awaited between
+the presses. No user can do that: a browser runs each press in a task of its own, and
+react renders before the next. Inside one task react renders nothing between them, so a
+page that computes the next value from the one its last render held keeps the last press
+alone. The other four frameworks' pages passed.
+
+At the first measurement 21 submissions of t-basket at react failed that one assertion, 13
+of them first submissions. Graded again with one press at a time, every one of the
+101 kept submissions of the task at react passes all five assertions, and the same
+install under the old set reproduces every recorded verdict
+(`corpus/regrade-basket-presses-1.0.json`).
+
+**This fault moves scored values, by 0.004 to 0.009 of a point.** Read with each of the 13
+runs cut at its first submission, angular's AOI-total is 62.14 and not 62.15; the other
+four are the same at two decimals, svelte's exactly, and the order is the same
+(`corpus/reanalysis-basket-presses-1.0.json`). They move through the median of the
+boilerplate count, which every framework's deduction is measured from. Four ends of the
+published intervals move by 0.01: angular 61.78–62.46, react 62.68–63.14, solid
+62.55–63.06.
+
+**react's L curve was the instrument's.** L reads the share right at the first submission
+as more documentation is pushed. The published curve falls for react alone, to
+96.67 at 8,000 tokens and 83.33 at 32,000 (sonnet 93.33 and 73.33, opus 100 and 93.33).
+All of it is 100 with the presses made one at a time, and the rows read off the curve move
+with it. It must not be read as react's code getting worse
+with a longer context. The first-pass success rate under C2 and C3 is 1 and not 0.9974.
+
+The same form stood in t-tally-board, where no run failed by it, and in one of 1.1's
+candidates. Decided (audit §334): from 1.1 every core set presses one at a time with the
+page at rest between, and `tools/check-user-acts.mjs` runs each of them and refuses two
+user acts inside one task. The first measurement's publication stands, and says so.
+
 ---
 
 ## What the instruments change before the next measurement
@@ -358,7 +425,8 @@ or the scorer the next measurement freezes.
   both counts. The scorer's `views/trace-rows.mjs` follows it.
 - A run goes on after its last submission until the agent asks for one more, where §2.2
   ends it at the cap.
-- A call of the wrong shape, or to a tool that is not offered, leaves no event.
+- A call of the wrong shape, or to a tool that is not offered, leaves no event. A
+  submission in the same response as a refused write is refused with it (item 28).
 - A read of the scaffold's README is written as `agent.step` and not as `doc.open`.
 - `task.version` and `task.variant` are constants, and `tools/pilot.mjs` passes the seed's
   number as `trial`.

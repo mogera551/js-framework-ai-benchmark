@@ -69,10 +69,12 @@ export function trapNormsFor({ root, ctx, version }) {
   };
 }
 
-export function publish({ root = ROOT, dirs, score, only = null }) {
+/** mapRuns, when given, transforms the loaded runs before a row reads them, as score.mjs's does before it scores (tools/score/lib/compare-readings.mjs). */
+export function publish({ root = ROOT, dirs, score, only = null, mapRuns = null }) {
   if (!score) throw new Error('the publication reads the scored output: pass --score');
   const ctx = loadContext({ root, version: score.version ?? '0.9' });
-  const runs = dirs.flatMap((d) => loadRuns({ root, dir: d }));
+  const loaded = dirs.flatMap((d) => loadRuns({ root, dir: d }));
+  const runs = mapRuns ? mapRuns(loaded) : loaded;
   const wallClock = ledgerWallClock(root);
   const normsFor = trapNormsFor({ root, ctx, version: score.version ?? '0.9' });
   let coverage = null;

@@ -222,6 +222,8 @@ The step is where the item is taken. "Carried" means to a version after 1.1.
 | 25 | Step 3: the neutral step for a task with no norm (decided at §294) |
 | 26 | Step 4: the core runner, found at §323 and decided at §324 |
 | 27 | Step 4: the angular core runner, found at §331 and decided at §332 |
+| 28 | Step 4: a submission in the same response as a refused write, found at §333 and decided at §334 |
+| 29 | Step 4: user acts one at a time, found at §333 and decided at §334 |
 | The instruments list | #33 (and #19, #25) |
 
 ---
@@ -449,6 +451,9 @@ Each is put to the user with options and a recommendation, in this order:
 
 ### Pre-registration (2026-12-19, audit §298)
 
+**A second part, proposed on 2026-12-23, follows it and withdraws some of this one once it
+is in force: it says which.**
+
 **Written before any run of 1.1, and decided by the user on the recommendation.**
 What follows is not changed after the pilot's results exist. A departure from it
 is recorded as a departure, with the reason, and is not a rule (§0.2-4). The
@@ -557,6 +562,133 @@ registration, decided by the user on the recommendation.
 scored on 1.0's frozen classification, unchanged. The reading of a flag that Step 3,
 8 took for #23 (a flag counted only from a rule that caught a violation of the
 norm) applies to that view alone.
+
+### Pre-registration, second part: the effort of reaching green (proposed 2026-12-23, audit §334)
+
+**The user decided on 2026-12-23 that 1.1 compares the effort of reaching green, with
+success as its precondition. What follows is the text proposed for that comparison. It is
+in force once the user has decided the three points at its end; the commit that then
+writes it is the one the measurement cites, and nothing of it changes after that. No run
+it reads has been made.**
+
+**Why it is written again, and what was seen before it.** The first part (2026-12-19)
+compares success and admits a task whose first-submission green rate is 0.3 to 0.8. The
+screen gave the candidates 0.90 to 1.00 (audit §331), and of 1.0's 142 first misses none
+is a behaviour a user could see go wrong (audit §333): at these two models success does
+not tell the frameworks apart. The effort was then read on 1.0's C2 runs, and it does
+differ. That reading is therefore the reason for this comparison and is not a result of
+it. `corpus/effort-1.0.json` holds it, read by the rule below: over its ten tasks
+Angular's runs wrote 15% more output tokens than the five frameworks' mean, react's 9%
+fewer, svelte's 7% fewer, vue's 3% more and solid's as many; F 2.57, p 0.0445. Three
+things in it bear on the design:
+
+- **The ratios of audit §333, 42 for sonnet and 72 for opus, are over these ten tasks
+  alone** (24 and 57 as the rule below computes them). They set the frameworks against the
+  noise of repeated runs. Set against how much the difference
+  changes from task to task, which is what a statement about the frameworks needs, it is
+  at the edge of being told from chance.
+- **Angular's excess is in making a page.** It is 35% over the four Generation tasks and
+  3% over the six that change one. vue's is one task, t-take-back.
+- **One task carries much of it.** All ten of opus's runs of t-saved-notes at angular were
+  given a hint. Without the runs given one that task cannot be compared, nine are left, and
+  p is 0.18.
+
+**The question.** E1: does the framework change how much an agent has to write to reach
+green? No direction is predicted.
+
+**The quantity, the runs, the precondition and the test** are the head comment of
+`tools/measure-effort.mjs`, which is part of this registration and holds the numbers.
+In short:
+
+- *Effort*: the output tokens from the first call to the first green submission. A call
+  whose `write_files` the harness refused is left out, since what was refused is the shape
+  of an argument to this harness's tool; the reading with such calls in is given beside.
+- *Runs*: C2, the public wordings, code tasks that are no trap, both models. A run that
+  does not end green is counted and not read.
+- *Precondition*: a task is compared where at least three quarters of its runs end green
+  at every framework and model. A task that is not is left out at all five, and named.
+- *Main test*: over tasks, and **over tasks 1.0 did not run**. Each task gives five
+  numbers, a framework's mean log effort; F sets the frameworks against framework × task;
+  p is by relabelling the frameworks within each task, 20,000 times from seed 334. They
+  are read as separated at p ≤ 0.05. With fewer than ten such tasks nothing is tested.
+- *Pairs*: a paired t test over the tasks for each of the ten pairs, adjusted by Holm. A
+  pair is named at an adjusted p ≤ 0.05, and no other order is stated.
+- *Beside it, deciding nothing*: each model; the ratio on these tasks alone; making a page
+  and changing one apart; every task with 1.0's among them, and 1.0's alone; calls, API
+  time, and the output tokens other than the code written.
+
+**Why 1.0's tasks do not enter the main test.** The measure was chosen because those ten
+tasks showed a difference. Run again they would show it again, whatever is true of other
+tasks. They are run once a wording, to see that the pattern stands under the new harness,
+and are read beside.
+
+**What the main result can say.**
+
+- *Separated*: at these two models, on tasks of this kind, the framework changes the
+  effort, and the named pairs differ. It says nothing of why, of a harder task, or of
+  another model.
+- *Not separated*: with this many tasks the difference is not told from chance. That is
+  not a showing that there is none. The indices are published with their intervals.
+
+**What it is likely to show** (`corpus/effort-design-1.1.json`). Tasks drawn from 1.0's ten
+with the runs' noise added: were the truth 1.0's, the test separates in 92% of
+measurements over 15 new tasks at two seeds a wording, 81% over 12 and 72% over 10. Were
+the differences 0.7 of 1.0's, which a measure chosen for having shown one should expect,
+it separates in 59%, 49% and 46%. A third seed moves none of these by more than one point:
+**more tasks help, and more runs of a task do not.**
+
+**The tasks.**
+
+- A new task enters where it stands: its reference is green at all five frameworks, ten
+  times over, and its starting tree is not. The first part's 0.3 to 0.8 does not apply. It
+  is chosen, and its text fixed, before any live run of it, and no task is dropped after
+  one but by the precondition.
+- The three candidates enter as they are. The two prototypes of audit §333 enter with
+  their other four editions made. The rest are written small, of the size of 1.0's, so
+  that making a page and changing one are each about half.
+- The continuous-change arm stays unscored and is read by the same quantity, stage by
+  stage. It answers H2: does the effort of a change grow with what is already there, and
+  more at some framework than at others.
+
+**What becomes of the first part.** Its adoption rate, its discrimination check as a
+reading of success, and its pilot of 1,020 runs are withdrawn. No run was made under them
+but the smoke (22) and the screen (60), which no criterion here reads. H4 becomes the rank
+correlation of B's count with the effort index over the ten points. H5 stands. H1 needs
+the trap runs and goes with the nine axes. The classifiers' conformance test and I's
+classification stand.
+
+**The instrument.** §6.4's registered values are 1.0's and no pilot derives them again: 3
+of the 82 live runs under the new harness were given a hint. The share of runs given one is
+published beside the result, and with it the reading of the runs that were given none. The harness, the core sets, the scaffolds
+and the tasks are frozen before the first run. A smoke of about twelve runs prices the new
+tasks and shows the shape of the writes the harness refuses; a shape whose meaning is
+plain is then accepted, before the freeze.
+
+**The runs and the estimate**, at the prices of 1.0's runs and the screen's. The price of
+a task not yet written is a guess between the two.
+
+| Part | Runs | Dollars |
+|---|---:|---:|
+| Smoke | about 12 | 2 |
+| 15 new tasks × 5 frameworks × 2 models × 2 wordings × 2 seeds | 600 | 49–58 |
+| 1.0's 10 tasks, the same at one seed | 200 | 10–13 |
+| The arm: 5 × 2 × 2 × 2 series of five stages | 200 | 14 |
+| **All** | **about 1,010** | **75–87** |
+
+About 25 hours of running. The ledger's cap leaves $110.53, and the Console's balance is
+about $115 by calculation. The key expires on 2027-01-08. The nine axes measured again
+would be about 6,800 runs and $330 or more beside this, and are not in it.
+
+**For the user to decide.**
+
+1. **How many new tasks.** A (recommended): 15, ten of them still to be written. B: 12.
+   C: none beyond the three candidates, the main test then being over them and 1.0's ten
+   together, which repeats what was seen and does not confirm it.
+2. **The nine axes.** A (recommended): not measured again in 1.1. 1.0's values stand with
+   their known faults, and 1.1 is published as the measurement of effort. B: measured
+   again as well, about $330 or more, after more credit.
+3. **The arm.** A (recommended): run after the main part, at two seeds. B: left out, which
+   saves about $14 and leaves H2 open.
 
 ### Step 3 — the instruments (no spend)
 
@@ -951,6 +1083,17 @@ What Step 2 decided, as work. Nothing here runs a model.
   alone fail (13, and react's L curve with them). Whether they are repaired, what 1.0's
   publication says of them, and what 1.1 compares — the effort of reaching green, a smaller
   model's success, harder tasks, or nothing new — are the user's to decide.
+- **The two faults, repaired, and what 1.1 compares, decided (audit §334, the user's
+  decisions on the recommendation).** What follows a refused write in the same response is
+  refused with it and spends no submission, and the ledger keeps the shape of what was
+  refused; a hint due on a refused call, recorded until now and never handed over, is
+  handed over. t-basket, t-tally-board and t-book-search press one at a time, and
+  `tools/check-user-acts.mjs` runs every core set that mounts a page and refuses two user
+  acts inside one task: it found t-tally-board, which §333's search of the texts had
+  missed. 1.0's publication names both faults (carry-forward 28 and 29). 1.1 compares the
+  effort of reaching green: `tools/measure-effort.mjs` is its reading and the second part
+  of the pre-registration its proposed text, with three points for the user to decide
+  before it is in force. No paid run was made.
 - **How the candidates are made harder: decided (audit §332, the user's decision on the
   recommendation).** A rewritten candidate is prototyped at one framework, and about ten
   paid runs read its difficulty before the other four editions are made; what it must keep
@@ -1018,3 +1161,4 @@ What Step 2 decided, as work. Nothing here runs a model.
 | 2026-12-21 | The core runner: happy-dom 19.0.2, every frozen scaffold's, returns null for the nextSibling of a <form> or <select>, which solid's and svelte's compiled templates walk by; 1.1 installs happy-dom 20.14.6 over it in every scaffold, 1.0's scaffolds kept under corpus/scaffolds-0.9 (A); 1.0's publication stands, and the defect's effect on it is measured by grading the affected submissions again and published as a note (A) — on the recommendation | §324 |
 | 2026-12-22 | Step 4: the candidates' difficulty is screened before the pilot, 60 runs, a candidate at 19 of 20 or more green at the first submission written again; the ledger's cap goes to $774 — on the recommendation | §330 |
 | 2026-12-23 | Step 4: the angular core runner runs Angular's JIT transform and the radio groups' stale answers are cleared, before any further paid run; 1.0's values stand and its publication names the fault; a rewritten candidate is prototyped at one framework, about ten runs, before five editions are made, with what it must keep to in the code and not in the prompt — on the recommendation | §332 |
+| 2026-12-23 | Step 4: what follows a refused write in the same response is refused with it, and every core set presses one at a time, before any further paid run; 1.0's values stand and its publication names both faults, with a note on reading react's L curve; 1.1 compares the effort of reaching green, success being its precondition, and the pre-registration is written again for it — on the recommendation | §334 |

@@ -1,13 +1,21 @@
 #!/usr/bin/env node
 // Grade kept submissions of a measurement again, under the core set with a defect of
 // the core runner gone: happy-dom at another version (audit §323, §324), or Angular's
-// JIT transform in the angular configuration (audit §331, §332).
+// JIT transform in the angular configuration (audit §331, §332), or a task's own
+// assertions repaired (audit §333, §334).
 //
 //   node tools/regrade-core.mjs --task t-two-field-form --framework solid
 //        [--happy-dom 20.14.6] [--control 19.0.2] [--control-sample 3]
 //        [--dir stage5-0.9-claude-opus-5-5]... [--out corpus/regrade-happy-dom-1.0.json]
 //   node tools/regrade-core.mjs --angular-jit --core-at 60ecd618 [--task <id>]
 //        [--dir …]... [--out corpus/regrade-angular-jit-1.0.json]
+//   node tools/regrade-core.mjs --repaired-core --core-at 60ecd618 --task t-basket --framework react
+//        [--dir …]... [--out corpus/regrade-basket-presses-1.0.json]
+//
+// --repaired-core reads every kept submission of the task at the framework and grades it
+// twice in one install: under the core set as --core-at's commit holds it, which is the
+// control, and under the one this tree holds. Submissions whose package.json and
+// lockfile are the same share one install, and four are graded at a time.
 //
 // --angular-jit reads every task's submissions at angular, or --task's, whose kept
 // tree makes a field by input(), output(), model(), viewChild(), viewChildren(),
@@ -41,15 +49,16 @@
 // the version the measurement ran (19.0.2) by the same procedure, so that a
 // difference is the version's and not the procedure's: the control has to
 // reproduce the verdicts the traces recorded.
-import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, cpSync, copyFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, cpSync, copyFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/cli.mjs';
 import { ANGULAR_CORE_CONFIG } from './lib/angular-core-config.mjs';
 
-guardArgs(import.meta.url, { string: ['--task', '--framework', '--happy-dom', '--control', '--control-sample', '--dir', '--out', '--core-at'], boolean: ['--angular-jit'], multiple: ['--dir'] });
+guardArgs(import.meta.url, { string: ['--task', '--framework', '--happy-dom', '--control', '--control-sample', '--dir', '--out', '--core-at'], boolean: ['--angular-jit', '--repaired-core'], multiple: ['--dir'] });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -57,10 +66,12 @@ const flag = (name, fallback) => { const i = args.indexOf(name); return i >= 0 &
 const refuse = (why) => { console.error(`regrade-core: ${why}`); process.exit(2); };
 const TASK = flag('--task', null);
 const JIT = args.includes('--angular-jit');
+const REPAIRED = args.includes('--repaired-core');
 const CORE_AT = flag('--core-at', null);
 const FW = JIT ? 'angular' : flag('--framework', null);
 if (!JIT && (!TASK || !FW)) refuse('--task and --framework are required');
-if (JIT && !CORE_AT) refuse('--angular-jit needs --core-at, the commit whose core sets graded the runs');
+if (JIT && REPAIRED) refuse('--angular-jit and --repaired-core are two passes');
+if ((JIT || REPAIRED) && !CORE_AT) refuse(`${JIT ? '--angular-jit' : '--repaired-core'} needs --core-at, the commit whose core sets graded the runs`);
 const VERSION = flag('--happy-dom', '20.14.6');
 const CONTROL = flag('--control', null);
 const SAMPLE = Number(flag('--control-sample', '3'));
@@ -94,12 +105,12 @@ for (const dir of dirs) {
     if (!runDir) refuse(`${dir}/${f}: no kept submissions at ${adir}`);
     for (const a of trace.events.filter((e) => e.type === 'exec.accept')) {
       const tree = join(adir, runDir, 'submissions', String(a.submission_index));
-      if (!reached(tree)) continue;
+      if (!REPAIRED && !reached(tree)) continue;
       subs.push({ task: f.split('.')[0], dir, model, run, submission: a.submission_index, tree, was: { passed: (a.core ?? []).filter((c) => c.passed).length, total: (a.core ?? []).length, green: a.green === true } });
     }
   }
 }
-console.log(JIT ? `${subs.length} submission(s) at angular use a form the JIT compiler needs Angular's transform for` : `${subs.length} submission(s) of ${TASK} at ${FW} hold a <form> or <select>`);
+console.log(REPAIRED ? `${subs.length} submission(s) of ${TASK} at ${FW}` : JIT ? `${subs.length} submission(s) at angular use a form the JIT compiler needs Angular's transform for` : `${subs.length} submission(s) of ${TASK} at ${FW} hold a <form> or <select>`);
 
 // ---- grading ----------------------------------------------------------------------------
 function grade(tree, version) {
@@ -138,6 +149,49 @@ function gradeJit(s) {
   });
 }
 
+/** The core set's files as --core-at's commit holds them, or as this tree does: { "<name under __core__>": text }. */
+function coreSet(at) {
+  const names = readdirSync(join(ROOT, 'tasks', TASK, 'core', FW));
+  const read = (rel) => {
+    if (!at) return readFileSync(join(ROOT, 'tasks', TASK, 'core', ...rel.split('/')), 'utf8');
+    const r = spawnSync('git', ['show', `${at}:tasks/${TASK}/core/${rel}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+    if (r.status !== 0) refuse(`${at} holds no tasks/${TASK}/core/${rel}`);
+    return r.stdout;
+  };
+  return Object.fromEntries([...names.map((n) => [n, read(`${FW}/${n}`)]), ['assertions.mjs', read('assertions.mjs')]]);
+}
+const installs = new Map();
+/** node_modules for a tree's package.json and lockfile, installed once for every tree that has the same two. */
+function installFor(tree) {
+  const texts = ['package.json', 'package-lock.json'].map((f) => readFileSync(join(tree, f), 'utf8'));
+  const key = createHash('sha256').update(texts.join('\0')).digest('hex');
+  if (!installs.has(key)) {
+    const h = mkdtempSync(join(tmpdir(), 'aoi-regrade-install-'));
+    ['package.json', 'package-lock.json'].forEach((f, i) => writeFileSync(join(h, f), texts[i]));
+    installs.set(key, sh('npm ci --no-audit --no-fund --prefer-offline', h).status === 0 ? join(h, 'node_modules') : null);
+  }
+  return installs.get(key);
+}
+/** One submission under this tree's core set and under --core-at's: [now, control]. */
+async function gradeRepaired(s, sets) {
+  const nm = installFor(s.tree);
+  if (!nm) return [{ error: 'npm ci failed' }, null];
+  const graded = [];
+  for (const files of sets) {
+    const d = mkdtempSync(join(tmpdir(), 'aoi-regrade-'));
+    cpSync(s.tree, d, { recursive: true });
+    symlinkSync(nm, join(d, 'node_modules'), 'junction');
+    mkdirSync(join(d, '__core__'));
+    for (const [n, text] of Object.entries(files)) writeFileSync(join(d, '__core__', n), text);
+    await new Promise((done) => { spawn('npx vitest run --root . --config __core__/vitest.config.ts --reporter=json --outputFile=__core__/result.json', { cwd: d, shell: true, stdio: 'ignore' }).on('close', done); });
+    try {
+      const tests = JSON.parse(readFileSync(join(d, '__core__', 'result.json'), 'utf8')).testResults.flatMap((t) => t.assertionResults.map((x) => ({ test_id: x.title, passed: x.status === 'passed' })));
+      graded.push({ passed: tests.filter((t) => t.passed).length, total: tests.length, core: tests });
+    } catch { graded.push({ error: 'no report' }); }
+  }
+  return graded;
+}
+
 const out = [];
 const summary = () => ({
   submissions: out.length,
@@ -145,7 +199,18 @@ const summary = () => ({
   pass_every_assertion_now: out.filter((s) => s.now?.total > 0 && s.now.passed === s.now.total).length,
   control_reproduces: out.every((s) => s.control?.passed === s.was.passed && s.control?.total === s.was.total),
 });
-const record = () => (JIT ? {
+const record = () => (REPAIRED ? {
+  _what: `1.0's kept submissions of ${TASK} at ${FW}, graded again under the core set as this tree holds it and as ${CORE_AT} held it (tools/regrade-core.mjs --repaired-core, audit §334). Until §334 the set pressed one button two and three times inside one task, which no user can do and between which react renders nothing.`,
+  task: TASK,
+  framework: FW,
+  dirs,
+  remedy: 'one press at a time, the page at rest after each',
+  audit: '§334',
+  core_sets_at: CORE_AT,
+  control: { sample: 'every submission', why: 'the same install under the core set the measurement ran, which has to reproduce the verdicts the traces recorded' },
+  submissions: out,
+  summary: summary(),
+} : JIT ? {
   _what: "1.0's kept submissions at angular that use a form the JIT compiler needs Angular's transform for, graded again under the core set with the transform in its configuration (tools/regrade-core.mjs --angular-jit, audit §332). Until §332 the angular core runner compiled just in time without it, and a component that builds with a signal input(), a query or an injected constructor parameter could fail.",
   task: TASK ?? 'every task',
   framework: FW,
@@ -172,7 +237,20 @@ const record = () => (JIT ? {
   },
 });
 let n = 0;
-for (const s of subs) {
+if (REPAIRED) {
+  const sets = [coreSet(null), coreSet(CORE_AT)];
+  const rows = new Array(subs.length);
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (n < subs.length) {
+      const i = n++; const s = subs[i];
+      const [now, control] = await gradeRepaired(s, sets);
+      rows[i] = { model: s.model, run: s.run, submission: s.submission, was: s.was, now, control };
+    }
+  }));
+  out.push(...rows);
+  for (const r of out.filter((x) => x.now?.passed !== x.was.passed || x.control?.passed !== x.was.passed)) console.log(`${r.model} ${r.run} submission ${r.submission}: was ${r.was.passed}/${r.was.total}, repaired ${r.now.passed ?? r.now.error}/${r.now.total ?? ''}, control ${r.control?.passed ?? r.control?.error}/${r.control?.total ?? ''}`);
+}
+for (const s of REPAIRED ? [] : subs) {
   if (JIT) {
     const [now, control] = gradeJit(s);
     out.push({ model: s.model, run: s.run, submission: s.submission, was: s.was, now, control });

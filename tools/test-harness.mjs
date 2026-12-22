@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 // The self-test of tools/harness.mjs — phase 1's plumbing, driven by the stubs.
 //
-//   node tools/test-harness.mjs
+//   node tools/test-harness.mjs [--lanes <n>]
+//
+// Its blocks (the "// ---- " headings) share nothing but the helpers above the first, so
+// they are run in five processes at once, and their output is printed in the order they
+// are written in, as a run in one process prints it (--lanes 1). One after another they
+// take over an hour.
 //
 // Each run is a branch of the plumbing: a run that goes green, one that stalls
 // into the ladder and recovers, one that idles and never submits, one the
@@ -21,12 +26,58 @@
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, cpSync } from 'node:fs';
 import { spawnSync, spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { guardArgs } from './lib/cli.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const HARNESS = join(HERE, 'harness.mjs');
+guardArgs(import.meta.url, { string: ['--lanes'] });
+const lanesAt = process.argv.indexOf('--lanes');
+const LANES = lanesAt > 0 ? Number(process.argv[lanesAt + 1]) : 5;
+if (!Number.isInteger(LANES) || LANES < 1) { console.error(`--lanes takes a whole number of at least 1, not ${process.argv[lanesAt + 1]}`); process.exit(2); }
+if (LANES > 1) {
+  // A part is the head of this file, one block and the last three lines, written beside it
+  // because the paths above are read from where the file is.
+  const self = readFileSync(fileURLToPath(import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const HEAD = '\n// ---- ';
+  const at = [];
+  for (let i = self.indexOf(HEAD); i >= 0; i = self.indexOf(HEAD, i + 1)) at.push(i);
+  const last = self.lastIndexOf('\nif (existsSync(work))');
+  const parts = at.map((from, k) => self.slice(from, at[k + 1] ?? last)).filter((b) => /^\s*[^\s/]/m.test(b));
+  const answers = new Array(parts.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: LANES }, async () => {
+    for (;;) {
+      const k = next++;
+      if (k >= parts.length) return;
+      const file = join(HERE, `.test-harness-part-${process.pid}-${k}.mjs`);
+      writeFileSync(file, self.slice(0, at[0]) + parts[k] + self.slice(last));
+      answers[k] = await new Promise((ok) => {
+        const p = spawn(process.execPath, [file, '--lanes', '1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+        let out = '';
+        p.stdout.on('data', (d) => { out += d; });
+        p.stderr.on('data', (d) => { out += d; });
+        p.on('close', (status) => ok({ status, out }));
+      });
+      rmSync(file, { force: true });
+    }
+  }));
+  let checks = 0;
+  let bad = 0;
+  for (const [k, { status, out }] of answers.entries()) {
+    const sum = /\n(\d+) checks, (\d+) failing\s*$/.exec(out);
+    console.log((sum ? out.slice(0, sum.index) : out).replace(/\s+$/, ''));
+    checks += Number(sum?.[1] ?? 0);
+    bad += Number(sum?.[2] ?? 0);
+    // A part that died before its last line did not run its checks: that is a failure and
+    // not a smaller count.
+    if (!sum || (status !== 0 && sum[2] === '0')) { bad += 1; console.log(`FAIL  part ${k + 1} of ${parts.length} ended ${status} without counting its checks: ${parts[k].trim().split('\n')[0]}`); }
+  }
+  console.log(`\n${checks} checks, ${bad} failing`);
+  process.exit(bad ? 1 : 0);
+}
 const work = mkdtempSync(join(tmpdir(), 'aoi-harness-test-'));
 
 let failures = 0;
@@ -692,6 +743,70 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
   check(calls.length === 1 && calls[0].input_tokens === 10 && calls[0].output_tokens === 5 && calls[0].stop_reason === 'end_turn' && calls[0].attempts === 2,
     'the trace carries one model.call for the call, with its usage, its stop reason and its two attempts',
     `model.call events: ${JSON.stringify(calls)}`);
+}
+
+// ---- what follows a refused write in the same response is not carried out (audit §334) --
+//
+// The model writes and submits in one response. Until §334 a write the driver could not
+// read was refused and the submission after it carried out, on the tree as it stood: 25 of
+// 1.0's 142 first misses. A stand-in plays that response — files as a string that is not
+// JSON, then build, run_tests and submit — and then the reference with a submission of its
+// own. The run has to end green on ONE submission, with the three calls recorded as
+// refused, the model told why, and the ledger holding what the write looked like.
+{
+  const files = [];
+  const REF = join(HERE, '..', 'tasks', 't-tally-board', 'reference', 'react', 'files');
+  const walk = (d, at = '') => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = at ? `${at}/${e.name}` : e.name; if (e.isDirectory()) walk(join(d, e.name), p); else files.push({ path: p, content: readFileSync(join(d, e.name), 'utf8') }); } };
+  walk(REF);
+  const use = (id, name, input) => ({ type: 'tool_use', id, name, input });
+  const turns = [
+    [use('t1', 'write_files', { files: '[{"path": "src/App.tsx", "content": "<p>' }), use('t2', 'build', {}), use('t3', 'run_tests', {}), use('t4', 'submit', {})],
+    [use('t5', 'write_files', { files }), use('t6', 'submit', {})],
+  ];
+  const script = join(work, 'mock-refused.json');
+  const seen = join(work, 'mock-refused-seen.json');
+  writeFileSync(script, JSON.stringify(turns));
+  const MOCK = [
+    "const http = require('http'); const fs = require('fs'); const [turns, seen] = process.argv.slice(1); const T = JSON.parse(fs.readFileSync(turns, 'utf8')); let n = 0; const asked = [];",
+    "const s = http.createServer((req, res) => { let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => {",
+    "  asked.push(JSON.parse(b).messages.at(-1)); fs.writeFileSync(seen, JSON.stringify(asked)); const content = T[n] ?? [{ type: 'text', text: 'done' }]; n += 1;",
+    "  res.writeHead(200, { 'content-type': 'application/json' });",
+    "  res.end(JSON.stringify({ id: 'msg_' + n, type: 'message', role: 'assistant', model: 'claude-opus-5-5', content, stop_reason: n <= T.length ? 'tool_use' : 'end_turn', stop_sequence: null,",
+    "    usage: { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } })); }); });",
+    "s.listen(0, '127.0.0.1', () => console.log(s.address().port));",
+  ].join('\n');
+  const server = spawn(process.execPath, ['-e', MOCK, script, seen], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const port = await new Promise((resolve, reject) => {
+    server.stdout.once('data', (d) => resolve(Number(String(d).trim())));
+    server.once('error', reject);
+  });
+  const ledger = join(work, 'mock-refused-ledger.json');
+  writeFileSync(ledger, JSON.stringify({ cap_usd: 25, spent_usd: 0, runs: [] }));
+  console.log('  running t-tally-board/react with the anthropic driver against a stand-in whose first write cannot be read...');
+  const out = join(work, 'mock-refused-trace.json');
+  const r = spawnSync(process.execPath,
+    [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic', '--model', 'claude-opus-5-5', '--condition', 'c2', '--out', out],
+    { encoding: 'utf8', timeout: 600000,
+      env: { ...process.env, ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`, ANTHROPIC_API_KEY: 'k', AOI_LEDGER_PATH: ledger, AOI_SPEND_CAP_USD: '25' } });
+  server.kill();
+  const t = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  const accepts = eventsOf(t, 'exec.accept');
+  const refused = eventsOf(t, 'agent.rejected').map((x) => `${x.tool}:${x.reason}`);
+  check(end(t)?.status === 'green' && accepts.length === 1 && accepts[0].green === true && accepts[0].submission_index === 1,
+    'a submission in the same response as a write that was refused is not carried out: the run\'s first submission is the tree the model meant',
+    `status ${end(t)?.status}, submissions ${accepts.length}, first green ${accepts[0]?.green}\n${r.stdout.slice(-600)}\n${r.stderr.slice(-600)}`);
+  check(JSON.stringify(refused) === JSON.stringify(['write_files', 'build', 'run_tests', 'submit'].map((x) => `${x}:bad_arguments`)) && eventsOf(t, 'exec.build').length === 0 && eventsOf(t, 'exec.test').length === 0,
+    'the write, the build, the tests and the submission after it are each recorded as refused, and nothing was built or tested for the agent',
+    `refused ${JSON.stringify(refused)}, exec.build ${eventsOf(t, 'exec.build').length}, exec.test ${eventsOf(t, 'exec.test').length}`);
+  const told = existsSync(seen) ? JSON.parse(readFileSync(seen, 'utf8'))[1]?.content ?? [] : [];
+  const ofSubmit = told.find((x) => x.tool_use_id === 't4');
+  check(told.length === 4 && told.every((x) => x.type === 'tool_result' && x.is_error === true) && /not carried out/.test(ofSubmit?.content ?? '') && /No submission was used/.test(ofSubmit?.content ?? ''),
+    'every one of the four calls is answered as an error, and the submission\'s answer says that it was not carried out and used nothing',
+    `answers ${JSON.stringify(told).slice(0, 600)}`);
+  const inputs = JSON.parse(readFileSync(ledger, 'utf8')).runs?.[0]?.refused_inputs ?? [];
+  check(inputs.length === 1 && inputs[0].tool === 'write_files' && inputs[0].call === 1 && inputs[0].shape?.files?.string > 0 && typeof inputs[0].shape.files.not_json === 'string',
+    'the ledger keeps what the refused write looked like: its field, the type and length, and what the parser said',
+    `refused_inputs ${JSON.stringify(inputs)}`);
 }
 
 // ---- a stop from outside the run is named (carry-forward 12, aoi-trace/0.8) -----------

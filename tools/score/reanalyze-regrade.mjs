@@ -26,38 +26,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scoreStage5 } from './score.mjs';
-import { runRecord, loadRuns } from './lib/runs.mjs';
+import { runRecord } from './lib/runs.mjs';
 import { treesOf } from './lib/trees.mjs';
-import { fpsr, submissionAndGreen, agentStepsRow, execTest, ladderSteps } from './views/trace-rows.mjs';
+import { compareReadings, differences } from './lib/compare-readings.mjs';
 import { guardArgs } from '../lib/cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/**
- * Where two values differ, leaf by leaf: [path, recorded, regraded] for every leaf
- * of two JSON trees that is not equal.
- */
-export function differences(a, b, path = '') {
-  if (JSON.stringify(a) === JSON.stringify(b)) return [];
-  if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
-    const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])];
-    return keys.flatMap((k) => differences(a[k], b[k], path ? `${path}.${k}` : k));
-  }
-  return [[path, a ?? null, b ?? null]];
-}
-
-/** §7.5's rows read off the traces, which a cut run moves where a scored value may not. */
-const VIEWS = {
-  'L817 first-pass success rate': (rs) => fpsr(rs),
-  'L819 ladder steps': (rs) => ladderSteps(rs),
-  'L827 submissions and green': (rs) => submissionAndGreen(rs),
-  'L829 exec.test': (rs) => execTest(rs),
-  'L830 agent steps': (rs) => agentStepsRow(rs, { wallClock: () => null }),
-};
-const AXES = ['I', 'R', 'P', 'V', 'K', 'T', 'A', 'L'];
-const r2 = (x) => (x === null || x === undefined || Number.isNaN(x) ? null : Math.round(x * 100) / 100);
-const axisValue = (p, a) => (a === 'R' ? p.axes.R.s_R : a === 'L' ? (p.axes.L.X ? null : p.axes.L.value) : p.axes[a].value);
+export { differences };
 
 /** The regraded verdicts by run: Map<"model|run", Map<submission, now>>. */
 export function regradedByRun(record) {
@@ -132,10 +108,6 @@ export function regradeMap(record, root) {
   return { mapRuns, cuts };
 }
 
-function pointRows(s) {
-  return s.points.map((p) => ({ framework: p.framework, model: p.model, ...Object.fromEntries(AXES.map((a) => [a, r2(axisValue(p, a))])), total: r2(p.composites.total) }));
-}
-
 function main() {
   guardArgs(import.meta.url, { string: ['--regrade', '--dir', '--out'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
@@ -145,35 +117,24 @@ function main() {
   const dirsArg = args.filter((a, i) => i > 0 && args[i - 1] === '--dir');
   const dirs = dirsArg.length ? dirsArg : ['stage5-0.9-claude-sonnet-5-5', 'stage5-0.9-claude-opus-5-5'];
   const record = JSON.parse(readFileSync(join(ROOT, regradePath), 'utf8'));
-  const base = scoreStage5({ root: ROOT, dirs });
   const { mapRuns, cuts } = regradeMap(record, ROOT);
-  const cf = scoreStage5({ root: ROOT, dirs, mapRuns });
-  const before = pointRows(base);
-  const after = pointRows(cf);
-  const moved = after.map((p) => {
-    const b = before.find((x) => x.framework === p.framework && x.model === p.model);
-    const delta = Object.fromEntries([...AXES, 'total'].filter((a) => b[a] !== p[a]).map((a) => [a, { recorded: b[a], regraded: p[a] }]));
-    return { framework: p.framework, model: p.model, moved: delta };
-  }).filter((p) => Object.keys(p.moved).length);
-  const recordedRuns = dirs.flatMap((d) => loadRuns({ root: ROOT, dir: d }));
-  const regradedRuns = mapRuns(recordedRuns);
-  const views = Object.fromEntries(Object.entries(VIEWS).map(([name, f]) => [name, differences(f(recordedRuns), f(regradedRuns)).map(([path, recorded, regraded]) => ({ path, recorded, regraded }))]));
-  const fwRows = (s) => s.frameworks.map((f) => ({ framework: f.framework, total: r2(f.total) }));
-  const order = (rows) => [...rows].sort((a, b) => b.total - a.total).map((r) => r.framework);
+  const { points_moved: moved, curves_moved: curves, views_moved: views, frameworks, order } = compareReadings({ root: ROOT, dirs, mapRuns });
   const out = {
-    _what: `1.0's scored values with the runs tools/regrade-core.mjs graded again read under their regraded verdicts, each cut at its first green submission (tools/score/reanalyze-regrade.mjs, audit ${record.remedy ? '§332' : '§324'}). 1.0's publication is not changed: this is the size of the core runner defect's effect on it.`,
+    _what: `1.0's scored values with the runs tools/regrade-core.mjs graded again read under their regraded verdicts, each cut at its first green submission (tools/score/reanalyze-regrade.mjs, audit ${record.audit ?? (record.remedy ? '§332' : '§324')}). 1.0's publication is not changed: this is the size of the core runner defect's effect on it.`,
     regrade: { path: regradePath, task: record.task, framework: record.framework, ...(record.remedy ? { remedy: record.remedy } : { happy_dom: record.happy_dom }), submissions: record.submissions.length },
     runs_cut: cuts.length,
     cuts,
     points_moved: moved,
+    ...(curves.length ? { l_curves_moved: curves } : {}),
     views_moved: views,
-    frameworks: { recorded: fwRows(base), regraded: fwRows(cf) },
-    order: { recorded: order(fwRows(base)), regraded: order(fwRows(cf)) },
+    frameworks,
+    order,
   };
   const OUT = flag('--out', null);
   if (OUT) writeFileSync(join(ROOT, OUT), JSON.stringify(out, null, 2) + '\n');
   console.log(`${cuts.length} run(s) cut; ${moved.length} point(s) moved`);
   for (const p of moved) console.log(`  ${p.framework} × ${p.model}: ${Object.entries(p.moved).map(([a, v]) => `${a} ${v.recorded} → ${v.regraded}`).join(', ')}`);
+  for (const c of curves) console.log(`  L's curve, ${c.path} tokens: ${c.recorded} → ${c.regraded}`);
   console.log(`  frameworks recorded ${JSON.stringify(out.frameworks.recorded)}`);
   console.log(`  frameworks regraded ${JSON.stringify(out.frameworks.regraded)}`);
   console.log(`  order ${out.order.recorded.join(' > ')}  →  ${out.order.regraded.join(' > ')}`);

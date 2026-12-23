@@ -1,0 +1,23 @@
+{
+  "_what": "§9-4: the files of t-playlist-order kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-playlist-order/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "core/angular/core.test.ts": "baf1111ab9ad989501db51451bf4c3db50e36540e8bf062bedbaea92766ea27e",
+    "core/angular/mount.ts": "7de5973db9f5b63de9a9f95df448bd34dce7d50178eab16adbe4b1b5b2dab59c",
+    "core/angular/setup.ts": "66a9b1cdc65be7c87277373450fe8c0656e4b35aeb14281548a1ef308f098196",
+    "core/angular/vitest.config.ts": "3188cb109e981487e5a9c7a5348b3cd0e5c569fa9d9c6da78e08ac2bf1f74e22",
+    "core/assertions.mjs": "3b714df97b544e89ade1e4002b1498ebdcd2cc0028cda404bb018b20b18a2768",
+    "core/react/core.test.ts": "baf1111ab9ad989501db51451bf4c3db50e36540e8bf062bedbaea92766ea27e",
+    "core/react/mount.ts": "6a3f4bde465ec86a1d8a5cbb88f0709f77064e3cf449b448d280fce9a8d9838d",
+    "core/react/vitest.config.ts": "274f7fb277af20e8acf3d3a4b70ab0990422ab90d590575f64efbab715acbb9d",
+    "core/solid/core.test.ts": "baf1111ab9ad989501db51451bf4c3db50e36540e8bf062bedbaea92766ea27e",
+    "core/solid/mount.ts": "88d9232a99ec9741d4e074f1a4efb17daaa3b14e494dc0ecb5ffc214d5b6c396",
+    "core/solid/vitest.config.ts": "1e8e137266a32c4de4741fc1eec8cbb2dc37dffdcf9bbdda42dcaa256d2321cf",
+    "core/svelte/core.test.ts": "baf1111ab9ad989501db51451bf4c3db50e36540e8bf062bedbaea92766ea27e",
+    "core/svelte/mount.ts": "af5f26e21878dc36c5c553ca796dcfefae516333b10d1e9995be9e65eaea22ea",
+    "core/svelte/vitest.config.ts": "acf9b294b2076956a5d91a1535388145a17bd5ff6d5f1bab9e3d79cfb9ff9d42",
+    "core/vue/core.test.ts": "baf1111ab9ad989501db51451bf4c3db50e36540e8bf062bedbaea92766ea27e",
+    "core/vue/mount.ts": "149a8157b7367d2e7ef659e754827ccc138cbd7428d7158ca4e4f65be0a944f9",
+    "core/vue/vitest.config.ts": "eb3969e1a5f320ba65aefd13ad2272220f0ff7f342e142aacab6e9dd32c9c308",
+    "variants/v3.md": "441e112746447ce8081f1165fd2a6f64533d42c8f8312757f7a822871c8e7644"
+  }
+}

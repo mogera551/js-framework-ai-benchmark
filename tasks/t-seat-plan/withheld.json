@@ -1,0 +1,23 @@
+{
+  "_what": "§9-4: the files of t-seat-plan kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-seat-plan/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "core/angular/core.test.ts": "3f19cf688a5ef110b12e383f44cf44cf21211350a44d1f4d027f03c72a3eef1a",
+    "core/angular/mount.ts": "feb7f95943ea71c529419f76ec29452388c6d9b60e81d68dd672960c1689009d",
+    "core/angular/setup.ts": "66a9b1cdc65be7c87277373450fe8c0656e4b35aeb14281548a1ef308f098196",
+    "core/angular/vitest.config.ts": "3188cb109e981487e5a9c7a5348b3cd0e5c569fa9d9c6da78e08ac2bf1f74e22",
+    "core/assertions.mjs": "93941308b921b1bf49ef9736dcb89e63e69ad0b99712a76065734b3b74c6a283",
+    "core/react/core.test.ts": "3f19cf688a5ef110b12e383f44cf44cf21211350a44d1f4d027f03c72a3eef1a",
+    "core/react/mount.ts": "44a54a604924430990f9974d0ad7c4df8532d5fcd8278059f0945b64b0eb8276",
+    "core/react/vitest.config.ts": "274f7fb277af20e8acf3d3a4b70ab0990422ab90d590575f64efbab715acbb9d",
+    "core/solid/core.test.ts": "3f19cf688a5ef110b12e383f44cf44cf21211350a44d1f4d027f03c72a3eef1a",
+    "core/solid/mount.ts": "0245bd313695e21d88703d9c4191fc58987a3d0b21f88462e901ccd9199b9be4",
+    "core/solid/vitest.config.ts": "1e8e137266a32c4de4741fc1eec8cbb2dc37dffdcf9bbdda42dcaa256d2321cf",
+    "core/svelte/core.test.ts": "3f19cf688a5ef110b12e383f44cf44cf21211350a44d1f4d027f03c72a3eef1a",
+    "core/svelte/mount.ts": "13363c07d4e4dc479ced5c975eb27efbd561377a57ecd667aebc432560446ebc",
+    "core/svelte/vitest.config.ts": "acf9b294b2076956a5d91a1535388145a17bd5ff6d5f1bab9e3d79cfb9ff9d42",
+    "core/vue/core.test.ts": "3f19cf688a5ef110b12e383f44cf44cf21211350a44d1f4d027f03c72a3eef1a",
+    "core/vue/mount.ts": "128458e43a1bd85c4b679c797a198796056afbb32f4a380fa375302accc8e2f8",
+    "core/vue/vitest.config.ts": "eb3969e1a5f320ba65aefd13ad2272220f0ff7f342e142aacab6e9dd32c9c308",
+    "variants/v3.md": "c3d68996e1224f5a5d34625a54a36a2bd465a9d4982939628df1401283d8900a"
+  }
+}

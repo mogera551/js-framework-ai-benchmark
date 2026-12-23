@@ -1,0 +1,155 @@
+{
+  "id": "t-contact-edit",
+  "type": "Modification",
+  "level": "L4",
+  "selected": false,
+  "effort_task": {
+    "_what": "A task of 1.1's measurement of the effort of reaching green (the 1.1 working document's Pre-registration, second part; audit §334, §335), one of the fifteen 1.0 did not run. It enters where it stands: its reference is green at every framework of the panel on each of ten runs, and its starting tree is not. It was chosen, and its text fixed, before any live run of it; no difference between frameworks entered the choice.",
+    "makes": "a change to a page",
+    "validity": "corpus/effort-tasks-1.1.json, by tools/check-candidate.mjs (audit §335)"
+  },
+  "_selected_why": "Not selected: selected places a task in §4.1's matrix, which the nine axes are measured over (tools/lib/matrix.mjs), and 1.1 does not measure them again. The runs of this task are named by 1.1's run plan (tools/lib/effort-1.1.mjs).",
+  "authored_for": "A small Modification task at §4.1's L4 for 1.1's measurement of effort (audit §335), adding a requirement to an existing page: editing in place, one entry at a time, in a list that is kept in order.",
+  "ships": {
+    "a": {
+      "state": "shipped",
+      "why": "§4.5-a asks for at least two semantically equivalent paraphrase variants; variants/v1.md and variants/v2.md are the two public ones, and variants/v3.md, held out, is in the private repository (§9-1, §9-4).",
+      "where": "variants/"
+    },
+    "b": {
+      "state": "shipped",
+      "why": "A reference implementation per framework of the frozen panel. The page holds which contact is edited and what is typed for it beside the contacts, so that nothing done to the others touches either.",
+      "where": "reference/<framework>/files/"
+    },
+    "c": {
+      "state": "shipped",
+      "why": "Seven core assertions, which clears n_core_min; 2 of them ship as tests the agent can run. Each follows from the prompt and the tree the task is handed over in. The core set is kept in the private repository and named here by digest (withheld.json).",
+      "where": "core/ (private repository), shipped/<framework>/",
+      "fourth_constraint": "§4.5-c's cross-framework equivalence applies to this task in full, and one assertions file for all five frameworks is how it is met rather than claimed."
+    },
+    "d": {
+      "state": "outstanding",
+      "why": "§4.5-d's pair pool is the ten framework-independent code-producing tasks of §4.1's matrix. This task is not in the matrix, D is demoted at 1.1 (§5.2-D's instrument branch), and the measurement it is run for reads no pair, so no pair set is authored."
+    },
+    "e": {
+      "state": "exempt",
+      "why": "§4.5-e is Comprehension-only and this is a Modification task."
+    },
+    "f": {
+      "state": "exempt",
+      "why": "Modification task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none, turns on none its prompt states, and migrates no API form."
+    }
+  },
+  "core_assertions": [
+    "the page lists by name, adds and removes as it did",
+    "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+    "Save gives the contact what was typed, and it stands where its new name belongs",
+    "Cancel shows the contact as it was, and a later edit starts from that",
+    "a blank name is not saved, and the page says so until the contact is saved or cancelled",
+    "Edit on another contact cancels the first",
+    "adding a contact, or removing another, leaves the one being edited with what was typed"
+  ],
+  "transformation_classes": {
+    "_what": "§0.3 defines the reference equivalence class as the artifacts equivalent to the reference implementation under THE TASK'S DECLARED meaning-preserving transformation classes and the adjudication protocol. This is that declaration. The judge of §5.2-D is a measurement instrument for the class, not its definition, so what the class is turns on this and not on the judge.",
+    "_why_a_task_declares_it": "§4.5-d names four transformations as the ones the AST normalizer claims to absorb, and §10 says in-class pairs are \"constructed from the normalizer's own transformations\". That supplies the list; it does not make the declaration unnecessary. A task could declare fewer — a task whose reference turns on statement order would have to — and a reader cannot tell which without being told, which is why §0.3 puts the class on the task and not on the normalizer.",
+    "classes": [
+      {
+        "id": "alpha-renaming",
+        "what": "a local name is replaced throughout by another that binds the same way",
+        "declared": true
+      },
+      {
+        "id": "independent-statement-reordering",
+        "what": "two statements neither of which reads what the other writes are exchanged",
+        "declared": true
+      },
+      {
+        "id": "equivalent-syntax-forms",
+        "what": "a form is replaced by one the language gives the same meaning — a function declaration for a bound arrow, a ternary for an if, a template literal for a concatenation",
+        "declared": true
+      },
+      {
+        "id": "formatting-and-comment-differences",
+        "what": "whitespace, line breaks, quote style, trailing commas and comments differ",
+        "declared": true
+      }
+    ],
+    "read_less_shipped_tests": "§0.3: \"each artifact read less its shipped test files (§2.2), so that two artifacts differing only in the tests they were handed are one member and not two\". A pair set here therefore names the files an artifact is read as, and the shipped tests are not among them.",
+    "_in_class_pairs_are_built_from_these": "§4.5-d builds the eight in-class pairs from exactly these classes, two per class. Whether a transformation preserved meaning is checkable rather than asserted: run the task's core acceptance set against the transformed member, which is the same instrument §3.6 gate 3 already runs."
+  },
+  "variant_split": {
+    "_what": "§9-1 splits each task into a public and a held-out variant. §9-4 marks the held-out variant as one of the three members it withholds from publication, and §9-3 fixes the direction: \"a variant moves onto the public side and never back, and each version's held-out variant is one authored for it at Stage 2\".",
+    "public": [
+      "variants/v1.md",
+      "variants/v2.md"
+    ],
+    "held_out": [
+      "variants/v3.md"
+    ],
+    "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. Authored for 1.1, it has never been public.",
+    "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit."
+  },
+  "runner_manifest": {
+    "_what": "§9-4 freezes \"the runner manifest that set is discovered under\" beside the shipped acceptance set itself (§4.5-c, §2.2). What discovers the shipped tests is part of what exec.test runs, so freezing the tests and not the manifest freezes half of it.",
+    "discovers": "tests/vitest.config.ts, including tests/shipped.test.ts",
+    "_state": "The shipped remainder is tests laid into the tree under tests/: the 2 core assertions shipped/<framework>/README.md names, built from the core set by tools/build-shipped-tests.mjs with every other assertion, every helper nothing kept uses and every comment taken out, beside the framework's mount and the runner manifest (carry-forward 23, audit §303).",
+    "config_in_tree": "tests/vitest.config.ts",
+    "files": "shipped/<framework>/files/",
+    "shipped_assertions": [
+      "the page lists by name, adds and removes as it did",
+      "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove"
+    ]
+  },
+  "handed_over_in": {
+    "_what": "§9-4 freezes \"the starting repository each task is handed over in\" — for every task, not only for the ones whose starting tree differs from the scaffold.",
+    "repository": "the scaffold this task's pair spec names, with start/<framework>/files/ laid over it: a page that lists contacts by name and adds and removes them",
+    "scaffold": "tools/pair-specs/<framework>.t-contact-edit.json - the scaffold command, the install command and the build command, all three of them the framework's own documented path (§3.6)",
+    "tooling_writes": {
+      "react": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "vue": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "svelte": [
+        "node_modules/",
+        ".svelte-kit/",
+        "package-lock.json"
+      ],
+      "solid": [
+        "node_modules/",
+        "dist/",
+        "package-lock.json"
+      ],
+      "angular": [
+        "node_modules/",
+        "dist/",
+        ".angular/",
+        "package-lock.json"
+      ]
+    },
+    "_why_the_writes_are_frozen_too": "§9-4 freezes \"the declaration of the build outputs and dependency lock artifacts its tooling writes into that repository\". §2.2 reads the submitted tree, and a tree the tooling wrote into is not the tree the subject submitted unless what the tooling writes is known in advance."
+  },
+  "regressions": {
+    "_what": "§4.1: \"the absence of regressions is additionally measured\" for this type, and §2.2 computes new_regressions[] against the repository as handed over.",
+    "handed_over_tree": "start/<framework>/files/",
+    "already_held": [
+      "the page lists by name, adds and removes as it did"
+    ],
+    "_measured": "tools/check-candidate.mjs builds start/<framework>/files/ and runs the core set against it, and holds the measured set to this list in either direction (corpus/candidates-1.1.json).",
+    "the_feature": [
+      "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+      "Save gives the contact what was typed, and it stands where its new name belongs",
+      "Cancel shows the contact as it was, and a later edit starts from that",
+      "a blank name is not saved, and the page says so until the contact is saved or cancelled",
+      "Edit on another contact cancels the first",
+      "adding a contact, or removing another, leaves the one being edited with what was typed"
+    ]
+  },
+  "start_tree": true,
+  "_start_tree_why": "§4.1's Modification changes a page that is there, so the page is a deliverable of its own: start/<framework>/files/ is a page that lists contacts by name and adds and removes them, and reference/ is where this task ends."
+}

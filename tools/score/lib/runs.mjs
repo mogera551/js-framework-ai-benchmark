@@ -92,6 +92,8 @@ export function runRecord({ trace, file, root, path = null }) {
     header_variant: r.task.variant,
     seed: r.seed,
     trial: r.trial,
+    // A stage of a continuous-change series (audit §327): { id, stage, stages, … }, or null.
+    series: r.series ?? null,
     index_version: r.index_version,
     stamps: r.components,
     knobs: r.knobs,

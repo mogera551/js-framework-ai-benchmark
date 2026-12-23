@@ -1,0 +1,3434 @@
+{
+  "_what": "The validity as tasks of the twelve tasks written for 1.1's comparison of the effort of reaching green (tools/check-candidate.mjs, audit §335; the working document's Pre-registration, second part): at every framework, the reference green on each of ten runs with the same verdict each time, the shipped tests passing on it, and, where the task changes a page, the starting tree building and holding the assertions its manifest names and no other. The three candidates' records and the arm's stages' are in corpus/candidates-1.1.json.",
+  "tasks": {
+    "t-seat-plan": {
+      "checked_at_utc": "2026-12-22T22:40:49.375Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            },
+            {
+              "name": "pressing a taken seat does nothing",
+              "passed": true
+            },
+            {
+              "name": "the picked seats are listed in the order of the hall, and their cost is added up",
+              "passed": true
+            },
+            {
+              "name": "a fifth seat is left free and the page says so, until a press that does something",
+              "passed": true
+            },
+            {
+              "name": "Book makes the picked seats taken, leaves nothing picked and says how many",
+              "passed": true
+            },
+            {
+              "name": "Book with nothing picked does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            },
+            {
+              "name": "pressing a taken seat does nothing",
+              "passed": true
+            },
+            {
+              "name": "the picked seats are listed in the order of the hall, and their cost is added up",
+              "passed": true
+            },
+            {
+              "name": "a fifth seat is left free and the page says so, until a press that does something",
+              "passed": true
+            },
+            {
+              "name": "Book makes the picked seats taken, leaves nothing picked and says how many",
+              "passed": true
+            },
+            {
+              "name": "Book with nothing picked does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            },
+            {
+              "name": "pressing a taken seat does nothing",
+              "passed": true
+            },
+            {
+              "name": "the picked seats are listed in the order of the hall, and their cost is added up",
+              "passed": true
+            },
+            {
+              "name": "a fifth seat is left free and the page says so, until a press that does something",
+              "passed": true
+            },
+            {
+              "name": "Book makes the picked seats taken, leaves nothing picked and says how many",
+              "passed": true
+            },
+            {
+              "name": "Book with nothing picked does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            },
+            {
+              "name": "pressing a taken seat does nothing",
+              "passed": true
+            },
+            {
+              "name": "the picked seats are listed in the order of the hall, and their cost is added up",
+              "passed": true
+            },
+            {
+              "name": "a fifth seat is left free and the page says so, until a press that does something",
+              "passed": true
+            },
+            {
+              "name": "Book makes the picked seats taken, leaves nothing picked and says how many",
+              "passed": true
+            },
+            {
+              "name": "Book with nothing picked does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            },
+            {
+              "name": "pressing a taken seat does nothing",
+              "passed": true
+            },
+            {
+              "name": "the picked seats are listed in the order of the hall, and their cost is added up",
+              "passed": true
+            },
+            {
+              "name": "a fifth seat is left free and the page says so, until a press that does something",
+              "passed": true
+            },
+            {
+              "name": "Book makes the picked seats taken, leaves nothing picked and says how many",
+              "passed": true
+            },
+            {
+              "name": "Book with nothing picked does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every seat as the hall has it, nothing picked, a cost of nothing and nothing said",
+              "passed": true
+            },
+            {
+              "name": "pressing a free seat picks it, and pressing it again makes it free",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-bill-split": {
+      "checked_at_utc": "2026-12-22T22:51:23.286Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            },
+            {
+              "name": "the total is divided by the people and rounded up, and what is over is shown",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the tip chosen",
+              "passed": true
+            },
+            {
+              "name": "a tip is rounded to a whole number, a half up",
+              "passed": true
+            },
+            {
+              "name": "while the bill or the people is not a number it may be there is no figure, and a bill of nothing is one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            },
+            {
+              "name": "the total is divided by the people and rounded up, and what is over is shown",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the tip chosen",
+              "passed": true
+            },
+            {
+              "name": "a tip is rounded to a whole number, a half up",
+              "passed": true
+            },
+            {
+              "name": "while the bill or the people is not a number it may be there is no figure, and a bill of nothing is one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            },
+            {
+              "name": "the total is divided by the people and rounded up, and what is over is shown",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the tip chosen",
+              "passed": true
+            },
+            {
+              "name": "a tip is rounded to a whole number, a half up",
+              "passed": true
+            },
+            {
+              "name": "while the bill or the people is not a number it may be there is no figure, and a bill of nothing is one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            },
+            {
+              "name": "the total is divided by the people and rounded up, and what is over is shown",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the tip chosen",
+              "passed": true
+            },
+            {
+              "name": "a tip is rounded to a whole number, a half up",
+              "passed": true
+            },
+            {
+              "name": "while the bill or the people is not a number it may be there is no figure, and a bill of nothing is one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            },
+            {
+              "name": "the total is divided by the people and rounded up, and what is over is shown",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the tip chosen",
+              "passed": true
+            },
+            {
+              "name": "a tip is rounded to a whole number, a half up",
+              "passed": true
+            },
+            {
+              "name": "while the bill or the people is not a number it may be there is no figure, and a bill of nothing is one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bill, one person, ten percent chosen and no figure",
+              "passed": true
+            },
+            {
+              "name": "the figures follow the bill as it is typed",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-quiz-round": {
+      "checked_at_utc": "2026-12-22T22:42:11.335Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            },
+            {
+              "name": "a wrong answer is said to be wrong, with the right choice",
+              "passed": true
+            },
+            {
+              "name": "an answer cannot be changed",
+              "passed": true
+            },
+            {
+              "name": "after the last question the result has the score and each wrong answer in order, and nothing of a question",
+              "passed": true
+            },
+            {
+              "name": "with every answer right nothing is listed as missed",
+              "passed": true
+            },
+            {
+              "name": "Play again starts from the first question with nothing counted from before",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            },
+            {
+              "name": "a wrong answer is said to be wrong, with the right choice",
+              "passed": true
+            },
+            {
+              "name": "an answer cannot be changed",
+              "passed": true
+            },
+            {
+              "name": "after the last question the result has the score and each wrong answer in order, and nothing of a question",
+              "passed": true
+            },
+            {
+              "name": "with every answer right nothing is listed as missed",
+              "passed": true
+            },
+            {
+              "name": "Play again starts from the first question with nothing counted from before",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            },
+            {
+              "name": "a wrong answer is said to be wrong, with the right choice",
+              "passed": true
+            },
+            {
+              "name": "an answer cannot be changed",
+              "passed": true
+            },
+            {
+              "name": "after the last question the result has the score and each wrong answer in order, and nothing of a question",
+              "passed": true
+            },
+            {
+              "name": "with every answer right nothing is listed as missed",
+              "passed": true
+            },
+            {
+              "name": "Play again starts from the first question with nothing counted from before",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            },
+            {
+              "name": "a wrong answer is said to be wrong, with the right choice",
+              "passed": true
+            },
+            {
+              "name": "an answer cannot be changed",
+              "passed": true
+            },
+            {
+              "name": "after the last question the result has the score and each wrong answer in order, and nothing of a question",
+              "passed": true
+            },
+            {
+              "name": "with every answer right nothing is listed as missed",
+              "passed": true
+            },
+            {
+              "name": "Play again starts from the first question with nothing counted from before",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            },
+            {
+              "name": "a wrong answer is said to be wrong, with the right choice",
+              "passed": true
+            },
+            {
+              "name": "an answer cannot be changed",
+              "passed": true
+            },
+            {
+              "name": "after the last question the result has the score and each wrong answer in order, and nothing of a question",
+              "passed": true
+            },
+            {
+              "name": "with every answer right nothing is listed as missed",
+              "passed": true
+            },
+            {
+              "name": "Play again starts from the first question with nothing counted from before",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens on the first question with its choices, nothing said and no Next",
+              "passed": true
+            },
+            {
+              "name": "a right answer is said to be right, and Next brings the next question unanswered",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-member-table": {
+      "checked_at_utc": "2026-12-22T22:52:06.603Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            },
+            {
+              "name": "pressing another heading sorts by that one, the lowest first",
+              "passed": true
+            },
+            {
+              "name": "members level on the column stay in the register's order, whichever way round",
+              "passed": true
+            },
+            {
+              "name": "the search keeps the members whose name or town holds what is typed, and counts them",
+              "passed": true
+            },
+            {
+              "name": "that no member matches is said when it is so and at no other time",
+              "passed": true
+            },
+            {
+              "name": "searching keeps the order, and sorting works on the rows that are shown",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            },
+            {
+              "name": "pressing another heading sorts by that one, the lowest first",
+              "passed": true
+            },
+            {
+              "name": "members level on the column stay in the register's order, whichever way round",
+              "passed": true
+            },
+            {
+              "name": "the search keeps the members whose name or town holds what is typed, and counts them",
+              "passed": true
+            },
+            {
+              "name": "that no member matches is said when it is so and at no other time",
+              "passed": true
+            },
+            {
+              "name": "searching keeps the order, and sorting works on the rows that are shown",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            },
+            {
+              "name": "pressing another heading sorts by that one, the lowest first",
+              "passed": true
+            },
+            {
+              "name": "members level on the column stay in the register's order, whichever way round",
+              "passed": true
+            },
+            {
+              "name": "the search keeps the members whose name or town holds what is typed, and counts them",
+              "passed": true
+            },
+            {
+              "name": "that no member matches is said when it is so and at no other time",
+              "passed": true
+            },
+            {
+              "name": "searching keeps the order, and sorting works on the rows that are shown",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            },
+            {
+              "name": "pressing another heading sorts by that one, the lowest first",
+              "passed": true
+            },
+            {
+              "name": "members level on the column stay in the register's order, whichever way round",
+              "passed": true
+            },
+            {
+              "name": "the search keeps the members whose name or town holds what is typed, and counts them",
+              "passed": true
+            },
+            {
+              "name": "that no member matches is said when it is so and at no other time",
+              "passed": true
+            },
+            {
+              "name": "searching keeps the order, and sorting works on the rows that are shown",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            },
+            {
+              "name": "pressing another heading sorts by that one, the lowest first",
+              "passed": true
+            },
+            {
+              "name": "members level on the column stay in the register's order, whichever way round",
+              "passed": true
+            },
+            {
+              "name": "the search keeps the members whose name or town holds what is typed, and counts them",
+              "passed": true
+            },
+            {
+              "name": "that no member matches is said when it is so and at no other time",
+              "passed": true
+            },
+            {
+              "name": "searching keeps the order, and sorting works on the rows that are shown",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with every member in the register's order, sorted by no heading",
+              "passed": true
+            },
+            {
+              "name": "pressing a heading sorts by it, the lowest first, and pressing it again turns the rows round",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-packing-bags": {
+      "checked_at_utc": "2026-12-22T22:44:57.607Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            },
+            {
+              "name": "a blank name, or one another bag has, adds no bag and leaves the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a thing packs it alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the page says how it stands with all the bags together",
+              "passed": true
+            },
+            {
+              "name": "Take off takes the bag off with its list, and the others stay as they are",
+              "passed": true
+            },
+            {
+              "name": "what is typed into a bag's field stays there whatever is done to the other bags",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            },
+            {
+              "name": "a blank name, or one another bag has, adds no bag and leaves the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a thing packs it alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the page says how it stands with all the bags together",
+              "passed": true
+            },
+            {
+              "name": "Take off takes the bag off with its list, and the others stay as they are",
+              "passed": true
+            },
+            {
+              "name": "what is typed into a bag's field stays there whatever is done to the other bags",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            },
+            {
+              "name": "a blank name, or one another bag has, adds no bag and leaves the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a thing packs it alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the page says how it stands with all the bags together",
+              "passed": true
+            },
+            {
+              "name": "Take off takes the bag off with its list, and the others stay as they are",
+              "passed": true
+            },
+            {
+              "name": "what is typed into a bag's field stays there whatever is done to the other bags",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            },
+            {
+              "name": "a blank name, or one another bag has, adds no bag and leaves the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a thing packs it alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the page says how it stands with all the bags together",
+              "passed": true
+            },
+            {
+              "name": "Take off takes the bag off with its list, and the others stay as they are",
+              "passed": true
+            },
+            {
+              "name": "what is typed into a bag's field stays there whatever is done to the other bags",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            },
+            {
+              "name": "a blank name, or one another bag has, adds no bag and leaves the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a thing packs it alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the page says how it stands with all the bags together",
+              "passed": true
+            },
+            {
+              "name": "Take off takes the bag off with its list, and the others stay as they are",
+              "passed": true
+            },
+            {
+              "name": "what is typed into a bag's field stays there whatever is done to the other bags",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no bags, and Add bag puts bags one after the other and empties its field",
+              "passed": true
+            },
+            {
+              "name": "a thing goes at the end of its own bag's list, unticked, and empties that field",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-parcel-lookup": {
+      "checked_at_utc": "2026-12-22T22:56:05.988Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            },
+            {
+              "name": "a code no parcel has is said to have none, and the parcel shown before is gone",
+              "passed": true
+            },
+            {
+              "name": "after a failure Try again asks about the same code, whatever is in the field",
+              "passed": true
+            },
+            {
+              "name": "the codes found are listed each once with the latest at the top, and pressing one looks it up",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing when it comes after the later one's",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing while the page is looking for the later one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            },
+            {
+              "name": "a code no parcel has is said to have none, and the parcel shown before is gone",
+              "passed": true
+            },
+            {
+              "name": "after a failure Try again asks about the same code, whatever is in the field",
+              "passed": true
+            },
+            {
+              "name": "the codes found are listed each once with the latest at the top, and pressing one looks it up",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing when it comes after the later one's",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing while the page is looking for the later one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            },
+            {
+              "name": "a code no parcel has is said to have none, and the parcel shown before is gone",
+              "passed": true
+            },
+            {
+              "name": "after a failure Try again asks about the same code, whatever is in the field",
+              "passed": true
+            },
+            {
+              "name": "the codes found are listed each once with the latest at the top, and pressing one looks it up",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing when it comes after the later one's",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing while the page is looking for the later one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            },
+            {
+              "name": "a code no parcel has is said to have none, and the parcel shown before is gone",
+              "passed": true
+            },
+            {
+              "name": "after a failure Try again asks about the same code, whatever is in the field",
+              "passed": true
+            },
+            {
+              "name": "the codes found are listed each once with the latest at the top, and pressing one looks it up",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing when it comes after the later one's",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing while the page is looking for the later one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            },
+            {
+              "name": "a code no parcel has is said to have none, and the parcel shown before is gone",
+              "passed": true
+            },
+            {
+              "name": "after a failure Try again asks about the same code, whatever is in the field",
+              "passed": true
+            },
+            {
+              "name": "the codes found are listed each once with the latest at the top, and pressing one looks it up",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing when it comes after the later one's",
+              "passed": true
+            },
+            {
+              "name": "the answer to an earlier look-up changes nothing while the page is looking for the later one",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens saying nothing, and asks nothing for a blank code",
+              "passed": true
+            },
+            {
+              "name": "a look-up says looking until the answer comes, and then shows the parcel",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-habit-week": {
+      "checked_at_utc": "2026-12-22T22:43:21.107Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the best run is the most days one straight after another",
+              "passed": true
+            },
+            {
+              "name": "Drop takes that habit off, and the others keep their days",
+              "passed": true
+            },
+            {
+              "name": "New week clears every day of every habit and keeps the habits",
+              "passed": true
+            },
+            {
+              "name": "a page opened later shows the habits and their days as they were, after every kind of change",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is said, and the page opens with no habits and works",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the best run is the most days one straight after another",
+              "passed": true
+            },
+            {
+              "name": "Drop takes that habit off, and the others keep their days",
+              "passed": true
+            },
+            {
+              "name": "New week clears every day of every habit and keeps the habits",
+              "passed": true
+            },
+            {
+              "name": "a page opened later shows the habits and their days as they were, after every kind of change",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is said, and the page opens with no habits and works",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the best run is the most days one straight after another",
+              "passed": true
+            },
+            {
+              "name": "Drop takes that habit off, and the others keep their days",
+              "passed": true
+            },
+            {
+              "name": "New week clears every day of every habit and keeps the habits",
+              "passed": true
+            },
+            {
+              "name": "a page opened later shows the habits and their days as they were, after every kind of change",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is said, and the page opens with no habits and works",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the best run is the most days one straight after another",
+              "passed": true
+            },
+            {
+              "name": "Drop takes that habit off, and the others keep their days",
+              "passed": true
+            },
+            {
+              "name": "New week clears every day of every habit and keeps the habits",
+              "passed": true
+            },
+            {
+              "name": "a page opened later shows the habits and their days as they were, after every kind of change",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is said, and the page opens with no habits and works",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            },
+            {
+              "name": "the best run is the most days one straight after another",
+              "passed": true
+            },
+            {
+              "name": "Drop takes that habit off, and the others keep their days",
+              "passed": true
+            },
+            {
+              "name": "New week clears every day of every habit and keeps the habits",
+              "passed": true
+            },
+            {
+              "name": "a page opened later shows the habits and their days as they were, after every kind of change",
+              "passed": true
+            },
+            {
+              "name": "a store holding something the page cannot read is said, and the page opens with no habits and works",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page opens with no habits, and Add puts one at the end with no day done and empties the field",
+              "passed": true
+            },
+            {
+              "name": "ticking a day counts it for that habit alone, and unticking it takes it back",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true
+        }
+      }
+    },
+    "t-contact-edit": {
+      "checked_at_utc": "2026-12-22T23:16:37.846Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            },
+            {
+              "name": "Save gives the contact what was typed, and it stands where its new name belongs",
+              "passed": true
+            },
+            {
+              "name": "Cancel shows the contact as it was, and a later edit starts from that",
+              "passed": true
+            },
+            {
+              "name": "a blank name is not saved, and the page says so until the contact is saved or cancelled",
+              "passed": true
+            },
+            {
+              "name": "Edit on another contact cancels the first",
+              "passed": true
+            },
+            {
+              "name": "adding a contact, or removing another, leaves the one being edited with what was typed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists by name, adds and removes as it did"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            },
+            {
+              "name": "Save gives the contact what was typed, and it stands where its new name belongs",
+              "passed": true
+            },
+            {
+              "name": "Cancel shows the contact as it was, and a later edit starts from that",
+              "passed": true
+            },
+            {
+              "name": "a blank name is not saved, and the page says so until the contact is saved or cancelled",
+              "passed": true
+            },
+            {
+              "name": "Edit on another contact cancels the first",
+              "passed": true
+            },
+            {
+              "name": "adding a contact, or removing another, leaves the one being edited with what was typed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists by name, adds and removes as it did"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            },
+            {
+              "name": "Save gives the contact what was typed, and it stands where its new name belongs",
+              "passed": true
+            },
+            {
+              "name": "Cancel shows the contact as it was, and a later edit starts from that",
+              "passed": true
+            },
+            {
+              "name": "a blank name is not saved, and the page says so until the contact is saved or cancelled",
+              "passed": true
+            },
+            {
+              "name": "Edit on another contact cancels the first",
+              "passed": true
+            },
+            {
+              "name": "adding a contact, or removing another, leaves the one being edited with what was typed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists by name, adds and removes as it did"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            },
+            {
+              "name": "Save gives the contact what was typed, and it stands where its new name belongs",
+              "passed": true
+            },
+            {
+              "name": "Cancel shows the contact as it was, and a later edit starts from that",
+              "passed": true
+            },
+            {
+              "name": "a blank name is not saved, and the page says so until the contact is saved or cancelled",
+              "passed": true
+            },
+            {
+              "name": "Edit on another contact cancels the first",
+              "passed": true
+            },
+            {
+              "name": "adding a contact, or removing another, leaves the one being edited with what was typed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists by name, adds and removes as it did"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            },
+            {
+              "name": "Save gives the contact what was typed, and it stands where its new name belongs",
+              "passed": true
+            },
+            {
+              "name": "Cancel shows the contact as it was, and a later edit starts from that",
+              "passed": true
+            },
+            {
+              "name": "a blank name is not saved, and the page says so until the contact is saved or cancelled",
+              "passed": true
+            },
+            {
+              "name": "Edit on another contact cancels the first",
+              "passed": true
+            },
+            {
+              "name": "adding a contact, or removing another, leaves the one being edited with what was typed",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists by name, adds and removes as it did",
+              "passed": true
+            },
+            {
+              "name": "Edit puts fields with the name and number in their place, and Save and Cancel for Edit and Remove",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists by name, adds and removes as it did"
+          ],
+          "already_held_matches": true
+        }
+      }
+    },
+    "t-playlist-order": {
+      "checked_at_utc": "2026-12-22T23:06:16.716Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            },
+            {
+              "name": "the first song does not move up nor the last one down",
+              "passed": true
+            },
+            {
+              "name": "the song that is playing goes on playing when songs are moved, and Next follows the list as it is",
+              "passed": true
+            },
+            {
+              "name": "with Repeat on, Next after the last song goes on to the first of the list",
+              "passed": true
+            },
+            {
+              "name": "Take out takes a song off the list, and another that is playing goes on",
+              "passed": true
+            },
+            {
+              "name": "when the song that is playing is taken out, the page goes on to the one Next would have gone on to",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page plays, goes on to the next song and stops after the last as it did"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            },
+            {
+              "name": "the first song does not move up nor the last one down",
+              "passed": true
+            },
+            {
+              "name": "the song that is playing goes on playing when songs are moved, and Next follows the list as it is",
+              "passed": true
+            },
+            {
+              "name": "with Repeat on, Next after the last song goes on to the first of the list",
+              "passed": true
+            },
+            {
+              "name": "Take out takes a song off the list, and another that is playing goes on",
+              "passed": true
+            },
+            {
+              "name": "when the song that is playing is taken out, the page goes on to the one Next would have gone on to",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page plays, goes on to the next song and stops after the last as it did"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            },
+            {
+              "name": "the first song does not move up nor the last one down",
+              "passed": true
+            },
+            {
+              "name": "the song that is playing goes on playing when songs are moved, and Next follows the list as it is",
+              "passed": true
+            },
+            {
+              "name": "with Repeat on, Next after the last song goes on to the first of the list",
+              "passed": true
+            },
+            {
+              "name": "Take out takes a song off the list, and another that is playing goes on",
+              "passed": true
+            },
+            {
+              "name": "when the song that is playing is taken out, the page goes on to the one Next would have gone on to",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page plays, goes on to the next song and stops after the last as it did"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            },
+            {
+              "name": "the first song does not move up nor the last one down",
+              "passed": true
+            },
+            {
+              "name": "the song that is playing goes on playing when songs are moved, and Next follows the list as it is",
+              "passed": true
+            },
+            {
+              "name": "with Repeat on, Next after the last song goes on to the first of the list",
+              "passed": true
+            },
+            {
+              "name": "Take out takes a song off the list, and another that is playing goes on",
+              "passed": true
+            },
+            {
+              "name": "when the song that is playing is taken out, the page goes on to the one Next would have gone on to",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page plays, goes on to the next song and stops after the last as it did"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            },
+            {
+              "name": "the first song does not move up nor the last one down",
+              "passed": true
+            },
+            {
+              "name": "the song that is playing goes on playing when songs are moved, and Next follows the list as it is",
+              "passed": true
+            },
+            {
+              "name": "with Repeat on, Next after the last song goes on to the first of the list",
+              "passed": true
+            },
+            {
+              "name": "Take out takes a song off the list, and another that is playing goes on",
+              "passed": true
+            },
+            {
+              "name": "when the song that is playing is taken out, the page goes on to the one Next would have gone on to",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page plays, goes on to the next song and stops after the last as it did",
+              "passed": true
+            },
+            {
+              "name": "Move up and Move down move a song one place",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page plays, goes on to the next song and stops after the last as it did"
+          ],
+          "already_held_matches": true
+        }
+      }
+    },
+    "t-album-choose": {
+      "checked_at_utc": "2026-12-22T22:43:56.151Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            },
+            {
+              "name": "Choose all chooses every photo that is shown and no other",
+              "passed": true
+            },
+            {
+              "name": "Delete chosen asks first, and Yes deletes the chosen photos",
+              "passed": true
+            },
+            {
+              "name": "No deletes nothing and leaves the photos chosen, and one photo is asked about as one",
+              "passed": true
+            },
+            {
+              "name": "a photo that Liked only hides is not chosen any more, nor when it is shown again",
+              "passed": true
+            },
+            {
+              "name": "a chosen photo deleted by its own Delete is not counted, and with none chosen Delete chosen does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page likes, deletes, counts and shows the liked photos alone as it did"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            },
+            {
+              "name": "Choose all chooses every photo that is shown and no other",
+              "passed": true
+            },
+            {
+              "name": "Delete chosen asks first, and Yes deletes the chosen photos",
+              "passed": true
+            },
+            {
+              "name": "No deletes nothing and leaves the photos chosen, and one photo is asked about as one",
+              "passed": true
+            },
+            {
+              "name": "a photo that Liked only hides is not chosen any more, nor when it is shown again",
+              "passed": true
+            },
+            {
+              "name": "a chosen photo deleted by its own Delete is not counted, and with none chosen Delete chosen does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page likes, deletes, counts and shows the liked photos alone as it did"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            },
+            {
+              "name": "Choose all chooses every photo that is shown and no other",
+              "passed": true
+            },
+            {
+              "name": "Delete chosen asks first, and Yes deletes the chosen photos",
+              "passed": true
+            },
+            {
+              "name": "No deletes nothing and leaves the photos chosen, and one photo is asked about as one",
+              "passed": true
+            },
+            {
+              "name": "a photo that Liked only hides is not chosen any more, nor when it is shown again",
+              "passed": true
+            },
+            {
+              "name": "a chosen photo deleted by its own Delete is not counted, and with none chosen Delete chosen does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page likes, deletes, counts and shows the liked photos alone as it did"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            },
+            {
+              "name": "Choose all chooses every photo that is shown and no other",
+              "passed": true
+            },
+            {
+              "name": "Delete chosen asks first, and Yes deletes the chosen photos",
+              "passed": true
+            },
+            {
+              "name": "No deletes nothing and leaves the photos chosen, and one photo is asked about as one",
+              "passed": true
+            },
+            {
+              "name": "a photo that Liked only hides is not chosen any more, nor when it is shown again",
+              "passed": true
+            },
+            {
+              "name": "a chosen photo deleted by its own Delete is not counted, and with none chosen Delete chosen does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page likes, deletes, counts and shows the liked photos alone as it did"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            },
+            {
+              "name": "Choose all chooses every photo that is shown and no other",
+              "passed": true
+            },
+            {
+              "name": "Delete chosen asks first, and Yes deletes the chosen photos",
+              "passed": true
+            },
+            {
+              "name": "No deletes nothing and leaves the photos chosen, and one photo is asked about as one",
+              "passed": true
+            },
+            {
+              "name": "a photo that Liked only hides is not chosen any more, nor when it is shown again",
+              "passed": true
+            },
+            {
+              "name": "a chosen photo deleted by its own Delete is not counted, and with none chosen Delete chosen does nothing",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page likes, deletes, counts and shows the liked photos alone as it did",
+              "passed": true
+            },
+            {
+              "name": "a checkbox chooses its photo, and the page says how many are chosen",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page likes, deletes, counts and shows the liked photos alone as it did"
+          ],
+          "already_held_matches": true
+        }
+      }
+    },
+    "t-week-board": {
+      "checked_at_utc": "2026-12-22T22:58:35.630Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            },
+            {
+              "name": "jobs go in the board's order, no more than a day has room for, and the chosen ones left stay chosen",
+              "passed": true
+            },
+            {
+              "name": "only an open job changes day",
+              "passed": true
+            },
+            {
+              "name": "a job the search hides is not moved, chosen or not",
+              "passed": true
+            },
+            {
+              "name": "no job is put on a day the shop is shut",
+              "passed": true
+            },
+            {
+              "name": "a chosen job that is on the day already stays where it is and is not counted",
+              "passed": true
+            },
+            {
+              "name": "one Undo takes back the whole of a press, and a press that moved nothing leaves nothing to take back",
+              "passed": true
+            },
+            {
+              "name": "a job put on a later day counts once towards the call, and one put on an earlier day does not",
+              "passed": true
+            },
+            {
+              "name": "the log has a line for each job moved",
+              "passed": true
+            },
+            {
+              "name": "the days left have no gap, and a page opened later shows the week as it stood",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page finishes, puts off, searches and takes back as it did"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            },
+            {
+              "name": "jobs go in the board's order, no more than a day has room for, and the chosen ones left stay chosen",
+              "passed": true
+            },
+            {
+              "name": "only an open job changes day",
+              "passed": true
+            },
+            {
+              "name": "a job the search hides is not moved, chosen or not",
+              "passed": true
+            },
+            {
+              "name": "no job is put on a day the shop is shut",
+              "passed": true
+            },
+            {
+              "name": "a chosen job that is on the day already stays where it is and is not counted",
+              "passed": true
+            },
+            {
+              "name": "one Undo takes back the whole of a press, and a press that moved nothing leaves nothing to take back",
+              "passed": true
+            },
+            {
+              "name": "a job put on a later day counts once towards the call, and one put on an earlier day does not",
+              "passed": true
+            },
+            {
+              "name": "the log has a line for each job moved",
+              "passed": true
+            },
+            {
+              "name": "the days left have no gap, and a page opened later shows the week as it stood",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page finishes, puts off, searches and takes back as it did"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            },
+            {
+              "name": "jobs go in the board's order, no more than a day has room for, and the chosen ones left stay chosen",
+              "passed": true
+            },
+            {
+              "name": "only an open job changes day",
+              "passed": true
+            },
+            {
+              "name": "a job the search hides is not moved, chosen or not",
+              "passed": true
+            },
+            {
+              "name": "no job is put on a day the shop is shut",
+              "passed": true
+            },
+            {
+              "name": "a chosen job that is on the day already stays where it is and is not counted",
+              "passed": true
+            },
+            {
+              "name": "one Undo takes back the whole of a press, and a press that moved nothing leaves nothing to take back",
+              "passed": true
+            },
+            {
+              "name": "a job put on a later day counts once towards the call, and one put on an earlier day does not",
+              "passed": true
+            },
+            {
+              "name": "the log has a line for each job moved",
+              "passed": true
+            },
+            {
+              "name": "the days left have no gap, and a page opened later shows the week as it stood",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page finishes, puts off, searches and takes back as it did"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            },
+            {
+              "name": "jobs go in the board's order, no more than a day has room for, and the chosen ones left stay chosen",
+              "passed": true
+            },
+            {
+              "name": "only an open job changes day",
+              "passed": true
+            },
+            {
+              "name": "a job the search hides is not moved, chosen or not",
+              "passed": true
+            },
+            {
+              "name": "no job is put on a day the shop is shut",
+              "passed": true
+            },
+            {
+              "name": "a chosen job that is on the day already stays where it is and is not counted",
+              "passed": true
+            },
+            {
+              "name": "one Undo takes back the whole of a press, and a press that moved nothing leaves nothing to take back",
+              "passed": true
+            },
+            {
+              "name": "a job put on a later day counts once towards the call, and one put on an earlier day does not",
+              "passed": true
+            },
+            {
+              "name": "the log has a line for each job moved",
+              "passed": true
+            },
+            {
+              "name": "the days left have no gap, and a page opened later shows the week as it stood",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page finishes, puts off, searches and takes back as it did"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            },
+            {
+              "name": "jobs go in the board's order, no more than a day has room for, and the chosen ones left stay chosen",
+              "passed": true
+            },
+            {
+              "name": "only an open job changes day",
+              "passed": true
+            },
+            {
+              "name": "a job the search hides is not moved, chosen or not",
+              "passed": true
+            },
+            {
+              "name": "no job is put on a day the shop is shut",
+              "passed": true
+            },
+            {
+              "name": "a chosen job that is on the day already stays where it is and is not counted",
+              "passed": true
+            },
+            {
+              "name": "one Undo takes back the whole of a press, and a press that moved nothing leaves nothing to take back",
+              "passed": true
+            },
+            {
+              "name": "a job put on a later day counts once towards the call, and one put on an earlier day does not",
+              "passed": true
+            },
+            {
+              "name": "the log has a line for each job moved",
+              "passed": true
+            },
+            {
+              "name": "the days left have no gap, and a page opened later shows the week as it stood",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page finishes, puts off, searches and takes back as it did",
+              "passed": true
+            },
+            {
+              "name": "Bring here puts the chosen jobs on the day after the ones it has",
+              "passed": true
+            },
+            {
+              "name": "Clear moves a day's jobs on to a later day that has room",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page finishes, puts off, searches and takes back as it did"
+          ],
+          "already_held_matches": true
+        }
+      }
+    },
+    "t-stock-room": {
+      "checked_at_utc": "2026-12-22T23:07:21.517Z",
+      "runs": 10,
+      "holds": true,
+      "frameworks": {
+        "react": {
+          "scaffold": "react@662b94646e264645",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            },
+            {
+              "name": "of two changes to one part, a refused one goes and the other stays, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "two changes to one part made and answered the other way round leave what the stock room holds",
+              "passed": true
+            },
+            {
+              "name": "a part whose removal is refused comes back in its place, with its other changes",
+              "passed": true
+            },
+            {
+              "name": "a part just added takes every change, each asked once in its turn when the part's id has come",
+              "passed": true
+            },
+            {
+              "name": "a new part that is refused goes with the changes pressed on it, which are never asked",
+              "passed": true
+            },
+            {
+              "name": "a new part removed before its id is known is asked to be removed when it comes, and is not seen again",
+              "passed": true
+            },
+            {
+              "name": "two parts added keep the order they were added in, whichever is answered first",
+              "passed": true
+            },
+            {
+              "name": "a change asked before the list, and answered after it, is not made twice",
+              "passed": true
+            },
+            {
+              "name": "a change asked after the list stands when the list's answer comes, answered itself or not",
+              "passed": true
+            },
+            {
+              "name": "an older list answered after a newer one changes nothing",
+              "passed": true
+            },
+            {
+              "name": "what is typed and not sent stays through every answer, a new part's own among them",
+              "passed": true
+            },
+            {
+              "name": "however the presses and the answers fall, the page ends at what the stock room holds",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists the stock room's parts when it opens, and again when it is asked to"
+          ],
+          "already_held_matches": true
+        },
+        "vue": {
+          "scaffold": "vue@c05cafef7e1c7cb2",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            },
+            {
+              "name": "of two changes to one part, a refused one goes and the other stays, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "two changes to one part made and answered the other way round leave what the stock room holds",
+              "passed": true
+            },
+            {
+              "name": "a part whose removal is refused comes back in its place, with its other changes",
+              "passed": true
+            },
+            {
+              "name": "a part just added takes every change, each asked once in its turn when the part's id has come",
+              "passed": true
+            },
+            {
+              "name": "a new part that is refused goes with the changes pressed on it, which are never asked",
+              "passed": true
+            },
+            {
+              "name": "a new part removed before its id is known is asked to be removed when it comes, and is not seen again",
+              "passed": true
+            },
+            {
+              "name": "two parts added keep the order they were added in, whichever is answered first",
+              "passed": true
+            },
+            {
+              "name": "a change asked before the list, and answered after it, is not made twice",
+              "passed": true
+            },
+            {
+              "name": "a change asked after the list stands when the list's answer comes, answered itself or not",
+              "passed": true
+            },
+            {
+              "name": "an older list answered after a newer one changes nothing",
+              "passed": true
+            },
+            {
+              "name": "what is typed and not sent stays through every answer, a new part's own among them",
+              "passed": true
+            },
+            {
+              "name": "however the presses and the answers fall, the page ends at what the stock room holds",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists the stock room's parts when it opens, and again when it is asked to"
+          ],
+          "already_held_matches": true
+        },
+        "svelte": {
+          "scaffold": "svelte@fe004d88615d7a8c",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            },
+            {
+              "name": "of two changes to one part, a refused one goes and the other stays, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "two changes to one part made and answered the other way round leave what the stock room holds",
+              "passed": true
+            },
+            {
+              "name": "a part whose removal is refused comes back in its place, with its other changes",
+              "passed": true
+            },
+            {
+              "name": "a part just added takes every change, each asked once in its turn when the part's id has come",
+              "passed": true
+            },
+            {
+              "name": "a new part that is refused goes with the changes pressed on it, which are never asked",
+              "passed": true
+            },
+            {
+              "name": "a new part removed before its id is known is asked to be removed when it comes, and is not seen again",
+              "passed": true
+            },
+            {
+              "name": "two parts added keep the order they were added in, whichever is answered first",
+              "passed": true
+            },
+            {
+              "name": "a change asked before the list, and answered after it, is not made twice",
+              "passed": true
+            },
+            {
+              "name": "a change asked after the list stands when the list's answer comes, answered itself or not",
+              "passed": true
+            },
+            {
+              "name": "an older list answered after a newer one changes nothing",
+              "passed": true
+            },
+            {
+              "name": "what is typed and not sent stays through every answer, a new part's own among them",
+              "passed": true
+            },
+            {
+              "name": "however the presses and the answers fall, the page ends at what the stock room holds",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists the stock room's parts when it opens, and again when it is asked to"
+          ],
+          "already_held_matches": true
+        },
+        "solid": {
+          "scaffold": "solid@f168433075fb99c0",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            },
+            {
+              "name": "of two changes to one part, a refused one goes and the other stays, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "two changes to one part made and answered the other way round leave what the stock room holds",
+              "passed": true
+            },
+            {
+              "name": "a part whose removal is refused comes back in its place, with its other changes",
+              "passed": true
+            },
+            {
+              "name": "a part just added takes every change, each asked once in its turn when the part's id has come",
+              "passed": true
+            },
+            {
+              "name": "a new part that is refused goes with the changes pressed on it, which are never asked",
+              "passed": true
+            },
+            {
+              "name": "a new part removed before its id is known is asked to be removed when it comes, and is not seen again",
+              "passed": true
+            },
+            {
+              "name": "two parts added keep the order they were added in, whichever is answered first",
+              "passed": true
+            },
+            {
+              "name": "a change asked before the list, and answered after it, is not made twice",
+              "passed": true
+            },
+            {
+              "name": "a change asked after the list stands when the list's answer comes, answered itself or not",
+              "passed": true
+            },
+            {
+              "name": "an older list answered after a newer one changes nothing",
+              "passed": true
+            },
+            {
+              "name": "what is typed and not sent stays through every answer, a new part's own among them",
+              "passed": true
+            },
+            {
+              "name": "however the presses and the answers fall, the page ends at what the stock room holds",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists the stock room's parts when it opens, and again when it is asked to"
+          ],
+          "already_held_matches": true
+        },
+        "angular": {
+          "scaffold": "angular@19fdf08be9ec1311",
+          "happy_dom": "20.14.6",
+          "builds": true,
+          "core": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            },
+            {
+              "name": "of two changes to one part, a refused one goes and the other stays, in either order of answers",
+              "passed": true
+            },
+            {
+              "name": "two changes to one part made and answered the other way round leave what the stock room holds",
+              "passed": true
+            },
+            {
+              "name": "a part whose removal is refused comes back in its place, with its other changes",
+              "passed": true
+            },
+            {
+              "name": "a part just added takes every change, each asked once in its turn when the part's id has come",
+              "passed": true
+            },
+            {
+              "name": "a new part that is refused goes with the changes pressed on it, which are never asked",
+              "passed": true
+            },
+            {
+              "name": "a new part removed before its id is known is asked to be removed when it comes, and is not seen again",
+              "passed": true
+            },
+            {
+              "name": "two parts added keep the order they were added in, whichever is answered first",
+              "passed": true
+            },
+            {
+              "name": "a change asked before the list, and answered after it, is not made twice",
+              "passed": true
+            },
+            {
+              "name": "a change asked after the list stands when the list's answer comes, answered itself or not",
+              "passed": true
+            },
+            {
+              "name": "an older list answered after a newer one changes nothing",
+              "passed": true
+            },
+            {
+              "name": "what is typed and not sent stays through every answer, a new part's own among them",
+              "passed": true
+            },
+            {
+              "name": "however the presses and the answers fall, the page ends at what the stock room holds",
+              "passed": true
+            }
+          ],
+          "green_every_run": true,
+          "same_verdict_every_run": true,
+          "runs": 10,
+          "shipped": [
+            {
+              "name": "the page lists the stock room's parts when it opens, and again when it is asked to",
+              "passed": true
+            },
+            {
+              "name": "every change shows at once, and the page is not held while it waits",
+              "passed": true
+            },
+            {
+              "name": "a change that is refused is gone, and the page says which it was",
+              "passed": true
+            }
+          ],
+          "shipped_pass": true,
+          "start_builds": true,
+          "start_already_held": [
+            "the page lists the stock room's parts when it opens, and again when it is asked to"
+          ],
+          "already_held_matches": true
+        }
+      }
+    }
+  }
+}

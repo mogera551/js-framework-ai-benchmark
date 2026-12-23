@@ -3,10 +3,13 @@
 // pre-registration fixes before its runs (docs/AOI-spec-1.1-draft.md, "Pre-registration,
 // second part"; audit §334).
 //
+//   node tools/measure-effort.mjs --measurement [--out corpus/effort-1.1.json]
 //   node tools/measure-effort.mjs --dir <run directory> [--dir …] [--new <task,task>] [--out <file>]
 //   node tools/measure-effort.mjs --first-measurement [--out corpus/effort-1.0.json]
 //   node tools/measure-effort.mjs --design [--out corpus/effort-design-1.1.json]
 //
+// --measurement reads 1.1's own runs, tools/pilot.mjs --plan e1.1's, with the fifteen tasks
+// the pre-registration names as the new ones (tools/lib/effort-1.1.mjs).
 // --first-measurement reads 1.0's C2 runs, whose usage only the ledger holds. Its figures
 // are why this comparison was chosen, so they are its motivation and never its result.
 // --design says how often the main test would separate the frameworks, by the number of
@@ -25,7 +28,8 @@
 // every token.
 //
 // WHICH RUNS. C2, the public wordings, code tasks that are no trap: a trap task's
-// placement is each framework's own. A run that did not end green has no effort of
+// placement is each framework's own. A stage of a series is read apart, below. A run that
+// did not end green has no effort of
 // reaching green; it is left out and counted.
 //
 // THE PRECONDITION. A task is compared where, at every framework and model, at least
@@ -53,11 +57,30 @@
 // a page (Generation) and changing one apart; every task, 1.0's among them, and 1.0's
 // alone; the runs given no hint; the other measures — calls, API time, and output tokens
 // other than the code written.
+//
+// THE CONTINUOUS-CHANGE ARM (H2), unscored: does the effort of a change grow with what is
+// already there, and more at some framework than at others? A series is five stages, the
+// first making the page and stages 2 to 5 each changing the tree the stage before left. A
+// block is a model, a wording and a seed: one series at each framework. Four things are read.
+//   - The stages each series ends green, by framework and model.
+//   - At each stage, the frameworks' indices as above, over the blocks whose five runs of
+//     the stage all end green.
+//   - The growth: a series' least-squares slope of log effort over stages 2 to 5, over the
+//     blocks whose five series are green at all four. The table of blocks × frameworks is
+//     tested as the main one is, by relabelling within each block; the growth is read as
+//     differing between the frameworks at p ≤ 0.05. A framework's own is given as a percent
+//     a stage above or below the five's mean. With fewer than four such blocks nothing is
+//     tested.
+//   - The five frameworks' mean effort at each stage, which is no measure of growth by
+//     itself: the stages ask for different things.
+// It is one series of changes: what the test sets the frameworks against is the noise of
+// repeated runs, and the result is about that series alone.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuns } from './score/lib/runs.mjs';
 import { guardArgs } from './lib/cli.mjs';
+import { EFFORT_TASKS, measurementDirs } from './lib/effort-1.1.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const FRAMEWORKS = ['angular', 'react', 'solid', 'svelte', 'vue'];
@@ -131,7 +154,7 @@ export function pairsOf(table, names = FRAMEWORKS) {
 /** What a run spent. `entry` is its ledger entry, for a trace that carries no usage. */
 export function effortOf(run, entry = null) {
   const written = run.events.filter((e) => e.type === 'gen.edit').reduce((s, e) => s + (e.tokens_out ?? 0), 0);
-  const base = { task: run.task, type: run.type, framework: run.framework, model: run.model.name, wording: run.variant, seed: run.seed, green: run.green, hinted: run.hints.length > 0, written };
+  const base = { task: run.task, type: run.type, framework: run.framework, model: run.model.name, wording: run.variant, seed: run.seed, stage: run.series?.stage ?? null, green: run.green, hinted: run.hints.length > 0, written };
   if (!run.usage) {
     if (!entry) throw new Error(`${run.file}: the trace carries no usage and no ledger entry was given`);
     return { ...base, output: entry.output_tokens, output_all: entry.output_tokens, calls: entry.calls, api_ms: entry.api_ms ?? null, refused_calls: null };
@@ -184,6 +207,28 @@ export function onTheseTasks(rows, tasks, models) {
   const table = layout(rows, tasks, models); const value = FRAMEWORKS.map((_, i) => mean(table.map((r) => r[i]))); const g = mean(value);
   const noise = mean(FRAMEWORKS.map((f) => { const x = perRep(f); const m = mean(x); return x.reduce((s, y) => s + (y - m) ** 2, 0) / (x.length - 1) / x.length; }));
   return { ratio: round(value.reduce((s, x) => s + (x - g) ** 2, 0) / (value.length - 1) / noise, 1), replicates: reps.length };
+}
+
+const CHANGES = [2, 3, 4, 5];
+const LEAST_BLOCKS = 4;
+/** The slope of y over the stages 2 to 5, by least squares. */
+const slope = (y) => { const c = mean(CHANGES); const m = mean(y); return CHANGES.reduce((s, x, i) => s + (x - c) * (y[i] - m), 0) / CHANGES.reduce((s, x) => s + (x - c) ** 2, 0); };
+
+/** The continuous-change arm's reading, over rows that are stages of the series. */
+export function readArm(rows) {
+  const blocks = [...by(rows, (r) => `${r.model}|${r.wording}|${r.seed}`).values()];
+  const cell = (b, f, k) => b.find((r) => r.framework === f && r.stage === k && r.green) ?? null;
+  const table = (bs, stages, value) => bs.filter((b) => FRAMEWORKS.every((f) => stages.every((k) => cell(b, f, k)))).map((b) => FRAMEWORKS.map((f) => value(stages.map((k) => Math.log(cell(b, f, k).output)))));
+  const series = [...by(rows, (r) => `${r.framework}|${r.model}`)].sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([k, xs]) => [k, [...by(xs, (r) => `${r.wording}|${r.seed}`).values()].map((s) => s.filter((r) => r.green).length)]);
+  const stages = [1, ...CHANGES].map((k) => { const t = table(blocks, [k], (y) => y[0]); return { stage: k, blocks: t.length, mean_effort: t.length ? round(Math.exp(mean(t.flat())), 0) : null, index: t.length ? indexOf(t) : null }; });
+  const growth = table(blocks, CHANGES, slope); const p = growth.length >= LEAST_BLOCKS ? permutationP(growth) : null;
+  return {
+    runs: rows.length, blocks: blocks.length, stages_ended_green: Object.fromEntries(series), stages,
+    growth: p !== null
+      ? { blocks: growth.length, percent_a_stage: indexOf(growth), f: round(fOf(growth), 2), p: round(p), differs: p <= RULE.alpha }
+      : { tested: false, why: `${growth.length} block(s) of five series green at stages 2 to 5, under the ${LEAST_BLOCKS} the test asks` },
+  };
 }
 
 /** The standard deviation of the log effort between runs of one cell (task, framework, model, wording), pooled. */
@@ -240,10 +285,11 @@ export function readEffort(rows, { newTasks = [] } = {}) {
 }
 
 function main() {
-  guardArgs(import.meta.url, { string: ['--dir', '--new', '--out'], boolean: ['--first-measurement', '--design'], multiple: ['--dir'] });
+  guardArgs(import.meta.url, { string: ['--dir', '--new', '--out'], boolean: ['--measurement', '--first-measurement', '--design'], multiple: ['--dir'] });
   const args = process.argv.slice(2);
   const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] ?? null : null; };
-  const first = args.includes('--first-measurement');
+  const first = args.includes('--first-measurement'); const measured = args.includes('--measurement');
+  if (measured && (first || args.includes('--dir') || args.includes('--new'))) { console.error('measure-effort: --measurement names its own runs and new tasks'); process.exit(2); }
   if (args.includes('--design')) {
     const record = JSON.parse(readFileSync(join(ROOT, 'corpus', 'effort-1.0.json'), 'utf8'));
     const lines = [10, 12, 15, 18].flatMap((tasks) => [2, 3].map((seeds) => ({ tasks, seeds, separated_with_these_differences: designShare(record, { tasks, seeds }), separated_with_0_7_of_them: designShare(record, { tasks, seeds, kept: 0.7 }) })));
@@ -252,23 +298,29 @@ function main() {
     for (const l of lines) console.log(`${l.tasks} tasks × ${l.seeds} seeds: ${(100 * l.separated_with_these_differences).toFixed(0)}%, with 0.7 of the differences ${(100 * l.separated_with_0_7_of_them).toFixed(0)}%`);
     return;
   }
-  const dirs = first ? ['stage5-0.9-claude-opus-5-5', 'stage5-0.9-claude-sonnet-5-5'] : args.filter((a, i) => i > 0 && args[i - 1] === '--dir');
-  if (!dirs.length) { console.error('measure-effort: --dir or --first-measurement is required'); process.exit(2); }
+  const dirs = first ? ['stage5-0.9-claude-opus-5-5', 'stage5-0.9-claude-sonnet-5-5'] : measured ? measurementDirs(ROOT) : args.filter((a, i) => i > 0 && args[i - 1] === '--dir');
+  if (!dirs.length) { console.error('measure-effort: --measurement, --first-measurement or --dir is required'); process.exit(2); }
   // The last entry of a trace: 1.0's sonnet half was measured twice into the same paths
   // (audit §258, §260), and the first one's entries name traces that are no longer there.
   const ledger = new Map(JSON.parse(readFileSync(join(ROOT, 'tools', 'run-ledger.json'), 'utf8')).runs.filter((e) => e.trace).map((e) => [e.trace.split('\\').join('/'), e]));
   const entry = (r) => ledger.get(relative(ROOT, r.path).split('\\').join('/')) ?? null;
-  const rows = dirs.flatMap((dir) => loadRuns({ root: ROOT, dir })).filter((r) => r.cond === 'c2' && PUBLIC.includes(r.variant) && !['Trap', 'Comprehension'].includes(r.type)).map((r) => effortOf(r, entry(r)));
+  const all = dirs.flatMap((dir) => loadRuns({ root: ROOT, dir })).filter((r) => r.cond === 'c2' && PUBLIC.includes(r.variant) && !['Trap', 'Comprehension'].includes(r.type)).map((r) => effortOf(r, entry(r)));
+  const rows = all.filter((r) => r.stage === null); const arm = all.filter((r) => r.stage !== null);
   if (!rows.length) { console.error('measure-effort: no C2 run of a code task there'); process.exit(2); }
   const out = {
     _what: first
       ? "The effort of reaching green over 1.0's C2 runs, read by the rule 1.1's pre-registration fixes (tools/measure-effort.mjs, audit §334). The comparison was chosen after these figures were seen: they are its motivation, and no result."
       : "The effort of reaching green, read by the rule 1.1's pre-registration fixed before the runs (tools/measure-effort.mjs, audit §334).",
-    dirs, rule: RULE, ...readEffort(rows, { newTasks: (flag('--new') ?? '').split(',').filter(Boolean) }),
+    dirs, rule: RULE, ...readEffort(rows, { newTasks: measured ? EFFORT_TASKS : (flag('--new') ?? '').split(',').filter(Boolean) }),
+    ...(arm.length ? { continuous_change_arm: readArm(arm) } : {}),
   };
   if (flag('--out')) writeFileSync(join(ROOT, flag('--out')), JSON.stringify(out, null, 2) + '\n');
   const line = (x) => FRAMEWORKS.map((f) => `${f} ${x[f].percent > 0 ? '+' : ''}${x[f].percent}%`).join('  ');
   console.log(`${out.runs} run(s), ${out.not_green} not green; ${out.tasks_compared.length} task(s) compared${out.tasks_left_out.length ? `, left out: ${out.tasks_left_out.map((x) => x.task).join(', ')}` : ''}`);
+  if (out.continuous_change_arm) {
+    const a = out.continuous_change_arm; const g = a.growth;
+    console.log(`the arm: ${a.runs} stage run(s), ${a.blocks} block(s); ${g.tested === false ? g.why : `growth over stages 2 to 5 ${g.differs ? 'differs' : 'is not told apart'} between the frameworks, F ${g.f}, p ${g.p}, over ${g.blocks} block(s)\n  ${line(g.percent_a_stage)} a stage`}`);
+  }
   if (out.main.tested === false) { console.log(out.main.why); return; }
   console.log(`main, over tasks: F ${out.main.f}, p ${out.main.p} — ${out.main.separated ? 'separated' : 'not separated'}\n  ${line(out.main.index)}`);
   const named = out.main.pairs.filter((x) => x.separated); console.log(`  pairs separated: ${named.map((x) => `${x.pair.join(' and ')} (${x.difference_percent}%)`).join(', ') || 'none'}`);

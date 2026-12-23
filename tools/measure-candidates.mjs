@@ -6,6 +6,10 @@
 //   node tools/measure-candidates.mjs --pilot    the pilot's candidates part and its arm (p1.1)
 //   node tools/measure-candidates.mjs --prototype <id>   a prototype's ten runs (p1.1-proto)
 //
+// WITHDRAWN (audit §335): the second part of the pre-registration withdraws the pilot, its
+// adoption criteria and the prototypes' runs, none of which was made. The screen was (audit
+// §331), and --screen still reads it. What 1.1 compares is tools/measure-effort.mjs's.
+//
 // A run is green at its first submission where the first artifact builds and passes
 // every core assertion — §5.2-P's pass@1, read by the scorer's own rule
 // (tools/score/axes/p.mjs); a run that never submitted is not. The rate pools the five

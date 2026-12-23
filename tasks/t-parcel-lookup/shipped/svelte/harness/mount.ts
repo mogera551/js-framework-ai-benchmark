@@ -1,0 +1,58 @@
+// The mounting shim for svelte, for t-parcel-lookup.
+//
+// It hands the assertions the carrier's service as the tests drive it (api: the
+// control of ./fake-api.mjs, which setup.ts puts in place of src/lib/api.ts), and
+// gives the carrier its parcels before the page opens (mount({ parcels })).
+import { mount as mountComponent, unmount, tick } from 'svelte';
+// THE PAGE IS READ FROM WHICHEVER OF TWO MODULES HOLDS IT (§4.5-c, 0.9; audit §259).
+// The prompt names the listed module only in its tree listing, and the scaffold's
+// root component is where a page also goes; a run took the second reading on every
+// first submission of react's and solid's t-saved-notes at Stage 5. Both are
+// loaded here, a failure to load either caught, and mount() below keeps the one
+// whose mount shows the page's root as the prompt names it.
+const load = async (loaders: Record<string, () => Promise<unknown>>) => {
+  for (const key of Object.keys(loaders)) {
+    try { return (await loaders[key]()) as Record<string, unknown>; } catch { return null; }
+  }
+  return null;
+};
+const component = (m: Record<string, unknown> | null, name: string | null) => {
+  const c = (name ? m?.[name] : undefined) ?? m?.default;
+  return typeof c === 'function' || (typeof c === 'object' && c !== null) ? (c as any) : null;
+};
+const LISTED = component(await load(import.meta.glob('../src/lib/ParcelLookup.svelte')), null);
+const ROOT = component(await load(import.meta.glob('../src/routes/+page.svelte')), null);
+import { control, reset } from './fake-api.mjs';
+
+function mountWith(Page: any) {
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const instance = mountComponent(Page, { target: host });
+  return {
+    host,
+    api: control,
+    settle: async () => { await tick(); await new Promise<void>((r) => setTimeout(r, 0)); },
+    unmount: () => { unmount(instance); host.remove(); },
+  };
+}
+
+/** The page's root as the prompt names it. */
+const PAGE = '[data-app]';
+const shows = (host: Element) => Boolean(host.matches?.(PAGE) || host.querySelector(PAGE));
+
+/** The carrier is given opts.parcels before the page opens. */
+export function mount(opts: { parcels?: string[][] } = {}) {
+  reset(opts.parcels ?? []);
+  let failed: unknown = null;
+  for (const Page of [LISTED, ROOT]) {
+    if (!Page) continue;
+    let m: ReturnType<typeof mountWith>;
+    try { m = mountWith(Page); } catch (e) { failed ??= e; continue; }
+    if (shows(m.host)) return m;
+    m.unmount();
+  }
+  // Neither shows the page: the listed module, as before; its failures are the
+  // assertions' to report.
+  if (LISTED || !failed) return mountWith(LISTED ?? ROOT);
+  throw failed;
+}

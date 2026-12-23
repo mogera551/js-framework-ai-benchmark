@@ -1,0 +1,32 @@
+{
+  "_what": "§9-4: the files of t-parcel-lookup kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-parcel-lookup/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "core/angular/core.test.ts": "6eafe639b961b13d89c62a740fe2ff68d486e95f9f992d4bef548722c3e27917",
+    "core/angular/fake-api.mjs": "9a162204ecf1dfa22ecb54f8473bcbe826000dbb168d68d45969e4e683a2deb7",
+    "core/angular/mount.ts": "158b70a550358624cb322fc7979f1c43bed32aa8ce0cdc4f9fd9547b95dde231",
+    "core/angular/setup.ts": "67707161c607d8064af2769db352fe2f481ed768959a39fdf74694d8d722ae2f",
+    "core/angular/vitest.config.ts": "3188cb109e981487e5a9c7a5348b3cd0e5c569fa9d9c6da78e08ac2bf1f74e22",
+    "core/assertions.mjs": "155474b4f26415bf0f8e87f4e068e2afb0c54ee06a690ad832e5ceddaa6b270f",
+    "core/react/core.test.ts": "6eafe639b961b13d89c62a740fe2ff68d486e95f9f992d4bef548722c3e27917",
+    "core/react/fake-api.mjs": "9a162204ecf1dfa22ecb54f8473bcbe826000dbb168d68d45969e4e683a2deb7",
+    "core/react/mount.ts": "9b7a71ea7f46000cadee44bae74369c0423bbd12c21e2ea3149e72a1b40e2781",
+    "core/react/setup.ts": "983ad84e54aaf8e6c40193b55409e244a93c9ea45939818a380ebbde70fb7f12",
+    "core/react/vitest.config.ts": "7b8176dd7ecebed7c16acdad8e890aeda384a9134d6385a33b7e2ff6f82e9310",
+    "core/solid/core.test.ts": "6eafe639b961b13d89c62a740fe2ff68d486e95f9f992d4bef548722c3e27917",
+    "core/solid/fake-api.mjs": "9a162204ecf1dfa22ecb54f8473bcbe826000dbb168d68d45969e4e683a2deb7",
+    "core/solid/mount.ts": "859c8dc7da2ed13690c707bf30b46d521f6fc0639eb6472dba50e96114aefb89",
+    "core/solid/setup.ts": "983ad84e54aaf8e6c40193b55409e244a93c9ea45939818a380ebbde70fb7f12",
+    "core/solid/vitest.config.ts": "c0bf9c9912377096d29d860f20d363266a1596e65f8c3e785f83ca3ead698b60",
+    "core/svelte/core.test.ts": "6eafe639b961b13d89c62a740fe2ff68d486e95f9f992d4bef548722c3e27917",
+    "core/svelte/fake-api.mjs": "9a162204ecf1dfa22ecb54f8473bcbe826000dbb168d68d45969e4e683a2deb7",
+    "core/svelte/mount.ts": "ef2b6dd3ff8e52e0a8e641fd91bee4631237c0b5ced7827bba3ef1d59a20bb72",
+    "core/svelte/setup.ts": "983ad84e54aaf8e6c40193b55409e244a93c9ea45939818a380ebbde70fb7f12",
+    "core/svelte/vitest.config.ts": "ba9b2a1a49bf9a72c5f4a7e460927c8182b19f439dbb3c220047dcf7813c7060",
+    "core/vue/core.test.ts": "6eafe639b961b13d89c62a740fe2ff68d486e95f9f992d4bef548722c3e27917",
+    "core/vue/fake-api.mjs": "9a162204ecf1dfa22ecb54f8473bcbe826000dbb168d68d45969e4e683a2deb7",
+    "core/vue/mount.ts": "58fe2a8e814615fcd7d81029b485d5a9c05f3036b1c8b5aa5b8d6a82f2dcc8f0",
+    "core/vue/setup.ts": "983ad84e54aaf8e6c40193b55409e244a93c9ea45939818a380ebbde70fb7f12",
+    "core/vue/vitest.config.ts": "b6d18e75c6cdb72d74be15454e330d62b175f4496ec821a703cf04a8e9c819d4",
+    "variants/v3.md": "f4ab5b519a4aabdf5e9f38b3d06f7f306c2b1fc9effdd6ce072d036afa31fd29"
+  }
+}

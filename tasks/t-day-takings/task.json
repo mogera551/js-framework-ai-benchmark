@@ -7,14 +7,15 @@
     "src/lib/store.ts"
   ],
   "_given_why": "Every variant names src/lib/store.ts as already in the tree, and the core set reads it — the mount empties it or gives it a string before the page opens, and a second page reads what the first one kept. The harness lays it from the framework's reference edition, where it is the same file in every framework (§4.5-c Derivability, audit §224). What the page keeps there, and how it turns that into a string and back, is the subject's: no module of the reference's own logic is handed over.",
-  "pilot_candidate": {
-    "_what": "A 1.1 pilot candidate (audit §297, §323): multi-level derived state, built. Registered with its cell before the pilot runs (§4.1: a version may add tasks to these cells by its pilot), and selected only where the adoption criteria registered before the pilot admit it (the 1.1 working document's Pre-registration): a rate of runs green at their first submission under C2, pooled over the five frameworks, both models, both public wordings and five seeds (100 runs), between 0.3 and 0.8 inclusive; a reference green at every framework; and every core assertion given the same verdict on ten runs of the reference. No difference between frameworks enters it.",
-    "cell": "Generation × L3",
+  "effort_task": {
+    "_what": "A task of 1.1's measurement of the effort of reaching green (the 1.1 working document's Pre-registration, second part; audit §334, §335), one of the fifteen 1.0 did not run. It enters where it stands: its reference is green at every framework of the panel on each of ten runs, and its starting tree is not. No difference between frameworks entered the choice.",
+    "makes": "a page",
+    "history": "Written as a candidate for 1.1's matrix (audit §297, §323), to be admitted by its rate of runs green at the first submission. That rule is withdrawn with the first part's pilot. Live runs have met the task at the smoke and the screen alone (audit §329, §331), where 19 of its 20 screened runs were green at the first submission, and it enters this comparison as it was then, its core set less the faults audit §332 and §334 repaired.",
     "followed_by": "t-department-discount (Modification L4), whose starting tree is this task's reference",
     "validity": "corpus/candidates-1.1.json, by tools/check-candidate.mjs: the reference green at every framework on each of ten runs, the same verdict each time, the shipped tests passing on it (audit §324)",
     "department_choice": "radio buttons and not a select: happy-dom matches no <option> by :checked, which svelte reads a bound select by (audit §324)"
   },
-  "_selected_why": "Not selected: a candidate joins its cell where the pilot admits it, and its manifest says selected then (tools/lib/matrix.mjs reads a non-trap task into every framework's matrix where it is selected).",
+  "_selected_why": "Not selected: selected places a task in §4.1's matrix, which the nine axes are measured over (tools/lib/matrix.mjs), and 1.1 does not measure them again. The runs of this task are named by 1.1's run plan (tools/lib/effort-1.1.mjs).",
   "authored_for": "§4.1's Generation × L3 cell, as a 1.1 candidate beside t-saved-notes. §4.1's L3 is \"API communication, loading / failure handling, routing, persistence, adding tests\", and this is persistence with its failure handling over figures that follow from one list at three levels: a sale's line total; a department's items, takings and share of the day; the day's takings and its leading department. Every figure is read after every kind of change to the list, since a figure kept beside the list rather than worked out from it is right after the changes it was written for and wrong after the others.",
   "ships": {
     "a": {
@@ -35,7 +36,7 @@
     },
     "d": {
       "state": "outstanding",
-      "why": "§4.5-d's pair pool is the ten framework-independent code-producing tasks of §4.1's matrix. A candidate is not in the matrix until the pilot admits it, and D is demoted at 1.1 (§5.2-D's instrument branch), so no pair set is authored before the pilot; whether an admitted candidate joins the pool is decided at the freeze (Step 5)."
+      "why": "§4.5-d's pair pool is the ten framework-independent code-producing tasks of §4.1's matrix. This task is not in the matrix, D is demoted at 1.1 (§5.2-D's instrument branch), and the measurement it is run for reads no pair, so no pair set is authored."
     },
     "e": {
       "state": "exempt",

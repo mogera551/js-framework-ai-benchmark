@@ -1,0 +1,34 @@
+[
+ {
+  "id": "the effort of reaching green, and what 1.1 measures",
+  "kind": "user",
+  "items": [
+   "#6",
+   "carry-forward 19"
+  ],
+  "settled": "1.1 takes the first measurement for the nine axes, whose values stand with the faults §15 names, and compares one quantity on runs of its own: the effort of reaching green, unscored, by a comparison registered before those runs.",
+  "ground": "audit §331, §333 to §335 (the user's decisions on the recommendation, 2026-12-23): the candidates for the matrix were green at the first submission in 57 of 60 screened runs, and none of the first measurement's 142 first misses is a behaviour a user could see go wrong, so success does not tell the frameworks apart at these models; the effort of reaching green was read on the first measurement's runs and does differ, which is why it is compared on tasks that measurement did not run.",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "**This table has thirty-nine data rows.**",
+    "replace": "**This table has forty data rows.**"
+   },
+   {
+    "in": "7.5",
+    "find": "| Discrimination | for every axis and every view, on the version's pilot:",
+    "replace": "| Effort to green | per framework, over code tasks every framework of the panel is given under C2: the model's output tokens from a run's first call to its first green submission, less those of a call whose write the harness refused (§2.2), as the framework's difference from the panel's geometric mean over the tasks, with its 95% interval over tasks; beside it the test over tasks and the pairs it names, the tasks left out for want of green runs, the share of runs given a hint, and the same reading at each model — by the comparison the version registered before its runs (§14-8). Unscored: no axis and no composite reads it |\n| Discrimination | for every axis and every view, on the version's pilot:"
+   },
+   {
+    "in": "7.6",
+    "find": "and is comparable across versions where both agree. The hinted-green share",
+    "replace": "and is comparable across versions where both agree. Effort to green counts the same usage and is read over the same tasks at every framework, so it carries no same-task exception; it is comparable across versions where the tasks, the tools the agent is given and the request configuration agree. The hinted-green share"
+   },
+   {
+    "in": "14",
+    "find": "What reads the documents' text is re-derivable while the sources stay published at those pins. Where one disappears, the version says which quantities that takes out of §2.4's guarantee.",
+    "replace": "What reads the documents' text is re-derivable while the sources stay published at those pins. Where one disappears, the version says which quantities that takes out of §2.4's guarantee.\n8. **A version that takes an earlier measurement may compare a quantity on runs of its own**, outside the axes and the composites. The comparison is registered before those runs, with what it reads, its test and what its result can say (§0.2-4). Its runs carry no version stamp, since no component they ran under is frozen as an object: the publication names the commits they were made at, and publishes them as §2.4 publishes traces. 1.1 is such a version. It takes AOI@2026-12 for the nine axes, whose values stand with the faults §15 names, and compares the effort of reaching green (§7.5's effort to green row). Its other changes are rules for the versions after it (2)."
+   }
+  ]
+ }
+]

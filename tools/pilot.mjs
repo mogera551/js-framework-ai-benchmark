@@ -30,6 +30,7 @@ import { latestFrozen, harnessSelf, harnessStamp, tasksStamp, weightsStamp, regi
 import { runsPerPoint, cellLabel, PER_POINT, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation } from './lib/allocation.mjs';
 import { frozenMatrixOf } from './lib/matrix.mjs';
 import { PARTS, pilotRuns, smokeRuns, screenRuns, prototypeRuns, instrumentState, openSession, stoppedOutside } from './lib/pilot-1.1.mjs';
+import { PARTS as EFFORT_PARTS, effortRuns, effortSmokeRuns } from './lib/effort-1.1.mjs';
 import { parser } from './judge.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
@@ -560,7 +561,8 @@ const PLANS = {
   // --stub runs each distinct cell once with the stub drivers, at no cost, to
   // show the whole allocation runs before any of it is paid for.
   s5: () => stage5Plan(),
-  // 1.1's PILOT (the pre-registration, audit §298; the plan, audit §328): the three
+  // 1.1's PILOT, WITHDRAWN (audit §335) — no paid session of p1.1 or p1.1-proto starts;
+  // what 1.1 runs is e1.1, below. (The pre-registration, audit §298; the plan, §328): the three
   // scored candidates under C2 (300), the Generation L3 candidate under C0 (100), each
   // framework's matrix under C2 at one seed a wording (320) and the continuous-change
   // arm (300), at both models of the set and §6.4's registered values, the submitted
@@ -580,6 +582,16 @@ const PLANS = {
   // no part of it. tools/measure-candidates.mjs --screen reads it.
   'p1.1-screen': () => pilot11ScreenPlan(),
   'p1.1-proto': () => pilot11PrototypePlan(),
+  // 1.1's MEASUREMENT, the effort of reaching green (the pre-registration's second part,
+  // audit §335): the fifteen tasks 1.0 did not run (600), 1.0's ten code tasks that are no
+  // trap at one seed (200) and the continuous-change arm (200), all under C2 at both models
+  // and §6.4's registered values — tools/lib/effort-1.1.mjs builds it. --only <part> runs
+  // one part (new, first, arm); --part <model> one model; --stub runs each distinct cell
+  // once at the stub driver. Its first paid session is the freeze: a later one at another
+  // instrument needs --departure "<reason>". tools/measure-effort.mjs --measurement reads it.
+  'e1.1': () => effort11Plan(),
+  // ITS SMOKE: the twelve tasks no live run has met, once each, before the freeze.
+  'e1.1-smoke': () => effort11SmokePlan(),
   p3: () => {
     const seeds = Number(flag('--seeds', '3'));
     const runs = [];
@@ -879,8 +891,32 @@ function pilot11PrototypePlan() {
   try { return prototypeRuns({ root: ROOT, models, task: flag('--task', null), stub: args.includes('--stub') }); } catch (e) { return refusePlan(`p1.1-proto: ${e.message}`); }
 }
 
+// 1.1's measurement (tools/lib/effort-1.1.mjs, audit §335).
+function effort11Plan() {
+  const models = versionModels('e1.1');
+  const stub = args.includes('--stub');
+  const part = flag('--part', null);
+  const only = flag('--only', null);
+  if (part !== null && !models.includes(part)) refusePlan(`--part names one model of the version's set (${models.join(', ')}), not ${part}`);
+  if (part !== null && stub) refusePlan('--part splits the paid runs; the stub sweep runs every cell once at no model');
+  if (only !== null && !EFFORT_PARTS.includes(only)) refusePlan(`--only names one part of the measurement (${EFFORT_PARTS.join(', ')}), not ${only}`);
+  let runs;
+  try { runs = effortRuns({ root: ROOT, models, stub, only }); } catch (e) { refusePlan(`e1.1: ${e.message}`); }
+  return part === null ? runs : runs.filter((r) => r.model === part);
+}
+
+// Its smoke (tools/lib/effort-1.1.mjs, audit §335).
+function effort11SmokePlan() {
+  const models = versionModels('e1.1-smoke');
+  for (const f of ['--stub', '--part', '--only']) if (args.includes(f)) refusePlan(`e1.1-smoke is twelve paid runs, one a task no live run has met; ${f} is the measurement's`);
+  try { return effortSmokeRuns({ root: ROOT, models }); } catch (e) { return refusePlan(`e1.1-smoke: ${e.message}`); }
+}
+
+// The plans the pre-registration's second part withdraws: read and dry-run, never paid for.
+const WITHDRAWN = ['p1.1', 'p1.1-proto'];
+
 // The plans whose paid sessions record the instrument they ran (openSession).
-const SESSION_FILES = { 'p1.1': 'pilot-1.1.sessions.json', 'p1.1-smoke': 'pilot-1.1-smoke.sessions.json', 'p1.1-screen': 'pilot-1.1-screen.sessions.json', 'p1.1-proto': `pilot-1.1-proto-${flag('--task', 'none')}.sessions.json` };
+const SESSION_FILES = { 'p1.1': 'pilot-1.1.sessions.json', 'p1.1-smoke': 'pilot-1.1-smoke.sessions.json', 'p1.1-screen': 'pilot-1.1-screen.sessions.json', 'e1.1': 'effort-1.1.sessions.json', 'e1.1-smoke': 'effort-1.1-smoke.sessions.json', 'p1.1-proto': `pilot-1.1-proto-${flag('--task', 'none')}.sessions.json` };
 
 // p29's plan (audit §251): the cells §4.2 runs under C3 — Migration L2 / L3 and
 // the selected trap row — at react, one run each, at slice_model and at the
@@ -1168,8 +1204,10 @@ if (dry) {
   process.exit(0);
 }
 
-// A PAID SESSION OF 1.1's PILOT RECORDS THE INSTRUMENT IT RAN (audit §328). 1.1 freezes
-// after its pilot, so the pilot's traces stamp "unfrozen" and only the commits say what
+if (WITHDRAWN.includes(planName) && !args.includes('--stub')) refusePlan(`${planName} is withdrawn by the second part of 1.1's pre-registration (audit §335): what 1.1 runs is --plan e1.1`);
+
+// A PAID SESSION OF 1.1 RECORDS THE INSTRUMENT IT RAN (audit §328). No component of 1.1 is
+// a frozen object of the catalogue, so its traces stamp "unfrozen" and only the commits say what
 // ran: the session starts from clean trees, this repository's and the private one's,
 // and records both commits; commits other than the last session's are a departure.
 if (SESSION_FILES[planName] && !args.includes('--stub')) {

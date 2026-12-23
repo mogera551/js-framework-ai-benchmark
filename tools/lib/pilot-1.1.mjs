@@ -4,6 +4,13 @@
 // screen of the candidates' difficulty, --plan p1.1-screen (audit §330), and the runs of
 // a rewritten candidate's prototype, --plan p1.1-proto --task <id> (audit §332, §333).
 //
+// WITHDRAWN: the second part of the pre-registration (audit §335) withdraws the pilot of
+// 1,020 runs and the rule its candidates were to be admitted by. No run of --plan p1.1 or
+// --plan p1.1-proto was ever made, and tools/pilot.mjs starts no paid session of either;
+// the smoke and the screen were run (audit §329, §331) and no criterion reads them. What
+// 1.1 runs is tools/lib/effort-1.1.mjs, which takes a run's form, the registered values,
+// the arm's chaining and the session record from here.
+//
 // THE FOUR PARTS, 1,020 runs at both models of the version's set:
 //   candidates  the three scored candidates under C2 — 5 frameworks × 2 models × the 2
 //               public wordings × 5 seeds, 100 a task, 300 in all. A candidate is
@@ -100,7 +107,8 @@ export function pilotTasks(root, { record = null } = {}) {
   return { candidates: [...gen, ...mod], c0: gen[0], matrix, series, manifestOf };
 }
 
-function oneRun({ root, dir, artifacts, part, task, framework, model, condition, variant, seed, driver }) {
+/** One run of a plan, under traces/runs/<dir>, its submitted trees kept under <artifacts>. */
+export function oneRun({ root, dir, artifacts, part, task, framework, model, condition, variant, seed, driver }) {
   const base = `${task}.${framework}.${condition}.${variant}.s${seed}`;
   return {
     part, task, framework, condition: `${condition}.${variant}`, trial: seed, model,
@@ -111,7 +119,8 @@ function oneRun({ root, dir, artifacts, part, task, framework, model, condition,
   };
 }
 
-function armRuns({ root, t, cells, dir, artifacts, driverOf }) {
+/** The runs of the arm's series, stage by stage, over the cells given. */
+export function armRuns({ root, t, cells, dir, artifacts, driverOf }) {
   const base = (c, k) => `${t.series.task_prefix}${k}.${c.framework}.c2.${c.variant}.s${c.seed}`;
   return seriesRuns({
     root,

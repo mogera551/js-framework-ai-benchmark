@@ -1,0 +1,27 @@
+{
+  "_what": "§9-4: the files of t-bill-split kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-bill-split/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
+  "files": {
+    "core/angular/core.test.ts": "33118075eb2857c5f857aaf06308be6cebeeb28cc53fe527c2c1ded7cbaa59d4",
+    "core/angular/mount.ts": "b51ca3f26882fb7d49caccb8810c74f4483c4b3ef768f6dddd6d22ecae2190f1",
+    "core/angular/setup.ts": "f22f7b7885b39c9b194056aea3d53f511ffcf770d468265fac2132d4da7fd8e8",
+    "core/angular/vitest.config.ts": "3188cb109e981487e5a9c7a5348b3cd0e5c569fa9d9c6da78e08ac2bf1f74e22",
+    "core/assertions.mjs": "6563bcffc7f54f1eb64087dff65eda007e0b5acc5c30667f49c3db3d281630fc",
+    "core/react/core.test.ts": "33118075eb2857c5f857aaf06308be6cebeeb28cc53fe527c2c1ded7cbaa59d4",
+    "core/react/mount.ts": "1fa89f08cfb3cb236193f8070c611f3a6a8af35f88a26d7c665cf843ba621500",
+    "core/react/setup.ts": "866c3d4ea92d62bb99d82b28d9a1af1b7463745e435b735246f1e766fd452a0a",
+    "core/react/vitest.config.ts": "7b8176dd7ecebed7c16acdad8e890aeda384a9134d6385a33b7e2ff6f82e9310",
+    "core/solid/core.test.ts": "33118075eb2857c5f857aaf06308be6cebeeb28cc53fe527c2c1ded7cbaa59d4",
+    "core/solid/mount.ts": "5a52daab9a7cf6e1c18f0982d911fb695dba49dae95e99a8eacb028fc3072ebd",
+    "core/solid/setup.ts": "866c3d4ea92d62bb99d82b28d9a1af1b7463745e435b735246f1e766fd452a0a",
+    "core/solid/vitest.config.ts": "c0bf9c9912377096d29d860f20d363266a1596e65f8c3e785f83ca3ead698b60",
+    "core/svelte/core.test.ts": "33118075eb2857c5f857aaf06308be6cebeeb28cc53fe527c2c1ded7cbaa59d4",
+    "core/svelte/mount.ts": "8f3ec2996af6711508b061c29d058974e190b0db7be143d2a412fe83d709445b",
+    "core/svelte/setup.ts": "866c3d4ea92d62bb99d82b28d9a1af1b7463745e435b735246f1e766fd452a0a",
+    "core/svelte/vitest.config.ts": "ba9b2a1a49bf9a72c5f4a7e460927c8182b19f439dbb3c220047dcf7813c7060",
+    "core/vue/core.test.ts": "33118075eb2857c5f857aaf06308be6cebeeb28cc53fe527c2c1ded7cbaa59d4",
+    "core/vue/mount.ts": "af0d12ebe488b81635ed2fbd302a760bca5a9575a20a54ae5f0c68ed3af5fc5b",
+    "core/vue/setup.ts": "866c3d4ea92d62bb99d82b28d9a1af1b7463745e435b735246f1e766fd452a0a",
+    "core/vue/vitest.config.ts": "b6d18e75c6cdb72d74be15454e330d62b175f4496ec821a703cf04a8e9c819d4",
+    "variants/v3.md": "4a2adfa2d6d4e2016064e2e8c0097d0b58c59530716e2f75222ac0cf17a109fd"
+  }
+}

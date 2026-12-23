@@ -13,7 +13,7 @@ import { readFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { fOf, permutationP, stream, tP, t95, pairsOf, effortOf, precondition, layout, indexOf, readEffort, onTheseTasks, runToRunSd, designShare, FRAMEWORKS, RULE } from './measure-effort.mjs';
+import { fOf, permutationP, stream, tP, t95, pairsOf, effortOf, precondition, layout, indexOf, readEffort, readArm, onTheseTasks, runToRunSd, designShare, FRAMEWORKS, RULE } from './measure-effort.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let ran = 0; let failures = 0;
@@ -72,6 +72,19 @@ const h = readEffort(hinted);
 check(h.runs_given_a_hint === 44 && h.main.index.vue.percent > 30 && h.without_the_hinted_runs.tasks === 11 && Math.abs(h.without_the_hinted_runs.index.vue.percent - whole.main.index.vue.percent) < 3, 'the runs given a hint are counted, and the reading without them is given');
 check(readEffort(rows.filter((x) => x.task < 't-09')).main.tested === false, 'with nine tasks nothing is tested');
 check(indexOf(layout(rows, TASKS, ['a'])).react.percent < 0 && onTheseTasks(rows, TASKS, ['a', 'b']).ratio > 3, 'on these tasks alone the planted difference stands over the noise of the runs');
+
+// ---- the continuous-change arm
+// Eight blocks of five series; every stage's own size is its own, and vue's grows 15% a stage more.
+const armRows = (more, noise_ = 0.03) => { const out = []; for (const model of ['a', 'b']) for (const wording of ['v1', 'v2']) for (const seed of ['1', '2']) for (const framework of FRAMEWORKS) for (const stage of [1, 2, 3, 4, 5]) out.push({ task: `t-register-${stage}`, stage, framework, model, wording, seed, green: true, output: Math.exp(6 + [0, 0.4, 0.1, 0.9, 0.7][stage - 1] + (framework === 'vue' ? more * stage : 0) + noise_ * z()) }); return out; };
+const grown = readArm(armRows(0.15));
+check(grown.growth.blocks === 8 && grown.growth.differs && near(grown.growth.percent_a_stage.vue.percent, 100 * (Math.exp(0.12) - 1), 1.5) && grown.growth.percent_a_stage.react.percent < 0, "a framework whose changes grow dearer stage by stage is found, its growth against the five's mean", JSON.stringify(grown.growth.percent_a_stage.vue));
+check(grown.stages.length === 5 && grown.stages[4].index.vue.percent > grown.stages[1].index.vue.percent + 20 && grown.stages[3].mean_effort > grown.stages[2].mean_effort, "each stage's index and the five's mean effort at it are given");
+let armFalse = 0; for (let i = 0; i < 40; i++) if (readArm(armRows(0)).growth.differs) armFalse += 1;
+check(armFalse <= 7, 'where no framework grows more, it is read as differing about one time in twenty', `${armFalse} of 40`);
+const stopped = armRows(0.15).map((x) => (x.model === 'a' && x.framework === 'react' && x.stage === 4 ? { ...x, green: false } : x));
+const left = readArm(stopped);
+check(left.growth.blocks === 4 && left.stages[3].blocks === 4 && left.stages[2].blocks === 8 && JSON.stringify(left.stages_ended_green['react|a']) === '[4,4,4,4]', 'a stage that does not end green takes its block out of the growth and of that stage, and is counted among the stages');
+check(readArm(stopped.filter((x) => !(x.model === 'b' && x.seed === '2'))).growth.tested === false, 'with fewer than four whole blocks the growth is not tested');
 
 // ---- 1.0's record, where its traces are here
 const RECORD = join(ROOT, 'corpus', 'effort-1.0.json');

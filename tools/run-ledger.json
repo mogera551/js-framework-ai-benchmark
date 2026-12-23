@@ -3,7 +3,7 @@
   "_the_cap_is_a_decision": "Set to 25 by the user on 2026-09-09, alongside the same limit on the Anthropic Console workspace the key is scoped to — two independent valves, either of which stops the spend on its own. A cap is never defaulted: an unset cap refuses rather than assumes. Raised to 45 with the p5 plan (commit a74684f). Raised to 80 by the user on 2026-10-10 (audit §216), out of October 2026's budget of 200, for the remaining slice_model smoke cells and the effort measurement; the user raises the Console workspace limit alongside. Raised to 160 by the user on 2026-10-10 (audit §217), for Stage 4 (a) at slice_model: the ladder-calibration arm and the L1 saturation check at the registered allocation. Raised to 180 by the user on 2026-10-10 (audit §219), to complete p11. The Console workspace limit, the independent valve, stopped October at $100.44 before this cap was reached, so p11 resumes when that limit resets on 2026-11-01. Raised to 225 by the user on 2026-10-11 (audit §222), for p12, the L1 saturation arm re-taken on the task set §221 corrected; at 225 October can reach at most 192.85, inside the Console limit of 200. Raised to 290 by the user on 2026-11-19 (audit §239), for 0.9's C-mix check (p25, §3.5, 300 runs, about $20) and part (b) of 0.9's Stage 4 (about $60); November 2026 reaches about $98 on this ledger at both, and the Console workspace limit, the independent valve, is the user's to keep above that plus whatever else the key spends. Raised to 300 by the user on 2026-12-01 (audit §251), for a smoke of claude-sonnet-5-5, the panel's second model, which had not run in this repository: about $3 to $5 over the slice cells and the matrix cells Stage 5 runs. The user has put the remaining promotional credit ($117.84, and $200 more due on 2026-12-08) wholly to this repository, and the other user of the key no longer calls the API, so the Console balance and this ledger should now move together. Raised to 380 by the user on 2026-12-04 (audit §258) for Stage 5’s sonnet-5-5 half: 2,800 runs at the floor allocation, estimated at about $98, the remaining $112.40 inside the credit then held; the opus half follows the credit due on 2026-12-08. Raised to 500 on 2026-12-08 (audit §260), with the user's go-ahead once the $200 credit arrived, for the re-run of Stage 5's sonnet-5-5 half under tasks@cf2c85b9a402e192 (audit §259 withdrew the first): 2,800 runs, estimated at about $80 — the four frameworks the withdrawn half measured at $0.022 to $0.029 a run, and angular at about the same once §259's fix stops failing its runs. The headroom reaches what the withdrawn half's angular rate would cost (about $117), so the re-run does not stop at the cap as §258's did, and it stays inside the credit. The opus half needs more credit than will remain. Raised to 675 on 2026-12-11 (audit §262), with the user's go-ahead once $100 of credit was added, for Stage 5's opus-5-5 half: 2,800 runs, estimated at about $170 ($150 to $190) from the sonnet half's $74.00 actual, opus's prices being exactly twice sonnet's in every token category, scaled by the two models' token ratios on cells both have run. The Console balance was $226 at 454.03 spent, so the credit runs out at about 680.03; the cap sits about $5 below that, so that the ledger's valve stops the spend before the credit does — an exhausted credit refuses every call and aborts every remaining run, as the expired key did (carry-forward item 12) — and about $31 above the estimate's upper end. Raised to 774 by the user on 2026-12-22 (audit §330), for 1.1's difficulty screen (60 runs, about $6.4) and its pilot (1,020 runs, about $84 to $90 at the smoke's prices). The Console balance was $124.19 at 654.91 spent, so the credit runs out at about 779.10, and the cap sits about $5 below that, as at §262; the Console's monthly limit was $680 with $390.65 used. A pilot about a third dearer than its estimate stops at the cap.",
   "_what_a_run_entry_carries": "when, task/framework/model/driver, the API call count, the token totals the API reported (input, output, cache read, cache creation), the cost computed from the harness's price table, and how the run ended.",
   "cap_usd": 774,
-  "spent_usd": 663.468961,
+  "spent_usd": 664.508555,
   "runs": [
     {
       "at": "2026-09-09T00:00:00.000Z",
@@ -396623,6 +396623,486 @@
       },
       "per_call": "2215/tool_use/200 24441/tool_use/200 1131/tool_use/200 4076/end_turn/200",
       "trace": "traces/runs/pilot-1.1-screen-claude-sonnet-5-5/t-department-discount.angular.c2.v2.s101.json"
+    },
+    {
+      "at": "2026-12-23T06:44:04.089Z",
+      "task": "t-seat-plan",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 1949,
+      "cache_read_input_tokens": 15836,
+      "cache_creation_input_tokens": 5682,
+      "cost_usd": 0.070605,
+      "status": "green",
+      "api_ms": 15950,
+      "harness_ms": 45983,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2062,
+          "p90": 7886,
+          "max": 7886
+        }
+      },
+      "per_call": "2062/tool_use/200 1467/tool_use/200 7886/tool_use/200 655/tool_use/200 3880/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-opus-5-5/t-seat-plan.react.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T06:45:07.994Z",
+      "task": "t-bill-split",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1753,
+      "cache_read_input_tokens": 9295,
+      "cache_creation_input_tokens": 4509,
+      "cost_usd": 0.029752,
+      "status": "green",
+      "api_ms": 14568,
+      "harness_ms": 37250,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1642,
+          "p90": 7271,
+          "max": 7271
+        }
+      },
+      "per_call": "1642/tool_use/200 7271/tool_use/200 1562/tool_use/200 4093/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-sonnet-5-5/t-bill-split.vue.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T06:47:07.111Z",
+      "task": "t-quiz-round",
+      "framework": "svelte",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 2037,
+      "cache_read_input_tokens": 14795,
+      "cache_creation_input_tokens": 6509,
+      "cost_usd": 0.076292,
+      "status": "green",
+      "api_ms": 19225,
+      "harness_ms": 81178,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2065,
+          "p90": 10379,
+          "max": 10379
+        }
+      },
+      "per_call": "2065/tool_use/200 1124/tool_use/200 10379/tool_use/200 940/tool_use/200 4716/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-opus-5-5/t-quiz-round.svelte.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T06:48:33.863Z",
+      "task": "t-member-table",
+      "framework": "solid",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1966,
+      "cache_read_input_tokens": 11837,
+      "cache_creation_input_tokens": 5714,
+      "cost_usd": 0.035149,
+      "status": "green",
+      "api_ms": 14888,
+      "harness_ms": 57142,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1725,
+          "p90": 8675,
+          "max": 8675
+        }
+      },
+      "per_call": "1725/tool_use/200 8675/tool_use/200 1121/tool_use/200 3367/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-sonnet-5-5/t-member-table.solid.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T06:51:30.857Z",
+      "task": "t-packing-bags",
+      "framework": "angular",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 7,
+      "input_tokens": 18,
+      "output_tokens": 5432,
+      "cache_read_input_tokens": 78442,
+      "cache_creation_input_tokens": 21130,
+      "cost_usd": 0.23005,
+      "status": "green",
+      "api_ms": 46329,
+      "harness_ms": 101231,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 6,
+          "end_turn": 1
+        },
+        "attempts": 7,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 3042,
+          "p90": 28953,
+          "max": 28953
+        }
+      },
+      "per_call": "2383/tool_use/200 3042/tool_use/200 3794/tool_use/200 28953/tool_use/200 1316/tool_use/200 1295/tool_use/200 5545/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-opus-5-5/t-packing-bags.angular.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T06:52:58.742Z",
+      "task": "t-parcel-lookup",
+      "framework": "react",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1819,
+      "cache_read_input_tokens": 12001,
+      "cache_creation_input_tokens": 5762,
+      "cost_usd": 0.033815,
+      "status": "green",
+      "api_ms": 12307,
+      "harness_ms": 54563,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1669,
+          "p90": 7684,
+          "max": 7684
+        }
+      },
+      "per_call": "1669/tool_use/200 7684/tool_use/200 721/tool_use/200 2233/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-sonnet-5-5/t-parcel-lookup.react.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T06:54:58.316Z",
+      "task": "t-habit-week",
+      "framework": "vue",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 6,
+      "input_tokens": 14,
+      "output_tokens": 3144,
+      "cache_read_input_tokens": 22895,
+      "cache_creation_input_tokens": 6958,
+      "cost_usd": 0.102305,
+      "status": "green",
+      "api_ms": 27826,
+      "harness_ms": 58984,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 5,
+          "end_turn": 1
+        },
+        "attempts": 6,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1932,
+          "p90": 15310,
+          "max": 15310
+        }
+      },
+      "per_call": "2461/tool_use/200 1923/tool_use/200 15310/tool_use/200 1932/tool_use/200 846/tool_use/200 5354/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-opus-5-5/t-habit-week.vue.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T12:24:25.597Z",
+      "task": "t-stock-room",
+      "framework": "solid",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 5,
+      "input_tokens": 12,
+      "output_tokens": 8789,
+      "cache_read_input_tokens": 31220,
+      "cache_creation_input_tokens": 12872,
+      "cost_usd": 0.246432,
+      "status": "green",
+      "api_ms": 81537,
+      "harness_ms": 45628,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 4,
+          "end_turn": 1
+        },
+        "attempts": 5,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 5689,
+          "p90": 66164,
+          "max": 66164
+        }
+      },
+      "per_call": "2538/tool_use/200 66164/tool_use/200 5689/tool_use/200 891/tool_use/200 6254/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-opus-5-5/t-stock-room.solid.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T12:25:45.611Z",
+      "task": "t-contact-edit",
+      "framework": "angular",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2169,
+      "cache_read_input_tokens": 10607,
+      "cache_creation_input_tokens": 5449,
+      "cost_usd": 0.036393,
+      "status": "green",
+      "api_ms": 15855,
+      "harness_ms": 54485,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1755,
+          "p90": 9506,
+          "max": 9506
+        }
+      },
+      "per_call": "1755/tool_use/200 9506/tool_use/200 1453/tool_use/200 3141/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-sonnet-5-5/t-contact-edit.angular.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T12:26:48.810Z",
+      "task": "t-playlist-order",
+      "framework": "react",
+      "model": "claude-opus-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 1754,
+      "cache_read_input_tokens": 8724,
+      "cache_creation_input_tokens": 4162,
+      "cost_usd": 0.057675,
+      "status": "green",
+      "api_ms": 17464,
+      "harness_ms": 33897,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2365,
+          "p90": 9339,
+          "max": 9339
+        }
+      },
+      "per_call": "2365/tool_use/200 9339/tool_use/200 1187/tool_use/200 4573/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-opus-5-5/t-playlist-order.react.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T12:27:36.274Z",
+      "task": "t-album-choose",
+      "framework": "vue",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 2195,
+      "cache_read_input_tokens": 9507,
+      "cache_creation_input_tokens": 4622,
+      "cost_usd": 0.034476,
+      "status": "green",
+      "api_ms": 16558,
+      "harness_ms": 27748,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 1625,
+          "p90": 9455,
+          "max": 9455
+        }
+      },
+      "per_call": "1575/tool_use/200 9455/tool_use/200 1625/tool_use/200 3903/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-sonnet-5-5/t-album-choose.vue.c2.v1.s1.json"
+    },
+    {
+      "at": "2026-12-23T12:29:18.452Z",
+      "task": "t-week-board",
+      "framework": "svelte",
+      "model": "claude-sonnet-5-5",
+      "driver": "anthropic",
+      "request": {
+        "thinking": "adaptive",
+        "effort": "high",
+        "max_tokens": 32000,
+        "call_timeout_ms": 900000
+      },
+      "calls": 4,
+      "input_tokens": 10,
+      "output_tokens": 5592,
+      "cache_read_input_tokens": 18446,
+      "cache_creation_input_tokens": 11546,
+      "cost_usd": 0.08665,
+      "status": "green",
+      "api_ms": 37970,
+      "harness_ms": 50696,
+      "api": {
+        "final_stop_reason": "end_turn",
+        "stop_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        },
+        "attempts": 4,
+        "retried_calls": 0,
+        "failed_calls": 0,
+        "non_2xx": {},
+        "call_ms": {
+          "p50": 2567,
+          "p90": 29478,
+          "max": 29478
+        }
+      },
+      "per_call": "2051/tool_use/200 29478/tool_use/200 2567/tool_use/200 3874/end_turn/200",
+      "trace": "traces/runs/effort-1.1-smoke-claude-sonnet-5-5/t-week-board.svelte.c2.v1.s1.json"
     }
   ]
 }

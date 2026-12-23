@@ -1154,6 +1154,13 @@ again, and what each waits for is written before 1.1 is adopted.
   runs and `e1.1-smoke` the twelve that price them; `p1.1` and `p1.1-proto` start no paid
   session any more. `tools/measure-effort.mjs --measurement` reads the runs, the arm's
   growth included. No paid run was made.
+- **The smoke of the twelve new tasks: done (audit §336, approved by the user).** Twelve
+  runs, $1.04, every one green at its first submission, no write refused, one idle hint.
+  One run was cut off when the PC's battery ran out and was made again by the same command.
+  The effort reader agrees with the ledger on all twelve. Nothing is repaired, so the
+  instrument is as the registration's commit has it. The estimate for `--plan e1.1` made
+  again on these prices is $73–85 for its 1,000 runs and about 27 hours, and the user
+  approves it before it starts.
 - **How the candidates are made harder: decided (audit §332, the user's decision on the
   recommendation), and no longer needed (audit §335).** A rewritten candidate is prototyped at one framework, and about ten
   paid runs read its difficulty before the other four editions are made; what it must keep

@@ -58754,7 +58754,8 @@ pilot の他の部分（1.0 の 16 課題の C2、Generation L3 の C0）は既�
 
 - 検算 `effort-verify` は 2,097 個の値を比べ、すべて一致した。締めの一言を除いた 2 つの読み方もこれに入る。CSV は 22 列になった。
 - `test-matrix` 50/50、`test-build-1.1` 20/20、`test-freeze` 61/61、`test-bundle` 47/47、`test-publish-effort` 34/34、`test-measure-effort-beside` 17/17。
-- 全体の検査の結果は commit の文に書く。
+- 全体：`check:quick` 23/23、`test:quick` 53/53。
+- §340 の commit（`18e4dc4f`）から集合を仮に組み直した。21,884 ファイル、53.2 MB。`verify.mjs` と `verify-effort.mjs` は通り、利用者の名前・メールアドレス・API キー・ホームのパスは見つからなかった。非公開 repo の全ファイルとバイトで照合し、一致したのは、課題に付く検査の組み立て用のファイル（`mount.ts`、`setup.ts`、`fake-api.mjs`）と、雛形と、公開済みの下書きだけである。公開しない検査の本体と 3 つ目の文面は入っていない。
 
 ### 7. 残ること
 

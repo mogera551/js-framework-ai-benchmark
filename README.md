@@ -32,7 +32,7 @@ yet.
 
 | Directory | Holds |
 |---|---|
-| `tasks/` | The tasks: 51 made for 1.0 and 20 that 1.1 added. Wordings, starting trees, references and negative controls. The core assertions and third wordings written for 1.1 are kept elsewhere, and `withheld.json` names them by digest |
+| `tasks/` | The tasks: 51 made for 1.0 and 20 that 1.1 added. Wordings, starting trees, references and negative controls. The core assertions and third wordings written for 1.1 are kept elsewhere, and each such task's `withheld.json` names them by digest |
 | `catalog/` | The norm catalog, its violation examples (`catalog/examples`), the panel, and the frozen registry, harness and task objects |
 | `corpus/` | The sealed documentation corpus (its seal, `manifest.json`), and the records the measurements and calibrations wrote |
 | `ladder/` | The hint ladder (§2.3) |

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "adoption: the title block",
+  "kind": "user",
+  "settled": "1.1 is adopted on 2026-12-25 and is canonical.",
+  "ground": "audit §341: the user's decision of 2026-12-25, after the two reviews of audit §340.",
+  "edits": [
+   {
+    "in": "title",
+    "find": "**Version**: 1.1 — draft\n**Date**: 2026-12-20 (draft)",
+    "replace": "**Version**: 1.1\n**Date**: 2026-12-25"
+   },
+   {
+    "in": "title",
+    "find": "**Status**: Design proposal — 1.1, not adopted; 1.0 (`docs/AOI-spec-1.0.md`) is canonical until it is. 1.1 is 1.0's text with a recorded diff: every change is in `docs/AOI-spec-1.1-changes/` with its ground and the items of `docs/AOI-spec-1.1-draft.md` it bears on, and `tools/consolidate/build-1.1.mjs` builds this file from them. 1.1 takes",
+    "replace": "**Status**: Design proposal — **1.1, adopted; this edition is canonical and supersedes 1.0 and every earlier design document.** It is 1.0's text with a recorded diff: `docs/AOI-spec-1.1-changes/` holds every change with its ground and the items of `docs/AOI-spec-1.1-draft.md` it bears on, and `tools/consolidate/build-1.1.mjs --check` shows that this text is what they make. It takes"
+   }
+  ]
+ },
+ {
+  "id": "adoption: the record the next measurement reads",
+  "kind": "user",
+  "settled": "What is open is in 1.1's own carry-forward record, under the numbers of 1.0's, with a table of the items 1.1's text closed.",
+  "ground": "audit §341: 1.0's record is closed at 1.1's adoption, as 0.9's was at 1.0's (audit §287). Every number §15 gives is in 1.1's record, open or in its table of closed items.",
+  "edits": [
+   {
+    "in": "15",
+    "find": "A number in parentheses is the item of `docs/AOI-spec-1.0-carry-forward.md` the next measurement takes it up by.",
+    "replace": "A number in parentheses is the item of `docs/AOI-spec-1.1-carry-forward.md` it goes by: open there for the next measurement, or listed there with the rule of this text that closed it. The evidence is in the closed records before it, `docs/AOI-spec-1.0-carry-forward.md` and `docs/AOI-spec-0.9-carry-forward.md`."
+   }
+  ]
+ },
+ {
+  "id": "adoption: what the comparison was made with",
+  "kind": "limitation",
+  "settled": "§16 says that the tasks, the checks and the tools were written with the maker of the two models compared, and three of the fifteen tasks first with one of the two.",
+  "ground": "audit §341: the user's decision of 2026-12-25 that the publication says so. The commits name the model each was written with: t-day-takings, t-department-discount and t-book-search came in with Claude Opus 5.5 (d2cf6a6e, 61c36ad6, ec7f8a7e) and the other twelve with Claude Opus 5.6 (57193b3c).",
+  "edits": [
+   {
+    "in": "15",
+    "find": "7. The tasks' author knew the first measurement's figures.",
+    "replace": "7. The tasks' author knew the first measurement's figures. The tasks, their checks and the tools were written with Claude, which comes from the maker of the two models compared. Three of the fifteen tasks were first written with claude-opus-5-5, which is one of the two."
+   }
+  ]
+ },
+ {
+  "id": "adoption: where the design decisions not taken are recorded",
+  "kind": "correction",
+  "settled": "Appendix A points at 1.1's own rationale file.",
+  "ground": "audit §341: 1.1's rationale file holds the appendix word for word, and 1.0's was named by carry-over.",
+  "edits": [
+   {
+    "in": "Appendix A",
+    "find": "under this heading in `docs/AOI-spec-1.0-rationale.md`.",
+    "replace": "under this heading in `docs/AOI-spec-1.1-rationale.md`."
+   }
+  ]
+ }
+]

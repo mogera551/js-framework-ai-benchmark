@@ -1,8 +1,12 @@
 # AOI 1.0 — what the next measurement takes up
 
-**Opened 2026-12-17, when 1.0 was adopted (audit §287).** This is the one list of what is
-open. Nothing here amends 1.0: an adopted edition is not edited, and a finding made after
-its adoption is added here.
+**Closed 2026-12-25, when 1.1 was adopted (audit §341).** What is open goes on in
+`docs/AOI-spec-1.1-carry-forward.md`, under the same numbers, with a table of the items
+1.1's text closed. This file keeps the evidence and is not added to.
+
+**Opened 2026-12-17, when 1.0 was adopted (audit §287).** Until 2026-12-25 this was the one
+list of what is open. Nothing here amends 1.0: an adopted edition is not edited, and a
+finding made after its adoption was added here.
 
 - **The numbers are those of 0.9's record**, so that a number means the same item in
   both. `docs/AOI-spec-0.9-carry-forward.md` is closed. It keeps each item's full

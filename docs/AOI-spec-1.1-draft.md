@@ -1,14 +1,13 @@
 # AOI 1.1 — draft
 
-**Opened 2026-12-19 (audit §289).** This is the working document of the next
-version and not its specification. 1.0 (`docs/AOI-spec-1.0.md`) stays canonical
-and is not edited. What is open is in `docs/AOI-spec-1.0-carry-forward.md` and
-in the repository's issues; this document says which of them 1.1 takes up, in
-what order, and what the user decided.
+**Opened 2026-12-19 (audit §289). Closed 2026-12-25: 1.1 is adopted and canonical
+(`docs/AOI-spec-1.1.md`, audit §341).** This was the working document and not the
+specification. It is kept as the record of what 1.1 took up of the issues and of
+`docs/AOI-spec-1.0-carry-forward.md`, in what order, what was registered before its runs,
+and what the user decided. What is open goes on in `docs/AOI-spec-1.1-carry-forward.md`.
 
-"1.1" is a working name. The number is fixed at adoption. Whatever it is, the
-comparison with AOI@2026-12 is what §7.6's declaration says, and not what the
-number suggests.
+The comparison with AOI@2026-12 is what §7.6's declaration says, and not what the
+version's number suggests.
 
 ---
 
@@ -1263,13 +1262,17 @@ effort read counts the message a model writes after its green submission, which 
 registration's words leave out: 10.5% of the effort, one message in every run. The page says
 so, and names a pair only where every reading has it.
 
-What is left for 1.1:
+**1.1 is adopted (audit §341).** The user took the recommendation on all four questions:
 
-- the user's decisions: how that message is treated, whether the page says that it was made
-  with Claude, and the adoption;
-- the set built from the adopting commit;
-- after the set, the wordings that can be read either way and t-book-search's starting tree
-  (carry-forward 32).
+- the registered figures stay, the page says that they count the closing message, and a pair
+  is named only where every reading has it;
+- the page says that the tasks, the checks, the tools and the page were written with Claude,
+  three of the tasks first with one of the two models compared;
+- 1.1's set names 1.0's for the first measurement's 5,600 runs;
+- the text is adopted as it stands.
+
+The set of §2.4 is built from the adopting commit. After it, the wordings that can be read
+either way and t-book-search's starting tree can move (carry-forward 32).
 
 For a scored measurement of the nine axes:
 
@@ -1335,3 +1338,4 @@ For a scored measurement of the nine axes:
 | 2026-12-23 | Step 4: what follows a refused write in the same response is refused with it, and every core set presses one at a time, before any further paid run; 1.0's values stand and its publication names both faults, with a note on reading react's L curve; 1.1 compares the effort of reaching green, success being its precondition, and the pre-registration is written again for it — on the recommendation | §334 |
 | 2026-12-23 | Step 4: fifteen new tasks for the main test, ten of them written for it (1); the nine axes not measured again in 1.1, 1.0's values standing with their known faults (2); the continuous-change arm run after the main part at two seeds a wording (3). The pre-registration's second part is in force — on the recommendation | §335 |
 | 2026-12-24 | Step 5: the main runs are stopped after run 460, `run_tests` is repaired to say why a test failed, and the plan goes on from run 461 as a departure; the frameworks are said to differ only where the registered reading and the one without the runs so hurt both have it; the whole goes to $100 at most — on the recommendation | §337 |
+| 2026-12-25 | 1.1 is adopted: the registered figures stay with the closing message disclosed and four pairs named; the page says it was made with Claude; 1.1's set names 1.0's for the first measurement's runs — on the recommendation | §341 |

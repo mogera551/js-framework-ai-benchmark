@@ -1,8 +1,9 @@
 # AOI 1.1 — publication
 
 AOI measures how well AI coding agents work with five JavaScript frameworks: Angular,
-React, Solid, Svelte and Vue. Version 1.1 asks one question. **Does the framework change how
-much an agent has to write before its work is right?**
+React, Solid, Svelte and Vue. Version 1.1, adopted on 2026-12-25, asks one
+question. **Does the framework change how much an agent has to write before its work is
+right?**
 
 On these tasks and at these two models, it does. Agents wrote more to get there with Angular
 than with Svelte, React or Solid, and less with React than with Solid. No other order
@@ -120,7 +121,12 @@ readings that leave one task out.
    ways: about where an element stands on the page, or whether it must be there while it is
    empty. Five of the 11 were Svelte's and none was Vue's. That is a fault of the tasks. The
    runs count as they were made.
-8. **The author of the tasks knew 1.0's figures**, in which Angular's runs were also the
+8. **The tasks, the checks, the tools and this page were written with Claude**, which comes
+   from the maker of the two models compared. Three of the 15 tasks were first written with
+   Claude Opus 5.5, which is itself one of the two. The other twelve were written with Claude
+   Opus 5.6, and so were this page and the program that reads the result. Whether that favours
+   one framework over another was not measured.
+9. **The author of the tasks knew 1.0's figures**, in which Angular's runs were also the
    longest. No difference between frameworks was looked at in choosing or writing one.
 
 ## Other readings

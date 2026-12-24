@@ -12,6 +12,10 @@ next version. Until its adoption every change was recorded in
 specification and the rationale file from the record. The record stays, and `--check` shows
 that the two files are still what it makes.
 
+1.1 was made the same way, from 1.0's text and `docs/AOI-spec-1.1-changes/`, by
+`tools/consolidate/build-1.1.mjs`. It was adopted on 2026-12-25 and is not edited. What is
+found after it goes to `docs/AOI-spec-1.1-carry-forward.md`.
+
 **The lists of what a revision moves**
 
 - *Registry-value list.* run_limit has an entry of its own. A revision of any of its

@@ -14,8 +14,9 @@
 // Exit status: 0 when it passes, 1 when a change is refused, 2 on usage error.
 //
 // WHY. As for 1.0 (build-1.0.mjs): 1.1 is 1.0 with a diff that can be reviewed, and a
-// change that is not in the record cannot be in the text. 1.0 is canonical and never
-// edited. Until 1.1 is adopted its text is a product of this tool.
+// change that is not in the record cannot be in the text. 1.1 was adopted on 2026-12-25
+// (audit §341) and is not edited, nor is 1.0: --check shows that it is still what the
+// record makes.
 //
 // A CHANGE is build-1.0.mjs's — id, kind, settled, ground, edits or no_edit, applied by
 // its build() with every refusal it makes, a moved §6.4 value among them — and the

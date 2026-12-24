@@ -5,11 +5,11 @@ JavaScript frameworks: Angular, React, Solid, Svelte and Vue. Agents run tasks u
 controlled conditions; every run leaves a trace, and the index's axes are computed from the
 traces by the tools in this repository.
 
-**Status.** Version 1.0 was adopted on 2026-12-17. Its first measurement, AOI@2026-12, is
-5,600 runs at two models (claude-opus-5-5 and claude-sonnet-5-5). It mostly could not tell
-the frameworks apart, since nearly every run succeeded. Version 1.1 keeps those scores and
-compares one more thing on 1,000 runs of its own: how much an agent writes before its work is
-right. Its runs are made and its text is written; it is not adopted yet.
+**Status.** Version 1.1 was adopted on 2026-12-25. It compares how much an agent writes
+before its work is right, on 1,000 runs at two models (claude-opus-5-5 and
+claude-sonnet-5-5), and found a difference between some of the frameworks. For the nine axes
+it keeps the scores of version 1.0's measurement, AOI@2026-12: 5,600 runs at the same two
+models, which mostly could not tell the frameworks apart, since nearly every run succeeded.
 
 ## Read first
 
@@ -17,16 +17,14 @@ right. Its runs are made and its text is written; it is not adopted yet.
 |---|---|
 | 1.1's comparison of the frameworks, and how far it can be trusted | [docs/AOI-1.1-publication.md](docs/AOI-1.1-publication.md) |
 | The first measurement's values, and how far they can be trusted | [docs/AOI-1.0-publication.md](docs/AOI-1.0-publication.md), then [docs/AOI-0.9-publication.md](docs/AOI-0.9-publication.md) |
-| The rules the values are made by | [docs/AOI-spec-1.0.md](docs/AOI-spec-1.0.md) (§15 lists what the first measurement lacks) |
-| Why each rule is what it is | [docs/AOI-spec-1.0-rationale.md](docs/AOI-spec-1.0-rationale.md) |
-| What is open | [docs/AOI-spec-1.0-carry-forward.md](docs/AOI-spec-1.0-carry-forward.md) and the issues |
-| The text of 1.1, not adopted yet, and what it leaves open | [docs/AOI-spec-1.1.md](docs/AOI-spec-1.1.md), [docs/AOI-spec-1.1-carry-forward.md](docs/AOI-spec-1.1-carry-forward.md) |
+| The rules the values are made by | [docs/AOI-spec-1.1.md](docs/AOI-spec-1.1.md) (§15 lists what the first measurement lacks, §16 what the comparison lacks); 1.0's edition is [docs/AOI-spec-1.0.md](docs/AOI-spec-1.0.md) |
+| Why each rule is what it is | [docs/AOI-spec-1.1-rationale.md](docs/AOI-spec-1.1-rationale.md) |
+| What is open | [docs/AOI-spec-1.1-carry-forward.md](docs/AOI-spec-1.1-carry-forward.md) and the issues |
 | How 1.1 was planned and what was registered before its runs | [docs/AOI-spec-1.1-draft.md](docs/AOI-spec-1.1-draft.md), [docs/AOI-1.1-registration.md](docs/AOI-1.1-registration.md) |
 | How every decision was reached | [docs/AOI-spec-0.6-consistency-audit.ja.md](docs/AOI-spec-0.6-consistency-audit.ja.md) (the audit record, in Japanese, §1 to the latest) |
 
-The traces, the submitted trees and the task wordings of the first measurement are
-published as a separate set (§2.4 of the specification), with a verifier. It is not public
-yet.
+The traces, the submitted trees and the task wordings of each version are assembled as a
+separate set (§2.4 of the specification), with a verifier. The sets are not public yet.
 
 ## What is where
 
@@ -37,7 +35,7 @@ yet.
 | `corpus/` | The sealed documentation corpus (its seal, `manifest.json`), and the records the measurements and calibrations wrote |
 | `ladder/` | The hint ladder (§2.3) |
 | `schema/` | The trace, catalog and injection schemas |
-| `tools/` | Every instrument: the harness, the pilot driver, the measurements, the checks, the scorer (`tools/score/`), and the tools that built 1.0's text (`tools/consolidate/`) |
+| `tools/` | Every instrument: the harness, the pilot driver, the measurements, the checks, the scorer (`tools/score/`), and the tools that built the texts of 1.0 and 1.1 (`tools/consolidate/`) |
 | `traces/` | Synthetic conformance traces. Live runs go to `traces/runs/`, which is not committed |
 | `docs/` | The specification by version, the publication, and the audit record |
 

@@ -1,10 +1,11 @@
 # AOI 1.1 — what a later version takes up
 
-**This is the list of what is open once 1.1 is adopted.** Until then
-`docs/AOI-spec-1.0-carry-forward.md` is. Nothing here amends 1.1: an adopted edition is not
-edited, and a finding made after its adoption is added here.
+**Opened 2026-12-25, when 1.1 was adopted (audit §341).** This is the one list of what is
+open. Nothing here amends 1.1: an adopted edition is not edited, and a finding made after
+its adoption is added here.
 
-- **The numbers are those of 1.0's record.** It keeps each item's evidence, and each item
+- **The numbers are those of 1.0's record**, `docs/AOI-spec-1.0-carry-forward.md`, which is
+  closed. It and 0.9's record before it keep each item's evidence, and each item
   below gives what is open in it. An item that came as an issue alone keeps the issue's
   number.
 - **New items go on from 30.**

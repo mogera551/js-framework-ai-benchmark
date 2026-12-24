@@ -10,7 +10,7 @@ frameworks at two models (claude-opus-5-5 and claude-sonnet-5-5).
 | The values, the version stamp and every diagnostic row | `docs/AOI-0.9-publication.md`, and `corpus/publication-0.9.json` for a program |
 | The rules the values were made by | `docs/AOI-spec-1.0.md` |
 | What the measurement lacks | §15 of the specification |
-| What the next measurement changes | `docs/AOI-spec-1.0-carry-forward.md` |
+| What the next measurement changes | `docs/AOI-spec-1.1-carry-forward.md` |
 
 The publication keeps 0.9's name. Its stamp and its registry object are 0.9's, and 1.0
 moves no published value.

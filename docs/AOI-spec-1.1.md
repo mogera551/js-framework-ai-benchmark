@@ -1,8 +1,8 @@
 # JS Framework AI Operable Index (AOI) — Design Specification
 
-**Version**: 1.1 — draft
-**Date**: 2026-12-20 (draft)
-**Status**: Design proposal — 1.1, not adopted; 1.0 (`docs/AOI-spec-1.0.md`) is canonical until it is. 1.1 is 1.0's text with a recorded diff: every change is in `docs/AOI-spec-1.1-changes/` with its ground and the items of `docs/AOI-spec-1.1-draft.md` it bears on, and `tools/consolidate/build-1.1.mjs` builds this file from them. 1.1 takes 1.0's measurement, AOI@2026-12, for the nine axes, and no change moves a value of it. It compares one quantity on runs of its own, the effort of reaching green (§14-8, §16). The reasons for the rules are in `docs/AOI-spec-1.1-rationale.md`, under the heading of the section each belongs to; that file is not normative, and a reason another section cites by name stays here. The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`, as `docs/AOI-spec-1.0-editing.md` amends them; they bind its editors, and no run, score or publication. The history of the text is in the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records.
+**Version**: 1.1
+**Date**: 2026-12-25
+**Status**: Design proposal — **1.1, adopted; this edition is canonical and supersedes 1.0 and every earlier design document.** It is 1.0's text with a recorded diff: `docs/AOI-spec-1.1-changes/` holds every change with its ground and the items of `docs/AOI-spec-1.1-draft.md` it bears on, and `tools/consolidate/build-1.1.mjs --check` shows that this text is what they make. It takes 1.0's measurement, AOI@2026-12, for the nine axes, and no change moves a value of it. It compares one quantity on runs of its own, the effort of reaching green (§14-8, §16). The reasons for the rules are in `docs/AOI-spec-1.1-rationale.md`, under the heading of the section each belongs to; that file is not normative, and a reason another section cites by name stays here. The rules for writing and revising this document are in `docs/AOI-spec-0.9-editing.md`, as `docs/AOI-spec-1.0-editing.md` amends them; they bind its editors, and no run, score or publication. The history of the text is in the earlier editions, the audit (`docs/AOI-spec-0.6-consistency-audit.ja.md`) and the carry-forward records.
 **Language**: English. Single edition — the same discipline §0.4 imposes on quantities, applied to the document itself.
 
 **Figures and schema.** The registered figures are 0.9's and are provisional, as every value in §6.4's registered column is. N_idle and the token ceiling were chosen at 0.9's version boundary from the Stage 4 single-FW pilot that ran at its slice_model under the request configuration §9-4 freezes (`corpus/stage-4-0.8.json` records that pilot), and 0.9's own Stage 4 left both standing (`corpus/stage-4-0.9.json`; §15 says what it read for N_idle). The trace schema is `aoi-trace/0.8`, in `schema/aoi-trace-0.8.schema.json`; §2.1 says what it adds to `aoi-trace/0.7`, whose artifact stays frozen and unedited for the traces of AOI@2026-12. The request configuration is identified by `harness@v`, which every trace stamps and whose coverage §2.1 names.
@@ -1837,7 +1837,7 @@ Unlike §11, these are not yet reducible to a registered check. They are listed 
 
 1.0 takes AOI@2026-12 as its first measurement: 5,600 runs, five frameworks at two models, made under 0.9. `docs/AOI-0.9-publication.md` publishes it. Its registry object is registry@ef3852f8a1966801, with the extension registry-stage5@99646d24a0c4407d. Its slice_model was claude-opus-5-5, which the registry object does not hold (§6.4). Its tokenizer is cl100k_base, as js-tiktoken 1.0.21 ships it: tokenizer@3e3644762e322beb is the first sixteen hex digits of the SHA-256 of that table, read as the JSON array of its `pat_str`, `special_tokens` and `bpe_ranks`. Its scored cells read both variants of every task, 2,800 runs on each, and every published value pools the two (17). The variant it held out is on the public side from 1.0 on (§14-6).
 
-This section says what that measurement lacks. A number in parentheses is the item of `docs/AOI-spec-1.0-carry-forward.md` the next measurement takes it up by.
+This section says what that measurement lacks. A number in parentheses is the item of `docs/AOI-spec-1.1-carry-forward.md` it goes by: open there for the next measurement, or listed there with the rule of this text that closed it. The evidence is in the closed records before it, `docs/AOI-spec-1.0-carry-forward.md` and `docs/AOI-spec-0.9-carry-forward.md`.
 
 **What it can tell apart**
 
@@ -1923,7 +1923,7 @@ This section says what the comparison lacks. A number in parentheses is the item
 4. It does not say why the frameworks differ. A framework is compared as its own scaffold sets it up, and the scaffolds differ: vue's turns on a compiler rule on array access that no other does, svelte's build checks no types, and angular's alone holds a test of its starter page (31).
 5. 21 of the 600 runs were given a hint, 19 of them angular's. Without them twelve tasks are left, and the same four pairs are named (F 7.58, p 0.0003) (13).
 6. Three wordings can be read two ways about where an element stands on the page. In 11 runs, five of them svelte's and none vue's, the first submission failed on that alone. The runs count as they were made (32).
-7. The tasks' author knew the first measurement's figures.
+7. The tasks' author knew the first measurement's figures. The tasks, their checks and the tools were written with Claude, which comes from the maker of the two models compared. Three of the fifteen tasks were first written with claude-opus-5-5, which is one of the two.
 8. The arm is one series of changes to one page.
 9. The runs carry no stamp (§14-8). Their headers name the version AOI@2026-12 all the same, which is the harness's label and is wrong for them (33).
 10. No pilot was run, so the rows of §6.4 a pilot settles stand as the first measurement left them: N_idle, n_sub, N_stall, run_limit, and s_trap's planning values (2, 13).
@@ -1932,4 +1932,4 @@ This section says what the comparison lacks. A number in parentheses is the item
 
 ## Appendix A — Design Decisions Not Taken
 
-The design decisions considered and rejected are recorded, with the reason for each, under this heading in `docs/AOI-spec-1.0-rationale.md`.
+The design decisions considered and rejected are recorded, with the reason for each, under this heading in `docs/AOI-spec-1.1-rationale.md`.

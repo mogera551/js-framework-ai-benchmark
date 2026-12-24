@@ -54,7 +54,7 @@
       "carry-forward 8": "settled"
     },
     "settled": "The harness's own build is harness.build and exec.build is the agent's alone; a Comprehension run records the boot gate not-applicable, as §2.2 and §6.1 already say.",
-    "ground": "audit §294 (an event type of the harness's own, #25) and §300; the not-applicable boot gate needed no schema change, 0.7 having it, and the harness writes it (audit §301).",
+    "ground": "audit §294 (an event type of the harness's own, #25) and §300; the not-applicable boot gate needed no schema change, 0.7 having it, and the harness does not write it yet (audit §340, the carry-forward list).",
     "edits": [
       {
         "in": "2.2",

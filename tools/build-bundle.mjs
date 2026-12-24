@@ -108,7 +108,7 @@ SETS['1.1'] = {
     ['effort-1.1-smoke', 'priced the twelve tasks no run had met'],
   ].flatMap(([dir, why]) => EFFORT_MODELS.map((m) => ({ dir: `${dir}-${m}`, artifacts: `${dir}-artifacts/${m}`, why }))),
   programs: { 'verify-effort.mjs': 'tools/effort-verify.mjs' },
-  documents: ['docs/AOI-1.1-publication.md', 'docs/AOI-1.1-registration.md', 'docs/AOI-spec-1.1.md', 'docs/AOI-spec-1.1-rationale.md', 'docs/AOI-1.0-publication.md', 'docs/AOI-0.9-publication.md'],
+  documents: ['docs/AOI-1.1-publication.md', 'docs/AOI-1.1-registration.md', 'docs/AOI-spec-1.1.md', 'docs/AOI-spec-1.1-rationale.md', 'docs/AOI-spec-1.1-carry-forward.md', 'docs/AOI-spec-1.0-carry-forward.md', 'docs/AOI-1.0-publication.md', 'docs/AOI-0.9-publication.md'],
 };
 /** What a run meets of the repository, besides the withheld sets and the harness. */
 const MET_BY_A_RUN = /^(tasks|ladder|schema|tools\/scaffolds|tools\/pair-specs)\//;
@@ -575,7 +575,7 @@ function readmeOwnRuns({ version, full, manifest }) {
     '',
     '| Path | What it holds |',
     '|---|---|',
-    `| \`docs/\` | the publication, the pre-registration, the specification of ${version} with its reasons, and the publications of 1.0 and 0.9 |`,
+    `| \`docs/\` | the publication, the pre-registration, the specification of ${version} with its reasons, what it and 1.0 leave open, and the publications of 1.0 and 0.9 |`,
     '| `corpus/effort-1.1.json`, `corpus/effort-1.1-beside.json`, `corpus/effort-1.1-runs.csv` | the result, what stands beside it, and a line for each run |',
     `| \`traces/runs/effort-1.1-claude-…/\` | the ${num(t.published)} runs, each with the trees of its checkpoints in \`.checkpoints/\` |`,
     `| the other directories of \`traces/runs/\` | ${num(p.reduce((a, x) => a + x.published, 0))} runs that tried the tasks and the tools. They enter no figure. |`,

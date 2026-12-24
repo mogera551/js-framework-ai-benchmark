@@ -20,7 +20,7 @@ import {
   matrixByFramework, matrixUnion, selectionFile, selectionFileOf, frozenMatrixOf, liveMatrix, FRAMEWORKS,
 } from './lib/matrix.mjs';
 import {
-  allocationCells, heldOutCells, runsPerPoint, PER_POINT, PER_POINT_BY_RULE, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation,
+  allocationCells, heldOutCells, runsPerPoint, PER_POINT, PER_POINT_BY_RULE, HELD_OUT_PER_POINT, ruleOf, frozenCellsOf, frozenHeldOutOf, reproduceAllocation,
 } from './lib/allocation.mjs';
 import { frozenDigest, harnessIdentity, canonical } from './lib/frozen-digest.mjs';
 import { loadTrap } from './score/lib/trap.mjs';
@@ -99,14 +99,19 @@ const held = heldOutCells(by.y, of());
 check(held.length === by.y.length && held.every((c) => c.condition === 'c2' && c.variant === 'v3' && c.seeds.floor === 5 && c.seeds.recommended === 5 && c.held_out === true), "1.1: one held-out cell a task, C2, v3, s_base's floor at either allocation");
 check(throws(() => heldOutCells(by.y, of({ 'g-one': { variant_split: { public: ['variants/v1.md', 'variants/v2.md'], held_out: [] } } })), /0 held-out/), 'a task naming no held-out variant is refused');
 check(throws(() => heldOutCells(by.y, of({ 'g-one': { variant_split: { public: ['variants/v1.md', 'variants/v2.md'], held_out: ['variants/v2.md'] } } })), /both sides/), 'a variant on both sides is refused');
-check(PER_POINT_BY_RULE['1.1'] === null, "1.1's text states no per-point figure until Step 5 restates the matrix");
+// §10 of 1.1's text, whose figures a freeze holds its cells to (audit §340).
+const text11 = readFileSync(join(ROOT, 'docs', 'AOI-spec-1.1.md'), 'utf8');
+const s10 = text11.slice(text11.indexOf('\n## 10. '), text11.indexOf('\n## 11. '));
+const p11 = PER_POINT_BY_RULE['1.1'];
+check(s10.includes(`**${p11.floor} at every n_trap from 1 to T_max and`) && s10.includes(`the recommendation is **${p11.recommended} and`), "§10 of 1.1's text states the per-point figures the tools hold 1.1's cells to");
+check(s10.includes(`**${HELD_OUT_PER_POINT} per framework × model at either allocation**`), "§10 of 1.1's text states the held-out variant's runs");
 
 // On the live tasks, which 1.1 has rotated (v1 and v2 public, v3 held out; audit §322):
 const lm = liveMatrix(ROOT, '1.1');
 const rotated = lm.manifestOf;
 check(lm.union.every((id) => canonical(rotated(id).variant_split.public) === canonical(['variants/v1.md', 'variants/v2.md']) && canonical(rotated(id).variant_split.held_out) === canonical(['variants/v3.md'])),
   'live: every task some framework runs names v1 and v2 public and v3 held out');
-check(FRAMEWORKS.every((fw) => heldOutCells(lm.byFramework[fw], rotated).every((c) => c.variant === 'v3')) && runsPerPoint(heldOutCells(lm.byFramework.react, rotated), 'floor') === 80,
+check(FRAMEWORKS.every((fw) => heldOutCells(lm.byFramework[fw], rotated).every((c) => c.variant === 'v3')) && FRAMEWORKS.every((fw) => ['floor', 'recommended'].every((a) => runsPerPoint(heldOutCells(lm.byFramework[fw], rotated), a) === HELD_OUT_PER_POINT)),
   "live: the held-out cells run v3, 80 runs per framework × model over 1.0's sixteen");
 const perFw = Object.fromEntries(FRAMEWORKS.map((fw) => [fw, allocationCells(lm.byFramework[fw], rotated, { rule: '1.1' })]));
 const nonTrap = (fw) => lm.byFramework[fw].filter((id) => lm.manifestOf(id).type !== 'Trap');
@@ -115,8 +120,8 @@ const placed = read('catalog/trap-selection-1.1.json').by_framework;
 check(FRAMEWORKS.every((fw) => lm.byFramework[fw].filter((id) => lm.manifestOf(id).type === 'Trap').length === placed[fw].selection.length), "live: each framework's trap tasks are its placements in 1.1's selection");
 check(FRAMEWORKS.some((fw) => canonical(lm.byFramework[fw]) !== canonical(lm.byFramework.react)), 'live: the matrices are not the same across the panel (§304)');
 const g = nonTrap('react').filter((id) => lm.manifestOf(id).type === 'Generation').length;
-check(FRAMEWORKS.every((fw) => runsPerPoint(perFw[fw], 'floor') === PER_POINT.floor + g * 2 * 5 && runsPerPoint(perFw[fw], 'recommended') === PER_POINT.recommended),
-  `live: 1.1's rule over 1.0's sixteen gives ${PER_POINT.floor + g * 2 * 5} at the floor (P's ${g} Generation C0 cells × 2 variants at 10) and ${PER_POINT.recommended} at the recommendation, at every framework`);
+check(p11.floor === PER_POINT.floor + g * 2 * 5 && FRAMEWORKS.every((fw) => runsPerPoint(perFw[fw], 'floor') === p11.floor && runsPerPoint(perFw[fw], 'recommended') === p11.recommended),
+  `live: 1.1's rule over 1.0's sixteen gives §10's ${p11.floor} at the floor (P's ${g} Generation C0 cells × 2 variants at 10) and ${p11.recommended} at the recommendation, at every framework`);
 
 // ---- a harness object taken under 1.1's rule ------------------------------------------------
 const h11 = {

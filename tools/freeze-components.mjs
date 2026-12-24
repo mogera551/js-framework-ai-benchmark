@@ -205,7 +205,7 @@ if (byFramework) { const missing = FRAMEWORKS.filter((fw) => !fws.includes(fw));
 const unwired = fws.flatMap((fw) => matrixOf(fw).filter((id) => !pairSpecs[`${fw}.${id}`]).map((id) => `${fw}.${id}`));
 if (unwired.length) refuse(`no pair spec for ${unwired.join(', ')} — every framework × matrix task is a cell of the allocation, and the harness refuses a run without its pair spec (audit §253)`);
 const PER_POINT = PER_POINT_BY_RULE[RULE];
-if (!PER_POINT) refuse(`§10 of the version's text states no per framework × model figure for ${RULE}'s rule yet — 1.1's matrix is restated at Step 5, when the pilot has said which candidates join it, and the figure is written into tools/lib/allocation.mjs's PER_POINT_BY_RULE with it`);
+if (!PER_POINT) refuse(`§10 of the version's text states no per framework × model figure for ${RULE}'s rule: a version states its figure in §10 and writes it into tools/lib/allocation.mjs's PER_POINT_BY_RULE`);
 const allocationOf = (fw) => {
   let cells;
   let held = [];

@@ -1,0 +1,288 @@
+[
+ {
+  "id": "the resets of the idle count, where other sections rest on them",
+  "kind": "correction",
+  "items": [
+   "carry-forward 13"
+  ],
+  "settled": "The idle count is reset by a write and an agent-emitted exec.* as well as by a submission and an injection, and the sentences that rested on the old rule say so: the window of the pull-suppression rate, the disclosure on step 2 and 3 before a first submission, and the ladder-paced bound, which holds of a run that neither writes, builds nor tests between its submissions.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): 1.1 changed the reset rule (audit §294) and left the sentences that reasoned from the old one. The harness resets both counts at every detection, an exhausted ladder's included (audit §301).",
+  "edits": [
+   {
+    "in": "2.3",
+    "find": "a 0.7 trace counted every agent step, and only a submission reset the count",
+    "replace": "a 0.7 trace counted every agent step, and only a submission or an injection reset the count"
+   },
+   {
+    "in": "2.3",
+    "find": "the N_idle-th step of an interval holding no `artifact.snapshot`",
+    "replace": "the N_idle-th step of an interval holding no reset"
+   },
+   {
+    "in": "2.3",
+    "find": "with it, the interval between two submissions is bounded by N_idle only *between resets*, and a run can therefore spend N_idle steps after each of its injections as well as after each of its submissions. The second is the intended shape, and it is the shape run_limit's own derivation is computed against (§6.4). After the third step no injection resets the interval, since nothing is injected there, and a detection restarts its own trigger's count all the same: an idle detection past that step falls at every N_idle agent steps until a submission or the first green.",
+    "replace": "with it, a run can spend N_idle steps that change nothing after each of its injections, as well as after each of its submissions, its writes and its agent-emitted `exec.*`. That is the intended shape, the count measuring a stretch without work; run_limit's own derivation counts the stretches that submissions and injections open (§6.4). After the third step nothing is injected, and a detection resets both counts all the same: past that step an idle detection falls at every N_idle steps that change nothing, until the first green."
+   },
+   {
+    "in": "2.3",
+    "find": "the run goes that many agent steps without a submission",
+    "replace": "the run goes that many agent steps without a reset"
+   },
+   {
+    "in": "3.5",
+    "find": "§2.3's idle trigger resets on an injection as well as on a submission, so on a task that turns on a norm steps 2 and 3 can each fire before a first submission as well, where a run takes N_idle agent steps three times over without submitting, and both",
+    "replace": "§2.3's idle count is reset by an injection as well as by a submission, a write and an agent-emitted `exec.*`, so on a task that turns on a norm steps 2 and 3 can each fire before a first submission as well, where a run three times takes N_idle steps that change nothing before it submits, and both"
+   },
+   {
+    "in": "3.5",
+    "find": "where a submission inside the window that is not green resets the idle interval (§2.3), and where",
+    "replace": "where a write, an agent-emitted `exec.*` or a submission that is not green resets the idle count inside the window (§2.3), and where"
+   },
+   {
+    "in": "3.5",
+    "find": "under C2 the idle trigger fires after N_idle agent steps since the last reset (§2.3), and a run's first reset is its first submission or injection, so the C2 arm's phase is structurally at most N_idle steps except where the run submits inside it — a submission that is not green resets the interval, and at a first green the boundary of §2.3 holds both triggers silent and the phase runs to the end of the run. The restriction costs the C-mix arm every observation past step N_idle, and that is what buys the comparison a matched window.",
+    "replace": "under C2 the idle trigger fires after N_idle steps that change nothing since the last reset (§2.3), so the C2 arm's phase is at most N_idle steps only where the run neither writes, builds, tests nor submits inside it — each of those resets the count, and at a first green the boundary of §2.3 holds both triggers silent and the phase runs to the end of the run. A C2 run that writes inside the window therefore holds a phase longer than the window, as every C-mix run that outlasts the window does. The restriction costs each arm its observations past step N_idle, and that is what buys the comparison a matched window."
+   },
+   {
+    "in": "7.5",
+    "find": "the runs a submission inside it carried past it",
+    "replace": "the runs a submission, a write or an agent-emitted `exec.*` inside it carried past it"
+   },
+   {
+    "in": "6.4",
+    "find": "**the largest number of agent steps a ladder-paced run can spend on its pre-green, pre-exhaustion stretch is the bound run_limit's own (iv) derives from this value,",
+    "replace": "**the largest number of agent steps a ladder-paced run can spend on its pre-green, pre-exhaustion stretch, where it neither writes, builds nor tests between its submissions, is the bound run_limit's own (iv) derives from this value,"
+   },
+   {
+    "in": "6.4",
+    "find": "spends at most N_idle invocations of any kind between two consecutive resets, and the number of resets is bounded by n_sub submissions and by the ladder's own exhaustion, both of which §2.3 states. The bound is therefore (n_sub + n_ladder) · N_idle invocations of any kind plus the n_sub submissions themselves — an upper bound on the pre-green, pre-exhaustion stretch of a ladder-paced run and of no other class, the stretches past either boundary riding on the margin —",
+    "replace": "spends at most N_idle invocations between two consecutive resets. The resets that submissions and injections make are bounded by n_sub and by the ladder's own exhaustion, both of which §2.3 states; those that a write or an agent-emitted `exec.*` makes are bounded by nothing. The bound is therefore taken over a run that neither writes, builds nor tests between its submissions: (n_sub + n_ladder) · N_idle invocations plus the n_sub submissions themselves — an upper bound on the pre-green, pre-exhaustion stretch of such a run and of no other class. What rides on the margin is the writes, builds and tests of any run, the steps each of their resets admits, and the stretches past either boundary —"
+   }
+  ]
+ },
+ {
+  "id": "P's cells at the recommendation, where other sections rest on them",
+  "kind": "correction",
+  "items": [
+   "#28"
+  ],
+  "settled": "The sentences that reasoned from C0 at the floor follow §10-1: S_C0 moves in 5 points, AOI(0) on a 5/6-point grid, h_min is six times that resolution, and n_D asks a quarter of the C0 unit.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): §10-1 runs P's C0 cells at s_base's recommendation (audit §295), so Generation L1 holds 40 C0 runs and L2 and L3 20 each: cell steps of 2.5, 5 and 5 points, a mean of three in steps of 5/6. h_min stays 5 and n_D stays 10; 95 is on the finer grid too.",
+  "edits": [
+   {
+    "in": "7.3",
+    "find": "and leaves S_C0 at n_para × s_base, so the two sides of the same task are measured to different resolutions — 2.5 points against 10 at the floor — and",
+    "replace": "and S_C0 n_para × s_base's recommendation, so the two sides of the same task are measured to different resolutions — 2.5 points against 5 — and"
+   },
+   {
+    "in": "8.1",
+    "find": "whose floor allocation gives cell rates in steps of 5 and 10 points",
+    "replace": "whose allocation (§10-1) gives cell rates in steps of 2.5 and 5 points"
+   },
+   {
+    "in": "13",
+    "find": "a value on the 5/3-point grid the three-cell mean actually takes",
+    "replace": "a value on the 5/6-point grid the three-cell mean actually takes"
+   },
+   {
+    "in": "6.4",
+    "find": "and three times the resolution is the choice",
+    "replace": "and six times the resolution is the choice"
+   },
+   {
+    "in": "6.4",
+    "find": "that resolution is a function of §10-1's floor, which is registered independently of this value",
+    "replace": "that resolution is a function of what §10-1 gives C0, which is registered independently of this value"
+   },
+   {
+    "in": "6.4",
+    "find": "**(iv) This row derives the floor-allocation grid of the Generation uniform mean and",
+    "replace": "**(iv) This row derives the grid of the Generation uniform mean at §10-1's allocation of C0 and"
+   },
+   {
+    "in": "6.4",
+    "find": "§10-1's floor moves Generation L1 on a cell grid of 100 over its run count — that count being its §4.1 task count × n_para × s_base —",
+    "replace": "that allocation moves Generation L1 on a cell grid of 100 over its run count — that count being its §4.1 task count × n_para × s_base's recommendation —"
+   },
+   {
+    "in": "6.4",
+    "find": "h_min = 5 is therefore **three** times that resolution",
+    "replace": "h_min = 5 is therefore **six** times that resolution"
+   },
+   {
+    "in": "6.4",
+    "find": "at the floor allocation, and half that at the recommendation — the same **allocation share** n_K carries",
+    "replace": "at the floor allocation, and half that at the recommendation, which is where §10-1 runs C0 at either allocation — the same **allocation share** n_K carries"
+   },
+   {
+    "in": "6.4",
+    "find": "while n_D's C0 half asks the same share of greens on Generation L2/L3",
+    "replace": "while n_D's C0 half asks half that share of greens on Generation L2/L3"
+   },
+   {
+    "in": "6.4",
+    "find": "from half the floor allocation to a quarter — rather than rising",
+    "replace": "from half the floor allocation to a quarter under C2, and from a quarter to an eighth under C0 — rather than rising"
+   },
+   {
+    "in": "6.4",
+    "find": "**the θ_sat carve-out's additional seeds on the two L1 Generation tasks** (§10-1),",
+    "replace": "**the θ_sat carve-out's additional seeds on the two L1 Generation tasks** (§10-1), **C0's additional seeds to the recommendation on the four Generation tasks** (§10-1),"
+   }
+  ]
+ },
+ {
+  "id": "the held-out variant, where a version authors one it does not run",
+  "kind": "correction",
+  "items": [
+   "#27"
+  ],
+  "settled": "A version that takes a measurement needs no held-out variant; one it authors is for the next version that measures, and no run of its own reads it. The held-out side's cost follows n_trap.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): §9-1 and §14-6 said such a version authors none, and 1.1 wrote the third wording of every task and rotated it (audit §322). No run of 1.1's reads it: its 1,000 runs are under v1 and v2.",
+  "edits": [
+   {
+    "in": "9",
+    "find": "a version that takes an earlier measurement authoring none (§14)",
+    "replace": "a version that takes an earlier measurement needing none, and one it authors being for the next version that measures (§14)"
+   },
+   {
+    "in": "14",
+    "find": "A version that takes a measurement authors no held-out variant of its own.",
+    "replace": "A version that takes a measurement needs no held-out variant of its own. One it authors, as 1.1 did, is for the next version that measures, and no run of its own reads it."
+   },
+   {
+    "in": "10",
+    "find": "16 tasks × C2 × 1 variant × s_base's floor, which is **80 per framework × model at either allocation** and 80 · n_panel = 800 across the registered panel.",
+    "replace": "the twelve framework-independent tasks and the framework's n_trap trap tasks × C2 × 1 variant × s_base's floor, which is **80 per framework × model at either allocation** where the trap row is full, 65 at n_trap = 1 and 60 with no trap row; 80 · n_panel = 800 across the registered panel is the upper end."
+   },
+   {
+    "in": "10",
+    "find": "so it is the one trap-carrying allocation in this document that is *not* flat in n_trap",
+    "replace": "so it is, beside the held-out variant's runs, the one trap-carrying allocation in this document that is *not* flat in n_trap"
+   }
+  ]
+ },
+ {
+  "id": "what reads every framework runs every framework",
+  "kind": "correction",
+  "items": [
+   "#23",
+   "#6"
+  ],
+  "settled": "The discrimination row and the admission of a candidate task are read on runs over every framework of the panel, which Stage 4's first part, a single framework, does not give.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): both rows said \"the version's pilot\", and §12's pilot is at one framework in its first part. The runs 1.1 read them on were over five frameworks (audit §331).",
+  "edits": [
+   {
+    "in": "7.5",
+    "find": "for every axis and every view, on the version's pilot: the variance",
+    "replace": "for every axis and every view, on runs over every framework of the panel — the version's pilot where it ran them all, and its scored runs otherwise: the variance"
+   },
+   {
+    "in": "4.1",
+    "find": "**A version may add tasks to these cells by its pilot.** A candidate is registered with its cell before the pilot runs, with",
+    "replace": "**A version may add tasks to these cells by its pilot.** The runs that decide it are over every framework of the panel, and stand beside Stage 4's two parts (§12) and not inside them. A candidate is registered with its cell before they run, with"
+   }
+  ]
+ },
+ {
+  "id": "what §7.6 says of the two classifiers' rates",
+  "kind": "owner",
+  "items": [
+   "#30"
+  ],
+  "settled": "§7.6 says that the version-mixing rate and F's micro rates each count over something of the framework's own.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): §5.2-T and §6.2 each said §7.6 records it, and it did not.",
+  "edits": [
+   {
+    "in": "7.6",
+    "find": "which is the population ground exactly as F's and B's is.",
+    "replace": "which is the population ground exactly as F's and B's is. The version-mixing rate counts the forms each framework's own Migration tasks name (§5.2-T), and the micro API-error rates divide by each framework's own references to its API (§6.2), so a difference in either can come from what is counted as well as from what was written."
+   }
+  ]
+ },
+ {
+  "id": "T among the axes that can be demoted",
+  "kind": "correction",
+  "items": [
+   "#30",
+   "#21"
+  ],
+  "settled": "Every sentence that lists what demotes names §5.2-T's classifier, and §15 says what the first measurement's rules left and what 1.1's do.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): 1.1 made T demotable (audit §298) and three sentences kept 1.0's list.",
+  "edits": [
+   {
+    "in": "2.1",
+    "find": "it is decided by §5.2-D's and §5.2-L's guards after the axes are aggregated",
+    "replace": "it is decided by the conformance of §5.2-D's judge and §5.2-T's classifier and, after the axes are aggregated, by §5.2-L's guards"
+   },
+   {
+    "in": "7.2",
+    "find": "because §5.2-D's judge branch demotes for the whole version while",
+    "replace": "because §5.2-D's judge branch and §5.2-T's classifier branch demote for the whole version while"
+   },
+   {
+    "in": "7.2",
+    "find": "**K, T, V's regression rate and D-for-want-of-greens do not**",
+    "replace": "**K, T for want of submitted runs, V's regression rate and D for want of greens do not**"
+   },
+   {
+    "in": "15",
+    "find": "Under §6.4's κ_R row that leaves R at the configuration {R1, R2–5}, T on its success rate, F at 0, D demoted and the runtime route of I unsettled (6).",
+    "replace": "Under the rules it was scored by, that left R at the configuration {R1, R2–5}, T on its success rate, F at 0, D demoted and the runtime route of I unsettled (6). From 1.1 on, an unsettled classifier demotes T (§5.2-T)."
+   },
+   {
+    "in": "6.2",
+    "find": "writing in an idiom the classifier cannot label would drop the version-mixing view, which is worth points to any framework whose migration success rate exceeds it.",
+    "replace": "writing in an idiom the classifier cannot label would demote T, which is worth points to any framework whose T is under the mean of its other axes."
+   }
+  ]
+ },
+ {
+  "id": "a reference that ran nothing has passed nothing",
+  "kind": "correction",
+  "items": [
+   "#29"
+  ],
+  "settled": "§5.2-I's example validity says that a reference which does not build, or on which an assertion did not run, does not pass.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): the tool reads it so since audit §304, and no sentence of the text said it.",
+  "edits": [
+   {
+    "in": "5.2",
+    "find": "so the examples discriminate. It is binary per example and carries a pre-committed remedy.",
+    "replace": "so the examples discriminate. **A reference that does not build, or on which an assertion did not run, has not passed.** It is binary per example and carries a pre-committed remedy."
+   }
+  ]
+ },
+ {
+  "id": "small repairs",
+  "kind": "correction",
+  "items": [
+   "#25",
+   "#27"
+  ],
+  "settled": "Stage 1 names the 0.8 schema's artifact; the classification is said to stand and not to be scored by 1.1; the contamination gap reads the public variants pooled.",
+  "ground": "the review of 1.1's text before its adoption (audit §340): 1.1 runs no scored measurement, and it has two public variants (§9-1).",
+  "edits": [
+   {
+    "in": "12",
+    "find": "cut rather than edited into the 0.6 one, which stays the artifact of the traces that name it",
+    "replace": "cut rather than edited into the 0.6 one, which stays the artifact of the traces that name it; for `aoi-trace/0.8` it is `schema/aoi-trace-0.8.schema.json`, cut from the 0.7 one on the same terms"
+   },
+   {
+    "in": "5.2",
+    "find": "**The classification 1.1 scores is 1.0's, frozen with the catalog, and it was measured on",
+    "replace": "**The classification stands as 1.0 froze it with the catalog. It was measured on"
+   },
+   {
+    "in": "7.5",
+    "find": "the public variant's rate less the held-out variant's, each the rate",
+    "replace": "the rate over the public variants' runs pooled less the held-out variant's, each the rate"
+   },
+   {
+    "in": "9",
+    "find": "the public variant's rate of runs green at their end minus the held-out variant's,",
+    "replace": "the rate of runs green at their end over the public variants pooled, minus the held-out variant's,"
+   }
+  ]
+ }
+]

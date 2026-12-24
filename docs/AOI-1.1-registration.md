@@ -14,6 +14,10 @@ was written as part of a working document: where it names a step, an audit secti
 tool, those are in the index repository. The reading is the head comment of the program
 that made it, which the second part makes part of the registration.
 
+One sentence of it does not hold: the first green submission does not end a run. The model
+writes one closing message after it, and the program counts that message. The publication
+gives the result both ways.
+
 ## Pre-registration, second part: the effort of reaching green (2026-12-23, audit §334, §335)
 
 **In force, decided by the user on 2026-12-23 on the recommendation, before any run it

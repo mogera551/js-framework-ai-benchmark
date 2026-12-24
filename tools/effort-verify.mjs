@@ -11,12 +11,17 @@
 // traces, corpus/effort-1.1.json and corpus/effort-1.1-runs.csv, and does this:
 //
 //   1. The effort of each run: the output tokens of its model.call events, less those of
-//      a call whose write_files the harness refused. It is the CSV's effort_tokens.
+//      a call whose write_files the harness refused. It is the CSV's effort_tokens. And
+//      the tokens of the closing message among them, written after the submission that
+//      passed: the CSV's closing_tokens.
 //   2. The main test over the fifteen new tasks: each framework's index, F, p by 20,000
 //      relabellings from the registered seed, and the ten pairs with Holm's p.
 //   3. The same without the runs that failed a shipped test under the harness that did
 //      not say why (the departure).
 //   4. The growth of effort over stages 2 to 5 of the continuous-change arm.
+//   5. The main test and the one without the departure's runs again, without the closing
+//      message, against corpus/effort-1.1-beside.json. The registered words end the effort
+//      at the submission that passed, and the registered program does not.
 //
 // It prints each beside the record's and ends with status 1 where one differs.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -36,14 +41,15 @@ const pct = (d) => Math.round(1000 * (Math.exp(d) - 1)) / 10;
 /** One run read off its trace. */
 export function readRun(trace) {
   const run = trace.run; const events = trace.events;
-  let effort = 0; let last = null; let wrote = false; let blind = false;
+  let effort = 0; let closing = 0; let last = null; let wrote = false; let blind = false; let passed = false;
   for (const e of events) {
-    if (e.type === 'model.call') { last = e.output_tokens; effort += last; }
+    if (e.type === 'model.call') { last = e.output_tokens; effort += last; if (passed) closing += last; }
     else if (e.type === 'agent.rejected' && e.tool === 'write_files' && last !== null) { effort -= last; last = null; }
+    else if (e.type === 'exec.accept' && e.core.length && e.core.every((c) => c.passed)) passed = true;
     else if (e.type === 'gen.edit') wrote = true;
     else if (e.type === 'exec.test' && wrote && (e.failed.length || !e.passed.length)) blind = true;
   }
-  return { task: run.task.id, framework: run.framework.name, model: run.model.name, wording: run.prompt_variant, seed: run.seed, stage: run.series?.stage ?? null, green: events.at(-1).status === 'green', effort, blind: blind && String(run.components.harness).includes(FIRST_HARNESS) };
+  return { task: run.task.id, framework: run.framework.name, model: run.model.name, wording: run.prompt_variant, seed: run.seed, stage: run.series?.stage ?? null, green: events.at(-1).status === 'green', effort, closing, blind: blind && String(run.components.harness).includes(FIRST_HARNESS) };
 }
 
 /** Rows × frameworks: each task's mean log effort over models, wordings and seeds in turn. */
@@ -99,7 +105,7 @@ export function verifyEffort(dir, say = () => {}, given = {}) {
     const tdir = `traces/runs/${d}`; if (!existsSync(at(tdir))) { problems.push(`${tdir} is not there`); continue; }
     for (const f of readdirSync(at(tdir)).filter((x) => x.endsWith('.json')).sort()) {
       const r = readRun(JSON.parse(readFileSync(at(`${tdir}/${f}`), 'utf8'))); runs.push(r); const row = listed.get(`${tdir}/${f}`);
-      if (!row) problems.push(`${tdir}/${f} is not in the CSV`); else same(`${tdir}/${f}: effort`, r.effort, Number(row[col('effort_tokens')]));
+      if (!row) problems.push(`${tdir}/${f} is not in the CSV`); else { same(`${tdir}/${f}: effort`, r.effort, Number(row[col('effort_tokens')])); same(`${tdir}/${f}: the closing message`, r.closing, Number(row[col('closing_tokens')])); }
     }
   }
   same('traces', runs.length, lines.length);
@@ -113,6 +119,9 @@ export function verifyEffort(dir, say = () => {}, given = {}) {
   against('the main test', read(table(green, tasks)), record.main);
   const rest = green.filter((r) => !r.blind); same('runs the departure leaves out', green.length - rest.length, record.departure_337.runs_left_out);
   against('without the runs of the departure', read(table(rest, tasks)), record.departure_337.without_them);
+  const beside = JSON.parse(readFileSync(at('corpus/effort-1.1-beside.json'), 'utf8')).after_the_fact.closing_message; const toGreen = (xs) => xs.map((r) => ({ ...r, effort: r.effort - r.closing }));
+  against('without the closing message', read(table(toGreen(green), tasks)), beside.to_green);
+  against('without the closing message and the runs of the departure', read(table(toGreen(rest), tasks)), beside.to_green_without_the_departures_runs);
   // A block is a model, a wording and a seed; a series' slope is least squares over stages 2 to 5.
   const arm = runs.filter((r) => r.stage > 1); const blocks = [...new Set(arm.map((r) => `${r.model}|${r.wording}|${r.seed}`))];
   const slope = (b, f) => sum([2, 3, 4, 5].map((k) => (k - 3.5) * Math.log(arm.find((r) => r.framework === f && r.stage === k && `${r.model}|${r.wording}|${r.seed}` === b).effort))) / 5;

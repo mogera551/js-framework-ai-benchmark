@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/cli.mjs';
-import { CONTRACT, exactInterval, firstBuild, readH5, spearman, toFirstSubmission } from './measure-effort-beside.mjs';
+import { CONTRACT, closingTokens, exactInterval, firstBuild, readH5, spearman, toFirstSubmission } from './measure-effort-beside.mjs';
 
 guardArgs(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,6 +34,8 @@ const twice = run([call(10), edit, call(20), build('harness.build', true), { typ
 const cut = toFirstSubmission(twice);
 check(cut.usage.output_tokens === 30 && cut.usage.calls === 2 && cut.events.at(-1).type === 'exec.accept', 'a run cut at its first submission keeps the tokens and calls up to it', JSON.stringify(cut.usage));
 check(twice.events.length === 10, 'and the run itself is not changed');
+const said = (...x) => ({ type: 'exec.accept', core: x.map((passed) => ({ passed })) });
+check(closingTokens(run([call(10), said(false), call(20), said(true), call(3)])) === 3 && closingTokens(run([call(10), said(false), call(20)])) === 0, 'the closing message is the calls after the submission that passed, and a run with none has none');
 
 const early = run([build('exec.build', false), edit, build('exec.build', true), build('harness.build', true), { type: 'exec.accept' }]);
 check(firstBuild(early).ok === true, 'a build of the starting tree, before anything is written, is not the first build');

@@ -50,11 +50,13 @@ export const CONDITIONS = {
 export const VARIANTS = ['v1', 'v2'];
 export const PER_POINT = { floor: 560, recommended: 800 };
 /**
- * §10's per framework × model figures by rule. 1.1's text restates its matrix at
- * Step 5, when the pilot has said which candidates join it; until then it states
- * none, and a freeze under 1.1's rule has nothing to hold its cells to.
+ * §10's per framework × model figures by rule. 1.1's are over 1.0's sixteen tasks a
+ * framework, as 1.1's text states them (audit §340): 0.9's and P's 40 more runs at the
+ * floor. A version whose pilot adds a task restates §4.1's matrix and these with it.
  */
-export const PER_POINT_BY_RULE = { '0.9': PER_POINT, '1.1': null };
+export const PER_POINT_BY_RULE = { '0.9': PER_POINT, '1.1': { floor: 600, recommended: 800 } };
+/** The held-out variant's runs per framework × model, beside either allocation (§10). */
+export const HELD_OUT_PER_POINT = 80;
 export const RULES = Object.keys(PER_POINT_BY_RULE);
 const N_PARA = 2;
 const S_BASE = { floor: 5, recommended: 10 };

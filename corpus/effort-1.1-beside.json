@@ -649,6 +649,564 @@
     }
   },
   "after_the_fact": {
+    "closing_message": {
+      "tokens_a_run": {
+        "mean": 443,
+        "median": 435,
+        "by_framework_mean": {
+          "angular": 464.9,
+          "react": 432.8,
+          "solid": 434.3,
+          "svelte": 442.2,
+          "vue": 440.8
+        }
+      },
+      "percent_of_effort": {
+        "of_all": 10.5,
+        "of_the_median_run": 14.5
+      },
+      "to_green": {
+        "runs": 600,
+        "index": {
+          "angular": {
+            "percent": 21.3,
+            "interval_percent": [
+              8.8,
+              35.3
+            ]
+          },
+          "react": {
+            "percent": -8.4,
+            "interval_percent": [
+              -12.9,
+              -3.7
+            ]
+          },
+          "solid": {
+            "percent": -0.3,
+            "interval_percent": [
+              -5.2,
+              4.8
+            ]
+          },
+          "svelte": {
+            "percent": -12.5,
+            "interval_percent": [
+              -18.5,
+              -6.1
+            ]
+          },
+          "vue": {
+            "percent": 3.3,
+            "interval_percent": [
+              -6,
+              13.4
+            ]
+          }
+        },
+        "f": 9.6,
+        "p": 0.0001,
+        "pairs_named": [
+          "angular and react",
+          "angular and solid",
+          "angular and svelte",
+          "react and solid",
+          "solid and svelte"
+        ],
+        "pairs": [
+          {
+            "pair": [
+              "angular",
+              "react"
+            ],
+            "difference_percent": 32.5,
+            "interval_percent": [
+              14.7,
+              53
+            ],
+            "p_holm": 0.0082
+          },
+          {
+            "pair": [
+              "angular",
+              "solid"
+            ],
+            "difference_percent": 21.7,
+            "interval_percent": [
+              6.7,
+              38.8
+            ],
+            "p_holm": 0.0449
+          },
+          {
+            "pair": [
+              "angular",
+              "svelte"
+            ],
+            "difference_percent": 38.7,
+            "interval_percent": [
+              19.8,
+              60.7
+            ],
+            "p_holm": 0.0029
+          },
+          {
+            "pair": [
+              "angular",
+              "vue"
+            ],
+            "difference_percent": 17.5,
+            "interval_percent": [
+              -1.4,
+              40
+            ],
+            "p_holm": 0.2049
+          },
+          {
+            "pair": [
+              "react",
+              "solid"
+            ],
+            "difference_percent": -8.2,
+            "interval_percent": [
+              -12.8,
+              -3.2
+            ],
+            "p_holm": 0.0286
+          },
+          {
+            "pair": [
+              "react",
+              "svelte"
+            ],
+            "difference_percent": 4.7,
+            "interval_percent": [
+              -4.3,
+              14.5
+            ],
+            "p_holm": 0.5834
+          },
+          {
+            "pair": [
+              "react",
+              "vue"
+            ],
+            "difference_percent": -11.3,
+            "interval_percent": [
+              -20.4,
+              -1.2
+            ],
+            "p_holm": 0.1252
+          },
+          {
+            "pair": [
+              "solid",
+              "svelte"
+            ],
+            "difference_percent": 14,
+            "interval_percent": [
+              4.1,
+              24.8
+            ],
+            "p_holm": 0.0467
+          },
+          {
+            "pair": [
+              "solid",
+              "vue"
+            ],
+            "difference_percent": -3.5,
+            "interval_percent": [
+              -14.6,
+              9.1
+            ],
+            "p_holm": 0.5834
+          },
+          {
+            "pair": [
+              "svelte",
+              "vue"
+            ],
+            "difference_percent": -15.3,
+            "interval_percent": [
+              -25.9,
+              -3.2
+            ],
+            "p_holm": 0.0915
+          }
+        ]
+      },
+      "to_green_without_the_departures_runs": {
+        "runs": 595,
+        "index": {
+          "angular": {
+            "percent": 18.2,
+            "interval_percent": [
+              9.1,
+              28.2
+            ]
+          },
+          "react": {
+            "percent": -7.3,
+            "interval_percent": [
+              -11.6,
+              -2.9
+            ]
+          },
+          "solid": {
+            "percent": 0.9,
+            "interval_percent": [
+              -3.5,
+              5.5
+            ]
+          },
+          "svelte": {
+            "percent": -12.1,
+            "interval_percent": [
+              -18,
+              -5.7
+            ]
+          },
+          "vue": {
+            "percent": 2.9,
+            "interval_percent": [
+              -6.2,
+              12.8
+            ]
+          }
+        },
+        "f": 9.76,
+        "p": 0.0001,
+        "pairs_named": [
+          "angular and react",
+          "angular and solid",
+          "angular and svelte",
+          "react and solid",
+          "solid and svelte"
+        ],
+        "pairs": [
+          {
+            "pair": [
+              "angular",
+              "react"
+            ],
+            "difference_percent": 27.6,
+            "interval_percent": [
+              14.6,
+              42.1
+            ],
+            "p_holm": 0.0022
+          },
+          {
+            "pair": [
+              "angular",
+              "solid"
+            ],
+            "difference_percent": 17.2,
+            "interval_percent": [
+              7.2,
+              28.2
+            ],
+            "p_holm": 0.0157
+          },
+          {
+            "pair": [
+              "angular",
+              "svelte"
+            ],
+            "difference_percent": 34.5,
+            "interval_percent": [
+              18.9,
+              52
+            ],
+            "p_holm": 0.0014
+          },
+          {
+            "pair": [
+              "angular",
+              "vue"
+            ],
+            "difference_percent": 14.9,
+            "interval_percent": [
+              -1,
+              33.3
+            ],
+            "p_holm": 0.2581
+          },
+          {
+            "pair": [
+              "react",
+              "solid"
+            ],
+            "difference_percent": -8.2,
+            "interval_percent": [
+              -12.8,
+              -3.2
+            ],
+            "p_holm": 0.025
+          },
+          {
+            "pair": [
+              "react",
+              "svelte"
+            ],
+            "difference_percent": 5.4,
+            "interval_percent": [
+              -3.8,
+              15.4
+            ],
+            "p_holm": 0.4758
+          },
+          {
+            "pair": [
+              "react",
+              "vue"
+            ],
+            "difference_percent": -9.9,
+            "interval_percent": [
+              -19.5,
+              0.7
+            ],
+            "p_holm": 0.2581
+          },
+          {
+            "pair": [
+              "solid",
+              "svelte"
+            ],
+            "difference_percent": 14.7,
+            "interval_percent": [
+              4.7,
+              25.7
+            ],
+            "p_holm": 0.0368
+          },
+          {
+            "pair": [
+              "solid",
+              "vue"
+            ],
+            "difference_percent": -1.9,
+            "interval_percent": [
+              -13.3,
+              10.9
+            ],
+            "p_holm": 0.7372
+          },
+          {
+            "pair": [
+              "svelte",
+              "vue"
+            ],
+            "difference_percent": -14.5,
+            "interval_percent": [
+              -25,
+              -2.6
+            ],
+            "p_holm": 0.1088
+          }
+        ]
+      },
+      "arm_growth_to_green": {
+        "blocks": 8,
+        "percent_a_stage": {
+          "angular": {
+            "percent": 1.2,
+            "interval_percent": [
+              -3.8,
+              6.5
+            ]
+          },
+          "react": {
+            "percent": -3.2,
+            "interval_percent": [
+              -6.8,
+              0.6
+            ]
+          },
+          "solid": {
+            "percent": -0.3,
+            "interval_percent": [
+              -2.6,
+              2
+            ]
+          },
+          "svelte": {
+            "percent": 7.9,
+            "interval_percent": [
+              4.9,
+              11
+            ]
+          },
+          "vue": {
+            "percent": -5.1,
+            "interval_percent": [
+              -8.3,
+              -1.8
+            ]
+          }
+        },
+        "f": 8.32,
+        "p": 0.0001,
+        "differs": true
+      }
+    },
+    "pairs_in": {
+      "each_model": {
+        "claude-opus-5-5": [
+          "angular and react",
+          "angular and svelte",
+          "react and solid",
+          "solid and svelte"
+        ],
+        "claude-sonnet-5-5": [
+          "angular and react",
+          "angular and solid",
+          "angular and svelte"
+        ]
+      },
+      "no_hint": {
+        "tasks": 12,
+        "f": 7.58,
+        "pairs": [
+          "angular and react",
+          "angular and solid",
+          "angular and svelte",
+          "react and solid"
+        ]
+      },
+      "refused_writes_in": [
+        "angular and react",
+        "angular and solid",
+        "angular and svelte",
+        "react and solid",
+        "react and vue",
+        "svelte and vue"
+      ]
+    },
+    "leave_one_out": {
+      "index_percent_from_to": {
+        "angular": [
+          14.9,
+          21.1
+        ],
+        "react": [
+          -8.7,
+          -6.5
+        ],
+        "solid": [
+          -1.9,
+          0.3
+        ],
+        "svelte": [
+          -13.4,
+          -10.3
+        ],
+        "vue": [
+          0.3,
+          4.2
+        ]
+      },
+      "pairs_kept_in": {
+        "angular and react": 15,
+        "angular and solid": 6,
+        "angular and svelte": 15,
+        "react and solid": 6
+      },
+      "of": 15
+    },
+    "by_kind": {
+      "making": {
+        "tasks": 8,
+        "index": {
+          "angular": {
+            "percent": 32,
+            "interval_percent": [
+              14,
+              52.9
+            ]
+          },
+          "react": {
+            "percent": -9.9,
+            "interval_percent": [
+              -16.8,
+              -2.5
+            ]
+          },
+          "solid": {
+            "percent": -0.2,
+            "interval_percent": [
+              -8.7,
+              9.2
+            ]
+          },
+          "svelte": {
+            "percent": -13.1,
+            "interval_percent": [
+              -16.2,
+              -9.9
+            ]
+          },
+          "vue": {
+            "percent": -3.1,
+            "interval_percent": [
+              -10.5,
+              5
+            ]
+          }
+        },
+        "f": 14.01,
+        "p": 0.0001,
+        "pairs_named": [
+          "angular and react",
+          "angular and svelte",
+          "angular and vue"
+        ]
+      },
+      "changing": {
+        "tasks": 7,
+        "index": {
+          "angular": {
+            "percent": 5.6,
+            "interval_percent": [
+              -3,
+              15
+            ]
+          },
+          "react": {
+            "percent": -4.7,
+            "interval_percent": [
+              -8.3,
+              -1
+            ]
+          },
+          "solid": {
+            "percent": -1.5,
+            "interval_percent": [
+              -5.4,
+              2.7
+            ]
+          },
+          "svelte": {
+            "percent": -8.5,
+            "interval_percent": [
+              -21.5,
+              6.7
+            ]
+          },
+          "vue": {
+            "percent": 10.2,
+            "interval_percent": [
+              -6.1,
+              29.3
+            ]
+          }
+        },
+        "f": 2.3,
+        "p": 0.085,
+        "pairs_named": []
+      }
+    },
     "contract": {
       "runs_cut_at_their_first_submission": 11,
       "by_framework": {
@@ -660,53 +1218,59 @@
       },
       "index": {
         "angular": {
-          "percent": 18.8,
+          "percent": 18.9,
           "interval_percent": [
-            8.2,
-            30.5
+            8.1,
+            30.7
           ]
         },
         "react": {
-          "percent": -7.3,
+          "percent": -7.4,
           "interval_percent": [
-            -11.3,
-            -3.1
+            -11.4,
+            -3.3
           ]
         },
         "solid": {
-          "percent": 0.3,
+          "percent": 0.1,
           "interval_percent": [
-            -4.1,
-            4.9
+            -4.3,
+            4.6
           ]
         },
         "svelte": {
-          "percent": -13.6,
+          "percent": -13.1,
           "interval_percent": [
-            -16.3,
-            -10.9
+            -15.9,
+            -10.1
           ]
         },
         "vue": {
-          "percent": 4.8,
+          "percent": 4.4,
           "interval_percent": [
-            -3,
-            13.3
+            -3.4,
+            12.8
           ]
         }
       },
-      "f": 13.78,
+      "f": 13.15,
       "p": 0.0001,
       "pairs_named": [
         "angular and react",
         "angular and solid",
         "angular and svelte",
         "react and solid",
-        "react and svelte",
         "react and vue",
         "solid and svelte",
         "svelte and vue"
-      ]
+      ],
+      "t_album_choose_percent": {
+        "angular": 4.3,
+        "react": -4.3,
+        "solid": 1.4,
+        "svelte": -0.3,
+        "vue": -0.9
+      }
     },
     "test_files": {
       "index": {

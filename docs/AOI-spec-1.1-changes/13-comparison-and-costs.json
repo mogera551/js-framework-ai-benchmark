@@ -1,0 +1,214 @@
+[
+ {
+  "id": "the status: what 1.1 takes and what it runs",
+  "kind": "user",
+  "settled": "1.1 takes AOI@2026-12 for the nine axes and compares one quantity on runs of its own; the title block no longer calls it a version that measures them.",
+  "ground": "audit §334 and §335 (the user's decisions of 2026-12-23: the effort of reaching green is what 1.1 compares, and the nine axes are not measured again).",
+  "edits": [
+   {
+    "in": "title",
+    "find": "1.1 is a version that measures (§14-1). Its scored measurement runs only where its pilot admits a task by the criteria the draft registered before the pilot ran, and §7.6 declares its comparability with AOI@2026-12.",
+    "replace": "1.1 takes 1.0's measurement, AOI@2026-12, for the nine axes, and no change moves a value of it. It compares one quantity on runs of its own, the effort of reaching green (§14-8, §16)."
+   }
+  ]
+ },
+ {
+  "id": "N_idle's source names no pilot of 1.1's",
+  "kind": "correction",
+  "items": [
+   "carry-forward 13"
+  ],
+  "settled": "The value is read again on the next pilot, over every task the row names and both wordings; 1.1 ran none.",
+  "ground": "audit §335 (the pilot was withdrawn); the row's name cell, which 1.1 moved to steps that change nothing, stands.",
+  "edits": [
+   {
+    "in": "6.4",
+    "find": "at 1.1, the pilot's runs over every task the row names, both wordings, counted as §2.3 counts",
+    "replace": "from 1.1 on, the pilot's runs over every task the row names, both wordings, counted as §2.3 counts; 1.1 itself ran no pilot"
+   }
+  ]
+ },
+ {
+  "id": "§10's figures follow the allocation of P's cells",
+  "kind": "user",
+  "items": [
+   "#28",
+   "#32"
+  ],
+  "settled": "Per framework × model the allocation is 600 runs at the floor and 800 at the recommendation, 360 and 560 with no trap row, and the held-out variant's 80 runs stand beside it.",
+  "ground": "audit §295 (the user's decision: P's cells at the recommendation, the held-out variant's cells beside the allocation) and §320 (tools/lib/allocation.mjs, whose 1.1 rule over each framework's own matrix yields these figures at every framework; tools/test-matrix.mjs holds them).",
+  "edits": [
+   {
+    "in": "10",
+    "find": "taking each variant from 5 seeds to 20) — **560** in total, the run figures",
+    "replace": "taking each variant from 5 seeds to 20), plus **40 from P's cells** (4 generation tasks × C0 × n_para × 5 extra seeds, §10-1 running them at the recommendation) — **600** in total, the run figures"
+   },
+   {
+    "in": "10",
+    "find": "Per framework × model the floor is therefore **560 at every n_trap from 1 to T_max and 320 with no trap row** — 260 non-trap runs plus the 60-run carve-out plus a trap block that s_trap's registered total holds at exactly 240 — and the recommendation is **800 and 560** on the same two cases, 520 non-trap plus 40 plus the same block.",
+    "replace": "Per framework × model the floor is therefore **600 at every n_trap from 1 to T_max and 360 with no trap row** — 300 non-trap runs, P's 40 extra among them, plus the 60-run carve-out plus a trap block that s_trap's registered total holds at exactly 240 — and the recommendation is **800 and 560** on the same two cases, 520 non-trap plus 40 plus the same block, P's cells adding nothing there.\n\n**The held-out variant's runs stand beside these figures and in none of them** (§10-1): 16 tasks × C2 × 1 variant × s_base's floor, which is **80 per framework × model at either allocation** and 80 · n_panel = 800 across the registered panel."
+   },
+   {
+    "in": "10",
+    "find": "**5,600 at the floor and 8,000 at the recommendation are upper ends**",
+    "replace": "**6,000 at the floor and 8,000 at the recommendation are upper ends**"
+   },
+   {
+    "in": "10",
+    "find": "take a framework off the upper end, to 320 at the floor and 560 at the recommendation.",
+    "replace": "take a framework off the upper end, to 360 at the floor and 560 at the recommendation. The first measurement ran 5,600: 0.9 ran P's cells at the floor."
+   },
+   {
+    "in": "10",
+    "find": "each combination it carried costs s_base × n_para runs at whichever allocation the version runs,",
+    "replace": "each combination it carried costs s_base × n_para runs at whichever allocation the version runs, a C0 combination costing the recommendation at either (§10-1),"
+   },
+   {
+    "in": "10",
+    "find": "**43% of the floor configuration and 30% of the recommended one, at every n_trap the row can take**",
+    "replace": "**40% of the floor configuration and 30% of the recommended one, at every n_trap the row can take**"
+   },
+   {
+    "in": "10",
+    "find": "or **14% of the 560-run floor**, and less on a thinner one",
+    "replace": "or **13% of the 600-run floor**, and less on a thinner one"
+   },
+   {
+    "in": "10",
+    "find": "which is the 14% of that unit's 560-run floor given above",
+    "replace": "which is the 13% of that unit's 600-run floor given above"
+   },
+   {
+    "in": "10",
+    "find": "at most 14% on top of the floor per framework × model",
+    "replace": "at most 13% on top of the floor per framework × model"
+   },
+   {
+    "in": "10",
+    "find": "An MVP (minimal configuration) can start at roughly **64%** of the run scale",
+    "replace": "An MVP (minimal configuration) can start at roughly **62%** of the run scale"
+   },
+   {
+    "in": "10",
+    "find": "At one task per type the floor is 90 non-trap runs plus a 30-run carve-out plus that block — 360 against 560.",
+    "replace": "At one task per type the floor is 100 non-trap runs, P's 10 extra among them, plus a 30-run carve-out plus that block — 370 against 600."
+   }
+  ]
+ },
+ {
+  "id": "#12 the arm read by its effort",
+  "kind": "user",
+  "items": [
+   "#12"
+  ],
+  "closes": {
+   "#12": "settled"
+  },
+  "settled": "Where every series survives every stage, the arm may be read by how the effort of a stage grows over the series, by a comparison registered before its runs; 1.1's was.",
+  "ground": "audit §335 (the user's decision: the arm is run after the main part, 40 series of five stages, read by the growth of effort) and §338 (every stage green; the growth differs between the frameworks on the one series).",
+  "edits": [
+   {
+    "in": "10",
+    "find": "It is admitted, as an unscored arm, where the version's pilot gives a median number of stages survived above the first stage and below the last, and its allocation is registered with the version's freeze.",
+    "replace": "It is admitted, as an unscored arm, where the version's pilot gives a median number of stages survived above the first stage and below the last, and its allocation is registered with the version's freeze. **Where every series survives, the number of stages tells nothing apart**, and a version may read instead how the effort of a stage grows over a series, by a comparison registered before the arm's runs (§14-8). 1.1 did (§16)."
+   }
+  ]
+ },
+ {
+  "id": "1.1's comparison and what it lacks",
+  "kind": "limitation",
+  "items": [
+   "#6"
+  ],
+  "settled": "A section of its own says what 1.1's comparison is, what it says and what it lacks.",
+  "ground": "corpus/effort-1.1.json and corpus/effort-1.1-beside.json; docs/AOI-1.1-registration.md; audit §335 to §339.",
+  "edits": [
+   {
+    "in": "0.4",
+    "find": "| The first measurement and what it lacks | §15 |",
+    "replace": "| The first measurement and what it lacks | §15 |\n| 1.1's comparison of effort, and what it lacks | §16 |"
+   },
+   {
+    "in": "15",
+    "find": "react's AOI(τ) would be 100 at 8,000 and at 32,000 tokens, and not 96.67 and 83.33: the fall published there is this fault's (29).",
+    "replace": "react's AOI(τ) would be 100 at 8,000 and at 32,000 tokens, and not 96.67 and 83.33: the fall published there is this fault's (29).\n\n---\n\n## 16. 1.1's Comparison\n\n1.1 takes the first measurement for the nine axes and compares one quantity on runs of its own (§14-8): the effort of reaching green (§7.5). It ran 1,000 runs, five frameworks at the first measurement's two models, under C2, and every one ended green. 600 are on fifteen tasks the first measurement did not run, and the comparison reads those. 200 are on ten tasks it did run, and 200 are the continuous-change arm (§10-1). `docs/AOI-1.1-registration.md` holds what was registered before the runs, `corpus/effort-1.1.json` the figures, and `docs/AOI-1.1-publication.md` publishes them.\n\n**What it says.** Over the fifteen tasks the frameworks differ (F 9.50, p 0.0001). Four pairs are named: angular's runs wrote more to reach green than svelte's, react's and solid's, and react's less than solid's. No other order is stated.\n\nThis section says what the comparison lacks. A number in parentheses is the item of `docs/AOI-spec-1.1-carry-forward.md` a later version takes it up by.\n\n1. The tool that runs the shipped tests was repaired after 460 of the runs. Until then it told the agent which tests had failed and not why, and in five runs the agent's own code had failed one. No run was made again. The registered reading is given over every run and again without those five, and a pair is named only where both have it.\n2. The effort row counts a run's output to its first green submission (§7.5), and the registration says the same. The figures also count the message the model writes after that submission: one in every run, and 10.5% of the effort read. Cut at the submission, the same four pairs are named and a fifth, svelte's less than solid's (F 9.60). A pair is stated here only where every one of these readings names it, and the fifth is not (34).\n3. The tasks are small pages, and the two models are one maker's. Success did not tell the frameworks apart: every run was green, and 575 of the 600 at the first submission (30).\n4. It does not say why the frameworks differ. A framework is compared as its own scaffold sets it up, and the scaffolds differ: vue's turns on a compiler rule on array access that no other does, svelte's build checks no types, and angular's alone holds a test of its starter page (31).\n5. 21 of the 600 runs were given a hint, 19 of them angular's. Without them twelve tasks are left, and the same four pairs are named (F 7.58, p 0.0003) (13).\n6. Three wordings can be read two ways about where an element stands on the page. In 11 runs, five of them svelte's and none vue's, the first submission failed on that alone. The runs count as they were made (32).\n7. The tasks' author knew the first measurement's figures.\n8. The arm is one series of changes to one page.\n9. The runs carry no stamp (§14-8). Their headers name the version AOI@2026-12 all the same, which is the harness's label and is wrong for them (33).\n10. No pilot was run, so the rows of §6.4 a pilot settles stand as the first measurement left them: N_idle, n_sub, N_stall, run_limit, and s_trap's planning values (2, 13)."
+   },
+   {
+    "in": "14",
+    "find": "and compares the effort of reaching green (§7.5's effort to green row). Its other changes",
+    "replace": "and compares the effort of reaching green (§7.5's effort to green row), of which §16 says what it found and what it lacks. Its other changes"
+   }
+  ]
+ },
+ {
+  "id": "#6 tasks at the ceiling",
+  "kind": "later",
+  "items": [
+   "#6"
+  ],
+  "closes": {
+   "#6": "carried"
+  },
+  "open": "Tasks at which success tells the frameworks apart. 1.1 wrote five to be hard and ten more for its comparison of effort. Every run of the fifteen was green, 575 of 600 at the first submission: a rule the prompt states is followed, however many it states. What is left to try is behaviour the prompt cannot spell out without giving it away, a larger starting tree, and what needs a real browser (#7).",
+  "settled": "1.1 compares the effort of reaching green, which does tell the frameworks apart; tasks at which success does are carried.",
+  "ground": "audit §331 and §333 (the candidates and the prototypes too easy), §335 (the new tasks written for the effort's comparison) and §338 (1,000 runs green).",
+  "no_edit": "§4.1's rule for a task a version adds stands, and §16 says what 1.1's tasks did."
+ },
+ {
+  "id": "#16 four groups in front of the composite",
+  "kind": "later",
+  "items": [
+   "#16"
+  ],
+  "closes": {
+   "#16": "carried"
+  },
+  "open": "The four groups — correctness, autonomy, efficiency, maintainability — and §8.2's report, which no version has made. Efficiency has the effort of reaching green; maintainability has one series of changes and no more.",
+  "settled": "Carried to the version that scores the nine axes again.",
+  "ground": "audit §335: the nine axes are not measured again in 1.1, so there are no new axis values for a report to compose, and §15 item 25 stands.",
+  "no_edit": "§8.2 stands as 1.0 has it, for the versions that score."
+ },
+ {
+  "id": "#21 the values scored again from the set",
+  "kind": "instrument",
+  "items": [
+   "#21"
+  ],
+  "closes": {
+   "#21": "settled"
+  },
+  "settled": "The publication repository's README gives the procedure by which a reader scores 1.0's set again, and 1.1's set holds the program that works its comparison out from the traces.",
+  "ground": "audit §340: the procedure was carried out on a copy of 1.0's set with the tools of the commit it names, and both files came out byte for byte; tools/effort-verify.mjs is in 1.1's set as verify-effort.mjs (audit §339).",
+  "no_edit": "A procedure for readers, not a rule of the text; §2.4 stands."
+ },
+ {
+  "id": "carry-forward 2: how often C2 searches",
+  "kind": "later",
+  "items": [
+   "carry-forward 2"
+  ],
+  "closes": {
+   "carry-forward 2": "carried"
+  },
+  "open": "The planning values of p₁, u₀ and v₀, re-sized on the pilot of the next version that scores R. At 1.1's runs, none of them on a trap task, 35 of 1,000 searched the documents and none opened one.",
+  "settled": "Carried to the next version that runs a pilot.",
+  "ground": "audit §335 (no pilot at 1.1) and §340 (the searches counted over 1.1's 1,000 traces).",
+  "no_edit": "The planning values of §6.4's rows stand; a value is re-sized on a pilot's trap runs, of which 1.1 has none."
+ },
+ {
+  "id": "#33 the instruments list",
+  "kind": "instrument",
+  "items": [
+   "#33",
+   "instruments list"
+  ],
+  "closes": {
+   "#33": "carried",
+   "instruments list": "carried"
+  },
+  "open": "What waits on a freeze or on a scored publication: the entries of §15 items 23, 26 and 27 in the publication's rows; slice_model's identifier in the registry object; §6.4's row for the margin of §4.5-e's equal-rate condition; the C-mix check's three points in tools/measure-c-mix.mjs; the judge's record by framework, type and level; and the steps of the freeze itself, which 1.1's carry-forward record lists.",
+  "settled": "The harness, the traces, the calibration tools and the scorer follow the text (§301, §317 to §319); the rest is carried to the version that freezes.",
+  "ground": "audit §301, §317, §318 and §319 (what was done, item by item) and §340 (what is left).",
+  "no_edit": "The changes 1.1's text needed are in the records of #15, #22 and #25."
+ }
+]

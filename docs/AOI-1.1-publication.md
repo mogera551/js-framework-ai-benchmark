@@ -18,10 +18,10 @@ between the frameworks is claimed.
 | Angular | +19.0% | +7.7% to +31.4% | 3,417 |
 <!-- /generated -->
 
-**Effort** is the number of output tokens a model wrote, its reasoning included, from its
-first call to the first submission that passed every acceptance check. The table gives each
-framework's difference from the average of the five, over 15 tasks. Fewer is better. The
-median is over the framework's 120 runs.
+**Effort** is the number of output tokens a model wrote in a run, its reasoning included: all
+it wrote up to the first submission that passed every check, and the short closing message
+after it. The table gives each framework's difference from the average of the five, a
+geometric mean, over 15 tasks. Fewer is better. The median is over the framework's 120 runs.
 
 | What you want | Where it is |
 |---|---|
@@ -36,21 +36,30 @@ median is over the framework's 120 runs.
 Two models, Claude Opus 5.5 and Claude Sonnet 5.5, each wrote the same small pages in all
 five frameworks. An agent was given a task in words, a working project, and tools to read and
 write files, build, run the tests that come with the task, and search the frameworks'
-documentation. A run ended when a submission passed a set of checks the agent never sees.
-The frameworks were Angular 20.3.29, React 19.2.8, Solid 1.9.15, Svelte 5.56.10 and Vue
-3.5.41, each in the project its own tool creates.
+documentation. A run passed when a submission met every one of 6 to 15 checks. Two to four of
+them came with the task as tests the agent could run, and it never saw the rest.
 
-- **The comparison: 600 runs.** 15 tasks written for it, 8 that make a page and 7 that change
-  one, in two wordings, twice each.
-- **Beside it: 200 runs** on ten tasks of version 1.0, and **200 runs** that change one page
-  five times over.
+- **The agent** is a plain loop over the provider's API, not a coding product such as Claude
+  Code. Both models ran with adaptive thinking at the API's effort setting "high". A run may
+  submit ten times, and 575 of the comparison's 600 passed the first time.
+- **The frameworks** were Angular 20.3.29, React 19.2.8, Solid 1.9.15, Svelte 5.56.10 and Vue
+  3.5.41. Each project is what the framework's own tool creates, Angular's with `--zoneless`
+  and Svelte's with SvelteKit. Vitest and happy-dom were added to all five for the tests.
+- **The documentation was hardly used.** 26 of the 600 runs searched it, so the result rests
+  on what the models already know of each framework.
+- **The comparison: 600 runs.** 15 tasks that version 1.0 did not run, 8 that make a page and
+  7 that change one, in two wordings, twice each.
+- **Beside it: 200 runs** on ten tasks of version 1.0, and **200 runs** that make one page and
+  change it four times.
 
-**All 1,000 runs ended right.** So the share of runs that succeed does not tell these
-frameworks apart at these models, and this version compares the effort instead.
+**All 1,000 runs ended right.** Success was not expected to tell the frameworks apart: in a
+trial of three of the tasks, 57 of 60 runs passed at the first submission. Effort was chosen
+instead before any of these runs, after the runs of version 1.0 had shown a difference in it,
+with Angular's 15% above the average. That is why the comparison reads new tasks alone.
 
-The question, the measure, the test and what the result could say were fixed before any of
-these runs was made. One thing was done otherwise, and is the first point under "How far it
-can be trusted".
+The question, the measure, the test and what the result could say were fixed before the
+runs. Points 1 and 2 under "How far it can be trusted" say where what was done differs from
+what was written.
 
 ## The pairs that differ
 
@@ -58,42 +67,60 @@ Four of the ten pairs differ by the registered rule. The other six are not said 
 with 15 tasks their difference cannot be told from chance.
 
 <!-- generated:pairs -->
-| Pair | Difference | 95% interval | p, adjusted for ten pairs | The same without the five runs of the repaired fault |
-| --- | ---: | ---: | ---: | ---: |
-| Angular wrote more than Svelte | +33.6% | +16.8% to +53.0% | 0.004 | 0.002 |
-| Angular wrote more than React | +28.7% | +13.0% to +46.5% | 0.009 | 0.002 |
-| React wrote less than Solid | −6.8% | −11.1% to −2.4% | 0.045 | 0.039 |
-| Angular wrote more than Solid | +19.9% | +6.1% to +35.4% | 0.046 | 0.015 |
+| Pair | Difference | 95% interval | p, adjusted for ten pairs | Without the five runs of the repaired fault | Without the closing message |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Angular wrote more than Svelte | +33.6% | +16.8% to +53.0% | 0.004 | 0.002 | 0.003 |
+| Angular wrote more than React | +28.7% | +13.0% to +46.5% | 0.009 | 0.002 | 0.008 |
+| React wrote less than Solid | −6.8% | −11.1% to −2.4% | 0.045 | 0.039 | 0.029 |
+| Angular wrote more than Solid | +19.9% | +6.1% to +35.4% | 0.046 | 0.015 | 0.045 |
 <!-- /generated -->
 
-Angular against Solid and React against Solid are close to the line of 0.05. The first two
-pairs are not.
+The intervals are for one pair at a time, and the p values are adjusted for looking at ten.
+
+**Angular against Svelte and against React are the firm ones.** They hold at each model by
+itself and with any one task left out. The two pairs with Solid are close to the line of 0.05:
+each is named at one model alone and not at the other, and each is lost in 9 of the 15
+readings that leave one task out.
 
 ## How far it can be trusted
 
-1. **A fault was repaired part of the way through.** For the first 460 runs the tool that
-   runs the tests told the agent which tests had failed and not why. In five of those runs
-   the agent's own code had failed a test, and it searched for the reason blind. One Angular
-   run wrote 105,000 tokens on a task that took the same model 2,000 to 4,000 in every other
-   run. The runs were stopped, the tool was repaired, and the rest were made with it. No run
-   was made again. The result is given with those five runs and without them, and a pair is
-   named only where both agree.
-2. **It is about small pages and two models of one maker.** It does not say what happens in a
+1. **A fault was repaired part of the way through.** For the first 460 runs, all of them the
+   comparison's, the tool that runs the tests told the agent which tests had failed and not
+   why. In five of those runs the agent's own code had failed a test, and it searched for the
+   reason blind. One Angular run wrote 105,000 tokens on a task that took the same model 2,000
+   to 4,000 in every other run. The runs were stopped, the tool was repaired, and the rest were
+   made with it. No run was made again.
+2. **The closing message is counted, and the registered words leave it out.** When a
+   submission passes, the model is told so and writes one last message, of about 440 tokens.
+   The words that were registered end the effort at the submission that passed. The program
+   registered with them counts the message, which is 10% of all effort. This was found after
+   the result was known. Without the message the same four pairs differ and so does a fifth:
+   Svelte wrote less than Solid (p 0.047). **This page names a pair only where it holds with
+   and without the five runs of point 1, and with and without the message**, so it does not
+   claim the fifth.
+3. **Calls whose file write was refused are left out, as registered.** The harness refused a
+   write whose argument had the wrong form, and the model sent it again. That happened in 27
+   of the 600 runs, 17 of them Vue's. With those calls counted Vue stands 8.4% above the
+   average, the four pairs still differ, and so do two more: React and Svelte each wrote less
+   than Vue.
+4. **It is about small pages and two models of one maker.** It does not say what happens in a
    large application, on harder work, or with another model.
-3. **It does not say why.** A framework is compared as its own project template sets it up,
+5. **It does not say why.** A framework is compared as its own project template sets it up,
    and the templates differ. Vue's turns on a compiler rule that questions every array
    access, and none of the others does. In 31 of Vue's 120 runs the first build failed, and
    in 26 of those the compiler said that a value might be undefined. Svelte's build does not
    check types. Angular's template alone comes with a test of its starting page, and agents
-   often wrote it again.
-4. **Angular's agents were given most of the hints.** A run that reads for ten steps without
+   wrote that test again in 36 of the 64 runs that made a page.
+6. **Angular's agents were given most of the hints.** A run that reads for ten steps without
    changing anything is given one. That happened in 21 of the 600 runs, 19 of them Angular's.
-   The result stands without the runs given a hint.
-5. **Three wordings were unclear.** In 11 of the 600 runs the first submission did what a user
+   Without the runs given a hint the four pairs still differ, on the 12 tasks that can then
+   be compared.
+7. **Three wordings were unclear.** In 11 of the 600 runs the first submission did what a user
    would want and failed a check all the same, because the task's text could be read in two
-   ways about where an element stands on the page. Five of the 11 were Svelte's and none was
-   Vue's. That is a fault of the tasks. The runs count as they were made.
-6. **The author of the tasks knew 1.0's figures**, in which Angular's runs were also the
+   ways: about where an element stands on the page, or whether it must be there while it is
+   empty. Five of the 11 were Svelte's and none was Vue's. That is a fault of the tasks. The
+   runs count as they were made.
+8. **The author of the tasks knew 1.0's figures**, in which Angular's runs were also the
    longest. No difference between frameworks was looked at in choosing or writing one.
 
 ## Other readings
@@ -117,29 +144,41 @@ task to task, and p is the chance of an F as large if the framework made no diff
 | The number of calls to the model | 15 | +8.8% | −10.8% | −6.7% | −1.8% | +12.6% | 9.40 | 0.0001 |
 | The time the model took | 15 | +16.8% | −10.5% | −2.7% | −8.2% | +7.1% | 8.37 | 0.0001 |
 | Tokens other than the code written | 15 | +22.2% | −9.5% | −2.7% | −9.1% | +2.3% | 11.53 | 0.0001 |
-| Tokens with the refused calls in | 15 | +16.3% | −9.5% | −2.8% | −9.9% | +8.4% | 8.40 | 0.0001 |
+| Tokens with the refused writes in | 15 | +16.3% | −9.5% | −2.8% | −9.9% | +8.4% | 8.40 | 0.0001 |
 <!-- /generated -->
 
-Angular's extra effort is mostly in making a page and is small in changing one.
+"Refused writes" are those of point 3. The two kinds of task were registered to be shown
+without a test.
 
-These three were read after the result was known, to see how far it leans on what was found.
-The dollars are what the runs cost, tokens read included. Angular's projects hold more files,
-and its agents read about twice as much.
+These were read after the result was known, to see how far it leans on what was found.
 
 <!-- generated:after -->
 | Reading | Angular | React | Solid | Svelte | Vue | F | p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| The eleven runs with an unclear wording, cut at their first submission | +18.8% | −7.3% | +0.3% | −13.6% | +4.8% | 13.78 | 0.0001 |
+| Without the closing message | +21.3% | −8.4% | −0.3% | −12.5% | +3.3% | 9.60 | 0.0001 |
+| Without the closing message and the five runs of the repaired fault | +18.2% | −7.3% | +0.9% | −12.1% | +2.9% | 9.76 | 0.0001 |
+| The 8 tasks that make a page | +32.0% | −9.9% | −0.2% | −13.1% | −3.1% | 14.01 | 0.0001 |
+| The 7 tasks that change one | +5.6% | −4.7% | −1.5% | −8.5% | +10.2% | 2.30 | 0.085 |
+| The eleven runs with an unclear wording, cut at their first submission | +18.9% | −7.4% | +0.1% | −13.1% | +4.4% | 13.15 | 0.0001 |
 | Less the test files a run wrote | +17.8% | −7.3% | −0.5% | −10.7% | +3.2% | 9.12 | 0.0001 |
 | Dollars in place of tokens | +38.8% | −11.3% | −16.0% | −8.3% | +5.5% | 13.89 | 0.0001 |
 <!-- /generated -->
 
-## Changing the same page five times
+**Angular's extra effort is in making a page.** On the seven tasks that change one, the five
+frameworks are not told apart.
 
-Does a change cost more as the page grows, and more in some frameworks? In this one series
-the growth does differ between them (F 8.25, p 0.0002). Svelte began as the cheapest and its
-later changes grew dearer than the others'. Vue's grew cheaper against them, partly because
-its third stage was dear.
+The dollars are what the runs cost, tokens read included. Angular's agents opened more files,
+6.9 a run against 3.9 to 5.4, and its median run read 51,000 tokens against 20,000 to 30,000.
+In dollars Solid's runs cost least and React's come second, so "React wrote less than Solid"
+is not true of the cost.
+
+## Changing the same page four times
+
+Does a change take more as the page grows, and more in some frameworks? In this one series,
+where stage 1 makes the page and stages 2 to 5 change it, the growth does differ between them
+(F 8.25, p 0.0002). Svelte began with the fewest tokens, and its later changes grew longer
+than the others'. Vue's grew shorter against them, partly because its third stage was long.
+Read without the closing message the growth differs in the same way (F 8.32, p 0.0001).
 
 <!-- generated:arm -->
 |  | Angular | React | Solid | Svelte | Vue |
@@ -153,17 +192,19 @@ its third stage was dear.
 | 95% interval | −3.7% to +5.7% | −6.7% to +0.6% | −2.7% to +1.9% | +4.6% to +10.5% | −7.2% to −1.7% |
 <!-- /generated -->
 
-**This is one page and one series of five changes**, made eight times in each framework. It
-does not show that Svelte grows dearer in general.
+**This is one page and one series of four changes**, made eight times in each framework. It
+does not show that Svelte's changes grow longer in general.
 
 ## Two more questions
 
 **Is less boilerplate associated with less effort?** Weakly here: the rank correlation is
 0.39 over ten points, a framework at a model each. The code in the final page is part of the
-effort, so the two are not independent.
+effort, so the two are not independent. The boilerplate count is the number of tokens in the
+source files of a page an agent made: the median run's, averaged over the tasks' levels.
 
-**Do compiler messages let an agent repair its own work?** Yes, wherever it was seen. In 43
-runs the first build failed with messages, and all 43 were put right with no hint.
+**Do compiler messages let an agent repair its own work?** This cannot say. In 43 runs the
+first build failed with messages, and all 43 were put right with no hint. But every other run
+came right in the end as well.
 
 <!-- generated:questions -->
 | Framework | First build failed | Of those, right in the end with no hint | Built before the first submission | Given a hint | Boilerplate count, Opus and Sonnet |
@@ -178,9 +219,8 @@ runs the first build failed with messages, and all 43 were put right with no hin
 ## Task by task
 
 Each framework's difference from the five's average on that task. A single task rests on
-eight runs a framework, so no line of this table is a result by itself. No one task carries
-the result: with any one of them left out, Angular stays 15% to 21% above the average and
-Svelte 9% to 13% below it.
+eight runs a framework, so no line of this table is a result by itself. With any one task
+left out, Angular stays 15% to 21% above the average and Svelte 10% to 13% below it.
 
 <!-- generated:tasks -->
 | Task | What it asks | Angular | React | Solid | Svelte | Vue |
@@ -204,7 +244,7 @@ Svelte 9% to 13% below it.
 
 Two lines are worth a note. Angular's 94% on `t-bill-split` is mostly the one run named in
 point 1, and is 38% without it. Svelte's 31% on `t-album-choose` is the unclear wording of
-point 5, and is 1% where those runs are cut at their first submission.
+point 7, and is gone where those runs are cut at their first submission.
 
 ## The scores on the nine axes
 
@@ -227,8 +267,8 @@ traces alone and compares it with the record.
   them: they are no part of that measurement.
 - Before them came 94 runs that tried the tasks and the tools. Their traces are in the set
   and enter no figure here.
-- **Withheld are the checks that decide whether a submission is right**, so that no model is
-  trained on them, and a third wording of each task, which no run has used. Each trace holds
-  the verdict of every check. The checks of 1.0's ten tasks are the exception: they have been
+- **Withheld are the checks the agent was not given**, so that no model is trained on them,
+  and a third wording of each task, which no run has used. Each trace holds the verdict of
+  every check. The checks of 1.0's ten tasks are the exception: they have been
   readable in the index repository since the summer of 2026. The comparison does not use
   those tasks.

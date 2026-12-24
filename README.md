@@ -6,19 +6,22 @@ controlled conditions; every run leaves a trace, and the index's axes are comput
 traces by the tools in this repository.
 
 **Status.** Version 1.0 was adopted on 2026-12-17. Its first measurement, AOI@2026-12, is
-5,600 runs at two models (claude-opus-5-5 and claude-sonnet-5-5). The next version, 1.1 by
-working name, is being prepared; it aims at telling the frameworks apart, which the first
-measurement mostly could not.
+5,600 runs at two models (claude-opus-5-5 and claude-sonnet-5-5). It mostly could not tell
+the frameworks apart, since nearly every run succeeded. Version 1.1 keeps those scores and
+compares one more thing on 1,000 runs of its own: how much an agent writes before its work is
+right. Its runs are made and its text is written; it is not adopted yet.
 
 ## Read first
 
 | What you want | Where it is |
 |---|---|
+| 1.1's comparison of the frameworks, and how far it can be trusted | [docs/AOI-1.1-publication.md](docs/AOI-1.1-publication.md) |
 | The first measurement's values, and how far they can be trusted | [docs/AOI-1.0-publication.md](docs/AOI-1.0-publication.md), then [docs/AOI-0.9-publication.md](docs/AOI-0.9-publication.md) |
 | The rules the values are made by | [docs/AOI-spec-1.0.md](docs/AOI-spec-1.0.md) (§15 lists what the first measurement lacks) |
 | Why each rule is what it is | [docs/AOI-spec-1.0-rationale.md](docs/AOI-spec-1.0-rationale.md) |
 | What is open | [docs/AOI-spec-1.0-carry-forward.md](docs/AOI-spec-1.0-carry-forward.md) and the issues |
-| What the next version does, and in what order | [docs/AOI-spec-1.1-draft.md](docs/AOI-spec-1.1-draft.md) |
+| The text of 1.1, not adopted yet, and what it leaves open | [docs/AOI-spec-1.1.md](docs/AOI-spec-1.1.md), [docs/AOI-spec-1.1-carry-forward.md](docs/AOI-spec-1.1-carry-forward.md) |
+| How 1.1 was planned and what was registered before its runs | [docs/AOI-spec-1.1-draft.md](docs/AOI-spec-1.1-draft.md), [docs/AOI-1.1-registration.md](docs/AOI-1.1-registration.md) |
 | How every decision was reached | [docs/AOI-spec-0.6-consistency-audit.ja.md](docs/AOI-spec-0.6-consistency-audit.ja.md) (the audit record, in Japanese, §1 to the latest) |
 
 The traces, the submitted trees and the task wordings of the first measurement are
@@ -29,7 +32,7 @@ yet.
 
 | Directory | Holds |
 |---|---|
-| `tasks/` | The 51 tasks: wordings, starting trees, references, core assertions, negative controls |
+| `tasks/` | The tasks: 51 made for 1.0 and 20 that 1.1 added. Wordings, starting trees, references and negative controls. The core assertions and third wordings written for 1.1 are kept elsewhere, and `withheld.json` names them by digest |
 | `catalog/` | The norm catalog, its violation examples (`catalog/examples`), the panel, and the frozen registry, harness and task objects |
 | `corpus/` | The sealed documentation corpus (its seal, `manifest.json`), and the records the measurements and calibrations wrote |
 | `ladder/` | The hint ladder (§2.3) |
@@ -58,7 +61,7 @@ last command fetches them at the pinned commits and checks them against the seal
 
 ```sh
 npm test                    # every tools/test-*.mjs (35 to 50 minutes)
-npm run test:quick          # without the slow ones (under a minute)
+npm run test:quick          # without the slow ones (two to three minutes)
 npm run check               # the checks of the frozen records and texts (about 10 minutes)
 npm run check:quick         # without the slow ones
 npm run check:publication   # 1.0's published values re-derived from traces/runs, byte for byte

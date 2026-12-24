@@ -1255,16 +1255,21 @@ the commits the runs were made at. So no task text, scaffold, pair spec, ladder 
 moves until the set is built from the adopting commit. A trial set was built, verified and
 found to hold nothing withheld.
 
-What 1.1's text and record still need before it is adopted:
+**The text is closed (audit §340).** Every one of the ledger's 54 items is settled (34) or
+carried (20), §10's costs follow §10-1's allocation, §16 says what the comparison found and
+lacks, and `docs/AOI-spec-1.1-carry-forward.md` lists what a later version takes up. Two
+reviews, of the page and of the text, were made before adoption. The first found that the
+effort read counts the message a model writes after its green submission, which the
+registration's words leave out: 10.5% of the effort, one message in every run. The page says
+so, and names a pair only where every reading has it.
 
-- the open items of the ledger (`tools/consolidate/build-1.1.mjs --open`), each closed or
-  carried with what it waits for;
-- §10's cost paragraph, which states 560 and 800 runs where §10-1's rule gives 600 and 800
-  with 80 held-out runs beside them;
-- the set built from the adopting commit, and §8.2's report (#16) or its carrying;
-- after the set, the three wordings that can be read either way and t-book-search's
-  starting tree, whose variable `state` clashes with `$state` at svelte's checker: repaired or
-  carried.
+What is left for 1.1:
+
+- the user's decisions: how that message is treated, whether the page says that it was made
+  with Claude, and the adoption;
+- the set built from the adopting commit;
+- after the set, the wordings that can be read either way and t-book-search's starting tree
+  (carry-forward 32).
 
 For a scored measurement of the nine axes:
 

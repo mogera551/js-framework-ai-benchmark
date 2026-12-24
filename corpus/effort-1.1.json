@@ -1,0 +1,1440 @@
+{
+  "_what": "The effort of reaching green, read by the rule 1.1's pre-registration fixed before the runs (tools/measure-effort.mjs, audit §334).",
+  "dirs": [
+    "effort-1.1-claude-opus-5-5",
+    "effort-1.1-claude-sonnet-5-5"
+  ],
+  "rule": {
+    "green_share": 0.75,
+    "least_tasks": 10,
+    "alpha": 0.05,
+    "draws": 20000,
+    "seed": 334
+  },
+  "runs": 800,
+  "not_green": 0,
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "tasks_compared": [
+    "t-album-choose",
+    "t-basket",
+    "t-bill-split",
+    "t-book-search",
+    "t-contact-edit",
+    "t-day-takings",
+    "t-department-discount",
+    "t-due-dates",
+    "t-feed-page",
+    "t-fix-sync",
+    "t-habit-week",
+    "t-member-table",
+    "t-note-list",
+    "t-packing-bags",
+    "t-parcel-lookup",
+    "t-playlist-order",
+    "t-quiz-round",
+    "t-repair-todo",
+    "t-saved-notes",
+    "t-seat-plan",
+    "t-stock-list",
+    "t-stock-room",
+    "t-take-back",
+    "t-tally-board",
+    "t-week-board"
+  ],
+  "tasks_tested": [
+    "t-album-choose",
+    "t-bill-split",
+    "t-book-search",
+    "t-contact-edit",
+    "t-day-takings",
+    "t-department-discount",
+    "t-habit-week",
+    "t-member-table",
+    "t-packing-bags",
+    "t-parcel-lookup",
+    "t-playlist-order",
+    "t-quiz-round",
+    "t-seat-plan",
+    "t-stock-room",
+    "t-week-board"
+  ],
+  "tasks_left_out": [],
+  "main": {
+    "tasks": 15,
+    "index": {
+      "angular": {
+        "percent": 19,
+        "interval_percent": [
+          7.7,
+          31.4
+        ]
+      },
+      "react": {
+        "percent": -7.5,
+        "interval_percent": [
+          -11.5,
+          -3.4
+        ]
+      },
+      "solid": {
+        "percent": -0.8,
+        "interval_percent": [
+          -5.1,
+          3.8
+        ]
+      },
+      "svelte": {
+        "percent": -11,
+        "interval_percent": [
+          -16.5,
+          -5.1
+        ]
+      },
+      "vue": {
+        "percent": 2.9,
+        "interval_percent": [
+          -5.2,
+          11.7
+        ]
+      }
+    },
+    "f": 9.5,
+    "p": 0.0001,
+    "separated": true,
+    "pairs": [
+      {
+        "pair": [
+          "angular",
+          "react"
+        ],
+        "difference_percent": 28.7,
+        "interval_percent": [
+          13,
+          46.5
+        ],
+        "p": 0.001,
+        "p_holm": 0.0086,
+        "separated": true
+      },
+      {
+        "pair": [
+          "angular",
+          "solid"
+        ],
+        "difference_percent": 19.9,
+        "interval_percent": [
+          6.1,
+          35.4
+        ],
+        "p": 0.0065,
+        "p_holm": 0.0458,
+        "separated": true
+      },
+      {
+        "pair": [
+          "angular",
+          "svelte"
+        ],
+        "difference_percent": 33.6,
+        "interval_percent": [
+          16.8,
+          53
+        ],
+        "p": 0.0004,
+        "p_holm": 0.0041,
+        "separated": true
+      },
+      {
+        "pair": [
+          "angular",
+          "vue"
+        ],
+        "difference_percent": 15.6,
+        "interval_percent": [
+          -1,
+          35
+        ],
+        "p": 0.0644,
+        "p_holm": 0.1931,
+        "separated": false
+      },
+      {
+        "pair": [
+          "react",
+          "solid"
+        ],
+        "difference_percent": -6.8,
+        "interval_percent": [
+          -11.1,
+          -2.4
+        ],
+        "p": 0.0056,
+        "p_holm": 0.0451,
+        "separated": true
+      },
+      {
+        "pair": [
+          "react",
+          "svelte"
+        ],
+        "difference_percent": 3.9,
+        "interval_percent": [
+          -4.2,
+          12.6
+        ],
+        "p": 0.3294,
+        "p_holm": 0.6588,
+        "separated": false
+      },
+      {
+        "pair": [
+          "react",
+          "vue"
+        ],
+        "difference_percent": -10.2,
+        "interval_percent": [
+          -18.1,
+          -1.5
+        ],
+        "p": 0.0258,
+        "p_holm": 0.1033,
+        "separated": false
+      },
+      {
+        "pair": [
+          "solid",
+          "svelte"
+        ],
+        "difference_percent": 11.5,
+        "interval_percent": [
+          2.9,
+          20.7
+        ],
+        "p": 0.0113,
+        "p_holm": 0.0678,
+        "separated": false
+      },
+      {
+        "pair": [
+          "solid",
+          "vue"
+        ],
+        "difference_percent": -3.6,
+        "interval_percent": [
+          -13.3,
+          7.2
+        ],
+        "p": 0.4749,
+        "p_holm": 0.6588,
+        "separated": false
+      },
+      {
+        "pair": [
+          "svelte",
+          "vue"
+        ],
+        "difference_percent": -13.5,
+        "interval_percent": [
+          -23.2,
+          -2.6
+        ],
+        "p": 0.02,
+        "p_holm": 0.1002,
+        "separated": false
+      }
+    ]
+  },
+  "departure_337": {
+    "runs_left_out": 5,
+    "without_them": {
+      "tasks": 15,
+      "index": {
+        "angular": {
+          "percent": 16.1,
+          "interval_percent": [
+            8.1,
+            24.7
+          ]
+        },
+        "react": {
+          "percent": -6.5,
+          "interval_percent": [
+            -10.2,
+            -2.6
+          ]
+        },
+        "solid": {
+          "percent": 0.4,
+          "interval_percent": [
+            -3.6,
+            4.5
+          ]
+        },
+        "svelte": {
+          "percent": -10.5,
+          "interval_percent": [
+            -15.9,
+            -4.6
+          ]
+        },
+        "vue": {
+          "percent": 2.5,
+          "interval_percent": [
+            -5.3,
+            11
+          ]
+        }
+      },
+      "f": 9.77,
+      "p": 0.0001,
+      "separated": true,
+      "pairs": [
+        {
+          "pair": [
+            "angular",
+            "react"
+          ],
+          "difference_percent": 24.1,
+          "interval_percent": [
+            13,
+            36.3
+          ],
+          "p": 0.0002,
+          "p_holm": 0.002,
+          "separated": true
+        },
+        {
+          "pair": [
+            "angular",
+            "solid"
+          ],
+          "difference_percent": 15.7,
+          "interval_percent": [
+            6.6,
+            25.5
+          ],
+          "p": 0.0019,
+          "p_holm": 0.0149,
+          "separated": true
+        },
+        {
+          "pair": [
+            "angular",
+            "svelte"
+          ],
+          "difference_percent": 29.6,
+          "interval_percent": [
+            16.1,
+            44.7
+          ],
+          "p": 0.0002,
+          "p_holm": 0.0017,
+          "separated": true
+        },
+        {
+          "pair": [
+            "angular",
+            "vue"
+          ],
+          "difference_percent": 13.2,
+          "interval_percent": [
+            -0.4,
+            28.8
+          ],
+          "p": 0.0572,
+          "p_holm": 0.2289,
+          "separated": false
+        },
+        {
+          "pair": [
+            "react",
+            "solid"
+          ],
+          "difference_percent": -6.8,
+          "interval_percent": [
+            -11.1,
+            -2.4
+          ],
+          "p": 0.0056,
+          "p_holm": 0.0394,
+          "separated": true
+        },
+        {
+          "pair": [
+            "react",
+            "svelte"
+          ],
+          "difference_percent": 4.4,
+          "interval_percent": [
+            -3.7,
+            13.3
+          ],
+          "p": 0.2713,
+          "p_holm": 0.5426,
+          "separated": false
+        },
+        {
+          "pair": [
+            "react",
+            "vue"
+          ],
+          "difference_percent": -8.8,
+          "interval_percent": [
+            -17.1,
+            0.4
+          ],
+          "p": 0.0584,
+          "p_holm": 0.2289,
+          "separated": false
+        },
+        {
+          "pair": [
+            "solid",
+            "svelte"
+          ],
+          "difference_percent": 12.1,
+          "interval_percent": [
+            3.4,
+            21.5
+          ],
+          "p": 0.0088,
+          "p_holm": 0.0528,
+          "separated": false
+        },
+        {
+          "pair": [
+            "solid",
+            "vue"
+          ],
+          "difference_percent": -2.1,
+          "interval_percent": [
+            -12,
+            8.9
+          ],
+          "p": 0.6772,
+          "p_holm": 0.6772,
+          "separated": false
+        },
+        {
+          "pair": [
+            "svelte",
+            "vue"
+          ],
+          "difference_percent": -12.7,
+          "interval_percent": [
+            -22.1,
+            -2
+          ],
+          "p": 0.0243,
+          "p_holm": 0.1214,
+          "separated": false
+        }
+      ]
+    },
+    "stated": {
+      "separated": true,
+      "pairs": [
+        "angular and react",
+        "angular and solid",
+        "angular and svelte",
+        "react and solid"
+      ]
+    }
+  },
+  "by_task_percent": {
+    "t-album-choose": {
+      "angular": -0.6,
+      "react": -8,
+      "solid": -3.7,
+      "svelte": 30.8,
+      "vue": -13.2
+    },
+    "t-basket": {
+      "angular": 19.5,
+      "react": -10.2,
+      "solid": -3.5,
+      "svelte": -10.6,
+      "vue": 7.9
+    },
+    "t-bill-split": {
+      "angular": 93.7,
+      "react": -20.9,
+      "solid": -14.4,
+      "svelte": -16.2,
+      "vue": -9
+    },
+    "t-book-search": {
+      "angular": 2.1,
+      "react": -2.8,
+      "solid": 3.9,
+      "svelte": -14,
+      "vue": 12.8
+    },
+    "t-contact-edit": {
+      "angular": 15.3,
+      "react": 1,
+      "solid": 5.4,
+      "svelte": -16,
+      "vue": -3
+    },
+    "t-day-takings": {
+      "angular": 7.7,
+      "react": 10,
+      "solid": 3.9,
+      "svelte": -17.8,
+      "vue": -1.3
+    },
+    "t-department-discount": {
+      "angular": 4.2,
+      "react": -4.6,
+      "solid": -3.7,
+      "svelte": -15.3,
+      "vue": 23.5
+    },
+    "t-due-dates": {
+      "angular": 7.6,
+      "react": -5.7,
+      "solid": -2.3,
+      "svelte": 6.4,
+      "vue": -5.2
+    },
+    "t-feed-page": {
+      "angular": 14.4,
+      "react": -2.5,
+      "solid": 70.9,
+      "svelte": -21.1,
+      "vue": -33.5
+    },
+    "t-fix-sync": {
+      "angular": -1.8,
+      "react": 2.6,
+      "solid": -1.3,
+      "svelte": 1.9,
+      "vue": -1.3
+    },
+    "t-habit-week": {
+      "angular": 15.6,
+      "react": -11.3,
+      "solid": 17.4,
+      "svelte": -8.3,
+      "vue": -9.3
+    },
+    "t-member-table": {
+      "angular": 22.9,
+      "react": -9.4,
+      "solid": 0.7,
+      "svelte": -7.4,
+      "vue": -3.7
+    },
+    "t-note-list": {
+      "angular": 70,
+      "react": -13.7,
+      "solid": -11.4,
+      "svelte": -20.6,
+      "vue": -3.1
+    },
+    "t-packing-bags": {
+      "angular": 30.7,
+      "react": -10.5,
+      "solid": 12.2,
+      "svelte": -16.1,
+      "vue": -9.2
+    },
+    "t-parcel-lookup": {
+      "angular": 38.3,
+      "react": -8,
+      "solid": -2.9,
+      "svelte": -11.8,
+      "vue": -8.2
+    },
+    "t-playlist-order": {
+      "angular": -7,
+      "react": -11.1,
+      "solid": -6.8,
+      "svelte": -12.3,
+      "vue": 48.1
+    },
+    "t-quiz-round": {
+      "angular": 27.8,
+      "react": -16.7,
+      "solid": -11,
+      "svelte": -12.3,
+      "vue": 20.4
+    },
+    "t-repair-todo": {
+      "angular": 2.4,
+      "react": -0.3,
+      "solid": -1.6,
+      "svelte": 1.1,
+      "vue": -1.5
+    },
+    "t-saved-notes": {
+      "angular": 20.4,
+      "react": -7.3,
+      "solid": -3.8,
+      "svelte": -2.5,
+      "vue": -4.5
+    },
+    "t-seat-plan": {
+      "angular": 35,
+      "react": -9.7,
+      "solid": -3.2,
+      "svelte": -14.4,
+      "vue": -1
+    },
+    "t-stock-list": {
+      "angular": 20.3,
+      "react": -2.6,
+      "solid": 4.3,
+      "svelte": -2.8,
+      "vue": -15.8
+    },
+    "t-stock-room": {
+      "angular": 22.3,
+      "react": -4.8,
+      "solid": -3.2,
+      "svelte": -19.5,
+      "vue": 10.3
+    },
+    "t-take-back": {
+      "angular": -6.1,
+      "react": -9.5,
+      "solid": -9.6,
+      "svelte": 4.8,
+      "vue": 24.1
+    },
+    "t-tally-board": {
+      "angular": 44.2,
+      "react": -14.6,
+      "solid": -11.7,
+      "svelte": -10.5,
+      "vue": 2.7
+    },
+    "t-week-board": {
+      "angular": 5.8,
+      "react": -2.2,
+      "solid": -1.4,
+      "svelte": -4.7,
+      "vue": 2.9
+    }
+  },
+  "each_model": {
+    "claude-opus-5-5": {
+      "tasks": 15,
+      "index": {
+        "angular": {
+          "percent": 23.3,
+          "interval_percent": [
+            6.6,
+            42.5
+          ]
+        },
+        "react": {
+          "percent": -10.8,
+          "interval_percent": [
+            -15.7,
+            -5.7
+          ]
+        },
+        "solid": {
+          "percent": -1.3,
+          "interval_percent": [
+            -6.5,
+            4.2
+          ]
+        },
+        "svelte": {
+          "percent": -11.9,
+          "interval_percent": [
+            -17.6,
+            -5.9
+          ]
+        },
+        "vue": {
+          "percent": 4.6,
+          "interval_percent": [
+            -5.2,
+            15.4
+          ]
+        }
+      },
+      "f": 8.36,
+      "p": 0.0001
+    },
+    "claude-sonnet-5-5": {
+      "tasks": 15,
+      "index": {
+        "angular": {
+          "percent": 14.8,
+          "interval_percent": [
+            6.4,
+            23.9
+          ]
+        },
+        "react": {
+          "percent": -4.1,
+          "interval_percent": [
+            -8.7,
+            0.6
+          ]
+        },
+        "solid": {
+          "percent": -0.3,
+          "interval_percent": [
+            -6.5,
+            6.3
+          ]
+        },
+        "svelte": {
+          "percent": -10,
+          "interval_percent": [
+            -17.6,
+            -1.8
+          ]
+        },
+        "vue": {
+          "percent": 1.2,
+          "interval_percent": [
+            -9.8,
+            13.6
+          ]
+        }
+      },
+      "f": 4.46,
+      "p": 0.0041
+    }
+  },
+  "on_these_tasks": {
+    "both models": {
+      "ratio": 36.9,
+      "replicates": 4
+    },
+    "claude-opus-5-5": {
+      "ratio": 20,
+      "replicates": 4
+    },
+    "claude-sonnet-5-5": {
+      "ratio": 11.8,
+      "replicates": 4
+    }
+  },
+  "making_a_page": {
+    "tasks": [
+      "t-bill-split",
+      "t-day-takings",
+      "t-habit-week",
+      "t-member-table",
+      "t-packing-bags",
+      "t-parcel-lookup",
+      "t-quiz-round",
+      "t-seat-plan"
+    ],
+    "index": {
+      "angular": {
+        "percent": 32,
+        "interval_percent": [
+          14,
+          52.9
+        ]
+      },
+      "react": {
+        "percent": -9.9,
+        "interval_percent": [
+          -16.8,
+          -2.5
+        ]
+      },
+      "solid": {
+        "percent": -0.2,
+        "interval_percent": [
+          -8.7,
+          9.2
+        ]
+      },
+      "svelte": {
+        "percent": -13.1,
+        "interval_percent": [
+          -16.2,
+          -9.9
+        ]
+      },
+      "vue": {
+        "percent": -3.1,
+        "interval_percent": [
+          -10.5,
+          5
+        ]
+      }
+    }
+  },
+  "changing_a_page": {
+    "tasks": [
+      "t-album-choose",
+      "t-book-search",
+      "t-contact-edit",
+      "t-department-discount",
+      "t-playlist-order",
+      "t-stock-room",
+      "t-week-board"
+    ],
+    "index": {
+      "angular": {
+        "percent": 5.6,
+        "interval_percent": [
+          -3,
+          15
+        ]
+      },
+      "react": {
+        "percent": -4.7,
+        "interval_percent": [
+          -8.3,
+          -1
+        ]
+      },
+      "solid": {
+        "percent": -1.5,
+        "interval_percent": [
+          -5.4,
+          2.7
+        ]
+      },
+      "svelte": {
+        "percent": -8.5,
+        "interval_percent": [
+          -21.5,
+          6.7
+        ]
+      },
+      "vue": {
+        "percent": 10.2,
+        "interval_percent": [
+          -6.1,
+          29.3
+        ]
+      }
+    }
+  },
+  "every_task": {
+    "tasks": 25,
+    "index": {
+      "angular": {
+        "percent": 18.3,
+        "interval_percent": [
+          10,
+          27.2
+        ]
+      },
+      "react": {
+        "percent": -7.1,
+        "interval_percent": [
+          -9.8,
+          -4.4
+        ]
+      },
+      "solid": {
+        "percent": 0,
+        "interval_percent": [
+          -5.4,
+          5.6
+        ]
+      },
+      "svelte": {
+        "percent": -9,
+        "interval_percent": [
+          -13.2,
+          -4.6
+        ]
+      },
+      "vue": {
+        "percent": 0,
+        "interval_percent": [
+          -6.1,
+          6.6
+        ]
+      }
+    },
+    "f": 11.76,
+    "p": 0.0001
+  },
+  "tasks_of_the_first_measurement": {
+    "tasks": 10,
+    "index": {
+      "angular": {
+        "percent": 17.3,
+        "interval_percent": [
+          3.2,
+          33.4
+        ]
+      },
+      "react": {
+        "percent": -6.5,
+        "interval_percent": [
+          -10.5,
+          -2.4
+        ]
+      },
+      "solid": {
+        "percent": 1.1,
+        "interval_percent": [
+          -11.9,
+          15.9
+        ]
+      },
+      "svelte": {
+        "percent": -5.9,
+        "interval_percent": [
+          -12.9,
+          1.7
+        ]
+      },
+      "vue": {
+        "percent": -4.1,
+        "interval_percent": [
+          -14.6,
+          7.7
+        ]
+      }
+    },
+    "f": 3.21,
+    "p": 0.0174
+  },
+  "run_to_run_sd": 0.2219,
+  "runs_given_a_hint": 25,
+  "without_the_hinted_runs": {
+    "tasks": 12,
+    "index": {
+      "angular": {
+        "percent": 16.3,
+        "interval_percent": [
+          6.4,
+          27.1
+        ]
+      },
+      "react": {
+        "percent": -7.3,
+        "interval_percent": [
+          -10.8,
+          -3.6
+        ]
+      },
+      "solid": {
+        "percent": -2.4,
+        "interval_percent": [
+          -5.4,
+          0.7
+        ]
+      },
+      "svelte": {
+        "percent": -9.2,
+        "interval_percent": [
+          -15.9,
+          -1.9
+        ]
+      },
+      "vue": {
+        "percent": 4.6,
+        "interval_percent": [
+          -5.1,
+          15.4
+        ]
+      }
+    },
+    "f": 7.58,
+    "p": 0.0003
+  },
+  "other_measures": {
+    "every output token, the refused calls' too": {
+      "tasks": 15,
+      "index": {
+        "angular": {
+          "percent": 16.3,
+          "interval_percent": [
+            4.9,
+            28.9
+          ]
+        },
+        "react": {
+          "percent": -9.5,
+          "interval_percent": [
+            -13.3,
+            -5.5
+          ]
+        },
+        "solid": {
+          "percent": -2.8,
+          "interval_percent": [
+            -7.5,
+            2.2
+          ]
+        },
+        "svelte": {
+          "percent": -9.9,
+          "interval_percent": [
+            -15.5,
+            -4
+          ]
+        },
+        "vue": {
+          "percent": 8.4,
+          "interval_percent": [
+            -1.3,
+            19.1
+          ]
+        }
+      },
+      "f": 8.4,
+      "p": 0.0001
+    },
+    "output tokens other than the code written": {
+      "tasks": 15,
+      "index": {
+        "angular": {
+          "percent": 22.2,
+          "interval_percent": [
+            10.2,
+            35.5
+          ]
+        },
+        "react": {
+          "percent": -9.5,
+          "interval_percent": [
+            -13.8,
+            -5
+          ]
+        },
+        "solid": {
+          "percent": -2.7,
+          "interval_percent": [
+            -7.2,
+            2.1
+          ]
+        },
+        "svelte": {
+          "percent": -9.1,
+          "interval_percent": [
+            -14.9,
+            -3
+          ]
+        },
+        "vue": {
+          "percent": 2.3,
+          "interval_percent": [
+            -4.4,
+            9.3
+          ]
+        }
+      },
+      "f": 11.53,
+      "p": 0.0001
+    },
+    "calls": {
+      "tasks": 15,
+      "index": {
+        "angular": {
+          "percent": 8.8,
+          "interval_percent": [
+            0.6,
+            17.7
+          ]
+        },
+        "react": {
+          "percent": -10.8,
+          "interval_percent": [
+            -14.7,
+            -6.9
+          ]
+        },
+        "solid": {
+          "percent": -6.7,
+          "interval_percent": [
+            -11.3,
+            -1.9
+          ]
+        },
+        "svelte": {
+          "percent": -1.8,
+          "interval_percent": [
+            -5.5,
+            2
+          ]
+        },
+        "vue": {
+          "percent": 12.6,
+          "interval_percent": [
+            3.4,
+            22.6
+          ]
+        }
+      },
+      "f": 9.4,
+      "p": 0.0001
+    },
+    "API time": {
+      "tasks": 15,
+      "index": {
+        "angular": {
+          "percent": 16.8,
+          "interval_percent": [
+            5.1,
+            29.8
+          ]
+        },
+        "react": {
+          "percent": -10.5,
+          "interval_percent": [
+            -14.2,
+            -6.6
+          ]
+        },
+        "solid": {
+          "percent": -2.7,
+          "interval_percent": [
+            -7.8,
+            2.7
+          ]
+        },
+        "svelte": {
+          "percent": -8.2,
+          "interval_percent": [
+            -13.4,
+            -2.6
+          ]
+        },
+        "vue": {
+          "percent": 7.1,
+          "interval_percent": [
+            -1.9,
+            17
+          ]
+        }
+      },
+      "f": 8.37,
+      "p": 0.0001
+    }
+  },
+  "continuous_change_arm": {
+    "runs": 200,
+    "blocks": 8,
+    "stages_ended_green": {
+      "angular|claude-opus-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "angular|claude-sonnet-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "react|claude-opus-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "react|claude-sonnet-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "solid|claude-opus-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "solid|claude-sonnet-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "svelte|claude-opus-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "svelte|claude-sonnet-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "vue|claude-opus-5-5": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "vue|claude-sonnet-5-5": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "stages": [
+      {
+        "stage": 1,
+        "blocks": 8,
+        "mean_effort": 1859,
+        "index": {
+          "angular": {
+            "percent": 26.1,
+            "interval_percent": [
+              7.5,
+              47.8
+            ]
+          },
+          "react": {
+            "percent": -5.5,
+            "interval_percent": [
+              -11.2,
+              0.6
+            ]
+          },
+          "solid": {
+            "percent": -4.7,
+            "interval_percent": [
+              -20.6,
+              14.3
+            ]
+          },
+          "svelte": {
+            "percent": -7.5,
+            "interval_percent": [
+              -18.6,
+              5.2
+            ]
+          },
+          "vue": {
+            "percent": -4.8,
+            "interval_percent": [
+              -13.2,
+              4.4
+            ]
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "blocks": 8,
+        "mean_effort": 1540,
+        "index": {
+          "angular": {
+            "percent": 3.4,
+            "interval_percent": [
+              -5.2,
+              12.8
+            ]
+          },
+          "react": {
+            "percent": 8.1,
+            "interval_percent": [
+              -0.6,
+              17.6
+            ]
+          },
+          "solid": {
+            "percent": 0.4,
+            "interval_percent": [
+              -6.8,
+              8.1
+            ]
+          },
+          "svelte": {
+            "percent": -11.4,
+            "interval_percent": [
+              -17.4,
+              -5
+            ]
+          },
+          "vue": {
+            "percent": 0.5,
+            "interval_percent": [
+              -7.2,
+              8.9
+            ]
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "blocks": 8,
+        "mean_effort": 2200,
+        "index": {
+          "angular": {
+            "percent": -0.6,
+            "interval_percent": [
+              -9.9,
+              9.6
+            ]
+          },
+          "react": {
+            "percent": -4.1,
+            "interval_percent": [
+              -10.9,
+              3.2
+            ]
+          },
+          "solid": {
+            "percent": -5.2,
+            "interval_percent": [
+              -11.2,
+              1.2
+            ]
+          },
+          "svelte": {
+            "percent": -9.5,
+            "interval_percent": [
+              -15.7,
+              -2.8
+            ]
+          },
+          "vue": {
+            "percent": 22.3,
+            "interval_percent": [
+              -0.5,
+              50.3
+            ]
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "blocks": 8,
+        "mean_effort": 3462,
+        "index": {
+          "angular": {
+            "percent": 7,
+            "interval_percent": [
+              -8.7,
+              25.5
+            ]
+          },
+          "react": {
+            "percent": 0.7,
+            "interval_percent": [
+              -12.2,
+              15.4
+            ]
+          },
+          "solid": {
+            "percent": -2,
+            "interval_percent": [
+              -8.2,
+              4.7
+            ]
+          },
+          "svelte": {
+            "percent": 1.1,
+            "interval_percent": [
+              -3.4,
+              5.8
+            ]
+          },
+          "vue": {
+            "percent": -6.3,
+            "interval_percent": [
+              -13.8,
+              1.7
+            ]
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "blocks": 8,
+        "mean_effort": 3274,
+        "index": {
+          "angular": {
+            "percent": 3.9,
+            "interval_percent": [
+              -5.3,
+              13.9
+            ]
+          },
+          "react": {
+            "percent": -4.3,
+            "interval_percent": [
+              -10.7,
+              2.6
+            ]
+          },
+          "solid": {
+            "percent": -2.1,
+            "interval_percent": [
+              -8.5,
+              4.8
+            ]
+          },
+          "svelte": {
+            "percent": 8.8,
+            "interval_percent": [
+              5.8,
+              11.9
+            ]
+          },
+          "vue": {
+            "percent": -5.6,
+            "interval_percent": [
+              -11.6,
+              0.8
+            ]
+          }
+        }
+      }
+    ],
+    "growth": {
+      "blocks": 8,
+      "percent_a_stage": {
+        "angular": {
+          "percent": 0.9,
+          "interval_percent": [
+            -3.7,
+            5.7
+          ]
+        },
+        "react": {
+          "percent": -3.1,
+          "interval_percent": [
+            -6.7,
+            0.6
+          ]
+        },
+        "solid": {
+          "percent": -0.4,
+          "interval_percent": [
+            -2.7,
+            1.9
+          ]
+        },
+        "svelte": {
+          "percent": 7.5,
+          "interval_percent": [
+            4.6,
+            10.5
+          ]
+        },
+        "vue": {
+          "percent": -4.4,
+          "interval_percent": [
+            -7.2,
+            -1.7
+          ]
+        }
+      },
+      "f": 8.25,
+      "p": 0.0002,
+      "differs": true
+    }
+  }
+}

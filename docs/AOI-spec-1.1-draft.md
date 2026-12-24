@@ -1220,6 +1220,31 @@ publication.** The freeze is the pair of commits the first session records. What
 was written for a scored measurement of the nine axes, which 1.1 does not make. It is kept
 for the version that does: none of it is done for 1.1 but what it already says is done.
 
+**The runs are made and read (audit §338).** 1,000 runs, every one green, $93.65, in two
+sessions with the departure between them. The registered reading was made once and its
+record, `corpus/effort-1.1.json`, committed before anything behind it was looked at.
+
+- **E1: separated.** Over the fifteen new tasks F 9.50, p 0.0001; without the 5 runs of the
+  departure F 9.77, p 0.0001. Against the five frameworks' mean, angular's runs write 19.0%
+  more output tokens to green, vue's 2.9% more, solid's 0.8% fewer, react's 7.5% fewer and
+  svelte's 11.0% fewer. Both readings name four pairs, and no other order is stated:
+  angular above svelte, react and solid, and react below solid. The last two stand near the
+  edge (Holm's p 0.046 and 0.045 as registered).
+- **H2, on the arm's one series: the growth differs**, F 8.25, p 0.0002 over eight whole
+  blocks, every stage green. Against the five's mean a change grows 7.5% a stage dearer at
+  svelte and 4.4% cheaper at vue.
+- **H4 and H5** are in `corpus/effort-1.1-beside.json` (`tools/measure-effort-beside.mjs`).
+  B's count and the effort index correlate at 0.39 over the ten points. A first build failed
+  with diagnostics in 31 of vue's 120 runs, 6 of react's, 6 of solid's and none of angular's
+  or svelte's, and all 43 runs repaired themselves with no hint.
+- **What the publication has to say beside it**, found after the result was read: 19 of the
+  21 hints went to angular, the reading without the hinted runs standing (p 0.0003); in 11
+  runs the first submission failed on the page contract's reading alone, where the wording
+  can be read either way (t-album-choose v1, t-parcel-lookup v1, t-playlist-order v2), and
+  cutting them there makes the result sharper; and the scaffolds' own settings are part of
+  what is compared — create-vue's unchecked-index rule, svelte's build with no type check,
+  and the starter page's spec that only angular's holds.
+
 What 1.1's text and record still need before it is adopted:
 
 - the open items of the ledger (`tools/consolidate/build-1.1.mjs --open`), each closed or

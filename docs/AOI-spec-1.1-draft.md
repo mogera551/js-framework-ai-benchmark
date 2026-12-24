@@ -1271,8 +1271,9 @@ so, and names a pair only where every reading has it.
 - 1.1's set names 1.0's for the first measurement's 5,600 runs;
 - the text is adopted as it stands.
 
-The set of §2.4 is built from the adopting commit. After it, the wordings that can be read
-either way and t-book-search's starting tree can move (carry-forward 32).
+The set of §2.4 is built from the adopting commit, `f8c188a59f9c`, and stands in the private
+publication repository (audit §342, bundle digest `50d9f410…`). The wordings that can be read
+either way and t-book-search's starting tree can move now (carry-forward 32).
 
 For a scored measurement of the nine axes:
 

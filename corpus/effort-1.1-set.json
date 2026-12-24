@@ -1,0 +1,36 @@
+{
+  "_what": "The runs of 1.1's effort comparison (audit §339): the commits each paid session was made at — this repository's, and the private one's that holds the core acceptance sets — and the digest of their traces. Written by tools/publish-effort.mjs from the run directories and the pilot's record of its sessions.",
+  "dirs": [
+    "effort-1.1-claude-opus-5-5",
+    "effort-1.1-claude-sonnet-5-5"
+  ],
+  "sessions": [
+    {
+      "runs": 460,
+      "started_utc": "2026-12-23T21:11:00.657Z",
+      "commit": "77f53d99a02f53fe0e7f90100aaadcb57478487f",
+      "withheld_commit": "5dcc71b2b9bb773e9662fec19ef62ed6fd4208c0"
+    },
+    {
+      "runs": 540,
+      "started_utc": "2026-12-24T08:09:53.072Z",
+      "commit": "890552e21c1942c4b75c221405b5c16a3b681917",
+      "withheld_commit": "5dcc71b2b9bb773e9662fec19ef62ed6fd4208c0",
+      "departure": "audit 337: run_tests told the agent which shipped tests failed and never why; it hands over the runner output now, and nothing else a run meets has moved",
+      "moved": [
+        "tools/harness.mjs",
+        "tools/lib/effort-1.1.mjs",
+        "tools/measure-effort.mjs",
+        "tools/test-harness.mjs",
+        "tools/test-measure-effort.mjs"
+      ]
+    }
+  ],
+  "sources": {
+    "traces": {
+      "traces": 1000,
+      "sha256": "5d271e43ac6dee5133dfb1af26051350c4f32da1ee47643b43e84d4b2d93721e",
+      "rule": "SHA-256 over the sorted lines \"<directory name>/<trace file> <SHA-256 of the trace>\", joined by LF"
+    }
+  }
+}

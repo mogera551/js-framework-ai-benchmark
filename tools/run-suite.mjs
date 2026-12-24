@@ -124,6 +124,7 @@ const CHECKS = [
   { name: 'check-attribution', argv: ['tools/check-attribution.mjs'], needs: [] },
   { name: 'check-judge', argv: ['tools/check-judge.mjs'], needs: [] },
   { name: 'check-classifiers', argv: ['tools/check-classifiers.mjs'], needs: [], slow: true },
+  { name: 'publish-effort --check', argv: ['tools/publish-effort.mjs', '--check'], needs: [] },
   { name: 'check-freeze', argv: ['tools/check-freeze.mjs'], needs: [] },
   { name: 'record-withheld --check', argv: ['tools/record-withheld.mjs', '--check'], needs: ['withheld'] },
   { name: 'build-series --check register', argv: ['tools/build-series.mjs', '--series', 'register', '--check'], needs: ['withheld'] },

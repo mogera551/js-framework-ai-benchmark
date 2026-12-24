@@ -6,7 +6,7 @@
 // check that only the file hashes catch is not a check of the others.
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -199,6 +199,40 @@ try {
   d = edit10('r5', (x) => rmSync(join(x, 'artifacts/q/t-a.react.c2.v2.s9.json')));
   check(says(d, 3), 'a kept tree of a calibration run taken out fails completeness', JSON.stringify(v(d).problems));
   check(refusal(() => build('r6', { set: { ...set, pilots: set10.pilots }, version: '1.0' })) === null && !existsSync(join(work, 'r6/traces/runs/p/t-a.react.c2.v2.s9.json')), 'without a release a held-out calibration run stays out');
+
+  // ---- a run cut off and made again (audit §336, §339) ------------------------------------
+  w(join(runs, 'art/t-a.react.c2.v1.s1/aoi-run-react-cut/app/x.txt'), 'half made\n');
+  check(build('c1').bundle_digest === r.bundle_digest, 'the directory of a run cut off before it submitted changes nothing');
+  w(join(runs, 'art/t-a.react.c2.v1.s1/aoi-run-react-cut/submissions/1/a.txt'), 'alpha\n');
+  check(/2 run directories with a submission/.test(refusal(() => build('c2')) ?? ''), 'two directories with a submission stop the build');
+  rmSync(join(runs, 'art/t-a.react.c2.v1.s1/aoi-run-react-cut'), { recursive: true });
+
+  // ---- a set whose version compares a quantity on runs of its own (audit §339) ----------
+  const ranAt = git('rev-parse', 'HEAD');
+  w(join(repo, 'corpus/own-set.json'), JSON.stringify({ sessions: [{ runs: 2, commit: ranAt }], sources: { traces: { traces: lines.length, sha256: traceSetDigest(lines) } } }));
+  w(join(repo, 'tools/work-out.mjs'), "import { existsSync } from 'node:fs'; import { join, dirname } from 'node:path'; import { fileURLToPath } from 'node:url';\nprocess.exit(existsSync(join(dirname(fileURLToPath(import.meta.url)), 'traces/runs/s')) ? 0 : 1);\n");
+  w(join(repo, 'tasks/t-b/task.json'), JSON.stringify({ id: 't-b', variant_split: split }));
+  w(join(repo, 'tasks/t-b/withheld.json'), '{"files":{"core/assertions.mjs":"ab"}}\n');
+  git('add', '-A'); git('commit', '-q', '-m', 'the record of the runs, and a task none of them met');
+  const own = { scored: set.scored, traceSetBy: 'corpus/own-set.json', programs: { 'verify-own.mjs': 'tools/work-out.mjs' }, documents: set.documents, takes: { measurement: 'M', of: 'the axes', set: 'the set before', registry_extension: 'catalog/registry-stage5-0.9.json', document: 'docs/AOI-0.9-publication.md' } };
+  check(/2 file\(s\) a run meets .* first tasks\/t-b/.test(refusal(() => build('o0', { set: own, version: '1.1' })) ?? ''), 'a task added since the runs stops the build, being placed as one they met', refusal(() => build('o0', { set: own, version: '1.1' })) ?? 'built');
+  const later = git('rev-parse', 'HEAD');
+  w(join(repo, 'corpus/own-set.json'), JSON.stringify({ sessions: [{ runs: 2, commit: later }], sources: { traces: { traces: lines.length, sha256: traceSetDigest(lines) } } }));
+  git('add', '-A'); git('commit', '-q', '-m', 'made at the commit that holds both tasks');
+  const o = build('o1', { set: own, version: '1.1' }); const ownMan = JSON.parse(readFileSync(join(o.out, 'MANIFEST.json'), 'utf8'));
+  check(existsSync(join(o.out, 'verify-own.mjs')) && existsSync(join(o.out, 'tasks/t-b/withheld.json')) && verifyBundle(o.out).ok, 'it carries its own program and the digests of the withheld files, and verifies');
+  check(ownMan.made_at[0].commit === later && ownMan.takes.trace_set.sha256 === man.traces.trace_set.sha256 && ownMan.traces.trace_set.named_by === 'corpus/own-set.json', 'its manifest names the commit its runs were made at and the trace set of the measurement it takes', JSON.stringify(ownMan.takes));
+  check(!ownMan.departures.some((x) => /pools the public/.test(x)) && /are not held again|runs of its own|The runs of M/.test(readFileSync(join(o.out, 'README.md'), 'utf8')), 'its README says where that measurement\'s runs are');
+  const change = (p, s, message) => { const was = existsSync(join(repo, p)) ? readFileSync(join(repo, p), 'utf8') : null; w(join(repo, p), s); git('add', '-A'); git('commit', '-q', '-m', message); return () => { if (was === null) rmSync(join(repo, p)); else w(join(repo, p), was); git('add', '-A'); git('commit', '-q', '-m', 'back'); }; };
+  let back = change('tasks/t-a/variants/v1.md', 'a clearer wording\n', 'a wording changed after the runs');
+  check(/1 file\(s\) a run meets .* first tasks\/t-a\/variants\/v1\.md/.test(refusal(() => build('o2', { set: own, version: '1.1' })) ?? ''), 'a wording changed after the runs stops the build'); back();
+  back = change('catalog/note.json', JSON.stringify({ at: join(homedir(), 'x') }), 'a home path');
+  check(/holds a home path/.test(refusal(() => build('o3', { set: own, version: '1.1' })) ?? ''), 'a home path of this machine stops the build'); back();
+  back = change('catalog/note.json', `{"k":"${'sk-' + 'ant'}-api03-abcdefgh"}`, 'a key');
+  check(/an API key/.test(refusal(() => build('o4', { set: own, version: '1.1' })) ?? ''), 'an API key stops the build'); back();
+  back = change('tools/work-out.mjs', 'process.exit(1);\n', 'a program that finds a difference');
+  check(refusal(() => build('o5', { set: own, version: '1.1' })) !== null, 'a program that cannot work the result out again stops the build'); back();
+  check(/names no commit/.test(refusal(() => { const undo = change('corpus/own-set.json', JSON.stringify({ sources: { traces: { traces: lines.length, sha256: traceSetDigest(lines) } } }), 'no sessions'); try { build('o6', { set: own, version: '1.1' }); } finally { undo(); } }) ?? ''), 'a record that names no commit for its runs stops the build');
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

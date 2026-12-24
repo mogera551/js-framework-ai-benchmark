@@ -1245,13 +1245,26 @@ record, `corpus/effort-1.1.json`, committed before anything behind it was looked
   what is compared — create-vue's unchecked-index rule, svelte's build with no type check,
   and the starter page's spec that only angular's holds.
 
+**The publication is written and its set can be built (audit §339).** The page is
+`docs/AOI-1.1-publication.md`, its tables written from the record by
+`tools/publish-effort.mjs`, beside the registration as it came into force
+(`docs/AOI-1.1-registration.md`) and a line for each run (`corpus/effort-1.1-runs.csv`).
+`tools/build-bundle.mjs --version 1.1` builds the set, which names 1.0's set for the
+nine axes and does not hold its runs again, and stops where a file a run met differs from
+the commits the runs were made at. So no task text, scaffold, pair spec, ladder or schema
+moves until the set is built from the adopting commit. A trial set was built, verified and
+found to hold nothing withheld.
+
 What 1.1's text and record still need before it is adopted:
 
 - the open items of the ledger (`tools/consolidate/build-1.1.mjs --open`), each closed or
   carried with what it waits for;
 - §10's cost paragraph, which states 560 and 800 runs where §10-1's rule gives 600 and 800
   with 80 held-out runs beside them;
-- the measurement's publication and its set, and §8.2's report (#16) or its carrying.
+- the set built from the adopting commit, and §8.2's report (#16) or its carrying;
+- after the set, the three wordings that can be read either way and t-book-search's
+  starting tree, whose variable `state` clashes with `$state` at svelte's checker: repaired or
+  carried.
 
 For a scored measurement of the nine axes:
 

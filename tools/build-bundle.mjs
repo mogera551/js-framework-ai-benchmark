@@ -2,7 +2,7 @@
 // Assemble a version's publication bundle — the set §2.4 defines — from a commit
 // and the version's run directories (audit §272).
 //
-//   node tools/build-bundle.mjs --version <0.9|1.0> --out <empty dir outside the repo>
+//   node tools/build-bundle.mjs --version <0.9|1.0|1.1> --out <empty dir outside the repo>
 //                               [--commit HEAD] [--runs traces/runs]
 //
 // WHY A BUNDLE AND NOT THIS REPOSITORY. This repository holds every member §9-4
@@ -34,6 +34,15 @@
 // scored set. Where its submitted trees were not kept, the set says so and counts the
 // submissions, and the verifier checks the count (audit §287).
 //
+// A VERSION THAT COMPARES A QUANTITY ON RUNS OF ITS OWN (§14-8) publishes those runs, and
+// names the set of the version whose measurement it takes instead of holding it again.
+// Its runs carry no stamp, so what they ran under is told by the commits they were made
+// at: the build stops where a task, scaffold, pair spec, hint or schema it places is not
+// the one those commits hold (audit §339).
+//
+// NOTHING OF THE MACHINE IT WAS MADE ON. The build stops where a file holds the user's
+// name in a home path, or an API key.
+//
 // REPOSITORY FILES COME FROM THE COMMIT, NOT THE WORKING TREE: core.autocrlf
 // rewrites the working tree's line endings, and the commit's blobs are the
 // version's bytes. The run directories are not in git and are read from disk
@@ -50,6 +59,7 @@ import { join, dirname, resolve, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { homedir } from 'node:os';
 import { verifyBundle, treeHash, traceSetDigest, blobPath } from './bundle-verify.mjs';
 import { guardArgs } from './lib/cli.mjs';
 
@@ -85,6 +95,23 @@ SETS['1.0'] = {
   ],
   documents: ['docs/AOI-spec-1.0.md', 'docs/AOI-spec-1.0-rationale.md', 'docs/AOI-spec-1.0-carry-forward.md', 'docs/AOI-1.0-publication.md', 'docs/AOI-spec-0.9.md', 'docs/AOI-0.9-publication.md'],
 };
+// 1.1 takes AOI@2026-12 for the nine axes and compares the effort of reaching green on
+// 1,000 runs of its own (§14-8, §7.5; audit §338, §339).
+const EFFORT_MODELS = ['claude-opus-5-5', 'claude-sonnet-5-5'];
+SETS['1.1'] = {
+  scored: EFFORT_MODELS.map((m) => ({ dir: `effort-1.1-${m}`, artifacts: `effort-1.1-artifacts/${m}` })),
+  traceSetBy: 'corpus/effort-1.1-set.json',
+  takes: { measurement: 'AOI@2026-12', of: 'the nine axes, not measured again', set: 'the publication set of 1.0', registry_extension: 'catalog/registry-stage5-0.9.json', document: 'docs/AOI-1.0-publication.md' },
+  pilots: [
+    ['pilot-1.1-smoke', 'tried the tools and one task of each kind'],
+    ['pilot-1.1-screen', 'tried how hard three of the tasks are'],
+    ['effort-1.1-smoke', 'priced the twelve tasks no run had met'],
+  ].flatMap(([dir, why]) => EFFORT_MODELS.map((m) => ({ dir: `${dir}-${m}`, artifacts: `${dir}-artifacts/${m}`, why }))),
+  programs: { 'verify-effort.mjs': 'tools/effort-verify.mjs' },
+  documents: ['docs/AOI-1.1-publication.md', 'docs/AOI-1.1-registration.md', 'docs/AOI-spec-1.1.md', 'docs/AOI-spec-1.1-rationale.md', 'docs/AOI-1.0-publication.md', 'docs/AOI-0.9-publication.md'],
+};
+/** What a run meets of the repository, besides the withheld sets and the harness. */
+const MET_BY_A_RUN = /^(tasks|ladder|schema|tools\/scaffolds|tools\/pair-specs)\//;
 
 // ---- the repository rules ------------------------------------------------------------
 const WHOLE = [
@@ -99,7 +126,8 @@ const SINGLE = new Map([
   ['LICENSE', 'the index repository\'s licence'],
   ['tools/build-corpus.mjs', 'the corpus assembler, which re-derives corpus/manifest.json from the pinned sources or names the document that moved'],
 ]);
-const TASK_FILES = new Set(['task.json', 'README.md', 'pairs.json', 'injections.json']);
+// withheld.json names a task's files in the private repository by path and digest alone.
+const TASK_FILES = new Set(['task.json', 'README.md', 'pairs.json', 'injections.json', 'withheld.json']);
 const TASK_DIRS = new Map([
   ['reference', 'reference implementations (§4.5-b)'],
   ['shipped', 'the repository-shipped acceptance set and its runner manifest (§4.5-c)'],
@@ -232,13 +260,24 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
   }
   const verifyEntry = byPath.get('tools/bundle-verify.mjs');
   if (!verifyEntry) throw new Error(`the commit ${full.slice(0, 12)} holds no tools/bundle-verify.mjs`);
-  const regEntry = byPath.get(set.registryStage5);
-  if (!regEntry) throw new Error(`the commit holds no ${set.registryStage5}`);
-  const blobs = gitBlobs(root, [...placed.map((e) => e.sha), verifyEntry.sha, regEntry.sha]);
+  const traceSetBy = set.traceSetBy ?? set.registryStage5;
+  const regEntry = byPath.get(traceSetBy);
+  if (!regEntry) throw new Error(`the commit holds no ${traceSetBy}`);
+  const programs = Object.entries(set.programs ?? {}).map(([to, from]) => { const e = byPath.get(from); if (!e) throw new Error(`the commit holds no ${from}`); return [to, e]; });
+  const blobs = gitBlobs(root, [...placed.map((e) => e.sha), verifyEntry.sha, regEntry.sha, ...programs.map(([, e]) => e.sha)]);
   for (const e of placed) put(e.path, blobs.get(e.sha));
   put('verify.mjs', blobs.get(verifyEntry.sha));
+  for (const [to, e] of programs) put(to, blobs.get(e.sha));
   const registry = JSON.parse(blobs.get(regEntry.sha).toString('utf8'));
   log(`repository: ${placed.length} file(s) placed from ${full.slice(0, 12)}`);
+  // What the runs met is what is placed: a run that carries no stamp names it by its commit.
+  const sessions = set.registryStage5 ? [] : registry.sessions ?? [];
+  if (!set.registryStage5 && !sessions.length) throw new Error(`${traceSetBy} names no commit the runs were made at`);
+  for (const s of sessions) {
+    const then = new Map(gitTree(root, s.commit).map((e) => [e.path, e.sha])); const now = new Map(placed.filter((e) => MET_BY_A_RUN.test(e.path)).map((e) => [e.path, e.sha]));
+    const moved = [...new Set([...now.keys(), ...[...then.keys()].filter((p) => MET_BY_A_RUN.test(p) && !byPath.has(p))])].filter((p) => then.get(p) !== now.get(p));
+    if (moved.length) throw new Error(`${moved.length} file(s) a run meets are not the ones of ${s.commit.slice(0, 12)}, where ${s.runs} runs were made, first ${moved[0]}: the set would publish what its runs did not meet`);
+  }
 
   // 2. the traces, by side
   const withheldTraces = [];
@@ -269,7 +308,7 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
   const got = traceSetDigest(setLines);
   const named = registry.sources?.traces;
   if (setLines.length !== named?.traces || got !== named?.sha256) {
-    throw new Error(`the scored directories give ${setLines.length} trace(s) and ${got.slice(0, 16)}…, and ${set.registryStage5} names ${named?.traces} and ${String(named?.sha256).slice(0, 16)}…: these are not the runs the version froze its values on`);
+    throw new Error(`the scored directories give ${setLines.length} trace(s) and ${got.slice(0, 16)}…, and ${traceSetBy} names ${named?.traces} and ${String(named?.sha256).slice(0, 16)}…: these are not the runs the version ${set.registryStage5 ? 'froze its values on' : 'read its result from'}`);
   }
   log(`traces: ${setLines.length - withheldTraces.length} published, ${withheldTraces.length} withheld; the trace set recomputes to ${got.slice(0, 16)}…`);
 
@@ -302,8 +341,10 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
   for (const { dir, f, artifacts, snaps } of storeArtifacts) {
     const run = f.replace(/\.json$/, '');
     const holder = join(runs, ...artifacts.split('/'), run);
-    const work = existsSync(holder) ? readdirSync(holder).filter((d) => d.startsWith('aoi-run-')) : [];
-    if (work.length !== 1) throw new Error(`${artifacts}/${run}: ${work.length} run directories, not one`);
+    // A run cut off before it submitted anything and made again leaves a directory with no
+    // submissions beside the one its trace is of (audit §336).
+    const work = existsSync(holder) ? readdirSync(holder).filter((d) => d.startsWith('aoi-run-') && existsSync(join(holder, d, 'submissions'))) : [];
+    if (work.length !== 1) throw new Error(`${artifacts}/${run}: ${work.length} run directories with a submission, not one`);
     const subs = [];
     for (const e of snaps) {
       const sd = join(holder, work[0], 'submissions', String(e.submission_index));
@@ -362,12 +403,14 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
       published,
       withheld_count: withheldTraces.length,
       withheld: withheldTraces.sort((a, b) => (a.trace < b.trace ? -1 : 1)),
-      trace_set: { named_by: set.registryStage5, traces: named.traces, sha256: named.sha256, rule: 'SHA-256 over the sorted lines "<directory name>/<trace file> <SHA-256 of the trace>", joined by LF, over the published traces of the scored directories and the withheld ones listed here' },
+      trace_set: { named_by: traceSetBy, traces: named.traces, sha256: named.sha256, rule: 'SHA-256 over the sorted lines "<directory name>/<trace file> <SHA-256 of the trace>", joined by LF, over the published traces of the scored directories and the withheld ones listed here' },
       checkpoint_trees: '<trace>.checkpoints/ beside each published trace, as the harness kept them (audit §255): the files of each checkpoint\'s tree that differ from the starting tree, and their starting side',
       set_aside: setAside,
       ...(pilots.length ? { pilots } : {}),
     },
     ...(set.released ? { released: set.released } : {}),
+    ...(set.takes ? { takes: { ...set.takes, trace_set: JSON.parse(files.get(set.takes.registry_extension).toString('utf8')).sources.traces } } : {}),
+    ...(sessions.length ? { made_at: sessions } : {}),
     artifacts: {
       layout: 'artifacts/<scored dir>/<trace file> lists each submission\'s files as [path, SHA-256] in the snapshot\'s order; artifacts/blobs/<first two hex digits>/<SHA-256> holds each content once',
       tree_hash: 'SHA-256 of the lines "<path>" NUL "<file read as UTF-8>", one per file in the snapshot\'s order, joined by LF (§2.2; tools/harness.mjs)',
@@ -381,14 +424,19 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
       not_included: Object.fromEntries([...notIncluded].sort()),
     },
     departures: [
-      ...(set.released ? [] : ['every published value pools the public and the held-out variant of its task, and the held-out side\'s traces are withheld here: a reader re-derives the values over the public side only (carry-forward 17)']),
+      ...(set.released || set.takes ? [] : ['every published value pools the public and the held-out variant of its task, and the held-out side\'s traces are withheld here: a reader re-derives the values over the public side only (carry-forward 17)']),
       ...(pilots.some((p) => p.submissions_without_trees) ? [`the trees of ${pilots.reduce((a, p) => a + p.submissions_without_trees, 0)} submissions of the calibration runs were not kept, and their traces name them by tree_hash (§15, item 28)`] : []),
+      ...(set.takes ? [`the runs of ${set.takes.measurement} are not held again: they are in ${set.takes.set}, whose trace set is named here`, 'the runs name the index version AOI@2026-12 in their headers, which is the harness\'s label: they are no part of that measurement'] : []),
       ...(set.released ? ['a withdrawn first half of 2,758 runs at one model is not published (§15, item 19)'] : []),
       'the sealed corpus is carried by its pins (corpus/sources.json), its seal (corpus/manifest.json) and its assembler (tools/build-corpus.mjs), not as documents (carry-forward 18)',
     ],
   };
   put('MANIFEST.json', JSON.stringify(manifest, null, 2) + '\n');
   put('README.md', readme({ version, full, manifest, set }));
+
+  // Nothing of the machine: a home path with the user's name in it, or a key.
+  const user = homedir().split(/[\\/]/).pop(); const home = new RegExp(`(Users|home)(\\\\|/)+${user.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+  for (const [p, b] of files) { const t = b.toString('latin1'); if (home.test(t) || /sk-ant-[A-Za-z0-9_-]{8}/.test(t)) throw new Error(`${p} holds a home path of this machine or an API key`); }
 
   // 6. SHA256SUMS, then write, then verify
   const paths = [...files.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
@@ -401,11 +449,13 @@ export function buildBundle({ root = ROOT, version, set = SETS[version], commit 
   writeFileSync(join(out, 'SHA256SUMS'), sums);
   const v = verifyBundle(out);
   if (!v.ok) throw new Error(`the bundle written does not verify:\n  ${v.problems.join('\n  ')}`);
+  for (const [to] of programs) execFileSync(process.execPath, [join(out, to)], { stdio: ['ignore', 'ignore', 'pipe'] });
   return { out, commit: full, files: paths.length + 1, bytes: [...files.values()].reduce((a, b) => a + b.length, 0) + sums.length, published, withheld: withheldTraces.length, submissions, blobs: blobStore.size, bundle_digest: v.bundle_digest };
 }
 
 function readme({ version, full, manifest, set }) {
   const t = manifest.traces;
+  if (set.takes) return readmeOwnRuns({ version, full, manifest });
   if (set.released) return readmeReleased({ version, full, manifest, set });
   return [
     `# AOI ${version} — publication set`,
@@ -495,6 +545,54 @@ function readmeReleased({ version, full, manifest, set }) {
     ...manifest.departures.filter((d) => !/^the sealed corpus/.test(d)).map((d) => `- ${d[0].toUpperCase()}${d.slice(1)}.`),
     '',
     ...(t.set_aside.length ? ['## Runs set aside', '', ...t.set_aside.map((s) => `- \`${s.dir}\`: ${s.published} runs ${s.why}.`), ''] : []),
+    '## Licence',
+    '',
+    'The index\'s own content is under `LICENSE`. The starting scaffolds are what each framework\'s own CLI wrote at the pinned version, and the submitted trees hold those scaffolds with the code the models wrote.',
+    '',
+  ].join('\n');
+}
+
+/** The README of a set whose version compares a quantity on runs of its own (§14-8). */
+function readmeOwnRuns({ version, full, manifest }) {
+  const t = manifest.traces; const p = t.pilots ?? []; const num = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+  return [
+    `# AOI ${version} — publication set`,
+    '',
+    `AOI measures how well AI coding agents work with JavaScript frameworks. Version ${version} compares how much an agent writes before its work is right, in five of them. This is everything that comparison rests on: the runs, the code they submitted, the tasks, the rules, and what was fixed before the runs.`,
+    '',
+    `**Start with [\`docs/AOI-${version}-publication.md\`](docs/AOI-${version}-publication.md).** It gives the result and how far it can be trusted.`,
+    '',
+    '## Verify it',
+    '',
+    '```',
+    'node verify.mjs            # the files are whole, and nothing withheld is here',
+    'node verify-effort.mjs     # the result, worked out again from the traces',
+    '```',
+    '',
+    'Both need Node 18 or later and nothing else. verify.mjs checks every file against SHA256SUMS, hashes every submitted tree again and compares it with its trace, and recomputes the digest of the trace set. The bundle digest is the SHA-256 of SHA256SUMS.',
+    '',
+    '## What is here',
+    '',
+    '| Path | What it holds |',
+    '|---|---|',
+    `| \`docs/\` | the publication, the pre-registration, the specification of ${version} with its reasons, and the publications of 1.0 and 0.9 |`,
+    '| `corpus/effort-1.1.json`, `corpus/effort-1.1-beside.json`, `corpus/effort-1.1-runs.csv` | the result, what stands beside it, and a line for each run |',
+    `| \`traces/runs/effort-1.1-claude-…/\` | the ${num(t.published)} runs, each with the trees of its checkpoints in \`.checkpoints/\` |`,
+    `| the other directories of \`traces/runs/\` | ${num(p.reduce((a, x) => a + x.published, 0))} runs that tried the tasks and the tools. They enter no figure. |`,
+    `| \`artifacts/\` | the ${num(manifest.artifacts.submissions)} submitted trees, stored once per content (${num(manifest.artifacts.blobs)} files) |`,
+    '| `tasks/` | every task: its public wordings, the starting trees, the reference solutions and the checks on them |',
+    '| `catalog/`, `corpus/`, `ladder/`, `schema/`, `tools/scaffolds/`, `tools/pair-specs/` | the other components, at the paths they have in the index repository |',
+    '| `MANIFEST.json` | what is here, what is not, and why |',
+    '',
+    `It was assembled from the index repository at commit \`${full}\`. Paths a document names that are not here, such as the audit and the tools, are in that repository.`,
+    '',
+    '## What is not here',
+    '',
+    `- **The runs of ${manifest.takes.measurement}**, the scores on the nine axes. ${version} takes them as they are, and they are in ${manifest.takes.set}. MANIFEST.json names the digest of their traces.`,
+    '- **The core acceptance sets**, the assertions that decide whether a submission is right (§4.5-c, §9-4), and a third wording of each task, which no run has used. They stay withheld because an agent could be trained on them. `withheld.json` in a task names its files by digest, and each trace holds the verdicts, assertion by assertion. (Those of 1.0\'s tasks have been readable in the index repository; the comparison does not use them.)',
+    '- **The documents of the corpus.** They are third parties\' texts, and one source states no licence. `node tools/build-corpus.mjs` fetches them at the pinned commits and versions and rebuilds `corpus/manifest.json`, or names the document that moved.',
+    '- **The harness, the retriever and the reader of the result as programs.** They are in the index repository at the commits MANIFEST.json names under `made_at`.',
+    '',
     '## Licence',
     '',
     'The index\'s own content is under `LICENSE`. The starting scaffolds are what each framework\'s own CLI wrote at the pinned version, and the submitted trees hold those scaffolds with the code the models wrote.',

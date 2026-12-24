@@ -736,6 +736,46 @@ About 25 hours of running. The ledger's cap leaves $110.53, and the Console's ba
 about $115 by calculation. The key expires on 2027-01-08. Each paid session is approved by
 the user before it starts, and the estimate is made again after the smoke.
 
+### Departure from the second part (2026-12-24, audit §337)
+
+**Decided by the user on the recommendation, with 460 of the 1,000 runs made and before any
+effort figure by framework was read.** The pre-registration above stands as it is written.
+This section records what was done otherwise, and why.
+
+**What showed it.** At run 400 the cost was running above the estimate. Two runs held most
+of the excess, and reading them showed that `run_tests` told the agent which shipped tests
+had failed and never why. The tool promises the test runner's output. The harness ran only
+the reporter that writes to a file, so what came back was the names and a line saying where
+the file was. It had been so since the tool was made (§301). The self-tests checked the
+names, and none read what the model is sent. 1.0 has no such tool and is not touched.
+
+**Whom it touched.** Of the 460 runs, 5 had a shipped test fail on the agent's own code,
+over three tasks, and they hold 12.9% of all output tokens. The mistakes were real; what
+the fault did was to leave the agent looking for them blind. A run that failed tests only
+on the starting tree, before writing anything, had no mistake of its own to look for.
+
+**What was done.** The pilot was stopped between two runs, after run 460, where every
+framework, model and wording has the same cells. `run_tests` now hands over the runner's
+own output, without colour codes and with this machine's path written as `.`. At all
+five frameworks the reason of each failed test is inside the 6,000 characters the driver
+keeps. `build` had always handed over the compiler's messages. Nothing else of the
+instrument moved: no task, reference, core set, prompt or knob. The runs go on from 461 at
+the repaired harness, and none is made again, since choosing which to repeat by how they
+came out would bias the comparison.
+
+**How it is read.** The main test is read as registered, over every run, and is published
+so. Beside it the test is read again without the runs that failed a shipped test, on the
+agent's own code, under the first harness; `tools/measure-effort.mjs` finds them by the
+harness's digest in the trace. The registered reading overstates what those runs'
+frameworks cost, and the second understates it, because a run whose code failed a test had
+also gone wrong of itself. **So the frameworks are said to be separated, and a pair is
+named, only where both readings have it.** 1.0's ten tasks and the arm are made wholly at
+the repaired harness.
+
+**What had been seen by then.** The task, framework and cost of the two runs that were read,
+one at angular and one at vue; the cost by task; and that every run was green. No effort by
+framework had been computed.
+
 ### Step 3 — the instruments (no spend)
 
 What Step 2 decided, as work. Nothing here runs a model.
@@ -1161,6 +1201,12 @@ again, and what each waits for is written before 1.1 is adopted.
   instrument is as the registration's commit has it. The estimate for `--plan e1.1` made
   again on these prices is $73–85 for its 1,000 runs and about 27 hours, and the user
   approves it before it starts.
+- **The main runs: 460 of 1,000 made, then the harness repaired (audit §337, the user's
+  decision on the recommendation).** All 460 green, $50.51. `run_tests` did not say why a
+  test failed; it does now, and the rest of the plan runs at the repaired harness as a
+  departure ("Departure from the second part", above). The whole is now estimated at
+  $94–100 against the $73–85 the user first approved: t-stock-room costs about three times
+  the other tasks' mean, and the 5 runs that looked for their mistake blind cost $7.70.
 - **How the candidates are made harder: decided (audit §332, the user's decision on the
   recommendation), and no longer needed (audit §335).** A rewritten candidate is prototyped at one framework, and about ten
   paid runs read its difficulty before the other four editions are made; what it must keep
@@ -1245,3 +1291,4 @@ For a scored measurement of the nine axes:
 | 2026-12-23 | Step 4: the angular core runner runs Angular's JIT transform and the radio groups' stale answers are cleared, before any further paid run; 1.0's values stand and its publication names the fault; a rewritten candidate is prototyped at one framework, about ten runs, before five editions are made, with what it must keep to in the code and not in the prompt — on the recommendation | §332 |
 | 2026-12-23 | Step 4: what follows a refused write in the same response is refused with it, and every core set presses one at a time, before any further paid run; 1.0's values stand and its publication names both faults, with a note on reading react's L curve; 1.1 compares the effort of reaching green, success being its precondition, and the pre-registration is written again for it — on the recommendation | §334 |
 | 2026-12-23 | Step 4: fifteen new tasks for the main test, ten of them written for it (1); the nine axes not measured again in 1.1, 1.0's values standing with their known faults (2); the continuous-change arm run after the main part at two seeds a wording (3). The pre-registration's second part is in force — on the recommendation | §335 |
+| 2026-12-24 | Step 5: the main runs are stopped after run 460, `run_tests` is repaired to say why a test failed, and the plan goes on from run 461 as a departure; the frameworks are said to differ only where the registered reading and the one without the runs so hurt both have it; the whole goes to $100 at most — on the recommendation | §337 |

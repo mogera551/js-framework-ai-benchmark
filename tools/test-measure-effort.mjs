@@ -13,7 +13,8 @@ import { readFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { fOf, permutationP, stream, tP, t95, pairsOf, effortOf, precondition, layout, indexOf, readEffort, readArm, onTheseTasks, runToRunSd, designShare, FRAMEWORKS, RULE } from './measure-effort.mjs';
+import { SILENT_HARNESS } from './lib/effort-1.1.mjs';
+import { fOf, permutationP, stream, tP, t95, pairsOf, effortOf, failedBlind, precondition, layout, indexOf, readEffort, readArm, onTheseTasks, runToRunSd, designShare, FRAMEWORKS, RULE } from './measure-effort.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let ran = 0; let failures = 0;
@@ -47,6 +48,12 @@ check(effortOf(run([call(100), { ...refused, tool: 'submit' }, call(500)])).outp
 let threw = false; try { effortOf(run([], null)); } catch { threw = true; } check(threw, 'a trace without usage is refused where no ledger entry is given');
 check(effortOf(run([{ type: 'gen.edit', tokens_out: 7 }], null), { output_tokens: 50, calls: 2, api_ms: 9 }).output === 50, "a trace without usage takes its ledger entry's");
 
+// ---- the departure's runs (audit §337)
+const under = (self, events) => ({ ...run(events), stamps: { harness: `unfrozen — tools/harness.mjs differs; self@${self}` } });
+const wrote = { type: 'gen.edit', files: ['a'], tokens_out: 5 }; const fails = { type: 'exec.test', passed: ['x'], failed: ['y'] }; const passes = { type: 'exec.test', passed: ['x', 'y'], failed: [] };
+check(failedBlind(under(SILENT_HARNESS, [call(1), fails, wrote, fails, wrote, passes])) && failedBlind(under(SILENT_HARNESS, [wrote, { type: 'exec.test', passed: [], failed: [] }])), 'a run whose own code failed a shipped test, or left the tests nothing to load, under the harness that did not say why is known');
+check(!failedBlind(under(SILENT_HARNESS, [call(1), fails, wrote, passes])) && !failedBlind(under(SILENT_HARNESS, [wrote, call(1)])) && !failedBlind(under('0'.repeat(16), [wrote, fails])) && !failedBlind(run([wrote, fails])), 'one that failed only on the starting tree, one that ran no test, and one under another harness are not');
+
 // ---- the layout
 const rows = []; const TASKS = Array.from({ length: 11 }, (_, i) => `t-${String(i).padStart(2, '0')}`);
 TASKS.forEach((task, i) => { for (const framework of FRAMEWORKS) for (const model of ['a', 'b']) for (const wording of ['v1', 'v2']) for (const seed of ['1', '2']) { const o = Math.exp(7 + i / 5 + (framework === 'angular' ? 0.4 : 0) + 0.03 * z()); rows.push({ task, type: i < 4 ? 'Generation' : 'Migration', framework, model, wording, seed, green: true, output: o, output_all: o, written: 10, calls: 3, api_ms: 1000 }); } });
@@ -70,6 +77,15 @@ check(few === 1 && flat < 0.1, 'a design finds a difference every task shows, an
 const hinted = rows.map((x) => (x.seed === '2' && x.framework === 'vue' ? { ...x, hinted: true, output: x.output * 3 } : x));
 const h = readEffort(hinted);
 check(h.runs_given_a_hint === 44 && h.main.index.vue.percent > 30 && h.without_the_hinted_runs.tasks === 11 && Math.abs(h.without_the_hinted_runs.index.vue.percent - whole.main.index.vue.percent) < 3, 'the runs given a hint are counted, and the reading without them is given');
+// The departure (audit §337): four runs of vue's, over two tasks, spent forty times theirs, blind. The
+// registered reading keeps them; the one beside leaves them out; what is stated is what
+// both have — angular's planted difference, and not one the two runs made or hid.
+const blinded = rows.map((x) => (x.framework === 'vue' && x.seed === '2' && x.wording === 'v1' && ['t-02', 't-07'].includes(x.task) ? { ...x, blind: true, output: x.output * 40 } : x));
+const dep = readEffort(blinded); const named = (m) => m.pairs.filter((x) => x.separated).map((x) => x.pair.join(' and '));
+check(whole.departure_337 === undefined && dep.departure_337.runs_left_out === 4 && dep.main.index.vue.percent > whole.main.index.vue.percent + 8 && Math.abs(dep.departure_337.without_them.index.vue.percent - whole.main.index.vue.percent) < 2, 'the runs that failed blind are in the registered reading and out of the one beside, which is given only where there are such runs', JSON.stringify([dep.main.index.vue, dep.departure_337.without_them.index.vue]));
+check(dep.departure_337.stated.separated === (dep.main.separated && dep.departure_337.without_them.separated) && dep.departure_337.stated.pairs.length === 3 && !dep.departure_337.stated.pairs.includes('angular and vue') && named(dep.departure_337.without_them).includes('angular and vue') && !named(dep.main).includes('angular and vue'), 'a pair is stated only where both readings name it', JSON.stringify([named(dep.main), named(dep.departure_337.without_them), dep.departure_337.stated]));
+const made = readEffort(rows.map((x) => { const o = x.framework === 'angular' ? x.output / Math.exp(0.4) : x.output; return x.framework === 'vue' && x.seed === '2' ? { ...x, blind: true, output: o * 5 } : { ...x, output: o }; }));
+check(made.main.separated && !made.departure_337.without_them.separated && made.departure_337.stated.separated === false && made.departure_337.stated.pairs.length === 0, 'a difference the blind runs alone make is in the registered reading and is not stated', JSON.stringify(made.departure_337.stated));
 check(readEffort(rows.filter((x) => x.task < 't-09')).main.tested === false, 'with nine tasks nothing is tested');
 check(indexOf(layout(rows, TASKS, ['a'])).react.percent < 0 && onTheseTasks(rows, TASKS, ['a', 'b']).ratio > 3, 'on these tasks alone the planted difference stands over the noise of the runs');
 

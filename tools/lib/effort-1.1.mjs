@@ -20,7 +20,10 @@
 //
 // THE INSTRUMENT is the two commits a paid session records (openSession). The first
 // session of e1.1 is the freeze the registration speaks of: a later one at another
-// instrument is a departure, with its reason.
+// instrument is a departure, with its reason. There is one (audit §337): runs 1 to 460
+// were made by a harness whose run_tests named the failed tests and not why they failed,
+// and the rest by the repaired one. SILENT_HARNESS is the first's digest, as the traces
+// stamp it, by which the reader knows its runs.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FRAMEWORKS, liveMatrix } from './matrix.mjs';
@@ -35,6 +38,9 @@ export const EFFORT_TASKS = [
 export const UNMET_TASKS = EFFORT_TASKS.filter((id) => !['t-day-takings', 't-department-discount', 't-book-search'].includes(id));
 /** The records of the tasks' validity (tools/check-candidate.mjs), the arm's stages among the first's. */
 export const RECORDS = ['corpus/candidates-1.1.json', 'corpus/effort-tasks-1.1.json'];
+
+/** The harness that did not say why a shipped test failed: tools/harness.mjs at 77f53d99, as run.components.harness stamps it. */
+export const SILENT_HARNESS = '1a3b0e0586aca89e';
 
 export const PARTS = ['new', 'first', 'arm'];
 export const REGISTERED_RUNS = { new: 600, first: 200, arm: 200 };

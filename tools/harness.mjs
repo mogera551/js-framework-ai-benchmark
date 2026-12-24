@@ -55,6 +55,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname, basename, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 import { createHash } from 'node:crypto';
 import { load, rank, VERSION as RETRIEVER } from './retrieve.mjs';
 import { take, promptFor } from './push-bundle.mjs';
@@ -166,6 +167,19 @@ function shFull(cmd, cwd) {
   const r = spawnSync(cmd, { cwd, shell: true, encoding: 'utf8', timeout: 600000, maxBuffer: 32 * 1024 * 1024 });
   HARNESS_MS += Date.now() - t0;
   return { status: r.status === null ? 1 : r.status, output: `${r.stdout ?? ''}${r.stderr ?? ''}`, ms: Date.now() - t0 };
+}
+
+/**
+ * The test runner's output as the agent is handed it (audit §337): without the terminal's
+ * colour codes, with the project's own path written as '.', and without the line that says
+ * where this harness had the JSON report written. The path is this machine's and names its
+ * user, and in a stack of thirty lines it is most of the text, which the driver cuts at
+ * its last 6,000 characters.
+ */
+function runnerOutput(output, proj) {
+  let text = stripVTControlCharacters(String(output ?? '')).split(/\r?\n/).filter((l) => !l.startsWith('JSON report written to ')).join(LF);
+  for (const p of [proj.split('\\').join('/'), proj]) text = text.split(p).join('.');
+  return text;
 }
 
 /**
@@ -1722,7 +1736,12 @@ async function main() {
       } else {
         const report = join(work, 'shipped-report.json');
         try { rmSync(report, { force: true }); } catch { /* not there */ }
-        const r = shFull(`npx vitest run --root . --config ${SHIPPED_CONFIG} --reporter=json --outputFile=${JSON.stringify(report)}`, proj);
+        // BOTH REPORTERS (audit §337). The JSON one is read here, for the event; the default
+        // one is what the tool promises the agent, the runner's own output, where a failed
+        // test's reason is. Until §337 the JSON one ran alone and its report went to a file,
+        // so the agent was told which tests failed and never why: 1.1's first 460 paid runs
+        // were made so.
+        const r = shFull(`npx vitest run --root . --config ${SHIPPED_CONFIG} --reporter=default --reporter=json --outputFile=${JSON.stringify(report)}`, proj);
         HARNESS_MS -= r.ms;
         let results = [];
         try {
@@ -1732,7 +1751,7 @@ async function main() {
         events.push({ type: 'exec.test', passed: results.filter((x) => x.passed).map((x) => x.id), failed: results.filter((x) => !x.passed).map((x) => x.id) });
         obs.passed = results.filter((x) => x.passed).map((x) => x.id);
         obs.failed = results.filter((x) => !x.passed).map((x) => x.id);
-        obs.output = r.output;
+        obs.output = runnerOutput(r.output, proj);
       }
     } else if (action.tool === 'write') {
       const files = Object.keys(action.files ?? {});

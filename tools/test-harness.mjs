@@ -809,6 +809,74 @@ for (const task of ['t-clear-while-filtered', 't-retry-after-failure']) {
     `refused_inputs ${JSON.stringify(inputs)}`);
 }
 
+// ---- the agent is told why, not only which (audit §337) ------------------------------
+//
+// run_tests promises the test runner's output. Until §337 the JSON reporter ran alone with
+// its report going to a file, so what came back was the names of the failed tests and a
+// line saying where the report was, and 1.1's first 460 paid runs were made so: nothing
+// here read what the model is sent. A stand-in writes a page whose total starts at one and
+// runs the tests, then one that does not type-check and builds it, then the reference. The
+// answers in the requests that follow have to hold the reason of each.
+{
+  const files = [];
+  const REF = join(HERE, '..', 'tasks', 't-tally-board', 'reference', 'react', 'files');
+  const walk = (d, at = '') => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = at ? `${at}/${e.name}` : e.name; if (e.isDirectory()) walk(join(d, e.name), p); else files.push({ path: p, content: readFileSync(join(d, e.name), 'utf8') }); } };
+  walk(REF);
+  const LIB = 'src/lib/tally.ts';
+  const edited = (from, to) => files.map((f) => (f.path === LIB ? { ...f, content: f.content.replace(from, to) } : f));
+  const wrong = edited('sum + t.count, 0)', 'sum + t.count, 1)');
+  const untyped = edited('sum + t.count, 0)', "sum + t.count, 'none')");
+  check([wrong, untyped].every((x) => x.find((f) => f.path === LIB).content !== files.find((f) => f.path === LIB).content), 'the two wrong pages differ from the reference', LIB);
+  const use = (id, name, input) => ({ type: 'tool_use', id, name, input });
+  const turns = [
+    [use('t1', 'write_files', { files: wrong }), use('t2', 'run_tests', {})],
+    [use('t3', 'write_files', { files: untyped }), use('t4', 'build', {})],
+    [use('t5', 'write_files', { files }), use('t6', 'run_tests', {}), use('t7', 'submit', {})],
+  ];
+  const script = join(work, 'mock-why.json');
+  const seen = join(work, 'mock-why-seen.json');
+  writeFileSync(script, JSON.stringify(turns));
+  const MOCK = [
+    "const http = require('http'); const fs = require('fs'); const [turns, seen] = process.argv.slice(1); const T = JSON.parse(fs.readFileSync(turns, 'utf8')); let n = 0; const asked = [];",
+    "const s = http.createServer((req, res) => { let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => {",
+    "  asked.push(JSON.parse(b).messages.at(-1)); fs.writeFileSync(seen, JSON.stringify(asked)); const content = T[n] ?? [{ type: 'text', text: 'done' }]; n += 1;",
+    "  res.writeHead(200, { 'content-type': 'application/json' });",
+    "  res.end(JSON.stringify({ id: 'msg_' + n, type: 'message', role: 'assistant', model: 'claude-opus-5-5', content, stop_reason: n <= T.length ? 'tool_use' : 'end_turn', stop_sequence: null,",
+    "    usage: { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } })); }); });",
+    "s.listen(0, '127.0.0.1', () => console.log(s.address().port));",
+  ].join('\n');
+  const server = spawn(process.execPath, ['-e', MOCK, script, seen], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const port = await new Promise((resolve, reject) => {
+    server.stdout.once('data', (d) => resolve(Number(String(d).trim())));
+    server.once('error', reject);
+  });
+  const ledger = join(work, 'mock-why-ledger.json');
+  writeFileSync(ledger, JSON.stringify({ cap_usd: 25, spent_usd: 0, runs: [] }));
+  console.log('  running t-tally-board/react with the anthropic driver against a stand-in whose page fails a test, then the type checker...');
+  const out = join(work, 'mock-why-trace.json');
+  // Every answer the stand-in sees is kept, so each is read off the request after it. The
+  // run ends green at the submission, which nothing follows. FORCE_COLOR has the runner
+  // write its colour codes, which it may or may not do of itself where no terminal reads it.
+  const r = spawnSync(process.execPath,
+    [HARNESS, 't-tally-board', 'react', '--driver', 'anthropic', '--model', 'claude-opus-5-5', '--condition', 'c2', '--out', out],
+    { encoding: 'utf8', timeout: 600000,
+      env: { ...process.env, ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`, ANTHROPIC_API_KEY: 'k', AOI_LEDGER_PATH: ledger, AOI_SPEND_CAP_USD: '25', FORCE_COLOR: '1' } });
+  server.kill();
+  const t = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  const asked = existsSync(seen) ? JSON.parse(readFileSync(seen, 'utf8')) : [];
+  const answer = (id) => asked.flatMap((m) => (Array.isArray(m?.content) ? m.content : [])).find((x) => x.tool_use_id === id)?.content ?? '';
+  const tests = answer('t2');
+  check(end(t)?.status === 'green' && eventsOf(t, 'exec.test')[0]?.failed.length === 1 && eventsOf(t, 'exec.test')[1]?.failed.length === 0,
+    'one shipped test fails on the page whose total starts at one, and none on the reference',
+    `status ${end(t)?.status}, exec.test ${JSON.stringify(eventsOf(t, 'exec.test'))}\n${r.stderr.slice(-400)}`);
+  check(/the total did not start at nothing/.test(tests) && /expected 0/.test(tests) && /got\s+1/.test(tests),
+    'run_tests tells the model why the test failed: the assertion\'s own message, what it wanted and what it got', tests.slice(0, 1500));
+  check(!/\u001b/.test(tests) && !/aoi-run-/.test(tests) && !/JSON report written/.test(tests),
+    'and it holds no colour code, no path of this machine and no word of the harness\'s own report', tests.slice(0, 1500));
+  check(/The build failed/.test(answer('t4')) && /TS\d{4}/.test(answer('t4')) && /tally\.ts/.test(answer('t4')),
+    'build tells the model what the type checker said, with the file it said it of', answer('t4').slice(0, 1500));
+}
+
 // ---- a stop from outside the run is named (carry-forward 12, aoi-trace/0.8) -----------
 //
 // A stand-in that refuses the credential: the run ends aborted with stop_reason

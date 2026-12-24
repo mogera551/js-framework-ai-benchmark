@@ -58,6 +58,18 @@
 // alone; the runs given no hint; the other measures — calls, API time, and output tokens
 // other than the code written.
 //
+// THE DEPARTURE (audit §337), written after 460 of the 1,000 runs were made and before any
+// figure by framework was read. Those runs' harness told the agent which shipped tests
+// failed and not why, so a run whose own code failed one looked for the reason blind, and
+// some wrote many times what the task's other runs did. The rest are made with the reason
+// handed over. Every run stays in the reading above, which is the registered one. Beside
+// it the main test is read again without the runs so hurt: the harness of the first 460,
+// named by its digest in the trace, and a shipped test failing after the agent had written
+// a file. The registered reading overstates what those runs' frameworks cost, and this one
+// understates it, since a run whose code failed a test had also gone wrong of itself. So
+// the frameworks are said to be separated, and a pair is named, only where both readings
+// have it (`stated`).
+//
 // THE CONTINUOUS-CHANGE ARM (H2), unscored: does the effort of a change grow with what is
 // already there, and more at some framework than at others? A series is five stages, the
 // first making the page and stages 2 to 5 each changing the tree the stage before left. A
@@ -80,7 +92,7 @@ import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuns } from './score/lib/runs.mjs';
 import { guardArgs } from './lib/cli.mjs';
-import { EFFORT_TASKS, measurementDirs } from './lib/effort-1.1.mjs';
+import { EFFORT_TASKS, SILENT_HARNESS, measurementDirs } from './lib/effort-1.1.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const FRAMEWORKS = ['angular', 'react', 'solid', 'svelte', 'vue'];
@@ -151,10 +163,17 @@ export function pairsOf(table, names = FRAMEWORKS) {
 
 // ---- from runs to the layout ------------------------------------------------------------
 
+/** Whether the agent's own code failed a shipped test under the harness that did not say why (audit §337). */
+export function failedBlind(run) {
+  if (!String(run.stamps?.harness ?? '').includes(`self@${SILENT_HARNESS}`)) return false;
+  const wrote = run.events.findIndex((e) => e.type === 'gen.edit');
+  return wrote >= 0 && run.events.some((e, i) => i > wrote && e.type === 'exec.test' && (e.failed.length > 0 || e.passed.length === 0));
+}
+
 /** What a run spent. `entry` is its ledger entry, for a trace that carries no usage. */
 export function effortOf(run, entry = null) {
   const written = run.events.filter((e) => e.type === 'gen.edit').reduce((s, e) => s + (e.tokens_out ?? 0), 0);
-  const base = { task: run.task, type: run.type, framework: run.framework, model: run.model.name, wording: run.variant, seed: run.seed, stage: run.series?.stage ?? null, green: run.green, hinted: run.hints.length > 0, written };
+  const base = { task: run.task, type: run.type, framework: run.framework, model: run.model.name, wording: run.variant, seed: run.seed, stage: run.series?.stage ?? null, green: run.green, hinted: run.hints.length > 0, blind: failedBlind(run), written };
   if (!run.usage) {
     if (!entry) throw new Error(`${run.file}: the trace carries no usage and no ledger entry was given`);
     return { ...base, output: entry.output_tokens, output_all: entry.output_tokens, calls: entry.calls, api_ms: entry.api_ms ?? null, refused_calls: null };
@@ -268,9 +287,20 @@ export function readEffort(rows, { newTasks = [] } = {}) {
   const part = (tasks, ms = models) => (tasks.length >= 2 ? { tasks, index: indexOf(layout(rows, tasks, ms)) } : { tasks, index: null });
   const all = kept.length ? layout(rows, kept, models) : [];
   const main = enough ? test(tested, models) : null;
+  const withPairs = (m, table) => ({ ...m, separated: m.p <= RULE.alpha, pairs: pairsOf(table) });
+  const registered = main ? withPairs(main, layout(rows, tested, models)) : null;
+  // The departure's second reading (audit §337), and what both readings have.
+  const departure = () => {
+    const rest = rows.filter((r) => !r.blind); const left = precondition(rest, models).kept.filter((k) => tested.includes(k));
+    const t = left.length >= RULE.least_tasks ? layout(rest, left, models) : null;
+    const without = t ? withPairs({ tasks: left.length, index: indexOf(t), f: round(fOf(t), 2), p: round(permutationP(t)) }, t) : { tested: false, why: `${left.length} task(s) to test, under the ${RULE.least_tasks} the test asks` };
+    const names = (m) => (m?.separated ? m.pairs.filter((x) => x.separated).map((x) => x.pair.join(' and ')) : []);
+    return { runs_left_out: rows.length - rest.length, without_them: without, stated: { separated: Boolean(registered?.separated && without.separated), pairs: names(registered).filter((x) => names(without).includes(x)) } };
+  };
   return {
     runs: rows.length, not_green: rows.filter((r) => !r.green).length, models, tasks_compared: kept, tasks_tested: tested, tasks_left_out: left_out,
-    main: main ? { ...main, separated: main.p <= RULE.alpha, pairs: pairsOf(layout(rows, tested, models)) } : { tested: false, why: `${tested.length} task(s) to test, under the ${RULE.least_tasks} the test asks` },
+    main: registered ?? { tested: false, why: `${tested.length} task(s) to test, under the ${RULE.least_tasks} the test asks` },
+    ...(rows.some((r) => r.blind) ? { departure_337: departure() } : {}),
     by_task_percent: Object.fromEntries(kept.map((k, i) => [k, Object.fromEntries(FRAMEWORKS.map((f, j) => [f, percent(all[i][j] - mean(all[i]))]))])),
     each_model: enough ? Object.fromEntries(models.map((m) => [m, test(tested, [m])])) : null,
     on_these_tasks: tested.length ? Object.fromEntries([['both models', models], ...models.map((m) => [m, [m]])].map(([n, ms]) => [n, onTheseTasks(rows.filter((r) => ms.includes(r.model)), tested, ms)])) : null,
@@ -324,6 +354,11 @@ function main() {
   if (out.main.tested === false) { console.log(out.main.why); return; }
   console.log(`main, over tasks: F ${out.main.f}, p ${out.main.p} — ${out.main.separated ? 'separated' : 'not separated'}\n  ${line(out.main.index)}`);
   const named = out.main.pairs.filter((x) => x.separated); console.log(`  pairs separated: ${named.map((x) => `${x.pair.join(' and ')} (${x.difference_percent}%)`).join(', ') || 'none'}`);
+  if (out.departure_337) {
+    const { runs_left_out, without_them: w, stated } = out.departure_337;
+    console.log(`without the ${runs_left_out} run(s) that failed a shipped test unsaid why (audit §337): ${w.tested === false ? w.why : `F ${w.f}, p ${w.p}\n  ${line(w.index)}`}`);
+    console.log(`  stated, as both readings have it: ${stated.separated ? 'separated' : 'not separated'}; pairs: ${stated.pairs.join(', ') || 'none'}`);
+  }
   for (const [m, x] of Object.entries(out.each_model)) console.log(`${m}: F ${x.f}, p ${x.p}\n  ${line(x.index)}`);
   console.log(`on these tasks, ratio: ${Object.entries(out.on_these_tasks).map(([k, x]) => `${k} ${x.ratio}`).join(', ')}`);
   console.log(`making a page (${out.making_a_page.tasks.length}): ${line(out.making_a_page.index)}\nchanging one (${out.changing_a_page.tasks.length}): ${line(out.changing_a_page.index)}`);

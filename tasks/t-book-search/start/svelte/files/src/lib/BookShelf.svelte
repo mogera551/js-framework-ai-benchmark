@@ -4,11 +4,11 @@
   import { onMount } from 'svelte';
   import { search, star, type Book } from './api';
 
-  let state = $state<'loading' | 'ready' | 'failed'>('loading');
+  let status = $state<'loading' | 'ready' | 'failed'>('loading');
   let books = $state<Book[]>([]);
 
   onMount(() => {
-    search('').then((found) => { books = found; state = 'ready'; }, () => { state = 'failed'; });
+    search('').then((found) => { books = found; status = 'ready'; }, () => { status = 'failed'; });
   });
 
   const toggle = (b: Book) => {
@@ -18,7 +18,7 @@
 </script>
 
 <div data-app>
-  <p data-state>{state}</p>
+  <p data-state>{status}</p>
   <ul>
     {#each books as b (b.id)}
       <li data-book>

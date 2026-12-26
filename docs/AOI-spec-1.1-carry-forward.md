@@ -107,14 +107,23 @@ whose first build failed held an error for a value that might be undefined. Open
 later comparison keeps the scaffolds as they come, evens them out, or runs both and
 publishes the difference.
 
-### 32. Four task texts to repair
+### 32. Task texts repaired after 1.1's runs
 
-They could not move before 1.1's publication set was built, which holds what the runs met.
+**Repaired on 2026-12-26 (audit §343)**, once 1.1's publication set was built. The set and
+the commit `f8c188a59f9c` hold what the runs met, and each task's manifest says what moved.
 
-- t-album-choose v1, t-parcel-lookup v1 and t-playlist-order v2 can be read two ways about
-  where an element stands on the page. 11 first submissions failed on that alone.
-- t-book-search's starting tree at svelte has a variable named `state`, which clashes with
-  `$state` at svelte's checker. It changes nothing on the page.
+- t-album-choose v1, t-parcel-lookup v1 and t-playlist-order v2 could be read two ways about
+  an element of the page, and 11 first submissions failed on that alone. Each says it one way
+  now. The withheld third wordings of the first two had the same fault and are repaired too.
+- t-book-search's starting tree at svelte had a variable named `state`, beside which svelte's
+  checker reads `$state` as a store. It is named `status`.
+
+Open: a version that runs these tasks again runs other texts than 1.1's runs met, and says
+so. And the clash of `state` stands in five more tasks at svelte, all of them 1.0's: in the
+starting tree of t-remove-while-loading, in the references that the two Comprehension tasks
+t-clear-while-filtered and t-retry-after-failure hand over, and in the references of
+t-open-tab and t-reload-key. 1.0's tasks object names their files, so the next freeze repairs
+them. The build runs no checker, and no page behaves otherwise for it.
 
 ### Issues #7, #8, #13, #17
 

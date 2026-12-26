@@ -6,7 +6,8 @@
   "effort_task": {
     "_what": "A task of 1.1's measurement of the effort of reaching green (the 1.1 working document's Pre-registration, second part; audit §334, §335), one of the fifteen 1.0 did not run. It enters where it stands: its reference is green at every framework of the panel on each of ten runs, and its starting tree is not. It was chosen, and its text fixed, before any live run of it; no difference between frameworks entered the choice.",
     "makes": "a change to a page",
-    "validity": "corpus/effort-tasks-1.1.json, by tools/check-candidate.mjs (audit §335)"
+    "validity": "corpus/effort-tasks-1.1.json, by tools/check-candidate.mjs (audit §335)",
+    "changed_after_its_runs": "1.1's runs met this task as the commit f8c188a59f9c holds it. After its publication set was built the first wording was made to say that the question's element holds its words alone, with the buttons outside it (audit §343): 6 of its 20 first submissions had put the buttons inside and failed on that alone, and none of the second wording's 20 did. The third wording says the same; no run had met it."
   },
   "_selected_why": "Not selected: selected places a task in §4.1's matrix, which the nine axes are measured over (tools/lib/matrix.mjs), and 1.1 does not measure them again. The runs of this task are named by 1.1's run plan (tools/lib/effort-1.1.mjs).",
   "authored_for": "A small Modification task at §4.1's L4 for 1.1's measurement of effort (audit §335), adding a requirement to an existing page: choosing several entries of a filtered list and acting on them after a question.",

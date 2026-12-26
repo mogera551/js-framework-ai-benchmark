@@ -7,7 +7,8 @@
     "_what": "A task of 1.1's measurement of the effort of reaching green (the 1.1 working document's Pre-registration, second part; audit §334, §335), one of the fifteen 1.0 did not run. It enters where it stands: its reference is green at every framework of the panel on each of ten runs, and its starting tree is not. It was chosen, and its text fixed, before any live run of it; no difference between frameworks entered the choice.",
     "makes": "a change to a page",
     "the_point": "The starting tree holds the song that is playing by its place in the list, which was as good as the song while the list was fixed. Once it moves, what is held has to be the song.",
-    "validity": "corpus/effort-tasks-1.1.json, by tools/check-candidate.mjs (audit §335)"
+    "validity": "corpus/effort-tasks-1.1.json, by tools/check-candidate.mjs (audit §335)",
+    "changed_after_its_runs": "1.1's runs met this task as the commit f8c188a59f9c holds it. After its publication set was built the second wording was made to say that `on` and `off` are the text of the element (audit §343): one of its 20 first submissions had written them as the attribute's value and failed on that alone."
   },
   "_selected_why": "Not selected: selected places a task in §4.1's matrix, which the nine axes are measured over (tools/lib/matrix.mjs), and 1.1 does not measure them again. The runs of this task are named by 1.1's run plan (tools/lib/effort-1.1.mjs).",
   "authored_for": "A small Modification task at §4.1's L4 for 1.1's measurement of effort (audit §335), adding requirements to an existing page: a list that was fixed can be rearranged, shortened and repeated while one of its entries is in use.",

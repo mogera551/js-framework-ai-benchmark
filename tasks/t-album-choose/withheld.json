@@ -18,6 +18,6 @@
     "core/vue/core.test.ts": "b115d04a4445dd4ba90ff29085c8a5d2967cc2b78a75ff67492c3446083fcc71",
     "core/vue/mount.ts": "45f9d36c4dddef52d018599aa9b51695cae8a433f78cc4c51b4471ffcf454187",
     "core/vue/vitest.config.ts": "eb3969e1a5f320ba65aefd13ad2272220f0ff7f342e142aacab6e9dd32c9c308",
-    "variants/v3.md": "539447cc57444612b1d266d66a698e08ef6d75ca8c9db79a32ec8b9cddc1b1db"
+    "variants/v3.md": "39ca49774e41edb5640c4ea1a164c7417edd754a1a9980a31fd481c17dead1bd"
   }
 }

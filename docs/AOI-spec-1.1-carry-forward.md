@@ -125,20 +125,23 @@ t-clear-while-filtered and t-retry-after-failure hand over, and in the reference
 t-open-tab and t-reload-key. 1.0's tasks object names their files, so the next freeze repairs
 them. The build runs no checker, and no page behaves otherwise for it.
 
-### 37. The wordings of t-clear-while-filtered do not say what "this behaviour" includes (issue #28)
+### 37. The public wordings of t-clear-while-filtered do not say what "this behaviour" includes (issue #28)
 
 §10-1 asks that every wording of a task say the same of what its behaviour includes, a stated
-precondition among it or not. The three wordings of t-clear-while-filtered ask for "a function
-which runs as part of this behaviour" and say nothing of the function that sets the state the
-question starts from. The keys leave it out. The five runs of AOI@2026-12 that never reached
+precondition among it or not. The two public wordings of t-clear-while-filtered ask for "a
+function which runs as part of this behaviour" and say nothing of the function that sets the
+state the question starts from. The keys leave it out. The five runs of AOI@2026-12 that never reached
 green are all this task's, at its second wording, and each named that function (audit §261).
 
-Open: the wordings say it. The task is one of 1.0's sixteen and its files are digested by 1.0's
-tasks object, so they move at the next freeze.
+Open: the two wordings say it, as the third has since 2026-12-26: "The behaviour begins with what
+the reader **then** does. A function that runs only before that, to bring the page to where the
+question starts, is not part of it." The sentence fits both, and neither key moves. The task is
+one of 1.0's sixteen and its files are digested by 1.0's tasks object, so they move at the next
+freeze.
 
-The third wording of the same task is withheld (§9-4), and audit §322 tells its question and its
-answer. No model has run it. Open: another third wording is written before a held-out run of
-this task, or the task's held-out cells are declared as not held out.
+The third wording is withheld (§9-4), and the first one written told its question and its answer
+in audit §322. No model had run it. Another question with a key and a schema of its own has
+taken its place in the private repository (audit §345).
 
 ### Issues #7, #8, #13, #17
 

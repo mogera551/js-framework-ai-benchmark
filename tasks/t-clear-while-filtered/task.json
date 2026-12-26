@@ -152,6 +152,7 @@
     },
     "_as_frozen_at_0_9": "The split tasks@ froze at 0.9, which the first measurement's runs were made and published under: a reader of those runs reads a run's side here, not above (tools/score/views/publication-set.mjs).",
     "_rotated_at_1_1": "1.0 held v2 out and scored it all the same (carry-forward 17). 1.1's scored cells read the public side only (§9-1, audit §295): v2 moves onto it, the one way §9-3 lets a variant move, and v3 is the held-out variant 1.1 authors for itself (audit §322).",
+    "_v3_again": "v3 was authored a second time on 2026-12-26: the first one's question and answer had been told in audit §322, and no model had run it. The one in the private repository asks another question, with a schema and a key of its own (audit §345).",
     "_where_the_held_out_side_is": "v3 is kept in the private repository (§9-4, carry-forward 24) and named here by its digest in withheld.json, which the task's digest covers. v1 and v2 were both public in this repository before 1.1.",
     "_the_rotation_runs_one_way": "§9-3: reading it as a swap would put the next version's held-out side on a key this version published, and §9-3's contamination test reads the held-out side as the side a memorised answer cannot hit.",
     "_at_variant_grain": "§9-4 freezes this task's answer schema and key at variant grain, so the split names not only which prompt is withheld but which schema and key are: answer/v3/ goes with variants/v3.md, and answer/v2/ moves to the public side with variants/v2.md."

@@ -1,8 +1,8 @@
 {
   "_what": "§9-4: the files of t-clear-while-filtered kept in the private repository (AOI_WITHHELD_ROOT), by path under tasks/t-clear-while-filtered/, each with its sha256 read as UTF-8 with CRLF taken as LF. This record is in the task's directory, so the task's digest in tasks@v names the withheld files through it, and tools/lib/withheld.mjs refuses a withheld file whose digest is not the one here. Written by tools/record-withheld.mjs.",
   "files": {
-    "answer/v3/key.json": "987ea7f97a816c87ec0a6dae831aa84836b53b2fc283576b7923ec71d4f8eb9c",
-    "answer/v3/schema.json": "5f0782704520832a752f67880ec20836ace443a65b240f8aacd4a8a030598ece",
-    "variants/v3.md": "51e838451db4f656c1d163b22d69160a3d687e2aa6d48a0bad2780a8d31fc97d"
+    "answer/v3/key.json": "9858008a03d620cf8f09d76f3825c4ede64bb239f93291412ed4530354765cd5",
+    "answer/v3/schema.json": "34e2a9e24ad0a49264fa762c93fe85614475366fc1e38f538ae216b46c60a7e1",
+    "variants/v3.md": "204ed8bc4459e1b964bddd8739a346cae7a58cd70542bf327d52dccd89f7d18f"
   }
 }

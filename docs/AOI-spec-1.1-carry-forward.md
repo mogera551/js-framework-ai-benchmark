@@ -17,7 +17,7 @@ its adoption is added here.
 | Item | What closed it |
 |---|---|
 | 8. Two things the traces said otherwise than the text | §2.1, §2.2: `harness.build` beside `exec.build`, and the boot gate not applicable at Comprehension |
-| 10. P's few runs, and a wording read two ways | §10-1: P's cells at the recommendation; every wording says the same of a behaviour |
+| 10. P's few runs, and a wording read two ways | §10-1: P's cells at the recommendation; every wording says the same of a behaviour. The task that showed it is not reworded yet: item 37 |
 | 11. The trap measurement on references that do not build | §5.2-I: a reference that does not build, or on which an assertion did not run, has not passed |
 | 12. A stop from outside the run | §2.2: `stop_reason` external, with `stopped_by` |
 | 14. A trap placement with no gold document | §4.1: kept out of the pool before the selection |
@@ -125,6 +125,21 @@ t-clear-while-filtered and t-retry-after-failure hand over, and in the reference
 t-open-tab and t-reload-key. 1.0's tasks object names their files, so the next freeze repairs
 them. The build runs no checker, and no page behaves otherwise for it.
 
+### 37. The wordings of t-clear-while-filtered do not say what "this behaviour" includes (issue #28)
+
+§10-1 asks that every wording of a task say the same of what its behaviour includes, a stated
+precondition among it or not. The three wordings of t-clear-while-filtered ask for "a function
+which runs as part of this behaviour" and say nothing of the function that sets the state the
+question starts from. The keys leave it out. The five runs of AOI@2026-12 that never reached
+green are all this task's, at its second wording, and each named that function (audit §261).
+
+Open: the wordings say it. The task is one of 1.0's sixteen and its files are digested by 1.0's
+tasks object, so they move at the next freeze.
+
+The third wording of the same task is withheld (§9-4), and audit §322 tells its question and its
+answer. No model has run it. Open: another third wording is written before a held-out run of
+this task, or the task's held-out cells are declared as not held out.
+
 ### Issues #7, #8, #13, #17
 
 - #7: boundary norms that need IME, layout, real focus or composition events, and tasks that
@@ -134,6 +149,18 @@ them. The build runs no checker, and no page behaves otherwise for it.
 - #17: models of other makers, with the tool surface aligned across them.
 
 ## Views and the report
+
+### 35. What norm compliance reports beside its two shares (issue #11)
+
+1.1 publishes the share of trap runs that kept the norm at the first submission and at the
+last, and shows R's stages as not observed on a run that did not search (§7.5). Open:
+
+- whether the norm violations that are left at the last submission get a view of their own,
+  beside the share that §7.5's row already gives;
+- a floor on the number of runs under which the row shows no share. The row carries Wilson
+  intervals and no floor, where R has n_min.
+
+### Issues #9, #16
 
 - #9: runtime efficiency (MutationObserver, listeners, timers) as an unscored view.
 - #16: the four groups — correctness, autonomy, efficiency, maintainability — and §8.2's
@@ -158,6 +185,19 @@ counts the message the model writes after it too, because the harness hands the 
 and the model answers once more. That is one message in every run of 1.1's and 10.5% of the
 effort read. `tools/measure-effort-beside.mjs` gives the reading without it. Open: the tool
 cuts at the green submission, or the harness ends the run there.
+
+### 36. One injection record does not fit its schema (issue #25)
+
+`tasks/t-fix-sync/injections.json` fails `schema/aoi-injections-0.6.schema.json` at five
+places. It carries four notes whose names begin with `_`, which the schema does not allow,
+and its `task` is a string where the schema has an object of an id and a version.
+`tools/check-injections.mjs` passes it, and `npm run check` leaves the schema validation out
+and says so in `tools/run-suite.mjs`. The record is among the files that 1.0's tasks object
+digests, so it does not move before the next freeze.
+
+Open: the record is written as the schema has it, or the schema takes such notes and a task
+named by a string. The validation then joins `npm run check`. Item 7 changes the same schema,
+so the two go in one cut.
 
 ### What the harness writes at a Comprehension run, and at every checkpoint
 
